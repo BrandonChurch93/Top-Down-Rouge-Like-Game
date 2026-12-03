@@ -4,67 +4,67 @@
  "bodies": "the stand-in bodies of the scene, as it drew them",
  "windows": {
   "phoneUpright": {
-   "bodies_measured": 11,
-   "worst_p10": 2.662,
-   "the_largest_body_p10 (the rider, by its size)": 2.662,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 3.605,
-   "others_under_the_line": 0,
-   "median_p10": 3.946,
-   "under_the_line": 1,
+   "bodies_measured": 12,
+   "worst_p10": 2.173,
+   "the_largest_body_p10 (the rider, by its size)": 4.463,
+   "the_largest_body_p10_on_the_standin_ground": 2.404,
+   "worst_p10_of_the_others": 2.173,
+   "others_under_the_line": 3,
+   "median_p10": 4.438,
+   "under_the_line": 3,
    "worst_at": [
-    534,
-    1133,
-    161,
-    149
+    312,
+    1140,
+    192,
+    192
    ]
   },
   "wide": {
-   "bodies_measured": 6,
-   "worst_p10": 2.227,
-   "the_largest_body_p10 (the rider, by its size)": 2.227,
+   "bodies_measured": 11,
+   "worst_p10": 1.929,
+   "the_largest_body_p10 (the rider, by its size)": 2.512,
    "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 3.622,
-   "others_under_the_line": 0,
-   "median_p10": 3.844,
-   "under_the_line": 1,
+   "worst_p10_of_the_others": 1.929,
+   "others_under_the_line": 2,
+   "median_p10": 4.672,
+   "under_the_line": 3,
    "worst_at": [
-    887,
-    483,
-    134,
-    123
+    0,
+    527,
+    27,
+    117
    ]
   },
   "ipad": {
-   "bodies_measured": 10,
-   "worst_p10": 2.496,
-   "the_largest_body_p10 (the rider, by its size)": 2.496,
+   "bodies_measured": 8,
+   "worst_p10": 2.1,
+   "the_largest_body_p10 (the rider, by its size)": 2.443,
    "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 3.443,
-   "others_under_the_line": 0,
-   "median_p10": 3.905,
-   "under_the_line": 1,
+   "worst_p10_of_the_others": 2.1,
+   "others_under_the_line": 2,
+   "median_p10": 4.39,
+   "under_the_line": 3,
    "worst_at": [
-    928,
-    742,
-    164,
-    153
+    445,
+    725,
+    108,
+    108
    ]
   },
   "phoneSideways": {
-   "bodies_measured": 8,
-   "worst_p10": 2.233,
-   "the_largest_body_p10 (the rider, by its size)": 2.233,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 3.496,
-   "others_under_the_line": 0,
-   "median_p10": 3.697,
-   "under_the_line": 1,
+   "bodies_measured": 12,
+   "worst_p10": 1.97,
+   "the_largest_body_p10 (the rider, by its size)": 1.97,
+   "the_largest_body_p10_on_the_standin_ground": 1.301,
+   "worst_p10_of_the_others": 2.089,
+   "others_under_the_line": 3,
+   "median_p10": 4.303,
+   "under_the_line": 4,
    "worst_at": [
-    1201,
-    565,
-    162,
-    149
+    2267,
+    393,
+    250,
+    112
    ]
   }
  },

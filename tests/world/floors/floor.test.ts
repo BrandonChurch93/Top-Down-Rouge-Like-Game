@@ -153,7 +153,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       expect(d.rot).toBeLessThan(2 * Math.PI);
     }
     // A patch with no side to it lies at many angles, so the patches do not line up with the screen.
-    const loose = all.filter((d) => d.frame.includes('earth') || d.frame.includes('drift'));
+    const loose = all.filter((d) => d.frame.includes('earth'));
     expect(new Set(loose.map((d) => d.rot)).size).toBeGreaterThan(100);
     for (const kind of DECALS) for (const f of kind.frames) expect(sizes[f], f).toBeDefined();
     // What was painted with a side to it (a stone's lit top, a flower's stem) is mirrored only, never turned.
@@ -221,11 +221,25 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
 
   it('holds each kind near the share picked for it', () => {
     for (const [k, kind] of DECALS.entries()) {
-      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
       const cells = (BIG / kind.cellL) ** 2;
-      expect(mine.length / cells, kind.name).toBeGreaterThan(kind.share - 0.05);
-      expect(mine.length / cells, kind.name).toBeLessThan(kind.share + 0.05);
+      // What lies under another kind's decals is counted with that kind, not with its own frames' kind.
+      let under = 0;
+      for (const over of DECALS) {
+        if (!over.under?.some((f) => kind.frames.includes(f))) continue;
+        under += (BIG / over.cellL) ** 2 * over.share * (over.underShare ?? 1);
+      }
+      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1))).length - under;
+      expect(mine / cells, kind.name).toBeGreaterThan(kind.share - 0.05);
+      expect(mine / cells, kind.name).toBeLessThan(kind.share + 0.05);
       expect(k).toBeLessThan(DECALS.length);
+      // A decal's under-picture lies at its own place.
+      if (kind.under) {
+        const tops = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
+        const places = new Set(all.filter((d) => kind.under!.includes(d.frame.slice(PART.length + 1))).map((d) => `${d.x},${d.y}`));
+        const with1 = tops.filter((d) => places.has(`${d.x},${d.y}`)).length;
+        expect(with1 / tops.length, kind.name).toBeGreaterThan((kind.underShare ?? 1) - 0.06);
+        expect(with1 / tops.length, kind.name).toBeLessThan((kind.underShare ?? 1) + 0.06);
+      }
     }
   });
 });

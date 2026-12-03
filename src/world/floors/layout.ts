@@ -80,7 +80,7 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
     const kind = DECALS[k]!;
     const c = kind.cellL;
     let reach = 0;
-    for (const f of kind.frames) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
+    for (const f of [...kind.frames, ...(kind.under ?? [])]) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
     // A decal stays whole inside its cell where it can, so one cell past the box on every side is enough.
     const x0 = Math.floor((cx - w / 2 - reach) / c);
     const x1 = Math.floor((cx + w / 2 + reach) / c);
@@ -106,6 +106,12 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
         const x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
         const y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
         if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
+        if (kind.under && share8(m, 24) < (kind.underShare ?? 1)) {
+          // What lies under it, at its own place, turned any way: one more picture, dropped with it.
+          const u = kind.under[(n >>> 20) % kind.under.length]!;
+          const us = SIZES[u]!;
+          out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.alpha });
+        }
         out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
       }
     }
