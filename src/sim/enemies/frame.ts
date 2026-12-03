@@ -118,6 +118,17 @@ export interface Host {
    */
   cast?(e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
   /**
+   * The rest of the site of a rule's effect that a hand laid itself (through `follow` or `cast`), asked by
+   * the hand once the effect is on the ground (ENEMIES-behaviours.md l.523: "use `LandRule.SiteRest` 1.50 s
+   * from the end of the live phase before the same footprint may host another instance (any intersection of
+   * shapes counts as the same site)"). The module keeps the hazard's footprint at rest from the hazard's
+   * `endAt`, as it keeps the sites of the land's own effects (./landrule.ts, restSite), so that every
+   * rule's `siteFree` sees it: the land's and every hand's. The hazard names its rule in `own.rule`; one
+   * that names none is no rule's effect, and nothing rests. The rest shows nothing, hurts nothing and holds
+   * no place of the land.
+   */
+  rest?(e: Enemy, hazard: Hazard): void;
+  /**
    * A carrier's authored attack ended (LandRule.ended): said by a hand of its own file where its card's
    * last strike is over, and passed by the module to every land rule of its list.
    */

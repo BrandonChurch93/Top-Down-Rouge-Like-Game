@@ -23,7 +23,7 @@ import { shotsEnded } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
@@ -1412,6 +1412,10 @@ export function hostOf(state: State, ctx: Ctx): Host {
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
     follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
+    rest: (e: Enemy, hazard: Hazard): void => {
+      const rule = hazard.own['rule'];
+      if (typeof rule === 'string') restSite(state, ctx, e, rule, hazard.card, hazard.shape, hazard.endAt, hazard.id);
+    },
     cast: (e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null => followUp(state, ctx, e, inits),
     ended: (e: Enemy, end: RuleEnd): void => rulesEnded(state, ctx, host, e, end),
     free: (e: Enemy): void => freePlace(e),
