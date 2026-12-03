@@ -10613,6 +10613,30 @@
     "source": "table",
     "tableLine": 441
   },
+  "route_probe_directions": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 39,
+    "nameIsThePlans": "the plan's own name: the count of the compass bearings the probe that keeps a way out tries beside stopping, with its value beside it in the rule \"Keep a way out\" (asked by the lead for the rider and field agent's way out, Dec 3, 2026, 7:12 AM MT)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 117
+    },
+    "words": "`route_probe_directions` 16 equal compass bearings plus stopping"
+  },
+  "route_probe_step_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 39,
+    "nameIsThePlans": "the plan's own name: the step of time of the probe that keeps a way out, with its value beside it in the rule \"Keep a way out\" (asked by the lead for the rider and field agent's way out, Dec 3, 2026, 7:12 AM MT)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 116
+    },
+    "words": "Use `route_probe_step_s` 0.10 s and `route_probe_directions`"
+  },
   "run_checkpoint_s": {
     "columns": {
       "What it changes": "How often a run saves (LR27)."

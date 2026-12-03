@@ -24,6 +24,8 @@ export interface Kept {
   receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id'>>>>;
   /** How many rides the profile has begun. */
   rides: Account['rides'];
+  /** The earned presentations not yet seen, as the save keeps them; not named: none. */
+  pending?: Readonly<Account['pending']>;
   /** The saved ride, where the app has one; not a key of the account save. */
   run?: unknown;
   /**

@@ -5258,6 +5258,19 @@
     "unit": "flag",
     "value": "off"
   },
+  "route_probe_directions": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "16",
+    "value": 16
+  },
+  "route_probe_step_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.10 s",
+    "unitInValue": "s",
+    "value": 0.1
+  },
   "run_checkpoint_s": {
     "kind": "number",
     "parsed": true,

@@ -91,6 +91,27 @@ export function nearOf(card: EnemyCard): number {
   return (least! + most!) / 2;
 }
 
+/**
+ * A Pack Flanker stood on its assigned half of the rider's line, as far from him as it was set down: the
+ * first cut locks only from there (ENEMIES-behaviours.md l.129). On the line it is turned a quarter round
+ * him to its half; on the other half it is laid over the line. Any other body is left where it is.
+ */
+export function toItsSide(f: Fixture, e: Enemy): Enemy {
+  if (e.role !== 'Pack Flanker') return e;
+  const rider = f.state.rider;
+  const side = e.ai['side'] as number;
+  // The bed's rider stands still: his line is his facing.
+  const line = rider.facing;
+  const dx = e.pos.x - rider.pos.x;
+  const dy = e.pos.y - rider.pos.y;
+  const across = dy * line;
+  if (across * side > 0) return e;
+  const to = across === 0 ? { x: rider.pos.x, y: rider.pos.y + side * line * Math.abs(dx) } : { x: e.pos.x, y: rider.pos.y - dy };
+  e.pos = to;
+  e.prev = { x: to.x, y: to.y };
+  return e;
+}
+
 export function hazardsOf(f: Fixture, e: Enemy): Hazard[] {
   return f.state.hazards.filter((h) => h.ownerId === e.id);
 }

@@ -16,6 +16,15 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
 
+The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
+solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
+from, stride, footing?)` takes it as its last word (left out: the bare ring, as before) and its `Flight`
+carries `round?` (the turn kept round a prop); `roundSolids`, `rideToward`, `freeSpot`, `toSolid`,
+`inBounds`, `holdOnGround`. A signature that reckons a way by `fleeStep` hands it `footingOf(state)` and
+keeps the `round` it answers, so that its reckoning is the body's ride (the Fox's trail does).
+`BeatHost.round?(fight)` in `beat.ts`: a ground role hands its bag's turn, and a beat's coming body goes
+round the props by it; a flier leaves it out.
+
 Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, graceS? }`, `guardsTo`
 (the Warlord's guards), `under { toward }` (the body under through the tell), `ground` (the Skylord lands),
 `elsePlain` (no way out: the role's plain attack, l.144), `again` (its own end asks its joint once more;
@@ -28,6 +37,502 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## CALTROP CLOCK and the 3B line: lingering ground's one shared clock; my files ready for a Hazard.shape that is an AnyShape (Dec 3, 2026, 7:52 AM MT)
+
+Over main 7fcf9876 (T29 LANDED, merged into the branch: it holds DV18's `lingering_ground_every_s`).
+
+THE PLAN. ENEMIES-bosses.md l.158: "Lingering ground (caltrops, pools, clouds): touching any number of
+patches of the same attack is one Graze at most once a second, on one shared clock." The Marksman's card
+says it again, l.338: "Each ring touched is a Graze, at most once a second."
+
+WHAT IS BUILT.
+
+- `lingering(ctx, patches)` in `src/sim/boss/role.ts`: the patches of one laying become one group (contract
+  3, H2: the number is the first patch's id) and land again at most once in `lingering_ground_every_s`
+  (H3: `again = { every }`, the ticks of the data's number, one tick at least). The rider keeps the clock
+  (`src/sim/rider/words.ts`); a role writes the words and nothing else. No number of the game is typed.
+- Asked in three places, each of patches that stay (`once` false), when they are laid:
+  - `runner.ts`, the Caltrop Run's spill (`startCaltrop`): the patches of one spill;
+  - `marksman.ts`, Fall Back: the caltrop rings of one leap;
+  - `beat.ts`, a signature's `Ground` with `once: false` (the ground laid at a call or a landing): the
+    patches of one laying. Ground a hit spends (`once: true`) carries neither word, as before.
+- The two WAITS lines of the heads of `runner.ts` and `marksman.ts` ("the rider's own safety after a hit is
+  all that spaces their touches yet") are gone; each head now says what is built and cites l.158 (they
+  cited l.157, which is the line of rings and cones).
+
+WHAT IT MOVES OUTSIDE MY FILES (no file of another owner is edited).
+
+- SIGNS B's `warlord-la6.ts` lays its rifts by a `Ground` with `once: false`: they now share the one clock
+  with no edit of its file. Its comment at l.125 cites "ENEMIES-bosses.md l.157" for lingering ground; the
+  line is l.158. Mailed to SIGNS B, theirs to mend.
+- Any other signature whose `Ground` stays gets the same words. A signature that wants ground that stays
+  WITHOUT the shared clock has no seam for it today: none of the cards I read asks for one (l.158 is a
+  shared rule, "A card says so when it differs", l.151).
+
+THE TESTS (two todos of mine are tests now, the Runner's and the Marksman's: 18 todo before, 16 after; the
+beat's test is new).
+
+- `tests/sim/boss/role-helpers.ts`: `landings(hazards, from, upTo, touched)` plays the RIDER'S OWN reading
+  (`wordsBegin`, `mayLand`, `wordsLanded` of `src/sim/rider/words.ts`, the three its hazard step calls,
+  `src/sim/rider/index.ts` l.1551 to l.1571), so the
+  test asks what the rider would do with the words and not only that the words are written.
+  `sharedClock(f, patches)` throws unless: two patches or more; each stays; each is of the first's group;
+  each lands again by the data's clock; and a rider who (a) stands on all of them, (b) stands on one, (c)
+  steps from one to the next every tick, is hit at liveAt, liveAt + every, ... and at no other tick. It
+  sets its own condition: a clock shorter than two ticks throws (the test could not tell it from none).
+  His safety after a hit is NOT played there: only the hazards' own words space the hits.
+- `runner.test.ts`: "touching any number of the caltrop patches of one spill is one Graze at most once in
+  lingering_ground_every_s, on one shared clock (l.158); another spill has a clock of its own" (a second
+  spill's group is not the first's).
+- `marksman.test.ts`: "touching any number of the caltrop patches of a Fall Back is one Graze at most once
+  in lingering_ground_every_s, on one shared clock (l.158, l.338)".
+- `beat.test.ts`: "ground that stays is lingering ground: ...; ground a hit spends carries no such word"
+  (a `Ground` of the test's own with `once` false, then the same with `once` true).
+
+MUTATIONS, each run on the three files and undone (MEASURED: 172 passed, 3 todo before; after each, 3
+failed, 169 passed):
+
+| Mutation in `lingering` | Red | The words of the failure |
+| --- | --- | --- |
+| no group written | 3 | "patch 1 is of group undefined, the first of 1" |
+| the clock a tick longer | 3 | "patch 1 lands again by {"every":61}, the data's clock is 60 ticks" |
+| a group a patch (its own id) | 3 | "patch 2 is of group 2, the first of 1" |
+
+MEASURED on this rev, on my machine (the trial in a fresh clone is the judge):
+
+- Quick list on the clock's commit 4ddd88a8 (`npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts`): 104 files passed, 1,843 passed, 0 failed, 10 skipped, 16 todo; exit 0. The M9 line still reads 58 with a mark, 2
+  without, 60 played.
+- `npx tsc --noEmit`: exit 0.
+- THE WHOLE `npm test` on the clock's commit 4ddd88a8 (before the 3B line; 7:35 to 7:50 AM MT): exit 0;
+  523 files passed; 8,064 passed, 0 failed, 45 skipped, 19 todo. `npm run build` on it: exit 0.
+- On the head (the 3B line over it): `npx tsc --noEmit` exit 0; the quick list again: 104 files passed,
+  1,845 passed, 0 failed, 10 skipped, 16 todo, exit 0 (two tests more: `ownShape` and the box); `npm run
+  build` exit 0, dist/ 2,536 files. The whole `npm test` was NOT run again on the head: the 3B line moves
+  one line of `skylord.ts` behind a reading that gives the same shape back, and tests' types.
+
+THE 3B LINE (J's mail of 7:35 AM MT: contract 3B turns `Hazard.shape` into an `AnyShape` after T30 lands;
+each cure rides with its owner's next rev). Built so that it compiles on main as it is AND with the
+contract's line widened:
+
+- `ownShape(shape: AnyShape): Shape | null` in `role.ts`: a role's reading back of the shape of a hazard it
+  laid; a box (contract 3, H1, a weapon's shape) is none of a role's and answers null. It takes an AnyShape,
+  so it compiles before the widening and after (a comparison with 'box' typed in a role's file does not
+  compile today: TS2367, MEASURED).
+- `skylord.ts`, the Cross Dive's second lane (was l.1064): the lane's shape is read by `ownShape` before the
+  frame's way-out check. No behaviour moves: the Skylord lays that lane as a capsule.
+- `tests/sim/boss/role-helpers.ts`: `awayFrom` and `inside` take an AnyShape, with the box's case (its
+  middle, its half length along (hx, hy), its half width across: as J's `helpers.ts`). That cures
+  `bombardier.test.ts`, `runner.test.ts`, `skylord.test.ts`, `skylord-la1.test.ts`, `skylord-la8.test.ts`.
+  `warlord.test.ts`: its `hurts` takes `{ shape: AnyShape }`.
+- `roles.test.ts`, two new tests: `ownShape` gives a role's four shapes back as they are and a box as none;
+  the helpers' reading of a box (inside, along, across, off a corner; the lengths are the test's own).
+- MEASURED in a worktree of this rev with `src/sim/contract/types.ts` l.728 widened on the side (nothing of
+  it committed), `npx tsc --noEmit -p .`: of `src/sim/boss/*.ts` and `tests/sim/boss/*.ts` three lines are
+  left, none in a file of mine: `src/sim/boss/runner-la2.ts` l.121 (SIGNS A: its `reachOf` takes a Shape),
+  `src/sim/boss/warlord-la8.ts` l.170 (SIGNS B: its `holds` takes a Shape), `tests/sim/boss/skylord-la6.test.ts`
+  l.132 (SIGNS B: its `capsules` takes Shape[]). Mailed to each. The lords' folder and the others' lines
+  of that run are not mine and not counted here.
+
+NOT DONE.
+
+- A hit of the rider on lingering ground through the WHOLE step (his safety after a hit, his armour) is
+  not played in my tests: the rider's folder is B's (`tests/sim/rider/words.test.ts` is its own).
+- The Bombardier's way of running: ruled at 7:50 AM MT (the manager's BUILD-28, 3a: build my pick); it is
+  the next rev, with 3b's measures.
+- The Warchief's two sizes: owed when a fight of its own level plays.
+- The Bridge's gates and the wall's edge: when the manager rules.
+
+ANSWERS OWED BY THE LEAD'S MAIL OF 7:50 AM MT (read in the code, not measured by a test of mine: STATED).
+
+- 3d, a helper killed by the Bombardier's blast: `src/sim/boss/bombardier.ts` l.483 asks
+  `ctx.modules.enemies.kill(state, ctx, e.id, null)`: a kill with no weapon. By `src/sim/enemies/index.ts`
+  l.1105 to l.1131 that is a kill of the run's: `state.stats.kills` and `killsByMinute` rise by one, the
+  departure is noted with credit true and weapon null, `enemyKilled` is sent with `credit: true`, `helper:
+  true`, `weapon: null`; a helper pays no experience, gold or chest (`paysNothing`). So it IS counted, and
+  an on-kill effect that reads the departure's credit plays (Blight Curse's burst reads `left.credit`,
+  `src/sim/weapons/blight_curse.ts` l.119); one that asks the killing weapon sees none. The other way is
+  the enemies' own (`index.ts` l.785 to l.792: a death that is no kill of the rider's, no count, no event).
+- The measure "caught 12 of 12" (BOMBARDIER 2, below, the line of truth): it IS of the run built, the pick
+  at the head of `act` in `bombardier.ts` ("away from where the rider stood when the barrel was set, by the
+  same fleeing stride, so along the ring wall where the wall is in its way"), in a scratch with DV17's
+  names at 5:11 AM MT. Not of another run.
+- H's levels (a met fight not won, the level cleared, each the level's Runner): I read it as J does. The
+  Runner's two ends are the plan's (ENEMIES-bosses.md l.119 "if it runs out, the Runner leaves and the
+  level goes on"; l.543 "If it gets away: it rides through the gate and is gone ... The waves and clock
+  resume, and the level goes on"; l.186 "A Runner that escapes pays no chest"). In `runner.ts`
+  the escape bar is the ticks left of `runner.escape_s` by the role's own clock (`lived`; `sayFight`): it
+  runs on every tick after its start on which the body can be hit (runner.ts l.1173), wherever the rider
+  is, as l.119 and l.542 have it, so a rider who does not
+  ride it down in that time sees it leave. H's mail and rides did not reach me: whether an all-upgrades
+  rider who CHASES catches the stronger Runner is UNKNOWN and not measured by me (FOX TRAIL, below,
+  measured a rider on one Runner's trail, not a kill).
+
+## WALL SHOTS: a shot ends at a map's wall; three owed tests; one line of mine corrected (Dec 3, 2026, 7:16 AM MT)
+
+A CORRECTION FIRST. ROLES SOLIDS said, and the lead's word of 6:45 AM MT reads my pick (1) by it: "on a
+Bridge the ring is wider than the way, so both gates lie beyond the parapets". WRONG. The Runner's ring is 18.8 L at its outer edge
+and the Bridge is 22 L wide (BALANCE-feel.md l.306; MEASURED today: the Runner's ring of the fixture has
+r 9, `bridge_width_L` reads 22), as RUNNER RING's own arithmetic below has it. What is true:
+
+- A ring that lies whole on a Bridge has both gates INSIDE the parapets, 0.4 to 3.6 L from them (RUNNER
+  RING, arithmetic). No gate lies beyond a wall there.
+- A gate lay beyond a wall in my rides (57 of 70 Bridge fights before ROLES SOLIDS) because the ring was
+  locked across the wall: no slide off a map's wall held the ring on that tree (the frame's, addendum 007
+  rule 5). The walled way of `role-solids.test.ts` is as wide as the ring's radius, narrower than any
+  Bridge: its "gate beyond a wall" is the test's own condition, and its comment now says so.
+- So pick (1) of 6:45 AM MT ("Bridge gates beyond parapets: through at the nearest place inside the wall")
+  is a rule for a ring locked across a wall only, which the frame's slide is to prevent. The question
+  that stands for the manager is RUNNER RING's: may a gate FACE a map's wall (on a Bridge both do, at
+  every lock)? My pick there is unchanged.
+- Changed with it: the comment at the head of `runner.ts` (the WAITS line of the gate) and the comment of
+  `walls` in `role-solids.test.ts`. No behaviour changed by the correction.
+
+WHAT IS BUILT.
+
+- `toFirstWall(bounds, ring, from, aim)` in `role.ts`: how far a line goes along an aim before the first
+  wall, the ring's or a map's where the field wrote one (`state.field.bounds`, contract 3, S3). The plan:
+  ENEMIES-bosses.md l.154 ("a mark that would pass the ring wall, a map wall or a solid block is drawn only
+  up to it"), l.156 ("a shot ... stops at the first solid thing"), ENEMIES-behaviours.md l.246 ("stopped at
+  first wall"). The solid props end no line (LR71: they "stop no shot, mark or weapon"). With no bounds it
+  is `toRingWall`, bit for bit: on main as it stands (the field writes no bounds until B's INSIDE 2 lands)
+  nothing moves.
+- It is asked by the Marksman's bolts (`toWall`: Fan Volley, Tracking Burst, Bolt Wall), the Runner's
+  knives (Knife Flick) and the Bombardier's Fuse Roll (the lane, and so the keg's travel time and the place
+  of its end ring).
+- NOT changed, STATED: a mark that is no line (a ring, a cone, a lane from wall to wall of the Skylord's or
+  the Warlord's) is laid whole; what of it lies beyond a map's wall nobody reaches, and drawing it up to
+  the wall is the picture's. The round end of a bolt's capsule reaches half a line's width past the wall,
+  as it does at the ring's wall. `toRingWall` stays in: the Runner's charge (already cut by `toSolid`,
+  walls and props), the places its Cart's guards enter (runner.ts l.1090), and three signatures of the
+  Skylord (skylord-la2.ts l.115, skylord-la4.ts l.117, skylord-la6.ts l.104: the Skylord flies, LR71).
+
+THE TESTS, all in `tests/sim/boss/role-solids.test.ts` (44 tests, was 34):
+
+- the Warlord's run to its toppled standard with a prop between (plain and stronger form): over the prop
+  on no tick, off the straight way, longer than the straight run, and it raises the standard on its place;
+- a stand's place behind a prop (the Marksman, `before`): the body comes round the prop (`BeatHost.round`)
+  and stands on the place, open;
+- a beat that takes a body under and names a place inside a prop (the Warlord): it comes up against the
+  prop, over it by nothing, a target again;
+- `toFirstWall`: with no bounds equal to `toRingWall` at 24 aims, a prop beside the line; on a walled way
+  every end inside both walls and on the nearer one; along the way the ring's wall; from the wall outward
+  nothing;
+- the Fan Volley, the Knife Flick and the Fuse Roll at a rider who stands before a wall of the map: every
+  line ends on a wall, the map's where it is the first; the roll's travel is the clipped length at Run.
+
+MEASURED (Dec 3, 2026, 7:15 AM MT, over main 5e88c7a7):
+
+- `npx tsc --noEmit`: 0;
+- `tests/sim/boss` with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 98 files, 1,716 passed,
+  0 failed, 10 skipped, 18 todo; the M9 line as before (58 and 2);
+- mutations, each undone (`git checkout` of the file, or the kept copy): the Warlord's run with no solids
+  in its footing: its 2 tests red; a stand's ride with no `round`: its test red; the coming up without
+  `freeSpot`: its test red; `toFirstWall` answering the ring's wall always: 4 tests red (its own and the
+  three cards');
+- the whole `npm test` and `npm run build`: NOT RUN (the rule of 6:45 AM MT; none owed).
+
+NOT DONE: DV18's caltrop clock (c56a8316 not on main at 7:14 AM MT). The Bombardier's way of running (with
+the manager). The Warchief's two sizes. A place a Cart's guards enter that lies beyond a map's wall on a
+ring locked across it (the frame's slide prevents the case).
+
+## M9: the 60 cards of the five roles, each ground mark played (the lead's word of 6:11 AM MT; Dec 3, 2026, 7:06 AM MT)
+
+One new file, `tests/sim/boss/m9-roles.test.ts`; no file of `src/` moved.
+
+THE ROWS (the mapper's word of 7:03 AM MT, its row O298): 60 rows of `pipeline/GROUND-MARKS.tsv`. Of set
+kit, M1 to M4, Bo1 to Bo4, S1 to S4, W1 to W4, R1 to R4 (20: 18 with a mark, 2 with none, W1 Call to Arms
+and W2 Rallying Roar). Of set boss, the 40 bodies of the Marksman, the Bombardier, the Skylord, the Warlord
+and the Runner in lands 1 to 8 (40 with a mark). J's 44 are not counted here.
+
+WHAT A TEST PLAYS. 40 tests, a body each (`M9: the <role> of land <n>, <name>: each attack of its card`).
+The body is the land's own (`roleFixture(make, role, strong, land)`: the land's numbers), played by the
+role as the frame wires it (`rolesOn(frame)[role]`, roles.ts): the stronger form first, the plain form for
+a card the stronger form did not tell. The rider is put on a wheel of places round the boss (6 shares of
+the ring's radius by 8 turns, each held 1, 13, 61, then 181 ticks, a pass after another: the test's own
+choices, shares and counts of ticks, no number of the game) while no card is under way, and stands while
+one is. For each attack of the land's card (`bossAttackCards('LA<n>')`), by its kit code:
+
+- the card was told (`LoopOwn.card` held its code);
+- the kit card and the land's card say the same of the mark (`attackCard('kit', code).groundMark.lays`);
+- where the line names a mark: at least one hazard of the body's was first seen in phase `tell`, with
+  `liveAt` later than that tick, and no neutral cue (`own.effect: 'none'`); every such hazard lay before
+  its hit; and the shapes laid are the shapes of the marks the line names and no other (Bolt line, Charge
+  lane and Stampede lane a capsule, Landing ring a circle, Shockwave ring a ring, Cone a sector);
+- where the line says none (W1, W2): no such hazard.
+
+One test more prints the line and holds the counts: the plan's two counts are counted from the data
+(`attackCardsOf('kit')` of the codes played, the land's cards), the build's from what the 40 plays laid,
+and the two pairs must be equal; their sum must be the 60 the mapper laid (the one count typed, a count of
+a split of the work).
+
+MEASURED (Dec 3, 2026, 7:05 AM MT, on this rev over main 5e88c7a7):
+
+- the file by itself: 41 passed, 0 failed, 1.4 s;
+- the printed line: `M9: the roles' cards (Marksman, Bombardier, Skylord, Warlord, Runner): with a ground
+  mark 58 (the plan's 58), without 2 (the plan's 2); 60 cards played: of set kit M1 M2 M3 M4 Bo1 Bo2 Bo3
+  Bo4 S1 S2 S3 S4 W1 W2 W3 W4 R1 R2 R3 R4 (no mark: W1 W2); of set boss LA1 Brigand Quarrelmaster, ...`
+  (the 40 bodies by name);
+- the shapes laid, a card: M1, M2, M4 capsule; M3 circle; Bo1, Bo3, Bo4 circle; Bo2 circle and capsule
+  (its Charge lane and its Landing ring); S1, S4 capsule; S2 circle; S3 ring; W3 sector; W4 capsule; R1
+  circle; R2, R3 capsule; R4 sector; W1, W2 nothing;
+- the gate's reading of the line (`countsPrinted`, tools/lib/gate2.mjs of origin/agent/gate e1b513d5, READ,
+  not run): the phrase `with a ground mark` is followed by 58 and `without` by 2;
+- a mutation, then undone: a hazard of the Runner's laid in phase `live` in place of `tell` (runner.ts
+  l.547): 9 of the 41 failed and the line read `with a ground mark 57 (the plan's 58), without 3 (the
+  plan's 2)`; the file put back, `git status` clean of it;
+- `npx tsc --noEmit`: 0; `tests/sim/boss` with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`:
+  98 files, 1,707 passed, 0 failed, 10 skipped, 18 todo. The whole `npm test` and `npm run build`: NOT RUN
+  (the lead's rule of 6:45 AM MT and his word of 6:58 AM MT, "No whole test is owed").
+
+WHAT IT DOES NOT PROVE (STATED):
+
+- Lands 2 to 8 are played by the kit with the land 1 signatures, since `rolesOn` (J's roles.ts on main)
+  wires only those: the land's body and numbers are its own, the land's own signature seam (SIGNS A's and
+  SIGNS B's) is not in the play. A signature that changes how a kit card lays its mark is proved by its
+  own test, not by this one.
+- Where the mark lies and how large it is are the cards' own tests' (a test a kit card, this folder);
+  this file asks only that it lies, in its shape, before the hit.
+- The gate itself was not run by me: UNKNOWN whether M9 sums to the list's counts with the other owners'
+  lines.
+
+## FOX TRAIL: the rider on the trail ahead of the Fox at R3's place, measured (the lead's word of 2:30 AM MT; Dec 3, 2026, 6:58 AM MT)
+
+On ROLES SOLIDS 6e6a1a49 (main b636686e). No role's rule changed: the rev holds one new test file,
+`tests/sim/boss/fox-trail.test.ts`, and one word of `src/sim/boss/runner.ts` (`orderOf` is exported, so the
+measure reads the loop's place by name).
+
+THE ANSWER (MEASURED, `FOX_TRAIL=all npx vitest run tests/sim/boss/fox-trail.test.ts`, 6:54 AM MT, 33 s; 4 tests
+passed; every line of the run in /tmp/fox-all.log of my sandbox, printed again by the same command):
+- The rides: the 3 levels of land 1 that hold a Runner (LA1.3, LA1.6, LA1.7), 10 seeds a level, the real
+  loop with every real module, 8 riders, 240 fights. Every fight ended; the Fox got away in all 240 (no
+  rider of these kills it; the rider's health is filled on every tick so that each fight is ridden out).
+- The bed's three riders (the kiter, `straight`, `far`; 90 fights): the loop never came to R3's place and
+  the Fox never shied. They do not ride at a Runner, so they say nothing of the question.
+- The measure's five riders, who ride at it (150 fights): the chaser (steers at its body), the header
+  (steers at the trail's far end, l.177), the planter (steers at the trail's nearest place and stands on
+  it), and the header and the planter who leave the lane of a Wheel and Gore.
+  - The loop came to R3's place 486 times (110, 77, 110, 80, 109). The Wheel and Gore was told on the very
+    tick the loop came there in 486 of 486: the Fox fled 0 ticks at R3's place waiting for R3's When. A
+    rider who rides at it is within 4 L when the rest before R3 ends.
+  - THE RIDER STOOD ON THE TRAIL AHEAD OF IT AT R3'S PLACE 4 TIMES OF 486 (header 1, header who leaves 1,
+    planter who leaves 2; 2.64, 2.91, 3.32 and 3.55 L along the trail from its middle: each within R3's
+    4 L, and none within the Head Off's range as the signature reckons it: it was asked on that tick,
+    before the card, and did not shy). HOW IT ENDED: the Wheel and Gore, all 4 times; no shy, no
+    coin. The lane hit the one who stood (1 of 1) and missed the three who left the lane (0 of 3).
+  - It shied at R3's place 0 times of its 251 shies (21, 113, 7, 105, 5). The shies by the loop's place:
+    Knife Flick's 175, a rest 41, Caltrop Spill's 32, Cart Fishtail's 3, Wheel and Gore's 0.
+  - The Wheel and Gore's lane, all 486: it hit the three riders who do not leave it 292 times of 297 (110
+    of 110, 75 of 77, 107 of 110) and the two who leave it 0 times of 189 (0 of 80, 0 of 109).
+  - While it stood open from a shy: 0 hits by its body, 0 by a mark laid after it shied (asserted: the
+    test fails on one); 15 hits by caltrops it had laid before it shied (a planted rider standing in them:
+    card R1's ground, l.559, lies on for its time); 196 hits by others (its helpers and the wave: `contact`
+    and `Cut-in`, none of them the Runner's).
+
+WHY (MEASURED by three tests of the role alone, the loop set at R3's place by the test's hand; the numbers
+read from the data by name): R3's When is 4 L from its middle (ENEMIES-bosses.md l.575). The Head Off
+reaches 2.66 L along the trail from its middle (its hurt radius 0.8 L, `fox.headoff_range_L` 1.5 L in front
+of its body, the rider's body 0.36 L). The trail of `fox.path_preview_s` is 4.80 L long. So:
+1. A rider on the trail within the Head Off's range on the tick: it shies (the signature is asked before
+   the card), open for `runner.opening_s`, the coins spilled. The loop is taken up at R3's place (note 12
+   of RUNNER, below), and a rider who has stayed is within R3's When: the Wheel and Gore's tell begins on
+   the tick the opening ends, its lane toward him, live no sooner than `runner.gore.tell_s`. Mutation: with
+   the shy not asked at R3's place this test fails.
+2. A rider on the trail beyond the Head Off's range and within 4 L: the Wheel and Gore, no shy, no coin; the
+   trail is gone on the tick it plants its feet (l.579).
+3. A rider planted on the trail beyond 4 L, waiting (l.177 "Plant the horse on the trail and wait"): the
+   Runner rides its trail to him and comes into R3's range (3.99 L when it planted its feet) before the
+   Head Off's (2.66 L). The Wheel and Gore, never the shy.
+So at R3's place the Head Off can happen only on a tick the rider gets from beyond 4 L to within 2.66 L on
+the trail at once, which no ride does; in play it happens at the places of the Caltrop Spill and the Knife
+Flick (their Whens ask the rider behind it, l.555 and l.565, so a rider ahead starts neither) and in the
+rests. At R3's place the rider who heads it off gets the Wheel and Gore: its tell, its lane to leave, and
+after it the loop's own opening (l.583), with no spray of coins.
+
+QUESTION FOR THE LEAD, with my pick. LA1 l.178 "the trail is never a lie: the Runner follows it unless it
+shies" against l.575 "When: the rider is within 4 L": at R3's place the Fox leaves its trail to plant its
+feet, though it has not shied. Built as the cards read, each by its own line (l.136 "a fixed order of
+attacks"; the trail is gone on the tick it plants its feet, my pick of note 11 of RUNNER). The other way,
+R3 held back while the rider is on the trail ahead so that the shy comes first, changes card R3's When and
+is the manager's. Nothing is built for it.
+
+A READING the test rests on, said so that it can be overruled: l.178 "heading it off never hurts the rider"
+is asserted of the shy itself (its body does not hurt, and it lays no mark while it stands open). Caltrops
+laid before the shy lie on and graze a rider who stands in them.
+
+The measure's hands, said plainly: no rider here is a player's. The header and the planter stand still on
+the trail; the two who leave the lane ride square to it, toward the ring's middle, from the tick of the
+tell. A first cut of that rider chose his side anew every tick, stood still on the line where the side
+flips, and was hit 34 times of 79: the rider's fault, mended in the test, no fault of the lane.
+
+The lines of the run (MEASURED, 6:54 AM MT; the three bed riders' lines are all noughts and are left out):
+```
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider chaser: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 110 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 110 times, in a shy 0 times, in the ride for the gate 0 times; of the 110 Wheel and
+Gores begun, 0 began with the rider on the trail ahead (0.00 L along it from its middle at the median, 0.00 L
+at the least) and the lane hit him in 0 of those; the lane hit the rider in 110 of all; SHIES: 21 (by the
+loop's place: a rest 7, caltrop 11, flick 3); after a shy at R3's place a Wheel and Gore came next 0 times (0
+ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0
+times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 1, Cart Fishtail 1, Cut-in 13, Knife
+Flick 5, Wheel and Gore 110, contact 143; while it stood open from a shy: hits by its body or a mark laid
+after it shied 0, by a mark it laid before 0, by others 42
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider header: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 77 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 77 times, in a shy 0 times, in the ride for the gate 0 times; of the 77 Wheel and
+Gores begun, 1 began with the rider on the trail ahead (2.91 L along it from its middle at the median, 2.91 L
+at the least) and the lane hit him in 1 of those; the lane hit the rider in 75 of all; SHIES: 113 (by the
+loop's place: a rest 11, caltrop 21, flick 81); after a shy at R3's place a Wheel and Gore came next 0 times
+(0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0
+times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 1, Cart Fishtail 1, Cut-in 27, Knife
+Flick 2, Wheel and Gore 75, contact 138; while it stood open from a shy: hits by its body or a mark laid after
+it shied 0, by a mark it laid before 0, by others 88
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider planter: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 110 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 110 times, in a shy 0 times, in the ride for the gate 0 times; of the 110 Wheel and
+Gores begun, 0 began with the rider on the trail ahead (0.00 L along it from its middle at the median, 0.00 L
+at the least) and the lane hit him in 0 of those; the lane hit the rider in 107 of all; SHIES: 7 (by the
+loop's place: a rest 5, flick 2); after a shy at R3's place a Wheel and Gore came next 0 times (0 ticks after
+the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0 times, the
+fight's end 0 times; the rider's hits by attack: Caltrop Spill 18, Cart Fishtail 1, Cut-in 75, Knife Flick 4,
+Wheel and Gore 107, contact 142; while it stood open from a shy: hits by its body or a mark laid after it
+shied 0, by a mark it laid before 9, by others 1
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider header who leaves the lane: 30
+fights; the Fox got away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it
+80 times and fled there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks;
+a stay there ended in a Wheel and Gore 80 times, in a shy 0 times, in the ride for the gate 0 times; of the 80
+Wheel and Gores begun, 1 began with the rider on the trail ahead (2.64 L along it from its middle at the
+median, 2.64 L at the least) and the lane hit him in 0 of those; the lane hit the rider in 0 of all; SHIES:
+105 (by the loop's place: a rest 14, cart 3, flick 88); after a shy at R3's place a Wheel and Gore came next 0
+times (0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another
+shy 0 times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 2, Cart Fishtail 1, Cut-in 28,
+Knife Flick 4, contact 92; while it stood open from a shy: hits by its body or a mark laid after it shied 0,
+by a mark it laid before 1, by others 65
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider planter who leaves the lane: 30
+fights; the Fox got away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it
+109 times and fled there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those
+ticks; a stay there ended in a Wheel and Gore 109 times, in a shy 0 times, in the ride for the gate 0 times;
+of the 109 Wheel and Gores begun, 2 began with the rider on the trail ahead (3.55 L along it from its middle
+at the median, 3.32 L at the least) and the lane hit him in 0 of those; the lane hit the rider in 0 of all;
+SHIES: 5 (by the loop's place: a rest 4, flick 1); after a shy at R3's place a Wheel and Gore came next 0
+times (0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another
+shy 0 times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 10, Cart Fishtail 1, Cut-in
+11, Knife Flick 3, contact 45; while it stood open from a shy: hits by its body or a mark laid after it shied
+0, by a mark it laid before 5, by others 0
+FOX TRAIL, R3's place by the numbers of the data: R3's When 4 L from its middle; the Head Off reaches 2.66 L
+along the trail from its middle (its hurt radius 0.8 L, fox.headoff_range_L 1.5 L, the rider's body 0.36 L);
+the trail of fox.path_preview_s is 4.80 L long; a rider planted 3.99 L ahead when it planted its feet
+```
+
+MEASURED on this rev (the lead's rule of 6:45 AM MT: no whole npm test by an agent while a trial runs; t29b
+runs): `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` equal;
+`npx vitest run tests/sim/boss` 95 files passed, 0 failed; 1,678 tests: 1,650 passed, 0 failed, 10 skipped,
+18 todo (61 s, 6:56 AM MT); `npm run build` exit 0, dist 703 files. The whole `npm test`: NOT RUN on this rev
+(the rule above); its last whole run is on cdcdefe6 (ROLES SOLIDS, below), and since then one test file is
+new and one function of runner.ts is exported. Those runs were on the tree of 6c1e309e; main 5e88c7a7 was
+merged after (be6274be: a planning record under research/, nothing of src, tests or tools), and on the
+merged tree `npx tsc --noEmit` exit 0 and the three Runner files (fox-trail, runner-la1, runner) 67 passed,
+2 todo.
+
+## ROLES SOLIDS: a role's ground body asks the solid props and the walls of a map (Dec 3, 2026, 6:30 AM MT)
+
+THE WHOLE RUN on cdcdefe6 (Dec 3, 2026, 6:29 to 6:39 AM MT), MEASURED: `npm test` exit 0 (plan-values
+--check, tsc --noEmit, vitest: 400 files passed, 0 failed; 5,992 tests: 5,878 passed, 0 failed, 93 skipped,
+21 todo); `npm run build` exit 0 (dist/ holds 703 files). The commit after it changes this file alone.
+
+The lead's word of 6:11 AM MT (the ring measure's finding is a fault of the build and mine). The tree:
+agent/boss-2 with main b636686e (T28) merged. DV17's names ride with it (below).
+
+WHAT WAS WRONG, MEASURED on d725f5f7 (the ring measure's rides): the Runner's body lay over a solid prop in
+32 of 90 Open Field fights and 17 of 70 Bridge fights, and its edge was beyond a map wall in 57 of 70 Bridge
+fights and 64 of 80 Courtyard fights. No ground role asked a solid; no role knew a wall of a map.
+
+WHAT IS BUILT (`src/sim/boss/role.ts`, the section "The solid props and a role's ground body"):
+- `footingOf(state)`: the solids that stand (the contract's `solidsOf`), the walls of the map (contract 3,
+  S3: `state.field.bounds`, the field's to write), the plan's feelers by name (`ground_enemy_feeler_ahead_L`,
+  `ground_enemy_feeler_rays`).
+- `roundSolids`: one stride among the props (ENEMIES-behaviours.md l.25, BALANCE-feel.md l.331): straight
+  where nothing is felt, bit for bit the role's own stride; else along the edge of the solid felt first, on
+  its nearer free side, the side kept until the goal opens; held inside the ring's wall and the map's; where
+  a wall shuts that side it takes the other, once a solid.
+- `rideToward`: a stride to a place, round the props; a place that lies in a prop or beyond a map's wall is
+  reached at the nearest free place to it (`freeSpot`).
+- `toSolid`: how far a travelling body goes before a solid or a map's wall stops it (ENEMIES-bosses.md l.154).
+- `fleeStep` with a footing: the props are rounded; a wall of the map is a wall to it as the ring's is, and
+  in the corner of two it rides on along the next, the same way round.
+- `holdOnGround`: the net under a role's own move (inside the ring's wall and the map's).
+THE ROLES: Runner (flight, the ride to its gate, the Gore's lane clipped with its travel time by share), the
+Fox's trail (laid by the same reckoning, so the body follows it), Marksman (the rest's flight, the circling,
+the Fall Back leap clipped at a prop or a wall in its share of the leap's time), Bombardier (flight, the walk
+in), Warlord (the step back after a Reave, the run to the standard, the hanging back), and a beat's body
+that comes to a place or comes up from under (`BeatHost.round`). The Skylord flies: it asks nothing.
+Not one number of the game is typed; no rest and no attack pins the knight; no role shoves.
+
+PICKS (5; `src/sim/boss/role.ts` 3, `runner.ts` 1, `marksman.ts` 1):
+- role.ts `steer` (BALANCE-feel.md l.331 gives the feelers' length and count and no more): as the frame's own
+  `wayRound` for a boss that walks. To undo: answer the straight way.
+- role.ts `freeSpot` (the plan names no rule for a goal that lies in a solid; l.449 lets no body stand there):
+  the nearest free place to it; a goal beyond a map's wall the same way.
+- role.ts `toSolid` (ENEMIES-bosses.md l.154 names the front edge and no width of the body behind it): the
+  lesser of the front edge's way and the body's own circle's way to the solid.
+- runner.ts, the gate ride (l.542 "it steers round it along the wall" names no rule of the steering): round
+  the block along the block's own edge, as every ground body does; not along the ring's wall, since a prop
+  may stand `way_out_clear_L` from that wall, less than the boar is wide.
+- marksman.ts, the Fall Back leap (l.338 names no word on a prop in the leap's way; l.154): the leap is a
+  travelling body's and ends where its body meets a solid; it is no flight over the prop.
+
+THE PROOF, `tests/sim/boss/role-solids.test.ts` (35 tests, MEASURED: 35 passed). The test lays its own props
+(the data's medium radius, no nearer each other than `prop_min_gap_L`, one edge `way_out_clear_L` from the
+ring's wall) and writes its own walls by the ring's measures (a way as wide as the ring's radius, a square
+of that side). It asks: the bare stride bit for bit; round a prop and onto the place; a goal in a prop; the
+inner side past a prop that stands `way_out_clear_L` from the wall; a flight with a prop on its way; the
+three cases of a travelling body and a prop; the footing's walls; a travelling body at a wall; a goal beyond
+a wall; a flight from a rider who comes straight at it on both walled grounds (through no wall, never
+standing, never caught in a corner); each of Runner, Marksman and Bombardier, both forms, on the three
+grounds, chased tick by tick through its loops (over no prop, inside the ring, through no wall, the bag
+JSON-safe); the Warlord's hanging back with a prop at its back and its step back onto a prop, both forms.
+CHECKED BY BREAKING IT (MEASURED, each undone at once): with the footing's solids emptied 26 of the 35 fail
+(both of the Warlord's among them); with its walls taken away 13 fail.
+NOT PROVEN BY A TEST OF ITS OWN: the Warlord's run to its standard round a prop (the same call as its step
+back); a beat's body that comes or comes up round a prop (`BeatHost.round`); the Marksman and the Bombardier
+on the walled way do not reach its walls in two loops (the walled square proves them).
+
+THE RIDES READ AGAIN, MEASURED (`RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts -t
+"ridden to their end"`, 1 passed, 33 s; 10 seeds a level, 240 fights, the real loop):
+| | Open Field (90) | Bridge (70) | Courtyard (80) |
+| --- | --- | --- | --- |
+| got away | 90 | 70 | 80 |
+| fights with its body over a solid prop | 0 (was 32) | 0 (was 17) | 0 (was 0) |
+| fights with its edge beyond a map wall | none stands | 0 (was 57) | 0 (was 64) |
+| top gate / bottom gate | 59 / 31 | 32 / 38 | 18 / 60 |
+| ride to the gate, ticks, median / most | 161 / 219 | 111 / 225 | 109 / 202 |
+STATED, not the field's own: the field of this tree (main b636686e) writes no `state.field.bounds`; B's
+INSIDE 2 (a153a52c, listed for t29) does. The measure wrote the walls into the state itself in all 150
+walled fights, from the field's own `wallsOf`, so the three lower rows of the walled columns are read as
+they will be when the field writes them. On main as it stands the roles know no wall and the old numbers
+hold. Both rides now assert it: no tick over a prop, and no tick beyond a wall where the state holds walls.
+A GATE BEYOND A WALL (the lead's Q2, with the manager). CORRECTED Dec 3, 2026, 7:16 AM MT (see WALL SHOTS
+above): this line said "on a Bridge the ring is wider than the way, so both gates lie beyond the parapets".
+That was WRONG: the Runner's ring is 18.8 L at its outer edge and the Bridge 22 L (BALANCE-feel.md l.306;
+the fixture's ring has r 9, `bridge_width_L` 22, MEASURED). A gate lay beyond a parapet in these rides only
+because the ring was locked across the wall (no slide off a map's wall held it, and the test's walled way
+is narrower than a Bridge). As built the Runner rides to the nearest place inside the wall to its gate
+and is through there (the same rule as a gate a prop stands on): 70 of 70 got away so. Whether a Bridge's
+gates go left and right changes only where the gate is; the ride is the same.
+
+DV17's NAMES (main holds d30a6ea3): `marksman.ts` and `bombardier.ts` read the cards' counts and lengths by
+`kitNumber` and `marksman.fan.angle_deg` by name; the reading off a card's words (`cardCount`, `cardWords`,
+`cardMeasure`, `cardNote`) is gone from both. `npx vitest run tests/sim/boss`, MEASURED: 94 files passed;
+1,674 tests: 1,646 passed, 0 failed, 10 skipped, 18 todo (J's files among them since the merge).
+
+NOT DONE: a shot at a map's wall (ENEMIES-behaviours.md l.246, "An enemy's shot ends at the first wall"): the
+Marksman's bolts and the Runner's knives are clipped at the ring's wall only. The lingering ground's shared
+clock (DV18, `lingering_ground_every_s`, not on main). The Fox's trail riders (owed). M9's line for my
+marks (the rows are the mapper's to lay). The Bombardier's way of running (with the manager).
 
 ## RUNNER RING: the Runner's ring at its lock, measured (addendum 007, rule 8; Dec 3, 2026, 5:46 AM MT)
 
@@ -149,9 +654,7 @@ QUESTIONS for the manager's rule, each with my pick:
   that would not face a wall, gates at the left and the right on a Bridge, is the manager's to make and
   breaks LR277's word.
 
-STILL OWED BY ME: the Fox's trail (the lead's word of 2:30 AM MT: how often the test riders stood on the
-trail ahead of it at R3's place, and how that ended). A ridden fight of the Fox exists on this tree; the far
-rider of this measure never brings R3 into reach, so it says nothing of it. A rider who chases is needed.
+The Fox's trail, owed here, is measured: FOX TRAIL, at the top.
 
 ## ROLES C3 r2: the bag's card, the Runner's gates and bar, the hazards' words (Dec 3, 2026, 5:21 AM MT)
 

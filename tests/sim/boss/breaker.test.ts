@@ -550,3 +550,36 @@ describe('the signatures of the Breaker (breaker.ts; BOSS-CARD-FORMAT.md l.46)',
     expect(JSON.parse(JSON.stringify(f.state.boss!.own))).toEqual(f.state.boss!.own);
   });
 });
+
+// The marks' painter's row of kit/REQUESTS.md (update 17; ENEMIES-animation.md l.113 "the lane behind it is
+// cleared"): the scene needs the told lane while the body runs it.
+describe('the printed lane of a Charge while it runs (the contract\'s Hazard.mark, H7)', () => {
+  it('the hazard carries the whole told lane as its mark from the tell to the run\'s end; only its hurt shape becomes the leading body', () => {
+    const f = ogre();
+    untilPhase(f, 'tell', 'charge');
+    const h = hazard(f);
+    const start = { ...bossBody(f).pos };
+    const aim = own(f).aim;
+    const told = structuredClone(h.mark!);
+    expect(told.kind).toBe('lane');
+    expect(told.from).toBe(h.tellAt);
+    // The lane's far end is in the printed lane and in the told hurt shape.
+    const far = at(start, aim, bossBody(f).hurtRadius + own(f).lane - NEAR);
+    expect(inside(told.shape, far)).toBe(true);
+    expect(inside(h.shape, far)).toBe(true);
+    untilPhase(f, 'strike', 'charge');
+    let ran = 0;
+    let leading = 0;
+    while (own(f).phase === 'strike') {
+      expect(h.phase).toBe('live');
+      // The printed lane stays as it was told, letter for letter.
+      expect(h.mark).toEqual(told);
+      // The hurt shape is the leading body: for all but the run's last ticks the lane's far end is outside it.
+      if (!inside(h.shape, far)) leading += 1;
+      ran += 1;
+      tick(f);
+    }
+    expect(ran).toBe(h.endAt - h.liveAt);
+    expect(leading).toBeGreaterThan(0);
+  });
+});
