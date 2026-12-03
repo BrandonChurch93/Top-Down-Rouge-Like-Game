@@ -501,6 +501,24 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers of the land rules' own cards (the cards of the behaviours under "Land rule caps and frequency":
+  // "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"): the same reader, their own where file, their own view
+  // (views.landRuleAttacks), so that the list of the behaviours' cards stands as the agents read it. Asked by the
+  // enemies' owner through the lead (Dec 3, 2026, 9:13 AM MT): its module read them from a named elite's card.
+  const landRuleNumbersWhere = 'pipeline/landrule-numbers.where.tsv';
+  const landRuleNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'behaviours').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-behaviours.md`,
+      (heading) => { if (!classes.has(heading)) throw new BuildError(`${landRuleNumbersWhere}: the attack cards hold no behaviour card "${heading}"`); return classes.get(heading); },
+      { path: landRuleNumbersWhere, text: fs.readFileSync(path.join(root, landRuleNumbersWhere), 'utf8') });
+    for (const h of r.order) for (const other of ['behaviourAttacks', 'inheritedAttacks']) if (views.values[other].order.includes(h)) throw new BuildError(`${landRuleNumbersWhere}: the card "${h}" is already a card of views.${other}`);
+    views.values.landRuleAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.landRuleAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: landRuleNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
   const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
