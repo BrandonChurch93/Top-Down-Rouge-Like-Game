@@ -152,7 +152,12 @@ function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | un
   if (was === 'under' && e.pose !== 'under') ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'surface' });
 }
 
-/** Where a hazard's strike lands: the middle of its shape. */
+/**
+ * Where a hazard's strike lands.
+ * PICK (src/sim/contract/events.ts l.125, "`pos` at 'strike' is where the strike lands, not where the body
+ * stands": no point of a shape is named): the middle of its shape, a lane's half way, a sector's middle
+ * bearing at its middle radius, a circle's or a ring's centre. To undo: this one function.
+ */
 function landsAt(h: Hazard): Vec {
   const s = h.shape;
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
