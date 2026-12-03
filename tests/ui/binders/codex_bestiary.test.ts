@@ -15,7 +15,7 @@ import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
 import { BACK, PAGED, closed, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
 import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
@@ -138,6 +138,8 @@ describe('the binder of the Bestiary', () => {
     for (const window of WINDOWS) {
       for (const moment of momentsOf(SCREEN)) {
         const made = inWindow(bind, SCREEN, moment, window);
+        // A moment a family does not hold (a page beside the grid, where the page stands alone) has no file to compose there.
+        if (!files.some((f) => f.moment === moment && f.family === familyOf(window))) { expect(made).toBeNull(); continue; }
         expect(made).not.toBeNull();
         expect(made!.items.length).toBeGreaterThan(0);
         if (named(fileOf(SCREEN, moment).elements, 'tabs') !== null && made!.controls.some((k) => TABS.includes(k.id))) for (const id of TABS) expect(made!.controls.filter((k) => k.id === id).length).toBe(1);

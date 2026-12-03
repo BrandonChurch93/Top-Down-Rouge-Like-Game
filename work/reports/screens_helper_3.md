@@ -2,6 +2,60 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESTIARY: A LAND'S PAGE WITH ANY BODY OF IT BESIDE (five pairs, not approved) (Dec 3, 2026, 8:43 AM MT)
+
+The lead's ruling of 8:22 and 8:30 AM MT (HIS RULING, not a pick): for a land's page and a kind of body's page
+that the lists composed no file for, the land's pane from the land's file is laid onto the body's own file; a
+layout of the build's own, not approved; the folder pipeline/compose/layouts/codex_bestiary/ lent, files added
+only. CORRECTION of the section below: the pairs are FIVE, not six (the sixth, the lesson's page with a land
+rule's entry, has no body: a land with a lesson teaches no rule). MANIFEST.json and CARRY.json are not moved.
+
+- The five moments (30 files: computer and iPad, where a page stands beside the grid, at the three Text sizes):
+  - land_filter_selected_elite_entry_not_approved (2 bodies need it)
+  - land_filter_selected_lord_entry_not_approved (1)
+  - land_page_entry_not_approved (112)
+  - land_page_elite_entry_not_approved (14)
+  - land_page_lord_entry_not_approved (7)
+- Built (src/ui/binders/codex_bestiary.ts):
+  - `pairs()`: the pairs some body of the catalogue needs and the lists did not compose, read from the data.
+  - `besidePage(landFile, bodyFile)`: the laid page. Outside the two panes it is the land's file element by
+    element (the row with the land's chip lit); the right pane is the body file's `entry` shown for the land's
+    first body of that kind; the grid is the land's, the chosen look moved to that body's tile; the count tells
+    the bodies the page shows met.
+  - `besideMoment`, `viewMoment(view, beside, moments)`, `press(view, control, beside, moments)`: with the
+    road's moments holding a pair, a body of the land opens beside its land's page and the land's chip opens
+    the page with a met body of any kind; without them, as before (cfc597a8).
+- Laid and carried: tests/ui/binders/codex_bestiary_pairs.test.ts writes the 30 files with
+  `LAY_PAIRS=pipeline/compose/layouts/codex_bestiary npx vitest run tests/ui/binders/codex_bestiary_pairs.test.ts`
+  and, on every run, compares the lent folder with what the binder lays. CARRIED BY ME, NOT BY G, and here is
+  why: the Bestiary is one of my twelve screens carried by its folder (`node src/ui/carry-screen.mjs
+  codex_bestiary`, the list src/ui/carry/codex_bestiary.json, mine since c93904050), not by CARRY.json; with
+  the 30 files in the lent folder and not carried, tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts
+  go red (MEASURED 8:38 AM MT: 2 failed), so a rev with the files laid and no carry cannot pass. The carry
+  wrote the list (`build.moments`, the five; 30 files `notApproved: true`) and 30 copies, byte for byte, in
+  src/ui/layouts/codex_bestiary/. G has no line of CARRY.json to add.
+- MEASURED (tests/ui/binders/codex_bestiary_pairs.test.ts, 6 passed, 0 failed): 5 pairs; 30 files, none with a
+  path from a host's root; 816 pages of a land and a body shown on them without a throw, the binder's as
+  `show`'s; the carry names 5 moments and holds 30 files, 30 marked not approved; with Save A beside the grid
+  only LA1's chip opens a land's page (Save A met bodies of LA1 only).
+- Tests of mine changed so the pairs do not turn them red: codex_bestiary.test.ts (a moment a family holds no
+  file of composes nothing there), codex_bestiary_lands.test.ts (a pair's file names its land),
+  screens3_helpers.ts (`familyOf`).
+- MEASURED (8:40-8:42 AM MT, this machine; STATED to the lead's log): quick list 105 files passed, 0 failed;
+  1,309 tests: 1,307 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build` exit 0, dist 2,810
+  files, 70,178,570 bytes. hostcheck FAIL, 24 faults, the same 24 as below (G2's six moments of Main,
+  src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_*: not mine, not cured on
+  origin/agent/screens 595a1b8c at 8:42 AM MT); none in a file of the Bestiary.
+- THIS HEAD HOLDS 595a1b8c (the merge 520f71e2) and the mask 2a9cff32: it is no rev for a trial until the 24
+  are cured. 3ad73c59 (listed for t31) holds none of them.
+- NOT DONE:
+  - The road's row (src/app/roads.ts l.92, G's) still asks `bestiaryMoment` and hands no moments: until G
+    takes the line mailed, the pairs and the land pages are held by files and tests, not reached in the app.
+  - No still of the five pairs (computer and iPad).
+  - A land with no body met: its chip does nothing beside the grid (the land's page there always has a body's
+    page beside it). UNKNOWN whether the plan wants the land's page with an empty pane; no file shows one.
+  - The 35 names of nine bodies (below) stand; the page_plan port is next.
+
 ## PAINT: THE PART IN SIGHT (Item.clip), AND THE NINE BODIES (Dec 3, 2026, 8:29 AM MT)
 
 Commits 520f71e2 (merge of origin/agent/screens 595a1b8c, G's DOORWAYS 1; main not merged) and 2a9cff32 (the

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { each, kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';
 import { controlOf, isDark } from '../../../src/ui/binders/codex_armoury';
-import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, press, show, shownView, teachesRule, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
+import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, pairs, press, show, shownView, teachesRule, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -69,7 +69,13 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
       if (entry !== null) { expect(bestiaryMoment(entry), at).toBe(BESIDE[moment]); expect(fitsLand(entry, land), at).toBe(true); }
     }
     // A file that is no land's page names no land.
-    for (const { file, moment } of files) if (!pages.includes(moment)) expect(landIn(file.elements), moment).toBeNull();
+    // (A pair of the build's own is a land's page with a body's page beside it: codex_bestiary_pairs.test.ts.)
+    const paired = pairs();
+    for (const { file, moment } of files) {
+      const pair = paired.find((p) => p.moment === moment);
+      if (pair !== undefined) expect(landMoment(landIn(file.elements)!), moment).toBe(pair.landPage);
+      else if (!pages.includes(moment)) expect(landIn(file.elements), moment).toBeNull();
+    }
   });
 
   it('shows every land on every file of its page: its painting, its name, its lesson or its rule, its bodies in order, the met ones named, its chip lit', () => {
