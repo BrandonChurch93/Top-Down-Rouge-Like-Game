@@ -1,0 +1,110 @@
+// The shared ground of the weapons' tests: a fixture with the real weapons module and a stand-in of the
+// enemies' damage (the stub deals nothing), still targets, a run of step 7 alone, and the rows of the plan's
+// check (game-plan/model/check_weapons.py, kept in the data beside each weapon). No number of the game is
+// typed here: every expected number is read from the data or from the plan's own check files.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { weapons as weaponRows } from '../../../src/data/index';
+import { makeFixture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
+import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
+import { weapons } from '../../../src/sim/weapons/index';
+
+export const ROOT = join(import.meta.dirname, '..', '..', '..');
+export const readPlan = (rel: string) => readFileSync(join(ROOT, 'game-plan', rel), 'utf8');
+
+export interface Landed extends EnemyHit { tick: number }
+
+export interface WeaponFixture extends Fixture {
+  /** Every hit sent to the enemies' damage, in order. */
+  hits: Landed[];
+  slot: Slot;
+}
+
+/** The enemies' damage for a test: health falls by the amount, bounded by what is left; a kill marks the body gone. */
+function testEnemies(hits: Landed[]): EnemiesModule {
+  return {
+    ...stubEnemies,
+    damage(state, _ctx, hit) {
+      hits.push({ ...hit, tick: state.clock.tick });
+      const e = state.enemies.find((b) => b.id === hit.enemyId);
+      if (!e || e.gone) return { dealt: 0, killed: false };
+      const dealt = Math.min(e.hp, hit.amount);
+      e.hp -= dealt;
+      if (e.hp <= 0) e.gone = true;
+      return { dealt, killed: e.gone };
+    },
+  };
+}
+
+export type Form = 'base' | 'evolved';
+
+/**
+ * A run at tick 0 that carries `weapon` alone at a rank and a form, with no crit (the plan's check has
+ * none: check_weapons.py computes rows without it).
+ */
+export function weaponFixture(weapon: string, rank: number, form: Form = 'base', options: FixtureOptions = {}): WeaponFixture {
+  const hits: Landed[] = [];
+  const fx = makeFixture({ ...options, modules: { weapons, enemies: testEnemies(hits), ...options.modules } });
+  fx.state.build.weapons = [{ item: weapon, rank, form, since: fx.state.clock.tick, own: {} }];
+  weapons.rebuild(fx.state, fx.ctx);
+  fx.state.build.derived.critChancePct = 0;
+  return { ...fx, hits, slot: fx.state.build.weapons[0]! };
+}
+
+/** A still body that cannot die in a test, at an offset from the knight. */
+export function still(fx: Fixture, dx: number, dy: number, form: Enemy['form'] = 'regular'): Enemy {
+  const at = fx.state.rider.pos;
+  // The body's id is of no weight to a weapon; the stub gives it no role and no size.
+  return fx.modules.enemies.spawn(fx.state, fx.ctx, {
+    body: 'still_target', form, pos: { x: at.x + dx, y: at.y + dy }, hpMult: 1, hp: Number.MAX_SAFE_INTEGER, slot: -1,
+  });
+}
+
+/** Step 7 alone for `ticks` ticks: the weapons fire, the clock goes on. */
+export function run(fx: Fixture, ticks: number): void {
+  for (let i = 0; i < ticks; i++) {
+    weapons.fire(fx.state, fx.ctx);
+    fx.state.clock.tick += 1;
+  }
+}
+
+/** The damage a second sent in `ticks` ticks of step 7, counted from now. */
+export function dps(fx: WeaponFixture, ticks: number): number {
+  const from = fx.hits.length;
+  run(fx, ticks);
+  let sum = 0;
+  for (let i = from; i < fx.hits.length; i++) sum += fx.hits[i]!.amount;
+  return sum / (ticks * stepSeconds());
+}
+
+export interface CheckRow { label: string; rank: number; form: Form; one: number; crowd: number; unit: number }
+
+/** The rows of the plan's check for one weapon: its `One target` and `Crowd` columns, ranks 1 to 5 and the evolved row. */
+export function checkRows(weapon: string): CheckRow[] {
+  const table = weaponRows[weapon]!.tables!.find((t) => t.header.includes('One target') && t.header.includes('Crowd'))!;
+  return table.rows.map((r, i) => {
+    const label = r['Row']!.raw;
+    const evolved = label === 'Evolved';
+    const raw = r['One target']!.raw;
+    return {
+      label, rank: evolved ? table.rows.length - 1 : i + 1, form: evolved ? 'evolved' as const : 'base' as const,
+      one: Number(raw), crowd: Number(r['Crowd']!.raw),
+      // One unit of the last digit the check prints: the precision the column is read to.
+      unit: 10 ** -(raw.split('.')[1]?.length ?? 0),
+    };
+  });
+}
+
+/** The tolerance the plan's own check holds a row to (check_weapons.py, TOL). */
+export function checkTolerance(): number {
+  const m = /^TOL = ([0-9.]+)/m.exec(readPlan('model/check_weapons.py'));
+  if (!m) throw new Error('check_weapons.py names no TOL');
+  return Number(m[1]);
+}
+
+/** The whole counts either side of the crowd a row implies (Crowd over One target), and the share between them. */
+export function impliedCrowd(row: CheckRow): { low: number; high: number; share: number } {
+  const n = row.crowd / row.one;
+  const low = Math.floor(n);
+  return { low, high: low + 1, share: n - low };
+}
