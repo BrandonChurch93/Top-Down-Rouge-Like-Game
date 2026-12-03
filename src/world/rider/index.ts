@@ -96,9 +96,17 @@ export interface RiderMoment {
    * it from his second turn on). Absent, a turn starts from the old facing's full width.
    */
   before: number | undefined;
+  /**
+   * The tick a whole flip to his facing would have begun for him to stand where he stands: asked of the scene
+   * (the item's `turnFrom`; the lead's word of 8:01 AM MT, Dec 3, 2026, a line of kit/REQUESTS.md for the scene's
+   * builder) and absent until it is given. With it a third turn inside a second starts where the second stood,
+   * which `sinceBefore` alone cannot tell; without it the painter goes by `before`.
+   */
+  from: number | undefined;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore };
+  const from = (item as { turnFrom?: unknown }).turnFrom;
+  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore, from: typeof from === 'number' ? from : undefined };
 }
 
 /** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */
@@ -170,13 +178,17 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
   let width: number = item.facing;
   if (m.since !== undefined && p.flipTicks > 0) {
     let from = -item.facing;
-    if (m.before !== undefined) {
+    let begun = m.since;
+    if (m.from !== undefined) {
+      // the scene's own count of where he stands: one plain flip from that tick, however many turns lie in it
+      begun = m.from;
+    } else if (m.before !== undefined) {
       const done = (m.since - m.before) / p.flipTicks;
       if (done >= 0 && done < 1) from = item.facing * (1 - 2 * done);
     }
-    const t = (Math.floor(now - m.since) + MID_TICK) / p.flipTicks;
+    const t = (Math.floor(now) - begun + MID_TICK) / p.flipTicks;
     const w = from + item.facing * 2 * t;
-    if (t >= 0 && w * item.facing < 1) width = w;
+    if (Math.floor(now) >= m.since && w * item.facing < 1) width = w;
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
   let dx = 0, dy = 0;
