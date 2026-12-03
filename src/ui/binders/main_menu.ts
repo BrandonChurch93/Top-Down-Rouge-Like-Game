@@ -1,7 +1,8 @@
 // The Main menu: the wallet, the level that is open and the two doors that are earned, from a view of the
 // account; and its reducer (src/ui/road.ts): each door an `open` naming its screen. Where the road holds no
 // view of the screen the file stands as composed. The gear is the app's (it opens the Settings); the Resume
-// card's lines are the Resume panel's to lay (src/ui/binders/resume_panel.ts, the run save's reader); a
+// card tells the ride kept where the view holds it, laid by the Resume panel's own hands
+// (src/ui/binders/resume_panel.ts `show`: the land's picture, its level, its clock, the build strip); a
 // banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
 import { levels } from '../../data/index';
 import { count, each, named, setText, setVars } from '../bind';
@@ -10,7 +11,9 @@ import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
 import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
-import { hasRun, openLevel } from './g2/account';
+import { hasRun, openLevel, rideOf } from './g2/account';
+import type { SavedRun } from './fixtures/account';
+import { show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
@@ -46,6 +49,8 @@ export interface MainView {
   victory?: Pending;
   /** The trouble of the save whose banner lies on Main, given by the app (not of the account). Not named: none. */
   trouble?: Banner;
+  /** The ride kept, where the account hands it whole: the Resume card tells it. Not named: the card stands as its file composes it. */
+  ride?: SavedRun;
 }
 /** One entry of the account's `pending`, as the save keeps it. */
 export type Pending = NonNullable<Kept['pending']>[number];
@@ -56,12 +61,18 @@ export const UPGRADES = 'menu.main.upgrades';
 export const STORE = 'menu.main.store';
 export const VIEW_VICTORY = 'menu.main.view_victory';
 
-/** The moment composed with the lock tip of each door open. */
-const TIPPED: Record<Door, 'locked_row_tooltip' | 'locked_row_tooltip_codex'> = { stable: 'locked_row_tooltip', codex: 'locked_row_tooltip_codex' };
+/** The end of a moment's name where the lock tip of each door is open (the planning's two: `locked_row_tooltip`, `locked_row_tooltip_codex`). */
+const TIP_END: Record<Door, '' | '_codex'> = { stable: '', codex: '_codex' };
 /** The trouble under which Main is read-only (exact rules H6; LR500, which changes LR410: the read-only Main under a banner). */
 export const READ_ONLY: Banner = 'other_tab';
-/** What the read-only Main does not open: the composed `second_tab` dims these four and leaves the Stable and the Codex open. */
-export const SHUT_READ_ONLY: readonly string[] = [RESUME_CARD, LEVEL_SELECT, UPGRADES, STORE];
+/**
+ * What the read-only Main does not open: the composed `second_tab` dims the first four and leaves the Stable
+ * and the Codex open. PICK (exact rules H6 names "starting, resuming, buying ..." and not the reveal; F6: the
+ * presentation's Next "plays the mount reveal, then opens the revealed land"): VIEW VICTORY is shut with them,
+ * for seeing the presentation through changes the profile, which a read-only tab cannot write; the build's
+ * composed `other_tab_view_victory_not_approved` shows it disabled.
+ */
+export const SHUT_READ_ONLY: readonly string[] = [RESUME_CARD, LEVEL_SELECT, UPGRADES, STORE, VIEW_VICTORY];
 export const readOnly = (view: MainView): boolean => view.trouble === READ_ONLY;
 /** The trouble whose banner tells that nothing is being saved (exact rules H7); Main stays whole under it. */
 export const UNSAVED: Banner = 'storage';
@@ -69,31 +80,30 @@ export const UNSAVED: Banner = 'storage';
 /** The moments of Main a view asks for. Those named not approved are the build's own composed files (pipeline/compose/layouts/main_menu/): Brandon has not seen them. */
 export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
-  | 'view_victory' | 'locked_row_tooltip' | 'locked_row_tooltip_codex' | 'early_locked'
-  | 'other_tab_not_approved' | 'cannot_save_not_approved';
+  | 'view_victory' | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
+  | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
+  | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved';
 
 /**
  * The composed moment of a view. With a ride saved the Resume card stands: read-only under the other tab's
- * banner, whole under the storage banner. With none saved: read-only under the other tab's banner; else
- * VIEW VICTORY where a presentation is owed, else the storage banner, else a lock tip that is open, else
- * the early menu. PICK (exact rules H6, "starting ... is disabled there"; H7 names no order of the banner
- * and what else Main shows): the other tab's banner wins over all, for its moment alone dims what starts a
- * ride; VIEW VICTORY wins over the storage banner, for no other control reaches the presentation owed and
- * the banner stands again on the Main it returns to; the storage banner wins over a lock tip, which the
- * next press closes. NOT SHOWN, for no file of Main is composed with them: a lock tip or VIEW VICTORY
- * beside the Resume card or beside a banner.
+ * banner, whole under the storage banner. With none saved, under each banner and under none: VIEW VICTORY
+ * where a presentation is owed, else a lock tip that is open, else the menu alone. A banner and what else
+ * Main shows stand together, so no order between them is picked. NOT SHOWN, for no file of Main is composed
+ * with them: a lock tip or VIEW VICTORY beside the Resume card, and a lock tip beside VIEW VICTORY (there
+ * VIEW VICTORY is shown, as the gold control, and the tip is not).
  */
 export function momentOf(view: MainView): MainMoment {
   if (view.run) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
-  if (readOnly(view)) return 'other_tab_not_approved';
-  if (view.victory !== undefined) return 'view_victory';
-  if (view.trouble === UNSAVED) return 'cannot_save_not_approved';
-  return view.tip !== null ? TIPPED[view.tip] : 'early_locked';
+  const tip = view.tip === null ? null : TIP_END[view.tip];
+  if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';
+  if (view.trouble === UNSAVED) return view.victory !== undefined ? 'cannot_save_view_victory_not_approved' : tip !== null ? `cannot_save_tooltip${tip}_not_approved` : 'cannot_save_not_approved';
+  return view.victory !== undefined ? 'view_victory' : tip !== null ? `locked_row_tooltip${tip}` : 'early_locked';
 }
 
 /**
  * Lay a view over a copy of a file of Main: the wallet, the open level, and each earned door open or locked
- * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has).
+ * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has),
+ * and on the Resume card the ride kept: its land and that land's picture, its level, its clock, what it carries.
  * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
  */
 export function show(elements: LayoutElement[], view: MainView): void {
@@ -105,6 +115,8 @@ export function show(elements: LayoutElement[], view: MainView): void {
     if (door === undefined) continue;
     if (view.doors.includes(door)) delete el.state; else el.state = 'locked';
   }
+  // The Resume card, where the file holds one: the ride kept, by the hands that lay it on the Resume panel.
+  if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
 }
 
 export const bind: Binder = (elements, ctx) => {
@@ -125,6 +137,7 @@ export function viewOf(account: Kept, was?: MainView): MainView {
   return {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
+    ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
   };
 }
 
@@ -140,8 +153,8 @@ const BEHIND: Record<Door, string> = { stable: OPENS.stable, codex: Object.value
  * nothing under it"): a press on a control puts the tip away and is taken; a press on the locked door whose
  * tip is open only closes it. Back with a tip open closes it; else Main is left (to the Title).
  * VIEW VICTORY opens the Victory `with` the presentation owed (l.576: "returns to the oldest deferred earned
- * presentation via its saved Victory"). Read-only, under the other tab's banner, the four the composed
- * moment dims take no press. A banner's offers are not taken here: the notices' reducer takes them.
+ * presentation via its saved Victory"). Read-only, under the other tab's banner, what the composed moments
+ * dim (SHUT_READ_ONLY) takes no press. A banner's offers are not taken here: the notices' reducer takes them.
  */
 export function press(view: MainView, control: string): Step<MainView> | null {
   const shut: MainView = { ...view, tip: null };

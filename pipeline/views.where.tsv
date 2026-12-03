@@ -113,3 +113,5 @@ disk_front_from, disk_front_run, disk_front_of	GAME-PLAN-settings.md	its radius 
 StartGap	ENEMIES-behaviours.md	`StartGap` is <n> s between starts of different enemies in the same behaviour	
 status_icon_L	BALANCE-feel.md	| Overhead enemy status icon | <n> L (min	
 CaptainBraceKnockback	ENEMIES-elites.md	`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked	
+giant_cut_in_from_L, giant_cut_in_to_L	ENEMIES-behaviours.md	Try from <n> to <n> L on a clear flank with a safe route	
+giant_ram_from_L, giant_ram_to_L	ENEMIES-behaviours.md	from <n> to <n> L with a passable straight path and safe route	

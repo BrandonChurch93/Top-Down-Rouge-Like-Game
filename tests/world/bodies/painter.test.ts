@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
-import { settingNumber, settingWord } from '../../../src/data/index';
-import { mixRgb, regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, ringPxAt, veteranRing } from '../../../src/world/bodies/plan';
+import { enemyAttackNumber, settingNumber, settingWord } from '../../../src/data/index';
+import { attackOf } from '../../../src/world/bodies/clip';
+import { mixRgb, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
 import { planTable } from '../../../src/data/plan-tables';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 // the numbers the plan gives on a line of prose are the plan's still (the same reading as `--check`)
@@ -142,8 +143,25 @@ describe('the painter of a regular painted body', () => {
     expect(table.deathKeys).toBeGreaterThan(regular.deathKeys);
     expect(death.starts).toHaveLength(table.deathKeys);
     expect(death.ticks).toBeGreaterThan(body.clips.death.ticks);
-    // every other clip is the regular's
-    expect({ ...table, deathKeys: regular.deathKeys, deathS: regular.deathS }).toEqual(regular);
+    // every clip of an elite is counted and timed by the column Elite of the same table, as it stands in src/data
+    const cellOf = (row: string): string => t.rows.find((r) => r[0]!.startsWith(row))![t.header.indexOf('Elite')]!;
+    const lead = (row: string): number => Number(/^(\d+)/.exec(cellOf(row))![1]);
+    expect([table.moveKeys, table.idleKeys, table.arrivalKeys, table.hitKeys]).toEqual([lead('Move'), lead('Idle'), lead('Arrival'), lead('Hit')]);
+    expect([table.tellKeys, table.strikeKeys, table.recoveryKeys]).toEqual(cellOf('Wind-up').split(',')[0]!.split('/').map((n) => Number(n.trim())));
+    const rate = (gait: string): number => Number(new RegExp(`(\\d+)(?: frames/s at)? ${gait}`).exec(cellOf('Move'))![1]);
+    expect(table.movePoseRate).toEqual({ Slow: rate('Slow'), Walk: rate('Walk'), Run: rate('Run'), Sprint: rate('Sprint') });
+    expect(table.idlePoseRate).toBe(Number(/at (\d+) frames\/s/.exec(cellOf('Idle'))![1]));
+    expect(table.hitS).toBe(Number(/over ([\d.]+) s/.exec(cellOf('Hit'))![1]));
+    expect(table.arrivalS).toBe(regular.arrivalS);
+    expect(table.moveKeys).toBeGreaterThan(regular.moveKeys);
+    // and its attack by the cards of its role's elite, found by the heading, by the bare name, or by no word at all
+    const own = [...elite.clips.attacks.keys()][0]!;
+    expect(own).toMatch(/, elite /);
+    expect(attackOf(elite.clips, own.split(',')[0])).toBe(elite.clips.attacks.get(own));
+    expect(attackOf(elite.clips, '')).toBe(elite.clips.attacks.get(own));
+    expect(attackOf(elite.clips, undefined)).toBe(elite.clips.attacks.get(own));
+    expect(elite.clips.attacks.get(own)!.windup.starts).toHaveLength(table.tellKeys);
+    expect(elite.clips.attacks.get(own)!.times.tell).toBe(Math.ceil(enemyAttackNumber(own as Parameters<typeof enemyAttackNumber>[0], 'tell_s') * settingNumber('sim_step_hz') - 1e-9));
     const rim = eliteRim(), look = edgeAndShadow(), DEAD = 100, last = death.starts[death.starts.length - 1]!, tail = death.ticks - last;
     const at = (t0: number): { key: string; golds: number[]; alpha: number; reach: number } => {
       const s = sink(DEAD + t0);
@@ -226,6 +244,59 @@ describe('the painter of a regular painted body', () => {
     // (the lines of this folder's own bodies: the big bodies' folder adds its own after them, index.ts)
     const own = bodyLines().filter((l) => PAINTED.some((b) => b.id === l.look && b.forms.includes(l.form)));
     expect(own.length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
+  });
+
+  it('wears the veteran ring by the item\'s bit, read by its name, and sizes it by the window\'s width (LR202, R46, R47)', () => {
+    const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
+    const elite = regularBody(ELITE.id, ELITE.part, true);
+    const rim = eliteRim(), ring = veteranRing(), look = edgeAndShadow();
+    const flashes = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame.includes('/flash-'));
+    // the bit is the world's own, by its name: none while the world's FLAG does not carry it
+    expect(veteranBit()).toBe((FLAG as { readonly veteran?: number }).veteran ?? 0);
+    // a bit no flag of the world holds stands for it here, so the test runs before and after the name lands
+    const held = [veteranBit(), ...Object.values(FLAG as unknown as Record<string, number>)];
+    const bit = 2 * Math.max(...held);
+    for (const one of held) expect(one & bit).toBe(0);
+    const paint = regularPainter(elite, every, 0, bit);
+    const plain = sink(0), vet = sink(0), other = sink(0);
+    paint(item({ form: 'elite' }), plain.sink);
+    paint(item({ form: 'elite', flags: bit }), vet.sink);
+    paint(item({ form: 'elite', flags: FLAG.carriesGold | FLAG.leaving }), other.sink);
+    const n = flashes(plain.laid).length / 2;
+    expect(n).toBeGreaterThan(0);
+    expect(flashes(vet.laid)).toHaveLength(n * 4);
+    expect(flashes(other.laid)).toHaveLength(n * 2);
+    expect([...new Set(flashes(vet.laid).slice(0, n * 2).map((l) => l.tint))]).toEqual([ring.darkRgb, ring.lightRgb]);
+    // with no bit to read, no item is a veteran; a regular wears no ring whatever its item says
+    const none = sink(0), regular = sink(0);
+    regularPainter(elite, every, 0, 0)(item({ form: 'elite', flags: bit }), none.sink);
+    regularPainter(body, every, 0, bit)(item({ flags: bit }), regular.sink);
+    expect(flashes(none.laid)).toHaveLength(n * 2);
+    expect(flashes(regular.laid)).toHaveLength(0);
+    // a veteran that fades wears neither line (as the rim)
+    const fading = sink(0);
+    paint(item({ form: 'elite', flags: bit | FLAG.untargetable }), fading.sink);
+    expect(flashes(fading.laid)).toHaveLength(0);
+    // the ring's px in a window: the phone's count times the window's width over the phone's, rounded up, never under it
+    const PIXEL_L = 1 / 64;
+    const reachPx = (widthPx: number | undefined): number[] => {
+      const s = sink(0);
+      paint(item({ form: 'elite', flags: bit }), { ...s.sink, pixelL: PIXEL_L, ...(widthPx === undefined ? {} : { widthPx }) } as WorldSink);
+      const got = flashes(s.laid).map((l) => (Math.hypot(l.x - 3, l.y - 4) - look.darkOutsideL) / PIXEL_L);
+      return [0, 1, 2, 3].map((k) => Math.round(got[k * n]! * 1e9) / 1e9);
+    };
+    const rimPx = rim.goldPx + rim.darkPx, phone = ring.phoneWidthPx;
+    const want = (widthPx: number): number[] => {
+      const light = ringPxAt(ring.lightPx, widthPx, phone), dark = ringPxAt(ring.darkPx, widthPx, phone);
+      return [rimPx + light + dark, rimPx + light, rimPx, rim.goldPx];
+    };
+    expect(reachPx(undefined)).toEqual([rimPx + ring.lightPx + ring.darkPx, rimPx + ring.lightPx, rimPx, rim.goldPx]);
+    expect(reachPx(phone)).toEqual(reachPx(undefined));
+    for (const w of [phone * 2, phone * 2 + 1, Math.round(phone / 2), Math.round(phone * 1.5)]) expect(reachPx(w)).toEqual(want(w));
+    expect([ringPxAt(ring.lightPx, phone * 2, phone), ringPxAt(ring.darkPx, phone * 2, phone)]).toEqual([ring.lightPx * 2, ring.darkPx * 2]);
+    expect([ringPxAt(ring.lightPx, phone * 2 + 1, phone), ringPxAt(ring.darkPx, phone * 2 + 1, phone)]).toEqual([ring.lightPx * 2 + 1, ring.darkPx * 2 + 1]);
+    expect([ringPxAt(ring.lightPx, Math.round(phone / 2), phone), ringPxAt(ring.darkPx, Math.round(phone / 2), phone)]).toEqual([ring.lightPx, ring.darkPx]);
+    expect(ringPxAt(ring.lightPx, 0, phone)).toBe(ring.lightPx);
   });
 
   it('moves an elite\'s head as a layer of its own between keys: eased by the tick, no farther than the squash limit, the same in a replay', () => {
