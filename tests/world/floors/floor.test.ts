@@ -11,7 +11,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingWord } from '../../../src/data/settings';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
-import { paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
+import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
 import { LAYERS, PACK, PART, TILE_L, UNDER, decals, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
 import { DECALS, KEEP, SECOND_LAYER } from '../../../src/world/floors/look';
 
@@ -276,17 +276,22 @@ describe('the painter of the ground', () => {
     expect(count('medium')).toBeLessThan(count('high'));
   });
 
-  it('is found by the scene for every ground once registered, and not before', () => {
-    expect(lookFor('ground', '', '')).toBeNull();
+  it('is found by the scene for the ground of land 1 and for a ground with no land once registered, for no other land, and not before', () => {
+    // the ground's look is the code of the land the level lies in (the scene's SCENE 17); '' where no level stands behind it
+    expect(LANDS).toEqual(['LA1', '']);
+    const others = ['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'];
+    for (const land of [...LANDS, ...others]) expect(lookFor('ground', land, ''), land).toBeNull();
     registerFloors();
-    expect(lookFor('ground', '', '')).toBe(paintGround);
+    for (const land of LANDS) expect(lookFor('ground', land, ''), land).toBe(paintGround);
+    // another land's ground keeps the scene's stand-in: no painter of this floor answers for it
+    for (const land of others) expect(lookFor('ground', land, ''), land).toBeNull();
     unregisterFloors();
-    expect(lookFor('ground', '', '')).toBeNull();
+    for (const land of [...LANDS, ...others]) expect(lookFor('ground', land, ''), land).toBeNull();
   });
 
   it('named for its pack, stays out of the register until the pack stands (under Node none is loaded)', () => {
     paintFloors();
-    expect(lookFor('ground', '', '')).toBeNull();
+    for (const land of LANDS) expect(lookFor('ground', land, '')).toBeNull();
   });
 });
 

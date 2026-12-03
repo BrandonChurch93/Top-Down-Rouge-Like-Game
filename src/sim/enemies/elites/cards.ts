@@ -29,7 +29,11 @@ export type Motion =
   /** The body's own sweep of the tick: a rush. */
   | { k: 'body'; r: number; lead: number; ox: number; oy: number; ux: number; uy: number; len: number }
   /** A head that runs `len` L from (x, y) along (ux, uy) while the mark is live; `back` L of it trails. A shot, a lash. */
-  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number }
+  /**
+   * `clip`: the lane ends at the first solid in it ("Clips at solid masonry", l.88). `open` is then the
+   * length that was clear when the mark was laid, written by ./play.ts; absent, the whole `len`.
+   */
+  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number; clip?: boolean; open?: number }
   /** A band `thick` L deep whose outer edge grows from r0 to r1 while the mark is live. */
   | { k: 'grow'; x: number; y: number; r0: number; r1: number; thick: number };
 
@@ -109,6 +113,8 @@ export interface Card {
   /** What of the card waits for CONTRACT 3 or for a name of the data. */
   waits: string[];
   acts: Act[];
+  /** "With clear line of sight" (l.85, l.283): the card begins only while nothing solid stands between the body and the rider. */
+  sight: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
   rest: number;
   recovery: number;
@@ -217,6 +223,7 @@ interface CardInit {
   open?: boolean;
   snaps?: boolean;
   stays?: number;
+  sight?: boolean;
   when(look: Look): Lock | null;
   again?(look: Look): Lock | null;
   chain?: { to: number; rest: number; within: number };
@@ -235,7 +242,7 @@ function build(ticks: Ticks): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null,
     });
   };
@@ -334,12 +341,12 @@ function build(ticks: Ticks): Card[] {
     const h = 'Chain-Collar Lash, Houndmaster';
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line: 83, form: 'lash', forms: 'lash (a lane, the feet planted, the head sweeps)', waits: ['the lane clipped at solid masonry (l.88)', 'the Level 6 Cross-Snap (l.92)'],
+      heading: h, line: 83, form: 'lash', forms: 'lash (a lane, the feet planted, the head sweeps)', waits: ['the Level 6 Cross-Snap (l.92)'], sight: true,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({
           form: 'lash', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')),
-          make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L') } }),
+          make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
         })],
       }],
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -471,7 +478,7 @@ function build(ticks: Ticks): Card[] {
   {
     const s = 'Solar Standard, Sun-Priestess';
     rallyCard(s, 270, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
-      ['the links that break as a regular leaves the zone (l.275): the Host ends every link of a body or none', 'her step free of the planted staff (l.275): the module moves her'], true);
+      [], true);
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
     const split = (side: number): Mark => mark({
@@ -479,7 +486,7 @@ function build(ticks: Ticks): Card[] {
       make: (l) => { const u = turn(l.ux, l.uy, side); return shotLaid(l.ox + l.ux * n('travel_L'), l.oy + l.uy * n('travel_L'), u.x, u.y, n('split_L'), n('splitShot_L')); },
     });
     add({
-      heading: h, line: 281, form: 'shot', forms: 'shot, then a split pair',
+      heading: h, line: 281, form: 'shot', forms: 'shot, then a split pair', sight: true,
       waits: ['the orb stopped by a boundary wall or a Sand Ridge, and the split\'s re-probe of clear floor (l.286)', 'the Level 6 four-way split (l.290)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,

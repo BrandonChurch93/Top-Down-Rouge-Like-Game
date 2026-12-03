@@ -77,6 +77,10 @@ export function readKitFromPlan(): KitFromPlan {
     ['breaker.quake.reach_L', 'L'],
     ['breaker.quake.reach_s', 's'],
   ]);
+  // Card B4, the Recovery: the skid after the second run of a Twin Charge (the line gives it no setting name).
+  take(whole(bosses, fileLines(bosses)), `Otherwise a ${NUM} s skid after the second run\\.`, [
+    ['breaker.twin.skid_s', 's'],
+  ]);
 
   return {
     note: 'Read by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand.',
