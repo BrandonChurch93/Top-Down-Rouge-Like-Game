@@ -1,0 +1,176 @@
+// The bed's watch of a ring fight in a whole run on the real modules (the lead's job of Dec 2, 2026,
+// 8:36 PM MT): the camera at the ring (work/CAMERA.md; game-plan/BALANCE-feel.md l.132 to l.149) and the push
+// that meets the ring's wall (game-plan/BALANCE-build.md l.112; ENEMIES-bosses.md l.84). It reads the state
+// after each call and writes nothing into it. No number of the game is typed here.
+import { hypot } from '../../../src/core/math';
+import { settingNumber } from '../../../src/data/index';
+import { sharedStatus, ticksOf } from '../../../src/sim/contract/index';
+import type { State } from '../../../src/sim/contract/index';
+// The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132). It is the rider
+// module's own name until the data's view of it (boss_arena_band_L) is on main.
+import { RING_BAND_L } from '../../../src/sim/rider/index';
+
+export interface RingFacts {
+  /** The camera: the world ticks watched, from the ease's end while a fight stands with its ring. */
+  watched: number;
+  /** The least and the most zoom in the watched ticks. */
+  zoomLeast: number;
+  zoomMost: number;
+  /** How far the whole outer ring lies inside the HUD-clear rectangle on its tightest side, at its least; under the rounding it is cut. */
+  slackLeast: number;
+  slackTick: number;
+  /** The watched ticks in which the outer ring was cut by more than the rounding, and the first of them. */
+  cutTicks: number;
+  firstCut: string;
+  /** Every push that waited on a body at a call's end, in a fight or out of one. */
+  asked: number;
+  /** Of them: those asked while a locked ring stood, wherever the body stood. */
+  inFight: number;
+  /** Of those: the ones on a body that stood inside the wall. */
+  pushes: number;
+  /** Of them: those whose whole displacement would have ended past the wall. */
+  atWall: number;
+  /** Of those: the bodies that had left the field, or whose push still waited, a tick later (not judged). */
+  notJudged: number;
+  /** Of those judged: the bodies that stood past the wall a tick later, and the farthest past it. */
+  pastWall: number;
+  farthestPast: number;
+  firstPast: string;
+  /** Of those judged: the farthest a body stood, a tick later, from the point where its line meets the wall. */
+  farthestFromMeet: number;
+  /** By the form of the body: the pushes that met the wall. */
+  atWallBy: Record<string, number>;
+}
+
+export function newRingFacts(): RingFacts {
+  return {
+    watched: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
+    asked: 0, inFight: 0, pushes: 0, atWall: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, atWallBy: {},
+  };
+}
+
+interface Waiting { id: number; form: string; meet: { x: number; y: number }; tick: number }
+const keyOf = (id: number, tick: number): string => `${id}:${tick}`;
+
+export interface RingWatch {
+  /** The fight seen last, and for how many world ticks it has stood in the state. */
+  fight: number | null;
+  seen: number;
+  waiting: Waiting[];
+  /** The pushes counted since the last world tick (a push asked while the gate is closed waits through more than one call). */
+  counted: string[];
+}
+
+export function newRingWatch(): RingWatch {
+  return { fight: null, seen: 0, waiting: [], counted: [] };
+}
+
+const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
+const TERMS = 8;
+
+/**
+ * The pushes that wait now and were not counted yet. Called at the end of every call, and by the bed's spy as
+ * soon as enemies.push gives back (the Rise again's push is asked and applied inside one call).
+ */
+export function notePushes(facts: RingFacts, watch: RingWatch, state: State): void {
+  const fight = state.boss;
+  const ring = fight === null ? null : fight.ring;
+  const walled = fight !== null && ring !== null && ring.locked && fight.stage !== 'dead';
+  for (const e of state.enemies) {
+    const push = sharedStatus(e).push;
+    if (push === undefined || e.gone || watch.counted.includes(keyOf(e.id, push.tick))) continue;
+    watch.counted.push(keyOf(e.id, push.tick));
+    facts.asked += 1;
+    if (walled) {
+      facts.inFight += 1;
+      const most = Math.max(0, ring!.r - e.radius);
+      const px = e.pos.x - ring!.x;
+      const py = e.pos.y - ring!.y;
+      if (hypot(px, py) > most) continue;
+      facts.pushes += 1;
+      if (hypot(px + push.x, py + push.y) <= most) continue;
+      // Where the line of the push leaves the circle of the wall: |p + t d| = most, the root with t > 0.
+      const a = push.x * push.x + push.y * push.y;
+      const b = px * push.x + py * push.y;
+      const c = px * px + py * py - most * most;
+      const t = (-b + Math.sqrt(Math.max(0, b * b - a * c))) / a;
+      facts.atWall += 1;
+      facts.atWallBy[e.form] = (facts.atWallBy[e.form] ?? 0) + 1;
+      watch.waiting.push({ id: e.id, form: e.form, meet: { x: e.pos.x + t * push.x, y: e.pos.y + t * push.y }, tick: state.clock.tick });
+    }
+  }
+}
+
+/** After every call; `worldTick` says whether a world tick ran in it. */
+export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worldTick: boolean): void {
+  const fight = state.boss;
+  const ring = fight === null ? null : fight.ring;
+
+  // The pushes that waited before this tick, now applied by the owner of each body (the contract: whole, in one tick, at the top of its next move).
+  const before = worldTick ? watch.waiting : [];
+  if (worldTick) {
+    watch.waiting = [];
+    watch.counted = [];
+  }
+  const walled = fight !== null && ring !== null && ring.locked && fight.stage !== 'dead';
+  for (const was of before) {
+    const e = state.enemies.find((b) => b.id === was.id);
+    if (!walled || e === undefined || e.gone || sharedStatus(e).push !== undefined) {
+      facts.notJudged += 1;
+      continue;
+    }
+    const most = Math.max(0, ring!.r - e.radius);
+    const out = hypot(e.pos.x - ring!.x, e.pos.y - ring!.y);
+    const rounding = Number.EPSILON * (Math.abs(e.pos.x) + Math.abs(e.pos.y) + ring!.r) * TERMS;
+    if (out > most + rounding) {
+      facts.pastWall += 1;
+      if (out - most > facts.farthestPast) facts.farthestPast = out - most;
+      if (facts.firstPast === '') facts.firstPast = `tick ${state.clock.tick}: enemy ${e.id} (${e.body}, ${e.form}) pushed at tick ${was.tick} stands ${out - most} L past the wall`;
+    }
+    const off = hypot(e.pos.x - was.meet.x, e.pos.y - was.meet.y);
+    if (off > facts.farthestFromMeet) facts.farthestFromMeet = off;
+  }
+
+  notePushes(facts, watch, state);
+  if (!worldTick) return;
+  // The camera. The ease is over a tick after the fight has stood for its ticks, whichever of the rider and
+  // the boss comes first in the tick's order.
+  if (fight === null || ring === null) {
+    watch.fight = null;
+    watch.seen = 0;
+    return;
+  }
+  if (watch.fight !== fight.fight) {
+    watch.fight = fight.fight;
+    watch.seen = 0;
+  }
+  watch.seen += 1;
+  if (watch.seen <= EASE) return;
+  const v = state.view;
+  const outer = ring.r + RING_BAND_L;
+  const cx = ring.locked ? ring.x : state.rider.pos.x;
+  const cy = ring.locked ? ring.y : state.rider.pos.y;
+  const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  const slack = Math.min(cx - outer - (v.x - v.w / 2), v.x + v.w / 2 - (cx + outer), cy - outer - top, v.y + v.h / 2 - (cy + outer));
+  const rounding = Number.EPSILON * (Math.abs(v.x) + Math.abs(v.y) + v.w + v.h) * TERMS;
+  facts.watched += 1;
+  if (v.zoom < facts.zoomLeast) facts.zoomLeast = v.zoom;
+  if (v.zoom > facts.zoomMost) facts.zoomMost = v.zoom;
+  if (slack < facts.slackLeast) {
+    facts.slackLeast = slack;
+    facts.slackTick = state.clock.tick;
+  }
+  if (slack < -rounding) {
+    facts.cutTicks += 1;
+    if (facts.firstCut === '') facts.firstCut = `tick ${state.clock.tick} (fight ${fight.fight}, ${fight.stage}, its tick ${watch.seen}): the outer ring is cut by ${-slack} L at the zoom ${v.zoom}`;
+  }
+}
+
+export function ringLine(f: RingFacts): string {
+  const by = Object.entries(f.atWallBy).map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
+  const camera = f.watched === 0
+    ? 'no tick of a ring fight after the ease'
+    : `${f.watched} ticks after the ease, the zoom from ${f.zoomLeast} to ${f.zoomMost}, the outer ring inside the HUD-clear rectangle by ${f.slackLeast} L at the least (tick ${f.slackTick}), cut in ${f.cutTicks} ticks${f.firstCut === '' ? '' : ` (first: ${f.firstCut})`}`;
+  return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}), not judged ${f.notJudged}, `
+    + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L`;
+}

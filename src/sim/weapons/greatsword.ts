@@ -3,25 +3,29 @@
 // a foe takes at most one side cut in one attack, the first that reaches it (LR82). Evolved (Crimson Oath):
 // a third cut, a full circle, a hit of its own. Every cut that lands adds Bleed. Area scales the radius, not
 // the arc; a crit rolls for each cut on each foe.
+import { proseNumber } from '../../data/index';
 import type { Json } from '../contract/index';
 import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
 /**
- * The window of cut `i` (from 0) in seconds from the attack's start, at its authored length.
- * PICK (BALANCE-weapons.md l.124): the times of the second and third cut are written only in the prose of
- * the timing table (0.40 to 0.55 s; 0.70 to 0.95 s) and are no setting; no number is read out of prose
- * (ruling O9). Each cut here is the wind-up then the hit span, one after the other, from the three settings
- * w_greatsword_windup_s, _hit_s: the second cut falls on the same ticks as the prose's; the circle a little
- * earlier and shorter than the prose's.
+ * The window of cut `i` (from 0) in seconds from the attack's start, at its authored length: the words of the
+ * timing table (BALANCE-weapons.md l.124: "hit from 0.12 to 0.27 s", "hit from 0.40 to 0.55 s", the circle
+ * "hit from 0.70 to 0.95 s"), read through the data's views (w_greatsword_cut<n>_hit_from_s, _hit_to_s).
  */
 function cutWindow(i: number): [number, number] {
-  const windup = num('w_greatsword_windup_s');
-  const span = num('w_greatsword_hit_s');
-  const from = i * (windup + span) + windup;
-  return [from, from + span];
+  const cut = CUTS[i];
+  if (!cut) throw new Error(`the Greatsword has no times for cut ${i + 1} (BALANCE-weapons.md l.124)`);
+  return [proseNumber(cut[0]), proseNumber(cut[1])];
 }
+
+/** The names of the cuts' times in the data, in the order of the cuts. */
+const CUTS = [
+  ['w_greatsword_cut1_hit_from_s', 'w_greatsword_cut1_hit_to_s'],
+  ['w_greatsword_cut2_hit_from_s', 'w_greatsword_cut2_hit_to_s'],
+  ['w_greatsword_cut3_hit_from_s', 'w_greatsword_cut3_hit_to_s'],
+] as const;
 
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
@@ -33,8 +37,8 @@ function tick(f: Fire): void {
   }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
-  // The attack's end: the authored end for the side cuts; one more wind-up and span when the circle follows.
-  const endS = num('w_greatsword_anim_s') + (circle ? num('w_greatsword_windup_s') + num('w_greatsword_hit_s') : 0);
+  // The attack's end: the authored end for the side cuts; the circle's own end when it follows (l.124).
+  const endS = circle ? proseNumber('w_greatsword_cut3_end_s') : num('w_greatsword_anim_s');
   const scale = animScale(periodS(f, cooldown), endS);
   const at = f.state.rider.pos;
   const facing = facingAngle(f.state);
