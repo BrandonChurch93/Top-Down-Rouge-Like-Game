@@ -2,6 +2,93 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 7:39 AM MT: B WAY OUT c3de0b13 (holds main 7fcf9876 by the merge cd505bf9)
+
+The order: the lead's mail of 7:02 AM MT, and its five points of 7:12 AM MT. The line: game-plan/ENEMIES-behaviours.md l.39, "Keep a way out"; LR458 and LR471 (1) of game-plan/LEAD-RULINGS.md (l.594).
+
+### What it holds
+
+- `src/sim/rider/way-out.ts`: `wayOut(state, ctx, laid): WayOut | null`. `laid` is `{ shape: AnyShape; from: Tick; to: Tick }[]`: what a hand would lay, each shape with the tick it first hurts and the tick it ends. The answer is `{ place, at, still }` (the middle of the clear disk, the tick his pivot comes to it, whether he need not move) or null. It writes nothing, tells no event, draws no random number.
+- What it reads of the state: the laid shapes and the hazards that hurt (not spent; a live one from now, a telling one from its `liveAt`, to its `endAt`); the slow patches; the solids (the field's `solidsNear`, asked again twice as far when the probe rides past what it knows; else `solidsOf`), less the barriers he still passes, with every body that blocks as a round solid; the map's walls (`state.field.bounds`); a locked ring's wall; the small and heavy bodies for the crowd.
+- The standstill answer is asked first: a clear disk in reach of his pivot as he stands, against every shape laid or standing, whatever its start.
+- The probe: steps of `route_probe_step_s`, the `route_probe_directions` bearings and stopping from every followed point, at his speed there; a travel is swept (body and pad against solids, the whole way; hurt circle and pad against every shape that hurts within the step, at points no farther apart than its padded radius); a point a shape comes to hurt is followed no more; the first point with a clear disk in reach at its arrival is the answer.
+- `diskCounts`, `diskDistances`, `probeStepS`, `probeBearings` are exported (point 7 of my signature mail: J and L1 can share `diskCounts` later; nothing of theirs is changed).
+- `tellWayOut(state, outcome)` and `wayOutCounts(state)`: the capture's one teller ('begun' | 'delayed' | 'cancelled' | 'begunWithNone'), counted in `state.rider.own.wayOut` (absent until the first tell).
+- `src/sim/rider/index.ts`: the rider's object carries `wayOut` and `tellWayOut` (the interface `RiderWayOut` until the contract names them).
+- `src/sim/rider/stand.ts`: `standOf`, `SOLID_INSIDE`, `onWideStilts`, `passed`, `bodiesShare`, moved whole out of index.ts (no rule changed; index.ts re-exports `SOLID_INSIDE`).
+- `src/sim/rider/geometry.ts`: `shapeAway` (a point's distance from a shape and the way out of it) and `shapeDepth` (how deep a point lies in it, a floor).
+
+### The lead's five points
+
+1. The end: the latest `to` among the laid shapes and the hazards that hurt; the probe stops at the first disk that counts. PICK: a disk counts where his pivot comes to it BEFORE that end, against every shape not ended as he comes.
+2. The widths: I kept LR471 (1) point 1's form and did NOT build the pair form. LR471 says "the disk's centre is 1.05 L or more from every damage shape and 0.58 L or more from every solid"; that gives the three widths between two things (2.1, 1.63, 1.16) and asks more beside a lone shape than the pair form does (1.05 L from it, where the pair form asks 0.58 L). The two are not equal, so this is a QUESTION, not a PICK of equal forms. To undo: `diskDistances` and `diskAt` alone.
+3. The speed: his mount's speed, times the share of the bodies his circle overlaps at each probed place, taken where they stand at the asking (`bodiesShare`, the reading his own step takes: small bodies by `rider_small_crowd_mult` down to `rider_small_crowd_floor`; a Heavy or an Elite by `rider_heavy_block_mult`, whichever way he rides), times the least share of the slow patches his pivot is in at that tick. PICK.
+4. Hit safety counts for nothing: `state.rider.safetyUntil` is not read; one test asks the same null with and without it.
+5. The solids are the map's walls and a locked ring's wall (and the solids of the field). A ledge: STATED by search, the word stands in game-plan/ only in l.39; no map we have has one, and none is read.
+
+### MEASURED (c3de0b13, 7:37 AM MT)
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 38 files, 745 passed, 0 failed, 0 skipped. `tests/sim/rider/way-out.test.ts` alone: 69.
+- No whole `npm test`, no build (the order asks for neither).
+- The cost of a call (a scratch test with performance.now, not committed; Node on this machine, after 30 warm calls): open ground or the standstill answer 0.004 ms (5,000 calls, 0 and 12 solids); a lane over him, out in 3 to 5 steps, 0.08 ms (no solid) and 0.17 ms (12 solids), 500 calls; no way out because all ground hurts at 1.5 s, 0.001 ms (500 calls); the worst I built, no way out in a corridor 2 L wide between two shapes that start at 1.4 s, 0.96 ms (no solid) and 1.19 ms (12 solids), 200 calls. My budget was 0.05 ms on open ground and 1 ms at worst: the worst is over it by a fifth.
+- The first build missed the budget (the same worst: 14 to 20 ms; a lane 0.13 to 0.88 ms). What changed: squares of one bare step with all bearings of one point followed; a point under a shape he cannot leave before it hurts is dropped; no probe where no disk can count before the latest end.
+- Bites on way-out.ts, each run against way-out.test.ts: 10 of 11 bends fail a test (no rule of the bearings of one point 9; no pad along the ride 1; a hazard never ends 1; a patch no solid for the widths 3; no crowd 1; no sweep 1; ended shapes close the floor 1; no patch slow 1; a disk at the last end 7; no walls 1). The eleventh, the "soonest" shortcut off by one tick, fails none: no test holds that shortcut to the tick.
+- 3B line: with `Hazard.shape` as AnyShape and `Pickup.kind` as PickupKind put on my tree (7:28 AM MT, before the merge; the contract's file put back after), tsc names no line of src/sim/rider, src/sim/field or their tests. Nothing was owed here.
+
+### PICKS (8: 7 in `src/sim/rider/way-out.ts`, 1 in `src/sim/rider/stand.ts`)
+
+- The two probe numbers are read from the card's raw words by their names (the lead's word); DV20 08bb3421 names them as settings; I switch when main holds it.
+- Bodies are taken where they stand at the asking (solids and crowd).
+- The crowd's share at each probed place; a Heavy slows him whichever way he rides.
+- A rider asked nearer to a solid than the pad rides off it by his body alone, and must end the pad clear.
+- Two points on the same ground: squares of one bare step; the first travel holds a square; all bearings of one point are followed. It errs to one side: it finds no way that is none; it may find one a step late or miss one.
+- A disk counts only before the latest end.
+- Standing a tight gap out is no way out.
+- stand.ts: where the crowd's rule and a Heavy's both bear on him, the slower holds.
+
+### NOT DONE, and limits
+
+- The pair form of the widths (point 2), by my question.
+- A knight who lies over a body that blocks at the asking gets null: the probe has no shove of its own as the boss's check has.
+- Bodies and shots are taken as they stand; nothing moves in the probe but him.
+- The squares can cost a step near solids (MEASURED above: with 12 solids the lane's answer came at step 5, at finer squares at step 4), and a door narrower than about a step may be missed. Both err to "no way out".
+- The boss's and the lords' checks are unchanged.
+- The contract does not name `wayOut` and `tellWayOut` on RiderModule yet (asked of the lead for A).
+- Standing: `courtyardSolids` 'small' to 'pillar' when SCENE takes `pillar` in SOLID_ROW.
+
+## Dec 3, 2026, 6:28 AM MT: B M12.17: the rise's proof is titled for the gate
+
+V1's mail of 6:25 AM MT (passed on by H): the gate finds a seam's tests by a title that begins "M12.<n>:" (tools/lib/gate2.mjs l.44). The two groups of `tests/sim/rider/rise.test.ts` that prove seam 17 (STORES.md l.184: the run's extra try from day one; one routine that takes its source, the same rise by each) now begin `M12.17:`. No test's body moved. MEASURED: `npx vitest run tests/sim/rider/rise.test.ts`: 1 file, 7 passed; tsc exit 0. Not run: the gate.
+
+## Dec 3, 2026, 6:27 AM MT: B HITS 5be4f38b (on the merge of main b636686e, 7a32d98b), and a red of B BARRIERS in a lord's ride
+
+### B HITS: two hits on one tick are taken by class (the manager's mail BUILD-26, Dec 3, 2026, 5:55 AM MT, point 5)
+
+The plan (game-plan/ENEMIES-behaviours.md l.27): "At the same instant, apply the highest eligible damage class, then attack before body on a tie, then the older attack or earlier arrival; never stack."
+
+What it holds (`takeHits` of `src/sim/rider/index.ts`):
+- Step 10 first gathers what touches him on the tick: the live hazards in the list's order, then the bodies with `contact` in the list's order. Then it tries them by class, highest first; equals keep their order (a stable sort), so a hazard goes before a body and the older before the younger. The first that lands starts the safety, which turns the rest away.
+- A class is as high as its damage in the data (the four settings `graze`, `hit`, `heavy`, `crushing`): no order of the words is typed. A hazard's own `raw` does not move its class.
+- A hazard's own words are asked at its turn: one whose clock of `again` has not run, or whose cast's hit landed on this tick before it, is passed over and is not counted as met by his timers. The marks of a cast after the lander in the list are spent on the landing tick, as they were when the list was walked once.
+- Tests: `tests/sim/rider/hits.test.ts` (18): the plan's line as quoted; the data's order of the classes; each of the three orders with a Graze laid earlier than a Hit and a Heavy of the same tick; the three laid in every order; every pair of classes as shots and as bodies; the class before "attack before body"; eligible (his safety, the contact interval, a tell, a spent shot, a shot that does not touch, a pool's `again`, two shots of one cast, the shield); never stack over five safeties.
+
+MEASURED:
+- Branch 5be4f38b: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/field tests/sim/rider`: 35 files, 660 passed, 0 failed, 0 skipped. `tests/sim/contract tests/sim/loop tests/sim/integration tests/sim/boss/over-ride.test.ts`: 27 files, 388 passed, 1 failed, 29 skipped (J's over-ride rule 6, which wants J's POSE).
+- Scratch 5be4f38b + J 664d8549: tsc exit 0; `tests/sim/boss tests/sim/chests tests/sim/cards tests/sound`: 116 files, 114 passed; 2030 passed, 3 failed, 58 skipped, 22 todo (6:24 AM MT). The 3: the red under; 2 of `tests/sim/boss/elites-t0.test.ts`, which fail the same (2 failed, 3 passed) on main b636686e + 664d8549 with nothing of mine. over-ride passes there.
+- Bite, each bend fails tests of hits.test.ts, words.test.ts or hurt.test.ts: no sort 14; lowest first 14; a body first on a tie 3; the younger first 5; by `raw` 1; no asking of the words at its turn 6; no asking of the phase 1; no asking of `again` 5; no spending of the cast's later marks 1; the first of the order only 5.
+- No whole `npm test`, no build (the lead's orders of 5:40 and 6:11 AM MT).
+
+PICKS (2, `src/sim/rider/index.ts`, at `takeHits`):
+- "Eligible" (l.27 does not say of what): let through by the two timers and by its own words. A hit the shield blocks or the model's way waives takes no health and starts no safety, as before this rev, and the next in the order is tried. To undo: leave the loop after the first that passed the timers.
+- "The older attack or earlier arrival" (l.27 does not say older by what): the hazard earlier in `state.hazards`, the body earlier in `state.enemies`, as before this rev. To undo: a memory of the tick each body's touch began.
+
+STATED: the model's-way draws of one tick now fall in class order; a run in which two classes touch him on one tick differs from before, so a run's hash may move. UNKNOWN: tests outside the folders above; the trial tells.
+
+### The red: `tests/sim/boss/lords/ride-la1-10.test.ts`, "addendum 009, rule 2"
+
+MEASURED (6:25 AM MT): on my branch from B BARRIERS e53c2fbb on (so on a153a52c, listed for t29) the test "the field is asked to clear at the lock, and on no tick of the fight after it does a part of a solid prop lie inside the ring's outer edge" fails, expected 0, got 4; on main b636686e alone it passes (2 files, 18 passed). With a print in `insideRing` (taken out again): at tick 6919 of LA1.10 the four are two barriers of class `barrier`, ids -1 and -2, capsules, each counted once by the contract's `solidsOf` and once by `field.solidsNear`. They are the lord's own (L1's pikes ask `field.raise`, which the real field has since B BARRIERS). Both readers give live barriers by Contract 3. The test's sentence is of solid props; a barrier is no prop. My pick, mailed at 6:27 AM MT: L1 filters `class !== 'barrier'` in `insideRing` (`tests/sim/boss/lords/ride-suite.ts` l.122); nothing of mine changes. Not run: the test with that filter (the file is not mine).
+
 ## Dec 3, 2026, 5:59 AM MT: B C3 RIDER f6742133 + B C3 RIDER 2 978a82f0, and B C3 FIELD 2 044d3085 (holds main 4d7e88cd)
 
 ### B C3 RIDER: the rider's part of the row (Contract 3, R6, R10, R11, G3, W5, H12)

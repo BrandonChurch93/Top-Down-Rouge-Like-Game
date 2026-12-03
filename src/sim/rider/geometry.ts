@@ -121,3 +121,122 @@ export function shapeTouchesRider(shape: AnyShape, prev: Vec, pos: Vec, riderRad
       return boxTouchesRider(shape.x, shape.y, shape.hx, shape.hy, shape.w, pos, riderRadius);
   }
 }
+
+/** How far a point lies from a shape, and the way from the shape's nearest point out to it. */
+export interface Away {
+  /** The distance from the point to the shape's edge, in L; 0 on the shape or in it. */
+  d: number;
+  /** The unit vector from the shape's nearest point to the point; (0, 1) where there is none (in the shape, or on a centre). */
+  nx: number;
+  ny: number;
+}
+
+function awayFrom(px: number, py: number, qx: number, qy: number, less: number): Away {
+  const dx = px - qx;
+  const dy = py - qy;
+  const far = hypot(dx, dy);
+  if (!(far > 0)) return { d: 0, nx: 0, ny: 1 };
+  return { d: Math.max(0, far - less), nx: dx / far, ny: dy / far };
+}
+
+function awayFromSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number, less: number): Away {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  let t = 0;
+  if (lenSq > 0) {
+    t = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+  }
+  return awayFrom(px, py, ax + dx * t, ay + dy * t, less);
+}
+
+/**
+ * The distance from a point to a shape and the way out of it (the way-out probe's measure, way-out.ts:
+ * game-plan/ENEMIES-behaviours.md l.39, "measured between card shapes across its tightest point"). It
+ * agrees with shapeTouchesRider for a rider who stands (prev = pos): a circle of radius r at the point
+ * touches the shape where `d` is r or less (tests/sim/rider/way-out.test.ts holds the two together).
+ *  - a circle, a capsule: from the middle or the spine, less the radius;
+ *  - a box: from its nearest point, read in its own two axes, so a corner is square;
+ *  - a ring: past its outer edge, or in its hollow from the inner edge inward;
+ *  - a sector: inside its angle as a ring; outside it, from the nearer of its two straight edges (the
+ *    nearest point of an arc to a point outside the angle is the arc's end, which is an edge's end).
+ */
+export function shapeAway(shape: AnyShape, px: number, py: number): Away {
+  switch (shape.kind) {
+    case 'circle':
+      return awayFrom(px, py, shape.x, shape.y, shape.r);
+    case 'capsule':
+      return awayFromSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1, shape.r);
+    case 'box': {
+      const half = hypot(shape.hx, shape.hy);
+      // A box with no length is its middle point alone (boxTouchesRider's pick, above).
+      if (half === 0) return awayFrom(px, py, shape.x, shape.y, 0);
+      const ax = shape.hx / half;
+      const ay = shape.hy / half;
+      const rx = px - shape.x;
+      const ry = py - shape.y;
+      const along = Math.max(0 - half, Math.min(half, rx * ax + ry * ay));
+      const across = Math.max(0 - shape.w, Math.min(shape.w, ry * ax - rx * ay));
+      return awayFrom(px, py, shape.x + ax * along - ay * across, shape.y + ay * along + ax * across, 0);
+    }
+    case 'ring':
+      return awayFromBand(px, py, shape.x, shape.y, shape.rInner, shape.rOuter);
+    case 'sector': {
+      const dx = px - shape.x;
+      const dy = py - shape.y;
+      if ((dx === 0 && dy === 0) || shape.halfAngle >= Math.PI || turnBetween(atan2(dy, dx), shape.dir) <= shape.halfAngle) {
+        return awayFromBand(px, py, shape.x, shape.y, shape.rInner, shape.rOuter);
+      }
+      let best: Away | null = null;
+      for (const side of [-1, 1] as const) {
+        const a = shape.dir + side * shape.halfAngle;
+        const cx = cos(a);
+        const cy = sin(a);
+        const edge = awayFromSegment(px, py, shape.x + cx * shape.rInner, shape.y + cy * shape.rInner, shape.x + cx * shape.rOuter, shape.y + cy * shape.rOuter, 0);
+        if (best === null || edge.d < best.d) best = edge;
+      }
+      return best!;
+    }
+  }
+}
+
+/**
+ * How deep a point lies in a shape: no more than its distance to the shape's nearest edge, and 0 outside it.
+ * A floor, never more than the truth (the way-out probe's: a rider this deep rides at least this far to be
+ * out): a sector reads 0, and a ring reads its band alone.
+ */
+export function shapeDepth(shape: AnyShape, px: number, py: number): number {
+  switch (shape.kind) {
+    case 'circle':
+      return Math.max(0, shape.r - hypot(px - shape.x, py - shape.y));
+    case 'capsule':
+      return Math.max(0, shape.r - awayFromSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1, 0).d);
+    case 'box': {
+      const half = hypot(shape.hx, shape.hy);
+      if (half === 0) return 0;
+      const ax = shape.hx / half;
+      const ay = shape.hy / half;
+      const rx = px - shape.x;
+      const ry = py - shape.y;
+      return Math.max(0, Math.min(half - Math.abs(rx * ax + ry * ay), shape.w - Math.abs(ry * ax - rx * ay)));
+    }
+    case 'ring': {
+      const far = hypot(px - shape.x, py - shape.y);
+      return Math.max(0, Math.min(far - shape.rInner, shape.rOuter - far));
+    }
+    case 'sector':
+      return 0;
+  }
+}
+
+/** From a band between two circles about one middle: out past the outer one, or in from the inner one. */
+function awayFromBand(px: number, py: number, x: number, y: number, rInner: number, rOuter: number): Away {
+  const dx = px - x;
+  const dy = py - y;
+  const far = hypot(dx, dy);
+  if (far > rOuter) return { d: far - rOuter, nx: dx / far, ny: dy / far };
+  if (far < rInner) return far > 0 ? { d: rInner - far, nx: (0 - dx) / far, ny: (0 - dy) / far } : { d: rInner, nx: 0, ny: 1 };
+  return { d: 0, nx: 0, ny: 1 };
+}
