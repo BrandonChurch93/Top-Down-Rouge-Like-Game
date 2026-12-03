@@ -1,7 +1,173 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:14 PM MT (642 working minutes).
+
+## MARKS 15 (Dec 3, 2026, 12:16 to 1:14 PM MT): the four neutral families of R71 (spark, aura, spot, bracket); the bracket in form B (PICK 20)
+
+The lead's order of 12:16 PM MT: "B goes in, as your PICK 20 (gap half a line width, dash two and a half), as
+a case of the painter with its test and red control, with R71's bracket ... one rev after MARKS 14 with the
+four words in that record, your answer for each (the four looks, the sheet to me first as you said) and B,
+built on a scratch that holds d324357b, for the same trial as R71: all or none. Hand the sha with tsc 0 and
+your counts."
+
+What the rev holds (code c2f193ae, dfe38ea7 and 1413a297; this report on top):
+
+- `src/world/marks/paint.ts`
+  - `NEUTRAL_WORDS = ['spark', 'aura', 'spot', 'bracket']` (exported, also from index.ts): the contract's
+    R71 words (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS, on agent/integration d324357b).
+  - `formOf(item, card)`: the word reaches the painter on the item's `mark` (src/contracts/world.ts l.222;
+    the scene writes `it.mark = printed.kind` for every hazard with a printed footprint, model.ts l.1387 of
+    42a1bf34). `spark`, `aura`, `spot` on a whole circle paint that family; `bracket`, or the look `solid`
+    with no word, paints the bracket (on a lane the form B, on another shape its rim in pieces as before);
+    every other word, and none, the plain broken rim of MARKS 14. A circle's word on a shape that is no whole
+    circle NEVER THROWS: the look's own rim is drawn and the word is said once (`unknownLooks()` holds
+    `warning <look> <word> <shape>`).
+  - The colour is the look's, not the word's: `solid` tan (SOLID.tan), `neutral` the cue's off-white.
+  - `brokenMark(card, sink, inner, form, t, live)`: the forms. Each piece is the cue's line (graphite edge on
+    all its sides, three dark edges wide), full strength, no wash, no fill, nothing at the centre, never a
+    closed ring, inside the footprint. The motion is read from the item's `t` and `form` alone: no clock.
+    - bracket on a lane, FORM B (PICK 20): each end's back whole across; along each long side a dash parted
+      from the back by half a line width, two and a half line widths long; no piece has a corner; a ridge too
+      short keeps its backs and a bare middle of a line width (BRACKET.bare) and cuts or drops its dashes.
+      Steady (ENEMIES-behaviours.md l.563).
+    - spark (PICK 21; ENEMIES-behaviours.md l.303): eight separate strokes on a star's bearings, long and
+      short by turns (to 0.8 and 0.55 of the radius), from 0.3 of the radius out, none reaching the centre;
+      in the tell they grow from a third of their length to the whole ("a growing neutral spark"), whole in
+      the strike.
+    - aura (PICK 22; research/round6/tools/mark_paint.py l.377 to l.379, FX9-5; ENEMIES-elites.md l.43;
+      ENEMIES-behaviours.md l.784; LR291): twelve segments of 17 degrees with bare notches between them, the
+      rim running out from half its radius to the whole over the tell ("expands with notched shield-rim
+      ticks"), whole in the strike.
+    - spot (PICK 23; ENEMIES-behaviours.md l.367, l.378; mark_paint.py l.372 to l.374, FX9-4): the cue's
+      three arcs of 70 degrees, turning a third of a turn and drawing in to three quarters of the radius over
+      the tell ("broken rings rotate toward the centres"). At its first step it is the plain broken circle.
+- `src/world/marks/numbers.ts`: BRACKET gains `gap: 0.5, dash: 2.5, bare: 1` (PICK 20, the lead's ruling;
+  PICK 18's joined arm is gone, its whole back stays); `SPARK` (PICK 21), `AURA` (PICK 22), `SPOT` (PICK 23),
+  each with the plan's or the fixture's file and line and how to undo it. Shares of paint, no number of the
+  game. PICKS: 23.
+- `tests/world/marks/footprints.test.ts`: the record of l.13 holds the four words. It is typed
+  `Record<MarkKind, true> & Record<string, true>`: a kind the contract gains is still red at tsc until it
+  stands there, and the four stand on main (whose contract has not R71 yet) as on R71. The neutral families
+  have no shape in the data's attack cards and are asked for none; each must stand in the record.
+- `tests/world/marks/looks.test.ts` (74 tests):
+  - the bracket of form B, asked of the look `solid` and of a neutral lane with the word `bracket`: six
+    pieces, each back whole, the gap bare, the dash painted for its length and bare beyond it, the middle
+    bare, NO TWO PIECES TOUCH (`touching`), with its RED CONTROL: the same paint with one dash slid onto its
+    back (MARKS 14's joined arm) is counted as one touching pair by the same count;
+  - a ridge too short for its dashes; the ridge at four bearings is the same bracket turned;
+  - spark, aura, spot: the cue's two colours at full strength at five moments, no wash, no danger colour,
+    inside the footprint, the pale inside the dark; nothing within a quarter of the radius of the centre; on
+    every circle about the centre at least a fifth is bare floor (never a closed ring); each family's motion
+    as the plan words it; no clock (the same paint at any moment of the page);
+  - the three are three looks and none is the plain circle, with its RED CONTROL (a danger's word, a word
+    nobody has and `bracket` on a circle lay the plain circle);
+  - a solid wears its family in tan; a circle's word on a ring, a lane and a wedge never throws, is the
+    look's own rim, and is said once for each;
+  - the painter's words against the contract's NEUTRAL_MARK_KINDS where the contract has the list (R71), held
+    to the four of the lead's mail where it has not (main), with its RED CONTROL (a word more, a word less).
+  - "the guard caught nothing" (the lead's mail of 10:02 AM MT) stands as before for every look, and is
+    asked anew of every neutral word on every shape of the scene's under both looks, at three moments,
+    through the row's own guarded painter: 96 paints, nothing caught, with its RED CONTROL (a painter handed
+    no sink is caught and kept, one fault).
+  - Mutation run by hand before the commit (not kept): the aura's case switched off and the dash a line
+    width longer: 4 tests red (the bracket's two, the aura's, the three looks), 69 green.
+- dev (no part of the game's page): `dev/install-word.ts` and `dev/still.mjs --word <w> [--size] [--box]
+  [--turn] [--as solid] [--t] [--shift]`: the built page with every mark of the look `neutral` handed on
+  with the asked word (no maker writes a neutral word yet: R71); `dev/word-sheet.py` lays the sheet. The
+  asking is written on the page (`window.marksWord`): Vite does not serve a module whose address ends in a
+  number after a dot, which is how the first try painted nothing of the word (seen on the still, mended).
+  The two-form sheet's tools (bracket-forms.ts, its config, bracket-sheet.py) left the tree: they read the
+  joined form from the painter, which lays it no more; they stand at fb55ee6f.
+
+MEASURED on this machine (two cores, niced, one run at a time; the trial in a fresh clone is the judge):
+
+- Code revs, in order: c2f193ae (the painter, the numbers, the tests), dfe38ea7 (dev tools, proofs), 1413a297
+  (the guard's test of the words), f0cd3640 (the merge of main 470a8a74, T32, by the lead's order of 12:48
+  PM MT), 98056cb9 (two tests mended for main 470a8a74, below). Handed: this report's commit on 98056cb9.
+- ON THE SCRATCH 3cf15c0f = 1413a297 + the contract's R71 d324357b + the scene's rev 5 42a1bf34 (main
+  d6a3d888 beneath; a local branch, never pushed): `npx tsc --noEmit` exit 0. The whole `nice -n 15 npm
+  test`: plan-values passed, tsc 0, vitest 606 files, 605 passed, 1 failed; 9,299 passed, 1 failed, 46
+  skipped, 15 todo; exit 1. THE ONE RED, not mine: tests/world/sheets/door.test.ts, "gives every flag a bit of
+  its own, the veteran's with them (kit/REQUESTS.md R46)" (the door's flag list against the scene's
+  reduceMotion; the sheets' WORLD 8 and 9 hold the cure, STATED by Q1 at 11:57 AM and 12:31 PM MT).
+  `npm run -s build` there: exit 0.
+- ON agent/world-marks 98056cb9 (main 470a8a74 beneath, no R71): tsc exit 0; `npx vitest run
+  tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files passed, 238 passed, 0 failed
+  (221 at fb55ee6f). No whole run on it.
+- THE MERGE OF MAIN 470a8a74 TURNED TWO TESTS OF MINE RED (on f0cd3640: 2 failed, 236 passed), both the same
+  thing: T32 landed SCENE 28, whose table lists the looks of the row `ring` and has no `coming` (the gold cue
+  of an elite coming back is SCENE 29's, its word RING_COMING), and my two tests held "where the scene lists
+  the row's looks, mine are in it" (looks.test.ts) and "0 cases is red" (marks.test.ts). Mended in 98056cb9
+  with the pattern of WARNING_SOLID: where the scene has not the word RING_COMING and lists not the look,
+  the marks' `coming` is ahead and asked through its own row; where the scene has the word, its list must
+  hold the look, with a red control. Green on main 470a8a74 alone and with the scene's rev 6.
+- ON THE SCRATCH fd19e382 = 98056cb9 + R71 d324357b + the scene's rev 6 08e5cea9 (main 470a8a74 beneath;
+  never pushed): `npx tsc --noEmit` EXIT 1, TWO LINES, NEITHER MINE: tests/sim/boss/warlord-ride.ts(182,19)
+  and (187,146), "Argument of type 'string | null' is not assignable to parameter of type 'string'" (the
+  Warchief ride that T32 landed, c96595ff, against the contract of d324357b's line). No line of
+  src/world/marks or tests/world/marks. The same two lines stand on a probe of main 470a8a74 + d324357b with
+  nothing of mine (there with a third, src/scenes/level/model.ts(1266,31), which the scene's rev 6 cures).
+  `npx vitest run tests/world tests/scenes tests/capture tests/sim/contract tests/sim/integration
+  tests/engine-math.test.ts tests/no-clock.test.ts` there: 114 files, 113 passed, 1 failed; 1,483 passed, 1
+  failed, 1 expected fail, 33 skipped, 1 todo. The one red is the same door.test.ts R46. No whole run there.
+- The stills: 18 of 18 written with "18 checkpoints met", on the scratch of c2f193ae + d324357b + 42a1bf34
+  with the dev tools of dfe38ea7.
+- NOT RUN on this rev: `npm run marks`, `npm run mark-floor -- --check` (no danger mark's paint changed).
+
+Proofs (assets-src/marks/proof/, each with its line in MADE.txt):
+
+- `Dusk Knight - Marks four neutral families spark aura spot bracket on the built page at three steps of a
+  tell at 100 percent and 300 - 2226x2043.png`: THE SHEET for the lead's look. The game's own page (the
+  painted floor of LA1, the wide window) on the scratch of MARKS 15 + R71 d324357b + the scene's 42a1bf34, at
+  steps 5553, 5578, 5602 of my own ride (no committed replay: RIDE T28). A row a family: spark, aura, spot,
+  bracket level, bracket turned 35 degrees; three cuts at the page's own size, the last again at 300%.
+  The hazard is the Captain's Shield-Wall Rally in every row (the one neutral mark of the ride), handed on by
+  the dev page with the word and, but for the aura, with the family's own size from the plan's line.
+- four whole pages, 1920x1080: the aura late in the rally's tell; the spark and the spot at mid tell; the
+  bracket turned 35 degrees.
+- the two floor pictures of the bracket (lands 8 and 2, 100%) and their 400% cuts, REMADE in form B under
+  their names of MARKS 14.
+
+What a fresh eye would fault (kit/FAULTS.md's kinds; no number given):
+
+- spark. One thing reads as another: eight loose bars in a star are a loading spinner or a sun before they
+  are a spark; long and short by turns is not enough to say "broken". Flat material: the bars are the heavy
+  line of the big cues, at 1.35 L they are as wide as a third of their length. Flicker or pop: its own tell
+  is 0.10 s, six pictures, so "growing" will be a pop (the sheet stretches it over the rally's 0.90 s). At
+  its first step it is eight stubs, a dotted circle.
+- aura. One thing reads as another: twelve even ticks are a clock dial or a dashed line; nothing says
+  shield rim. Does not match the plan's words: off-white, not "warm bone-gold". At 3.00 L it is the largest
+  neutral thing on the page; it starts under the Captain's own body and the page's foot cuts it where the
+  Captain stands low. Bodies and a health mark lie on its ticks (the ticks are the floor's, under them).
+- spot. One thing reads as another: at 0.35 L the three arcs are three fat wedges (the line is 0.138 L of a
+  radius of 0.35 L, as the fixture's 18 px line is), a propeller or a trefoil; turned over a second it will
+  be a spinning fan. Empty or unfinished: no arrival notch. Its bare centre is some twelve pixels at play size.
+- bracket (form B; the faults of 12:15 PM stand): busy; level it is a bar and an equals sign; on the grass of
+  LA1 the tan sinks to a grey brown and the graphite carries the mark, as on land 8; land 4's floor is not here.
+
+NOT DONE:
+
+- No maker writes a neutral word yet (R71), so no ride lays one: every picture of a family is the dev page's
+  word on the rally. The families' own hazards (a Dead Fuse, a child spot, a Sand Ridge) are not seen.
+- The spot's arrival notch (GAME-PLAN-settings.md l.186; mark_paint.py l.375): not painted.
+- The aura's "under all danger marks" (ENEMIES-elites.md l.43) is the scene's order of the rows, not the
+  painter's; the painter lays where the scene lists it.
+- No whole proof on main (after T31); no still of B on land 4's floor (no floor yet); the first head of a
+  coming cue beyond `size2` waits for the scene's next rev.
+- The bracket word on a shape that is no lane (a circle, a ring, a wedge) is the rim in pieces, as MARKS 14:
+  the plan words a bracket for the ridge alone.
+
+QUESTIONS, each with my pick:
+
+1. The aura's colour: the plan says "warm bone-gold" (ENEMIES-elites.md l.43) and the data holds no such
+   value for a cue; gold is the elite's coming cue. PICK: the cue's off-white until a value stands in the
+   data by name; then the colour is one line (paint.ts, warning).
+2. The spot's notch. PICK: none in code paint; if it must be, it is a picture of the effects' part, or the
+   line of the spot is thinned to hold it (a pick of yours).
+3. A circle's word on a lane, a ring or a wedge. PICK: the look's own rim, said once, never thrown.
+4. The spark's growth on a tell of six pictures. PICK: keep (from a third to the whole).
+5. Still open from MARKS 14: the interface's elite marker over the gold cue (asked of the screens agent).
 
 ## After MARKS 14 (Dec 3, 2026, 12:10 to 12:20 PM MT): the bracket in two forms at four angles, for the lead's choice
 
