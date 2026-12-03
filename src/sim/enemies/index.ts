@@ -24,7 +24,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, leaveSnag, snagsWhereShotsEnd } from './landrule';
-import { anyRuleEnds, rulesDied, rulesEnded, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
@@ -62,6 +62,8 @@ interface Ai {
   hz: number;
   /** 1 from a pair's first rush that a solid or a root stopped short until its recovery ends; absent on any other. */
   cutShort?: number;
+  /** The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own. */
+  ruleStep?: number;
   /** A rally: the tick its link ends, the body that linked it, and whether its next Graze strike is raised. */
   rallyUntil: number;
   rallyBy: number;
@@ -570,6 +572,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   const ai = aiOf(e);
   if (ai.place === undefined || hand?.places === true) return;
   if (ai.st === 'tell') return;
+  // A land rule's step carries the body on this tick (LandRule.step): the place it took is kept.
+  if (ai.ruleStep === state.clock.tick) return;
   if (hand) {
     if (ai.st === 'strike' && (!hand.card || classOrNone(hand.card(ctx, e)) !== 'none')) return;
     if (hand.keeps?.(state, ctx, e) === true) return;
@@ -1031,6 +1035,9 @@ function standStill(state: State, e: Enemy): void {
   const tick = state.clock.tick;
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
+  // A land rule's step that the hold caught stands with the body (Fae Glamour, l.595, "Freeze pauses a
+  // regular or elite's step at its current pose and progress"): its place is kept through the hold.
+  if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
   const h = hazardOf(state, ai);
   if (h && h.phase !== 'spent') {
     h.liveAt += 1;
@@ -1109,7 +1116,7 @@ function cardEnded(state: State, ctx: Ctx, e: Enemy, card: CardDef, blocked: boo
 }
 
 /** One tick of one body of the module's own cards: its machine and its motion. `active` counts the attacks in progress by card name. */
-function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>): void {
+function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>, host: Host): void {
   const ai = aiOf(e);
   const tick = state.clock.tick;
   const dt = 1 / ctx.data.stepHz;
@@ -1203,12 +1210,36 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     return;
   }
 
+  // A land rule's step carries the body (LandRule.step; Fae Glamour, l.594): no card, no pursuit; "the real
+  // carrier stays hittable, but causes no body touch" (l.595); the place it holds stays its own.
+  if (rulesStep(state, ctx, host, e)) {
+    e.contact = false;
+    ai.ruleStep = tick;
+    return;
+  }
+  // A land rule marches the body (LandRule.march; Geometric Formation, l.606): its touch stands.
+  if (rulesMarch(state, ctx, host, e)) return;
+
   // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
   if (grace && onScreen(state, e) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
+      // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.593, "test
+      // the fully formed copy's position first, rather than requiring the original feet to be in range").
+      if (anyRuleStarts() && rulesStart(state, ctx, host, e, () => {
+        const from = aim(state, e, next, false, solids);
+        return from ? cardLaid(state, ctx, e, next, from) : null;
+      })) {
+        // The rule waits (for a place: "keep approaching with the copy and try again normally"): no card
+        // on this tick, the pursuit goes on.
+        if (ai.place === undefined) break;
+        // The rule took the place and began a step: nothing more on this tick.
+        e.contact = false;
+        ai.ruleStep = tick;
+        return;
+      }
       const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
@@ -1255,7 +1286,19 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   }
   // The touch: the module's rule; a hand only takes it away (a strike, a dive, a body under the ground).
   e.contact = mayTouch(state, ctx, e);
+  // A land rule's step carries the body (LandRule.step; Fae Glamour, l.594): the hand is not asked, the body
+  // gives no touch (l.595) and the place it holds stays its own.
+  if (rulesStep(state, ctx, host, e)) {
+    e.contact = false;
+    ai.ruleStep = tick;
+    return;
+  }
   const says = hand.think(state, ctx, e, host);
+  // A step a rule began on this tick (LandRule.start, through Host.ruleStart): as above.
+  if (ai.ruleStep === tick) {
+    e.contact = false;
+    return;
+  }
   // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
   if (ai.st === 'strike') e.contact = false;
   if (says === 'busy' || e.gone) return;
@@ -1365,6 +1408,16 @@ export function hostOf(state: State, ctx: Ctx): Host {
     perish: (e: Enemy): void => fall(state, ctx, e, false),
     escape: (e: Enemy): void => enemies.remove(state, ctx, e.id, 'silent'),
   };
+  // The land rules' say of a hand's aim and of its start: lent only while a rule of the list has one.
+  if (anyRuleAims()) host.aim = (e: Enemy, heading: string, plain: Vec): Vec | null => rulesAim(state, ctx, host, e, heading, plain);
+  if (anyRuleStarts()) {
+    host.ruleStart = (e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step' => {
+      if (!rulesStart(state, ctx, host, e, ready)) return 'none';
+      if (aiOf(e).place === undefined) return 'wait';
+      aiOf(e).ruleStep = state.clock.tick;
+      return 'step';
+    };
+  }
   return host;
 }
 
@@ -1589,7 +1642,7 @@ export const enemies: EnemiesModule = {
         const def = bodyDef(ctx.data, e.body, e.form);
         const hand = hands[i];
         if (hand) thinkHand(state, ctx, e, def, hand, host);
-        else think(state, ctx, e, def, active);
+        else think(state, ctx, e, def, active, host);
       });
       const mine = all.filter((e) => !e.gone);
       separate(ctx, mine);
