@@ -192,10 +192,12 @@ function washProof(row: string, n: number, marked: boolean, texture = false): { 
  * wall crosses or has inside nearer than way_out_clear_L, the nearest to the would-be wall first; `inside`
  * counts the solids whole inside it. A ring slid to the nearest free spot has its prop at the very limit,
  * so a crossing no deeper than the rules' own rounding is read from `depthL`, not from `side`. Null where
- * no fight with a ring stands. It reads the state and writes nothing.
+ * no fight with a ring stands. `stripL` is the top HUD strip the rules were told of, in L at this tick's
+ * zoom (work/CAMERA.md, rule 4: a ring that fits is shown half of it under the view's middle). It reads
+ * the state and writes nothing.
  */
 function ringSpot(): null | {
-  stage: string; locked: boolean; tick: number; r: number; rPx: number; zoom: number; clearL: number;
+  stage: string; locked: boolean; tick: number; r: number; rPx: number; zoom: number; clearL: number; stripL: number;
   wall: Spot; shown: Spot; knight: Spot; view: Spot; inside: number;
   atWall: { id: number; class: string; x: number; y: number; px: number; py: number; roundKnight: Side | 'clear'; side: Side | 'outside'; gapL: number; depthL: number }[];
 } {
@@ -223,7 +225,7 @@ function ringSpot(): null | {
   }
   atWall.sort((p, q) => p.gapL - q.gapL || q.depthL - p.depthL);
   return {
-    stage: fight.stage, locked: ring.locked, tick: st.clock.tick, r: ring.r, rPx: ring.r * k, zoom: zoomOf(st), clearL,
+    stage: fight.stage, locked: ring.locked, tick: st.clock.tick, r: ring.r, rPx: ring.r * k, zoom: zoomOf(st), clearL, stripL: v.base.hudTop * v.zoom,
     wall: spot(ring.x, ring.y), shown: spot(shown.x, shown.y), knight: spot(st.rider.pos.x, st.rider.pos.y), view: spot(v.x, v.y), inside, atWall,
   };
 }

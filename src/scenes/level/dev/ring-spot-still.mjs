@@ -13,7 +13,16 @@
 //                                                            `behind`, the tick the shown ring is farthest from the
 //                                                            spot it glides to; `last`, the warning's last tick
 // A tick is named by its count after the warning's first tick (+1 is the first one read).
-//   --seeds 1,2,3 (1 to 8 where none is given)               --windows wide (wide where none is given)
+//   --seeds 1,2,3 (1 to 8 where none is given)               --windows wide,ipad (wide where none is given)
+//   --hud                                                    the run is started with the top HUD strip's share of the
+//                                                            window as the screens compose it (src/ui/hud-top.ts), as
+//                                                            the app starts it, and the scene with the window's pixels
+//                                                            of a point (src/scenes/test/plan-values.json): the rules'
+//                                                            camera then shows a ring's middle at the middle of what
+//                                                            the strip leaves clear (work/CAMERA.md, rule 4), so the
+//                                                            view's middle stands above the shown ring's by half the
+//                                                            strip. Without it no strip is told and a point is a pixel
+//                                                            (the stills of SCENE 24); its files carry `-hud`
 // The marks on a still are this script's own, laid over the picture after it is drawn; nothing of them is
 // in the game:
 //   a black slanted cross, white rimmed   the middle of the ring as it is shown (BossFight.ringShown as the scene
@@ -44,6 +53,8 @@ const a = args();
 const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`ring spot: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const hud = Boolean(a.hud);
+const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8'));
 const seeds = typeof a.seeds === 'string' ? a.seeds.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8];
 const settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
 const number = (key) => { const v = settings[key]?.value; if (typeof v !== 'number') throw new Error(`src/data/settings.json has no number "${key}"`); return v; };
@@ -85,10 +96,14 @@ try {
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       await page.goto(base + PAGE);
       await page.waitForFunction(() => Boolean(window.sceneDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the dev page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+      // The strip's share of the window and the pixels of a point, as the app has them (--hud); else none and one.
+      const share = hud ? await page.evaluate(() => window.sceneDev.composedHudShare()) : 0;
+      const pxPerPt = hud ? plan.windows[name].deviceScale : 1;
       // The first ride: every tick of the warning read, none drawn for the still.
-      const ticks = await page.evaluate(([s, step]) => {
+      const ticks = await page.evaluate(([s, step, h, d]) => {
         const dev = window.sceneDev;
-        dev.startRun('computer', s);
+        dev.startRun('computer', s, h);
+        dev.pointScale(d);
         const rows = [];
         let ride = dev.rideTo('bossWarning', step);
         for (;;) {
@@ -97,7 +112,7 @@ try {
           rows.push(spot);
           ride = dev.rideTo('bossWarning', step);
         }
-      }, [seed, tickS]);
+      }, [seed, tickS, share, pxPerPt]);
       const rows = ticks.rows;
       if (rows.length === 0 || ticks.end !== 'reached') { failed = true; console.error(`ring spot: ${name} seed ${seed}: the warning was not ridden (${ticks.end}, ${rows.length} ticks)`); await context.close(); continue; }
       // The warning's first tick is the one before the first read (rideTo stops a tick after it sees the warning).
@@ -105,6 +120,7 @@ try {
       const gap = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
       // A tick at a time: the ride's step is one tick of the rules.
       const oneTick = rows.every((r, i) => r.tick === first + 1 + i);
+      const span = (list) => (list.length ? [Math.min(...list), Math.max(...list)] : []);
       const most = (f) => rows.reduce((best, r) => (f(r) > f(best) ? r : best), rows[0]);
       const slid = most((r) => gap(r.wall, r.knight));
       const behind = most((r) => gap(r.shown, r.wall));
@@ -115,7 +131,7 @@ try {
       const rested = rows.filter((r) => gap(r.shown, r.wall) <= knightStep && gap(r.wall, r.knight) > 0);
       const rest = rested.length ? rested.reduce((best, r) => (gap(r.wall, r.knight) > gap(best.wall, best.knight) ? r : best), rested[0]) : null;
       const seedFact = {
-        window: name, width, height, seed, firstTickOfTheWarning: first, ticksRead: rows.length, lockedAtTick: ticks.lockedAt, oneTickAStep: oneTick, zoomAtTheEnd: round(rows[rows.length - 1].zoom), ringRadiusL: rows[0].r, wayOutClearL: rows[0].clearL,
+        window: name, width, height, seed, hudTopShare: share, pxPerPt, firstTickOfTheWarning: first, ticksRead: rows.length, lockedAtTick: ticks.lockedAt, oneTickAStep: oneTick, zoomAtTheEnd: round(rows[rows.length - 1].zoom), ringRadiusL: rows[0].r, wayOutClearL: rows[0].clearL,
         ticksTheRingWouldLockOffTheKnight: rows.filter((r) => gap(r.wall, r.knight) > 0).length,
         farthestWouldLockFromKnightL: round(gap(slid.wall, slid.knight)), atTick: slid.tick - first,
         farthestShownFromWouldLockL: round(gap(behind.shown, behind.wall)), behindAtTick: behind.tick - first,
@@ -125,6 +141,11 @@ try {
         largestStepOfTheKnightL: round(knightStep),
         // The camera after its ease: the middle of the view against the shown ring's middle.
         ticksAfterTheEase: eased.length, farthestViewFromShownAfterTheEaseL: eased.reduce((m, r) => Math.max(m, gap(r.view, r.shown)), 0),
+        // The same by its two ways, the least and the most of each (y grows down: a view above the ring is less than 0), and the view against the knight.
+        viewLessShownAfterTheEaseL: { x: span(eased.map((r) => r.view.x - r.shown.x)), y: span(eased.map((r) => r.view.y - r.shown.y)) },
+        // Rule 4 of work/CAMERA.md: a ring that fits is shown half the strip under the view's middle. What is left of y when that half is added: 0 where the rule holds to the last bit.
+        viewLessShownPlusHalfTheStripAfterTheEaseL: span(eased.map((r) => r.view.y - r.shown.y + r.stripL / 2)),
+        farthestViewFromKnightAfterTheEaseL: eased.reduce((m, r) => Math.max(m, gap(r.view, r.knight)), 0),
         // Rule 2 by this page's own measure: a pocket round the knight is what slides the ring; at the would-be
         // spot the deepest the wall is in a prop, and the least gap of a prop whole inside it to the wall.
         ticksWithAPocketRoundTheKnight: pocketTicks.length, ofThoseTheRingWouldLockOffTheKnight: pocketTicks.filter((r) => gap(r.wall, r.knight) > 0).length,
@@ -133,7 +154,7 @@ try {
         leastGapInsideTheWouldBeWallL: rows.reduce((m, r) => Math.min(m, ...r.atWall.filter((so) => so.side === 'inside').map((so) => so.gapL)), Infinity),
         stills: [],
       };
-      console.log(`ring spot: ${name} seed ${seed}: the warning from tick ${first}, ${rows.length} ticks read after it, locked at tick ${ticks.lockedAt}${oneTick ? '' : ' (NOT a tick a step)'}; would lock off the knight on ${seedFact.ticksTheRingWouldLockOffTheKnight} ticks, at most ${seedFact.farthestWouldLockFromKnightL} L (tick +${seedFact.atTick}); shown behind the would-be spot at most ${seedFact.farthestShownFromWouldLockL} L (tick +${seedFact.behindAtTick}); largest step a tick: shown ${seedFact.largestStepOfTheShownRingL} L, would-be spot ${seedFact.largestStepOfTheWouldLockSpotL} L, knight ${seedFact.largestStepOfTheKnightL} L; view to shown after the ease at most ${seedFact.farthestViewFromShownAfterTheEaseL} L over ${eased.length} ticks; a pocket round the knight on ${seedFact.ticksWithAPocketRoundTheKnight} ticks (the ring off him on ${seedFact.ofThoseTheRingWouldLockOffTheKnight} of them; off him with no pocket on ${seedFact.ticksOffTheKnightWithNoPocketRoundHim}); at the would-be spot the wall at most ${seedFact.deepestTheWouldBeWallIsInAPropL} L deep in a prop, a prop inside at least ${seedFact.leastGapInsideTheWouldBeWallL} L from it (way_out_clear_L ${rows[0].clearL})`);
+      console.log(`ring spot: ${name} seed ${seed}: the warning from tick ${first}, ${rows.length} ticks read after it, locked at tick ${ticks.lockedAt}${oneTick ? '' : ' (NOT a tick a step)'}; would lock off the knight on ${seedFact.ticksTheRingWouldLockOffTheKnight} ticks, at most ${seedFact.farthestWouldLockFromKnightL} L (tick +${seedFact.atTick}); shown behind the would-be spot at most ${seedFact.farthestShownFromWouldLockL} L (tick +${seedFact.behindAtTick}); largest step a tick: shown ${seedFact.largestStepOfTheShownRingL} L, would-be spot ${seedFact.largestStepOfTheWouldLockSpotL} L, knight ${seedFact.largestStepOfTheKnightL} L; view to shown after the ease at most ${seedFact.farthestViewFromShownAfterTheEaseL} L over ${eased.length} ticks (x ${seedFact.viewLessShownAfterTheEaseL.x.join(' to ')}, y ${seedFact.viewLessShownAfterTheEaseL.y.join(' to ')}, y with half the strip added ${seedFact.viewLessShownPlusHalfTheStripAfterTheEaseL.join(' to ')}; view to knight at most ${round(seedFact.farthestViewFromKnightAfterTheEaseL)} L; top HUD share ${share}, zoom at the end ${seedFact.zoomAtTheEnd}); a pocket round the knight on ${seedFact.ticksWithAPocketRoundTheKnight} ticks (the ring off him on ${seedFact.ofThoseTheRingWouldLockOffTheKnight} of them; off him with no pocket on ${seedFact.ticksOffTheKnightWithNoPocketRoundHim}); at the would-be spot the wall at most ${seedFact.deepestTheWouldBeWallIsInAPropL} L deep in a prop, a prop inside at least ${seedFact.leastGapInsideTheWouldBeWallL} L from it (way_out_clear_L ${rows[0].clearL})`);
       if (!oneTick) failed = true;
       facts.push(seedFact);
       if (seedFact.ticksTheRingWouldLockOffTheKnight === 0 && !a.all) { await context.close(); continue; }
@@ -141,7 +162,7 @@ try {
       // One still a tick: where two of the names fall on one tick it carries both.
       const named = [...(rest ? [['rest', rest.tick - first]] : []), ['behind', behind.tick - first], ['last', rows.length]];
       const wanted = [...new Set(named.map(([, n]) => n))].sort((p, q) => p - q).map((n) => [named.filter(([, m]) => m === n).map(([label]) => label).join('-'), n]);
-      await page.evaluate(([s]) => { window.sceneDev.startRun('computer', s); }, [seed]);
+      await page.evaluate(([s, h, d]) => { window.sceneDev.startRun('computer', s, h); window.sceneDev.pointScale(d); }, [seed, share, pxPerPt]);
       let ridden = -1;
       for (const [label, n] of wanted) {
         const seconds = ridden < 0 ? n * tickS : (n - ridden) * tickS;
@@ -184,7 +205,7 @@ try {
         const same = JSON.stringify(s) === JSON.stringify(rows[n - 1]);
         if (!same) { failed = true; console.error(`ring spot: ${name} seed ${seed}: the tick +${n} of the second ride is not the first ride's`); }
         const bytes = pngBytes(got.url);
-        const file = `${OUT}/ring-spot-${name}-seed${seed}-${label}.${STILL_KIND}`;
+        const file = `${OUT}/ring-spot-${name}${hud ? '-hud' : ''}-seed${seed}-${label}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
         const still = {
           file, sha256: createHash('sha256').update(bytes).digest('hex'), tickOfTheWarning: n, clockS: round(got.ride.clockS), stage: s.stage, locked: s.locked, zoom: round(s.zoom), shake: got.shake, sameAsTheFirstRide: same,
@@ -199,7 +220,7 @@ try {
       await context.close();
     }
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS${hud ? '-hud' : ''}${typeof a.windows === 'string' ? `-${names.join('-')}` : ''}.json`), JSON.stringify(facts, null, 2) + '\n');
 } finally {
   await browser.close();
   await server.close();
