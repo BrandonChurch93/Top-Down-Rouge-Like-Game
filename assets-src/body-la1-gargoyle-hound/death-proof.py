@@ -6,9 +6,9 @@ the bodies'; the flash, the sparks, the dust, the splinters and the blood or gri
 Run: node src/world/bodies/dev/still.mjs --seed <seed> --death <second>     (in each of the two trees)
      python3 assets-src/body-la1-gargoyle-hound/death-proof.py <settled> <as it stands> <EN1 sheet> <FX7-1> <words>
 
-  <settled>       the folder that holds DEATH.json and its stills of the tree where the scene no longer lays its
-                  stand-in burst over a painted death and the effects' burst is named
-  <as it stands>  the same of this rev alone (the scene's stand-in burst lies over the painted death)
+  <settled>       the folder that holds DEATH.json and its stills of the tree where the effects' burst is named
+                  (this rev with the effects' branch merged in a scratch tree, never pushed)
+  <as it stands>  the same of this rev alone (no painter answers for the burst: the scene lays its stand-in)
   <words>         what the settled tree was, for the file's name (the revs merged)
 
   a sheet a window (JPEG, quality 92). Upper block, the settled tree: the place of the death at four moments,
