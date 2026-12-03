@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 11:30 AM MT. Main merged into both branches; the one whole run is running; a first run of mine was stopped, my fault
+
+MERGED (MEASURED). `origin/main` 34a176cf is merged into `agent/parts` as b9c6b589 and into `agent/phase2-map` as 4bddea64, each a merge commit that ends with the trailer once (MEASURED by `git log -1 --format=%B | grep -c Co-authored-by`: 1 and 1), both pushed. `package.json` and `package-lock.json` did not move in the merge.
+
+MEASURED on b9c6b589 at 11:22 AM MT, each niced: `npx tsc --noEmit` exit 0; `npx vitest run tests/tools/parts.test.ts` 1 file, 17 passed; `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0 (`dist` 2,782 files, 73,300,850 bytes; paths not relative 0; outside addresses 0).
+
+THE WHOLE RUN. Started 11:22:43 AM MT on b9c6b589 (`nice -n 15 npm test`), still running at this push: 45 files done at 11:29 AM MT, none red. Its counts go into rev 8 and the mail, not here.
+
+A FAULT OF MINE. A first whole run (11:07 to 11:20 AM MT) was stopped by me at 49 files with 5 files red, all by a test's time limit (`marks.test.ts`, `piece.test.ts`, `bots/run.test.ts`, the real runs of the Iron Bulwark and the Censer). I had started my own scripts beside it, not niced, and they took the cores from the niced workers. It is no measure of the tree and is counted nowhere. Nothing heavy of mine runs beside the second run.
+
+THE MACHINE (MEASURED at 11:22 AM MT, before the second run): `nproc` 4; load average 1.39 with nothing of mine running; `ps` shows no process of another agent. So this sandbox does not look like the trial's two-core machine (my inference, not a statement of the lead's). I keep to one niced whole run a rev all the same.
+
+NOT DONE at this push: rev 8's cut (the store's last run: 421 open of 601 ids, on 34a176cf), the mail, the owners' rows. No report has been read since 10:58 AM MT.
+
 ## Dec 3, 2026, 11:06 AM MT. T31 LANDED (the lead's mail of 11:02 AM MT); nine reports and the status read since 10:40; 20 rows new; one slip of the 10:40 block set right
 
 MAIN (MEASURED, fetched 11:05 AM MT). `origin/main` is 34a176cf: T31's landing 2b954df4 (pushed 11:01 AM MT, STATED by the lead) and one merge after it that moves two files of `references/drafts/` alone (MEASURED by `git diff --name-only 2b954df4 origin/main`). All 14 revs of t31's list are ancestors of it (MEASURED by `git merge-base --is-ancestor`, 14 of 14); the riders' cd68b42f and the judged rides' ef68ebf5 are not ancestors: taken by path in f2a668cf (STATED by its message and the lead's mail). Trial t32 started 11:01 AM MT with 30 revs (STATED by the lead). NOT YET DONE by me at this push: the merge of main into my two branches, the one whole run, rev 8's cut. They follow this push, in that order.
