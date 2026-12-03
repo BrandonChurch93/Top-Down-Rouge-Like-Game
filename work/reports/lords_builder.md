@@ -5,8 +5,18 @@ the plan or of a mail; UNKNOWN means neither.
 
 ## Rev 10, LORD BEATS and LORD 009 2, Dec 3, 2026: a lord's attacks say their beats, his marks their ends
 
-The rev's hash and the whole run's counts are in the mail to the lead (the report is in the commit it would
-have to name). ON THE BRANCH: d47708a8 (LORD BEATS, pushed 5:13 AM MT) and the commit after it. It touches
+THE REV: 49b3933c (this report's last words are in the commit after it, which changes this file alone).
+MEASURED on 49b3933c, a second tree of this clone, 5:33 to 5:42 AM MT (begun before the lead's word of 5:40
+AM MT that no whole run goes beside a trial; none since):
+- `npm test` exit 0: plan-values --check equal, tsc 0, vitest 349 files passed, 0 failed; 4,724 tests passed,
+  0 failed, 91 skipped, 11 todo (Rev 9: 347 files, 4,688; the two files more are beats.test.ts and
+  shown.test.ts).
+- `npm run build` exit 0: dist/ 703 files, 18,557,122 bytes.
+- merged over trial/t28 001e0d06 in a scratch, never pushed (the trial's tree holds B INSIDE and L2's lords):
+  clean by git, tsc 0, tests/sim/boss/lords with tests/engine-math.test.ts 37 files, 543 passed, 0 failed;
+  land 2's test of rule 8 (b) took 3,647 ms there with the trial running beside it, under its named limit.
+
+ON THE BRANCH: d47708a8 (LORD BEATS, pushed 5:13 AM MT), a5103d90, 49b3933c. It touches
 src/sim/boss/lords/ (the new beats.ts; frame.ts) and tests/sim/boss/lords/ (the new beats.test.ts and
 shown.test.ts; hold.test.ts, over-ride.test.ts, ride-suite.ts) and nothing else. No merge of main since
 08aa13e8 (main 4d7e88cd).
