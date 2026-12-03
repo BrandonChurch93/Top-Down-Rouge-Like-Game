@@ -1,0 +1,224 @@
+{
+ "screen": "Title, first_ride_cannot_save",
+ "screen_id": "title",
+ "shape": "computer",
+ "proposals": [
+  "The Title's painting is a marked placeholder at the whole picture and the rider is a layer of his own over it, whole in the room the lettering and the actions leave him: made smaller where the room is lower than he is, never cut by a card, and not under 0.5 of his size on the shape. Why: no clean Title painting exists (each has its buttons painted in), and Main must show the look that is equipped (M5, M7), which a painted-in rider cannot."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1920 x 1080 px",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1920 x 1080 px",
+     "box": [
+      864.0,
+      153.0,
+      912.0,
+      76.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 26,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    938.0,
+    303.5,
+    908.0,
+    622.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    233.5,
+    153.0,
+    425.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      249.5,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      156.5,
+      0.0,
+      112.0,
+      112.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        29.0,
+        28.0,
+        53.5,
+        56.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    48.0,
+    265.0,
+    796.0,
+    124.0
+   ],
+   "style": "title",
+   "size": 103.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    87.0,
+    400.0,
+    718.0,
+    24.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "Settings",
+   "box": [
+    1796.0,
+    153.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 38.0
+  },
+  {
+   "name": "RIDE",
+   "box": [
+    48.0,
+    444.0,
+    796.0,
+    162.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 80.0,
+   "scales": false,
+   "kind": "hero_title",
+   "text_key": "menu.title.ride"
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    48.0,
+    48.0,
+    1824.0,
+    94.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      20.0,
+      28.0,
+      1304.0,
+      38.5
+     ],
+     "style": "label",
+     "size": 32,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 30.5,
+     "gap": 5.5,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      1344.0,
+      11.0,
+      211.0,
+      72.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 34.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      1566.0,
+      11.0,
+      238.0,
+      72.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 34.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { ticksOf } from '../../../src/sim/index';
-import { STAYS, bind, hasRule, momentOf, ruleKey, ruleMoment, screens } from '../../../src/ui/binders/land_rules';
+import { FADES, STAYS, bind, hasRule, momentOf, ruleKey, ruleMoment, screens, shareAt } from '../../../src/ui/binders/land_rules';
 import { BINDERS } from '../../../src/ui/bound';
 import { ruleMetAt } from '../../../src/ui/run-moments';
 import { hasWords, words } from '../../../src/ui/words';
@@ -16,6 +16,7 @@ const files = everyFile(SCREEN);
 const RULED = LANDS.filter(hasRule);
 const PLAIN = LANDS.filter((land) => !hasRule(land));
 const stays = ticksOf(settingNumber(STAYS));
+const fades = ticksOf(settingNumber(FADES));
 const stateOn = (land: number) => rideOn(startOn(land)).state;
 const rules = (elements: Parameters<typeof wordFaults>[0]): string[] => [...showing(elements)].filter((el) => el.text_key !== undefined && /land_rule/.test(el.text_key)).map(said);
 
@@ -64,6 +65,35 @@ describe('the binder of the land\'s rule', () => {
     for (const land of PLAIN) {
       const state = stateOn(land);
       expect(momentOf(state, uiWith({ landRuleMetAt: state.clock.tick }))).toBeNull();
+    }
+  });
+
+  it('stands whole, then fades evenly over land_rule_caption_fade_s, the last of its stay, and is gone at the stay\'s end', () => {
+    expect(fades).toBeGreaterThan(0);
+    expect(fades).toBeLessThan(stays);
+    for (const land of RULED) {
+      const state = stateOn(land);
+      const met = state.clock.tick + stays;
+      expect(shareAt(met, met)).toBe(1);
+      expect(shareAt(met + stays - fades, met)).toBe(1);
+      expect(shareAt(met + stays, met)).toBe(0);
+      for (let tick = met + stays - fades + 1; tick < met + stays; tick += 1) {
+        expect(shareAt(tick, met)).toBeLessThan(shareAt(tick - 1, met));
+        expect(shareAt(tick, met)).toBeCloseTo((met + stays - tick) / fades);
+      }
+      const plateOf = (elements: typeof files[number]['file']['elements']) => [...showing(elements)].find((el) => (el.children ?? []).some((k) => k.text_key === ruleKey(land)))!;
+      for (const { file } of files.filter((f) => f.moment === ruleMoment(land))) {
+        const composed = plateOf(file.elements).opacity ?? 1;
+        const at = (tick: number) => {
+          const elements = structuredClone(file.elements);
+          bind(elements, { screen: SCREEN, state: atTick(state, tick), ui: uiWith({ landRuleMetAt: met }), file });
+          return plateOf(elements).opacity ?? 1;
+        };
+        expect(at(met)).toBe(composed);
+        const tick = met + stays - Math.floor(fades / 2);
+        expect(at(tick)).toBeCloseTo(composed * shareAt(tick, met));
+        expect(at(tick)).toBeLessThan(composed);
+      }
     }
   });
 

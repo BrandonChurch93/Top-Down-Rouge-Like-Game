@@ -9,7 +9,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { classOf, has, marked, num, tougher } from './reads';
 
 const ROLE = 'Plunderer';
@@ -95,6 +95,9 @@ export function fleeWay(view: State['view'], pos: Vec, rider: Vec, held: boolean
 }
 
 export const plunderer: Hand = {
+  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
+  planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (): string => KICK,
 
@@ -136,7 +139,9 @@ export const plunderer: Hand = {
     if (play.seenAt < 0 && past(state.view, e.pos) < e.radius) play.seenAt = tick;
     const eligible = play.seenAt >= 0 && tick >= play.seenAt + ctx.ticks(ctx.data.number('gold_runner_escape_s'));
     if (eligible && past(state.view, e.pos) >= e.radius) {
-      // Off the camera with its clock over: the escape is done, and pays nothing (l.486).
+      // Off the camera with its clock over: the escape is done, and pays nothing (l.486). Contract 3, V2
+      // (SOUND.md, E034, "A plunderer gets away").
+      ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'escape' });
       host.escape(e);
       return 'busy';
     }
@@ -155,7 +160,7 @@ export const plunderer: Hand = {
     // cone could not reach.
     const toRider = bearing(e.pos, rider, { x: 0 - way.x, y: 0 - way.y });
     const behind = 0 - (toRider.x * way.x + toRider.y * way.y) >= cos(radians(num(KICK, 'cone_deg')) / 2);
-    if (!play.kicked && play.seenAt >= 0 && gait !== 'Sprint' && d <= num(KICK, 'range_L') && behind && host.mayStart(e)) {
+    if (!play.kicked && play.seenAt >= 0 && gait !== 'Sprint' && d <= num(KICK, 'range_L') && behind && host.mayStart(e) && takePlace(host, e)) {
       play.kicked = true;
       // W3 (l.493): "The grounded exit bearing and warning lock together."
       lock(e, way);

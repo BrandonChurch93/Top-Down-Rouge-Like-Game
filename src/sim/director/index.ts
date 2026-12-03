@@ -8,7 +8,7 @@ import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject,
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
-import { SWEEP_EDGES, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
+import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 
 export * from './plan-of-level';
@@ -51,6 +51,35 @@ interface Kept extends JsonObject {
   ry: number;
 }
 
+/** A lesson's beat begins: its end and its role, and no first tell seen yet. */
+function beginLesson(state: State, ctx: Ctx, role: string): void {
+  const own = ownOf(state);
+  own.lessonUntil = state.clock.tick + ctx.ticks(lessonBeatS());
+  own.lessonRole = role;
+  delete own.lessonTold;
+}
+
+/**
+ * The first tell of the lesson (l.38, "the first clear lesson tell"): while the beat runs and none was seen,
+ * a body of the lesson's role that is no elite and whose card stands in its tell (Enemy.act, the contract's
+ * own field) is noted once, so that the note outlives the body. The role is new on the level ("The lesson
+ * slot itself may debut that role", l.646): no body of it stood in a tell before the beat.
+ * PICK (ENEMIES-behaviours.md l.38, "the first clear lesson tell", says nothing of what makes a tell clear):
+ * the first tell of the role that is under way in the beat, wherever its body stands. To undo: one more
+ * condition in the loop below (the body on the screen, for one).
+ */
+function noteLessonTell(state: State): void {
+  const own = ownOf(state);
+  if (own.lessonRole === undefined || own.lessonTold !== undefined || state.clock.tick >= own.lessonUntil) return;
+  for (const e of state.enemies) {
+    if (e.gone || e.role !== own.lessonRole || e.form === 'elite' || e.form === 'namedElite') continue;
+    if (e.act?.state === 'tell') {
+      own.lessonTold = state.clock.tick;
+      return;
+    }
+  }
+}
+
 /** The director's own bag (state.director.own). */
 interface Own {
   /** The budget of arrivals not yet spent, in bodies. */
@@ -60,6 +89,15 @@ interface Own {
   arrivals: number[];
   /** The tick the lesson beat ends (0 when none ran). The enemies read it for the Cut-in's lesson cap. */
   lessonUntil: number;
+  /**
+   * The lesson of the beat (ENEMIES-behaviours.md l.38, "Give the first clear lesson tell its reserved place";
+   * l.646, "The 18 s `lesson_beat_s` reserves the new role's first display and at most one active warning of
+   * that new role"): the new role, and the tick the first tell of a body of that role was seen under way in
+   * the beat. Absent before the level's first beat; `lessonTold` absent until that tell.
+   * The enemies read them for the reserved place (a stand-in, as `lessonUntil` is: the contract names no field).
+   */
+  lessonRole?: string;
+  lessonTold?: number;
   /** The live elites in arrival order. */
   elites: { id: number; slot: number }[];
   /** The elite slots that fell due and wait (a boss took priority, or a clear window). */
@@ -508,7 +546,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1, null, null, plan.dir);
   // The event-only lesson (l.648): the first sweep of the level that first meets the flock reserves the
   // lesson's beat.
-  if (body.first && book.block < 0) own.lessonUntil = state.clock.tick + ctx.ticks(lessonBeatS());
+  if (body.first && book.block < 0) beginLesson(state, ctx, SWEEP_ROLE);
   own.sweeps = noteSweep(book, state.clock.minute);
   delete own.sweepDue;
   return true;
@@ -643,6 +681,8 @@ export const director: DirectorModule = {
       return e !== undefined && !e.gone;
     });
 
+    noteLessonTell(state);
+
     // The elite slots that fall due are noted even while the clock is held: a boss takes priority (LR4).
     for (const slot of state.due.elites) {
       own.queue.push(slot);
@@ -660,7 +700,7 @@ export const director: DirectorModule = {
       const first = own.minute < state.clock.minute;
       own.minute = state.clock.minute;
       own.arrivals = plan.slots.map(() => 0);
-      if (plan.lessonBeat && first) own.lessonUntil = tick + ctx.ticks(lessonBeatS());
+      if (plan.lessonBeat && first) beginLesson(state, ctx, plan.slots[0]!.role);
     }
 
     // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.

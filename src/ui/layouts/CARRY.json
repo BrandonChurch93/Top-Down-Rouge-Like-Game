@@ -16,15 +16,21 @@
       "first_ride",
       "returning_main",
       "focus_ride",
-      "first_ride_starting"
+      "first_ride_starting",
+      "first_ride_cannot_save"
     ],
     "main_menu": [
       "saved",
-      "early_locked"
+      "early_locked",
+      "locked_row_tooltip",
+      "locked_row_tooltip_codex",
+      "view_victory",
+      "second_tab"
     ],
     "land_view": [
       "level_open",
-      "level_cleared"
+      "level_cleared",
+      "level_locked"
     ],
     "loadout": [
       "save_a",
@@ -108,6 +114,19 @@
       "defeat_standard",
       "defeat_boss_ring",
       "defeat_weapon_revealed"
+    ]
+  },
+  "_build_note": "The moments taken from the build's own composed files, pipeline/compose/layouts/ (G2's; the lead's BUILD-27), by screen. Each is not approved: its name says so and MANIFEST.json names each of its files `notApproved`. The day the planning approves one under its own name it moves by one line, from here to `screens`.",
+  "build": {
+    "title": [
+      "returning_cannot_save_not_approved",
+      "returning_other_tab_not_approved",
+      "first_ride_other_tab_not_approved"
+    ],
+    "main_menu": [
+      "cannot_save_not_approved",
+      "cannot_save_saved_not_approved",
+      "other_tab_not_approved"
     ]
   }
 }

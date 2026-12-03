@@ -32,6 +32,9 @@ const healing: RiderModule = {
 const AT: [number, Form][] = [[1, 'base'], [Math.ceil(cap / 2), 'base'], [cap, 'evolved']];
 
 /** A run that carries the line's weapon at the rank and form of a stage, far from every foe of the test's weapon. */
+/** The shapes a line said on the last tick that ran (state.shapes, contract 3). */
+const shapesOf = (fx: WeaponFixture, name: string) => fx.state.shapes.filter((s) => s.weapon === mutationId(name)).map((s) => s.shape);
+
 function line(name: string, stage: number): WeaponFixture {
   const [rank, form] = AT[stage - 1]!;
   const fx = weaponFixture(weaponOfLine(name), rank, form, { modules: { rider: healing } });
@@ -142,8 +145,11 @@ describe('Steel', () => {
     const far = still(fx, 0, -(radius! * pw.G) * 2);
     run(fx, 1);
     expect(near.status['push']).toBeUndefined();
+    expect(shapesOf(fx, 'steel')).toEqual([]);
     fx.state.stats.hitsTaken += 1;
     run(fx, 1);
+    // For the scene (contract 3, W1): the pulse's circle about the knight on the tick it goes off.
+    expect(shapesOf(fx, 'steel')).toEqual([{ kind: 'circle', x: fx.state.rider.pos.x, y: fx.state.rider.pos.y, r: radius! * pw.G }]);
     const asked = near.status['push'] as { x: number; y: number };
     expect(Math.hypot(asked.x, asked.y)).toBeCloseTo(pushL! * pw.f);
     expect(far.status['push']).toBeUndefined();
@@ -398,8 +404,11 @@ describe('Blight', () => {
     for (let i = 0; i < most! + 1; i++) near.push(still(fx, 0, -(body + ((reach - body) * (i + 1)) / (most! + 2))));
     run(fx, 1);
     expect(near.every((e) => marks(e).length === 0)).toBe(true);
+    expect(shapesOf(fx, 'blight')).toEqual([]);
     fx.state.stats.hitsTaken += 1;
     run(fx, 1);
+    // For the scene (contract 3, W1): the puff's circle about the knight on the tick it goes off.
+    expect(shapesOf(fx, 'blight')).toEqual([{ kind: 'circle', x: fx.state.rider.pos.x, y: fx.state.rider.pos.y, r: reach }]);
     expect(near.filter((e) => marks(e).length > 0).map((e) => e.id)).toEqual(near.slice(0, most).map((e) => e.id));
   });
 

@@ -8,7 +8,7 @@ import type { KitCardCode } from '../../../src/data/index';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
-import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -1005,7 +1005,32 @@ describe('the Runner\'s loop (l.550, l.552)', () => {
     expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'runner.opening_s')) + hold);
   });
 
-  it.todo('touching any number of caltrop patches is one Graze at most once a second, on one shared clock (l.157): waits for the contract to carry lingering ground\'s clock');
+  it('touching any number of the caltrop patches of one spill is one Graze at most once in lingering_ground_every_s, on one shared clock (l.158); another spill has a clock of its own', () => {
+    const f = fixture();
+    reach(f, 'caltrop');
+    behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'caltrop' });
+    const first = own(f).hazards.map((id) => hazardById(f, id));
+    expect(first.length).toBeGreaterThan(1);
+    // The rider's own reading of them: a hit when they go live, then one a clock's length, whatever he touches.
+    const hits = sharedClock(f, first);
+    const life = first[0]!.endAt - first[0]!.liveAt;
+    expect(hits).toBe(Math.ceil(life / f.ctx.ticks(n(f, 'lingering_ground_every_s'))));
+    // Another spill of the fight is another cast: its patches share a clock of their own.
+    const chase = chaser(f);
+    until(f, () => {
+      const o = own(f);
+      if (o.phase === 'tell' && o.attack === 'caltrop' && !o.hazards.includes(first[0]!.id)) return true;
+      if (o.phase === 'run' && o.step === placeOf(f, 'caltrop')) behindIt(f, kitCardNumber('R1', 'When', 'within_L') / 2);
+      else if (o.phase === 'rest' || o.phase === 'start') park(f);
+      else chase();
+      return false;
+    }, 'a second spill');
+    const second = own(f).hazards.map((id) => hazardById(f, id));
+    sharedClock(f, second);
+    expect(second[0]!.group).not.toBe(first[0]!.group);
+  });
 });
 
 // ---------------------------------------------------------------------------------------------------
