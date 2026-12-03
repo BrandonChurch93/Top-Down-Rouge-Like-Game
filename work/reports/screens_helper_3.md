@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE CURE MERGED, AND THE STILLS OF THE FIVE PAIRS (Dec 3, 2026, 8:54 AM MT)
+## THE CURE MERGED, AND THE STILLS OF THE FIVE PAIRS (Dec 3, 2026, 8:51 AM MT)
 
 Merge 27342707 of origin/agent/screens 83242668 (G's RESULTS 1: the seal's 24 files carried again from G2's
 mended source). MANIFEST.json moved by the merge only (G's). No file of mine changed by it.
