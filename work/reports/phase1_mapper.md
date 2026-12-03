@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 8:22 AM MT. The reports of 7:54 to 8:05 AM MT read to the end (25 moved, oldest first); rows laid by for rev 8; no rev, no mail
+
+Rev 8 waits for T30 LANDED (the lead, 7:12 and 8:01 AM MT). Main is not merged here. MEASURED at 8:19 AM MT by a fresh fetch: main is 6774b150 (717d0290 and two commits of `kit/` alone, 8:07 AM MT: PROGRESS.md, CLOCK.json, REQUESTS.md with R50 to R53 as rows); T30 has not landed.
+
+**The store at this minute** (not a rev): 348 open of 464 ids; the lead 125, nothing 114, another owner 66, not owed 23, Brandon 9, CONTRACT 4 8, the data 3, UNKNOWN 0. Against rev 7: 55 closed, 109 new, 67 moved.
+
+**No row found that would change t30's or t31's list.** What I looked for and MEASURED:
+
+- The trial's new `npm run seams` (T1, SEAMS 8f201431) is red on main 7fcf9876 by two commands (MEASURED by T1, 7:40 and 7:44 AM MT): hostcheck (M12.1, M12.2) and `tests/doorways/lost-context-check.mjs` (M12.7, two lines). Each has its cure in t30's list: hostcheck by G3 2b32fe11 (in f954bd63); the wide line by CORE 1's `renderer.resetState()` (in SAVES 8 c2cff537; MEASURED by V1 and K1, 3 of 3 runs each); the played line by K1's changed expect (in PACKS 0a0dfd2d; MEASURED by K1 on main with SAVES 8, 3 of 3 runs exit 0). UNKNOWN until T30 LANDED: the four commands on one tree with all three cures (nobody has run that).
+- E's note that `src/sim/boss/runner-la2.ts` l.121 breaks once `Hazard.shape` is widened: MEASURED by `git diff --name-only 7fcf9876 bda85a14 -- src/sim/contract` (no file) and by the diff of 198e022d's `types.ts` (no line of a shape): neither rev of t30 widens it. It is CONTRACT 3B's, after T30.
+- A's CONTRACT 3A5 198e022d names `wayOut?` and `tellWayOut?` on RiderModule (`src/sim/contract/modules.ts` l.315, l.323: MEASURED by `git show`), so B's WAY OUT 2 and the capture's reading in JUDGED 4 stand on words the contract holds once t30 lands. My UNKNOWN of 8:12 AM MT is closed.
+
+**MY FAULT, found by K1's report:** rev 7's O359 said K1's per-land load waits on nothing, "the door that loads the packs in a run is on main". MEASURED now by `rg createDoorways src` on main 7fcf9876's tree: the call stands in `src/app/doorways/index.ts` and `src/packs/proof/main.ts` alone. The row waits on G (the wiring of the door) and says so in rev 8.
+
+**Rows laid by from these reports** (each with its file in the store; the whole list is rev 8's)
+
+- I JUDGED 4 7b902373: 10 of 70 views set; the way-out reading built, all three rides "not read" yet; its whole test red once by `tests/config.test.ts` l.27, cured in e6c22a23 and not run whole again; `npm run replay` UNKNOWN; the eight rows that name the capture are JUDGED 5.
+- H RIDERS ON T29 4f7fb46f: the stand-in `keepAlive` is gone; tables and replays still T28's until RIDE T30.
+- E SIGNS A LA5 2 8f72dd8c: `loanAt` built (O195; G's call of it is O341); the four todos of names gone (O334); the chests' clear call gone.
+- S1 SOUND 9 and 10 58534f90: every attack name of the pairing is the data's and each boss's line an attack it owns; open: no `attackBeat`, `hazardEnded` or `weaponFired` is sent in the first level's ride, so no name is proved against a beat; three inherited giant moves not built (J).
+- T1 SEAMS; the walk needs about 2 GB free (T1's disk fell to 5.1 MB). V1 SAVES 8 on T29. K1 PACKS (O360 built; row 7 of the seams' ledger gains V1's command after SAVES 8 lands).
+- G CARRY 1, HUD SLOTS 1, CHEVRONS 1 6cbad24e: the banners on Title and Main built in part (O351); Resume's road not built (O350; G3's two binders are, edf31a9e); the chevron's glyph and a slot's picture stand in.
+- G3 f954bd63: the lords' phases name their attacks (O382; QUESTION to the lead: one new attack a phase or every card; its pick one); two faults of `src/ui/compose.ts` seen in its stills, G's own (new row, waits on nothing).
+- G2 SCREEN ROAD 4 f18e7d11 (O88 built, not approved by Brandon); STORE MEDALLION 1 (O76's arrows on the Store's weapons taken back by G2; t31); MAIN CARD 1; COMPOSER 5 (60 files of `land_view` differ in the `ref` line: the planning's own two names disagree on main).
+- Painters, all in WORLD 5 for t31 (STATED by the lead's mail of 8:01 AM MT): Q6 MARKS 6 (the cure of the `entry` throw; two more throws named; round ends of a swept shot not built); Q3B GIANTS CODES 1 and 2 (three tells drawn with another attack's keys on main until it lands); Q4 RIDER 7 (a third turn inside the second still pops; QUESTION with its pick, a line for REQUESTS); Q2 FLOOR 5 rev 3 (the switch); Q3 BODY CUTS; Q7 FX 7, 11, 12 (M12.8's ledger at the landing is the lead's).
+- From my own run of 7:36 to 7:51 AM MT: O294 and O118 closed; O119, O339, O52 worded anew.
+
+NOT DONE: rev 8 (waits for T30 LANDED: merge, one whole run, the list, the mails to owners of new rows that wait on nothing).
+
 ## Dec 3, 2026, 8:01 AM MT. Hostcheck fails on main since T29 (mailed, then my fault put right); my own whole run on 7fcf9876; eleven reports read anew (no rev)
 
 **Hostcheck (one row, gate M12; two mails to the lead, one to G3)**
