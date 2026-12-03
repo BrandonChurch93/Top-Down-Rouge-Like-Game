@@ -1,10 +1,10 @@
 // The marks on the ground (Q6): what the painters lay, read as true shapes (raster.ts).
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { settingNumber, settingWord } from '../../../src/data/index';
+import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
-import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, edgeLook, paintLook } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, paintLook } from '../../../src/world/marks/numbers';
 import { arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
 import { WARNING_ENTRY, type MarkSink } from '../../../src/world/marks/seam';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -522,6 +522,72 @@ describe('the seam to come', () => {
     const cueLit = recorder(point);
     arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), { ...cueLit.sink, highlightAttacks: true } as WorldSink);
     expect(cueLit.parts).toEqual(cue.parts);
+  });
+});
+
+// The plan's numbers of the paint, by the names the data gives them (DV18; kit/REQUESTS.md R31).
+describe('the numbers by their names', () => {
+  it('the wash and what the switch adds are the plan\'s per cent, as shares', () => {
+    const from = proseNumber('mark_fill_from_pct');
+    const release = proseNumber('mark_fill_release_pct');
+    expect(n.washFrom).toBeCloseTo(from / 100, 12);
+    expect(n.washFrom + n.washClimb).toBeCloseTo(release / 100, 12);
+    expect(release).toBeGreaterThan(from);
+    const high = paintNumbers(true);
+    expect(high.washFrom).toBeCloseTo((from + proseNumber('highlight_mark_fill_add_pct')) / 100, 12);
+    expect(high.washFrom + high.washClimb).toBeCloseTo((release + proseNumber('highlight_mark_fill_add_pct')) / 100, 12);
+    expect(high.highlightDarkPt).toBe(proseNumber('highlight_dark_rim_add_pt'));
+  });
+
+  it('the edges: the dark edge in L, the pale edge its share and its floor in points, the surround\'s floor in device pixels', () => {
+    expect(n.darkL).toBe(proseNumber('danger_border_L'));
+    expect(n.paleShare).toBe(proseNumber('pale_edge_dark_share'));
+    expect(n.palePt).toBe(proseNumber('pale_edge_min_pt'));
+    expect(n.surroundPx).toBe(proseNumber('front_surround_min_px'));
+    expect(n.surroundL).toBe(settingNumber('front_surround_L'));
+    // No screen: the width in L. A screen whose pixel is long in L: the floor in pixels holds.
+    expect(widths(n, 1 / 32).surround).toBe(n.surroundL);
+    expect(widths(n, 1 / 32, true, 0).surround).toBe(n.surroundL);
+    const fine = n.surroundL / n.surroundPx / 4;
+    expect(widths(n, 1 / 32, true, fine).surround).toBe(n.surroundL);
+    const coarse = (n.surroundL / n.surroundPx) * 3;
+    expect(widths(n, 1 / 32, true, coarse).surround).toBeCloseTo(n.surroundPx * coarse, 12);
+    expect(widths(n, 1 / 32, false, coarse).surround).toBeCloseTo(n.surroundPx * coarse, 12);
+    // The painter hands the sink's pixel on: a front on a coarse screen is laid with the wider surround.
+    const card = CARDS.lane!;
+    const plain = recorder(1 / 32);
+    paintDanger(card, 0.4, false, plain.sink);
+    const wide = recorder(1 / 32);
+    paintDanger(card, 0.4, false, { ...wide.sink, pixelL: coarse } as WorldSink);
+    expect(wide.parts).not.toEqual(plain.parts);
+    const same = recorder(1 / 32);
+    paintDanger(card, 0.4, false, { ...same.sink, pixelL: fine } as WorldSink);
+    expect(same.parts).toEqual(plain.parts);
+  });
+
+  it('the fronts: the Disk\'s and the Cone\'s laws, the Cone\'s side, the plan\'s strength of the core', () => {
+    const d = { from: proseNumber('disk_front_from'), run: proseNumber('disk_front_run'), of: proseNumber('disk_front_of') };
+    const c = { from: proseNumber('cone_front_from'), run: proseNumber('cone_front_run'), of: proseNumber('cone_front_of') };
+    for (const t of [0, 0.25, 0.5, 1]) {
+      expect(diskShare(t)).toBeCloseTo((d.from + d.run * t) / d.of, 12);
+      expect(coneShare(t)).toBeCloseTo((c.from + c.run * t) / c.of, 12);
+    }
+    expect(diskShare(-1)).toBe(diskShare(0));
+    expect(coneShare(2)).toBe(coneShare(1));
+    expect(coneShare(1)).toBeCloseTo(1, 12);
+    expect(n.coneSideRad).toBeCloseTo((proseNumber('cone_arc_side_deg') * Math.PI) / 180, 12);
+    try {
+      expect(paintLook('plan')).toBe('plan');
+      expect(paintNumbers().coreStrength).toBe(proseNumber('core_stroke_strength'));
+    } finally {
+      paintLook('approved');
+    }
+  });
+
+  it('the neutral cue\'s two colours are the settings\'', () => {
+    expect(NEUTRAL.outer).toBe(parseInt(settingWord('neutral_cue_outer_rgb').slice(1), 16));
+    expect(NEUTRAL.inner).toBe(parseInt(settingWord('neutral_cue_inner_rgb').slice(1), 16));
+    expect(NEUTRAL.outer).not.toBe(NEUTRAL.inner);
   });
 });
 

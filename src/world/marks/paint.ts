@@ -47,14 +47,17 @@ export interface Widths { readonly dark: number; readonly pale: number; readonly
 /**
  * `danger`: a mark that hurts (GAME-PLAN-settings.md l.44: `Highlight enemy attacks` "widens every danger
  * mark dark outer rim"); false for a neutral cue and the boss's ring, which the switch does not widen.
+ * `pixelL`: the length of one device pixel in L (the sink's): the surround's floor is the plan's in device
+ * pixels (l.144); absent or 0 (a list drawn for no screen), no such floor is held.
  */
-export function widths(n: PaintNumbers, pointL: number | undefined, danger = true): Widths {
+export function widths(n: PaintNumbers, pointL: number | undefined, danger = true, pixelL?: number): Widths {
   const point = pointL && pointL > 0 ? pointL : 0;
+  const pixel = pixelL && pixelL > 0 ? pixelL : 0;
   const plain = Math.max(n.darkL, n.darkPt * point);
   return {
     dark: plain + (danger && n.highlight ? n.highlightDarkPt * point : 0),
     pale: Math.max(plain * n.paleShare, n.palePt * point),
-    surround: Math.max(n.surroundL, n.surroundPt * point),
+    surround: Math.max(n.surroundL, n.surroundPx * pixel),
     point,
   };
 }
@@ -83,7 +86,7 @@ export function cardOf(it: WorldItem): Card {
  */
 export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false): void {
   const n = numbersFor(sink);
-  const w = widths(n, sink.pointL);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
@@ -325,7 +328,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
  */
 function entryMark(it: WorldItem, sink: WorldSink): void {
   const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const wide = w.dark * CUE.widthInDarks;
   const r = it.size + wide / 2;
   const outer = layer(sink, NEUTRAL.outer, 1);
@@ -351,7 +354,7 @@ export function arena(it: WorldItem, sink: WorldSink): void {
   const r = it.size;
   if (!(r > 0)) return;
   const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const dead = it.form === 'dead';
   const locked = (it.flags & FLAG_SET) !== 0 && !dead;
@@ -391,7 +394,7 @@ const RING_GROWS = { from: 0.6, to: 2.2 } as const;
  */
 export function ring(it: WorldItem, sink: WorldSink): void {
   const n = numbersFor(sink);
-  const w = widths(n, sink.pointL, false);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const strength = 1 - t;
   if (!(strength > 0)) return;

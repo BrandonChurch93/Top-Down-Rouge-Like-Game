@@ -1,7 +1,9 @@
 // The numbers and the colours of the marks on the ground (Q6; work/SAMPLE-MAP.md 3.2, P7). Every number of
-// the game is read here by its name from src/data. The numbers of the paint that src/data does not name yet
-// stand below once each, as a PICK with the plan's file and line: they are asked of the lead for the data
-// (kit/REQUESTS.md) and this file is the only place to change when they arrive.
+// the game is read here by its name from src/data: the plan's numbers of the paint (the wash, the edges, the
+// laws of the Disk's and the Cone's fronts, the two neutral colours) by the names of the data's DV18
+// (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
+// band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
+// below once each, as a PICK with its file and line.
 import { planTable, proseNumber, settingFlag, settingNumber, settingWord } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
@@ -61,9 +63,9 @@ export interface PaintNumbers {
   /** The pale inner edge and a front's pale line: their share of the dark edge, and their floor in points. */
   readonly paleShare: number;
   readonly palePt: number;
-  /** `front_surround_L` and its floor in points. */
+  /** `front_surround_L` and its floor in device pixels (GAME-PLAN-settings.md l.144, "never under 2 px"). */
   readonly surroundL: number;
-  readonly surroundPt: number;
+  readonly surroundPx: number;
   /** `cone_front_inset_L`, and the Cone's arc: the angle left at each side, in radians. */
   readonly coneInsetL: number;
   readonly coneSideRad: number;
@@ -93,14 +95,9 @@ export interface PaintNumbers {
   readonly accent: boolean;
 }
 
-// PICK (GAME-PLAN-settings.md l.118: "a translucent `MarkFill` (25% climbing to 35% at release)";
-// ENEMIES-animation.md l.80: the climb is linear with the tell's progress): the two shares of the wash.
-const WASH_FROM = 0.25;
-const WASH_CLIMB = 0.1;
-// PICK (GAME-PLAN-settings.md l.44: Highlight enemy attacks "widens every danger mark dark outer rim by
-// +1.0 pt" and "raises `MarkFill` opacity by +10 percentage points"): the two things the switch adds.
-const HIGHLIGHT_DARK_PT = 1;
-const HIGHLIGHT_WASH = 0.1;
+// The plan writes the wash and what the switch adds to it in per cent (GAME-PLAN-settings.md l.118, l.44):
+// a share is a hundredth of it.
+const PER_CENT = 100;
 // THE LOOK OF A FRONT, RULED (the lead's mail of Dec 3, 2026, 3:10 AM MT; kit/00-README.md l.46: "Words and
 // an approved picture disagree: the picture wins"). GAME-PLAN-settings.md l.137 writes the fill of a front as
 // "`Core stroke` at 0.82 strength"; the approved FX6-3 moments show the ground through the fill, a fill that
@@ -112,7 +109,6 @@ const HIGHLIGHT_WASH = 0.1;
 //   - the fill at its tail is `Core stroke` at 0.55 against the floor beside the lane, and at 0.32 against the
 //     wash of moment 1 at the same place. The fill is laid over the wash (l.137's order), so 0.32 is laid.
 const FILL_STRENGTH = 0.32;
-const CORE_STRENGTH_PLAN = 0.82;
 //   - the fill brightens toward the head: `Bright interior motion` over it, nothing 0.22 of the lane's length
 //     behind the head, 0.47 to 0.49 at 0.10 to 0.08 behind, more at the head's own line. The approved lane is
 //     the fixture's 3.20 L (mark_paint.py l.74), so the reach is 0.22 x 3.20 L; it is laid in steps that rise
@@ -170,18 +166,6 @@ export function paintLook(next?: PaintLook): PaintLook {
   }
   return look;
 }
-// PICK (BALANCE-feel.md l.160, the row `Danger mark dark outer border`: "0.06 L (min `2.0 pt`)"): the dark
-// edge in L; its floor in points is the setting `danger_border_min_pt`.
-const DARK_L = 0.06;
-// PICK (GAME-PLAN-settings.md l.144: "the pale edge and the front are half the dark edge's width and never
-// under 1.0 pt").
-const PALE_SHARE = 0.5;
-const PALE_MIN_PT = 1;
-// PICK (GAME-PLAN-settings.md l.144: `front_surround_L` is "never under 2 px", which is 2/3 pt on the 3x
-// display the line is written for, "96.4 device px/L (1.00x, 3x display)").
-const SURROUND_MIN_PT = 2 / 3;
-// PICK (GAME-PLAN-settings.md l.135: the Cone's arc spans "the card's angle less 1.5 degrees at each side").
-const CONE_SIDE_DEG = 1.5;
 // THE RIM ACCENT (ENEMIES-animation.md l.86: "Strike frame 1 gives one small rim accent or release flash, not
 // a second warning"; l.112: "Strike frame 1 shows the rim accent once"). PICK (those two lines; the plan
 // sizes no accent): for the first tick of the rules a mark is live, its dark outer edge is laid in the
@@ -212,22 +196,23 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
   }
   const palette = dangerPalette(name);
   const approved = look === 'approved';
+  const washFrom = proseNumber('mark_fill_from_pct');
   const numbers: PaintNumbers = {
     palette,
     outsetL: settingNumber('mark_paint_outset_L'),
-    darkL: DARK_L,
+    darkL: proseNumber('danger_border_L'),
     darkPt: settingNumber('danger_border_min_pt'),
-    highlightDarkPt: HIGHLIGHT_DARK_PT,
-    paleShare: PALE_SHARE,
-    palePt: PALE_MIN_PT,
+    highlightDarkPt: proseNumber('highlight_dark_rim_add_pt'),
+    paleShare: proseNumber('pale_edge_dark_share'),
+    palePt: proseNumber('pale_edge_min_pt'),
     surroundL: settingNumber('front_surround_L'),
-    surroundPt: SURROUND_MIN_PT,
+    surroundPx: proseNumber('front_surround_min_px'),
     coneInsetL: settingNumber('cone_front_inset_L'),
-    coneSideRad: (CONE_SIDE_DEG * Math.PI) / 180,
+    coneSideRad: (proseNumber('cone_arc_side_deg') * Math.PI) / 180,
     highlight,
-    washFrom: WASH_FROM + (highlight ? HIGHLIGHT_WASH : 0),
-    washClimb: WASH_CLIMB,
-    coreStrength: approved ? FILL_STRENGTH : CORE_STRENGTH_PLAN,
+    washFrom: (washFrom + (highlight ? proseNumber('highlight_mark_fill_add_pct') : 0)) / PER_CENT,
+    washClimb: (proseNumber('mark_fill_release_pct') - washFrom) / PER_CENT,
+    coreStrength: approved ? FILL_STRENGTH : proseNumber('core_stroke_strength'),
     glowReachL: GLOW_REACH_L,
     glowShare: GLOW_ROUND_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
@@ -244,12 +229,14 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
 
 // The laws of the fronts: where a front stands at a share p of its tell (0 at the first frame, 1 at release).
 
-// PICK (GAME-PLAN-settings.md l.135: a Disk's fill has the radius "(0.17 + 1.10 x progress) / 1.35 of the
-// painted radius").
-const DISK = { from: 0.17, run: 1.1, of: 1.35 } as const;
-// PICK (GAME-PLAN-settings.md l.135: a Cone's arc has the radius "(0.25 + 0.46 x progress) / 0.71 of the
-// distance from the apex to its stopping place").
-const CONE = { from: 0.25, run: 0.46, of: 0.71 } as const;
+// A Disk's fill has the radius "(0.17 + 1.10 x progress) / 1.35 of the painted radius" and a Cone's arc
+// "(0.25 + 0.46 x progress) / 0.71 of the distance from the apex to its stopping place"
+// (GAME-PLAN-settings.md l.135): the three numbers of each by their names of the data, read once.
+interface Law { readonly from: number; readonly run: number; readonly of: number }
+let disk: Law | null = null;
+let cone: Law | null = null;
+const diskLaw = (): Law => (disk ??= { from: proseNumber('disk_front_from'), run: proseNumber('disk_front_run'), of: proseNumber('disk_front_of') });
+const coneLaw = (): Law => (cone ??= { from: proseNumber('cone_front_from'), run: proseNumber('cone_front_run'), of: proseNumber('cone_front_of') });
 // PICK (GAME-PLAN-settings.md l.136: a shockwave's radial fill is the fixture's of mark_paint.py, function
 // `fixture`, "r = 1.18 + 4.64 * f" on a card of 6 L, "the same share of the painted footprint's ... radius
 // as the fixture's is of the card's").
@@ -258,9 +245,9 @@ const SHOCK = { from: 1.18, run: 4.64, of: 6, hole: 1 } as const;
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /** A Disk's fill: its radius as a share of the painted radius. */
-export function diskShare(p: number): number { return (DISK.from + DISK.run * clamp01(p)) / DISK.of; }
+export function diskShare(p: number): number { const l = diskLaw(); return (l.from + l.run * clamp01(p)) / l.of; }
 /** A Cone's arc: its radius as a share of the way from the apex to its stopping place. */
-export function coneShare(p: number): number { return (CONE.from + CONE.run * clamp01(p)) / CONE.of; }
+export function coneShare(p: number): number { const l = coneLaw(); return (l.from + l.run * clamp01(p)) / l.of; }
 /** A shockwave's fill: its radius as a share of the painted radius. */
 export function shockShare(p: number): number { return (SHOCK.from + SHOCK.run * clamp01(p)) / SHOCK.of; }
 /**
@@ -273,11 +260,15 @@ export function shockShare(p: number): number { return (SHOCK.from + SHOCK.run *
 export function ringShare(p: number): number { return (SHOCK.from - SHOCK.hole + SHOCK.run * clamp01(p)) / (SHOCK.of - SHOCK.hole); }
 
 // The neutral cue (GAME-PLAN-settings.md l.120: "a neutral graphite `#30343C` outer and off-white `#DEDFDD`
-// inner"; mark_paint.py, PALETTES `neutral`): the two colours of a cue that hurts nobody, and the material
-// of the ring's band and wall (mark_paint.py, fixture FX9-1: `#62584D` in the warning, `#6E644F` after).
-// PICK (GAME-PLAN-settings.md l.120; research/round6/tools/mark_paint.py l.66 and l.339): colours of paint
-// that no table of src/data carries.
-export const NEUTRAL = { outer: 0x30343c, inner: 0xdedfdd, bandWarning: 0x62584d, band: 0x6e644f } as const;
+// inner"): the two colours of a cue that hurts nobody, by their names of the data (the settings
+// `neutral_cue_outer_rgb` and `neutral_cue_inner_rgb`, each a word `#RRGGBB`).
+// PICK (research/round6/tools/mark_paint.py l.339, fixture FX9-1: `#62584D` in the warning, `#6E644F`
+// after): the material of the ring's band, a colour of paint that no table of src/data carries.
+const rgb = (word: string): number => {
+  if (!/^#[0-9A-Fa-f]{6}$/.test(word)) throw new Error(`The marks read no colour in "${word}"`);
+  return parseInt(word.slice(1), 16);
+};
+export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), bandWarning: 0x62584d, band: 0x6e644f } as const;
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
