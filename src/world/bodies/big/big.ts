@@ -28,6 +28,15 @@ export interface BigAttack {
   readonly recovery: Clip;
 }
 
+/**
+ * A clip a body plays through a state of its own (the Ogre's Wall Stun and its Wrong Foot): frames
+ * `<prefix>-<n>`. The clip is as long as the state, and ends on the tick the state ends (`until`).
+ */
+export interface BigOwnClip {
+  readonly prefix: string;
+  readonly clip: Clip;
+}
+
 export interface BigClips {
   readonly entry: Clip;
   readonly move: Clip;
@@ -36,6 +45,12 @@ export interface BigClips {
   /** The painted keys of the death: each stands `times.deathKey`; the last then fades to the fall's end. */
   readonly deathKeys: number;
   readonly attacks: readonly BigAttack[];
+  /**
+   * The clips of the states of its own, by the word the rules say for the state (the boss module's phase:
+   * `wallStun`, `wrongFoot`). A body with none, and a moment that does not say when the state ends, show the
+   * opening's one key there.
+   */
+  readonly own?: Readonly<Record<string, BigOwnClip>> | undefined;
   readonly times: BigTimes;
   readonly motion: CodeMotion;
 }
@@ -210,6 +225,12 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card);
     if (a) return recoiled(clips, attackPose(clips, a, state, left, at.first === true), at, now);
+  }
+  const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
+  if (own && left !== undefined) {
+    // a state of its own, key by key to the tick it ends; a key that stands long breathes hard, as the opening does
+    const c = own.clip, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), breath = HOLDS_A_BREATH * times.hold;
+    return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
     // one held key, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229)
