@@ -23,7 +23,7 @@ import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
 import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
 import type { SettingsView } from '../ui/binders/settings';
-import { emptyKept } from '../ui/binders/g2/account';
+import { emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
@@ -33,6 +33,12 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, settingRow } from '../ui/settings-rows';
+import type { Saves } from './save/index';
+import { savedStore } from './saved-store';
+import { settlementOf } from './settle';
+import { press as pressNotice } from '../ui/binders/save_notices';
+import { bannerOf, carried, GROUND_OF, laid, NOTICE_DEED } from './trouble';
+import type { Banner } from '../ui/binders/g2/trouble';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -48,6 +54,14 @@ export interface CoreOptions {
   modules?: () => Modules;
   /** The account the screens of the menus read at the start; by default one with nothing earned. A test gives one with gold. */
   account?: Kept;
+  /**
+   * The save of the game, opened (src/app/save/index.ts: `await saves.open()` before the first frame,
+   * game-plan/GAME-PLAN-exact-rules.md l.141, I1). With it the account the screens read is the save's, a deed
+   * commits at once (l.121, H2), a ride begun from a screen is kept, checkpointed where the rules say and
+   * settled once (l.127, H5), and the settings are the save's. Without it (a test, the capture's page) all of
+   * that is held in memory and is gone with the page, as before.
+   */
+  saves?: Saves;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -116,6 +130,8 @@ export interface Core {
   onStep: ((state: State, events: readonly SimEvent[]) => void) | null;
   /** Called when a run starts: the scene is reset. */
   onRun: (() => void) | null;
+  /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
+  onExport: ((code: string) => void) | null;
 }
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
@@ -128,6 +144,11 @@ export const PAUSE_SETTINGS = 'run.pause.settings';
 const DELETE_ALL = 'delete_all';
 /** The least rides a returning profile has begun: one. A count, no number of the game. */
 const ONE_RIDE = 1;
+/** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
+const ELSEWHERE = 'elsewhere';
+/** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
+const ASKED = 'asked';
+const PAUSED = 'pause';
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
 export const BACK = 'back';
 /** The gear of the Title and of Main, and the screen it opens. */
@@ -143,7 +164,9 @@ const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
-  const store = createStore();
+  const saves = options.saves ?? null;
+  const savedSettings = saves !== null ? savedStore(saves) : null;
+  const store: Store = savedSettings ?? createStore();
   const sounds = new SoundSession();
   const cues = createEliteCues();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
@@ -161,10 +184,12 @@ export function createCore(options: CoreOptions): Core {
   /** The view of the screen showing, as its reducer left it (src/ui/road.ts); undefined where the road holds none yet. */
   let menuView: unknown = undefined;
   /**
-   * The account the screens read. STAND-IN (src/app/save/ is not wired to the app yet): it is kept in memory
-   * and is gone with the page; no ride is settled into it, so its wallet holds what a test gave it.
+   * The account the screens read where no save is given (a test, the capture's page): kept in memory and gone
+   * with the page; no ride is settled into it, so its wallet holds what a test gave it.
    */
   let kept: Kept = options.account ?? emptyKept();
+  /** The ride under way is the profile's: begun from a screen and kept by the save. A run given from outside (a replay, a capture) is none. */
+  let ours = false;
   /** The bindings the player set (Remap keys); none set: each list shows the plan's defaults. */
   let bindings: Bindings = {};
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
@@ -203,10 +228,46 @@ export function createCore(options: CoreOptions): Core {
     const view = viewNow();
     return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
   }
-  function titleMoment(): string { return store.hasSave() ? 'returning_main' : 'first_ride'; }
+  /**
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.141, I1: "A fresh profile opens at Title with ... primary Ride",
+   * "On a returning profile, Title points to Main"; no line says what makes a profile a returning one): a
+   * profile that has begun a ride. The store's own word stands beside it for the page with no save.
+   */
+  const returning = (): boolean => store.hasSave() || (saves !== null && saves.rides() >= ONE_RIDE);
+  /** The rides begun: the profile's where a save is given, else those since the page loaded. The next ride's seed is drawn from it. */
+  const begun = (): number => (saves !== null ? saves.rides() : store.runsStarted());
+  /** The page reads only: another page writes the profile (exact-rules l.129, H6). */
+  const readsOnly = (): boolean => saves !== null && saves.status() === ELSEWHERE;
+  /** The banner of the save as it stands now; none while it saves, and none without a save. */
+  const troubleNow = (): Banner | undefined => (saves === null ? undefined : bannerOf(saves.status()));
+  /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
+  function seen(id: string, road: RoadScreen, was: unknown): unknown {
+    const view = road.view(account(), was, where(id));
+    return GROUND_OF[id] === undefined ? view : laid(view, troubleNow());
+  }
+  /** The Title's moment: the profile's, and under a banner the one the Title's own reducer names where this window holds its layout. */
+  function titleMoment(): string {
+    const plain = returning() ? 'returning_main' : 'first_ride';
+    if (troubleNow() === undefined) return plain;
+    const road = ROADS.title!, here = where('title');
+    const under = road.moment(seen('title', road, undefined), here);
+    return under !== null && here.moments.includes(under) ? under : plain;
+  }
+  /**
+   * The save's standing changes with no press (a write fails or succeeds, another page takes the profile):
+   * the view of the Title or of Main showing is made again when the banner it carries is not the one that stands.
+   */
+  function sync(): void {
+    if (saves === null || fixed !== null || (sim !== null && !aside) || GROUND_OF[menu.id] === undefined) return;
+    if (carried(menuView) === troubleNow()) return;
+    const road = ROADS[menu.id]!;
+    const view = seen(menu.id, road, menuView);
+    if (!stand(menu.id, road, view, menu.moment)) menuView = view;
+  }
 
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
+    ours = false;
     last = { start: structuredClone(start), capRow };
     ui = freshRunUi();
     fixed = null;
@@ -225,7 +286,7 @@ export function createCore(options: CoreOptions): Core {
 
   /** A run started from a screen: the seed is the page's, moved on by the count of runs (src/core/rng.ts), or the one given once. */
   function ride(first: boolean, asked?: Deed): void {
-    const seed = oneSeed ?? (store.runsStarted() === 0 ? options.seed : mix32(options.seed + store.runsStarted()));
+    const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
@@ -236,11 +297,41 @@ export function createCore(options: CoreOptions): Core {
     start.firstRun = first;
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
     start.options = optionsNow();
+    // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
+    if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
     begin(start, seed, capRowOfWindow());
+    keepRide();
+  }
+  /** Whether the account holds the level as cleared, by the level as the rules name it. */
+  function clearedBefore(level: string): boolean {
+    const clears = account().clears;
+    return Object.entries(clears).some(([land, done]) => done.some((n) => levelName(land, n) === level));
+  }
+  /**
+   * The ride just begun is the profile's: the save counts it, names it and keeps its first state (exact-rules
+   * l.121, H2: "Checkpoint at Ride start"; l.143, I2: "Save the started ride before unfreezing it"). The save
+   * makes the ride's text in this call; the store's answer is not waited for. The page's own storage has
+   * written by the end of the page's present task, so before the ride's first step (src/app/save/doorway.ts).
+   * PICK (l.143, I2): a slower store (a phone's own, behind the same doorway) is NOT waited for here; the ride
+   * is in memory at once and the save writes it when the store answers.
+   */
+  function keepRide(): void {
+    if (saves === null || sim === null) return;
+    ours = true;
+    void saves.beginRun(sim.state);
   }
 
-  /** The account as the screens read it: what is kept, the rides begun (a returning profile has begun one at the least), and no ride saved (the app keeps none yet). */
+  /**
+   * The account as the screens read it. With a save: the save's own, and no ride saved (NOT DONE: Resume is on
+   * no road yet, and exact-rules l.145, I3, forbids pointing the player at a Resume that leads nowhere).
+   * Without: what is kept in memory, the rides begun (a returning profile has begun one at the least), no ride saved.
+   */
   function account(): Kept {
+    if (saves !== null) {
+      // A Title shown as a returning profile's from outside (openScreen, openLive) reads as one that has ridden.
+      const own = saves.account();
+      return { ...own, rides: store.hasSave() ? Math.max(own.rides, ONE_RIDE) : own.rides, run: null };
+    }
     return { ...kept, rides: store.hasSave() ? Math.max(kept.rides, store.runsStarted(), ONE_RIDE) : emptyKept().rides, run: null };
   }
   /** Where the road stands, for a screen's row (src/app/roads.ts). */
@@ -264,7 +355,7 @@ export function createCore(options: CoreOptions): Core {
   function toMain(): void {
     trail = [stop('title', titleMoment())];
     const road = ROADS.main_menu!;
-    stand('main_menu', road, road.view(account(), undefined, where('main_menu')), null);
+    stand('main_menu', road, seen('main_menu', road, undefined), null);
   }
   function leaveRun(): void {
     sim = null;
@@ -292,7 +383,7 @@ export function createCore(options: CoreOptions): Core {
     const road = ROADS[id];
     if (road === undefined) return 'none';
     const from: Stop = { at: { ...menu }, view: left };
-    if (!stand(id, road, road.view(account(), given, where(id)), null)) return 'none';
+    if (!stand(id, road, seen(id, road, given), null)) return 'none';
     if (push) trail.push(from);
     return 'screen';
   }
@@ -309,16 +400,42 @@ export function createCore(options: CoreOptions): Core {
     menu = to.at;
     menuView = undefined;
     if (road !== undefined) {
-      const view = road.view(account(), to.view, where(to.at.id));
+      const view = seen(to.at.id, road, to.view);
       if (!stand(to.at.id, road, view, to.at.moment)) menuView = view;
     }
     return 'screen';
+  }
+  /**
+   * A banner's offer, asked of the save (exact-rules l.129, H6; l.131, H7). The save answers later; the banner
+   * goes when the save's standing changes (`sync`). False for a deed that is none of a banner's.
+   */
+  function offered(deed: Deed): boolean {
+    if (saves === null) return false;
+    if (deed.type === NOTICE_DEED.retry) { void saves.retry(); return true; }
+    if (deed.type === NOTICE_DEED.takeOver) {
+      // The profile is read again when the claim is this page's: its settings are then the store's.
+      void saves.takeOver().then(() => { savedSettings?.reread(); });
+      return true;
+    }
+    if (deed.type === NOTICE_DEED.exportCode) {
+      // PICK (l.131, H7: "Settings ... can export the in-memory account snapshot"; l.133, H8, says what the code
+      // holds and not how it is handed over): the code is given to the page, which lays it on the clipboard.
+      core.onExport?.(saves.exportCode());
+      return true;
+    }
+    return false;
   }
   /** A deed handed on: the account's change, or the app's own. False where it is refused. */
   function done(deed: Deed): boolean {
     if (deed.type === DELETE_ALL) {
       // Delete Save: the profile is gone and the Title is a fresh profile's (game-plan/GAME-PLAN-exact-rules.md l.133, H8).
-      kept = emptyKept();
+      if (saves !== null) {
+        // A page that reads only deletes nothing (exact-rules l.129, H6).
+        if (readsOnly()) return false;
+        void saves.deleteAll();
+        // The account's settings are a new account's; the device's stay (src/app/save/saves.ts, deleteAll).
+        savedSettings?.reread();
+      } else kept = emptyKept();
       store.setHasSave(false);
       return true;
     }
@@ -330,7 +447,14 @@ export function createCore(options: CoreOptions): Core {
     }
     const after = change(account(), deed);
     if (after === null) return false;
-    kept = after;
+    if (saves === null) { kept = after; return true; }
+    // The save has the change at once and commits it (exact-rules l.121, H2); a page that reads only changes nothing (l.129, H6).
+    if (readsOnly()) return false;
+    // The ride saved and the rides begun are the save's own to write (beginRun, settle): a deed moves neither.
+    const { run: _ride, rides: _rides, ...rest } = after;
+    void _ride;
+    void _rides;
+    void saves.changeAccount((draft) => { Object.assign(draft, structuredClone(rest)); });
     return true;
   }
   /** Walk a step of the screen showing (src/ui/road.ts). `view` is the view the press was given. */
@@ -346,11 +470,12 @@ export function createCore(options: CoreOptions): Core {
       case 'back': return back();
       case 'deed': {
         // Ruling O2: on the first launch the Title's Ride goes straight into the level.
-        if (step.deed.type === DEED.ride) { ride(id === 'title', step.deed); return 'screen'; }
+        // A page that reads only starts no ride (exact-rules l.129, H6).
+        if (step.deed.type === DEED.ride) { if (readsOnly()) return 'none'; ride(id === 'title', step.deed); return 'screen'; }
         if (!done(step.deed)) return 'none';
         if (step.then === 'back') return back();
         if (step.then === 'stay') {
-          const again = road.view(account(), step.view, where(id));
+          const again = seen(id, road, step.view);
           if (!stand(id, road, again, menu.moment)) menuView = again;
           return 'screen';
         }
@@ -403,7 +528,7 @@ export function createCore(options: CoreOptions): Core {
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
-      if (control === 'run.result.retry') { store.setHasSave(true); ride(false); return 'screen'; }
+      if (control === 'run.result.retry') { if (readsOnly()) return 'none'; store.setHasSave(true); ride(false); return 'screen'; }
       if (control === 'run.result.main_menu') { leaveRun(); return 'screen'; }
       return 'none';
     }
@@ -535,10 +660,15 @@ export function createCore(options: CoreOptions): Core {
     // (a panel or a pick that is open closes); where the reducer answers null, Back returns to the opener.
     const road = ROADS[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
-    const view = menuView ?? road.view(account(), undefined, where(menu.id));
+    sync();
+    const view = menuView ?? seen(menu.id, road, undefined);
     const step = road.press(view, control, where(menu.id));
-    if (step === null) return control === BACK ? back() : 'none';
-    return take(road, step, view);
+    if (step !== null) return take(road, step, view);
+    // A banner's offer is the notices' reducer's (src/ui/binders/save_notices.ts; the view's own answered null).
+    const ground = GROUND_OF[menu.id], trouble = troubleNow();
+    const offer = ground !== undefined && trouble !== undefined ? pressNotice({ trouble, ground }, control) : null;
+    if (offer !== null) return offer.kind === 'deed' && offered(offer.deed) ? 'screen' : 'none';
+    return control === BACK ? back() : 'none';
   }
 
   function applyWindow(spec: WindowSpec): void {
@@ -593,9 +723,14 @@ export function createCore(options: CoreOptions): Core {
     }
     const hadOverlay = state.run.overlay;
     const report = sim.step(bodies);
+    // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
+    const ended = report.events.some((event) => event.type === 'runEnded');
+    if (saves !== null && ours && !ended) {
+      for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+    }
     for (const event of report.events) {
       sounds.event(event);
-      if (event.type === 'runEnded') afterEnd(event.route);
+      if (event.type === 'runEnded') { settle(state); afterEnd(event.route); }
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     cues.note(state, report.events);
@@ -603,24 +738,50 @@ export function createCore(options: CoreOptions): Core {
     return true;
   }
 
+  /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
+  function settle(state: State): void {
+    if (saves === null || !ours || state.run.end === null) return;
+    ours = false;
+    // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
+    if (!saves.hasRun()) return;
+    void saves.settle(settlementOf(state, state.run.end));
+  }
+
   function afterEnd(route: string): void {
     store.setHasSave(true);
-    if (route === 'restart' && last !== null) {
+    if (route === 'restart' && readsOnly()) leaveRun(); // a page that reads only starts no ride (exact-rules l.129, H6)
+    else if (route === 'restart' && last !== null) {
       // Restart: the same level and loadout, a new seed, at once (work/PHASE-1-MAP.md 6.1, Pause).
       const again = last;
-      const seed = mix32(options.seed + store.runsStarted());
+      const seed = mix32(options.seed + begun());
       begin(again.start, seed, again.capRow);
+      keepRide();
     } else if (route === 'leave') leaveRun();
   }
+
+  /**
+   * The profile goes to another page (exact-rules l.129, H6: "A deliberate Take over asks the old tab to
+   * checkpoint and release"; "Losing the claim pauses the run"). `asked`: the ride of the profile is paused by
+   * one step of the rules and its checkpoint is given to the save, which lets the profile go when this
+   * listener has answered. `lost`: the ride is paused. Under a hand or a chest the rules take no Pause: the
+   * save keeps their last checkpoint.
+   */
+  saves?.onClaim(async (event) => {
+    if (sim === null || !ours || sim.state.run.end !== null) return;
+    if (sim.state.run.pause === null && !playback) { held.push({ type: 'pause' }); step(); }
+    if (event === ASKED && sim !== null) await saves.checkpoint(sim.saved(), PAUSED);
+  });
 
   const core: Core = {
     data,
     store,
     onStep: null,
     onRun: null,
+    onExport: null,
     screen() {
       if (fixed !== null) return { ...fixed };
       if (sim !== null && !aside) return runScreen(sim.state, ui);
+      sync();
       return menu.id === 'title' ? at('title', titleMoment()) : { ...menu };
     },
     fixed: () => fixed !== null,

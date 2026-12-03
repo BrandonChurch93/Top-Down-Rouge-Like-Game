@@ -40,11 +40,6 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - Four numbers the card writes with no name (asked of the data agent): the Bolt line's time, "0.90 s",
-//   its range, "5.0 L", its width, "0.25 L", and the arc, "240 deg" (l.132). The "0.60 s" of l.133 is what
-//   `mammoth.crew_window_s` leaves of the Bolt line's time, and the "120 deg" what the arc leaves of a whole
-//   turn: neither is read. Until the four are named they are handed in (`given`); with any missing the
-//   signature is off whole and the Mammoth plays the Warlord's own loop.
 // - The two Javelineers as bodies: the card counts them in the Warlord's cap (l.132, l.135) and gives them
 //   no card of their own, no health and no way to fall but the rattle. Here they are no body among the
 //   enemies: their two places are kept out of the role's cap (`riders`), and the lines belong to the Mammoth.
@@ -86,29 +81,13 @@ export function crewOwn(fight: BossFight): CrewOwn {
   return signOwn<CrewOwn>(fight, PLATFORM_CREW_KEY);
 }
 
-/** What the card writes with no name, handed in until the data names it (see WAITS). */
-export type CrewGiven = {
-  /** The Bolt line's time, in seconds (l.132). */
-  boltTellS?: number;
-  /** The Bolt line's range, in L (l.132). */
-  boltLenL?: number;
-  /** The Bolt line's width, in L (l.132). */
-  boltWideL?: number;
-  /** The whole arc the crew can throw across, in degrees, about the Mammoth's facing (l.132). */
-  arcDeg?: number;
-};
-
 /** The turn from one way to another, the short way round. */
 function turnOf(from: number, to: number): number {
   return atan2(sin(to - from), cos(to - from));
 }
 
-/** Platform Crew, for the Warlord's role: `warlord(frame, [platformCrew(given)])`. */
-export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
-  const boltTellS = given.boltTellS ?? null;
-  const boltLenL = given.boltLenL ?? null;
-  const boltWideL = given.boltWideL ?? null;
-  const arcDeg = given.arcDeg ?? null;
+/** Platform Crew, for the Warlord's role: `warlord(frame, [platformCrew()])`. */
+export function platformCrew(): Signature<WarlordSeams> {
   return {
     land: LAND,
     role: 'Warlord',
@@ -124,11 +103,8 @@ export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
        * Sees (l.132 "counted in the Warlord's cap of 6 helpers"), Never (l.135 "never exceeds the Warlord's
        * cap of 6 helpers (2 on platform plus up to 4 on the ground)"): the Javelineers hold a place of the
        * cap each, a Javelineer a rail, and the role calls no guard into those places.
-       * PICK (l.132, l.135 write of the crew as there; the signature is off whole while its four numbers
-       * have no name, see WAITS): while it is off there is no crew, and the cap is the role's whole cap.
        */
       riders() {
-        if (boltTellS === null || boltLenL === null || boltWideL === null || arcDeg === null) return 0;
         return RAILS.length;
       },
 
@@ -146,7 +122,6 @@ export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
        * The Mammoth does not turn in the beat (`face` null): the rider can ride round it.
        */
       beat(state, ctx, fight, body, joint) {
-        if (boltTellS === null || boltLenL === null || boltWideL === null || arcDeg === null) return null;
         if (!AFTER.includes(joint.last)) return null;
         const own = crewOwn(fight);
         const served = `${joint.loop}:${joint.last}:${joint.nth}`;
@@ -157,7 +132,9 @@ export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
           return null;
         }
         const facing = warlordOwn(fight).aim;
-        const half = rad(arcDeg) / 2;
+        const half = rad(ctx.data.number('mammoth.crew_arc_deg')) / 2;
+        const boltTellS = ctx.data.number('mammoth.crew_bolt_tell_s');
+        const boltLenL = ctx.data.number('mammoth.crew_bolt_len_L');
         const rider = state.rider.pos;
         const marks: { shape: Shape; class: 'Hit'; once: true }[] = [];
         own.lines = [];
@@ -169,7 +146,7 @@ export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
           const u = unitOf(way);
           own.lines.push(way);
           marks.push({
-            shape: { kind: 'capsule', x0: rail.x, y0: rail.y, x1: rail.x + u.x * boltLenL, y1: rail.y + u.y * boltLenL, r: boltWideL / 2 },
+            shape: { kind: 'capsule', x0: rail.x, y0: rail.y, x1: rail.x + u.x * boltLenL, y1: rail.y + u.y * boltLenL, r: ctx.data.number('mammoth.crew_bolt_wide_L') / 2 },
             class: 'Hit',
             once: true,
           });

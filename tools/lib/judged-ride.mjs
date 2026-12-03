@@ -61,6 +61,83 @@ export async function recordRide(rules, io, ask) {
   return replay;
 }
 
+/** The rider's file that holds the way-out reading (rev B WAY OUT: tellWayOut for the hands, wayOutCounts for a reader). */
+export const WAY_OUT_FILE = 'src/sim/rider/way-out.ts';
+/** The four counts the hands tell through that file's one teller, as wayOutCounts gives them. */
+export const WAY_OUT_KEYS = ['begun', 'delayed', 'cancelled', 'begunWithNone'];
+
+/**
+ * Keep a way out as a ride tells it (the lead's order of Dec 3, 2026, 7:12 AM MT: a reading of the rides on
+ * the judged list, by level and rider; taken from what the hands tell, never by a second call of wayOut).
+ * PICK (game-plan/ENEMIES-behaviours.md l.39 names the check and no count of it; the meaning was put to the
+ * rider's, the enemies' and the elites' agents by mail on Dec 3, 2026): a start is each warning that asks,
+ * and it tells one end, once: begun, cancelled or begun with no way out; `delayed` is told beside the end, once,
+ * by a start that was held first. So the starts that asked are the sum of the three ends, and `delayed` is how
+ * many of them were held; a start still held at the ride's last step has told `delayed` alone.
+ * @param {Record<string, number>} counts wayOutCounts(state) of the rider's file
+ */
+export function wayOutReading(counts) {
+  for (const key of WAY_OUT_KEYS) {
+    if (!Number.isInteger(counts?.[key]) || counts[key] < 0) throw new Error(`The way-out counts hold no whole number \`${key}\` (${WAY_OUT_FILE}, wayOutCounts).`);
+  }
+  const { begun, delayed, cancelled, begunWithNone } = counts;
+  return { asked: begun + cancelled + begunWithNone, begun, cancelled, begunWithNone, delayed };
+}
+
+/**
+ * The way-out reading of a state (a ride's last step), or null on a tree whose rider has no such file or
+ * function yet. The function is never called twice for a state's start: it only reads what was told.
+ * @param {{ load: (file: string) => Promise<object> }} rules
+ * @param {{ has: (file: string) => boolean }} io
+ * @param {object} state
+ */
+export async function wayOutOf(rules, io, state) {
+  if (!io.has(WAY_OUT_FILE)) return null;
+  const rider = await rules.load(WAY_OUT_FILE);
+  if (typeof rider.wayOutCounts !== 'function') return null;
+  return wayOutReading(rider.wayOutCounts(state));
+}
+
+const WAY_OUT_LINE = '  - Keep a way out';
+const WAY_OUT_NOT_READ = `${WAY_OUT_LINE}: not read (${WAY_OUT_FILE} gives no wayOutCounts on the tree this ride was recorded on).`;
+const WAY_OUT_READ = /^ {2}- Keep a way out, as the hands told it by the ride's last step \([^)]*\): (\d+) starts asked: (\d+) begun, (\d+) cancelled, (\d+) begun with no way out; (\d+) delayed first\.$/;
+
+/** The line of a ride's way-out reading under its replay in judged/README.md; `reading` null is a ride that could not be read. */
+export function wayOutWords(reading) {
+  if (reading === null) return WAY_OUT_NOT_READ;
+  return `${WAY_OUT_LINE}, as the hands told it by the ride's last step (${WAY_OUT_FILE}, wayOutCounts): ${reading.asked} starts asked: ${reading.begun} begun, ${reading.cancelled} cancelled, ${reading.begunWithNone} begun with no way out; ${reading.delayed} delayed first.`;
+}
+
+/** The reading a line of wayOutWords holds: the numbers, null for a ride not read, undefined for any other line. */
+export function readWayOutWords(line) {
+  if (line === WAY_OUT_NOT_READ) return null;
+  const m = WAY_OUT_READ.exec(line);
+  if (!m) return undefined;
+  const [asked, begun, cancelled, begunWithNone, delayed] = m.slice(1).map(Number);
+  return { asked, begun, cancelled, begunWithNone, delayed };
+}
+
+/**
+ * The rides of a README of tools/judged.mjs with their readings: each replay's name, level, rider, seed and
+ * window from its line, and `wayOut` from the line under it (undefined where the README has none).
+ * @param {string} text judged/README.md
+ */
+export function rideReadings(text) {
+  const out = [];
+  let open = null;
+  for (const line of String(text).split('\n')) {
+    const m = /^- `([^`]+)`: level (\S+), rider (\S+), seed (\d+), window (\S+),/.exec(line);
+    if (m) {
+      open = { name: m[1], level: m[2], rider: m[3], seed: Number(m[4]), window: m[5], wayOut: undefined };
+      out.push(open);
+    } else if (open !== null && line.startsWith('  - ')) {
+      const reading = readWayOutWords(line);
+      if (reading !== undefined) open.wayOut = reading;
+    } else open = null;
+  }
+  return out;
+}
+
 /** True where a replay file says its ride was a test's with the knight kept alive (RunStart.keptAlive). */
 export function keptAlive(replay) {
   return replay?.start?.keptAlive === true;

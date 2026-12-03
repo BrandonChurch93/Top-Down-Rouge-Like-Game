@@ -378,7 +378,7 @@ describe('the cards\' own moments (contract 3, V3: bossBeat)', () => {
   it('no lord of lands 1 to 4 says a moment that is not in the contract\'s list for them', () => {
     const listed = ['lordEnters', 'gateReached', 'breakEnds', 'victoryLocked', 'ringBreaks', 'helpersCalled', 'helperReleased', 'helpersMoved', 'propsRise', 'propsSink', 'bodySinks', 'bodyRises', 'pivot', 'step'];
     const own: Record<number, string[]> = { 1: ['propsRise', 'propsSink'], 2: ['helpersMoved'], 3: ['bodySinks', 'bodyRises'], 4: ['bodySinks', 'bodyRises', 'pivot'] };
-    const shared = ['lordEnters', 'gateReached', 'breakEnds', 'victoryLocked', 'ringBreaks', 'helpersCalled', 'helperReleased'];
+    const shared = ['lordEnters', 'gateReached', 'breakEnds', 'victoryLocked', 'ringBreaks', 'helpersCalled', 'helperReleased', 'step'];
     for (const land of LANDS) {
       const names = [...new Set(fought(land).said.map((s) => s.moment))];
       for (const name of names) {
@@ -386,6 +386,8 @@ describe('the cards\' own moments (contract 3, V3: bossBeat)', () => {
         expect([...shared, ...own[land]!], `land ${land}: ${name}`).toContain(name);
       }
       for (const name of own[land]!) expect(names, `land ${land}: ${name}`).toContain(name);
+      // Every lord marches in (ENEMIES-lords.md l.840).
+      expect(names, `land ${land}: step`).toContain('step');
     }
   });
 });

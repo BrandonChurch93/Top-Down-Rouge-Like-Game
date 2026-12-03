@@ -11,7 +11,7 @@ import type { Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -688,7 +688,18 @@ describe('card M3, Fall Back (l.333 to l.342)', () => {
     expect(asked()).toBe(2);
   });
 
-  it.todo('touching any number of caltrop patches is one Graze at most once a second, on one shared clock (l.157, l.338): waits for the contract to carry lingering ground\'s clock');
+  it('touching any number of the caltrop patches of a Fall Back is one Graze at most once in lingering_ground_every_s, on one shared clock (l.158, l.338)', () => {
+    const f = fixture();
+    toFallBack(f, middle(f), 2 / 3);
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+    const patches = own(f).patches.map((p) => hazardById(f, p.id));
+    expect(patches).toHaveLength(countOf('M3', /^(\w+) Landing rings/));
+    // The rider's own reading of them: a hit when they go live, then one a clock's length, whatever he touches.
+    const hits = sharedClock(f, patches);
+    const life = patches[0]!.endAt - patches[0]!.liveAt;
+    expect(hits).toBe(Math.ceil(life / f.ctx.ticks(n(f, 'lingering_ground_every_s'))));
+  });
 });
 
 describe('card M4, Bolt Wall (l.346 to l.353), the stronger form\'s', () => {

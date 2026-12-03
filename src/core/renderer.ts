@@ -1,11 +1,16 @@
 // The one render path of every mode and every machine: WebGL 2 through PixiJS
 // (kit/05-ARCHITECTURE.md, Stack). The WebGL renderer is made by name, so WebGPU is never tried.
 import { WebGLRenderer } from 'pixi.js';
+import { waitDrawn, watchContext, type ContextWatch } from './context';
+
+export { watchContext, type ContextEvent, type ContextTarget, type ContextWatch } from './context';
 
 export interface Stage {
   renderer: WebGLRenderer;
   gl: WebGL2RenderingContext;
   canvas: HTMLCanvasElement;
+  /** The watch of this stage's graphics context (game-plan/STORES.md l.174). */
+  context: ContextWatch;
 }
 
 export async function createStage(canvas: HTMLCanvasElement, width: number, height: number): Promise<Stage> {
@@ -28,13 +33,24 @@ export async function createStage(canvas: HTMLCanvasElement, width: number, heig
   if (typeof WebGL2RenderingContext === 'undefined' || !(gl instanceof WebGL2RenderingContext)) {
     throw new Error('This browser gave no WebGL 2 context. WebGL 2 is the one render path of the build.');
   }
-  return { renderer, gl, canvas };
+  // After pixi.js took its own place on the canvas: on a return it has made its own state anew before a
+  // listener of this watch is told.
+  const context = watchContext(canvas);
+  // The first listener of the watch, so that whoever draws on the return draws after it. On a return
+  // pixi.js makes anew what it holds of the graphics card, but it keeps what it remembers of the texture
+  // units from the sixteenth on (it empties the first sixteen only), so a picture it remembers there is
+  // not bound in the new context. Its own `resetState` forgets every unit, and each picture is bound
+  // again when it is next drawn.
+  // MEASURED on pixi.js 8.23.0 in Chromium 159 (software WebGL 2) on the test scene, which draws 26
+  // pictures in one batch: without this line the units 16 to 25 hold nothing after a return and the
+  // shots are drawn as black blocks in every frame after it; with it each frame is its picture of before
+  // the loss, byte for byte (tests/core/context-page-check.mjs). UNKNOWN: why, of the ten pictures on
+  // those units, only the shots showed it.
+  context.onChange((event) => { if (event === 'restored') renderer.resetState(); });
+  return { renderer, gl, canvas, context };
 }
 
 /** Blocks until what was asked of the graphics card is drawn: the frame is on the canvas when this returns. */
-export function finish(stage: Stage): void {
-  const { gl } = stage;
-  gl.finish();
-  // A read of one pixel cannot return before the drawing is done, whatever the driver makes of finish().
-  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+export function finish(stage: Pick<Stage, 'gl' | 'context'>): void {
+  waitDrawn(stage.gl, stage.context);
 }
