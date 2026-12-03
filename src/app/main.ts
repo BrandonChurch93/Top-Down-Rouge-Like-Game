@@ -6,6 +6,7 @@ import config from 'virtual:showcase-config';
 import { installFrameInterface } from '../capture/frame-interface';
 import type { ReplayFile } from '../sim/contract/index';
 import type { AppGame } from './game';
+import type { SaveDoor, Saves } from './save/index';
 import { parseAddress, parseGameAsk } from './mode';
 import type { Address, GameAsk } from './mode';
 
@@ -20,8 +21,25 @@ function fault(error: unknown): void {
 
 /** The game's page. `window.game` is the Game of src/contracts/game.ts; `window.showcase` keeps `ready` and `info()`. */
 async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameAsk): Promise<void> {
-  const { createGame } = await import('./game');
-  const game = createGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }) as AppGame;
+  const { createAppGame } = await import('./game');
+  // The save of the page (game-plan/GAME-PLAN-exact-rules.md l.119, H1: one profile per browser origin and
+  // profile, behind the one doorway; l.141, I1: storage is tested and the settings are loaded before the first
+  // visible frame). `live` keeps one, and a page that asks for it (src/app/mode.ts); the capture's page keeps
+  // none, so a still is the same on every machine.
+  let saves: Saves | undefined;
+  if (ask.save === true) {
+    const { createSaves, pageStore, pageTabs, webDoor } = await import('./save/index');
+    const store = pageStore();
+    // A page with no storage plays in memory under the banner of H7: the doorway refuses, and the save says so.
+    const none = (): Promise<never> => Promise.reject(new Error('This page has no storage.'));
+    const refused: SaveDoor = { read: none, write: none, remove: none };
+    // PICK (exact-rules l.119, H1, names the profile's place and no key): the keys of the store and the name of
+    // the pages' shared claim begin with the project's slug (config/showcase.json).
+    const tabs = pageTabs(config.slug);
+    saves = createSaves({ door: store !== null ? webDoor(store, `${config.slug}.`) : refused, ...(tabs === null ? {} : { tabs }) });
+    await saves.open();
+  }
+  const game = createAppGame({ canvas, drive: ask.drive, ...(address.window !== null ? { window: address.window } : {}) }, saves);
   const page = window as unknown as { game: AppGame; showcase: unknown };
   page.game = game;
   let drawn = 0;

@@ -263,6 +263,8 @@
             "ClearancePad",
             "EscapeGap",
             "boss_safe_gap_L",
+            "route_probe_directions",
+            "route_probe_step_s",
             "way_out_clear_L",
             "way_out_solid_L"
           ]

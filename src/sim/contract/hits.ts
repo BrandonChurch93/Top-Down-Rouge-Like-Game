@@ -27,6 +27,11 @@ export function hitOrigin(state: State, hit: EnemyHit): Vec | null {
  * True when the place `from` lies in a body's frontal arc: `body` is the body's centre, (fx, fy) its facing
  * as a unit vector, `half` half the arc's whole angle in radians (l.163: the arc is centred on the facing and
  * measured to the origin). A place on the body's own centre is in front.
+ * The arc's edge is in the arc as far as the cosine is exact, and at a quarter turn it is not: the core's
+ * cos(PI / 2) is a hair over zero, so with `half` a quarter turn a place exactly abeam of the body reads
+ * behind (J's finding of Dec 3, 2026, on the Bulwark Slam's shield; held in tests/sim/contract/hits.test.ts).
+ * A caller that means the whole front half of the ground, its line with it, tests the sign of
+ * dx * fx + dy * fy itself. The line below is not turned: it would move every guard that reads it.
  */
 export function inGuardArc(body: Vec, fx: number, fy: number, half: number, from: Vec): boolean {
   const dx = from.x - body.x;

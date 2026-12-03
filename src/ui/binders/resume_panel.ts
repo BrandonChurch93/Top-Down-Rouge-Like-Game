@@ -1,7 +1,7 @@
 // The binder of the Resume Run panel: the saved run's land, level and wave clock, and what it carried with
 // its ranks, on the panel and on the Resume card of the menu behind it. No run is on hand on this screen
-// (state is null): the binder takes a plain view, and until the save exists (src/app/save/) `bind` shows the
-// view of the lists' fixture. See src/ui/bind.ts for a binder's shape.
+// (state is null): the binder takes a plain view; `bind` shows the view the road hands it, and the view of the
+// lists' fixture where the road hands none. See src/ui/bind.ts for a binder's shape.
 import { levels } from '../../data/index';
 import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -10,6 +10,7 @@ import { nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 
 export const screens = ['resume_panel'] as const;
 
@@ -256,7 +257,13 @@ export function show(elements: LayoutElement[], view: ResumeView): void {
   showStrip(elements, run);
 }
 
-export const bind: Binder = (elements) => show(elements, shownView());
+/**
+ * The view the road hands (BindContext.view: the save's kept ride as the app reads it) is the one laid; where
+ * the road gave none (a still of the composed moment, a screen opened from outside) the lists' fixture is.
+ * The file is the caller's to choose by `resumeMoment(view)`: a run that cannot be read laid over a file of a
+ * run's values leaves those values as the file holds them.
+ */
+export const bind: Binder = (elements, ctx) => show(elements, viewIn<ResumeView>(ctx) ?? shownView());
 
 /** The controls of the panel and of its prompt, and the screens they lead to. */
 export const RESUME = 'menu.resume.resume';

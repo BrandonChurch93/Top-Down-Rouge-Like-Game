@@ -19,8 +19,6 @@ const BOSS_ODDS: SettingName = 'boss_chest_odds_from_level5';
 /** The gold lines the field is told (their names are the settings' names). */
 const LINE_CHEST = 'chest_gold';
 const LINE_OVERFLOW = 'chest_overflow_gold';
-/** The source named on the cards' gainXp call of the Clear: it adds nothing, and the cards drop the hands still pending. */
-const CLEAR_SOURCE = 'clear';
 /**
  * How often a Redraw may draw before a different allocation must have come up. A guard of the code against an
  * endless loop, no number of the game: a Redraw is only drawn when another allocation exists.
@@ -368,15 +366,9 @@ function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
  * it is never paid twice. The field, which calls it, credits the sum as gold earned at the clear, with the
  * land's factor and the Gold gain once, as an opened chest's gold is.
  */
-function payUnopened(state: State, ctx: Ctx): number {
-  // The field calls this at every Clear, with or without a gem to settle. The cards own xp.handQueue and drop
-  // what is pending in it at their first call from Clear on (exact-rules F4): a gain of no experience is that
-  // call, so that no hand stays owed in the state when the settlement credits nothing.
-  // CONTRACT 3 (C1; src/sim/contract/README.md, "What each owner fills"): the cards' atClear stands in this
-  // call's place, and the cards have it. This call goes in the rev after the field's beginClear calls
-  // cards.atClear (the field's row of the same table): until then it is the only call that drops the hands
-  // at a Clear with no gem to settle.
-  ctx.modules.cards.gainXp(state, ctx, 0, CLEAR_SOURCE);
+function payUnopened(state: State): number {
+  // The hands owed are not this module's: the field's beginClear calls cards.atClear before it settles
+  // anything (CONTRACT 3, C1; exact-rules F4), and the cards drop them there.
   let paid = 0;
   for (const chest of state.field.chests) {
     if (chest.opened) continue;

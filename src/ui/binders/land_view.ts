@@ -213,8 +213,14 @@ export function frontierOf(view: Pick<LandView, 'land' | 'cleared'>): number {
   return all.find((n) => !view.cleared.includes(n)) ?? all.length + 1;
 }
 export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && level <= frontierOf(view);
-/** The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not. */
-export const momentOf = (view: LandView): 'level_cleared' | 'level_open' => (view.cleared.includes(view.level) ? 'level_cleared' : 'level_open');
+/**
+ * The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not; a
+ * level past it shows the lock line in START's place (game-plan/SCREENS-menus.md l.581, LR243).
+ */
+export function momentOf(view: LandView): 'level_cleared' | 'level_open' | 'level_locked' {
+  if (view.cleared.includes(view.level)) return 'level_cleared';
+  return isOpenLevel(view, view.level) ? 'level_open' : 'level_locked';
+}
 
 /** The control of a seal: the id its name gives it (src/ui/compose.ts, controlId). */
 export const sealControl = (level: number): string => `seal_${level}`;
@@ -237,7 +243,7 @@ export const bind: Binder = (elements, ctx) => {
 
 /**
  * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a
- * view that was keeps its land and its pick. With neither, the land of the level to win next. PICK
+ * view that was keeps its land and its pick, a locked level too. With neither, the land of the level to win next. PICK
  * (game-plan/SCREENS-menus.md l.582 names no level the panel opens on): the level to win next of the land;
  * where every level is won, its last.
  */
@@ -245,19 +251,19 @@ export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
   const land = was?.land !== undefined && levelsOf(was.land).length > 0 ? was.land : openLevel(account).land;
   const cleared = clearsOf(account, land), all = levelsOf(land);
   const made = { gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!) };
-  return was?.level !== undefined && isOpenLevel(made, was.level) ? { ...made, level: was.level } : made;
+  return was?.level !== undefined && all.includes(was.level) ? { ...made, level: was.level } : made;
 }
 
 /**
- * A press (SCREENS-menus.md l.582: "Start opens Loadout for the chosen unlocked level"). A seal of an open
- * level picks it; START opens the Loadout, `with` the level as the rules name it. Back leaves the screen
- * (to the World Map). PICK (l.582: "A locked level shows `Win the level before` in the level panel, in
- * place of `START`"; no file of the Land view is composed with a locked level picked, and a locked seal is
- * no live control of any): a locked seal takes no press, and START takes none on a level that is not open.
+ * A press (SCREENS-menus.md l.581: "Start opens Loadout for the chosen unlocked level. A locked level shows
+ * `Win the level before` in the level panel, in place of `START`"). A seal picks its level, a locked one
+ * too (the composed `level_locked`: the ring on the locked seal, the lock line where START stood); START
+ * opens the Loadout, `with` the level as the rules name it, and takes no press on a level that is not open.
+ * Back leaves the screen (to the World Map).
  */
 export function press(view: LandView, control: string): Step<LandView> | null {
   const seal = levelsOf(view.land).find((n) => control === sealControl(n));
-  if (seal !== undefined) return isOpenLevel(view, seal) ? { kind: 'stay', view: { ...view, level: seal } } : null;
+  if (seal !== undefined) return { kind: 'stay', view: { ...view, level: seal } };
   if (control === START) return isOpenLevel(view, view.level) ? { kind: 'open', view, screen: OPENS.loadout, with: { level: levelName(view.land, view.level) } } : null;
   return null;
 }

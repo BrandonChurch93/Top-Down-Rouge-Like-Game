@@ -14,7 +14,7 @@
 // is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
+import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -33,6 +33,8 @@ export interface Made {
   unresolved: { cue: string; thing: string }[];
   /** A cue whose moment the reader could not tell from its words: paired to its family's trigger with the beat `other`. */
   loose: string[];
+  /** A line of a row of several bodies or several attacks that names an attack its boss does not own: not made. */
+  notOwned: { cue: string; key: string }[];
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -167,13 +169,94 @@ const KIT_NAMES = new Set<string>(KIT_CODES.map((c) => kitCards[c].name));
 /** A beat of a named attack inside a boss cue's words. */
 const BEAT_OF = /\b(tell|warning|strike|landing or hit|landing|release or travel|release and travel|release|travel|recovery|bursts?) of (?:the )?(?:inherited )?(.+)$/i;
 
-/** The attacks a boss cue's words name after "tell of", "strike of": kit cards by their names, else the words themselves. */
+/** The behaviours' cards by their headings (game-plan/ENEMIES-behaviours.md): the name a hazard and a beat carry, and whose it is. */
+const BEHAVIOUR_CARDS = attackCardsOf('behaviours').map((card) => {
+  const parts = card.card.split(', ');
+  return { name: parts[0]!, who: parts.slice(1).join(', ') };
+});
+const GIANT_WORD = 'Giant ';
+/**
+ * The moves a giant inherits (ENEMIES-behaviours.md, the cards "Giant Hook, inherited giant Swarmer move"): the
+ * card's own name, which is what the giant's beat carries (src/sim/boss/kit.ts, `name: 'Giant Hook'`), and the
+ * name without "Giant", as a cue row may say it ("the inherited Cut-in").
+ */
+const GIANT_MOVES = BEHAVIOUR_CARDS
+  .filter((card) => card.who.startsWith('inherited giant ') && card.name.startsWith(GIANT_WORD))
+  .map((card) => ({ card: card.name, short: card.name.slice(GIANT_WORD.length) }));
+
+/**
+ * The name a behaviour card's attack carries: the first part of the card's heading, whole ("Acid Glob and Puddle,
+ * LA3 Venom Toad" sends `Acid Glob and Puddle`: src/sim/enemies/skirmisher.ts). A cue row may say only its first
+ * words (game-plan/SOUND.md, E064: "Acid Glob, wind-up"; B114: "a Briar Snag"): where no card has the words as its
+ * whole name and one card alone begins with them, it is that card. Else the words stay as the row writes them.
+ * B114's snag is the land's rule (game-plan/ENEMIES-bosses.md l.612: the Giant Briar Thrall carries Briar Snags).
+ */
+function behaviourAttack(words: string): string {
+  const names = BEHAVIOUR_CARDS.map((card) => card.name);
+  if (names.includes(words)) return words;
+  const begun = names.filter((name) => name.startsWith(words));
+  return begun.length === 1 ? begun[0]! : words;
+}
+
+/** The names a boss's beat may carry: the kit's cards, the bosses' own attacks, their signatures, the behaviours' cards. */
+const BOSS_ATTACK_NAMES = new Set<string>([
+  ...KIT_NAMES,
+  ...bossAttackCards().flatMap((boss) => boss.attacks.map((attack) => attack.name).filter((name): name is string => name !== undefined)),
+  ...levels.flatMap((land) => land.bosses.map((boss) => boss['Signature']?.raw.split(':')[0]!.trim()).filter((name): name is string => !!name)),
+  ...BEHAVIOUR_CARDS.map((card) => card.name),
+]);
+
+/**
+ * The attacks each boss owns, by its body's id, as the data's attack cards say it (src/data/attack-cards.json,
+ * `bosses`): its kit cards and the attack added to a giant by their names, the move a giant inherits by its card's
+ * name, its signature (src/data/levels.json, the words before the colon of the cell), and the rule of its land (a
+ * behaviour card of its land: "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"; ENEMIES-bosses.md l.612).
+ */
+export function bossAttacks(): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const boss of bossAttackCards()) {
+    const land = levels.find((l) => l.code === boss.land);
+    const body = land ? bodyOf(boss.name, land.number) : undefined;
+    if (!land || !body) throw new Error(`"${boss.name}" of ${boss.land} is no body of the Bestiary`);
+    const signature = land.bosses.find((b) => b['Name']?.raw.replace(/\s*\(.*$/, '') === boss.name)?.['Signature']?.raw.split(':')[0]!.trim();
+    // A kit card goes by the kit's name in every land (src/sim/boss/marksman.ts: `name: kitCard('M1').name`), not by
+    // the name the land's card gives it ("Marsh Jar Toss" is Bo1, `Keg Lob`).
+    const nameOf = (attack: (typeof boss.attacks)[number]) => (attack.kind === 'inherited' ? attack.card?.split(', ')[0]
+      : attack.kitCard !== undefined && attack.kitCard in kitCards ? kitCards[attack.kitCard as keyof typeof kitCards].name : attack.name);
+    out[body.id] = [...new Set([
+      ...boss.attacks.map(nameOf).filter((name): name is string => !!name),
+      ...(signature ? [signature] : []),
+      ...BEHAVIOUR_CARDS.filter((card) => card.who.startsWith(`${boss.land} `)).map((card) => card.name),
+    ])];
+  }
+  return out;
+}
+
+/**
+ * The attacks a boss cue's words name after "tell of", "strike of": kit cards by their codes and the moves a giant
+ * inherits, else a signature by its name, else the words themselves.
+ */
 function attacksIn(tail: string): string[] {
   const head = tail.split(':')[0]!;
   const codes = [...head.matchAll(KIT_CODE)].map((m) => kitCards[m[1] as keyof typeof kitCards].name);
-  if (codes.length > 0) return [...new Set(codes)];
-  const name = head.replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim();
-  return [name];
+  // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
+  // "inherited" anywhere in the row but in a PROPOSAL (B344: "PROPOSAL: also the tell of the inherited Cut-in").
+  const said = tail.split('PROPOSAL')[0]!;
+  const inherited = said.search(/\binherited\b/);
+  const giant = GIANT_MOVES
+    .filter((move) => head.includes(move.card) || (inherited >= 0 && new RegExp(`\\b${move.short}\\b`).test(said.slice(inherited))))
+    .map((move) => move.card);
+  if (codes.length + giant.length > 0) return [...new Set([...codes, ...giant])];
+  // "a gas pocket of the signature False Moorings" (B134): the signature by its name.
+  const signed = /\bsignature\s+(.+)$/i.exec(head);
+  const words = (signed ? signed[1]! : head).replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim();
+  const name = behaviourAttack(words);
+  if (BOSS_ATTACK_NAMES.has(name)) return [name];
+  // PICK (game-plan/SOUND.md, B127: "the tell of every spit ...: five together in the M1 tell (0.9 s), one before each
+  // of the three M2 lines ..., four then six in the M4 tell"; B128, B554 alike): a row that names no attack before
+  // its colon and names kit cards after it sounds at that beat of each of those cards. To undo: `return [name]`.
+  const after = [...tail.matchAll(KIT_CODE)].map((m) => kitCards[m[1] as keyof typeof kitCards].name);
+  return after.length > 0 ? [...new Set(after)] : [name];
 }
 
 /**
@@ -273,6 +356,20 @@ const LAND_PREFIX = /^LA(\d+)\b/;
 const BOSS_NAME = /^(.+?) \(LA(\d+)\): (.*)$/;
 const ELITE_NAME = /^(.+?) \(LA(\d+),[^)]*\)(?::| arrival:) ?(.*)$/;
 
+/**
+ * The name an elite's attack carries: the first part of its card's heading (game-plan/ENEMIES-elites.md, read into
+ * the data's attack cards: "Obsidian Lance-Charge, Obsidian Scarab-Guard"). A cue row may name it by its last
+ * words alone (game-plan/SOUND.md, L032, L033: "Lance-Charge"); the heading's whole name is what a hazard and a
+ * beat carry (ENEMIES-elites.md l.238). A word no card of that elite ends with is kept as the row writes it.
+ */
+function eliteAttack(elite: string, words: string): string {
+  const own = attackCardsOf('elites')
+    .map((card) => card.card.split(', '))
+    .filter((parts) => parts.slice(1).join(', ') === elite)
+    .map((parts) => parts[0]!);
+  return own.find((name) => name === words) ?? own.find((name) => name.endsWith(` ${words}`)) ?? words;
+}
+
 export function makePairing(): Made {
   const rows = coverage();
   const members = new Map<string, CoverageRow[]>();
@@ -281,6 +378,8 @@ export function makePairing(): Made {
   const unresolved: Made['unresolved'] = [];
   const loose: string[] = [];
   const failed: string[] = [];
+  const notOwned: Made['notOwned'] = [];
+  const own = bossAttacks();
   const pairing: Record<string, Pair[]> = {};
 
   const lords = levels.filter((l) => l.lord).map((l) => ({ land: l.number, name: l.lord!.name, body: bodyOf(l.lord!.name, l.number), attacks: l.lord!.attacks }));
@@ -367,8 +466,9 @@ export function makePairing(): Made {
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) out = each('enemySpawned.body', memberBodies(id));
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
-        const attack = name.split(/[,:]/)[0]!.trim();
-        const beat = BEAT_BY_HAND[id] ?? beatOf(name.slice(attack.length));
+        const said = name.split(/[,:]/)[0]!.trim();
+        const attack = behaviourAttack(said);
+        const beat = BEAT_BY_HAND[id] ?? beatOf(name.slice(said.length));
         if (beat === 'other') loose.push(id);
         out = each('attackBeat', orAny(memberBodies(id)), [attack, beat]);
       }
@@ -378,7 +478,7 @@ export function makePairing(): Made {
       if (named && body && / arrival:/.test(name)) out = [pair('eliteArrived', body.id)];
       else if (named && body) {
         const [attack, beatWord] = named[3]!.split(',').map((s) => s.trim());
-        out = [pair('attackBeat', key(body.id, attack!, beatOf(beatWord ?? '')))];
+        out = [pair('attackBeat', key(body.id, eliteAttack(named[1]!, attack!), beatOf(beatWord ?? '')))];
       } else if (body && /on death/.test(name)) out = [pair('enemyKilled.body', body.id)];
       else if (body) {
         // A named elite's own moment that is no tell and no strike (l.572 to l.577): a beat of the body.
@@ -412,8 +512,9 @@ export function makePairing(): Made {
         else if (/^while the (body|\w+) (walks|runs|flies|stands|moves)/i.test(when)) out = [pair('enemySpawned.body', body.id)];
         else {
           // "Dread form, strike of M4 Bolt Wall", "landing or hit of G1", "release or travel of R3": the beat of a named attack.
-          const of = BEAT_OF.exec(when);
-          const attacks = of ? attacksIn(of[2]!).filter((a) => KIT_NAMES.has(a)) : [];
+          // A PROPOSAL of the row is not built (B241: "the rest ...; PROPOSAL also the 0.90 s tell of the inherited Giant Hook").
+          const of = BEAT_OF.exec(when.split('PROPOSAL')[0]!);
+          const attacks = of ? attacksIn(of[2]!).filter((a) => KIT_NAMES.has(a) || GIANT_MOVES.some((move) => move.card === a)) : [];
           if (of && attacks.length > 0) {
             const beat = /tell|warning/i.test(of[1]!) ? 'tell' : /recovery/i.test(of[1]!) ? 'recovery' : 'strike';
             out = each('attackBeat', attacks.map((a) => key(body.id, a)), [beat]);
@@ -501,7 +602,11 @@ export function makePairing(): Made {
         // A land rule: an attack of ENEMIES-behaviours.md that a body of the land starts.
         const rule = /land rule, ([^:]+): (.*)$/.exec(name);
         if (rule) {
-          const beat = /starts?\b/.test(rule[2]!) ? 'tell' : 'strike';
+          // PICK (game-plan/SOUND.md, A059, "the ridge crumbles after 2.00 s"; game-plan/ENEMIES-behaviours.md l.565:
+          // the Strike of Sand Ridges packs the crest for its 2.00 s, the Recovery is "At solid expiry ... the crest
+          // breaks inward"): a crumbling is the card's recovery, not its strike. The find of the elites' owner
+          // (5:33 AM MT, by the data's mail of 5:47 AM MT). To undo: take the word out of this line.
+          const beat = /starts?\b/.test(rule[2]!) ? 'tell' : /\bcrumbles\b/.test(rule[2]!) ? 'recovery' : 'strike';
           out = [pair('attackBeat', key(ANY, rule[1]!.trim(), beat))];
         }
       }
@@ -522,10 +627,22 @@ export function makePairing(): Made {
       continue;
     }
     for (const p of out) if (!(p.trigger in TRIGGERS)) throw new Error(`${id}: "${p.trigger}" is no trigger of src/sound/triggers.ts`);
+    // A row of several bodies and several attacks ("strike of an inherited Hook or Shield Shove", the family
+    // swing_wood) is every body with every attack: a line whose body is a boss that does not own the attack (the
+    // data's attack cards) can never fire and is not made. A row that would keep no line keeps them all.
+    const owned = out.filter((p) => {
+      if (p.trigger !== 'attackBeat') return true;
+      const [body, attack] = p.key.split(KEY_JOIN);
+      return own[body!] === undefined || attack === ANY || own[body!]!.includes(attack!);
+    });
+    if (owned.length > 0 && owned.length < out.length) {
+      for (const p of out) if (!owned.includes(p)) notOwned.push({ cue: id, key: p.key });
+      out = owned;
+    }
     pairing[id] = out;
   }
   if (failed.length > 0) throw new Error(`The reader pairs ${failed.length} cues with nothing:\n${failed.join('\n')}`);
-  return { pairing, unresolved, loose };
+  return { pairing, unresolved, loose, notOwned };
 }
 
 const same = (a: readonly Pair[], b: readonly { trigger: string; key: string }[] | undefined): boolean =>

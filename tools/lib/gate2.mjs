@@ -157,38 +157,84 @@ export function readTextCheck(m) {
  * to the list made card by card, each card beside the plan line that names its mark or says none"): a card
  * has no mark when its cell `mark` is the one word `none`; every other card has one. Null when the text
  * holds no column `mark`.
- * @param {string} tsv @returns {{ cards: number, withMark: number, without: number } | null}
+ * @param {string} tsv @returns {{ cards: number, withMark: number, without: number, sets?: { set: string, cards: number, withMark: number, without: number }[] } | null}
  */
 export function groundMarks(tsv) {
   const lines = String(tsv).split('\n').filter((l) => l.trim() !== '' && !l.startsWith('#'));
   if (lines.length === 0) return null;
   const at = lines[0].split('\t').map((c) => c.trim()).indexOf('mark');
   if (at === -1) return null;
+  const head = lines[0].split('\t').map((c) => c.trim());
+  const setAt = head.indexOf('set');
   const marks = lines.slice(1).map((l) => (l.split('\t')[at] ?? '').trim());
   const without = marks.filter((m) => m === 'none').length;
-  return { cards: marks.length, withMark: marks.length - without, without };
+  const out = { cards: marks.length, withMark: marks.length - without, without };
+  if (setAt === -1) return out;
+  // The list's own column `set`, in the list's order: shown beside the counts so that each owner finds his cards.
+  const sets = new Map();
+  for (const l of lines.slice(1)) {
+    const cells = l.split('\t');
+    const name = (cells[setAt] ?? '').trim();
+    const s = sets.get(name) ?? { set: name, cards: 0, withMark: 0, without: 0 };
+    s.cards++;
+    if ((cells[at] ?? '').trim() === 'none') s.without++; else s.withMark++;
+    sets.set(name, s);
+  }
+  return { ...out, sets: [...sets.values()] };
 }
 
 /** Whether a printed line holds a count as a whole number of its own ("203", not the 203 of "1203" or "2,203"). */
 export const holdsCount = (text, n) => new RegExp(`(^|[^0-9,.])${n}([^0-9,]|$)`).test(String(text).replace(/\.(\s|$)/g, ' $1'));
 
+/** The two phrases a printed line of M9 gives its counts by: the words of the enemies' line, the first on main. */
+export const MARK_PHRASES = { withMark: 'with a ground mark', without: 'without' };
+
+/**
+ * The counts the M9 tests print, summed over their lines. A line gives its two counts by the two phrases,
+ * each followed by a whole number: "M9: <whose cards>: with a ground mark 17 ..., without 13 ...". A line
+ * that holds no such pair is listed in `unread` and counts nothing.
+ * @param {string[]} printed @returns {{ withMark: number, without: number, read: number, unread: string[] }}
+ */
+export function countsPrinted(printed, phrases = MARK_PHRASES) {
+  const numberAfter = (line, phrase) => { const m = new RegExp(`(^|[^A-Za-z])${phrase} (\\d+)(?![\\d,.]*\\d)`).exec(line); return m ? Number(m[2]) : null; };
+  const out = { withMark: 0, without: 0, read: 0, unread: [] };
+  for (const line of printed) {
+    const withMark = numberAfter(line, phrases.withMark);
+    const without = numberAfter(line, phrases.without);
+    if (withMark === null || without === null) { out.unread.push(line); continue; }
+    out.withMark += withMark;
+    out.without += without;
+    out.read++;
+  }
+  return out;
+}
+
 /**
  * M9's second half: the list's two counts beside the tests'.
  * PICKS (as groundMarks; the lead's mail of Dec 3, 2026, 1:28 AM MT, E: "the gate's M9 line reads the test
- * and the list's two counts"): no list reads as a fault; the tests' printed line (the one that begins "M9: ")
- * holds both counts of the list as whole numbers, else the line reads FAIL: the count played is then not
- * the list's.
+ * and the list's two counts"; his mail of 6:11 AM MT: "how the gate counts a ground mark as played (the printed
+ * counts against pipeline/GROUND-MARKS.tsv)"): no list reads as a fault. The cards are six owners' (the
+ * enemies, the elites, the lords, the bosses), so no one test can print the list's two counts: each owner's
+ * test prints one line that begins "M9: " for the cards it plays, with its two counts after the two phrases
+ * of `MARK_PHRASES`, and the gate sums the lines. The sums must be the list's two counts, no more and no less;
+ * a line with no such pair is a fault by itself. What the gate cannot see from counts is a card counted by
+ * two owners: the mapper's rows say whose each card is.
  * @param {{ path: string, list: { cards: number, withMark: number, without: number } | null, exists: boolean, printed: string[] }} m
  * @returns {{ faults: string[], text: string }}
  */
 export function readGroundMarks(m) {
   if (!m.exists) return { faults: [`there is no list ${m.path}`], text: `the list ${m.path} is not in the tree. Owner of the list: the data (DV)` };
   if (m.list === null) return { faults: [`${m.path} holds no column \`mark\``], text: `the list ${m.path} cannot be read (no column \`mark\`)` };
-  const text = `the list ${m.path}: ${plural(m.list.cards, 'card')}, ${m.list.withMark} with a mark, ${m.list.without} with none`;
+  const sets = (m.list.sets ?? []).map((s) => `${s.set} ${s.cards} (${s.withMark} and ${s.without})`);
+  let text = `the list ${m.path}: ${plural(m.list.cards, 'card')}, ${m.list.withMark} with a mark, ${m.list.without} with none${sets.length > 1 ? `, by set: ${sets.join(', ')}` : ''}`;
   const faults = [];
   if (m.list.cards === 0) faults.push(`${m.path} holds no card`);
-  const all = m.printed.join(' | ');
-  if (m.printed.length && !(holdsCount(all, m.list.withMark) && holdsCount(all, m.list.without))) faults.push(`the count the tests print is not the list's (${m.list.withMark} with a mark, ${m.list.without} with none)`);
+  if (m.printed.length) {
+    const sum = countsPrinted(m.printed);
+    text += `; the tests' printed lines (${sum.read} read) sum to ${sum.withMark} with a mark and ${sum.without} with none: ${sum.withMark + sum.without} of the ${plural(m.list.cards, 'card')} played`;
+    for (const line of sum.unread) faults.push(`a printed line gives no pair of counts ("${MARK_PHRASES.withMark} <n>" and "${MARK_PHRASES.without} <n>"): ${line.length > 80 ? `${line.slice(0, 80)}...` : line}`);
+    if (sum.withMark !== m.list.withMark || sum.without !== m.list.without) faults.push(`the count the tests print is not the list's (${m.list.withMark} with a mark, ${m.list.without} with none)`);
+  }
   return { faults, text };
 }
 
