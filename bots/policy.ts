@@ -12,7 +12,7 @@
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
-import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Shape, SimData, State, Vec } from '../src/sim/contract/index';
+import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
@@ -245,12 +245,11 @@ function angleBetween(a: number, b: number): number {
 
 /**
  * How far a point is from a box, in L: under zero inside it. The box is the contract's of CONTRACT 3 (types.ts,
- * BoxShape: x, y the middle; hx, hy the half length as a vector; w the half width), taken here by its fields so
- * that this file reads it before and after that contract lands.
+ * BoxShape: x, y the middle; hx, hy the half length as a vector; w the half width).
  * PICK (types.ts, BoxShape, names no box of no length): a half length of zero gives the box no direction, so
  * it is read as its middle alone. To undo: one line.
  */
-export function boxDistance(box: { x: number; y: number; hx: number; hy: number; w: number }, px: number, py: number): number {
+export function boxDistance(box: Pick<BoxShape, 'x' | 'y' | 'hx' | 'hy' | 'w'>, px: number, py: number): number {
   const half = hypot(box.hx, box.hy);
   const dx = px - box.x;
   const dy = py - box.y;
@@ -260,8 +259,9 @@ export function boxDistance(box: { x: number; y: number; hx: number; hy: number;
   return hypot(Math.max(along, 0), Math.max(across, 0)) + Math.min(Math.max(along, across), 0);
 }
 
-/** How far a point is from a shape, in L: under zero inside it. */
-export function shapeDistance(shape: Shape, px: number, py: number): number {
+/** How far a point is from a shape, the box among them (CONTRACT 3, AnyShape), in L: under zero inside it. */
+export function shapeDistance(shape: AnyShape, px: number, py: number): number {
+  if (shape.kind === 'box') return boxDistance(shape, px, py);
   if (shape.kind === 'circle') return dist(px, py, shape.x, shape.y) - shape.r;
   if (shape.kind === 'capsule') return toSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1) - shape.r;
   const d = dist(px, py, shape.x, shape.y);
@@ -278,7 +278,7 @@ export function shapeDistance(shape: Shape, px: number, py: number): number {
  * PICK (types.ts, Shape: "a shot is a capsule from where it was to where it is"): its path is that capsule
  * drawn on along its own line for the look ahead. Every other hazard threatens where it lies.
  */
-export function threatShape(h: Hazard, senses: Senses): Shape {
+export function threatShape(h: Hazard, senses: Senses): AnyShape {
   const s = h.shape;
   if (s.kind !== 'capsule' || !h.once || h.phase !== 'live') return s;
   const reach = senses.hz * senses.lookS;
@@ -316,7 +316,7 @@ function gapTo(e: Enemy, px: number, py: number, senses: Senses): number {
 /** How fast a body moves, in L a second, read from its last two places. */
 interface Seen {
   /** The marks and shots he steers by, as the shapes they threaten. */
-  shapes: Shape[];
+  shapes: AnyShape[];
   /** The bodies he steers by: where each is, and how far it moves in a second. */
   bodies: { x: number; y: number; vx: number; vy: number; r: number }[];
   /** Every body in sight that can be struck, where it will be after the look ahead: what he rides to fight. */
@@ -329,7 +329,7 @@ export function see(state: State, mind: Mind): Seen {
   const rider = state.rider.pos;
   const mine = { x: (rider.x - state.rider.prev.x) * senses.hz, y: (rider.y - state.rider.prev.y) * senses.hz };
   const tick = state.clock.tick;
-  const shapes: Shape[] = [];
+  const shapes: AnyShape[] = [];
   const margin = senses.hurtR + senses.bodyR;
   const live = new Set<number>();
   for (const h of state.hazards) {

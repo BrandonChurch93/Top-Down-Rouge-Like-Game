@@ -229,6 +229,22 @@ describe('one ride', () => {
     expect(ride.eliteSlots).toEqual([0]);
   });
 
+  it('says keptAlive in the start of the test rider and of no other (CONTRACT 3, RunStart.keptAlive)', () => {
+    const starts: RunStart[] = [];
+    const spy: SimApi = {
+      ...sims,
+      createSim: (start, ...rest) => {
+        starts.push(start);
+        return sims.createSim!(start, ...rest);
+      },
+    };
+    levelRide(levelsSetup(spy, { read }, LEVELS_RIDER, cues), first, window, seedFrom);
+    levelRide(levelsSetup(spy, { read }, TEST_RIDER_AS, cues), first, window, seedFrom);
+    expect(starts.length).toBe(2);
+    expect(starts[0]!.keptAlive).toBe(true);
+    expect('keptAlive' in starts[1]!).toBe(false);
+  });
+
   it('keeps the test rider alive through a run that kills a rider of the plan, and names that throw of the double', () => {
     const plain = levelRide(levelsSetup(sims, { read }, TEST_RIDER_AS, cues), first, window, seedFrom);
     expect(plain.thrown!.message).toBe('the made-up knight is dead');

@@ -3,7 +3,7 @@
 // the data holds; they are not numbers of the game.
 import { describe, expect, it } from 'vitest';
 import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
-import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
 import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, boxDistance, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
@@ -345,6 +345,9 @@ describe('steering by a plain rule', () => {
     expect(at(half - 0.25, 0)).toBeCloseTo(-0.25);
     // Turned the other way round it is the same box.
     expect(boxDistance({ ...box, hx: -box.hx, hy: -box.hy }, 7, 7)).toBeCloseTo(boxDistance(box, 7, 7));
+    // A shape of the contract that is a box is measured the same way.
+    const shape: AnyShape = { kind: 'box', ...box };
+    expect(shapeDistance(shape, 7, 7)).toBe(boxDistance(box, 7, 7));
     // A box of no length is read as its middle.
     expect(boxDistance({ ...box, hx: 0, hy: 0 }, box.x + 3, box.y + 4)).toBeCloseTo(Math.hypot(3, 4));
   });

@@ -51,13 +51,15 @@ export const LEVELS_RIDER: LevelsRider = TEST_RIDER;
 export const planRiderOf = (rider: LevelsRider): RiderName => (rider === TEST_RIDER ? TEST_RIDER_AS : rider);
 
 /**
- * How the ride keeps the test rider alive: before every step his health is set to his whole health.
- * PICK (the lead's mail of Dec 3, 2026, 1:28 AM MT, orders the kept-alive rider; the contract holds no run
- * option for it, src/sim/contract/types.ts l.79, RunStart; asked of the mapper for CONTRACT 3 as
- * `RunStart.keptAlive`): until the contract holds it the ride writes the knight's health from outside the
- * modules. A hit still lands, is counted and is heard; a single hit of his whole health or more still kills
- * him, and the line then names that end. Such a ride is no run a replay can play again, so the ride of the
- * levels records none. To undo: this function and its one call.
+ * How the ride keeps the test rider alive. His start says `keptAlive` (CONTRACT 3, src/sim/contract/types.ts
+ * l.118, RunStart.keptAlive: the rule is the rider module's, the health never falls under 1), and until the
+ * rider module reads that field the ride also sets his health to his whole health before every step.
+ * PICK (the lead's mail of Dec 3, 2026, 1:28 AM MT, orders the kept-alive rider; src/sim/contract/README.md,
+ * "What each owner fills", gives `RunStart.keptAlive` to the rider module, and no file of src/sim/rider/
+ * reads it on main 4d7e88cd): the stand-in below writes the knight's health from outside the modules. A hit
+ * still lands, is counted and is heard; a single hit of his whole health or more still kills him, and the
+ * line then names that end. Such a ride is no run a replay can play again, so the ride of the levels records
+ * none. To undo, when the rider module keeps him: this function and its one call.
  */
 export function keepAlive(state: { rider: { hp: number; maxHp: number } }): void {
   if (state.rider.hp > 0 && state.rider.hp < state.rider.maxHp) state.rider.hp = state.rider.maxHp;
@@ -382,7 +384,8 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
   try {
     if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch');
     const facts = levelFactsOf(level, data);
-    const start = riderStart(planRiderOf(setup.rider), { level, view: window.view, modelWay: false, data });
+    const kept = setup.rider === TEST_RIDER;
+    const start: RunStart = { ...riderStart(planRiderOf(setup.rider), { level, view: window.view, modelWay: false, data }), ...(kept ? { keptAlive: true } : {}) };
     const made = sim.createSim(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: setup.buildCommit ?? '' });
     run = made;
     const heard = setup.cues?.open(start);
@@ -390,7 +393,6 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
       for (const cue of cues) ride.cues[cue] = (ride.cues[cue] ?? 0) + 1;
     };
     if (heard) count(heard.begin());
-    const kept = setup.rider === TEST_RIDER;
     const once = (list: number[], n: number) => {
       if (!list.includes(n)) list.push(n);
     };

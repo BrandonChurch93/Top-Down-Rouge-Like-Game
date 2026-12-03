@@ -1,8 +1,8 @@
 # Dusk Knight, the ride of the levels: 80 levels, 4 windows
 
-One ride a level, window and seed (seed 0), each to its end or to its throw, by the TEST RIDER `kept-alive`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider `all` of game-plan/BALANCE.md, section 1, and the ride sets his health to his whole health before every step (bots/levels-ride.ts, keepAlive: a stand-in until the contract holds a run option for it), so that a level is ridden to its own end. Data eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327, build bd6b5034d. The tree holds main fa0ae7a1; the last commit of each module: rider 5759c04e0, field ba5868bb6, weapons ade637fe8, enemies 81e9eb03b, director e1c8a8044, boss 02ac19596, cards d9fec88e8, chests 2dfc96edf.
+One ride a level, window and seed (seed 0), each to its end or to its throw, by the TEST RIDER `kept-alive`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider `all` of game-plan/BALANCE.md, section 1, and the ride sets his health to his whole health before every step (bots/levels-ride.ts, keepAlive: a stand-in until the contract holds a run option for it), so that a level is ridden to its own end. Data 23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759, build 7d06e98e7. The tree holds main fa0ae7a1; the last commit of each module: rider c7c22e853, field 287e55f06, weapons ade637fe8, enemies ef46f0288, director 2bc7639af, boss 7d1464003, cards d9fec88e8, chests 2dfc96edf.
 
-1 of 80 levels reach their own end (clear) in every ride; 79 do not. Of 320 rides, 4 reach the level's own end, 0 end another way, 316 throw.
+29 of 80 levels reach their own end (clear) in every ride; 51 do not. Of 320 rides, 116 reach the level's own end, 0 end another way, 204 throw.
 
 The windows are those of config/showcase.json; each rides the cap row of the family the window rule gives it (src/ui/window-rule.ts l.115, layoutWindow, on the reference window of each shape; the top HUD strip of src/ui/hud-top.ts, hudTopShareOf, at Text 100%): wide 24 by 13.5 L, row computer; ipad 20.8 by 15.6 L, row ipad; phoneUpright 12.2 by 26.5 L, row phone; phoneSideways 26.5 by 12.2 L, row phone.
 
@@ -12,119 +12,118 @@ A level's line is its ride in the first window (wide) on the first seed; its oth
 
 | Level | Seed | The end | Ticks | Waves met | Elites met | Giants | Boss | Lord | Fights won | Throws | What throws (its file and line), and whose it is | Sound events fired | Most alive | The other windows |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LA1.1 | 0 | the level's own: clear at 10:00 | 38146 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 66 cues, 40569 times | 132 | the same end |
-| LA1.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 31 cues, 11743 times | 58 | the same end |
-| LA1.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | 0 of 5 | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 22 cues, 1128 times | 19 | the same end |
-| LA1.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Brigand Quarrelmaster" of LA1.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 29 cues, 9366 times | 56 | the same end |
-| LA1.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.5 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 8791 times | 53 | the same end |
-| LA1.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Back Kick, Plunderer" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 22 cues, 1171 times | 21 | the same end |
-| LA1.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Battlement Gargoyle" of LA1.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 29 cues, 9625 times | 59 | the same end |
-| LA1.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Skull-Banner Warchief" of LA1.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 25 cues, 9183 times | 59 | the same end |
-| LA1.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 28 cues, 10023 times | 63 | the same end |
-| LA1.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 15 | 2 of 5 | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Skull-Banner Warchief" of LA1.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 35 cues, 19302 times | 101 | the same end |
-| LA2.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Dire Wolf" of LA2.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 29 cues, 14085 times | 97 | the same end |
-| LA2.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 29 cues, 13797 times | 62 | the same end |
-| LA2.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 20 cues, 1159 times | 22 | the same end |
-| LA2.4 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The card "Raise, Summoner" holds no L measure 0 in its field Strike (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 20 cues, 1179 times | 22 | the same end |
-| LA2.5 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Erupt, Burrower" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1210 times | 22 | the same end |
-| LA2.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Back Kick, Plunderer" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1528 times | 22 | the same end |
-| LA2.7 | 0 | not built (throws at 7:00) | 27888 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Reliquary Hart" of LA2.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 57 cues, 44656 times | 117 | the same end |
-| LA2.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Briar Huntmistress" of LA2.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 28 cues, 9898 times | 63 | the same end |
-| LA2.9 | 0 | not built (throws at 7:00) | 28406 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Hollowmoon Owl" of LA2.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 58 cues, 46389 times | 129 | the same end |
-| LA2.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Wolfmother Thane" of LA2.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 30 cues, 17776 times | 117 | the same end |
-| LA3.1 | 0 | not built (throws at 10:00) | 37697 | 10 of 10 | no elite times in the data | met | not met | none in the level | 1 of 2 | 4 of 4 rides | The fight "Marsh-Gas Ferryman" of LA3.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 52 cues, 44022 times | 135 | the same end |
-| LA3.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 27 cues, 13860 times | 66 | the same end |
-| LA3.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 22 cues, 1187 times | 21 | the same end |
-| LA3.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Mire Troll" of LA3.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 32 cues, 11775 times | 59 | the same end |
-| LA3.5 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Erupt, Burrower" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1850 times | 21 | the same end |
-| LA3.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Back Kick, Plunderer" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 22 cues, 1666 times | 23 | the same end |
-| LA3.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Bloodfen Mosquito Queen" of LA3.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 11116 times | 62 | the same end |
-| LA3.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Drowned Bell-Captain" of LA3.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 11571 times | 66 | the same end |
-| LA3.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Marsh-Gas Ferryman" of LA3.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 13026 times | 66 | the same end |
-| LA3.10 | 0 | not built (throws at 10:00) | 39149 | 10 of 10 | no elite times in the data | none in the level | not met, 1 of 2 | not met | 1 of 3 | 4 of 4 rides | The fight "Drowned Bell-Captain" of LA3.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 58 cues, 90037 times | 217 | the same end |
-| LA4.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Jackal Raider" of LA4.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 28 cues, 15686 times | 97 | the same end |
-| LA4.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 32 cues, 17111 times | 65 | the same end |
-| LA4.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 21 cues, 1610 times | 22 | the same end |
-| LA4.4 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The card "Raise, Summoner" holds no L measure 0 in its field Strike (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1587 times | 22 | the same end |
-| LA4.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Gold-Thief on a Sand Strider" of LA4.5 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 29 cues, 15325 times | 61 | the same end |
-| LA4.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Erupt, Burrower" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 21 cues, 1646 times | 23 | the same end |
-| LA4.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Great Roc" of LA4.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 12582 times | 65 | the same end |
-| LA4.8 | 0 | not built (throws at 7:00) | 29712 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Sand-Khan of the Jackals" of LA4.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 53 cues, 36664 times | 141 | the same end |
-| LA4.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Great Roc" of LA4.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 13994 times | 82 | the same end |
-| LA4.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Cinder Dung-Roller" of LA4.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 31 cues, 21113 times | 130 | the same end |
-| LA5.1 | 0 | not built (throws at 10:00) | 37815 | 10 of 10 | no elite times in the data | met | not met | none in the level | 1 of 2 | 4 of 4 rides | The fight "Frostbow Draugr" of LA5.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 54 cues, 48103 times | 141 | the same end |
-| LA5.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 31 cues, 15866 times | 64 | the same end |
-| LA5.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1698 times | 24 | the same end |
-| LA5.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Glacial Ram" of LA5.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 32 cues, 14311 times | 66 | the same end |
-| LA5.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Mammoth Bull" of LA5.5 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 30 cues, 15852 times | 65 | the same end |
-| LA5.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Erupt, Burrower" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 2126 times | 24 | the same end |
-| LA5.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Frostbow Draugr" of LA5.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 14171 times | 70 | the same end |
-| LA5.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Icebound Mortarman" of LA5.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 15934 times | 84 | the same end |
-| LA5.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Mammoth Bull" of LA5.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 15925 times | 83 | the same end |
-| LA5.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Crag Wyvern Matriarch" of LA5.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 32 cues, 26364 times | 130 | the same end |
-| LA6.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Hellhound" of LA6.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 15939 times | 102 | the same end |
-| LA6.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 28 cues, 18849 times | 71 | the same end |
-| LA6.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 1557 times | 24 | the same end |
-| LA6.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Iron Juggernaut" of LA6.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 28 cues, 16955 times | 70 | the same end |
-| LA6.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Ruin Arbalester" of LA6.5 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 25 cues, 19804 times | 66 | the same end |
-| LA6.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Raise, Summoner" holds no L measure 0 in its field Strike (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 24 cues, 1879 times | 27 | the same end |
-| LA6.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Twin Forge-Wardens" of LA6.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 15915 times | 75 | the same end |
-| LA6.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Ember Wyrm" of LA6.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 25 cues, 12791 times | 84 | the same end |
-| LA6.9 | 0 | not built (throws at 7:00) | 30587 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Twin Forge-Wardens" of LA6.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 50 cues, 46702 times | 171 | the same end |
-| LA6.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Ember Wyrm" of LA6.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 29 cues, 29039 times | 138 | the same end |
-| LA7.1 | 0 | not built (throws at 10:00) | 37755 | 10 of 10 | no elite times in the data | met | not met | none in the level | 1 of 2 | 4 of 4 rides | The fight "Death's-Head Moth" of LA7.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 54 cues, 50513 times | 154 | the same end |
-| LA7.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 31 cues, 18984 times | 89 | the same end |
-| LA7.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 2010 times | 24 | the same end |
-| LA7.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Blackthorn Knight" of LA7.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 31 cues, 16976 times | 75 | the same end |
-| LA7.5 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Raise, Summoner" holds no L measure 0 in its field Strike (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 21 cues, 2304 times | 26 | the same end |
-| LA7.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Back Kick, Plunderer" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 22 cues, 2432 times | 28 | the same end |
-| LA7.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Death's-Head Moth" of LA7.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 13682 times | 81 | the same end |
-| LA7.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Spore Duchess" of LA7.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 16063 times | 85 | the same end |
-| LA7.9 | 0 | not built (throws at 7:00) | 31253 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Death's-Head Moth" of LA7.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 51 cues, 50999 times | 176 | the same end |
-| LA7.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Hollow Herald" of LA7.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 31 cues, 26993 times | 154 | the same end |
-| LA8.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Brazen Eye-Wheel" of LA8.1 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 27 cues, 17948 times | 109 | the same end |
-| LA8.2 | 0 | not built (throws at 3:00) | 10800 | 3 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 26 cues, 22539 times | 82 | the same end |
-| LA8.3 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Lit Fuse, Sapper" holds no s measure 0 in its field When (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 21 cues, 2080 times | 25 | the same end |
-| LA8.4 | 0 | not built (throws at 7:00) | 28959 | 7 of 10 | no elite times in the data | met | not met, 0 of 2 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 50 cues, 56255 times | 141 | the same end |
-| LA8.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Arbiter of Rays" of LA8.5 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 20776 times | 84 | the same end |
-| LA8.6 | 0 | not built (throws at 1:00) | 3600 | 1 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The card "Raise, Summoner" holds no L measure 0 in its field Strike (src/sim/enemies/bodies.ts l.105); the enemies module (D: D1, D2) | 23 cues, 2341 times | 29 | the same end |
-| LA8.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Hierarch of the Host" of LA8.7 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 25 cues, 18246 times | 87 | the same end |
-| LA8.8 | 0 | not built (throws at 7:00) | 31256 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.8 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 50 cues, 47334 times | 150 | the same end |
-| LA8.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Seraph of the Long Watch" of LA8.9 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 22 cues, 15970 times | 90 | the same end |
-| LA8.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.10 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker (src/sim/boss/index.ts l.1746); the boss module (J: J1 to J3) | 26 cues, 30616 times | 166 | the same end |
+| LA1.1 | 0 | the level's own: clear at 10:00 | 38089 | 10 of 10 | 5 of 5 | met | met | none in the level | 2 of 2 | 0 | - | 65 cues, 40283 times | 133 | the same end |
+| LA1.2 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Gargoyle Hound" of LA1.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 33 cues, 24398 times | 99 | the same end |
+| LA1.3 | 0 | not built (throws at 10:00) | 39803 | 10 of 10 | 5 of 5 | none in the level | not met, 2 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.3 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 67 cues, 57294 times | 138 | the same end |
+| LA1.4 | 0 | not built (throws at 7:00) | 27285 | 7 of 10 | no elite times in the data | not met | not met, 1 of 2 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Giant Battering Rammer" of LA1.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 59 cues, 39542 times | 100 | the same end |
+| LA1.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.5 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 30 cues, 8933 times | 53 | the same end |
+| LA1.6 | 0 | the level's own: clear at 10:00 | 46930 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 68 cues, 85528 times | 169 | the same end |
+| LA1.7 | 0 | not built (throws at 10:00) | 41954 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.7 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 70 cues, 70910 times | 156 | the same end |
+| LA1.8 | 0 | the level's own: clear at 10:00 | 47974 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 68 cues, 90539 times | 157 | the same end |
+| LA1.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Powder-Badger" of LA1.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 29 cues, 10813 times | 55 | the same end |
+| LA1.10 | 0 | not built (throws at 15:00) | 58792 | 15 of 15 | 5 of 5 | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "the lord" of LA1.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 70 cues, 120938 times | 160 | the same end |
+| LA2.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Dire Wolf" of LA2.1 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 29 cues, 13221 times | 96 | the same end |
+| LA2.2 | 0 | the level's own: clear at 10:00 | 39376 | 10 of 10 | no elite times in the data | met | met | none in the level | 2 of 2 | 0 | - | 61 cues, 62248 times | 160 | the same end |
+| LA2.3 | 0 | not built (throws at 10:00) | 40806 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Rotcap Sporemother" of LA2.3 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 63 cues, 67859 times | 150 | the same end |
+| LA2.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Barkskin Treant" of LA2.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 31 cues, 9730 times | 56 | the same end |
+| LA2.5 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Rotcap Sporemother" of LA2.5 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 29 cues, 11379 times | 57 | the same end |
+| LA2.6 | 0 | the level's own: clear at 10:00 | 44130 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 71 cues, 91558 times | 162 | the same end |
+| LA2.7 | 0 | the level's own: clear at 10:00 | 43728 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 71 cues, 82815 times | 157 | the same end |
+| LA2.8 | 0 | not built (throws at 7:00) | 28656 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Rotcap Sporemother" of LA2.8 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 56 cues, 57502 times | 110 | the same end |
+| LA2.9 | 0 | not built (throws at 10:00) | 41401 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Rotcap Sporemother" of LA2.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 66 cues, 113975 times | 154 | the same end |
+| LA2.10 | 0 | not built (throws at 15:00) | 63668 | 10 of 10 | no elite times in the data | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "Lord" of LA2.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 61 cues, 86158 times | 191 | the same end |
+| LA3.1 | 0 | not built (throws at 10:00) | 37405 | 10 of 10 | no elite times in the data | met | not met | none in the level | 1 of 2 | 4 of 4 rides | The fight "Marsh-Gas Ferryman" of LA3.1 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 51 cues, 42366 times | 138 | the same end |
+| LA3.2 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Marsh Leech" of LA3.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 31 cues, 29445 times | 100 | the same end |
+| LA3.3 | 0 | the level's own: clear at 10:00 | 42120 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 67 cues, 82220 times | 146 | the same end |
+| LA3.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Mire Troll" of LA3.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 12415 times | 60 | the same end |
+| LA3.5 | 0 | the level's own: clear at 10:00 | 43713 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 71 cues, 92792 times | 147 | the same end |
+| LA3.6 | 0 | not built (throws at 10:00) | 41524 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Marsh-Gas Ferryman" of LA3.6 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 66 cues, 104076 times | 172 | the same end |
+| LA3.7 | 0 | the level's own: clear at 10:00 | 44197 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 71 cues, 71803 times | 166 | the same end |
+| LA3.8 | 0 | the level's own: clear at 10:00 | 45612 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 68 cues, 106432 times | 159 | the same end |
+| LA3.9 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Marsh-Gas Ferryman" of LA3.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 23 cues, 13523 times | 70 | the same end |
+| LA3.10 | 0 | not built (throws at 15:00) | 59989 | 10 of 10 | no elite times in the data | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "Lord" of LA3.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 65 cues, 100316 times | 220 | the same end |
+| LA4.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Jackal Raider" of LA4.1 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 29 cues, 15751 times | 101 | the same end |
+| LA4.2 | 0 | the level's own: clear at 10:00 | 40853 | 10 of 10 | no elite times in the data | met | met | none in the level | 1 of 2 | 0 | - | 63 cues, 69426 times | 168 | the same end |
+| LA4.3 | 0 | not built (throws at 7:00) | 29790 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Cinder Dung-Roller" of LA4.3 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 60 cues, 45540 times | 109 | the same end |
+| LA4.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Sandstone Golem" of LA4.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 11045 times | 63 | the same end |
+| LA4.5 | 0 | the level's own: clear at 10:00 | 43935 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 76 cues, 93931 times | 161 | the same end |
+| LA4.6 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Cinder Dung-Roller" of LA4.6 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 27 cues, 14884 times | 63 | the same end |
+| LA4.7 | 0 | the level's own: clear at 10:00 | 51226 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 73 cues, 100492 times | 175 | the same end |
+| LA4.8 | 0 | not built (throws at 10:00) | 42332 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Cinder Dung-Roller" of LA4.8 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 67 cues, 124045 times | 163 | the same end |
+| LA4.9 | 0 | the level's own: clear at 10:00 | 49693 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 76 cues, 131919 times | 165 | the same end |
+| LA4.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Cinder Dung-Roller" of LA4.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 31 cues, 24639 times | 130 | the same end |
+| LA5.1 | 0 | the level's own: clear at 10:00 | 40063 | 10 of 10 | no elite times in the data | met | met | none in the level | 2 of 2 | 0 | - | 59 cues, 46701 times | 161 | the same end |
+| LA5.2 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Snow Stalker" of LA5.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 29580 times | 109 | the same end |
+| LA5.3 | 0 | not built (throws at 10:00) | 40734 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Icebound Mortarman" of LA5.3 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 70 cues, 103072 times | 165 | the same end |
+| LA5.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Glacial Ram" of LA5.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 14829 times | 65 | the same end |
+| LA5.5 | 0 | the level's own: clear at 10:00 | 47518 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 73 cues, 105000 times | 168 | the same end |
+| LA5.6 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Icebound Mortarman" of LA5.6 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 30 cues, 17797 times | 62 | the same end |
+| LA5.7 | 0 | the level's own: clear at 10:00 | 46991 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 66 cues, 97123 times | 190 | the same end |
+| LA5.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Icebound Mortarman" of LA5.8 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 26 cues, 15236 times | 75 | the same end |
+| LA5.9 | 0 | not built (throws at 10:00) | 45591 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Icebound Mortarman" of LA5.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 64 cues, 141535 times | 172 | the same end |
+| LA5.10 | 0 | not built (throws at 15:00) | 62408 | 10 of 10 | no elite times in the data | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "Lord" of LA5.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 68 cues, 96222 times | 195 | the same end |
+| LA6.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Hellhound" of LA6.1 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 26 cues, 16747 times | 111 | the same end |
+| LA6.2 | 0 | the level's own: clear at 10:00 | 40570 | 10 of 10 | no elite times in the data | met | met | none in the level | 2 of 2 | 0 | - | 63 cues, 83987 times | 176 | the same end |
+| LA6.3 | 0 | the level's own: clear at 10:00 | 44574 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 73 cues, 115801 times | 182 | the same end |
+| LA6.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Iron Juggernaut" of LA6.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 30 cues, 16862 times | 65 | the same end |
+| LA6.5 | 0 | the level's own: clear at 10:00 | 44532 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 67 cues, 129889 times | 164 | the same end |
+| LA6.6 | 0 | the level's own: clear at 10:00 | 48947 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 72 cues, 94178 times | 209 | the same end |
+| LA6.7 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Twin Forge-Wardens" of LA6.7 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 25 cues, 15971 times | 78 | the same end |
+| LA6.8 | 0 | the level's own: clear at 10:00 | 52469 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 70 cues, 139040 times | 200 | the same end |
+| LA6.9 | 0 | not built (throws at 7:00) | 29518 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Twin Forge-Wardens" of LA6.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 59 cues, 88038 times | 143 | the same end |
+| LA6.10 | 0 | not built (throws at 15:00) | 63134 | 10 of 10 | no elite times in the data | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "Lord" of LA6.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 63 cues, 111138 times | 220 | the same end |
+| LA7.1 | 0 | the level's own: clear at 10:00 | 40613 | 10 of 10 | no elite times in the data | met | met | none in the level | 2 of 2 | 0 | - | 65 cues, 54587 times | 154 | the same end |
+| LA7.2 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Gloam Hound" of LA7.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 34 cues, 38195 times | 112 | the same end |
+| LA7.3 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Spore Duchess" of LA7.3 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 15013 times | 74 | the same end |
+| LA7.4 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | not met | not met, 0 of 2 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Giant Blackthorn Knight" of LA7.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 32 cues, 17435 times | 70 | the same end |
+| LA7.5 | 0 | not built (throws at 10:00) | 42960 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Spore Duchess" of LA7.5 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 64 cues, 95635 times | 195 | the same end |
+| LA7.6 | 0 | the level's own: clear at 10:00 | 50166 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 71 cues, 114558 times | 212 | the same end |
+| LA7.7 | 0 | the level's own: clear at 10:00 | 50427 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 74 cues, 75870 times | 208 | the same end |
+| LA7.8 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Spore Duchess" of LA7.8 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 28 cues, 20052 times | 83 | the same end |
+| LA7.9 | 0 | not built (throws at 10:00) | 46019 | 10 of 10 | no elite times in the data | none in the level | not met, 2 of 3 | none in the level | 2 of 3 | 4 of 4 rides | The fight "Spore Duchess" of LA7.9 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 72 cues, 175777 times | 214 | the same end |
+| LA7.10 | 0 | not built (throws at 15:00) | 67420 | 10 of 10 | no elite times in the data | none in the level | met, 2 of 2 | not met | 2 of 3 | 4 of 4 rides | The fight "Lord" of LA7.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 68 cues, 140221 times | 223 | the same end |
+| LA8.1 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Brazen Eye-Wheel" of LA8.1 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 26 cues, 19468 times | 99 | the same end |
+| LA8.2 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | not met | not met | none in the level | 0 of 2 | 4 of 4 rides | The fight "Giant Dawn Lancer" of LA8.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 28 cues, 42233 times | 113 | the same end |
+| LA8.3 | 0 | the level's own: clear at 10:00 | 44364 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 69 cues, 119446 times | 179 | the same end |
+| LA8.4 | 0 | not built (throws at 7:00) | 28274 | 7 of 10 | no elite times in the data | met | not met, 0 of 2 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.4 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 55 cues, 59699 times | 133 | the same end |
+| LA8.5 | 0 | the level's own: clear at 10:00 | 44830 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 68 cues, 139792 times | 185 | the same end |
+| LA8.6 | 0 | not built (throws at 3:30) | 12600 | 4 of 10 | no elite times in the data | none in the level | not met, 0 of 3 | none in the level | 0 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.6 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 25 cues, 20139 times | 90 | the same end |
+| LA8.7 | 0 | the level's own: clear at 10:00 | 58211 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 2 of 3 | 0 | - | 64 cues, 93654 times | 222 | the same end |
+| LA8.8 | 0 | not built (throws at 7:00) | 30525 | 7 of 10 | no elite times in the data | none in the level | not met, 1 of 3 | none in the level | 1 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.8 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 54 cues, 76140 times | 150 | the same end |
+| LA8.9 | 0 | the level's own: clear at 10:00 | 55173 | 10 of 10 | no elite times in the data | none in the level | met, 3 of 3 | none in the level | 3 of 3 | 0 | - | 67 cues, 166993 times | 215 | the same end |
+| LA8.10 | 0 | not built (throws at 5:00) | 18000 | 5 of 10 | no elite times in the data | none in the level | not met, 0 of 2 | not met | 0 of 3 | 4 of 4 rides | The fight "Smoke-Chain Bearer" of LA8.10 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman (src/sim/boss/index.ts l.2032); the boss module (J: J1 to J3) | 28 cues, 38474 times | 154 | the same end |
 
 ## What each `not built` waits on: the throws, by their file and line
 
 | Thrown at | Whose it is | Rides | Levels | Which levels | The words of the first |
 | --- | --- | --- | --- | --- | --- |
-| src/sim/boss/index.ts l.1746 | the boss module (J: J1 to J3) | 200 | 50 | LA1.4 LA1.5 LA1.7 LA1.8 LA1.9 LA1.10 LA2.1 LA2.7 LA2.8 LA2.9 LA2.10 LA3.1 LA3.4 LA3.7 LA3.8 LA3.9 LA3.10 LA4.1 LA4.5 LA4.7 LA4.8 LA4.9 LA4.10 LA5.1 LA5.4 LA5.5 LA5.7 LA5.8 LA5.9 LA5.10 LA6.1 LA6.4 LA6.5 LA6.7 LA6.8 LA6.9 LA6.10 LA7.1 LA7.4 LA7.7 LA7.8 LA7.9 LA7.10 LA8.1 LA8.4 LA8.5 LA8.7 LA8.8 LA8.9 LA8.10 | The fight "Brigand Quarrelmaster" of LA1.4 is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker |
-| src/sim/enemies/bodies.ts l.105 | the enemies module (D: D1, D2) | 116 | 29 | LA1.2 LA1.3 LA1.6 LA2.2 LA2.3 LA2.4 LA2.5 LA2.6 LA3.2 LA3.3 LA3.5 LA3.6 LA4.2 LA4.3 LA4.4 LA4.6 LA5.2 LA5.3 LA5.6 LA6.2 LA6.3 LA6.6 LA7.2 LA7.3 LA7.5 LA7.6 LA8.2 LA8.3 LA8.6 | The card "Single Bolt, Skirmisher" holds no L measure 0 in its field When |
+| src/sim/boss/index.ts l.2032 | the boss module (J: J1 to J3) | 204 | 51 | LA1.2 LA1.3 LA1.4 LA1.5 LA1.7 LA1.9 LA1.10 LA2.1 LA2.3 LA2.4 LA2.5 LA2.8 LA2.9 LA2.10 LA3.1 LA3.2 LA3.4 LA3.6 LA3.9 LA3.10 LA4.1 LA4.3 LA4.4 LA4.6 LA4.8 LA4.10 LA5.2 LA5.3 LA5.4 LA5.6 LA5.8 LA5.9 LA5.10 LA6.1 LA6.4 LA6.7 LA6.9 LA6.10 LA7.2 LA7.3 LA7.4 LA7.5 LA7.8 LA7.9 LA7.10 LA8.1 LA8.2 LA8.4 LA8.6 LA8.8 LA8.10 | The fight "Giant Gargoyle Hound" of LA1.2 is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman |
 
 ## The highest count of enemies alive in each window beside its cap (M6)
 
 | Window | Cap row | Cap, ordinary | Cap, event | Most alive in any ride | On level, at | Most on screen in any ride | Rides | Beside the caps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wide | computer (cap_computer, cap_event_computer) | 300 | 450 | 182 | LA3.10, 9:03 | 164 | 80 | within the ordinary cap |
-| ipad | ipad (cap_ipad, cap_event_ipad) | 220 | 300 | 217 | LA3.10, 9:03 | 182 | 80 | within the ordinary cap |
-| phoneUpright | phone (cap_phone, cap_event_phone) | 150 | 220 | 180 | LA3.10, 9:02 | 149 | 80 | over the ordinary cap, within the event cap |
-| phoneSideways | phone (cap_phone, cap_event_phone) | 150 | 220 | 154 | LA7.1, 9:02 | 144 | 80 | over the ordinary cap, within the event cap |
+| wide | computer (cap_computer, cap_event_computer) | 300 | 450 | 216 | LA6.10, 9:04 | 200 | 80 | within the ordinary cap |
+| ipad | ipad (cap_ipad, cap_event_ipad) | 220 | 300 | 223 | LA7.10, 9:02 | 213 | 80 | over the ordinary cap, within the event cap |
+| phoneUpright | phone (cap_phone, cap_event_phone) | 150 | 220 | 191 | LA2.10, 9:02 | 155 | 80 | over the ordinary cap, within the event cap |
+| phoneSideways | phone (cap_phone, cap_event_phone) | 150 | 220 | 191 | LA5.10, 9:02 | 172 | 80 | over the ordinary cap, within the event cap |
 
 By cap row, each cap beside the highest count under it (ordinary: at a step with no body of an event alive; event: at a step with one alive):
 
 | Cap row | Cap | Its number | Highest count seen | On level, window | Holds |
 | --- | --- | --- | --- | --- | --- |
-| phone | cap_phone | 150 | 150 | LA3.10, phoneSideways | yes |
-| phone | cap_event_phone | 220 | 180 | LA3.10, phoneUpright | yes |
-| ipad | cap_ipad | 220 | 179 | LA3.10, ipad | yes |
-| ipad | cap_event_ipad | 300 | 217 | LA3.10, ipad | yes |
-| computer | cap_computer | 300 | 173 | LA7.9, wide | yes |
-| computer | cap_event_computer | 450 | 182 | LA3.10, wide | yes |
+| phone | cap_phone | 150 | 150 | LA2.10, phoneUpright | yes |
+| phone | cap_event_phone | 220 | 191 | LA2.10, phoneUpright | yes |
+| ipad | cap_ipad | 220 | 182 | LA7.9, ipad | yes |
+| ipad | cap_event_ipad | 300 | 223 | LA7.10, ipad | yes |
+| computer | cap_computer | 300 | 191 | LA8.7, wide | yes |
+| computer | cap_event_computer | 450 | 216 | LA6.10, wide | yes |
 
 A ride that throws counts to its throw: a level that throws before its densest minute has not shown its highest count.
 
 ## The sound events fired (M10)
 
-The map: src/sound/count.ts, SoundCounter and reachOf (last commit 7a21e760f), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 160 cues fired in 320 rides, of 353 the rules of today can fire, of 1356 in the sound list.
+The map: src/sound/count.ts, SoundCounter and reachOf (last commit 4f6c9d4a5), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 250 cues fired in 320 rides, of 353 the rules of today can fire, of 1356 in the sound list.
 
 | Cue | Fired, all rides | Rides it fired in |
 | --- | --- | --- |
@@ -136,160 +135,250 @@ The map: src/sound/count.ts, SoundCounter and reachOf (last commit 7a21e760f), w
 | A006 | 40 | 40 |
 | A007 | 40 | 40 |
 | A008 | 40 | 40 |
-| A029 | 8 | 8 |
-| A030 | 8 | 4 |
-| A032 | 8 | 4 |
-| A033 | 8 | 8 |
-| A035 | 8 | 8 |
-| A036 | 8 | 8 |
-| A038 | 8 | 8 |
-| A039 | 4 | 4 |
-| A041 | 4 | 4 |
-| A042 | 4 | 4 |
-| A044 | 4 | 4 |
-| A045 | 4 | 4 |
-| A047 | 4 | 4 |
-| A048 | 8 | 8 |
-| A050 | 8 | 8 |
-| A051 | 8 | 8 |
-| A053 | 8 | 8 |
-| A054 | 4 | 4 |
-| B001 | 36 | 32 |
-| B002 | 342 | 20 |
-| B003 | 9564 | 16 |
-| B005 | 52 | 48 |
-| B015 | 9 | 4 |
-| B018 | 4 | 4 |
+| A029 | 56 | 24 |
+| A030 | 60 | 28 |
+| A032 | 49 | 28 |
+| A033 | 60 | 28 |
+| A035 | 52 | 28 |
+| A036 | 68 | 28 |
+| A038 | 58 | 28 |
+| A039 | 56 | 24 |
+| A041 | 44 | 24 |
+| A042 | 56 | 24 |
+| A044 | 46 | 24 |
+| A045 | 68 | 28 |
+| A047 | 61 | 28 |
+| A048 | 56 | 24 |
+| A050 | 48 | 24 |
+| A051 | 56 | 24 |
+| A053 | 44 | 24 |
+| A054 | 56 | 24 |
+| B001 | 300 | 176 |
+| B002 | 7595 | 188 |
+| B003 | 142723 | 162 |
+| B005 | 402 | 208 |
+| B009 | 6 | 6 |
+| B015 | 72 | 16 |
+| B018 | 16 | 16 |
+| B025 | 57 | 12 |
+| B026 | 12 | 12 |
+| B038 | 4 | 4 |
+| B044 | 4 | 4 |
+| B053 | 12 | 12 |
+| B061 | 1 | 1 |
 | B068 | 4 | 4 |
-| B084 | 84 | 8 |
-| B124 | 52 | 4 |
+| B084 | 128 | 16 |
+| B099 | 82 | 12 |
+| B110 | 8 | 8 |
+| B113 | 4 | 4 |
+| B124 | 162 | 20 |
 | B167 | 4 | 4 |
+| B173 | 8743 | 16 |
+| B174 | 16 | 16 |
+| B180 | 12 | 12 |
+| B186 | 9085 | 12 |
+| B187 | 12 | 12 |
+| B188 | 8 | 8 |
+| B194 | 6585 | 8 |
+| B195 | 8 | 8 |
+| B206 | 4 | 4 |
+| B220 | 99 | 12 |
+| B234 | 12 | 12 |
+| B235 | 12 | 12 |
+| B238 | 12 | 12 |
+| B240 | 20 | 8 |
 | B243 | 4 | 4 |
-| B286 | 97 | 4 |
-| B287 | 4 | 4 |
+| B255 | 110 | 16 |
+| B265 | 8 | 8 |
+| B270 | 4 | 4 |
+| B286 | 248 | 16 |
+| B287 | 16 | 16 |
+| B290 | 64 | 8 |
+| B297 | 8 | 8 |
+| B310 | 12 | 12 |
+| B318 | 12 | 12 |
+| B322 | 8 | 8 |
+| B327 | 8 | 8 |
+| B331 | 8 | 8 |
+| B335 | 1565 | 8 |
 | B340 | 4 | 4 |
 | B343 | 4 | 4 |
-| B353 | 4 | 4 |
-| B354 | 4 | 4 |
-| B360 | 102 | 4 |
-| B361 | 4 | 4 |
+| B353 | 12 | 12 |
+| B354 | 12 | 12 |
+| B360 | 169 | 12 |
+| B361 | 12 | 12 |
+| B371 | 4 | 4 |
+| B384 | 16 | 16 |
+| B390 | 16 | 16 |
+| B398 | 78 | 8 |
+| B399 | 8 | 8 |
+| B401 | 12 | 12 |
+| B403 | 12 | 12 |
 | B413 | 4 | 4 |
-| B434 | 6101 | 12 |
-| B435 | 18548 | 20 |
-| B447 | 4 | 4 |
-| B448 | 4 | 4 |
-| B449 | 4 | 4 |
-| B450 | 4 | 4 |
-| B456 | 8 | 8 |
-| B464 | 4 | 4 |
+| B434 | 56713 | 80 |
+| B435 | 96358 | 80 |
+| B447 | 32 | 24 |
+| B448 | 44 | 24 |
+| B449 | 16 | 16 |
+| B450 | 32 | 28 |
+| B455 | 16 | 16 |
+| B456 | 16 | 16 |
+| B457 | 8 | 8 |
+| B459 | 12 | 12 |
+| B460 | 12 | 12 |
+| B461 | 68 | 68 |
+| B464 | 20 | 20 |
+| B465 | 12 | 12 |
+| B467 | 8 | 8 |
+| B468 | 12 | 12 |
+| B469 | 2 | 2 |
 | B470 | 4 | 4 |
-| B481 | 4 | 4 |
-| B490 | 52 | 48 |
-| B496 | 5 | 4 |
+| B473 | 12 | 12 |
+| B474 | 12 | 12 |
+| B476 | 4 | 4 |
+| B477 | 12 | 12 |
+| B478 | 2 | 2 |
+| B481 | 16 | 16 |
+| B482 | 16 | 16 |
+| B484 | 12 | 12 |
+| B485 | 12 | 12 |
+| B486 | 1 | 1 |
+| B490 | 480 | 208 |
+| B494 | 35 | 4 |
+| B495 | 4 | 3 |
+| B496 | 4 | 4 |
+| B498 | 56 | 8 |
+| B499 | 90 | 12 |
+| B500 | 12 | 5 |
+| B504 | 61 | 12 |
+| B506 | 132 | 12 |
 | B508 | 8 | 4 |
-| B511 | 64 | 4 |
+| B511 | 52 | 4 |
+| B512 | 113 | 16 |
+| B514 | 150 | 12 |
+| B515 | 25 | 8 |
+| B516 | 13 | 6 |
+| B517 | 12 | 4 |
+| B519 | 60 | 4 |
+| B520 | 74 | 12 |
 | B522 | 11 | 4 |
-| B524 | 86 | 4 |
-| B531 | 12 | 4 |
-| B537 | 23 | 4 |
-| B618 | 8 | 8 |
-| B624 | 4517 | 4 |
-| B625 | 4774 | 4 |
-| B694 | 4 | 4 |
-| B695 | 8 | 8 |
-| D002 | 553 | 48 |
-| E001 | 339276 | 152 |
-| E002 | 100426 | 152 |
-| E003 | 179237 | 48 |
-| E004 | 1678 | 39 |
-| E005 | 426055 | 92 |
-| E006 | 45419 | 92 |
-| E007 | 523491 | 84 |
-| E008 | 52175 | 81 |
-| E009 | 136052 | 40 |
-| E010 | 26560 | 40 |
-| E011 | 181293 | 40 |
-| E012 | 57158 | 40 |
-| E013 | 57096 | 52 |
-| E014 | 21742 | 52 |
-| E015 | 223808 | 40 |
-| E016 | 30385 | 40 |
-| E017 | 14831 | 4 |
-| E018 | 454 | 4 |
-| E019 | 13103 | 4 |
-| E020 | 474 | 4 |
-| E021 | 182823 | 320 |
-| E022 | 1681 | 11 |
-| E023 | 109623 | 320 |
-| E025 | 30419 | 301 |
-| E026 | 6848 | 31 |
-| E027 | 356286 | 320 |
-| E028 | 9417 | 92 |
-| E029 | 1863 | 16 |
-| E030 | 709 | 8 |
-| E050 | 20071 | 56 |
-| E051 | 19863 | 36 |
-| E076 | 1807 | 16 |
-| E077 | 27 | 4 |
-| E087 | 2490 | 28 |
-| L003 | 28 | 8 |
-| L005 | 4806 | 8 |
-| L006 | 21 | 5 |
+| B524 | 209 | 16 |
+| B526 | 169 | 12 |
+| B527 | 87 | 12 |
+| B528 | 6 | 2 |
+| B529 | 13 | 4 |
+| B531 | 11 | 4 |
+| B534 | 28 | 4 |
+| B535 | 223 | 16 |
+| B536 | 9 | 4 |
+| B537 | 22 | 4 |
+| B548 | 12 | 12 |
+| B595 | 8 | 8 |
+| B618 | 24 | 24 |
+| B622 | 3439 | 4 |
+| B624 | 12005 | 16 |
+| B625 | 15392 | 16 |
+| B628 | 2077 | 6 |
+| B640 | 12 | 12 |
+| B655 | 12 | 12 |
+| B694 | 32 | 24 |
+| B695 | 16 | 16 |
+| D002 | 3652 | 208 |
+| E001 | 902991 | 180 |
+| E002 | 315943 | 180 |
+| E003 | 2160354 | 112 |
+| E004 | 25483 | 112 |
+| E005 | 1423451 | 186 |
+| E006 | 140405 | 186 |
+| E007 | 2064252 | 108 |
+| E008 | 175855 | 105 |
+| E009 | 658525 | 44 |
+| E010 | 103668 | 44 |
+| E011 | 438656 | 40 |
+| E012 | 155431 | 40 |
+| E013 | 189410 | 76 |
+| E014 | 82425 | 76 |
+| E015 | 588115 | 40 |
+| E016 | 130241 | 40 |
+| E017 | 29606 | 12 |
+| E018 | 1478 | 12 |
+| E019 | 33473 | 32 |
+| E020 | 2144 | 32 |
+| E021 | 607871 | 320 |
+| E022 | 76324 | 132 |
+| E023 | 262137 | 320 |
+| E025 | 101276 | 320 |
+| E026 | 56016 | 208 |
+| E027 | 1160619 | 320 |
+| E028 | 69981 | 220 |
+| E029 | 4832 | 84 |
+| E030 | 1278 | 28 |
+| E033 | 2197 | 16 |
+| E050 | 237979 | 136 |
+| E051 | 136641 | 84 |
+| E076 | 4493 | 60 |
+| E077 | 1615 | 24 |
+| E087 | 2774 | 48 |
+| L003 | 68 | 12 |
+| L004 | 8 | 8 |
+| L005 | 9640 | 12 |
+| L006 | 56 | 12 |
+| L072 | 8 | 8 |
 | M010 | 320 | 320 |
-| M011 | 1865 | 220 |
-| M012 | 116 | 29 |
-| P001 | 316802 | 320 |
-| P003 | 424 | 283 |
-| P004 | 7020 | 320 |
-| P005 | 21 | 5 |
-| P006 | 52 | 48 |
-| P007 | 270 | 164 |
-| P008 | 368 | 282 |
-| P009 | 110 | 73 |
-| P010 | 254 | 161 |
-| P012 | 69 | 49 |
-| R002 | 34 | 34 |
-| R007 | 4017 | 320 |
-| R008 | 4017 | 320 |
-| R013 | 68 | 48 |
-| R022 | 68 | 48 |
-| R023 | 44 | 33 |
-| R029 | 4 | 4 |
-| S001 | 44 | 40 |
-| S002 | 48 | 40 |
-| S003 | 48 | 40 |
-| S004 | 44 | 40 |
-| S005 | 44 | 40 |
-| S006 | 44 | 40 |
-| S007 | 48 | 40 |
-| S008 | 48 | 40 |
-| S009 | 8 | 4 |
-| S010 | 8 | 8 |
-| S011 | 8 | 8 |
-| S012 | 4 | 4 |
-| S013 | 4 | 4 |
-| S014 | 4 | 4 |
-| S015 | 8 | 8 |
-| S016 | 8 | 8 |
-| S017 | 52 | 48 |
-| S018 | 52 | 48 |
-| S019 | 52 | 48 |
-| S023 | 4 | 4 |
+| M011 | 10586 | 316 |
+| M012 | 921 | 148 |
+| P001 | 1115307 | 320 |
+| P003 | 1231 | 317 |
+| P004 | 29699 | 320 |
+| P005 | 190 | 47 |
+| P006 | 402 | 208 |
+| P007 | 985 | 296 |
+| P008 | 713 | 316 |
+| P009 | 606 | 256 |
+| P010 | 756 | 295 |
+| P012 | 346 | 204 |
+| R002 | 211 | 169 |
+| R007 | 8033 | 320 |
+| R008 | 8033 | 320 |
+| R013 | 346 | 204 |
+| R022 | 346 | 204 |
+| R023 | 303 | 193 |
+| R029 | 116 | 116 |
+| S001 | 77 | 40 |
+| S002 | 80 | 40 |
+| S003 | 82 | 40 |
+| S004 | 68 | 40 |
+| S005 | 74 | 40 |
+| S006 | 81 | 40 |
+| S007 | 76 | 40 |
+| S008 | 68 | 40 |
+| S009 | 60 | 28 |
+| S010 | 60 | 28 |
+| S011 | 68 | 28 |
+| S012 | 56 | 24 |
+| S013 | 56 | 24 |
+| S014 | 68 | 28 |
+| S015 | 56 | 24 |
+| S016 | 56 | 24 |
+| S017 | 480 | 208 |
+| S018 | 480 | 208 |
+| S019 | 402 | 208 |
+| S023 | 116 | 116 |
 | U007 | 320 | 320 |
-| W008 | 31 | 31 |
-| W047 | 324 | 320 |
-| W061 | 1746354 | 320 |
-| W062 | 216269 | 320 |
-| W063 | 17010 | 31 |
-| W064 | 39911 | 320 |
-| W070 | 612 | 22 |
-| X001 | 12 | 11 |
-| X003 | 589 | 320 |
-| X004 | 50 | 31 |
-| X005 | 431 | 320 |
-| X006 | 556 | 320 |
+| W008 | 214 | 207 |
+| W047 | 332 | 320 |
+| W061 | 6717449 | 320 |
+| W062 | 620228 | 320 |
+| W063 | 251493 | 207 |
+| W064 | 155993 | 320 |
+| W070 | 7822 | 182 |
+| X001 | 233 | 132 |
+| X003 | 833 | 320 |
+| X004 | 402 | 208 |
+| X005 | 630 | 320 |
+| X006 | 717 | 320 |
 
-Of the cues the rules of today can fire, not reached by any ride (193): B009 B025 B026 B032 B035 B038 B044 B053 B061 B072 B078 B079 B099 B109 B110 B113 B173 B174 B178 B180 B186 B187 B188 B194 B195 B202 B206 B207 B211 B212 B216 B217 B220 B229 B234 B235 B238 B240 B244 B255 B259 B265 B270 B271 B274 B290 B297 B307 B310 B318 B322 B327 B331 B335 B337 B348 B351 B352 B371 B380 B381 B384 B390 B398 B399 B401 B403 B408 B415 B418 B419 B424 B425 B436 B455 B457 B458 B459 B460 B461 B462 B463 B465 B466 B467 B468 B469 B471 B472 B473 B474 B475 B476 B477 B478 B479 B480 B482 B483 B484 B485 B486 B487 B488 B494 B495 B497 B498 B499 B500 B501 B502 B504 B505 B506 B509 B510 B512 B513 B514 B515 B516 B517 B518 B519 B520 B523 B526 B527 B528 B529 B530 B532 B533 B534 B535 B536 B548 B579 B595 B612 B619 B620 B621 B622 B623 B626 B627 B628 B640 B655 B662 B696 D003 D004 D005 D010 D027 D044 D062 D082 D103 D123 D144 E024 E033 L004 L072 L073 L074 L077 M013 M014 M015 M016 M017 M018 M019 M020 M021 M022 R009 R010 R011 R012 R026 R027 S025 U006 W043 W049 X002 X022.
+Of the cues the rules of today can fire, not reached by any ride (103): B032 B035 B072 B078 B079 B109 B178 B202 B207 B211 B212 B216 B217 B229 B244 B259 B271 B274 B307 B337 B348 B351 B352 B380 B381 B408 B415 B418 B419 B424 B425 B436 B458 B462 B463 B466 B471 B472 B475 B479 B480 B483 B487 B488 B497 B501 B502 B505 B509 B510 B513 B518 B523 B530 B532 B533 B579 B612 B619 B620 B621 B623 B626 B627 B662 B696 D003 D004 D005 D010 D027 D044 D062 D082 D103 D123 D144 E024 L073 L074 L077 M013 M014 M015 M016 M017 M018 M019 M020 M021 M022 R009 R010 R011 R012 R026 R027 S025 U006 W043 W049 X002 X022.
 
 Fired and not named by the list (0; there must be none): none.
 
@@ -297,37 +386,37 @@ Fired and not named by the list (0; there must be none): none.
 
 | Event | Fired, all rides | Rides it fired in |
 | --- | --- | --- |
-| enemySpawned | 371296 | 320 |
-| enemyHit | 2168491 | 320 |
-| enemyKilled | 336523 | 320 |
-| riderHit | 1865 | 220 |
+| enemySpawned | 1223390 | 320 |
+| enemyHit | 9159440 | 320 |
+| enemyKilled | 1133475 | 320 |
+| riderHit | 10586 | 316 |
 | riderHealed | 0 | 0 |
-| pickupCollected | 324897 | 320 |
-| xpGained | 316854 | 320 |
-| levelEarned | 4025 | 320 |
-| handOpened | 4017 | 320 |
+| pickupCollected | 1148658 | 320 |
+| xpGained | 1115709 | 320 |
+| levelEarned | 8224 | 320 |
+| handOpened | 8033 | 320 |
 | toolUsed | 0 | 0 |
-| handPicked | 4017 | 320 |
+| handPicked | 8033 | 320 |
 | handSkipped | 0 | 0 |
-| chestDropped | 69 | 49 |
-| chestOpened | 68 | 48 |
-| chestChoice | 44 | 33 |
+| chestDropped | 346 | 204 |
+| chestOpened | 346 | 204 |
+| chestChoice | 303 | 193 |
 | chestRedrawn | 0 | 0 |
-| chestCollected | 68 | 48 |
-| evolved | 44 | 33 |
+| chestCollected | 346 | 204 |
+| evolved | 303 | 193 |
 | fused | 0 | 0 |
-| mutationStage | 1638 | 320 |
-| eliteArrived | 28 | 8 |
-| eliteWithdrawn | 0 | 0 |
-| eliteReturned | 0 | 0 |
-| eventStarted | 664 | 236 |
-| bossWarning | 52 | 48 |
-| fieldCleared | 52 | 48 |
-| ringLocked | 52 | 48 |
-| bossOpen | 1106 | 48 |
-| bossKilled | 52 | 48 |
-| quarterReached | 304 | 236 |
-| checkpoint | 13925 | 320 |
+| mutationStage | 2815 | 320 |
+| eliteArrived | 60 | 12 |
+| eliteWithdrawn | 8 | 8 |
+| eliteReturned | 8 | 8 |
+| eventStarted | 2560 | 320 |
+| bossWarning | 480 | 208 |
+| fieldCleared | 480 | 208 |
+| ringLocked | 480 | 208 |
+| bossOpen | 7304 | 208 |
+| bossKilled | 402 | 208 |
+| quarterReached | 712 | 320 |
+| checkpoint | 32754 | 320 |
 | revivePrompt | 0 | 0 |
 | revived | 0 | 0 |
-| runEnded | 4 | 4 |
+| runEnded | 116 | 116 |
