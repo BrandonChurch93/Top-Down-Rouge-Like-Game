@@ -11,6 +11,7 @@ import { noInsets } from '../core/window';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
+import { bossMarker, bossMarkerForm, markerSource } from '../ui/edge-marker';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
@@ -120,7 +121,8 @@ export const createGame: CreateGame = (options): AppGame => {
     const k = followsPage ? 1 / win.deviceScale : Math.min(window.innerWidth / win.width, window.innerHeight / win.height, 1);
     canvas.style.width = `${win.width * k}px`;
     canvas.style.height = `${win.height * k}px`;
-    scene.resize(win.width, win.height);
+    // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
+    scene.resize(win.width, win.height, win.deviceScale);
     const lay = core.layout();
     const radius = touchStickRadiusPt() * lay.scale;
     stick.setReach(radius * win.deviceScale);
@@ -144,7 +146,20 @@ export const createGame: CreateGame = (options): AppGame => {
     }
     stale = false;
     const state = core.fixed() ? null : core.state();
-    const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+    let laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+    // The marker of a boss out of view, on the HUD-safe border (src/ui/edge-marker.ts): its form is the warning's composed marker.
+    const source = state === null ? null : markerSource(state);
+    if (state !== null && source !== null && screen.id === 'boss_bar') {
+      const from = loadedLayout(source.id, source.moment, lay.family, pct);
+      if (from === null) {
+        const load = loadLayout(source.id, source.moment, lay.family, pct);
+        pending.add(load);
+        void load.finally(() => pending.delete(load));
+      }
+      const form = from === null ? null : bossMarkerForm(from);
+      const marker = form === null ? null : bossMarker(form, state, lay);
+      if (marker !== null) laid = { ...laid, elements: [...laid.elements, marker] };
+    }
     const stands = `${screen.id}/${moment}`;
     if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
     const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
