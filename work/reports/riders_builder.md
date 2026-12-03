@@ -3,6 +3,45 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE TWO MENDS RIDDEN APART (Dec 3, 2026, 1:32 PM MT): the pickup's touch carries the other side
+
+The lead's word of 1:00 PM. MEASURED in the scratch tree at 219e26602 (main 34a176cf, data 9572e632), niced,
+alone, `node bots/run.mjs --level LA1.1 --seeds 20 --rider none`, each exit 0 and 20 of 20 rides to an end:
+bots/policy.ts of 9967ae66c less the hazard's line (the pickup's touch alone, 1:00 to 1:14 PM, 843.9 s), and
+bots/policy.ts of 219e26602 with the hazard's line added (the hazard alone, 1:14 to 1:29 PM). Beside the before
+column and the two mends together (the sections below). The rider with no cards, 20 seeds each:
+
+before | the hazard alone | the pickup alone | both:
+- deaths: 1 (seed 3) | 0 | 3 (seeds 2, 4, 18) | 3 (seeds 3, 11, 18).
+- tell attacks met: 706 | 515 | 698 | 524; hits 19 | 19 | 21 | 18; really avoided 97.3 | 96.3 | 97.0 | 96.6%.
+- contact: met 22,006 | 22,461 | 21,263 | 21,295; hits 279 | 257 | 302 | 305.
+- boss: met 341 | 372 | 339 | 341; hits 69 | 81 | 83 | 73; really avoided 79.8 | 78.2 | 75.5 | 78.6%.
+- riderHit: 367 | 357 | 406 | 396; a 1,000 calls of step(): 0.46 | 0.43 | 0.54 | 0.52.
+- pickupCollected: 81,152 | 84,415 | 75,086 | 75,510; a 1,000 calls of step(): 102.6 | 102.6 | 99.1 | 98.3.
+- enemyKilled: 99,146 | 106,081 | 90,970 | 94,555; a 1,000 calls of step(): 125.4 | 129.0 | 120.1 | 123.1.
+- riderHealed: 3,787 | 4,121 | 4,053 | 3,850. chestOpened: 113 | 120 | 104 | 100.
+- health lost a minute: 11.3 | 12.2 | 11.5 | 10.8%; worst minute 43.4 | 35.7 | 45.2 | 43.5%.
+- giant: won 19 | 20 | 18 | 18 of 20, 30.8 | 34.0 | 35.9 | 37.2 s; the last boss 26.9 | 24.1 | 26.9 | 25.0 s.
+- calls of step() in the 20 rides: 790,734 | 822,589 | 757,627 | 768,396.
+
+WHAT IT NAMES:
+- The fall of the tells met is the hazard's mend alone (706 to 515; the pickup alone leaves 698). With it
+  alone no seed dies and no count worsens.
+- The other side lies with the pickup's touch: in the two columns that hold it he dies in 6 rides of 40, in the
+  two without it in 1 of 40 (Fisher's exact test of that table, computed: 0.054 one-sided, 0.108 two-sided),
+  and he is hit 0.52 to 0.54 times a 1,000 calls of step() against 0.43 to 0.46 (contact hits 302 and 305
+  against 279 and 257).
+- Most of the fewer pickups and kills is the rides the deaths cut short: a 1,000 calls of step() the pickups
+  are 3 to 4% fewer and the kills 2 to 7% fewer, not 7 and 5%.
+- STATED, not settled: 40 seeds a side do not make it sure (0.108 two-sided). UNKNOWN: how the touch costs him
+  the hits. The rules take a pickup at the touch whatever his health (src/sim/field/index.ts l.854 to l.862),
+  so he does not wait on one he cannot take. NOT DONE, running now: the 20 rides of before and of the pickup
+  alone again with a count of where he stands at each hit (how near a pickup that lies) and of what he takes
+  by kind.
+- The mend stays as it is until that is read: without it LA2.10 in the upright phone threw on trial/t30 (the
+  horn he circled and never took), and that ride is the one the mend was made for. (On main 34a176cf that one
+  ride clears without the mend too, 67,143 calls of step(); the circling is in the policy all the same.)
+
 ## THE BEFORE COLUMN (Dec 3, 2026, 12:59 PM MT): the fall of the tells met is the mends', all of it
 
 The lead's word of 12:32 PM. MEASURED in a scratch tree at 219e26602 (main 34a176cf merged, data 9572e632,
