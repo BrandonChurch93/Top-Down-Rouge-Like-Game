@@ -127,23 +127,48 @@ function wear(r: TaskRow, done: boolean, sample: { done: TaskRow | null; plain: 
 }
 
 const PANEL = 'chosen task words';
+const FRAME = 'chosen task';
 const PRIZE = 'chosen prize ';
 const LOCKED = 'chosen prize locked';
+const BADGE = 'chosen done';
+/** The moments of the lists whose panel is composed done, and locked. */
+const LOOKS = { done: 'one_done', locked: 'list_save_a' } as const;
+/** Another moment's elements of the same family and Text size (BindContext.sibling); null while it has not come. */
+export type Other = (moment: string) => LayoutElement[] | null;
+
+/**
+ * A file holds one look of the panel, done or locked. Where the chosen task wants the other, the panel (its
+ * frame and its words) is a copy of the sibling moment's that is composed in that look, so every box is the
+ * lists' own. With no sibling to hand the composed look stays (see showChosen).
+ */
+function wearPanel(elements: LayoutElement[], granted: boolean, other: Other | undefined): void {
+  const panel = named(elements, PANEL);
+  if (panel === null || other === undefined || (named([panel], BADGE) !== null) === granted) return;
+  const twin = other(granted ? LOOKS.done : LOOKS.locked);
+  if (twin === null) return;
+  for (const name of [FRAME, PANEL]) {
+    const [at, from] = [elements.findIndex((el) => el.name === name), twin.find((el) => el.name === name)];
+    if (at >= 0 && from !== undefined) elements[at] = structuredClone(from);
+  }
+}
+
 /**
  * The panel of the chosen task (the sideways phone's): its name, its goal with how far it has got, the bar,
- * the reward and its picture, and the row it stands for marked selected.
- * NOT WHOLE (asked of the app's agent, see work/reports/screens_helper_3.md): a file holds one look of the
- * panel, done or locked. A chosen task not done on a file composed done loses the done badge and shows its
- * reward with no padlock (the file has none to copy); a chosen task done on a file composed locked is refused.
+ * the reward and its picture, and the row it stands for marked selected. The look (done or locked) is the
+ * sibling moment's where the file's own is the other (wearPanel). Bound by hand with no sibling lookup: a
+ * chosen task not done on a file composed done loses the done badge and shows its reward with no padlock; a
+ * chosen task done on a file composed locked is refused. With a lookup whose file has not come yet, the done
+ * task stands with the padlock hidden and no badge until the screen is laid again.
  */
-function showChosen(elements: LayoutElement[], view: AchievementsView, rows: TaskRow[]): void {
-  const panel = named(elements, PANEL);
-  if (panel === null) return;
+function showChosen(elements: LayoutElement[], view: AchievementsView, rows: TaskRow[], other: Other | undefined): void {
+  if (named(elements, PANEL) === null) return;
   const was = rows.find((r) => r.row.state === SELECTED);
   const now = view.chosen === undefined ? was : rows.find((r) => r.id === view.chosen);
   if (was === undefined || now === undefined) throw new Error(`The Achievements' panel has no row for "${view.chosen ?? ''}".`);
   if (now !== was) { delete was.row.state; now.row.state = SELECTED; }
   const [target, granted] = [targetOf(now.id), view.granted.includes(now.id)];
+  wearPanel(elements, granted, other);
+  const panel = named(elements, PANEL)!;
   const done = granted ? target : view.done[now.id];
   const prize = kids(panel).find((k) => k.name.startsWith(PRIZE) && k.name !== LOCKED);
   if (prize !== undefined) {
@@ -159,23 +184,33 @@ function showChosen(elements: LayoutElement[], view: AchievementsView, rows: Tas
   if (fill !== null) fill.amount = share(done ?? 0, target);
   const reward = named([panel], 'chosen reward');
   if (reward !== null) reward.name_id = rewardOf(now.id);
-  const badge = named([panel], 'chosen done');
-  if (granted && badge === null) throw new Error(`The Achievements' layout holds no done panel to show "${now.id}" by.`);
+  const badge = named([panel], BADGE);
+  if (granted && badge === null) {
+    if (other === undefined) throw new Error(`The Achievements' layout holds no done panel to show "${now.id}" by.`);
+    const padlock = named([panel], LOCKED);
+    if (padlock !== null) padlock.hidden = true;
+  }
   if (badge !== null) { if (granted) delete badge.hidden; else badge.hidden = true; }
 }
 
 /** Lay a view over a copy of a file of the tab. */
-export function show(elements: LayoutElement[], view: AchievementsView): void {
+export function show(elements: LayoutElement[], view: AchievementsView, other?: Other): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   const rows = rowsOf(elements);
-  const sample = { done: rows.find(isDone) ?? null, plain: rows.find((r) => !isDone(r)) ?? null };
+  // A file with no row of a look takes its sample of the sibling moment composed with one (the same family and size).
+  const lent = (done: boolean): TaskRow | null => {
+    const twin = other?.(done ? LOOKS.done : LOOKS.locked) ?? null;
+    return twin === null ? null : rowsOf(twin).find((r) => isDone(r) === done) ?? null;
+  };
+  const sample = { done: rows.find(isDone) ?? lent(true), plain: rows.find((r) => !isDone(r)) ?? lent(false) };
   // The samples are read before a row changes: a copy of each, so a row that turns keeps the look it gives.
   const kept = { done: sample.done === null ? null : { ...sample.done, row: structuredClone(sample.done.row) }, plain: sample.plain === null ? null : { ...sample.plain, row: structuredClone(sample.plain.row) } };
   for (const r of rows) {
     const target = targetOf(r.id);
     const granted = view.granted.includes(r.id);
     const done = granted ? target : view.done[r.id];
-    wear(r, granted, kept);
+    // With a lookup whose sibling has not come yet a row with no sample keeps its composed look until the screen is laid again.
+    if ((granted ? kept.done : kept.plain) !== null || other === undefined) wear(r, granted, kept);
     const counted = part(r, 'count');
     if (counted !== null) counted.vars = { ...counted.vars, done: done === undefined ? NO_VALUE : count(done), count: count(target) };
     const fill = part(r, 'bar fill');
@@ -187,12 +222,12 @@ export function show(elements: LayoutElement[], view: AchievementsView): void {
     const reward = part(r, 'reward');
     if (reward !== null && reward.name_id !== undefined) reward.name_id = rewardOf(r.id);
   }
-  showChosen(elements, view, rows);
+  showChosen(elements, view, rows, other);
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, granted: count(view.granted.length), total: count(rows.length) };
 }
 
-export const bind: Binder = (elements) => show(elements, shownView());
+export const bind: Binder = (elements, ctx) => show(elements, shownView(), ctx.sibling === undefined ? undefined : (moment) => ctx.sibling!(moment)?.elements ?? null);
 
 /**
  * A press on the Achievements (src/ui/road.ts). A tab; a task's row (the row is chosen and its panel shows it).

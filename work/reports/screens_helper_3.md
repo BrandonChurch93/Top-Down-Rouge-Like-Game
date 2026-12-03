@@ -2,6 +2,155 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## REV 3 (Dec 3, 2026, about 2:20 AM MT): on T21; a reducer a screen; every Codex entry has a page; the stills looked at
+
+Holds origin/main d3960359 (T21, merged with no conflict) and origin/agent/screens e7b19fd. The counts of the
+whole run are in the mail and at the foot of this section. src/data/MANIFEST.json: not moved by me (it came
+with main).
+
+### 1. Q2 (the lead, 1:37 AM MT): an entry with no composed detail is shown, not dead
+
+- Armoury: all 54 entries have a page. A weapon or relic with one evolve recipe is laid on the detail of
+  `early` (greatsword's), one with a reveal notice on `later_reveal`, a fusion or an entry with a fuse recipe on
+  `sections_scrolled` (`SHAPES` in `codex_armoury.ts`; `armouryMoment(entry)` names the file, `retarget` moves the
+  composed names to the entry's own). The three composed details differ in shape (evolve box, reveal notice,
+  fuse box), so each kind is served by its own; none is left to my old pick.
+- Bestiary: all 176 bodies have a page (`PAGES`: body `entry`, elite `elite_entry`, lord `lord_entry`, a land's
+  rule body `land_rule_entry`).
+- OWED, by name, in `tests/ui/binders/codex_owed.json` (the binder tests fail when G's measure
+  `tests/ui/fit/measure.ts judge()` and the list part). MEASURED by that test:
+  - `codex_armoury`: 226 lines (entry | element | family | Text size) over 35 of the 54 entries; by element:
+    evolve head 72, fuse line 2 46, evolve line 2 42, entry words 33, entry material 27, evolve line 1 6; by
+    size: 100% 102, 125% 43, 150% 81.
+  - `codex_bestiary`: 373 lines over 74 bodies; lore 280, land rule name 60, entry panel head word 24, land
+    rule words 9; 100% 68, 125% 133, 150% 172.
+  - `codex_bestiary_holes`: 79 bodies the data gives no words for: 72 giants and bosses with no lore and no
+    classes in src/data, 7 lords with no lore, no classes and no phase attacks. Their pages show the name, the
+    land and the tally; the boxes with nothing to say are hidden. A HOLE OF THE DATA (or of the plan's lists):
+    for the data agent and the manager.
+- PICKS (4): gait shown in the box of speed (game-plan/ENEMIES-rosters.md l.91, SCREENS-menus.md l.504); the
+  material chip hidden on an evolved form, a relic and a fusion (the data names none); a box hidden where the
+  data has nothing for it (rather than the composed sample's words); a recipe's link tile leads to the entry it
+  pictures (SCREENS-menus.md l.503, l.523).
+
+### 2. The reducers (G, 1:39 AM MT): `press(view, control): Step<View> | null` in each binder
+
+Pure; nothing is written. Ten screens, each tested against every control `show` leaves live on every composed
+moment (`liveControls`, `pressFaults` in `tests/ui/binders/screens3_helpers.ts`): a live control is taken by
+`press` or named in the test's DEAD list.
+
+- codex_armoury: a tab (own: stay; another: STAND-IN `open` with `with: { sibling: true }`, since `Step` has no
+  kind for a sibling tab, SCREENS-menus.md l.586); a section chip (stay, `section`); a tile or a recipe link of
+  an entry met (stay, `chosen`). `closed(view)` is the view with no entry open (the phone's Back from a detail).
+  DEAD: `tile_not_met_*` (a silhouette, l.246); a link to an entry not met; `row_next_to_find` (a line to
+  read composed with the role row).
+- codex_bestiary: tabs; `menu.codex.filter_all` and `chip_<land>` (stay, `land`); a tile met (stay, `opened`).
+  DEAD: `tile_unmet_*` (l.246). NOT DONE: `show` does not yet filter the grid or mark the chip by `view.land`.
+- codex_achievements: tabs; `row_<name>` (stay, `chosen`). DEAD: none.
+- campaign_ending: `menu.common.continue` opens `credits` with `{ finale: true, paused: false, endingSeen: false }`.
+- credits: the World Map button: deed `ending_seen`, then `world_map`. DEAD: none.
+- resume_panel: close: back; RESUME: deed `resume`, then the ride; ABANDON: opens `abandon_confirm` with
+  `{ road: 'resume' }`; DISCARD RUN: stay with `discarding`; its CANCEL: stay; its DISCARD: deed `discard_run`,
+  then back; a tile of the strip: stay with `named` (NOT DONE: `show` does not move the name plate to the tile).
+- abandon_confirm: CANCEL: back; ABANDON: deed `abandon`, then the ride (road `ride`) or `main_menu`.
+- import_save: the box: stay; CONTINUE with a code: deed `preview_code`, stay; IMPORT on a preview: deed
+  `confirm_import`, then `title`; CANCEL: back. `typed(view, text)` is the box's change.
+- delete_save: CANCEL: back; CONTINUE: stay at the second step; DELETE SAVE: deed `delete_all`, then `title`.
+- save_notices: by the trouble's offers (`OFFERS`): deeds `retry_save`, `export`, `take_over`, `play_unsaved`
+  (then `title`); DELETE SAVE opens `delete_save` at its first step. DEAD: every control not an offer of the
+  notice (the view under it: its own reducer takes it).
+
+The deeds, each with its fields and the call of src/app/save/ it stands for (the calls are STATED from G's
+mail of 1:39 AM, agent/saves bd9b8ac; I did not read that branch):
+
+| deed | fields | call |
+| --- | --- | --- |
+| `export` | none | exportCode |
+| `preview_code` | `code` | previewCode |
+| `confirm_import` | `code` | confirmImport |
+| `delete_all` | none | deleteAll |
+| `discard_run` | none | discardRun |
+| `retry_save` | none | retry |
+| `resume` | none | UNKNOWN (the app's: start the saved run) |
+| `abandon` | `road` (`ride` or `resume`) | UNKNOWN (the app's: end the saved run, keep its gold) |
+| `take_over` | none | UNKNOWN (the other tab's lock) |
+| `play_unsaved` | none | UNKNOWN (play with no save) |
+| `ending_seen` | none | UNKNOWN (mark the ending seen in the profile) |
+
+Assumed and to be set right by G: the ride's screen id is `hud`; the Title is `title`; the map is `world_map`.
+
+### 3. Ask 4 landed and used: `BindContext.sibling`
+
+`codex_achievements.show(elements, view, other?)`: where the sideways phone's panel is composed in the other
+look (done or locked), the panel's frame and words are a copy of the sibling moment's (`one_done`, `list_save_a`),
+and a file with no sample row of a look takes the sample of the sibling. With no lookup (a test binding by hand)
+the old refusal stands; with a lookup whose file has not come the composed look stays until the screen is laid
+again. One test more (11 in the file).
+
+### 4. The data agent's answer (1:54 AM MT)
+
+`teach_ride_caption_s` is a setting already on agent/data-views (DV14 0cfdf524; STATED by the data agent). It is
+not on main at d3960359 (MEASURED: `rg teach_ride_caption_s src/data/settings.json` finds nothing), so
+`rideCaptionSeconds()` still reads `planTable('SCREENS-run')`. To change to `settingNumber('teach_ride_caption_s')`
+when DV15 8eb5b56 lands. NOT DONE.
+
+### 5. The stills at 100, 125 and 150 percent, looked at
+
+612 stills by `node tests/ui/stills/screens3.mjs` (13 folders, the four windows, three Text sizes; kit_swatch
+and app_icon hold the wide window alone). Looked at as contact sheets, every moment in every window at 150% and
+at 125%; 100% was looked at in REV 2 and here only beside the others where a doubt stood. The sheets are small:
+this is a look for cut, overlapping or missing words and boxes, not a measure. The stills draw the stand-in face
+(`STAND_IN_FACE` of paint.ts) and placeholder art, so a wrap seen here is the stand-in's. All MEASURED = seen.
+
+Nothing cut and nothing overlapping at either size: abandon_confirm, delete_save, campaign_ending, credits (the
+well is empty by LR103), save_notices, teach_captions (the four lessons; the plate wraps to two or three lines
+on the iPad and the phones and holds), kit_swatch, app_icon.
+
+Seen, and none of it mended by me (the layouts are as composed; the lines went to G):
+
+1. codex_bestiary `land_rule_entry`, sideways phone, 125%: the land's name (two words, in capitals) wraps to two
+   lines in its box of 212 by 24 and its second line lies on the first line of the lore. At 100% it is one line;
+   at 150% the land has a row of its own.
+2. Head rule through a title's second line: delete_save upright phone (both steps; clear at 150%, the title
+   wraps the same way at 125%); the
+   Bestiary's entry name where it wraps: iPad 125% and 150% (Ironclad Captain, Gargoyle Hound, Castellan Vane),
+   upright phone, sideways phone `lord_entry` (Castellan Vane). `entry panel head word` is 67 high at size 32,
+   `scales: false`, and the rule stands at its foot.
+3. codex_armoury, the two phones: at 100% the four section chips stand in view (Evolved Forms on two lines); at
+   125% and 150% the row shows Weapons and Evolved Forms, Relics and Fusions are out of sight to the right, and
+   in `sections_scrolled` the chosen chip is not in view (the row does not follow the chosen chip). On the iPad
+   and the sideways phone the recipe box is cut at the detail's foot (a scroll).
+4. codex_achievements, sideways phone `list_scrolled`, 125% and 150%: the chosen task's name takes two or three
+   lines and its reward is below the panel's foot (`chosen task words` is `clip: y`, content 299 and 308 in a
+   room of 245 and 243: a scroll, not a loss).
+5. Every bar is drawn full: `amount` is in the composed files and set by the binders, and nothing of paint.ts
+   reads it (MEASURED: `rg amount src/ui/paint.ts` finds nothing). "3 of 80" looks done.
+6. resume_panel, sideways phone `tile_name`, 125% and 150%: the name plate lies over the end of the land's
+   name. `boss_note`, every window: the note takes the place of the strip's lower row (the strip scrolls).
+7. import_save, sideways phone preview: two or three of the four rows are in view (a scroll); iPad and sideways
+   at 150%: the land's name and its count stand on one row and not on one baseline.
+8. codex_bestiary entries at 125% and 150%: lore and classes run below the fold (`entry words` is `clip: y`, e.g.
+   content 375.5 and 539.5 in a room of 153.5 on the sideways phone): a scroll.
+9. save_notices `controller_lost_menu`: no notice plate in any window (as composed). teach_ride at 150%: an empty box right
+   of the words (the `trail` flourish's placeholder).
+
+### 6. NOT DONE
+
+- The Bestiary's land filter in `show` (the press records `view.land` only).
+- The resume strip's name plate following the `named` tile.
+- `teach_ride_caption_s` by `settingNumber` (not on main).
+- The lessons on a live run and the six `teach_captions` moments not carried: G's (his mail of 1:39 AM).
+
+### 7. MEASURED on this rev's tree
+
+On 5020939 (the code of the rev; the commit after it adds this section alone), Dec 3, 2026, 2:10 to 2:19 AM MT:
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0; 215 files passed, 0 failed; 2,946 tests
+  passed, 0 failed, 34 skipped.
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0; dist holds 2,307 files; 0 paths not relative, 0 outside addresses.
+- My folder's files: the ten reducers' test files 92 tests passed at 645a8dc; codex_achievements 11 passed here.
+
 ## REV 2 (Dec 3, 2026, about 1:40 AM MT): the other ten screens bound; the four lessons
 
 The code of the rev is 4ba0c29; the commit after it adds this section alone. Holds origin/agent/screens 8f9e07f (merged).
