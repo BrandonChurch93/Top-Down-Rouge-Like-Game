@@ -1,0 +1,388 @@
+{
+  "achievements": {
+    "file": "game-plan/GAME-PLAN-catalogue.md",
+    "headerLines": [
+      158
+    ],
+    "lines": {
+      "achievement_all_six_ablaze": 163,
+      "achievement_bound_in_union": 161,
+      "achievement_dawnbringer": 165,
+      "achievement_forge_master": 160,
+      "achievement_keeper_of_the_bestiary": 167,
+      "achievement_rider_of_every_beast": 164,
+      "achievement_slayer_of_hosts": 166,
+      "achievement_unbroken_oath": 168,
+      "achievement_unscathed": 162
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 12
+    }
+  },
+  "landLessons": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headerLines": [
+      506
+    ],
+    "lines": {
+      "LA1": 508,
+      "LA2": 509,
+      "LA3": 510,
+      "LA4": 511,
+      "LA5": 512,
+      "LA6": 513,
+      "LA7": 514,
+      "LA8": 515
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 14
+    }
+  },
+  "landPages": {
+    "file": "game-plan/SCREENS-menus.md",
+    "headerLines": [
+      248
+    ],
+    "lines": {
+      "ashen_citadel": 255,
+      "blackwood_weald": 251,
+      "blighted_mire": 252,
+      "borderland_keep": 250,
+      "frostpeak_pass": 254,
+      "gloaming_glade": 256,
+      "highdawn_terrace": 257,
+      "scorched_wastes": 253
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 15
+    }
+  },
+  "lessons": {
+    "file": "game-plan/GAME-PLAN-text.md",
+    "headerLines": [
+      105
+    ],
+    "lines": {
+      "run.teach.first_boss": 120,
+      "run.teach.first_boss_alt": 121,
+      "run.teach.first_card": 116,
+      "run.teach.first_card_tools": 117,
+      "run.teach.first_chest": 118,
+      "run.teach.first_chest_collect": 119,
+      "run.teach.ride": 114,
+      "run.teach.ride_point": 115
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 13
+    }
+  },
+  "mounts": {
+    "file": "game-plan/GAME-PLAN-catalogue.md",
+    "headerLines": [
+      140
+    ],
+    "lines": {
+      "mount_aurochs": 145,
+      "mount_destrier": 142,
+      "mount_giant_boar": 143,
+      "mount_gryphon": 150,
+      "mount_ninth": 149,
+      "mount_sabre_cat": 146,
+      "mount_war_bear": 147,
+      "mount_war_wolf": 144,
+      "mount_wingless_drake": 148
+    },
+    "parts": {
+      "systems": {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLines": [
+          380
+        ],
+        "lines": {
+          "mount_aurochs": 385,
+          "mount_destrier": 382,
+          "mount_giant_boar": 383,
+          "mount_gryphon": 390,
+          "mount_ninth": 389,
+          "mount_sabre_cat": 386,
+          "mount_war_bear": 387,
+          "mount_war_wolf": 384,
+          "mount_wingless_drake": 388
+        },
+        "where": {
+          "file": "pipeline/tables.where.tsv",
+          "line": 8
+        }
+      }
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 7
+    }
+  },
+  "mutations": {
+    "bullets": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "heading": "When a stage shows (D29)",
+      "lines": [
+        317,
+        318,
+        319,
+        320,
+        321
+      ]
+    },
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "headerLines": [
+      327
+    ],
+    "lines": {
+      "blight": 332,
+      "fire": 329,
+      "frost": 333,
+      "holy": 334,
+      "steel": 331,
+      "storm": 330
+    },
+    "parts": {
+      "places": {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLines": [
+          340
+        ],
+        "lines": {
+          "blight": 345,
+          "fire": 342,
+          "frost": 346,
+          "holy": 347,
+          "steel": 344,
+          "storm": 343
+        },
+        "where": {
+          "file": "pipeline/tables.where.tsv",
+          "line": 6
+        }
+      }
+    },
+    "sectionSettings": {
+      "endLine": 375,
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "heading": "7. Mount mutations",
+      "line": 313
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 5
+    }
+  },
+  "pickups": {
+    "bullets": {
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "heading": "Pickups (PROPOSAL names)",
+      "lines": [
+        131,
+        132,
+        133,
+        134
+      ]
+    },
+    "file": "game-plan/GAME-PLAN-systems.md",
+    "headerLines": [
+      120
+    ],
+    "lines": {
+      "chest": 128,
+      "experience_gem": 122,
+      "gold_coin": 123,
+      "powder_keg": 126,
+      "rallying_horn": 125,
+      "roast_haunch": 124,
+      "stillwater_phial": 127,
+      "war_chest": 129
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 4
+    }
+  },
+  "statuses": {
+    "file": "game-plan/BALANCE-build.md",
+    "headerLines": [
+      83
+    ],
+    "lines": {
+      "bleed": 85,
+      "burn": 86,
+      "chill": 87,
+      "rot": 90,
+      "shock": 88,
+      "smite": 89
+    },
+    "parts": {
+      "systems": {
+        "file": "game-plan/GAME-PLAN-systems.md",
+        "headerLines": [
+          171
+        ],
+        "lines": {
+          "bleed": 173,
+          "burn": 174,
+          "chill": 175,
+          "rot": 178,
+          "shock": 176,
+          "smite": 177
+        },
+        "where": {
+          "file": "pipeline/tables.where.tsv",
+          "line": 3
+        }
+      }
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 2
+    }
+  },
+  "store": {
+    "file": "game-plan/GAME-PLAN-catalogue.md",
+    "headerLines": [
+      15,
+      34,
+      60,
+      91,
+      111,
+      125
+    ],
+    "lines": {
+      "armour_ashen_citadel": 42,
+      "armour_blackwood_weald": 38,
+      "armour_blighted_mire": 39,
+      "armour_borderland_keep": 37,
+      "armour_crown_of_swords": 50,
+      "armour_crowned_marshal": 51,
+      "armour_default": 36,
+      "armour_dragonslayer": 52,
+      "armour_fae_court": 43,
+      "armour_frostpeak_pass": 41,
+      "armour_gravewarden": 54,
+      "armour_lion_knight": 46,
+      "armour_old_legion": 48,
+      "armour_raven_knight": 47,
+      "armour_scorched_wastes": 40,
+      "armour_sunward_paladin": 53,
+      "armour_tourney_champion": 45,
+      "armour_winged_helm": 49,
+      "armour_winged_lancer": 44,
+      "banner_black_raven": 97,
+      "banner_broad_oak": 103,
+      "banner_charging_boar": 94,
+      "banner_coiled_serpent": 105,
+      "banner_default": 93,
+      "banner_gold_key": 101,
+      "banner_golden_stag": 98,
+      "banner_silver_crescent": 96,
+      "banner_silver_wolf": 99,
+      "banner_smiths_anvil": 102,
+      "banner_upright_bear": 100,
+      "banner_white_horseshoe": 104,
+      "banner_white_tower": 95,
+      "card_frame_antler_bone": 119,
+      "card_frame_carved_oak": 115,
+      "card_frame_castle_stone": 117,
+      "card_frame_default": 113,
+      "card_frame_gold_filigree": 116,
+      "card_frame_riveted_iron": 114,
+      "card_frame_stitched_leather": 118,
+      "cinder_hatchets": 25,
+      "dye_azure_and_gold": 69,
+      "dye_black_and_white": 78,
+      "dye_blackened": 75,
+      "dye_blight": 68,
+      "dye_damascus_steel": 80,
+      "dye_default": 62,
+      "dye_fire": 64,
+      "dye_forest_green_and_silver": 70,
+      "dye_frost": 65,
+      "dye_galaxy": 83,
+      "dye_gilded": 74,
+      "dye_hammered_bronze": 81,
+      "dye_holy": 67,
+      "dye_many_coloured": 84,
+      "dye_obsidian_ember": 85,
+      "dye_pale_bone": 76,
+      "dye_royal_purple_and_silver": 72,
+      "dye_sand_and_turquoise": 71,
+      "dye_steel": 63,
+      "dye_storm": 66,
+      "dye_tarnished": 73,
+      "dye_verdigris_copper": 79,
+      "dye_weathered_stone": 82,
+      "dye_yellow_and_black": 77,
+      "greatsword": 17,
+      "horse_cloth_amber_steps": 130,
+      "horse_cloth_copper_lozenges": 132,
+      "horse_cloth_crimson_sunbursts": 127,
+      "horse_cloth_ivory_loops": 131,
+      "horse_cloth_midnight_chevrons": 128,
+      "horse_cloth_pine_leaves": 129,
+      "iron_snares": 23,
+      "knight_lance": 18,
+      "longbow": 20,
+      "plague_mire": 24,
+      "pyre_nova": 21,
+      "rime_glaive": 26,
+      "rune_stones": 22,
+      "saints_ray": 27,
+      "spiked_flail": 19,
+      "storm_falcons": 28
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 11
+    }
+  },
+  "upgradeSingles": {
+    "file": "game-plan/BALANCE.md",
+    "headerLines": [
+      115
+    ],
+    "lines": {
+      "single_chest_redraw": 119,
+      "single_extra_reroll": 118,
+      "single_revive": 117
+    },
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 10
+    }
+  },
+  "upgrades": {
+    "file": "game-plan/BALANCE.md",
+    "headerLines": [
+      99
+    ],
+    "lines": {
+      "up_area": 106,
+      "up_armour": 103,
+      "up_attack_speed": 105,
+      "up_damage": 101,
+      "up_gold": 110,
+      "up_healing": 104,
+      "up_health": 102,
+      "up_mount_speed": 107,
+      "up_pickup": 108,
+      "up_xp": 109
+    },
+    "otherLines": [
+      111
+    ],
+    "where": {
+      "file": "pipeline/tables.where.tsv",
+      "line": 9
+    }
+  }
+}

@@ -15,7 +15,7 @@ import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
 import type { FrameRules, Sim } from './rules';
-import { SoundCounts } from '../sound/cues';
+import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
@@ -95,7 +95,7 @@ const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment 
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
   const store = createStore();
-  const sounds = new SoundCounts();
+  const sounds = new SoundSession();
   const cues = createEliteCues();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
@@ -156,7 +156,7 @@ export function createCore(options: CoreOptions): Core {
     skipOwed = false;
     cues.reset();
     store.countRun();
-    sounds.app('runBegins');
+    sounds.runBegins(start);
     core.onRun?.();
   }
 
@@ -442,7 +442,7 @@ export function createCore(options: CoreOptions): Core {
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
-    soundCounts: () => sounds.all(),
+    soundCounts: () => sounds.counts(),
     standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };
   return core;

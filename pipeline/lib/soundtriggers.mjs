@@ -1,0 +1,407 @@
+// What fires each sound cue: for every cue of game-plan/sound/cues.tsv (the 24 lines of music.tsv are among
+// them) the events that fire it, as lines of { trigger, key }.
+//
+// The reading is the sound owner's (agent/sound, tests/sound/gen/pairing-gen.ts, its stand-in until this view
+// is on main): the same rules in the same order, so the two give the same lines. What is read:
+//   the cue's row (its name, its `plays_when`, its group) with its line of cues.tsv;
+//   the plan's own map of which thing uses which sound (game-plan/sound/coverage.tsv): the `member` rows name
+//   the weapons, bodies, lands and screens of a cue;
+//   the ids of the catalogue (the Bestiary, the Stable, the Armoury), the lords of the levels, the kit cards and
+//   the weapon table with its elements.
+// What is not of the plan, the names of the events, stands in pipeline/sound-triggers.where.tsv: the list of
+// triggers (a `trigger` row each), and the cues whose one moment was read from the row's words by hand (`hand`,
+// `weaponBeat`, `weaponCarried`, `status` rows). Each such row holds the plan's own name of the cue: when the
+// plan's row no longer bears that name the build stops by name, and it never falls back to another line.
+// A cue no rule reads stops the build too: no cue is left without a trigger.
+import { parseTsv } from './util.mjs';
+
+export class SoundTriggerError extends Error {}
+
+const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+const BESTIARY = /^Bestiary \/ LA(\d+):/;
+const STABLE = 'Stable', ARMOURY = 'Armoury and build IDs';
+const TELL = /\b(tell|wind-up|warning)\b/i;
+const STRIKE = /\b(strike|strikes|landing|lands|release|released|blast|bursts?|crosses|fly|flies|spills|snaps?)\b/i;
+const RECOVERY = /\brecovery\b/i;
+const beatOf = (words) => (TELL.test(words) ? 'tell' : RECOVERY.test(words) ? 'recovery' : STRIKE.test(words) ? 'strike' : 'other');
+const BEAT_OF = /\b(tell|warning|strike|landing or hit|landing|release or travel|release and travel|release|travel|recovery|bursts?) of (?:the )?(?:inherited )?(.+)$/i;
+const CLAUSE = /\b(tell|strike|landing|release|travel|bursts?) of (.+?)(?= and (?:the )?(?:tell|strike|landing|release) of |$)/gi;
+const LAND_PREFIX = /^LA(\d+)\b/;
+const BOSS_NAME = /^(.+?) \(LA(\d+)\): (.*)$/;
+const ELITE_NAME = /^(.+?) \(LA(\d+),[^)]*\)(?::| arrival:) ?(.*)$/;
+const WHERE_HEADER = 'kind\tcue\tname\ttrigger\tkey';
+const COVERAGE_COLUMNS = ['thing', 'kind', 'group', 'plan_ref', 'reader_row', 'cue_ids', 'note'];
+
+/** The rows of pipeline/sound-triggers.where.tsv. */
+function readWhere(where, cues) {
+  const { header, rows } = parseTsv(where.text);
+  if (header.join('\t') !== WHERE_HEADER) throw new SoundTriggerError(`${where.path}: the header must be ${WHERE_HEADER.split('\t').join(', ')}`);
+  const v = { triggers: [], words: {}, hand: new Map(), weaponBeat: new Map(), weaponCarried: new Map(), status: new Map() };
+  for (const r of rows) {
+    const [kind, cue, name, trigger, key = ''] = r.cells;
+    const at = `${where.path}:${r.line}`;
+    if (kind === 'trigger') {
+      const [source, event] = trigger.split(':');
+      v.triggers.push({ name, source, ...(event ? { event } : {}), key, line: r.line });
+    } else if (kind === 'word') v.words[name] = key;
+    else if (kind in v) {
+      if (!(cue in cues)) throw new SoundTriggerError(`${at}: "${cue}" is no cue of the plan's sound list`);
+      if (cues[cue].name !== name) throw new SoundTriggerError(`${at}: the plan's row ${cue} no longer bears the name "${name}" (it reads "${cues[cue].name}"): the line read by hand is of other words`);
+      const list = v[kind].get(cue) ?? v[kind].set(cue, []).get(cue);
+      list.push({ trigger, key, line: r.line });
+    } else throw new SoundTriggerError(`${at}: "${kind}" is no kind of row`);
+  }
+  for (const w of ['any', 'join', 'mutationPrefix']) if (!v.words[w]) throw new SoundTriggerError(`${where.path}: no word row "${w}"`);
+  const names = new Set(v.triggers.map((t) => t.name));
+  if (names.size !== v.triggers.length) throw new SoundTriggerError(`${where.path}: a trigger is listed twice`);
+  for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
+  return v;
+}
+
+/** The plan's map: every row with its line; the rows by cue. */
+function readCoverage(coverage) {
+  const { header, rows } = parseTsv(coverage.text);
+  const at = (name) => {
+    const i = header.indexOf(name);
+    if (i < 0) throw new SoundTriggerError(`${coverage.path} has no column "${name}"`);
+    return i;
+  };
+  const [thing, kind, group, , , cueIds, note] = COVERAGE_COLUMNS.map(at);
+  return rows.map((r) => ({ thing: r.cells[thing], kind: r.cells[kind], group: r.cells[group], cues: (r.cells[cueIds] ?? '').split(/[;,]/).map((s) => s.trim()).filter(Boolean), note: r.cells[note] ?? '', line: r.line }));
+}
+
+/**
+ * made: { cues, cueOrder, cueProv, musicOrder, catalogue (groups), weapons, fusions, kitCards ({cards, order}),
+ *         lands (levels.json), firstRun }
+ */
+export function readSoundTriggers(made, coverage, where) {
+  const { cues, cueOrder } = made;
+  const W = readWhere(where, cues);
+  const ANY = W.words.any, KEY_JOIN = W.words.join;
+  const key = (...parts) => parts.join(KEY_JOIN);
+  const pair = (trigger, k = '') => ({ trigger, key: k });
+  const triggerNames = new Set(W.triggers.map((t) => t.name));
+
+  const rows = readCoverage(coverage);
+  const members = new Map();
+  let withoutCue = 0, memberRows = 0;
+  for (const r of rows) {
+    if (r.cues.length === 0) withoutCue++;
+    for (const c of r.cues) if (!(c in cues)) throw new SoundTriggerError(`${coverage.path}:${r.line}: "${c}" is no cue of the plan's sound list`);
+    if (r.kind !== 'member') continue;
+    memberRows++;
+    for (const c of r.cues) (members.get(c) ?? members.set(c, []).get(c)).push(r);
+  }
+
+  // The ids of the catalogue.
+  const bodies = [];
+  for (const [name, group] of Object.entries(made.catalogue)) {
+    const m = BESTIARY.exec(name);
+    if (!m) continue;
+    for (const id of group.order) bodies.push({ id, land: Number(m[1]), shown: group.items[id]['Shown name'].raw });
+  }
+  if (bodies.length === 0) throw new SoundTriggerError('The catalogue holds no Bestiary group');
+  const bodyOf = (shown, land) => {
+    const find = (want) => bodies.filter((b) => plain(b.shown) === want && (land === undefined || b.land === land));
+    const want = plain(shown);
+    let hits = find(want);
+    // The plan's map writes a family in the plural ("Ash Thralls").
+    if (hits.length === 0 && want.endsWith('s')) hits = find(want.slice(0, -1));
+    return hits.length === 1 ? hits[0] : undefined;
+  };
+  const stable = made.catalogue[STABLE], armoury = made.catalogue[ARMOURY];
+  if (!stable || !armoury) throw new SoundTriggerError(`The catalogue holds no group "${STABLE}" or "${ARMOURY}"`);
+  const mountOf = (shown) => stable.order.find((id) => plain(stable.items[id]['Shown name'].raw) === plain(shown));
+  const weaponIds = new Set([...Object.keys(made.weapons), ...Object.values(made.weapons).map((w) => w.armoury['Evolved ID']).filter(Boolean), ...Object.keys(made.fusions)]);
+
+  // Each weapon's element and evolved id, from the weapon table of the systems file.
+  const table = made.firstRun.weapons?.tables.find((t) => t.header.includes('Relic') && t.header.includes('Element') && t.header.includes('Weapon'));
+  if (!table) throw new SoundTriggerError('The data holds no weapon table with its Relic and Element columns (GAME-PLAN-systems.md, 4. Weapons)');
+  const facts = {};
+  for (const r of table.rows) {
+    const id = armoury.order.find((i) => plain(armoury.items[i]['Shown name'].raw) === plain(r.Weapon.raw));
+    if (!id) throw new SoundTriggerError(`The weapon table's row "${r.Weapon.raw}" names no weapon of the Armoury`);
+    facts[id] = { element: r.Element.raw, evolvedId: made.weapons[id].armoury['Evolved ID'] };
+  }
+  // The weapons and the fusions by their ids in order, as the made files hold them: the lines of a cue do not
+  // depend on the order the build happens to hold them in.
+  const weaponOrder = Object.keys(made.weapons).sort(), fusionOrder = Object.keys(made.fusions).sort();
+  const elements = [...new Set(weaponOrder.map((id) => facts[id]?.element).filter(Boolean))];
+  const mutationId = (line) => `${W.words.mutationPrefix}${line}`;
+  const weaponsOf = (element) => {
+    const out = [];
+    for (const id of weaponOrder) if (facts[id]?.element === element) out.push(id, facts[id].evolvedId);
+    // PICK (game-plan/SOUND.md l.408 to l.413, the six finishes, name no fusion): a fusion's fall takes the
+    // finish of its first parent, as the catalogue orders the parents. The sound owner's pick, kept.
+    for (const id of fusionOrder) if (facts[made.fusions[id].parents[0]]?.element === element) out.push(id);
+    out.push(mutationId(element.toLowerCase()));
+    return out;
+  };
+
+  const kitCodes = [...made.kitCards.order].sort((a, b) => b.length - a.length);
+  const KIT_CODE = new RegExp(`\\b(${kitCodes.join('|')})\\b`, 'g');
+  const kitName = (code) => made.kitCards.cards[code].name;
+  const kitNames = new Set(kitCodes.map(kitName));
+  const attacksIn = (tail) => {
+    const head = tail.split(':')[0];
+    const codes = [...head.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
+    if (codes.length > 0) return [...new Set(codes)];
+    return [head.replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim()];
+  };
+
+  const landCode = (n) => made.lands.find((l) => l.number === n)?.code ?? `LA${n}`;
+  const lords = made.lands.filter((l) => l.lord).map((l) => ({ land: l.number, name: l.lord.name, body: bodyOf(l.lord.name, l.number), attacks: l.lord.attacks }));
+  const lordOf = (words) => lords.find((l) => plain(words).startsWith(plain(l.name)));
+  const lordByCode = (code) => lords.find((l) => l.attacks.some((a) => a.code === code));
+
+  const unresolved = [], loose = [], failed = [];
+  const out = {}, provenance = {};
+
+  for (const id of cueOrder) {
+    const cue = cues[id];
+    const name = String(cue.name), when = String(cue.plays_when), group = String(cue.group);
+    const land = LAND_PREFIX.exec(name);
+    const used = new Set();
+    const mine = () => { const list = members.get(id) ?? []; for (const m of list) used.add(m.line); return list; };
+    const memberBodies = () => {
+      const got = [];
+      for (const m of mine()) {
+        const inLand = /\(LA(\d+)/.exec(m.thing);
+        const inBrackets = /\(([^()]+)\)$/.exec(m.thing);
+        const shown = m.thing.replace(/\s*\(LA\d+.*$/, '').replace(/\s+with .*$/, '');
+        const landLast = /\(([^(),]+), LA(\d+)\)/.exec(m.thing);
+        const body = bodyOf(shown, inLand ? Number(inLand[1]) : undefined)
+          ?? (landLast ? bodyOf(landLast[1], Number(landLast[2])) : undefined)
+          ?? (inBrackets && !inLand ? bodyOf(inBrackets[1]) : undefined);
+        if (body) got.push(body.id);
+        else unresolved.push({ cue: id, thing: m.thing, line: m.line });
+      }
+      return [...new Set(got)];
+    };
+    const memberCards = () => [...new Set(mine().map((r) => r.thing.replace(/\s*\(LA\d+.*$/, '')))];
+    const memberWeapons = () => [...new Set(mine().map((m) => m.thing).filter((t) => weaponIds.has(t)))];
+    const each = (trigger, keys, rest = []) => keys.map((k) => pair(trigger, key(k, ...rest)));
+    const orAny = (keys) => (keys.length > 0 ? keys : [ANY]);
+
+    let fires, how, field = 'name', whereLines;
+    const say = (h, f, pairs) => { how = h; field = f; fires = pairs; };
+    const isLoose = () => loose.push(id);
+
+    if (W.hand.has(id)) {
+      const list = W.hand.get(id);
+      whereLines = list.map((p) => p.line);
+      say('read by hand from the row\'s words', 'plays_when', list.map((p) => pair(p.trigger, p.key)));
+    } else if (group === 'M') {
+      // The gait loops by the mounts of the row; the nine voices by their mount.
+      const voice = /^Voice of the (.+)$/.exec(name);
+      if (voice) {
+        const mount = mountOf(voice[1]);
+        if (!mount) throw new SoundTriggerError(`${id}: "${voice[1]}" is no mount of the Stable`);
+        say('the voice of a mount: its death moment, its reveal and its pick in the Stable', 'plays_when', [pair('runEnded.mount', key('death', mount)), pair('app.mountWon', mount), pair('app.stablePick', mount)]);
+      } else {
+        const mounts = mine().map((m) => mountOf(m.thing)).filter(Boolean);
+        if (mounts.length > 0) say('a gait loop: the mounts the plan\'s map names for the row', 'name', each('riderMoved.mount', mounts));
+      }
+    } else if (group === 'W') {
+      if (W.weaponBeat.has(id)) {
+        const b = W.weaponBeat.get(id);
+        whereLines = b.map((p) => p.line);
+        say('a beat of a weapon (read by hand), on the weapons the plan\'s map names', 'name', b.flatMap((p) => each(p.trigger, orAny(memberWeapons()), [p.key])));
+      } else if (W.weaponCarried.has(id)) {
+        const b = W.weaponCarried.get(id);
+        whereLines = b.map((p) => p.line);
+        say('a loop that sounds all the time the weapon is carried', 'plays_when', b.flatMap((p) => each(p.trigger, memberWeapons())));
+      } else if (W.status.has(id)) {
+        const b = W.status.get(id);
+        whereLines = b.map((p) => p.line);
+        say('a status a hit lays (read by hand)', 'name', b.map((p) => pair(p.trigger, p.key)));
+      } else if (/gives health back/.test(name)) say('a kill that gives health back: the heal names the weapon', 'name', each('riderHealed', memberWeapons()));
+      else if (memberWeapons().length > 0) say('what lands: a hit of the weapons the plan\'s map names', 'name', each('enemyHit.weapon', memberWeapons()));
+    } else if (group === 'X') {
+      // Six lines of three stages: a stage gained, then the stage's own effect.
+      const line = /^(\w+) line: a new stage/.exec(name);
+      if (line) say('a stage of a mutation line is gained', 'name', [pair('mutationStage', line[1].toLowerCase())]);
+      else {
+        // The Holy line's first stage, which heals on a kill, is a `hand` row of the where file.
+        say('the effect of a mutation stage, by the stage\'s name', 'name', [pair('weaponFired', key(plain(name.split(':')[0]), 'fire'))]);
+      }
+    } else if (group === 'E') {
+      const element = /^Finish of a fall: (\w+)$/.exec(name);
+      if (/ is struck$/.test(name)) say('a body of the material is struck: the bodies the plan\'s map names', 'name', each('enemyHit.body', memberBodies()));
+      else if (/ falls$/.test(name)) say('a body of the material falls: the bodies the plan\'s map names', 'name', each('enemyKilled.body', memberBodies()));
+      else if (element) {
+        const word = elements.find((e) => plain(e) === plain(element[1]));
+        if (!word) throw new SoundTriggerError(`${id}: "${element[1]}" is no element of the weapon table`);
+        say('the finish of a fall, by the element of the weapon that killed', 'name', each('enemyKilled.weapon', weaponsOf(word)));
+      } else if (/^A blow is turned/.test(name)) say('a blow turned by a guard: the bodies the plan\'s map names', 'name', each('enemyHit.guarded', memberBodies()));
+      else if (/travels under the ground/.test(name)) say('a burrower under the ground', 'name', each('enemyBeat', orAny(memberBodies()), ['under']));
+      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) say('a moment at the fall of the bodies the plan\'s map names', 'name', each('enemyKilled.body', memberBodies()));
+      else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
+      else {
+        // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
+        const attack = name.split(/[,:]/)[0].trim();
+        const beat = beatOf(name.slice(attack.length));
+        if (beat === 'other') isLoose();
+        say('a beat of an attack of a behaviour card: "<attack>, <beat>: <bodies>"', 'name', each('attackBeat', orAny(memberBodies()), [attack, beat]));
+      }
+    } else if (group === 'L') {
+      const named = ELITE_NAME.exec(name);
+      const body = named ? bodyOf(named[1], Number(named[2])) : bodyOf(name.split(':')[0]);
+      if (named && body && / arrival:/.test(name)) say('the arrival of a named elite', 'name', [pair('eliteArrived', body.id)]);
+      else if (named && body) {
+        const [attack, beatWord] = named[3].split(',').map((s) => s.trim());
+        say('a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>"', 'name', [pair('attackBeat', key(body.id, attack, beatOf(beatWord ?? '')))]);
+      } else if (body && /on death/.test(name)) say('a named elite\'s moment at its death', 'name', [pair('enemyKilled.body', body.id)]);
+      else if (body) {
+        // A named elite's own moment that is no tell and no strike.
+        isLoose();
+        say('a named elite\'s own moment, by its words', 'name', [pair('enemyBeat', key(body.id, plain(name.split(':')[1].split('(')[0])))]);
+      } else {
+        // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
+        say('the move of an elite form, shown by its mark', 'name', [pair('attackBeat', key(ANY, name.split(',')[0].trim(), 'tell'))]);
+      }
+    } else if (group === 'B') {
+      const m = BOSS_NAME.exec(name);
+      if (m) {
+        const card = m[1];
+        const body = bodyOf(card, Number(m[2]));
+        if (!body) throw new SoundTriggerError(`${id}: "${card}" is no body of LA${m[2]} in the Bestiary`);
+        const tell = /^(?:warning \(tell\)|(?:the )?tell) of (.+)$/i.exec(when);
+        const strike = /^(?:the )?(strike|landing|release|bursts?|blast)s? of (.+)$/i.exec(when);
+        const recovery = /^(?:the )?recovery of (.+)$/i.exec(when);
+        const runner = /^Runner coins, gate or escape \((\w+)\)/.exec(when);
+        if (/^the body dies/i.test(when)) say('the death of the card', 'plays_when', [pair('bossKilled', card)]);
+        else if (/^while the body moves or rests/i.test(when) || /^rest pose/i.test(when)) say('a sound of the body while it moves or rests', 'plays_when', [pair('enemySpawned.body', body.id)]);
+        else if (/\bOpening pose\b|^the opening\b|^opening\b/i.test(when)) say('the opening of the card', 'plays_when', [pair('bossOpen', card)]);
+        else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('runnerEscaped', card)] : [pair('runnerBeat', key(card, runner[1]))]);
+        else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) say('the entry of the card', 'plays_when', [pair('ringLocked', card)]);
+        else if (/\bflinch\b/i.test(when)) say('a flinch of the body', 'plays_when', [pair('enemyHit.body', body.id)]);
+        else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
+        else if (strike) say('the strike of the attacks named', 'plays_when', each('attackBeat', attacksIn(strike[2]).map((a) => key(body.id, a)), ['strike']));
+        else if (recovery) say('the recovery of the attacks named', 'plays_when', each('attackBeat', attacksIn(recovery[1]).map((a) => key(body.id, a)), ['recovery']));
+        else if (/^while the (body|\w+) (walks|runs|flies|stands|moves)/i.test(when)) say('a sound of the body while it moves', 'plays_when', [pair('enemySpawned.body', body.id)]);
+        else {
+          // "Dread form, strike of M4 Bolt Wall", "landing or hit of G1", "release or travel of R3".
+          const of = BEAT_OF.exec(when);
+          const attacks = of ? attacksIn(of[2]).filter((a) => kitNames.has(a)) : [];
+          if (of && attacks.length > 0) {
+            const beat = /tell|warning/i.test(of[1]) ? 'tell' : /recovery/i.test(of[1]) ? 'recovery' : 'strike';
+            say('a beat of a kit card named inside the words', 'plays_when', each('attackBeat', attacks.map((a) => key(body.id, a)), [beat]));
+          } else {
+            // PICK (game-plan/SOUND.md section 6.6, l.580 on: the row names its moment in words only): a moment of
+            // the card's own that no attack's beat carries is keyed by the cue's id. The sound owner's pick, kept.
+            isLoose();
+            say('a moment of the card\'s own, named in words only: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
+          }
+        }
+      } else if (/^boss flinch/.test(name)) say('the shared flinch: the bodies the plan\'s map names', 'name', each('enemyHit.body', memberBodies()));
+      else if (/^(at 3\.0 s, )?(the )?entry\b/i.test(when)) say('the shared entry: the cards the plan\'s map names', 'plays_when', memberCards().map((card) => pair('ringLocked', card)));
+      else if (/^Runner caught/.test(name)) say('the Runner is caught: its chest', 'name', [pair('chestDropped', 'war')]);
+      else if (/fade to ash at the boss warning/.test(name)) say('the field clears at the boss warning', 'name', [pair('fieldCleared')]);
+      else if (/^the Runner loses a fifth/.test(when)) say('the Runner drops coins', 'plays_when', [pair('runnerBeat', 'coins')]);
+      else if (/^the escape bar fills/.test(when)) say('the Runner\'s escape bar fills', 'plays_when', [pair('runnerBeat', 'gate')]);
+      else if (/^while the (body|Skylord)/i.test(when)) say('a sound of the bodies the plan\'s map names, while they move', 'plays_when', each('enemySpawned.body', memberBodies()));
+      else {
+        // A row of a family of cards: "tell of M1 Fan Volley", "strike of B1 Breaker Charge and strike of R3 ...".
+        const who = orAny(memberBodies());
+        const found = [];
+        for (const clause of when.split(/ on every member card/)[0].matchAll(CLAUSE)) {
+          const beat = /tell/i.test(clause[1]) ? 'tell' : 'strike';
+          for (const attack of attacksIn(clause[2])) for (const w of who) found.push(pair('attackBeat', key(w, attack, beat)));
+        }
+        if (found.length > 0) say('a shared row of a family of cards: the beats named, on the bodies the plan\'s map names', 'plays_when', found);
+        else {
+          isLoose();
+          say('a shared row that names no beat: keyed by the cue', 'plays_when', each('bossBeat', who, [id]));
+        }
+      }
+    } else if (group === 'D') {
+      const lord = lordOf(name);
+      const code = /^([A-Z]\d) (.+?)(?::| ice wall| the )/.exec(name);
+      if (/^A weapon hits a lord/.test(name)) say('a weapon hits a lord: the lords the plan\'s map names', 'name', each('enemyHit.body', memberBodies()));
+      else if (lord?.body) {
+        const what = name.slice(name.indexOf(':') + 1).trim();
+        if (/^entrance/.test(what)) say('the entrance of the lord', 'name', [pair('lordWarning', lord.name)]);
+        else if (/^march/.test(what)) say('the lord\'s march between attacks', 'name', [pair('enemyBeat', key(lord.body.id, 'step'))]);
+        else if (/flinch/.test(what)) say('the lord\'s effort and flinch', 'name', [pair('enemyHit.body', lord.body.id)]);
+        else if (/^first gate/.test(what)) say('the lord\'s first gate', 'name', [pair('lordPhase', key(lord.name, 'first'))]);
+        else if (/^second gate/.test(what)) say('the lord\'s second gate', 'name', [pair('lordPhase', key(lord.name, 'second'))]);
+        else if (/^death/.test(what)) say('the lord\'s death', 'name', [pair('lordKilled', lord.name)]);
+      } else if (code) {
+        const of = lordByCode(code[1]);
+        if (!of?.body) throw new SoundTriggerError(`${id}: the card ${code[1]} is of no lord of the levels`);
+        const heading = of.attacks.find((a) => a.code === code[1]).heading.split(',')[0].trim();
+        const what = name.includes(':') ? name.slice(name.indexOf(':') + 1).trim() : name.slice(code[1].length).trim();
+        if (/after the fight/.test(what)) say('a sound of a lord\'s card after the fight', 'name', [pair('lordKilled', of.name)]);
+        else {
+          const beat = /^tell$/.test(what) ? 'tell' : /^strike$/.test(what) ? 'strike' : beatOf(when);
+          if (beat === 'other') isLoose();
+          say('a beat of a lord\'s attack: "<code> <attack>: <beat>"', 'name', [pair('attackBeat', key(of.body.id, heading, beat))]);
+        }
+      }
+      if (!fires && /^Lord strike, .*\(fallback\)$/.test(name)) {
+        // A lord's strike with no sound of its own yet: the attacks the plan's map names for the row.
+        const found = [];
+        for (const m of mine()) {
+          const c = /^([A-Z]\d)\b/.exec(m.thing);
+          const of = c ? lordByCode(c[1]) : undefined;
+          if (of?.body) found.push(pair('attackBeat', key(of.body.id, of.attacks.find((a) => a.code === c[1]).heading.split(',')[0].trim(), 'strike')));
+          else unresolved.push({ cue: id, thing: m.thing, line: m.line });
+        }
+        if (found.length === 0) isLoose();
+        say('a lord\'s strike with no sound of its own: the attacks the plan\'s map names', 'name', found.length > 0 ? found : [pair('attackBeat', key(ANY, 'lord fallback', 'strike'))]);
+      }
+    } else if (group === 'A' && land) {
+      const code = landCode(Number(land[1]));
+      if (/the air of the land/.test(name)) say('the air of the land', 'name', [pair('runBegins.land', code)]);
+      // PICK (game-plan/SOUND.md l.1564 on: "While the drawn prop is in view"; the scene names no prop yet): keyed by
+      // the cue's id. The sound owner's pick, kept.
+      else if (/the drawn prop/.test(when)) say('a prop of the land in view: keyed by the cue', 'plays_when', [pair('scene.propInView', id)]);
+      else if (/^When a boss ring locks/.test(when)) say('a boss ring locks in the land', 'plays_when', [pair('ringLocked.land', code)]);
+      else if (/the ring wall rises/.test(name) || /^From ring lock/.test(when)) say('the ring wall of the land', 'name', [pair('ringLocked.land', code)]);
+      else if (/rides into the ring wall/.test(name)) say('the rider rides into the ring wall of the land', 'name', [pair('riderBumped.land', code)]);
+      else if (/the ring wall breaks/.test(name)) say('the ring wall of the land breaks', 'name', [pair('bossKilled.land', code)]);
+      else {
+        // A land rule: an attack of ENEMIES-behaviours.md that a body of the land starts.
+        const rule = /land rule, ([^:]+): (.*)$/.exec(name);
+        if (rule) say('a land rule: "land rule, <attack>: <words>"', 'name', [pair('attackBeat', key(ANY, rule[1].trim(), /starts?\b/.test(rule[2]) ? 'tell' : 'strike'))]);
+      }
+    } else if (group === 'S' && land) {
+      const code = landCode(Number(land[1]));
+      if (/land track/.test(name)) say('the land\'s track', 'name', [pair('runBegins.land', code)]);
+      else if (/war horn/.test(name)) say('the land\'s war horn', 'name', [pair('bossWarning.land', code)]);
+      else {
+        const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));
+        if (lord) say('the music of a lord\'s fight', 'name', [pair('lordRingLocked', lord.name)]);
+      }
+    }
+
+    if (!fires || fires.length === 0) { failed.push(`${id} (${name} | ${when.slice(0, 90)})`); continue; }
+    for (const p of fires) if (!triggerNames.has(p.trigger)) throw new SoundTriggerError(`${id}: "${p.trigger}" is no trigger of ${where.path}`);
+    out[id] = fires;
+    provenance[id] = { ...made.cueProv[id], field, how, ...(whereLines ? { whereLines } : {}), ...(used.size > 0 ? { mapLines: [...used].sort((a, b) => a - b) } : {}) };
+  }
+  if (failed.length > 0) throw new SoundTriggerError(`The reader pairs ${failed.length} cues with nothing:\n${failed.join('\n')}`);
+
+  const byTrigger = {}, bySource = {};
+  const sourceOf = Object.fromEntries(W.triggers.map((t) => [t.name, t.source]));
+  for (const id of cueOrder) {
+    for (const t of new Set(out[id].map((p) => p.trigger))) byTrigger[t] = (byTrigger[t] ?? 0) + 1;
+    const s = [...new Set(out[id].map((p) => sourceOf[p.trigger]))].sort().join('+');
+    bySource[s] = (bySource[s] ?? 0) + 1;
+  }
+  const music = made.musicOrder.filter((m) => m in out);
+  if (music.length !== made.musicOrder.length) throw new SoundTriggerError(`A line of the music list is no cue: ${made.musicOrder.filter((m) => !(m in out)).join(', ')}`);
+  const value = {
+    any: ANY, join: KEY_JOIN,
+    triggers: W.triggers.map(({ line, ...t }) => t),
+    cues: out,
+    loose,
+    counts: { cues: cueOrder.length, music: music.length, lines: cueOrder.reduce((n, id) => n + out[id].length, 0), loose: loose.length, byTrigger, bySource, mapRows: rows.length, mapMemberRows: memberRows, mapRowsWithoutCue: withoutCue, unresolved: unresolved.length },
+  };
+  return {
+    value,
+    provenance: { where: where.path, map: coverage.path, triggers: Object.fromEntries(W.triggers.map((t) => [t.name, { file: where.path, line: t.line }])), cues: provenance, unresolved },
+    counts: value.counts,
+  };
+}

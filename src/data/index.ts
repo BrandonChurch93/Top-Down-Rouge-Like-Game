@@ -18,5 +18,8 @@ export * from './views';
 export * from './kit-cards';
 export * from './enemy-card-measures';
 export * from './relics';
+export * from './tables';
+export * from './attack-cards';
+export * from './sound-triggers';
 export * from './plan-tables';
 export * from './manifest';
