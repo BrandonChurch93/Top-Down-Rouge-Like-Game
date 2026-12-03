@@ -646,3 +646,14 @@ What it costs the readers. MEASURED on this tree (`npx tsc --noEmit -p .`): one 
 PICK of this cut, marked in `types.ts`: the four words are the scene's, one a look of the plan; the plan names the looks and no list of them. To undo: the words in `types.ts`, and the painters' rows under them.
 
 Not in this cut: no maker writes a neutral word yet (the Volatile's spark, the War Banner's aura, the summoners' spots, the Sand Ridge's and the Cantor's bracket are their owners'), and the scene's reading of the words is the scene's.
+
+### R74: the bed holds a solid to be to its barrier (Dec 3, 2026; on R71 `d324357b`)
+
+The lead's order of 12:16 PM MT, on the riders' question of 12:06 PM MT: a rider that reads `solidsOf(state)` alone reads a Sand Ridge only if its maker raised the barrier. The word stands above ("A hazard that will be a solid": the hazard's shape is the very footprint of the barrier its maker raises through the field at `liveAt`; `liveAt` and `endAt` are the ticks that barrier stands from and until; the key raises nothing). No line of the contract changes with this cut. What is new is who holds the word:
+
+- The bed (`tests/sim/integration/solid-to-be.ts`) asks at every tick of every ride, of every hazard whose `effect` is `'solid'`, whose phase is `live` and whose time holds this tick (`liveAt` to before `endAt`): does a barrier of `state.field.barriers` stand under it? A barrier is the hazard's wall when its `until` is the hazard's `endAt` and the middle of the hazard's shape lies in it or on its rim. No shape is compared field by field: a hazard's capsule is two ends, a solid's a middle and a half vector, and the sums between them need not come back to the last bit.
+- A hazard that stands so with no wall is a fault that names the hazard, its attack and its ticks. In its tell, spent, or past its end it owes nothing (a ridge that crumbles is spent on that tick).
+- Every ride prints a line: the hazards of effect solid it showed, those that stood live, those live with no barrier under them.
+- The red control is a test of the bed itself (`tests/sim/integration/solid-to-be.test.ts`): a ride on the contract's stubs whose maker writes the hazard and raises nothing is red by that fault; the same ride with the barrier raised through `field.raise` is green.
+
+A maker's own way of raising (the place it tests, the crumble) is the maker's. A reader of the wall reads `solidsOf(state)` or `field.solidsNear`, never the hazard, once it is live.

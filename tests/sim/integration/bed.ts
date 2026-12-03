@@ -19,6 +19,8 @@ import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
 import type { MarkFacts } from './marks';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
+import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
+import type { SolidFacts } from './solid-to-be';
 import { newWayFacts, noteWay, wayLine } from './way';
 import type { WayFacts } from './way';
 
@@ -408,6 +410,8 @@ export interface Facts {
   way: WayFacts;
   /** The printed footprints of the hazards, by their words, and the neutral ones that strayed (marks.ts). */
   marks: MarkFacts;
+  /** The hazards that will be a solid, and those that stood live with no barrier under them (solid-to-be.ts). */
+  solids: SolidFacts;
 }
 
 function newFacts(): Facts {
@@ -428,6 +432,7 @@ function newFacts(): Facts {
     fills: newFillFacts(),
     way: newWayFacts(),
     marks: newMarkFacts(),
+    solids: newSolidFacts(),
   };
 }
 
@@ -578,6 +583,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     fillLine(f.fills),
     wayLine(f.way),
     markLine(f.marks),
+    solidLine(f.solids),
   ];
 }
 
@@ -873,6 +879,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const ringWatch = newRingWatch();
   const fillWatch = newFillWatch(sim.state);
   const markWatch = newMarkWatch();
+  const solidWatch = newSolidWatch();
   spy.after = (label) => {
     if (label === 'enemies.push') notePushes(facts.ring, ringWatch, sim.state);
   };
@@ -918,6 +925,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(stateFaults(state, report.worldTick, watch, zeros));
     note(fillFaults(report.events, state, report.worldTick, fillWatch, facts.fills, pickupBefore));
     note(markFaults(state, markWatch, facts.marks));
+    note(solidFaults(state, solidWatch, facts.solids));
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);

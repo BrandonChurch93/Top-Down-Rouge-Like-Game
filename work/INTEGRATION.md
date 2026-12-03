@@ -729,3 +729,17 @@ MEASURED on this tree, Dec 3, 2026, 12:05 to 12:13 PM MT:
 One PICK (`types.ts`, at `NEUTRAL_MARK_KINDS`; ENEMIES-behaviours.md l.303, l.378, l.562, l.784): the four words are the scene's, one a look of the plan; the plan names the looks and no list of them.
 
 NOT DONE: no whole `npm test` and no build of this rev; no maker writes a neutral word; the marks' painter's line above.
+
+## R74: the bed holds a solid to be to its barrier (`agent/integration`, on R71 `d324357b`; Dec 3, 2026, 12:24 PM MT)
+
+The lead's order of 12:16 PM MT, on the riders' question of 12:06 PM MT (its rider reads a solid wall from `solidsOf(state)` alone). No line of the contract changes: the word of 3B stands (`src/sim/contract/README.md`, "A hazard that will be a solid"), and a section "R74" there says who holds it. New: `tests/sim/integration/solid-to-be.ts` (`solidFaults`, `isWallOf`, `solidLine`), wired into `bed.ts` beside the marks' watch, and `tests/sim/integration/solid-to-be.test.ts` (9).
+
+The check, at every tick of every ride: a hazard of `effect: 'solid'`, live, with `liveAt <= tick < endAt`, must have a barrier of `state.field.barriers` whose `until` is the hazard's `endAt` and in which (or on whose rim) the middle of the hazard's shape lies. None: a fault that names the hazard, its attack and its ticks. In its tell, spent or past its end a hazard owes nothing.
+
+MEASURED on this tree, Dec 3, 2026, 12:18 to 12:24 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, the two of R71 (`src/scenes/level/model.ts(1232,129)`, `tests/world/marks/footprints.test.ts(13,126)`); none new.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts`: 30 files, 393 passed, 0 failed, 29 skipped (R71's list held one file of the scene's more, of 7 tests; this list holds `solid-to-be.test.ts`, 9, in its place).
+- The eight rides each print "the solids to be: hazards of effect solid 0, stood live 0, live with no barrier under it 0": the rides are of the first level and Sand Ridges is a rule of LA4, so on a ride the check is held and meets nothing yet.
+- Red by hand, each put back after: the barrier's test taken out of the watch, 3 tests fail (the red control's ride among them); the place taken out of `isWallOf`, 1 fails; the end's tick taken out of `isWallOf`, 1 fails.
+
+NOT DONE: no whole `npm test` and no build of this rev. The bed rides no land where a maker writes `effect: 'solid'`; the lords' ridge is asked on a scratch merge, below if measured.
