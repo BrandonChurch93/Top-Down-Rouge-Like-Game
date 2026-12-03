@@ -1,0 +1,77 @@
+{
+  "flank_near_L": {
+    "value": 1.7,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 125,
+    "unit": "L"
+  },
+  "flanker_lead_time_s": {
+    "value": 0.4,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 125,
+    "unit": "s"
+  },
+  "flanker_lead_cap_L": {
+    "value": 1.25,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 125,
+    "unit": "L"
+  },
+  "flanker_side_offset_L": {
+    "value": 0.85,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 125,
+    "unit": "L"
+  },
+  "hook_active_cap": {
+    "value": 2,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 80
+  },
+  "cut_in_min_range_L": {
+    "value": 0.7,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 129,
+    "unit": "L"
+  },
+  "cut_in_max_range_L": {
+    "value": 1.6,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 129,
+    "unit": "L"
+  },
+  "cut_in_active_cap": {
+    "value": 2,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 129
+  },
+  "cut_in_active_cap_lesson": {
+    "value": 1,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 129
+  },
+  "captain_guard_multiplier": {
+    "value": 0.5,
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 35
+  },
+  "captain_rally_targets": {
+    "value": 6,
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 42
+  },
+  "warning_budget_by_land": {
+    "value": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4
+    ],
+    "file": "game-plan/BALANCE.md",
+    "line": 331
+  }
+}
