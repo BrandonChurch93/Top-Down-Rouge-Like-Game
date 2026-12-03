@@ -22,13 +22,14 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { Assets, BlurFilter, ColorMatrixFilter, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
+import { Assets, BlurFilter, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item } from './compose';
+import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
 import { iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
+import { treatmentDress, type Dress, type Shadow, type Stop } from './treatment';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -90,7 +91,23 @@ export function committedKit(): Kit {
 /** The part of a composed item, where compose.ts tells it (an item of a layout's `part`). */
 const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
 /** The track a fill lies in, told on the fill's item: the track's piece and the rect the track is drawn in. */
-const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item as { well?: { piece: Piece; rect: Rect } }).well;
+const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item.kind !== 'text' ? item.well : undefined);
+/**
+ * The treatment of the styles a word is drawn in, told on the word's item by its name. STAND-IN of the field:
+ * compose.ts tells a word one colour and no treatment yet (asked of G, Dec 3, 2026, 11:33 AM MT: `treatment`,
+ * the style's own or the dead label's); read through this until the field is in `Item`.
+ */
+const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => (item as { treatment?: string }).treatment;
+/** The ramp of a treatment's fill as the canvas fills letters with it: from the top of a line to its foot, the same on every line. One a treatment, shared by its words. */
+const ramps = new Map<string, FillGradient>();
+export function rampFill(name: string, stops: readonly Stop[]): FillGradient {
+  let ramp = ramps.get(name);
+  if (ramp === undefined) {
+    ramp = new FillGradient({ type: 'linear', start: { x: 0, y: 0 }, end: { x: 0, y: 1 }, textureSpace: 'local', colorStops: stops.map((stop) => ({ offset: stop.at, color: stop.color })) });
+    ramps.set(name, ramp);
+  }
+  return ramp;
+}
 
 /**
  * The holder of an item that carries a `clip` (src/ui/compose.ts: a word or a mark kept in a window that cuts,
@@ -180,7 +197,7 @@ export class ScreenPainter {
     };
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
-      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : [this.word(item)]); continue; }
+      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -412,20 +429,77 @@ export class ScreenPainter {
     text.position.set(Math.round(at.words.x), Math.round(at.words.y));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
-    return [...drawn, text];
+    return [...drawn, ...this.dressed(item, text)];
+  }
+
+  /**
+   * A word in its treatment (src/ui/treatment.ts): the base and the edge under the word, each the same letters
+   * at the word's own place and scale, shifted by the row's em of the word's size. A stroked copy is drawn half
+   * its stroke in from its own corner, so it is laid half a stroke out: its letters lie on the word's. A word
+   * of a treatment in one colour, or of none, is the word alone. STATED: on a word drawn at part alpha each
+   * copy is drawn at that alpha, one over another; the compose tool's page dims the three as one picture.
+   */
+  private dressed(item: Item & { kind: 'text' }, text: Text): Container[] {
+    const dress = treatmentDress(treatmentOf(item));
+    if (dress === null) return [text];
+    const fit = text.scale.x;
+    const em = item.sizePx * fit;
+    const out: Container[] = [];
+    if (dress.base !== null) {
+      const stroke = dress.base.stroke * item.sizePx;
+      const base = this.copy(item, 'base', dress.base.color, stroke, dress.base.shadow);
+      base.scale.set(fit);
+      base.position.set(text.x - (stroke / 2) * fit, text.y - (stroke / 2) * fit + dress.base.dy * em);
+      base.alpha = item.alpha * dress.base.color.alpha;
+      out.push(base);
+    }
+    if (dress.edge !== null) {
+      const edge = this.copy(item, 'edge', dress.edge.color, 0, null);
+      edge.scale.set(fit);
+      edge.position.set(text.x, text.y + dress.edge.dy * em);
+      edge.alpha = item.alpha * dress.edge.color.alpha;
+      out.push(edge);
+    }
+    return [...out, text];
+  }
+
+  /** A copy of a word's letters in one colour, with a stroke of that colour and a soft shadow where given: a layer of its treatment. From the pool like any word. */
+  private copy(item: Item & { kind: 'text' }, layer: string, paint: Paint, stroke: number, shadow: Shadow | null): Text {
+    const wrap = item.lines > 1;
+    const face = this.kit.face();
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    let text = this.pool.get(label)?.pop();
+    if (!text) {
+      const soft = shadow === null ? null : { color: shadow.color.color, alpha: shadow.color.alpha, blur: shadow.blur * item.sizePx, distance: Math.hypot(shadow.dx, shadow.dy) * item.sizePx, angle: Math.atan2(shadow.dy, shadow.dx) };
+      text = new Text({
+        text: item.text,
+        style: {
+          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: paint.color,
+          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
+          ...(stroke > 0 ? { stroke: { color: paint.color, width: stroke } } : {}),
+          // The canvas is made wider by the shadow's reach, so its soft edge is not cut.
+          ...(soft !== null ? { dropShadow: soft, padding: Math.ceil(soft.blur + soft.distance) } : {}),
+        },
+      });
+      text.label = label;
+    }
+    return text;
   }
 
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
     const face = this.kit.face();
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
+    const name = treatmentOf(item);
+    const dress: Dress | null = treatmentDress(name);
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       text = new Text({
         text: item.text,
         style: {
-          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
+          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: dress !== null ? rampFill(name!, dress.fill) : item.color.color,
           align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
         },
       });
