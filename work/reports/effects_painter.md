@@ -1,5 +1,19 @@
 # effects_painter: report (newest on top)
 
+## FX 8 to FX 10 on main b636686e (T28): the whole test, measured the painters' new way
+
+Written 6:25 AM MT, Thursday December 3 2026 (started 2:32 AM MT). The rev measured: 16909c73 = FX 6 (870de8ce), FX 8 (4db9c5e7), FX 9 (3b31fcd0, 019999d1), FX 10 (112ed3a9) and `git merge origin/main` b636686e (T28 LANDED). After it this report only.
+
+- THE RULE (the lead, 6:12 AM MT, on my blocker of 6:11): since WORLD 3 is on main, `tests/world/sheets/held.test.ts` asks that public/assets/ holds every part of assets-src/, and public/assets/ is the sheets' painter's alone to commit; so a painter's whole test is measured in a thrown-away worktree with `npm run art` run first and nothing of it committed.
+- MEASURED in the worktree /tmp/fx10 of 16909c73, 6:12 to 6:24 AM MT (ended before the lead's trial t29):
+  - `npm run art`: exit 0; common 103 frames, 1 sheet 2048x1684, 13,795,328 bytes of picture memory once loaded (on main: 1024x752, 3,080,192); la1 424 frames, 2 sheets, 35,191,440 bytes.
+  - `npm test`: plan-values --check passed; tsc --noEmit clean; vitest 402 files: 401 passed, 1 FAILED; 5,914 tests passed, 1 failed, 93 skipped, 22 todo.
+  - The one failure: `tests/doorways/picture-memory.test.ts`, M12.8, "pipeline/PICTURE-MEMORY.tsv is current": the committed ledger says the shared pack as main holds it; the pack made anew with my eleven unpacked parts is larger. It is the same cause as the blocker (the pack is not mine to commit, nor is the ledger: the lead makes it anew on the landed tree). MEASURED after it in the same worktree: `node src/app/doorways/picture-memory.mjs` (PASS; peak 49.0 MB of 300 MB, it was 38.3) and then `npx vitest run tests/doorways/picture-memory.test.ts`: 1 file, 6 passed, 0 failed. Nothing of the worktree is committed.
+  - `npm run build`: exit 0; dist 703 files, 25,828,386 bytes; no path that is not relative, no outside address.
+- For the sheets' painter: the shared pack grows 4.5 times in picture memory with the weapons' pieces and the rings (the largest: the Greatsword's nine cuts, the Frost Horn's four fans). The parts new to the pack since FX 2: fx-greatsword, fx-lance, fx-flail, fx-longbow, fx-fireball, fx-horn, fx-bulwark, fx-bell, fx-censer, fx-curse, fx-rings. Changed code that the door calls: `installEffects()` (three lines of a death and two sparks, six of the rings). `fx-status` has no part.json on purpose (a reference).
+- Seen on the way, in the real level with RIDER 2's painted knight (own ride, tick 13160, wide): the knight is whole under the sparks; the scene's white lines from the knight to each hit still stand for the weapons (FX 7 takes them away once SCENE 18 and WEAPONS 4 are on main).
+- The FX 7 scratch (never pushed) is merged with this head: MEASURED there `npx vitest run tests/world/effects` 7 files, 120 passed, 0 failed; kept as /tmp/fx7b.patch.
+
 ## FX 10: the word of the graphics quality thins the dust and the loose embers
 
 Written 6:08 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 9 (019999d1); no new picture, no take. Not mailed: it goes with FX 9 after the one whole test the lead allows.
