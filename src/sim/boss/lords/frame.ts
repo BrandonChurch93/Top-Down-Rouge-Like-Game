@@ -205,6 +205,8 @@ export interface LordCard {
 export interface LordHelpers {
   /** The shown name of the land's regular (the catalogue gives its id). */
   name: string;
+  /** The body's id, where the data names it (DV16's view of the lords' fights); else the frame finds it by `name`. */
+  body?: DataId;
   cap: number;
   postCallRestS: number;
 }
@@ -403,7 +405,7 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
   if (!helpers) return;
   const { state, ctx, own } = c;
   const level = ctx.data.level(state.meta.start.level);
-  const bodyId = bodyIdOf(ctx.data, level.land, helpers.name);
+  const bodyId = helpers.body ?? bodyIdOf(ctx.data, level.land, helpers.name);
   // PICK (l.41 "All are the land's base regulars" names no strength): the growth of the level and the land a
   // regular of this level has, with the clock's growth at the lord's parked clock, as the built giant calls
   // its helpers (src/sim/boss/index.ts, callHelpers).

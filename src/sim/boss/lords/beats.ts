@@ -27,6 +27,7 @@
 // spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
 import type { Ctx, DamageClass, DataId, Hazard, Shape, State, Tick, Vec } from '../../contract/index';
 import type { AttackBeat } from '../../contract/index';
+import { cos, sin } from '../../../core/math';
 
 /** A mark of the lord's lists at one look: its hazard's id, its card's name, and how the hazard stood. */
 export interface StoodMark {
@@ -63,7 +64,7 @@ export function placeOf(shape: Shape): Vec {
       return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2 };
     case 'sector': {
       const away = (shape.rInner + shape.rOuter) / 2;
-      return { x: shape.x + Math.cos(shape.dir) * away, y: shape.y + Math.sin(shape.dir) * away };
+      return { x: shape.x + cos(shape.dir) * away, y: shape.y + sin(shape.dir) * away };
     }
   }
 }
