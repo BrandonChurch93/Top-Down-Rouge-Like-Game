@@ -27,9 +27,9 @@ const DETAILS: Record<string, string> = Object.fromEntries(Object.values(PAGES).
 const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.tab_achievements'];
 const a = shownView();
 const grid = bestiaryMoment(null)!;
-const laid = (elements: LayoutElement[], view: BestiaryView): LayoutElement[] => {
+const laid = (elements: LayoutElement[], view: BestiaryView, room?: LayoutFile): LayoutElement[] => {
   const copy = structuredClone(elements);
-  show(copy, view);
+  show(copy, view, room);
   return copy;
 };
 const openIn = (elements: LayoutElement[]): string[] => tilesOf(elements).filter((t) => !isDark(t.tile)).map((t) => t.id);
@@ -157,7 +157,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
   const lays = new Map<string, LayoutElement[]>();
   const layOf = (id: string, file: LayoutFile): LayoutElement[] => {
     const key = [id, bestiaryMoment(id), file.shape, file.text_scale].join(' | ');
-    if (!lays.has(key)) lays.set(key, laid(file.elements, whole(id)));
+    if (!lays.has(key)) lays.set(key, laid(file.elements, whole(id), file));
     return lays.get(key)!;
   };
   const kinds = Object.values(PAGES).flatMap((moment) => [...new Set(filesOf(moment).map((file) => file.shape))].map((shape) => [moment, shape] as const));

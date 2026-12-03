@@ -253,7 +253,7 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
     for (const id of entries()) {
       for (const file of filesOf(armouryMoment(id)!)) {
         const elements = structuredClone(file.elements);
-        show(elements, whole(id));
+        show(elements, whole(id), file);
         for (const el of detailOf(elements)) {
           if (el.text_key === undefined && el.name_id === undefined) continue;
           if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.replace(/ [a-z_]+ (line|head)/, ' $1')} | ${file.shape} | ${file.text_scale}`);
