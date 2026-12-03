@@ -20,6 +20,14 @@ import { atan2, cos, hypot, sin } from '../src/core/math';
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
 
+/**
+ * What the rider does, for the head of the table: the table says which rider its rows are of.
+ */
+export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. The rider of the first table (bots/out at c314eb5) did none of these but the first.';
+
+/** The health class word of an elite, as the contract's Enemy.hpClass holds it. */
+export const ELITE_CLASS = 'Elite';
+
 /** The kinds of attack the shares are printed by (ruling O10). */
 export const ATTACK_KINDS = ['contact', 'tell', 'boss'] as const;
 export type AttackKind = (typeof ATTACK_KINDS)[number];
@@ -35,7 +43,7 @@ export const OWN = {
   /** The look ahead as a multiple of safety_after_hit_s: he judges the place he would be in after it. */
   lookAheadOfSafety: 1,
   /** How strongly a goal pulls, against one body one length away. */
-  goalPull: 3,
+  goalPull: 10,
   /** The cost of a place inside a seen mark, against which no goal and no crowd weighs. */
   markCost: 1000,
   /** How many places along the way to the look-ahead place a mark is judged at. */
@@ -48,6 +56,20 @@ export const OWN = {
   fightPull: 2,
   /** How much he likes one gem, coin or pickup that the place would draw in, on the same scale. */
   gatherPull: 6,
+  /** How much each loose thing farther off pulls him, at no distance, falling evenly to nothing at the pile's reach: a pile outweighs one gem. */
+  pilePull: 0.3,
+  /** The pile's reach, as a multiple of his pickup radius. */
+  pileReach: 8,
+  /** How much more than another body an elite inside his weapon's reach is liked: its fall drops the chest. */
+  eliteWeight: 5,
+  /** Where he stands to fight an elite: this share of his weapon's reach off its body. */
+  eliteStand: 0.6,
+  /** 1: with nothing loose in sight he rides back to the nearest thing he left; 0: he does not. */
+  rideBack: 1,
+  /** The least distance he rounds a crowd at, in look aheads; 0: he does not round it. */
+  roundTheCrowd: 2,
+  /** How much a body's nearness weighs (one over the gap squared, times this). */
+  bodyWeight: 1,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -262,7 +284,7 @@ interface Seen {
   /** The bodies he steers by: where each is, and how far it moves in a second. */
   bodies: { x: number; y: number; vx: number; vy: number; r: number }[];
   /** Every body in sight that can be struck, where it will be after the look ahead: what he rides to fight. */
-  foes: { x: number; y: number; r: number }[];
+  foes: { x: number; y: number; r: number; elite: boolean }[];
 }
 
 /** Meet this tick's attacks: draw once for each new one, and gather what the rider steers by. */
@@ -297,7 +319,7 @@ export function see(state: State, mind: Mind): Seen {
     if (e.gone) continue;
     const gap = gapTo(e, rider.x, rider.y, senses);
     if (gap > sight) continue;
-    const ahead = { x: e.pos.x + (e.pos.x - e.prev.x) * senses.hz * senses.lookS, y: e.pos.y + (e.pos.y - e.prev.y) * senses.hz * senses.lookS, r: e.radius };
+    const ahead = { x: e.pos.x + (e.pos.x - e.prev.x) * senses.hz * senses.lookS, y: e.pos.y + (e.pos.y - e.prev.y) * senses.hz * senses.lookS, r: e.radius, elite: e.hpClass === ELITE_CLASS };
     foes.push(ahead);
     if (!e.contact) continue;
     alive.add(e.id);
@@ -331,7 +353,7 @@ export function see(state: State, mind: Mind): Seen {
 // Steering
 
 /** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
-export function goalOf(state: State, mind: Mind): Vec | null {
+export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   const p = state.rider.pos;
   const nearest = <T extends { pos: Vec }>(things: readonly T[]): T | null => {
     let best: T | null = null;
@@ -350,19 +372,56 @@ export function goalOf(state: State, mind: Mind): Vec | null {
   const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && reachable(c.pos)));
   if (chest) return chest.pos;
   const sight = Math.max(state.view.w, state.view.h) / 2;
+  // An elite in sight is fought when nothing free is there to gather: its fall drops the chest (the first comes at 1:30).
+  // He stands off its body by a share of his weapon's reach, on the side he is on.
+  const elite = OWN.eliteWeight > 0 && strike > 0
+    ? nearest(state.enemies.filter((e) => !e.gone && e.hpClass === ELITE_CLASS && dist(p.x, p.y, e.pos.x, e.pos.y) < sight && reachable(e.pos)))
+    : null;
+  const fightElite = (): Vec | null => {
+    if (!elite) return null;
+    const d = dist(p.x, p.y, elite.pos.x, elite.pos.y);
+    const stand = elite.radius + strike * OWN.eliteStand;
+    const ux = d > 0 ? (p.x - elite.pos.x) / d : 1;
+    const uy = d > 0 ? (p.y - elite.pos.y) / d : 0;
+    return { x: elite.pos.x + ux * stand, y: elite.pos.y + uy * stand };
+  };
   const reach = state.build.derived.pickupRadius;
-  const loose = [...state.field.pickups, ...state.field.gems, ...state.field.coins]
+  const lying = [...state.field.pickups, ...state.field.gems, ...state.field.coins]
     .map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y) }))
-    .filter((t) => t.d > reach && t.d < sight && reachable(t.pos))
+    .filter((t) => t.d > reach && reachable(t.pos))
     .sort((a, b) => a.d - b.d);
+  const loose = lying.filter((t) => t.d < sight);
+  // Nothing in sight, and things lie where he left them: he rides back to the nearest. (The ground holds no
+  // more than gem_merge_over gems; past it a kill's XP joins a gem already lying, however far: a rider who
+  // rides on from what he left is given nothing near him any more.)
+  if (loose.length === 0 && lying.length > 0 && OWN.rideBack > 0) return lying[0]!.pos;
   if (loose.length > 0) {
     // He rides for the nearest thing that no body stands over (within one look ahead of it); a thing under a
     // crowd waits till the crowd has moved or fallen. When every thing in sight lies under bodies, the nearest.
     const clear = state.build.derived.mountSpeed * mind.senses.lookS;
     const near = state.enemies.filter((e) => !e.gone && e.contact && dist(p.x, p.y, e.pos.x, e.pos.y) < sight + clear);
     const free = loose.find((t) => near.every((e) => dist(t.pos.x, t.pos.y, e.pos.x, e.pos.y) - e.radius > clear));
-    return (free ?? loose[0]!).pos;
+    if (free) return free.pos;
+    const fight = fightElite();
+    if (fight) return fight;
+    if (OWN.roundTheCrowd <= 0 || near.length === 0) return loose[0]!.pos;
+    // Every thing in sight lies under the crowd: he rides round the crowd, always the same way, a part of a
+    // turn on at the distance he is at, so that the crowd follows him off what it stands over.
+    let cx = 0;
+    let cy = 0;
+    for (const e of near) {
+      cx += e.pos.x;
+      cy += e.pos.y;
+    }
+    cx /= near.length;
+    cy /= near.length;
+    const d = Math.max(dist(p.x, p.y, cx, cy), clear * OWN.roundTheCrowd);
+    const on = atan2(p.y - cy, p.x - cx) + Math.PI / 4;
+    const to = { x: cx + cos(on) * d, y: cy + sin(on) * d };
+    return reachable(to) ? to : loose[0]!.pos;
   }
+  const fight = fightElite();
+  if (fight) return fight;
   const boss = state.boss && state.boss.enemyId >= 0 ? state.enemies.find((e) => e.id === state.boss!.enemyId && !e.gone) : undefined;
   if (boss) {
     // Round the boss: a point a quarter turn on, on the circle one look ahead outside its body.
@@ -402,7 +461,7 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       if (gap < least) least = gap;
     }
     least = Math.max(OWN.leastGap, least);
-    cost += 1 / (least * least);
+    cost += OWN.bodyWeight / (least * least);
   }
   const ring = state.boss?.ring;
   if (ring && ring.locked) {
@@ -418,16 +477,24 @@ export function steerOf(state: State, mind: Mind): Vec {
   const seen = see(state, mind);
   const p = state.rider.pos;
   const reach = state.build.derived.mountSpeed * senses.lookS;
-  const goal = goalOf(state, mind);
-  const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
   // The reach of the weapon he started with, at its rank: he fights where bodies are inside it on the side he faces.
   const first = state.build.weapons[0];
   const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
+  const goal = goalOf(state, mind, strike);
+  const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
   // What lies loose near enough to matter to a place he can reach in the look ahead.
   const draw = state.build.derived.pickupRadius;
   const loose: Vec[] = [];
   for (const list of [state.field.gems, state.field.coins, state.field.pickups] as { pos: Vec }[][]) {
     for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw) loose.push(t.pos);
+  }
+  // What lies farther off, as far as a pile pulls.
+  const pile = draw * OWN.pileReach;
+  const far: Vec[] = [];
+  if (OWN.pilePull > 0) {
+    for (const list of [state.field.gems, state.field.coins, state.field.pickups] as { pos: Vec }[][]) {
+      for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile) far.push(t.pos);
+    }
   }
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
@@ -436,9 +503,13 @@ export function steerOf(state: State, mind: Mind): Vec {
     const y = p.y + (sy / STEER_GRID) * reach;
     let cost = placeCost(x, y, seen, state, senses);
     for (const t of loose) if (dist(x, y, t.x, t.y) < draw) cost -= OWN.gatherPull;
+    for (const t of far) {
+      const d = dist(x, y, t.x, t.y);
+      if (d < pile) cost -= OWN.pilePull * (1 - d / pile);
+    }
     if (strike > 0) {
       const facing = Math.abs(sx) > senses.flip * STEER_GRID ? Math.sign(sx) : state.rider.facing;
-      for (const f of seen.foes) if ((f.x - x) * facing > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull;
+      for (const f of seen.foes) if ((f.x - x) * facing > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
     }
     if (goal) cost -= OWN.goalPull * (goalD - dist(x, y, goal.x, goal.y));
     if (sx === mind.steer.x && sy === mind.steer.y) cost -= OWN.keepHeading;

@@ -8,7 +8,7 @@ import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTP
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
-import { makeMind } from './policy';
+import { RIDER_NOTE, makeMind } from './policy';
 import { riderStart } from './riders';
 import { printTable } from './table';
 import type { RiderRuns, TableInput } from './table';
@@ -153,17 +153,32 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const replays: string[] = [];
   const runs: RiderRuns[] = [];
   let done = 0;
+  // Two riders whose starts are equal ride the same runs (on a new save the expected rider has banked nothing
+  // and holds no rank, as the model's own cell says): a run is played once and counted for each.
+  const played = new Map<string, RunRecord>();
+  const same: string[] = [];
   for (const modelWay of ways) {
     for (const rider of args.riders) {
       const records: RunRecord[] = [];
       const start = riderStart(rider, { level: args.level, view, modelWay, data });
+      const startKey = JSON.stringify(start);
+      let reused = 0;
       for (let seed = modelSeeds.from; seed < modelSeeds.from + seeds; seed++) {
-        let record: RunRecord | null = null;
+        let record: RunRecord | null = played.get(`${startKey}|${seed}`) ?? null;
+        if (record) {
+          records.push(record);
+          io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
+          reused++;
+          done++;
+          io.progress?.(done, total, record);
+          continue;
+        }
         try {
           const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
           const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
           record = playRun(run, mind, { data, aliveAtS });
           records.push(record);
+          played.set(`${startKey}|${seed}`, record);
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
           // The first run of each rider is played again from its file (map 5.4: a sample of the replays).
           if (seed === modelSeeds.from && sim.checkReplay) {
@@ -177,15 +192,17 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
         done++;
         io.progress?.(done, total, record);
       }
+      if (reused > 0) same.push(`${rider}${modelWay ? ", the model's way" : ''}`);
       runs.push({ rider, modelWay, records });
     }
   }
   const real = sim.buildModules();
   const stubs = sim.stubModules();
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
-  const note = standIns.length === 0
-    ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}`
-    : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`;
+  const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
+  const note = `${RIDER_NOTE}\n\n` + (standIns.length === 0
+    ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
+    : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {
     levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
     capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note,
