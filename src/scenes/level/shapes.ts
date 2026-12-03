@@ -72,6 +72,21 @@ function digit(ctx: GraphicsContext, n: number): void {
     ctx.rect(-0.22, 0.5 - STROKE, 0.44, STROKE).fill(WHITE);
     return;
   }
+  if (n === 3) {
+    // A three of three whole bars reads as a mirrored E: its middle bar is short, its two bowls have cut
+    // corners and a nick between them at the right.
+    const right = 0.25;
+    const inner = right - STROKE;
+    const cut = STROKE * 0.6;
+    const nick = STROKE * 0.5;
+    const mid = STROKE / 2;
+    const bar = -STROKE * 0.25;
+    ctx.poly([
+      -0.25, -0.5, right - cut, -0.5, right, -0.5 + cut, right, -nick, right - nick, 0, right, nick, right, 0.5 - cut, right - cut, 0.5,
+      -0.25, 0.5, -0.25, 0.5 - STROKE, inner, 0.5 - STROKE, inner, mid, bar, mid, bar, -mid, inner, -mid, inner, -0.5 + STROKE, -0.25, -0.5 + STROKE,
+    ]).fill(WHITE);
+    return;
+  }
   for (const seg of DIGIT_STROKES[n]!) {
     const [x, y, w, h] = SEGMENTS[seg]!;
     ctx.rect(x, y, w, h).fill(WHITE);

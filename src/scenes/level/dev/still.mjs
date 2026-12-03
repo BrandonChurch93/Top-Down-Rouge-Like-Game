@@ -157,29 +157,33 @@ try {
       if (!row || !Number.isFinite(pct)) throw new Error(`the plan's table has no Top HUD share for "${shape}"`);
       return pct / 100;
     };
-    const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')], ['locked', 'ring', 4]];
+    // With --reduce the scene's Reduce motion is on: the last stop is half the ease's length after the boss's death, in the rules' ease back.
+    const reduce = Boolean(a.reduce);
+    const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')],
+      reduce ? ['ease-back', 'bossDead', number('boss_camera_ease_s') / 2] : ['locked', 'ring', 4]];
     const facts = [];
     for (const name of typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneSideways', 'phoneUpright']) {
       const w = plan.windows[name];
       const p = await open(w.widthPx, w.heightPx);
       const share = a.nohud ? 0 : hudShare(w.shape);
-      await p.page.evaluate(([r, s, d, h]) => { window.sceneDev.startRun(r, s, h); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale, share]);
+      await p.page.evaluate(([r, s, d, h, m]) => { window.sceneDev.startRun(r, s, h); window.sceneDev.pointScale(d); window.sceneDev.reduceMotion(m); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale, share, reduce]);
       console.log(`scene zoom: ${name}: top HUD share ${share}`);
       for (const [label, stop, seconds] of w.heightPx > w.widthPx ? [['fight', 'ring', 4]] : zoomStops) {
         const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
         if (got.end !== 'reached') { failed = true; console.error(`scene zoom: ${name}: the stop ${label} was not reached (${got.end})`); break; }
         const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0.5, 'none')));
         const floors = await p.page.evaluate(([d, radii]) => window.sceneDev.floors(d, radii), [w.deviceScale, [number('enemy_fodder_body_radius_L'), number('boss_arena_radius_L')]]);
-        const file = `${OUT}/zoom-${name}-${label}.png`;
+        const drawnPxPerL = await p.page.evaluate(() => window.sceneDev.drawnPxPerL());
+        const file = `${OUT}/zoom-${reduce ? 'reduce-' : ''}${name}-${label}.png`;
         writeFileSync(at(file), bytes);
-        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, hudTopShare: share, stop: label, ...got, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
-        console.log(`scene zoom: ${file}  ${w.widthPx}x${w.heightPx}  tick ${got.tick} (${got.clockS.toFixed(2)} s): zoom ${got.zoom}, view ${got.viewW.toFixed(3)} x ${got.viewH.toFixed(3)} L, ${got.pxPerL.toFixed(2)} px a L; boss ${got.boss}, ring locked ${got.ringLocked}, ring r ${got.ringR} at ${got.ringDx.toFixed(2)}, ${got.ringDy.toFixed(2)} L from the view's middle; hp ${got.hp}`);
+        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, hudTopShare: share, reduceMotion: reduce, stop: label, ...got, drawnPxPerL, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`scene zoom: ${file}  ${w.widthPx}x${w.heightPx}  tick ${got.tick} (${got.clockS.toFixed(2)} s): zoom ${got.zoom}, view ${got.viewW.toFixed(3)} x ${got.viewH.toFixed(3)} L, ${got.pxPerL.toFixed(2)} px a L; boss ${got.boss}, ring locked ${got.ringLocked}, ring r ${got.ringR} at ${got.ringDx.toFixed(2)}, ${got.ringDy.toFixed(2)} L from the view's middle; hp ${got.hp}; drawn at ${drawnPxPerL.toFixed(2)} px a L${reduce ? ' with Reduce motion' : ''}`);
       }
       if (p.errors.length) { failed = true; console.error(`scene zoom: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
       console.log(`scene zoom: ${name}: requests to another site: ${p.outside.length}`);
       await p.close();
     }
-    writeFileSync(at(`${OUT}/zoom-stills.json`), JSON.stringify(facts, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/zoom-${reduce ? 'reduce-' : ''}stills.json`), JSON.stringify(facts, null, 2) + '\n');
   }
 
   for (const name of a.run || a.camera || a.zoom ? [] : names) {
