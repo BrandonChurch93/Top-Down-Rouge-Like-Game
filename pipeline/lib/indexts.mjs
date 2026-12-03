@@ -5,7 +5,7 @@ import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-function wholeText({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ soundTriggers, attackCards, ownTables, views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -26,6 +26,9 @@ import viewsJson from './views.json';
 import kitCardsJson from './kit-cards.json';
 import enemyCardMeasuresJson from './enemy-card-measures.json';
 import relicsJson from './relics.json';
+import tablesJson from './tables.json';
+import attackCardsJson from './attack-cards.json';
+import soundTriggersJson from './sound-triggers.json';
 ${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
@@ -169,6 +172,11 @@ export type EnemyAttackCard =${union([...views.enemyAttacks.order])};
 /** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
 export type EnemyAttackMeasure =${union([...views.enemyAttacks.names])};
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+/** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
+export type EliteAttackCard =${union([...views.eliteAttacks.order])};
+/** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type EliteAttackMeasure =${union([...views.eliteAttacks.names])};
+export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
@@ -198,6 +206,7 @@ export interface Views {
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
+  eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -290,6 +299,16 @@ export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasur
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
+/** A named elite's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function eliteAttack(card: EliteAttackCard): EliteAttack { return views.eliteAttacks.cards[card]; }
+/** True when the named elite's card holds this key. */
+export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure): boolean { return views.eliteAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a named elite's card by its key. Throws when the card holds none. */
+export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
+  const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
 export function relicCardLineKeys(id: RelicId): TextKey[] {
   const r = views.relicCardLines.relics[id];
@@ -375,6 +394,134 @@ export interface Relics { file: string; section: string[]; header: string[]; ord
 export const relics = relicsJson as unknown as Relics;
 export function relic(id: RelicId): Relic { return relics.items[id]; }
 
+// The tables of their own: the statuses, the pickups, the mutation lines and stages, the mounts, the upgrades,
+// the store rows with their prices, the achievements and the lessons. Each row has an id (the plan's own ID or
+// name in code marks, or one made from the plan's words by the rule the table names) and the plan's cells.
+export type DataTableName =${union([...ownTables.order])};
+export interface DataTableIds {
+${ownTables.order.map((n) => `  ${JSON.stringify(n)}:${union([...ownTables.tables[n].order]).replace(/\n  /g, ' ')};`).join('\n')}
+}
+export type DataTableId<T extends DataTableName> = DataTableIds[T];
+/** One stage of a mutation line: its number, its id (the id its card's text keys hold), the plan's name and words. */
+export interface DataTableStage { stage: number; id: string; name: string; words: string; textKeys: TextKey[] }
+/** One row. name: the plan's first cell. cells: the other cells by the header's words. settings: the setting names the row holds in code marks. textKeys: the keys of the text file that are this row's. lands: the land codes the row names. parts: the same thing's row in another table of the plan. */
+export interface DataTableRow { name: string; cells: Record<string, PlanCell>; settings: SettingName[]; lands: string[]; textKeys?: TextKey[]; group?: string; stages?: DataTableStage[]; parts?: Record<string, { name: string; cells: Record<string, PlanCell> }> }
+export interface DataTable<T extends DataTableName = DataTableName> { file: string; heading: string[]; header: string[]; idRule: string; order: DataTableId<T>[]; rows: Record<DataTableId<T>, DataTableRow>; otherRows?: DataTableRow[]; groups?: string[]; sectionSettings?: SettingName[]; bullets?: string[]; parts?: Record<string, { file: string; heading: string[]; header: string[]; idRule: string }> }
+export const dataTables = (tablesJson as unknown as { tables: { [T in DataTableName]: DataTable<T> } }).tables;
+export const dataTableNames = (tablesJson as unknown as { order: DataTableName[] }).order;
+/** One table of its own, by name. */
+export function dataTable<T extends DataTableName>(name: T): DataTable<T> { return dataTables[name]; }
+/** The ids of a table in the plan's order. */
+export function dataTableIds<T extends DataTableName>(name: T): DataTableId<T>[] { return [...dataTables[name].order]; }
+/** Whether a text is an id of the table (a save names ids: this is the check). */
+export function dataTableHas<T extends DataTableName>(name: T, id: string): id is DataTableId<T> { return Object.hasOwn(dataTables[name].rows, id); }
+/** One row by its id. Throws when the table holds no such row. */
+export function dataTableRow<T extends DataTableName>(name: T, id: DataTableId<T>): DataTableRow {
+  const row = (dataTables[name].rows as Record<string, DataTableRow>)[id];
+  if (!row) throw new Error('the table ' + name + ' holds no row ' + id);
+  return row;
+}
+/** A cell of a row that is one number (a price, a target). Throws when the cell is not one number. */
+export function dataTableNumber<T extends DataTableName>(name: T, id: DataTableId<T>, column: string): number {
+  const c = dataTableRow(name, id).cells[column];
+  if (!c || c.kind !== 'number' || typeof c.value !== 'number') throw new Error('the cell "' + column + '" of ' + id + ' in the table ' + name + ' is not one number');
+  return c.value;
+}
+/** A cell of a row that is a list of numbers (the prices of the five ranks). Throws when it is not. */
+export function dataTableNumbers<T extends DataTableName>(name: T, id: DataTableId<T>, column: string): number[] {
+  const c = dataTableRow(name, id).cells[column];
+  if (!c || c.kind !== 'list' || !Array.isArray(c.value) || !c.value.every((v) => typeof v === 'number')) throw new Error('the cell "' + column + '" of ' + id + ' in the table ' + name + ' is not a list of numbers');
+  return [...(c.value as number[])];
+}
+
+// The attack cards under one shape: every enemy card with a Tell and a Strike (the behaviours, the elites, the
+// lords), every kit card of the bosses file, and every boss and giant card with its attacks. For each its form
+// by name, the danger mark on the ground its plan line names (or none), and the measures every card shares.
+export type AttackCardSet =${union([...attackCards.sets])};
+/** The plan's own term for a danger mark on the ground. */
+export type AttackMarkTerm =${union(attackCards.terms.map((t) => t.term))};
+/** The shape of a mark: one of the plan's words for it. */
+export type AttackMarkShape =${union([...attackCards.shapes])};
+export type AttackCardForm =${union([...new Set(Object.values(attackCards.forms).flat())].sort())};
+/** One mark a card names. words: the plan's words found. count: the count the plan writes before the term, where it writes one. */
+export interface AttackMark { term: AttackMarkTerm; shape: AttackMarkShape; words: string[]; count?: number; countWords?: string }
+/**
+ * The ground mark of a card. lays: the card's plan line names a danger mark. regularNone: the plan says a regular
+ * lays none for it (ground_mark_for_regular = none); then marks are what a regular still lays (a puddle's ring),
+ * eliteMarks the mark when an elite, a giant, a boss or a lord uses the move, and laysForRegular says whether
+ * marks holds any. neutral: the plan's words of a harmless cue found in the Tell (never a danger mark).
+ */
+export interface AttackGroundMark { lays: boolean; regularNone: boolean; laysForRegular?: boolean; marks: AttackMark[]; eliteMarks?: AttackMark[]; neutral: string[] }
+/** A measure the rule could not read from one place: its name, the field, why, and the plan's words. */
+export interface AttackCardUnclear { name: string; field: string; why: string; words: string }
+/** One attack card. card: the plan's heading (an enemy card) or the kit card's code. strikeUpTo: the Strike opens "Up to". lordMark: the treatment of a lord card's mark. */
+export interface AttackCard {
+  set: AttackCardSet; card: string; file: string; form: AttackCardForm; groundMark: AttackGroundMark;
+  tell_s?: number; strike_s?: number; strikeUpTo?: boolean; recovery_s?: number; cooldown_s?: number;
+  strikeClass: string | null; strikeClasses?: string[]; noDamage?: boolean; unclear: AttackCardUnclear[];
+  code?: string; lordMark?: { treatment: string; fx?: string }[]; name?: string; who?: string;
+}
+/** One attack of a boss or a giant: a row of the boss's attack table (kit), a giant's inherited move or its added attack. */
+export interface BossAttack { kind: 'kit' | 'inherited' | 'added'; name?: string; kitCard?: string; card?: string; set?: AttackCardSet; form: AttackCardForm; lays: boolean; marks: AttackMarkTerm[]; ownMarks?: AttackMarkTerm[]; ownMarkWords?: string; ownMarksAreTheKitCards?: boolean }
+export interface BossAttackCard { land: string; name: string; role?: string; giantOf?: string; file: string; attacks: BossAttack[] }
+export interface AttackCardCount { cards: number; withMark: number; withoutMark: number; noneForARegular: number; noneForARegularAtAll: number }
+export interface AttackCards {
+  sets: AttackCardSet[]; forms: Record<AttackCardSet, AttackCardForm[]>; shapes: AttackMarkShape[]; terms: { term: AttackMarkTerm; shape: AttackMarkShape }[]; classes: string[];
+  counts: { enemy: AttackCardCount; kit: AttackCardCount; bySet: Record<AttackCardSet, AttackCardCount>; bosses: Record<string, number> };
+  cards: AttackCard[]; bosses: BossAttackCard[];
+}
+export const attackCards = attackCardsJson as unknown as AttackCards;
+/** The cards of one set in the plan's order. */
+export function attackCardsOf(set: AttackCardSet): AttackCard[] { return attackCards.cards.filter((c) => c.set === set); }
+/** Whether the set holds a card of that heading (a kit card: of that code). */
+export function attackCardHas(set: AttackCardSet, card: string): boolean { return attackCards.cards.some((c) => c.set === set && c.card === card); }
+/** One card by its set and the plan's heading (a kit card: its code). Throws when the set holds no such card. */
+export function attackCard(set: AttackCardSet, card: string): AttackCard {
+  const c = attackCards.cards.find((x) => x.set === set && x.card === card);
+  if (!c) throw new Error('the attack cards of ' + set + ' hold no card ' + card);
+  return c;
+}
+/** The form of a card, by name. */
+export function attackCardForm(set: AttackCardSet, card: string): AttackCardForm { return attackCard(set, card).form; }
+/** Whether a card lays a danger mark on the ground. forRegular: for a regular enemy using a card of the behaviours. */
+export function attackCardLaysMark(set: AttackCardSet, card: string, forRegular = false): boolean {
+  const g = attackCard(set, card).groundMark;
+  return forRegular && g.regularNone ? g.laysForRegular === true : g.lays;
+}
+/** The boss and giant cards with their attacks, of one land (its code) or of all. */
+export function bossAttackCards(land?: string): BossAttackCard[] { return attackCards.bosses.filter((b) => land === undefined || b.land === land); }
+/** The counts of the cards with a mark and without (quality bar M9). */
+export function groundMarkCounts(): AttackCards['counts'] { return attackCards.counts; }
+
+// What fires each sound cue: for every cue of the plan's sound list (the music lines among them) its lines of
+// trigger and key. A key's parts are joined by SOUND_KEY_JOIN; SOUND_KEY_ANY in a part stands for any.
+export type SoundTriggerName =${union(soundTriggers.triggers.map((t) => t.name))};
+/** Who tells the trigger: the rules' events of today, the asks of CONTRACT 3, the app, the scene. */
+export type SoundTriggerSource =${union([...new Set(soundTriggers.triggers.map((t) => t.source))])};
+export interface SoundTrigger { name: SoundTriggerName; source: SoundTriggerSource; event?: string; key: string }
+export interface SoundTriggerLine { trigger: SoundTriggerName; key: string }
+export interface SoundTriggers {
+  any: string; join: string; triggers: SoundTrigger[]; cues: Record<SoundCueId, SoundTriggerLine[]>; loose: SoundCueId[];
+  counts: { cues: number; music: number; lines: number; loose: number; byTrigger: Record<string, number>; bySource: Record<string, number>; mapRows: number; mapMemberRows: number; mapRowsWithoutCue: number; unresolved: number };
+}
+export const soundTriggers = soundTriggersJson as unknown as SoundTriggers;
+export const SOUND_KEY_ANY: string = soundTriggersJson.any;
+export const SOUND_KEY_JOIN: string = soundTriggersJson.join;
+/** The lines of one cue. Throws when the plan's sound list holds no such cue. */
+export function soundTriggerLines(cue: string): SoundTriggerLine[] {
+  const lines = (soundTriggers.cues as Record<string, SoundTriggerLine[]>)[cue];
+  if (!lines) throw new Error('the sound triggers hold no cue ' + cue);
+  return lines;
+}
+/** One trigger by its name. Throws when the list holds no such trigger. */
+export function soundTrigger(name: string): SoundTrigger {
+  const t = soundTriggers.triggers.find((x) => x.name === name);
+  if (!t) throw new Error('the sound triggers hold no trigger ' + name);
+  return t;
+}
+/** Whether a cue's moment is keyed by its own words (no beat of an attack, no event of the rules names it yet). */
+export function soundCueIsLoose(cue: string): boolean { return (soundTriggers.loose as string[]).includes(cue); }
+
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
 export interface PlanTableFile { file: string; tables: PlanFileTable[] }
@@ -417,6 +564,9 @@ const PARTS = [
   ['export interface KitCardField ', 'kit-cards'],
   ['/** The named measures of the enemy cards, by the card\'s heading', 'enemy-card-measures'],
   ['// The relics, keyed by their setting names', 'relics'],
+  ['// The tables of their own: the statuses', 'tables'],
+  ['// The attack cards under one shape:', 'attack-cards'],
+  ['// What fires each sound cue:', 'sound-triggers'],
   ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
   ['/** The hash of the whole data set.', 'manifest'],
 ];
@@ -469,5 +619,22 @@ export function makeIndexTs(opt) {
 // by no module, so the shipped game need not carry it.
 ${order.map((m) => `export * from './${m}';`).join('\n')}
 `;
+  // What only the packs read: a module index.ts does not name, so no page that imports the data carries it.
+  if (opt.packs) {
+    if (Object.hasOwn(files, 'packs.ts')) throw new Error('index.ts: two modules are named packs.ts');
+    files['packs.ts'] = `${HEAD}
+// What only the purchase code reads (game-plan/PACKS.md, "What a build with the setting off must not contain").
+// index.ts does not name this module and no other module imports its two data files: a build with packs off
+// carries neither the tables of the packs file nor the sample pack's name. Only src/packs/ imports it.
+import packsTablesJson from './plan-tables/${opt.packs.slug}.json';
+import packsTextJson from './packs-text.json';
+import type { PlanTableFile } from './plan-tables';
+
+/** Every table of the plan's packs file, as the plan's own cells (as planTable() gives the other files). */
+export const packsPlanTable = /* @__PURE__ */ (() => packsTablesJson as unknown as PlanTableFile)();
+/** The placeholders the text file fills from the pack list, with the longest value used in the check. */
+export const packsPlaceholders = /* @__PURE__ */ (() => packsTextJson.placeholders as unknown as Record<string, { longest: string }>)();
+`;
+  }
   return files;
 }

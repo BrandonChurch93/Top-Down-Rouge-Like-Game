@@ -20,6 +20,14 @@ import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 const SLACK = 1e-9;
 /** How many times a tick is halved to find the last picture that lists a going elite. */
 const HALVINGS = 24;
+/**
+ * How long one of the long tests of this file may take, in milliseconds of the machine: no number of the game.
+ * Why it is named: such a test steps every tick of a warning for every edge, form, ride and taking of a window
+ * (about a second alone), and the whole `npm test` runs it beside every other file, where the same work took
+ * more than vitest's own 5,000 ms once (the lead's mail of Dec 3, 2026, 1:53 AM MT). The time a test takes is
+ * the machine's and judges nothing of the scene; this bound is only where a test that hangs is given up.
+ */
+const LONG_TEST_MS = 60_000;
 /** The four judged windows (config/showcase.json, windows, note), by name. */
 const WINDOW_SHAPES: Record<string, true> = { wide: true, ipad: true, phoneUpright: true, phoneSideways: true };
 
@@ -50,8 +58,10 @@ function withdraw(state: State, e: Enemy): SimEvent {
   return { type: 'eliteWithdrawn', tick: state.clock.tick, id: e.id, body: e.body, hp: e.hp };
 }
 
+/** His item in the list at `alpha`, as a copy of that one item (the list's items are the model's own, used again). */
 function shown(model: SceneModel, state: State, id: number, alpha = 0): DrawItem | undefined {
-  return copy(model.list(state, alpha)).find((it) => it.kind === 'enemy' && it.id === id);
+  const it = model.list(state, alpha).find((o) => o.kind === 'enemy' && o.id === id);
+  return it ? { ...it } : undefined;
 }
 
 describe('the going of an elite at a boss\'s warning', () => {
@@ -136,7 +146,7 @@ describe('the going of an elite at a boss\'s warning', () => {
         }
       }
     }
-  });
+  }, LONG_TEST_MS);
 
   it('goes faster than Run where Run would not bring him off by the warning\'s end, and never slower', () => {
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
@@ -197,12 +207,19 @@ describe('the going of an elite at a boss\'s warning', () => {
     expect(Math.sin(it.angle)).toBeCloseTo(WAY.up.dy, 12);
   });
 
-  it('ends no going in sight: at the warning\'s end no going elite is inside the view, taken at the warning\'s first tick or at its field clear, however the camera eased out and went with the rider, in the four windows', () => {
+  // The judged windows by name, as the config keeps them. The long test below is one test a window: each does
+  // a quarter of the work, so none of them leans on how fast the machine is beside the other files.
+  const JUDGED = Object.keys(config.windows).filter((k) => typeof config.windows[k] === 'object');
+
+  it('asks its long test of the four judged windows, each by its name', () => {
+    expect(JUDGED.length).toBe(Object.keys(WINDOW_SHAPES).length);
+    for (const n of JUDGED) expect(WINDOW_SHAPES[n], `the window ${n} is one of the four`).toBeDefined();
+  });
+
+  for (const n of JUDGED) it(`ends no going in sight: at the warning's end no going elite is inside the view, taken at the warning's first tick or at its field clear, however the camera eased out and went with the rider, in the window ${n}`, () => {
     const dt = stepSeconds();
     const ease = ticksOf(settingNumber('boss_camera_ease_s'));
     const stride = settingNumber('knight_ride_speed_L_s') * dt;
-    const windows = Object.keys(config.windows).filter((k) => typeof config.windows[k] === 'object');
-    expect(windows.length).toBe(Object.keys(WINDOW_SHAPES).length);
     // The tick of the warning he is taken off at: its first (the manager's ruling of Dec 2, 2026, 11:57 PM MT,
     // for trial t21), and the tick the field clears, where the rules take him today (src/sim/boss, clearAt).
     const TAKEN = [0, ticksOf(proseNumber('boss_warning_field_clears_at_s'))];
@@ -214,8 +231,7 @@ describe('the going of an elite at a boss\'s warning', () => {
     let kept = 0;
     let offs = 0;
     const seen = TAKEN.map(() => 0);
-    for (const n of windows) {
-      expect(WINDOW_SHAPES[n], `the window ${n} is one of the four`).toBeDefined();
+    {
       for (const edge of EDGES) {
         for (const form of ELITE_FORMS) {
           for (const ride of RIDES) {
@@ -320,7 +336,7 @@ describe('the going of an elite at a boss\'s warning', () => {
         }
       }
     }
-    const each = windows.length * EDGES.length * ELITE_FORMS.length * RIDES.length * [false, true].length;
+    const each = EDGES.length * ELITE_FORMS.length * RIDES.length * [false, true].length;
     expect(ran).toBe(each * TAKEN.length);
     // Taken at the warning's first tick every one is seen going before he is off; taken later, those the
     // view had not left behind already.
@@ -330,7 +346,7 @@ describe('the going of an elite at a boss\'s warning', () => {
     expect(kept).toBeGreaterThan(0);
     // Every one that was seen going went off in sight of the test at least once.
     expect(offs).toBeGreaterThanOrEqual(seen[0]!);
-  });
+  }, LONG_TEST_MS);
 
   it('draws him with no health mark and with the gold cue of his going, two points ahead of him', () => {
     for (const form of ELITE_FORMS) {
