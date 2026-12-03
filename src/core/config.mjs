@@ -16,6 +16,7 @@
  * @property {{ exists: boolean, commit: string | null }} data  src/data/ and the plan commit it was made from
  * @property {string[]} planSettingNames  names of settings of the plan; none may be a key of the config
  * @property {boolean} [settingsListed]  true when the names are every setting src/data/ lists
+ * @property {string[] | null} [levelIds]  the ids of the levels src/data/ holds ("LA1.1"); null or absent while it holds none
  */
 
 const REQUIRED = [
@@ -135,10 +136,15 @@ export function validateConfig(cfg, env) {
       if (v.window !== null && v.window !== undefined && !windowNames.includes(v.window)) {
         errors.push(`${where}.window names "${v.window}", which is not a window`);
       }
-      for (const field of ['replay', 'level']) {
-        const named = v[field];
-        if (typeof named === 'string' && env.pathState(named).state !== 'present') {
-          errors.push(`${where}.${field} names "${named}", which does not exist`);
+      // A replay is a file of the repo; a level is a level of the data by its id, never a path.
+      if (typeof v.replay === 'string' && env.pathState(v.replay).state !== 'present') {
+        errors.push(`${where}.replay names "${v.replay}", which does not exist`);
+      }
+      if (typeof v.level === 'string') {
+        if (!Array.isArray(env.levelIds)) {
+          notChecked.push(`${where}.level "${v.level}" against the levels of ${cfg.paths.data}: NOT CHECKED. ${cfg.paths.data} holds no levels yet (npm run data, pipeline/).`);
+        } else if (!env.levelIds.includes(v.level)) {
+          errors.push(`${where}.level names "${v.level}", which is no level of ${cfg.paths.data} (it holds ${env.levelIds.length}${env.levelIds.length ? `, ${env.levelIds[0]} to ${env.levelIds[env.levelIds.length - 1]}` : ''})`);
         }
       }
     }
