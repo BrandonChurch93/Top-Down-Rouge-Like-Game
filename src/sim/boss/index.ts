@@ -533,15 +533,57 @@ function quakeGap(fight: BossFight, boss: Enemy, kit: Kit, rider: Vec, tellS: nu
 /**
  * The plain attack of a role fails the check itself (l.145 "If the plain attack itself would fail the check
  * (the knight pinned against a wall by a block), the boss takes its rest instead"): the rest of the land takes
- * the attack's place, with no mark laid.
- * PICK (l.145 names the rest and not what follows it): the one rest stands for the attack and for the rest
- * after it; the loop then goes on as written, to its next place or, from its last place, to its opening.
+ * the attack's place, with no mark laid, and the loop goes on as written (l.144 "There is no mirrored copy and
+ * no skipping ahead"). The manager's ruling of Dec 2, 2026, 10:43 PM MT, Part 1 point 3: after the rest that
+ * took an attack's place the loop's own rest follows, two rests and then the next place; at the loop's last
+ * place the rest and then the opening. A giant's inherited slot never comes here (hookHolds).
+ * While the rest stands in an attack's place the bag names no attack (own.attack is ''): by that the rest's
+ * end knows it (nextPhase).
+ * PICK (the same ruling names a named boss and a giant's inherited slot, not a giant's added attack): a giant
+ * whose added attack was swapped for its plain attack, which fails the check too, rests in the attack's place
+ * and then opens, as a named boss does at its loop's last place.
  */
 function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
   own.attack = '';
   own.phase = 'rest';
   own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
+}
+
+/** The aim a tell locks: at the rider; the body's last facing when he stands on its very centre. */
+function aimOf(own: BossOwn, boss: Enemy, rider: Vec): number {
+  return dist(rider, boss.pos) > 0 ? atan2(rider.y - boss.pos.y, rider.x - boss.pos.x) : own.face;
+}
+
+/**
+ * The length of an attack's tell. The first loop of a boss's first fight plays every tell longer (l.146); each
+ * boss of LA1.1 is met once. After a Rise again the loop starts again with plain tells (LR34; l.196; the
+ * contract's revision 1, line 14).
+ */
+function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
+  return card.tellS + (own.loop === 0 && !own.rose ? kit.firstLoopExtraTellS : 0);
+}
+
+/** The fan of a Giant Hook aimed along an angle: from the body's front, as long as the card's reach. */
+function hookFan(boss: Enemy, kit: Kit, aim: number): Shape & { kind: 'sector' } {
+  const f = front(boss, aim);
+  return { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: aim, halfAngle: kit.giant.hook.halfAngle };
+}
+
+/**
+ * The When of the Giant Hook in an inherited slot (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L
+ * in front, feet clear and route safe; otherwise continue regular giant approach"): the rider is in its range,
+ * and the way-out check holds for the fan that would lock on this tick (l.39, Keep a way out). The manager's
+ * ruling of Dec 2, 2026, 10:43 PM MT, Part 1 point 3: a check that fails in an inherited slot is a When that
+ * does not hold, so the slot goes on as addendum 005 has it and no rest is laid in its place.
+ * PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
+ */
+function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const rider = state.rider.pos;
+  if (dist(rider, boss.pos) > kit.giant.hook.rangeL) return false;
+  return wayOut(fight, kit, rider, tellOf(kit, own, attackOf(kit, 'hook')), fanMark(hookFan(boss, kit, aimOf(own, boss, rider))));
 }
 
 /** The plain attack of a role, which aims at the knight and whose safe ground is a sideways step (l.145). */
@@ -575,29 +617,26 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
 }
 
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
-function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName): void {
+function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const rider = state.rider.pos;
   const card = attackOf(kit, attack);
-  if (dist(rider, boss.pos) > 0) own.aim = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
-  else own.aim = own.face;
+  own.aim = aimOf(own, boss, rider);
   own.face = own.aim;
   own.faceSet = false;
   own.turns = [];
   own.attack = attack;
-  // The first loop of a boss's first fight plays every tell longer (l.146). Each boss of LA1.1 is met once.
-  // After a Rise again the loop starts again with plain tells (LR34; l.196; the contract's revision 1, line 14).
-  const tellS = card.tellS + (own.loop === 0 && !own.rose ? kit.firstLoopExtraTellS : 0);
+  const tellS = tellOf(kit, own, card);
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
   switch (attack) {
     case 'hook': {
-      const f = front(boss, own.aim);
-      const fan: Shape & { kind: 'sector' } = { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: own.aim, halfAngle: kit.giant.hook.halfAngle };
-      // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant rests.
-      if (!wayOut(fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
+      const fan = hookFan(boss, kit, own.aim);
+      // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant
+      // rests. A Hook of an inherited slot comes here checked, on this tick and for this fan (hookHolds).
+      if (!checked && !wayOut(fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
       shape = fan;
       break;
     }
@@ -666,14 +705,12 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   own.step = step;
-  const away = dist(state.rider.pos, boss.pos);
   if (own.kind === 'giant') {
     if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'warcry');
-    // The inherited move is tried when the rider is in its range; otherwise the giant goes on walking up
+    // The inherited move is tried when its When holds; otherwise the giant goes on walking up
     // (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
     // giant approach").
-    // PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
-    if (away <= kit.giant.hook.rangeL) return startTell(state, ctx, fight, boss, 'hook');
+    if (hookHolds(state, ctx, fight, boss)) return startTell(state, ctx, fight, boss, 'hook', true);
     // The manager's addendum 005 (kit/addenda/005-a-giants-loop.md), rules 1 to 3: an inherited slot is a
     // length of the loop and not a wait. It stays open for as long as its own move lasts, the tell, the strike
     // and the recovery of the inherited card at their plain values; while it is open the giant walks at the
@@ -686,6 +723,7 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     return;
   }
   if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
+  const away = dist(state.rider.pos, boss.pos);
   // The second place: the Smash if the rider is within its range, otherwise a second Charge (l.253).
   if (step > 0 && away <= kit.breaker.smash.rangeL) return startTell(state, ctx, fight, boss, 'smash');
   // PICK (ENEMIES-bosses.md l.259 "When: the rider is 3 L or more away; first in the loop", l.145 "the plain
@@ -900,10 +938,18 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
       // opening, as the loop has no rest there to use up.
+      // PICK (the same card, "The rest is used up, so the next attack's tell starts as the opening ends"; the
+      // manager's ruling on l.145 gives a rest in an attack's place a second rest after it): a trip in the
+      // rest that took an attack's place uses the loop's own rest up, as a trip in a recovery does.
       return afterAttack(state, ctx, fight, boss, true);
     case 'rest':
-      // A rest that stood for the loop's last attack (l.145) is followed by the loop's opening.
-      if (own.step >= LAST_STEP) return afterAttack(state, ctx, fight, boss, false);
+      if (own.attack === '' && own.step >= FIRST_STEP) {
+        // The rest that took an attack's place is over (l.145; restInstead): the loop goes on as after that
+        // attack, to its own rest or, from its last place, to its opening. The bag names the place's attack
+        // again, as it does in the rest after a slot that was passed.
+        own.attack = plainOf(own);
+        return afterAttack(state, ctx, fight, boss, false);
+      }
       return beginStep(state, ctx, fight, boss, own.step + 1);
     case 'opening':
       setOpen(state, ctx, fight, false, tick);
@@ -936,7 +982,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 
   switch (own.phase) {
     case 'approach':
-      if (dist(state.rider.pos, boss.pos) <= kit.giant.hook.rangeL) startTell(state, ctx, fight, boss, 'hook');
+      if (hookHolds(state, ctx, fight, boss)) startTell(state, ctx, fight, boss, 'hook', true);
       else walk(state, ctx, fight, boss);
       break;
     case 'rest':
