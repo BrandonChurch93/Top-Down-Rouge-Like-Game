@@ -6,7 +6,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Flier';
@@ -182,9 +182,14 @@ export const flier: Hand = {
     if (tick < (k.cds[0] ?? 0) || !inRange(state, e) || inProgress(state, ROLE) >= diveCap(state) || !host.mayStart(e)) return orbit(state, ctx, e, host);
     const p = landing(state, ctx, e);
     if (!p || onARing(state, e, p, ringRadius(state, ctx, e, 0))) return orbit(state, ctx, e, host);
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return orbit(state, ctx, e, host);
     startDive(state, ctx, e, host, p, 0);
     return 'busy';
   },
+
+  // "One reserved place for both" dives of the Echo Dive (l.451): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).nth === 0,
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {
     // The ring is the module's to shift (ai.hz); the touchdown shifts with it.
