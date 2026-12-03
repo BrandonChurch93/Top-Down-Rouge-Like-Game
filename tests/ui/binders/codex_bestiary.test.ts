@@ -249,7 +249,7 @@ describe('the Bestiary\'s reducer', () => {
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = press(a, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
-      else expect(step).toEqual({ kind: 'open', view: a, screen, with: { sibling: true } });
+      else expect(step).toEqual({ kind: 'swap', view: a, screen });
     }
     for (const land of rosters) {
       const step = press(a, controlOf(`chip ${nameOf(land.code)}`))!;

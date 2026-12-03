@@ -349,15 +349,14 @@ export const controlOf = (name: string): string => name.toLowerCase().replace(/[
 /** The three tabs of the Codex, each with its screen (game-plan/SCREENS-menus.md l.586: "its tabs are siblings"). */
 export const TABS: Readonly<Record<string, string>> = { 'menu.codex.tab_armoury': 'codex_armoury', 'menu.codex.tab_bestiary': 'codex_bestiary', 'menu.codex.tab_achievements': 'codex_achievements' };
 /**
- * A tab of the Codex pressed on the screen `here`: its own tab stays; another opens its sibling.
- * STAND-IN (src/ui/road.ts has no step for a sibling; SCREENS-menus.md l.586, "Tabs are not a chain of screens
- * to back through. Back from the Codex shell returns Main"): `open` with `with: { sibling: true }`, by which
- * the road is to keep the Codex's own opener and not this tab as the way back.
+ * A tab of the Codex pressed on the screen `here`: its own tab stays; another takes this screen's place
+ * (the road's `swap`: SCREENS-menus.md l.586, "Tabs are not a chain of screens to back through. Back from
+ * the Codex shell returns Main"), so the way back stays the Codex's own opener.
  */
 export function tabStep<V>(view: V, control: string, here: string): Step<V> | null {
   const to = TABS[control];
   if (to === undefined) return null;
-  return to === here ? { kind: 'stay', view } : { kind: 'open', view, screen: to, with: { sibling: true } };
+  return to === here ? { kind: 'stay', view } : { kind: 'swap', view, screen: to };
 }
 /** The chips that jump to a section of the list. */
 export const SECTION_CHIPS: Readonly<Record<string, Section>> = {

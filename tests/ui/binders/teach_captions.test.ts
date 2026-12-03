@@ -2,7 +2,7 @@
 // binder of teach_captions over every file as carried. No number of the game and no word is typed: the ride's
 // time is read from the plan's table, the keys are the binder's own names of the plan's text keys.
 import { describe, expect, it } from 'vitest';
-import { planTable } from '../../../src/data/index';
+import { planTable, settingNumber } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/types';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { healthVars, named } from '../../../src/ui/bind';
@@ -52,8 +52,9 @@ describe('the lessons\' words and their time', () => {
   it('every lesson is a text key of the plan', () => {
     for (const key of LESSONS) expect(hasWords(key), key).toBe(true);
   });
-  it('the ride\'s time is the plan\'s, read by its name from the plan\'s own table', () => {
+  it('the ride\'s time is the setting teach_ride_caption_s, and the plan\'s own table states the same', () => {
     const seconds = rideCaptionSeconds();
+    expect(seconds).toBe(settingNumber(RIDE_CAPTION));
     expect(Number.isFinite(seconds) && seconds > 0).toBe(true);
     const cells = planTable('SCREENS-run').tables.flatMap((t) => t.rows.flat());
     expect(cells.some((cell) => cell.includes(RIDE_CAPTION) && Number(new RegExp(`${RIDE_CAPTION} = ([0-9.]+) s`).exec(cell)?.[1]) === seconds)).toBe(true);

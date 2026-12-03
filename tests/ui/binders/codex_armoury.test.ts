@@ -285,7 +285,7 @@ describe('the Armoury\'s reducer', () => {
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = press(a, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
-      else expect(step).toEqual({ kind: 'open', view: a, screen, with: { sibling: true } });
+      else expect(step).toEqual({ kind: 'swap', view: a, screen });
       expect(BINDERS[screen]).toBeDefined();
     }
     for (const [chip, section] of Object.entries(SECTION_CHIPS)) expect(press(a, chip)).toEqual({ kind: 'stay', view: { ...a, section } });

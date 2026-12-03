@@ -23,7 +23,7 @@ import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { createCore } from './core';
+import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
@@ -36,7 +36,7 @@ import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
 import { choicesOf } from './store';
-import { WorldBoot } from './world';
+import { failedPacks, WorldBoot } from './world';
 import type { TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -212,7 +212,7 @@ export const createGame: CreateGame = (options): AppGame => {
       if (held === null) owed = true;
       return held;
     };
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling);
+    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
@@ -299,7 +299,7 @@ export const createGame: CreateGame = (options): AppGame => {
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause');
+    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
     if (read.active) { lastDevice = 'pad'; padSteered = true; }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     for (const i of read.intents) intent(i);
@@ -342,21 +342,22 @@ export const createGame: CreateGame = (options): AppGame => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
-  function controlAt(p: { x: number; y: number }): string | null {
+  function controlAt(p: { x: number; y: number }): Composed['controls'][number] | null {
     refresh();
     const list = controlsNow();
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
-      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c.id;
+      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
     }
     return null;
   }
   const onPointerDown = (e: PointerEvent): void => {
     lastDevice = 'pointer';
     const p = toCanvas(e);
-    const id = controlAt(p);
-    if (id !== null) { core.act(id); e.preventDefault(); return; }
+    const hit = controlAt(p);
+    // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
+    if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
     const list = scrollUnder(p);
     if (list !== null) { drag = { pointer: e.pointerId, name: list.name, y: p.y }; e.preventDefault(); return; }
     const win = core.window();
@@ -480,6 +481,7 @@ export const createGame: CreateGame = (options): AppGame => {
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        ...failedPacks(world.report()),
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),
