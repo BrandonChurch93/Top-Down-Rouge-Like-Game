@@ -1,5 +1,49 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED 4 (`sample` and `game` set on T29's data; the way-out reading of the judged rides; the setter says what moved), written Dec 3, 2026, 7:58 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of Dec 3: 6:11 AM MT ("I (capture): set `sample` and `game`"), 6:14 AM MT ("At T29 LANDED: merge main, set `sample` and `game` again (the command names what moved), run the whole test once when no trial runs, and mail JUDGED 4 with the three windows' steps and the 10 of 70"), 7:12 AM MT (Keep a way out "stands on the judged list as a reading of the rides, by level and rider ... a count the capture takes from what the hands tell ... never by calling the function again in the capture"), 7:30 AM MT (T29 LANDED 7fcf9876: "JUDGED 4 on 7fcf9876, as you said, by 8:05"). The rev tested is e6c22a23 (holds main 7fcf9876).
+
+### What it holds, a line a thing
+1. `sample` and `game` SET on main 7fcf9876 (0bb3a7b9): `node tools/judged.mjs --set sample,game`, 7:31 to 7:37 AM MT, data set 941f3be467ff (DV18), seed 20261202 (config/showcase.json, `seed`: one seed, the same for every window), rider none, level LA1.1. Three rides, a window each, written to judged/ with judged/README.md and `units.sample.views`, `units.game.views` and their `viewsNote` of config/showcase.json.
+2. THE WAY-OUT READING (2bec5e7f). `wayOutOf(rules, io, state)` of tools/lib/judged-ride.mjs reads `wayOutCounts(state)` of src/sim/rider/way-out.ts at a ride's last step: what the hands told through B's one teller, `tellWayOut`. It never calls `wayOut`. On a tree with no such file or function it gives null, and the ride's line says "not read". `wayOutReading` makes the reading: starts that asked = begun + cancelled + begunWithNone; `delayed` beside them.
+3. The reading is kept under each replay's line of judged/README.md (`wayOutWords`), read back by `rideReadings`, and printed under the judged list by level, rider and window (`wayOutLines` of tools/lib/judged-list.mjs; `npm run view -- --list`; judged-list.json keeps `rides`). A count of starts begun with no way out that is not 0 is said in a line of its own, by ride.
+4. `node tools/judged.mjs --check` holds each README's reading against the replay played again; a replay with no reading in the README fails.
+5. THE SETTER SAYS WHAT MOVED (2bec5e7f): `movedWords` and `viewMoves` of tools/judged.mjs. A unit set again says in its `viewsNote` and on the command's output whether the data set and the build are those of the replays before, and each view that moved, field by field. Before, the note said only "recorded again".
+6. tests/capture: 166 tests in 12 files, ten of them new: the reading, its line and back, the README, the list's section, what moved. Two tests that read the real config now hold with views set as with none (views.test.ts: a still of a screen needs no seed; judged-set.test.ts: the folder's replays named).
+
+### MEASURED on this machine, on e6c22a23
+- The set, 7:31 to 7:37 AM MT, exit 0. phoneUpright: a clear at step 41,862 (697.7 s), the screen Victory, 114 checkpoints equal from its file, cap row phone. wide: a clear at step 44,046 (734.1 s), Victory, 121 checkpoints, cap row computer. ipad: a clear at step 43,445 (724.1 s), Victory, 116 checkpoints, cap row ipad. No seed was passed over.
+- The views. sample: still1 phoneUpright second 624.183 (step 37,451; 107 enemies in the view, the most of the ride); still2 wide 706.283 (the level's last boss, 1 of its marks on the ground); still3 ipad 461.35 (hand 14 of 20, over 97 enemies in the view); still4 phoneUpright 355.083 (the middle of the first chest's reveal); clip phoneUpright second 0, 20 s. game: still1 phoneUpright the screen title/first_ride; still2 phoneUpright 9.783 (the first hand); still3 wide 310.383 (the first boss, 1 mark); still4 ipad 724.083, the end of the ride: the screen Victory; clip phoneUpright second 0, 20 s.
+- WHAT MOVED from the set on T28 (data 63ca746001f2, a4088ab8), as the command said it: sample still1 second 677.6 to 624.183; still2 704.067 to 706.283; still3 709.567 to 461.35; still4 399.117 to 355.083; game still3 307.55 to 310.383; still4 753.967 to 724.083. The steps of the rides were 44,184, 43,830 and 45,238. Every window, seed, level and end screen stands.
+- `node tools/judged.mjs --check`: PASS, 9 views of the config found again at their seconds in their replays; the three readings equal to the replays played again.
+- `npm run view -- --list`: PASS, "Judged list: 10 of 70 views set (14 units, 2 whole: sample, game)". The way-out table has three rows, each "not read: the rules of this ride tell no way out yet".
+- npm test, whole, 7:37 to 7:53 AM MT, on 0bb3a7b9 (the parent of e6c22a23): exit 1; 519 files passed, 1 failed (520); 7,980 tests passed, 1 failed, 46 skipped, 21 todo (904 s). The one failed: tests/config.test.ts l.27, "passes the real config when every check can run, and leaves nothing unchecked": its made-up env gave no `levelIds`, so each of the 9 views that name level LA1.1 was said NOT CHECKED. `node tools/check-config.mjs` on the same config: "config/showcase.json is valid".
+- The cure, e6c22a23 (tests/config.test.ts, lent by the lead at 7:55 AM MT for one line of env() and its import): `levelIds` from src/data/levels.json, as tools/config-env.mjs reads them. On e6c22a23: tests/config.test.ts, tests/tools/config-level.test.ts and tests/capture: 14 files passed, 189 tests passed, 0 failed. The whole npm test was NOT run again on e6c22a23: the rev differs from the one run whole by those two lines of that test file.
+- The lead's trial counted 45 skipped where this machine counts 46: which test, UNKNOWN (this clone is sparse: references/ is not checked out).
+- tsc --noEmit clean (0bb3a7b9 and e6c22a23). npm run build on 0bb3a7b9: exit 0, 2,536 files, 67,974,752 bytes, 0 paths that are not relative, 0 outside addresses that could be loaded.
+- `npm run replay` (--twice --all-rates over replays/ and judged/): started 7:53 AM MT and not ended when this was written; its result is UNKNOWN here. H's three of replays/ are of data 63ca7460 and are refused by name until RIDE T30 (STATED by the lead, 7:30 AM MT).
+- The same three steps on trial/t29b be70a28f before the landing (a scratch, `--trial`, 7:01 to 7:07 AM MT): 41,862; 44,046; 43,445.
+- DRY RUN of the film's capture path on the judged views, on a4088ab8 (T28's data), 6:17 to 6:22 AM MT, no render and no clock: `node tools/views.mjs sample --only still1,still2,still3,still4` PASS 4 of 4 and `game` PASS 4 of 4, each state equal to the rules played headless to that step; `node tools/views.mjs sample --only clip --fps 6` PASS (20 s as 120 pictures, 3,642,517 bytes). NOT run again on T29's data.
+- One timeout in four runs of tests/capture at 7:21 AM MT (walk.test.ts, "walks a folder made a moment ago", 5,000 ms; a test of the file system alone); it passed alone in 41 ms and in every run after. Cause UNKNOWN.
+
+### STATED
+- B, 7:22 and 7:39 AM MT: `tellWayOut(state, outcome)` and `wayOutCounts(state)` are in src/sim/rider/way-out.ts of rev B WAY OUT c3de0b13 (agent/rider-field), outcomes 'begun', 'delayed', 'cancelled', 'begunWithNone'; the counts are zeros until the first tell. MEASURED by `git show c3de0b13:src/sim/rider/way-out.ts`: both exports stand there under those names. My reader was not run against that tree.
+- D, 7:16 AM MT, and D2, 7:19 AM MT: their hands tell through that one teller ('begun', 'delayed', 'cancelled'); D2 tells mid-card asks too.
+
+### UNKNOWN
+- Every count of the way-out reading: no ride of the list was recorded on rules that tell it. Whether begunWithNone is 0 is not known.
+- Whether the hands' tells are in the rules of a level-1 ride at all before D's and D2's revs land with B's.
+
+### PICKS
+42 in 13 files (MEASURED by findPicks of tools/picks.mjs over my files). One since CAPTURE C3: tools/lib/judged-ride.mjs, `wayOutReading` (game-plan/ENEMIES-behaviours.md l.39 names the check and no count of it: a start is each warning that asks and tells one end once; asked = begun + cancelled + begunWithNone; `delayed` beside the end, once; put to B, D and D2 by mail, B wrote it into his file's comment).
+
+### NOT DONE
+- The way-out reading's numbers: it waits on B WAY OUT c3de0b13 and on D's and D2's hands telling, on main. With them there, `node tools/judged.mjs --set sample,game` reads them in the same run; nothing more is built on my side.
+- 60 of 70 views: 12 units have no plan in the setter yet. Eight rows name the capture agent as who they wait on: rider still 1, arsenal still 4, screens-run stills 1 to 4, screens-menus stills 1 and 3.
+- The nine pairs of `--gate 2`; `--lands` from a real save; `--lands --kept-alive`: no order.
+- The dry run of the views on T29's data.
+
 ## CAPTURE C3 (my lines of CONTRACT 3; `--gate 2`; `--lands`; the map's way for the proof's lead), written Dec 3, 2026, 5:14 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of Dec 3, 4:49 AM MT (T26 LANDED 4d7e88cd: merge main, move onto my row of src/sim/contract/README.md l.459, "`keptAlive` in a ride; `buildCommit` handed to `startRun`", one whole run on the rev mailed); G's ask of 4:14 AM MT (`world_map` in SEAM.lead). The rev tested is 126293f0 (on a5309145, the merge of main 4d7e88cd); this section is a commit of work/reports alone on top of it.
