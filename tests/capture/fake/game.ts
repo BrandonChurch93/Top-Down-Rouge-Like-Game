@@ -6,7 +6,6 @@
 // It is no part of the game and nothing ships it. Sizes of its boxes are shares of the window, a layout of
 // this fake alone; no number of the game is typed here.
 import type { ControlBox, Game, GameWindowAsk, LayoutNow, ScreenNow } from '../../../src/contracts/game';
-import type { SceneStandIn } from '../../../src/contracts/level-scene';
 import { STEER_GRID, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, Sim, State } from '../../../src/sim/index';
 import { buildModules } from './modules';
@@ -27,10 +26,8 @@ export interface FakeOptions {
   dom?: FakeDom;
 }
 
-/** What the fake adds to Game: the two additions asked of the lead, and a press by a control's id for the tests. */
+/** What the fake adds to Game: a press by a control's id, for the tests. */
 export interface FakeGame extends Game {
-  standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
-  seedNextRun(seed: number): void;
   press(controlId: string): void;
   /** What was called, for the tests: draws, window changes. */
   readonly seen: { draws: { interface: boolean; alpha: number }[]; windows: GameWindowAsk[]; destroyed: boolean };

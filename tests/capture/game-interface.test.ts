@@ -274,7 +274,6 @@ describe('one frame, and info', () => {
     calls.toTick(short.steps);
     const info = calls.info().game as Record<string, unknown>;
     expect(info.standIns).toEqual(game.standIns());
-    expect(info.standInsNote).toBeNull();
     expect(info.dataHash).toBe(DATA_SET_HASH);
     expect(info.replayFormat).toBe(REPLAY_FORMAT);
     expect(info.replay).toMatchObject({ steps: short.steps, at: short.steps });

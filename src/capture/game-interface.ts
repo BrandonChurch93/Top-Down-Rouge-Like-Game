@@ -117,12 +117,6 @@ export interface GameStandIns {
   screens: readonly SceneStandIn[];
 }
 
-/**
- * The two calls of Game the lead accepted on Dec 2 and adds to src/contracts/game.ts in its next commit on
- * main. Read as optional here until that commit is merged, so this file builds on both sides of it.
- */
-type GameWithAdditions = Game & { standIns?: () => GameStandIns; seedNextRun?: (seed: number) => void };
-
 export interface GameCalls {
   ready: Promise<void>;
   loadReplay(nameOrFile: string | ReplayFile): Promise<ReplayInfo>;
@@ -345,9 +339,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
     seedNextRun(seed) {
       if (!Number.isInteger(seed)) throw new Error(`A seed is a whole number, got ${seed}.`);
-      const withSeed = game as GameWithAdditions;
-      if (typeof withSeed.seedNextRun !== 'function') throw new Error('This game gives no seedNextRun(): a run started from a screen takes the seed the app chooses.');
-      withSeed.seedNextRun(seed);
+      game.seedNextRun(seed);
     },
 
     advance(steps) {
@@ -414,7 +406,6 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     },
 
     info() {
-      const withStandIns = game as GameWithAdditions;
       const counts = game.soundCounts();
       return {
         game: {
@@ -427,8 +418,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
           soundEventsFired: Object.values(counts).reduce((sum, n) => sum + n, 0),
           soundEventsHeard: Object.keys(counts).filter((id) => counts[id]! > 0).length,
           // The stand-ins of the scene and of the screens, as the app lists them.
-          standIns: typeof withStandIns.standIns === 'function' ? withStandIns.standIns() : null,
-          standInsNote: typeof withStandIns.standIns === 'function' ? null : 'not given by the app: Game has no standIns() yet',
+          standIns: game.standIns(),
         },
       };
     },
