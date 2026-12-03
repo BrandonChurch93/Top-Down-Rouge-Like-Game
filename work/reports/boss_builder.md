@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ADDENDUM 011: the far side of the added attack's place (Dec 3, 2026, 8:41 AM MT)
+
+Branch agent/boss, f86b0e45, on the count order 6ab03d67, on J LA8 9ae970d6, on J ADDENDUM 010 e8176c1c. Holds
+main b370ceda (addendum 011). A rule mover: src/sim/boss/index.ts. Tests: tests/sim/boss/giant-heavy.test.ts,
+tests/sim/boss/giant-flanker.test.ts. src/data/MANIFEST.json is not moved. The order: kit/addenda/011-a-mend-to-010.md,
+rules 1 to 4 and 6; the lead's mails of 8:30 and 8:33 AM MT.
+
+### What it holds
+
+- Rule 3. `tooFar` (index.ts): the rider is beyond the far end of the added attack's When, middle to middle:
+  the Bulwark Slam's `within_L`, the Pounce Chain's `to_L`, both the kit's values of the data. The Wall Breaker's
+  When has no far end and is as it was. In `beginStep`, at the loop's last place, a rider who is too far opens
+  the slot that an inherited move has (addendum 005): the giant walks at him and tries the added attack on
+  every tick, and on the first tick the When holds the attack starts with its check at the lock as written.
+- The slot's length. `slotTicks` reads the added attack's own tell, strike and recovery at their plain values:
+  for the chain the first lane's tell, every lunge, every crouch and the recovery; the loop's longer first tell
+  is not in it.
+- Rule 4. A slot that closes with nothing started is passed: the opening follows, no rest is laid and no
+  inherited move is told.
+- Rule 2. The near side is not touched: where the When fails and the rider is not too far, the inherited move is
+  told in the place or the land's rest stands there, as e8176c1c built it. The PICK of e8176c1c on the Giant
+  Heavy (rule 4 read for the Slam's place) is gone: addendum 011 rules it.
+- The count (the lead's order of 8:30 AM MT, in 6ab03d67 and here). In the 300 s readings of the three giants a
+  map by loop records what stood in the added attack's place: the added attack, the inherited move, the rest,
+  or a far slot that closed. The sum equals the loops, none is counted twice, and for the rider who rides
+  away no tick of a far slot on which the When held went by with the slot still open (`idle` 0).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/giant-charger.test.ts`:
+  3 files, 59 passed, 0 failed.
+- Rule 6, first measure. The Giant Heavy's rider who only rides away for 300 s, with the mend: 29 loops, 30
+  Shoves, 29 Slams, 0 places passed, 0 rests in the Slam's place, 0 hits. Before e8176c1c: 29 loops, 30 Shoves,
+  29 Slams. He reads as he did.
+- Rule 6, second measure. Before e8176c1c the place stood open for the same length as rule 3's: the tell, the
+  strike and the recovery of the added attack at their plain values (the `slotTicks` that 3794c5b7 took out is
+  put back word for word; STATED from that commit's diff). MEASURED now: the Slam's slot 168 ticks, 2.8 s
+  (tell 1 s, strike 0.8 s, recovery 1 s, read by name: the manager's sum of 1.0 + 0.8 + 1.0 s holds); the
+  chain's slot 186 ticks, 3.1 s (tell 0.9 s, three lunges of 0.3 s, two crouches of 0.15 s, recovery 1 s).
+- The Giant Pack Flanker's rider who only rides away for 300 s: 28 loops, 29 chains, 87 lanes, 2 Cut-ins, 0
+  places passed, 0 hits. The Giant Charger's: 18 loops, 18 Wall Breakers, 37 Rams, 0 passed. The riders who
+  stay at the body read as in e8176c1c (Heavy 33 loops, 1 Slam, 32 Shoves in its place; Flanker 33 loops, 33
+  Cut-ins in the chain's place).
+- Four mutants, each red and put back: `tooFar` never true (6 tests red); the slot without its recovery (2
+  red); no try in the far slot (4 red); a rest laid where the far slot closes (2 red).
+- `npx vitest run tests/sim/boss` at f86b0e45: 106 files, 1,873 passed, 0 failed, 10 skipped, 18 todo. The focused run in a scratch tree at f86b0e45 (nine paths, tsc, plan-values, build): its counts are in the mail.
+
+### PICKS
+
+None new. One fewer than e8176c1c (the Giant Heavy's place).
+
+### NOT DONE
+
+- The whole `npm test` was not run by me: the focused run only.
+- A far slot that closes was not met by any rider of the 300 s readings (0 passed for all three giants); it is
+  shown by the two tests that hold the stub rider a hair beyond the far end on every tick.
+- LA7 Standing Stone is laid aside half-written (not committed).
+
 ## J LA8: Loose Drum, the Gold-Seam Titan's signature (Dec 3, 2026, 8:21 AM MT)
 
 Branch agent/boss, fcf2b4e1, on J ADDENDUM 010 e8176c1c. Holds main 717d0290. A rule mover:
