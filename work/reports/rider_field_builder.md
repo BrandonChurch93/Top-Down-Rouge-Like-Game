@@ -2,6 +2,44 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 5:59 AM MT: B C3 RIDER f6742133 + B C3 RIDER 2 978a82f0, and B C3 FIELD 2 044d3085 (holds main 4d7e88cd)
+
+### B C3 RIDER: the rider's part of the row (Contract 3, R6, R10, R11, G3, W5, H12)
+
+What it holds (`src/sim/rider/index.ts`; tests `tests/sim/rider/contract3.test.ts`, 31):
+- `RunStart.keptAlive` (R11): a hit never takes him under the contract's floor (types.ts l.114; the floor is the contract's own number, and the test reads it from the contract's text); the hit is counted and sent as it is.
+- `lord_hit_grace_s` (H12): a hit from a body of form `boss` and health class `Lord` gives that grace in place of `safety_after_hit_s`; the post-hit grace follows it.
+- `rider.reviveSafetyUntil` (R10): the rise writes the tick `revive_safety_s` later; `rewardsClosed` on the rise's tick writes it again; step 5 on the first tick at or past it sets it to nothing and sends `auraEnded`.
+- `stats.firstSteerTick` (G3): the first tick with a steer on which his place moved.
+- `rider.rearHoof` (W5): his place less his heading by `rider_body_radius_L` (the lead's mail of 5:52 AM MT: the pick stands; the data agent is asked for a name).
+- `riderMoved`: on the change of his riding speed over nothing. `riderTurned`: on the change of his facing. Both after the facing's flip, before the camera.
+- `riderBumped` (`small`, `heavy`, `boss`, `ringWall`): on the first tick of a touch that begins while he rides. Bodies by how they stand against the mount (a solid body is `boss`), not in the post-hit grace; the ring's wall when the ring is locked and the fight is not dead. The id is the first such body in the list's order; the wall has none.
+
+The second rev (978a82f0), and why: over the trial's tree A's `tests/sim/integration/contract3-events.test.ts` ("a short run of the bed on the real modules ... has no fault") counted 5 riderBumped where it asks 1: with no input, small bodies walked into the standing knight four times and the first rev told each. SOUND.md l.255, l.256, l.587 and l.1586 all say the mount rides into the thing, so a touch that begins while he stands is kept and not told. STATED: that test asks exactly one of each new event in a run on the real modules; a real sender that speaks in that run (none does now) would fail it again; it is A's file.
+
+MEASURED:
+- On the branch 978a82f0: `npx tsc --noEmit` clean; `npx vitest run tests/sim/field tests/sim/rider`: 34 files, 642 passed, 0 failed, 0 skipped.
+- Over trial/t28 001e0d06 with 978a82f0 and J's ae17e97c merged in a scratch: tsc exit 0; `tests/sim/field tests/sim/rider tests/sim/contract tests/sim/boss/over-ride.test.ts`: 43 files, 781 passed, 0 failed; `tests/sim/loop tests/sim/integration/contract3-events.test.ts tests/sim/integration/settle-camera.test.ts tests/sound`: 14 files, 187 passed, 0 failed (5:58 AM MT). With the first rev f6742133 the second line was 186 passed, 1 failed (the count above).
+- Bite, each taken out or bent fails 1 to 5 of the rider's tests: the auraEnded send; the rise's write; the lord's setting; the lord's test loosened to the health class alone; the kept-alive floor; firstSteerTick without the moved check; rearHoof from the place before; riderMoved by the steer; the grace check of the bumps; the memory of what was touched; the ring's rim; the step's width of a body's touch (2); the riding gate (3); the memory dropped while he stands (4).
+- The step's width: with the bare reach, 0 events on 24 rides at a boss's middle from 24 sides (a straight step from a rim ends a hair off it on every tick); with the machine's own digit for a rim, 1 to 5 a ride (53 on the 24); with the step's width, 1 on every ride, at a boss and at a heavy body.
+- No whole `npm test` and no build, by the lead's order of 5:40 AM MT.
+
+PICKS (6, all `src/sim/rider/index.ts`, each with its line in the comment):
+- A prop, a pillar, a barrier and a map's wall tell no riderBumped (events.ts l.190 names four values and no solid of the ground).
+- The touch is by the word `into`: a second body of the same word touched while the first is touched tells nothing.
+- How near a touch is: the reach squared and one step of the mount squared (no number of mine).
+- A touch is told when it begins while he rides (SOUND.md l.255, l.256, l.587, l.1586).
+- rearHoof: `rider_body_radius_L` behind his place along his heading (types.ts l.310; no setting exists).
+- riderMoved by his riding speed, not by the input (events.ts l.186).
+
+STATED: `rider.rearHoof` and `stats.firstSteerTick` are hashed, and the rider's own memory of what he touches where it is present, so the state hash of every run differs from main's. `auraEnded` is not sent in the settling or after the run ended (no step 5 runs there). The `boss` bump does not ask whether the boss is striking (SOUND.md l.587 says "a boss that is not striking"; the event carries no such word). UNKNOWN: any test outside the folders run above; the trial tells.
+
+### B C3 FIELD 2 044d3085: the freeze's end at a Clear
+
+The loop's settle tick calls `field.settle` and no `field.collect`, so a freeze that outlived the level could never be told in the settling as the first rev's pick said. The pick is now: a level cleared or a run ended within the freeze tells nothing; the time is dropped in `beginClear` and in `settleRun`. MEASURED: `npx vitest run tests/sim/field`: 14 files, 217 passed.
+
+NOT DONE of the row: solids of class `wall` and `gate`, and the pillar's own word, wait for F's SCENE 19 (the scene's `SOLID_ROW` throws on a class it does not know).
+
 ## Dec 3, 2026, 5:43 AM MT: B C3 FIELD f7248d2a (on B C3 HAZARD 4485be55, holds main 4d7e88cd), and the wall wedge's measure
 
 ### B C3 FIELD f7248d2a: the field's part of the row (Contract 3, S3, C1, R7, R8)

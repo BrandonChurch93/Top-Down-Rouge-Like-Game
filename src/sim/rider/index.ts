@@ -1026,7 +1026,7 @@ const RIM = Math.sqrt(Number.EPSILON);
  * as step 5 left it. He touches
  *  - 'small', 'heavy': a body that stands so against the mount (standOf: BALANCE-feel.md l.249, l.250) and
  *    whose circle his body's circle reaches, or is no farther off than one step of the mount along its
- *    flank leaves it (see the third PICK under);
+ *    flank leaves it (the third reading under);
  *  - 'boss': a solid body the same way (a giant, a boss, a lord: the bodies the soft shove puts him off);
  *  - 'ringWall': the wall of a locked ring, where his circle stands against it (holdInRing).
  * In the post-hit grace no body binds him (l.251) and none is a touch; the ring's wall is.
