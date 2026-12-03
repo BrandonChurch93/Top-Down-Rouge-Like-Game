@@ -408,8 +408,8 @@
         [
           "GG0",
           "Hard land, same tells: shorter rests, never shorter tells",
-          "Map events trigger at the same second marks every time, so they can be anticipated ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
-          "The Chapter 200 boss in its second half moves faster, giving less time to react to its red charge line ([Mturbogamer](https://mturbogamer.com/2026/08/survivor-io-chapter-200-guide/)); guides say bosses become manageable once attacks are treated as repeatable patterns ([Tap Guides](https://tap-guides.com/2026/09/04/survivor-io-boss-guide-read-attack-patterns-and-survive-every-phase/))",
+          "Map events trigger at the same second marks every time, so they can be anticipated (VS Wiki, Enemies)",
+          "The Chapter 200 boss in its second half moves faster, giving less time to react to its red charge line (Mturbogamer); guides say bosses become manageable once attacks are treated as repeatable patterns (Tap Guides)",
           "Rest from `boss_rest_by_land_s`, 0.586 s in land 7 (LR81) (LR64); tells and openings unchanged",
           "Pressure comes from less breathing room and more to read, so a loss is always the rider's read, never a warning he could not have seen"
         ],
@@ -417,33 +417,33 @@
           "GG1",
           "Boggart: Standing Stone replaces Glamour Charge",
           "UNKNOWN",
-          "Raging Bull: once it stops, get close for a few hits ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/)); a shelter you place UNKNOWN",
+          "Raging Bull: once it stops, get close for a few hits (Pro Game Guides); a shelter you place UNKNOWN",
           "`boggart.lee_width_L` = 2.1 (LR471 (9) point 1), `boggart.tantrum_open_s` = 1.5",
-          "The working twist was a harmless false charge that only asked the rider to ignore it. Here the Smash he dodged becomes the shelter he chose, and Halls of Torment shows the plain form of a safe place between attacks, staying between skull lines ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc))"
+          "The working twist was a harmless false charge that only asked the rider to ignore it. Here the Smash he dodged becomes the shelter he chose, and Halls of Torment shows the plain form of a safe place between attacks, staying between skull lines (Gamepressure)"
         ],
         [
           "GG2",
           "Courtier: curved Lure Bolts kept, and Follow Her Through added",
-          "Medusa moves in a wavy pattern ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
-          "Queen Papillon fires heat-seeking projectiles ([The Clashify](https://theclashify.com/survivor-io-chapter-guide))",
+          "Medusa moves in a wavy pattern (VS Wiki, Enemies)",
+          "Queen Papillon fires heat-seeking projectiles (The Clashify)",
           "Arcs locked at their tell, `courtier.lure_bulge_L` = 1.0; arches `courtier.arch_open_s` = 1.5, `courtier.caught_open_s` = 2.0",
-          "Hades' Burn-Flinger throws a curveball with weak tracking ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); ours never tracks, so the curve is a read, not a chase. The arch turns the Marksman's escape into the rider's door, with its price (one Graze) in plain sight"
+          "Hades' Burn-Flinger throws a curveball with weak tracking (teemo.dev, Hades reference); ours never tracks, so the curve is a read, not a chase. The arch turns the Marksman's escape into the rider's door, with its price (one Graze) in plain sight"
         ],
         [
           "GG3",
           "Duchess: Trample the Buds",
-          "The Trickster summons Poltergeist Gems that self-destruct when approached ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
-          "Mawflower spawns little flowers, and the guide says to kill them before they get you ([The Clashify](https://theclashify.com/survivor-io-chapter-guide))",
+          "The Trickster summons Poltergeist Gems that self-destruct when approached (VS Wiki, Enemies)",
+          "Mawflower spawns little flowers, and the guide says to kill them before they get you (The Clashify)",
           "`duchess.bud_grow_s` = 2.0, `duchess.trample_L` = 0.6, `duchess.wilt_open_s` = 2.0",
           "The growth is shown on the floor for 2.0 s, so the rider knows exactly what will grow and where, and sweeping the buds is both defence and the way to an opening"
         ],
         [
           "GG4",
           "Moth: Lost in the Dust replaces Moth Veil",
-          "Eyespin circles the player at a set distance ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); hiding from a boss UNKNOWN",
+          "Eyespin circles the player at a set distance (VS Wiki, Enemies); hiding from a boss UNKNOWN",
           "UNKNOWN",
           "`deathshead.cloud_life_s` = 3.0, `deathshead.lost_open_s` = 2.0",
-          "Moth Veil was a shield of helpers to shoot through, close to Hades' Voidstone shield ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), and asked nothing of the rider's riding. Going back into the cloud he just escaped is a brave, readable play"
+          "Moth Veil was a shield of helpers to shoot through, close to Hades' Voidstone shield (teemo.dev, Hades reference), and asked nothing of the rider's riding. Going back into the cloud he just escaped is a brave, readable play"
         ],
         [
           "GG5",
@@ -457,17 +457,17 @@
           "GG6",
           "Horse-Thief: Pin the Shadow replaces Let It Gloat, Greedy Hands and Three Riders (LR73)",
           "UNKNOWN",
-          "Raging Bull: once it stops, get close for a few hits ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "Raging Bull: once it stops, get close for a few hits (Pro Game Guides)",
           "`horsethief.shadow_length_L` = 3.0, `horsethief.shadow_s` = 3.0, `horsethief.pinned_open_s` = 2.0, `horsethief.unreachable_max_s` = 0",
           "Greedy Hands failed for a rider with bought pickup reach, and Let It Gloat rewarded falling back, which is the Mosquito Queen's play and the wrong lesson in a chasing fight. The old tale of pinning a spirit by its shadow is a fae trick of its own, it rewards riding hard on its tail, and it ties to the land's reading that the body with a shadow is real"
         ],
         [
           "GG7",
           "Fae Glamour used, as the behaviours file sets it, only by the Horse-Thief's hounds and the Giant Gloam Hound",
-          "Doppelganger mimics the character's appearance ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Doppelganger mimics the character's appearance (VS Wiki, Enemies)",
           "UNKNOWN",
           "Copies never mark and cast no shadow; a copy is where the strike can come from (LR55), and a hit or a ride through pops it",
-          "Hades' Cloner spawns fake clones up to a cap that all die with the original ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); ours never carries a mark of its own, and the strike from its place always has the full tell, so ignoring a copy costs the rider without a single unfair hit"
+          "Hades' Cloner spawns fake clones up to a cap that all die with the original (teemo.dev, Hades reference); ours never carries a mark of its own, and the strike from its place always has the full tell, so ignoring a copy costs the rider without a single unfair hit"
         ]
       ],
       "section": [
