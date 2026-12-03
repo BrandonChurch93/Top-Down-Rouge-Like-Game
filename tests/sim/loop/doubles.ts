@@ -9,7 +9,8 @@ import {
 import type {
   CardsModule, ChestPlace, ChestsModule, Ctx, FieldModule, HandCard, InputBody, Modules, RiderModule, RunStart, State,
 } from '../../../src/sim/contract/index';
-import { VIEW_UNITS_PER_L, createSim } from '../../../src/sim/loop/index';
+import { VIEW_UNITS_PER_L } from '../../../src/sim/contract/index';
+import { createSim } from '../../../src/sim/loop/index';
 import type { Sim, StepReport } from '../../../src/sim/loop/index';
 
 export const data = buildData();

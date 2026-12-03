@@ -1,0 +1,481 @@
+// The draw table: one row for each kind of thing, and in a row one small function that lays the kind's
+// stand-in as parts (a named unit shape, a place, a scale, a turn, a colour). No PixiJS here: the view
+// (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
+//
+// STAND-IN: every row draws stand-in art, and names its line of standins.ts.
+import { FLAG, ITEM_KINDS, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
+import type { DamageClass, EnemyForm } from '../../sim/contract/index';
+import { mix32 } from '../../core/rng';
+import { ALPHA, COLOUR, GROUND_TILE_L, RATIO } from './standin-style';
+
+/** The unit shapes drawn once by code (shapes.ts) and laid many times. */
+export const STATIC_SHAPES = [
+  'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'arenaDash', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
+  'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
+] as const;
+/** The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner share. */
+export const DYNAMIC_SHAPES = ['annulus', 'sector'] as const;
+export type StaticShape = (typeof STATIC_SHAPES)[number];
+export type DynamicShape = (typeof DYNAMIC_SHAPES)[number];
+export type ShapeName = StaticShape | DynamicShape;
+
+/** Where a row lays its parts. Places and scales are in L; `rot` in radians; `p0` and `p1` are a dynamic shape's numbers. */
+export interface PartSink {
+  add(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
+}
+
+export interface Row {
+  /** The ids of the stand-ins this row draws (standins.ts). */
+  standIns: readonly string[];
+  parts(it: DrawItem, s: PartSink): void;
+}
+
+const DIGITS: readonly StaticShape[] = ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'];
+const TILES: readonly StaticShape[] = ['tile0', 'tile1', 'tile2'];
+const HALF_PI = Math.PI / 2;
+const TAU = Math.PI * 2;
+
+// ---------------------------------------------------------------------------------------------------
+// The ground
+
+/** A whole number from a cell of the ground: the same cell gives the same number, with no random draw. */
+function cellHash(ix: number, iy: number): number {
+  return mix32(mix32(ix) ^ Math.imul(mix32(iy), 31));
+}
+
+function ground(it: DrawItem, s: PartSink): void {
+  const w = it.x2;
+  const h = it.y2;
+  const p = GROUND_TILE_L;
+  // One flat field under all, a tile's width past every edge; then the pattern, fixed to the ground.
+  s.add('box', it.x, it.y, w + 2 * p, h + 2 * p, 0, COLOUR.ground, 1);
+  const x0 = Math.floor((it.x - w / 2) / p);
+  const x1 = Math.floor((it.x + w / 2) / p);
+  const y0 = Math.floor((it.y - h / 2) / p);
+  const y1 = Math.floor((it.y + h / 2) / p);
+  for (let iy = y0; iy <= y1; iy++) {
+    for (let ix = x0; ix <= x1; ix++) {
+      const n = cellHash(ix, iy);
+      const flip = (n >>> 8) & 1 ? -1 : 1;
+      s.add(TILES[n % TILES.length]!, (ix + 0.5) * p, (iy + 0.5) * p, p * flip, p, 0, COLOUR.groundTuft[(n >>> 4) % COLOUR.groundTuft.length]!, ALPHA.tuft);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Bodies
+
+type BodyFn = (it: DrawItem, s: PartSink, look: BodyLook, colour: number, accent: number, a: number) => void;
+
+/** One draw function for each silhouette. `r` is the body's radius of the state; all else is a share of it. */
+const SILHOUETTE: Record<Silhouette, BodyFn> = {
+  // Upright and round, a head forward and up, two tusks, a cleaver behind (the Boar Raider).
+  biped(it, s, _look, colour, accent, a) {
+    const r = it.size, f = it.facing;
+    s.add('box', it.x - f * r * 0.95, it.y - r * 0.45, r * 0.3, r * 1.1, f * 0.35, accent, a);
+    s.add('disc', it.x, it.y, r, r, 0, colour, a);
+    s.add('disc', it.x + f * r * 0.45, it.y - r * 0.8, r * 0.62, r * 0.62, 0, colour, a);
+    s.add('tri', it.x + f * r * 1.0, it.y - r * 0.7, f * r * 0.5, r * 0.22, -f * 0.5, accent, a);
+    s.add('tri', it.x + f * r * 0.95, it.y - r * 0.45, f * r * 0.42, r * 0.2, -f * 0.3, accent, a);
+  },
+  // Low and long, a wedge head, two wings raised, a tail (the Gargoyle Hound).
+  beast(it, s, _look, colour, accent, a) {
+    const r = it.size, f = it.facing;
+    s.add('tri', it.x - f * r * 1.7, it.y - r * 0.1, -f * r * 0.8, r * 0.3, 0, colour, a);
+    s.add('tri', it.x - f * r * 0.5, it.y - r * 1.0, r * 1.3, r * 0.7, -HALF_PI - f * 0.5, accent, a);
+    s.add('tri', it.x + f * r * 0.1, it.y - r * 0.95, r * 1.1, r * 0.6, -HALF_PI - f * 0.2, accent, a);
+    s.add('disc', it.x, it.y, r * 1.45, r * 0.78, 0, colour, a);
+    s.add('tri', it.x + f * r * 1.6, it.y - r * 0.15, f * r * 1.0, r * 0.9, 0, colour, a);
+  },
+  // Round, a small head, a tall shield forward, a plume (the Ironclad Captain, the Ogre-Knight).
+  shield(it, s, _look, colour, accent, a) {
+    const r = it.size, f = it.facing;
+    s.add('disc', it.x, it.y, r, r, 0, colour, a);
+    s.add('disc', it.x, it.y - r * 0.85, r * 0.5, r * 0.5, 0, colour, a);
+    s.add('tri', it.x - f * r * 0.1, it.y - r * 1.55, r * 0.7, r * 0.35, -HALF_PI, accent, a);
+    s.add('box', it.x + f * r * 0.95, it.y - r * 0.05, r * 0.45, r * 1.8, 0, accent, a);
+  },
+  // Wide, two shoulders, a small head, a long club forward (the Siege-Breaker Ogre).
+  hulk(it, s, _look, colour, accent, a) {
+    const r = it.size, f = it.facing;
+    s.add('disc', it.x - r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, 0, colour, a);
+    s.add('disc', it.x + r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, 0, colour, a);
+    s.add('disc', it.x, it.y, r * 1.15, r, 0, colour, a);
+    s.add('disc', it.x, it.y - r * 0.95, r * 0.42, r * 0.42, 0, colour, a);
+    s.add('box', it.x + f * r * 1.5, it.y - r * 0.7, r * 0.42, r * 2.3, f * 0.6, accent, a);
+    s.add('disc', it.x + f * r * 2.1, it.y - r * 1.6, r * 0.45, r * 0.45, 0, accent, a);
+  },
+  // A body of a land not yet built: a disc and a wedge the way it faces.
+  plain(it, s, _look, colour, accent, a) {
+    const r = it.size, f = it.facing;
+    s.add('disc', it.x, it.y, r, r, 0, colour, a);
+    s.add('tri', it.x + f * r * 0.9, it.y, f * r * 0.7, r * 0.7, 0, accent, a);
+  },
+};
+
+function spikes(it: DrawItem, s: PartSink, count: number, colour: number, a: number): void {
+  const r = it.size;
+  for (let i = 0; i < count; i++) {
+    const ang = (i / count) * TAU - HALF_PI;
+    const d = r * (RATIO.formRing + RATIO.spike / 2);
+    s.add('tri', it.x + Math.cos(ang) * d, it.y + Math.sin(ang) * d, r * RATIO.spike, r * RATIO.spike, ang, colour, a);
+  }
+}
+
+/** The mark of a form, laid under the body: what tells an elite, a named elite, a giant and a boss from a regular. */
+const FORM_MARK: Record<EnemyForm, (it: DrawItem, s: PartSink, a: number) => void> = {
+  regular() {},
+  elite(it, s, a) {
+    s.add('edge', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, COLOUR.elite, a);
+    spikes(it, s, 3, COLOUR.elite, a);
+  },
+  namedElite(it, s, a) {
+    const r = it.size;
+    s.add('edge', it.x, it.y, r * RATIO.formRing, r * RATIO.formRing, 0, COLOUR.elite, a);
+    s.add('edge', it.x, it.y, r * RATIO.formRingOuter, r * RATIO.formRingOuter, 0, COLOUR.namedElite, a);
+    // A banner on a pole behind him.
+    s.add('box', it.x - it.facing * r * 1.2, it.y - r * 1.3, r * 0.12, r * 2.6, 0, COLOUR.namedElite, a);
+    s.add('tri', it.x - it.facing * r * 1.65, it.y - r * 2.2, -it.facing * r * 0.9, r * 0.7, 0, COLOUR.elite, a);
+  },
+  giant(it, s, a) {
+    s.add('edge', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, COLOUR.giant, a);
+    spikes(it, s, 6, COLOUR.giant, a);
+  },
+  boss(it, s, a) {
+    const colour = it.flags & FLAG.open ? COLOUR.bossOpen : COLOUR.boss;
+    s.add('edge', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, colour, a);
+    s.add('edge', it.x, it.y, it.size * RATIO.formRingOuter, it.size * RATIO.formRingOuter, 0, colour, a);
+    spikes(it, s, 10, colour, a);
+  },
+  helper(it, s, a) {
+    s.add('edgeThin', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, COLOUR.helper, a);
+  },
+  event(it, s, a) {
+    s.add('dash', it.x, it.y, it.size * RATIO.formRing, it.size * RATIO.formRing, 0, COLOUR.event, a);
+  },
+};
+
+function shadow(it: DrawItem, s: PartSink, half: number): void {
+  s.add('disc', it.x, it.y + it.size * RATIO.shadowDrop, half * RATIO.shadowX, it.size * RATIO.shadowY, 0, COLOUR.shadow, ALPHA.shadow);
+}
+
+function enemy(it: DrawItem, s: PartSink): void {
+  const look = bodyLook(it.look);
+  const mark = FORM_MARK[it.form as EnemyForm];
+  if (!mark) throw new Error(`The scene has no row for the enemy form "${it.form}" (body ${it.look}, id ${it.id})`);
+  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
+  const flash = (it.flags & FLAG.flash) !== 0;
+  const r = it.size;
+  shadow(it, s, r);
+  mark(it, s, a);
+  if (it.flags & FLAG.slowed) s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a);
+  SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
+  if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
+  if (it.form === 'elite' || it.form === 'namedElite' || it.form === 'giant' || it.form === 'boss') {
+    // The health mark: a dark bar over the body and the share left, from its left end.
+    const wide = r * RATIO.hpWide;
+    const tall = r * RATIO.hpTall;
+    const y = it.y - r * RATIO.hpLift - (it.form === 'namedElite' ? r : 0);
+    s.add('box', it.x, y, wide * 1.06, tall * 1.5, 0, COLOUR.hpBack, a);
+    if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, y, wide * it.value, tall, 0, COLOUR.hpFill, a);
+  }
+}
+
+function rider(it: DrawItem, s: PartSink): void {
+  const r = it.size;
+  const half = it.size2;
+  const f = it.facing;
+  const a = it.flags & FLAG.down ? ALPHA.down : 1;
+  const flash = (it.flags & FLAG.flash) !== 0;
+  const horse = flash ? COLOUR.flash : COLOUR.horse;
+  const dark = flash ? COLOUR.flash : COLOUR.horseDark;
+  const steel = flash ? COLOUR.flash : COLOUR.knight;
+  shadow(it, s, half);
+  // The mount: a long body of 1 L, four legs, a neck and a head forward, a tail behind.
+  for (const leg of [-0.7, -0.35, 0.35, 0.7]) s.add('box', it.x + leg * half, it.y + r * 0.55, r * 0.22, r * 0.9, 0, dark, a);
+  s.add('tri', it.x - f * half * 1.05, it.y - r * 0.1, -f * half * 0.45, r * 0.5, f * 0.5, dark, a);
+  s.add('disc', it.x, it.y, half * 0.82, r * 0.62, 0, horse, a);
+  s.add('box', it.x + f * half * 0.72, it.y - r * 0.55, r * 0.5, r * 1.0, f * 0.7, horse, a);
+  s.add('disc', it.x + f * half * 0.98, it.y - r * 0.95, r * 0.5, r * 0.32, f * 0.4, horse, a);
+  // The knight: a cape behind, a body, a helm, a lance held forward.
+  s.add('tri', it.x - f * r * 0.75, it.y - r * 0.85, -f * r * 1.1, r * 1.0, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('disc', it.x, it.y - r * 0.95, r * 0.55, r * 0.7, 0, steel, a);
+  s.add('disc', it.x + f * r * 0.1, it.y - r * 1.85, r * 0.42, r * 0.42, 0, steel, a);
+  s.add('box', it.x + f * half * 0.9, it.y - r * 1.05, half * 2.2, r * 0.13, -f * 0.12, COLOUR.lance, a);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Hazards, the arena ring, shots
+
+interface HazardRow { shape: HazardShape; tell: number; strike: number }
+const HAZARD_ROWS = new Map<string, HazardRow>();
+for (const shape of HAZARD_SHAPES) {
+  for (const cls of DAMAGE_CLASSES) HAZARD_ROWS.set(`${shape}.${cls}`, { shape, tell: COLOUR.tell[cls as DamageClass], strike: COLOUR.strike[cls as DamageClass] });
+}
+
+/** A capsule from one place to another: a box its length and a half disc at each end, so no part lies over another. */
+function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r: number, colour: number, alpha: number): void {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) {
+    s.add('disc', x0, y0, r, r, 0, colour, alpha);
+    return;
+  }
+  const turn = Math.atan2(dy, dx);
+  s.add('box', (x0 + x1) / 2, (y0 + y1) / 2, len, 2 * r, turn, colour, alpha);
+  s.add('half', x1, y1, r, r, turn, colour, alpha);
+  s.add('half', x0, y0, r, r, turn + Math.PI, colour, alpha);
+}
+
+/**
+ * A hazard by its shape, in two readings. The tell: its edge at full size and a fill that grows to meet it
+ * as the tell runs. The strike: the whole shape, bright.
+ */
+function hazard(it: DrawItem, s: PartSink): void {
+  const row = HAZARD_ROWS.get(it.look);
+  if (!row) throw new Error(`The scene has no row for the hazard look "${it.look}" (hazard ${it.id})`);
+  if (it.form !== 'tell' && it.form !== 'live') throw new Error(`The scene has no row for the hazard phase "${it.form}" (hazard ${it.id})`);
+  const tell = it.form === 'tell';
+  const colour = tell ? row.tell : row.strike;
+  const whole = tell ? ALPHA.tellFill : ALPHA.strike;
+  const r = it.size;
+  switch (row.shape) {
+    case 'circle':
+      s.add('discBig', it.x, it.y, r, r, 0, colour, whole);
+      if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
+      s.add('edgeThin', it.x, it.y, r, r, 0, colour, ALPHA.tellEdge);
+      break;
+    case 'capsule':
+      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole);
+      if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
+      break;
+    case 'sector': {
+      const inner = r > 0 ? it.size2 / r : 0;
+      s.add('sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
+      if (tell) {
+        // The fill grows from the inner edge to the outer.
+        const reach = it.size2 + (r - it.size2) * it.t;
+        if (reach > 0) s.add('sector', it.x, it.y, reach, reach, it.angle, colour, ALPHA.tellGrow, it.arc, it.size2 / reach);
+      }
+      break;
+    }
+    case 'ring': {
+      const inner = r > 0 ? it.size2 / r : 0;
+      s.add('annulus', it.x, it.y, r, r, 0, colour, whole, inner);
+      if (tell) {
+        const reach = it.size2 + (r - it.size2) * it.t;
+        if (reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
+      }
+      s.add('edgeThin', it.x, it.y, r, r, 0, colour, ALPHA.tellEdge);
+      break;
+    }
+  }
+}
+
+function arena(it: DrawItem, s: PartSink): void {
+  const locked = (it.flags & FLAG.set) !== 0;
+  s.add(locked ? 'arena' : 'arenaDash', it.x, it.y, it.size, it.size, 0, locked ? COLOUR.arena : COLOUR.arenaOpen, ALPHA.arena);
+}
+
+function shot(it: DrawItem, s: PartSink): void {
+  capsule(s, it.x2, it.y2, it.x, it.y, it.size * 0.5, COLOUR.shot, ALPHA.trace);
+  s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Things on the ground
+
+const GEM_EDGE = gemEdgeColour(COLOUR.gemEdgeFallback);
+
+function gem(it: DrawItem, s: PartSink): void {
+  const tier = Number(it.look.slice('tier'.length));
+  const share = RATIO.gemByTier[tier];
+  const colour = COLOUR.gem[tier];
+  if (share === undefined || colour === undefined) throw new Error(`The scene's stand-in has no size and colour for the gem "${it.look}"`);
+  const size = it.size * share * 2;
+  s.add('diamond', it.x, it.y, size * 1.3, size * 1.3, 0, GEM_EDGE, 1);
+  s.add('diamond', it.x, it.y, size, size, 0, colour, 1);
+}
+
+const COIN_ROW = {
+  coin: { share: RATIO.coin, colour: COLOUR.coin },
+  pouch: { share: RATIO.pouch, colour: COLOUR.pouch },
+  purse: { share: RATIO.purse, colour: COLOUR.purse },
+} as const;
+
+function coin(it: DrawItem, s: PartSink): void {
+  const row = COIN_ROW[it.look as keyof typeof COIN_ROW];
+  if (!row) throw new Error(`The scene has no row for the gold look "${it.look}"`);
+  const r = it.size * row.share;
+  s.add('disc', it.x, it.y, r * 1.25, r * 1.25, 0, GEM_EDGE, 1);
+  s.add('disc', it.x, it.y, r, r, 0, row.colour, 1);
+  if (it.look !== 'coin') s.add('tri', it.x, it.y - r * 1.1, r * 0.9, r * 0.9, -HALF_PI, row.colour, 1);
+  if (it.look === 'purse') s.add('edgeThin', it.x, it.y, r * 1.6, r * 1.6, 0, row.colour, 1);
+}
+
+const PICKUP_ROW: Record<PickupLook, (it: DrawItem, s: PartSink, r: number) => void> = {
+  // The Roast Haunch: a round of meat on a bone.
+  food(it, s, r) {
+    s.add('box', it.x + r * 0.7, it.y - r * 0.7, r * 1.3, r * 0.28, -0.8, COLOUR.bone, 1);
+    s.add('disc', it.x, it.y, r * 0.85, r * 0.7, -0.8, COLOUR.food, 1);
+  },
+  // The Rallying Horn: a long wedge.
+  horn(it, s, r) {
+    s.add('tri', it.x, it.y, r * 2, r * 1.1, Math.PI, COLOUR.horn, 1);
+  },
+  // The Powder Keg: a box with two bands.
+  keg(it, s, r) {
+    s.add('box', it.x, it.y, r * 1.3, r * 1.6, 0, COLOUR.keg, 1);
+    s.add('box', it.x, it.y - r * 0.4, r * 1.4, r * 0.18, 0, COLOUR.bone, 1);
+    s.add('box', it.x, it.y + r * 0.4, r * 1.4, r * 0.18, 0, COLOUR.bone, 1);
+  },
+  // The Stillwater Phial: a drop under a small neck.
+  phial(it, s, r) {
+    s.add('box', it.x, it.y - r * 0.8, r * 0.35, r * 0.6, 0, COLOUR.bone, 1);
+    s.add('disc', it.x, it.y, r * 0.7, r * 0.7, 0, COLOUR.phial, 1);
+  },
+};
+
+function pickup(it: DrawItem, s: PartSink): void {
+  const row = PICKUP_ROW[it.look as PickupLook];
+  if (!row) throw new Error(`The scene has no row for the pickup look "${it.look}"`);
+  const r = it.size * RATIO.pickup;
+  s.add('edgeThin', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.halo, ALPHA.halo);
+  row(it, s, r);
+}
+
+function chest(it: DrawItem, s: PartSink): void {
+  if (it.form !== 'elite' && it.form !== 'boss') throw new Error(`The scene has no row for a chest of the source "${it.form}" (chest ${it.id})`);
+  const r = it.size * RATIO.chest;
+  const colour = it.form === 'boss' ? COLOUR.chestBoss : COLOUR.chestElite;
+  s.add('disc', it.x, it.y + r * 0.5, r * 1.1, r * 0.4, 0, COLOUR.shadow, ALPHA.shadow);
+  s.add('box', it.x, it.y, r * 1.9, r * 1.2, 0, colour, 1);
+  s.add('box', it.x, it.y - r * 0.55, r * 2.0, r * 0.5, 0, COLOUR.chestBand, 1);
+  s.add('box', it.x, it.y + r * 0.15, r * 0.18, r * 0.9, 0, COLOUR.chestBand, 1);
+  s.add('disc', it.x, it.y - r * 0.2, r * 0.2, r * 0.2, 0, COLOUR.chestLock, 1);
+  if (it.form === 'boss') s.add('edgeThin', it.x, it.y, r * 1.7, r * 1.7, 0, COLOUR.chestBoss, 1);
+  if (it.flags & FLAG.set) s.add('edge', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.chestLock, 1);
+}
+
+const PROP_ROW: Record<PropLook, (it: DrawItem, s: PartSink) => void> = {
+  // A standard breakable: a crate with two boards.
+  standard(it, s) {
+    const d = it.size * 1.6;
+    s.add('box', it.x, it.y, d, d, 0, COLOUR.crate, 1);
+    s.add('box', it.x, it.y, d * 1.25, d * 0.14, 0.785, COLOUR.crateDark, 1);
+    s.add('box', it.x, it.y, d * 1.25, d * 0.14, -0.785, COLOUR.crateDark, 1);
+  },
+  // A food breakable: a barrel with the haunch's mark.
+  food(it, s) {
+    const r = it.size;
+    s.add('disc', it.x, it.y, r * 0.85, r, 0, COLOUR.barrel, 1);
+    s.add('box', it.x, it.y, r * 1.7, r * 0.16, 0, COLOUR.crateDark, 1);
+    s.add('disc', it.x, it.y - r * 0.45, r * 0.3, r * 0.25, 0, COLOUR.food, 1);
+  },
+};
+
+function prop(it: DrawItem, s: PartSink): void {
+  const row = PROP_ROW[it.look as PropLook];
+  if (!row) throw new Error(`The scene has no row for the prop look "${it.look}"`);
+  s.add('disc', it.x, it.y + it.size * 0.6, it.size * 1.1, it.size * 0.45, 0, COLOUR.shadow, ALPHA.shadow);
+  row(it, s);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The scene's own marks
+
+function trace(it: DrawItem, s: PartSink): void {
+  const dx = it.x2 - it.x;
+  const dy = it.y2 - it.y;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return;
+  const colour = COLOUR.weapon[Number(it.look) % COLOUR.weapon.length]!;
+  // From the rider's place at the hit to the hit's place: the far half stays longest.
+  const from = it.t;
+  const x0 = it.x + dx * from;
+  const y0 = it.y + dy * from;
+  s.add('box', (x0 + it.x2) / 2, (y0 + it.y2) / 2, len * (1 - from), RATIO.traceWide * (1 - it.t), Math.atan2(dy, dx), colour, ALPHA.trace * (1 - it.t));
+}
+
+function spark(it: DrawItem, s: PartSink): void {
+  const d = it.size * RATIO.spark * (1 + it.t) * 2;
+  const a = 1 - it.t;
+  s.add('box', it.x, it.y, d, d * 0.14, 0.785, COLOUR.spark, a);
+  s.add('box', it.x, it.y, d, d * 0.14, -0.785, COLOUR.spark, a);
+}
+
+function burst(it: DrawItem, s: PartSink): void {
+  const r = it.size * (RATIO.burstFrom + (RATIO.burstTo - RATIO.burstFrom) * it.t);
+  s.add('edge', it.x, it.y, r, r, 0, COLOUR.burst, 1 - it.t);
+}
+
+function ring(it: DrawItem, s: PartSink): void {
+  const colour = COLOUR.ring[it.look as RingLook];
+  if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
+  const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
+  s.add('edgeThin', it.x, it.y, r, r, 0, colour, 1 - it.t);
+}
+
+/** A damage number: its digits as strokes drawn by code, no typeface. It rises and fades. */
+function number(it: DrawItem, s: PartSink): void {
+  const crit = (it.flags & FLAG.crit) !== 0;
+  const tall = it.size * (crit ? RATIO.digitCrit : RATIO.digit) * 2;
+  const step = tall * RATIO.digitStep;
+  const value = Math.max(0, Math.floor(it.value));
+  let count = 1;
+  for (let v = value; v >= 10; v = Math.floor(v / 10)) count++;
+  const y = it.y - it.size * RATIO.numberRise * (1 + it.t);
+  const a = 1 - it.t * it.t;
+  let v = value;
+  for (let i = count - 1; i >= 0; i--) {
+    const x = it.x + (i - (count - 1) / 2) * step;
+    const shape = DIGITS[v % 10]!;
+    s.add(shape, x + tall * 0.06, y + tall * 0.06, tall, tall, 0, COLOUR.numberEdge, a);
+    s.add(shape, x, y, tall, tall, 0, crit ? COLOUR.numberCrit : COLOUR.number, a);
+    v = Math.floor(v / 10);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The table
+
+export const DRAW_TABLE: Record<ItemKind, Row> = {
+  ground: { standIns: ['level.ground'], parts: ground },
+  prop: { standIns: ['level.prop'], parts: prop },
+  arena: { standIns: ['level.arena'], parts: arena },
+  hazard: { standIns: ['level.hazard'], parts: hazard },
+  gem: { standIns: ['level.gem'], parts: gem },
+  coin: { standIns: ['level.coin'], parts: coin },
+  pickup: { standIns: ['level.pickup'], parts: pickup },
+  chest: { standIns: ['level.chest'], parts: chest },
+  enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash'], parts: enemy },
+  rider: { standIns: ['level.rider'], parts: rider },
+  shot: { standIns: ['level.shot'], parts: shot },
+  trace: { standIns: ['level.weapon.trace'], parts: trace },
+  spark: { standIns: ['level.weapon.spark'], parts: spark },
+  burst: { standIns: ['level.burst'], parts: burst },
+  ring: { standIns: ['level.ring'], parts: ring },
+  number: { standIns: ['level.number'], parts: number },
+};
+
+/** The row of a kind. Throws by name on a kind the table lacks. */
+export function rowOf(kind: string): Row {
+  const row = (DRAW_TABLE as Record<string, Row | undefined>)[kind];
+  if (!row) throw new Error(`The scene's draw table has no row for the kind "${kind}": its rows are ${ITEM_KINDS.join(', ')}`);
+  return row;
+}
+
+/** What the tests walk: every look inside every kind that has looks. */
+export const LOOKS = {
+  silhouettes: Object.keys(SILHOUETTE) as Silhouette[],
+  forms: ENEMY_FORMS,
+  hazards: [...HAZARD_ROWS.keys()],
+  gemTiers: gemTiers(),
+  pickups: PICKUP_LOOKS,
+  props: PROP_LOOKS,
+  rings: RING_LOOKS,
+  chests: CHEST_SOURCES,
+} as const;

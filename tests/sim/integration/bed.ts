@@ -273,6 +273,13 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
     if (!(enemy.radius > 0) || !(enemy.hurtRadius > 0)) faults.push(`enemy ${enemy.id} (${enemy.body}) has the radius ${enemy.radius} and the hurt radius ${enemy.hurtRadius}`);
   }
   if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
+  // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
+  let leftAt = state.clock.tick - 1;
+  for (const d of state.departed) {
+    if (d.tick < leftAt || d.tick > state.clock.tick) faults.push(`state.departed holds enemy ${d.enemyId} that left at tick ${d.tick}, out of its two ticks or out of order`);
+    else leftAt = d.tick;
+    if (state.enemies.some((e) => e.id === d.enemyId && !e.gone)) faults.push(`state.departed holds enemy ${d.enemyId}, which is still on the field`);
+  }
 
   // The counts.
   const stats = state.stats;

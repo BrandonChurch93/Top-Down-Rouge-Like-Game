@@ -8,13 +8,15 @@ Everything in this folder, once the lead has merged it. A change goes through th
 
 A module imports only `src/sim/contract/index` (types with `import type`), `src/data/index` and `src/core/rng`.
 
+**Revision 1 (Dec 2, 2026) is in.** It is the one revision the lead gathered from every builder's asks and from the integration bed. What it added, and what each owner fills, is the last section of this page. It is additive: a module merged before it builds and runs as it did.
+
 ## The files
 
 | File | Holds |
 |---|---|
-| `types.ts` | `State` and its parts (`Derived`: the stats of the stat order, by name), `RunStart` (with `view` and the O10 switch `modelWay`), `Overlay`, `Enemy`, `Hazard`, `Shape`, the things on the ground, `CapRow`, `LevelId`, `Checkpoint`, `Json` |
+| `types.ts` | `State` and its parts (`Derived`: the stats of the stat order, by name), `RunStart` (with `view` and the O10 switch `modelWay`), `Overlay`, `Enemy`, `SharedStatus`, `Departure`, `Hazard`, `Shape`, the things on the ground, `ChestSource`, `CapRow`, `LevelId`, `Checkpoint`, `Json` |
 | `events.ts` | `SimEvent`, one tagged union (`type`), each with its `tick`; `SimEventBody` is what you hand to `ctx.emit` |
-| `inputs.ts` | `InputEvent`, one tagged union (`type`), each with its `tick`; `STEER_GRID` |
+| `inputs.ts` | `InputEvent`, one tagged union (`type`), each with its `tick`; `STEER_GRID`, `VIEW_UNITS_PER_L` |
 | `replay.ts` | `ReplayFile`, `REPLAY_FORMAT`, the two named refusals |
 | `streams.ts` | `PLAN_DRAWS` (the plan's four), `RULE_STREAMS` (the rules' seven of the map's 3.5 and `MODEL_WAY_STREAM`), `DRAW_STREAM`, `STREAM_NAMES` |
 | `ticks.ts` | `ticksOf(seconds)` (LR86), `ticksOfMs`, `stepHz`, `stepSeconds`, `maxStepsPerFrame` (ruling O9) |
@@ -22,7 +24,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `modules.ts` | `Ctx`, one interface a module, `Modules` (the registry), the shapes that pass between modules |
 | `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId` |
 | `hash.ts` | `hashState(state)` and its rule |
-| `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `gateClosed` |
+| `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `sharedStatus`, `noteDeparture`, `gateClosed` |
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect)` |
@@ -72,9 +74,14 @@ When an overlay closes at the gate, the loop opens what waits, with no live tick
 
 | Caller | Calls | For |
 |---|---|---|
-| weapons | `enemies.damage(hit)` | every hit of a weapon, on any body. The enemies pass a body with `owner: 'boss'` on to `boss.damage` |
-| enemies, boss | `enemies.kill(id, weapon)` | a death: the kill count, `field.drop(enemy, true)`, `chests.drop` for an elite or a middle boss, `enemyKilled` |
-| boss, director | `enemies.remove(id, how)` | the field clearing (`clearedOnScreen` calls `field.drop(enemy, false)`; `silent` nothing), the withdrawal, the fade |
+| weapons | `enemies.damage(hit)` | every hit of a weapon, on any body. A gone or untargetable body is turned away here, for the boss's bodies too (the one place). The enemies pass a body with `owner: 'boss'` on to `boss.damage`. Whichever lands the hit emits `enemyHit`, once; the weapons never do |
+| weapons | `field.hitProp?.(propId, by)` | revision 1: a weapon's hit reached a breakable prop |
+| enemies, boss | `enemies.kill(id, weapon)` | a death: the kill count, `field.drop(enemy, true)`, `chests.drop(pos, 'elite')` for an elite, `enemyKilled` with `credit: true`, `noteDeparture`. The middle boss's chest is dropped by the boss: `chests.drop(pos, 'boss')` |
+| boss, director | `enemies.remove(id, how)` | the field clearing (`clearedOnScreen` calls `field.drop(enemy, false)`; `silent` nothing), the withdrawal, the fade; `noteDeparture` with credit false |
+| rider (Rise again), weapons | `enemies.push?.(from, radius, distance)` | revision 1: a push of every body in a circle, left in `enemy.status.push` for the owner's next move |
+| rider (`hurt`) | `weapons.block?.(hit)` | revision 1: the Iron Bulwark, after the safety windows and the model's way, before armour |
+| rider (Rise again) | `boss.rest?.(seconds)` | revision 1: the boss's rest of `revive_boss_rest_s` (exact-rules J10) |
+| field | `weapons.freeze?.(enemyId, freezeS, hardSlow, hardSlowS, source)` | revision 1: the Stillwater Phial, for each body in its reach |
 | director, boss | `enemies.spawn(request)` | every body but the boss's own, which the boss adds with `addEnemy` and `owner: 'boss'` |
 | rider (step 10) | its own `hurt` | hazards with `phase: 'live'` and bodies with `contact: true`. The enemies and the boss make hazards and set `contact`; the rider tests them (the swept test for a `capsule`) |
 | enemies, boss | `rider.hurt(hit)` | a hit that is no hazard and no contact (a boss's shove with damage) |
@@ -84,10 +91,10 @@ When an overlay closes at the gate, the loop opens what waits, with no live tick
 | chests | `cards.legalRanks()`, `cards.grant(item)` | the rank places of a chest |
 | chests | `weapons.readyRecipes()`, `weapons.applyRecipe(recipe)` | the choice of a chest |
 | cards, chests | `weapons.rebuild()` | after any change of the build: `build.derived` is made again (`cards.grant` and `weapons.applyRecipe` call it themselves) |
-| chests, cards, boss | `field.addGold(amount, line)`, `field.place(thing)` | chest gold, the full-build gold, the boss's pile |
-| field (at Clear) | `chests.payUnopened()` | exact-rules D9 |
+| chests, cards, boss | `field.addGold(amount, line)`, `field.place(thing)` | chest gold, the full-build gold, the boss's pile. Every amount is RAW: the field alone multiplies (the land and Gold gain), once |
+| field (at Clear) | `chests.payUnopened()` | exact-rules D9: the chests close them and give the RAW sum; the field credits it as gold earned at the clear, multiplied once |
 | boss | `director.withdrawElites()`, `director.resume()` | LR4 |
-| rider (step 12), loop (End the run, Restart, Leave) | `field.endRun(route)` | the settlement and the end; the field writes `run.end`, `gold.banked` and emits `runEnded` |
+| rider (step 12), loop (End the run, Restart) | `field.endRun(route)` | the settlement and the end; the field writes `run.end`, `gold.banked` and emits `runEnded`. Save and leave ends nothing: it is a `pause` checkpoint, and the run stands to be resumed (exact-rules l.103) |
 
 On the last boss's death the boss module sets `state.clock.held = 'cleared'`; the loop sees it in step 8 of that tick. `boss.warning` clears `due.bossWarning` and sets `clock.held`.
 
@@ -107,6 +114,8 @@ Each module writes its own part and reads the others. What the contract does not
 | `build.weapons`, `build.relics` (the slots and ranks), `build.banished`, `build.closed`, `charges` (but `redraw`), `xp`, `draws.levelUp`, `stats.cards`, `stats.firstCardTick`, `stats.levelByMinute` | cards |
 | `field.chests`, `charges.redraw`, `draws.chestDrop`, `draws.rankAssign`, `draws.redraw`, `stats.chests`, `stats.firstChestTick` | chests (the field sets a chest's `touched` and pushes its id to `field.touchedChests`) |
 | `enemies`, `hazards` (those with `owner: 'enemies'`), `stats.kills`, `stats.killsByMinute` | enemies |
+| `departed` | whoever takes a body off (enemies, boss), with `noteDeparture`; the loop drops a record older than the last tick |
+| `enemy.status.push` | the weapons (one body) and `enemies.push` (a circle) write it; the body's owner applies it at the top of its move and deletes it |
 | `director` | director |
 | bodies and hazards with `owner: 'boss'`, `stats.bossStartTicks`, `stats.bossKillTicks` | boss |
 
@@ -145,3 +154,42 @@ ctx.takeEvents(); // what was emitted
 - An input's `tick` is `state.run.gateTick`, the count of calls of `step()`, not the world tick: under an overlay no world tick runs.
 - PICK: `RunStart.view` and the input `view`. The rules read the logical camera rectangle (BALANCE-feel.md l.398 to l.404), so the start holds it and a change of the window is an input.
 - PICK: `run.phase` has no `overlay` value; a closed gate is `gateClosed(state)` (`run.overlay`, `run.pause`, `run.frozen`).
+- A body's data id (`Enemy.body`, `SpawnRequest.body`) is the catalogue's id (`enemy_la1_boar_raider`), never the shown name. `BossFight.card` and the events `bossWarning`, `bossKilled` hold the card's shown name.
+- Every angle is in radians. A sector's `dir` is `Math.atan2(y, x)` of its middle direction; `halfAngle` is half its arc.
+- A minus zero in the state is hashed as zero and JSON drops its sign: no rule may read the sign of a zero.
+
+## Revision 1 (Dec 2, 2026)
+
+One commit, `The contract, revision 1`. Additive: each new call is an optional member (`name?(...)`), called as `ctx.modules.x.name?.(state, ctx, ...)`; each new field of the state is optional but `State.departed`, which `makeState` gives. The stubs hold every new call. When each owner has filled his own, one line of the lead makes them required.
+
+| # | What | Where |
+|---|---|---|
+| 1 | `WeaponsModule.block?(state, ctx, hit): boolean` | `modules.ts`; called by `rider.hurt` (wired) |
+| 2 | `EnemiesModule.push?(state, ctx, from, radius, distance)`; `SharedStatus` (`push`, `rootUntil`), `PushAsk`, `sharedStatus(enemy)` | `modules.ts`, `types.ts`, `state.ts` |
+| 3 | `BossModule.rest?(state, ctx, seconds)` | `modules.ts`; called by the rider's Rise again (wired) with `revive_boss_rest_s` |
+| 4 | `WeaponsModule.freeze?(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, source)`: the Phial's freeze, on the weapons because the status bag is theirs | `modules.ts` |
+| 5 | `FieldModule.hitProp?(state, ctx, propId, by): boolean` | `modules.ts` |
+| 6 | `ChestSource` takes `war`; `GroundChest.source`, `chests.drop` and the event `chestDropped` use it | `types.ts`, `modules.ts`, `events.ts` |
+| 7 | `ChestOverlay.stage` takes `reveal`; `HandOverlay.landedAt?` (where a landed Hold went) | `types.ts` |
+| 8 | `Hazard.raw?`: the damage before armour; the rider reads it first (wired), then the older `own.raw`, then the class's damage | `types.ts` |
+| 9 | `Shape`: `dir` and `halfAngle` in radians, `dir = atan2(y, x)` | `types.ts` (words) |
+| 10 | `enemyKilled.credit`: true for every kill the rider earned, a boss and a boss-owned body included; false only for a removal | `events.ts` (words) |
+| 11 | From the bed: a body's id is the catalogue's; `enemyHit` is sent by `enemies.damage` and `boss.damage`, one a landed hit, never by the weapons; minus zero | `types.ts`, `events.ts`, `modules.ts` (words) |
+| 12 | `State.departed`, `Departure`, `noteDeparture(state, enemy, credit, weapon)`: a death read across a tick; the loop drops an older record in step 2 | `types.ts`, `state.ts`, `src/sim/loop/sim.ts` |
+| 13 | A boss's kill effects (`boss_kill_proc_every_share`): ONE count. The weapons count the shares from the health they take off the boss, as the Censer and the Curse do; the boss keeps no count of its own | this page (words) |
+| 14 | What `boss.rest` does: spend the boss's hazards, close an opening, rest, start the loop again from its first attack with plain tells, empty the Wrong Foot log | `modules.ts` (words) |
+| 15 | `enemies.kill` drops an elite's chest only (the boss drops its own); the two counts of `fieldCleared` | `modules.ts`, `events.ts` (words) |
+| 16 | `chests.payUnopened` gives the RAW sum; the field credits it at the clear with the land and Gold gain multipliers once. `field.addGold` takes raw gold | `modules.ts` (words) |
+| 17 | A hit on a gone or untargetable body is turned away in `enemies.damage`, for the boss's bodies too: one place | `modules.ts` (words) |
+| - | `CheckpointWhy` takes `discovery` and `runnerExit` (exact-rules H2); `VIEW_UNITS_PER_L` moved to `inputs.ts`; Save and leave ends nothing | `types.ts`, `inputs.ts`, this page |
+
+What each owner fills (nothing breaks until he does: the call is skipped):
+
+| Owner | His |
+|---|---|
+| B, rider | The Rise again's push through `enemies.push?.(...)` in place of his own loop, once D has filled it. (`weapons.block`, `boss.rest` and `Hazard.raw` are wired.) |
+| B, field | `hitProp`; the Phial through `weapons.freeze?.(...)` for each body in its reach; at the clear credit what `chests.payUnopened` gives through the multipliers, once (16) |
+| C, weapons | `block` (his `blockHit` of `weapons/index.ts`); `freeze` (his own `freeze()`, the hard body's slow); `field.hitProp?.(...)` where a hit's shape reaches a prop; the Blight Curse reads `state.departed` (records of the tick before, `credit` true) in place of inferring a death; he keeps the one count of (13) |
+| D, enemies | `push`; `noteDeparture` in `kill` (credit true), in `remove` and the far removal (credit false); `Hazard.raw` on every hazard he makes; `enemyKilled.credit` as (10) says |
+| J, boss | `rest` as (14) says; `noteDeparture` for a body of his own that dies (credit true) and for helpers removed with their boss (credit false); `Hazard.raw` on his hazards; his `own.killProcs` goes away (13); the `runnerExit` checkpoint is the Runner's owner's |
+| E, cards and chests | `HandOverlay.landedAt` at the opening of a hand; the `reveal` stage of a chest and its Skip; the odds of a `war` chest (`warChestOdds()`); `payUnopened` credits nothing itself (16) |
