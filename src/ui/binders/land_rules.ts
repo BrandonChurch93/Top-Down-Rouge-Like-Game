@@ -2,9 +2,10 @@
 // with the words of the rule of the land the run is on, over the run's own HUD. See src/ui/bind.ts for a
 // binder's shape. Which land has a rule is the data's: a land has one when the text holds its line
 // (GAME-PLAN-text.md, run.hud.land_rule_la<land>) and the screen its moment (land_rule_la<land>).
-// CONTRACT ASK: the notice is shown "once on the player's first meeting with that land's rule" (l.1026), and
-// no field and no event of the contract says the meeting (landRuleMet { land }, asked of A): the tick of it is
-// taken from the app (RunFacts.landRuleMetAt), and with none the notice does not show.
+// The notice is shown "once on the player's first meeting with that land's rule" (l.1026). The meeting is the
+// contract's event `landRuleMet { land }` (CONTRACT 3, src/sim/contract/events.ts); an event is gone after its
+// step, so its tick is kept by the app (RunFacts.landRuleMetAt, read by `ruleMetAt` of src/ui/run-moments.ts),
+// and with none the notice does not show.
 import { settingNumber } from '../../data/index';
 import type { State } from '../../sim/contract/index';
 import { ticksOf } from '../../sim/contract/ticks';
