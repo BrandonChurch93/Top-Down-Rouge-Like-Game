@@ -17,7 +17,7 @@ Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept 
 
 ### MEASURED on the tested tree e257ae2d (main 4d7e88cd merged), 4:51 to 5:01 AM MT
 
-`npm test` exit 0: 347 files, 347 passed, 0 failed, 0 skipped; 4,756 tests, 4,654 passed, 0 failed, 91 skipped, 11 todo (tsc is its second step: 0). `npm run build` exit 0: dist/ holds 703 files, 18,572,421 bytes. Own: `npx vitest run tests/world/floors` 3 files, 33 passed; `python3 tests/world/floors/floor_pixels.py` pass; `python3 assets-src/floor-la1/make.py --check` 0. After the tested tree only this report and one proof picture were added. MARKSLINE
+`npm test` exit 0: 347 files, 347 passed, 0 failed, 0 skipped; 4,756 tests, 4,654 passed, 0 failed, 91 skipped, 11 todo (tsc is its second step: 0). `npm run build` exit 0: dist/ holds 703 files, 18,572,421 bytes. Own: `npx vitest run tests/world/floors` 3 files, 33 passed; `python3 tests/world/floors/floor_pixels.py` pass; `python3 assets-src/floor-la1/make.py --check` 0. After the tested tree only this report and one proof picture were added. Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 4af9002a9e9364ff7f1e6da03087aa2a63bad415`): PASS, 50 pictures read, 43 named by a row of ASSETS.md, 7 with no row (as before: not mine), 50 with a block, 0 faults.
 
 ### The measures of the floor's pixels, made anew (`tests/world/floors/floor_pixels.py`)
 
