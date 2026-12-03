@@ -1,5 +1,40 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main 69ba195c; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 6:09 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over OGRE 2 6f1fbdcf
+
+- main 69ba195c merged (no trial branch).
+- My mistake, said to the lead at 5:57 AM MT: the QUESTION of OGRE 2 named the Captain's Cleave tell as the next piece (the falchion "longer where the Cleave is wound"). MEASURED on `assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png`: the blade is within about a twentieth of its length at his side (about 159, 150 and 167 px in its first, fourth and fifth figures). No take was due and none was made; the line is struck in the Captain's recipe.
+- The Ogre's `entry-1`, take 2 of the entry, kept. What take 1 lacked: a first entry key that holds only his body and his gear. Its two stakes were asked for in my own words; painted into the key, they travelled with his body for that key's time and left with it, and they crossed his leg, so no cut took them out. The words changed: the wall is not drawn, no wood but the one club, the pose alone says the push; two figures only, so the key is brought down (0.54) and not enlarged. Judged beside take 1's key at the upright phone's size and at 400 percent (`proof/`, `entry key 1 take 1 beside take 2`). `t1_entry.png` gives `entry-2` to `entry-4` still.
+- Q1's word of 5:59 AM MT (STATED: `b.wrongFoot.openS` is gone from the boss kit in trial/t28, tsc exit 1 there on `src/world/bodies/big/ogre.ts` and its test): both lines read `settingNumber('ogre.wrongfoot_open_s')` now. MEASURED on this main: tsc exit 0, the folder's tests pass. Not measured by me on the trial (no trial branch is merged here).
+- One row added at the end of table Pictures of `ASSETS.md`.
+
+### Proof (`assets-src/body-la1-siege-breaker-ogre/proof/`, names holding `Ogre entry`)
+
+- From my own ride of this tree (rider none, seed 0); the committed replay waits for H's ride. Told by the rules' own state (R19).
+- The four windows at one tick of the entry (step 39549, 7 ticks in), each beside EN4-1 and FX7-1; the wide close look at 100 and 400 percent; the three sayings; the clip (MP4, 5 seconds: the warning's end, the entry from frame 58, the first Charge's tell from 119, its run from 197, its recovery from 257).
+- MEASURED on the stills: he enters at the ring's edge, 5.36 L right of the view's middle. The upright phone shows 3.65 L to each side at that tick, so on the upright phone the entry is off the screen; its still holds no Ogre. The camera is the scene's, not this package's.
+- The two strips of every key alone and the kept-keys sheet made again.
+
+### What a fresh eye would fault in the entry
+
+- motion that stutters or floats: `entry-1` is a wide low lunge and `entry-2` an upright stamp; the change is a large one in one tick.
+- does not match the approved picture: the leading arm covers the chest grate in `entry-1`.
+- a thing the picture leaves out: the stakes he breaks through are not shown bending or breaking (the level's props, Q2; an effect, Q7).
+- reads at game size: the health mark lies over the club (R12).
+
+### NOT DONE
+
+- FALLBACK, open item: whole painted keys with squash and tilt by code; no layers (three tries on the giant, none held).
+- A two-line rev on f7d52ed4 for the trial (Q1's pick to the lead): waits for the lead's word.
+- The Charge's faults of OGRE 2 stand (the two long steps read alike; poses not timed to the ground; no smear into and out of the run).
+- Q7's `bigDeathSpray` is not called (not on main). The proof from the committed replay waits for H's ride.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, OGRE 2 (the Charge runs; with the Captain's Rally strike made right; holds main 5228ca74; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 5:46 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
