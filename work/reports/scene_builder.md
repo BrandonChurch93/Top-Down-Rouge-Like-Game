@@ -3,6 +3,112 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 17: the floors' wiring (the ground's look by the land's code), R12's number, R20's listing, the gems' stand-in colours by the manager's ruling (written Dec 3, 4:02 AM MT)
+
+Branch `agent/seam-pictures` (and `agent/scene`, the same commit). It holds main 1f6cef35 (T23 LANDED), by a
+merge of my own before the lead's word of it, because 1f6cef35 held SCENE 15 and the floors' painter. It does
+NOT hold T24 (the lead: wait for T24 LANDED). Outside my folders: one doc line in `src/contracts/world.ts`,
+lent by the lead's mail of 3:06 AM ("the doc line in world.ts"): `look` of a ground is the code of the land
+the level lies in (`LA1` to `LA8`), '' where no level stands behind it. `src/data/MANIFEST.json` not moved.
+
+### What it holds
+
+- The floors' wiring (the lead's word T22 LANDED, 3:15 AM MT).
+  - `model.ts`: the ground's item carries `look` = the code of the land the run's level lies in, read from
+    `state.meta.start.level` through `parseLevelId` and the data's `levels` (`landCodeOf`, lands.ts). A land
+    the data lacks throws by its number.
+  - `table.ts`: the ground's row lays the land's stand-in floor (`landFloorParts`, lands.ts) for every land
+    after the first, and Phase 1's ground for the first land and for '' (a ground with no level behind it).
+    An unknown code throws by name. `GROUND_LOOKS` is the list of the lands' codes; `casesOf('ground')` is
+    one case a land; `DRAW_TABLE.ground.standIns` is one stand-in a land, in the same order.
+  - `standins.ts`: `STAND_INS` is the stand-ins of every level and then the seven of the lands
+    (`level.ground.LA2` to `level.ground.LA8`), at the end, so that `pipeline/parts.mjs` and
+    `parts/PARTS.json` stay as they are (MEASURED: `node pipeline/parts.mjs --check` PASS, 2,310 stand-in
+    parts; `tests/tools/parts.test.ts` green). `STAND-INS.md` regenerated from the list.
+  - `standInIdsLeft()` drops the ground's stand-ins land by land: a painter named for `('ground', 'LA5', '')`
+    takes `level.ground.LA5` off the list and no other's. A painter named for `('ground', ANY, ANY)` answers
+    for every land: that is what `src/world/floors/index.ts` l.33 does on main, so today it would lay LA1's
+    painted ground under every land. Told to the floors' painter (Q2): name the floor for `LA1` alone.
+  - `dev/lands.ts` no longer overrides the table: it writes the land's code into the demo state's level
+    id, so the dev page and its stills run through the wiring itself.
+- R12's damage number (the lead's mail of 3:45 AM: "the number is F's, SCENE 17"). Since SCENE 16 a number
+  over a painted body with a health mark starts clear of the mark's top. New: over a painted body with no
+  health mark (a regular, a helper) it starts clear of the body's drawn top (`drawnHeightL`, the plan's
+  table BALANCE-feel l.233 to l.242), where over a stand-in's disk it starts at the blow's place as before.
+- R20 (the giants' painter's ask, the lead's mail of 3:45 AM): a dead giant or boss stays on the scene's
+  list past the regular's time. `deadBodyListedTicks(form)` in `bodies.ts`: a regular as before (the longest
+  death of the plan's clip table); a body of a fight (`FIGHT_FORMS`: giant, boss; a lord's body has the form
+  boss) for `lord_death_s`. That is a PICK and a stand-in: the plan gives a boss 0.12 s of hitstop and 1.0 s
+  of fall (ENEMIES-bosses.md l.223, l.231, STATED) and the data names neither yet (R21, DV17); the lord's
+  3.0 s (STATED, ENEMIES-lords.md l.892) covers both, and a painter draws nothing once its own death is
+  spent. To undo when R21's names are in the data: their sum for a giant and a boss.
+- The gems (HIS RULING: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 2, "F: the stand-in
+  colours follow the data"). The data names no colour of a gem but its edge (`gem_edge_rgb`; `gem_tier_breaks`
+  is the two breaks alone: MEASURED by reading `src/data/settings.json`). The stand-in's three colours are
+  now cyan, violet, emerald, small to large, in `standin-style.ts`, cited as his ruling; the pink large gem
+  and the green middle gem are gone. The shape stays one diamond a tier: the three shapes are the painted
+  gems'. If DV17 brings the colour words into the data, the stand-in reads them then.
+
+### MEASURED
+
+- `npm test` (the whole of it, run on the tree of commit a67fdcfb, 3:54 to 4:01 AM MT; this report file was
+  laid in after the run and is the only thing changed since): exit 0; 242 test files, 241 passed, 0 failed,
+  1 skipped; 3,222 tests passed, 0 failed, 43 skipped; `tsc --noEmit` clean inside it.
+- `npm run build`: exit 0; dist/ holds 703 files, 18,241,746 bytes; 0 paths that are not relative; 0 outside
+  addresses that could be loaded.
+- The scene's own tests (`npx vitest run tests/scenes/level/`): 21 files, 141 tests passed, 0 failed; with
+  `tests/tools/parts.test.ts`: 158 passed. New: `land-ground.test.ts` (7 tests), `gems.test.ts` (2), two in
+  `seam-bodies.test.ts` (R20), one in `seam-marks.test.ts` (R12's number); `standins.test.ts` lets an id end
+  in a land's code only where the data holds that code and the line is one of the lands' stand-ins.
+- Six controls, each a line of the source broken, the scene's tests run red, the file put back and compared
+  (`cmp`): the ground with no land (4 tests red); every land laying LA2's floor (2 red); the ground's
+  stand-ins leaving only all at once (1 red); a dead boss listed as a regular (2 red); no lift over a painted
+  body with no bar (1 red); a pink large gem (1 red). All six restored.
+- Stills (`node src/scenes/level/dev/lands-still.mjs --windows wide`; `--windows phoneUpright --lands
+  LA2,LA5,LA8`), under `out/work/scene/lands/`, each seen by me; sha256 first 16 from the files:
+  LA1-wide c90a6933a076b895, LA2-wide c2cbccca77102e19, LA3-wide aa3815cd6e6dfb1b, LA4-wide 92556c9ee0bc356a,
+  LA5-wide 79e81304c41161bf, LA6-wide 302af3c2d33bd632, LA7-wide 3db1fcdad074e421, LA8-wide d458c2966916ffc7,
+  LA2-phoneUpright 1a7be03cbd30b120, LA5-phoneUpright 8128fd853b85d953, LA8-phoneUpright 35edcf2c22947d70.
+  What I see: the same demo scene on eight grounds. LA1 the green of Phase 1 with tufts; LA2 a dark grey
+  floor with dark roots and tufts; LA3 brown with dark pools and reeds; LA4 orange sand with level ripples;
+  LA5 pale blue-grey with white drifts and thin dark cracks; LA6 dark basalt with a square grid of joints
+  and orange embers; LA7 deep green moss with pale dots; LA8 pale marble with square joints and faint gold
+  rings and stars. The three gems at the top left are cyan, violet and green, small to large.
+  Faults seen: on LA4, LA5 and LA8 (the pale grounds) the pale tells (the orange disks, the cream sector, the
+  white trace lines) and the white elite stand weakly against the ground; the barrel at the right is half
+  under a hit's number (an old fault of the demo's layout); on the upright phone the demo's ring is wider
+  than the view and is cut at both sides (the demo's layout, not the floor). LA2's ground reads as grey,
+  not as a forest's green: it is the plan's median ground of the land, as its table gives it.
+
+### PICKS
+
+One new: `src/scenes/level/bodies.ts` l.118, `deadFightBodyListedS` (R20's listing by `lord_death_s` until
+R21's names). MEASURED by `node tools/picks.mjs` (work/PICKS.md put back after, not committed): 43 in my
+folders, of 435 in 127 files on this tree.
+
+### NOT DONE, and why
+
+- R19 (the fight's body carries state, until, card, first): not in this rev. On this tree the fight's state
+  is only in `state.boss.own`, the boss's own bag, which the scene does not read. CONTRACT 3 brings the typed
+  ways (`BossFight.pose`, `Enemy.act` with state, since, until, card): on main with T24. MEASURED by
+  `git grep` on origin/trial/t24 (2a4755c1): nothing under `src/sim/boss/` writes `pose` on the fight or
+  `act` on a body yet, so after T24 the scene's read gives "absent" until J writes them. `first` (the first
+  loop's extra tell) has no word in CONTRACT 3: a need, or a painter reckons it from `until - since` against
+  the card's own tell. SCENE 18 takes R19 with CONTRACT 3's lines, on T24 LANDED.
+- Rule 5 of addendum 009 (a decal the Arena line puts outside the rim is not drawn inside a lord's locked
+  ring): not built. This corrects my SCENE 16 mail, which said it was taken into the floors' wiring. The
+  rule's own bound is "if today's fields seed no such decal, nothing is built": the rules' fields seed no
+  decal. Of the stand-in floors' marks only LA6's embers and loose cracks are near what l.466 names (STATED;
+  the stand-ins of LA7 and LA8 have no pool, l.555, l.655). To build it for a painted floor the ground's item
+  must carry the lord's locked ring, and the scene must tell a lord's fight: CONTRACT 3's `BossFight.role`
+  ('lord') is the typed word, written by nobody on trial/t24 (MEASURED, same grep). My pick: after T24, on
+  the lead's leave for the doc line, the ground's item carries the locked ring of a fight whose `role` is
+  'lord', in a named field, and Q2's floor and my stand-in keep those decals out of it.
+- The kind `health` and the painted digits: wait on the marks' painter (Q6) with Q8's pieces (the lead's
+  ruling of 3:45 AM).
+- The props' feed: `propsInView(view)` comes with WORLD 3 (Q1's mail of 3:52 AM); read when it is on main.
+- CONTRACT 3's lines (dev/ride.ts, model.test.ts, `clearedAt` typed, `part`, `child`, `propBroken`): on T24.
+
 ## SCENE 16: the way out for the scene's signals, the show of a prop a lord's ring cleared (addendum 009), R11, R12, R14 to R18, the dev test's mend, the war chest's row (written Dec 3, 3:39 AM MT)
 
 Branch `agent/seam-pictures` (and `agent/scene`, the same commit). It holds main fa0ae7a1 (T22 LANDED), by a
