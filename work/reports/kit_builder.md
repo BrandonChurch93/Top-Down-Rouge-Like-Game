@@ -2,6 +2,88 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## The icons, counted (the lead's asking of Dec 3, 2026, 9:15 AM MT); MEASURED, no build
+
+Read: every `icon` of every layout of `src/ui/layouts/` (47 screens, every family and Text size), the slicing record's rows (`research/round7/compose/parts/parts.json`), and `git ls-tree -r --name-only origin/main references/kit/` (268 names). Written Dec 3, 2026, 9:20 AM MT.
+
+- THREE NUMBERS. The carried layouts hold **68** icon names (67 `icon.*` and one that is a file's path, below). The kit has a row for **17** on `87d038f1` (the names its own five screens ask, and the bound ones) and for **25** in rev 2, held local (Pause's screen and the two taken ahead). **60** have a painted file under `references/kit/` (59 by the record's row, 1 by its own name).
+- THE 8 WITH NO PAINTED FILE: `icon.arrow`, `icon.plus` (no row of the record; the kit lacks them); `icon.close`, `icon.guide_arrow` (the kit's two kept takes); `icon.boss_skull` (the record's placeholder; bound to the kit's large skull); `icon.resume`, `icon.restart`, `icon.quit` (the record's placeholders; Pause's three takes, kept as pieces, not approved).
+- WHOSE THE RING SQUARE IS: a missing row of the kit's, mine. The ring is the composer's stand-in (`src/ui/compose.ts` l.398 to l.401, "every other icon is a ring until the kit's icons are cut"), laid for an icon alone in its box only where `cut(icon)` is not true (`src/app/game.ts` l.276: the register holds no row of that name); the square is the plate of a piece the register lacks. The kit took an icon only when one of its own screens asked it, so on `87d038f1` 51 of the 68 names have no row, 46 of them with a painted file in the references. THE CURE, no generated picture: every icon a carried layout names is asked, as every state is since rev 1.
+- NOT THE KIT'S (R58, the composer's): an icon beside words lays no box and no ring (`src/ui/compose.ts` l.393), so a row of the kit's does not show there. MEASURED: 24,474 elements hold an icon alone, 6,308 an icon beside words (26 names; `icon.coin` 4,136 of them).
+- A LAYOUT THAT NAMES A FILE: `main_menu` (12 elements, `view_victory_*`) holds `"icon": "references/kit/parts/redraw/seal.seal.png"`, a path where a name belongs. The record's row for that file is `seal`. The layouts are G's and the record's; named to the lead.
+- `icon.arrow` AND `icon.plus` IN THE LAYOUTS' OWN COMPOSED ART: both are drawn by the compose tool's code (`research/round7/compose/icons.json`, glyphs `arrow` and `plus`: two strokes each, in the label's colour), not painted. `research/round7/compose/gallery/codex_armoury/early_computer.webp` (1920 x 1080): the plus at 1328, 559, 28 x 28 and the arrow at 1486, 559, 28 x 28, between the recipe's tiles (the layout's boxes 330, 344 and 488, 344 inside `detail` at 998, 215). `resume_panel` (`discard_prompt`, `incompatible`; the open mark of the Resume card, `button.iconbox`, 56 x 56 at 768, 377 on the computer): NONE in sight; the panel lies over it in the five composed pictures looked at (`incompatible` in the four windows, `discard_prompt` on the computer).
+
+| Icon | Elements (screens) | The references' file | Held by the kit |
+|---|---|---|---|
+| `icon.padlock` | 18,481 (11) | `references/kit/parts/redraw/icon.padlock.png` | rev 2, local |
+| `icon.coin` | 4,424 (26) | `references/kit/parts/redraw/icon.coin_stack.png` | rev 1 |
+| `icon.back` | 1,531 (21) | `references/kit/parts/redraw/icon.back.png` | rev 2, local |
+| `icon.pause` | 611 (22) | `references/kit/parts/redraw/icon.pause.png` | rev 1 |
+| `icon.turn_left` | 443 (6) | `references/kit/parts/redraw/icon.turn.png` | rev 2, local |
+| `icon.gear` | 360 (10) | `references/kit/parts/redraw/icon.gear.png` | rev 2, local |
+| `icon.tick` | 334 (7) | `references/kit/parts/redraw/icon.tick.png` | no |
+| `icon.warning` | 288 (6) | `references/kit/parts/redraw/icon.warning.png` | no |
+| `icon.horse.gold` | 207 (4) | `references/kit/parts/redraw/icon.horse.gold.png` | no |
+| `icon.book` | 207 (4) | `references/kit/parts/redraw/icon.book.png` | no |
+| `icon.skip` | 192 (5) | `references/kit/parts/redraw/icon.skip.png` | rev 1 |
+| `icon.banish` | 168 (3) | `references/kit/parts/redraw/icon.banish.png` | rev 1 |
+| `icon.castle` | 156 (4) | `references/kit/parts/redraw/icon.menu.castle.png` | no |
+| `icon.crossed_swords` | 156 (4) | `references/kit/parts/redraw/icon.menu.crossed_swords.png` | no |
+| `icon.close` | 138 (4) | NONE (no record row; the kit's kept take t2, `binds.json`) | rev 1 |
+| `icon.element.fire` | 120 (1) | `references/kit/parts/redraw/icon.element.fire.png` | no |
+| `icon.element.storm` | 120 (1) | `references/kit/parts/redraw/icon.element.storm.png` | no |
+| `icon.element.steel` | 120 (1) | `references/kit/parts/redraw/icon.element.steel.png` | no |
+| `icon.element.frost` | 120 (1) | `references/kit/parts/redraw/icon.element.frost.png` | no |
+| `icon.element.holy` | 120 (1) | `references/kit/parts/redraw/icon.element.holy.png` | no |
+| `icon.element.blight` | 120 (1) | `references/kit/parts/redraw/icon.element.blight.png` | no |
+| `icon.horseshoe` | 104 (3) | `references/kit/parts/redraw/icon.horseshoe.png` | rev 1 |
+| `icon.arrow` | 102 (2) | NONE (no record row; the compose tool draws it by code, `research/round7/compose/icons.json`) | no |
+| `icon.horseshoe.ink` | 96 (3) | `references/kit/parts/redraw/icon.horseshoe.png` (a copy by code of `icon.horseshoe`) | rev 1 |
+| `icon.reroll.light` | 96 (3) | `references/kit/parts/redraw/icon.reroll.png` (a copy by code of `icon.reroll`) | rev 1 |
+| `icon.hold` | 84 (2) | `references/kit/parts/redraw/icon.hold.png` | rev 1 |
+| `icon.plus` | 78 (1) | NONE (no record row; the compose tool draws it by code, `research/round7/compose/icons.json`) | no |
+| `icon.hold.light` | 72 (2) | `references/kit/parts/redraw/icon.hold.png` (a copy by code of `icon.hold`) | rev 1 |
+| `icon.hits_taken` | 72 (5) | `references/kit/parts/redraw/icon.stat.hits_taken.png` | rev 2, local |
+| `icon.boss_skull` | 72 (5) | NONE (the record's placeholder `research/round7/compose/parts/icon.boss_skull.webp`; bound to the kit's skull `references/kit/parts/redraw/icon.skull.large.png` by `binds.json`) | rev 1 |
+| `icon.stat.hourglass` | 72 (2) | `references/kit/parts/redraw/icon.hourglass.png` | rev 1 |
+| `icon.skull.large` | 72 (2) | `references/kit/parts/redraw/icon.skull.large.png` | rev 1 |
+| `icon.stat.level` | 72 (2) | `references/kit/parts/redraw/icon.level_star.png` | rev 1 |
+| `icon.reroll` | 72 (2) | `references/kit/parts/redraw/icon.reroll.png` | rev 1 |
+| `icon.restart` | 57 (5) | NONE (the record's placeholder `research/round7/compose/parts/icon.restart.webp`; Pause's take, kept as a piece, not approved) | rev 2, local |
+| `icon.resume` | 54 (5) | NONE (the record's placeholder `research/round7/compose/parts/icon.resume.webp`; Pause's take, kept as a piece, not approved) | rev 2, local |
+| `icon.quit` | 54 (5) | NONE (the record's placeholder `research/round7/compose/parts/icon.quit.webp`; Pause's take, kept as a piece, not approved) | rev 2, local |
+| `icon.guide_arrow` | 48 (3) | NONE (no record row; the kit's kept take t1, `binds.json`) | rev 1 |
+| `icon.land_badge.flame` | 48 (1) | `references/kit/parts/redraw/icon.land_badge.flame.png` | no |
+| `icon.achievement.dawnbringer` | 42 (1) | `references/kit/parts/redraw/icon.achievement.dawnbringer.png` | no |
+| `icon.achievement.rider_of_every_beast` | 42 (1) | `references/kit/parts/redraw/icon.achievement.rider_of_every_beast.png` | no |
+| `icon.achievement.unbroken_oath` | 42 (1) | `references/kit/parts/redraw/icon.achievement.unbroken_oath.png` | no |
+| `icon.achievement.forge_master` | 42 (1) | `references/kit/parts/redraw/icon.achievement.forge_master.png` | no |
+| `icon.achievement.bound_in_union` | 42 (1) | `references/kit/parts/redraw/icon.achievement.bound_in_union.png` | no |
+| `icon.achievement.unscathed` | 42 (1) | `references/kit/parts/redraw/icon.achievement.unscathed.png` | no |
+| `icon.achievement.all_six_ablaze` | 42 (1) | `references/kit/parts/redraw/icon.achievement.all_six_ablaze.png` | no |
+| `icon.achievement.slayer_of_hosts` | 42 (1) | `references/kit/parts/redraw/icon.achievement.slayer_of_hosts.png` | no |
+| `icon.achievement.keeper_of_the_bestiary` | 42 (1) | `references/kit/parts/redraw/icon.achievement.keeper_of_the_bestiary.png` | no |
+| `icon.stat.damage` | 39 (3) | `references/kit/parts/redraw/icon.stat.sword.png` | no |
+| `icon.stat.health` | 39 (3) | `references/kit/parts/redraw/icon.stat.heart.png` | no |
+| `icon.stat.armour` | 39 (3) | `references/kit/parts/redraw/icon.stat.shield.png` | no |
+| `icon.stat.healing` | 39 (3) | `references/kit/parts/redraw/icon.stat.leaf_drop.png` | no |
+| `icon.stat.attack_speed` | 39 (3) | `references/kit/parts/redraw/icon.stat.crossed_swords.png` | no |
+| `icon.stat.area` | 39 (3) | `references/kit/parts/redraw/icon.stat.sun_ring.png` | no |
+| `icon.stat.mount_speed` | 39 (3) | `references/kit/parts/redraw/icon.stat.horseshoe.png` | no |
+| `icon.stat.pickup` | 39 (3) | `references/kit/parts/redraw/icon.stat.magnet.png` | no |
+| `icon.stat.xp` | 39 (3) | `references/kit/parts/redraw/icon.stat.blue_gem.png` | no |
+| `icon.stat.gold` | 39 (3) | `references/kit/parts/redraw/icon.stat.pouch.png` | no |
+| `icon.single.winged_heart` | 39 (3) | `references/kit/parts/redraw/icon.single.winged_heart.png` | no |
+| `icon.single.card_pair` | 39 (3) | `references/kit/parts/redraw/icon.single.card_pair.png` | no |
+| `icon.single.chest` | 39 (3) | `references/kit/parts/redraw/icon.single.chest.png` | no |
+| `icon.land_badge.tower` | 36 (1) | `references/kit/parts/redraw/icon.land_badge.tower.png` | no |
+| `icon.crown` | 36 (1) | `references/kit/parts/redraw/icon.crown.crown_t1.png` | no |
+| `icon.banish.light` | 36 (1) | `references/kit/parts/redraw/icon.banish.png` (a copy by code of `icon.banish`) | rev 1 |
+| `icon.controller_lost` | 22 (1) | `references/kit/parts/redraw/icon.controller_lost.png` | no |
+| `references/kit/parts/redraw/seal.seal.png` | 12 (1) | `references/kit/parts/redraw/seal.seal.png` (the name is the file; the record's row `seal` holds it) | no |
+| `icon.laurel_padlock` | 9 (1) | `references/kit/parts/redraw/icon.laurel_padlock.png` | no |
+| `icon.tick.dark` | 5 (1) | `references/kit/parts/redraw/icon.tick.png` (a copy by code of `icon.tick`) | no |
+
 ## KIT 6 rev 1 (the two tiles and the states that told a lie) and the table the lead asked
 
 By the lead's order of Dec 3, 2026, 9:04 AM MT on G3's measure (7b2aa78d, STATED by G3: 46,571 elements name one of 60 parts with no row; 12,525 elements in 15 pairs name a part with a row in a state the row has no part for). Rev 1 is the tiles (KIT WELLS, below) and the states. Pause is not in it.
