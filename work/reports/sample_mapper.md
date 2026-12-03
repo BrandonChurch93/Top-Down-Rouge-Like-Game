@@ -6,6 +6,28 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 3b, Dec 3, 2026, 11:09 AM MT: rev 3 on main's T31 and ENEMIES 14b (merges alone, no file of mine changed but this one)
+
+By the lead's mail of 11:02 AM MT: rev 3 (2aa2e9ba) merged with origin/main (34a176cf, which holds
+T31's 2b954df4; merge ece9d702) and with ENEMIES 14b (b1c9b170; merge af50af12). `src/data/MANIFEST.json`
+not moved by me: it is origin/main's, byte for byte (MEASURED, `git diff --quiet origin/main HEAD`).
+One conflict, in this file: main held the copy of LORD 5-8 8; this branch's copy is kept whole, and
+every line of main's copy stands in it (MEASURED, a line-by-line look: 0 lines of main's missing).
+No file of the rule changed: formation.ts, glamour.ts, their tests and M9 rows and land-calls.test.ts
+are as in rev 3 (MEASURED, `git diff --name-only 2aa2e9ba HEAD` on those seven paths: none).
+
+### MEASURED (this sandbox, the clone at af50af12, niced, 11:06 to 11:09 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 100 files, 1,607 passed, 0 failed, 0 skipped. The M9 line:
+  with a ground mark 26 (the list's 26), without 9 (the list's 9), 35 cards played, 0 not built.
+- `npm run build`: exit 0 (dist: 2,782 files).
+- The rule-offs were not run again on this tree: the 68 of rev 3 stand as measured on rev 2's tree.
+- No whole `npm test` of mine beside trial t32: the trial in a fresh clone is the judge.
+- NOT DONE, as in rev 3: no test plays a file the real director sent (ENEMIES 15 was not on origin at
+  11:05 AM MT).
+
 ## LAND RULES 7-8 rev 3, Dec 3, 2026, 10:45 AM MT: Geometric Formation (LA8), the Acolytes' file: its march, its release, its bracket
 
 Branch agent/land-rules-78, on rev 2 (01b12cf3) and a merge of ENEMIES 14 (d14b3d24, merge 73b8e38d).
