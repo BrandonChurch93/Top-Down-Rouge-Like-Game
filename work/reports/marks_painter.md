@@ -1,7 +1,65 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed about 9:40 AM MT (428 working minutes).
+
+## MARKS 9 (Dec 3, 2026, 9:13 to 9:40 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
+
+Branch `agent/world-marks`, over the merge of origin/main d2f4fe5b (23b59d23, the lead's mail of 9:13 AM MT).
+
+- THE SEAM (seam.ts): `MarkSink`, `sinkOf` and the cast of `wash` are gone: the contract names `wash` (R28)
+  and `flashing` on main since T30, and paint.ts reads `sink.wash` itself. `markOf` and its cast stay until
+  SCENE 27 (t31) brings `WorldItem.mark`.
+- FLASHING (numbers.ts `flashes(word)`, paint.ts at the stroke): the strike's rim accent is laid by the word
+  of `flashing` the sink hands (game-plan/GAME-PLAN-settings.md l.36), and by the setting's own start where
+  no sink hands one, as before. Test: with `reduced` and with `off` on the sink the first live tick is the
+  steady outline part for part; with `on` it wears the bright rim. `PaintNumbers.accent` is gone.
+- A READER OF Hazard.shape TAKES AnyShape (the lead's mail of 9:13 AM MT): the painters read no shape of the
+  rules (they read the scene's items). The two dev readers do: dev/proof.mjs measures a box's long side as
+  well as a capsule's; dev/on-floor.ts lays a box's lane too (typed AnyShape). ticks.mjs keyed every kind
+  already. STATED for the box (no card of this ride lays one); the capsule's way MEASURED (the stills below).
+- THE GOLD CUE OF AN ELITE GOING OFF (paint.ts `going`, `GOING_LOOK`; numbers.ts `GOING`, `eliteRadiusL`;
+  index.ts, a fifth row `ring`/`going` for every form). It was this part's request 10 (kit/REQUESTS.md R36),
+  on main since T30 as an item of its own. The plan words it and no approved picture shows it:
+  game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the nearest edge with a gold departure cue (LR70)",
+  l.18 "a gold edge arrow ... (LR70; never danger crimson, never the boss horn)", ENEMIES-bosses.md l.71.
+  PICK 15: two open arrow heads ahead of him, pointing the way he goes; each a gold line with a dark line
+  outside it, in the two colours of the elite rim read by name from src/world/bodies/plan.ts (`eliteRim`);
+  never closed, no wash, no countdown, steady (nothing flashes; the same at every `t`). They are laid from
+  the middle of his painted body (he stands on his point and is as long as the class Elite is drawn,
+  `drawnLengthL`, for the plan's elite radius `enemy_elite_body_radius_L`), the first wholly beyond its half
+  length whatever the way: over his head when he goes up, beside him when he goes to a side. A first take
+  measured from his point lay on the head of an elite going up (seen on the still of step 18280) and had a
+  dark line three times its gold: both cured before this rev. The shares of his radius (step, arm) and of
+  the line (2.5 and 0.5 dark edges) are paint alone, named in `GOING`. To undo: the row of index.ts; the
+  scene's stand-in comes back by itself (table.ts l.1035).
+  Tests (5): the painter of both elite forms and of no other look of the row; only the rim's gold and dark,
+  whole strength, no colour of the three danger palettes, every dark laid before the first gold; every
+  corner of every line beyond his body's half length and ahead of it along his way, for six ways; the tip on
+  his way; the same at every `t` and moment, nothing for no radius; it grows with his radius and keeps its width.
+- PROOF, new (assets-src/marks/proof/, own ride on main d2f4fe5: `node bots/run.mjs --level LA1.1 --seeds 1
+  --rider none`, equal at 120 of 120 checkpoints; the ride of 7fcf987 is refused on this data set, as it must
+  be): the still of step 18280 (two elites going off at the Giant Boar Raider's warning, their cues painted);
+  the pair of that step, the scene's stand-in left and the painted cue right at 300%; the stills of step
+  39880 (Breaker Charge tell) and 39916 (its first live tick, the bright rim). The 20 pictures and the clip
+  of MARKS 7 (own ride on main 7fcf987) stand beside them and were NOT made again: nothing of the danger
+  marks' paint changed, and DV21 (t31) moves the data set once more.
+  What a fresh eye would fault in the cue (kit/FAULTS.md kinds; no number, rule 6): flat paint with a hard
+  edge beside painted bodies (it is a line by code, as the elite rim is); on the pale dirt of LA1 the gold is
+  held by its dark line alone; over a crowd it lies on other bodies (the contract lays it over the bodies).
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the five paths
+(tests/world/marks, engine-math, no-clock, doorways/rights, world/index): 7 files, 162 passed, 0 failed,
+0 skipped (the marks' own 4 files: 141 passed); because a new row is registered at boot, also
+`npx vitest run tests/scenes tests/world tests/capture`: 70 files, 819 passed, 0 failed, 4 skipped;
+`npm run build` exit 0, 2,708 files, 69,386,323 bytes; `npm run mark-floor -- --check` PASS LA1 3.84:1 in
+colour, 3.84:1 in grey, 98.6%; PASS LA8 6.27:1, 6.25:1, 100.0%; LA2 not in the list; `npm run marks` PASS
+195 pictures.
+
+NOT DONE: the whole proof on this main (after T31 LANDED, with the data set of DV21 and `item.mark`: then the
+round `boltLine` line and the square Clamp box and Fissure strip on real cards); `markOf`'s cast; the LA2
+contrast screen; the cue of an elite that comes back ("a gold edge cue", ENEMIES-bosses.md l.71) has no item
+of the scene yet, and the cue is not held against a floor by `npm run marks`' kind of measure.
 
 ## MARKS 8 (Dec 3, 2026, 8:22 to 8:29 AM MT): only a Bolt line is round; a Clamp box and a Fissure strip are rectangles, read from the data
 

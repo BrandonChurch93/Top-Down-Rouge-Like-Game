@@ -6,10 +6,11 @@ import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, flashes, paintLook } from '../../../src/world/marks/numbers';
-import { ENTRY_LOOK, arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import { ACCENT_TICKS, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook } from '../../../src/world/marks/numbers';
+import { ENTRY_LOOK, GOING_LOOK, arena, going, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { count, grid, item, outside, recorder, type Part } from './raster';
+import { count, grid, inPart, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
 const o = n.outsetL;
@@ -366,10 +367,10 @@ describe('the rows', () => {
     expect(count(at(0.2), 0, 0)).toBe(0);
   });
 
-  it('registers its four rows through the seam, and a second call changes nothing', () => {
+  it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
-    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(4);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*']);
+    expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*', 'ring|going|*']);
     try {
       installMarks();
       installMarks();
@@ -712,5 +713,102 @@ describe('the ends of a lane by the kind of its printed footprint', () => {
     expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
     expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
     expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
+  });
+});
+
+// The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`; kit/REQUESTS.md
+// R36; game-plan/ENEMIES-elites.md l.19 "a gold departure cue (LR70)", l.18 "never danger crimson").
+describe('the gold cue of an elite going off', () => {
+  const rim = eliteRim();
+  const cue = (over: Partial<WorldItem> = {}): WorldItem => item('ring', { look: GOING_LOOK, form: 'elite', x: 3, y: 4, size: 0.5, angle: 0.7, facing: 1, t: 0.2, ...over });
+  const laid = (it: WorldItem, now?: number) => {
+    const rec = recorder(1 / 32, now);
+    going(it, rec.sink);
+    return rec.parts;
+  };
+
+  it('is the painter of the row for both of the elites\' forms, and of no other look of the row', () => {
+    try {
+      installMarks();
+      for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(going);
+      expect(lookFor('ring', 'heal', 'elite')).toBeNull();
+    } finally {
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
+    }
+  });
+
+  it('is the elite rim\'s gold with its dark outside, whole strength, and no colour of a danger', () => {
+    const parts = laid(cue());
+    expect(parts.length).toBe(GOING.heads * 2 * 2);
+    expect(new Set(parts.map((p) => p.colour))).toEqual(new Set([rim.darkRgb, rim.goldRgb]));
+    for (const p of parts) expect([p.shape, p.alpha]).toEqual(['box', 1]);
+    for (const palette of ['default', 'red_green', 'blue_yellow']) {
+      for (const c of Object.values(dangerPalette(palette))) expect([rim.goldRgb, rim.darkRgb]).not.toContain(c);
+    }
+    // Every dark line is laid before the first gold one; a gold line is thinner and shorter than its dark.
+    const firstGold = parts.findIndex((p) => p.colour === rim.goldRgb);
+    expect(parts.slice(0, firstGold).every((p) => p.colour === rim.darkRgb)).toBe(true);
+    expect(parts.slice(firstGold).every((p) => p.colour === rim.goldRgb)).toBe(true);
+    for (let i = 0; i < firstGold; i++) {
+      const d = parts[i]!;
+      const g = parts[firstGold + i]!;
+      expect(g.rot).toBe(d.rot);
+      expect(g.sy).toBeLessThan(d.sy);
+      expect(g.sx).toBeLessThan(d.sx);
+      expect(g.sy).toBeGreaterThan(0);
+    }
+  });
+
+  it('points the way he goes, ahead of his painted body and clear of it, whatever the way', () => {
+    for (const angle of [0, 0.7, Math.PI / 2, Math.PI, -Math.PI / 2, -2.1]) {
+      const it0 = cue({ angle });
+      const parts = laid(it0);
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      // His painted body stands on his point: its half length, and its middle.
+      const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * it0.size / 2;
+      const mx = it0.x;
+      const my = it0.y - half;
+      let across = 0;
+      let furthest = 0;
+      for (const p of parts) {
+        // The four corners of every line lie beyond his body's half length, and ahead of it along his way.
+        for (const [a, b] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] as const) {
+          const cx = p.x + Math.cos(p.rot) * a * p.sx - Math.sin(p.rot) * b * p.sy;
+          const cy = p.y + Math.sin(p.rot) * a * p.sx + Math.cos(p.rot) * b * p.sy;
+          expect(Math.hypot(cx - mx, cy - my)).toBeGreaterThan(half);
+          const along = (cx - mx) * ux + (cy - my) * uy;
+          expect(along).toBeGreaterThan(half);
+          furthest = Math.max(furthest, along);
+        }
+        across += (p.x - mx) * -uy + (p.y - my) * ux;
+      }
+      // The two arms of a head lie evenly to the two sides of his way.
+      expect(Math.abs(across)).toBeLessThan(1e-9);
+      // A head points his way: the furthest paint along his way lies on the line of his way, and none beyond.
+      const px = mx + ux * (furthest - 1e-6);
+      const py = my + uy * (furthest - 1e-6);
+      expect(parts.some((p) => inPart(p, px, py))).toBe(true);
+      expect(parts.some((p) => inPart(p, mx + ux * (furthest + 1e-3), my + uy * (furthest + 1e-3)))).toBe(false);
+      // No head is far from him: the last lies within two of his body's lengths of its middle.
+      expect(furthest).toBeLessThan(half * 4);
+    }
+  });
+
+  it('is steady: the same at every share of his going and at every moment; nothing for no radius', () => {
+    const base = laid(cue({ t: 0 }), 100);
+    expect(laid(cue({ t: 0.5 }), 100.5)).toEqual(base);
+    expect(laid(cue({ t: 1 }), 731)).toEqual(base);
+    expect(laid(cue({ form: 'namedElite' }))).toEqual(base);
+    expect(laid(cue({ size: 0 }))).toEqual([]);
+  });
+
+  it('grows with his radius and keeps the line\'s width', () => {
+    const small = laid(cue({ size: 0.4 }));
+    const big = laid(cue({ size: 0.8 }));
+    small.forEach((p, i) => {
+      expect(big[i]!.sy).toBe(p.sy);
+      expect(big[i]!.sx).toBeGreaterThan(p.sx);
+    });
   });
 });
