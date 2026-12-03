@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, DataId, Departure, Enemy, Hazard, LevelId, NextIds, RunStart, SharedStatus, State } from './types';
+import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, RunStart, SharedStatus, State } from './types';
 
 /** What makeState may be told beside the start, the seed and the cap row. */
 export interface MakeStateOptions {
@@ -139,15 +139,31 @@ export function sharedStatus(enemy: Enemy): SharedStatus {
 
 /**
  * Revision 1: note that a body left the field (state.departed), on the tick it is marked gone. `credit` as
- * the event enemyKilled says it: true for a kill the rider earned, false for any other leaving.
+ * the event enemyKilled says it: true for a kill the rider earned, false for any other leaving. `helper` is
+ * filled from the body: its form is 'helper' (a boss's or a lord's helper, whichever module owns it).
  */
 export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapon: DataId | null): Departure {
   const record: Departure = {
     enemyId: enemy.id, body: enemy.body, form: enemy.form, owner: enemy.owner, tick: state.clock.tick,
-    credit, weapon, pos: { x: enemy.pos.x, y: enemy.pos.y },
+    credit, helper: enemy.form === HELPER_FORM, weapon, pos: { x: enemy.pos.x, y: enemy.pos.y },
   };
   state.departed.push(record);
   return record;
+}
+
+const HELPER_FORM: EnemyForm = 'helper';
+
+/**
+ * Revision 1: which of the three kinds a leaving is (KillKind), from an `enemyKilled` event or from a
+ * Departure: a removal when `credit` is false; else a helper's kill when the body is a helper; else a true
+ * kill. The one place that says it: the tallies of the save, the Bestiary and the achievements read this.
+ * PICK (the manager's ruling of Dec 2, 2026, 7:08 PM MT, "add `helper: boolean` beside credit"): the event's
+ * `helper` is optional in revision 1 and the form is read when it is absent, so no merged module breaks
+ * and the kind is right before an owner fills the field; the two never disagree, as both come from the form.
+ */
+export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolean }): KillKind {
+  if (!of.credit) return 'removal';
+  return (of.helper ?? of.form === HELPER_FORM) ? 'helperKill' : 'kill';
 }
 
 /** True while no world tick runs: a hand, a chest, a prompt, Pause or a freeze is open, or the run is over. */
