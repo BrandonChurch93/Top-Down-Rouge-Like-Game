@@ -23,7 +23,7 @@ import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
 import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
 import type { SettingsView } from '../ui/binders/settings';
-import { emptyKept, levelName } from '../ui/binders/g2/account';
+import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
@@ -34,6 +34,8 @@ import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
+import { NEXT } from '../ui/binders/results';
+import { landCode } from './save/index';
 import type { Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { settlementOf } from './settle';
@@ -409,6 +411,29 @@ export function createCore(options: CoreOptions): Core {
     if (push) trail.push(from);
     return 'screen';
   }
+  /** The level after a level of a land, as the data orders the land's levels; null after its last. */
+  function nextLevel(land: string, level: number): number | null {
+    const all = LANDS_KEPT.find((l) => l.code === land)?.levels.map((l) => l.level) ?? [];
+    const i = all.indexOf(level);
+    return i < 0 ? null : all[i + 1] ?? null;
+  }
+  /**
+   * Leave the ended run for the Loadout of a level. Its way back is the plan's own: the Loadout's parent is
+   * the Land view, "Returns to selected land and level, including after Next or Retry"
+   * (game-plan/GAME-PLAN-exact-rules.md l.157), whose parent is the World Map (l.155), whose parent is Main (l.154). False, with the run as it was, where this window's family
+   * holds no Loadout.
+   */
+  function toLoadout(land: string, level: number): boolean {
+    const road = ROADS.loadout;
+    if (road === undefined) return false;
+    const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
+    if (moment === null || !here.moments.includes(moment)) return false;
+    leaveRun();
+    // A parent this family holds no layout of is left out of the way back; the Loadout then returns to the one before it.
+    openTo('world_map', undefined, true, undefined);
+    openTo('land_view', { land, level }, true, undefined);
+    return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
+  }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
   function back(): Taken {
     const to = trail.pop();
@@ -550,7 +575,34 @@ export function createCore(options: CoreOptions): Core {
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
-      if (control === 'run.result.retry') { if (readsOnly()) return 'none'; store.setHasSave(true); ride(false); return 'screen'; }
+      const land = landCode(state.meta.level.land), level = state.meta.level.level;
+      // "Victory Retry opens Loadout on the same level" (game-plan/GAME-PLAN-exact-rules.md l.89, F6); "Defeat;
+      // Retry opens same level Loadout" (the same file l.110; GAME-PLAN-systems.md l.566). A page that reads
+      // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
+      if (control === 'run.result.retry') {
+        if (readsOnly()) return 'none';
+        if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
+        return 'screen';
+      }
+      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6). On a lord's level the button reads
+      // CONTINUE and "never opens a level": STAND-IN, it takes no press (src/ui/binders/results.ts).
+      if (control === NEXT) {
+        const after = land === null ? null : nextLevel(land, level);
+        if (run.end.route !== 'clear' || state.stats.lordKilled !== undefined || land === null || after === null || readsOnly()) return 'none';
+        return toLoadout(land, after) ? 'screen' : 'none';
+      }
+      // Upgrades over the results: Back "returns to the exact opener with new wallet shown" (l.174), so the
+      // ended run stays under it, as the paused run under its Settings.
+      if (control === 'run.result.upgrades') {
+        const road = ROADS.upgrades;
+        if (road === undefined) return 'none';
+        const from = { menu, menuView, trail };
+        trail = [];
+        if (!stand('upgrades', road, seen('upgrades', road, undefined), null)) { ({ menu, menuView, trail } = from); return 'none'; }
+        aside = true;
+        sounds.app('panelOpens');
+        return 'screen';
+      }
       if (control === 'run.result.main_menu') { leaveRun(); return 'screen'; }
       return 'none';
     }

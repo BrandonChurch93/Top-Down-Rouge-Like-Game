@@ -153,7 +153,7 @@ def main(argv=None):
                     else: differ.append(fn)
                 else:
                     p = os.path.join(outdir, fn)
-                    with open(p, 'w', encoding='utf-8') as f: f.write(text)
+                    with open(p, 'w', encoding='utf-8') as f: f.write(_rootless(text.encode('utf-8')).decode('utf-8'))       # a file laid names a picture from the repo, as main's files do, never from a machine's root
                     files[sc].append(p)
     if a.prove:
         for fn in differ[:20]: print(f'DIFF  {fn}')

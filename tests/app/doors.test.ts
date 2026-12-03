@@ -89,7 +89,10 @@ describe('the pack pages\' word on a run', () => {
     expect(core.state()!.run.end).not.toBeNull();
     // The results stand over the ended run: the pages are told when it is left.
     expect(said).toEqual(['runStarts']);
+    // Retry leaves the ended run for the Loadout (exact-rules l.110): the pages are told of its end there, and of the next ride at RIDE OUT.
     core.act('run.result.retry');
+    expect(said).toEqual(['runStarts', 'runEnds']);
+    core.act('menu.loadout.ride_out');
     core.step();
     expect(said).toEqual(['runStarts', 'runEnds', 'runStarts']);
     for (const control of END) { core.act(control); core.step(); }

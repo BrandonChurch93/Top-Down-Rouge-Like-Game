@@ -179,7 +179,7 @@
    "style": "button_on_gold",
    "size": 30.0,
    "scales": false,
-   "icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/seal.seal.png",
+   "icon": "references/kit/parts/redraw/seal.seal.png",
    "icon_h": 26.0,
    "text_key": "menu.main.view_victory",
    "note": "STAND-IN: the seal worn as this button's icon is the kit's `seal` without the star `seal.star.wax` that the library lays on every seal it draws: a button's icon is one picture."
