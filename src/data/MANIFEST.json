@@ -13,6 +13,12 @@
       "weaponsWithASection": 18
     },
     "differInsideThePlan": 0,
+    "enemyCardMeasures": {
+      "cards": 158,
+      "fields": 641,
+      "named": 1177,
+      "unclear": 31
+    },
     "enemyCards": {
       "behaviours": 12,
       "cards": 166,
@@ -35,6 +41,13 @@
       "sections": 50,
       "settingsNamed": 519,
       "tables": 87
+    },
+    "kitCards": {
+      "cards": 28,
+      "fields": 207,
+      "fieldsWithADuration": 57,
+      "named": 195,
+      "unclear": 2
     },
     "levels": {
       "bossBodies": 48,
@@ -60,6 +73,9 @@
     "planTableRows": 4690,
     "planTables": 370,
     "rankCards": 72,
+    "relics": {
+      "relics": 12
+    },
     "settingRowsWithNoSetting": 13,
     "settings": 1103,
     "settingsByFile": {
@@ -90,19 +106,22 @@
     "strings": 799,
     "stringsInOtherFiles": 7,
     "stringsInTextFile": 792,
-    "textsWithAnOutsideAddressDropped": 741,
+    "textsWithAnOutsideAddressDropped": 744,
     "uiFiles": 6,
     "views": {
-      "views": 7
+      "proseValues": 15,
+      "views": 15
     }
   },
-  "dataSetHash": "75e77606f179e69562d4fd7e53a9eaa80f22120e3579d92f23f1dabbad32249d",
+  "dataSetHash": "5041590c66491ffa1a9cc16ecfdbb84cc2929168389410d2875b14612c474daa",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
     "catalogue.json": "012100ca98f590c2006769311ddac383e389f147d0f6cfbb287bae843c44631f",
+    "enemy-card-measures.json": "8f83ba2242efb4a0eb124d14b86770efd7e02ad77655916922fda61ddbc8b113",
     "enemy-cards.json": "090b15461bfcc88fae509082bd54775b13e52ef49628b2b743592fe171961672",
     "first-run.json": "3902184cb08a8f3f19ab655b79676fa0fe0745ff0cc397c7b4dbd2af3722ef5c",
+    "kit-cards.json": "3bf4eaae66297dc110610335b164de05ce13015ef7332d020ba49ba74bd509b1",
     "levels.json": "8ec881b444bc963435180b041e9b8961964682969f2f18bd0b5ed9d9a6cc9a5b",
     "plan-tables/BALANCE-build.json": "6d7b5ba149e553e8760b7f3eaf3594458d2408e79738cb5adb0dd80fa4e4c9bd",
     "plan-tables/BALANCE-feel.json": "9d980e7c789cd7aae33c03d60899fbcf6ba5ae788d2339c16e29ceeb04fb5ef3",
@@ -133,20 +152,24 @@
     "provenance/boss-cards.json": "87c525fc3f79daba32bca09f45ee8362adf3a5e6f6bc54cdb22f3e9664c47a78",
     "provenance/catalogue.json": "30bd940edbb338e4921bf944434a66b9d39e7b4b22c799673a9046255189595c",
     "provenance/differ-inside-the-plan.json": "197532d24dfce225d87f63692123b86f1cf242a510da7e9f2e066ab93e155da2",
+    "provenance/enemy-card-measures.json": "c347e60f230cb66b07983b112acdfc0587deed5e604a18bef89e4df6f31121cd",
     "provenance/enemy-cards.json": "a1ae39ba5cc99adb1f2bd99d7268a511e57d4221a5a4f1cbc89ead3cc76dfb08",
     "provenance/first-run.json": "6960eefcf3239c5f65bc66059e58f9337e97fd3adb45c720ebafef8e755933c6",
+    "provenance/kit-cards.json": "2cb95f51ff9a369cab5dd4cfd3bef418642a397ef46fef9da01e5c845d88ad0e",
     "provenance/levels.json": "7191eb3e0429344dc6374af66546f46e0ce4b3d3e2a32f3b7c3e05469d904e3f",
     "provenance/not-parsed.json": "a0c6e3642ef88b24e8cba02b9180689e47fe273660b725a88999d5afc56d869a",
-    "provenance/outside-addresses.json": "7875b464d908cdf8a36bdfe1819678dcbea13b38c8a1d273675e41980e0098b0",
+    "provenance/outside-addresses.json": "e739c56f043b8d2eff51eea1a33d78d3797dee3e4b4c1cdaf57db6c5be9c12a3",
     "provenance/plan-tables.json": "598186821d0bb7af9bf714c0d25869533c36acf844067483af1745496388d1a1",
+    "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
     "provenance/settings.json": "088aea7229f91f2bef99dc8598d1d9e6dcd10dcc331107cfc888a655b7d9ab64",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
     "provenance/ui.json": "c7d05e91e28e985007bc928faab8ddce28bfcec2cf9e8db27f729fb97c35cc02",
-    "provenance/views.json": "823a67161184be780dcdcc96bdb6d8611bf9394c753a1382aec4e4bfd38621a0",
+    "provenance/views.json": "a85db0bdee9d702baba3a6b55783ed525d478ab78c3f5e5d6bc043749b4f91a5",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
+    "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
     "settings.json": "2e5ee89ff45d07cb5dd8e9ef2a769e79319ebb048aeb318b80b5ef3c0e21c0a7",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -157,17 +180,17 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
-    "views.json": "05e5187f280d555d068ec6ce7bfd3bc8a3aebd1158ad7f7113ddc873ca3d5ba6",
+    "views.json": "3bbbc0f5a0d9fc25950a1268f32c51e3b805fa28c1299204cfcabb66e2194c08",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
-  "indexTsSha256": "5dd1f94fb4a6ead300547782ada7029629f89f8635d61be5a15740dbfd4a969c",
+  "indexTsSha256": "7a0713d850dfc49ef646883d415549d13528a836c6af4cf5b5d0278103f98423",
   "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
   "notRead": [],
   "planCommit": "540d55cd",
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "4cd523323b9689c0881c105f357b42ff24a1afba70779e052419102a228e61fe",
+  "provenanceHash": "101a4a44c642ebe65e1e0e00ff17de2d40f04127f4f020a6ce755a191f40f7dd",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

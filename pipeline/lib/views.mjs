@@ -7,10 +7,14 @@ import { parseTsv, cmp } from './util.mjs';
 
 export class ViewError extends Error {}
 
+const PER_CENT = 100; // a percent is a part of a hundred: a unit, not a number of the game
 const S_PER_MIN = 60; // seconds in a minute: a unit of time, not a number of the game
 const CLOCK = /^(\d+):([0-5]\d)$/;
 const INT = /^\d+$/;
 const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * S_PER_MIN + Number(m[2]) : null; };
+const NUM = '\\d+(?:\\.\\d+)?';
+/** Numbers the plan writes as words. */
+const NUMBER_WORDS = { half: 1 / 2, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** "a, b (label); c, d (label)" : the lists of a cell and the label of each. */
@@ -148,33 +152,131 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     prov.gamblersBonesChestShift = { ...s.at, how: 'the setting\'s text: the points moved per rank from the first count of items to each other, and the odds it names for one rank, in the order written' };
   }
 
-  // 5 and after: values that stand only in the prose, by the pointers of the where file.
-  const rows = parseTsv(where.text);
-  if (rows.header.join('\t') !== 'view\tplan_file\tline_holds') throw new ViewError(`${where.path}: the header must be view, plan_file, line_holds`);
-  const pointers = {};
-  for (const r of rows.rows) {
-    const [view, planFile, holds] = r.cells;
-    if (!view || !planFile || !holds) throw new ViewError(`${where.path} line ${r.line}: three columns are needed`);
-    const file = `${planDir}/${planFile}`, md = byPath.get(file);
-    if (!md) throw new ViewError(`${where.path} line ${r.line}: the plan file ${file} is not read`);
-    const hits = [];
-    md.lines.forEach((l, i) => { if (l.includes(holds)) hits.push(i + 1); });
-    if (hits.length !== 1) throw new ViewError(`${where.path} line ${r.line}: "${holds}" stands on ${hits.length} lines of ${file}; one is needed`);
-    if (Object.hasOwn(pointers, view)) throw new ViewError(`${where.path} line ${r.line}: the view ${view} stands twice`);
-    pointers[view] = { file, line: hits[0], text: md.lines[hits[0] - 1], holds };
-  }
-  const pointer = (view) => { if (!pointers[view]) throw new ViewError(`${where.path}: no line for the view ${view}`); return pointers[view]; };
-
-  // 5. The frame stall after which the page pauses: the first measure in code marks after the words.
+  // More settings the plan keeps as text, where the words are plain. Each is read whole or the build fails.
+  const numList = (t) => t.split(', ').map(Number);
   {
-    const p = pointer('frameStallPause');
-    const after = p.text.slice(p.text.indexOf(p.holds) + p.holds.length);
-    const m = /^ `(\d+(?:\.\d+)?) s`/.exec(after);
-    if (!m) throw new ViewError(`${p.file}:${p.line}: no "\`<n> s\`" right after "${p.holds}"`);
-    values.frameStallPause = { value_s: Number(m[1]), raw: `${m[1]} s`, readFromProse: true };
-    prov.frameStallPause = { file: p.file, line: p.line, how: `the measure in code marks right after the words "${p.holds}"; no setting holds it` };
+    // "<a share for each land> by land; half on levels <a> to <b>"
+    const name = 'land_rule_damage_share', s = setting(name);
+    const m = new RegExp(`^(${NUM}(?:, ${NUM})+) by land; (${Object.keys(NUMBER_WORDS).join('|')}) on levels (\\d+) to (\\d+)$`).exec(s.raw);
+    if (!m) throw new ViewError(`${s.where}: the text is not "<shares> by land; <word> on levels <a> to <b>"`);
+    values.landRuleDamageShare = { setting: name, byLand: numList(m[1]), onLevels: { times: NUMBER_WORDS[m[2]], word: m[2], from: Number(m[3]), to: Number(m[4]) } };
+    prov.landRuleDamageShare = { ...s.at, how: 'the setting\'s text: one share for each land in the plan\'s order, then the word of the part that stands on the named levels' };
+  }
+  {
+    // "base x weight of the rank; weights <list> (<a note>)"
+    const name = 'price_per_rank', s = setting(name);
+    const m = new RegExp(`^base x weight of the rank; weights (${NUM}(?:, ${NUM})+) \\(([^()]*)\\)$`).exec(s.raw);
+    if (!m) throw new ViewError(`${s.where}: the text is not "base x weight of the rank; weights <list> (<note>)"`);
+    values.pricePerRank = { setting: name, weights: numList(m[1]), note: m[2] };
+    prov.pricePerRank = { ...s.at, how: 'the setting\'s text: the weights of the ranks in order, after the word weights' };
+  }
+  {
+    // "<n> items <p>%, <n> items <p>%"
+    const name = 'war_chest_odds', s = setting(name);
+    const odds = s.raw.split(', ').map((item) => {
+      const m = /^(\d+) items (\d+)%$/.exec(item);
+      if (!m) throw new ViewError(`${s.where}: "${item}" is not "<n> items <p>%"`);
+      return { items: Number(m[1]), percent: Number(m[2]), share: Number(m[2]) / PER_CENT };
+    });
+    if (odds.reduce((a, o) => a + o.percent, 0) !== PER_CENT) throw new ViewError(`${s.where}: the odds do not add up to the whole`);
+    values.warChestOdds = { setting: name, odds };
+    prov.warChestOdds = { ...s.at, how: 'the setting\'s text: the items of a chest and the odds of each, a percent as a share of the whole' };
+  }
+  for (const [view, name] of [['splitterChildren', 'splitter_children'], ['summonerRaiseCount', 'summoner_raise_count']]) {
+    // "<n> (<n> where the roster names it)"
+    const s = setting(name);
+    const m = /^(\d+) \((\d+) where the roster names it\)$/.exec(s.raw);
+    if (!m) throw new ViewError(`${s.where}: the text is not "<n> (<n> where the roster names it)"`);
+    values[view] = { setting: name, count: Number(m[1]), whereTheRosterNamesIt: Number(m[2]) };
+    prov[view] = { ...s.at, how: 'the setting\'s text: the count, and in brackets the count where the roster names it' };
+  }
+  {
+    // "off, quarter (13 ranks), half (25 ranks), full (50)": the words of the choice, and the ranks of each where the text names them
+    const name = 'test_upgrade_set', s = setting(name);
+    const options = s.raw.split(', ').map((item) => {
+      const m = /^([a-z]+)(?: \((\d+)(?: ranks)?\))?$/.exec(item);
+      if (!m) throw new ViewError(`${s.where}: "${item}" is not "<word>" or "<word> (<n> ranks)"`);
+      return m[2] === undefined ? { word: m[1] } : { word: m[1], ranks: Number(m[2]) };
+    });
+    values.testUpgradeSet = { setting: name, options };
+    prov.testUpgradeSet = { ...s.at, how: 'the setting\'s text, cut at the commas: the word of a choice and the ranks in its brackets' };
+  }
+  {
+    // The budgets of the weapon kinds: the settings wk_<kind> say only "section 3 table". The table is the one
+    // whose header's first cell names the settings as a pattern in code marks (`wk_<kind>`); a row's first
+    // word is its kind; every other cell is a number.
+    let table = null, tableFile = null, head = null;
+    for (const [file, md] of byPath) for (const t of md.tables) {
+      const m = /`([a-z]+_)<[a-z]+>`/.exec(t.header[0] ?? '');
+      if (!m || !t.rows.length || !t.rows.every((r) => Object.hasOwn(settings, m[1] + r.cells[0].split(' ')[0]) && settings[m[1] + r.cells[0].split(' ')[0]].kind === 'text')) continue;
+      if (table) throw new ViewError(`view: two tables hold the settings ${m[1]}<kind> kept as text (${tableFile}:${table.line}, ${file}:${t.line})`);
+      table = t; tableFile = file; head = m[1];
+    }
+    if (!table) throw new ViewError('view: no table holds the budgets of the weapon kinds');
+    const kinds = {}, order = [], lines = {};
+    for (const r of table.rows) {
+      const id = head + r.cells[0].split(' ')[0];
+      if (Object.hasOwn(kinds, id)) throw new ViewError(`${tableFile}:${r.line}: ${id} stands twice`);
+      const cells = {};
+      table.header.slice(1).forEach((h, i) => {
+        const c = r.cells[i + 1];
+        if (!new RegExp(`^${NUM}$`).test(c)) throw new ViewError(`${tableFile}:${r.line}: the cell "${c}" of ${h} is not a number`);
+        cells[h] = Number(c);
+      });
+      kinds[id] = { setting: id, row: r.cells[0], cells }; order.push(id); lines[id] = r.line;
+    }
+    const absent = Object.keys(settings).filter((k) => k.startsWith(head) && settings[k].kind === 'text' && !Object.hasOwn(kinds, k));
+    if (absent.length) throw new ViewError(`${tableFile}:${table.line}: no row for ${absent.join(', ')}`);
+    values.weaponKindBudgets = { header: table.header.slice(1), order, kinds };
+    prov.weaponKindBudgets = { file: tableFile, line: table.line, how: 'the one table whose header names the settings as a pattern in code marks and whose every row is such a setting kept as text; a row\'s first word is its kind', rows: lines };
   }
 
-  const counts = { views: Object.keys(values).length };
+  // 5 and after: values that stand only in the prose. A row of the where file names the value, its plan file and
+  // the plan's own words around it, with <n> where a number stands, <w> where a number is written as a word and
+  // <list> where numbers stand apart by commas. The words must stand once in the file. The unit is the one
+  // the words give right after the first number (s or L), or none.
+  const rows = parseTsv(where.text);
+  if (rows.header.join('\t') !== 'view\tplan_file\tpattern') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern`);
+  const prose = {}, proseProv = {};
+  for (const r of rows.rows) {
+    const [view, planFile, pattern] = r.cells;
+    const at = `${where.path} line ${r.line}`;
+    if (!view || !planFile || !pattern) throw new ViewError(`${at}: three columns are needed`);
+    if (/\d/.test(pattern.replace(/<n>|<w>|<list>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
+    const file = `${planDir}/${planFile}`, md = byPath.get(file);
+    if (!md) throw new ViewError(`${at}: the plan file ${file} is not read`);
+    const kinds = [...pattern.matchAll(/<n>|<w>|<list>/g)].map((m) => m[0]);
+    if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w> or <list>)`);
+    const source = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`);
+    const re = new RegExp(source, 'g');
+    const hits = [];
+    md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
+    if (hits.length !== 1) throw new ViewError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
+    if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
+    const numbers = kinds.flatMap((k, i) => {
+      const t = hits[0].m[i + 1];
+      return k === '<n>' ? [Number(t)] : k === '<w>' ? [NUMBER_WORDS[t]] : t.split(', ').map(Number);
+    });
+    const unit = /<(?:n|list)> (s|L)\b/.exec(pattern)?.[1] ?? '';
+    const rec = { unit, raw: hits[0].m[0], readFromProse: true };
+    if (kinds.length === 1 && kinds[0] !== '<list>') rec.value = numbers[0]; else rec.values = numbers;
+    prose[view] = rec;
+    proseProv[view] = { file, line: hits[0].line, how: `the plan's words "${pattern}" (${where.path} line ${r.line})` };
+  }
+
+  // 5. The frame stall after which the page pauses: no setting holds it.
+  {
+    const name = 'frameStallPause';
+    if (!prose[name] || prose[name].unit !== 's' || typeof prose[name].value !== 'number') throw new ViewError(`${where.path}: no line of seconds for the view ${name}`);
+    values[name] = { value_s: prose[name].value, raw: /`([^`]+)`/.exec(prose[name].raw)[1], readFromProse: true };
+    prov[name] = { file: proseProv[name].file, line: proseProv[name].line, how: `the measure in code marks right after the words; no setting holds it (${where.path})` };
+    delete prose[name]; delete proseProv[name];
+  }
+  for (const name of Object.keys(prose)) if (Object.hasOwn(settings, name)) throw new ViewError(`${where.path}: ${name} is a setting of the data; a view of the prose may not take its name`);
+  values.prose = prose;
+  prov.prose = { file: where.path, line: 1, how: 'each value by the plan\'s own words around it; its plan file and line stand under values', values: proseProv };
+
+  const counts = { views: Object.keys(values).length, proseValues: Object.keys(values.prose).length };
   return { values, provenance: prov, counts, names: Object.keys(values).sort(cmp) };
 }

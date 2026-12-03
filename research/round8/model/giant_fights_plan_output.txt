@@ -1,0 +1,56 @@
+Giant fights, MEASURED from game-plan/model/balance_model.py as it is (every giant at the full Boss class), not from play.
+300 seeds a cell; the kill time is the median over the runs that reached the fight; the campaign (40 seeds an attempt) ran first.
+Bands (BALANCE.md, section 1): middle boss 30 to 70 s for the expected rider and 20 to 60 s for all upgrades; last boss of a level 25 to 60 s and 15 to 45 s.
+
+| Land | Level | Clock time | Place | Rider | Ranks | Clear rate | Kill s | Band s | Reads |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 5:00 | middle | expected | 0 | 99% | 31 | 30 to 70 | met |
+| 1 | 1 | 5:00 | middle | all | 50 | 100% | 17 | 20 to 60 | not met as it reads (3 s under) |
+| 1 | 2 | 5:00 | middle | expected | 4 | 98% | 30 | 30 to 70 | met |
+| 1 | 2 | 5:00 | middle | all | 50 | 100% | 18 | 20 to 60 | not met as it reads (2 s under) |
+| 1 | 4 | 7:00 | middle | expected | 10 | 97% | 31 | 30 to 70 | met |
+| 1 | 4 | 7:00 | middle | all | 50 | 100% | 18 | 20 to 60 | not met as it reads (2 s under) |
+| 2 | 1 | 5:00 | middle | expected | 14 | 100% | 27 | 30 to 70 | not met as it reads (3 s under) |
+| 2 | 1 | 5:00 | middle | all | 50 | 100% | 18 | 20 to 60 | not met as it reads (2 s under) |
+| 2 | 2 | 5:00 | middle | expected | 14 | 100% | 29 | 30 to 70 | not met as it reads (1 s under) |
+| 2 | 2 | 5:00 | middle | all | 50 | 100% | 19 | 20 to 60 | not met as it reads (1 s under) |
+| 2 | 4 | 3:30 | middle | expected | 15 | 98% | 40 | 30 to 70 | met |
+| 2 | 4 | 3:30 | middle | all | 50 | 100% | 26 | 20 to 60 | met |
+| 3 | 1 | 5:00 | middle | expected | 20 | 100% | 29 | 30 to 70 | not met as it reads (1 s under) |
+| 3 | 1 | 5:00 | middle | all | 50 | 100% | 20 | 20 to 60 | met |
+| 3 | 2 | 5:00 | middle | expected | 20 | 100% | 31 | 30 to 70 | met |
+| 3 | 2 | 5:00 | middle | all | 50 | 100% | 22 | 20 to 60 | met |
+| 3 | 4 | 3:30 | middle | expected | 21 | 96% | 39 | 30 to 70 | met |
+| 3 | 4 | 3:30 | middle | all | 50 | 100% | 30 | 20 to 60 | met |
+| 4 | 1 | 5:00 | middle | expected | 25 | 100% | 28 | 30 to 70 | not met as it reads (2 s under) |
+| 4 | 1 | 5:00 | middle | all | 50 | 100% | 21 | 20 to 60 | met |
+| 4 | 2 | 10:00 | last | expected | 26 | 100% | 26 | 25 to 60 | met |
+| 4 | 2 | 10:00 | last | all | 50 | 100% | 19 | 15 to 45 | met |
+| 4 | 4 | 3:30 | middle | expected | 27 | 96% | 39 | 30 to 70 | met |
+| 4 | 4 | 3:30 | middle | all | 50 | 100% | 31 | 20 to 60 | met |
+| 5 | 1 | 5:00 | middle | expected | 31 | 100% | 27 | 30 to 70 | not met as it reads (3 s under) |
+| 5 | 1 | 5:00 | middle | all | 50 | 100% | 23 | 20 to 60 | met |
+| 5 | 2 | 5:00 | middle | expected | 32 | 100% | 30 | 30 to 70 | met |
+| 5 | 2 | 5:00 | middle | all | 50 | 100% | 24 | 20 to 60 | met |
+| 5 | 4 | 3:30 | middle | expected | 33 | 94% | 40 | 30 to 70 | met |
+| 5 | 4 | 3:30 | middle | all | 50 | 100% | 33 | 20 to 60 | met |
+| 6 | 1 | 5:00 | middle | expected | 37 | 100% | 28 | 30 to 70 | not met as it reads (2 s under) |
+| 6 | 1 | 5:00 | middle | all | 50 | 100% | 24 | 20 to 60 | met |
+| 6 | 2 | 5:00 | middle | expected | 37 | 100% | 31 | 30 to 70 | met |
+| 6 | 2 | 5:00 | middle | all | 50 | 100% | 27 | 20 to 60 | met |
+| 6 | 4 | 3:30 | middle | expected | 39 | 96% | 41 | 30 to 70 | met |
+| 6 | 4 | 3:30 | middle | all | 50 | 99% | 39 | 20 to 60 | met |
+| 7 | 1 | 5:00 | middle | expected | 43 | 100% | 28 | 30 to 70 | not met as it reads (2 s under) |
+| 7 | 1 | 5:00 | middle | all | 50 | 100% | 25 | 20 to 60 | met |
+| 7 | 2 | 5:00 | middle | expected | 44 | 99% | 30 | 30 to 70 | met |
+| 7 | 2 | 5:00 | middle | all | 50 | 100% | 28 | 20 to 60 | met |
+| 7 | 4 | 3:30 | middle | expected | 44 | 92% | 41 | 30 to 70 | met |
+| 7 | 4 | 3:30 | middle | all | 50 | 98% | 40 | 20 to 60 | met |
+| 8 | 1 | 5:00 | middle | expected | 49 | 100% | 28 | 30 to 70 | not met as it reads (2 s under) |
+| 8 | 1 | 5:00 | middle | all | 50 | 100% | 28 | 20 to 60 | met |
+| 8 | 2 | 5:00 | middle | expected | 49 | 99% | 31 | 30 to 70 | met |
+| 8 | 2 | 5:00 | middle | all | 50 | 99% | 32 | 20 to 60 | met |
+| 8 | 4 | 3:30 | middle | expected | 50 | 94% | 43 | 30 to 70 | met |
+| 8 | 4 | 3:30 | middle | all | 50 | 94% | 43 | 20 to 60 | met |
+
+Rows met: 35. Rows under their band: 13. Rows over their band: 0.

@@ -1,0 +1,1591 @@
+{
+  "1. Ironclad Captain (LA1 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 37,
+      "Class words": 35,
+      "Veteran trim from Level 6 (PROPOSAL)": 38
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 32
+  },
+  "10. Blizzard Caller (LA5 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 333,
+      "Class words": 331,
+      "What the rider learns": 332
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 328
+  },
+  "11. Dread Champion (LA6 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 367,
+      "Veteran trim from Level 6 (PROPOSAL)": 368
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 362
+  },
+  "12. Brimstone Warlock (LA6 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 399
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 394
+  },
+  "13. Huntsman of the Glade (LA7 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 434
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 428
+  },
+  "14. Armillary Countess (LA7 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 467,
+      "Class words": 465
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 461
+  },
+  "15. Judicator of the Gate (LA8 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 502,
+      "Class words": 500,
+      "Veteran trim from Level 6 (PROPOSAL)": 503
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 496
+  },
+  "16. Chime Caller (LA8 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 535,
+      "Veteran trim from Level 6 (PROPOSAL)": 536
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 529
+  },
+  "2. Houndmaster (LA1 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 69,
+      "Class words": 67
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 64
+  },
+  "3. Alpha Dire Wolf (LA2 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 103,
+      "Veteran trim from Level 6 (PROPOSAL)": 104
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 98
+  },
+  "4. Elder Briar Witch (LA2 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 135,
+      "Class words": 133,
+      "Veteran trim from Level 6 (PROPOSAL)": 136
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 130
+  },
+  "5. Bile-Belly Troll (LA3 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 169
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 164
+  },
+  "6. Coven Mire-Witch (LA3 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 201
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 196
+  },
+  "7. Obsidian Scarab-Guard (LA4 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 235,
+      "Class words": 233,
+      "Veteran trim from Level 6 (PROPOSAL)": 236
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 230
+  },
+  "8. Sun-Priestess (LA4 Named Elite 2)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 267,
+      "Class words": 265
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 262
+  },
+  "9. Frost Giant Jarl (LA5 Named Elite 1)": {
+    "fields": {
+      "Arrival, withdrawal and chest": 301,
+      "Veteran trim from Level 6 (PROPOSAL)": 302
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 296
+  },
+  "A1. Furnace Lance, The Ashen Monarch": {
+    "fields": {
+      "Recovery": 479,
+      "Strike": 478,
+      "Tell": 476,
+      "When": 475
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 473
+  },
+  "A2. Iron Thurible, The Ashen Monarch": {
+    "fields": {
+      "Keys": 491,
+      "Recovery": 490,
+      "Strike": 489,
+      "Tell": 487
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 484
+  },
+  "A3. Bellows Close, The Ashen Monarch": {
+    "fields": {
+      "Recovery": 501,
+      "Strike": 500,
+      "Tell": 498
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 495
+  },
+  "A4. Rake the Furnace, The Ashen Monarch": {
+    "fields": {
+      "Keys": 513,
+      "Recovery": 512,
+      "Strike": 511,
+      "Tell": 509,
+      "When": 508
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 506
+  },
+  "A5. Ember Litany, The Ashen Monarch": {
+    "fields": {
+      "Keys": 524,
+      "Recovery": 523,
+      "Strike": 522,
+      "Tell": 520,
+      "When": 519
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 517
+  },
+  "A6. Hung Chain, The Ashen Monarch": {
+    "fields": {
+      "Recovery": 534,
+      "Strike": 533,
+      "Tell": 531,
+      "When": 530
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 528
+  },
+  "A7. Last Draught, The Ashen Monarch": {
+    "fields": {
+      "Recovery": 545,
+      "Strike": 544,
+      "Tell": 542,
+      "When": 541
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 539
+  },
+  "Acid Glob and Puddle, LA3 Venom Toad": {
+    "fields": {
+      "Recovery": 269,
+      "Strike": 268,
+      "Tell": 266,
+      "When": 265
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 263
+  },
+  "Acid Stampede, Bile-Belly Troll": {
+    "fields": {
+      "Recovery": 178,
+      "Strike": 177,
+      "Tell": 175,
+      "When": 174
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 172
+  },
+  "Armillary Ring-Volley, Armillary Countess": {
+    "fields": {
+      "Changes": 490,
+      "Recovery": 487,
+      "Rider answer": 489,
+      "Strike": 486,
+      "Tell": 484,
+      "When": 483
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 481
+  },
+  "B1. Anchor Fall, The Drowned Baron": {
+    "fields": {
+      "Keys": 224,
+      "Recovery": 223,
+      "Strike": 222,
+      "Tell": 220,
+      "When": 219
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 217
+  },
+  "B2. Bog Gates, The Drowned Baron": {
+    "fields": {
+      "Keys": 235,
+      "Recovery": 234,
+      "Strike": 233,
+      "Tell": 231
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 228
+  },
+  "B3. Mire Breath, The Drowned Baron": {
+    "fields": {
+      "Keys": 246,
+      "Recovery": 245,
+      "Strike": 244,
+      "Tell": 242
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 239
+  },
+  "B4. Undertow Mooring, The Drowned Baron": {
+    "fields": {
+      "Keys": 257,
+      "Recovery": 256,
+      "Rider answer": 258,
+      "Strike": 255,
+      "Tell": 253,
+      "When": 252
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 250
+  },
+  "B5. The Toll Returns, The Drowned Baron": {
+    "fields": {
+      "Recovery": 267,
+      "Strike": 266,
+      "Tell": 264,
+      "When": 263
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 261
+  },
+  "B6. Empty Basin, The Drowned Baron": {
+    "fields": {
+      "Keys": 279,
+      "Recovery": 278,
+      "Strike": 277,
+      "Tell": 275,
+      "When": 274
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 272
+  },
+  "Back Kick, Plunderer": {
+    "fields": {
+      "Changes": 500,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 494,
+      "Recovery": 497,
+      "Strike": 496,
+      "Tell": 493,
+      "When": 492
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 490
+  },
+  "Backlog Brood, elite Splitter on death": {
+    "fields": {
+      "Recovery": 355,
+      "Tell": 352,
+      "When": 351
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 349
+  },
+  "Belly Belch, Bile-Belly Troll": {
+    "fields": {
+      "Frames to draw": 190,
+      "Recovery": 189,
+      "Rider answer": 191,
+      "Strike": 188,
+      "Tell": 186,
+      "When": 185
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 183
+  },
+  "Blackwood Weald: The Horned Warden": {
+    "fields": {
+      "Helpers": 135
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 127
+  },
+  "Braced Shove, elite Heavy Shieldbearer": {
+    "fields": {
+      "Recovery": 183,
+      "Strike": 182,
+      "Tell": 180,
+      "When": 179
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 177
+  },
+  "Briar Ring Call, Elder Briar Witch": {
+    "fields": {
+      "Changes": 158,
+      "Recovery": 155,
+      "Strike": 154,
+      "Tell": 152,
+      "When": 151
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 149
+  },
+  "Briar Snags, LA2 Swarmer, Skirmisher and Splitter": {
+    "fields": {
+      "Recovery": 543,
+      "Strike": 542,
+      "Tell": 540
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 537
+  },
+  "Cardinal Bastion March, Judicator of the Gate": {
+    "fields": {
+      "Changes": 514,
+      "Recovery": 511,
+      "Strike": 510,
+      "Tell": 508,
+      "When": 507
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 505
+  },
+  "Chain-Collar Lash, Houndmaster": {
+    "fields": {
+      "Changes": 92,
+      "Recovery": 89,
+      "Strike": 88,
+      "Tell": 86,
+      "When": 85
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 83
+  },
+  "Chain-Snare Orbit, Huntsman of the Glade": {
+    "fields": {
+      "Changes": 457,
+      "Recovery": 454,
+      "Rider answer": 456,
+      "Strike": 453,
+      "Tell": 451,
+      "When": 450,
+      "Wind-up": 452
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 448
+  },
+  "Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger": {
+    "fields": {
+      "Recovery": 587,
+      "Strike": 586,
+      "Tell": 584
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 581
+  },
+  "Cinder Muster, Brimstone Warlock": {
+    "fields": {
+      "Changes": 422,
+      "Recovery": 419,
+      "Strike": 418,
+      "Tell": 416,
+      "When": 415
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 413
+  },
+  "Crossed Hex-Wands, Elder Briar Witch": {
+    "fields": {
+      "Recovery": 144,
+      "Strike": 143,
+      "Tell": 141,
+      "When": 140
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 138
+  },
+  "Crossing Pair, elite Pack Flanker": {
+    "fields": {
+      "Recovery": 145,
+      "Strike": 144,
+      "Tell": 142,
+      "When": 141
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 139
+  },
+  "Crow Sweep, Carrion Crow-Swarm event only": {
+    "fields": {
+      "Recovery": 118,
+      "Strike": 117
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 112
+  },
+  "Crystal Hail Fan, Blizzard Caller": {
+    "fields": {
+      "Recovery": 342,
+      "Rider answer": 344,
+      "Strike": 341,
+      "Tell": 339,
+      "When": 338
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 336
+  },
+  "Cut-in, Pack Flanker": {
+    "fields": {
+      "Changes": 137,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 131,
+      "Recovery": 134,
+      "Strike": 133,
+      "Tell": 130,
+      "When": 129
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 127
+  },
+  "D1. Twin Pillar Sight, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 302,
+      "Recovery": 301,
+      "Strike": 300,
+      "Tell": 298
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 295
+  },
+  "D2. Sandstorm Wall, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 313,
+      "Recovery": 312,
+      "Strike": 311,
+      "Tell": 309
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 306
+  },
+  "D3. Beneath the Crown, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 324,
+      "Recovery": 323,
+      "Strike": 322,
+      "Tell": 320
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 317
+  },
+  "D4. Sarcophagus Mouth, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 335,
+      "Recovery": 334,
+      "Strike": 333,
+      "Tell": 331,
+      "When": 330
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 328
+  },
+  "D5. Crossed Horizons, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 346,
+      "Recovery": 345,
+      "Strike": 344,
+      "Tell": 342,
+      "When": 341
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 339
+  },
+  "D6. The Two Sand Glasses, Pharaoh of Dust": {
+    "fields": {
+      "Keys": 357,
+      "Recovery": 356,
+      "Strike": 355,
+      "Tell": 353,
+      "When": 352
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 350
+  },
+  "D7. Pillars of the Last Door, Pharaoh of Dust": {
+    "fields": {
+      "Recovery": 367,
+      "Strike": 366,
+      "Tell": 364
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 361
+  },
+  "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast": {
+    "fields": {
+      "Changes": 309,
+      "Recovery": 306,
+      "Strike": 305,
+      "Tell": 303,
+      "When": 302
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 300
+  },
+  "Deep Fuse, elite Sapper": {
+    "fields": {
+      "Changes": 298,
+      "Recovery": 295,
+      "Strike": 294,
+      "Tell": 292,
+      "When": 291
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 289
+  },
+  "Dive, Flier": {
+    "fields": {
+      "Changes": 447,
+      "Frames to draw": 445,
+      "Recovery": 444,
+      "Strike": 443,
+      "Tell": 441,
+      "When": 440
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 438
+  },
+  "Double Break, elite Burrower": {
+    "fields": {
+      "Changes": 484,
+      "Recovery": 481,
+      "Strike": 480,
+      "When": 477
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 475
+  },
+  "Drift Summon, Blizzard Caller": {
+    "fields": {
+      "Changes": 356,
+      "Recovery": 353,
+      "Strike": 352,
+      "Tell": 350,
+      "When": 349
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 347
+  },
+  "Drowned Toll, Coven Mire-Witch": {
+    "fields": {
+      "Changes": 213,
+      "Recovery": 210,
+      "Strike": 209,
+      "Tell": 207,
+      "When": 206
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 204
+  },
+  "Echo Dive, elite Flier": {
+    "fields": {
+      "Changes": 458,
+      "Frames to draw": 456,
+      "Recovery": 455,
+      "Strike": 454,
+      "Tell": 452,
+      "When": 451
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 449
+  },
+  "Elite Shell Snap, elite Splitter": {
+    "fields": {
+      "Recovery": 333,
+      "Strike": 332,
+      "Tell": 330,
+      "When": 329
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 327
+  },
+  "Erupt, Burrower": {
+    "fields": {
+      "Changes": 473,
+      "Recovery": 470,
+      "Strike": 469,
+      "Tell": 467,
+      "When": 466
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 464
+  },
+  "F1. Boreal Sweep, The Winter Sovereign": {
+    "fields": {
+      "Keys": 391,
+      "Recovery": 390,
+      "Strike": 389,
+      "Tell": 387
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 384
+  },
+  "F2. Needles in the Snow, The Winter Sovereign": {
+    "fields": {
+      "Keys": 402,
+      "Recovery": 401,
+      "Strike": 400,
+      "Tell": 398
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 395
+  },
+  "F3. Glacier Draws In, The Winter Sovereign": {
+    "fields": {
+      "Recovery": 412,
+      "Strike": 411,
+      "Tell": 409
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 406
+  },
+  "F4. Low Diamonds, The Winter Sovereign": {
+    "fields": {
+      "Keys": 424,
+      "Recovery": 423,
+      "Strike": 422,
+      "Tell": 420,
+      "When": 419
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 417
+  },
+  "F5. Glass Faults, The Winter Sovereign": {
+    "fields": {
+      "Keys": 435,
+      "Recovery": 434,
+      "Strike": 433,
+      "Tell": 431,
+      "What changes": 437,
+      "When": 430
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 428
+  },
+  "F6. Avalanche Gate, The Winter Sovereign": {
+    "fields": {
+      "Keys": 446,
+      "Recovery": 445,
+      "Strike": 444,
+      "Tell": 442,
+      "When": 441
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 439
+  },
+  "F7. Crown of Rime, The Winter Sovereign": {
+    "fields": {
+      "Recovery": 456,
+      "Strike": 455,
+      "Tell": 453,
+      "When": 452
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 450
+  },
+  "Fae Glamour, LA7 Flanker, Skirmisher and Splitter": {
+    "fields": {
+      "Recovery": 598
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 592
+  },
+  "Fairy Ring Snare, Armillary Countess": {
+    "fields": {
+      "Changes": 479,
+      "Recovery": 476,
+      "Strike": 475,
+      "Tell": 473,
+      "When": 472
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 470
+  },
+  "Fairy-ring Raise, LA7 Ring-Weaver": {
+    "fields": {
+      "Recovery": 392,
+      "Strike": 391,
+      "Tell": 389,
+      "When": 388
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 386
+  },
+  "Fairy-ring Rank Raise, LA7 elite Summoner": {
+    "fields": {
+      "Recovery": 403,
+      "Strike": 402,
+      "Tell": 400,
+      "When": 399
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 397
+  },
+  "Fan Shot, elite Skirmisher": {
+    "fields": {
+      "Recovery": 258,
+      "Strike": 257,
+      "Tell": 255,
+      "When": 254
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 252
+  },
+  "Fight, space and warnings": {
+    "fields": {
+      "Arena": 27,
+      "Damage and resets": 34,
+      "Danger marks": 31,
+      "Room to answer": 30
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 24
+  },
+  "First meetings in the ten levels of each land": {
+    "fields": {
+      "Level 6": 717
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 701
+  },
+  "Frost-Wake Drag, Frost Giant Jarl": {
+    "fields": {
+      "Changes": 324,
+      "Recovery": 321,
+      "Strike": 320,
+      "Tell": 318,
+      "When": 317
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 315
+  },
+  "Frostpeak Pass: The Winter Sovereign": {
+    "fields": {
+      "Arena": 377
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 372
+  },
+  "G1. Thorn Courtesy, The Gloaming Queen": {
+    "fields": {
+      "Keys": 569,
+      "Recovery": 568,
+      "Strike": 567,
+      "Tell": 565
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 562
+  },
+  "G2. Mirror Court, The Gloaming Queen": {
+    "fields": {
+      "Keys": 580,
+      "Recovery": 579,
+      "Tell": 576,
+      "When": 575
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 573
+  },
+  "G3. Bad Ground for Dancing, The Gloaming Queen": {
+    "fields": {
+      "Keys": 591,
+      "Recovery": 590,
+      "Strike": 589,
+      "Tell": 587,
+      "When": 586
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 584
+  },
+  "G4. Loose the Pale Hunt, The Gloaming Queen": {
+    "fields": {
+      "Recovery": 601,
+      "Strike": 600,
+      "Tell": 598,
+      "When": 597
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 595
+  },
+  "G5. Kindly Lie, The Gloaming Queen": {
+    "fields": {
+      "Keys": 613,
+      "Recovery": 612,
+      "Strike": 611,
+      "Tell": 609
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 606
+  },
+  "G6. Thorn Through Glass, The Gloaming Queen": {
+    "fields": {
+      "Recovery": 623,
+      "Strike": 622,
+      "Tell": 620,
+      "When": 619
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 617
+  },
+  "G7. Silver Footfall, The Gloaming Queen": {
+    "fields": {
+      "Recovery": 634,
+      "Strike": 633,
+      "Tell": 631,
+      "When": 630
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 628
+  },
+  "G8. Last Court, The Gloaming Queen": {
+    "fields": {
+      "Recovery": 645,
+      "Strike": 644,
+      "Tell": 642,
+      "When": 641
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 639
+  },
+  "Geometric Formation, LA8 Swarmer, Skirmisher and Charger": {
+    "fields": {
+      "Strike": 608,
+      "Tell": 606,
+      "When": 605
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 603
+  },
+  "Giant Cut-in, inherited giant Pack Flanker move": {
+    "fields": {
+      "Recovery": 156,
+      "Strike": 155,
+      "Tell": 153,
+      "When": 152
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 150
+  },
+  "Giant Hook, inherited giant Swarmer move": {
+    "fields": {
+      "Recovery": 107,
+      "Strike": 106,
+      "Tell": 104,
+      "When": 103
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 101
+  },
+  "Giant Ram, inherited giant Telegraphed Charger move": {
+    "fields": {
+      "Recovery": 231,
+      "Strike": 230,
+      "Tell": 228,
+      "When": 227
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 225
+  },
+  "Giant Shield Shove, inherited giant Heavy Shieldbearer move": {
+    "fields": {
+      "Recovery": 194,
+      "Strike": 193,
+      "Tell": 191,
+      "When": 190
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 188
+  },
+  "Glacial Cleave, Frost Giant Jarl": {
+    "fields": {
+      "Changes": 313,
+      "Recovery": 310,
+      "Rider answer": 312,
+      "Strike": 309,
+      "Tell": 307,
+      "When": 306
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 304
+  },
+  "Glamour Spear-Vault, Huntsman of the Glade": {
+    "fields": {
+      "Changes": 446,
+      "Recovery": 443,
+      "Strike": 442,
+      "Tell": 440,
+      "When": 439
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 437
+  },
+  "Gloaming Glade: The Gloaming Queen": {
+    "fields": {
+      "Helpers": 558,
+      "Look and phases": 554
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 550
+  },
+  "Ground, feet and screen": {
+    "fields": {
+      "Push and hit": 28
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 20
+  },
+  "Harmonic Cadence, Chime Caller": {
+    "fields": {
+      "Frames to draw": 556,
+      "Recovery": 555,
+      "Rider answer": 557,
+      "Strike": 554,
+      "Tell": 552,
+      "When": 551
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 549
+  },
+  "Heavy Cleave, Ironclad Captain": {
+    "fields": {
+      "Changes": 60,
+      "Recovery": 57,
+      "Strike": 56,
+      "Tell": 54,
+      "When": 53
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 51
+  },
+  "Highdawn Terrace: The Dawn Archon": {
+    "fields": {
+      "Test and first read": 659
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 650
+  },
+  "Hook, Swarmer": {
+    "fields": {
+      "Changes": 88,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 82,
+      "Recovery": 85,
+      "Strike": 84,
+      "Tell": 81,
+      "When": 80
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 78
+  },
+  "Horn-Toss Fissure, Obsidian Scarab-Guard": {
+    "fields": {
+      "Changes": 258,
+      "Recovery": 255,
+      "Rider answer": 257,
+      "Strike": 254,
+      "Tell": 252,
+      "When": 251
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 249
+  },
+  "Judgement Halberd-Cross, Judicator of the Gate": {
+    "fields": {
+      "Changes": 525,
+      "Recovery": 522,
+      "Rider answer": 524,
+      "Strike": 521,
+      "Tell": 519,
+      "When": 518
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 516
+  },
+  "Kennel Call, Houndmaster": {
+    "fields": {
+      "Changes": 81,
+      "Recovery": 78,
+      "Strike": 77,
+      "Tell": 75,
+      "When": 74
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 72
+  },
+  "Lingering Bile, LA3 Flanker, Skirmisher and Sapper": {
+    "fields": {
+      "Recovery": 554,
+      "Strike": 553,
+      "Tell": 551
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 548
+  },
+  "Lit Fuse, Sapper": {
+    "fields": {
+      "Changes": 287,
+      "Recovery": 284,
+      "Strike": 283,
+      "Tell": 281,
+      "When": 280
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 278
+  },
+  "Live lord overlays (UI51)": {
+    "fields": {
+      "Level clear": 847,
+      "Phase break": 846
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 842
+  },
+  "Marching Rally, elite War Banner": {
+    "fields": {
+      "Recovery": 429,
+      "Strike": 428,
+      "Tell": 426,
+      "When": 425
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 423
+  },
+  "Marks, sound and reserved attacks": {
+    "fields": {
+      "Attack budget": 38,
+      "How to read the cards": 40,
+      "Keep a way out": 39
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 31
+  },
+  "Mire Grasp, Coven Mire-Witch": {
+    "fields": {
+      "Recovery": 221,
+      "Tell": 218,
+      "When": 217,
+      "Wind-up": 219
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 215
+  },
+  "Obsidian Lance-Charge, Obsidian Scarab-Guard": {
+    "fields": {
+      "Changes": 247,
+      "Recovery": 244,
+      "Strike": 243,
+      "Tell": 241,
+      "When": 240
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 238
+  },
+  "Pack Snarl, Alpha Dire Wolf": {
+    "fields": {
+      "Recovery": 123,
+      "Rider answer": 125,
+      "Strike": 122,
+      "Tell": 120,
+      "When": 119
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 117
+  },
+  "Phases, loops, helpers and the wall": {
+    "fields": {
+      "End states": 43,
+      "Helpers": 41
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 36
+  },
+  "R1. Justiciar Point, The Dawn Archon": {
+    "fields": {
+      "Keys": 669,
+      "Recovery": 668,
+      "Strike": 667,
+      "Tell": 665,
+      "When": 664
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 662
+  },
+  "R2. Divide the Terrace, The Dawn Archon": {
+    "fields": {
+      "Keys": 680,
+      "Recovery": 679,
+      "Strike": 678,
+      "Tell": 676,
+      "When": 675
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 673
+  },
+  "R3. Procession of Blades, The Dawn Archon": {
+    "fields": {
+      "Keys": 691,
+      "Recovery": 690,
+      "Strike": 689,
+      "Tell": 687
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 684
+  },
+  "R4. Marble Sentence, The Dawn Archon": {
+    "fields": {
+      "Recovery": 701,
+      "Strike": 700,
+      "Tell": 698
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 695
+  },
+  "R5. The Three Edicts, The Dawn Archon": {
+    "fields": {
+      "Keys": 713,
+      "Recovery": 712,
+      "Strike": 711,
+      "Tell": 709,
+      "When": 708
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 706
+  },
+  "R6. First Light, The Dawn Archon": {
+    "fields": {
+      "Recovery": 723,
+      "Strike": 722,
+      "Tell": 720,
+      "When": 719
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 717
+  },
+  "R7. Hinge Line, The Dawn Archon": {
+    "fields": {
+      "Keys": 735,
+      "Recovery": 734,
+      "Strike": 733,
+      "Tell": 731,
+      "When": 730
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 728
+  },
+  "R8. A Terrace Apart, The Dawn Archon": {
+    "fields": {
+      "Recovery": 745,
+      "Strike": 744,
+      "Tell": 742,
+      "When": 741
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 739
+  },
+  "Raise, Summoner": {
+    "fields": {
+      "Changes": 373,
+      "Recovery": 370,
+      "Strike": 369,
+      "Tell": 367,
+      "When": 366
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 364
+  },
+  "Raking Pair, elite Swarmer": {
+    "fields": {
+      "Recovery": 96,
+      "Strike": 95,
+      "Tell": 93,
+      "When": 92
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 90
+  },
+  "Rally, War Banner": {
+    "fields": {
+      "Recovery": 418,
+      "Strike": 417,
+      "Tell": 415,
+      "When": 414
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 412
+  },
+  "Ram, Telegraphed Charger": {
+    "fields": {
+      "Changes": 212,
+      "Recovery": 209,
+      "Strike": 208,
+      "Tell": 206,
+      "When": 205
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 203
+  },
+  "Rank Raise, elite Summoner": {
+    "fields": {
+      "Recovery": 381,
+      "Strike": 380,
+      "Tell": 378,
+      "When": 377
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 375
+  },
+  "Resonant Chime-Staff, Chime Caller": {
+    "fields": {
+      "Changes": 547,
+      "Frames to draw": 545,
+      "Recovery": 544,
+      "Rider answer": 546,
+      "Strike": 543,
+      "Tell": 541,
+      "When": 540,
+      "Wind-up": 542
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 538
+  },
+  "Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger": {
+    "fields": {
+      "Frames to draw": 566,
+      "Recovery": 565,
+      "Strike": 564,
+      "Tell": 562
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 559
+  },
+  "Shared rules for all 16 named elites": {
+    "fields": {
+      "Chest, summons and `LiveAdds` clamp": 21
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 13
+  },
+  "Shatter Shards, LA5 Flanker, Skirmisher and Sapper": {
+    "fields": {
+      "Recovery": 576,
+      "Strike": 575,
+      "Tell": 573
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 570
+  },
+  "Shell Snap, Splitter": {
+    "fields": {
+      "Changes": 325,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 319,
+      "Recovery": 322,
+      "Strike": 321,
+      "Tell": 318,
+      "When": 317
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 315
+  },
+  "Shield Shove, Heavy Shieldbearer": {
+    "fields": {
+      "Changes": 175,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 169,
+      "Recovery": 172,
+      "Strike": 171,
+      "Tell": 168,
+      "When": 167
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 165
+  },
+  "Shield-Wall Rally, Ironclad Captain": {
+    "fields": {
+      "Recovery": 46,
+      "Strike": 45,
+      "Tell": 43,
+      "When": 42
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 40
+  },
+  "Single Bolt, Skirmisher": {
+    "fields": {
+      "Changes": 250,
+      "Mark when an elite, a giant, a boss or a lord uses this move": 244,
+      "Recovery": 247,
+      "Tell": 243,
+      "When": 242
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 240
+  },
+  "Sixteen distinct lessons and overlap resolutions": {
+    "fields": {
+      "10. Blizzard Caller": 600,
+      "16. Chime Caller": 606,
+      "Elder Briar Witch vs Blizzard Caller and Armillary Countess": 610,
+      "Huntsman of the Glade vs Alpha Dire Wolf": 613,
+      "Ironclad Captain's unmarked Rally": 614,
+      "Judicator of the Gate vs Chime Caller (LR53)": 615,
+      "Obsidian Scarab-Guard vs Judicator of the Gate": 612
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 587
+  },
+  "Solar Standard, Sun-Priestess": {
+    "fields": {
+      "Changes": 279,
+      "Recovery": 276,
+      "Strike": 275,
+      "Tell": 273,
+      "When": 272
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 270
+  },
+  "Split, Splitter on death": {
+    "fields": {
+      "Recovery": 344,
+      "Tell": 341
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 338
+  },
+  "Sunburst Split-Orb, Sun-Priestess": {
+    "fields": {
+      "Changes": 290,
+      "Recovery": 287,
+      "Strike": 286,
+      "Tell": 284,
+      "When": 283
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 281
+  },
+  "The minute pattern inside a level": {
+    "fields": {
+      "Lesson slots": 646
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 641
+  },
+  "Tri-Orb Barrage, Brimstone Warlock": {
+    "fields": {
+      "Changes": 411,
+      "Recovery": 408,
+      "Rider answer": 410,
+      "Strike": 407,
+      "Tell": 405,
+      "When": 404,
+      "Wind-up": 406
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 402
+  },
+  "Triple Briar Lunge, Alpha Dire Wolf": {
+    "fields": {
+      "Changes": 115,
+      "Recovery": 112,
+      "Rider answer": 114,
+      "Strike": 111,
+      "Tell": 109,
+      "When": 108
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 106
+  },
+  "Turnback Ram, elite Telegraphed Charger": {
+    "fields": {
+      "Recovery": 220,
+      "Strike": 219,
+      "When": 216
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 214
+  },
+  "Twin-Blade Rush, Dread Champion": {
+    "fields": {
+      "Changes": 379,
+      "Recovery": 376,
+      "Strike": 375,
+      "Tell": 373,
+      "When": 372
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 370
+  },
+  "V1. Gate Sweep, Castellan Vane": {
+    "fields": {
+      "Keys": 68,
+      "Recovery": 67,
+      "Strike": 66,
+      "Tell": 64,
+      "When": 63
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 61
+  },
+  "V2. Gate Thrust, Castellan Vane": {
+    "fields": {
+      "Keys": 79,
+      "Recovery": 78,
+      "Strike": 77,
+      "Tell": 75
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 72
+  },
+  "V3. Pike Wall, Castellan Vane": {
+    "fields": {
+      "Keys": 90,
+      "Recovery": 89,
+      "Strike": 88,
+      "Tell": 86
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 83
+  },
+  "V4. Last Gate, Castellan Vane": {
+    "fields": {
+      "Keys": 101,
+      "Recovery": 100,
+      "Strike": 99,
+      "Tell": 97,
+      "What changes": 103,
+      "When": 96
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 94
+  },
+  "V5. Banner Reversal, Castellan Vane": {
+    "fields": {
+      "Keys": 112,
+      "Recovery": 111,
+      "Strike": 110,
+      "Tell": 108,
+      "When": 107
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 105
+  },
+  "V6. To the Gate, Castellan Vane": {
+    "fields": {
+      "Recovery": 122,
+      "Strike": 121,
+      "Tell": 119
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 116
+  },
+  "W1. Antler Rush, The Horned Warden": {
+    "fields": {
+      "Keys": 146,
+      "Recovery": 145,
+      "Strike": 144,
+      "Tell": 142,
+      "When": 141
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 139
+  },
+  "W2. Crooked Axe, The Horned Warden": {
+    "fields": {
+      "Keys": 157,
+      "Recovery": 156,
+      "Strike": 155,
+      "Tell": 153
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 150
+  },
+  "W3. Root Snare, The Horned Warden": {
+    "fields": {
+      "Keys": 168,
+      "Recovery": 167,
+      "Strike": 166,
+      "Tell": 164
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 161
+  },
+  "W4. Call the Hunt, The Horned Warden": {
+    "fields": {
+      "Recovery": 178,
+      "Strike": 177,
+      "Tell": 175,
+      "When": 174
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 172
+  },
+  "W5. Cut Down the Trail, The Horned Warden": {
+    "fields": {
+      "Keys": 190,
+      "Recovery": 189,
+      "Tell": 186
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 183
+  },
+  "W6. Crown in the Oak, The Horned Warden": {
+    "fields": {
+      "Keys": 201,
+      "Recovery": 200,
+      "Strike": 199,
+      "Tell": 197,
+      "When": 196
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 194
+  },
+  "What is UNKNOWN and awaits play-review testing": {
+    "fields": {
+      "Final play-review tuning of Level 6 veteran-trim follow-up timings, breakable Chime-Staff durability and LA7/LA8 phone-width contrast": 623,
+      "How near the rider must ride to break the planted Chime-Staff": 624
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 619
+  },
+  "X-Cleave Finish, Dread Champion": {
+    "fields": {
+      "Changes": 390,
+      "Recovery": 387,
+      "Rider answer": 389,
+      "Strike": 386,
+      "When": 383
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 381
+  }
+}
