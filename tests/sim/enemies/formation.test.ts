@@ -11,11 +11,12 @@ import type { Enemy, EnemyForm, Hazard, LevelId, Vec } from '../../../src/sim/co
 import { enemyCards, levels } from '../../../src/data/index';
 import { FILE_KEY as SENT_KEY, fileBody, fileGapL } from '../../../src/sim/director/index';
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
-import { BRACKET, FILE_KEY, FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formationInPlay, formationMeasures, gridAim, gridPart, inPattern, marchingIn, parallelLancers } from '../../../src/sim/enemies/formation';
+import { BRACKET, FILE_KEY, FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formationInPlay, formationMeasures, formation, gridAim, gridPart, inPattern, marchingIn, parallelLancers } from '../../../src/sim/enemies/formation';
 import type { Host } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
+import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { makeBed as wavesBed } from '../director/driver';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
@@ -44,6 +45,21 @@ function bedAt(later = true): Bed {
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
   return bed;
+}
+
+/**
+ * Every body of the bed behind a glass that notes each word asked of it (the body's id and the word); the
+ * list of what was asked.
+ */
+function watch(bed: Bed): string[] {
+  const asked: string[] = [];
+  bed.state.enemies = bed.state.enemies.map((e) => new Proxy(e, {
+    get(body, word, self) {
+      asked.push(`${body.id}.${String(word)}`);
+      return Reflect.get(body, word, self) as unknown;
+    },
+  }));
+  return asked;
 }
 
 /** The middle of the Bolt's band and of the Ram's range, from the rider. */
@@ -126,6 +142,45 @@ describe('Geometric Formation: what the rule reads', () => {
       expect(gridAim(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, plain)).toBe(plain);
       expect(e.ai['formation']).toBe(undefined);
     }
+  });
+
+  it('asks the land first: on a level of a land the rule is not of, no call of the rule asks anything of a body (ruleland.ts; l.515, l.517)', () => {
+    // The first Ride: a carrier of each name, the Acolyte with a file's word in its bag, and two bodies of
+    // the Ride's own, each handed to the rule behind a glass.
+    const names: readonly string[] = Object.values(FORMATION_CARRIERS);
+    const plain = { x: 0 - Math.SQRT1_2, y: Math.SQRT1_2 };
+    const far = makeBed();
+    expect(onRuleLand(far.state, far.ctx, names)).toBe(false);
+    for (const name of names) put(far, name, midRam(), 0).ai[FILE_KEY] = { id: 1, x: GRID_AXES[0]!.x, y: GRID_AXES[0]!.y };
+    for (const name of ['Brigand Crossbowman', 'Battering Rammer']) far.put(idOf(far, name, 'LA1'), 'regular', { x: 0, y: 0 });
+    const host = hostOf(far.state, far.ctx);
+    const asked = watch(far);
+    formation.tick!(far.state, far.ctx, host);
+    for (const e of far.state.enemies) {
+      expect(formation.aim(far.state, far.ctx, host, e, RAM, plain)).toBe(plain);
+      expect(formation.march!(far.state, far.ctx, host, e)).toBe(false);
+      formation.died!(far.state, far.ctx, host, e);
+    }
+    expect(far.state.enemies.length).toBe(names.length + 2);
+    expect(asked).toEqual([]);
+    // The control: on the rule's land each of the four calls asks a body, one that carries nothing too.
+    const near = bedAt();
+    expect(onRuleLand(near.state, near.ctx, names)).toBe(true);
+    near.put(idOf(near, 'Brigand Crossbowman', 'LA1'), 'regular', { x: 0, y: 0 });
+    const there = hostOf(near.state, near.ctx);
+    const heard = watch(near);
+    const e = near.state.enemies[0]!;
+    const marks: number[] = [];
+    formation.tick!(near.state, near.ctx, there);
+    marks.push(heard.length);
+    expect(formation.aim(near.state, near.ctx, there, e, RAM, plain)).toBe(plain);
+    marks.push(heard.length);
+    expect(formation.march!(near.state, near.ctx, there, e)).toBe(false);
+    marks.push(heard.length);
+    formation.died!(near.state, near.ctx, there, e);
+    marks.push(heard.length);
+    expect(marks[0]).toBeGreaterThan(0);
+    for (let i = 1; i < marks.length; i++) expect(marks[i], `call ${i}`).toBeGreaterThan(marks[i - 1]!);
   });
 
   it('the grid\'s axes are four, a quarter turn apart, in the order the player sees as clockwise', () => {
@@ -439,6 +494,20 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     expect(COUNT_WORDS[fileMost()]).toBe(/up to (\w+) bodies per file/.exec(raw('When'))![1]);
     expect(fileMost()).toBeGreaterThan(1);
     expect(fileGait()).toBe(/Column marches at (\w+)/.exec(raw('Strike'))![1]);
+  });
+
+  it('a file\'s word on a level of another land marches no body and lays no bracket; on its own land it does (ruleland.ts, the PICK; l.517)', () => {
+    const far = makeBed();
+    const stray = file(far, 1, fileMost(), east(far), clearRow());
+    far.step(graceTicks(far));
+    for (const e of stray) expect(marchingIn(e)).toBe(-1);
+    expect(far.state.hazards.filter((h) => h.own['hand'] === BRACKET)).toEqual([]);
+    const near = bedAt();
+    const home = file(near, 1, fileMost(), east(near), clearRow());
+    // Two ticks: the bracket comes on the first tick after a member came into view.
+    near.step(2);
+    for (const e of home) expect(marchingIn(e)).toBe(1);
+    expect(brackets(near).length).toBe(1);
   });
 
   it('marches the file straight down its bearing at the card\'s gait, its spacing kept, with no card begun (l.605, l.606, l.608)', () => {
