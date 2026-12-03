@@ -1,0 +1,88 @@
+// The binder of the land's rule, told once: the notice of the land the run is on, for the seconds of its
+// setting from the first meeting with the rule. Every expectation is read from the data, the state or the file.
+import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { EVENT_TYPES, ticksOf } from '../../../src/sim/index';
+import { STAYS, bind, hasRule, momentOf, ruleKey, ruleMoment, screens } from '../../../src/ui/binders/land_rules';
+import { BINDERS } from '../../../src/ui/bound';
+import { hasWords, words } from '../../../src/ui/words';
+import { LANDS, atTick, rideOn, startOn, uiWith } from './run_screens_helpers';
+import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
+
+const SCREEN = screens[0];
+const files = everyFile(SCREEN);
+const RULED = LANDS.filter(hasRule);
+const PLAIN = LANDS.filter((land) => !hasRule(land));
+const stays = ticksOf(settingNumber(STAYS));
+const stateOn = (land: number) => rideOn(startOn(land)).state;
+const rules = (elements: Parameters<typeof wordFaults>[0]): string[] => [...showing(elements)].filter((el) => el.text_key !== undefined && /land_rule/.test(el.text_key)).map(said);
+
+describe('the binder of the land\'s rule', () => {
+  it('is found by its file; each land with a rule has its moment and its words, and the folder holds no other moment', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(RULED.length).toBeGreaterThan(0);
+    expect(PLAIN.length).toBeGreaterThan(0);
+    expect(momentsOf(SCREEN).sort()).toEqual(RULED.map(ruleMoment).sort());
+    for (const land of RULED) expect(hasWords(ruleKey(land))).toBe(true);
+    expect(new Set(RULED.map((land) => words(ruleKey(land)))).size).toBe(RULED.length);
+  });
+
+  it('CONTRACT ASK landRuleMet { land }: no event and no field says the first meeting, so with no word of the app the notice does not show', () => {
+    // The day the contract holds it one of these lines fails, and momentOf reads the meeting from the rules.
+    expect((EVENT_TYPES as readonly string[]).filter((type) => /landRule/i.test(type))).toEqual([]);
+    for (const land of RULED) {
+      const state = stateOn(land);
+      expect(Object.keys(state).filter((key) => /landRule/i.test(key))).toEqual([]);
+      expect(momentOf(state, uiWith())).toBeNull();
+    }
+  });
+
+  it('shows the land\'s moment for land_rule_caption_s from the meeting the app gives, once, over the plain HUD alone', () => {
+    expect(stays).toBeGreaterThan(0);
+    for (const land of RULED) {
+      const state = stateOn(land);
+      const met = state.clock.tick + stays;
+      const ui = uiWith({ landRuleMetAt: met });
+      expect(momentOf(atTick(state, met - 1), ui)).toBeNull();
+      expect(momentOf(atTick(state, met), ui)).toBe(ruleMoment(land));
+      expect(momentOf(atTick(state, met + stays - 1), ui)).toBe(ruleMoment(land));
+      expect(momentOf(atTick(state, met + stays), ui)).toBeNull();
+      // A save that has seen the lesson is not told again; a lost controller stands over it.
+      expect(momentOf(atTick(state, met), { ...ui, lessonsSeen: [ruleKey(land)] })).toBeNull();
+      expect(momentOf(atTick(state, met), { ...ui, lessonsSeen: RULED.filter((l) => l !== land).map(ruleKey) })).toBe(ruleMoment(land));
+      expect(momentOf(atTick(state, met), { ...ui, controllerLost: true })).toBeNull();
+    }
+    for (const land of PLAIN) {
+      const state = stateOn(land);
+      expect(momentOf(state, uiWith({ landRuleMetAt: state.clock.tick }))).toBeNull();
+    }
+  });
+
+  it('a land\'s file says that land\'s rule on its own runs and no rule on another land\'s, with the run\'s own HUD', () => {
+    for (const land of RULED) {
+      const own = stateOn(land);
+      const other = stateOn(LANDS.find((l) => l !== land)!);
+      for (const { file } of files.filter((f) => f.moment === ruleMoment(land))) {
+        const before = JSON.stringify(file);
+        const elements = boundBy(bind, SCREEN, file, own);
+        expect(JSON.stringify(file)).toBe(before);
+        expect(rules(elements)).toEqual([words(ruleKey(land))]);
+        expect(wordFaults(elements)).toEqual([]);
+        expect(rules(boundBy(bind, SCREEN, file, other))).toEqual([]);
+        expect(boundBy(bind, SCREEN, file)).toEqual(file.elements);
+      }
+    }
+  });
+
+  it('every moment is composed in the four windows with no control of its own', () => {
+    for (const land of RULED) {
+      const state = stateOn(land);
+      for (const window of WINDOWS) {
+        const made = inWindow(bind, SCREEN, ruleMoment(land), window, state);
+        expect(made).not.toBeNull();
+        expect(made!.items.length).toBeGreaterThan(0);
+        expect(made!.controls.filter((k) => k.id === ruleKey(land))).toEqual([]);
+      }
+    }
+  });
+});
