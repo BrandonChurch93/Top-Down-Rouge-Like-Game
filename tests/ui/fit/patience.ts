@@ -102,7 +102,7 @@ export const WALK_TOOK_MS = {
   holdRideLost: 3_224,
   /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
   holdRideUnsaved: 638,
-  /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:35 PM MT). */
+  /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:28 PM MT). */
   paintFadeEveryFile: 2_579,
 } as const;
 
