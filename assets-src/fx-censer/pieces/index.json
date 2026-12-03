@@ -1,0 +1,26 @@
+{
+  "sheet": "original/t1_censer.png",
+  "sha256": "ec6ed1f31b82e2573788dfd4e1566788df7810a513d2021db8fd5c599e175d1c",
+  "canvas": 1024,
+  "ringBox": [
+    111,
+    115,
+    1141,
+    1124
+  ],
+  "rimPainted": [
+    458.5,
+    441.0
+  ],
+  "rimPx": 400,
+  "pieces": {
+    "smoke": {
+      "paintBox": [
+        62,
+        58,
+        961,
+        972
+      ]
+    }
+  }
+}
