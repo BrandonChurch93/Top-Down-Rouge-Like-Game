@@ -1,9 +1,10 @@
 // The binder of the safety window after a revive (game-plan/SCREENS-run.md, Screen 23, moment 2, l.1130;
 // l.1143: the glow lasts revive_safety_s): the run's own HUD with the health the rise gave; the gold aura is
 // the field's and is drawn there. See src/ui/bind.ts for a binder's shape.
-// CONTRACT ASK: the state does not say that the safety that runs is the revive's (rider.safetyUntil is one
-// tick for the safety after a hit, after an overlay and after a revive, src/sim/contract/types.ts l.270), so
-// the tick it ends at is taken from the app (RunFacts.reviveSafetyUntil) until rider.reviveSafetyUntil is there.
+// CONTRACT 3 (83b27c6f, src/sim/contract/types.ts, rider.reviveSafetyUntil: "the tick the revive's own safety
+// ends ... 0 when none"): the screen reads that tick from the state. A tree whose state has no such field yet
+// (main before CONTRACT 3 lands) hears the app's word instead (RunFacts.reviveSafetyUntil); where the state
+// holds the field the app's word is not heard.
 import type { State, Tick } from '../../sim/contract/index';
 import { bindHud } from '../bind';
 import type { Binder } from '../bind';
@@ -17,8 +18,10 @@ export const MOMENT = 'post_revive_safety';
 /** The setting of the seconds the safety lasts (l.1130, l.1143): the app counts the window with it. */
 export const LASTS = 'revive_safety_s';
 
-/** The tick the revive's safety ends, or null when none is known. The one line that changes when the contract holds it. */
-export function safetyEnds(_state: State, ui: RunUiFacts): Tick | null {
+/** The tick the revive's safety ends, or null when none runs: the state's own word where the contract holds it. */
+export function safetyEnds(state: State, ui: RunUiFacts): Tick | null {
+  const held = (state.rider as { reviveSafetyUntil?: Tick }).reviveSafetyUntil;
+  if (held !== undefined) return held || null;
   return ui.reviveSafetyUntil ?? null;
 }
 
