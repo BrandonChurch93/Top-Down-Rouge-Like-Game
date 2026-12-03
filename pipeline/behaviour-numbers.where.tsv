@@ -1,0 +1,268 @@
+card	key	read
+Single Bolt, Skirmisher	rangeFrom_L	Fan Shot, elite Skirmisher|=rangeFrom_L
+Single Bolt, Skirmisher	range_L	Fan Shot, elite Skirmisher|=range_L
+Single Bolt, Skirmisher	cooldown_s	When#s0
+Single Bolt, Skirmisher	tell_s	Tell#s0
+Single Bolt, Skirmisher	strike_s	Strike#s0
+Single Bolt, Skirmisher	shotReach_L	Strike#L0
+Single Bolt, Skirmisher	shotTravel_s	Strike#s1
+Single Bolt, Skirmisher	shotDiameter_L	Strike#L1
+Single Bolt, Skirmisher	recovery_s	Recovery#s0
+Single Bolt, Skirmisher	tougher_cooldown_s	Changes#s0
+Single Bolt, Skirmisher	capInLessons	When/At most (\w+) Skirmisher in early lessons/
+Single Bolt, Skirmisher	cap	When/lessons, (\w+) normally/
+Single Bolt, Skirmisher	capLater	When/and (\w+) from LA\d/
+Single Bolt, Skirmisher	capLaterFromLand	When/and \w+ from LA(\d)/
+Fan Shot, elite Skirmisher	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Fan Shot, elite Skirmisher	range_L	When#L0
+Fan Shot, elite Skirmisher	cooldown_s	When#s0
+Fan Shot, elite Skirmisher	tell_s	Tell#s0
+Fan Shot, elite Skirmisher	raySpread_deg	Tell#degree0
+Fan Shot, elite Skirmisher	rays	Tell/for (\w+) separate Bolt lines/
+Fan Shot, elite Skirmisher	strike_s	Strike#s1
+Fan Shot, elite Skirmisher	shotReach_L	Strike#L1
+Fan Shot, elite Skirmisher	shotTravel_s	Strike#s0
+Fan Shot, elite Skirmisher	shotDiameter_L	Strike#L0
+Fan Shot, elite Skirmisher	recovery_s	Recovery#s0
+Rally, War Banner	range_L	When#L0
+Rally, War Banner	cooldown_s	When#s0
+Rally, War Banner	targets	When/`rally_targets` (\w+)/
+Rally, War Banner	tougher_targets	Changes/target count (\w+)/
+Rally, War Banner	tell_s	Tell#s0
+Rally, War Banner	strike_s	Strike#s0
+Rally, War Banner	linkDuration_s	Strike#s1
+Rally, War Banner	recovery_s	Recovery#s0
+Rally, War Banner	cap	When/(\w+) active cast/
+Rally, War Banner	capLater	When/cast, (\w+) from LA\d/
+Rally, War Banner	capLaterFromLand	When/cast, \w+ from LA(\d)/
+Marching Rally, elite War Banner	range_L	When#L0
+Marching Rally, elite War Banner	cooldown_s	When#s0
+Marching Rally, elite War Banner	targets	When/up to (\w+) targets/
+Marching Rally, elite War Banner	tell_s	Tell#s0
+Marching Rally, elite War Banner	strike_s	Strike#s0
+Marching Rally, elite War Banner	linkDuration_s	Strike#s1
+Marching Rally, elite War Banner	refreshAfter_s	Strike#s2
+Marching Rally, elite War Banner	recovery_s	Recovery#s0
+Erupt, Burrower	digFrom_L	Double Break, elite Burrower|=digFrom_L
+Erupt, Burrower	digTo_L	Double Break, elite Burrower|=digTo_L
+Erupt, Burrower	dig_s	Double Break, elite Burrower|=dig_s
+Erupt, Burrower	digCooldown_s	Double Break, elite Burrower|=digCooldown_s
+Erupt, Burrower	range_L	When#L0
+Erupt, Burrower	seamBack_L	When#L1
+Erupt, Burrower	tell_s	Tell#s0
+Erupt, Burrower	strike_s	Strike#s0
+Erupt, Burrower	stripLength_L	Strike#L0
+Erupt, Burrower	stripWidth_L	Strike#L1
+Erupt, Burrower	recovery_s	Recovery#s0
+Erupt, Burrower	tougher_stripLength_L	Changes#L0
+Erupt, Burrower	tougher_stripWidth_L	Changes#L1
+Erupt, Burrower	tougher_digCooldown_s	Changes#s0
+Erupt, Burrower	cap	When/(\w+) active Erupt/
+Erupt, Burrower	capLater	When/, (\w+) later/
+Erupt, Burrower	capThroughLand	When/through LA(\d)/
+Erupt, Burrower	windupKeys	Frames to draw/^(\d)/
+Double Break, elite Burrower	digFrom_L	When/([\d.]+) to [\d.]+ L/
+Double Break, elite Burrower	digTo_L	When#L0
+Double Break, elite Burrower	range_L	When#L1
+Double Break, elite Burrower	dig_s	When#s0
+Double Break, elite Burrower	seamBack_L	Erupt, Burrower|=seamBack_L
+Double Break, elite Burrower	secondSite_L	When#L2
+Double Break, elite Burrower	secondTravel_s	When#s1
+Double Break, elite Burrower	digCooldown_s	When#s2
+Double Break, elite Burrower	tell_s	Tell#s0
+Double Break, elite Burrower	secondTell_s	Tell#s1
+Double Break, elite Burrower	turn_deg	Tell#degree0
+Double Break, elite Burrower	strike_s	Strike#s0
+Double Break, elite Burrower	stripLength_L	Strike#L0
+Double Break, elite Burrower	stripWidth_L	Strike#L1
+Double Break, elite Burrower	secondStripLength_L	Strike#L2
+Double Break, elite Burrower	secondStripWidth_L	Strike#L3
+Double Break, elite Burrower	recovery_s	Recovery#s0
+Double Break, elite Burrower	windupKeys	Frames to draw/^(\d)/
+Ram, Telegraphed Charger	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Ram, Telegraphed Charger	range_L	When#L0
+Ram, Telegraphed Charger	cooldown_s	When#s0
+Ram, Telegraphed Charger	tell_s	Tell#s0
+Ram, Telegraphed Charger	strike_s	Strike#s0
+Ram, Telegraphed Charger	laneLength_L	Strike#L0
+Ram, Telegraphed Charger	laneWidth_L	Strike#L1
+Ram, Telegraphed Charger	frontDepth_L	Strike#L2
+Ram, Telegraphed Charger	recovery_s	Recovery#s0
+Ram, Telegraphed Charger	tougher_laneLength_L	Changes#L0
+Ram, Telegraphed Charger	tougher_strike_s	Changes#s0
+Ram, Telegraphed Charger	cap	When/(\w+) active through/
+Ram, Telegraphed Charger	capLater	When/, (\w+) thereafter/
+Ram, Telegraphed Charger	capThroughLand	When/active through LA(\d)/
+Turnback Ram, elite Telegraphed Charger	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Turnback Ram, elite Telegraphed Charger	range_L	When#L0
+Turnback Ram, elite Telegraphed Charger	cooldown_s	When#s0
+Turnback Ram, elite Telegraphed Charger	tell_s	Tell#s0
+Turnback Ram, elite Telegraphed Charger	returnTell_s	Tell#s1
+Turnback Ram, elite Telegraphed Charger	laneLength_L	Strike#L0
+Turnback Ram, elite Telegraphed Charger	strike_s	Strike#s0
+Turnback Ram, elite Telegraphed Charger	returnLength_L	Strike#L1
+Turnback Ram, elite Telegraphed Charger	returnStrike_s	Strike#s1
+Turnback Ram, elite Telegraphed Charger	laneWidth_L	Strike#L2
+Turnback Ram, elite Telegraphed Charger	frontDepth_L	Strike#L3
+Turnback Ram, elite Telegraphed Charger	recovery_s	Recovery#s0
+Crow Sweep, Carrion Crow-Swarm event only	laneWidth_L	Strike#L0
+Crow Sweep, Carrion Crow-Swarm event only	travelReach_L	Strike#L1
+Crow Sweep, Carrion Crow-Swarm event only	travelTime_s	Strike#s0
+Crow Sweep, Carrion Crow-Swarm event only	frontDepth_L	Strike#L2
+Crow Sweep, Carrion Crow-Swarm event only	recovery_s	Recovery#s0
+Crow Sweep, Carrion Crow-Swarm event only	limitPerBlock	When/(\w+) sweep per wave block/
+Dive, Flier	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Dive, Flier	range_L	When#L0
+Dive, Flier	cooldown_s	When#s0
+Dive, Flier	lead_s	When#s1
+Dive, Flier	leadCap_L	When#L1
+Dive, Flier	tell_s	Tell#s0
+Dive, Flier	strike_s	Strike#s0
+Dive, Flier	descent_s	Strike#s1
+Dive, Flier	ringRadius_L	Strike#L0
+Dive, Flier	recovery_s	Recovery#s0
+Dive, Flier	tougher_ringRadius_L	Changes#L0
+Dive, Flier	cap	When/(\w+) dive through/
+Dive, Flier	capLater	When/LA\d, (\w+) from LA\d/
+Dive, Flier	capLaterFromLand	When/LA\d, \w+ from LA(\d)/
+Echo Dive, elite Flier	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Echo Dive, elite Flier	range_L	When#L0
+Echo Dive, elite Flier	cooldown_s	When#s0
+Echo Dive, elite Flier	lead_s	Dive, Flier|=lead_s
+Echo Dive, elite Flier	leadCap_L	Dive, Flier|=leadCap_L
+Echo Dive, elite Flier	tell_s	Tell#s0
+Echo Dive, elite Flier	secondTell_s	Tell#s1
+Echo Dive, elite Flier	strike_s	Strike#s0
+Echo Dive, elite Flier	descent_s	Strike#s1
+Echo Dive, elite Flier	ringRadius_L	Strike#L0
+Echo Dive, elite Flier	secondRingRadius_L	Strike#L1
+Echo Dive, elite Flier	recovery_s	Recovery#s0
+Back Kick, Plunderer	range_L	When#L0
+Back Kick, Plunderer	tell_s	Tell#s0
+Back Kick, Plunderer	strike_s	Strike#s0
+Back Kick, Plunderer	reach_L	Strike#L0
+Back Kick, Plunderer	cone_deg	Strike#degree0
+Back Kick, Plunderer	recovery_s	Recovery#s0
+Back Kick, Plunderer	tougher_burstRest_s	Changes#s0
+Lit Fuse, Sapper	range_L	When#L0
+Lit Fuse, Sapper	tell_s	Tell#s0
+Lit Fuse, Sapper	strike_s	Strike#s0
+Lit Fuse, Sapper	radius_L	Strike#L0
+Lit Fuse, Sapper	tougher_radius_L	Changes#L0
+Lit Fuse, Sapper	cap	When/(\w+) live fuse through/
+Lit Fuse, Sapper	capLater	When/, (\w+) from LA\d only/
+Lit Fuse, Sapper	capLaterFromLand	When/from LA(\d) only/
+Deep Fuse, elite Sapper	range_L	When#L0
+Deep Fuse, elite Sapper	tell_s	Tell#s0
+Deep Fuse, elite Sapper	radius_L	Tell#L0
+Deep Fuse, elite Sapper	coreRadius_L	Tell#L1
+Deep Fuse, elite Sapper	strike_s	Strike#s0
+Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	chainDelay_s	When#s0
+Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	strike_s	Strike#s0
+Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	radius_L	Strike#L0
+Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	tougher_radius_L	Changes#L0
+Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	eliteRadius_L	Changes#L1
+Acid Glob and Puddle, LA3 Venom Toad	poolTell_s	Tell#s2
+Acid Glob and Puddle, LA3 Venom Toad	poolDiameter_L	Tell#L0
+Acid Glob and Puddle, LA3 Venom Toad	poolLive_s	Strike#s1
+Shell Snap, Splitter	range_L	When#L0
+Shell Snap, Splitter	cooldown_s	When#s0
+Shell Snap, Splitter	tell_s	Tell#s0
+Shell Snap, Splitter	strike_s	Strike#s0
+Shell Snap, Splitter	boxLength_L	Strike#L0
+Shell Snap, Splitter	boxWidth_L	Strike#L1
+Shell Snap, Splitter	recovery_s	Recovery#s0
+Shell Snap, Splitter	tougher_cooldown_s	Changes#s0
+Shell Snap, Splitter	cap	When/at most (\w+) active/
+Shell Snap, Splitter	capLater	When/, (\w+) from LA\d onward/
+Shell Snap, Splitter	capLaterFromLand	When/from LA(\d) onward/
+Elite Shell Snap, elite Splitter	range_L	When#L0
+Elite Shell Snap, elite Splitter	cooldown_s	When#s0
+Elite Shell Snap, elite Splitter	tell_s	Tell#s0
+Elite Shell Snap, elite Splitter	strike_s	Strike#s0
+Elite Shell Snap, elite Splitter	boxLength_L	Strike#L0
+Elite Shell Snap, elite Splitter	boxWidth_L	Strike#L1
+Elite Shell Snap, elite Splitter	recovery_s	Recovery#s0
+Split, Splitter on death	childOffset_L	When#L0
+Split, Splitter on death	tell_s	Tell#s0
+Split, Splitter on death	rise_s	Strike#s0
+Split, Splitter on death	childGrace_s	Strike#s1
+Split, Splitter on death	broodCap	When/Up to (\w+) active broods/
+Backlog Brood, elite Splitter on death	secondGap_s	When#s0
+Backlog Brood, elite Splitter on death	secondTell_s	Tell#s1
+Backlog Brood, elite Splitter on death	secondChildren	Strike/and (\w+) new child on the second/
+Raise, Summoner	rangeFrom_L	Rank Raise, elite Summoner|=rangeFrom_L
+Raise, Summoner	range_L	Rank Raise, elite Summoner|=range_L
+Raise, Summoner	cooldown_s	When#s0
+Raise, Summoner	tougher_cooldown_s	Changes#s0
+Raise, Summoner	sideSpot_L	When#L0
+Raise, Summoner	sideSpotAhead_L	When#L1
+Raise, Summoner	thirdSpotAhead_L	When#L2
+Raise, Summoner	spotFromRider_L	When#L3
+Raise, Summoner	fileSpot1_L	When/use ([\d.]+), [\d.]+ and/
+Raise, Summoner	fileSpot2_L	When/use [\d.]+, ([\d.]+) and/
+Raise, Summoner	fileSpot3_L	When/and ([\d.]+) L along/
+Raise, Summoner	circleRadius_L	Tell#L0
+Raise, Summoner	tell_s	Tell#s0
+Raise, Summoner	strike_s	Strike#s0
+Raise, Summoner	childGrace_s	Strike#s1
+Raise, Summoner	recovery_s	Recovery#s0
+Raise, Summoner	cap	When/(\w+) Summoner casting/
+Raise, Summoner	capLater	When/casting, (\w+) from LA\d/
+Raise, Summoner	capLaterFromLand	When/casting, \w+ from LA(\d)/
+Rank Raise, elite Summoner	sideSpot_L	Raise, Summoner|=sideSpot_L
+Rank Raise, elite Summoner	sideSpotAhead_L	Raise, Summoner|=sideSpotAhead_L
+Rank Raise, elite Summoner	fileSpot1_L	Raise, Summoner|=fileSpot1_L
+Rank Raise, elite Summoner	fileSpot2_L	Raise, Summoner|=fileSpot2_L
+Rank Raise, elite Summoner	fileSpot3_L	Raise, Summoner|=fileSpot3_L
+Rank Raise, elite Summoner	circleRadius_L	Raise, Summoner|=circleRadius_L
+Rank Raise, elite Summoner	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Rank Raise, elite Summoner	range_L	When#L0
+Rank Raise, elite Summoner	cooldown_s	When#s0
+Rank Raise, elite Summoner	thirdSpotAhead_L	When#L1
+Rank Raise, elite Summoner	spotFromRider_L	Raise, Summoner|=spotFromRider_L
+Rank Raise, elite Summoner	count	When/Up to (\w+) Fodder/
+Rank Raise, elite Summoner	liveAdds	When/`LiveAdds` (\w+)/
+Rank Raise, elite Summoner	tell_s	Tell#s0
+Rank Raise, elite Summoner	strike_s	Strike#s0
+Rank Raise, elite Summoner	childGrace_s	Strike#s1
+Rank Raise, elite Summoner	recovery_s	Recovery#s0
+Fairy-ring Raise, LA7 Ring-Weaver	sideSpot_L	Raise, Summoner|=sideSpot_L
+Fairy-ring Raise, LA7 Ring-Weaver	sideSpotAhead_L	Raise, Summoner|=sideSpotAhead_L
+Fairy-ring Raise, LA7 Ring-Weaver	fileSpot1_L	Raise, Summoner|=fileSpot1_L
+Fairy-ring Raise, LA7 Ring-Weaver	fileSpot2_L	Raise, Summoner|=fileSpot2_L
+Fairy-ring Raise, LA7 Ring-Weaver	fileSpot3_L	Raise, Summoner|=fileSpot3_L
+Fairy-ring Raise, LA7 Ring-Weaver	circleRadius_L	Raise, Summoner|=circleRadius_L
+Fairy-ring Raise, LA7 Ring-Weaver	rangeFrom_L	When/([\d.]+) to [\d.]+ L/
+Fairy-ring Raise, LA7 Ring-Weaver	range_L	When#L0
+Fairy-ring Raise, LA7 Ring-Weaver	cooldown_s	When#s0
+Fairy-ring Raise, LA7 Ring-Weaver	tougher_cooldown_s	Raise, Summoner|=tougher_cooldown_s
+Fairy-ring Raise, LA7 Ring-Weaver	liveAdds	When/at most (\w+) live children/
+Fairy-ring Raise, LA7 Ring-Weaver	diskRadius_L	When#L1
+Fairy-ring Raise, LA7 Ring-Weaver	diskAhead_L	When#L2
+Fairy-ring Raise, LA7 Ring-Weaver	spotFromRider_L	When#L3
+Fairy-ring Raise, LA7 Ring-Weaver	count	When/up to (\w+) of Raise/
+Fairy-ring Raise, LA7 Ring-Weaver	thirdSpotAhead_L	Raise, Summoner|=thirdSpotAhead_L
+Fairy-ring Raise, LA7 Ring-Weaver	tell_s	Tell#s0
+Fairy-ring Raise, LA7 Ring-Weaver	strike_s	Strike#s0
+Fairy-ring Raise, LA7 Ring-Weaver	childGrace_s	Strike#s1
+Fairy-ring Raise, LA7 Ring-Weaver	recovery_s	Recovery#s0
+Fairy-ring Rank Raise, LA7 elite Summoner	sideSpot_L	Raise, Summoner|=sideSpot_L
+Fairy-ring Rank Raise, LA7 elite Summoner	sideSpotAhead_L	Raise, Summoner|=sideSpotAhead_L
+Fairy-ring Rank Raise, LA7 elite Summoner	fileSpot1_L	Raise, Summoner|=fileSpot1_L
+Fairy-ring Rank Raise, LA7 elite Summoner	fileSpot2_L	Raise, Summoner|=fileSpot2_L
+Fairy-ring Rank Raise, LA7 elite Summoner	fileSpot3_L	Raise, Summoner|=fileSpot3_L
+Fairy-ring Rank Raise, LA7 elite Summoner	circleRadius_L	Raise, Summoner|=circleRadius_L
+Fairy-ring Rank Raise, LA7 elite Summoner	rangeFrom_L	Rank Raise, elite Summoner|=rangeFrom_L
+Fairy-ring Rank Raise, LA7 elite Summoner	range_L	Rank Raise, elite Summoner|=range_L
+Fairy-ring Rank Raise, LA7 elite Summoner	cooldown_s	When#s0
+Fairy-ring Rank Raise, LA7 elite Summoner	liveAdds	When/up to (\w+) live/
+Fairy-ring Rank Raise, LA7 elite Summoner	diskAhead_L	When#L0
+Fairy-ring Rank Raise, LA7 elite Summoner	spotFromRider_L	When#L1
+Fairy-ring Rank Raise, LA7 elite Summoner	count	When/and up to (\w+) Rank Raise spots/
+Fairy-ring Rank Raise, LA7 elite Summoner	thirdSpotAhead_L	Rank Raise, elite Summoner|=thirdSpotAhead_L
+Fairy-ring Rank Raise, LA7 elite Summoner	tell_s	Tell#s0
+Fairy-ring Rank Raise, LA7 elite Summoner	diskRadius_L	Tell#L0
+Fairy-ring Rank Raise, LA7 elite Summoner	strike_s	Strike#s0
+Fairy-ring Rank Raise, LA7 elite Summoner	childGrace_s	Strike#s1
+Fairy-ring Rank Raise, LA7 elite Summoner	recovery_s	Recovery#s0
