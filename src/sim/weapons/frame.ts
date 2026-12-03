@@ -533,8 +533,8 @@ function controlShare(e: Enemy): number {
  */
 export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
 
-/** What a control needs of a firing: the tick and the run's services. */
-export type Clock = Pick<Fire, 'now' | 'ctx'>;
+/** What a control needs of a firing: the tick, the run's services and the state. */
+export type Clock = Pick<Fire, 'now' | 'ctx' | 'state'>;
 
 /**
  * A Freeze that is no weapon's, on one body (the contract's revision 1: the Stillwater Phial,
@@ -560,9 +560,18 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * Freeze. A regular or an elite stops (stunUntil); its Chill is consumed; immunity follows the thaw.
- * PICK (BLD l.73, LR67): a giant or a boss may hard-freeze only outside a committed tell, which this module
- * cannot see; it always takes the substituted slow (hard_body_control_slow) for the resisted length.
+ * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
+ * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
+ */
+function committed(state: State, e: Enemy): boolean {
+  return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
+}
+
+/**
+ * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
+ * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
+ * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
+ * resisted length, and the immunity all the same.
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   if (!alive(e)) return;
@@ -573,7 +582,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
-  if (hardBody(e)) {
+  if (hardBody(e) && committed(f.state, e)) {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
