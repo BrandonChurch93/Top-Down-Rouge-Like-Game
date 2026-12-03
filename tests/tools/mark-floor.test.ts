@@ -173,13 +173,17 @@ describe('the check of the list and the gate\'s line FLOOR', () => {
     expect(record.faults).toEqual([]);
     expect(record.screens[0]).toMatchObject({ land: first, there: true, passed: true, palette: 'default', edge: hexOf(palette.rim) });
     expect(record.owed).toEqual(law.lands.slice(1));
+    // A land of the plan's with no pair fails nothing and is never a pass: not built for it, by name.
     const read = line(record, 0);
-    expect(read.state).toBe('PASS');
+    expect(read.state).toBe('NOT BUILT');
+    expect(read.text).toMatch(new RegExp(`^not built for ${law.lands.slice(1).join(', ')}: `));
     expect(read.text).toContain(`1 pair of the list, 1 measured, 1 passed`);
-    expect(read.text).toContain(`not in the list yet: ${law.lands.slice(1).join(', ')}`);
     const all = checkOf(ROOT, listOf('all.json', law.lands.map((land) => ({ land, ...good }))));
     expect(all.owed).toEqual([]);
+    expect(line(all, 0).state).toBe('PASS');
     expect(line(all, 0).text).not.toContain('not in the list yet');
+    // The command says once how it takes the distance.
+    expect(all.note).toContain(`true distance (the plan's "within ${law.near} px")`);
   });
   it('reads a still that is not there as not green, with the words that make it', () => {
     const made = 'node src/world/marks/dev/still.mjs --replay r --steps 1 --painted --interface off';
@@ -203,7 +207,7 @@ describe('the check of the list and the gate\'s line FLOOR', () => {
   it('fails on a record that is not there, cannot be read, or is green with a failed command', () => {
     expect(line(null).state).toBe('FAIL');
     expect(line({ fault: 'no JSON' }).state).toBe('FAIL');
-    const record = checkOf(ROOT, listOf('green.json', [{ land: 'LA1', ...good }]));
+    const record = checkOf(ROOT, listOf('green.json', law.lands.map((land) => ({ land, ...good }))));
     expect(line(record, 1).state).toBe('FAIL');
     expect(line({ ...record, screens: [] }, 0).state).toBe('FAIL');
   });
