@@ -2,10 +2,11 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES rev 5 (Dec 3, 2026, 2:54 AM MT), branch agent/elites
+## ELITES rev 5 (Dec 3, 2026, 3:06 AM MT), branch agent/elites
 
-On top of rev 4 (below). Holds main d3960359 (T21 LANDED) and agent/enemies 9deb46a (the hands wired into the
-module by the enemies agent). No conflict in either merge.
+On top of rev 4 (below). Holds main d8ad8b5b (BATCH 1 LANDED, with DV15) and agent/enemies 9deb46a (the hands
+wired into the module by the enemies agent). No conflict in any of the three merges (main d3960359, enemies
+9deb46a, main d8ad8b5b).
 
 ### What changed (each with its test)
 
@@ -23,6 +24,15 @@ module by the enemies agent). No conflict in either merge.
   (`ai.rallyUntil`). So all 32 cards are laid in the real module; this is the answer to the map's measure on
   main 7d93ec3 (4 threw, 16 read as a Rally).
 - The bed's `unlink` takes the targets and ends the bed's record of their link, as the module does.
+- The table of reads is OUT of reads.ts (314 lines of reads, 107 of them stand-ins by place or by words on
+  main before DV15): every number is asked by name of `views.enemyAttacks` (the Captain's two cards) or
+  `views.eliteAttacks` (the other 30, DV15). Twelve numbers the view does not hold, the leading box of the six
+  rushes, are read by the measure's own name in the card's field (`enemyCardNumber(heading, 'Strike',
+  'wide_L' / 'deep_L')`; `namedReads()` lists them; mailed to the data agent at 2:00 and 2:58 AM MT). A
+  card's first class is the view's `strikeClass`; a second class is the data's `strikeClasses` (Glacial
+  Cleave). ONE stand-in is left, a class and no number: Sunburst Split-Orb's second class ("Graze once for
+  the pair", l.286), which the data does not name; `standIns()` lists it; mailed to the data agent.
+  NEW FILE `tests/sim/enemies/elites/reads.test.ts` (4 tests).
 
 ### MEASURED
 
@@ -33,7 +43,13 @@ module by the enemies agent). No conflict in either merge.
 - 43a762a changes module.test.ts alone (one more expectation). At 43a762a: `npx tsc --noEmit` exit 0; `npx
   vitest run tests/sim/enemies/elites` 18 files, 75 tests passed (53 of the sixteen files and the machine,
   22 of module.test.ts); `npm run build` exit 0. The whole `npm test` was NOT run again at 43a762a.
-- src/data/MANIFEST.json: moved by the merge of main (t21) alone; not by me.
+- At ffd1a40 (holds main d8ad8b5b; the table of reads out), in the foreground in this clone, 2:57 to 3:04 AM
+  MT: `npm test` exit 0, vitest 256 files passed, 0 failed; 3276 tests passed, 0 failed, 33 skipped; tsc
+  clean; `npm run build` exit 0, dist 702 files. My folder: 19 files, 79 tests (16 elites' files 35, the
+  machine 18, module 22, reads 4).
+- By script on d8ad8b5b: each of the 314 reads of the old table against src/data/views.json: 302 are in
+  `views.eliteAttacks` under the same key, 12 are not (the box rows).
+- src/data/MANIFEST.json: moved by the merges of main (t21, batch 1) alone; not by me.
 
 - Rules turned off, the folder run, the file restored: the zone's unlink off, 1 test fails; the let-go body
   kept in the zone's count, 1 fails; Belly Belch live for the whole strike, 1 fails; the two `host.link`
@@ -72,8 +88,7 @@ band); and of the data agent: the names.
 
 - The five bands (above).
 - Level 6 veteran trims: the data does not name them (STATED by the data agent, 1:54 AM MT).
-- My table of reads comes out when DV15 is on main (STATED by the lead, 2:08 AM MT: after its making again
-  on t21). On this tree `standIns()` still counts 107.
+- The twelve box numbers and Sunburst Split-Orb's second class in the data's view (asked of the data agent).
 - CONTRACT 3: children out of a rally and the child form, pools, slow patches (and the beats `glyph`, `snag`
   that go with them; `cadence` I send once the beat is in the contract), Sand Ridge, the Chime-Staff prop,
   the Fae Glamour copy, Ashen Finality.
