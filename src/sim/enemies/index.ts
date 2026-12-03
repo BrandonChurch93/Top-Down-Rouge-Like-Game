@@ -182,14 +182,14 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
 }
 
 /** The bearing of a new attack; null when the card's "When" does not hold. */
-function aim(state: State, e: Enemy, card: CardDef, second: boolean): Vec | null {
+function aim(state: State, ctx: Ctx, e: Enemy, card: CardDef, second: boolean): Vec | null {
   const ai = aiOf(e);
   const rider = state.rider.pos;
   const d = dist(e.pos, rider);
   if (card.kind === 'rally') {
     const walk = GAITS.indexOf('Walk');
     const any = state.enemies.some((o) => o.owner === 'enemies' && !o.gone && o.form === 'regular' && !rallied(state, aiOf(o))
-      && bodyGait(o) === walk && dist(o.pos, e.pos) <= card.rangeL);
+      && bodyDef(ctx.data, o.body, o.form).gait === walk && dist(o.pos, e.pos) <= card.rangeL);
     return any ? { x: ai.fx, y: ai.fy } : null;
   }
   if (d > card.rangeL || d < card.minL) return null;
@@ -210,16 +210,12 @@ function aim(state: State, e: Enemy, card: CardDef, second: boolean): Vec | null
   return len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
 }
 
-const gaitCache = new Map<string, number>();
-function bodyGait(e: Enemy): number {
-  return gaitCache.get(`${e.body}|${e.form}`) ?? -1;
-}
 
 /** The Rally's strike: link the nearest walking regulars inside the radius, ties by arrival. */
 function rally(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
   const walk = GAITS.indexOf('Walk');
   const near = state.enemies
-    .filter((o) => o.owner === 'enemies' && !o.gone && o.form === 'regular' && !rallied(state, aiOf(o)) && bodyGait(o) === walk && dist(o.pos, e.pos) <= card.rangeL)
+    .filter((o) => o.owner === 'enemies' && !o.gone && o.form === 'regular' && !rallied(state, aiOf(o)) && bodyDef(ctx.data, o.body, o.form).gait === walk && dist(o.pos, e.pos) <= card.rangeL)
     .sort((a, b) => dist(a.pos, e.pos) - dist(b.pos, e.pos) || a.id - b.id)
     .slice(0, planNumber('captain_rally_targets'));
   for (const o of near) {
@@ -237,6 +233,14 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const dt = 1 / ctx.data.stepHz;
   e.prev = { x: e.pos.x, y: e.pos.y };
   if (e.onScreenTick < 0 && onScreen(state, e)) e.onScreenTick = tick;
+  // A stand-in (SpawnRequest holds no heading): an event body the director gave a velocity on the tick it
+  // spawned is a stampede body; it keeps that heading.
+  if (e.form === 'event' && tick === e.spawnTick && (e.vel.x !== 0 || e.vel.y !== 0)) {
+    const len = Math.hypot(e.vel.x, e.vel.y);
+    ai.lane = 1;
+    ai.fx = e.vel.x / len;
+    ai.fy = e.vel.y / len;
+  }
 
   if (tick < e.stunUntil) {
     // A freeze or a stun: it neither moves nor attacks, and its clocks stand (ENEMIES-elites.md l.20).
@@ -263,7 +267,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     // The Captain's shield drops in the recovery of his damaging card: every link snaps.
     if (def.guardHalf > 0 && card.kind !== 'rally') unlink(state, e.id);
   } else if (ai.st === 'recover' && tick >= ai.until) {
-    const again = card.pair && ai.cut === 0 ? aim(state, e, card, true) : null;
+    const again = card.pair && ai.cut === 0 ? aim(state, ctx, e, card, true) : null;
     if (again) {
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
@@ -306,7 +310,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
-      const dir = aim(state, e, next, false);
+      const dir = aim(state, ctx, e, next, false);
       if (!dir) continue;
       active.set(next.name, (active.get(next.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
@@ -337,7 +341,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
  * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
  * strike or a recovery is anchored and is not moved.
  */
-function separate(state: State, ctx: Ctx, bodies: Enemy[]): void {
+function separate(ctx: Ctx, bodies: Enemy[]): void {
   const factor = ctx.data.number('enemy_sep_factor');
   const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
   let cell = 0;
@@ -420,7 +424,7 @@ export const enemies: EnemiesModule = {
       }
     });
     mine.forEach((e, i) => think(state, ctx, e, defs[i]!, active));
-    separate(state, ctx, mine);
+    separate(ctx, mine);
   },
 
   cleanUp(state: State, ctx: Ctx): void {
@@ -454,7 +458,6 @@ export const enemies: EnemiesModule = {
 
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
-    gaitCache.set(`${request.body}|${request.form}`, def.gait);
     const maxHp = def.hp * request.hpMult;
     // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
     // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
