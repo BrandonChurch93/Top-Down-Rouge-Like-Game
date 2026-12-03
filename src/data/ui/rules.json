@@ -20,6 +20,7 @@
   "_tab_label_room_note": "RULINGS-3 F2 with G2R-13 point 17: the full side room of a tab's label. The test 'tab widths in one row' asks equal widths only where every label fits with this beside it (on the computer times the shape's scale). PROPOSAL of the tool builder: the test is as it was before G2R-13.",
   "_text_grow_max_note": "RULINGS-G2 G2R-13 point 11: a text that grows with the Text size gains its own 25% and 50%, but never more pt (computer px) than this, per shape, at each entry of \"text_scales\" after the first: what `body` gains there. Drawn size = size + min(size x (Text size - 1), cap). Read by compose.py (size_at) and by dk/measure.py (grow_cap, size_at): one number for both. The computer's 7.5 and 15 px: corrections, third list, point 17 (b) (11:23 PM MT, Nov 30, 2026): `body` is 30 px there since G2R-13a.",
   "_window_rule": "The window view (compose.py --window; P2C-141 (b) to (d), P2C-151). own_margin: each touch family's own margins in pt at the reference, as top, bottom, left, right (STATED P2C-141 (b)). reference_insets: the system insets of each family's reference window, as top, bottom, left, right (STATED proof/touch_p2c141.py REF, the mock maker's script: the phones as the researcher's list gives the iPhone 16; the iPad's 32 and 20 taken by the mock maker, the list states none for 1024 by 768). top_inset_more: the 1 pt the upright phone's top inset counts more (P2C-141 (c)). s_max_touch: the most on a touch family (P2C-141 (c)). ipad_from: the iPad family is on offer from this s (P2C-141 (d)).",
+  "_window_rule_promised": "What is promised on a touch window (LR515 (g), game-plan/rulings/LR515.md line 19: \"Promised on every touch window whose family is the iPad family or a phone family at 0.916 or more: smallest text 11 pt or more and every hit side 44 pt or more\"). phone_from: a phone family's sizes are promised from this s (one number for both phone families, as the line gives one; the iPad family's own is ipad_from). promised_text_pt: the smallest text there, at the least. promised_hit_side_pt: every hit side there, at the least. Added by pipeline/lib/windowpromise.mjs beside the window rule of the composed rules, which is carried as it stands.",
   "browser_limit_s": 120,
   "contrast": {
     "disabled": 3,
@@ -601,6 +602,9 @@
         16
       ]
     },
+    "phone_from": 0.916,
+    "promised_hit_side_pt": 44,
+    "promised_text_pt": 11,
     "reference_insets": {
       "computer": [
         0,

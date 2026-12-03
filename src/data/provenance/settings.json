@@ -1,4 +1,28 @@
 {
+  "BriarSpeedShare": {
+    "file": "game-plan/SCREENS-run.md",
+    "line": 1012,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "CURRENT_ACCOUNT_SCHEMA_VERSION": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 370,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "CURRENT_RUN_SCHEMA_VERSION": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 370,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "ClearancePad": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 191,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "EscapeGap": {
     "also": [
       {
@@ -59,6 +83,20 @@
   "RUN_REACH": {
     "file": "game-plan/LEAD-RULINGS.md",
     "line": 638,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "account_schema_version": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 338,
+        "raw": "1",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 333,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -1509,6 +1547,18 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "build_total_size_under_MB": {
+    "file": "game-plan/STORES.md",
+    "line": 169,
+    "nameIsAPick": "PICK: the plan names no setting; tools/hostcheck.mjs holds the built site against the value of this line and finds it by the words size or total in the name",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 2
+    },
+    "words": "The total size is tracked and stays under 200 MB"
   },
   "camera_catchup_rate": {
     "columns": {
@@ -5063,6 +5113,38 @@
     "source": "table",
     "tableLine": 67
   },
+  "found_weapon_banner_s": {
+    "also": [
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 70,
+        "raw": "4.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 927,
+        "raw": "4.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1265,
+        "raw": "4.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1365,
+        "raw": "4.0 s",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/SCREENS-run.md",
+    "line": 13,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "fox.cart_thump.coins": {
     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
     "line": 181,
@@ -5502,6 +5584,12 @@
       {
         "file": "game-plan/SCREENS-run.md",
         "line": 79,
+        "raw": "0.75",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 756,
         "raw": "0.75",
         "source": "sentence"
       },
@@ -6600,6 +6688,32 @@
     "source": "table",
     "tableLine": 922
   },
+  "land_rule_caption_s": {
+    "also": [
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 71,
+        "raw": "4.5",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1026,
+        "raw": "4.5 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1299,
+        "raw": "4.5 s",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/SCREENS-run.md",
+    "line": 11,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "land_rule_damage_share": {
     "columns": {
       "What it changes": "Wave damage the land's rule adds (section 5, D36)."
@@ -7188,6 +7302,32 @@
     ],
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 133,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "mark_overlap_wash_cap": {
+    "also": [
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 456,
+        "raw": "2",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 587,
+        "raw": "2",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "line": 588,
+        "raw": "2",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 167,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -8216,6 +8356,18 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "picture_memory_danger_MB": {
+    "file": "game-plan/STORES.md",
+    "line": 175,
+    "nameIsAPick": "PICK: the plan names no setting; tools/hostcheck.mjs finds it by the words memory or danger in the name",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 4
+    },
+    "words": "A written ledger of picture memory, with a danger line at about 300 MB"
   },
   "post_boss_dip": {
     "also": [
@@ -9508,11 +9660,37 @@
     "source": "table",
     "tableLine": 922
   },
+  "run_schema_version": {
+    "also": [
+      {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "line": 339,
+        "raw": "1",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 333,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "runner.burst_every_s": {
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 541,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "runner.burst_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 541,
+    "nameIsAPick": "PICK: the plan names the gap (`runner.burst_every_s`) and gives the burst's length no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 6
+    },
+    "words": "it bursts to Sprint for 1.0 s, kicking up dust"
   },
   "runner.caltrop.spacing_L": {
     "also": [
@@ -9602,6 +9780,18 @@
     "line": 580,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "runner.helpers_at_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 546,
+    "nameIsAPick": "PICK: the plan gives the moment the Runner's helpers are let loose no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 7
+    },
+    "words": "let loose at 15 s to run at the rider's flank"
   },
   "runner.opening_s": {
     "also": [
@@ -10127,6 +10317,12 @@
     "source": "table",
     "tableLine": 441
   },
+  "sim_max_steps_per_frame": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 412,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
   "sim_step_hz": {
     "also": [
       {
@@ -10624,6 +10820,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "sprite_sheet_side_max_px": {
+    "file": "game-plan/STORES.md",
+    "line": 175,
+    "nameIsAPick": "PICK: the plan names no setting; tools/hostcheck.mjs finds it by the words sheet or side in the name",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 3
+    },
+    "words": "Sprite sheets are 4096 px a side at most"
+  },
   "starting_banishes": {
     "columns": {
       "What it changes": "Holds and Banishes every run has (LR38 for Banish)."
@@ -10919,6 +11127,44 @@
   "tactical_carrier_share": {
     "file": "game-plan/BALANCE-build.md",
     "line": 130,
+    "ownerBy": "sentences that agree",
+    "source": "sentence"
+  },
+  "teach_ride_caption_s": {
+    "also": [
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 69,
+        "raw": "5.0",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 889,
+        "raw": "5.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 907,
+        "raw": "5.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1264,
+        "raw": "5.0 s",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 1365,
+        "raw": "5.0 s",
+        "source": "sentence"
+      }
+    ],
+    "file": "game-plan/SCREENS-run.md",
+    "line": 12,
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
@@ -16644,6 +16890,18 @@
     "source": "table",
     "tableLine": 1254
   },
+  "wallet_gold_max": {
+    "file": "game-plan/GAME-PLAN-exact-rules.md",
+    "line": 137,
+    "nameIsAPick": "PICK: the plan names no setting (exact rules H10); the name is the one the saves read (the pick of the saves owner, agent/saves)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 5
+    },
+    "words": "The wallet's bound is seven digits, `9,999,999`"
+  },
   "war_chest_gold": {
     "columns": {
       "What it changes": "Extra gold in a caught Runner boss's war chest, land 1."
@@ -16908,6 +17166,20 @@
     "source": "sentence"
   },
   "weapon_evolved_mult": {
+    "also": [
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 631,
+        "raw": "4.5",
+        "source": "sentence"
+      },
+      {
+        "file": "game-plan/SCREENS-run.md",
+        "line": 676,
+        "raw": "4.5",
+        "source": "sentence"
+      }
+    ],
     "columns": {
       "What it changes": "Evolved weapon."
     },
