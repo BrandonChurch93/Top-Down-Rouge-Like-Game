@@ -2,14 +2,11 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## DV19, written Dec 3, 2026, 6:05 AM MT
+## DV19, written Dec 3, 2026, 6:09 AM MT
 
-Branch agent/data-views, on a tree that holds main 69ba195c (merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `3a6b00a749e2acc7525eba8f87304ef3dadbdc96b7056e9cdab7e7001886b5df` (DV18: `941f3be4...`). Not pushed before 6:30:28 AM MT (one move of the data set an hour; DV18 was pushed at 5:30:28 AM MT).
+Branch agent/data-views, on a tree that holds main b636686e (T28, which holds SOUND 6 cdd9dcfc and DV17; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `3a6b00a749e2acc7525eba8f87304ef3dadbdc96b7056e9cdab7e7001886b5df` (DV18: `941f3be4...`). Not pushed before 6:30:28 AM MT (one move of the data set an hour; DV18 was pushed at 5:30:28 AM MT).
 
-The rev is cut in two so that the lead can land either:
-
-- **9cd042eb** (the merge of main; the additive part): StartGap, status_icon_L, views.unlocks, LordFight.reset. data set sha256 `1432b0b4f7b297caa6b2f543db147b90266f56eb4caa1153e716b0d699fdb58c`. Green on its own tree (main 69ba195c).
-- **the head** (9cd042eb plus the sound's keys): green over the tree of trial/t28 001e0d06, which holds SOUND 6 cdd9dcfc. On a tree WITHOUT SOUND 6 (main 69ba195c today) tests/sound/pairing.test.ts is red, 2 tests (MEASURED): main's maker of the sound still makes the old keys and its file lacks the 34 cues. The head lands after SOUND 6 or in one trial with it, never before.
+The order of the sound's keys, for the record: they are green only on a tree that holds SOUND 6. Before T28 landed (main 69ba195c) the head was red there in tests/sound/pairing.test.ts, 2 tests (MEASURED at about 6:00 AM MT): main's maker of the sound still made the old keys and its file lacked the 34 cues. T28 landed while this rev was being finished; the rev was merged with main b636686e and measured again, green (below). The rev 9cd042eb inside the branch is the additive part alone (no sound's keys; data set sha256 `1432b0b4f7b297caa6b2f543db147b90266f56eb4caa1153e716b0d699fdb58c`; on main 69ba195c), kept as a way back.
 
 ### What it holds
 
@@ -22,11 +19,11 @@ The rev is cut in two so that the lead can land either:
 
 ### MEASURED (this clone, node v20)
 
-- No whole npm test was run: the lead's order of 5:40 AM MT (no whole npm test beside a trial; focused folders over the trial's tree; the trial is the judge).
-- The head's tree: `npm run data` exit 0; settings read 1,228, differ 0, differ between two places of the plan 0; `npm run data:check`: src/data/ equals a fresh build, 99 files; `node --test pipeline/tests/`: 135 pass, 0 fail.
-- The head over trial/t28 001e0d06 (a local branch, never pushed): `npm run data` exit 0 and the same data set sha256; data:check 99 files; `npx vitest run tests/data tests/sound tests/sim/boss`: 124 files, 1,794 passed, 0 failed, 10 skipped, 19 todo; the sound's line "1356 cues by the data's view; 0 ahead of it (78 more of the file the view holds by now)"; `npx tsc --noEmit` 0; `npm run build` 703 files; `npm run hostcheck` PASS.
-- 9cd042eb on its own tree (main 69ba195c): `npm run data` exit 0, pipeline 134 pass, 0 fail; data:check 99 files; `npx vitest run tests/data tests/sound tests/sim/boss`: 93 files, 1,033 passed, 0 failed, 10 skipped, 8 todo; tsc 0. Build and hostcheck were not run on this tree (UNKNOWN there; MEASURED on the head over t28).
-- The head on its own tree (main 69ba195c, no SOUND 6): `npx vitest run tests/data tests/sound`: 32 files, 1 failed (tests/sound/pairing.test.ts, 2 tests), 186 passed. This is the order named above.
+- No whole npm test was run: the lead's order of 5:40 AM MT (no whole npm test beside a trial; focused folders; the trial is the judge).
+- The head's tree (holds main b636686e): `npm run data` exit 0; settings read 1,228, differ 0, differ between two places of the plan 0; `npm run data:check`: src/data/ equals a fresh build, 99 files; `node --test pipeline/tests/`: 135 pass, 0 fail.
+- The same tree: `npx vitest run tests/data tests/sound tests/sim/boss`: 124 files, 1,794 passed, 0 failed, 10 skipped, 19 todo; the sound's line "1356 cues by the data's view; 0 ahead of it (78 more of the file the view holds by now)"; `npx vitest run tests/ui tests/app tests/doorways tests/packs`: 47 files, 457 passed, 0 failed, 1 skipped; `npx tsc --noEmit` 0; `npm run build` 703 files; `npm run hostcheck` PASS.
+- Before T28 landed, the same data over trial/t28 001e0d06 (a local branch, never pushed): the same counts on tests/data tests/sound tests/sim/boss (124 files, 1,794 passed), tsc 0, build 703 files, hostcheck PASS.
+- 9cd042eb on its own tree (main 69ba195c): `npm run data` exit 0, pipeline 134 pass, 0 fail; data:check 99 files; `npx vitest run tests/data tests/sound tests/sim/boss`: 93 files, 1,033 passed, 0 failed, 10 skipped, 8 todo; tsc 0.
 - Additive against DV18 c56a8316 (every entry of every JSON of src/data and its provenance, deep): nothing gone or changed outside sound-triggers.json, sound-ends.json, their provenance and the counts of MANIFEST.json. In the typed modules one line changed: the interface LordFight gained `reset`. No export renamed.
 
 ### PICKS (3 names; pipeline/views.where.tsv row 114 with tests/data/start-gap.test.ts, pipeline/unlocks.where.tsv, pipeline/lib/lordfights.mjs)
