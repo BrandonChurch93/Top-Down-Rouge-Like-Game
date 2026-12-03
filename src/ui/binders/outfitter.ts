@@ -12,6 +12,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { viewIn } from './g2/view';
 
 export const screens = ['outfitter'] as const;
 
@@ -253,7 +254,10 @@ export function newSaveView(tab: string): OutfitView {
 }
 
 // A file is composed on one tab, so the new save is shown on the tab the file is composed on.
-export const bind: Binder = (elements) => { const tab = tabOn(elements); if (tab !== undefined) show(elements, newSaveView(tab)); };
+export const bind: Binder = (elements, ctx) => {
+  const given = viewIn<OutfitView>(ctx), tab = tabOn(elements);
+  if (given !== undefined) show(elements, given); else if (tab !== undefined) show(elements, newSaveView(tab));
+};
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

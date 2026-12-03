@@ -14,6 +14,7 @@ import type { ForgeView } from './upgrades';
 import type { Deed, Step } from '../road';
 import type { Kept } from './g2/account';
 import { DEED, INTO } from './g2/deeds';
+import { viewIn } from './g2/view';
 
 export const screens = ['buy_confirm'] as const;
 
@@ -139,9 +140,9 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
   return { over, gold: null, mount: start.loadout.mount, starter: start.loadout.starter, thing: first?.id ?? start.loadout.starter };
 }
 
-export const bind: Binder = (elements) => {
-  const over = overOn(elements);
-  show(elements, newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+export const bind: Binder = (elements, ctx) => {
+  const given = viewIn<BuyView>(ctx), over = overOn(elements);
+  show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
 };
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------

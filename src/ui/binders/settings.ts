@@ -12,6 +12,7 @@ import type { Step } from '../road';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
 import { hasWords, words } from '../words';
+import { viewIn } from './g2/view';
 
 export const screens = ['settings'] as const;
 
@@ -174,8 +175,7 @@ function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindConte
 }
 
 export const bind: Binder = (elements, ctx) => {
-  const given = (ctx as { view?: unknown }).view as SettingsView | undefined;
-  const view = given ?? viewOf({});
+  const view = viewIn<SettingsView>(ctx) ?? viewOf({});
   shakeList(elements, view, ctx);
   for (const { row, setting } of rowsOn(elements)) {
     const plan = settingRow(setting);

@@ -15,6 +15,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
+import { viewIn } from './g2/view';
 
 export const screens = ['stable'] as const;
 
@@ -240,7 +241,7 @@ export function newSaveView(): StableView {
   return { gold: null, cleared: {}, mount: null, picked: null, cloth: null, preview: {}, legend: null };
 }
 
-export const bind: Binder = (elements) => show(elements, newSaveView());
+export const bind: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView());
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
