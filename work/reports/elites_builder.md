@@ -44,6 +44,24 @@ Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone tol
   `again`, `group` (no hit of the three words under src/sim/rider). A slow patch laid live today would hurt,
   and a pool would land once a safety window, until the rider reads them: the slow patches and the pool's
   "once per rider overlap" wait on that rev of the rider's as well as on the names.
+- Since then (4:39 AM MT by the clock), on local trees that are not pushed because they read what main does
+  not hold yet:
+  (1) on trial/t26 (reading only, never merged) with ELITES 2 laid over it by patch: CONTRACT 3's `tellAt`,
+  `effect: 'none'` on a mark that never hurts, and `group` on the marks of one cast that share a hit, on
+  every mark this hand lays. MEASURED 4:26 AM MT there: tsc clean; tests/sim/enemies 43 files, 485 tests
+  passed (my folder 21 files, 180). It goes out with ELITES 2 once T26 lands.
+  (2) on that tree with the data agent's DV17 d30a6ea3 (STATED by its mail of 4:28 AM MT: my six of 3:53
+  are in, 55 keys): the Troll Bile Pools of Acid Stampede's wake (l.177): the stop first below the level
+  the cap grows at, the wake's order from it on, the cap over pending and live pools, no solid, no thing
+  of the land that stays, the site's rest, a pool that outlives its Troll and that his freeze does not
+  hold; `again: 'overlap'` written, read by no rider yet. MEASURED 4:37 AM MT there: tsc clean;
+  tests/sim/enemies 43 files, 495 tests passed; each of seven rules off in turn fails 1 to 4 tests. It
+  goes out as the rev after ELITES 2, once DV17 is on main.
+  Not built of the six: the Briar Snag and the Hex-Cross Root Glyph (a live slow patch would land a hit of
+  no damage on today's rider: MEASURED by reading src/sim/rider/index.ts takeHits on trial/t26, which
+  lands every live hazard); the Sand Ridge (the field of trial/t26 holds no `raise`; its cap below Level
+  4 is not named); Ashen Finality (its class, Hit, is not named: asked of the data agent at 4:38 AM MT);
+  the Fae Glamour copy (CONTRACT 4).
 
 ## ELITES rev 7 (Dec 3, 2026, 3:44 AM MT), branch agent/elites
 
