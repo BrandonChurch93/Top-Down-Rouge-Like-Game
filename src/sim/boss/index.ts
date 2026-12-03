@@ -8,7 +8,7 @@
 // Every number is read in kit.ts; this file holds none.
 import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
-import { proseNumber } from '../../data/index';
+import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
@@ -1694,15 +1694,23 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
 /**
  * The damage of a class on this level before armour (Hazard.raw, the contract's revision 1, line 8): the
  * class's number of land 1, level 1 (BALANCE.md l.83 to l.86, the settings graze, hit, heavy, crushing) times
- * the level's and the land's damage steps.
+ * the level's and the land's damage steps, times the land's own factor on a boss's strikes (BALANCE.md l.254
+ * "lands 4 to 8 carry one extra factor each ... Lands 1 to 3 are 1 in every row"): `boss_hit_land_mult` on a
+ * level with no lord (l.260 "Strikes of middle and last bosses, levels 1 to 9"), `lord_hit_land_mult` on the
+ * level a lord fights on (l.263 "Strikes of the lord and of the lord level's two middle bosses (land 1: 1.08,
+ * LR58)"). Both rows are read through the data's view of the plan's table (`landMult`), for every land.
  * PICK (game-plan/BALANCE.md l.93 "Later levels and lands multiply them (section 5)"): the two steps
- * level_dmg_step and land_dmg_step only, as the rider module reads a hazard that names no damage; the tuning
- * of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1.
+ * level_dmg_step and land_dmg_step, as the rider module reads a hazard that names no damage.
+ * PICK (game-plan/BALANCE.md l.260 names "middle and last bosses"; l.232 a giant fights "as an early boss"):
+ * a giant's strikes take the land's factor as every other fight of this module does. To undo: hand the
+ * fight's kind in and leave the factor out for a giant.
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
   const n = ctx.data.number;
-  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1));
+  const lordLevel = ctx.data.level(state.meta.start.level).fights.some((f) => f.row.lord === true);
+  const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
+  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes;
 }
 
 /**
