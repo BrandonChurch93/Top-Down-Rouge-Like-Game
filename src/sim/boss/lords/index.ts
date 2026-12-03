@@ -1,0 +1,52 @@
+// The lords: the last fight of level 10 of each land (game-plan/ENEMIES-lords.md). This folder holds the
+// frame of a lord's fight (frame.ts), the kinds of card the lords share (cards.ts), the lords themselves (one
+// file a lord) and the seam of what waits for CONTRACT 3 (seam.ts).
+//
+// `lords` is the boss module with the lords in it: a fight whose row of the level is the lord's is played by
+// the frame here, and every other fight by the boss module of src/sim/boss/index.ts, untouched. The owner of
+// the boss folder wires it where the game composes its modules.
+import type { BossModule } from '../../contract/index';
+import { boss } from '../index';
+import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
+import { VANE_LAND, vane } from './vane';
+
+registerLord(VANE_LAND, vane);
+
+export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
+export type { Lord, LordCard, LordOwn, LordStep } from './frame';
+export { lordView, owedSince } from './seam';
+export type { LordMark, LordOwed, LordProp, LordView } from './seam';
+export { gateHealth, lordHealth, lordKit, lordSection } from './numbers';
+
+export const lords: BossModule = {
+  init(state, ctx) {
+    boss.init(state, ctx);
+  },
+
+  move(state, ctx) {
+    if (isLordFight(state.boss)) lordMove(state, ctx);
+    else boss.move(state, ctx);
+  },
+
+  warning(state, ctx) {
+    const index = state.due.bossWarning;
+    if (index === null) return;
+    const row = ctx.data.level(state.meta.start.level).fights[index];
+    if (row && row.row.lord === true) {
+      state.due.bossWarning = null;
+      lordWarning(state, ctx, index);
+      return;
+    }
+    boss.warning(state, ctx);
+  },
+
+  damage(state, ctx, enemy, hit) {
+    if (isLordFight(state.boss) && enemy.id === state.boss.enemyId) return lordDamage(state, ctx, enemy, hit);
+    return boss.damage(state, ctx, enemy, hit);
+  },
+
+  rest(state, ctx, seconds) {
+    if (isLordFight(state.boss)) lordRest(state, ctx, seconds);
+    else boss.rest?.(state, ctx, seconds);
+  },
+};

@@ -1,0 +1,948 @@
+// The frame of a lord's fight (game-plan/ENEMIES-lords.md l.24 to l.46, "Rules every lord follows"): the
+// entrance and its warning, the ring, the three phases and their gates, the loop of a phase (a slot is a walk
+// up when the card asks a range, the tell, the strike, the recovery plain or open, the rest), the helpers, the
+// death, the Rise again. A lord is his section of the plan (numbers.ts: the order of his cards, his fallback,
+// his signature, his mount and the land he opens) and his cards (one file a lord: vane.ts ...). This file
+// holds no number of the game and no word of any one lord.
+//
+// It is built to the frame of the two built bosses (src/sim/boss/index.ts): the same warning, the same field
+// clearing, the same hazards (a tell is a hazard that cannot hurt yet), the same opening (BossFight.open and
+// `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
+// today's contract does not carry stands behind one seam, seam.ts.
+import { atan2 } from '../../../core/math';
+import { addEnemy, addHazard, enemyById, noteDeparture } from '../../contract/index';
+import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, State, Tick, Vec } from '../../contract/index';
+import { bodyIdOf } from '../kit';
+import { TURN, along, dist, gateAngle, inShape } from './geometry';
+import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
+import type { LordKit, LordSection } from './numbers';
+import { owe } from './seam';
+import type { LordMark, LordOwed, LordProp } from './seam';
+
+/** Where a lord is in his fight. */
+export type LordStep =
+  /** The entrance: he marches in from the gate, harmless; no weapon can hit him. */
+  | 'warning'
+  /** A slot whose card asks a range: he walks up, for the approach time at most. */
+  | 'approach'
+  | 'tell'
+  | 'strike'
+  | 'recovery'
+  | 'rest'
+  /** A gate was reached: unhittable and harmless for lord_phase_break_s. */
+  | 'break'
+  /** Victory is locked: lord_death_s, then the ring breaks into gems. */
+  | 'dying';
+
+/** The lord's own bag (BossFight.own). A type, not an interface, so that it is a JsonObject. */
+export type LordOwn = {
+  kind: 'lord';
+  land: number;
+  /** The tick the field clears, and whether it has. */
+  clearAt: number;
+  cleared: boolean;
+  /** The tick the entrance began. */
+  enteredAt: number;
+  /** The phase, from 1. */
+  phase: number;
+  step: LordStep;
+  from: number;
+  until: number;
+  /** The slot of the phase's loop, from 0, and the loops of this phase that are whole. */
+  slot: number;
+  loop: number;
+  /** The card under way (its code), '' when none; whether it stands in for the slot's own card. */
+  card: string;
+  fallback: boolean;
+  /** The ticks of the strike of the card under way. */
+  strikeTicks: number;
+  /** True once he rose again or a gate was reached: no first-pass hold after either (l.33). */
+  plainTells: boolean;
+  /** The locked aim of the card under way, and the way he faces. */
+  aim: number;
+  face: number;
+  /** The hazards of the card under way, by id. */
+  hazards: number[];
+  /** The tick a strike of his last landed on the rider; -1 when none has. */
+  landedAt: number;
+  /** His helpers: the body's id and the tick it stepped out. */
+  helpers: { id: number; born: number }[];
+  /** True while the helpers may attack (the post-call rest), and the helper that holds the reservation, -1 when none. */
+  window: boolean;
+  reserved: number;
+  /** Where he stood when a break began (he resets to his stand in it). */
+  breakFrom: { x: number; y: number };
+  /** The card's own memory, emptied when a card ends. */
+  mem: JsonObject;
+  /** The Freeze of LR67: a stun older than this tick is not held again. */
+  unheld: number;
+  /** The weapon of the blow that locked victory. */
+  killer: string | null;
+  /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
+  marks: LordMark[];
+  props: LordProp[];
+  owed: LordOwed[];
+};
+
+export function lordOwn(fight: BossFight): LordOwn {
+  return fight.own as LordOwn;
+}
+
+/** True when a fight is a lord's. */
+export function isLordFight(fight: BossFight | null): fight is BossFight {
+  return fight !== null && fight.own['kind'] === 'lord';
+}
+
+/** What a card is handed. */
+export interface CardCtx {
+  state: State;
+  ctx: Ctx;
+  fight: BossFight;
+  own: LordOwn;
+  body: Enemy;
+  kit: LordKit;
+  lord: Lord;
+}
+
+/** One attack card of a lord. */
+export interface LordCard {
+  /** Its code in the plan (V1) and the name on its card, which its hazards carry (Hazard.attack). */
+  code: string;
+  name: string;
+  /** Its damage class; null for a card that hurts nobody (a call). */
+  cls: DamageClass | null;
+  tellS: number;
+  /** The plain recovery, and the open one where the card has one. */
+  recoveryS: number;
+  openS: number | null;
+  /** True when the card calls helpers: the rest after it is the post-call rest while one lives (l.41). */
+  call: boolean;
+  /** True when its slot may start it now (its range); a card of any range is always ready. */
+  ready(c: CardCtx): boolean;
+  /**
+   * The tell starts. The aim is locked (own.aim). The card lays its marks (lay, neutralMark) for a strike
+   * that begins at `strikeAt`, and gives the ticks of that strike.
+   */
+  tell(c: CardCtx, strikeAt: Tick): number;
+  /** A tick of the strike: `t` from 0, of `of` ticks. The card makes its marks live and moves them. */
+  strike(c: CardCtx, t: number, of: number): void;
+  /** The strike ended (its hazards are spent by the frame). */
+  after?(c: CardCtx): void;
+  /** The recovery ended. */
+  done?(c: CardCtx): void;
+}
+
+/** The helpers a lord calls (l.41 and his own Helpers line). */
+export interface LordHelpers {
+  /** The shown name of the land's regular (the catalogue gives its id). */
+  name: string;
+  cap: number;
+  postCallRestS: number;
+}
+
+/** A lord: his section of the plan and his cards. */
+export interface Lord {
+  section: LordSection;
+  cards: Record<string, LordCard>;
+  helpers: LordHelpers | null;
+}
+
+/** Makes the lord of a land from the data. */
+export type LordMaker = (ctx: Ctx, section: LordSection, kit: LordKit) => Lord;
+
+const makers = new Map<number, LordMaker>();
+const made = new WeakMap<object, Map<number, Lord>>();
+
+/** Register the lord of a land (one call a lord's file, from index.ts). */
+export function registerLord(land: number, maker: LordMaker): void {
+  makers.set(land, maker);
+}
+
+/** True when the lord of a land is built. */
+export function hasLord(land: number): boolean {
+  return makers.has(land);
+}
+
+export function lordOf(ctx: Ctx, land: number): Lord {
+  let byLand = made.get(ctx.data);
+  if (!byLand) made.set(ctx.data, (byLand = new Map()));
+  const have = byLand.get(land);
+  if (have) return have;
+  const maker = makers.get(land);
+  if (!maker) throw new Error(`The lord of land ${land} is not built: src/sim/boss/lords/ holds the lords of lands ${[...makers.keys()].sort().join(', ')}`);
+  const section = lordSection(ctx.data, land);
+  const lord = maker(ctx, section, lordKit(ctx.data, land));
+  for (const code of [...section.order.flat(), section.fallback, section.signature]) {
+    if (!lord.cards[code]) throw new Error(`${section.name}: the card ${code} of his fight order has no code in src/sim/boss/lords/`);
+  }
+  byLand.set(land, lord);
+  return lord;
+}
+
+function ctxOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): CardCtx {
+  const own = lordOwn(fight);
+  return { state, ctx, fight, own, body, kit: lordKit(ctx.data, own.land), lord: lordOf(ctx, own.land) };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// What the cards use
+
+/** The point at the front edge of the body on an aim: "the front foot" of the cards. */
+export function frontFoot(c: CardCtx, aim: number): Vec {
+  // PICK (V1 l.66 "from the front foot" names no distance): the front edge of the body is its hurt radius
+  // from its centre, as the two built bosses take "the front edge of the body" (src/sim/boss/index.ts, front).
+  return along(c.body.pos, aim, c.body.hurtRadius);
+}
+
+/** Lay a mark of the card under way: a hazard that cannot hurt until the card makes it live. */
+export function lay(c: CardCtx, card: LordCard, shape: Shape, strikeAt: Tick, strikeTicks: number): Hazard {
+  if (card.cls === null) throw new Error(`${card.code} has no damage class and lays no danger mark`);
+  const h = addHazard(c.state, {
+    ownerId: c.body.id,
+    owner: 'boss',
+    attack: card.name,
+    class: card.cls,
+    phase: 'tell',
+    shape,
+    liveAt: strikeAt,
+    endAt: strikeAt + strikeTicks,
+    // One damage event a card (l.34): a hazard of a lord is spent by its first landed hit, and the frame
+    // spends its fellows of the same card on the next tick (noteLanded).
+    once: true,
+    raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
+    own: { card: card.code },
+  });
+  c.own.hazards.push(h.id);
+  return h;
+}
+
+/** The hazards of the card under way that still stand, in the order they were laid. */
+export function laid(c: CardCtx): Hazard[] {
+  const out: Hazard[] = [];
+  for (const id of c.own.hazards) {
+    const h = c.state.hazards.find((x) => x.id === id);
+    if (h && h.phase !== 'spent') out.push(h);
+  }
+  return out;
+}
+
+/** A card ends one of its own marks before the strike does (a stamp that hurt at its one instant). */
+export function spend(c: CardCtx, h: Hazard): void {
+  h.phase = 'spent';
+  c.own.hazards = c.own.hazards.filter((id) => id !== h.id);
+}
+
+/** How many helpers of his live. */
+export function helpersAlive(c: CardCtx): number {
+  return c.own.helpers.length;
+}
+
+/**
+ * The helpers step out (l.41): at each place in turn until the cap is met. A helper is the land's regular
+ * (form 'helper': no experience, no gold, no chest, by the enemies' own rule for the form); it can be hit as
+ * it enters and cannot hit; it never deals contact damage.
+ */
+export function callHelpers(c: CardCtx, places: Vec[]): void {
+  const helpers = c.lord.helpers;
+  if (!helpers) return;
+  const { state, ctx, own } = c;
+  const level = ctx.data.level(state.meta.start.level);
+  const bodyId = bodyIdOf(ctx.data, level.land, helpers.name);
+  // PICK (l.41 "All are the land's base regulars" names no strength): the growth of the level and the land a
+  // regular of this level has, with the clock's growth at the lord's parked clock, as the built giant calls
+  // its helpers (src/sim/boss/index.ts, callHelpers).
+  const n = ctx.data.number;
+  const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
+  const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
+  for (const pos of places) {
+    if (own.helpers.length >= helpers.cap) break;
+    const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId, form: 'helper', pos: { ...pos }, hpMult, hp: null, slot: -1 });
+    // "Outside that window helpers never attack, deal contact damage or block the rider's escape" (l.41).
+    e.contact = false;
+    holdHelper(c, e);
+    own.helpers.push({ id: e.id, born: state.clock.tick });
+  }
+}
+
+/**
+ * THE SEAM (seam.ts, ask 1e): a helper may start no attack outside the post-call rest. Today's contract gives
+ * the boss's owner one way to hold a body of the enemies', `stunUntil`, which stops its pacing too.
+ */
+function holdHelper(c: CardCtx, e: Enemy): void {
+  const born = c.own.helpers.find((h) => h.id === e.id)?.born ?? c.state.clock.tick;
+  e.stunUntil = Math.max(e.stunUntil, born + c.ctx.ticks(c.kit.helperLifeS));
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The field clearing and the entrance
+
+function onScreen(state: State, e: Enemy): boolean {
+  const v = state.view;
+  return Math.abs(e.pos.x - v.x) < v.w / 2 + e.radius && Math.abs(e.pos.y - v.y) < v.h / 2 + e.radius;
+}
+
+/**
+ * The shared field clearing (l.26; ENEMIES-bosses.md l.63 to l.72), as the two built bosses do it: every
+ * ordinary body leaves without a kill, one on screen leaving its gems and its coin; the elites withdraw
+ * through the director and do not come back in this last fight (LR4).
+ */
+function clearField(state: State, ctx: Ctx, lordId: number): void {
+  let left = 0;
+  let removed = 0;
+  for (const e of [...state.enemies]) {
+    if (e.gone || e.owner !== 'enemies' || e.id === lordId) continue;
+    if (e.form === 'elite' || e.form === 'namedElite') continue;
+    const seen = onScreen(state, e);
+    ctx.modules.enemies.remove(state, ctx, e.id, seen ? 'clearedOnScreen' : 'silent');
+    if (seen) left += 1;
+    removed += 1;
+  }
+  ctx.modules.director.withdrawElites(state, ctx);
+  // "Clear existing hostile shots and damaging ground" (l.26).
+  for (const h of state.hazards) if (h.phase !== 'spent') h.phase = 'spent';
+  ctx.emit({ type: 'fieldCleared', left, removed });
+}
+
+/** His stand: on the gate line, toward the gate from the ring's middle (l.27). */
+function standOf(fight: BossFight, kit: LordKit): Vec {
+  return along(fight.ring!, gateAngle(), kit.standL);
+}
+
+function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
+  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+  fight.open = open;
+  fight.openUntil = open ? until : state.clock.tick;
+}
+
+function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | null): void {
+  const tick = state.clock.tick;
+  if (state.departed.some((d) => d.enemyId === enemy.id && d.tick === tick)) return;
+  noteDeparture(state, enemy, credit, weapon);
+}
+
+/** Step 14 for a lord's fight: the entrance begins (l.26, l.27). */
+export function lordWarning(state: State, ctx: Ctx, index: number): void {
+  const level = ctx.data.level(state.meta.start.level);
+  const row = level.fights[index]!;
+  const kit = lordKit(ctx.data, level.land);
+  const lord = lordOf(ctx, level.land);
+  const tick = state.clock.tick;
+  // "Suspend waves and freeze the level clock" (l.26).
+  state.clock.held = 'warning';
+  const ring = { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false };
+  // "At that beat the lord appears harmless at the entry gate" (l.26): the gate is the rim point at the top.
+  const pos = along(ring, gateAngle(), kit.ringR - kit.bodyR);
+  const hp = lordHealth(ctx.data, level.land, level.level);
+  const body = addEnemy(state, {
+    body: bodyIdOf(ctx.data, level.land, lord.section.name),
+    // PICK (Enemy.role is "the role word of the plan"; a lord has no role word): the word the level's row
+    // gives the fight, "the lord".
+    role: row.row.who,
+    hpClass: 'Lord',
+    // PICK (EnemyForm has no form of a lord; asked of CONTRACT 3 as "no new form"): 'boss'. The rider and the
+    // field tell a lord by hpClass 'Lord' (src/sim/rider/index.ts kindOf; src/sim/field/index.ts l.461).
+    form: 'boss',
+    owner: 'boss',
+    pos,
+    prev: { ...pos },
+    vel: { x: 0, y: 0 },
+    radius: kit.bodyR,
+    hurtRadius: kit.hurtR,
+    hp,
+    maxHp: hp,
+    spawnTick: tick,
+    onScreenTick: tick,
+    // Harmless and not yet in his fight: no weapon aims at him before the ring locks.
+    targetable: false,
+    // "contact a soft shove, no damage" (BALANCE.md l.178): his body never hurts; every strike is a hazard.
+    contact: false,
+    contactClass: 'Hit',
+    slowMult: 1,
+    stunUntil: 0,
+    carriesGold: false,
+    gone: false,
+    status: {},
+    ai: {},
+  });
+  ctx.emit({ type: 'enemySpawned', id: body.id, body: body.body, form: body.form, pos: { ...pos } });
+  const own: LordOwn = {
+    kind: 'lord',
+    land: level.land,
+    clearAt: tick + ctx.ticks(kit.clearAtS),
+    cleared: false,
+    enteredAt: tick,
+    phase: 1,
+    step: 'warning',
+    from: tick,
+    until: tick + ctx.ticks(kit.warningS),
+    slot: 0,
+    loop: 0,
+    card: '',
+    fallback: false,
+    strikeTicks: 0,
+    plainTells: false,
+    aim: atan2(ring.y - pos.y, ring.x - pos.x),
+    face: atan2(ring.y - pos.y, ring.x - pos.x),
+    hazards: [],
+    landedAt: -1,
+    helpers: [],
+    window: false,
+    reserved: -1,
+    breakFrom: { x: pos.x, y: pos.y },
+    mem: {},
+    unheld: 0,
+    killer: null,
+    marks: [],
+    props: [],
+    owed: [],
+  };
+  state.boss = {
+    fight: index,
+    last: row.last,
+    // PICK (the level's row names the fight "the lord", l.26 "Show the title"): the fight's card is the
+    // lord's own name, which the HUD's plate shows.
+    card: lord.section.name,
+    enemyId: body.id,
+    stage: 'warning',
+    warningUntil: own.until,
+    ring,
+    open: false,
+    openUntil: 0,
+    own,
+  };
+  ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name });
+  ctx.checkpoint('bossWarning');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The loop
+
+function cardNow(c: CardCtx): LordCard | null {
+  return c.own.card === '' ? null : (c.lord.cards[c.own.card] ?? null);
+}
+
+function slotsOf(c: CardCtx): string[] {
+  const slots = c.lord.section.order[c.own.phase - 1];
+  if (!slots) throw new Error(`${c.lord.section.name} has no loop for phase ${c.own.phase}`);
+  return slots;
+}
+
+/** Every mark of the card under way is ended. */
+function endHazards(c: CardCtx): void {
+  for (const id of c.own.hazards) {
+    const h = c.state.hazards.find((x) => x.id === id);
+    if (h) h.phase = 'spent';
+  }
+  c.own.hazards = [];
+}
+
+/**
+ * One damage event a card (l.34): a hazard of his that the rider's step spent (it landed) ends its fellows.
+ * The rider's step 10 runs after this module's step 6, so this is read on the tick after the hit; on the tick
+ * of the hit itself the rider's own safety turns the fellows away.
+ */
+function noteLanded(c: CardCtx): void {
+  let landed = false;
+  const still: number[] = [];
+  for (const id of c.own.hazards) {
+    const h = c.state.hazards.find((x) => x.id === id);
+    if (!h) continue;
+    if (h.phase === 'spent') landed = true;
+    else still.push(id);
+  }
+  c.own.hazards = still;
+  if (!landed) return;
+  c.own.landedAt = c.state.clock.tick;
+  endHazards(c);
+}
+
+/** The grid of places the way-out check tries: a fineness of the check, no number of the game. */
+const WAY_OUT_RINGS = 8;
+const WAY_OUT_SPOKES = 32;
+
+/**
+ * Room to answer (l.30): a place where a clear disk way_out_clear_L across fits, its centre boss_safe_gap_L / 2
+ * or more from every mark of the card and way_out_clear_L / 2 or more inside the ring's wall, that the rider
+ * can reach in the tell less boss_reach_margin_s at his plain riding speed.
+ * PICK (l.30 gives the measure and no way to search): the rider's own place, then a fixed grid of places
+ * round him out to his reach; the two built bosses solve their three shapes exactly (src/sim/boss/index.ts,
+ * wayOut), and a lord's cards have too many shapes for one closed form. The path is the straight line: no
+ * mark of his is live while a tell is laid, and the ring is round.
+ */
+export function wayOut(c: CardCtx, shapes: Shape[], tellS: number): boolean {
+  const ring = c.fight.ring!;
+  const fromSolid = c.kit.wayOutClearL / 2;
+  const fromDamage = c.kit.safeGapL / 2;
+  const rider = c.state.rider.pos;
+  const reach = Math.max(0, tellS - c.kit.reachMarginS) * c.kit.rideLs + fromSolid;
+  const counts = (p: Vec): boolean => dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage));
+  if (counts(rider)) return true;
+  for (let i = 1; i <= WAY_OUT_RINGS; i++) {
+    for (let j = 0; j < WAY_OUT_SPOKES; j++) {
+      if (counts(along(rider, (TURN * j) / WAY_OUT_SPOKES, (reach * i) / WAY_OUT_RINGS))) return true;
+    }
+  }
+  return false;
+}
+
+/** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
+function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
+  const { state, ctx, own, body, kit } = c;
+  const tick = state.clock.tick;
+  const rider = state.rider.pos;
+  if (dist(rider, body.pos) > 0) own.aim = atan2(rider.y - body.pos.y, rider.x - body.pos.x);
+  else own.aim = own.face;
+  own.face = own.aim;
+  own.card = card.code;
+  own.fallback = fallback;
+  own.mem = {};
+  // "Add 0.20 s to every tell in the first pass through the Phase I loop, including fallbacks ... Do not
+  // repeat the bonus after a gate or revive" (l.33).
+  const first = own.phase === 1 && own.loop === 0 && !own.plainTells;
+  const tellS = card.tellS + (first ? kit.firstLoopExtraS : 0);
+  const tellTicks = ctx.ticks(tellS);
+  own.strikeTicks = Math.max(1, card.tell(c, tick + tellTicks));
+  // Room to answer (l.30): "If no path fits, use that phase's named plain fallback ... If even the plain
+  // fallback cannot be read safely, take a harmless plain recovery".
+  // PICK (l.30 "Try the card's legal placement, then mirror and nearest legal rotation"): a card whose aim is
+  // the locked rider has one placement; the mirror and the rotation are a card's own to try in its tell.
+  const shapes = laid(c).map((h) => h.shape);
+  if (shapes.length > 0 && !wayOut(c, shapes, tellS)) {
+    endHazards(c);
+    own.marks = [];
+    const plain = c.lord.cards[c.lord.section.fallback]!;
+    if (card.code !== plain.code) return startTell(c, plain, true);
+    own.fallback = true;
+    own.step = 'recovery';
+    own.from = tick;
+    own.until = tick + ctx.ticks(card.recoveryS);
+    return;
+  }
+  own.step = 'tell';
+  own.from = tick;
+  own.until = tick + tellTicks;
+}
+
+/** A slot begins: its card at once when it is ready, or a walk up first (l.40). */
+function beginSlot(c: CardCtx): void {
+  const { state, ctx, own, kit } = c;
+  const card = c.lord.cards[slotsOf(c)[own.slot]!]!;
+  own.card = card.code;
+  own.fallback = false;
+  if (card.ready(c)) return startTell(c, card, false);
+  own.step = 'approach';
+  own.from = state.clock.tick;
+  own.until = state.clock.tick + ctx.ticks(kit.approachS);
+}
+
+function lastSlot(c: CardCtx): boolean {
+  return c.own.slot === slotsOf(c).length - 1;
+}
+
+/** The step under way has run out: the next begins. */
+function nextStep(c: CardCtx): void {
+  const { state, ctx, fight, own, body, kit } = c;
+  const tick = state.clock.tick;
+  switch (own.step) {
+    case 'approach':
+      // "Approach at Walk up to 1.2 s if needed; when that fails use the named plain fallback and consume
+      // that slot" (l.40).
+      startTell(c, c.lord.cards[c.lord.section.fallback]!, true);
+      return;
+    case 'tell':
+      own.step = 'strike';
+      own.from = tick;
+      own.until = tick + own.strikeTicks;
+      return;
+    case 'strike': {
+      const card = cardNow(c)!;
+      endHazards(c);
+      card.after?.(c);
+      // "Use open only on the loop's final slot, the named signature, or a card's explicit rider condition.
+      // A signature in the final slot earns one window, not two" (l.40); a fallback that took a slot for want
+      // of a path or of range opens only when that slot is the loop's last (l.30).
+      const open = card.openS !== null && (lastSlot(c) || (!own.fallback && card.code === c.lord.section.signature));
+      own.step = 'recovery';
+      own.from = tick;
+      own.until = tick + ctx.ticks(open ? card.openS! : card.recoveryS);
+      if (open) setOpen(state, ctx, fight, true, own.until);
+      return;
+    }
+    case 'recovery': {
+      const card = cardNow(c);
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      card?.done?.(c);
+      // "Add the land's listed base rest or the post-call rest after recovery" (l.40); "If a group is alive
+      // after a call card's recovery, replace that slot's neutral rest with the listed total post-call rest.
+      // Only then can helpers start an attack" (l.41).
+      const called = card !== null && card.call && c.lord.helpers !== null && own.helpers.length > 0;
+      own.window = called;
+      own.step = 'rest';
+      own.from = tick;
+      own.until = tick + ctx.ticks(called ? c.lord.helpers!.postCallRestS : kit.restS);
+      return;
+    }
+    case 'rest': {
+      closeWindow(c);
+      own.card = '';
+      own.mem = {};
+      own.slot += 1;
+      if (own.slot >= slotsOf(c).length) {
+        own.slot = 0;
+        own.loop += 1;
+      }
+      beginSlot(c);
+      return;
+    }
+    case 'break':
+      // "the next phase begins with a full tell" (l.38): its loop from its first slot.
+      body.targetable = true;
+      own.slot = 0;
+      own.loop = 0;
+      beginSlot(c);
+      return;
+    case 'dying':
+      finish(c);
+      return;
+    default:
+      return;
+  }
+}
+
+/** Walk at the rider (Walk, l.34), held inside the ring; he stops when his body meets the rider's. */
+function walk(c: CardCtx): void {
+  const { state, ctx, fight, body, kit } = c;
+  const rider = state.rider.pos;
+  const away = dist(rider, body.pos);
+  const room = away - (body.radius + kit.riderBodyR);
+  if (room <= 0) return;
+  const stride = Math.min(room, (kit.walkLs * body.slowMult) / ctx.data.stepHz);
+  body.pos.x += ((rider.x - body.pos.x) / away) * stride;
+  body.pos.y += ((rider.y - body.pos.y) / away) * stride;
+  holdInRing(fight, body);
+}
+
+/** Keep a body inside the ring's wall. */
+export function holdInRing(fight: BossFight, body: Enemy): void {
+  const ring = fight.ring!;
+  const out = dist(body.pos, ring);
+  const most = ring.r - body.radius;
+  if (out > most && out > 0) {
+    body.pos.x = ring.x + ((body.pos.x - ring.x) / out) * most;
+    body.pos.y = ring.y + ((body.pos.y - ring.y) / out) * most;
+  }
+}
+
+/**
+ * The Freeze on a lord (l.40, LR67 and LR80): it "can hold locomotion, rest or recovery"; "once a tell or
+ * strike is committed" it "cannot pause, retarget or move the announced attack off its clock". The weapons
+ * write the hold as stunUntil (and its length, the half time of a lord, is theirs); the frame reads it as the
+ * two built bosses do. Gives true when this tick is held.
+ */
+function frozen(c: CardCtx): boolean {
+  const { state, fight, own, body } = c;
+  const tick = state.clock.tick;
+  if (own.step === 'tell' || own.step === 'strike' || own.step === 'break' || own.step === 'dying') {
+    own.unheld = Math.max(own.unheld, body.stunUntil);
+    return false;
+  }
+  if (tick >= body.stunUntil || body.stunUntil <= own.unheld) return false;
+  own.until += 1;
+  own.from += 1;
+  if (fight.open) fight.openUntil += 1;
+  return true;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The helpers
+
+function removeHelpers(c: CardCtx): void {
+  const { state, ctx, own } = c;
+  for (const h of own.helpers) {
+    const e = enemyById(state, h.id);
+    if (!e || e.gone) continue;
+    // "disappearance on a reset is not a kill" (l.41).
+    ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+    departs(state, e, false, null);
+  }
+  own.helpers = [];
+  own.window = false;
+  own.reserved = -1;
+}
+
+/** The helpers' window shuts: "no reservation crosses the next lord tell" (l.41). */
+function closeWindow(c: CardCtx): void {
+  const { state, own } = c;
+  if (!own.window && own.reserved < 0) return;
+  own.window = false;
+  own.reserved = -1;
+  for (const h of own.helpers) {
+    const e = enemyById(state, h.id);
+    if (!e || e.gone) continue;
+    holdHelper(c, e);
+    // A helper's own tell or strike that still stands ends with the window.
+    for (const z of state.hazards) if (z.ownerId === e.id && z.phase !== 'spent') z.phase = 'spent';
+  }
+}
+
+/** Each tick: a helper that died or whose life ran out leaves the list; in the window one is let go. */
+function tendHelpers(c: CardCtx): void {
+  const { state, ctx, own, kit } = c;
+  if (own.helpers.length === 0) return;
+  const tick = state.clock.tick;
+  const life = ctx.ticks(kit.helperLifeS);
+  const still: { id: number; born: number }[] = [];
+  for (const h of own.helpers) {
+    const e = enemyById(state, h.id);
+    if (!e || e.gone) continue;
+    // "Remove at lord_helper_lifetime_s = 9.0 s after emergence" (l.41).
+    if (tick >= h.born + life) {
+      ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+      departs(state, e, false, null);
+      continue;
+    }
+    still.push(h);
+  }
+  own.helpers = still;
+  if (own.reserved >= 0 && !still.some((h) => h.id === own.reserved)) own.reserved = -1;
+  // "Reserve one helper at a time through its full regular tell, strike and recovery" (l.41): in the window
+  // the first-born living helper is let go; the others stay held.
+  // PICK (l.41 "Eligible helpers check range, cooldown and the rider's safe route before starting"): those
+  // checks are the regular card's own, in the enemies' module; the frame gives the reservation to the
+  // first-born and does not pass it on while that helper lives.
+  if (own.window && own.reserved < 0 && still.length > 0 && tick >= own.landedAt + ctx.ticks(kit.hitGraceS)) {
+    const first = enemyById(state, still[0]!.id)!;
+    own.reserved = first.id;
+    first.stunUntil = Math.min(first.stunUntil, tick);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The gates and the death
+
+/** Every tell, strike, helper and prop of his ends (l.38, l.43). */
+function cancel(c: CardCtx): void {
+  const { state, ctx, fight, own, body } = c;
+  endHazards(c);
+  // "clear all enemy hazards" (l.43): any hazard his helpers left stands down with them.
+  for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
+  removeHelpers(c);
+  own.marks = [];
+  own.props = [];
+  own.mem = {};
+  own.card = '';
+  own.fallback = false;
+  if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
+  body.vel.x = 0;
+  body.vel.y = 0;
+}
+
+function gate(c: CardCtx): void {
+  const { state, ctx, own, body, kit } = c;
+  const tick = state.clock.tick;
+  cancel(c);
+  own.phase += 1;
+  own.plainTells = true;
+  own.step = 'break';
+  own.from = tick;
+  own.until = tick + ctx.ticks(kit.breakS);
+  own.breakFrom = { x: body.pos.x, y: body.pos.y };
+  // "During lord_phase_break_s = 2.0 s the lord is unhittable and harmless" (l.38).
+  body.targetable = false;
+  owe(own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
+}
+
+function lock(c: CardCtx, weapon: DataId | null): void {
+  const { state, ctx, own, body, kit } = c;
+  const tick = state.clock.tick;
+  // "On reaching zero in the final phase, lock victory immediately, clear all enemy hazards and helpers, stop
+  // damage globally" (l.43).
+  cancel(c);
+  body.hp = 0;
+  body.targetable = false;
+  own.step = 'dying';
+  own.from = tick;
+  own.until = tick + ctx.ticks(kit.deathS);
+  own.killer = weapon;
+  state.stats.bossKillTicks.push(tick);
+  owe(own, { type: 'lordKilled', tick, fight: c.fight.fight, card: c.fight.card, land: own.land, mount: c.lord.section.mount, opensLand: c.lord.section.opensLand });
+}
+
+/** The death's end (l.43): the ring breaks into gems, the fight pays once, the level is cleared. */
+function finish(c: CardCtx): void {
+  const { state, ctx, fight, own, body, kit } = c;
+  const n = ctx.data.number;
+  fight.stage = 'dead';
+  state.fightsDone.push(fight.fight);
+  if (fight.last) state.clock.held = 'cleared';
+  // "The fight pays its experience once when the ring breaks into gems" (l.43; BALANCE.md l.367, l.948).
+  ctx.modules.cards.gainXp(state, ctx, kit.payoutLevels * ctx.modules.cards.xpForNextLevel(state, ctx), 'boss');
+  // "Gold a boss or lord drops at death" (BALANCE.md l.1006). No chest (l.43).
+  ctx.modules.field.place(state, ctx, { kind: 'coin', pos: { ...body.pos }, gold: n('boss_gold_pile'), line: 'boss_gold_pile' });
+  // As the last boss of a level (src/sim/boss/index.ts, die): the body is taken off and its kill counted
+  // here, not by enemies.kill, whose words allow a chest.
+  body.gone = true;
+  state.stats.kills += 1;
+  const minute = state.clock.minute;
+  while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
+  state.stats.killsByMinute[minute]! += 1;
+  departs(state, body, true, own.killer);
+  ctx.emit({ type: 'enemyKilled', id: body.id, body: body.body, form: body.form, weapon: own.killer, credit: true, pos: { ...body.pos } });
+  ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: fight.last });
+  ctx.checkpoint('bossDeath');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The module's three steps for a lord
+
+/** Step 6 for a lord's fight. */
+export function lordMove(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (!isLordFight(fight) || fight.stage === 'dead') return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return;
+  const c = ctxOf(state, ctx, fight, body);
+  const { own, kit } = c;
+  const tick = state.clock.tick;
+  body.prev.x = body.pos.x;
+  body.prev.y = body.pos.y;
+
+  if (fight.stage === 'warning') {
+    // The ring is drawn faint, centred on the moving rider (l.27); he marches in from the gate to his stand.
+    const ring = fight.ring!;
+    ring.x = state.rider.pos.x;
+    ring.y = state.rider.pos.y;
+    if (!own.cleared && tick >= own.clearAt) {
+      own.cleared = true;
+      clearField(state, ctx, body.id);
+    }
+    const share = Math.min(1, (tick - own.enteredAt) / Math.max(1, fight.warningUntil - own.enteredAt));
+    // PICK (l.26 "appears harmless at the entry gate", l.27 "a visible, harmless gate-side offset up to 4 L
+    // from locked center"; Vane's march keys l.56, "K3 is a harmless stop"): through the entrance he marches
+    // at an even pace from the gate down the gate line, and stands that offset from the ring's middle when
+    // the ring locks.
+    const away = kit.ringR - kit.bodyR + (kit.standL - (kit.ringR - kit.bodyR)) * share;
+    const at = along(ring, gateAngle(), away);
+    body.pos.x = at.x;
+    body.pos.y = at.y;
+    if (tick >= fight.warningUntil) {
+      // "close the Arena ring and open with the first move's full warning. There is no entry hit" (l.26).
+      ring.locked = true;
+      ctx.emit({ type: 'ringLocked', fight: fight.fight });
+      fight.stage = 'fight';
+      state.clock.held = 'fight';
+      state.stats.bossStartTicks.push(tick);
+      body.targetable = true;
+      body.prev.x = body.pos.x;
+      body.prev.y = body.pos.y;
+      own.slot = 0;
+      own.loop = 0;
+      beginSlot(c);
+    }
+    body.vel.x = (body.pos.x - body.prev.x) * ctx.data.stepHz;
+    body.vel.y = (body.pos.y - body.prev.y) * ctx.data.stepHz;
+    return;
+  }
+
+  noteLanded(c);
+  tendHelpers(c);
+  if (frozen(c)) {
+    body.vel.x = 0;
+    body.vel.y = 0;
+    return;
+  }
+  if (tick >= own.until) nextStep(c);
+  if (body.gone) return;
+
+  switch (own.step) {
+    case 'approach': {
+      const card = cardNow(c)!;
+      if (card.ready(c)) startTell(c, card, false);
+      else walk(c);
+      break;
+    }
+    case 'strike': {
+      const card = cardNow(c)!;
+      card.strike(c, tick - own.from, own.strikeTicks);
+      break;
+    }
+    case 'break': {
+      // PICK (Vane's Fight order, l.54 "Reset in the gate-side half"; l.38 gives the break no motion): through
+      // the break he goes at an even pace from where the gate caught him to his stand toward the gate.
+      const share = Math.min(1, (tick - own.from + 1) / Math.max(1, own.until - own.from));
+      const stand = standOf(fight, kit);
+      body.pos.x = own.breakFrom.x + (stand.x - own.breakFrom.x) * share;
+      body.pos.y = own.breakFrom.y + (stand.y - own.breakFrom.y) * share;
+      break;
+    }
+    default:
+      break;
+  }
+  body.vel.x = (body.pos.x - body.prev.x) * ctx.data.stepHz;
+  body.vel.y = (body.pos.y - body.prev.y) * ctx.data.stepHz;
+}
+
+function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
+  if (dealt <= 0) return;
+  ctx.emit({ type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y } });
+}
+
+/** A weapon's hit on the lord's body. */
+export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
+  const fight = state.boss;
+  if (!isLordFight(fight) || enemy.id !== fight.enemyId) return { dealt: 0, killed: false };
+  if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0 || fight.stage !== 'fight') return { dealt: 0, killed: false };
+  const c = ctxOf(state, ctx, fight, enemy);
+  const { own, kit } = c;
+  // Unhittable in the entrance, in a break and once victory is locked (l.26, l.38, l.43).
+  if (own.step === 'warning' || own.step === 'break' || own.step === 'dying') return { dealt: 0, killed: false };
+  // "Open ... takes open_bonus_lord ... Apply the bonus to every weapon's damage resolving inside the window"
+  // (l.40).
+  const bonus = fight.open ? kit.openBonus : 0;
+  // "No refill or bypass. Stop damage at the gate and discard excess" (l.38).
+  const floor = gateHealth(enemy.maxHp, own.phase, kit.phases);
+  const dealt = Math.min(enemy.hp - floor, hit.amount * (1 + bonus));
+  enemy.hp -= dealt;
+  emitHit(ctx, enemy, hit, dealt);
+  if (enemy.hp > floor) return { dealt, killed: false };
+  enemy.hp = floor;
+  if (own.phase < kit.phases) {
+    gate(c);
+    return { dealt, killed: false };
+  }
+  lock(c, hit.weapon);
+  return { dealt, killed: true };
+}
+
+/**
+ * For the rider, at a Rise again (l.43; exact-rules J10): "The lord keeps phase, health and living helpers at
+ * a revive, plays the 2.0 s rest pose with every tell and strike cancelled, then resumes the current loop
+ * from its first slot". No first-pass hold after it (l.33).
+ */
+export function lordRest(state: State, ctx: Ctx, seconds: number): void {
+  const fight = state.boss;
+  if (!isLordFight(fight) || fight.stage !== 'fight') return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return;
+  const c = ctxOf(state, ctx, fight, body);
+  const { own } = c;
+  if (own.step === 'break' || own.step === 'dying') return;
+  const tick = state.clock.tick;
+  endHazards(c);
+  for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+  closeWindow(c);
+  own.marks = [];
+  own.props = [];
+  own.mem = {};
+  if (fight.open) setOpen(state, ctx, fight, false, tick);
+  own.step = 'rest';
+  own.from = tick;
+  own.until = tick + ctx.ticks(seconds);
+  // The place before the loop's first: the rest's end begins the slot after it.
+  own.slot = -1;
+  own.card = '';
+  own.fallback = false;
+  own.plainTells = true;
+  body.vel.x = 0;
+  body.vel.y = 0;
+}

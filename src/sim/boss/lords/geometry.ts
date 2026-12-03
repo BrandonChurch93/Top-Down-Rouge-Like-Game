@@ -1,0 +1,133 @@
+// The geometry the lords' cards share: angles, the ring, lanes and fans as the contract's shapes.
+// No number of the game is here.
+import { atan2, cos, hypot, sin } from '../../../core/math';
+import { planPoint } from '../../contract/index';
+import type { Shape, Vec } from '../../contract/index';
+
+/** One turn in radians and in degrees: units of angle, no numbers of the game. */
+export const TURN = Math.PI * 2;
+const DEG_PER_TURN = 360;
+
+/** Degrees of the plan in radians. */
+export function rad(deg: number): number {
+  return (deg * TURN) / DEG_PER_TURN;
+}
+
+/** An angle wrapped into (-half a turn, half a turn]. */
+export function wrap(a: number): number {
+  let x = a;
+  while (x > TURN / 2) x -= TURN;
+  while (x <= -TURN / 2) x += TURN;
+  return x;
+}
+
+export function dist(a: Vec, b: Vec): number {
+  return hypot(a.x - b.x, a.y - b.y);
+}
+
+export function unitOf(angle: number): Vec {
+  return { x: cos(angle), y: sin(angle) };
+}
+
+export function bearing(from: Vec, to: Vec): number {
+  return atan2(to.y - from.y, to.x - from.x);
+}
+
+export function along(from: Vec, angle: number, away: number): Vec {
+  const u = unitOf(angle);
+  return { x: from.x + u.x * away, y: from.y + u.y * away };
+}
+
+/**
+ * The direction from a ring's centre to its gate. The gate is at the top of the screen (ENEMIES-lords.md
+ * l.27, LR277: "the gate line ... runs straight up and down the screen, with the gate at the top"); the plan's
+ * y grows up the screen and the state's down (src/sim/contract/README.md, "The ground"), so the plan's point
+ * one step north goes through planPoint.
+ */
+export function gateAngle(): number {
+  const north = planPoint(0, 1);
+  return atan2(north.y, north.x);
+}
+
+/** How far a point may go along an aim before it meets a circle it stands in (the ring's wall). */
+export function toWall(ring: { x: number; y: number; r: number }, from: Vec, aim: number): number {
+  const u = unitOf(aim);
+  const ox = from.x - ring.x;
+  const oy = from.y - ring.y;
+  const b = ox * u.x + oy * u.y;
+  const c = ox * ox + oy * oy - ring.r * ring.r;
+  const disc = b * b - c;
+  if (disc <= 0) return 0;
+  return Math.max(0, Math.sqrt(disc) - b);
+}
+
+/** A fan (a sector from its point): the contract's sector. */
+export function fan(at: Vec, dir: number, halfAngle: number, reach: number): Shape & { kind: 'sector' } {
+  return { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir, halfAngle };
+}
+
+/**
+ * A lane of a full width from a point along an aim for a length, as the contract's capsule.
+ * PICK (ENEMIES-lords.md l.28 "a band or lane by full width"; the contract has no rectangle, asked for
+ * CONTRACT 3 as `box`): the capsule's round ends lie inside the stated length, so the mark reaches no farther
+ * than the card says; its two far corners are rounded off by half the width.
+ */
+export function lane(from: Vec, aim: number, length: number, wide: number): Shape & { kind: 'capsule' } {
+  const r = wide / 2;
+  const reach = Math.max(length, wide);
+  const a = along(from, aim, r);
+  const b = along(from, aim, reach - r);
+  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+}
+
+/**
+ * The moving head of a lane: the part that hurts, `depth` front to back, its front edge `front` along the
+ * lane from the lane's start.
+ * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule inside its own
+ * depth; a head wider than it is deep is a circle of the lane's half width on the head's middle, held inside
+ * the lane's two ends, so that it never reaches past the mark along the lane.
+ */
+export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape {
+  const r = wide / 2;
+  const reach = Math.max(length, wide);
+  const f = Math.min(reach, Math.max(0, front));
+  if (depth >= wide) {
+    const back = Math.max(0, f - depth);
+    const a = along(from, aim, Math.min(reach - r, back + r));
+    const b = along(from, aim, Math.max(r, f - r));
+    return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+  }
+  const mid = Math.min(reach - r, Math.max(r, f - depth / 2));
+  const at = along(from, aim, mid);
+  return { kind: 'circle', x: at.x, y: at.y, r };
+}
+
+/** True when a point lies in a shape (the lords' own reading of their marks: the way out, a helper's entry). */
+export function inShape(s: Shape, p: Vec, grow = 0): boolean {
+  switch (s.kind) {
+    case 'circle':
+      return hypot(p.x - s.x, p.y - s.y) <= s.r + grow;
+    case 'ring': {
+      const d = hypot(p.x - s.x, p.y - s.y);
+      return d >= s.rInner - grow && d <= s.rOuter + grow;
+    }
+    case 'sector': {
+      const d = hypot(p.x - s.x, p.y - s.y);
+      if (d > s.rOuter + grow || d < s.rInner - grow) return false;
+      if (d <= grow) return true;
+      const off = Math.abs(wrap(atan2(p.y - s.y, p.x - s.x) - s.dir));
+      if (off <= s.halfAngle) return true;
+      // Grown sideways: the distance to the nearer straight edge.
+      if (grow <= 0) return false;
+      const edge = off - s.halfAngle;
+      return edge < TURN / 4 && d * sin(edge) <= grow;
+    }
+    case 'capsule': {
+      const ax = s.x1 - s.x0;
+      const ay = s.y1 - s.y0;
+      const len2 = ax * ax + ay * ay;
+      const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - s.x0) * ax + (p.y - s.y0) * ay) / len2));
+      return hypot(p.x - (s.x0 + ax * t), p.y - (s.y0 + ay * t)) <= s.r + grow;
+    }
+  }
+}
