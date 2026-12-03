@@ -419,7 +419,7 @@ function build(ticks: Ticks): Card[] {
     // PICK (l.206 "around her raft at 1.05 L": the plan names no bearings): left, right and behind her.
     const summon = summonOf(h, 'Bog Drowned', [LEFT, RIGHT, BEHIND]);
     add({
-      heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [...CHILD_WAITS, 'the link on the bodies it reaches (l.209): host.link'],
+      heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: CHILD_WAITS,
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],

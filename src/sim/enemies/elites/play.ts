@@ -2,6 +2,7 @@
 // hand of the enemies' module. The module keeps the body (its place and motion between attacks, the push, the
 // guard, the freeze, the leaving) and calls this hand once a tick for a body it plays; the hand chooses a card
 // by its "When", runs its acts (tell, strike, pause), lays its marks as hazards and moves the shapes that move.
+// Between cards the body is the module's, but for the five elites whose section names a band (keepBand below).
 //
 // Its own state is one bag under `enemy.ai.elite` (PICK, agreed with the module's owner on Dec 3, 2026: the
 // module's keys of ../frame.ts CardKeys are written beside it, so its guard, push share and crowd read the body
@@ -10,10 +11,12 @@ import { hypot } from '../../../core/math';
 import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, sharedStatus } from '../../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
-import type { CardKeys, GuardPose, Hand, HandSays, Host } from '../frame';
-import { linked } from '../hand';
+import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
+import { bearing, dist, faceRider, linked } from '../hand';
 import { births, cardsOfElite } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
+import { eliteBand, eliteGait } from './reads';
+import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
 interface Rec { id: number; g: number; cast: number; end: number }
@@ -427,6 +430,66 @@ function recover(e: Enemy, host: Host, bag: EliteBag, card: Card, from: number):
   e.vel = { x: 0, y: 0 };
 }
 
+/** What an elite does between his cards: his band, the gait he backs off at, and whether the band is his cooldown's alone. */
+interface Keep { band: EliteBand; gait: Gait; idle: boolean }
+const keeps = new Map<DataId, Keep | null>();
+const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
+/** "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): the one elite whose band is his cooldown's alone. */
+const ON_COOLDOWN: readonly string[] = ['Houndmaster'];
+
+function keepOf(e: Enemy): Keep | null {
+  let keep = keeps.get(e.body);
+  if (keep === undefined) {
+    keep = null;
+    const name = bodyOf(e.body)?.name;
+    const band = name === undefined ? null : eliteBand(name);
+    if (name !== undefined && band) {
+      const gait = GAITS.find((g) => g === eliteGait(name));
+      if (!gait) throw new Error(`The roster names no gait of "${name}"`);
+      keep = { band, gait, idle: ON_COOLDOWN.includes(name) };
+    }
+    keeps.set(e.body, keep);
+  }
+  return keep;
+}
+
+/**
+ * Between his cards (none under way, none begun on this tick) an elite whose section names a band keeps it
+ * (ENEMIES-elites.md l.67, l.133, l.265, l.331, l.465). Beyond its far edge the module's pursuit brings him
+ * in ('free'). In it he stands and faces the rider. Nearer than where he backs off he steps directly away at
+ * his own gait under the solids' rule (host.step). Ruled with the module's owner on Dec 3, 2026, 3:07 AM MT:
+ * the hand moves the body and says 'busy'; the module's separation and the solids still act on it after.
+ * PICK (l.133, l.265, l.465 "Holds" a band and name no distance he backs off at): the band's near edge, as
+ * the Summoner's (ENEMIES-behaviours.md l.362). l.331 names it ("inside 2.00 L"). To undo: `retreat` of
+ * eliteBand in ./reads.ts.
+ * PICK (l.67 has the Houndmaster keep his band "when both moves are on cooldown" and says nothing of a move
+ * that is ready and cannot start, as the Lash of a rider nearer than its least range): nearer than the band
+ * he backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
+ * ('free'), so that he closes to the Lash's range. To undo: the `idle` line below.
+ * NOT BUILT: "while staying near her planted standard" (l.265: the tether of l.275 and l.276 is not named in
+ * the data).
+ */
+function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): HandSays {
+  const keep = keepOf(e);
+  if (!keep) return 'free';
+  const d = dist(e.pos, state.rider.pos);
+  if (d > keep.band.to) return 'free';
+  const k = keys(e);
+  if (d >= keep.band.retreat) {
+    if (keep.idle && cards.some((_, at) => state.clock.tick >= (bag.cds[at] ?? 0))) return 'free';
+    e.vel = { x: 0, y: 0 };
+    faceRider(state, e);
+    return 'busy';
+  }
+  const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
+  const len = host.stride(e, keep.gait);
+  const went = host.step(e, away.x * len, away.y * len);
+  const hz = ctx.data.stepHz;
+  e.vel = { x: away.x * len * went * hz, y: away.y * len * went * hz };
+  faceRider(state, e);
+  return 'busy';
+}
+
 export const elites: Hand = {
   plays(e: Enemy): boolean {
     if (e.owner !== 'enemies' || e.form !== 'namedElite') return false;
@@ -544,7 +607,7 @@ export const elites: Hand = {
     }
     tend(state, e, host, bag, cards);
     if (bag.halt === 2) bag.halt = 1;
-    return bag.card >= 0 ? 'busy' : 'free';
+    return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
   },
 
   hold(state: State, ctx: Ctx, e: Enemy): void {
