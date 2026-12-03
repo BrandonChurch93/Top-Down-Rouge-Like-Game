@@ -28,6 +28,10 @@ const TAKEN_BY: Readonly<Record<string, string>> = { B038: 'B045', B384: 'B391' 
 // the Dread form's body: they end with it.
 const LASTING: readonly string[] = ['B314', 'B358', 'B368'];
 
+// SOUND.md l.1345, D061: "the vortex turns for as long as the Pharaoh lives". The maker does not know the lord's card
+// name, so the line is any lord's death; one lord stands in a fight.
+const WHILE_THE_LORD_LIVES: readonly string[] = ['D061'];
+
 // SOUND.md l.720, B137: "the cut is the moment the loop stops, at the lock of the S1 tell (and of each lane of S4)".
 const CUT_AT_LOCK: readonly string[] = ['B137'];
 
@@ -66,7 +70,7 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     case 'ringLocked':
     case 'ringLocked.land': return [pair('bossKilled', ANY), pair('ringFell'), RUN_ENDS];
     // "From ring lock to the last hit on a lord" (l.1690).
-    case 'lordRingLocked': return [pair('lordKilled', start.key), RUN_ENDS];
+    case 'ringLocked.lord': return [pair('lordKilled', start.key), RUN_ENDS];
     // "While a gold figure is counting" (l.1535); R018 sounds "as the counting stops".
     case 'app.goldCount': return [pair('app.goldCount', 'end')];
     // "while the body moves or rests" (the boss rows), "from its first visible entry until it falls or escapes"
@@ -76,20 +80,28 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     case 'enemySpawned.body': return [pair('lastGone.body', first), ...(cue in TAKEN_BY ? [pair('bossBeat', first, TAKEN_BY[cue]!)] : []), RUN_ENDS];
     // The horde (l.414): the last regular is gone.
     case 'enemySpawned.form': return [pair('lastGone.form', first), RUN_ENDS];
-    case 'bossBeat': return [...(LASTING.includes(cue) ? [pair('bossBeatEnded', start.key)] : []), pair('lastGone.body', first), RUN_ENDS];
+    // A boss's lasting thing ends at its hazard's end, named by its owner (rev 18, V7: `hazardEnded { attack, hit, id?,
+    // body? }`); the lord's vortex turns "for as long as the Pharaoh lives" (l.1345).
+    case 'bossBeat': return [
+      ...(LASTING.includes(cue) ? [pair('hazardEnded.owner', start.key)] : []),
+      ...(WHILE_THE_LORD_LIVES.includes(cue) ? [pair('lordKilled', ANY)] : []),
+      pair('lastGone.body', first), RUN_ENDS,
+    ];
     // The travel of a rolled thing, the march of a file: the attack's own end (asked of CONTRACT 3, ask 5n).
     case 'attackBeat': return [pair('attackBeat', first, parts[1]!, CUT_AT_LOCK.includes(cue) ? 'lock' : 'end'), pair('lastGone.body', first), RUN_ENDS];
-    // A burrower under the ground comes up (the beat `surface` of CONTRACT 3's list, ask 5m); the lord's vortex turns "for as long as the Pharaoh lives" (l.1345).
-    case 'enemyBeat': return [...(parts[1] === 'under' ? [pair('enemyBeat', first, 'surface')] : [pair('lordKilled', ANY)]), pair('lastGone.body', first), RUN_ENDS];
+    // A burrower under the ground comes up (the beat `surface` of rev 18, V2).
+    case 'enemyBeat':
+      if (parts[1] !== 'under') break;
+      return [pair('enemyBeat', first, 'surface'), pair('lastGone.body', first), RUN_ENDS];
     // "it stops when input stops" (l.248).
     case 'riderMoved.mount': return [pair('riderMoved', 'stopped'), RUN_ENDS];
     // "All the time the weapon is carried" (l.282): until it evolves or is fused away.
     case 'weaponCarried': return [pair('weaponLaidDown', first), RUN_ENDS];
     case 'weaponFired':
-      // "While the mount travels" (l.365): the flame trail ends when the rider stops.
-      if (parts[1] === 'fire') return [pair('riderMoved', 'stopped'), RUN_ENDS];
       if (WEAPON_LAST.includes(cue)) return [pair('weaponFired.last', first), RUN_ENDS];
       if (cue in WEAPON_END) return [pair('weaponFired', first, WEAPON_END[cue]!), RUN_ENDS];
+      // "While the mount travels" (l.365): the flame trail of a mutation's stage ends when the rider stops.
+      if (parts[1] === 'fire') return [pair('riderMoved', 'stopped'), RUN_ENDS];
       break;
     default: break;
   }

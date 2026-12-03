@@ -43,7 +43,8 @@ describe('the folder of a level\'s scene', () => {
   const code = all.filter((f) => /\.(ts|mjs|js|html)$/.test(f));
   const text = (f: string) => readFileSync(f, 'utf8');
   /** A file's code with its comments taken out. */
-  const bare = (f: string) => text(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/<!--[\s\S]*?-->/g, '');
+  const strip = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/<!--[\s\S]*?-->/g, '');
+  const bare = (f: string) => strip(text(f));
 
   it('keeps the model, the kinds and the table free of PixiJS', () => {
     for (const name of ['model.ts', 'kinds.ts', 'table.ts', 'standins.ts', 'standin-style.ts']) {
@@ -67,7 +68,26 @@ describe('the folder of a level\'s scene', () => {
 
   it('keeps its dev page out of the built site: nothing outside the folder names it', () => {
     const outside = [...files('src').filter((f) => !f.startsWith(FOLDER)), 'index.html', 'vite.config.ts'].filter((f) => /\.(ts|mjs|js|html)$/.test(f));
-    for (const f of outside) expect(text(f), relative('.', f)).not.toMatch(/scenes\/level\/dev|level\/dev\//);
+    // What is held: no file outside the folder reaches the dev folder, by an import, a dynamic import, a
+    // glob, an address or an entry of the page or the build. So the path may stand in no code of theirs;
+    // a comment that names it reaches nothing and is not read.
+    const NAMES_DEV = /scenes\/level\/dev|level\/dev\//;
+    for (const f of outside) expect(bare(f), relative('.', f)).not.toMatch(NAMES_DEV);
+    // The reading itself: each way of reaching the folder is seen, a comment that names it is not.
+    for (const reach of [
+      "import { rideInputs } from '../scenes/level/dev/ride';",
+      "import type { Dev } from './level/dev/demo-state';",
+      "const page = await import('./scenes/level/dev/main');",
+      "const all = import.meta.glob('./scenes/level/dev/*.ts');",
+      "const at = new URL('./scenes/level/dev/index.html', import.meta.url);",
+      '<script type="module" src="./src/scenes/level/dev/main.ts"></script>',
+    ]) expect(strip(reach), reach).toMatch(NAMES_DEV);
+    for (const word of [
+      '// The dev page is src/scenes/level/dev/ride.ts: not built.',
+      '/* see src/scenes/level/dev/ */ const n = 0;',
+      ' * a row of level/dev/demo-state.ts',
+      '<!-- src/scenes/level/dev/index.html is no entry -->',
+    ]) expect(strip(word.startsWith(' *') ? `/**\n${word}\n */` : word), word).not.toMatch(NAMES_DEV);
     // The scene itself does not reach into its dev folder.
     for (const f of code.filter((c) => !c.startsWith(`${FOLDER}/dev/`))) expect(bare(f), f).not.toMatch(/from\s+['"]\.\/dev\//);
   });
