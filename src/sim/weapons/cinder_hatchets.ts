@@ -9,7 +9,7 @@ import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
 import {
   addBurn, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, inCircle, LEFT, nameOf,
-  num, ownList, ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps,
+  num, ownList, ownNumber, periodS, row, rowFlag, rowHas, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -107,6 +107,14 @@ function tick(f: Fire): void {
     h.x += h.dx * go;
     h.y += h.dy * go;
     h.left -= go;
+    // A barrier that stops shots ends the hatchet at its near edge (frame.ts, shotStop): what stood in the
+    // stretch before the edge is hit, nothing past it; a hatchet that had hit a foe bursts as at any end.
+    const stop = shotStop(f, from.x, from.y, h.x, h.y, radius);
+    if (stop) {
+      h.x = stop.x;
+      h.y = stop.y;
+      h.left = 0;
+    }
     // For the scene (contract 3, W1): the hatchet in flight, from where it was to where it is on this tick.
     show(f, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: radius }, { from: h.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, radius)).sort(byNearThenOld(from));

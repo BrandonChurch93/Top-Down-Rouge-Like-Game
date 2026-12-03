@@ -547,7 +547,7 @@ What the watch holds (each from the contract's own comment in `src/sim/contract/
 | `state.shapes` (W1) | ids unique; `from`, `until` whole | C (weapons) |
 | `Solid.clearedAt` (addendum 009) | a prop's class alone; a tick that has run; never changed, never taken back | B (field) |
 | `field.barriers` (S1) | class 'barrier'; an id no solid and no other barrier has; gone after step 15 of the first tick at or past `until` | B (field), for J, D and the director |
-| form 'part' (B15) | owner 'boss', no contact | J |
+| form 'part' (B15; 3A3 for the enemies') | no contact; an enemies' part names a holder in `parent` that is no part | J; D, D2 |
 | a killed 'child' or 'part' (E2, B15) | no pickup and no chest where it fell | D, J |
 | `fight.phase`, `phases` (B1) | whole, the phase no higher than the count, never back (ENEMIES-lords.md l.38, l.870) | J, L1 |
 | `fight.escapeLeft` (B5) | whole, never below 0, never rises | J |
@@ -582,3 +582,27 @@ Its third commit, `865bf051` (C's finding of 5:22 AM MT, MEASURED by C on a merg
 
 BED C3 holds 3A2 by three merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
 
+## Contract 3A3: a part of the enemies (`agent/integration`, on main `b636686e`; Dec 3, 2026, 6:14 AM MT)
+
+D2's ask of 5:36 AM MT, taken by the lead (his mail of 5:40 AM MT): the form `part` may be owner 'enemies' as well as 'boss' (the Chime Caller's planted Chime-Staff, ENEMIES-elites.md l.551, l.554). Words in `src/sim/contract/types.ts` (`EnemyForm`, `Enemy.parent`) and the README; no field, no call. Two PICKs marked there: an enemies' part names its holder in `parent`; it is aimed at and hit like the elite that holds it. The bed's watch no longer holds a part to the owner 'boss'; it holds an enemies' part to a holder in `parent` that is no part. One test in `tests/sim/contract/contract3.test.ts`; two wrong writes and one right one in `contract3-fills.test.ts` (34 tests now). It rides on the bed's branch because the watch is there: it holds BED C3 and main `b636686e` (T28, merged clean at `54d274f8`).
+
+
+## Contract 3A4: words only (`agent/integration`, on main `b636686e`; Dec 3, 2026, 7:26 AM MT)
+
+The lead's order of 7:25 AM MT. No field, no rule and no line of code of the contract moves; three wordings and one test.
+
+1. What 3B waits for, mended to what stands today (`src/sim/contract/README.md`). MEASURED on `fb5d6f71` at 7:24 AM MT, each flip put alone on a detached tree, `npx tsc --noEmit -p .`, the tree put back: `Hazard.shape` to `AnyShape`, 379 errors in 40 files (H, B, D, D2, J, L1); `Pickup.kind` to `PickupKind`, 2 errors (B; one line of the bed's own test, cured in 3B); the null weapon, 2 errors (C); the 19 names into `EVENT_TYPES`, tsc clean and `npx vitest run tests/sound tests/bots` 16 files, 184 passed. On J's tip `57fb7bc4` the shape flip leaves 123 errors in 30 files. The README names each owner's lines and the probe's four lines. NOT RUN: the probe on a landed main after `b636686e`.
+2. The edge of a guard's arc at a quarter turn (`hits.ts`, the README, one test in `tests/sim/contract/hits.test.ts`). J's finding on the Bulwark Slam's shield (J GIANTS `57fb7bc4`, `src/sim/boss/index.ts` l.1491): with `half` a quarter turn a place exactly abeam reads behind, since the core's `cos(PI / 2)` is over zero. `inGuardArc` is not turned (the lead's word of 7:21 AM MT); J cures its call on its side.
+3. An enemies' part (`types.ts`, the README): the damage is handed to the holder's hand, which keeps the part's own health; the holder's hp is not touched (D2's reading of 6:19 AM MT).
+
+MEASURED on this tree before the commit: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/contract`: 8 files passed, 138 tests passed, 0 failed. NOT RUN: tests/sim/integration (no line it reads moved), the whole `npm test`, the build (a trial runs).
+
+For CONTRACT 4, beside the list above: D's ask of 7:23 AM MT, `state.director.lesson?: { until: Tick; role: string; told?: Tick }` in place of the director's three stand-in keys `lessonUntil`, `lessonRole`, `lessonTold` (ENEMIES-behaviours.md l.38, l.646, l.648).
+
+## Contract 3A5: the rider's way out (`agent/integration`, on main `7fcf9876`; Dec 3, 2026, 7:43 AM MT)
+
+The lead's order of 7:41 AM MT on B's ask (B WAY OUT, `agent/rider-field` `2806a947`). Two optional calls on `RiderModule` (`src/sim/contract/modules.ts`): `wayOut?(state, ctx, laid: readonly LaidShape[]): WayOut | null` and `tellWayOut?(state, outcome: WayOutOutcome): void`, with their four types laid in the contract (`LaidShape`, `WayOut`, `WayOutOutcome`, `WAY_OUT_OUTCOMES`). Additive: the stub rider has neither and nothing calls them yet.
+
+One PICK, marked in `modules.ts`: the types are the contract's, word for word B's of `src/sim/rider/way-out.ts`, since the contract imports nothing from a module's folder; B's `Laid` is `LaidShape` here. B reads them from the contract in his next rev; until then his own types fit by their fields.
+
+Tests: two in `tests/sim/contract/contract3.test.ts` (the stub has neither and a guarded read gives nothing; a rider that carries both is asked and told through the registry). The test that the real rider carries both is B's.

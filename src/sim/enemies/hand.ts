@@ -2,8 +2,9 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import type { Ctx, DamageClass, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
-import type { CardKeys, CardStage } from './frame';
+import { sharedStatus } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import type { CardKeys, CardStage, Host } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
 
@@ -72,6 +73,12 @@ export function over(state: State, e: Enemy): boolean {
   return state.clock.tick >= keysOf(e).until;
 }
 
+/** True while a root holds the body (SharedStatus.rootUntil; the weapons write it). */
+export function rooted(state: State, e: Enemy): boolean {
+  const until = sharedStatus(e).rootUntil;
+  return until !== undefined && state.clock.tick < until;
+}
+
 /** Lock the bearing of an attack and turn the body to it. */
 export function lock(e: Enemy, dir: Vec): void {
   const k = keysOf(e);
@@ -87,6 +94,14 @@ export function faceRider(state: State, e: Enemy): void {
   const to = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
   k.fx = to.x;
   k.fy = to.y;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place; ENEMIES-behaviours.md l.38): the
+ * last question a hand asks. A host that holds no count (a bed of one hand) gives every body a place.
+ */
+export function takePlace(host: Host, e: Enemy): boolean {
+  return host.place ? host.place(e) : true;
 }
 
 /** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */
@@ -153,8 +168,21 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
   return e.form === 'elite' ? elite : null;
 }
 
-/** True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. */
-export function shapeTouches(shape: Shape, p: Vec, r: number): boolean {
+/**
+ * True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. A box
+ * (contract 3, H1: a middle, a half length as a vector, a half width across) is read in its own two axes:
+ * the circle touches it where its centre lies no farther than its radius from the rectangle.
+ */
+export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
+  if (shape.kind === 'box') {
+    const half = hypot(shape.hx, shape.hy);
+    // A box of no length has no long side to read: it stands as its width along the x axis.
+    const ux = half > 0 ? shape.hx / half : 1;
+    const uy = half > 0 ? shape.hy / half : 0;
+    const along = Math.abs((p.x - shape.x) * ux + (p.y - shape.y) * uy);
+    const across = Math.abs((p.y - shape.y) * ux - (p.x - shape.x) * uy);
+    return hypot(Math.max(along - half, 0), Math.max(across - shape.w, 0)) <= r;
+  }
   if (shape.kind === 'capsule') {
     const ax = shape.x1 - shape.x0;
     const ay = shape.y1 - shape.y0;

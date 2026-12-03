@@ -214,6 +214,28 @@ describe('V3 Pike Wall', () => {
   const [strikeS, stampS, wide] = take(V3, 'Strike', '^NUM s, Heavy once at NUM s when the pike tips breach inside the two NUM L wide segments');
   const [recoveryS] = take(V3, 'Recovery', '^NUM s\\.');
 
+  it('the beat `strike` of each row is said on the tick the pikes breach, the named instant after the strike begins, and never on the strike\'s first tick (SOUND.md D018, "Heavy once at 0.18 s")', () => {
+    const f = lordFixture();
+    enter(f);
+    toPhase(f, 2);
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'V3' });
+    const rows = hazards(f).map((m) => m.id).sort();
+    expect(rows).toHaveLength(2);
+    const said = () => events(f, 'attackBeat').filter((e) => e.attack === 'Pike Wall' && e.beat === 'strike');
+    untilStep(f, 'strike', 'V3');
+    const began = f.state.clock.tick;
+    // The strike has begun and nothing is live: no `strike` is said yet.
+    expect(hazards(f).some((m) => m.phase === 'live')).toBe(false);
+    expect(said()).toHaveLength(0);
+    until(f, () => said().length > 0, 'a row says its strike');
+    expect(f.state.clock.tick - began).toBe(f.ctx.ticks(stampS!));
+    expect(hazards(f).filter((m) => m.phase === 'live').map((m) => m.id).sort()).toEqual(rows);
+    expect(said().map((e) => e.hazard).sort()).toEqual(rows);
+    // Once a row: nothing more to the end of the card.
+    untilStep(f, 'recovery', 'V3');
+    expect(said()).toHaveLength(2);
+  });
+
   it('from its warning to its strike: two rows on a broken diameter, hurting once at the named instant, then standing as pikes', () => {
     const f = lordFixture();
     enter(f);

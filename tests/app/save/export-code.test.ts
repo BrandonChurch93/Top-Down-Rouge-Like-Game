@@ -237,6 +237,9 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
     const run = 'r0-s1';
     const paid = { ...sample, receipts: { [run]: { run_id: run, level: `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`, route: 'x', gold: 0, mount_used_id: catalogue['Stable']!.order[0]!, mount_awarded_id: catalogue['Stable']!.order[1]!, end: null } } };
     const waits = { run_id: run, mount: catalogue['Stable']!.order[1]!, land: levels[1]!.code!, ending: true };
+    const receipt = paid.receipts[run]!;
+    const later = 'r1-s1';
+    const two = { ...sample, receipts: { [run]: receipt, [later]: { ...receipt, run_id: later } } };
     const { gold: _gold, ...noGold } = sample;
     const bad: Json[] = [
       noGold, { ...sample, extra: 1 }, { ...sample, gold: -1 }, { ...sample, gold: 0.5 }, { ...sample, gold: rules.walletMax + 1 }, { ...sample, gold: '1' },
@@ -257,11 +260,19 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
       // SAVES 4: an upgrade and a single purchase the data does not hold, each named in the other's place, a rank past the last, no whole rank, a purchase twice.
       { ...sample, ranks: { no_upgrade: 1 } }, { ...sample, ranks: { [SINGLES[0]!]: 1 } }, { ...sample, ranks: { [UPGRADES[0]!]: MOST + 1 } }, { ...sample, ranks: { [UPGRADES[0]!]: 0.5 } }, { ...sample, ranks: [] },
       { ...sample, purchases: ['no_purchase'] }, { ...sample, purchases: [UPGRADES[0]!] }, { ...sample, purchases: [SINGLES[0]!, SINGLES[0]!] },
+      // SAVES 6: a ride's id that points to no receipt; a receipt's run that is no id of a ride; of two Victories owed, the newer before the older.
+      { ...sample, pending: [{ ...waits, run_id: 'r9-s9' }] }, { ...sample, receipts: { a_run: { ...receipt, run_id: 'a_run' } }, pending: [{ ...waits, run_id: 'a_run' }] },
+      { ...two, pending: [{ ...waits, run_id: later }, waits] },
+      // Two rides of one count: no profile begins two rides at once.
+      { ...sample, receipts: { [run]: receipt, 'r0-s2': { ...receipt, run_id: 'r0-s2' } }, pending: [waits, { ...waits, run_id: 'r0-s2' }] },
       // SAVES 3: the doors earned. A name with no lock line in the data, a door twice, no list, no name.
       { ...sample, doors: ['no_door'] }, { ...sample, doors: [DOOR, DOOR] }, { ...sample, doors: DOOR }, { ...sample, doors: [1] },
     ];
     // The stage of those is itself an account: only the fault named refuses it.
     expect(refused({ ...paid, pending: [waits], revealed: [foundWeapon], fresh: [foundWeapon, catalogue['Stable']!.order[0]!], last_land: levels[0]!.code! })).toMatchObject({ ok: true });
+    // Two Victories owed, the older first, is an account; so is the same receipt with nothing owed.
+    expect(refused({ ...two, pending: [waits, { ...waits, run_id: later }] })).toMatchObject({ ok: true });
+    expect(refused({ ...sample, receipts: { a_run: { ...receipt, run_id: 'a_run' } } })).toMatchObject({ ok: true });
     // Every upgrade at its last rank and at none, and every single purchase, is an account.
     expect(refused({ ...sample, ranks: Object.fromEntries(UPGRADES.map((id, i) => [id, i % 2 === 0 ? MOST : 0])), purchases: [...SINGLES] })).toMatchObject({ ok: true });
     expect(MOST).toBeGreaterThan(0);
