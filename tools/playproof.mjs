@@ -8,6 +8,12 @@
 //   --hand-rider          a hand-made rider in the place of a rider's replay: the game's rules, steered a new way each
 //                         second, one Pause (for a registry on which the riders of bots/ do not steer yet)
 //   --first-launch all    the first-launch route with every input (default: with one input in each window)
+//   --live                the rider reads the page's state: bots/policy.ts (decide), bundled for the page by the proof,
+//                         is asked before each step and what he says goes out by the device. A rider's file is a Node
+//                         tape, and keys or a stick can never follow it to the level's end; this rider can.
+//       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
+//                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
+//   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
 //   --json <file>         another place for the record (default out/work/playproof/playproof.json)
 //
@@ -831,6 +837,8 @@ export async function main(a = args()) {
       const firstWith = a['first-launch'] === 'all' ? inputs : [firstLaunchInput(window, inputs)];
       for (const input of inputs) {
         const name = `${window.name}-${input}`;
+        // --pairs wide-keyboard,ipad-touch: only these windows and inputs of the grid.
+        if (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name)) continue;
         const dir = `${OUT}/${name}`;
         rmSync(at(dir), { recursive: true, force: true });
         const routes = ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
