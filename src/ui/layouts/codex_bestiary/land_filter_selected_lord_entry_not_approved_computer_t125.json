@@ -1,0 +1,1777 @@
+{
+ "screen": "Codex: Bestiary, land_filter_selected_lord_entry_not_approved",
+ "screen_id": "codex_bestiary",
+ "shape": "computer",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    48,
+    48,
+    507,
+    128
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    68,
+    74,
+    76,
+    76
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38
+  },
+  {
+   "name": "header seal",
+   "box": [
+    164,
+    62,
+    100,
+    100
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      26,
+      25,
+      48,
+      50
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    275,
+    69,
+    254,
+    86.5
+   ],
+   "style": "title",
+   "size": 72,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    575,
+    74.5,
+    901.5,
+    75
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0,
+      0,
+      259,
+      75
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26,
+     "size": 38,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 3, each tab as wide as its word asks (the same room beside each label); every label 38 px on one line; 30.0 px or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      270,
+      0,
+      250,
+      75
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 26,
+     "size": 38,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      531,
+      0,
+      370.5,
+      75
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26,
+     "size": 38,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1599.5,
+    73,
+    272.5,
+    78
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 53.5,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "land chips",
+   "clip": "x",
+   "box": [
+    41,
+    187,
+    1831,
+    52
+   ],
+   "content_w": 2804,
+   "children": [
+    {
+     "name": "chip All lands",
+     "box": [
+      7,
+      0,
+      193,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "text_key": "menu.codex.filter_all"
+    },
+    {
+     "name": "chip Borderland Keep",
+     "box": [
+      211,
+      0,
+      331,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "selected",
+     "style": "tab_selected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA1"
+    },
+    {
+     "name": "chip Blackwood Weald",
+     "box": [
+      553,
+      0,
+      339,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA2"
+    },
+    {
+     "name": "chip Blighted Mire",
+     "box": [
+      903,
+      0,
+      279,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA3"
+    },
+    {
+     "name": "chip Scorched Wastes",
+     "box": [
+      1193,
+      0,
+      321,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA4"
+    },
+    {
+     "name": "chip Frostpeak Pass",
+     "box": [
+      1525,
+      0,
+      296,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA5"
+    },
+    {
+     "name": "chip Ashen Citadel",
+     "box": [
+      1832,
+      0,
+      279,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA6"
+    },
+    {
+     "name": "chip Gloaming Glade",
+     "box": [
+      2122,
+      0,
+      317,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA7"
+    },
+    {
+     "name": "chip Highdawn Terrace",
+     "box": [
+      2450,
+      0,
+      354,
+      52
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 28,
+     "scales": true,
+     "name_id": "LA8"
+    }
+   ],
+   "fade": [
+    0,
+    38
+   ]
+  },
+  {
+   "name": "grid panel",
+   "box": [
+    48,
+    277,
+    1129,
+    755
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "bodies",
+   "clip": "y",
+   "box": [
+    76,
+    305,
+    1073,
+    699
+   ],
+   "content_h": 6027,
+   "children": [
+    {
+     "name": "tile Borderland Keep painting",
+     "box": [
+      382,
+      7,
+      291.5,
+      279
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Borderland Keep painting picture",
+       "box": [
+        12,
+        12,
+        267.5,
+        255
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "land name word",
+     "box": [
+      90,
+      290.5,
+      875,
+      82
+     ],
+     "style": "title",
+     "size": 82,
+     "scales": false,
+     "line_height": 1,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BORDERLAND KEEP"
+     }
+    },
+    {
+     "name": "land lesson",
+     "box": [
+      7,
+      377,
+      1041.5,
+      90
+     ],
+     "style": "small_bold",
+     "size": 30,
+     "scales": true,
+     "lines": 6,
+     "text_key": "menu.codex.lesson_la1"
+    },
+    {
+     "name": "tile Boar Raider",
+     "box": [
+      7,
+      487,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Boar Raider picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_boar_raider.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Boar Raider name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_boar_raider"
+      }
+     ]
+    },
+    {
+     "name": "tile Gargoyle Hound",
+     "box": [
+      533.5,
+      487,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Gargoyle Hound picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_gargoyle_hound.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gargoyle Hound name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_gargoyle_hound"
+      }
+     ]
+    },
+    {
+     "name": "tile Ogre-Knight",
+     "box": [
+      7,
+      991,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Ogre-Knight picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_ogre_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Ogre-Knight name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_ogre_knight"
+      }
+     ]
+    },
+    {
+     "name": "tile Brigand Crossbowman",
+     "box": [
+      533.5,
+      991,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Brigand Crossbowman picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Brigand Crossbowman name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_brigand_crossbowman"
+      }
+     ]
+    },
+    {
+     "name": "tile Siege Sapper",
+     "box": [
+      7,
+      1495,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Siege Sapper picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_siege_sapper.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Siege Sapper name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_siege_sapper"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_warhorn_herald",
+     "box": [
+      533.5,
+      1495,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_warhorn_herald picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_warhorn_herald.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_warhorn_herald padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battering_rammer",
+     "box": [
+      7,
+      1999,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_battering_rammer picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battering_rammer padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_rookery_gargoyle",
+     "box": [
+      533.5,
+      1999,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_rookery_gargoyle.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_carrion_crow_swarm",
+     "box": [
+      7,
+      2503,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_carrion_crow_swarm.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_camp_looter",
+     "box": [
+      533.5,
+      2503,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_camp_looter picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_camp_looter.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_camp_looter padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_ironclad_captain",
+     "box": [
+      7,
+      3007,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_ironclad_captain picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_ironclad_captain padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_houndmaster",
+     "box": [
+      533.5,
+      3007,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_houndmaster picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_houndmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_houndmaster padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_boar_raider",
+     "box": [
+      7,
+      3511,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_boar_raider picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_boar_raider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_boar_raider padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_gargoyle_hound",
+     "box": [
+      533.5,
+      3511,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_gargoyle_hound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_battering_rammer",
+     "box": [
+      7,
+      4015,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_siege_breaker_ogre",
+     "box": [
+      533.5,
+      4015,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_siege_breaker_ogre.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_brigand_quarrelmaster",
+     "box": [
+      7,
+      4519,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_brigand_quarrelmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_powder_badger",
+     "box": [
+      533.5,
+      4519,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_powder_badger picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_powder_badger.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_powder_badger padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battlement_gargoyle",
+     "box": [
+      7,
+      5023,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_battlement_gargoyle.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_skull_banner_warchief",
+     "box": [
+      533.5,
+      5023,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_skull_banner_warchief.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief padlock",
+       "box": [
+        213.5,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_fox_plunder_rider",
+     "box": [
+      7,
+      5527,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_fox_plunder_rider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider padlock",
+       "box": [
+        213,
+        263.5,
+        88.5,
+        88.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 88.5
+      }
+     ]
+    },
+    {
+     "name": "tile Castellan Vane",
+     "box": [
+      533.5,
+      5527,
+      515,
+      493
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "children": [
+      {
+       "name": "Castellan Vane picture",
+       "box": [
+        16.5,
+        16.5,
+        482,
+        335.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Castellan Vane name",
+       "box": [
+        16.5,
+        357.5,
+        482,
+        119
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "enemy_la1_castellan_vane"
+      }
+     ],
+     "effect": "glow_gold_soft"
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "box": [
+    830,
+    250,
+    319,
+    54
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 34,
+   "scales": true,
+   "text_key": "menu.codex.bestiary_count",
+   "vars": {
+    "met": "6",
+    "met_total": "176"
+   }
+  },
+  {
+   "name": "entry",
+   "clip": "y",
+   "box": [
+    1197,
+    250,
+    675,
+    782
+   ],
+   "content_h": 1854.5,
+   "children": [
+    {
+     "name": "entry panel",
+     "box": [
+      0,
+      45,
+      651,
+      724.5
+     ],
+     "part": "panel.frame",
+     "effect": "panel_shadow",
+     "children": [
+      {
+       "name": "entry panel head crest",
+       "box": [
+        113,
+        -45,
+        425,
+        112
+       ],
+       "bleed": true,
+       "children": [
+        {
+         "name": "entry panel head crest sprig left",
+         "box": [
+          0,
+          62.5,
+          175.5,
+          48.5
+         ],
+         "part": "panel.crest",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest sprig right",
+         "box": [
+          249.5,
+          62.5,
+          175.5,
+          48.5
+         ],
+         "part": "panel.crest",
+         "flip": "h",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest seal",
+         "box": [
+          156.5,
+          0,
+          112,
+          112
+         ],
+         "part": "seal",
+         "bleed": true,
+         "children": [
+          {
+           "name": "entry panel head crest seal star",
+           "box": [
+            29.5,
+            28,
+            53.5,
+            56
+           ],
+           "part": "seal.star.wax",
+           "bleed": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "entry panel head word",
+       "box": [
+        28,
+        71.5,
+        595,
+        117.5
+       ],
+       "style": "title",
+       "size": 56,
+       "scales": false,
+       "line_height": 1.05,
+       "lines": 2,
+       "text_key": "menu.codex.entry_name",
+       "vars": {
+        "item_caps": "CASTELLAN VANE"
+       }
+      },
+      {
+       "name": "entry panel head rule",
+       "box": [
+        128,
+        180,
+        395,
+        12
+       ],
+       "children": [
+        {
+         "name": "entry panel head rule left",
+         "box": [
+          0,
+          5.5,
+          186,
+          1
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "entry panel head rule right",
+         "box": [
+          209,
+          5.5,
+          186,
+          1
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "entry panel head rule diamond",
+         "box": [
+          191.5,
+          0,
+          12,
+          12
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "land",
+     "box": [
+      28,
+      248.5,
+      595,
+      56
+     ],
+     "style": "item_name",
+     "size": 39,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BORDERLAND KEEP"
+     }
+    },
+    {
+     "name": "slain",
+     "box": [
+      28,
+      315.5,
+      595,
+      39
+     ],
+     "style": "small_bold",
+     "size": 26,
+     "scales": true,
+     "text_key": "menu.codex.slain",
+     "vars": {
+      "count": "–"
+     }
+    },
+    {
+     "name": "lore",
+     "box": [
+      28,
+      376.5,
+      595,
+      225
+     ],
+     "style": "small",
+     "size": 30,
+     "scales": true,
+     "lines": 16,
+     "text": "The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.",
+     "free": true
+    },
+    {
+     "name": "classes",
+     "box": [
+      28,
+      641.5,
+      595,
+      100
+     ],
+     "part": "plate.stat",
+     "role": "read",
+     "children": [
+      {
+       "name": "class 1",
+       "box": [
+        22,
+        11,
+        169,
+        78
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.health",
+       "vars": {
+        "class_caps": "LORD"
+       }
+      },
+      {
+       "name": "class 2",
+       "box": [
+        213,
+        11,
+        169,
+        78
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.damage",
+       "vars": {
+        "class_caps": "CRUSHING"
+       }
+      },
+      {
+       "name": "class rule 1",
+       "box": [
+        201.5,
+        22.5,
+        1,
+        54.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "class 3",
+       "box": [
+        404,
+        11,
+        169,
+        78
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.speed",
+       "vars": {
+        "class_caps": "WALK"
+       }
+      },
+      {
+       "name": "class rule 2",
+       "box": [
+        392.5,
+        22.5,
+        1,
+        54.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "tile phase 1",
+     "box": [
+      0,
+      791.5,
+      651,
+      285
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4,
+     "cut": 4,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "phase 1 painting",
+       "box": [
+        4,
+        4,
+        277,
+        277
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover",
+       "crop": [
+        155.9,
+        0,
+        328.2,
+        328.2
+       ]
+      },
+      {
+       "name": "phase 1 picture",
+       "box": [
+        94.5,
+        10,
+        96,
+        221.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 1 line 1",
+       "box": [
+        286.5,
+        63.5,
+        355,
+        39
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "1",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 1 line 2",
+       "box": [
+        286.5,
+        102.5,
+        355,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Gate Sweep"
+       },
+       "valign": "top"
+      }
+     ]
+    },
+    {
+     "name": "tile phase 2",
+     "box": [
+      0,
+      1087.5,
+      651,
+      285
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4,
+     "cut": 4,
+     "children": [
+      {
+       "name": "phase 2 painting",
+       "box": [
+        4,
+        4,
+        277,
+        277
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover",
+       "crop": [
+        155.9,
+        0,
+        328.2,
+        328.2
+       ]
+      },
+      {
+       "name": "phase 2 picture",
+       "box": [
+        34.5,
+        10,
+        216,
+        221.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.phase2.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 2 line 1",
+       "box": [
+        286.5,
+        63.5,
+        355,
+        39
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "2",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 2 line 2",
+       "box": [
+        286.5,
+        102.5,
+        355,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Pike Wall"
+       },
+       "valign": "top"
+      }
+     ]
+    },
+    {
+     "name": "tile phase 3",
+     "box": [
+      0,
+      1383.5,
+      651,
+      285
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4,
+     "cut": 4,
+     "children": [
+      {
+       "name": "phase 3 painting",
+       "box": [
+        4,
+        4,
+        277,
+        277
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover",
+       "crop": [
+        155.9,
+        0,
+        328.2,
+        328.2
+       ]
+      },
+      {
+       "name": "phase 3 picture",
+       "box": [
+        31.5,
+        10,
+        222,
+        221.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.phase3.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 3 line 1",
+       "box": [
+        286.5,
+        4,
+        355,
+        39
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "3",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 3 line 2",
+       "box": [
+        286.5,
+        43,
+        355,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Banner Reversal"
+       },
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words"
+      },
+      {
+       "name": "phase 3 line 3",
+       "box": [
+        286.5,
+        162,
+        355,
+        119
+       ],
+       "style": "heading",
+       "size": 42,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Last Gate"
+       },
+       "valign": "top"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

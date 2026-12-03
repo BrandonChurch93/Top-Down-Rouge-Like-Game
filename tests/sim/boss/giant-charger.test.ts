@@ -4,7 +4,7 @@
 // by its name; the two the data does not name yet are read off the plan's own lines here, apart from the
 // module's read.
 import { describe, expect, it } from 'vitest';
-import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
+import { enemyCardNumber, inheritedAttackNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
@@ -127,10 +127,15 @@ function tellBreaker(f: BossFixture, giantAt: Vec, riderAt: Vec): { l: LungeTold
 }
 
 describe('the data of the Giant Charger', () => {
-  it('the two numbers of card G3 the data does not name yet are read by the kit as the plan writes them, and the Ram is as long as card G3\'s lane', () => {
+  it('the names the data gives card G3 and the Ram (DV20) hold what the plan writes, and the Ram is as long as card G3\'s lane', () => {
     expect(kitCard('G3').fields['When']!.measures.map((m) => m.value)).toContain(breakerFrom());
     expect(kitCard('G3').fields['Strike']!.measures.map((m) => m.value)).toContain(ringS());
     expect(ringS()).not.toBe(g3('Strike', 'in_s'));
+    // The kit reads these four by the data's names; the card's own words say the same.
+    expect(kitNumber('G3', 'When', 'from_L')).toBe(breakerFrom());
+    expect(kitNumber('G3', 'Strike', 'ring_s')).toBe(ringS());
+    expect(inheritedAttackNumber(RAM, 'laneLength_L')).toBe(long());
+    expect(inheritedAttackNumber(RAM, 'frontDepth_L')).toBe(ram('Strike', 'wide_L'));
     // The plan writes the Ram's lane and the Wall Breaker's by the same numbers (ENEMIES-behaviours.md l.229;
     // ENEMIES-bosses.md l.648, l.650).
     expect(g3('Tell', 'wide_L')).toBe(ram('Strike', 'wide_L'));

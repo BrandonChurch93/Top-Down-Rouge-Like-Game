@@ -10,6 +10,8 @@ Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --fight 1 --momen
 
 No size is typed: the stills' pixels a L, the body's place and the view are read from each FACTS-fight1.json, the
 drawn length from the part. The picture holds no word: the file name says what it holds.
+A file's name is at most 255 bytes: the name says the attack, the loop, what stands in the way and whose ride;
+that the Ogre is drawn as the scene's item says it is this script's only way and is said here.
 """
 import importlib.util, json, os, sys
 from PIL import Image
@@ -45,7 +47,7 @@ def main():
         close = im.crop(lp.box_about(f, part, side, side)).resize((side * ZOOM, side * ZOOM), Image.NEAREST)
         sheet.paste(close, (x + (w - close.width) // 2, h + 2 * lp.PAD))
         print(f'{f["phase"]} {f["attack"]}: step {f["step"]}, tick {f["tick"]}, {f["until"] - f["tick"]} ticks left; {os.path.basename(f["file"])} {f["sha256"][:12]}')
-    lp.save(sheet, f'Work In Progress - {lp.BODY} {attack} tell beside the strike\'s first tick as the scene\'s item says it, wide, each over its Ogre at 400 percent, {ride}')
+    lp.save(sheet, f'Work In Progress - {lp.BODY} {attack} tell beside the strike\'s first tick, wide and at 400 percent, {ride}')
 
 
 main()

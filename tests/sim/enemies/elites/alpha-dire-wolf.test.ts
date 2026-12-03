@@ -15,8 +15,9 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
       after: (bed, seen, n) => {
         expect(seen.laid[0]!.form).toBe('rush');
         // Three lunges, each with its own lane and its own tell, the rider still in range before each.
-        expect(seen.laid.map((l) => l.form)).toEqual(['rush', 'rush', 'rush']);
-        expect(seen.laid.map((l) => l.liveAt - l.at)).toEqual([bed.ctx.ticks(n('tell_s')), bed.ctx.ticks(n('tell2_s')), bed.ctx.ticks(n('tell3_s'))]);
+        // And at the last one's stop its Briar Snag (l.111; ./patches.test.ts).
+        expect(seen.laid.map((l) => l.form)).toEqual(['rush', 'rush', 'rush', 'patch']);
+        expect(seen.laid.filter((l) => l.form === 'rush').map((l) => l.liveAt - l.at)).toEqual([bed.ctx.ticks(n('tell_s')), bed.ctx.ticks(n('tell2_s')), bed.ctx.ticks(n('tell3_s'))]);
         // A pivot between two lunges, the full recovery after the last.
         expect(seen.laid[1]!.at - seen.laid[0]!.endAt).toBe(bed.ctx.ticks(n('pivot_s')));
         expect(seen.end - seen.laid[2]!.endAt).toBe(bed.ctx.ticks(n('recovery_s')));

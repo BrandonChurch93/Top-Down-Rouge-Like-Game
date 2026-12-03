@@ -14,7 +14,6 @@ import { exp, hypot, pow } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
 import { SOLID_INSIDE, bodiesShare, passed, standOf } from './stand';
 import { tellWayOut, wayOut } from './way-out';
-import type { Laid, WayOut, WayOutOutcome } from './way-out';
 
 export { SOLID_INSIDE };
 
@@ -1334,18 +1333,7 @@ function holdBySolids(state: State, ctx: Ctx): void {
  * The rider as he is built: the contract's two optional calls of his (shoveWay, R12; rise, item 7 of
  * CONTRACT 3) are here.
  */
-/**
- * What the rider's object carries past the contract's RiderModule: the way-out probe and its teller
- * (./way-out.ts; game-plan/ENEMIES-behaviours.md l.39), for the hands of the enemies and of the elites.
- * OWED (asked of the lead with rev B WAY OUT): two optional lines of RiderModule, as shoveWay has one; until
- * the contract carries them a hand reads them guarded.
- */
-export interface RiderWayOut {
-  wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null;
-  tellWayOut(state: State, outcome: WayOutOutcome): void;
-}
-
-export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'>> & RiderWayOut = {
+export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut'>> = {
   wayOut,
   tellWayOut,
   /**
