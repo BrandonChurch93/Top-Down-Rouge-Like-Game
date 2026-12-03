@@ -1,0 +1,227 @@
+// The Store's binder: the tabs, the stock in the state of each thing, the thing picked on its plinth and BUY,
+// from the catalogue's rows. Every expectation is read from the data or from the layouts as carried.
+import { describe, expect, it } from 'vitest';
+import { catalogue, levels } from '../../../src/data/index';
+import { BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
+import type { Form, StoreView } from '../../../src/ui/binders/store';
+import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
+import { BINDERS, bound } from '../../../src/ui/bound';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { hasWords, nameOf, words } from '../../../src/ui/words';
+import { FAMILIES, TEXT_SIZES, carried, said, sayings, storeOn, uncontrolled } from './g2-kit';
+
+const FILES = carried('store');
+const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
+const KEY = 'menu.store.';
+const GROUP = 'Store and Outfitter / ';
+const tagged = (tile: LayoutElement): boolean => kids(tile).some((k) => k.text_key === 'menu.main.new');
+const lands = levels.filter((l) => l.code !== undefined);
+/** What an element says: its words, or the shown name of the thing it names. */
+const told = (el: LayoutElement): string => (el.name_id !== undefined ? nameOf(el.name_id) : said(el));
+
+const viewOn = storeOn;
+const shown = (file: LayoutFile, view: StoreView): LayoutElement[] => { const elements = structuredClone(file.elements); show(elements, view); return elements; };
+const live = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => el.hidden !== true);
+const buyOn = (elements: LayoutElement[]): LayoutElement | null => find(elements, (el) => el.control === BUY);
+const fileOf = (moment: string, family: string = FAMILIES[0], size: string = TEXT_SIZES[0]): LayoutFile => FILES.find((f) => f.moment === moment && f.family === family && f.size === size)!.file;
+
+describe('the binder of the Store', () => {
+  it('is found by its file; the things, their prices and what opens them are the catalogue\'s rows', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    const groups = Object.entries(catalogue).filter(([g]) => g.startsWith(GROUP));
+    expect(ITEMS.map((i) => i.id)).toEqual(groups.flatMap(([, t]) => t.order));
+    expect(TABS.length).toBe(groups.length);
+    for (const tab of TABS) expect(hasWords(tabControl(tab))).toBe(true);
+    for (const item of ITEMS) {
+      const row = groups.find(([, t]) => t.items[item.id] !== undefined)![1].items[item.id]!;
+      const raw = row['Opened by']!.raw!;
+      expect(item.price).toBe(typeof row['Price (gold)']?.value === 'number' ? row['Price (gold)']!.value : null);
+      if (item.lock.kind === 'deed') { expect(raw).toBe(item.lock.deed); expect(catalogue['Achievements']!.items[raw]!['Reward ID']!.raw).toBe(item.id); expect(deedTarget(raw)).toBeGreaterThan(0); expect(hasWords(`achievement.${raw}.task`)).toBe(true); }
+      if (item.lock.kind === 'lord') { expect(raw).toContain(item.lock.land.code!); expect(item.lock.land.lord?.name).toBeDefined(); }
+      // Every lock but an achievement's and the first owned thing's has a price to be bought at once it opens.
+      if (item.lock.kind === 'none' || item.lock.kind === 'lord' || item.lock.kind === 'reveal') expect(item.price).toBeGreaterThan(0);
+      if (item.lock.kind === 'reveal') expect(hasWords(`card.weapon.${item.id}.desc`)).toBe(true);
+    }
+    // Each land's set is held behind that land's lord, one a land.
+    expect(ITEMS.filter((i) => i.lock.kind === 'lord').map((i) => i.lock.kind === 'lord' && i.lock.land.number)).toEqual(lands.map((l) => l.number));
+    expect(new Set(ITEMS.filter((i) => i.lock.kind === 'reveal').map((i) => i.tab))).toEqual(new Set([FOUND_TAB]));
+    expect(new Set(ITEMS.filter((i) => i.lock.kind === 'lord').map((i) => i.tab))).toEqual(new Set([LORD_TAB]));
+  });
+
+  it('every composed file, in each family and text size, is the binder\'s showing of the account read off it', () => {
+    expect(FILES.length).toBeGreaterThan([].length);
+    for (const moment of MOMENTS.filter((m) => !m.startsWith('text_size_'))) for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(FILES.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);
+    for (const { name, moment, file } of FILES) {
+      const view = viewOn(file.elements);
+      const out = shown(file, view);
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      expect(out.map((el) => el.box), name).toEqual(file.elements.map((el) => el.box));
+      // The stock is the tab's things in the catalogue's order, and the file's own moment is the view's (a
+      // moment of the app's alone, a turn of the plinth, a scroll, the ring, tells no account).
+      expect(tilesOf(out).map(idOn), name).toEqual(stockOf(view).map((i) => i.id));
+      const own = momentOf(view);
+      expect(MOMENTS, name).toContain(own);
+      if (moment.startsWith('tab_') || moment.startsWith('item_') || moment === 'weapons_found_none' || moment === 'new_badge') expect(own, name).toBe(moment);
+    }
+  });
+
+  it('a tile says its thing\'s state: Owned, the price, a padlock under a lord, ACHIEVEMENT; the picked one wears the rim', () => {
+    const land = lands[0]!;
+    const set = ITEMS.find((i) => i.lock.kind === 'lord' && i.lock.land === land)!;
+    const deed = ITEMS.find((i) => i.tab === LORD_TAB && i.lock.kind === 'deed')!;
+    const sold = ITEMS.find((i) => i.tab === LORD_TAB && i.lock.kind === 'none')!;
+    for (const { name, file } of FILES.filter((f) => f.moment === `tab_${LORD_TAB}`)) {
+      const base = viewOn(file.elements);
+      const view: StoreView = { ...base, picked: set.id, owned: [sold.id], cleared: { [land.number]: land.levels.length }, deeds: deed.lock.kind === 'deed' ? { [deed.lock.deed]: deedTarget(deed.lock.deed)! } : {} };
+      const out = shown(file, view);
+      const tiles = tilesOf(out);
+      expect(tiles.map(idOn), name).toEqual(tilesOf(file.elements).map(idOn));
+      expect(tiles.map((t) => t.box), name).toEqual(tilesOf(file.elements).map((t) => t.box));
+      for (const tile of tiles) {
+        const item = itemOf(idOn(tile)!)!;
+        expect(stateOn(tile), `${name} ${item.id}`).toBe(stateOf(view, item));
+        expect(isPicked(tile), `${name} ${item.id}`).toBe(item.id === set.id);
+        expect(tile.control).toBe(tileControl(item.id));
+        const texts = kids(tile).map(told);
+        expect(texts, `${name} ${item.id}`).toContain(nameOf(item.id));
+        const padlocked = kids(tile).some((k) => k.icon !== undefined && k.text_key === undefined);
+        expect(padlocked, `${name} ${item.id}`).toBe(stateOn(tile) === 'lord' || stateOn(tile) === 'deed');
+        if (stateOn(tile) === 'priced') expect(texts).toContain(words(`${KEY}price`, { price: count(item.price!) }));
+        if (stateOn(tile) === 'owned') expect(texts).toContain(words(`${KEY}owned`));
+        // A tile is made of the pieces a tile of its state has in the file as composed.
+        const models = tilesOf(file.elements).filter((t) => stateOn(t) === stateOn(tile) && !isPicked(t) && !tagged(t)).map((t) => JSON.stringify(kids(t).map((k) => k.box)));
+        if (item.id !== set.id) expect(models, `${name} ${item.id}`).toContain(JSON.stringify(kids(tile).map((k) => k.box)));
+      }
+      expect(stateOf(view, set)).toBe('priced');
+      expect(stateOf(view, deed)).toBe('owned');
+      expect(stateOf(view, sold)).toBe('owned');
+      // The preview shows the thing picked, and BUY its price.
+      expect(named(out, 'selected thing')!.name_id).toBe(set.id);
+      expect(out.find((el) => el.name.startsWith('preview art '))!.picture).toBe(kids(tiles.find((t) => idOn(t) === set.id)!).find((k) => k.picture !== undefined)!.picture);
+      expect(kids(buyOn(out)!).map(said)).toContain(words(`${KEY}price`, { price: count(set.price!) }));
+    }
+  });
+
+  it('the foot of the preview: BUY alive, BUY dead and how much gold is wanting, or why the thing is not for sale', () => {
+    const land = lands[0]!;
+    const set = ITEMS.find((i) => i.lock.kind === 'lord' && i.lock.land === land)!;
+    const deed = ITEMS.find((i) => i.tab === LORD_TAB && i.lock.kind === 'deed' && deedTarget(i.lock.deed)! > 1)!;
+    const sold = ITEMS.find((i) => i.tab === LORD_TAB && i.lock.kind === 'none')!;
+    const start = ITEMS.find((i) => i.tab === LORD_TAB && i.lock.kind === 'start')!;
+    const base: StoreView = { ...newSaveView(LORD_TAB!), gold: sold.price! };
+    const cases: { form: Form; view: StoreView }[] = [
+      { form: 'buy', view: { ...base, picked: sold.id } },
+      { form: 'short', view: { ...base, picked: sold.id, gold: sold.price! - 1 } },
+      { form: 'owned', view: { ...base, picked: sold.id, owned: [sold.id] } },
+      { form: 'owned', view: { ...base, picked: start.id } },
+      { form: 'lord', view: { ...base, picked: set.id } },
+      { form: 'deed', view: { ...base, picked: deed.id, deeds: deed.lock.kind === 'deed' ? { [deed.lock.deed]: 1 } : {} } },
+    ];
+    for (const { form, view } of cases) {
+      expect(formOf(view)).toBe(form);
+      const moment = momentOf(view);
+      expect(moment).toBe(form === 'buy' ? `tab_${LORD_TAB}` : { short: 'item_short_gold', owned: 'item_owned', lord: 'item_lord_locked', deed: 'item_achievement_locked' }[form]);
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+        const out = shown(fileOf(moment, family, size), view);
+        const texts = live(out).map(said);
+        const buy = buyOn(out)!, at = `${form} ${family} ${size}`;
+        const sells = form === 'buy' || form === 'short';
+        if (buy !== null) expect(buy.hidden === true, at).toBe(!sells);
+        if (sells) { expect(buy.state === 'disabled', at).toBe(form === 'short'); expect(kids(buy).map(said), at).toContain(words(`${KEY}price`, { price: count(sold.price!) })); }
+        expect(texts.includes(words(`${KEY}short`, { amount: count(1) })), at).toBe(form === 'short');
+        const lock = pickedOf(view)!.lock;
+        if (form === 'owned') expect(texts.filter((t) => t === words(`${KEY}owned`)).length, at).toBe(tilesOf(out).filter((t) => stateOn(t) === 'owned').length + 1);
+        if (form === 'lord' && lock.kind === 'lord') {
+          expect(texts, at).toContain(words(`${KEY}lock_lord`, { lord: lock.land.lord!.name }));
+          expect(texts, at).toContain(words('menu.map.lock_place', { land: lock.land.name }));
+        }
+        if (form === 'deed' && lock.kind === 'deed') {
+          const need = count(deedTarget(lock.deed)!);
+          expect(live(out).some((el) => el.name_id === lock.deed), at).toBe(true);
+          expect(texts, at).toContain(words(`${KEY}achievement_task`, { goal: words(`achievement.${lock.deed}.task`, { count: need }), done: count(1), count: need }));
+        }
+      }
+    }
+    // No wallet kept: the mark of no value, and nothing can be paid.
+    const none = shown(fileOf('item_short_gold'), { ...base, gold: null, picked: sold.id });
+    expect(named(none, 'wallet')!.text).toBe(NO_VALUE);
+    expect(live(none).map(said)).toContain(words(`${KEY}short`, { amount: NO_VALUE }));
+  });
+
+  it('the found weapons: none until one is revealed, then each revealed one on the grid of the file\'s tiles', () => {
+    const found = ITEMS.filter((i) => i.lock.kind === 'reveal');
+    expect(found.length).toBeGreaterThan(1);
+    expect(momentOf(newSaveView(FOUND_TAB!))).toBe('weapons_found_none');
+    for (const { name, file } of FILES.filter((f) => f.moment === `tab_${FOUND_TAB}`)) {
+      const base = viewOn(file.elements);
+      const before = tilesOf(file.elements);
+      const stock = named(file.elements, 'stock') as LayoutElement & { content_h?: number };
+      const columns = new Set(before.map((t) => t.box![0])).size;
+      for (const revealed of [found.map((i) => i.id), [found[found.length - 1]!.id], []]) {
+        const view: StoreView = { ...base, revealed, picked: revealed[0] ?? null, gold: found[0]!.price! };
+        const out = shown(file, view);
+        const tiles = tilesOf(out);
+        expect(tiles.map(idOn), name).toEqual(stockOf(view).map((i) => i.id));
+        expect(tiles.map((t) => t.name), name).toEqual(stockOf(view).map((i) => `tile ${nameOf(i.id)}`));
+        // No two tiles on one place, each the size of the file's, the list as long as its rows.
+        expect(new Set(tiles.map((t) => `${t.box![0]} ${t.box![1]}`)).size, name).toBe(tiles.length);
+        for (const t of tiles) expect(t.box!.slice(2), name).toEqual(before[0]!.box!.slice(2));
+        const grown = named(out, 'stock') as LayoutElement & { content_h?: number };
+        const bottom = Math.max(...tiles.map((t) => t.box![1]! + t.box![3]!));
+        if (revealed.length > 0 && stock.content_h !== undefined) expect(grown.content_h! - bottom, name).toBeCloseTo(stock.content_h - Math.max(...before.map((t) => t.box![1]! + t.box![3]!)));
+        expect(tiles.filter((t) => t.box![0] === before[0]!.box![0]).length, name).toBe(Math.ceil((tiles.length - (columns > 1 ? (tiles.length - revealed.length) % columns : 0)) / columns));
+        for (const id of revealed) {
+          const tile = tiles.find((t) => idOn(t) === id)!;
+          expect(kids(tile).map(said), name).toContain(words(`${KEY}price`, { price: count(itemOf(id)!.price!) }));
+          expect(kids(tile).find((k) => k.picture !== undefined)!.picture, name).toContain(id);
+        }
+        if (revealed.length > 0) {
+          expect(named(out, 'selected thing')!.name_id).toBe(revealed[0]);
+          expect(live(out).map(said), name).toContain(words(`card.weapon.${revealed[0]}.desc`));
+          expect(live(out).map(said), name).toContain(words(`${KEY}found_note`));
+        } else expect(live(out).map(said), name).not.toContain(words(`${KEY}found_note`));
+      }
+    }
+  });
+
+  it('the tabs: the view\'s is the picked one; NEW stands on an unseen thing and on its tab', () => {
+    for (const { name, file } of FILES.filter((f) => f.moment === 'new_badge')) {
+      const base = viewOn(file.elements);
+      expect(base.fresh.length, name).toBeGreaterThan([].length);
+      const other = base.revealed.find((id) => !base.fresh.includes(id))!;
+      const out = shown(file, { ...base, fresh: [other] });
+      expect(tilesOf(out).filter(tagged).map(idOn), name).toEqual([other]);
+      const seen = shown(file, { ...base, fresh: [] });
+      expect(tilesOf(seen).filter(tagged), name).toEqual([]);
+      expect(live(seen).map(said), name).not.toContain(words('menu.main.new'));
+    }
+    for (const { name, file } of FILES) {
+      const view = viewOn(file.elements);
+      const out = shown(file, view);
+      const tabs = [...each(out)].filter((el) => el.role === 'tab');
+      expect(tabs.map((t) => t.text_key).sort(), name).toEqual(TABS.map(tabControl).sort());
+      expect(tabs.filter((t) => t.state === 'selected').map((t) => t.text_key), name).toEqual([tabControl(view.tab)]);
+    }
+  });
+
+  it('a new save: on each tab the first thing is picked and owned; leaves the file untouched, and a screen opened from outside as its file stands', () => {
+    for (const { name, file } of FILES) {
+      const copy = structuredClone(file);
+      const out = bound('store', file, null, freshRunUi(), true);
+      expect(file, name).toEqual(copy);
+      expect(out, name).not.toBe(file);
+      const view = newSaveView(tabOn(file.elements)!);
+      expect(formOf(view), name).toBe('owned');
+      expect(named(out.elements, 'wallet')!.text, name).toBe(NO_VALUE);
+      expect(buyOn(out.elements)?.hidden ?? true, name).toBe(true);
+      for (const tile of tilesOf(out.elements)) {
+        const item = itemOf(idOn(tile)!)!;
+        expect(item.lock.kind, name).not.toBe('reveal');
+        expect(stateOn(tile), `${name} ${item.id}`).toBe(stateOf(view, item));
+        expect(isPicked(tile), `${name} ${item.id}`).toBe(item.id === pickedOf(view)!.id);
+      }
+      expect(bound('store', file, null, freshRunUi(), false), name).toBe(file);
+    }
+  });
+});

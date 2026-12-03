@@ -1,0 +1,46 @@
+// The binder of Refund confirm: the prompt over the forge that gives back all the gold spent on upgrades.
+// A menu: no run is on hand (state is null). Under the dim stands the forge itself, shown by the forge's own
+// binder (./upgrades); over it the amount that comes back, and the line of a saved run where one is kept.
+// See src/ui/bind.ts for a binder's shape.
+import { NO_VALUE, count, each, find, setText } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { newSaveView as newForge, show as showForge, spent } from './upgrades';
+import type { ForgeView } from './upgrades';
+
+export const screens = ['refund_confirm'] as const;
+
+/** What the prompt shows: the account at the forge, and whether a run is saved. */
+export interface RefundView { forge: ForgeView; savedRun: boolean }
+
+const KEY = 'menu.upgrades.';
+/** The control of the prompt's REFUND: the refund done. Its word is the forge's own REFUND, so it is named apart. */
+export const CONFIRM = `${KEY}refund.confirm`;
+/** The control of CANCEL: its own text key (src/ui/compose.ts, controlId). */
+export const CANCEL = 'menu.common.cancel';
+
+/** The composed moment of a view (research/round7/compose/list/SCREENS-menus.md, refund_confirm). */
+export const momentOf = (view: RefundView): string => (view.savedRun ? 'refund_with_saved_run' : 'refund');
+
+/** Show the prompt and the forge under it on a file's elements, in place. */
+export function show(elements: LayoutElement[], view: RefundView): void {
+  const at = elements.findIndex((el) => (el as LayoutElement & { dim?: boolean }).dim === true);
+  const under = at < 0 ? elements : elements.slice(0, at), over = at < 0 ? [] : elements.slice(at);
+  showForge(under, view.forge);
+  const gold = view.forge.gold === null ? NO_VALUE : count(view.forge.gold);
+  for (const el of over) if (el.name.startsWith('wallet')) setText(el, gold);
+  for (const el of each(over)) {
+    if (el.text_key === `${KEY}refund_body`) el.vars = { amount: count(spent(view.forge)) };
+    if (el.text_key === `${KEY}refund_saved`) { if (view.savedRun) delete el.hidden; else el.hidden = true; }
+  }
+  const confirm = find(over, (el) => el.role === 'primary');
+  if (confirm !== null) confirm.control = CONFIRM;
+}
+
+/**
+ * The view of a new save. PICK (game-plan/GAME-PLAN-exact-rules.md l.119, H1: a new profile holds nothing
+ * bought and no saved run; no save is on hand until T21): the forge of a new save, no run saved.
+ */
+export function newSaveView(): RefundView { return { forge: newForge(), savedRun: false }; }
+
+export const bind: Binder = (elements) => show(elements, newSaveView());
