@@ -14,9 +14,9 @@ import type { SaveDoor, SaveStatus, Saves, TabLine, WebChannel, WebLocks, Writer
 import { bannerOf, GROUND_OF, NOTICE_DEED } from '../../src/app/trouble';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
-import { READ_ONLY, SHUT_READ_ONLY } from '../../src/ui/binders/main_menu';
+import { momentOf as mainMoment, READ_ONLY, SHUT_READ_ONLY, UNSAVED, viewOf as mainView } from '../../src/ui/binders/main_menu';
 import { GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
-import { STORAGE } from '../../src/ui/binders/title';
+import { HELD, momentOf as titleMoment, STORAGE } from '../../src/ui/binders/title';
 import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -131,6 +131,36 @@ describe('storage refused at a first launch (H7)', () => {
     expect(core.act('menu.save.export_btn')).toBe('screen');
     expect(given).toEqual([saves.exportCode()]);
   });
+  it('a profile that has ridden: the returning Title and its Main carry the banner with its two offers, and Retry save takes it from both', async () => {
+    const map = new Map<string, string>();
+    const box = shutDoor(map);
+    box.shut = false;
+    const first = createSaves({ door: box.door });
+    await first.open();
+    const rider = createCore({ window: windowOf('wide'), seed: SEED, saves: first });
+    rider.act('menu.title.ride');
+    while (rider.screen().id !== 'hud') rider.step();
+    await settled(first);
+    // The page is opened again and reads the profile; then the browser refuses the store, and a write fails.
+    const saves = createSaves({ door: box.door });
+    await saves.open();
+    const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+    box.shut = true;
+    core.setQuickChests(!core.store.quickChests());
+    await settled(saves);
+    expect(saves.status()).toBe('cannotSave');
+    // The build's own composed files (CARRY 1; not approved): the moments are the binders' own answers.
+    expect(core.screen()).toEqual({ id: 'title', moment: titleMoment({ fresh: false, run: false, trouble: STORAGE }) });
+    expect(live(core)).toEqual(expect.arrayContaining([...OFFERS.storage, 'menu.title.main_menu']));
+    expect(core.act('menu.title.main_menu')).toBe('screen');
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), trouble: UNSAVED }) });
+    expect(live(core)).toEqual(expect.arrayContaining([...OFFERS.storage]));
+    box.shut = false;
+    expect(core.act('menu.save.retry')).toBe('screen');
+    await settled(saves);
+    expect(saves.status()).toBe('saved');
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment(mainView(emptyKept())) });
+  });
   it('a banner that comes while the Title shows is laid at the next look: a write that fails', async () => {
     const map = new Map<string, string>();
     const box = shutDoor(map);
@@ -170,15 +200,24 @@ describe('a page beside the one that writes (H6)', () => {
     const { a, b } = await two(false);
     expect(a.saves.status()).toBe('saved');
     expect(b.saves.status()).toBe('elsewhere');
+    // The build's own composed first Title under the other tab's banner (CARRY 1; not approved): Ride is dim, Take over is live.
+    expect(b.core.screen()).toEqual({ id: 'title', moment: titleMoment({ fresh: true, run: false, trouble: HELD }) });
+    expect(live(b.core)).toEqual(expect.arrayContaining([...OFFERS.other_tab]));
+    expect(live(b.core)).not.toContain('menu.title.ride');
     expect(b.core.act('menu.title.ride')).toBe('none');
     expect(b.core.state()).toBeNull();
     expect(b.saves.rides()).toBe(emptyKept().rides);
   });
   it('on a profile that has ridden, its Main carries the other tab\'s banner and opens none of the four the read-only Main shuts', async () => {
     const { b } = await two(true);
-    expect(b.core.screen()).toEqual({ id: 'title', moment: 'returning_main' });
+    // The build's own composed Title of a returning profile under the other tab's banner (CARRY 1; not approved).
+    expect(b.core.screen()).toEqual({ id: 'title', moment: titleMoment({ fresh: false, run: false, trouble: HELD }) });
+    expect(live(b.core)).toEqual(expect.arrayContaining([...OFFERS.other_tab, 'menu.title.main_menu']));
     expect(b.core.act('menu.title.main_menu')).toBe('screen');
     expect((b.core.view() as { trouble?: string }).trouble).toBe(READ_ONLY);
+    // No ride is shown saved yet (Resume is not built): Main is the build's own read-only one, and its banner's offer is live.
+    expect(b.core.screen()).toEqual({ id: 'main_menu', moment: mainMoment({ ...mainView(emptyKept()), trouble: READ_ONLY }) });
+    expect(live(b.core)).toEqual(expect.arrayContaining([...OFFERS.other_tab]));
     for (const control of SHUT_READ_ONLY) expect(b.core.act(control), control).toBe('none');
     expect(b.core.screen().id).toBe('main_menu');
   });

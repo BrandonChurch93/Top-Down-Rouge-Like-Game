@@ -262,6 +262,48 @@ try {
     const liveOpens = await run(async () => { await window.showcase.ready; return window.game.screen(); });
     say(liveOpens.id === 'title' && liveOpens.moment === 'returning_main', `save: the live page reads the same profile: ${JSON.stringify(liveOpens)}`);
     say(faults.length === 0, `save: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+
+    // The build's own composed banner views (CARRY 1; not approved), in the browser's own tabs and storage.
+    // A second tab beside the live page, which writes (H6): its Title and its Main carry the other tab's banner, Take over live.
+    const looks = async (tab, label) => {
+      const seen = await tab.evaluate(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        const offers = () => g.controls().filter((c) => c.enabled && c.id.startsWith('menu.save.')).map((c) => c.id);
+        await g.draw();
+        const title = { at: g.screen(), offers: offers() };
+        return { title };
+      }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      { const page = tab; await still(page, `${name}--save--${label}_title`); }
+      const main = await tab.evaluate(async () => {
+        const g = window.game;
+        g.pressControl('menu.title.main_menu');
+        await g.draw();
+        return { at: g.screen(), offers: g.controls().filter((c) => c.enabled && c.id.startsWith('menu.save.')).map((c) => c.id) };
+      }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      { const page = tab; await still(page, `${name}--save--${label}_main`); }
+      return { ...seen, main };
+    };
+    const second = await context.newPage();
+    const secondFaults = [];
+    second.on('pageerror', (e) => secondFaults.push(String(e.message)));
+    await second.goto(kept);
+    const beside = await looks(second, 'other_tab');
+    say(!beside.fault && !beside.main.fault && beside.title.at.moment === 'returning_other_tab_not_approved' && beside.title.offers.includes('menu.save.take_over')
+      && beside.main.at.moment === 'other_tab_not_approved' && beside.main.offers.includes('menu.save.take_over') && secondFaults.length === 0,
+      `save: a second tab beside the page that writes: its Title and its Main carry the other tab's banner, Take over live: ${JSON.stringify({ beside, faults: secondFaults }).slice(0, 500)}`);
+    await second.close();
+    // The profile is read, and the browser then refuses every write (H7): the returning Title and its Main carry the storage banner.
+    const full = await context.newPage();
+    const fullFaults = [];
+    full.on('pageerror', (e) => fullFaults.push(String(e.message)));
+    await full.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('the store is full', 'QuotaExceededError'); }; });
+    await full.goto(kept);
+    const refused = await looks(full, 'cannot_save_returning');
+    say(!refused.fault && !refused.main.fault && refused.title.at.moment === 'returning_cannot_save_not_approved' && refused.title.offers.includes('menu.save.retry')
+      && refused.main.at.moment === 'cannot_save_not_approved' && refused.main.offers.includes('menu.save.retry') && refused.main.offers.includes('menu.save.export_btn') && fullFaults.length === 0,
+      `save: writes refused on a returning profile: its Title and its Main carry the storage banner with its offers: ${JSON.stringify({ refused, faults: fullFaults }).slice(0, 500)}`);
+    await full.close();
     await context.close();
 
     // Storage refused by the browser (H7): the first launch's Title carries the banner with its two offers at
