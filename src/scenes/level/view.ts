@@ -20,7 +20,10 @@ const WHITE = 0xffffff;
 
 /**
  * A part's colour with the flag colour laid over it: the two multiplied, channel by channel, as a tint lies
- * over a picture. Every part turns to the flag's hue and the shapes stay apart.
+ * over a picture. Every part turns to the flag's hue and the shapes stay apart. PICK
+ * (src/contracts/level-scene.ts l.11, "shown in the `standins` view", and the task's "one flag colour over
+ * it" do not say laid over how): multiplied, as the test scene tints, so a body can still be told from
+ * another; a flat fill is the other reading and is this one function.
  */
 export function flagged(colour: number): number {
   const f = STAND_IN_FLAG_COLOUR;

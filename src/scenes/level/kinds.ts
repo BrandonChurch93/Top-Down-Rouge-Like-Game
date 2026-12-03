@@ -75,7 +75,9 @@ export type Silhouette = (typeof SILHOUETTES)[number];
 /**
  * A role word of the bestiary (catalogue.json, the column "Kind and role", the word after the colon) to its
  * stand-in silhouette and colour. The four silhouettes of Phase 1 are told apart by shape as well as colour;
- * every other role of the plan wears `plain` until its land is built.
+ * every other role of the plan wears `plain` until its land is built. PICK (work/PHASE-1-MAP.md gives the
+ * scene no look of a body, and the bestiary's column holds a role and no shape): the role word chooses the
+ * silhouette, in this one table.
  */
 const ROLE_LOOK: Record<string, { silhouette: Silhouette; colour: number; accent: number }> = {
   'Swarmer': { silhouette: 'biped', colour: 0xa8322c, accent: 0xf2ead8 },
@@ -127,7 +129,7 @@ function buildBodyLooks(): Map<string, BodyLook> {
       const look = ROLE_LOOK[role];
       if (!look) throw new Error(`The scene's body table has no row for the role "${role}" of the body ${id} (${groupName})`);
       const entry: BodyLook = { id, name, ...look };
-      // PICK (src/sim/contract/types.ts l.325, "The body's data id": the contract does not say which id): a body
+      // PICK (src/sim/contract/types.ts l.337, "The body's data id": the contract does not say which id): a body
       // is found by its id of the bestiary (catalogue.json) or by its shown name, written one way by bodyKey.
       looks.set(bodyKey(id), entry);
       if (!looks.has(bodyKey(name))) looks.set(bodyKey(name), entry);
@@ -207,7 +209,7 @@ export function gemEdgeColour(fallback: number): number {
 
 /**
  * The look of loose gold by what it holds: a purse from the setting `purse` up, a pouch from `pouch` up,
- * else a coin. PICK (src/sim/contract/types.ts l.396: a coin's `line` is an open word and many lines pay
+ * else a coin. PICK (src/sim/contract/types.ts l.420: a coin's `line` is an open word and many lines pay
  * the same object): the look reads the amount against the plan's three objects, never the line.
  */
 export function coinLook(gold: number): 'coin' | 'pouch' | 'purse' {
@@ -243,7 +245,11 @@ export type RingLook = (typeof RING_LOOKS)[number];
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 
-/** The reach at which a pickup is taken: the measure every loose thing's stand-in is sized by. */
+/**
+ * The reach at which a pickup is taken: the measure every loose thing's stand-in is sized by. PICK
+ * (src/sim/contract/types.ts l.407 to l.442: a gem, a coin, a pickup and a chest on the ground hold a place
+ * and no size; game-plan/BALANCE-feel.md l.193 gives the one length the plan ties to them).
+ */
 export function pickupSize(): number {
   return settingNumber('pickup_collect_radius_L');
 }

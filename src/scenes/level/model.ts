@@ -17,7 +17,12 @@ import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
-/** A mark of the scene's own: it began at an event and lives a count of ticks. */
+/**
+ * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
+ * (src/contracts/level-scene.ts, tick and draw: the contract gives the scene no clock of its own): a mark
+ * ages on the rules' tick count, so it stands still while the rules do (a card, a pause); its age at a
+ * draw is the ticks since its event and the draw's alpha.
+ */
 interface Effect {
   kind: EffectKind;
   id: number;
@@ -266,7 +271,8 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
-      // A body faces the way it moves; one that stands faces the rider.
+      // PICK (src/sim/contract/types.ts l.335 on: an enemy holds a speed and no facing, where the rider holds
+      // one at l.230): a body faces the way it moves; one that stands faces the rider.
       const toward = e.vel.x !== 0 ? e.vel.x : rx - x;
       it.facing = toward < 0 ? -1 : 1;
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
