@@ -1,33 +1,17 @@
-// The one named place of the values the app needs and the data does not hold yet.
-// (The stall length is no longer here: frameStallPauseS() of src/data/index.ts holds it.) OPEN: each is read from
-// the data by its name and is null until the data has it; no default is typed. With null the caller takes
-// the reading that needs no number, said beside each. Asked of the lead (the pipeline agent's data views).
-import type { SimData } from '../sim/contract/index';
+// The values of the window rule and of the touch stick that no setting holds: the data reads them from the
+// plan's own words as views (src/data/views.ts), and the app reads them here by their names.
+import { settingWord } from '../data/settings';
+import { proseNumber, touchStickRadiusPt as radiusOfSize } from '../data/views';
+import type { TouchStickSizeWord } from '../data/views';
 
-function open(data: SimData, name: string): number | null {
-  try {
-    const n = data.number(name as never);
-    return Number.isFinite(n) ? n : null;
-  } catch {
-    return null;
-  }
-}
+const MS_PER_S = 1000;
+const PCT = 100;
 
-/**
- * OPEN: LR515 (h), the rest after a change of the window before it is laid again (game-plan/rulings/LR515.md
- * l.21: 200 ms). No setting holds it. Null: the window is laid again at the next step of the page.
- */
-export const windowRestS = (data: SimData): number | null => open(data, 'window_change_rest_s');
+/** LR515 (h): the rest after a change of the window before it is laid again, in seconds (game-plan/rulings/LR515.md l.21). */
+export const windowRestS = (): number => proseNumber('window_rest_ms') / MS_PER_S;
 
-/**
- * OPEN: LR515 (h), the change of a side from which Pause shows after a new layout (l.21: more than 15%).
- * No setting holds it. Null: Pause shows only when the family changed.
- */
-export const windowSideChangeShare = (data: SimData): number | null => open(data, 'window_side_change_pause_share');
+/** LR515 (h): the change of a side, as a share of it, from which Pause shows after the new layout (l.21). */
+export const windowSideChangeShare = (): number => proseNumber('window_side_change_pct') / PCT;
 
-/**
- * OPEN: the touch stick's radius in pt for touch_stick_size (game-plan/BALANCE-feel.md l.271: medium 72.4 pt).
- * The data holds the word of the size and not its length. Null: the reach of a full lean is the family's
- * touch side (rules.json, shapes.touch_min) times the window's scale.
- */
-export const touchStickRadiusPt = (data: SimData): number | null => open(data, 'touch_stick_radius_pt');
+/** The touch stick's radius in pt for the size the setting touch_stick_size names (game-plan/BALANCE-feel.md l.271). */
+export const touchStickRadiusPt = (): number => radiusOfSize(settingWord('touch_stick_size') as TouchStickSizeWord);

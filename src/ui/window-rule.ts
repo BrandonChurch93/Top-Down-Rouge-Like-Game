@@ -213,12 +213,10 @@ export function hitRects(layout: WindowLayout, drawn: readonly Rect[], deviceSca
 
 /**
  * LR515 (h): after a change of the window has rested and the screen is laid again, Pause shows if the family
- * changed or either side changed by more than `sideShare` since the last layout. `sideShare` is null while the
- * data holds no such setting (open, src/app/open.ts): then only the change of family counts.
+ * changed or either side changed by more than `sideShare` (a share of the side) since the last layout.
  */
-export function changeAsksPause(before: WindowLayout, after: WindowLayout, sideShare: number | null): boolean {
+export function changeAsksPause(before: WindowLayout, after: WindowLayout, sideShare: number): boolean {
   if (before.family !== after.family) return true;
-  if (sideShare === null) return false;
   const moved = (a: number, b: number): boolean => Math.abs(b - a) / a > sideShare;
   return moved(before.widthPx, after.widthPx) || moved(before.heightPx, after.heightPx);
 }

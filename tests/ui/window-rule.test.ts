@@ -1,6 +1,7 @@
 // The window rule (LR515) against a table of windows. Every expectation is read from the data
 // (src/data/ui/rules.json, config/showcase.json) or from the ruling's own words (game-plan/rulings/LR515.md),
 // or is computed from them; none is typed.
+import { windowRestS, windowSideChangeShare } from '../../src/app/open';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
@@ -207,8 +208,14 @@ describe('LR515 (h): a change of the window', () => {
   const upright = layoutWindow(referenceWindow('phoneUpright', windows['phoneUpright']!));
   const sideways = layoutWindow(referenceWindow('phoneSideways', windows['phoneSideways']!));
   it('Pause shows when the family changed', () => {
-    expect(changeAsksPause(upright, sideways, null)).toBe(true);
-    expect(changeAsksPause(upright, upright, null)).toBe(false);
+    expect(changeAsksPause(upright, sideways, windowSideChangeShare())).toBe(true);
+    expect(changeAsksPause(upright, upright, windowSideChangeShare())).toBe(false);
+  });
+  it('the rest and the share the app reads are the ruling\'s own (the data\'s views of its words)', () => {
+    const [pct] = said(/changed by more than (\d+)% since the last layout/);
+    const [ms] = said(/(\d+) ms/);
+    expect(windowSideChangeShare()).toBe(pct! / 100);
+    expect(windowRestS()).toBe(ms! / 1000);
   });
   it('with a share for the sides, Pause shows when a side changed by more than it', () => {
     const [pct] = said(/changed by more than (\d+)% since the last layout/);

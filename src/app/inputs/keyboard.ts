@@ -63,7 +63,7 @@ export class KeySteer {
     };
     const x = axis('left', 'right');
     const y = axis('up', 'down');
-    const len = Math.hypot(x, y);
+    const len = Math.sqrt(x * x + y * y);
     return len === 0 ? { x: 0, y: 0 } : { x: Math.round((x / len) * STEER_GRID), y: Math.round((y / len) * STEER_GRID) };
   }
 }
