@@ -1,5 +1,90 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:57 AM MT. ENEMIES 4: BUILD-26 points 2b, 2d, 3, 4, 6, 7 and StartGap (on ENEMIES 3 af6fd47b, DV19 d0974678 merged)
+
+The lead's orders of 6:11, 6:14 and 6:34 AM MT on the manager's BUILD-26. The rev is dfa9909a (the code and
+the tests); 47f895f0 under it is the merge of agent/data-views d0974678 (DV19), which alone moved
+src/data/MANIFEST.json. Each mend has a test that is red without it.
+
+**What it holds**
+
+- 2b. The Cut-in's "When" (`aim` in src/sim/enemies/index.ts): the first cut locks only while the body is
+  on its assigned half of the rider's line (his heading, or his facing when he stands), and only while the
+  way to the intercept, clipped to the lane's length, is clear of solids and of a locked ring's wall
+  (`clipShare`); else it waits and asks again on the next tick. The second cut of the Crossing Pair asks
+  the same way to the rider and is skipped when it is not clear.
+- 2d. A root (`SharedStatus.rootUntil`) in a travelling strike: the body goes no step, what is left of its
+  hit is spent on that tick and the Recovery begins there for the card's own time. The module's lanes
+  (Cut-in, Crossing Pair) and the Charger's Ram (`rooted` in hand.ts).
+- 3. A body that is no elite takes no push (`pushShare` 0; a push written without asking moves nothing) in
+  the tell of its card and in the travel of a lane: Hook, Shield Shove, Cut-in in the module; through the
+  new `Hand.planted?` the Ram (tell and travel), the Skirmisher's shots (Single Bolt, Acid Glob, the
+  Cantor's bolt), the Shell Snap and the Back Kick. Those are the cards ENEMIES-behaviours.md l.36 names.
+- 4. `Host.link(by, targets, until, speedOnly, pushCap?)`: the cap is kept as `ai.rallyPush`; a linked body
+  that is no elite takes the lower of its class share and the cap while the link lasts. Gone at unlink,
+  at the link's end, and when a link with no cap is laid over it. The second hand passes
+  `proseNumber('CaptainBraceKnockback')` (agreed with the elites' agent; its side is its ELITES 5).
+- 6. A rally's class up tops at Run (`gaitOf`): Slow to Walk, Walk to Run, Run stays Run.
+- 7. The Raking Pair's second fan: the first bearing turned by the card's angle to the far side from the
+  weapon hand, the data's `pickWord('elite_boar_raider_weapon_hand')` (plan.ts, `weaponSide`), turned over
+  with the facing; where the aim is straight up or down the kept facing decides (`ai.face`, the side the
+  body last looked to). The rider's place is not read: never toward him, never tracked after the lock.
+- StartGap is `proseNumber('StartGap')`; my stand-in and its PICK are gone.
+- `hostOf` is exported from src/sim/enemies/index.ts (the tests ask the real Host).
+- Tests' set-ups moved, no rule: a Pack Flanker that stands still is set on its own half
+  (`toItsSide` in tests/sim/enemies/driver.ts; act.test.ts, budget.test.ts).
+
+**MEASURED**
+
+- On dfa9909a in a scratch worktree: tsc exit 0; `npx vitest run tests/sim/integration tests/sim/loop
+  tests/bots` with tests/sim/field/loop, tests/app/elite-cue, tests/scenes/level/seam-bodies,
+  tests/world/bodies/clip, tests/sim/boss/warlord-la2: 33 files, 438 passed, 29 skipped, 0 failed.
+  `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  61 files, 790 tests passed, 0 failed, 0 skipped.
+- NOT run: the whole `npm test`, `npm run build` (the trial is the judge).
+- The proofs are tests/sim/enemies/build26.test.ts (20 tests) and one line of budget.test.ts (StartGap).
+  27 mends taken out by hand, one at a time; each turned 1 to 4 tests red:
+  - 2b: no test of the half, 1; no test of the way, 2.
+  - 2d: the lane ignores the root, 1; the Ram ignores it, 1.
+  - 3: a tell not planted, 2; a lane's travel not planted, 1; a planted regular keeps its share, 4; no
+    guard in `takePush`, 3; the PICK undone (a cone's strike planted), 1; `planted` taken off the Charger,
+    the Skirmisher, the Splitter, the Plunderer, 1 each.
+  - 4: the cap not read, 1; the cap in place of the class share, 1; the cap outliving the link, 1; a link
+    keeping an old cap, 1; unlink leaving the cap in the bag, 1.
+  - 6: no top at Run, 2; no class up, 2; a Sprint body cut to Run, 1.
+  - 7: the turn to the weapon side, 3; not turned over with the facing, 3; straight up or down ignoring
+    the kept facing, 1; toward where the rider is, 4; the facing not kept, 1.
+  - StartGap another number, 1.
+  Three of these were NOT red at first (the cap in place of the share, unlink leaving the cap, the facing
+  not kept); a test was added for each, and each is red now.
+
+**PICKS** (77 lines in 17 files; 3 new, 2 gone)
+
+- New, index.ts `aim`: "approaching the assigned half" (ENEMIES-behaviours.md l.129) is read as on its
+  side of the line at all. To undo: a least distance from the line.
+- New, index.ts `planted`: a cone's strike of a body that is no elite (Hook, Shield Shove: 0.10 s, 0.14 s)
+  still takes its push; l.28 names the planted tell and the strike's travel, and no strike that stands.
+- New, index.ts `gaitOf`: a body whose own gait is past Run keeps it under a rally (ENEMIES-elites.md l.25
+  names no gait past Run).
+- Gone: the stand-in for StartGap; my stand-in for the second fan's side.
+- The weapon hand itself is a PICK of the data's (the painter's eye, not measured); I read it by its name.
+
+**NOT DONE, and what a reader should know**
+
+- Root and push in the travel of the other hands' strikes (the Flier's Dive, the Crow Sweep, the
+  Burrower's Erupt): not built, not tested. UNKNOWN what a root or a push does to them today. The elite
+  Charger's Turnback Ram runs the Ram's own line of code for the root; STATED, only the regular's Ram is
+  tested (an elite is planted by the older rule).
+- A Pack Flanker on the wrong half does not attack until it has walked to its own. STATED: in pursuit it
+  heads for its half, so it gets there; the Ride tests of tests/sim/director passed, and no count of
+  Cut-ins a Ride was measured before and after.
+- The second fan's side rests on the data's pick; if the painter's hand changes, the data's word changes
+  and the rule follows with no edit here.
+- Point 5 is the rider's agent's. Point 8 (the way-out rule) is known and not in this rev.
+- Still owed after this rev: the lesson tell's reserved place (l.38), ENEMIES BEATS, M9 (my line plays 30
+  of the 41 rows the mapper lays as the behaviours' set), CONTRACT 3A3 (a part of owner 'enemies', `EnemyHit.shockSpent`), `Hand.settle?`,
+  hazardEnded, form 'child', Hazard.mark and effect, landRuleMet, helperRemoved, eliteArrived.veteran.
+
 ## Dec 3, 2026, 6:32 AM MT. ENEMIES 3: BUILD-26 points 2a, 2c and 1 (on ENEMIES BUDGET 80e4dc5a)
 
 The lead's order of 6:11 AM MT on the manager's BUILD-26 (5:55 AM MT). Three mends, each with a test that
