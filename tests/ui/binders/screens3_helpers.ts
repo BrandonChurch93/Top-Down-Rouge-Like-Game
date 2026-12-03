@@ -61,6 +61,8 @@ export function wordFaults(elements: LayoutElement[]): string[] {
 }
 export const keysOf = (elements: LayoutElement[]): Set<string> => new Set([...each(elements)].flatMap((el) => (el.text_key === undefined ? [] : [el.text_key])));
 
+/** The family a window is laid in. */
+export const familyOf = (window: string): string => layoutWindow(referenceWindow(window, windows[window]!)).family;
 /** A screen's moment composed in one of the four judged windows, with the binder's content: as the page composes it. */
 export function inWindow(bind: Binder, screen: string, moment: string, window: string, state: State | null = null): Composed | null {
   const win = referenceWindow(window, windows[window]!);

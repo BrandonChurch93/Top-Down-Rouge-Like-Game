@@ -4,10 +4,9 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { bestiaryLore, catalogue, lordClassCaps, planTable, rosters } from '../../data/index';
-import type { RosterBody } from '../../data/index';
-import { nameOf } from '../words';
-import { growHead, growOwnWords, ownNeeds } from '../own-words';
+import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
+import { hasWords, nameOf } from '../words';
+import { growHead, growOwnWords, needOf, ownNeeds } from '../own-words';
 import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
@@ -41,6 +40,8 @@ const isBody = (id: string): boolean => (held ?? bodyIds()).includes(id);
 /** The kinds of a body's page: the composed moments, one a kind. */
 export const PAGES = { body: 'entry', elite: 'elite_entry', lord: 'lord_entry', rule: 'land_rule_entry' } as const;
 const GRID = 'grid';
+/** The pane of a body's page, in a file. */
+const ENTRY = 'entry';
 const KIND = 'Kind and role';
 const LAND = 'Land';
 const cellOf = (id: string, cell: string): string | null => {
@@ -80,11 +81,65 @@ export function bestiaryMoment(opened: string | null): string | null {
   return teachesRule(opened) ? PAGES.rule : PAGES.body;
 }
 
-const STATS = 'Stats';
-const rosterOf = (id: string): RosterBody | null => {
-  const land = rosters.find((l) => l.code === landOf(id));
-  return land?.bodies.find((b) => b.name === nameOf(id)) ?? null;
-};
+/**
+ * The pages of a land, in the grid's place (research/round7/compose/screens/codex_bestiary.py l.614, the lists'
+ * own line: "a land chosen in the row shows that land's page in the grid's place: its painting, its name, its
+ * rule, then its 22 bodies, each met body named under its picture"): the two the lists composed, one for a
+ * land with no rule of its own, whose lesson stands in the rule's place (l.239, P2C-43 (e)), one for a land
+ * with a rule. PICK (the lead's ruling of Dec 3, 2026, 1:37 AM MT, for a body with no composed page of its
+ * own, taken for a land likewise; game-plan/SCREENS-menus.md l.244, "The land page names the local rule"): a
+ * land with no composed page of its own is shown on the composed page of its kind.
+ */
+export const LAND_PAGES = { lesson: 'land_filter_selected', rule: 'land_page' } as const;
+const lessonKey = (land: string): string => `menu.codex.lesson_${land.toLowerCase()}`;
+export const landMoment = (land: string): string => (hasWords(lessonKey(land)) ? LAND_PAGES.lesson : LAND_PAGES.rule);
+/**
+ * The kind of a body's page the lists composed beside each land's page, where a page stands beside the grid
+ * (the iPad and the computer): the plain one beside the land of the lesson, the rule's beside a land with a
+ * rule. No other pair is composed (tests/ui/binders/codex_bestiary.test.ts holds this against the files).
+ */
+export const BESIDE: Readonly<Record<string, string>> = { [LAND_PAGES.lesson]: PAGES.body, [LAND_PAGES.rule]: PAGES.rule };
+/** Whether a body's page is the kind composed beside its own land's page. */
+export const fitsLand = (id: string, land: string): boolean => landOf(id) === land && bestiaryMoment(id) === BESIDE[landMoment(land)];
+/**
+ * The pages of the build's own: a land's page with a body's page of a kind the lists did not compose beside it
+ * (the lead's ruling of Dec 3, 2026, 8:22 AM MT: the land's pane from the land's file laid onto the body's own
+ * file, a layout of the build's own, not approved until Brandon has seen it). `besidePage` lays one; its
+ * moment's name holds the land's page, the body's page and the carry's mark of a file not approved.
+ */
+export const NOT_APPROVED = 'not_approved';
+export const pairMoment = (landPage: string, bodyPage: string): string => (BESIDE[landPage] === bodyPage ? landPage : `${landPage}_${bodyPage}_${NOT_APPROVED}`);
+/** The pairs of a land's page and a body's page that some body of the catalogue needs and the lists did not compose. */
+export function pairs(): { landPage: string; bodyPage: string; moment: string }[] {
+  const out: { landPage: string; bodyPage: string; moment: string }[] = [];
+  for (const landPage of Object.values(LAND_PAGES)) for (const bodyPage of Object.values(PAGES)) {
+    if (BESIDE[landPage] === bodyPage) continue;
+    if (!bodyIds().some((id) => bestiaryMoment(id) === bodyPage && landMoment(landOf(id)!) === landPage)) continue;
+    out.push({ landPage, bodyPage, moment: pairMoment(landPage, bodyPage) });
+  }
+  return out;
+}
+/** The moment of a land's page with a body of that land beside it, where `moments` (the road's) hold it; null where no file does. */
+export function besideMoment(id: string, land: string, moments: readonly string[] = []): string | null {
+  if (landOf(id) !== land) return null;
+  if (fitsLand(id, land)) return landMoment(land);
+  const pair = pairMoment(landMoment(land), bestiaryMoment(id)!);
+  return moments.includes(pair) ? pair : null;
+}
+/**
+ * The moment of a view. With no land chosen, the body's page or the grid (`bestiaryMoment`). With a land
+ * chosen: where a page stands alone (the phones), the land's page until a body is opened, then the body's;
+ * where a page stands `beside` the grid, the land's page with the opened body beside it where a file holds
+ * the two (`besideMoment`: the lists' own, or one of the build's own among the road's `moments`), and else
+ * the body's own moment, whose grid holds every land.
+ */
+export function viewMoment(view: BestiaryView, beside = false, moments: readonly string[] = []): string | null {
+  const page = bestiaryMoment(view.opened ?? null);
+  if (view.land === undefined) return page;
+  if (!beside) return view.opened === undefined ? landMoment(view.land) : page;
+  return (view.opened === undefined ? null : besideMoment(view.opened, view.land, moments)) ?? page;
+}
+
 /**
  * The two sentences of a body: the data's view of the Bestiary's words, by the catalogue's id, for every body
  * (DV17, the data agent, Dec 3, 2026: a regular's and a named elite's from its roster's line, a giant's and a
@@ -92,20 +147,15 @@ const rosterOf = (id: string): RosterBody | null => {
  * game-plan/GAME-PLAN-text.md l.1047). It throws for an id the Bestiary does not hold.
  */
 export const loreOf = (id: string): string => bestiaryLore(id);
-/** The three lines of the classes' plate, in the footer's order: the keys of the text. */
-const CLASS_LINES = ['menu.codex.health', 'menu.codex.damage', 'menu.codex.speed'] as const;
 /**
- * The class words of a body, in the footer's order (health, damage, speed), or null where the data holds none.
- * PICK (game-plan/ENEMIES-rosters.md l.91, "Walk gait (Ram uses card travel distance and time)"; SCREENS-menus.md
- * l.504, "health, damage and speed class words"): a body whose roster writes its pace as a gait shows that
- * class word under the footer's speed.
+ * The class words of a body in capitals, in the footer's order (health, damage, speed): the data's view, by
+ * the catalogue's id, for all the bodies of the Bestiary (DV18, the data agent, Dec 3, 2026; a body whose
+ * roster writes its pace as a gait has that word under speed there). It throws for an id the Bestiary does
+ * not hold.
  */
-export function classesOf(id: string): [string, string, string] | null {
-  // A lord's three words are the plan's own for the lords, one a line (DV17: views.bestiaryWords.lordClassCaps).
-  if (kindOf(id) === LORD) return [lordClassCaps(CLASS_LINES[0]), lordClassCaps(CLASS_LINES[1]), lordClassCaps(CLASS_LINES[2])];
-  const classes = rosterOf(id)?.fields[STATS]?.classes;
-  const [health, damage, speed] = [classes?.['health']?.class, classes?.['damage']?.class, (classes?.['speed'] ?? classes?.['gait'])?.class];
-  return health === undefined || damage === undefined || speed === undefined ? null : [health, damage, speed];
+export function classesOf(id: string): [string, string, string] {
+  const { health, damage, speed } = bestiaryClasses(id);
+  return [health, damage, speed];
 }
 const ATTACKS = 'Bestiary / Attacks';
 /** The named attacks of a body, in the catalogue's order. */
@@ -114,17 +164,39 @@ export function attacksOf(id: string): string[] {
   if (group === undefined) return [];
   return group.order.filter((a) => group.items[a]!['Body ID']?.raw === id).map((a) => group.items[a]!['Shown name']!.raw);
 }
+const CARD = 'Card';
 /**
- * What a body's page cannot show because src/data does not hold it on this rev (each a line of OWED in the
- * report): a giant's and a boss's class words (DV18's `bestiaryClasses`, not on main yet), and which attack
- * each phase of a lord brings (game-plan/ENEMIES-lords.md holds them in prose; the catalogue names a lord's
- * attacks with no phase). The page leaves those boxes out rather than show another body's words.
+ * The cards a lord's page names under each of his phases, in the phases' order (the data's view of the lords'
+ * fights: views.lordFights, by the land's code). The plan asks for "all three ... phases on each lord's entry,
+ * with the visible change and a new attack, from its own card in ENEMIES-lords.md" (game-plan/SCREENS-menus.md
+ * l.246) and writes one lord out: "Phase I: ... Gate Sweep. Phase II: ... Pike Wall. Phase III: ... Banner
+ * Reversal and Last Gate" (l.264).
+ * PICK (SCREENS-menus.md l.246 and l.264; which card is "a new attack" where a phase brings several is not
+ * written): a phase names the first card it brings that no earlier phase brought (its entry card, then its
+ * loop in order), the lord's plain fallback and the card that calls his helpers left aside; and the lord's
+ * signature too, in the phase whose loop holds it. For Castellan Vane this is the plan's own line, l.264.
  */
-export function lacks(id: string): string[] {
-  const out: string[] = [];
-  if (classesOf(id) === null) out.push('classes');
-  if (kindOf(id) === LORD) out.push('phase attacks');
-  return out;
+export function phaseCards(id: string): string[][] {
+  const fight = lordFightOfLand(landOf(id)!);
+  const aside = new Set([fight.fallback, ...(fight.helpers === null ? [] : [fight.helpers.calledBy])]);
+  const seen = new Set<string>();
+  return fight.phases.map((loop, p) => {
+    const entry = fight.phaseEntry[p] ?? null;
+    const brought = [...(entry === null ? [] : [entry]), ...loop].filter((card) => !seen.has(card));
+    for (const card of brought) seen.add(card);
+    const first = brought.find((card) => !aside.has(card) && card !== fight.signature);
+    return [...(first === undefined ? [] : [first]), ...(loop.includes(fight.signature) ? [fight.signature] : [])];
+  });
+}
+/** The shown names of those cards: the catalogue's attacks of the body, by their card. */
+export function phaseAttacks(id: string): string[][] {
+  const group = catalogue[ATTACKS];
+  const shown = (card: string): string => {
+    const attack = group?.order.find((a) => group.items[a]!['Body ID']?.raw === id && group.items[a]![CARD]?.raw === card);
+    if (attack === undefined) throw new Error(`The catalogue names no attack of "${id}" for the card ${card}.`);
+    return group!.items[attack]!['Shown name']!.raw;
+  };
+  return phaseCards(id).map((cards) => cards.map(shown));
 }
 
 const TILE = 'tile ';
@@ -136,6 +208,7 @@ export function bodyOf(picture: string | null): string | null {
   if (isBody(picture)) return picture;
   return bodyIds().filter((id) => picture.startsWith(id)).sort((x, y) => y.length - x.length)[0] ?? null;
 }
+const pictured = (picture: string): string | null => bodyOf(BODY.exec(picture)?.[1] ?? null);
 /** The tiles of the grid, each with its body. */
 export function tilesOf(elements: LayoutElement[]): { tile: LayoutElement; id: string }[] {
   const out: { tile: LayoutElement; id: string }[] = [];
@@ -162,13 +235,19 @@ const ART = /(enemy_[a-z0-9_]+?)(\.phase\d+)?\.webp$/;
 const LAND_ART = /LA\d+(?=(?:_\d+)?\.webp$)/;
 const RULE_KEYS = /^(menu\.codex\.rule_|run\.hud\.land_rule_)la\d+$/;
 const ATTACK = 'attack ';
+const PHASE = /^tile phase \d+$/;
+/** The words of a phase's tile: its count of the phases, and the attacks it names. */
+const PHASE_TEXT = /^phase \d+ line \d+$/;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** A line of a phase's tile that names an attack: the lines after its first, which counts the phases. */
+const PHASE_LINE = /^phase \d+ line (?!1$)\d+$/;
 const WORDS = ' words';
 /**
  * The elements of a body's page: the group `entry`, or on the sideways phone (whose page is the whole view,
  * with no group) the picture or the phases, the panel and the words that stand beside the header.
  */
 export function pageOf(elements: LayoutElement[]): LayoutElement[] {
-  const group = named(elements, 'entry');
+  const group = named(elements, ENTRY);
   if (group !== null) return [group];
   return named(elements, 'bodies') !== null ? [] : elements.filter((el) => el.name.startsWith(TILE) || el.name.startsWith('entry ') || el.name === 'phases');
 }
@@ -176,7 +255,7 @@ const leaveOut = (el: LayoutElement | null | undefined): void => { if (el !== nu
 /**
  * Give the page of a file composed for one body to another body of its kind: its name, its land, its
  * pictures, its two sentences, its class words, its attacks' names and its land's rule, each from the data.
- * A box whose words the data does not hold is left out (see lacks).
+ * A line of a lord's phase that names no attack of his is left out (see phaseCards).
  */
 function retarget(elements: LayoutElement[], sample: string, opened: string): void {
   const page = pageOf(elements);
@@ -195,9 +274,8 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
   setText(lore, loreOf(opened));
   const classes = classesOf(opened);
   const plate = named(page, 'classes');
-  if (classes === null) leaveOut(plate);
-  else kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]!.toUpperCase() }; });
-  // A named elite's rows, one an attack; a lord's phases keep their pictures and their count, and lose the attacks' names.
+  kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]! }; });
+  // A named elite's rows, one an attack.
   const rows = [...each(page)].filter((k) => k.name.startsWith(ATTACK) && !k.name.endsWith(WORDS) && k.text_key === undefined);
   const attacks = attacksOf(opened);
   if (rows.length > 0 && rows.length !== attacks.length) throw new Error(`The Bestiary's page holds ${rows.length} rows of attacks and "${opened}" has ${attacks.length}.`);
@@ -205,15 +283,150 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
     row.name = `${ATTACK}${attacks[i]!}`;
     for (const k of kids(row)) { k.name = `${row.name}${WORDS}`; if (k.vars?.['attack'] !== undefined) k.vars = { ...k.vars, attack: attacks[i]! }; }
   });
-  for (const el of each(page)) if (rows.length === 0 && el.vars?.['attack'] !== undefined) leaveOut(el);
+  // A lord's phases keep their pictures and their count; each names its attacks (phaseAttacks), a line an attack, and a line with no attack is left out.
+  const phases = [...each(page)].filter((el) => PHASE.test(el.name));
+  if (phases.length === 0) return;
+  const brought = phaseAttacks(opened);
+  if (brought.length !== phases.length) throw new Error(`The Bestiary's page holds ${phases.length} phases and "${opened}" has ${brought.length}.`);
+  phases.forEach((phase, p) => {
+    const lines = kids(phase).filter((k) => k.vars?.['attack'] !== undefined);
+    const names = brought[p]!;
+    if (names.length > lines.length) throw new Error(`The Bestiary's page holds ${lines.length} lines for the attacks of phase ${p + 1} and "${opened}" brings ${names.length}.`);
+    lines.forEach((line, i) => { if (names[i] === undefined) leaveOut(line); else line.vars = { ...line.vars, attack: names[i]! }; });
+    if (names.length === lines.length) return;
+    // A phase of fewer attacks than its tile was composed for stands on the boxes of a tile of the page composed
+    // for that many (the lead's ruling of Dec 3, 2026, 1:37 AM MT: on the composed boxes of its kind).
+    const like = phases.find((o) => o !== phase && sameSize(o, phase) && attackLines(o).length === names.length);
+    if (like === undefined) return;
+    const [mine, theirs] = [kids(phase).filter(isPhaseText), kids(like).filter(isPhaseText)];
+    theirs.forEach((from, i) => {
+      const to = mine[i]!;
+      to.box = [...from.box!];
+      if (from.valign === undefined) delete to.valign; else to.valign = from.valign;
+    });
+  });
 }
+const attackLines = (phase: LayoutElement): LayoutElement[] => kids(phase).filter((k) => k.vars?.['attack'] !== undefined);
+const isPhaseText = (el: LayoutElement): boolean => PHASE_TEXT.test(el.name);
+const sameSize = (a: LayoutElement, b: LayoutElement): boolean => a.box !== undefined && b.box !== undefined && a.box[W] === b.box[W] && a.box[H] === b.box[H];
+
+/**
+ * The lines of a phase that name its attacks share the room the file composed for them: a line takes the
+ * height of its own words (the file marks the first of two so, `own_words`), the lines under it begin where it
+ * ends, and the last ends where the file ended it, where its own words have the room; where they have not,
+ * the rule of own words grows it and the tile about it (`isOwn`).
+ */
+function settlePhases(elements: LayoutElement[], room: Room): void {
+  for (const phase of [...each(pageOf(elements))].filter((el) => PHASE.test(el.name))) {
+    const lines = attackLines(phase).filter((line) => line.hidden !== true && line.box !== undefined);
+    if (lines.length < 2) continue;
+    const foot = lines[lines.length - 1]!.box![Y]! + lines[lines.length - 1]!.box![H]!;
+    let top = lines[0]!.box![Y]!;
+    lines.forEach((line, i) => {
+      const need = needOf(line, room);
+      if (need === null) return;
+      const last = i === lines.length - 1;
+      const tall = last ? Math.max(foot - top, 0) : need.height;
+      line.box = [line.box![X]!, top, line.box![W]!, last && tall === 0 ? need.height : tall];
+      if (need.lines > (line.lines ?? 1)) line.lines = need.lines;
+      top += line.box[H]!;
+    });
+  }
+}
+
+const LAND_WORD = 'land name word';
+const CHIPS = 'land chips';
+/** The land whose page a file's grid is: the land of its tiles, where the grid opens with a land's name. */
+export function landIn(elements: LayoutElement[]): string | null {
+  if (!kids(named(elements, 'bodies') ?? { name: '' }).some((k) => k.name === LAND_WORD)) return null;
+  const first = tilesOf(elements)[0];
+  return first === undefined ? null : landOf(first.id);
+}
+/** The bodies of a land, in the catalogue's order. */
+export const bodiesOf = (land: string): string[] => bodyIds().filter((id) => landOf(id) === land);
+/**
+ * Give the page of a file composed for one land to another land of its kind: its painting, its name, its rule
+ * by name and in words, its bodies on the file's tiles in the catalogue's order, and the lit chip of the row.
+ * The row's place stays the file's.
+ */
+function reland(elements: LayoutElement[], was: string, land: string): void {
+  const tiles = tilesOf(elements);
+  const ids = bodiesOf(land);
+  if (tiles.length !== ids.length) throw new Error(`The Bestiary's land page holds ${tiles.length} tiles and ${land} has ${ids.length} bodies.`);
+  const head = kids(named(elements, 'bodies')!).filter((k) => !tiles.some((t) => t.tile === k));
+  for (const el of each(head)) {
+    if (el.picture !== undefined) el.picture = el.picture.replace(LAND_ART, land);
+    if (el.name.includes(nameOf(was))) el.name = el.name.replace(nameOf(was), nameOf(land));
+    if (el.text_key !== undefined && RULE_KEYS.test(el.text_key)) el.text_key = el.text_key.replace(/[a-z0-9]+$/, land.toLowerCase());
+    if (el.vars?.['land_caps'] !== undefined) el.vars = { ...el.vars, land_caps: nameOf(land).toUpperCase() };
+  }
+  tiles.forEach(({ tile }, i) => { for (const k of kids(tile)) if (k.picture !== undefined) k.picture = k.picture.replace(ART, `${ids[i]!}.webp`); });
+  // The lit chip: the looks of the file's lit chip and of the land's change places.
+  const chips = kids(named(elements, CHIPS) ?? { name: '' });
+  const [lit, want] = [chips.find((c) => c.name_id === was), chips.find((c) => c.name_id === land)];
+  if (lit === undefined || want === undefined) return;
+  for (const k of ['state', 'style'] as const) [lit[k], want[k]] = [want[k], lit[k]];
+}
+/**
+ * Give a tile of a land's page to its own body. A tile that goes from met to not met or back, and one named
+ * `whole` (the tile that was the chosen one), takes the look of a sample tile of the file: its part and its
+ * children (a met body's picture and name, a body not met its darkened picture and padlock). Every other tile
+ * keeps its own and names its body.
+ */
+function dress(tile: LayoutElement, id: string, met: boolean, sample: LayoutElement, whole: boolean): void {
+  const head = met ? nameOf(id) : `${UNMET}${id}`;
+  const changed = met === isDark(tile);
+  const from = (changed || whole ? sample : tile).name.slice(TILE.length);
+  const own = kids(tile).find((k) => k.picture !== undefined)?.picture;
+  if (changed) tile.part = sample.part;
+  tile.name = `${TILE}${head}`;
+  tile.children = kids(changed || whole ? sample : tile).map((k) => {
+    const child = changed || whole ? structuredClone(k) : k;
+    child.name = `${head}${k.name.slice(from.length)}`;
+    // The picture is the body's own: the tile's where it shows that body already, else the body's by its id.
+    if (child.picture !== undefined && pictured(child.picture) !== id) child.picture = own !== undefined && pictured(own) === id ? own : child.picture.replace(ART, `${id}.webp`);
+    if (child.name_id !== undefined) child.name_id = id;
+    return child;
+  });
+}
+/**
+ * The names under the pictures of a land's page take the lines the longest of them needs, on every tile alike,
+ * as the lists lay them (the composed pages: the tiles of the page with a name of two lines against those of
+ * the page with names of one): the name's box grows upward, the picture gives the height, and what stands at
+ * the picture's foot (a padlock) goes up with it. A name that needs fewer lines than the file composed keeps its box.
+ * PICK (the lead's mail of Dec 3, 2026, 5:07 AM MT, point 4; game-plan/GAME-PLAN-text.md l.34, "never smaller
+ * type"): a name of more lines than the lists' two takes them, as a body's name in the head of its page does.
+ */
+function settleNames(elements: LayoutElement[], room: Room): void {
+  const tiles = tilesOf(elements);
+  const needs = tiles.flatMap(({ tile }) => kids(tile).filter((k) => k.name_id !== undefined)).map((el) => ({ el, need: needOf(el, room) }));
+  if (needs.length === 0) return;
+  // Where the lists gave way to wide tiles, the name at its picture's right, the tiles stay as composed.
+  const under = (tile: LayoutElement): boolean => {
+    const [name, picture] = [kids(tile).find((k) => k.name_id !== undefined), kids(tile).find((k) => k.picture !== undefined)];
+    return name === undefined || picture === undefined || name.box![Y]! >= picture.box![Y]! + picture.box![H]!;
+  };
+  if (!tiles.every(({ tile }) => under(tile))) return;
+  const by = Math.max(...needs.map(({ el, need }) => (need === null ? 0 : need.height - el.box![H]!)));
+  if (by <= 0) return;
+  const lines = Math.max(...needs.map(({ need }) => need?.lines ?? 1));
+  for (const { tile } of tiles) for (const k of kids(tile)) {
+    const [x, y, w, h] = k.box as [number, number, number, number];
+    if (k.name_id !== undefined) { k.box = [x, y - by, w, h + by]; if (lines > (k.lines ?? 1)) k.lines = lines; }
+    else if (k.picture !== undefined) k.box = [x, y, w, h - by];
+    else k.box = [x, y - by, w, h];
+  }
+}
+
+const footOf = (tiles: { tile: LayoutElement }[]): number => Math.max(...tiles.map(({ tile }) => tile.box![Y]! + tile.box![H]!));
 
 const OWN = ['lore', 'land rule name', 'land rule words'];
 /**
  * The words of a page that are one body's own (research/round7/compose/look/codex_bestiary/RULES.md l.65, rule
- * 19): its two sentences, its land's rule by name and in words, and its attacks' names.
+ * 19): its two sentences, its land's rule by name and in words, its attacks' names, and the attacks a lord's
+ * phases name.
  */
-export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS));
+export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS)) || PHASE_LINE.test(el.name);
 
 const HEAD_WORD = 'entry panel head word';
 const HEAD_RULE = 'entry panel head rule';
@@ -245,18 +458,34 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
   if (entry !== sample && (sample === null || bestiaryMoment(entry) !== bestiaryMoment(sample))) {
     throw new Error(`The Bestiary's page of "${entry}" is the moment ${bestiaryMoment(entry)}, not this file's (the page of "${sample}").`);
   }
+  const was = landIn(elements);
+  const land = was === null ? null : view.land ?? was;
+  if (was !== null && land !== null && landMoment(land) !== landMoment(was)) throw new Error(`The Bestiary's page of the land ${land} is the moment ${landMoment(land)}, not this file's (the page of ${was}).`);
+  if (land !== null && sample !== null && entry !== null && landOf(entry) !== land) throw new Error(`The Bestiary's page of the land ${land} holds no tile of "${entry}".`);
   const dark = structuredClone(tiles.find((t) => isDark(t.tile))?.tile ?? null);
   const open = structuredClone(tiles.find((t) => !isDark(t.tile) && t.id !== sample)?.tile ?? null);
   // The look of the chosen tile goes from the file's body to the view's.
   type Loose = LayoutElement & Record<string, unknown>;
   const from = tiles.find((t) => t.id === sample && !isDark(t.tile) && tiles.filter((o) => o.tile.part === t.tile.part).length === 1)?.tile as Loose | undefined;
-  const look = from === undefined ? null : { part: from.part, effect: from['effect'] };
+  const nameIn = (tile: LayoutElement | undefined): LayoutElement | undefined => kids(tile ?? { name: '' }).find((k) => k.name_id !== undefined);
+  const look = from === undefined ? null : { part: from.part, effect: from['effect'], style: nameIn(from)?.style };
   if (entry !== sample && from !== undefined) {
     if (open === null) throw new Error("The Bestiary's layout holds no sample tile of a body met to take the chosen look off by.");
     from.part = open.part;
     delete from['effect'];
   }
-  for (const { tile, id } of tiles) {
+  const relanded = was !== null && land !== null && land !== was;
+  const footWas = was === null ? 0 : footOf(tiles);
+  if (relanded) reland(elements, was, land);
+  // A land's page: every tile takes its own body's look off a sample of the file, a met body with its name.
+  for (const { tile, id } of was === null ? [] : tilesOf(elements)) {
+    const met = view.met.includes(id);
+    const worn = met ? open : dark;
+    if (worn === null) throw new Error(`The Bestiary's land page holds no sample tile ${met ? 'of a body met' : 'of a body not met'} to show "${id}" by.`);
+    dress(tile, id, met, worn, tile === from && entry !== sample);
+  }
+  if (was !== null && room !== undefined) settleNames(elements, room);
+  for (const { tile, id } of was !== null ? [] : tiles) {
     const met = view.met.includes(id);
     if (met !== isDark(tile)) continue;
     const worn = met ? open : dark;
@@ -266,21 +495,68 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
     wear(tile, head, worn);
   }
   if (entry !== sample && look !== null) {
-    const to = tiles.find((t) => t.id === entry)?.tile as Loose | undefined;
-    if (to !== undefined) { to.part = look.part; if (look.effect !== undefined) to['effect'] = look.effect; }
-  }
-  if (entry !== null && sample !== null && entry !== sample) {
-    retarget(elements, sample, entry);
-    if (room !== undefined) {
-      growOwnWords(elements, room, isOwn, composed);
-      picked = growHead(elements, room, isHead, isHeadRule);
+    const to = tilesOf(elements).find((t) => t.id === entry)?.tile as Loose | undefined;
+    if (to !== undefined) {
+      to.part = look.part;
+      if (look.effect !== undefined) to['effect'] = look.effect;
+      const name = nameIn(to);
+      if (name !== undefined && look.style !== undefined) name.style = look.style;
     }
   }
+  const reopened = entry !== null && sample !== null && entry !== sample;
+  if (reopened) retarget(elements, sample, entry);
+  if (room !== undefined && (reopened || relanded)) {
+    if (reopened) settlePhases(elements, room);
+    growOwnWords(elements, room, isOwn, composed);
+    if (reopened) picked = growHead(elements, room, isHead, isHeadRule);
+  }
+  // A land's page whose head took or gave height: the pane's content ends as far under its last tile as composed.
+  const pane = named(elements, 'bodies') as (LayoutElement & { content_h?: number }) | null;
+  if (was !== null && pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(tilesOf(elements)) - footWas;
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
   const slain = named(elements, 'slain');
   if (slain !== null && entry !== null) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
   return picked;
+}
+
+/**
+ * A page of the build's own (`pairs`): the land's file with the body's page of the body's own file beside it.
+ * The body is the land's first of the kind the body's file was composed for; it is shown met, with the chosen
+ * tile's look, and its page is laid as `show` lays it on the body's file. Everything else is the land's file:
+ * the head, the row, the land's pane, the count.
+ */
+export function besidePage(land: LayoutFile, body: LayoutFile): LayoutFile {
+  const of = landIn(land.elements);
+  const [chosen, sample] = [entryIn(land.elements), entryIn(body.elements)];
+  if (of === null || chosen === null || sample === null) throw new Error("The Bestiary's page of a land with a body beside it is laid from a land's file and a body's file.");
+  const [landPage, bodyPage] = [landMoment(of), bestiaryMoment(sample)!];
+  const id = bodiesOf(of).find((b) => bestiaryMoment(b) === bodyPage);
+  if (id === undefined) throw new Error(`The land ${of} holds no body whose page is ${bodyPage}.`);
+  const base = shownView();
+  const right = structuredClone(body.elements);
+  show(right, { ...base, met: [...new Set([...base.met, sample, id])], opened: id }, body);
+  const left = structuredClone(land.elements);
+  const met = tilesOf(left).filter((t) => !isDark(t.tile)).map((t) => t.id);
+  show(left, { ...base, met: [...new Set([...met, id])], land: of }, land);
+  // The chosen look goes from the land file's body to this one.
+  type Loose = LayoutElement & Record<string, unknown>;
+  const [from, to] = [chosen, id].map((b) => tilesOf(left).find((t) => t.id === b)!.tile as Loose) as [Loose, Loose];
+  const nameIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
+  if (from !== to) {
+    for (const k of ['part', 'effect']) {
+      [from[k], to[k]] = [to[k], from[k]];
+      for (const tile of [from, to]) if (tile[k] === undefined) delete tile[k];
+    }
+    const [a, b] = [nameIn(from), nameIn(to)];
+    if (a !== undefined && b !== undefined) [a.style, b.style] = [b.style, a.style];
+  }
+  const at = left.findIndex((el) => el.name === ENTRY);
+  const pane = right.find((el) => el.name === ENTRY);
+  if (at < 0 || pane === undefined) throw new Error("The Bestiary's files hold no pane of a body's page to lay beside the land's.");
+  left[at] = pane;
+  const moment = pairMoment(landPage, bodyPage);
+  return { ...land, screen: land.screen.endsWith(landPage) ? `${land.screen.slice(0, -landPage.length)}${moment}` : land.screen, elements: left };
 }
 
 /**
@@ -322,7 +598,7 @@ export function closed(view: BestiaryView): BestiaryView {
  * tab and scroll"); with no page open, or where the page stands beside the grid (`beside`), it is null and the
  * road leaves the screen.
  */
-export function press(view: BestiaryView, control: string, beside = false): Step<BestiaryView> | null {
+export function press(view: BestiaryView, control: string, beside = false, moments: readonly string[] = []): Step<BestiaryView> | null {
   if (control === BACK) return view.opened !== undefined && !beside ? { kind: 'stay', view: closed(view) } : null;
   const tab = tabStep(view, control, screens[0]);
   if (tab !== null) return tab;
@@ -331,7 +607,17 @@ export function press(view: BestiaryView, control: string, beside = false): Step
     return { kind: 'stay', view: rest };
   }
   const land = rosters.find((l) => controlOf(`${CHIP}${nameOf(l.code)}`) === control);
-  if (land !== undefined) return { kind: 'stay', view: { ...view, land: land.code } };
+  if (land !== undefined) {
+    if (!beside) return { kind: 'stay', view: { ...view, land: land.code } };
+    const held = (id: string): boolean => besideMoment(id, land.code, moments) !== null;
+    const opened = view.opened !== undefined && held(view.opened) ? view.opened : bodiesOf(land.code).find((id) => view.met.includes(id) && held(id));
+    return opened === undefined ? null : { kind: 'stay', view: { ...view, land: land.code, opened } };
+  }
   const body = bodyIds().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control);
-  return body !== undefined && view.met.includes(body) ? { kind: 'stay', view: { ...view, opened: body } } : null;
+  if (body === undefined || !view.met.includes(body)) return null;
+  if (beside && view.land !== undefined && besideMoment(body, view.land, moments) === null) {
+    const { land: _land, ...rest } = view;
+    return { kind: 'stay', view: { ...rest, opened: body } };
+  }
+  return { kind: 'stay', view: { ...view, opened: body } };
 }
