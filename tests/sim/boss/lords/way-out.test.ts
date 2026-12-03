@@ -2,7 +2,7 @@
 // the ring's wall, and the lord's own body as a block (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
 // boss agent's frame has it). No number of the game is typed: every length is a setting or a share of one.
 import { describe, expect, it } from 'vitest';
-import type { Shape, Vec } from '../../../../src/sim/contract/index';
+import type { Enemy, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
@@ -100,7 +100,7 @@ describe('the way out of a lord\'s card', () => {
   // lead's word of Dec 3, 2026, 2:28 AM MT). Addendum 008's rule 3 (the time to come clear of a body he lies
   // over, read from the shove's own way) is OWED until B SHOVE is on main: the two tests below hold what the
   // check does until then.
-  it('in the open, a knight whose circle lies over the lord\'s body is carried out of it by the ride and has his way out (no time is counted for it yet: OWED)', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): in the open, a knight whose circle lies over the lord\'s body is carried out of it by the ride and has his way out, no time counted for it', () => {
     const { f, c, mid } = bed();
     stand(c, { x: mid.x, y: mid.y });
     rideTo(f, { x: mid.x + c.body.radius / 2, y: mid.y });
@@ -108,7 +108,7 @@ describe('the way out of a lord\'s card', () => {
     expect(wayOut(c, [mark], c.lord.cards[c.lord.section.fallback]!.tellS)).toBe(true);
   });
 
-  it('a knight pinned on the ring\'s wall under the lord\'s body has no way out, at eight places of the wall; a rider\'s width along the wall, clear of the body, he has', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): a knight pinned on the ring\'s wall under the lord\'s body has no way out, at eight places of the wall; a rider\'s width along the wall, clear of the body, he has', () => {
     for (let k = 0; k < 8; k++) {
       const { f, c, mid } = bed();
       const r = c.fight.ring!.r;
@@ -170,7 +170,7 @@ describe('the way out of a lord\'s card', () => {
     expect(wayOut(c, [mark], need * 2, undefined, [hole])).toBe(false);
   });
 
-  it('in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
     const f = lordFixture();
     const body = enter(f);
     untilStep(f, 'recovery');
@@ -203,5 +203,107 @@ describe('the way out of a lord\'s card', () => {
       told = own(f).step === 'tell';
     }
     expect(told).toBe(true);
+  });
+});
+
+// THE KNIGHT OVER THE LORD'S BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3 and 4). The way out of
+// the body is one function of the rider's module, shoveWay, which the check reads and this folder does not
+// build. The bed's rider is the stub, which has none, so each test hands the check a way of its own making (or
+// none): what is proved here is what the lords' check does with a way. The proof on the game's own movement
+// (rule 6 on the real shove, B SHOVE on main since t22) is in over-ride.test.ts.
+interface Way { x: number; y: number; at: Vec; far: number }
+
+function shoveWayIs(f: LordFixture, way: ((state: unknown, ctx: unknown, body: Enemy, from?: Vec) => Way | null) | undefined): void {
+  const riderModule = f.ctx.modules.rider as { shoveWay?: unknown };
+  if (way === undefined) delete riderModule.shoveWay;
+  else riderModule.shoveWay = way;
+}
+
+describe('the way out with the knight over the lord\'s body (addendum 008, rules 3 and 4)', () => {
+  /** The lord at the ring's middle, the knight half a body to his right, and the straight way out to the right. */
+  function over(): { f: LordFixture; c: CardCtx; mid: Vec; riderR: number; stride: number; way: Way; tellS: number } {
+    const { f, c, mid } = bed();
+    stand(c, { x: mid.x, y: mid.y });
+    const at = { x: mid.x + c.body.radius / 2, y: mid.y };
+    rideTo(f, at);
+    const riderR = f.data.number('rider_body_radius_L');
+    const clearAt = { x: mid.x + c.body.radius + riderR, y: mid.y };
+    const way: Way = { x: 1, y: 0, at: clearAt, far: clearAt.x - at.x };
+    return { f, c, mid, riderR, stride: c.kit.rideLs / f.data.stepHz, way, tellS: c.lord.cards[c.lord.section.fallback]!.tellS };
+  }
+
+  it('the check asks the rider\'s module for the way, with the lord\'s body and the knight\'s place, only when his circle lies over the body', () => {
+    const { f, c, mid, riderR, way } = over();
+    const asked: { body: number; from: Vec | undefined }[] = [];
+    shoveWayIs(f, (_s, _c, body, from) => { asked.push({ body: body.id, from: from && { ...from } }); return way; });
+    expect(wayOut(c, [], c.kit.reachMarginS * 4)).toBe(true);
+    expect(asked).toEqual([{ body: c.body.id, from: { x: mid.x + c.body.radius / 2, y: mid.y } }]);
+    // His circle touching the body from outside is not over it: the module is not asked, and no way out of a body is written.
+    rideTo(f, { x: mid.x + c.body.radius + riderR, y: mid.y });
+    expect(wayOut(c, [], c.kit.reachMarginS * 4)).toBe(true);
+    expect(asked.length).toBe(1);
+    expect(c.own.way!.clear).toBeNull();
+    // Where he stands is nearer the body's edge than half the clear disk, so the place that counts is a ride off.
+    expect(Math.hypot(c.own.way!.place.x - mid.x, c.own.way!.place.y - mid.y)).toBeGreaterThanOrEqual(c.body.radius + c.kit.wayOutClearL / 2 - 1e-9);
+  });
+
+  it('it starts where his circle is first clear, counts the ride there in whole ticks, and the place it counts is clear of the whole body', () => {
+    const { f, c, mid, stride, way, tellS } = over();
+    shoveWayIs(f, () => way);
+    // A mark over the body and a rider's width round it: where he stands, and where he comes clear, is no place.
+    const mark: Shape = { kind: 'circle', x: mid.x, y: mid.y, r: c.body.radius };
+    expect(wayOut(c, [mark], tellS)).toBe(true);
+    const found = c.own.way!;
+    expect(found.clear).toEqual({ at: way.at, ticks: Math.ceil(way.far / stride) });
+    // No place inside the body, and none nearer its edge than half the clear disk (addendum 007, rule 1).
+    expect(Math.hypot(found.place.x - mid.x, found.place.y - mid.y)).toBeGreaterThanOrEqual(c.body.radius + c.kit.wayOutClearL / 2 - 1e-9);
+    // In reach from the place he comes clear at, in the ride that is left.
+    const left = (tellS - c.kit.reachMarginS) * c.kit.rideLs - found.clear!.ticks * stride;
+    expect(Math.hypot(found.place.x - way.at.x, found.place.y - way.at.y)).toBeLessThanOrEqual(left + c.kit.wayOutClearL / 2 + 1e-9);
+    // Without the method (a rider's module of before the shove) the stand-in answers, and writes no way out of the body.
+    shoveWayIs(f, undefined);
+    expect(wayOut(c, [mark], tellS)).toBe(true);
+    expect(c.own.way!.clear).toBeNull();
+  });
+
+  it('the time to come clear is taken from the reach: a hole he could ride to from the body\'s edge in the whole tell is out of reach after a long way out', () => {
+    const { f, c, mid, stride, way } = over();
+    const r = c.fight.ring!.r;
+    const hole = { x: mid.x + r / 2, y: mid.y };
+    const mark = allBut(c, hole, c.kit.safeGapL);
+    // The nearest centre that counts is the hole's near edge less the damage gap; from the place he comes clear at.
+    const ride = hole.x - c.kit.safeGapL / 2 - c.kit.wayOutClearL / 2 - way.at.x;
+    const need = ride / c.kit.rideLs + c.kit.reachMarginS;
+    const out = Math.ceil(way.far / stride) / f.data.stepHz;
+    shoveWayIs(f, () => way);
+    expect(wayOut(c, [mark], need * 1.05 + out)).toBe(true);
+    expect(wayOut(c, [mark], need * 1.05)).toBe(false);
+    // The same place, the way out ten times as long (a ride round a body by a wall): the tell that was enough is not.
+    shoveWayIs(f, () => ({ ...way, far: way.far * 10 }));
+    expect(wayOut(c, [mark], need * 1.05 + out)).toBe(false);
+  });
+
+  it('no way out of the body (both sides shut), or a way that leaves no ride: the check fails (rule 4)', () => {
+    const { f, c, way, stride, tellS } = over();
+    shoveWayIs(f, () => null);
+    expect(wayOut(c, [], tellS)).toBe(false);
+    expect(c.own.way).toBeNull();
+    // A way as long as the whole ride of the tell leaves none.
+    const whole = f.ctx.ticks(tellS - c.kit.reachMarginS) * stride;
+    shoveWayIs(f, () => ({ ...way, far: whole }));
+    expect(wayOut(c, [], tellS)).toBe(false);
+    shoveWayIs(f, () => ({ ...way, far: whole - 2 * stride }));
+    expect(wayOut(c, [], tellS)).toBe(true);
+  });
+
+  it('no path runs across the body from where he comes clear: a hole straight behind the lord is farther than the line to it', () => {
+    const { f, c, mid, way, stride } = over();
+    const hole = { x: mid.x - c.body.radius - c.kit.safeGapL, y: mid.y };
+    const mark = allBut(c, hole, c.kit.safeGapL);
+    const out = Math.ceil(way.far / stride) / f.data.stepHz;
+    const line = (way.at.x - (hole.x + c.kit.safeGapL / 2) - c.kit.wayOutClearL / 2) / c.kit.rideLs + c.kit.reachMarginS + out;
+    shoveWayIs(f, () => way);
+    expect(wayOut(c, [mark], line * 1.02)).toBe(false);
+    expect(wayOut(c, [mark], line * 2)).toBe(true);
   });
 });

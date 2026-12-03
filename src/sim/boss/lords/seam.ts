@@ -19,8 +19,12 @@
 //   hazard: it stands in the bag's `marks`;
 // - props that block (ask 1h): V3's upright pikes "block but do not hurt". The contract gives a fight no
 //   solid of its own, so the pikes stand in the bag's `props` for the picture and BLOCK NOTHING (NOT DONE);
-// - a helper held outside its window (ask 1e): the frame holds it by `stunUntil` (frame.ts, holdHelper).
-import type { BossFight, DataId, Shape, Tick } from '../../contract/index';
+// - a helper held outside its window (ask 1e): the frame holds it by `stunUntil` (frame.ts, holdHelper);
+// - the field's clearing of solid props (addendum 009; the lead's two mails of Dec 3, 2026, 3:06 and 3:08 AM
+//   MT; ASKS rev 21): `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]` is the field agent's and comes
+//   with CONTRACT 3 or 3B. Until the contract names it the frame reaches it through `clearSolids` below, and
+//   a field that has no such call clears nothing.
+import type { BossFight, Ctx, DataId, Shape, Solid, State, Tick } from '../../contract/index';
 import { gateAngle } from './geometry';
 import { gateHealth, lordKit } from './numbers';
 import type { LordOwn } from './frame';
@@ -52,6 +56,19 @@ export type LordProp = {
 export type LordOwed =
   | { type: 'lordPhase'; tick: number; fight: number; card: string; phase: number }
   | { type: 'lordKilled'; tick: number; fight: number; card: string; land: number; mount: string | null; opensLand: number | null };
+
+/**
+ * The field's clearing, as the lead's mail of 3:08 AM MT writes it: every solid prop of which any part lies
+ * within `r` of (x, y) stops blocking for the rest of the level; the field keeps which and gives back the ones
+ * it cleared by this call, in id order.
+ */
+export type ClearSolids = (state: State, ctx: Ctx, x: number, y: number, r: number) => Solid[];
+
+/** Ask the field to clear the solid props within `r` of a place; what it cleared. None where the field has no such call. */
+export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[] {
+  const field = ctx.modules.field as { clearSolids?: ClearSolids };
+  return field.clearSolids ? field.clearSolids(state, ctx, x, y, r) : [];
+}
 
 /** The frame's one way to write an owed event. */
 export function owe(own: LordOwn, event: LordOwed): void {

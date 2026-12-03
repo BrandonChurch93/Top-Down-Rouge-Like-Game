@@ -16,7 +16,7 @@ import { bodyIdOf } from '../kit';
 import { TURN, along, dist, gateAngle, inShape } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
-import { owe } from './seam';
+import { clearSolids, owe } from './seam';
 import type { LordMark, LordOwed, LordProp } from './seam';
 
 /** Where a lord is in his fight. */
@@ -38,6 +38,15 @@ export type LordStep =
   | 'break'
   /** Victory is locked: lord_death_s, then the ring breaks into gems. */
   | 'dying';
+
+/**
+ * Addendum 009, rule 7 (kit/addenda/009-a-lords-ring.md): "The clearing sits behind one switch, on. Off gives
+ * the field as built at rev 8bffc41." On: when a lord's ring locks the frame asks the field to clear every
+ * solid prop of which any part lies inside the ring's outer edge (rule 2), and on his walk in the ones his
+ * body comes to (rule 6). Off: the frame asks the field nothing.
+ * A lord's ring takes no slide off a prop either way (rule 1): it locks at the rider's point (l.27).
+ */
+export const LORD_RING_CLEARS_PROPS: boolean = true;
 
 /** The lord's own bag (BossFight.own). A type, not an interface, so that it is a JsonObject. */
 export type LordOwn = {
@@ -86,12 +95,24 @@ export type LordOwn = {
   mem: JsonObject;
   /** The Freeze of LR67: a stun older than this tick is not held again. */
   unheld: number;
+  /**
+   * Addendum 009, rule 8: the solid props the field cleared when the ring locked (their count; -1 before the
+   * lock and with the switch off), and the ones it cleared for his walk in (rule 6).
+   */
+  propsCleared: number;
+  propsClearedOnWay: number;
   /** The weapon of the blow that locked victory. */
   killer: string | null;
   /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
   marks: LordMark[];
   props: LordProp[];
   owed: LordOwed[];
+  /**
+   * What the latest way-out check found, null where it found none: the way out of the lord's body where the
+   * knight lay over it, and the place that counted (addendum 008, rule 3). Written for the proof of its rule 6;
+   * no rule reads it.
+   */
+  way: LordWay | null;
 };
 
 export function lordOwn(fight: BossFight): LordOwn {
@@ -473,6 +494,8 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     hazards: [],
     held: [],
     landedAt: -1,
+    propsCleared: -1,
+    propsClearedOnWay: 0,
     helpers: [],
     window: false,
     reserved: -1,
@@ -483,6 +506,7 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     marks: [],
     props: [],
     owed: [],
+    way: null,
   };
   state.boss = {
     fight: index,
@@ -596,12 +620,22 @@ const HELD_SHARE = 1 / 16;
  * the lead's ruling of Dec 3, 2026, 12:13 AM MT; read from the boss agent's wayOut as main d3960359 has it,
  * src/sim/boss/index.ts, by the lead's word of Dec 3, 2026, 2:28 AM MT): no place counts within
  * way_out_clear_L / 2 of the body's edge and no path runs through it.
- * A KNIGHT THE BODY HOLDS ON THE RING'S WALL has no path today, as on main for a boss: the card and its plain
- * fallback both fail and the lord takes the harmless recovery of l.30, for as long as the knight stays there.
- * OWED (addendum 008, rules 3 and 7; l.28 "a non-damaging soft shove releases overlaps without blocking an
- * escape"): the body does not shut him in where he can ride out of it, the time to come clear taken from his
- * reach. That reads the shove's own way from the rider's module, which lands with trial t22 (B SHOVE); by
- * the lead's word it is read in when main has it and not before.
+ * THE KNIGHT OVER THE BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3, 4 and 7; l.28 "a non-damaging
+ * soft shove releases overlaps without blocking an escape"): where his circle lies over the lord's body as a
+ * tell locks, the body does not shut him in where he can ride out of it. The way out of it is the shove's own
+ * way for a knight who does not steer, one function of the rider's module (shoveWay, on main since trial t22,
+ * fa0ae7a1), READ here as the boss agent's check reads it (src/sim/boss/index.ts, wayOutOf) and built nowhere
+ * in this folder. The check then starts from the place where his circle is first clear, with the ride less
+ * what coming clear takes, and from there the body stands whole: no place inside it and no path across it.
+ * Where the rider's module answers no way (both sides shut), or coming clear leaves no ride, the check fails
+ * (rule 4) and the frame's own order follows: the plain fallback, then the harmless recovery of l.30.
+ * PICK (rule 3, "How the time is reckoned is the Builder's pick, so long as the check never counts him clear
+ * sooner than the game's own movement brings him clear at the no-upgrades riding speed"; the boss agent's
+ * pick, taken so that a boss and a lord count alike): the length of the way out over the no-upgrades stride
+ * of a tick, rounded up to whole ticks, taken from the ride. To undo: take the bare length.
+ * OWED (CONTRACT 3, RiderModule.shoveWay): until the contract carries the method it is read guarded, and with
+ * a rider's module that has none the check runs from his own place with the body whole: NO time is taken for
+ * coming clear.
  * The path is the straight line from his place, clear of every solid by rider_body_radius_L; where a solid
  * stands in that line, the ride of a knight steered straight at the place for the ticks of his reach, the
  * solid sliding him along its edge and the ring's wall holding him (ridesTo, after the boss agent's). No mark of
@@ -615,34 +649,67 @@ export function blocks(c: CardCtx): readonly Solid[] {
     : [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, body.radius) }];
 }
 
-/** Room to answer (l.30) for the marks of a card: see the note above `blocks`. */
+/** Room to answer (l.30) for the marks of a card: see the note above `blocks`. What it found is kept in own.way. */
 export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
-  const { state, ctx } = c;
+  const way = wayOutOf(c, shapes, tellS, refuge, places);
+  c.own.way = way;
+  return way !== null;
+}
+
+/** The way a way-out check found: the way out of the lord's body where the knight lay over it, and the place that counts. Plain data. */
+export type LordWay = {
+  /** The place his circle is first clear of the body and the ticks the ride there was counted at; null where he was not over it, or no rider's module told the way. */
+  clear: { at: { x: number; y: number }; ticks: number } | null;
+  /** The centre of the clear disk that counts and is in reach. */
+  place: { x: number; y: number };
+};
+
+/** What the rider's module answers for the shove's way (addendum 008, rule 3), in the form the boss agent's check reads. */
+interface ShoveWay { x: number; y: number; at: Vec; far: number }
+type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
+
+function wayOutOf(c: CardCtx, shapes: Shape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+  const { state, ctx, body } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
-  const rider = state.rider.pos;
   const riderR = ctx.data.number('rider_body_radius_L');
-  const solids = blocks(c);
-  const rideS = Math.max(0, tellS - c.kit.reachMarginS);
-  const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
+  let from: Vec = state.rider.pos;
+  let rideTicks = ctx.ticks(Math.max(0, tellS - c.kit.reachMarginS));
+  let ride = Math.max(0, tellS - c.kit.reachMarginS) * c.kit.rideLs;
+  let clear: LordWay['clear'] = null;
+  const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
+  if (shoveWay && !body.gone && dist(from, body.pos) < body.radius + riderR - EDGE) {
+    const way = shoveWay(state, ctx, body, from);
+    if (way === null) return null;
+    const ticks = Math.ceil(way.far / stride);
+    rideTicks -= ticks;
+    ride -= ticks * stride;
+    if (rideTicks <= 0 || ride <= 0) return null;
+    from = { x: way.at.x, y: way.at.y };
+    clear = { at: { x: way.at.x, y: way.at.y }, ticks };
+  }
+  const rider = from;
+  const solids = blocks(c);
+  // The nearest centre that counts may be half the disk farther than he can ride.
+  const reach = ride + fromSolid;
   const counts = (p: Vec): boolean =>
     dist(p, ring) <= ring.r - fromSolid + EDGE && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
     && (refuge === undefined || refuge(p));
   const reached = (p: Vec): boolean =>
     firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
-    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), 1)
-    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), -1);
-  if (counts(rider)) return true;
-  for (const p of places) if (dist(p, rider) <= reach && counts(p) && reached(p)) return true;
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, 1)
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, -1);
+  if (counts(rider)) return { clear, place: { x: rider.x, y: rider.y } };
+  for (const p of places) if (dist(p, rider) <= reach && counts(p) && reached(p)) return { clear, place: { x: p.x, y: p.y } };
   for (let i = 1; i <= WAY_OUT_RINGS; i++) {
     for (let j = 0; j < WAY_OUT_SPOKES; j++) {
       const p = along(rider, (TURN * j) / WAY_OUT_SPOKES, (reach * i) / WAY_OUT_RINGS);
-      if (counts(p) && reached(p)) return true;
+      if (counts(p) && reached(p)) return { clear, place: { x: p.x, y: p.y } };
     }
   }
-  return false;
+  return null;
 }
 
 /**
@@ -654,10 +721,9 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: 
  * square to his line, to the side `turn` names, and steers at the place again from there. The check rides
  * once to each side. A knight the lord's body holds on the ring's wall gets nowhere by either step and has no
  * ride (tests/sim/boss/lords/way-out.test.ts, the pinned knight), as with the boss agent's on main.
- * WHAT THIS RIDE DOES NOT COUNT (OWED, addendum 008 rule 3): a knight whose circle lies over the lord's body
- * in the open is put clear of it by the contract's moveRound in one step, which is sooner than the rider's
- * soft shove brings him clear. The boss agent's ride on main is written the same (read, not measured by this
- * folder). The time comes with the shove's own way (B SHOVE, trial t22).
+ * A knight whose circle lies over the lord's body does not start this ride from there: wayOut starts it where
+ * the shove's own way brings him clear (addendum 008, rule 3). Only with a rider's module that has no shoveWay
+ * does the contract's moveRound put him clear in one step here, which is sooner than the soft shove does.
  */
 function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, bodyR: number, near: number, stride: number, ticks: number, turn: 1 | -1): boolean {
   let x = from.x;
@@ -719,6 +785,8 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.card = card.code;
   own.fallback = fallback;
   own.mem = {};
+  // A card that lays no mark in its tell asks no way out (answerable): the way of the card before is not its.
+  own.way = null;
   if (card.fits && !card.fits(c)) {
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (card.code !== plain.code) return startTell(c, plain, true);
@@ -1076,9 +1144,23 @@ export function lordMove(state: State, ctx: Ctx): void {
     const at = along(ring, gateAngle(), away);
     body.pos.x = at.x;
     body.pos.y = at.y;
+    // Addendum 009, rule 6: "If a prop outside the wall can stand in the lord's way at his gate or on his walk
+    // in, it goes as the props of rule 2 go, when his walk needs it."
+    // CAN ONE: yes. His walk in is a placing along the gate line of the faint ring, which nothing stops, and
+    // the faint ring rides with the rider until it locks: a prop his body comes to early in the walk may stand
+    // whole outside the outer edge of the ring that locks three seconds on, and rule 2 leaves it standing.
+    // PICK (the rule gives "when his walk needs it" and no measure of the need): a solid prop of which any
+    // part lies under his body on the walk in goes at that tick, wherever the ring locks afterwards. Not on
+    // the tick of the lock: there he stands inside the ring and the lock's own clearing counts it (rule 8).
+    if (LORD_RING_CLEARS_PROPS && tick < fight.warningUntil) own.propsClearedOnWay += clearSolids(state, ctx, body.pos.x, body.pos.y, body.radius).length;
     if (tick >= fight.warningUntil) {
       // "close the Arena ring and open with the first move's full warning. There is no entry hit" (l.26).
       ring.locked = true;
+      // Addendum 009, rule 2: "At the tick of the lock, every solid prop of which any part lies inside the
+      // outer edge of the locked ring stops blocking every body". Before the first card's tell is asked its
+      // way out, so that "the way-out check, the placing of a card's shapes and every body's path count such a
+      // prop as not there" from this tick.
+      if (LORD_RING_CLEARS_PROPS) own.propsCleared = clearSolids(state, ctx, ring.x, ring.y, kit.ringR + kit.bandL).length;
       ctx.emit({ type: 'ringLocked', fight: fight.fight });
       fight.stage = 'fight';
       state.clock.held = 'fight';
