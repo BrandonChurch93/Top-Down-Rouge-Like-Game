@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- The dev page of the effects: the real level (the scene of src/scenes/level/ on a run of the real rules) with
+     the painted world entered through the app's door and the effects' painters named beside it; and a second
+     canvas that draws a strip of one death or one spark alone through the same painters. No part of the built
+     site. Served by dev/still.mjs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Effects, dev</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+  #stage { width: 100vw; height: 100vh; }
+  #strip { position: absolute; left: 0; top: 0; visibility: hidden; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<canvas id="strip"></canvas>
+<script type="module" src="./dev.ts"></script>
+</body>
+</html>

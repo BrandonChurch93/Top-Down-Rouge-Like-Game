@@ -29,12 +29,12 @@ import { args, at, mt, readJson } from './lib.mjs';
 import { ensureBuilt, launch, serveDist } from './browser.mjs';
 import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
-import { checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
+import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
-export const FOLDER = 'judged';
+export const FOLDER = JUDGED_DIR;
 export const README = `${FOLDER}/README.md`;
 /** How many seeds are tried in a window before the command gives up. A measure of this tool. */
 export const TRIES = 5;
