@@ -7,7 +7,7 @@ import { settingNumber, settings } from '../../../src/data/index';
 import { checkReplay } from '../../../src/sim/index';
 import type { ChestPlace, SimEvent, State } from '../../../src/sim/index';
 import { landGoldFactor } from '../../../src/sim/field/index';
-import { chestGoldOf, chestOfFive, fiveWithOverflow, overflowChest, waitGuard } from './fixtures';
+import { chestGoldOf, chestOfFive, fiveWithOverflow, noRankChest, overflowChest, waitGuard } from './fixtures';
 import type { ChestRide } from './fixtures';
 
 const FIRST = 1;
@@ -145,5 +145,28 @@ describe('the overflow as the screen reads it (exact-rules D5; SCREENS-run.md l.
       expect(note).toBe((places.length - ranking) * OVERFLOW);
       expect(ride.chest.baseGold).toBe(chestGoldOf(ride.overlay.count));
     }
+  });
+
+  it('where no position ranks every place is gold, the note stands for all of them, and a Redraw has nothing to draw: the charge stays; Collect pays the chest\'s gold and the overflow apart, raw to the field', () => {
+    for (const at of ['reveal', 'summary'] as const) {
+      const places = noRankChest(at).overlay.places;
+      expect(places).toEqual(Array.from({ length: MOST }, () => ({ kind: 'gold', item: null, rank: 0, gold: OVERFLOW })));
+    }
+    const ride = noRankChest('summary', true);
+    const { sim, overlay, chest } = ride;
+    expect(sim.state.charges.redraw).toBe(CHARGES);
+    const places = structuredClone(overlay.places);
+    expect(of(sim.step([{ type: 'prompt', prompt: 'chestRedraw' }]).events, 'chestRedrawn')).toEqual([]);
+    expect(sim.state.charges.redraw).toBe(CHARGES);
+    expect(overlay).toMatchObject({ stage: 'summary', places, redraws: 0 });
+    expect(redrawsOf(ride)).toEqual([]);
+    const build = ranksOf(sim.state);
+    const lines = { ...sim.state.gold.lines };
+    const factor = landGoldFactor(sim.state, sim.ctx) * sim.state.build.derived.goldMult;
+    sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
+    expect(sim.state.run.overlay).toBeNull();
+    expect(ranksOf(sim.state)).toEqual(build);
+    expect((sim.state.gold.lines['chest_gold'] ?? 0) - (lines['chest_gold'] ?? 0)).toBe(chest.baseGold * factor);
+    expect((sim.state.gold.lines['chest_overflow_gold'] ?? 0) - (lines['chest_overflow_gold'] ?? 0)).toBe(MOST * OVERFLOW * factor);
   });
 });

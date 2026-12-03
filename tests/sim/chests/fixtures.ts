@@ -162,6 +162,20 @@ export function fiveWithOverflow(at: ChestAt = 'summary'): ChestRide {
   return chestRide({ source: 'elite', count: MOST, build: tightBuild(MOST - FIRST), holds: gives(MOST - FIRST, FIRST) }, at);
 }
 
+/**
+ * A build with no rank left to give and no recipe ready: the weapons the ride starts with at rank_cap and no
+ * relic carried (with a weapon's own relic beside it at cap the real weapons module reads its evolution ready,
+ * and the chest opens on a choice).
+ */
+export function spentBuild(state: State, ctx: Ctx): void {
+  for (const slot of [...state.build.weapons]) carry(state, ctx, slot.item, CAP);
+}
+
+/** No position ranks: a chest of the most places on a build with no rank left to give; every place pays chest_overflow_gold. With Redraw bought it has its charge and nothing to redraw. */
+export function noRankChest(at: ChestAt = 'summary', redraw = false): ChestRide {
+  return chestRide({ source: 'elite', count: MOST, build: spentBuild, holds: gives(0, MOST), redraw }, at);
+}
+
 /** The raw gold of a chest of `count` places, by the data (chest_gold at the count's place in chest_odds). */
 export function chestGoldOf(count: number): number {
   return settingNumbers('chest_gold')[COUNTS.indexOf(count)]!;
