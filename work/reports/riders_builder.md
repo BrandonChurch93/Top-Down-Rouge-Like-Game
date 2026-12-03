@@ -3,6 +3,28 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## REPLAYS T30 (Dec 3, 2026, 8:23 AM MT), branch agent/riders: the three replays of trial/t30's tree
+
+The lead's mails of 7:59 and 8:11 AM: record the three anew on the tree t30 lands (trial/t30 1827c42b, data
+d48a39fe), mail the rev for t31 with `npm run replay`'s line. MEASURED in a scratch worktree of trial/t30
+(detached 1827c42ba, which holds agent/riders 4f7fb46fd; nothing merged, nothing pushed from it; its checkout
+leaves out assets-src/, which no rider reads):
+
+- `nice -n 10 node bots/run.mjs --record replays`: exit 0, 3 of 3 in 169.7 s, data
+  d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded, build 1827c42ba: none seed 0 clear at tick
+  40753 (41,522 steps, 120 checkpoints); none seed 1 death at tick 14094 (14,354 steps, 43 checkpoints); all
+  seed 0 clear at tick 38232 (39,183 steps, 129 checkpoints). On T28 they ended at ticks 40633, 11172, 38220.
+- `nice -n 10 npm run replay` there: my three PASS (each at every checkpoint, at the end, twice, and at 30, 60
+  and 120 pictures a second); the command's own line is "FAIL 3 of 6" and exit 1, because it also plays the
+  three files of judged/ (la1-1-none-seed-20261202-wide, -ipad, -phone-upright; the capture owner's), made on
+  the data set 941f3be4 and REFUSED on d48a39fe. Those are not mine to renew.
+- On this branch (main 7fcf9876, data 941f3be4) the three are of another data set until T30 lands: STATED,
+  `npm run replay` here refuses them, as it refused the old ones; not run. tests/bots/replays.test.ts and
+  record.test.ts with the new files: 2 files, 8 passed. The whole npm test was not run again on this rev: it
+  differs from 4f7fb46fd (522 files green) by the three replays, their README and this report.
+- NOT DONE yet: LA1.1's table on trial/t30 (the gate's 60 rides, with BUILD-25's lines) and the 80 levels'
+  table: they ride next, one at a time.
+
 ## ON T29 (Dec 3, 2026, 7:44 AM MT), branch agent/riders: main 7fcf9876 merged, the stand-in gone
 
 The lead's mails of 7:30 and 7:37 AM: T29 landed (main 7fcf9876, data 941f3be4, DV18); merge it; do not ride
