@@ -1,5 +1,56 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the box in LA8's reader of a live mark (the 3B line), Dec 3, 2026
+
+Written Dec 3, 2026, 8:10 AM MT, on J2's mail of 7:53 AM MT (rev bda85a14 of agent/boss-2). Stands on main
+7fcf9876 + SAVES 8 (c2cff537). Main is NOT merged again (the lead's word of 8:01 AM MT: after T30 LANDED);
+MEASURED: main moved since by kit/ files only (717d0290, e9b04c3f).
+
+### 1. What changed (four files, all mine)
+
+- `src/sim/boss/warlord-la8.ts`: `holds` (the square's reader of a live mark) takes an `AnyShape` and has
+  a `case 'box'`: the middle taken off, the place measured along and across the half vector, inside when
+  it lies within the half length and the half width (src/sim/contract/types.ts l.620 to l.624). The
+  import of `Shape` is gone.
+  PICK (types.ts l.620 to l.624 give the corners by the unit normal of the half vector and say nothing of a
+  box with no length): such a box holds its own middle and nothing else. STATED: the rider's reader reads
+  it so too (src/sim/rider/geometry.ts l.70, `boxTouchesRider`: a point). To undo: one line.
+- `tests/sim/boss/skylord-la6.test.ts`: the test's `capsules` helper takes `AnyShape[]`.
+- `src/sim/boss/warlord-la6.ts` l.125, a comment: lingering ground is ENEMIES-bosses.md l.158 (was l.157).
+  MEASURED: l.158 is the line.
+- `tests/sim/boss/warlord-la8.test.ts`: nine box cases in one `it.each` ("a live box %s is a live mark
+  where it holds a place of the side, and nowhere else"): along the side, across it, turned an eighth
+  with its near half over the place, turned an eighth with the place past its width, the place just past
+  the half length, just past the half width, a box elsewhere, a box of no length on the place and beside
+  it. The box is put on the test's mark through a cast, since Hazard.shape is still a Shape on main. No
+  test was loosened; none was taken out.
+
+### 2. MEASURED
+
+- My tree: `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/save/
+  tests/tools/ tests/no-clock.test.ts tests/engine-math.test.ts`: 134 files, 2401 passed, 11 skipped, 18
+  todo, 0 failed. `npm run mathcheck` 0. NOT RUN: the whole `npm test`, the build and the page checks (no
+  file the page loads changed but the square's reader).
+- Mutation of the box case (13 changes of warlord-la8.ts, each run against tests/sim/boss/warlord-la8.test.ts):
+  13 caught of 13. Two were missed at first (the whole length taken for the half, the whole width taken
+  for the half) and are caught since two cases put the place just past a half and well inside the whole.
+- With J2's rev, in a scratch tree never pushed (my commit + origin/agent/boss-2 bda85a14, merge clean):
+  `npx tsc --noEmit` 0; `npx vitest run tests/sim/boss/`: 102 files, 1838 passed, 10 skipped, 16 todo, 0
+  failed. So no test of mine breaks on CALTROP CLOCK (the rifts of warlord-la6.ts, `once: false`, carry the
+  group's clock from beat.ts with no edit of mine).
+- The same scratch tree with types.ts l.728 widened to `AnyShape` on the side: `npx tsc --noEmit` names 56
+  lines, none in a file of mine (before this rev J2 measured two: warlord-la8.ts l.170 and
+  skylord-la6.test.ts l.132). The 56 are in bots/policy.ts, src/sim/boss/lords/, src/sim/boss/runner-la2.ts,
+  src/sim/enemies/hand.ts, tests/bots/ and tests/sim/boss/lords/: their owners', and the contract's cut says
+  who mends what.
+
+### 3. NOT COVERED
+
+- No test of mine asserts that a rift lands at most once in `lingering_ground_every_s`: the clock is
+  beat.ts's (J2's) and is not on main yet; a test of it on my tree would be red today.
+- `holds` is read through the fight only (it is not exported); the box cases ride the square's own test
+  field, one side.
+
 ## SAVES 8 on main 7fcf9876 (T29): merged, and what K1's lost-context check shows there, Dec 3, 2026
 
 Written Dec 3, 2026, 7:37 AM MT. `agent/signs-b` = `agent/saves`: SAVES 8 3b377183 merged with main

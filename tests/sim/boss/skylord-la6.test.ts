@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { kitCardDurationS } from '../../../src/data/index';
 import { addEnemy, buildData } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Shape } from '../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { HOT_SLAB_KEY, SLAB_SHARD, hotSlabOwn, shatterTheHotSlab } from '../../../src/sim/boss/skylord-la6';
@@ -110,7 +110,8 @@ function fromWyrm(f: F, away: number): P {
   throw new Error('no free place for a slab at that range of the Wyrm');
 }
 
-const capsules = (marks: Shape[]) => marks.map((m) => structuredClone(m) as Capsule);
+// A hazard's shape is every shape of the contract once its next cut lands (AnyShape); the lines here are capsules.
+const capsules = (marks: AnyShape[]) => marks.map((m) => structuredClone(m) as Capsule);
 /** The four sides of a slab on the floor's own axes: right, down, left and up of the screen. */
 const SIDES: P[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 

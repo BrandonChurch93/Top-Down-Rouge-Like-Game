@@ -153,7 +153,7 @@
           "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 667.617,
+          "second": 671.933,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still2": {
@@ -177,7 +177,7 @@
           "shows": "upright phone: a chest opening",
           "seed": 20261202,
           "level": "LA1.1",
-          "second": 403.383,
+          "second": 446.417,
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "clip": {
@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:39 AM MT on the data set d48a39fef7d1 by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 941f3be467ff to d48a39fef7d1, the build moved from 7e10e0a7 to 1827c42b; views moved: still1: second 624.183 to 667.617; still2: second 706.283 to 731.817; still3: second 461.35 to 652.633; still4: second 355.083 to 403.383. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 9:58 AM MT on the data set 9572e63225dc by `node tools/judged.mjs --set sample`, recorded again: the data set moved from d48a39fef7d1 to 9572e63225dc, the build moved from 1827c42b to 8aea6fc6; views moved: still1: second 667.617 to 671.933; still4: second 403.383 to 446.417. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -842,7 +842,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:39 AM MT on the data set d48a39fef7d1 by `node tools/judged.mjs --set game`, recorded again: the data set moved from 941f3be467ff to d48a39fef7d1, the build moved from 7e10e0a7 to 1827c42b; views moved: still3: second 310.383 to 309.383; still4: second 724.083 to 729.417. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 9:58 AM MT on the data set 9572e63225dc by `node tools/judged.mjs --set game`, recorded again: the data set moved from d48a39fef7d1 to 9572e63225dc, the build moved from 1827c42b to 8aea6fc6; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",
