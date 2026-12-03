@@ -7,7 +7,7 @@
 // PICK (kit/07-QUALITY-BAR.md l.41 "lays that mark before the hit" names no test of what a mark is): a GROUND
 // MARK is a hazard of the lord first seen in its tell that is no neutral cue (`own.effect: 'none'`), as the
 // enemies' M9 reads it (tests/sim/enemies/m9.test.ts). Her copies, the warned rim and G4's neutral spawn
-// marks are props, no hazards and no marks.
+// marks are things of the lord's own view (its props and its entry marks), no hazards and no danger marks.
 // PICK (the same line; game-plan/ENEMIES-lords.md, each card's Tell): "that mark" is held by its count, not by
 // its form: every play of a card lays as many marks as the plan's words count where they count every mark
 // of the card, and one at least for each mark named where they do not. The plan's terms are families of
