@@ -1,5 +1,135 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J BEATS: the one sender of attackBeat, hazardEnded and bossBeat for the middle bosses (Dec 3, 2026, 1:39 PM MT)
+
+Branch agent/boss, e7e7c8ff (the rev) and this report's commit on it. Holds main 470a8a74. A rule mover in
+one sense only: it adds events (`attackBeat`, `hazardEnded`) to every fight of a middle boss; no hazard, no
+body, no time of the rules is moved. src/data/MANIFEST.json is not moved. Files: src/sim/boss/beats.ts (new),
+src/sim/boss/index.ts (the wiring), tests/sim/boss/beats.test.ts (new), tests/sim/boss/breaker-la7.test.ts
+(the Quake band's pieces), tests/sim/boss/escape-gems.test.ts (one line sharpened). The order: the lead's
+mail of 12:48 PM MT (no middle boss sends attackBeat or bossBeat: 72 bodies, 648 trigger lines silent; name
+the seam and the split in one mail) and his YES of 12:58 PM MT to my mail of 12:54 PM MT.
+
+### The seam (as the lead's YES holds it)
+
+1. A kit card's beats are said BY LOOKING, by src/sim/boss/beats.ts, called by src/sim/boss/index.ts alone.
+   A mark is a hazard of owner 'boss'. One that is new says its `tell` (its `preview` while its mark is a
+   preview; its `strike` when it was laid live); one that stood as a tell and stands live says its `strike`
+   on the tick it goes live; one that stands no more says `hazardEnded`. `attack` is Hazard.attack: a card
+   owes only to lay its hazards under the kit's name of the card with its code in `card`. A card's
+   `recovery`, and the `tell` and `strike` of a card that lays no mark (attack-cards.json `lays: false`: W1,
+   W2), are read off what the body plays (Enemy.act).
+2. A signature's beats: the same looking where its hazard carries the signature's name; a beat of a
+   signature that lays no hazard is said by the signature's own file through `sayBeat`.
+3. A moment that is no attack's beat (`bossBeat`): `sayMoment`, called where the moment happens by the file
+   that owns it; sent only where the data's sound triggers pair the moment with that body (or with every body).
+4. No other file of the middle bosses emits one of the three (a test reads every file of the folder for it,
+   lords/ apart: the lords have their own sender). Each cue is named at one place; the unnamed are listed as
+   OWED by owner (below).
+
+### What is built
+
+- beats.ts: `sayMarks` (the looking at marks), `sayAct` (the looking at what the body plays), `sayBeat`,
+  `sayMoment`, `beatsBegin`, `kitNameOf`, `laysNoMark`; the memory `BeatsOwn` lies in the fight's own bag as
+  plain values (a test copies it through JSON). No number is typed; nothing reads the machine.
+- index.ts: the old module is kept whole as `unsaid`; `boss.move`, `boss.damage` and `boss.rest` look before
+  and after it. The look before a step finds what another module's step did since (a mark the rider's step
+  spent on a hit ends as `hit: true`); the look after it, what the boss did (`hit: false`). A fight that
+  ended inside the step (a Runner that got away) has its standing marks ended on that tick under its body.
+  A lord's fight says nothing here.
+- The pieces of one mark (the LA7 Quake band cut by the wedge) say one beat: the band's own hazard says
+  tell and strike, no piece says a beat, one `hazardEnded`.
+- `hazardEnded` carries `attack`, `hit`, the hazard's `id` and the fight's `body`, also after the body is gone.
+
+### MEASURED
+
+- At e7e7c8ff, in a second worktree, niced: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: 212 files, 3,223 passed, 0 failed, 39 skipped, 10 todo; `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (dist/ holds 2,911 files). The whole `npm test` is not run by me: the trial judges.
+- tests/sim/boss/beats.test.ts: 26 tests, 26 passed (`npx vitest run tests/sim/boss/beats.test.ts`).
+- The red control of the whole: before the wiring no middle boss sent one of the three events (the sound
+  agent's count, STATED: 648 trigger lines silent); every test of the file that reads an event is red
+  without beats.ts by construction (the file did not exist). The mutants are the finer control:
+- Mutants (`python3 /tmp/mutants_beats.py`, each one change of beats.ts or index.ts against the test file
+  that holds it), on e7e7c8ff: 41 of 41 red (40 by the script, 1 by hand after its old line no
+  longer matched: "the body forgotten once gone", 2 failed, 24 passed). Among them: the strike of a mark
+  not said; a mark laid live says tell; a tell at every look; an end never said, always a hit, never a hit,
+  without the body; liveAt dropped, or on a strike too; spent marks looked at; another owner's hazards looked
+  at; the pieces not silent; a preview said as tell; the recovery not said, at every tick, again after a phase
+  of no attack; the bare tell, strike and W1's strike not said; a marked card says a bare tell too;
+  sayMoment unfiltered; no look before or after the move, the rest, a hit; no look of a fight the move ended;
+  a gone body's act said; a lord's bag looked at; a role's card named by the frame's kit.
+- Found by the mutants and mended in the rev: a fight that ended inside `move` never said its marks' ends
+  (the Runner test holds it now); four pieces of code with no reachable difference were taken out
+  (`beatsCut`, a look before `rest`, a condition on the Rise, a condition on the stage) so that no line
+  stands unmeasured.
+- READING, every middle boss of the data, two loops of each fight with a knight that stands still (the
+  test "every middle boss of the data"): 120 fights (72 bodies), 1,509 marks, 3,536 beats said, every mark
+  its beats once each on their ticks, every end said, every beat under the fight's body. Of the 426
+  attackBeat keys the data's sound triggers ask of these bodies 298 were met, 128 not (below).
+- READING, the giants' added cards with the knight kept inside the card's When: 24 giants, 12 kept, 75
+  keys asked under the cards' names, all said (Pounce Chain and Wall Breaker among them).
+- `Call to Arms|strike` is said on the first tick of W1's recovery, before the recovery (the Warlord test).
+
+### PICKS (2 in beats.ts, marked; 4 of the seam, the lead's "stand as picks")
+
+1. beats.ts: at a Rise again every mark ends as not hit, the one that felled him too (ENEMIES-bosses.md
+   l.196; `riderHit` has said the blow). To undo: the look in `rest` with hit true.
+2. beats.ts: a staying mark that hit and is ended by the boss later ends as not hit (events.ts l.123).
+3. Seam: a part's hazard says its beat under the fight's body.
+4. Seam: a keg or a bolt says `strike` on the tick its hazard goes live, not on the tick it is thrown.
+5. Seam: the pieces of one mark say one beat.
+6. Seam: W1 (no strike phase, ENEMIES-bosses.md l.492) says its strike on its recovery's first tick.
+
+### NOT DONE
+
+- No moment is named yet: 140 bossBeat lines (125 moments) of the middle bosses are OWED. Mine (the
+  Breaker's and the giants') come in my next rev, each read against its cue's words in
+  game-plan/sound/cues.tsv first.
+- `lock` (Swoop, Cross Swoop) and `end` (Fuse Roll) are not said by looking (the contract: sent only by a
+  card whose cue needs them): OWED by the cards' owner through `sayBeat`.
+- `Powder Ring|recovery` (Bo3 goes straight into the opening; no recover phase): OWED by J2 through `sayBeat`.
+- `Standing Stone|tell` (LA7 Breaker, B284): mine, next rev.
+- The sound agent's tests/sound/owed.test.ts (agent/sound) reddens when a listed line sounds: it will, once
+  this is on main. The lead rules who lowers it.
+- 128 keys not met in the still-knight reading: not chased one by one. By attack: Pounce Chain 18 and Wall
+  Breaker 6 (met when the knight is kept in the When, above); Wheel and Gore 16, Cart Fishtail 16, Caltrop
+  Spill 15, Knife Flick 12 (Runners), Scimitar Reave 14 (Warlords), Fall Back 12 (Marksmen): STATED as "the
+  still knight never meets the When", UNKNOWN until a ride of each is measured by its owner; Powder Ring
+  recovery 2; 16 signature tells and Briar Snags (the enemies' land rule, not the boss's).
+
+### OWED, by owner
+
+bossBeat moments (cue ids). Keyed to every body (`*|moment`), so named only in the role's own file: lastSeconds
+(B007), sprint (B008), coins (B430), gate (B439, U004): the Runner's; B010: the Bombardier's. All J2's.
+
+| Land | Mine (Breaker, giants) | J2 and the signs (Bombardier, Marksman, Runner, Skylord, Warlord) |
+| --- | --- | --- |
+| LA1 | Breaker B016 B017 B429 B507; giant Pack Flanker B429 | Bo B033 B034 B437 B540; Ma B024; Ru B428; Sk B043 B045 B543 B544; Wa B051 B052 |
+| LA2 | Breaker B083 B633; giant Heavy Shieldbearer B120 | Bo B094; Ma B087 B428; Ru B644; Sk B489 B642 |
+| LA3 | Breaker B553; giant Pack Flanker B158 | Bo B132 B136 B437 B556; Ma B130; Ru B150 B152 B153 B559; Sk B140 B141; Wa B146 B148 |
+| LA4 | Breaker B166 B454 B650; giants Heavy Shieldbearer B213, Swarmer B203 | Bo B177 B652; Ma B172 B428; Ru B196 B198 B199 B201 B428 B656 B660; Sk B179 B182 B184; Wa B190 |
+| LA5 | Breaker B566; giants Swarmer B241, Telegraphed Charger B247 | Bo B228 B569; Ma B224 B225; Ru B239 B428; Sk B231 B232; Wa B233 B236 B237 |
+| LA6 | Breaker B251 B252 B440; giant Telegraphed Charger B429 | Ma B254; Ru B267 B268; Sk B260 B261 B429 B590; Wa B263 B264 |
+| LA7 | Breaker B285; giants Heavy B613, Pack Flanker B347 B611 | Bo B302 B303 B305 B437; Ma B294 B295 B296 B298 B428; Ru B334 B428; Sk B314 B316 B317 B319; Wa B320 B321 B324 B325 B326 |
+| LA8 | Breaker B358 B359 B440 B666 | Bo B377 B378 B668 B669; Ma B368 B369 B370; Ru B406 B428; Sk B386 B388 B389 B391 B437; Wa B393 B394 B395 B397 |
+
+Signature tells with no hazard under the signature's name (17 asked, 1 met: Venom Spray B165): mine:
+Standing Stone B284. J2: Thorn Stakes B086, False Moorings B134, Chain Blast B651, Sun-Mirror Flank B170,
+Wall-Shatter Ricochet B223, Follow Her Through B292, Snag the Chain B376. SIGNS A: Bare-Wing Volley B098,
+Broken Hunt Count B100, Feeding Reach B139, Committed Landing B151, Sand-Plunge Collapse B197,
+Interruptible Frost Breath B230. SIGNS B: Pin the Shadow B333, Rails B404.
+
+The ends of loops (src/data/sound-ends.json): B358 (LA8 Titan's drum roll) has no hazard and will get none
+(the lying drum is the field's barrier, the rolling drum is neutral): I will send bossBeat B358 on the tick
+the push starts the roll and B359 or B666 on the tick it breaks, and have asked the sound agent to move the
+loop's ends to those two bossBeats. B314 is SIGNS B's, B368 is J2's.
+
+### STATED, not run
+
+- beats.ts imports `placeOf` from src/sim/boss/lords/beats.ts (L1's file, inside this module's folder): one
+  place of a hazard for both senders. If L1 moves it, tsc reddens and I take a copy.
+- escape-gems.test.ts l.124: `NEAR < pickup_reach_L` and each gem's `dist - r < reach`, as promised; it is
+  implied by l.114 and has no control of its own.
+
 ## J LOOSE DRUM: the stagger on the hit's tick, an open Titan open to the later end (Dec 3, 2026, 12:55 PM MT)
 
 Branch agent/boss, 700fbfc9 (the mend), 2a32314c (the merge of main), 7d4ecd27 (rule 10) and this report's commit on it. Holds main 470a8a74. A rule mover:
