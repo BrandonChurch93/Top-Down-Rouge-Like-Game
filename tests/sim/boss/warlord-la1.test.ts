@@ -168,22 +168,37 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
     expect(own(g).toppled).toBe(false);
   });
 
-  it('today\'s frame removes a body of the boss\'s at the end of its health: the standard has toppled all the same, and a new body stands when it is raised', () => {
-    const f = chief();
-    untilPhase(f, 'tell', 'call');
-    const first = standard(f);
-    // As src/sim/boss/index.ts deals it today: the health to nothing, then enemies.kill.
-    first.hp = 0;
-    first.gone = true;
-    first.targetable = false;
-    tick(f);
-    expect(own(f).toppled).toBe(true);
-    until(f, () => own(f).phase !== 'toBanner' && own(f).phase !== 'raise', 'the raising ends');
-    const again = standard(f);
-    expect(again.id).not.toBe(first.id);
-    expect(again.gone).toBe(false);
-    expect(again.hp).toBe(full(f));
-    expect(again.pos).toEqual(own(f).banner);
+  it('a standard another module removed (a kill that goes round the frame\'s hand for a part) is neither toppled nor filled: a new body stands on the role\'s next tick with the bar as it stood', () => {
+    // MEASURED Dec 3, 2026 in the real loop: the field's Powder Keg kills a part on screen (enemies.kill),
+    // and the body is out of the state before the role's next tick. Both ways a body can be gone are played.
+    for (const how of ['flagged gone', 'out of the state'] as const) {
+      const f = chief();
+      untilPhase(f, 'tell', 'call');
+      const first = standard(f);
+      strike(f, full(f) / 4);
+      tick(f);
+      expect(taken(f)).toBe(full(f) / 4);
+      // As enemies.kill leaves it: the health at nothing, the body gone.
+      first.hp = 0;
+      first.gone = true;
+      first.targetable = false;
+      if (how === 'out of the state') f.state.enemies.splice(f.state.enemies.indexOf(first), 1);
+      tick(f);
+      expect(own(f).toppled, how).toBe(false);
+      const again = standard(f);
+      expect(again.id, how).not.toBe(first.id);
+      expect(again.gone, how).toBe(false);
+      expect(again.targetable, how).toBe(true);
+      expect(again.pos, how).toEqual(own(f).banner);
+      expect(again.maxHp, how).toBe(full(f));
+      // The bar as it stood: the quarter it had lost, no more and no less.
+      expect(taken(f), how).toBe(full(f) / 4);
+      expect(isPart(f.fight, again), how).toBe(true);
+      // And it is struck on: the rest of the bar topples it.
+      strike(f, (3 * full(f)) / 4);
+      tick(f);
+      expect(own(f).toppled, how).toBe(true);
+    }
   });
 
   it('is a target only while it is planted: not before the first Call to Arms, and not while the Warlord holds it up in the Roar', () => {

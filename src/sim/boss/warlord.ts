@@ -934,8 +934,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * goes to the signature (`struck`), whose answer topples it. Its bar is empty while it lies and full the
    * tick it stands again (LA1 l.149 "Then the standard stands again with a full bar").
    * The frame lowers a part's health by a hit and never removes it (CONTRACT 3, B15; src/sim/boss/index.ts,
-   * `damage`). A standard another module removed all the same (a kill that goes round the frame) has
-   * toppled, and a new body is made the tick it stands again.
+   * `damage`). A standard another module removed all the same (a kill that goes round the frame: MEASURED
+   * Dec 3, 2026 in the real loop, the field's Powder Keg kills a part on screen) is made again on the role's
+   * next tick with the bar as it stood.
    */
   function tend(state: State, ctx: Ctx, fight: BossFight, body: Enemy, place: boolean): void {
     const own = warlordOwn(fight);
@@ -947,16 +948,16 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.standard = -1;
       return;
     }
-    if (part && !place) {
+    if (part && !part.gone && !place) {
       // What it lost since the last look: a hit counts while it is planted and stands (l.148).
-      const hp = part.gone ? 0 : Math.max(0, part.hp);
+      const hp = Math.max(0, part.hp);
       const dealt = own.standardHp - hp;
       if (dealt > 0) {
         if (own.planted && !own.toppled && own.phase !== 'beat' && spec.takes) {
           own.standardHp = hp;
           const fall = seams?.struck?.(state, ctx, fight, body, dealt, hp) ?? null;
           if (fall) topple(state, ctx, fight, fall.openS);
-        } else if (!part.gone) {
+        } else {
           part.hp = own.standardHp;
         }
       }
@@ -965,7 +966,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const up = own.planted && !own.toppled && own.phase !== 'start';
     if (!part || part.gone) {
       if (!up) return;
+      // A body lost while the standard stood keeps the bar as it stood: what removed it went round the
+      // frame's hand, so it neither fills the bar nor topples the standard.
+      const stood = own.standard >= 0 && !own.standardLay && own.standardHp > 0 && own.standardHp < spec.full;
       part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
+      if (stood) part.hp = own.standardHp;
       own.standard = part.id;
       own.standardHp = part.hp;
       own.standardLay = false;
