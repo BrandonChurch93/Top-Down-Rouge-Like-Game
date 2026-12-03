@@ -1,6 +1,9 @@
 // The pure parts of npm run picks: which comments are picks, where each ends, and the file made of them.
 import { describe, expect, it } from 'vitest';
-import { findPicks, groupOf, render } from '../../tools/picks.mjs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { FOLDERS, SAMPLES, findPicks, foldersInWords, gather, groupOf, render } from '../../tools/picks.mjs';
 
 describe('the comments that are picks', () => {
   it('takes a line comment that begins with the word and the comment lines that follow it', () => {
@@ -138,5 +141,61 @@ describe('the file made of the picks', () => {
     expect(text).toContain('- `src/sim/boss/index.ts` l.9: PICK: a');
     expect(text).not.toMatch(/20\d\d/);
     expect(text.endsWith('\n')).toBe(true);
+  });
+});
+
+describe('the folders read', () => {
+  const aPick = '// PICK (a made-up line): a made-up reading\n';
+  const tree = (files: Record<string, string>): string => {
+    const root = mkdtempSync(join(tmpdir(), 'picks-'));
+    for (const [path, text] of Object.entries(files)) {
+      mkdirSync(dirname(join(root, path)), { recursive: true });
+      writeFileSync(join(root, path), text);
+    }
+    return root;
+  };
+
+  it('reads tools/ beside the four folders, so the picks of the gate and of the capture are listed', () => {
+    expect(FOLDERS).toContain('tools');
+    const root = tree({
+      'src/a.ts': aPick,
+      'bots/b.mjs': aPick,
+      'pipeline/c.mjs': aPick,
+      'tests/d.test.ts': aPick,
+      'tools/gate.mjs': aPick,
+      'tools/lib/sum.mjs': aPick,
+      'tools/no-pick.mjs': '// the word PICK inside a sentence is no mark\n',
+      'kit/e.mjs': aPick,
+      'tools/out/f.mjs': aPick,
+      'tools/notes.md': aPick,
+    });
+    try {
+      const found = gather(root);
+      const withPicks = found.filter((f) => f.picks.length > 0).map((f) => f.path).sort();
+      expect(withPicks).toEqual(['bots/b.mjs', 'pipeline/c.mjs', 'src/a.ts', 'tests/d.test.ts', 'tools/gate.mjs', 'tools/lib/sum.mjs']);
+      expect(found.find((f) => f.path === 'tools/no-pick.mjs')?.picks).toEqual([]);
+      const text = render(found);
+      expect(text).toContain('## tools (1)');
+      expect(text).toContain('## tools/lib (1)');
+      expect(text).toContain('- `tools/gate.mjs` l.1: PICK (a made-up line): a made-up reading');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('leaves this tool and its own test out: their comments explain the mark and are no picks', () => {
+    expect([...SAMPLES].sort()).toEqual(['tests/tools/picks.test.ts', 'tools/picks.mjs']);
+    const root = tree({ 'tools/picks.mjs': aPick, 'tests/tools/picks.test.ts': aPick, 'tools/other.mjs': aPick });
+    try {
+      expect(gather(root).map((f) => f.path)).toEqual(['tools/other.mjs']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('names every folder read in the first lines of the file', () => {
+    expect(foldersInWords(['a', 'b', 'c'])).toBe('`a/`, `b/` and `c/`');
+    expect(foldersInWords(['a'])).toBe('`a/`');
+    for (const folder of FOLDERS) expect(render([])).toContain(`\`${folder}/\``);
   });
 });
