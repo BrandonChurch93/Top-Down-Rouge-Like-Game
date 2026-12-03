@@ -413,7 +413,6 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
   return inner.width > 0 && inner.height > 0 ? inner : rect;
 }
 
-/** Every address the register's pictures are loaded from, each once. */
 /**
  * The shape of a track's well as the painter lays it over the track drawn in `rect`: the track's own laying with
  * the well shape's picture in place of the track's, or null where the register gives the track no shape.
@@ -426,6 +425,7 @@ export function wellShape(register: KitRegister, piece: Piece | undefined, rect:
   return { ...laid, address: addressOf(mask) };
 }
 
+/** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
 export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
