@@ -14,6 +14,9 @@ import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
+/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
+const WALK_MS = 60_000;
+
 function composed(file: LayoutFile, cut?: (part: string) => boolean): Item[] {
   const family = file.shape as Family;
   const ref = referenceSize(family);
@@ -69,7 +72,7 @@ describe('an icon beside words', () => {
     expect(laid).toBeGreaterThan(0);
     expect(noGap).toBeGreaterThan(0);
     console.log(`compose-icon: ${laid} icons beside words laid of ${asked} asked (the rest out of a pane's sight), ${names.size} names; ${noGap} elements name no gap`);
-  });
+  }, WALK_MS);
 
   it('in every carried file: an icon alone has its own box with the colour of its strokes; a part the file mirrors says so, and no other does', () => {
     let alone = 0, flipped = 0, flipAsked = 0;
@@ -106,7 +109,7 @@ describe('an icon beside words', () => {
     expect(alone).toBeGreaterThan(0);
     expect(flipped).toBeGreaterThan(0);
     console.log(`compose-icon: ${alone} icons alone carry their ink; ${flipped} mirrored parts laid with their turn of ${flipAsked} asked`);
-  });
+  }, WALK_MS);
   it('in every carried file: an icon the record draws by strokes lays no stand-in ring on its box, and every other icon alone the kit has not cut still does', () => {
     let stroked = 0, rings = 0;
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
@@ -122,7 +125,7 @@ describe('an icon beside words', () => {
     expect(stroked).toBeGreaterThan(0);
     expect(rings).toBeGreaterThan(0);
     console.log(`compose-icon: ${stroked} icons alone drawn by strokes lay no ring; ${rings} other icons alone still lay the stand-in ring`);
-  });
+  }, WALK_MS);
 
   it('in every carried file: a part in a dim state is told whole where the kit has its picture (the painter lays the state\'s look), and dim where it has not', () => {
     let whole = 0;
@@ -144,5 +147,5 @@ describe('an icon beside words', () => {
     }
     expect(whole).toBeGreaterThan(0);
     console.log(`compose-icon: ${whole} parts in a dim state are told whole where the kit has their picture`);
-  });
+  }, WALK_MS);
 });

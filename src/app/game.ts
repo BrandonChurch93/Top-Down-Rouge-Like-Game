@@ -291,6 +291,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (key === composedKey) return;
     composedKey = key;
     composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well });
+    // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
+    // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
+    const late = widthsOwed();
+    if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
   }
 
   /** The list that scrolls under a point of the canvas, if one stands there. */
