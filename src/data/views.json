@@ -907,6 +907,18 @@
       "unit": "s",
       "value": 18
     },
+    "mutation_carried_stage": {
+      "raw": "Carry one matching weapon to show stage 1,",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "mutation_final_stage": {
+      "raw": "fuse matching parent element(s) for stage 3.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
     "mutation_ranked_stage": {
       "raw": "take a matching weapon to rank 3 for stage 2,",
       "readFromProse": true,
@@ -1005,6 +1017,12 @@
       "readFromProse": true,
       "unit": "L",
       "value": 0.6
+    },
+    "w_bell_chain_jump_later_s": {
+      "raw": "| bell | 0.25 | 0.1 | 0.4 | The bell tolls over the knight for 0.25 s, then every bolt lands at once and is live 0.10 s. Evolved chain jumps land 0.08 s later.",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.08
     },
     "w_bulwark_wave_from_L": {
       "raw": "| bulwark | 0.1 | 0.3 | 0.4 | The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;",

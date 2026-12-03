@@ -662,6 +662,18 @@
         "line": 646,
         "words": "The 18 s `lesson_beat_s` reserves"
       },
+      "mutation_carried_stage": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"Carry one matching weapon to show stage <n>,\" (pipeline/views.where.tsv line 50)",
+        "line": 140,
+        "words": "Carry one matching weapon to show stage 1,"
+      },
+      "mutation_final_stage": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"fuse matching parent element(s) for stage <n>.\" (pipeline/views.where.tsv line 51)",
+        "line": 140,
+        "words": "fuse matching parent element(s) for stage 3."
+      },
       "mutation_ranked_stage": {
         "file": "game-plan/BALANCE-build.md",
         "how": "number 2 of 2 of the plan's words \"take a matching weapon to rank <n> for stage <n>,\" (pipeline/views.where.tsv line 48)",
@@ -760,6 +772,13 @@
         "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",
         "line": 157,
         "words": "Travelling bands are 0.6 L thick unless the card says otherwise"
+      },
+      "w_bell_chain_jump_later_s": {
+        "agreesWith": "setting:w_curse_jump_gap_s",
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"| bell |<cells>Evolved chain jumps land <n> s later.\" (pipeline/views.where.tsv line 49)",
+        "line": 135,
+        "words": "Evolved chain jumps land 0.08 s later."
       },
       "w_bulwark_wave_from_L": {
         "file": "game-plan/BALANCE-weapons.md",

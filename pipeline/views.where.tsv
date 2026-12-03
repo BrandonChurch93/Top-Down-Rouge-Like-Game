@@ -46,3 +46,6 @@ w_lance_far_past_L_evolved	BALANCE-weapons.md	(share): Sunderlance's line past <
 w_bulwark_wave_from_L, w_bulwark_wave_grows_from_s, w_bulwark_wave_grows_to_s	BALANCE-weapons.md	| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;	
 f_unbroken_couched_lane_L, f_unbroken_far_past_L	BALANCE-weapons.md	Couched lane <n> L, half damage past <n> L, pierce all.	
 mutation_ranked_stage_rank, mutation_ranked_stage	BALANCE-build.md	take a matching weapon to rank <n> for stage <n>,	
+w_bell_chain_jump_later_s	BALANCE-weapons.md	| bell |<cells>Evolved chain jumps land <n> s later.	setting:w_curse_jump_gap_s
+mutation_carried_stage	BALANCE-build.md	Carry one matching weapon to show stage <n>,	
+mutation_final_stage	BALANCE-build.md	fuse matching parent element(s) for stage <n>.	

@@ -190,6 +190,11 @@ describe('the numbers the plan writes only in its prose, by name', () => {
     expect(proseNumber('f_unbroken_far_past_L')).toBe(proseNumber('w_lance_far_past_L_evolved'));
     expect(proseNumber('mutation_ranked_stage_rank')).toBeLessThanOrEqual(settingNumber('rank_cap'));
     expect(Number.isInteger(proseNumber('mutation_ranked_stage'))).toBe(true);
+    expect(proseNumber('mutation_carried_stage')).toBeLessThan(proseNumber('mutation_ranked_stage'));
+    expect(proseNumber('mutation_ranked_stage')).toBeLessThan(proseNumber('mutation_final_stage'));
+    expect(provenance.mutation_carried_stage!.line).toBe(provenance.mutation_ranked_stage!.line);
+    expect(provenance.mutation_final_stage!.line).toBe(provenance.mutation_ranked_stage!.line);
+    expect(proseNumber('w_bell_chain_jump_later_s')).toBe(settingNumber('w_curse_jump_gap_s'));
     expect(numbersOf(provenance.mutation_ranked_stage_rank!.words)).toEqual([proseNumber('mutation_ranked_stage_rank'), proseNumber('mutation_ranked_stage')]);
   });
 });
