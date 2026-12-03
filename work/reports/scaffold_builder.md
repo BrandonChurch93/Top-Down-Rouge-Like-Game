@@ -1,5 +1,28 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B 3B LINE on main d2f4fe5b (T30): merged, Dec 3, 2026
+
+Written Dec 3, 2026, 9:17 AM MT. `agent/signs-b` = `agent/saves`: 80ad6885 merged with main d2f4fe5b (merge
+498ab32b, no conflict, trailer on the merge). No file of mine changed but this report, so no new sha is
+mailed; 80ad6885 stays the rev listed for t31.
+
+MEASURED on the merged tree (runs niced, one at a time):
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/save/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 152 files, 2737 passed, 11 skipped, 11 todo, 0 failed.
+  `npm run build` 0.
+- `node tests/core/context-page-check.mjs` 15 lines ALL PASS; `node tests/app/save/page-check.mjs` 20 lines
+  ALL PASS; `node tests/app/save/hidden-page-check.mjs` 11 lines ALL PASS; K1's
+  `node tests/doorways/lost-context-check.mjs` 17 lines and `lost-context: PASS` (one run; on main 7fcf9876
+  alone it failed 3 of 3 on two lines, see the section of 7:37 AM MT below). Logs kept whole.
+- Hazard.shape on the landed main is still a `Shape` (src/sim/contract/types.ts l.743); my two readers take
+  `AnyShape` since 80ad6885.
+- A correction of the section below, a count mailed wrong at 8:13 AM MT and corrected by mail at once: of
+  the 56 tsc lines under the widening, src/sim/boss/lords/ holds 6 (archon.ts, beats.ts, frame.ts, late.ts,
+  queen.ts, vane.ts), tests/sim/boss/lords/ 45, tests/bots/policy.test.ts 2, bots/policy.ts,
+  src/sim/boss/runner-la2.ts and src/sim/enemies/hand.ts one each.
+- NOT RUN: the whole `npm test`; `npm run mathcheck`, hostcheck and `npm run seams` on this tree.
+
 ## SIGNS B: the box in LA8's reader of a live mark (the 3B line), Dec 3, 2026
 
 Written Dec 3, 2026, 8:10 AM MT, on J2's mail of 7:53 AM MT (rev bda85a14 of agent/boss-2). Stands on main
