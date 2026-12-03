@@ -2,6 +2,15 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 3:22 AM MT: PACKS on t22, holds fa0ae7a1
+
+Main fa0ae7a merged at cf374df with no conflict; no file of mine moved. MEASURED on cf374df: `npm test` exit 0;
+240 files, 239 passed, 1 skipped; 3226 tests, 3184 passed, 0 failed, 42 skipped; tsc exit 0 inside it;
+`npm run build` exit 0; `npm run packs` PASS, 43 of 43; the picture ledger and `app-wordings.json` current.
+The three browser checks were NOT run again on this tree (last PASS on 15be0c8).
+The lead (3:13 AM MT): the three picks of the last mail stand; `run.ctrl.lost_body`'s wording is Brandon's to give.
+Next: the wiring in files that exist, with G and with the save's agent, a mail each.
+
 ## Dec 3, 2026, 3:12 AM MT: PACKS green, holds d8ad8b5b (batch 1, DV15)
 
 Branch `agent/packs`, main d8ad8b5 merged at 7eb455a with no conflict. `src/data/MANIFEST.json` was not moved by me.
