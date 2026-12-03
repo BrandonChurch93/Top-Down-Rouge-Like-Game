@@ -1,7 +1,83 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+
+## MARKS 6 (Dec 3, 2026, 7:05 to 8:00 AM MT): main 7fcf9876 merged; the fault of the look `entry` cured; PICKS 1 to 7 by the data's names; the dev page after the app's boot
+
+Branch `agent/world-marks`, rev 9a07a7f0; the commit after it holds only this report.
+
+- THE FAULT OF MAIN 7fcf9876 (the lead's mail of Dec 3, 2026, 7:50 AM MT; F's measure: the picture throws
+  "The marks have no shape "entry" (warning 0, look "entry")" in the Giant Boar Raider's War Cry). Main holds
+  MARKS 4's paint.ts, which has no case for the look `entry` that SCENE 21 lays (my own R27). The cure:
+  1. THE CASE: in MARKS 5 02395e5a already (the row `warning` lays the look `entry` as the neutral entry cue
+     before any shape is asked), and here.
+  2. THE TEST (tests/world/marks/marks.test.ts, "every look the scene can lay on a mark has a case and
+     draws"): for each row of MARK_ROWS, every look and form of the scene's own list
+     (src/scenes/level/table.ts, `casesOf(kind)`; none typed by me) is painted on a recording sink: it
+     must not throw, must lay something, must not be in `unknownLooks()`, and `cardOf` must not throw for
+     it. The kind `ring` has no list of the scene's (casesOf answers its "no such look"): it is asked for
+     the one look my row registers. NOT RUN against main's paint.ts (it has no `unknownLooks`); by reading,
+     main's `warning` throws on the test's entry mark of size 2.
+  3. NEVER THROWN AWAY: `hazard` and `warning` paint through `cardFor`: a look with no case is drawn as the
+     mark's plain shape (a circle of the item's size at its place, as a danger mark) and said once a look by
+     `console.warn`; `unknownLooks()` lists them. `cardOf` still throws: it is what the test asks. Test: "a
+     look nobody knows never throws the picture away".
+  NOT CURED HERE, STATED: two more places of my folder can throw at paint time: `dangerPalette(name)` for a
+  palette word of the sink that the plan's table does not hold (numbers.ts), and `face(style)` of field.ts
+  for a style with no plain colour. Both read the data, not the scene; they come in the next rev.
+- MAIN MERGED: 7fcf9876 (T29; bb841bf9). Never rebased, never forced.
+- PICKS 1 TO 7 ARE NAMES OF THE DATA NOW (8adad810; DV18 c56a8316, kit/REQUESTS.md R31): numbers.ts reads
+  `mark_fill_from_pct`, `mark_fill_release_pct`, `highlight_dark_rim_add_pt`, `highlight_mark_fill_add_pct`,
+  `core_stroke_strength`, `danger_border_L`, `pale_edge_dark_share`, `pale_edge_min_pt`,
+  `front_surround_min_px`, `cone_arc_side_deg`, `cone_front_from/run/of`, `disk_front_from/run/of` by
+  `proseNumber`, and the two neutral colours by `settingWord`. They are picks no more: 13 PICKS stand. The
+  surround's floor is `front_surround_min_px` x `sink.pixelL` (device pixels, as the plan words it); the
+  setting's own width is above it at the wide window, so no picture of that window changes by it.
+- THE SCENE'S WORDS OFF THE CONTRACT (9e4cdbd1; SCENE 21 on main): `liveAt`, `endAt`, `highlightAttacks`,
+  `markPalette`, the kind `health` and the look `entry` are read as the contract names them; seam.ts keeps
+  `wash` alone (SCENE 22, not on main). The old reading of an entry mark (a circle of the rider's body
+  radius) is taken away.
+- THE DEV PAGE AFTER THE APP'S BOOT. Since T29 the app itself calls the world's door at boot (R8) and the door
+  names the marks each time. MEASURED on main 7fcf9876 with MARKS 5's dev page: the "bare" floor of the
+  contrast screen held every mark (0 pixels differ from the marked still). Cure: `dev/after-boot.ts` (a hook
+  on the setting of `window.game`, no clock); `--bare` names its empty painters after the boot; the stand-in
+  ground is made by holding the packs back (their pack.json is answered with no JSON; nothing is logged);
+  `--stand-ins` takes the marks' rows back after the boot; `--painted` is the game's own page. proof.mjs
+  now stops if a bare still equals its marked one byte for byte. install.ts, install-painted.ts and
+  install-field.ts are removed (the app does what they did).
+- A CORRECTION OF MARKS 5: its pair "on the stand-in ground" showed the SCENE'S stand-in marks, not mine
+  (proof.mjs asked still.mjs for `--stand-ins`). The pair of this rev shows my marks on the stand-in ground.
+- THE PROOF, of my own ride on main 7fcf987 (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`; 19
+  files by MADE.txt): the accent pair is made by proof.mjs on main (first live step 40087 beside 40088;
+  MEASURED places of the pale #FF9EB5 in the cut: 2,918 and 926); the field pair is the game's own page
+  (painted number and health mark at step 40047, box picked by eye, beside the stand-in page). The three
+  field files of the trial pack are removed; the four pairs of the ruled edge and fill (ride 1f6cef35) stay
+  as a record.
+- IN THIS RIDE the first Breaker Charge is laid beside the boss's ring: its lane is short (MEASURED: the
+  rules' capsule is 0.81 L between its ends, radius 0.8 L; the later two are 4.96 L and 4.17 L). The lane's
+  pair, the four windows and the clip show that short lane. proof.mjs now picks the longest lane ticks.mjs
+  lists; the proof is NOT made again with it yet.
+- MEASURED on 9a07a7f0, the quick list (the whole `npm test` was NOT run on this rev: the lead's mail of
+  7:30 AM MT leaves it to the owner, and the rev was asked by 8:05): `npx tsc --noEmit` clean;
+  `npx vitest run tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/doorways/rights.test.ts tests/world/index.test.ts`: 6 files passed, 149 tests passed, 0 failed, 0
+  skipped (the marks' own: 3 files, 128 passed); `npm run build` exit 0: dist/ holds 2,536 files,
+  67,976,422 bytes. `npm run mark-floor -- --check`: `PASS LA1: dark edge 3397 px, pale edge 1616 px; 10th
+  percentile 3.94:1 in colour, 3.95:1 in grey (at least 3); 98.9% of the dark edge has its pale edge within
+  12 px (at least 95%)`; `PASS LA8: 6.27:1, 6.25:1; 100.0%`; `PASS 2 pairs, 2 measured, 2 passed; not in the
+  list: LA2; 0 faults`. `npm run marks`: `PASS 195 pictures read of this tree (185 named by a row of
+  ASSETS.md, 10 with no row); 144 with a block, 51 with none, 0 not read`.
+- A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md; no number): the short lane reads as a box about the ogre
+  and not as a path; the lane's wash lies over the ruined pillar inside it; the lane's corner lies over the
+  boss's ring; the painted number over the ogre is faint against the grass in its last steps; the health
+  mark's gold ends and the gold number are one family of colour over one body.
+- THE ROUND ENDS OF A SWEPT SHOT'S LINE (the lead's mail of 7:55 AM MT): the painter can lay a lane round
+  at both ends (the card's `square: false`: a capsule as wide as the disk, a radius past each end); no rev
+  does it for a swept shot, because the item says nothing of the printed shape: a charge's lane and a swept
+  shot's line both come as `hazard`, look `capsule.<class>`. Next rev: see NOT DONE.
+- NOT DONE: the whole `npm test`; the round ends by a word of the item; the proof with the longest lane; the
+  two other throws named above; SCENE 22's wash acts when it is on main.
 
 ## MARKS 5 (Dec 3, 2026, 5:40 to 7:05 AM MT): main b636686e merged, the proof on my own ride, the seam to come
 
