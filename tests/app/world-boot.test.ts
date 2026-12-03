@@ -4,7 +4,7 @@
 // false and the game plays on its stand-ins as before. The door here is a fake that keeps what it was asked.
 import { describe, expect, it } from 'vitest';
 import { choicesOf, createStore } from '../../src/app/store';
-import { installOfWorld, noWorld, WorldBoot } from '../../src/app/world';
+import { failedPacks, installOfWorld, noWorld, WorldBoot } from '../../src/app/world';
 import type { Install } from '../../src/app/world';
 import { levels, settingWord } from '../../src/data/index';
 import { composed, makeCore, stepTo } from './helpers';
@@ -97,6 +97,25 @@ describe('WORLD BOOT: the one install, the land entered and left', () => {
       stepTo(core, 'level_up');
       expect(composed(core).controls.some((c) => c.id === 'card:0')).toBe(true);
     }
+  });
+});
+
+describe('WORLD BOOT: a pack that fails to load', () => {
+  it('answers false, the level begins on stand-ins, and each fault is a line of the page\'s stand-ins list', async () => {
+    const faults: string[] = [];
+    const install: Install = () => ({
+      ready: Promise.resolve(false),
+      enter(level) { faults.push(`the pack of ${level} did not load`); return Promise.resolve(false); },
+      leave: () => {},
+      faults: () => faults,
+    });
+    const world = new WorldBoot(install);
+    expect(failedPacks(world.report())).toEqual([]);
+    expect(await world.begin(FIRST)).toBe(false);
+    expect(world.report()).toMatchObject({ level: FIRST, entering: false, painted: false, faults });
+    const lines = failedPacks(world.report());
+    expect(lines.length).toBe(faults.length);
+    expect(lines[0]!.what).toContain(faults[0]);
   });
 });
 

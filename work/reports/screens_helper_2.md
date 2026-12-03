@@ -6,6 +6,142 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### f375f460 (3:25 to 3:36 AM MT, trial 14): SCREEN remap_keys, TURN (Store, Outfitter, Stable), SETTINGS 125/150
+
+Holds origin/main fa0ae7a1 (T22), origin/agent/screens 41445866 and the walk's four files of agent/capture
+47ac0ba7, all merged or taken with no conflict.
+
+- MEASURED, trial 14, a worktree of f375f460 (`/tmp/trial`), 3:25 to 3:36 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 267 files passed, 1 skipped; 3,667 tests passed, 0 failed, 42 skipped.
+  `npm run build` exit 0. `node tests/app/page-check.mjs stills bound only=<screen>`: store 32 PASS, 0 FAIL,
+  exit 0; settings 32 PASS, 0 FAIL, exit 0; remap_keys 30 PASS, 2 FAIL, exit 1.
+- The 2 FAIL of remap_keys are the two phone windows: "0 screen moments shown by id and moment". The composed
+  source of remap_keys has files for the computer and the iPad only (18 files a Text size, none for a phone),
+  and the check asks for one moment at least in every window. Wide: 9 moments shown, each bound with no
+  fault; iPad the same. The check is G's (`tests/app/page-check.mjs` l.72): told G, my pick is a NOTE where a
+  screen has no file for a window. Not part of `npm test`.
+- MEASURED, trial 13 (on 1b68a5a1, before the walk's files; it held 83c5599a): `npm test` exit 1, 259 files,
+  258 passed, 1 failed (the walk's test below); 3,553 passed, 1 failed, 33 skipped; build exit 0; page-check
+  outfitter 32 PASS, stable 32 PASS, store 32 PASS, settings 32 PASS, each 0 FAIL; remap_keys as above.
+- LOOKED AT (3:25 AM MT), one sheet of four wide bound stills of trial 13: `remap_keys/capture` (the prompt
+  over the dimmed list), `controller_caps_playstation` (the two marks drawn in the legend's caps),
+  `remap_keys/swap` (the two swapped rows on their plates), `store/preview_turned`.
+- SEEN once, not mine: `tests/ui/binders/codex_bestiary.test.ts` (screens_helper_3's) timed out at its 5 s
+  limit in a run of `tests/ui/binders/` beside trial 13; green in trial 14 alone.
+
+THE WALK'S RED, AND HOW IT ENDED. Mailed as a blocker at 3:06 AM MT; the lead ruled at 3:12 (a composed
+moment neither list names is a marked row of the walk; nothing weakened); the capture owner mended it in
+agent/capture 47ac0ba7 and said at 3:24 to take four files byte for byte. f375f460 is that and no more:
+`tools/lib/walk-list.mjs`, `tools/walk.mjs`, `tests/capture/walk.test.ts`, `tests/capture/walk-record.test.ts`,
+MEASURED equal to origin/agent/capture (`git diff --stat`, no line). They are not mine; G's WORLD BOOT 2
+takes the same four. What the red was:
+`tests/capture/walk.test.ts`, "sets the
+composed screens against the plan's two lists" (l.131 to l.135), asks that every moment a carried folder
+holds is a moment `src/data/ui/screens_menus.json` names for the screen. The composed source of remap_keys
+holds nine moments; the plan's list holds six. Not named by the plan: `capture_pad`,
+`controller_caps_playstation`, `controller_caps_nintendo`. G's carry (`src/ui/carry-screen.mjs`) takes a
+folder whole and CARRY.json is not mine, so I cannot leave the three out; the walk test is the capture
+owner's. My pick: the walk test lists such moments (as it lists `unplanned` screens) and does not fail.
+
+#### CUT 1 of G's mail of 2:53 AM MT: remap_keys carried (43324976), its binder and reducer (b1847301)
+
+- `node src/ui/carry-screen.mjs remap_keys`: `src/ui/layouts/remap_keys/` (9 moments, 54 layouts with the
+  two larger Text sizes), `src/ui/carry/remap_keys.json`. MEASURED (the five files fit, fit-measure, carry,
+  carry-screen, touch): 99 passed, 1 skipped; remap_keys 2,712 words measured, 0 misfits; 12 pictures
+  measured by box, 0 faults.
+- LENT changes in G's files, all in 43324976, as G's mail allows ("say which lines ... or lend: your pick"):
+  `tests/ui/fit.test.ts` (an element whose whole word is marks the face lacks is a picture drawn by code:
+  measured by its box, counted apart), `tests/ui/fit-measure.test.ts`, `tests/ui/fit/face-widths.json`
+  made again by `face-widths.py` (eight marks more; the face holds the four arrows, the square and the
+  triangle; it lacks the cross and the circle; no width of before changed).
+- The two picture caps, for G's PICK comment: elements `cap ✕` and `cap ○`, children of `key legend`, in
+  `controller_caps_playstation_<computer|ipad>[_t125|_t150].json` (12 caps in 6 files).
+- `src/ui/binders/remap_keys.ts`, `screens = ['remap_keys']`:
+  - `RemapView { device, keys, prompts, listening, swapped }`. **The field that says "listening for
+    <action>" is `view.listening`: `{ action, slot } | null`.** The inputs call `heard(view, key)`.
+  - `viewOf(bindings, was?)`: the open list and the listening slot stay; a swap is read off the bindings
+    (exactly two actions of the open list changed since the view before); with nothing changed the marks
+    stay; a press takes them off.
+  - `press`: a slot (`slot:<action>:<n>`) starts listening (stay); while a slot listens only CANCEL and
+    Back are taken (stay, closed); Back at rest is null (the screen is left); RESET TO DEFAULTS is the deed
+    `{ type: 'reset', device }` then stay; a tab is a stay on the other device, null on the open one.
+  - `heard(view, key)`: the deed `{ type: 'bind', device, action, slot, key }` then stay; the key the slot
+    holds already closes the prompt with no deed; null at rest.
+  - `bind`: with no view the file stays as composed, with its slot controls set. With a view: the sibling's
+    whole list where the device or the family of caps differs; the prompt of `capture` / `capture_pad` with
+    the action's key as its head; each key on the composed cap of the same word; a swapped pair on the
+    composed selected plates.
+- Rows come from `planTable('GAME-PLAN-settings')` (the key table) and `settings.json`; no key is typed.
+- PICKS (2, marked in the code): 23. `viewOf`: with no view before, the list is the keyboard's
+  (GAME-PLAN-settings.md l.309). 24. `capFor`: a key no composed cap bears is shown on the square cap where
+  it is one mark, else on the widest composed cap of the device (the lead's ruling of 1:37 AM MT; l.303
+  names no list of the keys a slot may hold). Its fit is OWED to a test over the keys the inputs can hand.
+- MEASURED teeth (`tests/ui/binders/remap_keys.test.ts`, 13 tests): the head's box not widened, 1 red; the
+  caps not laid, 3 red; the list pressed under the prompt, 1 red.
+- NOT DONE / OWED:
+  - "clear": no composed control and no plan line gives a slot a way to be emptied; not bound.
+  - The swap on a clash is the save's to make: which actions share a screen is in no data view, and the
+    defaults themselves repeat keys (`S` is move_down and skip; `LB` is hold and previous_tab). The binder
+    shows a swap once the bindings show it.
+  - No composed keyboard list with tabs and no controller list without; the key legend's show and hide by
+    the attached device is not bound.
+  - The iPad `key_caps` file is laid with the legend (its rows stand lower): a sibling of it is not a
+    like-for-like list.
+
+#### CUT 2 of G's mail: Turn left / right on the Store, the Outfitter and the Stable (de4a56f2)
+
+- `src/ui/binders/g2/turn.ts`: `TURN { left: 'turn_left', right: 'turn_right' }`, `turnStepDeg()`,
+  `turnOf(view)`, `turned(turn, control)`, `turnView(view, control)`, `TURNED`, `turnedOn`, `showTurn`.
+- What turns and by how much, STATED by the plan: GAME-PLAN-settings.md, the table of bindings by screen,
+  the row "Store, Outfitter, Loadout, Stable | Turn the plinth": "tap the two curved gold arrows (45 deg per
+  tap)", "`[` and `]` (or `J` and `L`) step 45 deg left/right", "`LT` and `RT` step 45 deg left/right". The
+  step is read by name (`proseNumber('reduce_motion_plinth_snap_deg')`); the test reads the row itself and
+  holds the data's number against every step the row names.
+- `turn?: number` on `StoreView`, `OutfitView`, `StableView`: degrees to the right of the front; absent is
+  the front. `press` gives a stay with the turn stepped; `viewOf` keeps `was.turn`.
+- PICK 25 (`turned`; the row names the step, not what a turn is counted from nor whether a pick or a tab
+  sets it back): counted to the right of the front, round and round; kept through a pick and a tab, so the
+  same press the other way undoes it. The easiest to undo: one optional field, no deed.
+- What the composed files can show: the Store alone has a composed moment of a turn (`preview_turned`: the
+  element `PLACEHOLDER TURNED` in the picture's place; the art of a turned figure is owed). The Store's
+  binder lays that stand-in while the turn is not the front, and the picked thing's picture at the front.
+  With no sibling at hand the file stays.
+- NOT DONE / OWED: the Outfitter and the Stable have no composed moment of a turn: the field is held and
+  nothing is shown. The arrows are not drawn on the Store's weapons tab (`tab_weapons`, `new_badge`,
+  `weapons_found_none`), nor on `focus_tab_stock_buy` and `preview_turned` of the sideways phone (STATED by
+  the files; `preview_turned_sideways_phone` still holds the stand-in).
+- MEASURED (`tests/ui/binders/g2-turn.test.ts`, 7 tests, and the three screens' tests: 77 passed). Teeth,
+  one change at a time: the step read from the wrong name, 1 red; the stand-in never laid, 1 red; left
+  turning right, 4 red.
+- `turn_left` / `turn_right` are off the DEAD lists of the three screens' tests.
+
+#### Settings at 125% and 150% (64fced3d), the lead's mail of 2:42 AM MT
+
+- The mend the lead asked for (the forced Screen shake row takes the sibling moment's whole list: box,
+  height, every row) was already in 43281f22. New in 64fced3d is its test at each larger Text size, a
+  window family at a time: Reduce Motion going active lays the forced moment's whole list, read against the
+  composed file; no row stands on the row under it; every word of every row fits its room; and the one row
+  alone WOULD stand on the row under it (the test holds that too, so it cannot pass by doing less).
+- Teeth, MEASURED when the test was written (my notes of that run; not run again for this report): four
+  changes of the binder, one at a time, each red.
+- PICK 21 revised (l.93; the lead's ruling of 1:37 AM MT): where a list has no composed forced row, the
+  plain row is dim, at none, its value in its own form. The words `menu.settings.shake_reduced` are not
+  laid there: MEASURED then by the fit test's judge (my notes of that run), they misfit the value box in all 18 such files (iPad at
+  100%: 185.8 wide in a box of 58). OWED: a composed forced row for those lists.
+- The lead's Q2: the pick stands (the app sets Flashing to Reduced when Reduce Motion goes active; the
+  binder shows what it is given; the settings table, L93).
+- Trial 11 on 64fced3d, MEASURED: `npm test` exit 0, 221 files passed, 3,072 passed, 0 failed, 34 skipped;
+  build exit 0; `page-check stills bound only=settings` 28 PASS, 0 FAIL. It does not hold d8ad8b5b.
+
+#### Kept from the save's Account (402378a2), and the road of c37771d1 (1b68a5a1)
+
+- `src/ui/binders/g2/account.ts`: the fields of `Kept` are typed from `Account` and `Receipt` of
+  `src/app/save/account` by `import type` (the one import of src/app under src/ui/binders; no value import).
+  `run`, `revealed`, `fresh` stay holes until agent/saves 0d51742 is on main.
+- `g2/view.ts` reads `ctx.view` with no cast. `back` now goes to the reducer first: none of my eight
+  screens holds a panel or a pick that closes, so each answers null (the screen is left); remap_keys
+  answers a stay while a slot listens. The DEAD lists' reason for `back` says so.
+
 ### 43281f22 (2:30 AM MT): G's cut of 2:16 AM MT: CUT A the Settings' rows, CUT B the view of the road
 
 - Holds origin/agent/screens 9192ba96 and origin/main d3960359, both merged (no conflict).
