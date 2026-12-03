@@ -19,7 +19,7 @@ import type { BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
-export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'charge' | 'smash' | 'quake' | 'twin';
+export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'ram' | 'wallbreaker' | 'charge' | 'smash' | 'quake' | 'twin';
 
 /** Where the boss stands in its loop. */
 export type BossPhase =
@@ -38,6 +38,8 @@ export type BossPhase =
   | 'wallStun'
   /** A Pounce Chain (card G2): landed from a lunge, it crouches until the next lane's tell is over. */
   | 'crouch'
+  /** A Wall Breaker (card G3): the run is over and the ram is driven into the ground; the end ring hurts. */
+  | 'slam'
   /** An opening the rider earned by the land's signature (breaker.ts, BreakerSeams.earned): open, in place of the rest. */
   | 'earned'
   /** The beat of the land's signature after an attack (breaker.ts, BreakerSeams.after): it stands, closed, and nothing of it hurts. */
@@ -83,6 +85,8 @@ export type BossOwn = {
   chain: LungeTold[];
   chainAt: Tick;
   chainOff: boolean;
+  /** A Wall Breaker (card G3): the id of the hazard of its end ring, -1 where none is laid. */
+  endRing: number;
   /** A Quake Stomp: the middle of its gap, in radians, locked with the tell (the way-out check may turn it). */
   gapMid: number;
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
@@ -173,6 +177,8 @@ function attackOf(kit: Kit, attack: AttackName): AttackTimes {
     case 'warcry': return kit.giant.warcry;
     case 'cutin': return kit.giant.cutin;
     case 'pounce': return kit.giant.pounce;
+    case 'ram': return kit.giant.ram;
+    case 'wallbreaker': return kit.giant.wallbreaker;
     case 'charge': return kit.breaker.charge;
     case 'smash': return kit.breaker.smash;
     case 'quake': return kit.breaker.quake;
@@ -1098,12 +1104,12 @@ function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boole
 
 /** A giant's inherited move (ENEMIES-bosses.md l.610 to l.613, the table's second column). */
 function inheritedOf(own: BossOwn): AttackName {
-  return own.giant === 'Pack Flanker' ? 'cutin' : 'hook';
+  return own.giant === 'Pack Flanker' ? 'cutin' : own.giant === 'Charger' ? 'ram' : 'hook';
 }
 
 /** A giant's added attack (the same table's third column). */
 function addedOf(own: BossOwn): AttackName {
-  return own.giant === 'Pack Flanker' ? 'pounce' : 'warcry';
+  return own.giant === 'Pack Flanker' ? 'pounce' : own.giant === 'Charger' ? 'wallbreaker' : 'warcry';
 }
 
 /** The plain attack of a role, which aims at the knight and whose safe ground is a sideways step (l.145). */
@@ -1243,22 +1249,77 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
 }
 
 /**
- * The When of the Giant Cut-in in an inherited slot (ENEMIES-behaviours.md l.152 "Try from 1.05 to 2.40 L
- * on a clear flank with a safe route"): the rider is in its range, the lane that would lock on this tick has
- * a run (lungeFrom), and the way-out check holds for it (l.39, Keep a way out). A check that fails in an
+ * The When of a giant's inherited lunge in its slot: the Giant Cut-in (ENEMIES-behaviours.md l.152 "Try from
+ * 1.05 to 2.40 L on a clear flank with a safe route") and the Giant Ram (l.227 "from 1.65 to 4.50 L with a
+ * passable straight path and safe route"): the rider is in its range, the lane that would lock on this tick
+ * has a run (lungeFrom), and the way-out check holds for it (l.39, Keep a way out). A check that fails in an
  * inherited slot is a When that does not hold (the manager's ruling of Dec 2, 2026, 10:43 PM MT, Part 1
  * point 3), as for the Giant Hook.
- * PICK (the card, When): the range is measured from centre to centre, as the Giant Hook's is.
+ * PICK (the cards, When): the range is measured from centre to centre, as the Giant Hook's is.
+ * PICK (l.227 "a passable straight path"; no line says how long): as the Cut-in's clear flank, a run of at
+ * least one tick of the lunge; the lane is then as long as the wall and the solids leave it.
  */
-function cutinHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 'cutin' | 'ram'): boolean {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
-  const c = kit.giant.cutin;
+  const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
   if (away < c.fromL || away > c.toL) return false;
-  const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, cutAim(state, kit, own, boss));
+  const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
   return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeTold(c, l)));
+}
+
+/**
+ * The aim a giant's lunge locks as its tell starts: the Giant Cut-in's at the capped lead point (cutAim);
+ * every other at the rider (the Giant Ram, ENEMIES-behaviours.md l.205 "no turning during the tell" of its
+ * regular; cards G2 and G3).
+ */
+function lungeAim(state: State, kit: Kit, own: BossOwn, boss: Enemy, move: AttackName): number {
+  return move === 'cutin' ? cutAim(state, kit, own, boss) : aimOf(own, boss, state.rider.pos);
+}
+
+/** True for the attacks of a giant in which its body travels a told lane. */
+function isLunge(attack: AttackName | ''): attack is 'cutin' | 'pounce' | 'ram' | 'wallbreaker' {
+  return attack === 'cutin' || attack === 'pounce' || attack === 'ram' || attack === 'wallbreaker';
+}
+
+/**
+ * The When of the Wall Breaker (card G3, ENEMIES-bosses.md l.647 "the rider is 3 L or more away").
+ * PICK (the card, When): the range is measured from centre to centre.
+ */
+function wallBreakerHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
+  return dist(state.rider.pos, boss.pos) >= kitFor(state, ctx).giant.wallbreaker.fromL;
+}
+
+/** The end ring of a Wall Breaker's lane (card G3, l.648 "ending in a Landing ring ... of radius 2 L"). */
+function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: number }): Shape & { kind: 'circle' } {
+  const end = along(l, l.travel);
+  return { kind: 'circle', x: end.x, y: end.y, r: kit.giant.wallbreaker.ringR };
+}
+
+/**
+ * A Wall Breaker's end ring is told with its lane (card G3, l.648 "both fill together over 1.1 s") and hurts
+ * when the run is over (l.650 "drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s").
+ * PICK (the card names no place of the ring but the lane's end): its centre is where the body stops, the end
+ * of the lane as it was told, cut by the wall or a solid where the lane is.
+ * PICK (Hazard.liveAt is the tick a hazard first hurts, and the ring hurts a run's time after its fill is
+ * whole): `tellAt` is the tell's first tick and `liveAt` the run's last; the tick its fill is whole, the
+ * lane's `liveAt`, is in its own bag under `fullAt` for the drawer.
+ */
+function layEndRing(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, told: LungeTold): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const w = kit.giant.wallbreaker;
+  const tick = state.clock.tick;
+  const liveAt = told.liveAt + lungeTicks(ctx, w, told.travel);
+  const shape = endRingOf(kit, told);
+  const hazard = addHazard(state, {
+    ownerId: boss.id, owner: 'boss', attack: w.name, card: w.code, class: w.class, phase: 'tell', shape,
+    liveAt, endAt: liveAt + ctx.ticks(w.ringS), once: true, raw: rawOf(state, ctx, w.class), own: { fullAt: told.liveAt },
+    tellAt: tick, mark: { kind: 'ring', shape, from: tick },
+  });
+  own.endRing = hazard.id;
 }
 
 /**
@@ -1277,8 +1338,11 @@ function pounceHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
  * Pounce Chain's first lane is checked in its tell (LR29).
  */
 function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: AttackName): boolean {
-  const holds = move === 'pounce' ? pounceHolds(state, ctx, boss) : move === 'cutin' ? cutinHolds(state, ctx, fight, boss) : hookHolds(state, ctx, fight, boss);
-  if (holds) startTell(state, ctx, fight, boss, move, move !== 'pounce');
+  const holds = move === 'pounce' ? pounceHolds(state, ctx, boss)
+    : move === 'wallbreaker' ? wallBreakerHolds(state, ctx, boss)
+    : move === 'cutin' || move === 'ram' ? lungeHolds(state, ctx, fight, boss, move)
+    : hookHolds(state, ctx, fight, boss);
+  if (holds) startTell(state, ctx, fight, boss, move, move !== 'pounce' && move !== 'wallbreaker');
   return holds;
 }
 
@@ -1291,7 +1355,9 @@ function slotTicks(ctx: Ctx, kit: Kit, move: AttackName): number {
   const card = attackOf(kit, move);
   const strike = Math.max(1, ctx.ticks(card.strikeS ?? 0));
   const p = kit.giant.pounce;
-  const strikes = move === 'pounce' ? p.lanes * strike + (p.lanes - 1) * ctx.ticks(p.crouchS) : strike;
+  const strikes = move === 'pounce' ? p.lanes * strike + (p.lanes - 1) * ctx.ticks(p.crouchS)
+    : move === 'wallbreaker' ? strike + ctx.ticks(kit.giant.wallbreaker.ringS)
+    : strike;
   return ctx.ticks(card.tellS) + strikes + ctx.ticks(card.recoveryS);
 }
 
@@ -1356,7 +1422,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   const own = bossOwn(fight);
   const rider = state.rider.pos;
   const card = attackOf(kit, attack);
-  own.aim = attack === 'cutin' ? cutAim(state, kit, own, boss) : aimOf(own, boss, rider);
+  own.aim = lungeAim(state, kit, own, boss, attack);
   own.face = own.aim;
   if (own.kind === 'breaker') signOf(state)?.seams.told?.(state, ctx, fight, boss);
   own.attack = attack;
@@ -1364,12 +1430,13 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
   switch (attack) {
-    case 'cutin': {
-      const c = kit.giant.cutin;
+    case 'cutin':
+    case 'ram': {
+      const c = attack === 'cutin' ? kit.giant.cutin : kit.giant.ram;
       const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, own.aim);
       // The way-out check on the plain attack itself (l.145): no run, or no place clear of the lane in reach,
-      // and the giant rests. A Cut-in of an inherited slot comes here checked, on this tick and for this lane
-      // (cutinHolds).
+      // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
+      // (lungeHolds).
       if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeTold(c, l))))) return restInstead(state, ctx, fight);
       return startLunges(state, ctx, fight, boss, c, l, tellS);
     }
@@ -1382,6 +1449,16 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // leaves no run of): the same, the plain attack in its place.
       if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeTold(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
       return startLunges(state, ctx, fight, boss, p, l, tellS);
+    }
+    case 'wallbreaker': {
+      const w = kit.giant.wallbreaker;
+      const l = lungeFrom(state, ctx, fight, boss, w, boss.pos, own.aim);
+      // The way-out check (LR29) of the lane and its end ring as one mark: no place clear of both in reach,
+      // and the giant plays its plain attack, which is checked in its turn.
+      // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, shapesMark([lungeTold(w, l), endRingOf(kit, l)]))) return startTell(state, ctx, fight, boss, plainOf(own));
+      startLunges(state, ctx, fight, boss, w, l, tellS);
+      return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
     case 'hook': {
       const fan = hookFan(boss, kit, own.aim);
@@ -1544,11 +1621,11 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // strike and the recovery of the inherited card at their plain values; while it is open the giant walks
     // at the rider and tries on every tick; a slot that closes with no move started is passed.
     // PICK (addendum 005, rule 6 "Not ruled here: a giant's added attack whose When names a range. G2 has 2
-    // to 6 L ... Build each as its card writes it"; card G2, ENEMIES-bosses.md l.637, writes the When and not
-    // what the loop does where it fails): the Pounce Chain's place is a slot as rules 1 to 3 make an
-    // inherited one. It is open for as long as the whole chain lasts at its plain values, the giant walks at
-    // the rider and tries on every tick, and a place that closes with no chain started is passed: the opening
-    // follows, so the loop comes round. To undo: make the place wait (drop the slot's end) or play the plain
+    // to 6 L, G3 has 3 L or more ... Build each as its card writes it"; cards G2 and G3, ENEMIES-bosses.md
+    // l.637 and l.647, write the When and not what the loop does where it fails): the place of the Pounce
+    // Chain and of the Wall Breaker is a slot as rules 1 to 3 make an inherited one. It is open for as long as
+    // the whole attack lasts at its plain values, the giant walks at the rider and tries on every tick, and a
+    // place that closes with no attack started is passed: the opening follows, so the loop comes round. To undo: make the place wait (drop the slot's end) or play the plain
     // attack in it (one line here).
     own.phase = 'approach';
     own.attack = move;
@@ -1671,7 +1748,8 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   const tick = state.clock.tick;
   // A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
   // A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
-  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign' || own.phase === 'crouch') {
+  // The slam of a Wall Breaker is the last of its strike.
+  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign' || own.phase === 'crouch' || own.phase === 'slam') {
     own.unheld = Math.max(own.unheld, boss.stunUntil);
     return false;
   }
@@ -1932,11 +2010,35 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       }
       // The last lunge landed: no lane shows after it ("recovery starts after the last lunge").
       own.chainOff = true;
+      // A Wall Breaker's run is over: the ram is driven into the ground and the end ring hurts (card G3, l.650).
+      // PICK (the card has no Timeline; "drives the ram into the ground at the end: the end ring hurts, Heavy,
+      // 0.15 s. Recovery, 1.2 s"): the ring's time follows the run and the recovery follows the ring's time.
+      const ring = own.attack === 'wallbreaker' ? state.hazards.find((h) => h.id === own.endRing && h.phase === 'tell') : undefined;
+      if (ring) {
+        ring.phase = 'live';
+        own.hazard = ring.id;
+        own.endRing = -1;
+        own.phase = 'slam';
+        own.from = tick;
+        own.until = ring.endAt;
+        return;
+      }
+      own.endRing = -1;
       const card = attackOf(kit, own.attack as AttackName);
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
       if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
       if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'recovery');
+      return;
+    }
+    case 'slam': {
+      const hazard = hazardOf(state, own);
+      if (hazard) hazard.phase = 'spent';
+      own.hazard = -1;
+      const card = attackOf(kit, own.attack as AttackName);
+      own.phase = 'recovery';
+      own.until = tick + ctx.ticks(card.recoveryS);
+      if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
       return;
     }
     case 'recovery':
@@ -2047,7 +2149,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         boss.pos.x += cos(own.aim) * stride;
         boss.pos.y += sin(own.aim) * stride;
         if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit);
-      } else if (own.attack === 'cutin' || own.attack === 'pounce') {
+      } else if (isLunge(own.attack)) {
         // A lunge: the body travels its lane in the strike's ticks and stands at its end; what hurts is the
         // leading body on the ground it swept in this tick.
         const l = own.chain[own.run];
@@ -2302,6 +2404,8 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
   if (phase === 'tell' || phase === 'strike') return phase;
   // A crouch between two lunges of a Pounce Chain is the last of the next lane's tell.
   if (phase === 'crouch') return 'tell';
+  // The slam of a Wall Breaker is the last of its strike.
+  if (phase === 'slam') return 'strike';
   return phase === 'recovery' || phase === 'wallStun' ? 'recover' : 'move';
 }
 
@@ -2312,7 +2416,7 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  *    the camera reads them there (src/sim/rider/index.ts); OWED: that copy goes when the camera reads the fight's.
  *  - BossFight.pose (B11): '' through the warning and from the death on. For a giant and the Breaker the
  *    words are this file's phases: 'entry', 'approach', 'tell', 'strike', 'recovery', 'rest', 'opening',
- *    'wallStun', and 'crouch' between two lunges of a Pounce Chain (card G2: "the land frame, held"); through an opening a signature earned its own word ('wrongFoot' in land 1, 'graftSplit' in
+ *    'wallStun', 'crouch' between two lunges of a Pounce Chain (card G2: "the land frame, held") and 'slam' while the end ring of a Wall Breaker hurts (card G3); through an opening a signature earned its own word ('wrongFoot' in land 1, 'graftSplit' in
  *    land 2, 'earned' where it names none) and through a signature's own beat its word ('graft' in land 2,
  *    'sign' where it names none). For a role of the kit: 'entry', then the phase word of the role's own bag
  *    (role.ts, LoopOwn.phase), which its builder lists.
@@ -2404,7 +2508,7 @@ export const boss: BossModule = {
     if (!row) return;
     const role = roleOf(row.row);
     const kind = role ? 'role' : kindOf(row.row);
-    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
+    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Giant Charger, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
     const kit = kitFor(state, ctx);
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
@@ -2438,6 +2542,7 @@ export const boss: BossModule = {
       chain: [],
       chainAt: 0,
       chainOff: false,
+      endRing: -1,
       gapMid: 0,
       marks: [],
       face: 0,
@@ -2568,6 +2673,7 @@ export const boss: BossModule = {
     own.attack = '';
     own.chain = [];
     own.chainOff = true;
+    own.endRing = -1;
     own.rose = true;
     own.sign = '';
     if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);

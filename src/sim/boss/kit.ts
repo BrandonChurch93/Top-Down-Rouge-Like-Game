@@ -92,6 +92,13 @@ export interface Kit {
      * one whole lunge and crouchS the time it crouches between two.
      */
     pounce: AttackTimes & LungeLane & { fromL: number; toL: number; lanes: number; crouchS: number };
+    /** The Giant Charger's inherited move, the Giant Ram: one lane; strikeS is the time of a whole lane. */
+    ram: AttackTimes & LungeLane & { fromL: number; toL: number };
+    /**
+     * Its added attack, the Wall Breaker (card G3): the Giant Ram's lane, and at its end a ring of ringR that
+     * hurts for ringS when the run is over. No far end of its range: the rider is fromL away or more.
+     */
+    wallbreaker: AttackTimes & LungeLane & { fromL: number; ringR: number; ringS: number };
   };
   breaker: {
     entryS: number;
@@ -191,6 +198,75 @@ function giantPounce(cutin: Kit['giant']['cutin']): Kit['giant']['pounce'] {
   };
 }
 
+/** The heading of the Giant Charger's inherited move, as the plan writes it (ENEMIES-behaviours.md l.225). */
+const GIANT_RAM = 'Giant Ram, inherited giant Telegraphed Charger move';
+
+/**
+ * The Giant Ram (ENEMIES-behaviours.md l.225 to l.234).
+ * PICK (l.229 "4.80 L in 0.70 s, 1.90 L wide and leading depth 1.90 L"; the data's card names the time and
+ * the width of these and no length and no depth): the length is the lane's of card G3, which the plan writes
+ * as this one (ENEMIES-bosses.md l.650 "the inherited Giant Ram's length and time"), and the depth is the
+ * width, the number the line writes for both. A STAND-IN: the two names are asked of the pipeline (Dec 3,
+ * 2026, for DV20); these reads go when they land.
+ */
+function giantRam(): Kit['giant']['ram'] {
+  const of = (field: string, name: string) => enemyCardNumber(GIANT_RAM, field, name);
+  return {
+    name: 'Giant Ram',
+    code: GIANT_RAM,
+    tellS: of('Tell', 'time_s'),
+    strikeS: of('Strike', 'in_s'),
+    recoveryS: of('Recovery', 'duration_s'),
+    // ENEMIES-behaviours.md l.229: "Heavy once on overlap during travel"; l.230 "No bonus damage during normal recovery".
+    class: 'Heavy',
+    openRecovery: false,
+    longL: kitCardNumber('G3', 'Tell', 'long_L'),
+    wideL: of('Strike', 'wide_L'),
+    deepL: of('Strike', 'wide_L'),
+    fromL: of('When', 'from_L'),
+    toL: of('When', 'to_L'),
+  };
+}
+
+/**
+ * The one measure of a unit a field of card G3 holds beside those it names.
+ * PICK (ENEMIES-bosses.md l.647 "the rider is 3 L or more away"; l.650 "the end ring hurts, Heavy, 0.15 s":
+ * the data's card names neither): each is read as the one measure of its unit in its field that no name of
+ * the field holds, and it throws where the field holds none or two that differ. A STAND-IN: the two names are
+ * asked of the pipeline (Dec 3, 2026, for DV20); this read goes when they land.
+ */
+function unnamedOfG3(field: string, unit: string): number {
+  const f = kitCard('G3').fields[field]!;
+  const named = Object.values(f.named);
+  const left = f.measures.filter((m) => m.unit === unit && !named.includes(m.value)).map((m) => m.value);
+  const one = left[0];
+  if (one === undefined || left.some((v) => v !== one)) throw new Error(`the card G3 holds ${left.length === 0 ? 'no' : 'two'} unnamed measures in ${unit} in ${field}`);
+  return one;
+}
+
+function giantWallBreaker(ram: Kit['giant']['ram']): Kit['giant']['wallbreaker'] {
+  return {
+    name: 'Wall Breaker',
+    code: 'G3',
+    // "both fill together over 1.1 s"; "Wind-up, 1.1 s".
+    tellS: kitCardNumber('G3', 'Tell', 'over_s'),
+    // "it runs the 4.8 L lane in 0.7 s".
+    strikeS: kitCardNumber('G3', 'Strike', 'in_s'),
+    recoveryS: kitCardDurationS('G3', 'Recovery'),
+    // Card G3: "leading edge Heavy ... the end ring hurts, Heavy"; "Recovery, 1.2 s: ... Open."
+    class: 'Heavy',
+    openRecovery: true,
+    longL: kitCardNumber('G3', 'Tell', 'long_L'),
+    wideL: kitCardNumber('G3', 'Tell', 'wide_L'),
+    // PICK (card G3 gives its lane a width and a length and no depth of the body that hurts; l.650 "a travel
+    // attack, the inherited Giant Ram's length and time"): the leading body is as deep as the Giant Ram's.
+    deepL: ram.deepL,
+    fromL: unnamedOfG3('When', 'L'),
+    ringR: kitCardNumber('G3', 'Tell', 'radius_L'),
+    ringS: unnamedOfG3('Strike', 's'),
+  };
+}
+
 const cache = new WeakMap<SimData, Map<number, Kit>>();
 
 /** The kit of the fights of a land (the rest between attacks is the land's: boss_rest_by_land_s). */
@@ -206,6 +282,7 @@ export function kitOf(data: SimData, land: number): Kit {
   const rest = data.numbers('boss_rest_by_land_s')[land - 1];
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
   const cutin = giantCutIn();
+  const ram = giantRam();
   const kit: Kit = {
     warningS: n('boss_warning_s'),
     clearAtS: proseNumber('boss_warning_field_clears_at_s'),
@@ -247,6 +324,8 @@ export function kitOf(data: SimData, land: number): Kit {
       helperCap: kitCardNumber('G1', 'When', 'cap'),
       cutin,
       pounce: giantPounce(cutin),
+      ram,
+      wallbreaker: giantWallBreaker(ram),
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),
@@ -358,7 +437,7 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
  * The giants that are built, by the regular they are made of (ENEMIES-bosses.md l.606, l.610 to l.613): the
  * role's name as the level's row writes it.
  */
-export const GIANTS = ['Swarmer', 'Pack Flanker'] as const;
+export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger'] as const;
 export type GiantOf = (typeof GIANTS)[number];
 
 /** Which giant a row of a level names: the first of its roles that is built; null where none is. */
