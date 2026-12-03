@@ -2,6 +2,25 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 12:59 AM MT: A's red of the pair (the boss's `6424912` with my `191d7c17`)
+
+A's mail, 12:56 AM MT: `tests/sim/boss/pace.test.ts` l.297 is red on the pair, "expected 3 open Smash recoveries in 3 loops, got 2". Answered to A, to the boss's builder and to the lead.
+
+MEASURED on a scratch merge of the two (`e2a247c`, never pushed), with the test's own rider and a print of each tick:
+
+- The test's rider `staysClose` stands still 0.96 L in front of the Ogre, in one line with the ring's middle.
+- Ticks 1035 to 1054, the Charge: my soft shove carries him at the Ogre's front, 0.13 L a tick, to the ring's wall at 5.64 L.
+- From tick 1055 the Ogre stands at 5.20 L in its wall stun. He is held by the wall 0.44 L from its centre, which is 0.52 L inside its body. The shove points straight at the wall, the wall takes all of it back, and nothing is left to run along the wall. He never steers, so he stays to tick 1307.
+- At ticks 1163 and 1259 the boss's way-out check, which counts the boss's body as a solid (the lead's ruling of 12:13 AM MT), finds no way out for a knight inside the body. The Smash and the plain attack do not start; the Ogre rests.
+
+My reading (STATED): neither rule is wrong. The test's rider is one no play makes: the fixture runs no step 10, so he takes no hit and gets no grace, and he never steers. The mend is the test's, in the boss builder's file.
+
+MEASURED mend, sent as a patch (kept outside the repo as `pace-test-mend.patch`): the test's rider keeps within half the reach on the Ogre's side toward the ring's middle. On the scratch merge with it: `pace.test.ts` 7 of 7; `tests/sim/boss` 14 files, 151 passed, 0 failed.
+
+Left on my side, not a red (STATED): the shove's comment says a body "never stands over him". At the ring's wall, on a lane straight at the wall, it does until he steers; on a lane nearly straight at the wall he slides out slowly. Sending the taken-back part of the shove sideways round the body would close it. It is a new PICK (which side) and moves the rider's rule, so it waits for the lead's word and T21 LANDED.
+
+UNKNOWN, put to the lead and the boss's builder: whether a knight who rides into that pocket on purpose is told at by nothing for as long as he stays. Not measured with a real rider and step 10.
+
 ## Dec 3, 2026, 12:48 AM MT: the mapper's second asks (six), answered by mail
 
 All STATED (read, not run).
