@@ -1,0 +1,1148 @@
+{
+ "screen": "Revive prompt, revive_prompt",
+ "screen_id": "UI65",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The panel keeps its ruled width and stands at the page's edge; its inner edge is 0.30 L clear of the ring, not 1 L. Why: the page does not hold the ruled width and 1 L both (P2-16); the width keeps the two buttons side by side, and the ring and the rider stay uncovered.",
+  "The edge vignette is drawn by code: an oval gradient centred on the rider, clear to 4 L on the short axis, crimson-dark 68% at the edge. Why: R36 gives the rule and leaves the strength to a build check; a gradient keeps the rider and every mark near him untinted on all four shapes.",
+  "On wide shapes the panel stands at the rider's right, as painted, and at his left only where a boss or a chest stands at his right in the frozen frame; under the HUD, at the rider's height where the field has the room, else centred in the field. Why: LR153 says side placement that leaves the rider and nearby marks uncovered; one known place is found faster than a panel that changes sides, and the two things a player must still see after a death are the boss and an unopened chest.",
+  "Floating damage numbers are cleared on the frame that freezes for FALLEN. Why: a number frozen in mid-flight is noise beside the panel, and under the edge vignette it measured 2.0 to 2.9 to 1, under the 3 to 1 floor for large words."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      0.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "red ring round the fallen rider, 3 L across (STAND-IN: by code; Art owed, no kit piece: P2-35, sheet item 61)",
+     "box": [
+      371.0,
+      157.0,
+      110.5,
+      110.5
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "FALLEN ring, soft line",
+       "box": [
+        5.5,
+        5.5,
+        99.5,
+        99.5
+       ],
+       "shape": "ring",
+       "stroke": "rgba(214,44,40,.30)",
+       "stroke_w": 3.0,
+       "bleed": true
+      },
+      {
+       "name": "FALLEN ring",
+       "box": [
+        7.0,
+        7.0,
+        96.5,
+        96.5
+       ],
+       "shape": "ring",
+       "stroke": "rgba(214,44,40,.92)",
+       "stroke_w": 1.5,
+       "bleed": true
+      },
+      {
+       "name": "FALLEN ring point, top",
+       "box": [
+        52.0,
+        3.5,
+        7.0,
+        7.0
+       ],
+       "fill": "rgba(214,44,40,.92)",
+       "rotate": 45,
+       "bleed": true
+      },
+      {
+       "name": "FALLEN ring point, right",
+       "box": [
+        100.0,
+        52.0,
+        7.0,
+        7.0
+       ],
+       "fill": "rgba(214,44,40,.92)",
+       "rotate": 45,
+       "bleed": true
+      },
+      {
+       "name": "FALLEN ring point, foot",
+       "box": [
+        52.0,
+        100.0,
+        7.0,
+        7.0
+       ],
+       "fill": "rgba(214,44,40,.92)",
+       "rotate": 45,
+       "bleed": true
+      },
+      {
+       "name": "FALLEN ring point, left",
+       "box": [
+        3.5,
+        52.0,
+        7.0,
+        7.0
+       ],
+       "fill": "rgba(214,44,40,.92)",
+       "rotate": 45,
+       "bleed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "edge vignette (R36)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "radial-gradient(ellipse 426px 212.125px at 426px 212.125px, rgba(74,8,12,0) 60.5%, rgba(74,8,12,.26) 80.3%, rgba(58,6,10,.68) 100%)",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    59.0,
+    12.0,
+    678.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    134.5,
+    26.0,
+    125.5,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      125.5,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    160.5,
+    26.0,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "0",
+    "max_hp": "150"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    73.5,
+    26.0,
+    78.5,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    59.0,
+    22.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    90.0,
+    26.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    66.5,
+    29.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    394.0,
+    21.5,
+    64.0,
+    30.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 24,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "05:00"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    362.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    466.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    566.0,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    574.5,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    596.0,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    655.5,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    664.0,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    685.5,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    59.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    89.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    119.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    149.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    179.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    209.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    59.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    89.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    119.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    149.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    179.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    209.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    745.0,
+    12.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "state": "dimmed",
+   "pin": "top_right"
+  },
+  {
+   "name": "local dim",
+   "box": [
+    382.0,
+    68.5,
+    512.5,
+    379.0
+   ],
+   "fill": "radial-gradient(closest-side, rgba(0,0,0,.6) 55%, rgba(0,0,0,0))",
+   "bleed": true,
+   "pin": "centre"
+  },
+  {
+   "name": "FALLEN panel",
+   "box": [
+    484.0,
+    151.0,
+    309.0,
+    213.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "FALLEN panel head crest",
+     "box": [
+      75.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "FALLEN panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "FALLEN panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "FALLEN panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "FALLEN panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FALLEN panel head word",
+     "box": [
+      91.5,
+      31.5,
+      126.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "run.revive.title"
+    },
+    {
+     "name": "FALLEN panel head rule",
+     "box": [
+      74.5,
+      58.0,
+      160.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "FALLEN panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "FALLEN panel head rule right",
+       "box": [
+        88.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "FALLEN panel head rule diamond",
+       "box": [
+        76.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "pin": "centre"
+  },
+  {
+   "name": "revive subline",
+   "box": [
+    512.0,
+    225.5,
+    253.0,
+    58.0
+   ],
+   "style": "small_bold",
+   "size": 16,
+   "scales": true,
+   "lines": 2,
+   "text_key": "run.revive.subline",
+   "vars": {
+    "pct": 50,
+    "n": 1
+   },
+   "pin": "centre"
+  },
+  {
+   "name": "RISE AGAIN",
+   "box": [
+    503.0,
+    293.5,
+    157.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 18.0,
+   "scales": false,
+   "text_key": "run.revive.rise",
+   "pin": "centre"
+  },
+  {
+   "name": "FALL",
+   "box": [
+    668.0,
+    293.5,
+    106.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "run.revive.fall",
+   "pin": "centre"
+  }
+ ],
+ "over_field": true
+}

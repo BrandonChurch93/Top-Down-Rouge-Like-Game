@@ -5,7 +5,10 @@ import type { Core } from '../../src/app/core';
 import type { Modules, SimEvent, State } from '../../src/sim/index';
 import { firstRideStart, hashState } from '../../src/sim/index';
 import { receiptOf } from '../../src/sim/field/index';
-import { bind as bindResults, goldLines } from '../../src/ui/binders/results';
+import { momentOf as mainMoment } from '../../src/ui/binders/main_menu';
+import type { MainView } from '../../src/ui/binders/main_menu';
+import { fightsOf } from '../../src/ui/binders/boss_warning';
+import { CONTINUE, NEXT, bind as bindResults, goldLines } from '../../src/ui/binders/results';
 import { clockText, count, each, named } from '../../src/ui/bind';
 import { redrawDim } from '../../src/ui/binders/chest';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
@@ -230,7 +233,7 @@ describe('Pause and its prompts', () => {
     core.step();
     expect(core.state()!.clock.tick).toBeGreaterThan(tick);
   });
-  it('Settings shows dim; the build list holds the run\'s build', () => {
+  it('Settings takes a press; the build list holds the run\'s build', () => {
     const core = makeCore();
     toHand(core);
     core.act('card:0');
@@ -238,7 +241,7 @@ describe('Pause and its prompts', () => {
     core.act('pause');
     core.step();
     expect(core.screen().id).toBe('pause');
-    expect(composed(core).controls.find((k) => k.id === 'run.pause.settings')?.enabled).toBe(false);
+    expect(composed(core).controls.find((k) => k.id === 'run.pause.settings')?.enabled).toBe(true);
     const build = [...core.state()!.build.weapons, ...core.state()!.build.relics];
     expect(build.length).toBeGreaterThan(0);
     const shown = shownWords(core);
@@ -397,6 +400,16 @@ describe('the results', () => {
     for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id), id).toBe(true);
     expect(controls.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
     expect(goldLines(state)!['run.result.ground_chests']).toBe(r.chestGoldAtEnd);
+    // A lord's level (contract 3, B4): with the lord whose victory locked held in the state, the main button
+    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), and is dim still: its road waits for the save.
+    state.stats.lordKilled = { card: fightsOf(state).at(-1)!.card, mount: null, opensLand: null };
+    const lord = composed(core).controls;
+    expect(lord.map((c) => c.id)).toEqual(controls.map((c) => (c.id === NEXT ? CONTINUE : c.id)));
+    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
+    const word = [...each(boundLines(core).elements)].find((el) => el.text_key === CONTINUE)!;
+    expect(words(word.text_key!, word.vars)).toBe(words(CONTINUE));
+    delete state.stats.lordKilled;
+    expect(composed(core).controls.map((c) => c.id)).toEqual(controls.map((c) => c.id));
   }, 120_000);
   it('Victory with a chest left unopened: its gold has its own line, Collected is the rest, and the lines add to the total', () => {
     // The chests' module as it stands, with one one-item chest's stored gold left to pay at the Clear (exact-rules D9).
@@ -462,7 +475,10 @@ describe('the results', () => {
     expect(again.screen().id).toBe('hud');
     expect(again.state()!.run.end).toBeNull();
     expect(core.act('run.result.main_menu')).toBe('screen');
-    expect(core.screen()).toEqual({ id: 'main_menu', moment: 'saved' });
+    // Main as its own reducer shows the account (src/ui/binders/main_menu.ts): the run has ended, so none is saved to resume.
+    const main = core.view() as MainView;
+    expect(main.run).toBe(false);
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment(main) });
     expect(core.state()).toBeNull();
   });
   it('a defeat inside a boss\'s ring heads the results with the boss\'s name and its health left', () => {
@@ -473,6 +489,11 @@ describe('the results', () => {
     state.boss = { stage: 'fight', ring: { x: 0, y: 0, r: 1, locked: true }, last: false } as unknown as State['boss'];
     state.run.end = { route: 'death', tick: state.clock.tick, bankedGold: 0, runLevel: state.xp.level, kills: state.stats.kills };
     expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_boss_ring' });
+    // A lord's break is the fight still (contract 3, B2): a fall in it is a fall inside his ring.
+    state.boss!.stage = 'break';
+    expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_boss_ring' });
+    state.boss!.stage = 'warning';
+    expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     state.boss = null;
     expect(runScreen(state, freshRunUi())).toEqual({ id: 'defeat', moment: 'defeat_standard' });
   });
@@ -489,7 +510,8 @@ describe('the two routes of the menus (ruling O2)', () => {
   it('a returning player: Title, Main menu, Level Select, Loadout, Ride out; the model\'s way is never on (O10)', () => {
     const core = makeCore();
     core.openScreen('title', 'returning_main');
-    const road: [string, string][] = [['menu.title.main_menu', 'main_menu'], ['level_select', 'land_view'], ['menu.land.start', 'loadout']];
+    // SCREENS-menus.md l.576: "Level Select opens World Map"; l.569: the Land view's parent is the World Map, the Loadout's the chosen level.
+    const road: [string, string][] = [['menu.title.main_menu', 'main_menu'], ['level_select', 'world_map'], ['menu.map.enter', 'land_view'], ['menu.land.start', 'loadout']];
     for (const [control, screen] of road) {
       expect(composed(core).controls.some((c) => c.id === control && c.enabled), `${control} is a live control`).toBe(true);
       expect(core.act(control)).toBe('screen');

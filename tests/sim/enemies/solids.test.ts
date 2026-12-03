@@ -271,10 +271,10 @@ describe('a crowd by a solid', () => {
     const solid = circle(rider.x, rider.y - GAP, SMALL);
     const bed = withSolids([solid]);
     // Just off the solid's middle, heading down the lane past it.
-    const e = bed.put(walker.body, 'event', { x: rider.x + SMALL / 2, y: rider.y - GAP - GAP });
-    // The director's stand-in: a heading given as the velocity on the tick the body spawns.
-    e.spawnTick = bed.state.clock.tick + 1;
-    e.vel = { x: 0, y: 1 };
+    // The heading of its spawn request (contract 3, E1), as the director gives a stampede body its own.
+    const e = bed.put(walker.body, 'event', { x: rider.x + SMALL / 2, y: rider.y - GAP - GAP }, undefined, { x: 0, y: 1 });
+    // A body with no summoner holds no parent (contract 3, E2: absent when none did).
+    expect('parent' in e).toBe(false);
     const fromX = e.pos.x;
     const fromY = e.pos.y;
     bed.step();

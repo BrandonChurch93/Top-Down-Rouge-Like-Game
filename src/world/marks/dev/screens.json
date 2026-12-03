@@ -1,0 +1,17 @@
+{
+  "note": "The pairs of the plan's contrast screen, a land a row (R37 of kit/REQUESTS.md; read by tools/mark-floor.mjs --check). The stills lie under tests/world/marks/screens/ so that the check reads them on a fresh clone; `made` says how each pair is made again when the paint changes. A land with no row has no painted floor in the game yet.",
+  "screens": [
+    {
+      "land": "LA1",
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 marked step 38916 wide window - 1920x1080.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 bare step 38916 wide window - 1920x1080.png",
+      "made": "node src/world/marks/dev/still.mjs --replay <a ride of LA1.1, rider none, seed 0> --steps 38916 --interface off --painted; the same with --bare; the two files of out/work/marks-paint/ (marks-s38916-wide-painted-plain.png, marks-s38916-wide-bare-plain.png). These two are of the painter's own ride on main 1f6cef35: the Breaker Charge's lane at half its tell on the painted floor of LA1.1."
+    },
+    {
+      "land": "LA8",
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen land 8 marked - 996x407.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen land 8 bare - 996x407.png",
+      "made": "MARKS_OUT=/tmp/la8/rim npx vitest run -c src/world/marks/dev/on-floor.config.ts; python3 src/world/marks/dev/on-floor.py /tmp/la8/rim 'references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png' <marked> <bare>. No still of the game (the game has no painted level of land 8): the painter's own parts for the same lane laid on the clean floor picture of land 8."
+    }
+  ]
+}

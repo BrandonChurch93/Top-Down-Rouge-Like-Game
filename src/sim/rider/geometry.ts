@@ -3,7 +3,7 @@
 // game-plan/BALANCE-feel.md l.412 makes a build requirement (a fast shot moves farther in one tick than the
 // rider's hurt circle is wide, so a test of the shot's end point alone would let it pass through him).
 import { atan2, cos, hypot, sin } from '../../core/math';
-import type { Shape, Vec } from '../contract/index';
+import type { AnyShape, Vec } from '../contract/index';
 
 /** The square of the distance from a point to the segment a-b. */
 export function distSqPointSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
@@ -51,11 +51,37 @@ function turnBetween(a: number, b: number): number {
 }
 
 /**
- * True when the shape touches the rider's hurt circle.
+ * True when a box touches the rider's hurt circle (Contract 3, H1: BoxShape of src/sim/contract/types.ts).
+ * The box is an oriented rectangle with square ends: (x, y) its middle, (hx, hy) the half length along its
+ * long side as a vector, `w` the half width across. His centre is read in the box's own two axes, along
+ * and across; what lies past the half length and past the half width is the way from the box's nearest
+ * point to his centre, and he is touched where that way is no longer than his radius. So a corner is
+ * square: past a corner he is touched within his radius of the corner's point, not of a round end.
+ * A box stands (types.ts, "what stands is a middle and a half vector"), so it is tested where he is now,
+ * as a circle, a ring and a sector are; the swept test is the capsule's.
+ * PICK (src/sim/contract/types.ts l.622 to l.624, "plus and minus the unit normal of (hx, hy) times `w`":
+ * a box whose half length is zero has no normal, and the contract does not say what it is): it is its
+ * middle point alone, with no width, since its width has no way to lie. To undo: the one `if` below.
+ */
+export function boxTouchesRider(x: number, y: number, hx: number, hy: number, w: number, pos: Vec, riderRadius: number): boolean {
+  const dx = pos.x - x;
+  const dy = pos.y - y;
+  const len = hypot(hx, hy);
+  if (len === 0) return dx * dx + dy * dy <= riderRadius * riderRadius;
+  const along = (dx * hx + dy * hy) / len;
+  const across = (dy * hx - dx * hy) / len;
+  const past = Math.max(Math.abs(along) - len, 0);
+  const beside = Math.max(Math.abs(across) - w, 0);
+  return past * past + beside * beside <= riderRadius * riderRadius;
+}
+
+/**
+ * True when the shape touches the rider's hurt circle. Contract 3 (H1): every shape of the contract, the
+ * box among them (AnyShape); every Shape is one, so a caller with a hazard's shape calls it as before.
  * PICK (src/sim/contract/types.ts, Shape: the unit of `dir` and `halfAngle` is not written): radians, with
  * `dir` measured as atan2(y, x) of src/core/math.ts measures it.
  */
-export function shapeTouchesRider(shape: Shape, prev: Vec, pos: Vec, riderRadius: number): boolean {
+export function shapeTouchesRider(shape: AnyShape, prev: Vec, pos: Vec, riderRadius: number): boolean {
   switch (shape.kind) {
     case 'circle': {
       const dx = pos.x - shape.x;
@@ -91,5 +117,7 @@ export function shapeTouchesRider(shape: Shape, prev: Vec, pos: Vec, riderRadius
       }
       return false;
     }
+    case 'box':
+      return boxTouchesRider(shape.x, shape.y, shape.hx, shape.hy, shape.w, pos, riderRadius);
   }
 }

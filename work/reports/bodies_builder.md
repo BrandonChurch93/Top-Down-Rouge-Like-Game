@@ -8,6 +8,173 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 3, 2026, BODY CREST (an elite's head on a layer of its own, cut by code and eased between keys by the tick; the DV16 lines read from src/data; the veteran test's count cured; holds main 4d7e88cd, T26)
+
+Start: 12:53 AM MT. Written at 5:12 AM MT; working minutes so far: 259. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds, over BODY ELITE 2b0a6da3
+
+- The cure of Q1's red (4:47 AM MT): `tests/world/bodies/painter.test.ts` counted every line `bodyLines()` gives, so the giants' two lines of `src/world/bodies/big/index.ts` made 9 of its 7. It now counts this folder's own lines, those whose (look, form) stands in `PAINTED` (commit `7d0cdb5f`).
+- The head as its own layer (the lead's order of 4:32 AM MT: cut from each key by code, eased between keys by the tick, no take). In each elite's folder `crest.json` holds an oval a key (24, marked by eye at the source size) and the 5 keys the head never travels from; `crest.py` cuts `crest/head/`, `crest/nohead/`, `crest/flash-head/`, `crest/flash-nohead/` (81 frames an elite, each with its key's own `from`); `make.py` runs it as step 6. No picture was generated.
+- `src/world/bodies/clip.ts`: a layered body's pose names the frame its head travels toward and how far (0 to 1), by the tick of the rules: within a loop, an arrival, a hit and a death ease in and out; in the tell ease in and out, ease out into the last key, none in the hold; in the strike ease out; in the recovery ease in and out, the last key toward the loop it returns to at `until`. The last key of a clip that ends by a cut or by the body's going does not travel.
+- `src/world/bodies/regular.ts`: `headShift` moves the head layer along the straight line between the middles of the two keys' ovals and no further than `drawnL * enemy_squash_height_share` (an elite: 0.108 L, 8.6 px in the wide window); the body is drawn as `nohead` then `head`; the rim, the ring and the hit flash use the two flash layers; a fading body is drawn whole. A body with no head frames is drawn as before (the two regulars are unchanged).
+- DV16 (`/root/pipeline_builder`, d79eb59): the 18 lines of the outline pair, the contact shadow, the tell and the hold are read from `src/data` by name (`settingNumber`, `settingWord` for the three colours); `plan-lines.json` keeps them for the two Python scripts and a test binds the two. The other 12 lines (the elite rim, the veteran ring, the level a veteran is from) are in no setting yet and stay in `plan-lines.json`, each with its plan line.
+- R11: `sink.pixelL` is read by its type (the cast is gone). MEASURED on one row across the elite's rim in the wide level still of this run: 2 pixels of gold between 1 pixel of dark on each side, none half lit. R12: MEASURED by eye on the same still, the health mark stands over the painted elite's head, not across its chest.
+- Every proof sheet remade from ONE run of this tree (`node src/world/bodies/dev/still.mjs --seed 20261202 --at 206`; the page's own ride of the real rules, no committed replay: refused until RIDE lands).
+
+### Takes (the tripwire's count, made / in use)
+
+- Boar Raider 15 / 8; Gargoyle Hound 14 / 7; Boar Raider elite 1 / 1; Gargoyle Hound elite 1 / 1. No take in this rev. No piece is at 12 takes of one picture.
+
+### The new proof sheets (JPEG, quality 92)
+
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 5106x2910.jpg`
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 3976x2337.jpg`
+- A row reads left to right, six moments a clip (walk, tell, strike): the first key on its first tick, a quarter, a half, three quarters and the last moment of the head's way, then the next key on its first tick. Strips of the dev page, not the level.
+
+### What a fresh eye would fault in the head's layer (kinds of `kit/FAULTS.md`; no number)
+
+- Reads as a smear, Gargoyle Hound: in the tell, at the last moments of the way, a dark smudge stands over the skull where the head has left (the fill takes the horns' dark): plain at 300 percent, a dark fleck at 100. The horns stay with the neck while the skull moves. A small dent in the gold rim at the neck.
+- Reads as a smear, Boar Raider: in the strike a brown patch at the back of the mane where the head has left (300 percent; a darker bump at 100); in the tell a soft patch between jaw and shoulder at 300 percent. Where the buckler crosses the oval the head carries a sliver of its rim.
+- Both: the head only slides, it does not turn or nod; so it reads as a small shift, not as a crest that leads the body.
+- The cure I see for the hound is by hand and by code (ovals that take the horns where the wing's root is clear), no take. If it does not hold, kit/03-METHOD.md l.91 names the fallback: whole painted keys with squash and tilt by code, which is what BODY ELITE 2b0a6da3 drew.
+
+### The five faults the lead read at 4:32 AM MT
+
+- Boar elite death key 2 square, key 4's buckler a dish, hound elite death key 4 rocks with a head: each is in the picture `e1_death` and needs a take of it (take 2 of 12 for each elite). I take these next, with the elite's other clips.
+- The darkening about 3 ticks: it is half of the last key of the plan's 0.44 s over 4 keys (`game-plan/ENEMIES-behaviours.md` l.629), by code; no take. To lengthen it the plan would have to give the key a time.
+- The veteran's light line a pale halo: by code from the plan's own colour and px (LR202); no take. At 2 px and 1 px it is the plan's least until `sink.widthPx` (R47) scales it.
+
+### Sizes (the lead's standing order of 2:08 AM MT and the manager's note of 2:30 AM MT)
+
+- Px a L: wide 80.00, iPad 98.53, upright phone 96.44, sideways phone 96.44 (MEASURED, the stills' log).
+- Boar Raider: plan 0.55 L (`game-plan/ENEMIES-rosters.md` l.29, l.43) = 44.0, 54.2, 53.0, 53.0 px; drawn 43.1, 53.0, 51.9, 51.9 px tall.
+- Gargoyle Hound: 0.70 L is its length (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT; `game-plan/BALANCE-feel.md` l.233) = 56.0, 69.0, 67.5, 67.5 px; drawn 53.2x31.2, 65.6x38.4, 64.2x37.6, 64.2x37.6 px.
+- An elite of either: 1.35 L (`game-plan/BALANCE-feel.md` l.239) = 108.0, 133.0, 130.2, 130.2 px, and the rim outside it.
+- Against the approved HUD picture the boar stands smaller twice: that picture drew its boar larger against the knight than the plan sizes it (`Boar Raider 0.66 x 0.76 L` in the picture, `game-plan/BALANCE-feel.md` l.237; 0.55 L by the plan, LR182, `game-plan/SCREENS-run.md` l.1198), and the approved HUD pictures draw the knight 2.73 times larger than the game's view (`game-plan/BALANCE-feel.md` l.74). The plan's size holds.
+
+### The level at second 206 of this run, MEASURED (painter on)
+
+| Window | Bodies | In the view: boar, hound, elite boar, elite hound | Parts | Pictures | Stand-ins flagged |
+|---|---|---|---|---|---|
+| wide 1920x1080 | 141 | 101, 21, 1, 0 | 608 | 456 | 24 |
+| iPad 2048x1536 | 137 | 106, 28, 1, 0 | 590 | 459 | 24 |
+| upright phone 1179x2556 | 132 | 96, 32, 1, 0 | 604 | 440 | 24 |
+| sideways phone 2556x1179 | 134 | 79, 22, 0, 0 | 508 | 355 | 24 |
+
+### Picture memory, MEASURED by `npm run art` on this tree (nothing of public/assets/ committed)
+
+- Pack `la1`: 463 frames, 2 sheets, 26,016,400 bytes once loaded. Before the head's layer (BODY ELITE): 301 frames, 2 sheets, 19,954,320 bytes. The layer adds 162 frames and 6,062,080 bytes.
+- `npm run marks`: PASS, 0 faults; 3 files under public/assets/, 3 traced to marked originals or to code.
+
+### MEASURED on this rev
+
+- `npm test` on `e0193d14`: 346 files: 345 passed, 1 FAILED, 0 skipped; 4,768 tests: 4,661 passed, 1 FAILED, 95 skipped, 11 todo; 544.20 s; `plan-values --check` equal; tsc clean.
+- THE ONE RED: `tests/doorways/rights.test.ts` M12.13 (new with T26's main). It reads main's committed `public/assets/la1/pack.json`, packed by Q1 from BODY HOUND, which names six originals of the hound at paths my ledger has marked `dropped:` since BODY WINGS (`t1_arrival`, `t1_death`, `t1_move`, `t1_strike`, `t1_windup`, `t2_recovery`; the files stand under `original/not-kept/`). It is the old pack against the new ledger; `public/assets/` is Q1's alone to commit. MEASURED: after `npm run art` on this tree (the pack made from this branch, not committed) `npx vitest run tests/doorways/rights.test.ts` is 1 file, 5 passed; with main's pack put back, 1 failed of 5. So the rev is green once Q1 packs it, and red by this one test until then.
+- `npx tsc --noEmit -p .`: clean (inside `npm test`, and alone before it).
+- `npm run build`: exit 0; `dist/` holds 703 files, 18,557,214 bytes; 0 paths that are not relative, 0 outside addresses.
+- Own tests, `npx vitest run tests/world/bodies`: 4 files, 80 passed, 4 skipped.
+- The join Q1 named (this rev merged with the giants' `0c28c746` in a scratch tree, not pushed): `npx vitest run tests/world/bodies` 8 files, 135 passed, 4 skipped; tsc clean. The whole test was NOT run on the join.
+- The whole test and the build ran on `e0193d14`; the rev mailed adds this report file alone.
+
+### PICKS of this rev (4)
+
+- The head's oval of each key, by eye: `assets-src/body-la1-<body>-elite/crest.json` (`note`); the plan names no head's bounds (`game-plan/ENEMIES-animation.md` l.32 names the part only).
+- The head's way no further than the squash's share of the drawn length: `game-plan/ENEMIES-animation.md` l.71 (the limit of what moves by code in a hold); `src/world/bodies/regular.ts` `headCapL`.
+- The easing of the head's way (above): no line of the plan names one for a head; `src/world/bodies/clip.ts` `travelOf`.
+- The fill closes where the feather passes 0.4 to 0.6 of its way (picture work of `crest.py`, no number of the game); the feather itself is the plan's dark line (`edge_dark_L`).
+
+### CONTRACT 3, R46, R47
+
+- CONTRACT 3 (`src/sim/contract/README.md` on main 4d7e88cd): MEASURED by reading its tables, no row names Q3 or a painter of bodies; I owe it no line.
+- R46 (STATED by /root/scene_builder, 4:53 AM MT, on agent/scene-18 aef850f9, not on main): the bit `veteran` = 2048 on a NAMED elite's item from level 6. This folder registers the form `elite` only; a line for `namedElite` is not written. NOT DONE: the veteran ring worn by a body of the level.
+- R47 (STATED, same mail): `sink.widthPx`. NOT used yet: the ring stands at the plan's least, 2 px and 1 px, on every screen.
+
+### NOT DONE
+
+- The elite's other clips at the Elite column's key counts (`game-plan/ENEMIES-behaviours.md` l.622 to l.628): move 6, idle 3, arrival 4, wind-up 4, strike 4, hit 3. Each needs takes; `crest.json` gains their ovals.
+- The cure of the smears named above. The rim while a body fades. A still of an elite's death in the level. A proof from a committed replay (waits for RIDE). P9's split is UNKNOWN to me.
+
+## Dec 3, 2026, BODY ELITE (the elite's own death of 4 keys; its rim going dark; the veteran ring, LR202; rim and ring in whole device pixels where the sink gives `pixelL`; holds main 1f6cef35, T23)
+
+Start: 12:53 AM MT. Written at 4:30 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds, over BODY WINGS 11e18eb3
+
+- The elite's own death (the lead's order of 3:10 AM MT, third item; `game-plan/ENEMIES-behaviours.md` l.629, the column Elite: `4 over 0.44 s: impact, crest/shape breaks stance, weight goes down, slow rim goes dark`). Two pictures were generated, one for each elite, each at 4:03 AM MT with `model: "gpt_image_2_6_flare"` named in the call, `background: "transparent"`, `aspect_ratio: "16:9"`: `assets-src/body-la1-boar-raider-elite/original/e1_death.png` (2172x724, 1,403,521 bytes, sha256 `c214d1e87c5efebb849e6df4740f113cd800504e3e97bf050eeaa2be18871a50`) and `assets-src/body-la1-gargoyle-hound-elite/original/e1_death.png` (2172x724, 732,018 bytes, sha256 `6a21769a8bdcc682e36e252c2736c2e4b8e906973ce5b9d57b9a603266a0c1e8`). Each is the tool's file as it came, bytes untouched; MEASURED on each file's `caBX` block (21,815 bytes): `gpt-image-2.6-flare`, `trainedAlgorithmicMedia`. Passed in: the approved figure's crop of the regular's folder (`passed-in/EN1-1-crop.png`, `EN1-2-crop.png`) and the approved sheet EN1; nothing else. Each prompt whole in the part's `RECIPE.md` and `original/prompts.json`.
+- TAKES (the tripwire's count, made / in use): Boar Raider 15 / 8; Gargoyle Hound 14 / 7; Boar Raider elite 1 / 1; Gargoyle Hound elite 1 / 1. No take in this rev but these two.
+- The elite's folder: `own.json` names the part's own sheet and its figures; `make.py` (the same file in both folders) copies the regular's 7 other originals byte for byte, cuts all 24 keys with the regular's `cut-keys.py`, stops if one of the 20 keys the elite shares with its regular differs from the regular's by a byte, and writes `part.json` with the 4 death keys, each with its `from` (the mark). The regular's death sheet is no longer copied into the elite's folder: 2 rows of `ASSETS.md` drop those two paths, 2 rows name the two new originals. `npm run marks`: PASS, 0 faults (MEASURED on this tree after `node pipeline/art/pack.mjs`: la1 301 frames, 2 sheets; `public/assets/` and `src/world/sheets/` put back, not committed).
+- The clip: `plan.ts` `eliteClipTable()` is the regular's table with the row Death read from the column Elite (keys and seconds read from `planTable`, none typed). `clip.ts`: an elite's last key is two halves (`LAST_KEY_PARTS`): over the first the rim eases from gold to the dark line's colour and draws in to the body's own dark edge while the body lies whole; over the second the body fades with no rim. A regular's death is as it was.
+- The veteran ring (the lead's order, fourth item; LR202, `game-plan/LEAD-RULINGS.md` l.259): `plan.ts` `veteranRing()`, `regular.ts` `regularBody(id, part, elite, veteran)`: outside the elite rim a light line then a dark line, the plan's colours and px, read by `plan-lines.mjs` from the plan's own line (5 new values; `veteran_from_level` from `game-plan/ENEMIES-animation.md` l.32). NO BODY OF THE LEVEL WEARS IT: no item says which elite is a veteran (REQUEST a, below). It is shown on the dev page's strip only.
+- Whole device pixels (R11): where the sink gives `pixelL`, each line of the rim and of the ring is its stated count of device pixels in every window; where it does not (main today), the lines are held in L as before. The dev page's strips give `pixelL` as SCENE 16 will (STATED by /root/scene_builder, 3:43 AM MT). MEASURED on the veteran strip at 100 percent in each of the four windows, where a row or a column of pixels crosses the lines square-on, from outside in: dark 1 px, light 2 px, dark 1 px, gold 2 px, then the body's own dark edge. The level's stills of this rev are still in L (the scene of 1f6cef35 gives no `pixelL`).
+- Proofs remade from ONE run of this tree (`node src/world/bodies/dev/still.mjs --seed 20261202 --at 206`, the page's own ride of the real rules, no committed replay: refused until RIDE lands): the regulars' key and level sheets, the elites' rim sheets, and four new sheets (below). The level's stills differ from the last rev's by at most 2 of 765 in 1,686 pixels of the wide window (MEASURED): the pack's sheet is laid out anew with 2 more frames. The film `... with their attacks 5 seconds - 1920x1080.mp4` and the sheets of a regular's death in the level are of BODY WINGS, untouched (this run took no `--clip` and no `--death`).
+
+### The new proof sheets (JPEG, quality 92), each of this run
+
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite death of its own four keys and the rim gone dark in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 5216x1664.jpg`
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite death of its own four keys and the rim gone dark in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 4106x1343.jpg`
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite veteran ring by code in the four windows beside EN27 at the game size, the elite then the veteran at 100 and 300 percent - 3027x2867.jpg`
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite veteran ring by code in the four windows beside EN27 at the game size, the elite then the veteran at 100 and 300 percent - 2353x2282.jpg`
+- A death strip reads left to right: EN27's own figure at the game size; keys 1, 2, 3 each at its middle; the last key at its start, a sixth, a third and a half of its time (the rim darkening and drawing in), then at three quarters (the body going, no rim).
+- These are strips of the dev page, not the level: MEASURED, no elite died well inside the view in this seed's run (`still.mjs --death 60 --part body-la1-boar-raider-elite --within 500 --windows wide` found none before the run's end), and the run holds no elite hound at all.
+
+### Sizes (the lead's standing order of 2:08 AM MT and the manager's note of 2:30 AM MT)
+
+- Px a L: wide 80.00, iPad 98.53, upright phone 96.44, sideways phone 96.44 (MEASURED, the stills' log).
+- Boar Raider: plan 0.55 L (`game-plan/ENEMIES-rosters.md` l.29, l.43) = 44.0, 54.2, 53.0, 53.0 px; drawn 43.1, 53.0, 51.9, 51.9 px tall.
+- Gargoyle Hound: 0.70 L is its length (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT; `game-plan/BALANCE-feel.md` l.233) = 56.0, 69.0, 67.5, 67.5 px; drawn 53.2x31.2, 65.6x38.4, 64.2x37.6, 64.2x37.6 px.
+- An elite of either: 1.35 L (`game-plan/BALANCE-feel.md` l.239) = 108.0, 133.0, 130.2, 130.2 px, and the rim outside it.
+- Against the approved HUD picture the boar stands smaller twice: that picture drew its boar larger against the knight than the plan sizes it (`Boar Raider 0.66 x 0.76 L` in the picture, `game-plan/BALANCE-feel.md` l.237; 0.55 L by the plan, LR182, `game-plan/SCREENS-run.md` l.1198), and the approved HUD pictures draw the knight 2.73 times larger than the game's view (`BALANCE-feel.md` l.74). The plan's size holds.
+
+### The level at second 206 of this run, MEASURED (painter on)
+
+| Window | Bodies | In the view: boar, hound, elite boar, elite hound | Parts | Pictures | Stand-ins flagged |
+|---|---|---|---|---|---|
+| wide 1920x1080 | 150 | 102, 26, 1, 0 | 596 | 462 | 24 |
+| iPad 2048x1536 | 133 | 103, 28, 0, 0 | 563 | 423 | 24 |
+| upright phone 1179x2556 | 138 | 97, 37, 1, 0 | 603 | 434 | 24 |
+| sideways phone 2556x1179 | 134 | 77, 26, 0, 0 | 550 | 391 | 24 |
+
+### MEASURED on this rev
+
+- `npm test`: 237 files: 236 passed, 0 failed, 1 skipped; 3,256 tests: 3,212 passed, 0 failed, 44 skipped; 393.57 s; `plan-values --check` equal
+- `npx tsc --noEmit -p .`: clean (inside `npm test`, and alone before it)
+- `npm run build`: exit 0; `dist/` holds 703 files, 18,233,455 bytes; 0 paths that are not relative, 0 outside addresses
+- Own tests, `npx vitest run tests/world/bodies`: 4 files, 76 passed, 2 skipped (the 2 are the elite's check of its shared keys, skipped for the two regulars, which are no elite of another body).
+- The whole test and the build ran on `2d221eff`; the rev mailed adds this report file alone.
+
+### PICKS of this rev
+
+1. The last key in two halves, the rim dark before the body goes (`game-plan/ENEMIES-behaviours.md` l.629: the fourth key is `slow rim goes dark` and has no time of its own): `src/world/bodies/clip.ts`, `LAST_KEY_PARTS`.
+2. As it darkens the rim draws in to the body's own dark edge (the same line of the plan): `src/world/bodies/regular.ts`. Made after the first strips were looked at: a dark rim of its whole width stood as a black band wider than any line of the picture and dropped at one tick (kinds `flicker or pop`, `one thing reads as another`).
+3. Only the death is the elite's own; its other clips are its regular's keys (`game-plan/ENEMIES-animation.md` l.32, `As its regular`; `ENEMIES-behaviours.md` l.622 to l.628 give the Elite column more keys than the regular in some rows: NOT DONE, below).
+4. The veteran ring where the sink gives no `pixelL`: px to L by the phone proof of the elite (`game-plan/LEAD-RULINGS.md` l.259, l.232), as the rim. Where it gives `pixelL`: the plan's count on the upright phone, which is also its least on every screen (`never under 2 px light and 1 px dark`).
+5. The veteran's two lines go dark and draw in with the rim in the death (`ENEMIES-behaviours.md` l.629 names the rim alone).
+
+### What a fresh eye would fault (no number; kinds of `kit/FAULTS.md`)
+
+- Boar elite, key 2 (`the stance breaks`): he still stands square on both feet; the break is carried by the dropped head and the buckler turned edge-on (wrong pose for the word; at 108 px it can read as a plain stand).
+- Boar elite, key 4: the buckler lies face up by his snout and can read as a dish (one thing reads as another).
+- Boar elite against its regular: its third and fourth keys are close to the regular's second and third, so the elite's death can read as the regular's with a longer start.
+- Hound elite, key 1: the horns are hidden behind the raised wing, and the wing is larger than EN1-2's; key 2: the wings are not sagged; key 4: it reads as a heap of rocks with a head on it (one thing reads as another).
+- The last key's first half is 0.055 s (a half of a quarter of 0.44 s): `slow` it is not; the darkening is about 3 ticks long and a fresh eye may not see it at all at the game's speed. The plan's 0.44 s holds.
+- The veteran ring at 100 percent: the light line beside the gold reads as a pale halo more than as a second mark; on the hound's thin tail the four lines are wider than the tail itself.
+- Carried, not cured: the rim is absent while a body fades or cannot be struck; the hound's attack wings are larger and paler than EN1-2's; the ivory edge whitens the hound's tail; `hit-1` rears; the regular's `death-3` reads as rubble; a hound across boars in a clump.
+
+### REQUESTS (one line each, for kit/REQUESTS.md)
+
+- (a) Q3 asks the scene agent: the `enemy` item of an elite says whether it is a veteran (a flag, `FLAG.veteran`, set where the level is at or past the plan's level 6: `game-plan/ENEMIES-animation.md` l.32; LR202). Until then no body of the level wears the veteran ring.
+- (b) Q3 asks the scene agent: `WorldSink` gives the screen's width in device pixels beside `pixelL` (LR202 counts the ring's px by the screen's width over 1179, rounded up). Until then the ring is 2 px light and 1 px dark on every screen, the plan's least.
+
+### NOT DONE
+
+- The crest (`game-plan/ENEMIES-animation.md` l.32, LR168; l.48 to l.49): asked of the lead with BODY WINGS, my pick (the head cut from each key by code as its own layer, eased between keys by the tick, no take); no answer yet; next.
+- The elite's other clips with the Elite column's key counts: the regular's keys still.
+- No still of an elite's death in the level (none died well inside the view in this seed's run); no elite hound in the run.
+- The level's rim in whole device pixels: waits on SCENE 16 reaching main (the lead's `T26 LANDED`); then also the 18 values by DV16's names in the place of my plan lines.
+- A committed replay as proof (`npm run view`): refused until RIDE lands.
+- P9 (the giants' split): UNKNOWN to me beyond `/root/giants_painter` holding `src/world/bodies/big/`.
+
 ## Dec 3, 2026, BODY WINGS (the still of a death; the hound's wings in wind-up, strike and recovery; narrow gaps left open; holds main 1f6cef35, T23)
 
 Start: 12:53 AM MT. Written at 3:52 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
