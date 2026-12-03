@@ -9,7 +9,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import { isPart } from './role';
@@ -1672,6 +1672,18 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
 }
 
 /**
+ * The solids that stop this body: every solid but a barrier it still passes. The contract's S1 (types.ts,
+ * Barrier): "a body or the knight that overlaps it at the raise passes it until he is once clear of it.
+ * `passing` holds who still passes: enemy ids". The field writes the list; the frame, which moves the boss's
+ * body itself, only reads it, as the rider's module reads RIDER_PASSING.
+ */
+function solidsFor(state: State, boss: Enemy): readonly Solid[] {
+  const all = solidsOf(state);
+  if (!all.some((s) => s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false))) return all;
+  return all.filter((s) => !(s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false)));
+}
+
+/**
  * The lane of a run along the locked aim, from the body's front (cards B1 and B4): as long as the Charge's
  * length or to the ring wall if that is nearer. It writes the lane's length and whether it ends in a wall to
  * the bag. Null where a solid leaves no run to tell.
@@ -1692,10 +1704,12 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape 
   // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
   // which lies on. To undo: the filter.
   const low = signOf(state)?.seams.low?.(fight) ?? [];
-  const solids = low.length === 0 ? solidsOf(state) : solidsOf(state).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
   const met = firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
   const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
-  own.toWall = end <= c.lengthL;
+  // A solid the land's signature names soft ends the run with no Wall Stun (breaker.ts, BreakerSeams.soft).
+  const soft = met !== null && met.solid.class === 'barrier' && met.t * c.lengthL < wall && (signOf(state)?.seams.soft?.(fight) ?? []).includes(met.solid.id);
+  own.toWall = end <= c.lengthL && !soft;
   own.lane = Math.min(c.lengthL, end);
   // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
   // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
@@ -1924,7 +1938,7 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const from = { x: boss.pos.x, y: boss.pos.y };
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.
-  const solids = solidsOf(state);
+  const solids = solidsFor(state, boss);
   const ux = (rider.x - from.x) / away;
   const uy = (rider.y - from.y) / away;
   const way = wayRound(solids, kit, own, boss, ux, uy, room);
@@ -2085,6 +2099,7 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
 function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
   return {
     attack: own.attack,
+    place: own.step,
     extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0,
     raw: (cls) => rawOf(state, ctx, cls),
   };
@@ -2140,6 +2155,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
       if (own.attack === 'warcry') callHelpers(state, ctx, fight);
+      if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
       return;
     }
     case 'strike': {

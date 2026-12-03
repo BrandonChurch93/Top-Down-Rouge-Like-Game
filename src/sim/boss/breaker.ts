@@ -14,6 +14,11 @@ import type { Signature } from './role';
 export interface BreakerNow {
   /** The attack just played, by the frame's code name ('charge', 'smash', 'quake', 'twin'). */
   attack: string;
+  /**
+   * The place of the loop it is played in, counted from 0: the Charge's, the Smash's (a second Charge where
+   * the rider is beyond the Smash's range), the Quake Stomp's, and the stronger form's Twin Charge's.
+   */
+  place: number;
   /** The seconds every tell of this loop is longer by: the first loop's extension (l.146), or nothing. */
   extraTellS: number;
   /** The damage of a class at this level before armour, as a hazard carries it (the contract's Hazard.raw). */
@@ -28,6 +33,8 @@ export interface BreakerSeams {
   told?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The mark of a kit attack is laid: its tell begins on this tick (for a Twin Charge: each run's own). */
   locked?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, mark: Hazard): void;
+  /** The tell of a kit attack is over on this tick: its mark hurts from it (for a Twin Charge: each run's own). */
+  live?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, mark: Hazard): void;
   /**
    * The strike of a kit attack is over on this tick, and what follows it begins: its recovery, or the Wall
    * Stun that takes the recovery's place (not between the two runs of a Twin Charge).
@@ -67,6 +74,12 @@ export interface BreakerSeams {
    * a run's lane does not end at one (LA8 l.56 "It is low: it does not clip marks").
    */
   low?(fight: BossFight): readonly number[];
+  /**
+   * The field's ids of the barriers this signature laid that end a run with no Wall Stun: the lane is told
+   * up to one as up to any solid, and the run that ends there ends as one that stopped short of a wall
+   * (LA7 l.50 "A lane clipped by its own planted stone stops there with no stun").
+   */
+  soft?(fight: BossFight): readonly number[];
   /**
    * Asked on the tick the recovery of an attack ends, before the rest or the opening that follows it (not
    * after a Wall Stun, and not after an opening the rider earned). An answer holds the loop for so many

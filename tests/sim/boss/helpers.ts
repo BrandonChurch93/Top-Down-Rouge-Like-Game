@@ -102,7 +102,13 @@ export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): B
       raise(state, ctx, ask) {
         const id = stubs.field.raise!(state, ctx, ask);
         const laid = (state.field.barriers ?? []).find((b) => b.id === id);
-        if (laid && ask.passUntilClear && solidGap(laid.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L')) < 0) laid.passing = [RIDER_PASSING];
+        if (laid && ask.passUntilClear) {
+          // As the field notes them (src/sim/field/barriers.ts): the bodies under it in the list's order, then the knight.
+          const passing: number[] = [];
+          for (const e of state.enemies) if (!e.gone && solidGap(laid.shape, e.pos.x, e.pos.y, e.radius) < 0) passing.push(e.id);
+          if (solidGap(laid.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L')) < 0) passing.push(RIDER_PASSING);
+          if (passing.length > 0) laid.passing = passing;
+        }
         return id;
       },
     },
@@ -246,6 +252,8 @@ export function fieldStep(f: BossFixture): void {
   const body = f.data.number('rider_body_radius_L');
   for (const b of barriers) {
     if (b.passing?.includes(RIDER_PASSING) && solidGap(b.shape, knight.x, knight.y, body) >= 0) b.passing = b.passing.filter((who) => who !== RIDER_PASSING);
+    // A body that is once clear of it passes it no more (the field's own step does the same).
+    if (b.passing) b.passing = b.passing.filter((who) => who === RIDER_PASSING || f.state.enemies.some((e) => e.id === who && !e.gone && solidGap(b.shape, e.pos.x, e.pos.y, e.radius) < 0));
   }
   f.state.field.barriers = barriers.filter((b) => f.state.clock.tick < b.until);
 }
