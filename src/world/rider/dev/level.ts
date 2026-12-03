@@ -70,8 +70,15 @@ scene.setReduceMotion(reduceScene);
  */
 const moment = { rise: null as number | null, fall: null as number | null };
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
+// Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
+// the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
+// value by the page's hand. `flashingBy` says which, and the proof's sheet carries it.
+const flashingWord = flashingAsked === 'reduced' || flashingAsked === 'off' ? flashingAsked : null;
+const tell = (scene as { setFlashing?: (word: string | null) => void }).setFlashing;
+const flashingBy = flashingWord === null ? 'none asked' : typeof tell === 'function' ? "the scene's setFlashing" : "the page's hand";
+if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashingWord);
 const proof: Proof = {
-  ...(flashingAsked === 'reduced' || flashingAsked === 'off' ? { flashing: flashingAsked } : {}),
+  ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
   alter: (item, now) => {
     if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
     const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
@@ -177,6 +184,19 @@ const riderLevel = {
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
   },
+  /**
+   * After the run's end: `n` more steps of the rules with no input, the scene ticked with each, as the app's
+   * loop goes on through the death moment (the world's clock stands, the gate's ticks go on). Answers what the
+   * rider's item of the scene's list would be read by: the ticks of the world and of the gate.
+   */
+  after(n: number): { tick: number; gateTick: number; end: string | null; flashingBy: string } {
+    const sim = need();
+    if (sim.state.run.end === null) throw new Error('the run has not ended: after() steps past an end only');
+    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, end: String(sim.state.run.end.route ?? 'ended'), flashingBy };
+  },
+  /** Who gave the value of ?flashing= to the picture: the scene's own setFlashing, or the page's hand. */
+  flashingBy(): string { return flashingBy; },
   /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */
   rise(): { tick: number; ticks: number } {
     moment.rise = need().state.clock.tick;
