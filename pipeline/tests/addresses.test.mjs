@@ -33,7 +33,14 @@ test('no file that src/data/index.ts imports, itself or through its modules, hol
   follow('index.ts');
   assert.ok(data.length > 0);
   const made = walk(DATA).map(rel).filter((n) => n.endsWith('.json') && !n.startsWith('provenance/') && !n.startsWith('ui/'));
-  for (const n of made) assert.ok(seen.has(n), `${n} is a data file no module imports`);
+  // What only the packs read: the one module index.ts does not name holds the files index.ts must not reach.
+  const packs = JSON.parse(fs.readFileSync(path.join(DATA, 'MANIFEST.json'), 'utf8')).onlyThePacksRead;
+  assert.ok(packs.files.length > 0);
+  for (const n of packs.files) assert.ok(!seen.has(n), `${n} is reached from index.ts; only ${packs.module} may import it`);
+  assert.ok(!seen.has(packs.module), `${packs.module} is reached from index.ts`);
+  const packsText = fs.readFileSync(path.join(DATA, packs.module), 'utf8');
+  for (const n of packs.files) assert.ok(packsText.includes(`from './${n}';`), `${packs.module} does not import ${n}`);
+  for (const n of made) assert.ok(seen.has(n) || packs.files.includes(n), `${n} is a data file no module imports`);
 });
 
 test('the typed access: index.ts only gives the modules\' names again; a module imports its own data and, of another module, types only; no name stands twice', () => {
@@ -41,7 +48,8 @@ test('the typed access: index.ts only gives the modules\' names again; a module 
   const code = index.split('\n').filter((l) => l.trim() && !l.startsWith('//'));
   assert.ok(code.length > 0 && code.every((l) => /^export \* from '\.\/[a-z-]+';$/.test(l)), 'index.ts holds more than export * lines');
   const modules = code.map((l) => /'\.\/([a-z-]+)'/.exec(l)[1]);
-  assert.deepEqual([...modules].sort(), fs.readdirSync(DATA).filter((n) => n.endsWith('.ts') && n !== 'index.ts').map((n) => n.replace(/\.ts$/, '')).sort());
+  const packsModule = JSON.parse(fs.readFileSync(path.join(DATA, 'MANIFEST.json'), 'utf8')).onlyThePacksRead.module;
+  assert.deepEqual([...modules].sort(), fs.readdirSync(DATA).filter((n) => n.endsWith('.ts') && n !== 'index.ts' && n !== packsModule).map((n) => n.replace(/\.ts$/, '')).sort());
   const names = new Map(), jsonOf = new Map();
   for (const m of modules) {
     const text = fs.readFileSync(path.join(DATA, `${m}.ts`), 'utf8');
@@ -57,7 +65,7 @@ test('the typed access: index.ts only gives the modules\' names again; a module 
   }
   assert.ok(names.size > 0);
   const manifest = JSON.parse(fs.readFileSync(path.join(DATA, 'MANIFEST.json'), 'utf8'));
-  assert.deepEqual(Object.keys(manifest.typedModulesSha256).sort(), modules.map((m) => `${m}.ts`).sort());
+  assert.deepEqual(Object.keys(manifest.typedModulesSha256).sort(), [...modules.map((m) => `${m}.ts`), packsModule].sort());
 });
 
 test('no made file of src/data/ outside provenance/ holds an outside address', () => {

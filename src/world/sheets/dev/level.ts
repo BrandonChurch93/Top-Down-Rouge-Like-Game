@@ -1,0 +1,162 @@
+// The test pack in the REAL level: the scene of the build (createLevelScene of src/scenes/level/index.ts) on
+// the one render path of the build (src/core/renderer.ts), shown a run of the real rules (createSim of
+// src/sim/index.ts with the modules of the registry) which this page rides by inputs alone. On
+// `window.sheetsLevel` the still script starts the run, rides it to a second of the rules' clock, enters the
+// test pack and takes the picture. Two painters are named for the pack: the ground (the test tile over the
+// view) and every enemy (a coded shadow, the test body turning a frame every few ticks by `sink.now`, scaled
+// by the body's radius of the rules). Nothing here is the scene's: the scene asks `lookFor`, the painters lay
+// frames by `lay`, the scene's own sink draws `frame(name)`. Before `enter` and after `leave` the level shows
+// its stand-ins. The page reads no clock. No part of the built site.
+import { Container } from 'pixi.js';
+import { createStage, finish } from '../../../core/renderer';
+import { settingNumber } from '../../../data/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
+import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
+import { createLevelScene } from '../../../scenes/level/index';
+import type { LevelView } from '../../../scenes/level/view';
+import { ANY, enter, entered, frame, frameInfo, lay, leave, lookFor, paint } from '../../index';
+import { PAINTED, installBodies } from '../../bodies/index';
+
+const PACK = 'test';
+/** Ticks of the rules a frame of the turning body is held: the test part's own (its manifest says the same). */
+const HOLD = 6;
+const TURNS = 8;
+/** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
+const ROUND_S = 9;
+let asked = 0;
+
+paint(PACK, 'ground', ANY, ANY, (it, s) => {
+  asked++;
+  const tile = frameInfo('test-floor/tile');
+  if (!tile) return;
+  const x0 = Math.floor((it.x - it.x2 / 2) / tile.wL), x1 = Math.ceil((it.x + it.x2 / 2) / tile.wL);
+  const y0 = Math.floor((it.y - it.y2 / 2) / tile.hL), y1 = Math.ceil((it.y + it.y2 / 2) / tile.hL);
+  for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) lay(s, 'test-floor/tile', (i + 0.5) * tile.wL, (j + 0.5) * tile.hL);
+});
+
+paint(PACK, 'enemy', ANY, ANY, (it, s) => {
+  asked++;
+  const turn = `test-body/turn_${(Math.floor((s.now ?? 0) / HOLD) + it.id) % TURNS}`;
+  const f = frameInfo(turn);
+  if (!f) return;
+  s.add('disc', it.x, it.y + it.size / 2, it.size, it.size / 2, 0, 0x000000, 1 / 3);
+  // the frame's rim lies on the rules' round: half its width is drawn as the body's radius
+  lay(s, turn, it.x, it.y, it.size / (f.wL / 2), it.facing < 0);
+});
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let run: Sim | null = null;
+
+/** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
+function inputs(state: State, hz: number): InputBody[] {
+  const overlay = state.run.overlay;
+  if (overlay !== null) {
+    if (state.run.gateTick < overlay.inputFrom) return [];
+    if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+    if (overlay.kind === 'chest') {
+      if (overlay.stage === 'reveal') return [{ type: 'skip' }];
+      if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+      return [{ type: 'prompt', prompt: 'chestCollect' }];
+    }
+    if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+    if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    return [{ type: 'pick', position: 0 }];
+  }
+  const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
+  // `+ 0` so that no minus zero goes into an input.
+  return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
+}
+
+function need(): Sim {
+  if (!run) throw new Error('No run is started: call sheetsLevel.startRun first');
+  return run;
+}
+
+/** The painted bodies' painters are named once (src/world/bodies/index.ts); their lines stand only while their packs stand. */
+const bodiesNamed = installBodies();
+
+const sheetsLevel = {
+  width, height,
+  /** Enter a pack: the test pack if none is named. */
+  enter: (base: string, pack: string = PACK, mipmaps = false) => enter(pack, base, mipmaps),
+  leave: (pack: string = PACK) => leave(pack),
+  entered: (pack: string = PACK) => entered(pack),
+  /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */
+  bodies(): { named: number; packs: string[]; looks: Record<string, { count: number; painted: boolean }> } {
+    const looks: Record<string, { count: number; painted: boolean }> = {};
+    for (const e of need().state.enemies) {
+      const l = (looks[e.body] ??= { count: 0, painted: lookFor('enemy', e.body, e.form) !== null });
+      l.count++;
+    }
+    return { named: bodiesNamed, packs: [...new Set(PAINTED.map((b) => b.pack))], looks };
+  },
+  /** How many times a painter of this page was asked since the last call. */
+  asked(): number { const n = asked; asked = 0; return n; },
+  /** Start a run of the real rules in this window's view. */
+  startRun(row: string, seed: number): { w: number; h: number } {
+    if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+    run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, row as CapRowName, buildModules());
+    scene.reset();
+    return { w: run.state.view.w, h: run.state.view.h };
+  },
+  /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
+  rideTo(seconds: number): { end: string; clockS: number; enemies: number; tick: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    let end = 'stepCap';
+    // The most steps: twice the seconds asked, overlays included.
+    for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+      if (sim.state.clock.tick >= seconds * hz) { end = 'reached'; break; }
+      if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      const report = sim.step(inputs(sim.state, hz));
+      scene.tick(sim.state, report.events);
+    }
+    return { end, clockS: sim.state.clock.tick / hz, enemies: sim.state.enemies.length, tick: sim.state.clock.tick };
+  },
+  /** One picture on the canvas; what the scene's view counted for it. */
+  show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
+    scene.setDiagnostic('none');
+    scene.draw(need().state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
+  },
+  /**
+   * For the measure of mipmaps alone: the view of the run's state set to a zoom of the rules' camera (the
+   * view's sides grow by it, as at a boss's ring). It changes the state, so nothing is ridden after it.
+   */
+  zoomTo(zoom: number): number {
+    const v = need().state.view;
+    v.w = (v.w / v.zoom) * zoom;
+    v.h = (v.h / v.zoom) * zoom;
+    v.zoom = zoom;
+    return settingNumber('boss_camera_max_zoom_out');
+  },
+  /** How a frame's sheet stands on the card: its mipmap levels and its filtering, as PixiJS holds them. */
+  sheetOf(name: string): { width: number; height: number; mipLevels: number; mipmaps: boolean; scaleMode: string; mipmapFilter: string } | null {
+    const t = frame(name);
+    if (!t) return null;
+    const src = t.source;
+    return { width: src.pixelWidth, height: src.pixelHeight, mipLevels: src.mipLevelCount, mipmaps: src.autoGenerateMipmaps, scaleMode: String(src.style.scaleMode), mipmapFilter: String(src.style.mipmapFilter) };
+  },
+  /** `n` pictures of one tick, the draw's alpha stepping from 0 toward 1: bodies moving by parts of a pixel. */
+  steps(n: number): string[] {
+    const out: string[] = [];
+    for (let i = 0; i < n; i++) out.push(sheetsLevel.png(i / n));
+    return out;
+  },
+  /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
+  png(alpha: number): string {
+    sheetsLevel.show(alpha);
+    return canvas.toDataURL('image/png');
+  },
+};
+declare global { interface Window { sheetsLevel: typeof sheetsLevel } }
+window.sheetsLevel = sheetsLevel;
