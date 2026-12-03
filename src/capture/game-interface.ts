@@ -10,7 +10,7 @@
 //   window.showcase.clock()                      the run's clocks and what stands open, with no hash made
 //   window.showcase.advanceUntil(steps)          steps one at a time, and stops early after the step at which the
 //                                                screen, the open reward or the wave clock's minute changed, or the run ended
-//                                                (a run that ended is taken on to the screen of its end: passEnd)
+//                                                (a run that ended by death is taken on to the screen of its end: passEnd)
 //   window.showcase.seedNextRun(seed)            the next run started from a screen takes this seed, once
 //   window.showcase.setWindow(nameOrSpec)        a name of `windows`, or { width, height, insets?, touch?, deviceScale? }
 //   window.showcase.setTextSize(pct)             the setting text_size_pct
@@ -33,10 +33,10 @@
 // PICK (kit/05-ARCHITECTURE.md l.112, The frame interface: "The names of the calls are the Builder's, logged"):
 // the names above. PICK (the same line asks for a call to "go to a tick of it" and names no clock): toTick counts on the steps
 // taken (the tick of an input) unless the caller names the world tick or the wave clock.
-import { DATA_SET_HASH } from '../data/index';
+import { DATA_SET_HASH, settings } from '../data/index';
 import type { Game, GameWindowAsk, ControlBox, LayoutNow, ScreenNow } from '../contracts/game';
 import type { SceneDiagnostic, SceneStandIn } from '../contracts/level-scene';
-import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError } from '../sim/contract/index';
+import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, ticksOf } from '../sim/contract/index';
 import type { CapRowName, Checkpoint, InputEvent, ReplayFile, RunEnd, RunStart, State } from '../sim/contract/index';
 
 /** The clock a tick is counted on: `step` is the count of calls of step() (the tick of an input), `world` the world tick, `wave` the wave clock. */
@@ -173,6 +173,20 @@ export interface GameCallDeps {
   fetchReplay?: (name: string) => Promise<unknown>;
   /** The hash of the data set of this build; the data's own when not given. */
   dataHash?: string;
+  /** The most calls of the loop the moment after a death lasts; the data's own (deathMomentCalls) when not given. */
+  endMomentCalls?: number;
+}
+
+/** The data's name of the length of the death moment (kit/addenda/012, the settings and rule 4). */
+export const DEATH_MOMENT = 'death_moment_s';
+
+/**
+ * The most calls of the loop the moment after a death lasts: the setting's length in ticks, read by its name.
+ * Where the data has no such setting there is no moment, and the count is none.
+ */
+export function deathMomentCalls(all: Record<string, { value: unknown } | undefined> = settings): number {
+  const setting = all[DEATH_MOMENT];
+  return setting !== undefined && typeof setting.value === 'number' ? ticksOf(setting.value) : 0;
 }
 
 const REPLAY_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -227,6 +241,7 @@ function runOf(state: State, hash: string): RunNow {
 export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
   const dataHash = deps.dataHash ?? DATA_SET_HASH;
   const fetchReplay = deps.fetchReplay ?? fetchByName;
+  const endMomentCalls = deps.endMomentCalls ?? deathMomentCalls();
   let loaded: { name: string | null; file: ReplayFile } | null = null;
 
   function run(): RunNow | null {
@@ -284,25 +299,25 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
   const sameScreen = (a: ScreenNow, b: ScreenNow): boolean => a.id === b.id && a.moment === b.moment;
 
   /**
-   * Passes the moment after a run's end. The app may hold the field's screen for a moment after the step that
-   * ends a run, before the end's screen stands (kit/addenda/012, rule 4: the death moment, counted by the app;
-   * the rules take no step in it, so the state's hash and the replay stay). `before` is the screen that stood
-   * before the ending step: while it still stands, the loop is called again, a step at a time. Where the end's
-   * screen stands at the ending step this calls nothing.
-   * PICK (kit/addenda/012, rule 4, gives the moment a length in the data and no word on how a capture passes it):
-   * the capture reads no length; it waits for the screen to change, for at most as many calls as the ride had
-   * steps, and says so by name where the screen never comes or where such a call takes a step of the rules.
+   * Passes the moment after a death. The app holds the field's screen for a moment after the step at which the
+   * knight dies, before the end's screen stands (kit/addenda/012, rule 4: the death moment, `death_moment_s`,
+   * counted by the app; the rules take no step in it, so the state's hash and the replay stay). The screen that
+   * stands right after the ending step stands through the whole moment, and the first change is to the end's
+   * screen (STATED by the app's builder, Dec 3, 2026, 10:26 AM MT). So, for a run that ended by death alone:
+   * while that screen still stands the loop is called again, a step at a time, for at most the moment's length
+   * in ticks; if it never changes, it was the end's screen. Every other end calls nothing.
+   * PICK (kit/addenda/012, rule 4, gives the moment its length and no word on how a capture passes it): a view of
+   * a ride's last step, and advanceUntil's stop at an end, show the screen of the end, not the moment before it.
    */
-  function passEnd(before: ScreenNow): void {
-    const ended = clock();
-    if (ended === null || !ended.ended) return;
-    let calls = 0;
-    while (sameScreen(game.screen(), before)) {
-      if (calls >= ended.step) throw new Error(`The run ended at step ${ended.step} and the screen ${before.id} still stands after ${calls} further calls of the loop: no screen of the end came.`);
+  function passEnd(): void {
+    const state = game.state();
+    if (state === null || state.run.end === null || state.run.end.route !== 'death') return;
+    const stood = game.screen();
+    const step = state.run.gateTick;
+    for (let calls = 0; calls < endMomentCalls && sameScreen(game.screen(), stood); calls++) {
       game.advance(1);
-      calls += 1;
       const now = clock();
-      if (now === null || now.step !== ended.step) throw new Error(`A call of the loop after the run's end at step ${ended.step} took a step of the rules (the run stands at ${now === null ? 'no run' : `step ${now.step}`}).`);
+      if (now === null || now.step !== step) throw new Error(`A call of the loop after the run's end at step ${step} took a step of the rules (the run stands at ${now === null ? 'no run' : `step ${now.step}`}).`);
     }
   }
 
@@ -346,13 +361,10 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
       if (clock === 'step') {
         if (tick > file.steps) throw new Error(`This replay has ${file.steps} steps; step ${tick} is beyond it.`);
         if (tick > now.step) {
-          // The last step by itself, so that the screen before it is known: a ride that ends there is taken
-          // to the screen of its end (passEnd), which is what a view of a ride's end shows.
-          if (tick - now.step > 1) game.advance(tick - now.step - 1);
-          const before = game.screen();
+          // A ride that ends at this step is taken on to the screen of its end (passEnd): what a view of a ride's end shows.
           const live = runLive();
-          game.advance(1);
-          if (live) passEnd(before);
+          game.advance(tick - now.step);
+          if (live) passEnd();
         }
         return needRun();
       }
@@ -429,7 +441,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
         if (now === null || before === null || now.ended || now.minute !== before.minute || now.overlay !== before.overlay || now.handNo !== before.handNo) break;
       }
       // A run that ended in this call is taken to the screen of its end; `taken` and the clock count the rules' steps alone.
-      if (taken > 0 && before !== null && !before.ended) passEnd(from);
+      if (taken > 0 && before !== null && !before.ended) passEnd();
       return { taken, screen: game.screen(), clock: clock() };
     },
 
