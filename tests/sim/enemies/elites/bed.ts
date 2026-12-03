@@ -11,7 +11,7 @@ import { catalogue } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, Vec } from '../../../../src/sim/contract/index';
-import type { CardKeys, Host } from '../../../../src/sim/enemies/frame';
+import type { CardKeys, Gait, HandSays, Host } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
@@ -26,7 +26,11 @@ export interface EliteBed extends Fixture {
   links: Link[];
   /** Every unlink the hand asked of the host. */
   unlinks: { by: number; tick: number; targets?: number[] }[];
+  /** The gaits the hand asked a stride of, in order: the band between cards alone asks one. */
+  gaits: Gait[];
   children: Enemy[];
+  /** What the hand answered the module on the last tick it thought; null before the first and on a held tick. */
+  says: HandSays | null;
   /** What the host answers to mayStart. */
   may: boolean;
   /** A wall across the ground: no body steps past this x. Null: none. */
@@ -78,12 +82,17 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
   state.rider.vel = { x: 0, y: 0 };
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
-    ...f, e, links, unlinks: [], children, may: true, wall: null, hits: [],
+    ...f, e, links, unlinks: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
     cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
     host: {
       mayStart: () => bed.may,
-      // No card of the sixteen moves at a gait: a rush is a fixed travel over the strike's time (ENEMIES-elites.md l.177).
-      stride: () => { throw new Error('An elite card asked the host for a gait'); },
+      // No card of the sixteen moves at a gait (a rush is a fixed travel over the strike's time, ENEMIES-elites.md
+      // l.177): the one that asks is the band between cards. The module's rule without what slows a body: the
+      // gait's share of the knight's riding speed (BALANCE.md, the speed classes), a tick of it.
+      stride: (_b, gait) => {
+        bed.gaits.push(gait);
+        return (data.number(`speed_${gait.toLowerCase()}` as SettingName) * data.number('knight_ride_speed_L_s')) / data.stepHz;
+      },
       raw: (cls: DamageClass) => data.number(cls.toLowerCase() as SettingName),
       way: (b, dx) => (bed.wall !== null && dx > 0 && b.pos.x + dx > bed.wall ? Math.max(0, (bed.wall - b.pos.x) / dx) : 1),
       step: (b, dx, dy) => {
@@ -142,7 +151,8 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
             first.endAt += 1;
           }
           elites.hold(state, ctx, e);
-        } else elites.think(state, ctx, e, bed.host);
+          bed.says = null;
+        } else bed.says = elites.think(state, ctx, e, bed.host);
         if (takes) {
           riderModule.takeHits(state, ctx);
           for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
@@ -165,6 +175,8 @@ export interface Seen {
   stages: Record<string, number>;
   /** The tick the card's recovery ended. */
   end: number;
+  /** Where the body stood on the last tick the card was under way: after it the band between cards may move him. */
+  stood: Vec;
 }
 
 export interface Proof {
@@ -189,7 +201,7 @@ export interface Proof {
 }
 
 /** A tick no cooldown of a test reaches. */
-const NEVER = Number.MAX_SAFE_INTEGER;
+export const NEVER = Number.MAX_SAFE_INTEGER;
 
 /** Start a card of the bed's elite by its heading: the other card waits on its cooldown. */
 export function start(bed: EliteBed, heading: string): number {
@@ -205,7 +217,7 @@ export function start(bed: EliteBed, heading: string): number {
 /** Run the card under way to its end and until its last mark is gone. */
 export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   // The tell's first tick is the tick the card began on: `start` stepped it.
-  const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1 };
+  const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1, stood: { ...bed.e.pos } };
   const note = (): void => {
     for (const h of bed.hazards()) {
       const known = seen.laid.find((l) => l.id === h.id);
@@ -227,7 +239,10 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
       note();
       if (seen.end < 0) {
         if (bag.card < 0) seen.end = bed.state.clock.tick;
-        else seen.stages[bed.keys().st] = (seen.stages[bed.keys().st] ?? 0) + 1;
+        else {
+          seen.stages[bed.keys().st] = (seen.stages[bed.keys().st] ?? 0) + 1;
+          seen.stood = { ...bed.e.pos };
+        }
       }
       each?.();
     });

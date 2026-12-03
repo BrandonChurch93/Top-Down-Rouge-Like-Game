@@ -6,4 +6,5 @@ export { elites, bagOf } from './play';
 export type { EliteBag } from './play';
 export { eliteCards, cardsOfElite, births, radians } from './cards';
 export type { Act, Card, Form, Lock, Look, Mark, Motion, Rally, Summon } from './cards';
-export { eliteClass, eliteHas, eliteNumber, namedReads, standIns } from './reads';
+export { eliteBand, eliteClass, eliteGait, eliteHas, eliteNumber, namedReads, standIns } from './reads';
+export type { EliteBand } from './reads';

@@ -28,7 +28,9 @@ describe('Houndmaster (ENEMIES-elites.md l.64)', () => {
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
         expect(seen.laid[0]!.form).toBe('lash');
-        expect(bed.e.pos).toEqual({ x: 0, y: 0 });
+        // The feet stay through the card; once it is over he backs off to his band (l.67), which bands.test.ts measures.
+        expect(seen.stood).toEqual({ x: 0, y: 0 });
+        void bed;
         void n;
       },
     });

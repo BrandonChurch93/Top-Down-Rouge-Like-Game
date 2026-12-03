@@ -12,7 +12,7 @@
 // No read by place and no read by the card's words is left for a number. ONE stand-in is left for a class:
 // `eliteClass(heading, 1)` of a card whose second class the data does not name (`standIns()` lists it).
 // The plan line of every card is in ELITE_CARDS of ./cards.ts.
-import { attackCard, enemyCardNumber, enemyCards, views } from '../../../data/index';
+import { attackCard, enemyCardMeasures, enemyCardNumber, enemyCards, rosters, views } from '../../../data/index';
 import type { DamageClass } from '../../contract/index';
 
 /** A read by name: 'Field.name' of the card's own heading. */
@@ -103,4 +103,40 @@ export function standIns(): { heading: string; key: string; read: string }[] {
 /** The reads this file still names itself, by name, for want of the key in the view: card, key, read. */
 export function namedReads(): { heading: string; key: string; read: string }[] {
   return Object.entries(NAMED).flatMap(([heading, keys]) => Object.entries(keys).filter(([key]) => viewCard(heading)?.numbers[key] === undefined).map(([key, read]) => ({ heading, key, read })));
+}
+
+/** The field of an elite's own section that holds its band and its gait's word (l.35, l.67 ... l.533). */
+const CLASS_WORDS = 'Class words';
+
+/** The heading of an elite's own section in the data ("2. Houndmaster (LA1 Named Elite 2)"), by his name; null when none. */
+function sectionOf(elite: string): string | null {
+  const own = enemyCards.find((c) => c.fields[CLASS_WORDS] !== undefined && c.heading.replace(/^\d+\.\s*/, '').replace(/\s*\(.*$/, '') === elite);
+  return own ? own.heading : null;
+}
+
+/** The distances an elite keeps to the rider between his cards, in L: the band's two edges, and where he backs off. */
+export interface EliteBand { from: number; to: number; retreat: number }
+
+/**
+ * The band an elite holds between his cards, BY NAME: the measures `from_L` and `to_L` of his section's
+ * "Class words" ("Holds `RitualBand` 3.00 to 4.80 L", l.133; l.67, l.265, l.331, l.465), and `inside_L` where
+ * the plan names the distance he backs off at ("retreats at Slow if rider closes inside 2.00 L", l.331).
+ * Null for an elite whose section names no band: the other eleven. An elite with a band and no `inside_L`
+ * backs off at the band's near edge (the PICK is at the band's rule in ./play.ts).
+ */
+export function eliteBand(elite: string): EliteBand | null {
+  const section = sectionOf(elite);
+  const named = section === null ? undefined : enemyCardMeasures[section]?.[CLASS_WORDS]?.named;
+  if (section === null || named?.['from_L'] === undefined || named['to_L'] === undefined) return null;
+  const from = enemyCardNumber(section, CLASS_WORDS, 'from_L');
+  return { from, to: enemyCardNumber(section, CLASS_WORDS, 'to_L'), retreat: named['inside_L'] === undefined ? from : enemyCardNumber(section, CLASS_WORDS, 'inside_L') };
+}
+
+/** The word of an elite's gait as the roster names it ("Elite health, Hit damage, Slow speed"); null when it names none. */
+export function eliteGait(elite: string): string | null {
+  for (const land of rosters) {
+    const word = land.bodies.find((b) => b.name === elite)?.fields['Stats']?.classes?.['speed']?.class;
+    if (word !== undefined) return word;
+  }
+  return null;
 }
