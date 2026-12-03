@@ -76,6 +76,8 @@ function open(ride: Ride): Sim {
   const sim = createSim(start, SEED, 'computer', modulesOf(ride));
   while (sim.state.run.overlay === null) sim.step([]);
   wait(sim);
+  // The chest's reveal (the contract's revision 1), where the chests have it, is skipped.
+  if (chestOf(sim.state)?.stage === 'reveal') { sim.step([{ type: 'skip' }]); wait(sim); }
   return sim;
 }
 const grant = (ids: readonly DataId[], rank = FIRST) => (state: State, ctx: Ctx): void => {
