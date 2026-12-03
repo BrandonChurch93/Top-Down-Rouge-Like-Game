@@ -10,7 +10,7 @@ import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../sr
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
@@ -384,10 +384,6 @@ function marks(f: BossFixture, phase: Hazard['phase']): Hazard[] {
   return f.state.hazards.filter((h) => h.owner === 'boss' && h.phase === phase);
 }
 
-function held(list: readonly Hazard[], p: Vec): boolean {
-  return list.some((h) => inside(h.shape, p));
-}
-
 /** A place by the strip's own measures: so far along its middle line from the Boggart, so far across it. */
 function inStrip(f: BossFixture, along: number, across: number): Vec {
   const lee = s(f).lee!;
@@ -489,13 +485,43 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     }
   });
 
-  it('the band passes on both sides of the stone and nothing hurts inside the strip on any tick of the strike; no floor the tell showed clear is hurt; beside the strip the clear floor is wider by the measured overrun at the most', () => {
+  /** The two stones the strip is measured behind: where the Smash laid it, and as near the Boggart as a strip is shown for. */
+  const STONES: [string, (f: BossFixture) => void][] = [
+    ['the stone where the Smash laid it, the Boggart where it struck', (f) => { sheltered(f); }],
+    ['the nearest stone a strip is shown for', (f) => {
+      const st = planted(f);
+      const from = { x: st.x - f.data.number('boggart.stone_min_from_L') - NEAR, y: st.y };
+      quake(f, from, behind(st, from, halfL(f)));
+      expect(s(f).lee).not.toBeNull();
+    }],
+  ];
+
+  for (const [what, lay] of STONES) it(`the band passes on both sides of the stone and nothing hurts inside the strip on any tick of the strike; no floor the tell showed clear is hurt; beside the strip the clear floor is wider by the measured overrun at the most (${what})`, () => {
     const f = boggart();
-    sheltered(f);
+    lay(f);
     const lee = { ...s(f).lee! };
     const tells = marks(f, 'tell').map((h) => ({ ...h, shape: { ...h.shape } }));
+    // The narrowest floor the tell shows clear behind the stone, across the strip: at the inner edge of each
+    // ring of the mark, where its wedge, as wide as the strip at the ring's outer edge, is narrowest.
+    let narrowest = lee.halfL * 2;
+    for (let r = lee.fromL + NEAR; r < BAND.toL; r += BAND.thickL) {
+      let width = 0;
+      for (const side of [-1, 1]) {
+        let across = 0;
+        while (across < r && !held(tells, inStrip(f, Math.sqrt(r * r - across * across), side * across))) across += NEAR;
+        width += across;
+      }
+      narrowest = Math.min(narrowest, width);
+    }
+    // Under the strip's width, and no narrower than the strip's width times the radius of the stone's far
+    // side over the radius of the first ring's outer edge.
+    expect(narrowest).toBeLessThan(lee.halfL * 2);
+    expect(narrowest).toBeGreaterThanOrEqual((lee.halfL * 2 * lee.fromL) / (lee.fromL + BAND.thickL) - NEAR);
     const grid = floor(f);
-    const shownClear = grid.filter((p) => !held(tells, p));
+    // The floor the tell shows clear. Not the grid's places on the very edge of the kit's gap: a piece's
+    // edge there is its `dir` and its `halfAngle` summed, made anew for every piece, and the tell's and the
+    // strike's differ in the last bit (seen behind the nearest stone, a place of the grid on the edge itself).
+    const shownClear = grid.filter((p) => !held(tells, p) && !(inGap(f, p, NEAR) && !inGap(f, p, -NEAR)));
     const strip: Vec[] = [];
     // The strip, to a hair inside its edges.
     for (let along = lee.fromL + NEAR; along <= lee.toL; along += GRAIN_L) {
@@ -505,11 +531,15 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     untilPhase(f, 'strike', 'quake');
     let widest = 0;
     let bothSides = 0;
+    let mostLive = 0;
     const hurt = new Set<number>();
     until(f, () => {
       if (own(f).phase !== 'strike') return true;
       const live = marks(f, 'live');
+      mostLive = Math.max(mostLive, live.length);
       for (const h of live) expect(h.group).toBe(own(f).hazard);
+      // The floor's proof M9 holds every cast in pieces to (helpers.ts, untold): each piece hurts told ground alone.
+      for (const h of live) expect(untold(tells.map((t) => t.shape), h.shape, GRAIN_L)).toHaveLength(0);
       for (const p of strip) expect(held(live, p)).toBe(false);
       for (const p of shownClear) expect(held(live, p)).toBe(false);
       grid.forEach((p, i) => {
@@ -542,6 +572,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     // over the radius of the stone's far side.
     expect(widest).toBeGreaterThan(0);
     expect(widest).toBeLessThanOrEqual((lee.halfL * BAND.thickL) / lee.fromL + NEAR);
+    console.log(`READING LA7 strip (${what}): the stone's far side ${lee.fromL.toFixed(3)} L from the Boggart; ${tells.length} tell pieces, ${mostLive} live at the most; widest overrun ${widest.toFixed(3)} L a side (ceiling ${((lee.halfL * BAND.thickL) / lee.fromL).toFixed(3)} L); narrowest floor the tell shows clear ${narrowest.toFixed(3)} L of the strip's ${(lee.halfL * 2).toFixed(3)} L (floor ${((lee.halfL * 2 * lee.fromL) / (lee.fromL + BAND.thickL)).toFixed(3)} L)`);
     // Over the strike the band hurt all the floor it crosses but the gap and the strip with its overrun.
     grid.forEach((p, i) => {
       const { along, across } = byStrip(lee, p);

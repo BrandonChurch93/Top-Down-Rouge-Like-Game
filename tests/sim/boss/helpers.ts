@@ -399,3 +399,53 @@ export function inside(s: AnyShape, p: Vec): boolean {
 
 /** A small length for a test that stands just inside or just outside an edge: no number of the game. */
 export const NEAR = 1 / 1000;
+
+/** True where a place lies in one of the things' shapes: the marks of a tell, the pieces of a strike. */
+export function held(list: readonly { shape: AnyShape }[], p: Vec): boolean {
+  return list.some((h) => inside(h.shape, p));
+}
+
+/**
+ * The ground of a shape by samples: the places of a square grid of the grain, laid from the world's zero,
+ * that lie in it. The grain is a limit of the test that asks, no number of the game.
+ */
+export function groundOf(s: AnyShape, grain: number): Vec[] {
+  let x0: number;
+  let x1: number;
+  let y0: number;
+  let y1: number;
+  switch (s.kind) {
+    case 'box': {
+      const reach = Math.hypot(s.hx, s.hy) + s.w;
+      [x0, x1, y0, y1] = [s.x - reach, s.x + reach, s.y - reach, s.y + reach];
+      break;
+    }
+    case 'circle':
+      [x0, x1, y0, y1] = [s.x - s.r, s.x + s.r, s.y - s.r, s.y + s.r];
+      break;
+    case 'ring':
+    case 'sector':
+      [x0, x1, y0, y1] = [s.x - s.rOuter, s.x + s.rOuter, s.y - s.rOuter, s.y + s.rOuter];
+      break;
+    case 'capsule':
+      [x0, x1, y0, y1] = [Math.min(s.x0, s.x1) - s.r, Math.max(s.x0, s.x1) + s.r, Math.min(s.y0, s.y1) - s.r, Math.max(s.y0, s.y1) + s.r];
+      break;
+  }
+  const out: Vec[] = [];
+  for (let i = Math.ceil(x0 / grain); i * grain <= x1; i++) {
+    for (let j = Math.ceil(y0 / grain); j * grain <= y1; j++) {
+      const p = { x: i * grain, y: j * grain };
+      if (inside(s, p)) out.push(p);
+    }
+  }
+  return out;
+}
+
+/**
+ * The floor's proof of a strike laid in pieces: the sampled ground of a piece that hurts which none of the
+ * shapes its tell showed holds. None: the piece hurts only ground that was told.
+ */
+export function untold(shown: readonly AnyShape[], piece: AnyShape, grain: number): Vec[] {
+  const tells = shown.map((shape) => ({ shape }));
+  return groundOf(piece, grain).filter((p) => !held(tells, p));
+}
