@@ -11,36 +11,14 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { at, cardOf, classOf, marked, num, standIns, tierNum, tougher, words } from './reads';
+import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
 
 const ROLE = 'Splitter';
 const SNAP = 'Shell Snap, Splitter';
 const ELITE_SNAP = 'Elite Shell Snap, elite Splitter';
 const SPLIT = 'Split, Splitter on death';
 const BROOD = 'Backlog Brood, elite Splitter on death';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.317 to l.325.
-  [SNAP]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
-    cap: words('When', 'at most (\\w+) active'), capLater: words('When', ', (\\w+) from LA\\d onward'), capLaterFromLand: words('When', 'from LA(\\d) onward'),
-  },
-  // EB l.329 to l.336.
-  [ELITE_SNAP]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
-  },
-  // EB l.340 to l.347.
-  [SPLIT]: {
-    childOffset_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), rise_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1),
-    broodCap: words('When', 'Up to (\\w+) active broods'),
-  },
-  // EB l.351 to l.358.
-  [BROOD]: { secondGap_s: at('When', 's', 0), secondTell_s: at('Tell', 's', 1), secondChildren: words('Strike', 'and (\\w+) new child on the second') },
-});
 
 /** The words a thing of this hand carries in Hazard.own.hand: a child's birth circle, and the wait of a second group. */
 const BIRTH = 'splitter.birth';
@@ -134,6 +112,9 @@ function boxOf(e: Enemy, heading: string): { kind: 'capsule'; x0: number; y0: nu
 }
 
 export const splitter: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -189,7 +170,7 @@ export const splitter: Hand = {
       // S1 (l.321, l.332): the fixed box closes; "The feet anchor does not advance."
       enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
-        const cls = classOf(heading);
+        const cls = strikeClass(state, ctx, e, classOf(heading));
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'live',
           shape: boxOf(e, heading), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
@@ -219,7 +200,7 @@ export const splitter: Hand = {
     k.hz = -1;
     // No ground mark for a regular (l.318); the Clamp box for an elite (l.319, l.330).
     if (marked(heading, tierOf(e) === 'regular')) {
-      const cls = classOf(heading);
+      const cls = strikeClass(state, ctx, e, classOf(heading));
       k.hz = addHazard(state, {
         ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
         shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},

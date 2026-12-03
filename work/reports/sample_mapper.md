@@ -3,6 +3,132 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 3, Dec 3, 2026: the lords of lands 5 to 8 on CONTRACT 3 (the row "J, boss, and the lords")
+
+Holds main 4d7e88cd (T26 LANDED) and the first lords' agent's frame at 49043003 (LORD 009 1 4972807e, the
+lords on CONTRACT 3: `moment`, the card's `told`, `sinkProps`, `LordProp.sinks`). `src/data/MANIFEST.json`
+not moved by me. The rev is b368bf33 (the code) with this report laid on it.
+
+### MANAGER
+
+- Nothing new for him in this rev. One reading that is the lead's to pass on or not: G7's step lies across
+  two gaps of keys (the second to the third, the third to the fourth); I ease once over both (l.632 "Ease
+  movement between the second and fourth keys over the actual marked distance"), not once a gap with a
+  rest at the third key (QUESTION 1).
+
+### What the rev holds
+
+My part of the row in src/sim/contract/README.md, "What each owner fills" (the frame's part, the fight's
+`phase`, `phases`, `role`, `pose`, `ring.gate`, `lordPhase`, `lordKilled`, `ringFell` and the frame's own
+moments, is the first lords' agent's and stands for all eight lords since its LORD 009 1):
+
+- `sovereign.ts`, F3 Glacier Draws In, the warned rim (B13): `ring.next = { r, from }` from the tell's first
+  tick, `from` the strike's first tick; `at` is written on the tick the wall stands on the new rim, and
+  `ringChanged { fight, r }` is sent on that tick, once. A rider inside: all on the strike's first tick. A
+  rider outside: `at` stays unwritten and nothing is sent for as long as he is outside (the wait); both
+  come on the tick he stands inside. `ring.next` is taken off with the card's end. The moments (V3):
+  `rimWarned` at the tell (none when the ring is already drawn in), `rimRises` on the strike's first tick.
+- `sovereign.ts`, the wall that comes in with no card (F3 cut short by a gate or a Rise again, or never
+  told): `ring.next` stands until the wall has come in; slabs that had not risen when the card was cut
+  rise on the tick the wall begins to move, with `rimRises` (the sound's row pairs it, D090), `from` is
+  moved to that tick; `ringChanged` once on the tick the rider stands inside; `ring.next` goes a tick later.
+- `queen.ts`, her copies as the fight's figures (B14): `fight.figures` holds one figure for each copy that
+  stands (G2, G5, G6, G7, G8): its number (the fight's own, counted up from 1, never twice in a fight), the
+  kind `copy`, her own body's name, its place, the way she looks, `since` and `until`. Written wherever a
+  copy comes, goes or moves (G7's copies move with her), absent when none stands. The moments:
+  `figuresAppear` by the card's `told` (so a placement the frame gave to the fallback is never shown, said
+  or folded); `figuresFold` and `figureVanishes` are each copy's own word of its end (`LordProp.sinks`),
+  said by the frame on the tick the copy is taken off: her card's end, a gate, a Rise again, her death.
+- `queen.ts`, G7: `lordSteps` once, on the tick of the tell her step begins; none at zero distance.
+- `archon.ts`, R1 Justiciar Point: `lordSteps` once, on the strike's first tick (his step is in the
+  strike); none where the wall or the rider's body leaves him no step. R6 First Light: `handover` once, on
+  the tick the first pair has struck and the later pair is laid.
+- `late.ts`: `say(c, name)` is the frame's `moment`; `curveOf(x1, y1, x2, y2)`, a timing curve by its two
+  handles as the plan writes its eases (ENEMIES-animation.md l.49), plain arithmetic by halving. No card
+  reads it yet: G7's curve waits for the names of DV17 on main (NOT DONE 1).
+- Tests: `sovereign-cards.test.ts` 3 new, 2 changed; `queen-cards.test.ts` 5 new for the figures and 6 for
+  the curve; `archon-cards.test.ts` 2 new, 1 changed. Faults made by hand in the source, each of which
+  turned a test red, 33: the Sovereign's 11 (no `rimWarned`; `rimRises` on every tick; `ringChanged` sent
+  again; `at` unwritten; `next` kept after the card; `from` a tick late; no arrival, no `rimRises`, a second
+  `rimRises` in the wall's move with no card; `next` never taken off; the change told while he is outside),
+  the Archon's 5 (`lordSteps` late, on every tick, with no stride; `handover` late, unsaid), the Queen's 13
+  (appear unsaid; no word of the end; G6 said as a fold; no picture after G7 moves, after a fold, at the
+  tell, in her tend; the number starting anew; `lordSteps` on every tick, at zero distance; `facing` fixed;
+  `since` a tick late; a body's name not hers), the curve's 4 (few halvings; the handles swapped on either
+  axis; no refusal). One fault left every test green and its line is gone: a second writing of `at` in
+  the wait (the card's end writes it on the same tick). Not put to a test: a placement with copies given
+  to the fallback (STATED by the code: its copies carry no word and are swept at the fallback's tell or at
+  her next tick).
+
+### MEASURED
+
+- The whole `npm test` on the tree of b368bf33 (5:12 to 5:22 AM MT by this sandbox's clock, while the trial
+  held the machine's other core): 348 test files: 348 passed, 0 failed, 0 skipped; 4,824 tests: 4,722
+  passed, 0 failed, 91 skipped, 11 todo; exit 0; `tsc --noEmit` 0 errors; `npm run build` exit 0 (dist/
+  703 files, 18,557,122 bytes). tests/sim/boss/lords alone: 34 files, 509 passed, 0 failed.
+- F3's wait on this tip, the same test as in rev 2 (the manager's mail BUILD-24, point 4, asks after it):
+  a rider outside for 54,000 ticks, a hit of the lord's whole health on every tick: 0 damage, no step but
+  F3's strike, 0 marks; he rode in on tick 54,469 and F3's recovery began on tick 54,469. The shield is
+  called in `sovereign.ts`, the lord's `tend` (`if (waits !== own.shielded) shield(c, waits);`).
+- Addendum 009, rule 8, on the real field's own clearing (the test's stand-in went with the frame's LORD 009
+  1), 50 locks a land: LA5.10 median 1, most 3, sum 69, none 5, walk in 9 (4); LA6.10 1, 3, 72, 5, 4 (3);
+  LA7.10 1, 3, 64, 5, 12 (6); LA8.10 1, 4, 75, 2, 12 (5); props with a part inside the outer edge after the
+  lock: 0 on all four. The numbers of rev 2 (the stand-in) are the same.
+- The rides' locks (seed 20261203): LA5.10 152, LA6.10 190, LA7.10 155, LA8.10 184; the knight over the
+  lord's body at 0 in each. LA7.10 was 154 in rev 2: UNKNOWN which change moved it by one (G7's keys by
+  the plan's times, 0f8938b6, came between; not measured apart).
+- The Queen's figures in a fight through her three phases (3,000 ticks a phase, the rider riding round
+  the middle): 39 figures in all, numbered 1 to 39; ticks on which copies came, by phase: 5, 9, 9; on every
+  tick the figures were the copies standing, and a moment was said on each tick one came or went and on no
+  other.
+- The figures after a gate or her death while copies stand: the copies are off the bag and `figuresFold`
+  is said on that tick; `fight.figures` still holds them until her next tick, one tick later (PICK 7).
+
+### PICKS (9 new)
+
+1. `sovereign.ts`, `arrive`: `ring.next.at` is written on the tick the wall stands on the rim and not ahead
+   (types.ts, B13: "`at` is the tick ring.r reaches it, absent while a rider still outside delays it"): the
+   wall follows the rider in, so the tick is not known before.
+2. `sovereign.ts`: `ring.next` is taken off at the card's end, or once reached when no card is under way
+   (B13 does not say how long a reached rim stays warned).
+3. `sovereign.ts`, `tend`: a card cut before its slabs rose says `rimRises` on the tick the wall begins to
+   come in with no card, and no `rimWarned` (l.409 "Slabs rise behind the rider after the warning"; no
+   line names the cut card).
+4. `queen.ts`, `showFigures`: a figure's `facing` is the way she looks (B14 names the field, no line the way).
+5. `queen.ts`: the copy that goes because her health fell is `figureVanishes` (G6, l.626 "vanishes on the
+   Queen's first hit"); every other leaving is `figuresFold` (l.579 "the two copies fold"), a gate, a Rise
+   again and her death among them.
+6. `queen.ts`, `copyAt`: the fight's last figure number is kept on the lord's bag beside the frame's fields,
+   by a cast (`figureSeq`); a copy of a placement the frame dropped takes a number too, so numbers may skip.
+   Asked of the first lords' agent: a field for it.
+7. `queen.ts`, the lord's `tend`: after the frame's own cancel (a gate, a Rise again, her death) the figures
+   follow on her next tick. Asked of the first lords' agent: a hook where the frame writes what the fight
+   says of itself; with it the lag goes.
+8. `queen.ts` G7 and `archon.ts` R1: `lordSteps` is said on the tick the body first moves (G7 in her tell,
+   l.632; R1 in his strike, PICK l.664 of rev 1), and not where it has no way to go.
+9. `archon.ts` R6: `handover` is said on the tick the handover begins (l.722 "a harmless ... handover").
+
+### NOT DONE
+
+1. G7's curve by the plan's names: `curveOf` is built and tested; the four names (`tell_key_curve_x1` to
+   `_y2`, row R23) are DV17's, which is in t27 and not on main. Until then the STAND-IN of rev 2 stands
+   (the plain cubic). One line to change when T27 lands, and the test's own curve with it.
+2. `attackBeat` for the lords' marks: the frame's (the first lords' agent's next rev, in `lay` and the
+   frame's steps). Told to it: every hazard of lands 5 to 8 goes through `lay`; one is laid in the strike
+   and not the tell (R6's later pair, at the handover).
+3. R6's later pair shown as the contract's `HazardMark.preview`: the lords' frame lays no `mark` on a
+   hazard today; the pair is shown as a prop of the kind `preview` in the lords' view through the first
+   beat and is laid as a hazard at the handover (rev 1). UNKNOWN which of the two the scene reads.
+4. Carried: R6's grown footprint of 0.94 L (UNKNOWN by the plan); no view of a measure read by its place
+   (DV15); the soft shove (the rider's, addendum 008); the march's `step` (the frame's).
+
+### QUESTIONS
+
+1. G7's step across the third key: one ease from the second key to the fourth, or one a gap with a rest
+   at the third? My pick, built: one ease (l.632).
+2. A reached rim: does `ring.next` stay on the ring after the wall stands on it? My pick, built: no, it is
+   taken off at the card's end (PICK 2).
+
 ## LORDS 5 TO 8 rev 2, Dec 3, 2026: the manager's rulings (F3's wait, G7's eased step), addendum 009 on LA5.10 to LA8.10, R3's fall and R4's diagonal
 
 Holds main 1f6cef35 (T23) and the first lords' agent's frame at 74798b59 (LORD 009 84a844e and, after it, the

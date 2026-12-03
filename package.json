@@ -17,6 +17,7 @@
     "data": "node pipeline/data.mjs && node --test pipeline/tests/",
     "data:check": "node pipeline/data.mjs --check",
     "art": "node pipeline/art/pack.mjs",
+    "kit": "node pipeline/art/ui_kit.mjs",
     "caps": "node tools/caps.mjs",
     "budget": "node tools/budget.mjs",
     "still": "node tools/still.mjs",
