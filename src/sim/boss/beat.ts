@@ -14,9 +14,9 @@
 // stand); the body stands where it is.
 //
 // No number of the game is typed here.
-import { addHazard } from '../contract/index';
+import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
-import { setOpen, stepToward, tellSeconds } from './role';
+import { holdInRing, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -47,8 +47,41 @@ export interface Beat {
   by: number;
   /** Where the body faces through the beat, in radians (LoopOwn.aim); null: as it stands. */
   face: number | null;
-  /** Helpers called at the end of the strike, at the role's own marks, under its cap. */
-  helpers: { behaviour: string; count: number } | null;
+  /**
+   * Helpers called at the end of the strike, under the role's cap: at the role's own marks, or, with `at`,
+   * at these places in turn (LA5-frostpeak-pass.md l.160 "burst free" beside the sled). `graceS`: the card's
+   * own arrival grace of those that came (l.160 "with 0.60 s arrival grace"); it stands in the bag (`graced`).
+   * The Runner's kit has one helper call (ENEMIES-bosses.md l.546): a beat's call is that call (the bag's
+   * `helped`), and its own at `runner.helpers_at_s` comes no more.
+   */
+  helpers: { behaviour: string; count: number; at?: Vec[]; graceS?: number } | null;
+  /**
+   * True: the body stands on the ground through the beat (the Skylord lands: LA5-frostpeak-pass.md l.106
+   * "When she lands for Glacial Breath and Call", l.107 "grounded"), and through a stand the beat ends in;
+   * it takes off when the loop is taken up. Another role is on the ground as it is.
+   */
+  ground?: boolean;
+  /**
+   * True, on a beat played `instead` of an attack: where the beat has no way out (LR29), the role's plain
+   * attack is played in the attack's place (ENEMIES-bosses.md l.144), or its rest where that has none either
+   * (l.145). Left out: the kit's attack the beat stood for is played, under its own check.
+   */
+  elsePlain?: boolean;
+  /**
+   * The Warlord's alone (LA3-blighted-mire.md l.141, l.145): from the beat's first tick its living guards
+   * walk to this place, deal nothing and begin no attack, until the beat ends, and a beat that follows it at
+   * the same joint. Null, or left out: the guards go on as they are. Another role does nothing with it.
+   */
+  guardsTo?: Vec | null;
+  /**
+   * The beat takes the body under (LA4-scorched-wastes.md l.187 "plunges underground ... invulnerable while
+   * submerged, escape clock paused per LR63"): through the beat's tell the body is no target of the rider's
+   * weapons and its touch deals nothing (the Runner's escape clock counts the ticks it can be hit, so it
+   * stands); at the tell's end it comes up at `toward`, inside the ring wall, a target again, for the strike.
+   * A beat that ends in its tell (a BeatEnd, a Rise again) brings it up where it went under. Null, or left
+   * out: the body stays above.
+   */
+  under?: { toward: Vec } | null;
 }
 
 export interface Joint {
@@ -129,10 +162,19 @@ export type Interlude = {
   openS: number;
   /** The place of a stand, while the body is on its way there. */
   to: { x: number; y: number } | null;
-  helpers: { behaviour: string; count: number } | null;
+  helpers: { behaviour: string; count: number; at: { x: number; y: number }[] | null; graceS: number | null } | null;
   /** How the loop is taken up: what `next` names begins, or, with `instead`, what follows it. */
   next: string;
   instead: boolean;
+  /** Where a beat sends the Warlord's guards (Beat.guardsTo); null: nowhere. */
+  guardsTo: { x: number; y: number } | null;
+  /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
+  ground: boolean;
+  /**
+   * While the body is under (Beat.under): where it comes up, and whether its touch hurt before it went
+   * under. Null: it is above.
+   */
+  under: { x: number; y: number; contact: boolean } | null;
 };
 
 /** The part of a role's bag the beats keep. */
@@ -147,10 +189,12 @@ export type BeatsOwn = {
   pace: number | null;
   /** Ground on its own clock. */
   ground: { id: number; liveAt: Tick; endAt: Tick }[];
+  /** The helpers of a beat that came with a grace of the card's own (Beat.helpers.graceS), and its last tick. */
+  graced: { id: number; until: Tick }[];
 };
 
 export function beatsOwn(): BeatsOwn {
-  return { inter: null, last: '', played: {}, queued: null, pace: null, ground: [] };
+  return { inter: null, last: '', played: {}, queued: null, pace: null, ground: [], graced: [] };
 }
 
 /** What a role gives the beats. */
@@ -171,8 +215,15 @@ export interface BeatHost {
   stride(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number;
   /** It has come to a stand's place (the Skylord is on the ground). */
   arrived?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
-  /** Helpers of a behaviour at the role's own marks, under its cap. */
-  helpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number): void;
+  /** A beat that held it on the ground is over (the Skylord takes off). */
+  lifted?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * The role's plain attack in the place of `next` (l.144), or its rest where that has no way out either
+   * (l.145). False when `next` is no attack: nothing was begun.
+   */
+  plain?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, next: string): boolean;
+  /** Helpers of a behaviour under the role's cap: at the role's own marks, or at the places given. */
+  helpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number, at: Vec[] | null): void;
   /** Coins of a beat's end (the Runner's capped spill). */
   spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, coins: number): void;
 }
@@ -202,9 +253,57 @@ export function beats(host: BeatHost) {
     return checked.length === 0 || host.frame.wayOut(state, ctx, fight, state.rider.pos, tellSeconds(ctx.data, own, beat.tellS), checked);
   }
 
+  type Called = NonNullable<Interlude['helpers']>;
+
+  function helpersOf(h: NonNullable<Beat['helpers']>): Called {
+    return {
+      behaviour: h.behaviour, count: h.count,
+      at: h.at ? h.at.map((p) => ({ x: p.x + 0, y: p.y + 0 })) : null,
+      graceS: h.graceS ?? null,
+    };
+  }
+
+  /**
+   * A beat's helpers are called. Those that came with a grace of the card's own stand in the bag with its
+   * last tick; nothing is written on a helper (the frame gives each its own grace, `arrival_grace_s`).
+   */
+  function call(state: State, ctx: Ctx, fight: BossFight, body: Enemy, h: Called): void {
+    const before = h.graceS === null ? null : new Set(state.enemies.filter((e) => e.form === 'helper').map((e) => e.id));
+    host.helpers(state, ctx, fight, body, h.behaviour, h.count, h.at);
+    if (before === null || h.graceS === null) return;
+    const own = host.bag(fight);
+    const until = state.clock.tick + ctx.ticks(h.graceS);
+    for (const e of state.enemies) if (e.form === 'helper' && !e.gone && !before.has(e.id)) own.graced.push({ id: e.id, until });
+  }
+
+  /** A body a beat took under comes up, where it is: a target again, its touch as it was. */
+  function surface(state: State, fight: BossFight, it: Interlude): void {
+    const under = it.under;
+    if (!under) return;
+    it.under = null;
+    const body = enemyById(state, fight.enemyId);
+    if (!body || body.gone) return;
+    body.targetable = true;
+    body.contact = under.contact;
+  }
+
   /** A beat begins: its marks lock. */
   function lay(state: State, ctx: Ctx, fight: BossFight, beat: Beat, next: string, instead: boolean): void {
     const own = host.bag(fight);
+    // A beat that takes the place of one under way, in its tell under the ground: the body is up first.
+    if (own.inter) surface(state, fight, own.inter);
+    const body = beat.under ? enemyById(state, fight.enemyId) : undefined;
+    const under = beat.under && body ? { x: beat.under.toward.x + 0, y: beat.under.toward.y + 0, contact: body.contact } : null;
+    if (under && body) {
+      body.targetable = false;
+      body.contact = false;
+    }
+    // A beat that takes the place of one that held the body on the ground holds it there.
+    const ground = beat.ground === true || own.inter?.ground === true;
+    if (beat.ground && !under) {
+      const landed = enemyById(state, fight.enemyId);
+      if (landed) host.arrived?.(state, ctx, fight, landed);
+    }
     const tick = state.clock.tick;
     const liveAt = tick + ctx.ticks(tellSeconds(ctx.data, own, beat.tellS));
     const endAt = liveAt + Math.max(1, ctx.ticks(beat.strikeS));
@@ -222,8 +321,8 @@ export function beats(host: BeatHost) {
     }
     own.inter = {
       part: 'tell', name: beat.name, began: tick, hazards, neutral, strikeS: beat.strikeS, recoveryS: beat.recoveryS,
-      openS: 0, to: null, helpers: beat.helpers ? { behaviour: beat.helpers.behaviour, count: beat.helpers.count } : null,
-      next, instead,
+      openS: 0, to: null, helpers: beat.helpers ? helpersOf(beat.helpers) : null,
+      next, instead, guardsTo: beat.guardsTo ? { x: beat.guardsTo.x + 0, y: beat.guardsTo.y + 0 } : null, ground, under,
     };
     own.played[beat.name] = (own.played[beat.name] ?? 0) + 1;
     own.last = beat.name;
@@ -257,10 +356,13 @@ export function beats(host: BeatHost) {
   function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean): void {
     const own = host.bag(fight);
     const tick = state.clock.tick;
-    if (own.inter) spendMarks(state, own.inter);
+    if (own.inter) {
+      spendMarks(state, own.inter);
+      surface(state, fight, own.inter);
+    }
     const it: Interlude = {
       part: 'come', name: '', began: tick, hazards: [], neutral: [], strikeS: 0, recoveryS: 0, openS,
-      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead,
+      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
     };
     own.inter = it;
     own.phase = 'beat';
@@ -283,6 +385,7 @@ export function beats(host: BeatHost) {
   function endWith(state: State, ctx: Ctx, fight: BossFight, body: Enemy, it: Interlude, end: BeatEnd): void {
     const own = host.bag(fight);
     spendMarks(state, it);
+    surface(state, fight, it);
     it.helpers = null;
     it.openS = end.openS;
     own.attack = '';
@@ -294,9 +397,11 @@ export function beats(host: BeatHost) {
   function finish(state: State, ctx: Ctx, fight: BossFight, body: Enemy, it: Interlude): void {
     const own = host.bag(fight);
     spendMarks(state, it);
+    surface(state, fight, it);
     if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
     own.inter = null;
     own.attack = '';
+    if (it.ground) host.lifted?.(state, ctx, fight, body);
     host.go(state, ctx, fight, body, it.next, it.instead);
   }
 
@@ -308,8 +413,9 @@ export function beats(host: BeatHost) {
     pre(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
       host.seams(state)?.tick?.(state, ctx, fight, body);
       const own = host.bag(fight);
-      if (own.ground.length === 0) return;
       const tick = state.clock.tick;
+      if (own.graced.length > 0 && own.graced.some((g) => tick > g.until)) own.graced = own.graced.filter((g) => tick <= g.until);
+      if (own.ground.length === 0) return;
       for (const g of own.ground) {
         const h = state.hazards.find((x) => x.id === g.id);
         if (!h) continue;
@@ -341,7 +447,11 @@ export function beats(host: BeatHost) {
       const ask = host.seams(state)?.beat;
       if (!ask) return false;
       const beat = ask(state, ctx, fight, body, { next, last: own.last, nth: own.played[own.last] ?? 0, step: own.step, loop: own.loop });
-      if (!beat || !fits(state, ctx, fight, beat)) return false;
+      if (!beat) return false;
+      if (!fits(state, ctx, fight, beat)) {
+        // No way out of the beat (LR29): the plain attack where the beat asks it (l.144), else the kit's own.
+        return beat.instead && beat.elsePlain === true && (host.plain?.(state, ctx, fight, body, next) ?? false);
+      }
       lay(state, ctx, fight, beat, next, beat.instead);
       return true;
     },
@@ -360,13 +470,22 @@ export function beats(host: BeatHost) {
       while (tick >= own.until) {
         if (it.part === 'tell') {
           if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'live';
+          if (it.under) {
+            // It comes up at the beat's place: no ride between, so it stood there on the tick before too.
+            body.pos.x = it.under.x;
+            body.pos.y = it.under.y;
+            if (fight.ring) holdInRing(fight.ring, body);
+            body.prev.x = body.pos.x;
+            body.prev.y = body.pos.y;
+            surface(state, fight, it);
+          }
           it.part = 'strike';
           own.from = tick;
           own.until = tick + (it.hazards.length > 0 ? Math.max(1, ctx.ticks(it.strikeS)) : ctx.ticks(it.strikeS));
         } else if (it.part === 'strike') {
           if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'spent';
           it.hazards = [];
-          if (it.helpers) host.helpers(state, ctx, fight, body, it.helpers.behaviour, it.helpers.count);
+          if (it.helpers) call(state, ctx, fight, body, it.helpers);
           it.helpers = null;
           it.part = 'recovery';
           own.from = tick;
@@ -453,9 +572,13 @@ export function beats(host: BeatHost) {
     /** A Rise again, or the fight's end: the beat's marks and the ground are spent, nothing waits. */
     clear(state: State, fight: BossFight): void {
       const own = host.bag(fight);
-      if (own.inter) spendMarks(state, own.inter);
+      if (own.inter) {
+        spendMarks(state, own.inter);
+        surface(state, fight, own.inter);
+      }
       if (own.ground.length > 0) for (const h of state.hazards) if (own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
       own.ground = [];
+      own.graced = [];
       own.inter = null;
       own.queued = null;
       own.last = '';
