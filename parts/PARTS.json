@@ -50,17 +50,17 @@
     {
       "kind": "pickup",
       "on": true,
-      "from": "src/data/plan-tables/GAME-PLAN-systems.json, the table \"Pickup, What it does, Picture\": its rows but the chests, by their names"
+      "from": "src/data/tables.json, the table `pickups`: its rows but the chests, by the data's ids"
     },
     {
       "kind": "field_chest",
       "on": true,
-      "from": "src/data/plan-tables/GAME-PLAN-systems.json, the same table: the rows of the chests on the field"
+      "from": "src/data/tables.json, the same table: the rows of the chests on the field"
     },
     {
       "kind": "status",
       "on": true,
-      "from": "src/data/plan-tables/GAME-PLAN-systems.json, the table \"Status, Element, ..., Icon\": one line a status, by its name"
+      "from": "src/data/tables.json, the table `statuses`: one line a status, by the data's id"
     },
     {
       "kind": "mount",
@@ -301,7 +301,7 @@
   ],
   "counts": {
     "parts": 2310,
-    "gone": 24,
+    "gone": 27,
     "sample": 79,
     "by_kind": {
       "body": 176,
@@ -733,8 +733,8 @@
     {"id":"relic_lodestone","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"relic_gamblers_bones","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"relic_scholars_crown","kind":"relic","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"experience_gem_small_middle_large","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"gold_coin_gold_pouch","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"experience_gem","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"gold_coin","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"roast_haunch","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"rallying_horn","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"powder_keg","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -743,7 +743,7 @@
     {"id":"war_chest","kind":"field_chest","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"bleed","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"burn","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
-    {"id":"chill_then_freeze","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
+    {"id":"chill","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"shock","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"smite","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
     {"id":"rot","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null},
@@ -2676,6 +2676,9 @@
     {"id":"S032","kind":"sound_cue","row":"sound","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"S033","kind":"sound_cue","row":"sound","unit":"game","state":"stand-in","file":null,"hash":null},
     {"id":"film","kind":"film","row":"film","unit":"film","state":"stand-in","file":null,"hash":null},
+    {"id":"experience_gem_small_middle_large","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"gone":true},
+    {"id":"gold_coin_gold_pouch","kind":"pickup","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"gone":true},
+    {"id":"chill_then_freeze","kind":"status","row":"field_things","unit":"arsenal","state":"stand-in","file":null,"hash":null,"gone":true},
     {"id":"S001","kind":"music_line","unit":"land-1","state":"stand-in","file":null,"hash":null,"gone":true},
     {"id":"S002","kind":"music_line","unit":"land-2","state":"stand-in","file":null,"hash":null,"gone":true},
     {"id":"S003","kind":"music_line","unit":"land-3","state":"stand-in","file":null,"hash":null,"gone":true},
