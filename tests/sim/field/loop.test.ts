@@ -23,6 +23,18 @@ function modules(crowd = false): Modules {
           carriesGold: false, gone: false, status: {}, ai: {},
         });
       },
+      // The double's push (the contract's revision 1): a body within the radius goes the whole distance
+      // straight away from the place, at once; one that stands on the place goes along +x.
+      push(state, _ctx, from, radius, distance) {
+        for (const e of state.enemies) {
+          const dx = e.pos.x - from.x;
+          const dy = e.pos.y - from.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d > radius) continue;
+          e.pos.x += d > 0 ? (dx / d) * distance : distance;
+          e.pos.y += d > 0 ? (dy / d) * distance : 0;
+        }
+      },
     },
   };
 }

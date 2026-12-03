@@ -10,11 +10,12 @@ export interface FieldFixture extends Fixture {
   xp: { amount: number; source: string }[];
 }
 
-export function fieldFixture(start: Partial<RunStart> = {}, over: Partial<Modules> = {}): FieldFixture {
+export function fieldFixture(start: Partial<RunStart> = {}, over: Partial<Modules> = {}, seed?: number): FieldFixture {
   const xp: { amount: number; source: string }[] = [];
   const stubs = stubModules();
   const f = makeFixture({
     start,
+    ...(seed === undefined ? {} : { seed }),
     modules: {
       rider, field,
       cards: { ...stubs.cards, gainXp: (_s, _c, amount, source) => { xp.push({ amount, source }); } },
