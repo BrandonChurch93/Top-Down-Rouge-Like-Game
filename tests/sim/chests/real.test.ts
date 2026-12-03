@@ -59,6 +59,13 @@ describe('the chests beside the real field and rider', () => {
     const tick = sim.state.clock.tick;
     run(sim, sim.ctx.ticks(settingNumber('card_input_delay_s')), events, () => []);
     expect(sim.state.clock.tick).toBe(tick);
+    // The chest stands at its reveal (exact-rules D7): a Skip goes on to the summary and collects nothing.
+    expect(overlay).toMatchObject({ kind: 'chest', stage: 'reveal' });
+    run(sim, FIRST, events, () => [{ type: 'skip' }]);
+    expect(sim.state.run.overlay).toMatchObject({ kind: 'chest', stage: 'summary' });
+    expect(sim.state.gold.collected).toBe(0);
+    run(sim, sim.ctx.ticks(settingNumber('card_input_delay_s')), events, () => []);
+    expect(sim.state.clock.tick).toBe(tick);
     // The ranks of the whole build (the ride may start with a weapon carried, a target as good as the relic).
     const ranks = (state: State) => [...state.build.weapons, ...state.build.relics].reduce((sum, slot) => sum + slot.rank, 0);
     const before = ranks(sim.state);
@@ -78,6 +85,9 @@ describe('the chests beside the real field and rider', () => {
     const sim = createSim(goldStart(), FIRST, 'computer', modules());
     const events: SimEvent[] = [];
     run(sim, FIRST + 1 + sim.ctx.ticks(settingNumber('card_input_delay_s')), events, () => []);
+    // The reveal is skipped; the summary arms after its own delay; then Collect.
+    run(sim, FIRST, events, () => [{ type: 'skip' }]);
+    run(sim, sim.ctx.ticks(settingNumber('card_input_delay_s')), events, () => []);
     run(sim, FIRST, events, () => [{ type: 'prompt', prompt: 'chestCollect' }]);
     // The step that took Collect ran the next tick of the world too: the second chest fell and Clear came.
     const collected = sim.state.gold.lines['chest_gold']!;
@@ -88,14 +98,22 @@ describe('the chests beside the real field and rider', () => {
     const [opened, unopened] = sim.state.field.chests as [typeof sim.state.field.chests[0], typeof sim.state.field.chests[0]];
     expect(sim.state.field.chests.length).toBe(of(events, 'chestDropped').length);
     expect(of(events, 'chestOpened').map((e) => e.id)).toEqual([opened.id]);
-    // The lead's ruling of Dec 2, 2026, 6:34 PM MT, point 4: the number payUnopened gives is final; the field credits it.
-    expect(sim.state.gold.chestGoldAtEnd).toBe(unopened.baseGold);
-    expect(sim.state.gold.lines['chest_gold_at_end']).toBe(unopened.baseGold);
+    // The contract's revision 1 (16): payUnopened gives the RAW sum and credits nothing; the field credits it at
+    // the clear through the land's factor and the Gold gain, once. The field's side of this is B's (his
+    // 6c6737f) and was not on main when this was written: until it is, the field credits the raw sum. Both are
+    // "once"; twice multiplied, or paid twice, is neither. This line turns strict (the multiplied sum alone)
+    // when the lead mails that the field's side is on main.
+    const raw = unopened.baseGold;
+    const once = raw * landGoldFactor(sim.state, sim.ctx) * goldMult(sim.state);
+    expect(once).toBeGreaterThan(raw);
+    const atEnd = sim.state.gold.chestGoldAtEnd;
+    expect([raw, once]).toContain(atEnd);
+    expect(sim.state.gold.lines['chest_gold_at_end']).toBe(atEnd);
     expect(sim.state.gold.lines['chest_gold']).toBe(collected);
     expect(collected).toBe(opened.baseGold * landGoldFactor(sim.state, sim.ctx) * goldMult(sim.state));
-    expect(sim.state.gold.lines).toMatchObject({ chest_gold: collected, chest_gold_at_end: unopened.baseGold });
+    expect(sim.state.gold.lines).toMatchObject({ chest_gold: collected, chest_gold_at_end: atEnd });
     // Paid once: asked again, the chests give nothing.
-    expect(sim.ctx.modules.chests.payUnopened(sim.state, sim.ctx)).toBe(sim.state.gold.chestGoldAtEnd - unopened.baseGold);
+    expect(sim.ctx.modules.chests.payUnopened(sim.state, sim.ctx)).toBe(raw - raw);
     expect(sim.state.stats.chests).toBe(of(events, 'chestOpened').length);
     expect(checkReplay(sim.replay(), modules()).equal).toBe(true);
   });

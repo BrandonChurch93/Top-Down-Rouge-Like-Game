@@ -370,9 +370,23 @@ describe('the four tools (exact-rules, section C)', () => {
     // The reserve survives Skip.
     answer(r, { type: 'skip' });
     expect(r.state.xp.held).toBe(item);
+    // No Hold landed in the hand it was made in: landedAt says so, and stays so through its Reroll.
+    expect(open.landedAt).toBeNull();
     const next = openQueued(r);
     expect(next.cards.filter((c) => c.held).map((c) => c.item)).toEqual([item]);
     expect(r.state.xp.held).toBeNull();
+    // The contract's revision 1 (exact-rules C3): the place the held item took is written at the opening.
+    const landed = next.cards.findIndex((c) => c.held);
+    expect(next.landedAt).toBe(landed);
+    expect(next.cards[landed]!.item).toBe(item);
+    // A Reroll does not move it: the place keeps the item and landedAt its number.
+    if (r.state.charges.reroll > 0) {
+      const op = next.op;
+      answer(r, { type: 'reroll' });
+      expect(handOf(r.state).op).toBeGreaterThan(op);
+    }
+    expect(handOf(r.state).landedAt).toBe(landed);
+    expect(handOf(r.state).cards[landed]).toMatchObject({ item, held: true });
     expect(r.state.charges.hold).toBe(charges.hold - 1);
   });
 
