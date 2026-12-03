@@ -407,14 +407,7 @@ function begin(state: State, e: Enemy): void {
   const tick = state.clock.tick;
   e.prev = { x: e.pos.x, y: e.pos.y };
   if (e.onScreenTick < 0 && onScreen(state, e)) e.onScreenTick = tick;
-  // A stand-in (SpawnRequest holds no heading): an event body the director gave a velocity on the tick it
-  // spawned is a stampede body; it keeps that heading.
-  if (e.form === 'event' && tick === e.spawnTick && (e.vel.x !== 0 || e.vel.y !== 0)) {
-    const len = hypot(e.vel.x, e.vel.y);
-    ai.lane = 1;
-    ai.fx = e.vel.x / len;
-    ai.fy = e.vel.y / len;
-  } else if (e.form === 'event' && tick === e.spawnTick) {
+  if (e.form === 'event' && tick === e.spawnTick && ai.lane !== 1) {
     // A stand-in of the same kind: the director notes the tick a ring landed and the bearing of its open gap
     // in its own bag; a body of that landing keeps out of the gap (BALANCE.md l.326, "a 2 L gap always open").
     const gap = state.director.own['gap'] as { tick: number; x: number; y: number } | undefined;
@@ -696,9 +689,10 @@ function hostOf(state: State, ctx: Ctx): Host {
       // PICK (ENEMIES-behaviours.md l.343, l.367 name a child's class and no health step of the minute): a
       // child takes the share of its class's health its living parent came with, the whole when none lives.
       const hpMult = parent !== null && parent.maxHp > 0 ? parent.maxHp / defOf(parent).hp : 1;
-      const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1 });
+      const of = parent !== null ? parent.id : small ? small.of : -1;
+      const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
-      ai.parent = parent !== null ? parent.id : small ? small.of : -1;
+      ai.parent = of;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -990,6 +984,16 @@ export const enemies: EnemiesModule = {
     });
     // A hand's body: its hand keeps each card's cooldown by the card's place in its own list, from one on.
     if (handOf(e)) ai.cds = [0];
+    // Contract 3 (E1, SpawnRequest.heading; ENEMIES-behaviours.md l.117): the way the body rides in from its
+    // edge. A body given one is a stampede body: it faces that way and keeps it (runLane; the Crow Sweep's
+    // flock locks its lane along it, ./crow.ts).
+    if (request.heading) {
+      ai.lane = 1;
+      ai.fx = request.heading.x;
+      ai.fy = request.heading.y;
+    }
+    // Contract 3 (E2, SpawnRequest.parent): the body that summoned it, for whoever reads the field.
+    if (request.parent !== undefined) e.parent = request.parent;
     ctx.emit({ type: 'enemySpawned', id: e.id, body: e.body, form: e.form, pos: { x: e.pos.x, y: e.pos.y } });
     return e;
   },

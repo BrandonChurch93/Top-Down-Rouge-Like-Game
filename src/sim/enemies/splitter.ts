@@ -12,35 +12,13 @@ import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../cont
 import { rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
-import { at, cardOf, classOf, marked, num, standIns, tierNum, tougher, words } from './reads';
+import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
 
 const ROLE = 'Splitter';
 const SNAP = 'Shell Snap, Splitter';
 const ELITE_SNAP = 'Elite Shell Snap, elite Splitter';
 const SPLIT = 'Split, Splitter on death';
 const BROOD = 'Backlog Brood, elite Splitter on death';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.317 to l.325.
-  [SNAP]: {
-    range_L: at('When', 'L', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), tougher_cooldown_s: at('Changes', 's', 0),
-    cap: words('When', 'at most (\\w+) active'), capLater: words('When', ', (\\w+) from LA\\d onward'), capLaterFromLand: words('When', 'from LA(\\d) onward'),
-  },
-  // EB l.329 to l.336.
-  [ELITE_SNAP]: {
-    range_L: at('When', 'L', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1),
-  },
-  // EB l.340 to l.347.
-  [SPLIT]: {
-    childOffset_L: at('When', 'L', 0), rise_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1),
-    broodCap: words('When', 'Up to (\\w+) active broods'),
-  },
-  // EB l.351 to l.358.
-  [BROOD]: { secondGap_s: at('When', 's', 0), secondTell_s: at('Tell', 's', 1), secondChildren: words('Strike', 'and (\\w+) new child on the second') },
-});
 
 /** The words a thing of this hand carries in Hazard.own.hand: a child's birth circle, and the wait of a second group. */
 const BIRTH = 'splitter.birth';

@@ -1,12 +1,12 @@
 // The hands' list (src/sim/enemies/hands.ts): one body is one hand's, the nine behaviours and the event each
-// have theirs, the sixteen named elites the second hand's; and every measure a hand reads by a stand-in is on
-// the plan's card today.
+// have theirs, the sixteen named elites the second hand's; and every measure a hand reads is the data's by
+// its name.
 import { describe, expect, it } from 'vitest';
 import type { EnemyForm } from '../../../src/sim/contract/index';
 import { HANDS, handNameOf, handOf } from '../../../src/sim/enemies/hands';
-import { attackCard, attackCardHas, enemyCards } from '../../../src/data/index';
+import { attackCard, attackCardHas, behaviourAttackHas, behaviourAttackNumber, enemyCards, views } from '../../../src/data/index';
 import { bodyDef, bodyId, cardDef } from '../../../src/sim/enemies/index';
-import { STANDS_OVER, TIMES, classOf, classesOf, marked, marksOf, num, standInTable, timeOf } from '../../../src/sim/enemies/reads';
+import { classOf, classesOf, has, marked, marksOf, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 
 /** The hand of a behaviour word of the roster, for a regular and for an elite form of the body. */
@@ -49,44 +49,35 @@ describe('the hands of the enemies', () => {
     expect(new Set(HANDS.map((h) => h.name)).size).toBe(HANDS.length);
   });
 
-  it('reads every stand-in of every card off the plan\'s card as a number', () => {
-    const rows = standInTable();
-    expect(rows.length).toBeGreaterThan(0);
-    for (const row of rows) expect(Number.isFinite(row.value), `${row.heading}: ${row.name} (${row.from})`).toBe(true);
-  });
 });
 
-describe('what the hands read of the data\'s attack cards (DV15)', () => {
-  const over = (heading: string, name: string): boolean => STANDS_OVER.some((o) => o.heading === heading && o.name === name);
-  const times = standInTable().filter((r) => TIMES.some((t) => t === r.name));
+describe('what the hands read of the data (views.behaviourAttacks, DV16; the attack cards, DV15)', () => {
+  const order = views.behaviourAttacks.order;
 
-  it('holds a stand-in for one of the four times only where the data\'s card names none, or names another measure', () => {
-    for (const row of times) {
-      if (!over(row.heading, row.name)) expect(timeOf(row.heading, row.name), `${row.heading}: ${row.name}`).toBeUndefined();
-    }
-    // Every stand-in that stands over the data is one of the list, and the list holds no other.
-    for (const o of STANDS_OVER) expect(times.some((r) => r.heading === o.heading && r.name === o.name), `${o.heading}: ${o.name}`).toBe(true);
-  });
-
-  it('reads a time with no stand-in from the data\'s card', () => {
+  it('reads every measure of every card of the hands by the data\'s name, and throws for a name the data does not hold', () => {
     let read = 0;
-    for (const heading of new Set(standInTable().map((r) => r.heading))) {
-      if (!attackCardHas('behaviours', heading)) continue;
-      const card = attackCard('behaviours', heading);
-      for (const t of TIMES) {
-        if (card[t] === undefined || times.some((r) => r.heading === heading && r.name === t)) continue;
-        expect(num(heading, t), `${heading}: ${t}`).toBe(card[t]);
+    for (const heading of order) {
+      for (const name of views.behaviourAttacks.names) {
+        if (!behaviourAttackHas(heading, name)) {
+          expect(has(heading, name), `${heading}: ${name}`).toBe(false);
+          expect(() => num(heading, name), `${heading}: ${name}`).toThrow();
+          continue;
+        }
+        expect(num(heading, name), `${heading}: ${name}`).toBe(behaviourAttackNumber(heading, name));
         read += 1;
       }
     }
+    expect(read).toBe(order.reduce((n, heading) => n + Object.keys(views.behaviourAttacks.cards[heading].numbers).length, 0));
     expect(read).toBeGreaterThan(0);
   });
 
   it('reads a card\'s class and its marks from the data\'s card', () => {
-    for (const heading of new Set(standInTable().map((r) => r.heading))) {
-      if (!attackCardHas('behaviours', heading)) continue;
+    for (const heading of order) {
+      expect(attackCardHas('behaviours', heading), heading).toBe(true);
       const card = attackCard('behaviours', heading);
-      if (card.strikeClass) expect(classOf(heading), heading).toBe(card.strikeClass);
+      const named = views.behaviourAttacks.cards[heading].strikeClass ?? card.strikeClass;
+      if (named) expect(classOf(heading), heading).toBe(named);
+      else expect(() => classOf(heading), heading).toThrow();
       if (card.strikeClasses) expect(classesOf(heading), heading).toEqual(card.strikeClasses);
       const g = card.groundMark;
       expect(marked(heading, false), heading).toBe(g.lays);

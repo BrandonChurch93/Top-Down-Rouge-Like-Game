@@ -94,14 +94,19 @@ describe('Single Bolt, Skirmisher', () => {
     bed.rider({ x: 0, y: num(BOLT, 'shotReach_L') });
     let last: Hazard | undefined;
     let lives = 0;
+    let flown = 0;
     bed.until(() => {
       const h = bed.hazardsOf(e)[0];
       if (h) {
         last = structuredClone(h);
         lives += 1;
+        // Contract 3 (H9): the shot's place one tick before is the capsule's first end, on every tick.
+        if (h.shape.kind === 'capsule') expect(h.prev).toEqual({ x: h.shape.x0, y: h.shape.y0 });
+        flown += h.shape.kind === 'capsule' ? 1 : 0;
       }
       return k.st === 'move' && !h;
     });
+    expect(flown).toBe(lives);
     expect({ x: k.dx, y: k.dy }).toEqual(aim);
     expect(bed.touches).toEqual([]);
     expect(lives).toBe(ctx.ticks(num(BOLT, 'shotTravel_s')));

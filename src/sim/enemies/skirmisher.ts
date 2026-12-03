@@ -12,7 +12,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { at, classOf, classesOf, has, marked, num, standIns, tierNum } from './reads';
+import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
 const ROLE = 'Skirmisher';
@@ -22,11 +22,6 @@ const ELITE = 'Fan Shot, elite Skirmisher';
 const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
 /** The land rule whose deposit the Toad's pool is (l.548). */
 const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
-
-// STAND-INS until DATA2 names them (EB l.266, l.267).
-standIns({
-  [ACID]: { poolTell_s: at('Tell', 's', 2), poolDiameter_L: at('Tell', 'L', 0), poolLive_s: at('Strike', 's', 1) },
-});
 
 /** The word a shot of this hand carries in Hazard.own.hand. */
 const SHOT = 'skirmisher.shot';
@@ -171,6 +166,8 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       ownerId: e.id, owner: 'enemies', attack, class: cls, phase: 'live',
       shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * step, y1: e.pos.y + dir.y * step, r: num(heading, 'shotDiameter_L') / 2 },
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
+      // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
+      prev: { x: e.pos.x, y: e.pos.y },
       // "Shooter death does not cancel a warned released glob" (l.268).
       own: { hand: SHOT, vx: dir.x * step, vy: dir.y * step, group: -1, rays: dirs.length, stays: toad },
     });
@@ -239,6 +236,7 @@ export const skirmisher: Hand = {
       }
       const { x1, y1, r } = h.shape;
       h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + (h.own['vx'] as number), y1: y1 + (h.own['vy'] as number), r };
+      h.prev = { x: x1, y: y1 };
     }
     poolsFollow(state, ctx);
   },

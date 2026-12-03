@@ -10,20 +10,14 @@ import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host } from './frame';
 import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
-import { at, classOf, has, marked, num, standIns, tougher } from './reads';
+import { classOf, has, marked, num, tougher } from './reads';
 
 const ROLE = 'Plunderer';
 const KICK = 'Back Kick, Plunderer';
 
-// STAND-INS until DATA2 names them (ENEMIES-behaviours.md l.490 to l.498). The role's own measures
-// (`burstWithin_L`, `plunderer_burst_s`, `plunderer_burst_rest_s`: l.486) stand in the plan's prose alone and
-// the data holds none of them: no stand-in can read them, and the body runs with no burst until it does.
-standIns({
-  [KICK]: {
-    range_L: at('When', 'L', 0), reach_L: at('Strike', 'L', 0),
-    cone_deg: at('Strike', 'degree', 0), tougher_burstRest_s: at('Changes', 's', 0),
-  },
-});
+// The role's own measures (`burstWithin_L`, `plunderer_burst_s`, `plunderer_burst_rest_s`: ENEMIES-behaviours.md
+// l.486) stand in the plan's prose alone and the data names none of them: the body runs with no burst until
+// it does (burstOf below asks for each by its name).
 
 /** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. */
 interface Play extends JsonObject { seenAt: number; burstUntil: number; restUntil: number; kicked: boolean }

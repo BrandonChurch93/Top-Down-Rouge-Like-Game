@@ -7,11 +7,13 @@ import { keysOf, strikeClass } from '../../../src/sim/enemies/hand';
 import { plunderer } from '../../../src/sim/enemies/plunderer';
 import { classOf, num } from '../../../src/sim/enemies/reads';
 import { splitter } from '../../../src/sim/enemies/splitter';
+import { summoner } from '../../../src/sim/enemies/summoner';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
 
 const SNAP = 'Shell Snap, Splitter';
 const KICK = 'Back Kick, Plunderer';
+const FAIRY = 'Fairy-ring Raise, LA7 Ring-Weaver';
 const CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 
 /** The module's link on a body (index.ts, Host.link): the rally's end and whether its raise is to spend. */
@@ -64,6 +66,23 @@ describe('a rally\'s raise of the next Graze strike', () => {
     expect(boxes.map((h) => h.class)).toEqual([raisedOf(bed), classOf(SNAP)]);
     expect(boxes.map((h) => h.raw)).toEqual([bed.host.raw(raisedOf(bed)), bed.host.raw(classOf(SNAP))]);
     expect(bed.touches.map((t) => t.class)).toEqual([raisedOf(bed), classOf(SNAP)]);
+  });
+
+  it('raises the disk of a linked Ring-Weaver\'s Fairy-ring Raise where it is laid', () => {
+    for (const linked of [true, false]) {
+      const bed = makeHandBed([summoner]);
+      const { state, ctx } = bed;
+      bed.rider({ x: (num(FAIRY, 'rangeFrom_L') + num(FAIRY, 'range_L')) / 2, y: 0 });
+      const e = bed.put('LA7', 'Ring-Weaver', 'regular', { x: 0, y: 0 });
+      expect(classOf(FAIRY)).toBe('Graze');
+      if (linked) link(e, state.clock.tick + ctx.ticks(num(FAIRY, 'tell_s')), true);
+      bed.step();
+      expect(keysOf(e).st).toBe('tell');
+      const want = linked ? raisedOf(bed) : classOf(FAIRY);
+      const disk = state.hazards.find((h) => h.id === keysOf(e).hz)!;
+      expect([disk.class, disk.raw]).toEqual([want, bed.host.raw(want)]);
+      expect(e.ai['rallyHit'] ?? 0).toBe(0);
+    }
   });
 
   it('raises a linked Plunderer\'s Back Kick, and leaves an unlinked one\'s its own', () => {

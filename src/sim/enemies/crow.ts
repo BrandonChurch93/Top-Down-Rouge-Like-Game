@@ -3,23 +3,14 @@
 // to the far edge of the view as it stood at the lock; only the front band of the lane hurts. The director
 // decides when and where the flock forms (src/sim/director/sweep.ts) and gives each body its heading; all
 // that follows is here.
-import { hypot } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
 import { bagOf, keysOf, lock } from './hand';
-import { at, classOf, num, standIns, words } from './reads';
+import { classOf, num } from './reads';
 
 const ROLE = 'Swarmer (event)';
 const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
-
-// STAND-INS until DATA2 names them (ENEMIES-behaviours.md l.114, l.117, l.118).
-standIns({
-  [SWEEP]: {
-    laneWidth_L: at('Strike', 'L', 0), travelReach_L: at('Strike', 'L', 1), travelTime_s: at('Strike', 's', 0), frontDepth_L: at('Strike', 'L', 2),
-    limitPerBlock: words('When', '(\\w+) sweep per wave block'),
-  },
-});
 
 /** The word the hazard of a sweep carries in Hazard.own.hand. */
 const BAND = 'crow.band';
@@ -130,11 +121,10 @@ export const crowSweep: Hand = {
     const tick = state.clock.tick;
     if (play.sweep < 0) {
       // The body's first tick: its flock is the bodies that formed with it, its heading the director's.
-      // A stand-in until CONTRACT 3's SpawnRequest.heading: the director writes the heading into the
-      // body's velocity on the tick it spawns (the stampede's bodies carry theirs so today).
+      // The heading is SpawnRequest.heading (contract 3, E1), which the module wrote into the body's
+      // facing at its spawn.
       play.sweep = e.spawnTick;
-      const len = hypot(e.vel.x, e.vel.y);
-      lock(e, len > 0 ? { x: e.vel.x / len, y: e.vel.y / len } : { x: k.fx, y: k.fy });
+      lock(e, { x: k.fx, y: k.fy });
       e.vel = { x: 0, y: 0 };
       k.st = 'tell';
     }

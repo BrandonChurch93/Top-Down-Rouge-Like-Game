@@ -6,29 +6,11 @@ import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { LOW, at, classOf, num, standIns, tierNum, words } from './reads';
+import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
 const RAM = 'Ram, Telegraphed Charger';
 const TURNBACK = 'Turnback Ram, elite Telegraphed Charger';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.205 to l.212.
-  [RAM]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0),
-    laneLength_L: at('Strike', 'L', 0), laneWidth_L: at('Strike', 'L', 1), frontDepth_L: at('Strike', 'L', 2),
-    tougher_laneLength_L: at('Changes', 'L', 0), tougher_strike_s: at('Changes', 's', 0),
-    cap: words('When', '(\\w+) active through'), capLater: words('When', ', (\\w+) thereafter'), capThroughLand: words('When', 'active through LA(\\d)'),
-  },
-  // EB l.216 to l.223.
-  [TURNBACK]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0),
-    tell_s: at('Tell', 's', 0), returnTell_s: at('Tell', 's', 1),
-    laneLength_L: at('Strike', 'L', 0), strike_s: at('Strike', 's', 0), returnLength_L: at('Strike', 'L', 1), returnStrike_s: at('Strike', 's', 1),
-    laneWidth_L: at('Strike', 'L', 2), frontDepth_L: at('Strike', 'L', 3),
-  },
-});
 
 /** The word the hazard of a charge carries in Hazard.own.hand. */
 const LANE = 'charger.lane';
