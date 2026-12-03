@@ -33,7 +33,7 @@
 //                                               stepped on with no input (the scene's own `state` 'down' and `sinceEnd`, on a tree whose scene
 //                                               says them), into out/work/rider/fall/. With --film: a picture a step over the moment and a second
 //                                               after, and their clip into --out
-//     --revive <step> --replay replays/la1-1-all-seed-0.json [--prompt 0,1,2,3,30] [--ages 0,3,24,108] [--reduce on] [--last 8,3]
+//     --revive <step> --replay replays/la1-1-all-seed-0.json [--prompt 0,1,2,3,30] [--ages 0,3,24,108] [--reduce on] [--last 8,3] [--on yes]
 //                                               no still: THE RISE BY THE RULES, the wide window, MY OWN RIDE on a replay whose start bought the
 //                                               Revive: the stick let go for good at <step>; pictures under the revive prompt at those steps of
 //                                               the gate, the prompt answered Rise again, pictures over the rise's safety, and with --ages the
@@ -216,6 +216,8 @@ try {
       }
       fact.rise = await page.evaluate(() => window.riderLevel.answer(true));
       if (!fact.rise.revived) throw new Error(`the answer raised no rise: ${JSON.stringify(fact.rise)}`);
+      // --on: from the rise he rides on, the last steering before the stick was let go given anew (away from those who felled him)
+      if (a.on !== undefined) fact.rodeOn = await page.evaluate(() => window.riderLevel.rideOn());
       const life = fact.rise.safetyUntil - fact.rise.tick;
       // the world's ticks after the tick the rise was answered on; the last two are the safety's last tick and the tick it ends
       fact.riseTicks = [0, 2, 6, Math.floor(life / 4), Math.floor(life / 2), Math.floor(life * 3 / 4), Math.floor(life * 5 / 6), life - 1, life];

@@ -227,6 +227,12 @@ const riderLevel = {
     scene.tick(sim.state, report.events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
   },
+  /** My own ride goes on: the last steering before the stick was let go is given anew on the next step (see `stop`). Call after `letGo`. */
+  rideOn(): { again: number; steer: { x: number; y: number } | null } {
+    if (stop === null) throw new Error('the stick was not let go');
+    stop = { ...stop, again: played };
+    return { again: played, steer: stop.last && stop.last.type === 'steer' ? { x: stop.last.x, y: stop.last.y } : null };
+  },
   /**
    * My own ride on (the replay's inputs as they stand, the stick as it was let go) until the world's tick is
    * `tick`, `limit` steps at most: a step under an overlay (a hand of cards) is no tick of the world.
