@@ -29,7 +29,7 @@ The maker now names an attack as its card does, read from the data, in 24 cues:
   up to its comma without a lord's code, a kit card, a boss's own attack, a boss's signature).
 - `pairing-ahead.json`: 61 cues ahead of the view on main (DV18): SOUND 8's 37 and these 24.
 
-### MEASURED on the tree of this head (7:36 to 7:40 AM MT), focused
+### MEASURED on the tree of this head (7:36 to 7:38 AM MT), focused
 
 - `npx tsc --noEmit`: exit 0, no line.
 - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 81 tests passed, 0 failed.
