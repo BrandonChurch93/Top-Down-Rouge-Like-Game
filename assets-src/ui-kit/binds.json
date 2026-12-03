@@ -20,6 +20,24 @@
       "take": "original/takes/icon_close_t2.png",
       "status": "kept by the lead",
       "why": "The slicing record holds no row of this name; the kit holds no close mark. Take 2 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip, icon.coin and icon.banish passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept laid smaller by his word of Dec 3, 2026, 6:36 AM MT. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once so that its line is the part of the square that the kit's icon.banish's line is of that icon, laid in the middle of a clear square: at the layout's height the two lines are equally wide and the layout is untouched. The whole words of the take's call are not kept (RECIPE.md, The close icon, takes 2 to 4)."
+    },
+    "icon.resume": {
+      "piece": "pieces/icon.resume.png",
+      "take": "original/takes/icon_resume_t1.png",
+      "status": "not approved",
+      "why": "The record's icon.resume is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.banish, icon.hold and icon.reroll passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its line is the dark line of the kit's icon.banish and icon.hold and reads light beside the heavy word of the gold button. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height."
+    },
+    "icon.restart": {
+      "piece": "pieces/icon.restart.png",
+      "take": "original/takes/icon_restart_t1.png",
+      "status": "not approved",
+      "why": "The record's icon.restart is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear, icon.back and icon.turn passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its ring's band is lighter than the body of the kit's icon.gear, which stands on the same iron plate between it and the quit mark; and it is the mirror of the kit's icon.turn: the two must never share a screen (the lead's eye). The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height."
+    },
+    "icon.quit": {
+      "piece": "pieces/icon.quit.png",
+      "take": "original/takes/icon_quit_t1.png",
+      "status": "not approved",
+      "why": "The record's icon.quit is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear and icon.back passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its door and its arrow's shaft are lighter than the body of the kit's icon.gear, its arrowhead is small, and it is narrower than the gear. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height."
     }
   }
 }

@@ -78,9 +78,16 @@ export const readOnly = (view: MainView): boolean => view.trouble === READ_ONLY;
 export const UNSAVED: Banner = 'storage';
 
 /** The moments of Main a view asks for. Those named not approved are the build's own composed files (pipeline/compose/layouts/main_menu/): Brandon has not seen them. */
+/**
+ * The build's copy of the planning's `view_victory` (pipeline/compose/moments/main_menu.py, not approved): the
+ * same page, the seal of VIEW VICTORY named by the kit's row, which the painter draws. The planning's own
+ * names it by the path of a file of the kit, which the game does not hold. PICK of the lead (10:41 AM MT, Dec
+ * 3, 2026, by G's mail of 10:42): the build's copy is shown in the planning's place; the planning's stays as it is.
+ */
+export const VICTORY_BUILT = 'view_victory_not_approved';
 export type MainMoment =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
-  | 'view_victory' | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
+  | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
   | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved';
 
@@ -90,9 +97,15 @@ export type MainMoment =
  * where a presentation is owed, else a lock tip that is open, else the menu alone. A banner and what else
  * Main shows stand together, so no order between them is picked. NOT SHOWN, for no file of Main is composed
  * with them: a lock tip or VIEW VICTORY beside the Resume card, and a lock tip beside VIEW VICTORY (there
- * VIEW VICTORY is shown, as the gold control, and the tip is not).
+ * VIEW VICTORY is shown, as the gold control, and the tip is not). Where the planning's `view_victory` is
+ * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
+ * (`VICTORY_BUILT`), the copy is taken in its place.
  */
-export function momentOf(view: MainView): MainMoment {
+export function momentOf(view: MainView, moments: readonly string[] = []): MainMoment {
+  const of = listed(view);
+  return of === 'view_victory' && moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
+}
+function listed(view: MainView): MainMoment {
   if (view.run) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
   const tip = view.tip === null ? null : TIP_END[view.tip];
   if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';

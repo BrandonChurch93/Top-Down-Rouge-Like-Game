@@ -13,7 +13,7 @@ import { rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { leaveSnag } from './landrule';
-import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
+import { cardOf, classOf, marked, num, tierNum, tougher, unmarked } from './reads';
 
 const ROLE = 'Splitter';
 const SNAP = 'Shell Snap, Splitter';
@@ -175,9 +175,12 @@ export const splitter: Hand = {
       enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
         const cls = strikeClass(state, ctx, e, classOf(heading));
+        const shape = boxOf(e, heading);
+        const none = unmarked(heading, tierOf(e) === 'regular', shape, tick);
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'live',
-          shape: boxOf(e, heading), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          ...(none ? { mark: none } : {}),
         }).id;
       }
       return 'busy';
