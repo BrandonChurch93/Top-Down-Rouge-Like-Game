@@ -273,7 +273,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   // own hurts for the whole strike; a `once` hazard lands one hit in it.
   const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt;
   const h = addHazard(state, {
-    ownerId: e.id, owner: 'enemies', attack: card.name, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
     own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
     // CONTRACT 3, H6: the tick its tell began.
@@ -696,6 +696,138 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
   return null;
 }
 
+function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
+  const cards = cardsFor(ctx, e);
+  if (cards.length === 0) return 'free';
+  const bag = bagOf(e, cards.length);
+  const k = keys(e);
+  const tick = state.clock.tick;
+  const dt = 1 / ctx.data.stepHz;
+  // A body that returns takes up what was left of each cooldown when it left ("Health and attack cooldown
+  // remainder are preserved ... resuming cooldown after grace", ENEMIES-elites.md l.19; ENEMIES-bosses.md
+  // l.71): the remainders count from the first tick the host lets the body start a card again.
+  if (bag.left.length > 0) {
+    if (!host.mayStart(e)) return 'free';
+    bag.cds = bag.left.map((left) => tick + left);
+    bag.left = [];
+  }
+  refresh(state, e, host, bag);
+  let fresh = -1;
+  if (bag.card >= 0) {
+    const card = cards[bag.card]!;
+    const act = card.acts[bag.act]!;
+    if (bag.st === 'tell' && tick >= bag.until) {
+      bag.st = 'strike';
+      bag.start = tick;
+      bag.until = tick + act.strike;
+      k.st = 'strike';
+      k.until = bag.until;
+      strikeBegins(state, e, host, bag, card);
+    }
+    if (bag.st === 'strike' && tick >= bag.until) {
+      const from = card.from === 'start' ? bag.start : tick;
+      const look = lookAt(state, e, bag, -1);
+      e.vel = { x: 0, y: 0 };
+      if (bag.act + 1 < card.acts.length && card.again(look)) {
+        // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
+        bag.st = 'pivot';
+        bag.until = from + card.rest;
+        k.st = 'recover';
+        k.until = bag.until;
+      } else if (card.chain && look.d <= card.chain.within) {
+        bag.st = 'chain';
+        bag.until = from + card.chain.rest;
+        k.st = 'recover';
+        k.until = bag.until;
+      } else recover(e, host, bag, card, from);
+    }
+    if (bag.st === 'pivot' && tick >= bag.until) {
+      // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
+      const lock = card.again(lookAt(state, e, bag, -1));
+      if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
+      else recover(e, host, bag, card, tick);
+    } else if (bag.st === 'chain' && tick >= bag.until) {
+      bag.first = bag.card;
+      beginCard(state, e, host, bag, cards, card.chain!.to, lockOn(state, e));
+    } else if (bag.st === 'recover' && tick >= bag.until) {
+      // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
+      // later of its recovery's end and the effect's end.
+      const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
+      bag.cds[bag.card] = free;
+      if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
+      fresh = bag.card;
+      bag.card = -1;
+      bag.first = -1;
+      bag.st = 'idle';
+      bag.lock = null;
+      bag.guard = 'up';
+      k.st = 'move';
+      k.hz = -1;
+    }
+    if (bag.st === 'strike') {
+      const now = cards[bag.card]!.acts[bag.act]!;
+      if (now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)) {
+        // "Rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends
+        // into Recovery" (l.20): the card's whole recovery from this tick, and no linked act after it.
+        for (const rec of bag.hz) {
+          const h = hazardOf(state, rec.id);
+          if (h && h.own['form'] === 'rush') h.phase = 'spent';
+        }
+        k.hz = -1;
+        recover(e, host, bag, cards[bag.card]!, tick);
+      } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
+        // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
+        const step = now.rush / now.strike;
+        const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
+        e.vel = { x: (bag.lock.ux * step * went) / dt, y: (bag.lock.uy * step * went) / dt };
+        // "Solid tree trunks or walls halt that lunge without extra wall damage" (l.111): the sweep of the cut tick is the last.
+        // PICK (l.111 names the halt, not what the strike's time does after it): the body stands out the rest
+        // of the strike and then recovers, so a cut rush is no shorter card.
+        if (went < 1) bag.halt = 2;
+      }
+      e.contact = false;
+    }
+  }
+  if (bag.card < 0 && host.mayStart(e)) {
+    const look = lookAt(state, e, bag, fresh);
+    for (let at = 0; at < cards.length; at++) {
+      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
+      const lock = cards[at]!.when(look);
+      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
+      beginCard(state, e, host, bag, cards, at, lock);
+      break;
+    }
+  }
+  tend(state, e, host, bag, cards);
+  if (bag.halt === 2) bag.halt = 1;
+  return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
+}
+
+/**
+ * CONTRACT 3, E15 (../../contract/types.ts, EnemyAct): what the body's card does now, written by the hand that
+ * plays the body, from the tell's first tick: 'tell', then 'strike', then 'recover' (a pivot between two acts
+ * of a card and the rest before a chained card are 'recover'; the next act reads 'tell' again with the same
+ * card). `since`: the first tick of that state; `until`: the tick it ends, shifted with the body's clocks while
+ * it is held; `dir`: the act's locked bearing. Between cards the body holds no `act` ("absent = 'move'").
+ * PICK (types.ts: "`card` is the code Hazard.card holds", "The form of the code is the data's to name"; the
+ * data names no code for an elite's card, src/data/attack-cards.ts `code?`, held by the kit's cards alone):
+ * the code is the card's heading, the key the data's tables of the elites' cards are read by, and the hazards
+ * of the card hold it as `card`. To undo: one name here and in `lay`.
+ */
+function show(state: State, ctx: Ctx, e: Enemy): void {
+  const cards = cardsFor(ctx, e);
+  const bag = cards.length > 0 ? bagOf(e, cards.length) : null;
+  const card = bag && bag.card >= 0 ? cards[bag.card] : undefined;
+  if (!bag || !card || !bag.lock || bag.st === 'idle') {
+    delete e.act;
+    return;
+  }
+  const now = bag.st === 'tell' ? 'tell' : bag.st === 'strike' ? 'strike' : 'recover';
+  const was = e.act;
+  const since = was && was.state === now && was.card === card.heading ? was.since : state.clock.tick;
+  e.act = { state: now, since, until: bag.until, card: card.heading, dir: { x: bag.lock.ux, y: bag.lock.uy } };
+}
+
 export const elites: Hand = {
   plays(e: Enemy): boolean {
     if (e.owner !== 'enemies' || e.form !== 'namedElite') return false;
@@ -710,110 +842,9 @@ export const elites: Hand = {
   },
 
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
-    const cards = cardsFor(ctx, e);
-    if (cards.length === 0) return 'free';
-    const bag = bagOf(e, cards.length);
-    const k = keys(e);
-    const tick = state.clock.tick;
-    const dt = 1 / ctx.data.stepHz;
-    // A body that returns takes up what was left of each cooldown when it left ("Health and attack cooldown
-    // remainder are preserved ... resuming cooldown after grace", ENEMIES-elites.md l.19; ENEMIES-bosses.md
-    // l.71): the remainders count from the first tick the host lets the body start a card again.
-    if (bag.left.length > 0) {
-      if (!host.mayStart(e)) return 'free';
-      bag.cds = bag.left.map((left) => tick + left);
-      bag.left = [];
-    }
-    refresh(state, e, host, bag);
-    let fresh = -1;
-    if (bag.card >= 0) {
-      const card = cards[bag.card]!;
-      const act = card.acts[bag.act]!;
-      if (bag.st === 'tell' && tick >= bag.until) {
-        bag.st = 'strike';
-        bag.start = tick;
-        bag.until = tick + act.strike;
-        k.st = 'strike';
-        k.until = bag.until;
-        strikeBegins(state, e, host, bag, card);
-      }
-      if (bag.st === 'strike' && tick >= bag.until) {
-        const from = card.from === 'start' ? bag.start : tick;
-        const look = lookAt(state, e, bag, -1);
-        e.vel = { x: 0, y: 0 };
-        if (bag.act + 1 < card.acts.length && card.again(look)) {
-          // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
-          bag.st = 'pivot';
-          bag.until = from + card.rest;
-          k.st = 'recover';
-          k.until = bag.until;
-        } else if (card.chain && look.d <= card.chain.within) {
-          bag.st = 'chain';
-          bag.until = from + card.chain.rest;
-          k.st = 'recover';
-          k.until = bag.until;
-        } else recover(e, host, bag, card, from);
-      }
-      if (bag.st === 'pivot' && tick >= bag.until) {
-        // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
-        const lock = card.again(lookAt(state, e, bag, -1));
-        if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
-        else recover(e, host, bag, card, tick);
-      } else if (bag.st === 'chain' && tick >= bag.until) {
-        bag.first = bag.card;
-        beginCard(state, e, host, bag, cards, card.chain!.to, lockOn(state, e));
-      } else if (bag.st === 'recover' && tick >= bag.until) {
-        // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
-        // later of its recovery's end and the effect's end.
-        const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
-        bag.cds[bag.card] = free;
-        if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
-        fresh = bag.card;
-        bag.card = -1;
-        bag.first = -1;
-        bag.st = 'idle';
-        bag.lock = null;
-        bag.guard = 'up';
-        k.st = 'move';
-        k.hz = -1;
-      }
-      if (bag.st === 'strike') {
-        const now = cards[bag.card]!.acts[bag.act]!;
-        if (now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)) {
-          // "Rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends
-          // into Recovery" (l.20): the card's whole recovery from this tick, and no linked act after it.
-          for (const rec of bag.hz) {
-            const h = hazardOf(state, rec.id);
-            if (h && h.own['form'] === 'rush') h.phase = 'spent';
-          }
-          k.hz = -1;
-          recover(e, host, bag, cards[bag.card]!, tick);
-        } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
-          // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
-          const step = now.rush / now.strike;
-          const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
-          e.vel = { x: (bag.lock.ux * step * went) / dt, y: (bag.lock.uy * step * went) / dt };
-          // "Solid tree trunks or walls halt that lunge without extra wall damage" (l.111): the sweep of the cut tick is the last.
-          // PICK (l.111 names the halt, not what the strike's time does after it): the body stands out the rest
-          // of the strike and then recovers, so a cut rush is no shorter card.
-          if (went < 1) bag.halt = 2;
-        }
-        e.contact = false;
-      }
-    }
-    if (bag.card < 0 && host.mayStart(e)) {
-      const look = lookAt(state, e, bag, fresh);
-      for (let at = 0; at < cards.length; at++) {
-        if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
-        const lock = cards[at]!.when(look);
-        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
-        beginCard(state, e, host, bag, cards, at, lock);
-        break;
-      }
-    }
-    tend(state, e, host, bag, cards);
-    if (bag.halt === 2) bag.halt = 1;
-    return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
+    const says = playOn(state, ctx, e, host);
+    show(state, ctx, e);
+    return says;
   },
 
   hold(state: State, ctx: Ctx, e: Enemy): void {
@@ -842,6 +873,7 @@ export const elites: Hand = {
         h.endAt += 1;
       }
     }
+    show(state, ctx, e);
   },
 
   /**
@@ -919,5 +951,6 @@ export const elites: Hand = {
     const k = keys(e);
     k.st = 'move';
     k.hz = -1;
+    delete e.act;
   },
 };
