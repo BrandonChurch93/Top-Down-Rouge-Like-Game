@@ -10,7 +10,7 @@ import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
-import { classOf, has, marked, num, tougher } from './reads';
+import { classOf, has, marked, num, tougher, unmarked } from './reads';
 
 const ROLE = 'Plunderer';
 const KICK = 'Back Kick, Plunderer';
@@ -117,9 +117,12 @@ export const plunderer: Hand = {
       enter(state, ctx, e, 'strike', num(KICK, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
         const cls = strikeClass(state, ctx, e, classOf(KICK));
+        const shape = coneOf(e);
+        const none = unmarked(KICK, tierOf(e) === 'regular', shape, tick);
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'live',
-          shape: coneOf(e), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          ...(none ? { mark: none } : {}),
         }).id;
       }
       return 'busy';
