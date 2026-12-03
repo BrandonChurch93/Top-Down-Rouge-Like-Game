@@ -95,4 +95,18 @@ describe('the paint of the danger marks', () => {
     }
     expect(settings.neutral_cue_outer_rgb.raw).not.toBe(settings.neutral_cue_inner_rgb.raw);
   });
+  it('reads how marks that overlap are ordered and washed as the plan\'s words, each in the code marks of its own setting', () => {
+    for (const name of ['mark_draw_order', 'mark_overlap_paint'] as SettingName[]) {
+      const p = prov[name]! as (typeof prov)[string] & { wordInCodeMarks?: boolean }, word = settingWord(name);
+      expect(settings[name].kind, name).toBe('word');
+      expect(p.file, name).toBe('game-plan/GAME-PLAN-settings.md');
+      expect(p.wordInCodeMarks, name).toBe(true);
+      expect(p.nameIsAPick, name).toBeUndefined();
+      expect(p.words, name).toBe('`' + name + ' = ' + word + '`');
+      expect(word, name).toMatch(/^[a-z]+(?:_[a-z]+)*$/);
+    }
+    // the wash's cap stands on the line of the wash's rule
+    expect(prov.mark_overlap_wash_cap!.line).toBe(prov.mark_overlap_paint!.line);
+    expect(Number.isInteger(settingNumber('mark_overlap_wash_cap'))).toBe(true);
+  });
 });

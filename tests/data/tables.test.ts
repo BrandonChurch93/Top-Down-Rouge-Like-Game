@@ -133,10 +133,11 @@ describe('the settings the saves and the host check read by name', () => {
     expect(fromWords.length).toBeGreaterThan(0);
     for (const name of fromWords) {
       const s = settings[name], raw = s.raw as string, number = raw.split(' ')[0] as string;
-      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean };
+      const prov = settingsProv[name] as { words: string; numberInAWord?: boolean; wordInCodeMarks?: boolean };
       expect(prov.words, name).toContain(number);
       // a colour is held as the plan writes it; a number the plan writes as a word keeps the word as its raw text
       if ((s.kind as string) === 'colour') { expect(s.value, name).toBe(raw); expect(raw, name).toMatch(/^#[0-9A-Fa-f]{6}$/); continue; }
+      if ((s.kind as string) === 'word' && prov.wordInCodeMarks) { expect(s.value, name).toBe(raw); expect(prov.words, name).toBe('`' + name + ' = ' + raw + '`'); continue; }
       if ((s.kind as string) === 'word') { expect(s.value, name).toBe(raw); expect(Object.hasOwn(settings, raw.toLowerCase()), name).toBe(true); continue; }
       if (prov.numberInAWord) { expect(raw, name).toMatch(/^[A-Za-z]+$/); expect(Number.isInteger(settingNumber(name)), name).toBe(true); continue; }
       expect(settingNumber(name), name).toBe(Number(number.replace(/,/g, '')));
