@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:50 AM MT)
+## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:48 AM MT)
 
 Rev 360a8300, one commit on 5c12da87. First of the NOT DONE of the d8477104 mail, by the lead's word of 7:39 AM
 MT. MANIFEST.json not moved. Files: src/ui/binders/codex_bestiary.ts, tests/ui/binders/codex_bestiary.test.ts,
@@ -35,8 +35,9 @@ tests/ui/binders/codex_owed.json.
   rule of own words grow it and the tile (the lines are in `isOwn`). A phase of one attack on a tile composed
   for two (the Warden's third) stands on the boxes of a tile of the page composed for one (the lead's ruling
   of 1:37 AM MT: the composed boxes of its kind). MEASURED: on all twelve lord files and all eight lords no
-  phase line fails `judge`, and no tile grew in the eight files I printed (computer, iPad, both phones, at
-  1 and 1.5); the files at 1.25 I did not print, the fit test covers them.
+  phase line fails `judge` (the binder test's fit loop), and of the 288 phase tiles so laid none changed its
+  width or height (a scratch print, 7:49 AM MT, not kept: 93 moved down or up with the words over them, as
+  the rule of own words moves them).
 - Tests: the holes list is gone (`lacks` removed, no body's page lacks a thing of the data now);
   `codex_bestiary_phases_picked` holds the seven lords' cards by name (21 lines) until the pick is answered;
   a new test holds Vane's composed lines to the rule and, for every lord, three phases, each with an attack,
