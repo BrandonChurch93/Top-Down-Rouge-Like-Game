@@ -16,7 +16,7 @@ import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The largest side of a sheet (the order of Q1; a phone's GPU takes 4096 everywhere, kit/06-RISKS.md). */
+/** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
 export const MAX_SIDE = 4096;
 /** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
 export const PAD = 4;
@@ -233,6 +233,8 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
     json.sources = Object.fromEntries(Object.entries(json.sources).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    // what the sheets take once loaded, 4 bytes a pixel and no mipmaps: a line for the ledger of picture memory (game-plan/STORES.md l.175)
+    json.memoryBytes = json.sheets.reduce((n, sh) => n + sh.width * sh.height * 4, 0);
     files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
     packs.set(name, { files, json });
   }
@@ -350,7 +352,7 @@ function main() {
   console.log(`pack: 1 L is at most ${r.target.pxPerL.toFixed(2)} px (${r.target.name}); ${r.parts.length} parts from ${posix(relative(ROOT, src))}/`);
   for (const [name, { json }] of r.packs) {
     for (const s of json.sheets) console.log(`pack: ${posix(relative(ROOT, join(out, name, s.file)))}  ${s.width}x${s.height}  ${s.bytes} bytes  ${s.sha256.slice(0, 12)}`);
-    console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes`);
+    console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes in files, ${json.memoryBytes} bytes of picture memory once loaded`);
   }
   if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
 }

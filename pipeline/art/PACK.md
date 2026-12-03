@@ -1,0 +1,208 @@
+# PACK: the path of a picture from a source file to the screen
+
+Package Q1 of the quality team (P2 of work/SAMPLE-MAP.md, section 3.2). Owner: sheets_builder. Written Dec 3, 2026 (Mountain Time).
+Labels: MEASURED (run here, the command beside it), STATED (read in a file named), UNKNOWN, PICK (mine, with the line it rests on).
+
+## The path in one look
+
+1. A painter lays pictures and one `part.json` in `assets-src/<part>/`.
+2. `npm run pack` cuts, trims, scales and packs them into `public/assets/<pack>/`: sheets and one `pack.json`. Nothing else writes there.
+3. Whoever shows a level calls `enter(pack)` of `src/world/index.ts`; the loader of `src/world/sheets/` turns the sheets into textures.
+4. A painter registered for a kind, a look and a form lays frames with `lay(sink, name, x, y, ...)`; the scene's sink draws `frame(name)`.
+5. `npm run pack -- --check` says whether what lies in `public/assets/` was made from the sources as they are now.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run pack` | every `assets-src/<part>/part.json` into `public/assets/<pack>/` |
+| `npm run pack -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
+| `npm run pack -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
+| `npm run pack -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
+| `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
+| `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/` |
+| `node pipeline/art/measure.mjs` | the measure of the texture format, below |
+
+`npm run pack` needs python3 with Pillow for lossless WebP, as `npm run data` does (STATED, kit/PROGRESS.md l.211). `--check`, `--format png` and `npm test` need no Python (kit/PROGRESS.md l.264: `npm test` stays hermetic).
+
+## A part's folder
+
+`assets-src/<part>/part.json` beside the pictures. The pack reads only the files the manifest names: `original/`, `RECIPE.md` and anything else are left alone.
+
+```json
+{
+  "part": "boar-raider",
+  "pack": "la1",
+  "size": { "px": 768, "setting": "enemy_light_body_radius_L", "times": 10 },
+  "anchor": "feet",
+  "frames": [
+    { "name": "idle", "file": "idle.png" },
+    { "name": "walk", "sheet": "walk.png", "grid": "4x2" },
+    { "name": "floor_a", "file": "floor-a.png", "alone": true, "opaque": true }
+  ],
+  "looks": [
+    { "kind": "enemy", "look": "enemy_la1_boar_raider", "form": "*", "sets": { "walk": ["walk_0", "walk_1"] }, "ticksPerFrame": 6 }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `part` | the folder's name; small letters, digits, `-`, `_`. Frames reach the game as `<part>/<frame>`. |
+| `pack` | the sheets it goes to: a land (`la1`) or `common`. One pack is loaded and released as one. |
+| `size.px`, `size.setting`, `size.times` | `px` pixels of the source stand for `times` (1 if absent) times the setting of `src/data/settings.json`, which must be a length in L. No number of the game is typed. |
+| `size.L`, `size.pick` | for a look value the data does not hold: `px` pixels stand for `L`; `pick` must say why, with a file and a line, or the part is refused. |
+| `size.upTo` | optional: a second setting in L. The picture is also drawn for things up to that size (an elite of the same look), so the pack keeps more pixels, never more than the source has. |
+| `anchor` | the point of the picture that lies on the thing's x, y of the rules, its place on the ground. `"feet"`: the middle of the paint across (the alpha's centre of mass), the lowest painted row. `"centre"` (default): the middle of the painted box. `[x, y]`: pixels of the source file from its top left; in a `sheet`, of one cell. A frame may carry its own. |
+| `alpha` | `"clean"` (default): alpha 12..236 stretched to 0..255. `"asis"`: kept. |
+| `frames[].file` | one picture a file; trimmed to its paint. |
+| `frames[].sheet`, `grid` | a grid of columns by rows, cut by alpha into `<name>_0 ..` in reading order. An empty cell is a warning at the pack and a fault at the check. |
+| `frames[].alone` | its own file, no neighbours, no border: for a floor tile that repeats or mirrors. |
+| `frames[].opaque` | no trim, no alpha cleaning; every pixel opaque. |
+| `frames[].lossy` | a quality from 1 to 100, for an `alone`, `opaque` file only: lossy WebP (see the measure). Absent: lossless. |
+| `looks[]` | optional: the frames of a kind, a look and a form (`*` for every one; the words of `src/contracts/world.ts`), in named sets. With no painter named by code, the plain painter draws the set `walk` (or the first), a frame every `ticksPerFrame` ticks; `"faces": "left"` for pictures painted looking left. |
+
+## What the pack does
+
+| Step | What | From |
+| --- | --- | --- |
+| Read | PNG by Node's zlib (`lib/png.mjs`): 8 and 16 bit, grey, colour, palette, with or without alpha | new |
+| Clean | alpha 12..236 to 0..255 | `research/motion-test/tools/slice.py` l.22 |
+| Cut | joined painted parts (alpha above 40, eight sides) go to the cell their centre of mass lies in; the soft edge three pixels around is kept | slice.py, components |
+| Trim | to the painted box | `pack_atlas.py`, alpha_bbox |
+| Scale | down to the sharpest window, Lanczos 3 in premultiplied colour; never up | pack_atlas.py l.48 |
+| Lay | shelves, tallest first, 4 px of the frame's own border around it, as many sheets as it takes | pack_atlas.py l.25, l.76, shelf_pack |
+| Write | lossless WebP, read back and compared pixel by pixel before it is kept; `pack.json` | new |
+
+The two research scripts were read by `git show` and are unchanged.
+
+MEASURED, `sharpest()` of pack.mjs from `config/showcase.json` and `view_area_L2`, `view_min_aspect`, `view_max_aspect` by the rule of `src/core/window.ts`:
+
+| Window | Pixels for 1 L |
+| --- | --- |
+| wide 1920x1080 | 80.00 |
+| iPad 2048x1536 | 98.53 |
+| upright phone 1179x2556 | 96.44 |
+| sideways phone 2556x1179 | 96.44 |
+
+The pack keeps 98.53 px a L. `tests/world/sheets/pack.test.ts` holds this sum equal to `visibleArea()`.
+
+Same bytes on every run: no clock, no random number, a fixed order (by size, then by name), colour under a clear pixel set to 0. MEASURED by the test "gives the same bytes on a second run". STATED: the WebP bytes are those of this machine's libwebp; another version may write other bytes for the same pixels, so the check compares the committed files with `pack.json` and encodes nothing.
+
+## pack.json
+
+| Field | Meaning |
+| --- | --- |
+| `pack`, `packer`, `format`, `pxPerL` | the name; the shape's version (1); `webp` or `png`; the pixels for 1 L the pack was cut for |
+| `sheets[]` | `file`, `width`, `height`, `bytes`, `sha256`, and `lossy` where a file is lossy |
+| `parts{}` | a part's `sizeL`, `pxPerL`, and `unitL` with `setting` where the size names one |
+| `frames{}` | by `<part>/<frame>`: `sheet`, `x`, `y`, `w`, `h` in pixels; `wL`, `hL` the size it stands for in L; `ax`, `ay` the anchor in shares of the frame |
+| `looks[]` | the manifests' looks, their frames by full name |
+| `sources{}` | every file the pack read (manifests and pictures) with its sha256 |
+| `memoryBytes` | the sheets once loaded, 4 bytes a pixel: a line for the ledger of picture memory (game-plan/STORES.md l.175) |
+
+## In the game
+
+All of it is given by `src/world/index.ts`, the one file the scene reads.
+
+| Name | What |
+| --- | --- |
+| `enter(pack, base?)` | loads `<base><pack>/pack.json` and its sheets; true once the pack's painters stand. Under Node it answers false and asks for no file. |
+| `leave(pack)` | the pack's painters leave the register, its textures are freed. |
+| `paint(pack, kind, look, form, painter)` | names a painter whose frames lie in a pack. Its line is in the register only while the pack's textures stand; before, and after `leave`, `lookFor` answers null and the scene lays its stand-in. |
+| `register`, `unregister`, `lookFor`, `ANY`, `FLAG` | the scene builder's, as in SEAM SHAPE dca88c53 |
+| `frame(name)` | the texture of `<part>/<frame>`: a sub-rect of its sheet, the pack's anchor as `defaultAnchor`, no trim, no turn. Null where no pack entered holds it. |
+| `frameInfo(name)` | the frame's `wL`, `hL`, `ax`, `ay`. |
+| `lay(sink, name, x, y, scale, mirror, rot, tint, alpha)` | lays a frame with its anchor on x, y at the size the pack says. Painters call this, never `sink.picture` with sizes of their own. |
+| `scaleFor(part, size)` | a thing's radius over the part's `unitL`. |
+
+The scene does not call `enter` (the scene builder's ruling 8 of 1:06 AM MT): whoever shows the scene does.
+
+## The check
+
+`npm run pack -- --check` exits 0 only when all of these hold. It reads; it encodes nothing.
+
+1. Every manifest is well formed and every file it names is there.
+2. Every frame a manifest names is in its pack's `pack.json`.
+3. Every source's sha256 in `pack.json` is the source's sha256 now, and `pack.json` names no source that no manifest names.
+4. Every packed file is the one `pack.json` names (sha256), with the size it says.
+5. No sheet is over 4096 a side.
+6. No file is of the limit of `config/showcase.json` `repo.maxFileMb` (50 MB) or more.
+7. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
+
+A folder of `assets-src/` with no `part.json` is a NOTE, not a fault.
+
+## The measure of the texture format
+
+kit/06-ASSETS.md l.354 leaves the format UNKNOWN; the mapper's pick D7 (work/SAMPLE-MAP.md l.216) is lossless WebP.
+
+MEASURED Dec 3, 2026, `node pipeline/art/measure.mjs`; headless Chromium 159.0.8154.6, software drawing. Samples: six painted cut-outs of round 6 packed to one sheet of 1024x408 with alpha, and a painted flat floor of 940x1673, opaque (read from git by blob, not copied). Load: the file fetched from this machine and decoded to a bitmap, the median of 21. Colour off: the largest channel's difference to the source, colour times alpha, of 255.
+
+| Sheet | Format | Bytes | Load ms | Encode ms | Colour off, mean | Colour off, max |
+| --- | --- | --- | --- | --- | --- | --- |
+| bodies | PNG (Node) | 428,452 | 10.3 | not timed | 0 | 0 |
+| bodies | PNG (Pillow, optimize) | 425,726 | 10.1 | 129 | 0 | 0 |
+| bodies | WebP lossless, method 6 | 316,308 | 12.7 | 3,596 | 0 | 0 |
+| bodies | WebP lossless, method 4 | 322,154 | 12.6 | 239 | 0 | 0 |
+| bodies | WebP lossy 90 | 126,636 | 15.5 | 3,984 | 9.88 | 87 |
+| bodies | WebP lossy 75 | 91,946 | 12.7 | 3,981 | 13.48 | 105 |
+| floor | PNG (Node) | 3,073,102 | 37.7 | not timed | 0 | 0 |
+| floor | PNG (Pillow, optimize) | 3,058,888 | 33.5 | 436 | 0 | 0 |
+| floor | WebP lossless, method 6 | 2,431,392 | 61.5 | 8,774 | 0 | 0 |
+| floor | WebP lossless, method 4 | 2,482,446 | 60.2 | 439 | 0 | 0 |
+| floor | WebP lossy 90 | 586,946 | 50.4 | 636 | 4.82 | 59 |
+| floor | WebP lossy 75 | 292,658 | 32.5 | 471 | 7.86 | 73 |
+
+The edge at 100%: `proof/Dusk Knight - texture format, the edge at 100 percent - 956x322.jpg`. Three pairs from left to right: lossless, lossy 90, lossy 75; each over mid grey and over a dark ground; under each, its upper left corner four times larger. The sheet is a JPEG of quality 92 by the lead's rule, so the numbers above, taken on the pixels, are the measure; the picture shows the kind of harm.
+
+What it shows:
+
+- Lossless WebP is 25% under PNG on the bodies and 19% under on the floor, pixel for pixel the same.
+- It loads 2.3 ms slower on the bodies' sheet and 22.5 ms slower on the floor, once, when a land is entered.
+- Lossy WebP is 2.5 to 3.5 times smaller on the bodies but moves the colour by 10 of 255 in the mean; in the crop the orange of the wing is washed out. The alpha was kept lossless in these files, so the outline is the same.
+- On the opaque floor, lossy 90 is 4.2 times smaller than lossless and moves the colour by 5 of 255 in the mean.
+- Method 6 is 1.8% (bodies) and 2.1% (floor) smaller than method 4 and takes 15 and 20 times as long to write.
+
+RULING (mine, the order of Q1 gives it to the measure):
+
+- Every sheet with alpha is lossless WebP. D7 stands.
+- Written with method 4, effort 75.
+- A floor is lossless by default. `"lossy": <quality>` on an `alone`, `opaque` frame is there for a floor whose bytes rule; the floor builder and the lead decide when a land's floor bytes are known. No frame with alpha can take it.
+- PNG stays as `--format png`, for a machine with no Python.
+
+UNKNOWN: the load time on a phone and on a graphics card (measured here in software only). UNKNOWN: the bytes of a whole land (no painted sheet exists yet).
+
+## PICKS
+
+| Pick | Rests on |
+| --- | --- |
+| Sheets are packed a land (`pack`), loaded and released as one | kit/05-ARCHITECTURE.md l.90; game-plan/STORES.md l.175 |
+| At most 4096 a side | game-plan/STORES.md l.175 |
+| Lossless WebP, one set | work/SAMPLE-MAP.md l.216 (D7); the measure above |
+| The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |
+| 4 px of border around a frame, filled with the frame's own edge | research/motion-test/tools/pack_atlas.py l.25, l.76 |
+| Alpha cleaned 12..236 by default | slice.py l.22; MEASURED on my one test take: 241 pixels at 255 of 224,683 not clear |
+| No mipmaps, linear filtering | a frame is never shown under 0.65 of its pixels (80 / 98.53 / 1.25, the wide window at the boss's zoom); mipmaps add a third to picture memory (game-plan/STORES.md l.175). UNKNOWN: shimmer of a moving body at 0.65, not measured; one word in `src/world/sheets/load.ts` turns them on. |
+| Frames are trimmed, with no `Texture.trim`; the anchor may lie outside 0..1 | the scene builder's ruling 1 on SEAM SHAPE dca88c53 |
+| A pack's painters stand in the register only while its textures stand | the scene builder's rulings 6 and 8 |
+| `npm run pack` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
+| The source's size: 4 times the wide window (320 px a L) | work/SAMPLE-MAP.md l.216 (D7) |
+
+## The test part and the proof
+
+`pipeline/art/test-part/`: two parts made by code (`make.mjs`), no generated take. `test-body`: a disc of the light body's radius, a standing post anchored at its feet, a soft round, a grid of eight cut by alpha. `test-floor`: an opaque tile that repeats.
+
+MEASURED, `node src/world/sheets/dev/still.mjs` (facts in `proof/stills.json`): the test pack is 2 sheets, 16,564 bytes in files (256x172, 14,812 bytes; 197x197, 1,752 bytes), 331,364 bytes of picture memory.
+
+| Window | Still | Bytes | Pictures drawn |
+| --- | --- | --- | --- |
+| wide | `proof/Dusk Knight - test sheet - 1920x1080.png` | 178,139 | 128 |
+| iPad | `proof/Dusk Knight - test sheet - 2048x1536.png` | 455,781 | 128 |
+| upright phone | `proof/Dusk Knight - test sheet - 1179x2556.png` | 462,954 | 144 |
+| sideways phone | `proof/Dusk Knight - test sheet - 2556x1179.png` | 452,911 | 144 |
+
+In each window, before `enter`: 0 pictures, 27 stand-ins, 0 files asked. After `enter`: 0 stand-ins, 0 frames missing. After `leave`: 27 stand-ins again.
+
+The stills are of the sheets' dev page (`src/world/sheets/dev/`), not of the real level: SEAM (the scene asking `lookFor` and drawing pictures) was not in when this was written. The page goes the whole way a painted thing will go but for the sink, which is its own and follows the scene's rulings.
+
+In each still, from the top: the disc at six classes' radii with the rules' round as a white edge; the manifest's look by the plain painter, eight things a frame apart, the right four mirrored; the same look at the six radii; posts on their feet with the rules' round, every second one mirrored.

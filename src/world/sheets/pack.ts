@@ -47,6 +47,8 @@ export interface PackJson {
   readonly frames: Readonly<Record<string, FrameInfo>>;
   readonly looks: readonly PackLook[];
   readonly sources: Readonly<Record<string, string>>;
+  /** What the sheets take once loaded: 4 bytes a pixel, no mipmaps. */
+  readonly memoryBytes: number;
 }
 
 /** The shape this reader knows (pipeline/art/pack.mjs, PACKER). */
