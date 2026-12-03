@@ -162,7 +162,7 @@ function planted(e: Enemy): boolean {
  * as planted, so every tell and strike of an elite's card is taken as planted and every recovery of the named
  * elite as a named recovery. A body another module owns shows no pose here: it takes its moving share.
  */
-function pushShare(e: Enemy): number {
+function shareOf(e: Enemy): number {
   if (e.form === 'giant' || e.form === 'boss') return 0;
   if (e.form === 'namedElite') {
     if (planted(e)) return planNumber('named_elite_push_share_planted');
@@ -318,11 +318,13 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // The push that waits (revision 1 of the contract, SharedStatus.push): left by a weapon or by enemies.push
   // after the class rules; the body's owner applies it at the top of its move and clears it.
   // PICK (BALANCE-build.md l.98 to l.112 give the distance, no time): the whole of it is applied in one tick.
-  // The pose is known here alone: an elite planted in a tell or a strike takes its planted share of what
-  // waits (BALANCE-build.md l.102, l.103, l.112: the lower of the table's value and the pose's, once).
+  // A guard for a writer that does not ask enemies.pushShare: an elite planted in a tell or a strike takes
+  // its planted share of what waits (BALANCE-build.md l.112: "a pose written as planted has zero movement").
+  // A push is applied here before the card moves on, so the pose is the one the asker saw: for a writer that
+  // asked pushShare the guard changes nothing while the planted share is 0, as the data has it.
   const shared = sharedStatus(e);
   if (shared.push) {
-    const share = planted(e) ? pushShare(e) : 1;
+    const share = planted(e) ? shareOf(e) : 1;
     e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }
@@ -523,7 +525,18 @@ function leave(state: State, e: Enemy): void {
   unlink(state, e.id);
 }
 
-export const enemies: EnemiesModule = {
+/**
+ * The call the lead settled on Dec 2, 2026 (8:01 PM MT), with the contract agent's signature of 8:03 PM MT
+ * (EnemiesModule.pushShare?), kept here until the contract's line is on main: the share of a requested push a body takes for its class and its pose on this tick (BALANCE-build.md l.100
+ * to l.112). A number from 0 to 1; the asker multiplies its distance by it once, then caps the product at
+ * control_push_cap_L. It reads the body alone (a boss's body too) and moves nothing; it does not ask
+ * whether the body lives.
+ */
+export interface PushShareCall {
+  pushShare(state: State, ctx: Ctx, enemy: Enemy): number;
+}
+
+export const enemies: EnemiesModule & PushShareCall = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
   },
@@ -668,8 +681,12 @@ export const enemies: EnemiesModule = {
     noteDeparture(state, e, false, null);
   },
 
+  pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
+    return shareOf(enemy);
+  },
+
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
-    // The recipient table of BALANCE-build.md l.98 to l.106 (pushShare: by class and by the pose of this
+    // The recipient table of BALANCE-build.md l.98 to l.106 (shareOf: by class and by the pose of this
     // tick) and the cap of l.112: never more than control_push_cap_L in a tick; asked twice in a tick, the
     // longer stands. A body that takes none of it is left no push.
     if (distance === 0) return;
@@ -677,7 +694,7 @@ export const enemies: EnemiesModule = {
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
       if (e.gone || e.hp <= 0) continue;
-      const share = pushShare(e);
+      const share = shareOf(e);
       if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;
