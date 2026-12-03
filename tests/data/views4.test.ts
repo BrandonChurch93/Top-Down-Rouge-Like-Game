@@ -3,10 +3,13 @@
 // Every expected value is read from the made data; none is typed here.
 import { describe, expect, it } from 'vitest';
 import {
-  armourSetPrice, armourSetPrices, bossChestOddsFromLevel, catalogue, enemyAttack, enemyAttackHas, enemyAttackNumber,
-  enemyCards, settingFlag, settingWord, settings, views,
+  armourSetPrice, armourSetPrices, bossCards, bossChestOddsFromLevel, bossHelperCap, bossHelperCaps, catalogue, enemyAttack,
+  enemyAttackHas, enemyAttackNumber, enemyCards, kitCard, kitCardNumber, kitCards, proseNumber, settingFlag, settingNumber,
+  settingWord, settings, views,
 } from '../../src/data/index';
-import type { EnemyAttackCard, EnemyAttackMeasure, SettingName } from '../../src/data/index';
+import type { BossHelperRole, EnemyAttackCard, EnemyAttackMeasure, KitCardCode, ProseValueName, SettingName } from '../../src/data/index';
+
+const numbersOf = (text: string): number[] => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
 const names = Object.keys(settings) as SettingName[];
 
@@ -94,5 +97,55 @@ describe('the enemy attacks under one set of names', () => {
       expect(enemyAttackNumber(c, 'recovery_s')).toBe(first(c, 'Recovery', 's'));
       if (enemyAttackHas(c, 'cone_deg')) expect(enemyAttackNumber(c, 'cone_deg')).toBe(first(c, 'Strike', 'degree'));
     }
+  });
+});
+
+describe('the helpers a boss may have alive, by its role', () => {
+  it('gives a cap for every role of the boss cards, and throws for a role the plan does not name', () => {
+    const caps = bossHelperCaps();
+    const roles = [...new Set(Object.values(bossCards).flatMap((cards) => Object.values(cards)).map((c) => c.role).filter((r): r is string => typeof r === 'string'))];
+    expect(roles.length).toBeGreaterThan(0);
+    expect(Object.keys(caps).sort()).toEqual([...roles].sort());
+    for (const r of roles) { expect(Number.isInteger(bossHelperCap(r))).toBe(true); expect(bossHelperCap(r)).toBe(views.bossHelperCaps.caps[r as BossHelperRole]); }
+    expect(views.bossHelperCaps.order.map((r) => bossHelperCap(r))).toEqual(numbersOf(views.bossHelperCaps.order.map((r) => `${r} ${caps[r]}`).join('; ')));
+    expect(() => bossHelperCap('a role of no boss')).toThrow();
+  });
+  it('hands out a copy, and leaves the setting as it was: one number, read by settingNumber', () => {
+    const caps = bossHelperCaps();
+    const first = views.bossHelperCaps.order[0]!;
+    caps[first] += 1;
+    expect(bossHelperCaps()[first]).toBe(views.bossHelperCaps.caps[first]);
+    expect(settings.boss_helper_cap.kind).toBe('number');
+    expect(settingNumber('boss_helper_cap')).toBe(settings.boss_helper_cap.value);
+  });
+  it('is apart from the giant\'s cap, which the giant\'s kit card names', () => {
+    const card = Object.keys(kitCards).find((code) => kitCards[code as KitCardCode].who.includes('Giant') && kitCards[code as KitCardCode].fields.When?.named.cap !== undefined) as KitCardCode;
+    expect(card).toBeDefined();
+    const cap = kitCardNumber(card, 'When', 'cap');
+    expect(numbersOf(kitCard(card).fields.When!.raw)).toContain(cap);
+    expect(kitCardNumber(card, 'When', 'callsUpTo')).toBeLessThanOrEqual(cap);
+  });
+});
+
+describe('the share of a push a body takes', () => {
+  const shares = (Object.keys(views.prose) as ProseValueName[]).filter((n) => n.includes('_push_share'));
+  it('names the named elite\'s share while moving, a number of the words read', () => {
+    expect(shares).toContain('named_elite_push_share_moving');
+    for (const n of shares) expect(numbersOf(views.prose[n].raw)).toContain(proseNumber(n));
+    expect(proseNumber('named_elite_push_share_moving')).toBeLessThan(proseNumber('named_elite_push_share_named_recovery'));
+    expect(proseNumber('named_elite_push_share_planted')).toBe(proseNumber('other_elite_push_share_planted'));
+  });
+  it('gives the halves of the table as the setting of the half gives them', () => {
+    for (const n of ['heavy_regular_push_share', 'named_elite_push_share_named_recovery', 'other_elite_push_share_most'] as ProseValueName[]) expect(proseNumber(n)).toBe(settingNumber('elite_push_root_share'));
+  });
+});
+
+describe('the step by which the Quake\'s gap turns toward the rider', () => {
+  it('is a number of degrees of the words read, beside the gap\'s own settings', () => {
+    const step = proseNumber('breaker.quake.gap_turn_step_deg');
+    expect(views.prose['breaker.quake.gap_turn_step_deg'].unit).toBe('degree');
+    expect(numbersOf(views.prose['breaker.quake.gap_turn_step_deg'].raw)).toEqual([step]);
+    expect(step).toBeGreaterThan(0);
+    expect(step).toBeLessThan(settingNumber('breaker.quake.gap_deg'));
   });
 });

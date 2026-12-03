@@ -29,3 +29,10 @@ boss_entry_keys	LEAD-RULINGS.md	so a boss's <w> keys take
 boss_entry_s	LEAD-RULINGS.md	keys take <n> s and a giant's	
 giant_entry_keys	LEAD-RULINGS.md	s and a giant's <w> take	
 giant_entry_s	LEAD-RULINGS.md	and a giant's <_> take <n> s	
+heavy_regular_push_share	BALANCE-build.md	| Heavy regular |<cells>| <n> x requested distance |	setting:elite_push_root_share
+named_elite_push_share_moving	BALANCE-build.md	| Named elite |<cells>| <n> x while moving;	
+named_elite_push_share_named_recovery	BALANCE-build.md	| Named elite |<cells>; <n> x in a named recovery;	setting:elite_push_root_share
+named_elite_push_share_planted	BALANCE-build.md	| Named elite |<cells>; <n> x in a planted tell or strike |	
+other_elite_push_share_most	BALANCE-build.md	| Other elite |<cells>| At most <n> x,	setting:elite_push_root_share
+other_elite_push_share_planted	BALANCE-build.md	| Other elite |<cells>, <n> x during a planted tell or strike |	
+breaker.quake.gap_turn_step_deg	ENEMIES-bosses.md	the gap turns toward the rider in <n> degree steps until it is in reach	
