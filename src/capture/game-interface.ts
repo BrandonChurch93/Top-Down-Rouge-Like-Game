@@ -1,0 +1,456 @@
+// The game's additions to the frame interface (kit/05-ARCHITECTURE.md, The frame interface): the calls
+// Phase 0 left for later. Every one is a thin call onto Game (src/contracts/game.ts) and onto no inner part
+// of the app. Phase 0's calls stay as they are: `installGameInterface` lays these beside them.
+//
+//   window.showcase.loadReplay(nameOrFile)       a name under replays/, or the replay file's object
+//   window.showcase.replayInfo()                 the replay on hand, and where the run stands in it
+//   window.showcase.toTick(tick, clock?)         go to a tick of it: from the start, stepping, no picture between
+//   window.showcase.checkReplay()                the checkpoints the page made so far against the file's
+//   window.showcase.startRun(start, seed, capRow), queueInputs(inputs), advance(steps)
+//   window.showcase.clock()                      the run's clocks and what stands open, with no hash made
+//   window.showcase.advanceUntil(steps)          steps one at a time, and stops early after the step at which the
+//                                                screen, the open reward or the wave clock's minute changed, or the run ended
+//   window.showcase.seedNextRun(seed)            the next run started from a screen takes this seed, once
+//   window.showcase.setWindow(nameOrSpec)        a name of `windows`, or { width, height, insets?, touch?, deviceScale? }
+//   window.showcase.setTextSize(pct)             the setting text_size_pct
+//   window.showcase.openScreen(id, moment?)      a screen by its id in the composed lists, at a moment of it
+//   window.showcase.screen(), controls(), layout()
+//   window.showcase.stateHash()                  the hash of the rules' state; null outside a run
+//   window.showcase.run()                        where the run stands (step, ticks, phase, overlay, end, hash)
+//   window.showcase.gameReplay()                 the run on hand as a replay file
+//   window.showcase.soundCounts()                how often each sound event fired
+//   window.showcase.renderGame(options?)         draws one picture of the game, the interface on or off
+//   window.showcase.gamePng(options?)            the same, and resolves to the picture as a PNG data address
+//   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
+//                                                replay and the stand-ins of the scene and the screens
+//
+// The names of the calls are the Builder's (kit/05: "The names of the calls are the Builder's, logged").
+import { DATA_SET_HASH } from '../data/index';
+import type { Game, GameWindowAsk, ControlBox, LayoutNow, ScreenNow } from '../contracts/game';
+import type { SceneStandIn } from '../contracts/level-scene';
+import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError } from '../sim/contract/index';
+import type { CapRowName, Checkpoint, InputEvent, ReplayFile, RunEnd, RunStart, State } from '../sim/contract/index';
+
+/** The clock a tick is counted on: `step` is the count of calls of step() (the tick of an input), `world` the world tick, `wave` the wave clock. */
+export type TickClock = 'step' | 'world' | 'wave';
+
+/** Where the run on hand stands. */
+export interface RunNow {
+  /** Calls of step() so far (state.run.gateTick). */
+  step: number;
+  /** The world tick and the wave clock, in ticks. */
+  tick: number;
+  wave: number;
+  minute: number;
+  phase: string;
+  /** The open reward or prompt of the rules, by its kind; null when none. */
+  overlay: string | null;
+  paused: boolean;
+  frozen: boolean;
+  end: RunEnd | null;
+  hash: string;
+}
+
+/** The clocks of the run on hand and what stands open, read with no hash. */
+export interface ClockNow {
+  step: number;
+  tick: number;
+  wave: number;
+  minute: number;
+  overlay: string | null;
+  /** The number of the open hand; null when no hand is open. */
+  handNo: number | null;
+  paused: boolean;
+  ended: boolean;
+}
+
+export interface ReplayInfo {
+  /** The name it was loaded by; null for an object. */
+  name: string | null;
+  seed: number;
+  capRow: CapRowName;
+  level: string;
+  modelWay: boolean;
+  steps: number;
+  inputs: number;
+  checkpoints: number;
+  end: RunEnd | null;
+  dataHash: string;
+  buildCommit: string;
+  /** Calls of step() played so far. */
+  at: number;
+}
+
+/** The checkpoints the page made, against the file's, as far as the run has come. */
+export interface ReplayPageCheck {
+  /** True when every checkpoint made so far equals the file's and, at the last step, there are as many and the end is equal. */
+  equal: boolean;
+  /** True when the run stands at the file's last step. */
+  whole: boolean;
+  /** How many checkpoints the page made, and how many of them equal the file's, from the first. */
+  made: number;
+  matched: number;
+  recorded: number;
+  difference: { index: number; recorded: Checkpoint | null; played: Checkpoint | null } | null;
+  endEqual: boolean | null;
+}
+
+export interface GameFrameOptions {
+  /** The interface over the field, on or off. On when not given. */
+  interface?: boolean;
+  /** Where between the last two states the picture stands, from 0 to 1. 1 when not given: the state as it is. */
+  alpha?: number;
+}
+
+export interface GameFrameReport {
+  screen: ScreenNow;
+  interface: boolean;
+  alpha: number;
+  widthPx: number;
+  heightPx: number;
+  run: RunNow | null;
+}
+
+/** The stand-ins in use, as the app gives them. */
+export interface GameStandIns {
+  scene: readonly SceneStandIn[];
+  screens: readonly SceneStandIn[];
+}
+
+export interface GameCalls {
+  ready: Promise<void>;
+  loadReplay(nameOrFile: string | ReplayFile): Promise<ReplayInfo>;
+  replayInfo(): ReplayInfo | null;
+  toTick(tick: number, clock?: TickClock): RunNow;
+  checkReplay(): ReplayPageCheck;
+  startRun(start: RunStart, seed: number, capRow: CapRowName): RunNow;
+  queueInputs(inputs: readonly InputEvent[]): void;
+  seedNextRun(seed: number): void;
+  advance(steps: number): RunNow | null;
+  /** The clocks of the run on hand, with no hash made: cheap enough to ask after every step. */
+  clock(): ClockNow | null;
+  advanceUntil(steps: number): { taken: number; screen: ScreenNow; clock: ClockNow | null };
+  setWindow(ask: GameWindowAsk): void;
+  setTextSize(pct: number): void;
+  openScreen(id: string, moment?: string): ScreenNow;
+  screen(): ScreenNow;
+  controls(): readonly ControlBox[];
+  layout(): LayoutNow;
+  stateHash(): string | null;
+  run(): RunNow | null;
+  gameReplay(): ReplayFile | null;
+  soundCounts(): Record<string, number>;
+  renderGame(options?: GameFrameOptions): Promise<GameFrameReport>;
+  gamePng(options?: GameFrameOptions): Promise<string>;
+  info(): Record<string, unknown>;
+}
+
+/** What the calls need beside the Game. */
+export interface GameCallDeps {
+  /** The canvas the Game draws on, for gamePng. Without it gamePng says so. */
+  canvas?: { toDataURL(type: string): string } | null;
+  /** Gives the replay file of a name under replays/. In the page: a fetch by a relative path. */
+  fetchReplay?: (name: string) => Promise<unknown>;
+  /** The hash of the data set of this build; the data's own when not given. */
+  dataHash?: string;
+}
+
+const REPLAY_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+
+/** The replay of a name, read from replays/ beside the page by a relative path: nothing leaves the site. */
+async function fetchByName(name: string): Promise<unknown> {
+  const answer = await fetch(`./replays/${name}.json`);
+  if (!answer.ok) throw new Error(`There is no replay "${name}": replays/${name}.json answered ${answer.status}.`);
+  return answer.json();
+}
+
+function sameCheckpoint(a: Checkpoint, b: Checkpoint): boolean {
+  return a.gateTick === b.gateTick && a.tick === b.tick && a.why === b.why && a.hash === b.hash;
+}
+
+function sameEnd(a: RunEnd | null, b: RunEnd | null): boolean {
+  if (a === null || b === null) return a === b;
+  return a.route === b.route && a.tick === b.tick && a.bankedGold === b.bankedGold && a.runLevel === b.runLevel && a.kills === b.kills;
+}
+
+/**
+ * Refuses, by name, a replay this build must not play, before any step: another file format
+ * (ReplayFormatError), another data set (ReplayDataSetError). Then the shape the calls rely on.
+ */
+export function refuseReplayFile(given: unknown, dataHash: string = DATA_SET_HASH): ReplayFile {
+  if (given === null || typeof given !== 'object' || Array.isArray(given)) throw new Error('This is no replay file: its top is no object.');
+  const file = given as ReplayFile;
+  if (file.format !== REPLAY_FORMAT) throw new ReplayFormatError(file.format);
+  if (file.dataHash !== dataHash) throw new ReplayDataSetError(String(file.dataHash), dataHash);
+  if (!Number.isInteger(file.steps) || file.steps < 0 || !Array.isArray(file.inputs) || !Array.isArray(file.checkpoints) || !Number.isInteger(file.seed) || typeof file.start !== 'object' || file.start === null) {
+    throw new Error('This replay file is not whole: it needs seed, start, capRow, inputs, steps and checkpoints.');
+  }
+  return file;
+}
+
+function runOf(state: State, hash: string): RunNow {
+  return {
+    step: state.run.gateTick,
+    tick: state.clock.tick,
+    wave: state.clock.wave,
+    minute: state.clock.minute,
+    phase: state.run.phase,
+    overlay: state.run.overlay === null ? null : state.run.overlay.kind,
+    paused: state.run.pause !== null,
+    frozen: state.run.frozen,
+    end: state.run.end === null ? null : { ...state.run.end },
+    hash,
+  };
+}
+
+/** The calls, made on a Game. Nothing is put on `window` here. */
+export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
+  const dataHash = deps.dataHash ?? DATA_SET_HASH;
+  const fetchReplay = deps.fetchReplay ?? fetchByName;
+  let loaded: { name: string | null; file: ReplayFile } | null = null;
+
+  function run(): RunNow | null {
+    const state = game.state();
+    if (state === null) return null;
+    const hash = game.stateHash();
+    if (hash === null) throw new Error('The game holds a run and gives no hash of its state.');
+    return runOf(state, hash);
+  }
+
+  function clock(): ClockNow | null {
+    const state = game.state();
+    if (state === null) return null;
+    const open = state.run.overlay;
+    return {
+      step: state.run.gateTick, tick: state.clock.tick, wave: state.clock.wave, minute: state.clock.minute,
+      overlay: open === null ? null : open.kind, handNo: open !== null && open.kind === 'hand' ? open.handNo : null,
+      paused: state.run.pause !== null, ended: state.run.end !== null,
+    };
+  }
+
+  function needRun(): RunNow {
+    const now = run();
+    if (now === null) throw new Error('No run is on hand. Load a replay or start a run first.');
+    return now;
+  }
+
+  function needReplay(): { name: string | null; file: ReplayFile } {
+    if (loaded === null) throw new Error('No replay is loaded. Call loadReplay first.');
+    return loaded;
+  }
+
+  /** The replay's run at its start: the same start, seed and cap row, with every input waiting for its tick. */
+  function restart(file: ReplayFile): void {
+    game.startRun(structuredClone(file.start), file.seed, file.capRow);
+    game.queueInputs(file.inputs);
+    const now = needRun();
+    if (now.step !== 0) throw new Error(`A run just started stands at step ${now.step}, not 0.`);
+  }
+
+  function info(): ReplayInfo | null {
+    if (loaded === null) return null;
+    const { name, file } = loaded;
+    return {
+      name, seed: file.seed, capRow: file.capRow, level: file.start.level, modelWay: file.start.modelWay, steps: file.steps,
+      inputs: file.inputs.length, checkpoints: file.checkpoints.length, end: file.end === null ? null : { ...file.end },
+      dataHash: file.dataHash, buildCommit: file.buildCommit, at: run()?.step ?? 0,
+    };
+  }
+
+  function wholeNumber(value: number, what: string): void {
+    if (!Number.isInteger(value) || value < 0) throw new Error(`${what} is a whole number from 0 up, got ${value}.`);
+  }
+
+  const calls: GameCalls = {
+    ready: game.ready,
+
+    async loadReplay(nameOrFile) {
+      await game.ready;
+      let name: string | null = null;
+      let given: unknown = nameOrFile;
+      if (typeof nameOrFile === 'string') {
+        if (!REPLAY_NAME.test(nameOrFile)) throw new Error(`A replay's name is letters, digits, dots, dashes and underscores, got "${nameOrFile}".`);
+        name = nameOrFile;
+        given = await fetchReplay(nameOrFile);
+      }
+      const file = structuredClone(refuseReplayFile(given, dataHash));
+      restart(file);
+      loaded = { name, file };
+      return info()!;
+    },
+
+    replayInfo: info,
+
+    toTick(tick, clock = 'step') {
+      wholeNumber(tick, 'A tick');
+      const { file } = needReplay();
+      const read = (now: RunNow): number => (clock === 'step' ? now.step : clock === 'world' ? now.tick : now.wave);
+      let now = needRun();
+      // Backwards is from the start again: the rules run one way.
+      if (read(now) > tick || now.step > file.steps) {
+        restart(file);
+        now = needRun();
+      }
+      if (clock === 'step') {
+        if (tick > file.steps) throw new Error(`This replay has ${file.steps} steps; step ${tick} is beyond it.`);
+        if (tick > now.step) game.advance(tick - now.step);
+        return needRun();
+      }
+      // A world tick or a tick of the wave clock: at most one a step, so the way there is never overshot.
+      while (read(now) < tick) {
+        const left = file.steps - now.step;
+        if (left <= 0) throw new Error(`This replay ends at ${clock} tick ${read(now)} (step ${now.step}); tick ${tick} is beyond it.`);
+        game.advance(Math.min(tick - read(now), left));
+        now = needRun();
+      }
+      return now;
+    },
+
+    checkReplay() {
+      const { file } = needReplay();
+      const now = needRun();
+      const record = game.replay();
+      if (record === null) throw new Error('The game holds a run and gives no replay of it.');
+      const made = record.checkpoints;
+      const recorded = file.checkpoints;
+      let matched = 0;
+      while (matched < made.length && matched < recorded.length && sameCheckpoint(made[matched]!, recorded[matched]!)) matched += 1;
+      const whole = now.step >= file.steps;
+      const soFar = matched === made.length;
+      const endEqual = whole ? sameEnd(record.end, file.end) : null;
+      const equal = soFar && (!whole || (made.length === recorded.length && endEqual === true));
+      const differs = !soFar || (whole && made.length !== recorded.length);
+      return {
+        equal, whole, made: made.length, matched, recorded: recorded.length,
+        difference: differs ? { index: matched, recorded: recorded[matched] ?? null, played: made[matched] ?? null } : null,
+        endEqual,
+      };
+    },
+
+    startRun(start, seed, capRow) {
+      loaded = null;
+      game.startRun(start, seed, capRow);
+      return needRun();
+    },
+
+    queueInputs(inputs) {
+      game.queueInputs(inputs);
+    },
+
+    seedNextRun(seed) {
+      if (!Number.isInteger(seed)) throw new Error(`A seed is a whole number, got ${seed}.`);
+      game.seedNextRun(seed);
+    },
+
+    advance(steps) {
+      wholeNumber(steps, 'A count of steps');
+      // 0 is passed on too: the app reads its devices when asked for steps, and a proof asks for that alone.
+      game.advance(steps);
+      return run();
+    },
+
+    clock,
+
+    advanceUntil(steps) {
+      wholeNumber(steps, 'A count of steps');
+      const from = game.screen();
+      const before = clock();
+      let taken = 0;
+      while (taken < steps) {
+        game.advance(1);
+        taken += 1;
+        const screen = game.screen();
+        const now = clock();
+        if (screen.id !== from.id || screen.moment !== from.moment) break;
+        if (now === null || before === null || now.ended || now.minute !== before.minute || now.overlay !== before.overlay || now.handNo !== before.handNo) break;
+      }
+      return { taken, screen: game.screen(), clock: clock() };
+    },
+
+    setWindow(ask) {
+      game.setWindow(ask);
+    },
+
+    setTextSize(pct) {
+      game.setTextSize(pct);
+    },
+
+    openScreen(id, moment) {
+      game.openScreen(id, moment);
+      return game.screen();
+    },
+
+    screen: () => game.screen(),
+    controls: () => game.controls(),
+    layout: () => game.layout(),
+    stateHash: () => game.stateHash(),
+    run,
+    gameReplay: () => game.replay(),
+    soundCounts: () => ({ ...game.soundCounts() }),
+
+    async renderGame(options = {}) {
+      await game.ready;
+      const withInterface = options.interface ?? true;
+      const alpha = options.alpha ?? 1;
+      if (!(alpha >= 0 && alpha <= 1)) throw new Error(`alpha is from 0 to 1, got ${alpha}.`);
+      await game.draw({ interface: withInterface, alpha });
+      const layout = game.layout();
+      return { screen: game.screen(), interface: withInterface, alpha, widthPx: layout.widthPx, heightPx: layout.heightPx, run: run() };
+    },
+
+    async gamePng(options = {}) {
+      if (!deps.canvas) throw new Error('gamePng needs the canvas the game draws on; none was given to the frame interface.');
+      await calls.renderGame(options);
+      // Read in the same task as the drawing is done, so the canvas still holds the picture.
+      return deps.canvas.toDataURL('image/png');
+    },
+
+    info() {
+      const counts = game.soundCounts();
+      return {
+        game: {
+          screen: game.screen(),
+          layout: game.layout(),
+          run: run(),
+          replay: info(),
+          dataHash,
+          replayFormat: REPLAY_FORMAT,
+          soundEventsFired: Object.values(counts).reduce((sum, n) => sum + n, 0),
+          soundEventsHeard: Object.keys(counts).filter((id) => counts[id]! > 0).length,
+          // The stand-ins of the scene and of the screens, as the app lists them.
+          standIns: game.standIns(),
+        },
+      };
+    },
+  };
+  return calls;
+}
+
+/** Phase 0's interface, as far as these calls touch it. */
+interface BaseInterface {
+  ready: Promise<void>;
+  info(): Record<string, unknown>;
+  setWindow(ask: never): void;
+}
+
+/**
+ * Lays the game's calls beside Phase 0's on one object and puts it on `window.showcase`. Nothing of Phase 0
+ * is taken away: `info()` gives both, `setWindow` sets the window of both, `ready` waits for both.
+ */
+export function installGameInterface<Base extends object>(game: Game, options: GameCallDeps & { base?: Base } = {}): Base & GameCalls {
+  const calls = gameCalls(game, options);
+  const base = (options.base ?? {}) as Base & Partial<BaseInterface>;
+  const baseReady = base.ready;
+  const baseInfo = typeof base.info === 'function' ? base.info.bind(base) : null;
+  const baseSetWindow = typeof base.setWindow === 'function' ? (base.setWindow.bind(base) as (ask: GameWindowAsk) => void) : null;
+  const api = Object.assign(base, calls, {
+    ready: baseReady ? Promise.all([baseReady, game.ready]).then(() => undefined) : game.ready,
+    info: () => ({ ...(baseInfo ? baseInfo() : {}), ...calls.info() }),
+    setWindow(ask: GameWindowAsk) {
+      baseSetWindow?.(ask);
+      calls.setWindow(ask);
+    },
+  }) as Base & GameCalls;
+  if (typeof window !== 'undefined') (window as unknown as { showcase: unknown }).showcase = api;
+  return api;
+}

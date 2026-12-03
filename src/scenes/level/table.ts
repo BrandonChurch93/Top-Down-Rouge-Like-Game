@@ -68,12 +68,19 @@ function ground(it: DrawItem, s: PartSink): void {
 
 type BodyFn = (it: DrawItem, s: PartSink, look: BodyLook, colour: number, accent: number, a: number) => void;
 
+/** The dark rim under a round mass of a body, so that two bodies side by side are two and no one mass. */
+function rim(s: PartSink, x: number, y: number, rx: number, ry: number, r: number, a: number): void {
+  s.add('disc', x, y, rx + r * RATIO.rim, ry + r * RATIO.rim, 0, COLOUR.rim, a);
+}
+
 /** One draw function for each silhouette. `r` is the body's radius of the state; all else is a share of it. */
 const SILHOUETTE: Record<Silhouette, BodyFn> = {
   // Upright and round, a head forward and up, two tusks, a cleaver behind (the Boar Raider).
   biped(it, s, _look, colour, accent, a) {
     const r = it.size, f = it.facing;
     s.add('box', it.x - f * r * 0.95, it.y - r * 0.45, r * 0.3, r * 1.1, f * 0.35, accent, a);
+    rim(s, it.x, it.y, r, r, r, a);
+    rim(s, it.x + f * r * 0.45, it.y - r * 0.8, r * 0.62, r * 0.62, r, a);
     s.add('disc', it.x, it.y, r, r, 0, colour, a);
     s.add('disc', it.x + f * r * 0.45, it.y - r * 0.8, r * 0.62, r * 0.62, 0, colour, a);
     s.add('tri', it.x + f * r * 1.0, it.y - r * 0.7, f * r * 0.5, r * 0.22, -f * 0.5, accent, a);
@@ -85,12 +92,15 @@ const SILHOUETTE: Record<Silhouette, BodyFn> = {
     s.add('tri', it.x - f * r * 1.7, it.y - r * 0.1, -f * r * 0.8, r * 0.3, 0, colour, a);
     s.add('tri', it.x - f * r * 0.5, it.y - r * 1.0, r * 1.3, r * 0.7, -HALF_PI - f * 0.5, accent, a);
     s.add('tri', it.x + f * r * 0.1, it.y - r * 0.95, r * 1.1, r * 0.6, -HALF_PI - f * 0.2, accent, a);
+    rim(s, it.x, it.y, r * 1.45, r * 0.78, r, a);
     s.add('disc', it.x, it.y, r * 1.45, r * 0.78, 0, colour, a);
     s.add('tri', it.x + f * r * 1.6, it.y - r * 0.15, f * r * 1.0, r * 0.9, 0, colour, a);
   },
   // Round, a small head, a tall shield forward, a plume (the Ironclad Captain, the Ogre-Knight).
   shield(it, s, _look, colour, accent, a) {
     const r = it.size, f = it.facing;
+    rim(s, it.x, it.y, r, r, r, a);
+    rim(s, it.x, it.y - r * 0.85, r * 0.5, r * 0.5, r, a);
     s.add('disc', it.x, it.y, r, r, 0, colour, a);
     s.add('disc', it.x, it.y - r * 0.85, r * 0.5, r * 0.5, 0, colour, a);
     s.add('tri', it.x - f * r * 0.1, it.y - r * 1.55, r * 0.7, r * 0.35, -HALF_PI, accent, a);
@@ -99,6 +109,10 @@ const SILHOUETTE: Record<Silhouette, BodyFn> = {
   // Wide, two shoulders, a small head, a long club forward (the Siege-Breaker Ogre).
   hulk(it, s, _look, colour, accent, a) {
     const r = it.size, f = it.facing;
+    rim(s, it.x - r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, r, a);
+    rim(s, it.x + r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, r, a);
+    rim(s, it.x, it.y, r * 1.15, r, r, a);
+    rim(s, it.x, it.y - r * 0.95, r * 0.42, r * 0.42, r, a);
     s.add('disc', it.x - r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, 0, colour, a);
     s.add('disc', it.x + r * 0.9, it.y - r * 0.4, r * 0.55, r * 0.55, 0, colour, a);
     s.add('disc', it.x, it.y, r * 1.15, r, 0, colour, a);
@@ -109,6 +123,7 @@ const SILHOUETTE: Record<Silhouette, BodyFn> = {
   // A body of a land not yet built: a disc and a wedge the way it faces.
   plain(it, s, _look, colour, accent, a) {
     const r = it.size, f = it.facing;
+    rim(s, it.x, it.y, r, r, r, a);
     s.add('disc', it.x, it.y, r, r, 0, colour, a);
     s.add('tri', it.x + f * r * 0.9, it.y, f * r * 0.7, r * 0.7, 0, accent, a);
   },
@@ -193,17 +208,27 @@ function rider(it: DrawItem, s: PartSink): void {
   const dark = flash ? COLOUR.flash : COLOUR.horseDark;
   const steel = flash ? COLOUR.flash : COLOUR.knight;
   shadow(it, s, half);
-  // The mount: a long body of 1 L, four legs, a neck and a head forward, a tail behind.
-  for (const leg of [-0.7, -0.35, 0.35, 0.7]) s.add('box', it.x + leg * half, it.y + r * 0.55, r * 0.22, r * 0.9, 0, dark, a);
-  s.add('tri', it.x - f * half * 1.05, it.y - r * 0.1, -f * half * 0.45, r * 0.5, f * 0.5, dark, a);
-  s.add('disc', it.x, it.y, half * 0.82, r * 0.62, 0, horse, a);
-  s.add('box', it.x + f * half * 0.72, it.y - r * 0.55, r * 0.5, r * 1.0, f * 0.7, horse, a);
-  s.add('disc', it.x + f * half * 0.98, it.y - r * 0.95, r * 0.5, r * 0.32, f * 0.4, horse, a);
+  // The ground ring under him: where the player's eye goes first in a crowd.
+  s.add('edge', it.x, it.y + r * RATIO.shadowDrop, half * RATIO.riderMark, half * RATIO.riderMark * RATIO.shadowY, 0, COLOUR.riderMark, ALPHA.riderMark * a);
+  // The mount, one L from rump to muzzle (the plan's measure, BALANCE-feel.md l.19): the barrel from the
+  // rump forward, the neck, the head ending at the muzzle; four legs and a tail. Each mass on a dark rim.
+  const barrelX = it.x - f * half * 0.25;
+  const headX = it.x + f * half * 0.74;
+  const headY = it.y - r * 0.75;
+  for (const leg of [-0.85, -0.45, 0.15, 0.45]) s.add('box', it.x + f * leg * half, it.y + r * 0.7, r * 0.26, r * 0.9, 0, dark, a);
+  s.add('tri', it.x - f * half * 1.0, it.y - r * 0.05, -f * half * 0.5, r * 0.6, f * 0.5, dark, a);
+  rim(s, barrelX, it.y, half * 0.75, r * 0.85, r * 0.6, a);
+  rim(s, headX, headY, half * 0.26, r * 0.4, r * 0.6, a);
+  s.add('disc', barrelX, it.y, half * 0.75, r * 0.85, 0, horse, a);
+  s.add('box', it.x + f * half * 0.5, it.y - r * 0.5, r * 0.75, r * 1.1, f * 0.7, horse, a);
+  s.add('disc', headX, headY, half * 0.26, r * 0.4, 0, horse, a);
   // The knight: a cape behind, a body, a helm, a lance held forward.
-  s.add('tri', it.x - f * r * 0.75, it.y - r * 0.85, -f * r * 1.1, r * 1.0, 0, flash ? COLOUR.flash : COLOUR.cape, a);
-  s.add('disc', it.x, it.y - r * 0.95, r * 0.55, r * 0.7, 0, steel, a);
-  s.add('disc', it.x + f * r * 0.1, it.y - r * 1.85, r * 0.42, r * 0.42, 0, steel, a);
-  s.add('box', it.x + f * half * 0.9, it.y - r * 1.05, half * 2.2, r * 0.13, -f * 0.12, COLOUR.lance, a);
+  rim(s, it.x - f * r * 0.1, it.y - r * 1.2, r * 0.7, r * 0.85, r * 0.6, a);
+  rim(s, it.x, it.y - r * 2.2, r * 0.5, r * 0.5, r * 0.6, a);
+  s.add('tri', it.x - f * r * 1.0, it.y - r * 1.1, -f * r * 1.5, r * 1.3, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('disc', it.x - f * r * 0.1, it.y - r * 1.2, r * 0.7, r * 0.85, 0, steel, a);
+  s.add('disc', it.x, it.y - r * 2.2, r * 0.5, r * 0.5, 0, steel, a);
+  s.add('box', it.x + f * half * 0.9, it.y - r * 1.2, half * 2.2, r * 0.16, -f * 0.12, COLOUR.lance, a);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -272,6 +297,58 @@ function hazard(it: DrawItem, s: PartSink): void {
       s.add('edgeThin', it.x, it.y, r, r, 0, colour, ALPHA.tellEdge);
       break;
     }
+  }
+}
+
+/**
+ * The warning of an event, by its shape: a pale notice on the ground that hurts nobody. A faint fill, a fill
+ * that grows as the warning runs, and an edge line; a lane has chevrons the way it runs, a ring has its gap
+ * left open.
+ */
+function warning(it: DrawItem, s: PartSink): void {
+  const c = COLOUR.warning;
+  const r = it.size;
+  const line = r * RATIO.warningEdge;
+  switch (it.look as HazardShape) {
+    case 'circle':
+      s.add('discBig', it.x, it.y, r, r, 0, c, ALPHA.warningFill);
+      s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, c, ALPHA.warningGrow);
+      s.add('edge', it.x, it.y, r, r, 0, c, ALPHA.warningEdge);
+      break;
+    case 'capsule': {
+      const dx = it.x2 - it.x;
+      const dy = it.y2 - it.y;
+      const len = Math.hypot(dx, dy);
+      capsule(s, it.x, it.y, it.x2, it.y2, r, c, ALPHA.warningFill);
+      if (len === 0) break;
+      const ux = dx / len;
+      const uy = dy / len;
+      const turn = Math.atan2(dy, dx);
+      // The two edge lines of the lane, and chevrons along its middle the way it runs.
+      for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 - uy * r * side, (it.y + it.y2) / 2 + ux * r * side, len, line, turn, c, ALPHA.warningEdge);
+      const step = r * RATIO.chevronStep;
+      const count = Math.floor(len / step);
+      const from = (len - count * step) / 2;
+      for (let i = 0; i <= count; i++) {
+        const d = from + i * step;
+        s.add('tri', it.x + ux * d, it.y + uy * d, r * RATIO.chevron, r * RATIO.chevron * 2, turn, c, ALPHA.warningGrow + (ALPHA.warningEdge - ALPHA.warningGrow) * it.t);
+      }
+      break;
+    }
+    case 'sector': {
+      const inner = r > 0 ? it.size2 / r : 0;
+      s.add('sector', it.x, it.y, r, r, it.angle, c, ALPHA.warningFill + ALPHA.warningGrow * it.t, it.arc, inner);
+      break;
+    }
+    case 'ring': {
+      const inner = r > 0 ? it.size2 / r : 0;
+      // A whole ring, or the ring less its gap: an arc that faces away from the gap and stops at its two sides.
+      if (it.arc > 0) s.add('sector', it.x, it.y, r, r, it.angle + Math.PI, c, ALPHA.warningFill + ALPHA.warningEdge * it.t * 0.5, Math.PI - it.arc, inner);
+      else s.add('annulus', it.x, it.y, r, r, 0, c, ALPHA.warningFill + ALPHA.warningEdge * it.t * 0.5, inner);
+      break;
+    }
+    default:
+      throw new Error(`The scene has no row for the warning look "${it.look}" (warning ${it.id})`);
   }
 }
 
@@ -348,9 +425,9 @@ function pickup(it: DrawItem, s: PartSink): void {
 }
 
 function chest(it: DrawItem, s: PartSink): void {
-  if (it.form !== 'elite' && it.form !== 'boss') throw new Error(`The scene has no row for a chest of the source "${it.form}" (chest ${it.id})`);
+  if (!(CHEST_SOURCES as readonly string[]).includes(it.form)) throw new Error(`The scene has no row for a chest of the source "${it.form}" (chest ${it.id})`);
   const r = it.size * RATIO.chest;
-  const colour = it.form === 'boss' ? COLOUR.chestBoss : COLOUR.chestElite;
+  const colour = it.form === 'boss' ? COLOUR.chestBoss : it.form === 'war' ? COLOUR.chestWar : COLOUR.chestElite;
   s.add('disc', it.x, it.y + r * 0.5, r * 1.1, r * 0.4, 0, COLOUR.shadow, ALPHA.shadow);
   s.add('box', it.x, it.y, r * 1.9, r * 1.2, 0, colour, 1);
   s.add('box', it.x, it.y - r * 0.55, r * 2.0, r * 0.5, 0, COLOUR.chestBand, 1);
@@ -446,6 +523,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   ground: { standIns: ['level.ground'], parts: ground },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
+  warning: { standIns: ['level.warning'], parts: warning },
   hazard: { standIns: ['level.hazard'], parts: hazard },
   gem: { standIns: ['level.gem'], parts: gem },
   coin: { standIns: ['level.coin'], parts: coin },
@@ -473,6 +551,7 @@ export const LOOKS = {
   silhouettes: Object.keys(SILHOUETTE) as Silhouette[],
   forms: ENEMY_FORMS,
   hazards: [...HAZARD_ROWS.keys()],
+  warnings: HAZARD_SHAPES,
   gemTiers: gemTiers(),
   pickups: PICKUP_LOOKS,
   props: PROP_LOOKS,
