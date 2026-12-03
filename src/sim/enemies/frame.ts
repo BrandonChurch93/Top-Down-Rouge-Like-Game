@@ -45,10 +45,29 @@ export interface SmallChild { hpClass: string; of: number }
 
 export interface Host {
   /**
-   * The arrival grace is over, the body is on screen and, for an elite, the land's WarningBudget has a place.
-   * A regular's own cap ("at most two ...") is its card's and its hand's to count.
+   * The arrival grace is over, the body is on screen and no boss or lord holds it back from a new tell. The
+   * behaviour's own cap ("at most two ...") is its card's and its hand's to count; the land's place is
+   * `place`. (For the second hand while it does not say `places`, also: a place of the land is free.)
    */
   mayStart(e: Enemy): boolean;
+  /**
+   * The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331): one count of places for every
+   * card of the module and of every hand. A hand asks it on the tick a card would begin, after `mayStart` and
+   * after every condition of its own: true, and one place is the body's from this tick, the tell's first,
+   * and the card begins now; asking again while it holds one is true and changes nothing. False: none is
+   * its on this tick, because none is free, or a better claim waits for the free one (an elite before an
+   * ordinary body, then the one refused first, ties by arrival), or StartGap stands (another body of the
+   * same behaviour took a place within the gap). A refusal for want of a place notes the body's claim, which
+   * lives while it asks again each tick. One place a body, whatever the card and its linked attacks.
+   * Optional in the type alone, for a bed that builds a host of its own: the module's host always has it.
+   */
+  place?(e: Enemy): boolean;
+  /**
+   * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
+   * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
+   * of a hand without `places` by its own rule (the stage, the hazards that can still hurt, `keeps`).
+   */
+  free?(e: Enemy): void;
   /** How far the body goes on this tick at a gait, in L: the gait's speed times what slows the body. */
   stride(e: Enemy, gait: Gait): number;
   /** The damage of a class on this level, before armour: what every hazard carries in `raw`. */
@@ -63,8 +82,12 @@ export interface Host {
    * stops it, 1 when the way is clear. It moves nothing: a card asks it of a lane before it commits.
    */
   way(e: Enemy, dx: number, dy: number): number;
-  /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
-  link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
+  /**
+   * A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is.
+   * `pushCap`, where the rally's card names one (ENEMIES-elites.md l.45, `CaptainBraceKnockback`): the most of
+   * a push a linked body that is no elite takes while the link lasts; the hand reads it from its card.
+   */
+  link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean, pushCap?: number): void;
   /** End every link `by` holds; with `targets`, its links to those bodies alone (a body that leaves a zone). */
   unlink(by: Enemy, targets?: readonly Enemy[]): void;
   /**
@@ -115,4 +138,21 @@ export interface Hand {
    * hand without it writes its bodies' `act` itself (the second hand).
    */
   card?(ctx: Ctx, e: Enemy): string;
+  /**
+   * True while the card under way keeps its place of the land's WarningBudget though neither its stage nor a
+   * hazard says so: a dig toward its tell, a recovery that a linked attack of the same card may follow ("One
+   * reserved place for both", ENEMIES-behaviours.md l.92, l.216, l.451, l.477).
+   */
+  keeps?(state: State, ctx: Ctx, e: Enemy): boolean;
+  /**
+   * True while no push moves a body of this hand that is no elite: the tell of a card whose body stays planted
+   * for it, and the travel of an authored strike (ENEMIES-behaviours.md l.28, l.36). Asked only of a body in
+   * its tell or its strike; a hand that says nothing takes every push as before.
+   */
+  planted?(e: Enemy): boolean;
+  /**
+   * This hand says `host.free` itself for the places its bodies took by `host.place`: the module gives such a
+   * place back only when the body is gone.
+   */
+  places?: true;
 }

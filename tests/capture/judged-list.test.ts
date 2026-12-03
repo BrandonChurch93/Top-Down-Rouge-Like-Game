@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COLUMNS, NOT_SET, SETTER, countLine, endWords, judgedRows, judgedText, rowCells, viewWord } from '../../tools/lib/judged-list.mjs';
+import { COLUMNS, NOT_SET, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
 import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -130,5 +130,44 @@ describe('a view of the judged list', () => {
     const cfg = oneUnit({ still1: still }, 'recorded again after the data moved');
     const text = judgedText(judgedRows(cfg, { windows, find: () => found }), cfg);
     expect(text).toContain('- `trial`: recorded again after the data moved');
+  });
+});
+
+// Keep a way out on the list (the lead's order of Dec 3, 2026, 7:12 AM MT): a ride a row, by level and rider.
+// The counts are made up from the columns' count: no number of the game.
+describe('the way-out reading under the judged list', () => {
+  const n = (WAY_OUT_COLUMNS as string[]).length;
+  const ride = (level: string, rider: string, window: string, wayOut?: Record<string, number> | null) => ({ name: `${level}-${rider}-${window}.json`, level, rider, seed: n, window, ...(wayOut === undefined ? {} : { wayOut }) });
+  const clean = { asked: n + 1, begun: n, cancelled: 1, begunWithNone: 0, delayed: 1 };
+
+  it('adds no line where no ride stands, and keeps the list as it was', () => {
+    expect(wayOutLines([])).toEqual([]);
+    const cfg = oneUnit({ still1: null });
+    const list = judgedRows(cfg, { windows });
+    expect(judgedText(list, cfg, [])).toBe(judgedText(list, cfg));
+    expect(judgedText(list, cfg)).not.toContain('Keep a way out');
+  });
+
+  it('prints a ride a row, by level, then rider, then window, with the starts that asked and how they ended', () => {
+    const [w1, w2] = names as [string, string];
+    const rides = [ride('B', 'all', w1, clean), ride('A', 'none', w2, clean), ride('A', 'all', w1, clean)];
+    const lines = wayOutLines(rides) as string[];
+    const rows = lines.filter((l) => l.startsWith('| `'));
+    expect(rows).toHaveLength(rides.length);
+    expect(rows.map((r) => r.split(' | ').slice(0, 2).join(' '))).toEqual(['| `A` all', '| `A` none', '| `B` all']);
+    expect(rows[0]!.split(' | ').slice(4, 9)).toEqual([clean.asked, clean.begun, clean.cancelled, clean.begunWithNone, clean.delayed].map(String));
+    expect(lines.find((l) => l.startsWith('| Level'))!.split(' | ')).toHaveLength(n);
+    expect(lines.some((l) => l.startsWith('Starts begun with no way out'))).toBe(false);
+    const cfg = oneUnit({ still1: null });
+    expect(judgedText(judgedRows(cfg, { windows }), cfg, rides)).toContain(rows[0]!);
+  });
+
+  it('says a ride whose rules told nothing, and names every ride that began a start with no way out', () => {
+    const [w1] = names as [string];
+    const lines = wayOutLines([ride('A', 'none', w1, null), ride('B', 'none', w1), ride('C', 'none', w1, { ...clean, begunWithNone: n })]) as string[];
+    expect(lines.filter((l) => l.includes('not read'))).toHaveLength(2);
+    const fault = lines.find((l) => l.startsWith('Starts begun with no way out'))!;
+    expect(fault).toContain(`C, rider none, ${w1}: ${n}`);
+    expect(fault).not.toContain('A, rider');
   });
 });

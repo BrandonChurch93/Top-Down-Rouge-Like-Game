@@ -47,6 +47,17 @@ describe('contract 2: the frontal arc (l.163: centred on the facing, measured to
     expect(inGuardArc(body, fx, fy, HALF, round(body, 0, 2 * HALF, far))).toBe(false);
     expect(inGuardArc(body, fx, fy, HALF, { ...body })).toBe(true);
   });
+
+  it('with half a quarter turn a place exactly abeam is in the arc only as the core\'s cosine says (hits.ts, inGuardArc)', () => {
+    const origin: Vec = { x: 0, y: 0 };
+    const abeam = 0 >= cos(PI / 2);
+    expect(inGuardArc(origin, 1, 0, PI / 2, { x: 0, y: REACH })).toBe(abeam);
+    expect(inGuardArc(origin, 1, 0, PI / 2, { x: 0, y: -REACH })).toBe(abeam);
+    expect(inGuardArc(origin, 0, 1, PI / 2, { x: REACH, y: 0 })).toBe(abeam);
+    // The comment's word, held: the core's cosine of a quarter turn is over zero, so the place reads behind.
+    expect(cos(PI / 2) > 0).toBe(true);
+    expect(abeam).toBe(false);
+  });
 });
 
 describe('contract 2: where a hit comes from', () => {

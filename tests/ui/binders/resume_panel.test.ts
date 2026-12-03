@@ -164,6 +164,37 @@ describe('the binder of the Resume Run panel', () => {
     }
   });
 
+  it('lays the view the road hands it, on every file, and the fixture where the road hands none', () => {
+    const a = shownView();
+    const land = levels.find((l) => l.code !== (a.run as SavedRun).land)!;
+    const handed = (file: LayoutFile, view: ResumeView): LayoutElement[] => {
+      const elements = structuredClone(file.elements);
+      bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
+      return elements;
+    };
+    const laid = (file: LayoutFile, view: ResumeView): LayoutElement[] => {
+      const elements = structuredClone(file.elements);
+      show(elements, view);
+      return elements;
+    };
+    for (const { file } of readable) {
+      const view: ResumeView = { wallet: a.wallet + a.open.level, open: { land: land.code!, level: land.levels.length }, run: { ...runOf(KINDS.length, [a].length), land: land.code!, level: land.levels.length, clock: (a.run as SavedRun).clock + (a.run as SavedRun).clock } };
+      const elements = handed(file, view);
+      expect(elements).toEqual(laid(file, view));
+      expectShown(elements, file, view);
+      // Nothing of the fixture's ride is left where the handed ride differs: its land, its level, its clock.
+      expect(elements).not.toEqual(boundBy(bind, SCREEN, file));
+      expect(boundBy(bind, SCREEN, file)).toEqual(laid(file, a));
+    }
+    for (const { file } of unreadable) {
+      const view: ResumeView = { wallet: a.wallet + a.open.level, open: a.open, run: UNREADABLE };
+      const elements = handed(file, view);
+      expect(elements).toEqual(laid(file, view));
+      if (named(elements, 'wallet') !== null) expect(said(named(elements, 'wallet')!)).toBe(count(view.wallet));
+      expect(keysOf(elements).has('menu.resume.incompatible')).toBe(true);
+    }
+  });
+
   it('the sideways phone names a tile in focus: the name of the item now on that tile', () => {
     const file = fileOf(SCREEN, 'tile_name', 'sideways_phone');
     const tip = (els: LayoutElement[]): LayoutElement => [...each(els)].find((el) => el.name.startsWith('tile name, ') && el.name_id !== undefined)!;

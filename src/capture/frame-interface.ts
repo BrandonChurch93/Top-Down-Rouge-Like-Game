@@ -141,7 +141,8 @@ export function installFrameInterface(canvas: HTMLCanvasElement, address: Addres
     const within = 1000 / frameRate.value;
     const tick = (now: number) => {
       requestAnimationFrame(tick);
-      if (contextLost || !stage) return;
+      // While the graphics context is gone nothing is drawn; when it is back the pictures go on.
+      if (!stage || stage.context.lost()) return;
       if (start < 0) start = now;
       const sizeNow = `${window.innerWidth}x${window.innerHeight}x${window.devicePixelRatio}`;
       if (sizeNow !== size) {
@@ -172,7 +173,8 @@ export function installFrameInterface(canvas: HTMLCanvasElement, address: Addres
 
   const ready = (async () => {
     stage = await createStage(canvas, spec.width, spec.height);
-    canvas.addEventListener('webglcontextlost', () => { contextLost = true; });
+    // What the page says of itself keeps that the context was lost once, for the probe (tools/probe.mjs).
+    stage.context.onChange((event) => { if (event === 'lost') contextLost = true; });
     layout();
     if (played) play();
   })();

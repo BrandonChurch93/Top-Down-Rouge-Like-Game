@@ -108,7 +108,9 @@ describe('the bed\'s watch of contract 3\'s fills', () => {
     // The boss: a part, a child of an enemy, and the fight's own fields.
     const part = aBody(b, 'part');
     part.owner = 'boss';
-    aBody(b, 'child');
+    const child = aBody(b, 'child');
+    // An elite's part (contract 3A3): the enemies' own, held by a body that is no part.
+    aBody(b, 'part').parent = child.id;
     const fight = aFight(b);
     fight.enemyId = part.id;
     fight.enemyIds = [part.id];
@@ -157,7 +159,8 @@ describe('the bed\'s watch of contract 3\'s fills', () => {
     ['a solid that is no prop is cleared', (b) => { aProp(b, 'barrier', b.state.clock.tick); }, 'props only'],
     ['a barrier stands past its until', (b) => { aBarrier(b, b.state.nextId.prop, b.state.clock.tick); }, 'until'],
     ['a barrier shares a solid\'s id', (b) => { const prop = aProp(b, PROP_CLASSES[0]); aBarrier(b, prop.id, b.state.clock.tick + b.while); }, 'shares its id'],
-    ['a part is not the boss\'s', (b) => { aBody(b, 'part'); }, 'owned by'],
+    ['a part of the enemies names no holder', (b) => { aBody(b, 'part'); }, 'names no holder'],
+    ['a part of the enemies is held by a part', (b) => { const holder = aBody(b, 'part'); holder.owner = 'boss'; aBody(b, 'part').parent = holder.id; }, 'is held by the part'],
     ['a part has contact', (b) => { const part = aBody(b, 'part'); part.owner = 'boss'; part.contact = true; }, 'has contact'],
     ['a killed child leaves a pickup', (b) => {
       const pos = { x: GAP, y: 0 };

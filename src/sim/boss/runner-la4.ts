@@ -33,12 +33,7 @@
 // dive: the body under, the wake, the Landing ring that fills, the breach).
 // Its state: the loop it last dug in, whether this dig was collapsed.
 //
-// Every number is read by its name from src/data/. No number of the game is typed here. Three numbers the
-// card writes with no name on this tree are handed in (`given`; asked of the data agent, DV17's
-// `goldthief.wake_L`, `goldthief.breach_ring_L`, `goldthief.breach_fill_s`): the wake "5.0 L ahead", the
-// "1.4 L Landing ring" and its "1.0 s fill" (l.187). With any of them not handed in a dig the rider does
-// not reach ends with no dive: the Strider goes on to R3 at once, and by l.189 ("never breaches from a
-// completed dive without a ... Landing ring") nothing breaches.
+// Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
 // - The picture of the wake (l.187 "a harmless moving sand-ridge wake"): the beat's neutral line from the
@@ -58,16 +53,6 @@ export const SAND_PLUNGE_COLLAPSE = 'Sand-Plunge Collapse';
 
 /** The name of the dive's beat: its Landing ring's `attack` (l.187 "breach strike"). */
 export const SAND_PLUNGE_BREACH = 'Sand-Plunge Breach';
-
-/** The card's numbers with no name in the data on this tree (the file's head). */
-export interface PlungeGiven {
-  /** l.187 "a harmless moving sand-ridge wake 5.0 L ahead". */
-  wakeL?: number;
-  /** l.187 "a locked 1.4 L Landing ring". */
-  ringL?: number;
-  /** l.187 "1.0 s fill before breach". */
-  fillS?: number;
-}
 
 export type PlungeOwn = {
   /** The loop it last dug in; -1 before the first dig. */
@@ -103,54 +88,53 @@ const PASSED = ['gore'].length;
  * the fill after it went under (BeatMark.afterS), and the breach is the tick it comes up.
  * PICK (ENEMIES-bosses.md l.146 lengthens every tell of a first loop; the role adds that time to a beat's
  * tell, and the body is under for the beat's tell): the first loop's time goes to the FILL, not to the time
- * under: the tell handed to the role is the dive less that time, and the ring locks that much sooner, at the
+ * under: the tell given to the role is the dive less that time, and the ring locks that much sooner, at the
  * soonest as it goes under. So it is never under longer than `goldthief.dive_s`.
  * The wake is the beat's neutral line from the dig to the ring's place (the card names no width): no hazard
  * (l.189 "Never deals damage ... along a completed dive's sand wake").
  * No way out of the ring in its fill (LR29; the role's check): the beat is not played, there is no dive and
  * no breach (l.189), and R3 follows the dig.
  */
-function diveOf(given: PlungeGiven) {
-  return (ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null => {
-    if (given.wakeL === undefined || given.ringL === undefined || given.fillS === undefined) return null;
-    const bag = runnerOwn(fight);
-    const own = plungeOwn(fight);
-    const ring = fight.ring;
-    if (own.loop !== loop || own.collapsed || bag.leaving || !ring) return null;
-    let x = body.pos.x + cos(bag.head) * given.wakeL;
-    let y = body.pos.y + sin(bag.head) * given.wakeL;
-    const out = hypot(x - ring.x, y - ring.y);
-    const most = ring.r - body.radius;
-    if (out > most && out > 0) {
-      x = ring.x + ((x - ring.x) / out) * most;
-      y = ring.y + ((y - ring.y) / out) * most;
-    }
-    const diveS = ctx.data.number('goldthief.dive_s');
-    // The first loop's longer tell, as the role will add it to this beat's tell.
-    const longer = tellSeconds(ctx.data, bag, diveS) - diveS;
-    return {
-      name: SAND_PLUNGE_BREACH,
-      marks: [
-        { class: null, shape: { kind: 'capsule', x0: body.pos.x + 0, y0: body.pos.y + 0, x1: x + 0, y1: y + 0, r: 0 } },
-        { class: 'Hit', shape: { kind: 'circle', x: x + 0, y: y + 0, r: given.ringL }, afterS: Math.max(0, diveS - given.fillS - longer) },
-      ],
-      clearOf: null,
-      tellS: Math.max(0, diveS - longer),
-      strikeS: ctx.data.number('goldthief.breach_strike_s'),
-      recoveryS: ctx.data.number('goldthief.breach_recovery_s'),
-      openS: 0,
-      instead: true,
-      by: body.id,
-      face: null,
-      helpers: null,
-      under: { toward: { x: x + 0, y: y + 0 } },
-    };
+function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null {
+  const bag = runnerOwn(fight);
+  const own = plungeOwn(fight);
+  const ring = fight.ring;
+  if (own.loop !== loop || own.collapsed || bag.leaving || !ring) return null;
+  const wakeL = ctx.data.number('goldthief.wake_L');
+  const ringL = ctx.data.number('goldthief.breach_ring_L');
+  const fillS = ctx.data.number('goldthief.breach_fill_s');
+  let x = body.pos.x + cos(bag.head) * wakeL;
+  let y = body.pos.y + sin(bag.head) * wakeL;
+  const out = hypot(x - ring.x, y - ring.y);
+  const most = ring.r - body.radius;
+  if (out > most && out > 0) {
+    x = ring.x + ((x - ring.x) / out) * most;
+    y = ring.y + ((y - ring.y) / out) * most;
+  }
+  const diveS = ctx.data.number('goldthief.dive_s');
+  // The first loop's longer tell, as the role will add it to this beat's tell.
+  const longer = tellSeconds(ctx.data, bag, diveS) - diveS;
+  return {
+    name: SAND_PLUNGE_BREACH,
+    marks: [
+      { class: null, shape: { kind: 'capsule', x0: body.pos.x + 0, y0: body.pos.y + 0, x1: x + 0, y1: y + 0, r: 0 } },
+      { class: 'Hit', shape: { kind: 'circle', x: x + 0, y: y + 0, r: ringL }, afterS: Math.max(0, diveS - fillS - longer) },
+    ],
+    clearOf: null,
+    tellS: Math.max(0, diveS - longer),
+    strikeS: ctx.data.number('goldthief.breach_strike_s'),
+    recoveryS: ctx.data.number('goldthief.breach_recovery_s'),
+    openS: 0,
+    instead: true,
+    by: body.id,
+    face: null,
+    helpers: null,
+    under: { toward: { x: x + 0, y: y + 0 } },
   };
 }
 
-/** Sand-Plunge Collapse, for the Runner's role: `runner(frame, [sandPlungeCollapse(given)])`. */
-export function sandPlungeCollapse(given: PlungeGiven = {}): Signature<RunnerSeams> {
-  const dive = diveOf(given);
+/** Sand-Plunge Collapse, for the Runner's role: `runner(frame, [sandPlungeCollapse()])`. */
+export function sandPlungeCollapse(): Signature<RunnerSeams> {
   return {
     land: 4,
     role: 'Runner',
