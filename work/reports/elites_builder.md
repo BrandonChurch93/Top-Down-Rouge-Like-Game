@@ -2,6 +2,40 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 14, UNDER WAY and not handed in (Dec 3, 2026, 12:31 PM MT), branch agent/elites
+
+NOT A REV YET. The tip of agent/elites from this note on is a pair with the enemies agent's ENEMIES 10
+59df98da (the frame's `Host.follow`), which is in trial t32 and not on main d6a3d888: alone on main the tip
+does not compile (MEASURED: `npx tsc --noEmit`, one error, play.ts `Property 'follow' does not exist on type
+'Host'`). ELITES 13 24ae089e, below, stays the rev for t33 as it is. No whole `npm test` is run on this tip.
+
+### 1. The Wolf's Briar Snag through the frame's follow, and the regulars' sites (item 1 of ELITES 13's list)
+
+- play.ts `seedPatch`: the land's rule (`patch.rule`, the Wolf's snag alone of the 32 cards) is laid through
+  `Host.follow(e, init)`: the module passes the body's place to it, or a free one, and asks the rider's way out
+  with it on the ground; null and "the lunge brakes cleanly with no snag" (l.111). The snag carries `own.rule`
+  and `own.place`; the hand holds no place from that tick and gives none back. A host with no `follow` has the
+  hand lay it as before. The Hex-Cross Root Glyph, the Troll's pools and the Sand Ridge are not through follow
+  (l.26: an elite's own things, on the body's place; the owner reads l.26 the same, its mail of 12:23 PM MT).
+- play.ts `ruleSiteFree`: before the snag is asked for, the site is read beside the regulars' by the owner's
+  four words on hazards (`own.rule`, `own.rest` with `own.site`, `own.claim`; the owner's mail of 12:23 PM MT:
+  "I will not rename the four without mailing you first"): a rule's effect that stands on the site, a site at
+  rest on it, a mark of an attack in its tell on it: no snag. PICK (ENEMIES-behaviours.md l.519, "or obscure
+  another mark" names no measure; the owner's same pick for the regulars): obscured where the two shapes meet.
+- The owner's gap, in its words NOT DONE and its own: the rest of my snag's site stays in the hand's bag
+  (`bag.sites`), unseen by the regulars' `siteFree`, until it offers `Host.rest?(e, hazard)`.
+- MEASURED on a local tree, never pushed (this tip merged with origin/agent/enemies b4cbf83e): tsc clean;
+  `tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts tests/sim/boss/elites-t0.test.ts`: 74
+  files, 1125 passed, 1 failed (the Obsidian tell cue, absent DV23, as ELITES 12 and 13).
+- Each rule taken off once and the folder run (MEASURED, red each time, beside the Obsidian one): no
+  `ruleSiteFree`; the rest not read; a rest that bars everywhere; the claim not left out; the tell mark not
+  read; a live mark read too; a spent hazard read; no follow; the glyph through follow; no `own.place`; the
+  place kept by the hand (red by the bed's new `places.stray`: a place given back that is not held).
+- Tests: patches.test.ts (the site beside the regulars'; a host with no follow; `proveSlow` reads the place
+  passed), way-out.test.ts (the snag is the frame's follow-up; no place to pass and none free), module.test.ts
+  (the real module: `own.place` on the snag, the Wolf's `ai.place` gone on that tick), bed.ts (the bed's
+  `follow`, `places.passed`, `places.stray`), trims.test.ts (a card that leaves the rule passes its place).
+
 ## ELITES 13, the way out asked and the Chime-Staff a part (Dec 3, 2026, 11:44 AM MT), branch agent/elites, code rev 512d1c4e
 
 Holds ELITES 12 whole. Main 34a176cf, which holds 2b954df4 (T31 LANDED) is merged (3f8753e7). `src/data/MANIFEST.json` is not moved

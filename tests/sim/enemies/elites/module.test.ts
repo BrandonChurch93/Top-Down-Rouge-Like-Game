@@ -5,7 +5,7 @@
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
-import type { DataId, Enemy } from '../../../../src/sim/contract/index';
+import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { idByName, walkerOf } from './bed';
@@ -106,6 +106,37 @@ describe('the named elites in the real module', () => {
     // The zone over, the module's pursuit takes her on, beyond it.
     bed.step(card.rally!.ticks);
     expect(Math.hypot(e.pos.x - staff!.x, e.pos.y - staff!.y)).toBeGreaterThan(tether);
+  });
+
+  // The frame's follow in the real module (../frame.ts, Host.follow; ENEMIES-behaviours.md l.519, "transferring
+  // the parent place when one is still held rather than counting twice"): the Wolf's snag is laid through it,
+  // says the place is its own, and the Wolf holds none from that tick (the module's own note of a body's
+  // place, `ai.place`, is gone); while his lunges were warned he held it.
+  it('the Alpha Dire Wolf\'s Briar Snag is the module\'s follow-up: the place of his card passes to it on the tick it is laid', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const card = all.find((c) => c.heading === heading)!;
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + (eliteNumber(heading, 'rangeFrom_L') + eliteNumber(heading, 'range_L')) / 2, y: rider.y });
+    const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let held = false;
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!snag() && guard-- > 0) {
+      held = e.ai['place'] !== undefined;
+      bed.step();
+    }
+    const h = snag();
+    expect(h, 'the snag is laid').toBeDefined();
+    expect(h!.tellAt).toBe(bed.state.clock.tick);
+    expect(h!.own['rule']).toBe(card.patch!.of);
+    expect(h!.own['place']).toBe(true);
+    expect(held, 'he held his card\'s place on the tick before').toBe(true);
+    expect(e.ai['place'], 'and holds none now').toBeUndefined();
+    // Nothing of his takes it back while the snag lies and no card of his begins.
+    while (snag() && e.ai['st'] !== 'tell') {
+      expect(e.ai['place']).toBeUndefined();
+      bed.step();
+    }
   });
 
   // Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): the planted Chime-Staff in the real module,

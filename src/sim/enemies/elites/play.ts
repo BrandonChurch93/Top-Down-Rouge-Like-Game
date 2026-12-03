@@ -10,7 +10,7 @@
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
-import type { Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
@@ -958,6 +958,30 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
 }
 
 /**
+ * The site of the land's rule beside the regulars' (ENEMIES-elites.md l.26: an elite that uses its land's
+ * regular rule uses it with the "placement" and "`LandRule.SiteRest` 1.50 s on stationary overlapping
+ * footprints" of ENEMIES-behaviours.md; l.519, "Newly placed rule effects may not overlap another pending or
+ * live rule footprint, or obscure another mark"; l.523, "before the same footprint may host another instance
+ * (any intersection of shapes counts as the same site)"). The regulars' hand says its effects on their
+ * hazards, and they are read here by those words (the owner's ../landrule.ts; its note of Dec 3, 2026, 9:09
+ * AM MT for `own.rule`): `own.rule`, a rule's effect or the rest of its site; `own.rest` with `own.site`, the
+ * footprint that rests; `own.claim`, a claim that has no footprint yet.
+ * PICK (l.519, "obscure another mark", names no measure; the owner's pick for the regulars, kept the same):
+ * a mark of an attack in its tell is obscured where the two shapes meet. To undo: the last test below.
+ */
+function ruleSiteFree(state: State, p: Vec, r: number): boolean {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.phase === 'spent') continue;
+    if (typeof h.own['rule'] === 'string') {
+      if (h.own['rest'] === true) {
+        if (shapeTouches(h.own['site'] as unknown as AnyShape, p, r)) return false;
+      } else if (h.own['claim'] !== true && shapeTouches(h.shape, p, r)) return false;
+    } else if (h.phase === 'tell' && h.effect === undefined && shapeTouches(h.shape, p, r)) return false;
+  }
+  return true;
+}
+
+/**
  * The slow patches in play that count under a patch's cap, warned or live, whoever laid them: for a thing of
  * an elite's own, those of its name; for the land's rule, every slow patch of the enemies that is no such thing.
  */
@@ -1006,7 +1030,7 @@ function patchesInPlay(state: State, patch: Patch): number {
  * The land's rule is said on its hazard as the regulars' hand says it (`own.rule`, the rule's name; the
  * owner's note of Dec 3, 2026, 9:09 AM MT), so that the regulars' count of the one cap holds the Wolf's snag.
  */
-function seedPatch(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, patch: Patch, lock: Lock): void {
+function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, patch: Patch, lock: Lock): void {
   if (patch.at === 'stop' && bag.halt !== 0) return;
   const tick = state.clock.tick;
   const cap = state.meta.level.level >= patch.laterFrom ? patch.capLater : patch.cap;
@@ -1016,6 +1040,7 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
   if (p === null) return;
   bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
   if (!siteFree(state, ctx, bag, p, patch.r)) return;
+  if (patch.rule && !ruleSiteFree(state, p, patch.r)) return;
   const others = state.hazards.filter((h) => h.phase !== 'spent' && !own(h));
   if (others.some((h) => h.effect === 'slow' && shapeTouches(h.shape, p, patch.r))) return;
   const wayRound = (sign: number): boolean => {
@@ -1031,11 +1056,25 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
   if (!wayRound(-1) && !wayRound(1)) return;
   const liveAt = tick + patch.tell;
   const endAt = liveAt + patch.live;
-  const h = addHazard(state, {
+  // The land's rule is a follow-up of the frame's (../frame.ts, Host.follow; ENEMIES-behaviours.md l.519: "A
+  // delayed follow-up consumes one `WarningBudget` place from its tell to the last possible harmful hit, slow
+  // or block, transferring the parent place when one is still held rather than counting twice ... the rider
+  // must keep a reachable `EscapeGap` ... If a follow-up cannot meet the tests, use the plain parent result"):
+  // the module gives it the body's place, or a free one, and asks the rider's way out with it on the ground;
+  // with neither "the lunge brakes cleanly with no snag" (l.111). The snag says the place is its own
+  // (`own.place`, the owner's note of Dec 3, 2026, 10:09 AM MT). An elite's own glyph is no rule of the land:
+  // it lies on its Witch's place, which she holds while her bolts fly. A host with no `follow` (a bed of one
+  // hand) has the hand lay the snag itself, as the frame words it.
+  const follow = patch.rule ? host.follow : undefined;
+  const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r },
     liveAt, endAt, once: false, raw: 0, effect: 'slow', share: ctx.data.number(patch.share), tellAt: tick,
-    own: { elite: true, form: 'patch', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : {}) },
-  });
+    own: { elite: true, form: 'patch', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : {}), ...(follow ? { place: true } : {}) },
+  };
+  const h = follow ? follow(e, init) : addHazard(state, init);
+  if (h === null) return;
+  // The body's place is the snag's from this tick: the hand holds none and gives none back.
+  if (follow) bag.place = false;
   bag.sites.push({ x: p.x, y: p.y, r: patch.r, until: endAt + patch.rest });
   if (patch.rule) ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: patch.of, class: 'none', beat: 'tell', pos: { x: p.x, y: p.y }, liveAt });
   ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: patch.beat });
@@ -1339,7 +1378,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       k.until = bag.until;
       strikeBegins(state, ctx, e, host, bag, card);
       if (card.spill && bag.lock) spillPools(state, ctx, e, host, bag, card, card.spill, bag.lock);
-      if (card.patch && card.patch.at === 'cross' && bag.act === 0 && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
+      if (card.patch && card.patch.at === 'cross' && bag.act === 0 && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
       // An act none of whose marks hurts strikes with no hazard (a call's births, a rally's links).
       if (!act.marks.some((m) => m.cls !== null)) bare(ctx, e, card.name, 'strike');
     }
@@ -1352,7 +1391,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // What the card leaves along its wake, once its last strike is done.
       if (!more && card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
       if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
-      if (!more && card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
+      if (!more && card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
       if (more) {
         // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
         bag.st = 'pivot';
@@ -1382,7 +1421,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
         if (card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
         if (card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
-        if (card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, bag, card, card.patch, bag.lock);
+        if (card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
         recover(ctx, e, host, bag, card, tick);
       }
     } else if (bag.st === 'chain' && tick >= bag.until) {
