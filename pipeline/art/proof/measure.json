@@ -1,0 +1,163 @@
+{
+  "made": "node pipeline/art/measure.mjs",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "runs": 21,
+  "edge": "Dusk Knight - texture format, the edge at 100 percent - 956x322.jpg",
+  "bodies": {
+    "width": 1024,
+    "height": 408,
+    "rows": [
+      {
+        "kind": "png-node",
+        "file": "bodies.png-node.png",
+        "bytes": 428452,
+        "encodeMs": null,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 10.3
+      },
+      {
+        "kind": "png-pillow",
+        "file": "bodies.png-pillow.png",
+        "bytes": 425726,
+        "encodeMs": 129,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 10.1
+      },
+      {
+        "kind": "webp-lossless-m6",
+        "file": "bodies.webp-lossless-m6.webp",
+        "bytes": 316308,
+        "encodeMs": 3596,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 12.7
+      },
+      {
+        "kind": "webp-lossless-m4",
+        "file": "bodies.webp-lossless-m4.webp",
+        "bytes": 322154,
+        "encodeMs": 239,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 12.6
+      },
+      {
+        "kind": "webp-lossy-q90",
+        "file": "bodies.webp-lossy-q90.webp",
+        "bytes": 126636,
+        "encodeMs": 3984,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 87,
+        "meanColourDiff": 9.877,
+        "meanEdgeDiff": 9.88,
+        "changed": 93.9,
+        "loadMs": 15.5
+      },
+      {
+        "kind": "webp-lossy-q75",
+        "file": "bodies.webp-lossy-q75.webp",
+        "bytes": 91946,
+        "encodeMs": 3981,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 105,
+        "meanColourDiff": 13.48,
+        "meanEdgeDiff": 13.491,
+        "changed": 93.8,
+        "loadMs": 12.7
+      }
+    ]
+  },
+  "floor": {
+    "width": 940,
+    "height": 1673,
+    "rows": [
+      {
+        "kind": "png-node",
+        "file": "floor.png-node.png",
+        "bytes": 3073102,
+        "encodeMs": null,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 37.7
+      },
+      {
+        "kind": "png-pillow",
+        "file": "floor.png-pillow.png",
+        "bytes": 3058888,
+        "encodeMs": 436,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 33.5
+      },
+      {
+        "kind": "webp-lossless-m6",
+        "file": "floor.webp-lossless-m6.webp",
+        "bytes": 2431392,
+        "encodeMs": 8774,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 61.5
+      },
+      {
+        "kind": "webp-lossless-m4",
+        "file": "floor.webp-lossless-m4.webp",
+        "bytes": 2482446,
+        "encodeMs": 439,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 0,
+        "meanColourDiff": 0,
+        "meanEdgeDiff": 0,
+        "changed": 0,
+        "loadMs": 60.2
+      },
+      {
+        "kind": "webp-lossy-q90",
+        "file": "floor.webp-lossy-q90.webp",
+        "bytes": 586946,
+        "encodeMs": 636,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 59,
+        "meanColourDiff": 4.818,
+        "meanEdgeDiff": 0,
+        "changed": 99.8,
+        "loadMs": 50.4
+      },
+      {
+        "kind": "webp-lossy-q75",
+        "file": "floor.webp-lossy-q75.webp",
+        "bytes": 292658,
+        "encodeMs": 471,
+        "maxAlphaDiff": 0,
+        "maxColourDiff": 73,
+        "meanColourDiff": 7.858,
+        "meanEdgeDiff": 0,
+        "changed": 99.9,
+        "loadMs": 32.5
+      }
+    ]
+  }
+}
