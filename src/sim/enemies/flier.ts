@@ -5,8 +5,8 @@
 // route" of the second dive (l.449: the way out rule, l.39, is not built).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import type { Hand, Host, Laid } from './frame';
+import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Flier';
@@ -72,6 +72,13 @@ function onARing(state: State, e: Enemy, p: Vec, r: number): boolean {
 /** How many Fliers may dive at once (l.440, "One dive through LA3, two from LA4"). */
 export function diveCap(state: State): number {
   return state.meta.level.land >= num(DIVE, 'capLaterFromLand') ? num(DIVE, 'capLater') : num(DIVE, 'cap');
+}
+
+/** What a dive would lay if its tell began on this tick, for Keep a way out (l.39): the disk at the landing point, from touchdown to the strike's end. */
+function diveLaid(state: State, ctx: Ctx, e: Enemy, p: Vec, nth: number): Laid[] {
+  const heading = headingOf(e);
+  const up = state.clock.tick + ctx.ticks(num(heading, nth === 0 ? 'tell_s' : 'secondTell_s'));
+  return [{ shape: { kind: 'circle', x: p.x, y: p.y, r: ringRadius(state, ctx, e, nth) }, from: up + ctx.ticks(num(heading, 'descent_s')), to: up + ctx.ticks(num(heading, 'strike_s')) }];
 }
 
 /** Lock a landing point and lay its ring for the tell; the disk hurts from touchdown to the strike's end (l.443). */
@@ -167,7 +174,7 @@ export const flier: Hand = {
       // range, terrain ... fails".
       if (tierOf(e) === 'elite' && play.nth === 0 && inRange(state, e)) {
         const p = landing(state, ctx, e);
-        if (p && !onARing(state, e, p, ringRadius(state, ctx, e, 1))) {
+        if (p && !onARing(state, e, p, ringRadius(state, ctx, e, 1)) && hasRoom(host, e, diveLaid(state, ctx, e, p, 1))) {
           startDive(state, ctx, e, host, p, 1);
           return 'busy';
         }
@@ -183,7 +190,7 @@ export const flier: Hand = {
     const p = landing(state, ctx, e);
     if (!p || onARing(state, e, p, ringRadius(state, ctx, e, 0))) return orbit(state, ctx, e, host);
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    if (!takePlace(host, e)) return orbit(state, ctx, e, host);
+    if (!takePlace(host, e, () => diveLaid(state, ctx, e, p, 0))) return orbit(state, ctx, e, host);
     startDive(state, ctx, e, host, p, 0);
     return 'busy';
   },

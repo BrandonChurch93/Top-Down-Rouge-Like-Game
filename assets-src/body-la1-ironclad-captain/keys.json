@@ -40,7 +40,7 @@
    "rally-tell-3",
    "rally-tell-4"
   ],
-  "t2_rallystrike.png": [
+  "t3_rallystrike.png": [
    "cal",
    "rally-strike-1",
    "rally-strike-2",
@@ -99,7 +99,8 @@
   "sheets": [
    "t1_move.png",
    "t1_idle.png",
-   "t1_rallystrike.png"
+   "t1_rallystrike.png",
+   "t2_rallystrike.png"
   ]
  }
 }
