@@ -1,5 +1,26 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 4: the upgrades' ids by the data's tables (O155), and the signatures' headers on DV16, Dec 3, 2026
+
+Written Dec 3, 2026, 5:08 AM MT, on SAVES 3 81d160c8 (main 4d7e88cd).
+
+- O155 (work/OWED.md: "The upgrades' ids are checked for form only"): the data carries the tables
+  `upgrades` (ten rows) and `upgradeSingles` (three) since DV15. `ranks` of the account now takes only an
+  id of `upgrades`, with a whole rank from nought to as many as that row has prices (the one cell of the
+  row that is a list: no column's name and no number is typed); `purchases` takes only an id of
+  `upgradeSingles`, each once. `src/app/save/account.ts`, `knownIds` and `keyChecks`.
+- The rules read a rank as `up_<kind>` first (`src/sim/weapons/stats.ts` l.37), which is the table's id, so
+  an account's `ranks` can be handed to a ride's start as it stands.
+- MEASURED: `npx vitest run tests/app/save/`: 3 files, 84 passed, 0 failed (the sample account of
+  `export-code.test.ts` holds two upgrades, one at its last rank, and a single purchase; eight refused
+  shapes more; every upgrade at its last rank and every single purchase together is an account). A check
+  by eight changes of the new lines: eight caught.
+- NOT DONE: `first_ride` is still a list of names checked for their form (I2 names no list of its flags).
+- THE SIGNATURES' HEADERS (comments only, six sources and six tests of lands 6 to 8): the numbers the cards
+  write with no name are in the data since DV16 (main 4d7e88cd), so each header's WAITS says they wait no
+  more and what a data set without them does; the tests' headers say when the stand-ins are used.
+- The whole run of the tree is in the mail `SAVES 4 <rev>`.
+
 ## J3, SIGNS B: the change of land 8 that never ended, and the tests' own loops, Dec 3, 2026
 
 Written Dec 3, 2026, 4:56 AM MT, on main 4d7e88cd (T26 LANDED, merged as ae0a3e50). The lead's mail of 4:49 AM
