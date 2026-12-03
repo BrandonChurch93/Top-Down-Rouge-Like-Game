@@ -66,6 +66,32 @@ describe('the elites\' hand', () => {
     expect(late.laid.map((l) => l.endAt - held)).toEqual(plain.laid.map((l) => l.endAt));
   });
 
+  it('a shot already loosed flies on while its caster is held; the caster\'s own clocks wait (l.20)', () => {
+    const heading = 'Crystal Hail Fan, Blizzard Caller';
+    const n = num(heading);
+    const bed = makeEliteBed('Blizzard Caller');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    bed.step(bed.cards[at]!.acts[0]!.tell);
+    const shots = bed.hazards();
+    expect(shots.length).toBeGreaterThan(1);
+    expect(shots.every((h) => h.phase === 'live')).toBe(true);
+    const ends = shots.map((h) => h.endAt);
+    const until = bed.bag().until;
+    // Held for the whole flight: the far half of the centre line is reached all the same, at the shots' own end.
+    const flight = bed.ctx.ticks(n('travel_s'));
+    bed.e.stunUntil = bed.state.clock.tick + flight + 1;
+    let far = false;
+    bed.step(flight, () => {
+      if (bed.touched({ x: n('travel_L') - half(n('shot_L')), y: 0 })) far = true;
+    });
+    expect(far).toBe(true);
+    expect(shots.map((h) => h.endAt)).toEqual(ends);
+    expect(bed.hazards().length).toBe(0);
+    expect(bed.bag().until).toBe(until + flight);
+    expect(bed.keys().st).toBe('strike');
+  });
+
   it('a body that leaves in its tell spends its marks, drops the attack and keeps what is left of each cooldown', () => {
     const heading = 'Judgement Halberd-Cross, Judicator of the Gate';
     const n = num(heading);

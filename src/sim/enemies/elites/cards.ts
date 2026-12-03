@@ -183,7 +183,13 @@ function mark(m: MarkInit): Mark {
   return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, make: m.make };
 }
 
-/** A shot: a disk `across` L wide that flies `len` L from a point along a line. Its tell is the whole line. */
+/**
+ * A shot: a disk `across` L wide that flies `len` L from a point along a line. Its tell is the whole line.
+ * PICK (l.142 "0.20 L Hit disk", l.285 "0.34 L disk", l.340 "0.18 L diameter": one card of the shots says
+ * diameter, the others say disk alone): every shot's size is read as its diameter. To undo: change `across / 2`.
+ * PICK (the contract holds three hazard forms and no shot that travels, CONTRACT 3): a shot in flight is the
+ * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
+ */
 function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
   return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0 } };
 }
@@ -351,7 +357,7 @@ function build(ticks: Ticks): Card[] {
     };
     add({
       heading: h, line: 138, form: 'shot', forms: 'shots x2, converging',
-      waits: ['the Hex-Cross Root Glyph at the crossing (l.142): a slow patch on the rider, CONTRACT 3', 'a shot clipped at a boundary wall only (LR71)', 'a shot that outlives its caster (l.20)', 'the Level 6 Double-X (l.144)'],
+      waits: ['the Hex-Cross Root Glyph at the crossing (l.142): a slow patch on the rider, CONTRACT 3', 'a shot clipped at a boundary wall only (LR71)', 'the Level 6 Double-X (l.144)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side) })),
@@ -505,7 +511,7 @@ function build(ticks: Ticks): Card[] {
     const rays = Math.round(n('span_deg') / n('step_deg')) + 1;
     const turns = Array.from({ length: rays }, (_, i) => radians(i * n('step_deg') - n('span_deg') / 2));
     add({
-      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['a shot clipped at a boundary wall only (LR71)', 'a shot that outlives its caster (l.20)', 'the Level 6 twin wave (l.342)'],
+      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['a shot clipped at a boundary wall only (LR71)', 'the Level 6 twin wave (l.342)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, n('travel_L'), n('shot_L')); } })),
@@ -551,7 +557,7 @@ function build(ticks: Ticks): Card[] {
       heading: h, line: 402, form: 'shot', forms: 'shots x3, one after another',
       // l.404: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
-      waits: ['a shot clipped at walls (l.406)', 'a shot that outlives its caster (l.20)', 'the Level 6 Cinder Burst (l.410)'],
+      waits: ['a shot clipped at walls (l.406)', 'the Level 6 Cinder Burst (l.410)'],
       acts: [orb('tell_s'), orb('tell2_s'), orb('tell3_s')],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (inRange(h, look) ? look.lock() : null),
@@ -611,7 +617,7 @@ function build(ticks: Ticks): Card[] {
     const m = (k: string): number => eliteNumber(v, k);
     const turns = [-m('outer_deg'), -m('inner_deg'), m('inner_deg'), m('outer_deg')].map(radians);
     add({
-      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', waits: ['a shot clipped at a boundary wall only (LR71)', 'a shot that outlives its caster (l.20)'],
+      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', waits: ['a shot clipped at a boundary wall only (LR71)'],
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(v), group: 1, tell: ticks(m('tell_s')), live: ticks(m('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, m('travel_L'), m('shot_L')); } })),

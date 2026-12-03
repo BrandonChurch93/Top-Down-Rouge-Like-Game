@@ -33,7 +33,7 @@ export interface EliteBed extends Fixture {
   keys(): CardKeys;
   rider(x: number, y: number): void;
   regular(x: number, y: number): Enemy;
-  /** One tick: the clock, the hand's think (its hold on a stunned tick), the clean-up of spent hazards. */
+  /** One tick: the clock, the module's flip, the hand's tick, its think (its hold on a held tick), the clean-up. */
   step(n?: number, each?: () => void): void;
   hazards(): Hazard[];
   /** True when a live hazard of the elite touches the rider's hurt circle at the place. */
@@ -107,6 +107,14 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
     step: (n = 1, each) => {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
+        // The module's share of a tick (src/sim/enemies/index.ts move): its hazards flip by the clock; then the
+        // hand's own tick, before any body thinks (src/sim/enemies/frame.ts).
+        for (const h of state.hazards) {
+          if (h.owner !== 'enemies') continue;
+          if (h.phase === 'tell' && state.clock.tick >= h.liveAt) h.phase = 'live';
+          if (h.phase !== 'spent' && state.clock.tick >= h.endAt) h.phase = 'spent';
+        }
+        elites.tick?.(state, ctx, bed.host);
         e.prev = { x: e.pos.x, y: e.pos.y };
         if (state.clock.tick < e.stunUntil) {
           // The module's share of a held tick (src/sim/enemies/frame.ts, CardKeys): its own `until` and the

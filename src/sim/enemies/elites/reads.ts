@@ -22,79 +22,94 @@ import type { DamageClass } from '../../contract/index';
 type Read = string;
 
 const READS: Record<string, Record<string, Read>> = {
+  // game-plan/ENEMIES-elites.md l.72: the card; its fields are the lines under it.
   'Kennel Call, Houndmaster': {
     rangeFrom_L: 'When~between', range_L: 'When#L0', cooldown_s: 'When.cooldown_s', spot_L: 'When#L1',
     clear_L: 'When#L2', batch: 'When~min(', liveAdds: 'When~LiveAdds`', mark_L: 'Tell.radius_L',
     tell_s: 'Tell.for_s', strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.83: the card; its fields are the lines under it.
   'Chain-Collar Lash, Houndmaster': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell.time_s',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s', headDeep_L: 'Strike.deep_L',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.106: the card; its fields are the lines under it.
   'Triple Briar Lunge, Alpha Dire Wolf': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', again_L: 'When~re-check range (within',
     cooldown_s: 'When.cooldown_s', reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', tell_s: 'Tell#s0',
     tell2_s: 'Tell~Lunge 2 tell', tell3_s: 'Tell~Lunge 3 tell', strike_s: 'Strike.duration_s',
     pivot_s: 'Recovery.duration_s', recovery_s: 'Recovery#s1',
   },
+  // game-plan/ENEMIES-elites.md l.117: the card; its fields are the lines under it.
   'Pack Snarl, Alpha Dire Wolf': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', reach_L: 'Tell.radius_L', tell_s: 'Tell.for_s',
     strike_s: 'Strike.duration_s', targets: 'Strike~SnarlTargets`', duration_s: 'Strike~SnarlDuration`',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.138: the card; its fields are the lines under it.
   'Crossed Hex-Wands, Elder Briar Witch': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell.time_s',
     side_L: 'Tell#L0', travel_L: 'Tell.to_L', strike_s: 'Strike.duration_s', shot_L: 'Strike#L0',
     travel_s: 'Strike.over_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.149: the card; its fields are the lines under it.
   'Briar Ring Call, Elder Briar Witch': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', spot_L: 'When#L1', spot_deg: 'When#degree0',
     clear_L: 'When#L2', batch: 'When~min(', liveAdds: 'When~LiveAdds`', mark_L: 'Tell.radius_L',
     tell_s: 'Tell.for_s', strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.172: the card; its fields are the lines under it.
   'Acid Stampede, Bile-Belly Troll': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.183: the card; its fields are the lines under it.
   'Belly Belch, Bile-Belly Troll': {
     range_L: 'When.within_L', near_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.radius_L', strike_s: 'Strike.duration_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.204: the card; its fields are the lines under it.
   'Drowned Toll, Coven Mire-Witch': {
     range_L: 'When.within_L', reach_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', spot_L: 'When#L2',
     clear_L: 'When#L3', batch: 'When~min(', liveAdds: 'Kennel Call, Houndmaster|When~LiveAdds`', mark_L: 'Tell#L0',
     tell_s: 'Tell.for_s', strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1', targets: 'Strike~up to',
     duration_s: 'Strike~TollDuration`', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.215: the card; its fields are the lines under it.
   'Mire Grasp, Coven Mire-Witch': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', reach_L: 'Tell.radius_L',
     ahead_L: 'Tell#L1', ahead2_L: 'Tell#L2', tell_s: 'Tell#s0', tell2_s: 'Tell#s1', strike_s: 'Strike#s0',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.238: the card; its fields are the lines under it.
   'Obsidian Lance-Charge, Obsidian Scarab-Guard': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.249: the card; its fields are the lines under it.
   'Horn-Toss Fissure, Obsidian Scarab-Guard': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.270: the card; its fields are the lines under it.
   'Solar Standard, Sun-Priestess': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', reach_L: 'Tell.radius_L', tell_s: 'Tell.for_s',
     strike_s: 'Strike.duration_s', duration_s: 'Strike~SolarStandardDuration`',
     targets: 'Strike~SolarStandardTargets`', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.281: the card; its fields are the lines under it.
   'Sunburst Split-Orb, Sun-Priestess': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     travel_L: 'Tell#L0', shot_L: 'Strike#L0', travel_s: 'Strike#s0', strike_s: 'Strike#s1', pause_s: 'Strike#s2',
     split_L: 'Strike#L4', splitShot_L: 'Strike#L5', split_s: 'Strike#s3', recovery_s: 'Recovery.in_s',
   },
+  // game-plan/ENEMIES-elites.md l.304: the card; its fields are the lines under it.
   'Glacial Cleave, Frost Giant Jarl': {
     range_L: 'When.within_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0', reach_L: 'Tell.radius_L',
     ahead_L: 'Tell#L1', core_L: 'Tell#L2', strike_s: 'Strike.duration_s', wave_s: 'Strike#s2',
@@ -102,75 +117,90 @@ const READS: Record<string, Record<string, Read>> = {
     splinterTell_s: 'Strike#s6', splinterShot_L: 'Strike#L6', splinter_s: 'Strike#s7',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.315: the card; its fields are the lines under it.
   'Frost-Wake Drag, Frost Giant Jarl': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.radius_L', cone_deg: 'Tell.angle_deg', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.336: the card; its fields are the lines under it.
   'Crystal Hail Fan, Blizzard Caller': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell.time_s',
     span_deg: 'Tell#degree0', step_deg: 'Tell.angle_deg', travel_L: 'Tell.long_L', strike_s: 'Strike.duration_s',
     shot_L: 'Strike#L0', travel_s: 'Strike.over_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.347: the card; its fields are the lines under it.
   'Drift Summon, Blizzard Caller': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', spot_L: 'When#L1', clear_L: 'When#L2',
     batch: 'When~min(', liveAdds: 'When~LiveAdds`', mark_L: 'Tell.radius_L', tell_s: 'Tell.for_s',
     strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.370: the card; its fields are the lines under it.
   'Twin-Blade Rush, Dread Champion': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     pivot_s: 'Recovery.duration_s', link_L: 'Recovery.within_L', recovery_s: 'Recovery#s1',
   },
+  // game-plan/ENEMIES-elites.md l.381: the card; its fields are the lines under it.
   'X-Cleave Finish, Dread Champion': {
     range_L: 'When#L1', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0', reach_L: 'Tell#L0',
     cone_deg: 'Tell#degree0', near_deg: 'Tell#degree1', far_deg: 'Tell#degree2', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.402: the card; its fields are the lines under it.
   'Tri-Orb Barrage, Brimstone Warlock': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', travel_L: 'Tell.long_L',
     tell_s: 'Tell#s0', tell2_s: 'Tell#s1', gap_s: 'Tell#s2', tell3_s: 'Tell~Orb 3 tell', shot_L: 'Strike#L0',
     travel_s: 'Strike.over_s', strike_s: 'Strike#s2', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.413: the card; its fields are the lines under it.
   'Cinder Muster, Brimstone Warlock': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', spot_L: 'When#L1', clear_L: 'When#L2',
     batch: 'When~min(', liveAdds: 'When~LiveAdds`', mark_L: 'Tell.radius_L', tell_s: 'Tell.for_s',
     strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.437: the card; its fields are the lines under it.
   'Glamour Spear-Vault, Huntsman of the Glade': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.448: the card; its fields are the lines under it.
   'Chain-Snare Orbit, Huntsman of the Glade': {
     range_L: 'When.within_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell.time_s', inner_L: 'Strike#L0',
     reach_L: 'Strike.radius_L', strike_s: 'Strike.duration_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.470: the card; its fields are the lines under it.
   'Fairy Ring Snare, Armillary Countess': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', reach_L: 'When.radius_L',
     ahead_L: 'When#L3', clear_L: 'When#L4', batch: 'When~min(', liveAdds: 'Kennel Call, Houndmaster|When~LiveAdds`',
     tell_s: 'Tell.time_s', mark_L: 'Tell#L1', strike_s: 'Strike.duration_s', childGrace_s: 'Strike#s1',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.481: the card; its fields are the lines under it.
   'Armillary Ring-Volley, Armillary Countess': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell.time_s',
     travel_L: 'Tell#L0', inner_deg: 'Tell#degree1', outer_deg: 'Tell#degree2', strike_s: 'Strike.duration_s',
     shot_L: 'Strike#L0', travel_s: 'Strike.over_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.505: the card; its fields are the lines under it.
   'Cardinal Bastion March, Judicator of the Gate': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', axis_L: 'When.within_L', cooldown_s: 'When.cooldown_s',
     tell_s: 'Tell#s0', reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.516: the card; its fields are the lines under it.
   'Judgement Halberd-Cross, Judicator of the Gate': {
     range_L: 'When.within_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0', reach_L: 'Tell.long_L',
     laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s', recovery_s: 'Recovery.duration_s',
   },
+  // game-plan/ENEMIES-elites.md l.538: the card; its fields are the lines under it.
   'Resonant Chime-Staff, Chime Caller': {
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', plant_L: 'When#L1',
     arc_deg: 'When.angle_deg', tell_s: 'Tell.duration_s', notch_deg: 'Tell#degree1', reach_L: 'Strike.radius_L',
     strike_s: 'Strike.over_s', recovery_s: 'Recovery.duration_s', brokenRecovery_s: 'Recovery#s1',
   },
+  // game-plan/ENEMIES-elites.md l.549: the card; its fields are the lines under it.
   'Harmonic Cadence, Chime Caller': {
     range_L: 'When.inside_L', cooldown_s: 'When.cooldown_s', reach_L: 'Tell.radius_L', tell_s: 'Tell.for_s',
     strike_s: 'Strike.duration_s', duration_s: 'Strike~SeraphRallyDuration`', targets: 'Strike~SeraphRallyTargets`',

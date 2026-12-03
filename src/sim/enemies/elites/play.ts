@@ -137,18 +137,32 @@ function hazardOf(state: State, id: number): Hazard | undefined {
   return state.hazards.find((h) => h.id === id);
 }
 
+/** The count of the shots that fly as one group with a mark of an act: 0 for a mark of no group or no shot. */
+function flockOf(marks: Mark[], at: number): number {
+  const m = marks[at]!;
+  return m.form === 'shot' && m.group > 0 ? marks.filter((o) => o.form === 'shot' && o.group === m.group).length : 0;
+}
+
+/** True for a shot that is loosed: it flies on whatever holds its caster (ENEMIES-elites.md l.20). */
+function loosed(h: Hazard): boolean {
+  return h.own['elite'] === true && h.own['form'] === 'shot' && h.phase === 'live';
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
-function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean): void {
+function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   if (m.unless > 0 && bag.landed.includes(`${cast}:${m.unless}`)) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
   const liveAt = tick + m.tell;
-  // A neutral mark never turns live: it ends on the tick it would.
+  // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
+  // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
+  // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
+  // own hurts for the whole strike; a `once` hazard lands one hit in it.
   const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt;
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
-    own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, m: laid.motion as unknown as JsonObject },
+    own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
   });
   bag.hz.push({ id: h.id, g: m.group, cast, end: endAt });
   const k = keys(e);
@@ -156,8 +170,8 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(m: Motion, at: number, n: number, e: Enemy): Shape | null {
-  if (m.k === 'body') return { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: m.r };
+function moved(m: Motion, at: number, n: number, e: Enemy | null): Shape | null {
+  if (m.k === 'body') return e === null ? null : { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: m.r };
   if (m.k === 'sweep') {
     const s0 = Math.max(0, (m.len * at) / n - m.back);
     const s1 = (m.len * (at + 1)) / n;
@@ -179,7 +193,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
     bag.later = bag.later.filter((l) => l.at > tick);
     for (const l of due) {
       const card = cards[l.card]!;
-      lay(state, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false);
+      lay(state, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
   // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
@@ -242,7 +256,7 @@ function beginAct(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card
   e.vel = { x: 0, y: 0 };
   act.marks.forEach((m, i) => {
     const when = tick + (m.from === 'strike' ? act.tell : 0) + m.lay;
-    if (when <= tick) lay(state, e, host, bag, card, m, lock, bag.cast, true);
+    if (when <= tick) lay(state, e, host, bag, card, m, lock, bag.cast, true, flockOf(act.marks, i));
     else bag.later.push({ at: when, card: bag.card, act: at, mark: i, cast: bag.cast, lock });
   });
   // A summon marks its sites with a neutral circle each for the tell (l.76).
@@ -377,6 +391,8 @@ export const elites: Hand = {
           const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
           e.vel = { x: (bag.lock.ux * step * went) / dt, y: (bag.lock.uy * step * went) / dt };
           // "Solid tree trunks or walls halt that lunge without extra wall damage" (l.110): the sweep of the cut tick is the last.
+          // PICK (l.110 names the halt, not what the strike's time does after it): the body stands out the rest
+          // of the strike and then recovers, so a cut rush is no shorter card.
           if (went < 1) bag.halt = 2;
         }
         e.contact = false;
@@ -409,15 +425,44 @@ export const elites: Hand = {
     }
     bag.cds = bag.cds.map((c) => (c > tick ? c + 1 : c));
     for (const l of bag.later) l.at += 1;
+    // "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw while shots already
+    // loosed fly on" (ENEMIES-elites.md l.20): a loosed shot keeps its ticks; `tick` flies it.
     for (const rec of bag.hz) {
+      const h = hazardOf(state, rec.id);
+      if (h && loosed(h)) continue;
       rec.end += 1;
       // The module shifts the hazard of its key `hz` itself (../frame.ts, CardKeys).
       if (rec.id === first) continue;
-      const h = hazardOf(state, rec.id);
       if (h && h.phase !== 'spent') {
         h.liveAt += 1;
         h.endAt += 1;
       }
+    }
+  },
+
+  /**
+   * The shots in flight, once a tick before any body thinks: each is the capsule from where it was to where
+   * it is, whether its caster thinks on this tick or is held. A group of shots lands one hit between them
+   * ("one Hit maximum", l.142, l.340, l.485): when one of a flock is gone before its end, the rest go.
+   */
+  tick(state: State): void {
+    const flying = new Map<string, number>();
+    const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
+    for (const h of state.hazards) if (loosed(h)) flying.set(key(h), (flying.get(key(h)) ?? 0) + 1);
+    const tick = state.clock.tick;
+    for (const h of state.hazards) {
+      if (!loosed(h)) continue;
+      const flock = h.own['flock'] as number;
+      if (flock > 0 && (flying.get(key(h)) ?? 0) < flock) {
+        h.phase = 'spent';
+        continue;
+      }
+      // The module moves the hazard of a held body's key `hz` by a tick: a loosed shot is no longer that hazard.
+      const by = enemyById(state, h.ownerId);
+      if (by && keys(by).hz === h.id) keys(by).hz = -1;
+      if (tick >= h.endAt) continue;
+      const shape = moved(h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null);
+      if (shape) h.shape = shape;
     }
   },
 
