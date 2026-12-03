@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Fixture, RiderHit } from '../../../src/sim/contract/index';
-import { phasing, rider } from '../../../src/sim/rider/index';
+import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 
 const BODY = settingNumber('rider_body_radius_L');
@@ -284,7 +284,7 @@ describe('the soft shove off a solid body', () => {
       expect(slid).toBeGreaterThan(0);
     });
 
-    it('a boss that walks onto him dead on the line to the wall: he stands at the wall and is not through it; and steering along the wall he rides out at the whole of his speed along it', () => {
+    it(`a boss that walks onto him dead on the line to the wall: he is not through it, and ${SHOVE_GOES_ROUND ? 'goes round the boss along it (tests/sim/rider/shove-round.test.ts)' : 'stands at the wall'}; and steering along the wall he rides out at the whole of his speed along it`, () => {
       const f = fixture();
       atWall(f);
       const e = body(f, f.state.rider.pos.x - REACH, 0, { radius: WIDE, contact: false, ...SOLID[1]!.over });
@@ -293,8 +293,11 @@ describe('the soft shove off a solid body', () => {
         walk(e);
         tick(f);
         expect(out(f)).toBeLessThanOrEqual(MOST + SMALL);
-        expect(f.state.rider.pos.y).toBeCloseTo(0, 12);
+        // The switch off: the wall takes the whole of the shove back, and he stands. On: that part goes
+        // along the wall (the turn of a knight dead in line with no steer is up it, the lesser y).
+        if (!SHOVE_GOES_ROUND) expect(f.state.rider.pos.y).toBeCloseTo(0, 12);
       }
+      if (SHOVE_GOES_ROUND) expect(f.state.rider.pos.y).toBeLessThan(0);
       e.vel = { x: 0, y: 0 };
       steer(f, 0, -1);
       tick(f, ticksOf(settingNumber('rider_accel_s')));
