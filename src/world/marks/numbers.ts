@@ -289,6 +289,19 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
 
+// PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
+// bracket", the plate's footprint of l.90 and l.505: each of the four corner pieces runs along the long side
+// from 0.43 to the corner at 0.75, is 0.138 thick against a half thickness of 0.225, and runs across the end
+// from 0.225 to 0.066; game-plan/LEAD-RULINGS.md l.219, LR162: "FX9-3 keeps open corner brackets for Sand
+// Ridges only ... Use neutral paired edges on floor segments ... neutral cues never paint a central wash"):
+// the bracket of a thing that will stand solid, as shares of its own footprint, so that a footprint of any
+// size wears the same bracket. `along`: an arm's length on a long side, of half the footprint's length;
+// `across`: an arm's length on an end, of half its thickness; `mostOfRoom`: the most a line is wide, of the
+// footprint's lesser half measure (the line is the cue's own, CUE.widthInDarks, where that is narrower).
+// These are shares of the plate's paint and no number of the game: the footprint is the rules'.
+// To undo: the case `solid` of paint.ts (warning, solidMark) and this line.
+export const BRACKET = { along: (0.75 - 0.43) / 0.75, across: (0.225 - 0.066) / 0.225, mostOfRoom: 0.138 / 0.225 } as const;
+
 // The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`; kit/REQUESTS.md
 // R36). The plan words it and draws it nowhere: game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the
 // nearest edge with a gold departure cue (LR70)", l.18 "a gold edge arrow ... (LR70; never danger crimson,
