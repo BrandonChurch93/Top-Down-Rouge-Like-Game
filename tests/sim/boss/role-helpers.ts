@@ -21,7 +21,7 @@ export interface RoleCalls {
   /** Every helper the role asked the frame for: its behaviour and its entry mark. */
   helpers: { behaviour: string; mark: Vec }[];
   /** Every way-out check the role asked for, with the answer given. */
-  wayOut: { mark: Shape; tellS: number; rider: Vec; answer: boolean }[];
+  wayOut: { marks: Shape[]; tellS: number; rider: Vec; answer: boolean }[];
   removed: number[];
   placed: unknown[];
   xp: { amount: number; source: string }[];
@@ -36,7 +36,7 @@ export interface RoleFixture<K extends RoleKit = RoleKit> extends Fixture {
   body: Enemy;
   calls: RoleCalls;
   /** A test may answer a way-out check itself: undefined leaves it to the test frame's own reading. */
-  answer: (mark: Shape) => boolean | undefined;
+  answer: (marks: Shape[]) => boolean | undefined;
 }
 
 /** The first fight of the data of a role, in its plain or its stronger form: the level's id and the fight's place. */
@@ -95,23 +95,28 @@ const TRIES = 96;
 
 /**
  * The way-out check as the plan words it (ENEMIES-bosses.md l.144; LR29), by trying places: a place counts
- * when a clear disk way_out_clear_L across fits there, its centre boss_safe_gap_L / 2 or more from the mark
+ * when a clear disk way_out_clear_L across fits there, its centre boss_safe_gap_L / 2 or more from every shape of the mark
  * and way_out_clear_L / 2 or more from the ring wall; it is in reach when the rider can ride to any point of
- * that disk in the tell less boss_reach_margin_s at knight_ride_speed_L_s.
+ * that disk in the tell less boss_reach_margin_s at knight_ride_speed_L_s. It is as fine as its tries: the
+ * real frame's check is exact, and a test that turns on a hair's breadth answers the check itself (f.answer).
  */
-export function wayOutByTrying(f: Fixture, fight: BossFight, rider: Vec, tellS: number, mark: Shape): boolean {
+export function wayOutByTrying(f: Fixture, fight: BossFight, rider: Vec, tellS: number, marks: Shape[]): boolean {
   const n = f.data.number;
   const reach = Math.max(0, tellS - n('boss_reach_margin_s')) * n('knight_ride_speed_L_s');
   const clear = n('way_out_clear_L') / 2;
   const gap = n('boss_safe_gap_L') / 2;
   const ring = fight.ring!;
+  // A way out exactly as wide as the plan asks (the Muster Line's aisle is boss_safe_gap_L wide) has its
+  // centres on one line, which no finite set of tries meets: a place counts when it is within the tries'
+  // own fineness of counting.
+  const fine = (reach + clear) / TRIES;
   for (let i = 0; i <= TRIES; i++) {
     const away = ((reach + clear) * i) / TRIES;
     for (let k = 0; k < TRIES; k++) {
       const a = (k * 2 * Math.PI) / TRIES;
       const p = { x: rider.x + Math.cos(a) * away, y: rider.y + Math.sin(a) * away };
       if (Math.hypot(p.x - ring.x, p.y - ring.y) > ring.r - clear) continue;
-      if (awayFrom(mark, p) >= gap) return true;
+      if (marks.every((mark) => awayFrom(mark, p) >= gap - fine)) return true;
     }
   }
   return false;
@@ -177,9 +182,9 @@ export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, 
   const base = makeFixture({ modules, start: { level: where.level } });
   const out = { ...base, calls, answer: () => undefined } as unknown as RoleFixture<K>;
   const frame: Frame = {
-    wayOut(state, _ctx, fight, rider, tellS, mark) {
-      const answer = out.answer(mark) ?? wayOutByTrying(base, fight, rider, tellS, mark);
-      calls.wayOut.push({ mark: structuredClone(mark), tellS, rider: { ...rider }, answer });
+    wayOut(state, _ctx, fight, rider, tellS, marks) {
+      const answer = out.answer(marks) ?? wayOutByTrying(base, fight, rider, tellS, marks);
+      calls.wayOut.push({ marks: structuredClone(marks), tellS, rider: { ...rider }, answer });
       void state;
       return answer;
     },

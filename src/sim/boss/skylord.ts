@@ -244,7 +244,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const tellS = tellSeconds(ctx.data, own, d.tellS);
     const mark: Shape = { kind: 'circle', x: rider.x, y: rider.y, r: d.radiusL };
     // The way-out check on the plain attack itself (l.145): no place clear of the ring in reach, and it rests.
-    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return restInstead(state, ctx, fight);
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return restInstead(state, ctx, fight);
     own.aim = angleTo(body.pos, rider, own.aim);
     own.attack = 'drop';
     own.dive = 0;
@@ -279,7 +279,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const tellS = tellSeconds(ctx.data, own, s.tellS);
     const mark = laneShape(lane, s.wideL);
     // The way-out check (LR29; l.144): no place clear of the lane in reach, and the plain attack is played.
-    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return startDrop(state, ctx, fight, body);
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
     own.attack = 'swoop';
     own.dive = 0;
@@ -315,7 +315,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     const mark = laneShape(first, c.wideL);
     // The way-out check of the first lane (LR29; l.144): none in reach, and the plain attack is played.
-    if (!frame.wayOut(state, ctx, fight, rider, tellS, mark)) return startDrop(state, ctx, fight, body);
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
     own.attack = 'cross';
     own.dive = 1;
@@ -353,7 +353,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const c = kit.call;
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     // The way-out check (LR29; l.144): no place clear of the shriek in reach, and the plain attack is played.
-    if (!frame.wayOut(state, ctx, fight, rider, tellS, { kind: 'circle', x: body.pos.x, y: body.pos.y, r: c.radiusL })) return startDrop(state, ctx, fight, body);
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, [{ kind: 'circle', x: body.pos.x, y: body.pos.y, r: c.radiusL }])) return startDrop(state, ctx, fight, body);
     own.aim = angleTo(body.pos, rider, own.aim);
     own.attack = 'call';
     own.dive = 0;
@@ -501,7 +501,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
           const second = state.hazards.find((h) => h.id === own.preview);
           const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
           own.preview = -1;
-          if (second && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, second.shape)) {
+          if (second && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [second.shape])) {
             second.own['mark_state'] = 'tell';
             own.hazard = second.id;
             own.dive = 2;

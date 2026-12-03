@@ -232,7 +232,7 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
   it('with no way out of its lane, the plain attack is played in its place, with its own full tell (l.144)', () => {
     const f = fixture();
     untilPhase(f, 'flight');
-    f.answer = (mark) => mark.kind !== 'capsule';
+    f.answer = (marks) => marks[0]!.kind !== 'capsule';
     until(f, () => own(f).phase !== 'flight', 'the flight ends');
     expect(own(f).attack).toBe('drop');
     const h = hazardById(f, own(f).hazard);
@@ -418,7 +418,7 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     expect(f.state.clock.tick).toBe(first.endAt);
     // The check was asked once more, of the second lane, where the rider stood then.
     expect(f.calls.wayOut).toHaveLength(asked + 1);
-    expect(f.calls.wayOut[asked]!.mark).toEqual(second.shape);
+    expect(f.calls.wayOut[asked]!.marks).toEqual([second.shape]);
     expect(second.phase).toBe('spent');
     expect(own(f).phase).toBe('perch');
     expect(f.fight.open).toBe(true);

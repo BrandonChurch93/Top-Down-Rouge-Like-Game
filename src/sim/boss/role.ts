@@ -22,7 +22,7 @@
 // No number of the game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard } from '../../data/index';
-import type { KitCardCode } from '../../data/index';
+import type { KitCardCode, SettingName } from '../../data/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
@@ -33,10 +33,11 @@ export interface Frame {
   /**
    * The way-out check of one mark (lead ruling LR29; ENEMIES-bosses.md l.144), run at the moment the mark
    * locks: true when the rider can reach, in the tell less boss_reach_margin_s, a place where a clear disk
-   * fits off the mark and off every solid the frame counts. The mark is a circle, a capsule (a lane) or a
-   * sector (a cone).
+   * fits off the mark and off every solid the frame counts. The mark is the list of the shapes that lock
+   * together and are checked as one: a circle, a capsule (a lane), a sector (a cone), or several of them
+   * (the two sides of the Muster Line's aisle, the knives of one flick).
    */
-  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, mark: Shape): boolean;
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: Shape[]): boolean;
   /** The damage of a class on this level before armour (Hazard.raw). */
   raw(state: State, ctx: Ctx, cls: DamageClass): number;
   /**
@@ -164,6 +165,33 @@ export function cardMeasure(code: KitCardCode, field: string, unit: string): num
   const found = (kitCard(code).fields[field]?.measures ?? []).filter((m) => m.unit === unit);
   if (found.length !== 1) throw new Error(`the card ${code} holds ${found.length} measures in ${unit} in ${field}`);
   return found[0]!.value;
+}
+
+/**
+ * A number the plan's words give in a field of a kit card and the data does not name yet, read off the
+ * card's own words in the data: the number that stands where the pattern's one group is ("in steps of 0.5 L").
+ * WAITS for a name of the data.
+ */
+export function cardWords(code: KitCardCode, field: string, pattern: RegExp): number {
+  const raw = kitCard(code).fields[field]?.raw ?? '';
+  const found = raw.match(pattern)?.[1];
+  const value = found === undefined ? NaN : Number(found);
+  if (!Number.isFinite(value)) throw new Error(`the card ${code} names no number in ${field} by ${pattern}`);
+  return value;
+}
+
+/**
+ * A number of a role's own words in the plan (not of a card) that the data may name later: its value when
+ * a setting of that name stands in the data, null while none does. What needs it stays off until then
+ * (WAITS for the data agent; no stand-in is typed).
+ */
+export function namedOrNull(data: SimData, name: string): number | null {
+  try {
+    const value = data.number(name as SettingName);
+    return Number.isFinite(value) ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 /** The count words of the plan's cards, in order from one: a list of words, no number of the game. */

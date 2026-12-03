@@ -2,7 +2,7 @@
 
 Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Boise date`.
 
-## ROLE Skylord r1 (Dec 3, 2026, about 12:50 AM MT)
+## ROLE Skylord r1, ee5e599 (Dec 3, 2026, pushed 12:53 AM MT)
 
 ### What it holds
 
@@ -33,7 +33,8 @@ Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Bois
 
 ### MEASURED
 
-Run on the tree of this rev (Dec 3, 2026, 12:50 to 12:57 AM MT), node v20.20.2:
+Run on the tree of this rev (Dec 3, 2026, 12:44 to 12:53 AM MT by `date`; an earlier wording of this line
+said 12:50 to 12:57, typed from memory and wrong), node v20.20.2:
 
 - `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0. 161 files; 2213 tests passed, 0 failed,
   31 skipped (2244). The 31 skipped are not mine: no test of `tests/sim/boss/` is skipped.
