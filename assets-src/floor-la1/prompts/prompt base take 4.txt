@@ -1,0 +1,13 @@
+Paint a hand-painted ground texture for a top-down fantasy game, seen from straight above, flat to the screen, with no perspective at all.
+
+Image 3 shows the layout wanted and nothing else: a calm, even field of short meadow grass with soft, broad, low-contrast drifts, fine grass at a small scale, no large shapes. Repaint image 3 in other colours: image 3 is far too dark and too pure a green.
+
+The colours come from images 1 and 2. Image 1 is the approved land painting: its open meadow is a light, warm olive and khaki green, sun-dried, with the brown earth showing through thin grass over about half of the ground. Image 2 holds cut-out patches from the same game: the small grass tufts round their edges are exactly the green wanted for the grass here, and the result must be as light as those tufts, so that image 2's patches can be laid on the result and their tufted edges are lost in it. Paint the field as a mix of that tuft green and a warmer khaki-olive where the grass is thin, in soft drifts; in a few small soft places, away from the edges, a little of image 2's warm earth brown shows faintly through.
+
+The grass is painted as small soft tufts and short strokes at the fine scale of image 3, not as photographic noise or grain.
+
+Square picture, filled edge to edge with grass. The outer margin all the way round is plain grass in the middle tone with no earth, so the picture can be mirrored and repeated without a visible join. No spot, patch or drift stands out from the rest: the whole field is even and quiet.
+
+Take nothing else from image 1: not its tilt, its raised camera, its ruins, walls, tower, bridge, stream, paving, stones, flowers or long shadows. Even, shadowless, neutral light with no sun direction.
+
+No paving, no stones, no pebbles, no flowers, no seeds, no large shapes, no strong darks, no bright highlights, no cast shadows, no glow, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.
