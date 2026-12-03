@@ -7,7 +7,7 @@
 // bolt's damage; with nowhere to go the jump returns to the bolt's target (LR78). Area scales the strike
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
 import type { Json, JsonObject, Tick } from '../contract/index';
-import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, send } from './frame';
+import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, send, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -86,6 +86,7 @@ function tick(f: Fire): void {
   const shocks = rowFlag(f, 'shock');
   for (const b of bolts) {
     if (f.now < b.until) {
+      strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
       // Its target first, then the others in its circle, the nearer to its centre first.
       const met = foes(f.state)
         .filter((e) => !b.taken.includes(e.id) && inCircle(e, b.x, b.y, radius))

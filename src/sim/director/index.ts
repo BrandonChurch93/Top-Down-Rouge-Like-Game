@@ -2,6 +2,7 @@
 // owed-count rule, the caps and the toughness conversion, the spawn places, the elite slots, the events, the
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, enemyById } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
@@ -104,7 +105,7 @@ export function ordinaryCap(state: State): number {
 /** The rider's heading: where he rides, or where he faces when he stands still. */
 function heading(state: State): number {
   const v = state.rider.vel;
-  return v.x !== 0 || v.y !== 0 ? Math.atan2(v.y, v.x) : state.rider.facing > 0 ? 0 : Math.PI;
+  return v.x !== 0 || v.y !== 0 ? atan2(v.y, v.x) : state.rider.facing > 0 ? 0 : Math.PI;
 }
 
 /**
@@ -125,8 +126,8 @@ export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
 function edgePoint(state: State, angle: number, out: number): Vec {
   const hx = state.view.w / 2 + out;
   const hy = state.view.h / 2 + out;
-  const cx = Math.cos(angle);
-  const cy = Math.sin(angle);
+  const cx = cos(angle);
+  const cy = sin(angle);
   const t = Math.min(cx === 0 ? Infinity : hx / Math.abs(cx), cy === 0 ? Infinity : hy / Math.abs(cy));
   return { x: state.view.x + cx * t, y: state.view.y + cy * t };
 }
@@ -163,7 +164,7 @@ function reachOf(state: State, ctx: Ctx, r: number): number {
 /** Where the bodies of an ambush land: round the place the rider stood at the warning. */
 function ambushPlace(p: Pending, i: number): Vec {
   const a = p.angle + (2 * Math.PI * i) / p.size;
-  return { x: p.x + Math.cos(a) * p.d, y: p.y + Math.sin(a) * p.d };
+  return { x: p.x + cos(a) * p.d, y: p.y + sin(a) * p.d };
 }
 
 /**
@@ -184,8 +185,8 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     p.marks.push(h.id);
   };
   if (p.kind === 'stampede') {
-    const cx = Math.cos(p.angle);
-    const cy = Math.sin(p.angle);
+    const cx = cos(p.angle);
+    const cy = sin(p.angle);
     const dx = p.x - state.view.x;
     const dy = p.y - state.view.y;
     const half = reach + Math.sqrt(dx * dx + dy * dy);
@@ -279,8 +280,8 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   const size = Math.min(p.size, room);
   const r = bodyRadius(data, p.hpClass, 'event');
   const reach = reachOf(state, ctx, r);
-  const cx = Math.cos(p.angle);
-  const cy = Math.sin(p.angle);
+  const cx = cos(p.angle);
+  const cy = sin(p.angle);
   // The ring's gap stays open as it closes (BALANCE.md l.326): the enemies keep its bodies out of the gap's
   // lane. A stand-in (SpawnRequest holds no such word): they read the landing tick and the bearing here.
   if (p.kind === 'ring') ownOf(state).gap = { tick: state.clock.tick, x: cx, y: cy };
@@ -292,13 +293,13 @@ function land(state: State, ctx: Ctx, p: Pending): void {
       const width = stampedeLaneWidthL();
       const columns = Math.max(1, Math.floor(width / (2 * r)));
       const side = ((i % columns) + 1 / 2) * (width / columns) - width / 2;
-      const back = reach + Math.hypot(p.x - state.view.x, p.y - state.view.y) + Math.floor(i / columns) * 2 * r;
+      const back = reach + hypot(p.x - state.view.x, p.y - state.view.y) + Math.floor(i / columns) * 2 * r;
       pos = { x: p.x - cx * back - cy * side, y: p.y - cy * back + cx * side };
     } else if (p.kind === 'ring') {
       // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
       const gap = data.number('ev_ring_gap_L') / reach;
       const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
-      pos = { x: state.rider.pos.x + Math.cos(a) * reach, y: state.rider.pos.y + Math.sin(a) * reach };
+      pos = { x: state.rider.pos.x + cos(a) * reach, y: state.rider.pos.y + sin(a) * reach };
     } else {
       // Where its landing rings showed: the places of the whole group, though the cap may land fewer.
       pos = ambushPlace(p, i);

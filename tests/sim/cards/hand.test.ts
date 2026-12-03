@@ -2,7 +2,7 @@
 // and J14 of game-plan/GAME-PLAN-exact-rules.md, section J. Every expected number is read from the data or
 // from the worked example's own text; none is typed.
 import { describe, expect, it } from 'vitest';
-import { fusions, settingNumber } from '../../../src/data/index';
+import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import type { DataId, HandCard, State } from '../../../src/sim/contract/index';
 import { SKIP_FLOOR_XP } from '../../../src/sim/cards/index';
 import { legalPicks, poolOf } from '../../../src/sim/cards/hand';
@@ -327,8 +327,8 @@ describe('the four tools (exact-rules, section C)', () => {
     openQueued(r, cost);
     answer(r, { type: 'skip' });
     expect(r.state.xp.current).toBe(SKIP_FLOOR_XP);
-    // The floor is the least a gem pays: XP is counted in ones.
-    expect(SKIP_FLOOR_XP).toBe(settingNumber('xp_fodder'));
+    // The floor is the plan's own word, by the data's view of it (exact-rules C5).
+    expect(SKIP_FLOOR_XP).toBe(proseNumber('skip_credit_least_xp'));
   });
 
   it('Skip\'s credit is not multiplied by the Experience gain, can cross a threshold, and that hand queues at the tail', () => {
@@ -370,9 +370,23 @@ describe('the four tools (exact-rules, section C)', () => {
     // The reserve survives Skip.
     answer(r, { type: 'skip' });
     expect(r.state.xp.held).toBe(item);
+    // No Hold landed in the hand it was made in: landedAt says so, and stays so through its Reroll.
+    expect(open.landedAt).toBeNull();
     const next = openQueued(r);
     expect(next.cards.filter((c) => c.held).map((c) => c.item)).toEqual([item]);
     expect(r.state.xp.held).toBeNull();
+    // The contract's revision 1 (exact-rules C3): the place the held item took is written at the opening.
+    const landed = next.cards.findIndex((c) => c.held);
+    expect(next.landedAt).toBe(landed);
+    expect(next.cards[landed]!.item).toBe(item);
+    // A Reroll does not move it: the place keeps the item and landedAt its number.
+    if (r.state.charges.reroll > 0) {
+      const op = next.op;
+      answer(r, { type: 'reroll' });
+      expect(handOf(r.state).op).toBeGreaterThan(op);
+    }
+    expect(handOf(r.state).landedAt).toBe(landed);
+    expect(handOf(r.state).cards[landed]).toMatchObject({ item, held: true });
     expect(r.state.charges.hold).toBe(charges.hold - 1);
   });
 
