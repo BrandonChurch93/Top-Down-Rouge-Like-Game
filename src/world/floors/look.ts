@@ -42,12 +42,14 @@ export interface DecalKind {
 }
 
 /**
- * How solid the wear lies on the grass at its middle. PICK of the floors' builder, MEASURED on the approved
- * LA1: its worn stretches are about (185, 141, 75) where its grass is about (146, 130, 52); the tool's worn
- * ground (floor_earth_t7) is (205, 151, 78) and the base (140, 136, 46), so at 0.72 the wear over the base
- * comes to LA1's worn colour, and the grass still shows through it as it does in LA1.
+ * How solid the wear lies on the grass at its middle. PICK of the floors' builder, by eye beside the approved
+ * LA1 at one size and MEASURED on it (assets-src/floor-la1/RECIPE.md, FLOOR 4, the wear): a third of LA1's
+ * ground is worn by the pixel, but thinly: grass shows through nearly all of it. The tool's worn ground
+ * (floor_earth_t7) is (205, 151, 78) and the base's grass about (133, 125, 42); at 0.52 the base's own blades
+ * show through the whole of a path, and the worn pixels of the floor come to (171, 139, 65) where LA1's are
+ * (177, 141, 69). Before pass 4: 0.72, which read as bare earth once the wear covered a third of the field.
  */
-const WEAR_ALPHA = 0.72;
+const WEAR_ALPHA = 0.52;
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the

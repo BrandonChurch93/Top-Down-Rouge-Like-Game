@@ -21,9 +21,9 @@ No longer in use, kept in `original/` as it came (it has its row in ASSETS.md): 
 
 What LA1's paving is, read on its box 560, 470 to 960, 740 at 300%: thin flat flagstones seen as rhombi, warm tan with a lighter top and only a thin darker line on the two lower edges, in loose grids of 8 to 15 with slabs missing, olive grass in the joints, single slabs strewn beside them. Take 6 was asked for exactly that and gives six groups: about sixteen slabs, two long ones of about twelve (one along each diagonal), nine with a hole, seven, and five lying apart.
 
-- Cut by `groups_of` (each group with its crumbs), then two moves of colour by script, `stone` of `ground.py` (`make.py`, `SLAB_LOOK`): the stone lighter by one gain a channel (1.07, 1.06, 1.1) toward LA1's slabs; the grass in the joints and at the foot moved to the base's own mean, so that no brighter tuft stands on the field. MEASURED by one colour rule on both at the wide window's size: LA1's stone (182, 150, 126), the floor's (189, 154, 128).
-- The scale (`make.py`, `SLAB_PX_SHEET_6` = 88): the take's regular slabs are 70 to 146 px from corner to corner (middle 104), LA1's 37 to 57 px at its 148 px a L (0.25 to 0.385 L, middle 0.32 L), so the slab that is 0.27 L (`references/drafts/round-6/extra/ground/pair/NOTE.md`, l.8) is 88 px wide in the take. The largest group is then 2.2 L across; LA1's are 2 to 3 L.
-- Laid (`src/world/floors/look.ts`, `DECALS`, PICK by eye beside LA1 at one size): one group at most in a cell of 2.3 L, in 0.7 of the cells (before: 5.2 L, 0.42), not turned; under four in five lies a patch of wear.
+- Cut by `groups_of` (each group with its crumbs), then two moves of colour by script, `stone` of `ground.py` (`make.py`, `SLAB_LOOK`): the stone moved by one gain a channel (1.07, 1.05, 1.0) toward LA1's slabs; the grass in the joints and at the foot moved to the base's own mean, so that no brighter tuft stands on the field. MEASURED by one colour rule on both at the wide window's size (red minus green over 10, green minus blue at most 35, blue over 70): LA1's stone (182, 150, 126), the floor's (183 to 187, 147 to 152, 121 to 122) over the eight layouts. The same rule finds LA1's stone on 0.053 of its ground and the floor's on 0.010 to 0.016: the rule takes only the greyer part of the floor's slab tops, and LA1 has more paving in its box.
+- The scale (`make.py`, `SLAB_PX_SHEET_6` = 88): the take's regular slabs are 70 to 146 px from corner to corner (middle 104), LA1's 37 to 57 px at its 148 px a L (0.25 to 0.385 L, middle 0.32 L), so the slab that is 0.27 L (`references/drafts/round-6/extra/ground/pair/NOTE.md`, l.8) is 88 px wide in the take. The largest group is then 2.2 L across; LA1's are 2 to 3 L. MEASURED again on the made frames: the slab tops' boxes are 0.23 to 0.36 L wide (quarter to three quarters; middle 0.29 L). At 300% beside LA1 scaled to the game's size (the proof sheet's second row) the two are of one size.
+- Laid (`src/world/floors/look.ts`, `DECALS`, PICK by eye beside LA1 at one size): one group at most in a cell of 2.3 L, not turned. The field is cut into squares of 6.9 L (`stretchL`); half of them (`stretchShare` 0.5) are paved stretches, where 0.95 of the cells hold a group, and in the others 0.3 of that (`thin`): LA1's paving stands in stretches with open meadow between, not evenly strewn. Under a group lies at most one small patch of wear (`wear_e`, in 0.7 of them).
 
 ### The base's cast (no take; `ground.py`, `cast`)
 
@@ -31,7 +31,19 @@ MEASURED at one size (LA1 scaled to the wide window's 80 px a L): LA1's grass is
 
 ### The wear (`ground.py`, `wear_alpha`; no take)
 
-The paths' alpha is softer and fuller than in FLOOR 3 (`make.py`, `WEAR_LOOK`: the fine noise stronger, `soft` 1.5, `lift` 0.25): the side of a path dissolves into the grass in tufts as LA1's does, and more of each path's box is painted. No colour of the worn ground is changed.
+MEASURED on LA1 scaled to the wide window's 80 px a L (its box 250, 180 to 1350, 880; a worn pixel: red minus green over 22 and green minus blue over 35): 0.335 of LA1's ground is worn by the pixel, at a mean of (177, 141, 69). But LA1's wear is thin: only 0.10 of the ground lies where more than 0.7 of the pixels around it are worn (a blur of 6 px), and 0.25 where more than half are. Grass shows through LA1's wear nearly everywhere.
+
+Three ways were laid and looked at beside LA1 at one size, none a new take:
+
+1. The paths of FLOOR 3 fuller and softer at full alpha (`soft` 1.5 and 1.3, `lift` 0.25 and 0.3), cells of 4.5 L in 0.8 of them: the cover reached LA1's by the pixel (0.305 to 0.364 over the eight layouts) but as solid earth: 0.26 of the ground where more than 0.7 of the pixels around are worn. Not kept: it reads as bare patches, LA1's as thinned grass.
+2. A coarse break of the alpha (strong noise at 0.03 and 0.012 L, a hard `soft` of 0.6 to 0.8): grass in sharp flecks over the earth. Not kept: it reads as strewn leaves.
+3. Kept (`make.py`, `WEAR_LOOK`; `src/world/floors/look.ts`, `WEAR_ALPHA`): the same paths with a finer break (noise 0.35 at 0.03 L and 0.25 at 0.012 L), `soft` 1.0, `lift` 0.25, laid at 0.52 in place of 0.72: the base's own grass shows through the whole of a path. MEASURED over the eight layouts: 0.299 to 0.356 of the ground worn by the pixel at (171, 139, 65); LA1's 0.335 at (177, 141, 69).
+
+No colour of the worn ground is changed. What it costs is in the report (`work/reports/floors_builder.md`, FLOOR 4): the wear's pictures are as many as in way 1.
+
+### The shadow of the things and the solids (`src/world/floors/things.ts`, `shadowOf`; no picture of mine)
+
+One soft-edged picture in place of the stepped discs: the shared pack's frame `body-common/shadow` (the bodies' part, made by code, no generated picture), laid at the plan's ellipse and alpha (game-plan/BALANCE-feel.md l.216) scaled to the thing. Where the shared pack does not stand (a test, no pack on disk) the stepped discs are laid as before.
 
 ### The take of this pass
 
@@ -39,7 +51,7 @@ Looked at whole at full size, the cut-out sheet on a pale ground; then at game s
 
 | Piece | Take | Time (MT) | Model as called; as the file says | Passed in | sha256 | Kept | Why it was kept |
 |---|---|---|---|---|---|---|---|
-| decals (paving) | 6 | 5:08 AM | `gpt_image_2_6_flare`; `gpt-image-2.6-flare` | LA1's box 300, 150 to 1300, 750 at its own size (cut by Pillow, sha256 `2afbea16f8df326788dd5d9abbbebefb4d80660320a5ab49620ae63c2fd96a48`); LA1's box 560, 470 to 960, 740 at 300% (Pillow, LANCZOS, sha256 `a3a89b7348b203c8f68cd04a0f3b0e09787f5fa613308a5ba935623778eff22c`) | `55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563` | yes | Flat tan rhombi in loose grids with holes and ragged rims, as LA1's. What a fresh eye would still fault: the slabs' side faces are a little thicker than LA1's thin line; the grass round each group was brighter than the field (moved by script); six shapes repeat over a field. |
+| decals (paving) | 6 | 5:08 AM | `gpt_image_2_6_flare`; `gpt-image-2.6-flare` | LA1's box 300, 150 to 1300, 750 at its own size (cut by Pillow, sha256 `2afbea16f8df326788dd5d9abbbebefb4d80660320a5ab49620ae63c2fd96a48`); LA1's box 560, 470 to 960, 740 at 300% (Pillow, LANCZOS, sha256 `a3a89b7348b203c8f68cd04a0f3b0e09787f5fa613308a5ba935623778eff22c`) | `55f0b729515b22acdce5612d08b5c9f6302eec515a4ac493e2ab4e4e61e47563` | yes | Flat tan rhombi in loose grids with holes and ragged rims, as LA1's. What a fresh eye would still fault: at 300% LA1's slabs show a darker side face and more grey, the floor's are flatter and rosier; the grass round each group was brighter than the field (moved by script); six shapes repeat over a field. |
 
 The count of takes, kept and not kept, over the four passes: the floor reference 2 made, 1 kept; the base tile 10 made, 1 in use (take 9, joined and its colour moved by script); the decals 6 made, 3 in use (take 1 the flowers, take 2 the stones, take 6 the paving; take 5 was in use in FLOOR 3 and is replaced); the worn earth 7 made, 1 in use (take 7); the drifts 2 made, none in use.
 

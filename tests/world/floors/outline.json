@@ -7,12 +7,12 @@
   "phoneUpright": {
    "found": 11,
    "regular_bodies": 8,
-   "regular_worst_p10": 2.843,
-   "regular_median_p10": 2.986,
-   "regular_best_p10": 3.175,
-   "regular_under_the_line": 5,
-   "regular_worst_p10_on_the_standin_ground": 3.376,
-   "regular_median_of_the_contour_medians": 4.364,
+   "regular_worst_p10": 3.097,
+   "regular_median_p10": 3.37,
+   "regular_best_p10": 3.69,
+   "regular_under_the_line": 0,
+   "regular_worst_p10_on_the_standin_ground": 4.001,
+   "regular_median_of_the_contour_medians": 5.346,
    "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
     [
      327,
@@ -32,30 +32,30 @@
     ],
     [
      531,
-     2105,
+     2106,
      115,
-     420,
-     2.933,
-     3.516
+     419,
+     3.102,
+     4.178
     ]
    ]
   },
   "wide": {
    "found": 11,
    "regular_bodies": 7,
-   "regular_worst_p10": 2.54,
-   "regular_median_p10": 2.839,
-   "regular_best_p10": 3.062,
-   "regular_under_the_line": 6,
-   "regular_worst_p10_on_the_standin_ground": 2.914,
-   "regular_median_of_the_contour_medians": 4.054,
+   "regular_worst_p10": 2.673,
+   "regular_median_p10": 3.115,
+   "regular_best_p10": 3.319,
+   "regular_under_the_line": 3,
+   "regular_worst_p10_on_the_standin_ground": 3.031,
+   "regular_median_of_the_contour_medians": 4.391,
    "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
     [
      901,
      520,
      133,
      124,
-     2.251,
+     2.31,
      2.029
     ],
     [
@@ -63,7 +63,7 @@
      534,
      39,
      91,
-     1.899,
+     1.887,
      2.586
     ],
     [
@@ -79,20 +79,20 @@
      977,
      151,
      103,
-     2.84,
-     3.174
+     2.982,
+     3.973
     ]
    ]
   },
   "ipad": {
    "found": 8,
    "regular_bodies": 5,
-   "regular_worst_p10": 2.721,
-   "regular_median_p10": 2.913,
-   "regular_best_p10": 3.151,
-   "regular_under_the_line": 4,
-   "regular_worst_p10_on_the_standin_ground": 3.486,
-   "regular_median_of_the_contour_medians": 4.276,
+   "regular_worst_p10": 2.689,
+   "regular_median_p10": 3.235,
+   "regular_best_p10": 3.727,
+   "regular_under_the_line": 1,
+   "regular_worst_p10_on_the_standin_ground": 3.955,
+   "regular_median_of_the_contour_medians": 5.577,
    "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
     [
      421,
@@ -107,7 +107,7 @@
      706,
      164,
      153,
-     2.539,
+     2.592,
      2.029
     ],
     [
@@ -123,28 +123,28 @@
   "phoneSideways": {
    "found": 12,
    "regular_bodies": 8,
-   "regular_worst_p10": 2.797,
-   "regular_median_p10": 3.021,
-   "regular_best_p10": 3.176,
-   "regular_under_the_line": 2,
-   "regular_worst_p10_on_the_standin_ground": 3.153,
-   "regular_median_of_the_contour_medians": 4.45,
+   "regular_worst_p10": 2.831,
+   "regular_median_p10": 3.122,
+   "regular_best_p10": 3.405,
+   "regular_under_the_line": 3,
+   "regular_worst_p10_on_the_standin_ground": 3.898,
+   "regular_median_of_the_contour_medians": 5.066,
    "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
     [
      2250,
      380,
      283,
      99,
-     2.528,
-     3.178
+     2.51,
+     3.179
     ],
     [
      0,
      389,
      82,
      107,
-     2.137,
-     3.072
+     2.136,
+     3.071
     ],
     [
      1081,
