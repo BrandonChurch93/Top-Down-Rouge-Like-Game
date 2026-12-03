@@ -32,7 +32,11 @@ export function framesOf(from, to, step) {
   return out;
 }
 
-/** The cell of a strip: the asked box, or with --full the largest frame's own size, so that nothing is made smaller. */
+/**
+ * The cell of a strip: the asked box, or with --full the largest frame's own size, so that nothing is made smaller.
+ * @param {{ width: number, height: number }[]} pictures
+ * @param {{ cell?: { w: number, h: number } | null, full?: boolean }} [how]
+ */
 export function cellFor(pictures, { cell = null, full = false } = {}) {
   if (full) return { w: Math.max(...pictures.map((p) => p.width)), h: Math.max(...pictures.map((p) => p.height)) };
   return cell ?? SEQ.cell;

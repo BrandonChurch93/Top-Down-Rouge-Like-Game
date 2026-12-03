@@ -32,7 +32,11 @@ export function tileBoxes(width, height, w, h) {
   return out;
 }
 
-/** The boxes a command line asks of a picture, in the order asked: the named boxes, then the grid, then the tiles. */
+/**
+ * The boxes a command line asks of a picture, in the order asked: the named boxes, then the grid, then the tiles.
+ * @param {{ width: number, height: number }} picture
+ * @param {{ boxes?: string[], grid?: string | null, tile?: string | null }} asked
+ */
 export function boxesAsked(picture, { boxes = [], grid = null, tile = null }) {
   const out = boxes.map((words) => {
     const b = boxOf(words);
@@ -52,7 +56,10 @@ export function boxesAsked(picture, { boxes = [], grid = null, tile = null }) {
   return out;
 }
 
-/** The name of a crop's file: the picture's name and the box, so that the same crop is the same file. */
+/**
+ * The name of a crop's file: the picture's name and the box, so that the same crop is the same file.
+ * @param {string} file @param {{ x: number, y: number, w: number, h: number }} box @param {string | null} [word]
+ */
 export const cropName = (file, box, word = null) => `${word ? `${word}__` : ''}${stem(file)}__${boxWords(box).replace(/,/g, '_')}.png`;
 
 async function main() {
