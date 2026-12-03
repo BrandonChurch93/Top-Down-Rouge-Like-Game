@@ -84,7 +84,9 @@ export function phasesTable(progressText) {
     const cells = line.split('|').map((c) => c.trim());
     if (cells.length < 6 || !/^\d+$/.test(cells[1])) continue;
     const colon = cells[2].indexOf(':');
-    rows.push({ phase: Number(cells[1]), name: colon === -1 ? cells[2] : cells[2].slice(0, colon), summary: colon === -1 ? cells[2] : cells[2].slice(colon + 1).trim(), receives: cells[3], status: cells[4] });
+    // The status cell is `done`, `in progress` or `pending`, and may go on with a date in brackets.
+    const state = cells[4].match(/^(done|in progress|pending)\b/i);
+    rows.push({ phase: Number(cells[1]), name: colon === -1 ? cells[2] : cells[2].slice(0, colon), summary: colon === -1 ? cells[2] : cells[2].slice(colon + 1).trim(), receives: cells[3], status: state ? state[1].toLowerCase() : cells[4], statusCell: cells[4] });
   }
   return rows;
 }

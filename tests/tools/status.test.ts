@@ -76,6 +76,11 @@ describe('the draft of the status text', () => {
     expect(phases.map((p) => p.phase)).toEqual(cfg.phases.map((p: { id: number }) => p.id));
     for (const p of phases) { expect(p.name.length).toBeGreaterThan(0); expect(p.receives.length).toBeGreaterThan(0); expect(p.status).toMatch(/^(done|in progress|pending)$/); }
   });
+  it('reads a status cell that goes on with a date', () => {
+    const rows = phasesTable('## Phases\n\n| Phase | Plain summary | Brandon receives | Status |\n|---|---|---|---|\n| 0 | A: b | c | done (Dec 2, 2026) |\n| 1 | D: e | f | in progress (since Dec 2, 2026, 6:15 PM MT) |\n| 2 | G: h | i | pending |\n');
+    expect(rows.map((r: { status: string }) => r.status)).toEqual(['done', 'in progress', 'pending']);
+    expect(rows[1].statusCell).toBe('in progress (since Dec 2, 2026, 6:15 PM MT)');
+  });
   it('follows the order of kit/shared/status.md', () => {
     const text = draft();
     const order = ['Decision needed:', 'Status (TIME MT): Phase', 'What landed:', 'Attached: a.png, b.png', 'Phases remaining:', 'Open items:', 'Renders / ElevenLabs credits used:', 'Links (optional):'];
