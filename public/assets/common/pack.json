@@ -7,9 +7,9 @@
   {
    "file": "common-0.webp",
    "width": 2048,
-   "height": 724,
-   "bytes": 835952,
-   "sha256": "6c829cdb6525169b9d6f8d1b8425dc19e9c41c9f806b65d901a1331a6f57da81"
+   "height": 728,
+   "bytes": 867982,
+   "sha256": "12a061536eee1dfbc144bc737dce59091c22255d885548eefffcc4d33cef15ce"
   }
  ],
  "parts": {
@@ -36,12 +36,18 @@
   "rider": {
    "sizeL": 1,
    "pxPerL": 98.534446
+  },
+  "ui-kit": {
+   "sizeL": 0.6,
+   "unitL": 0.6,
+   "setting": "enemy_giant_body_radius_L",
+   "pxPerL": 98.534446
   }
  },
  "frames": {
   "body-common/shadow": {
    "sheet": 0,
-   "x": 4,
+   "x": 724,
    "y": 694,
    "w": 74,
    "h": 24,
@@ -458,7 +464,7 @@
   },
   "mount-destrier/edge-mane-1": {
    "sheet": 0,
-   "x": 360,
+   "x": 1080,
    "y": 694,
    "w": 46,
    "h": 21,
@@ -472,7 +478,7 @@
   },
   "mount-destrier/edge-mane-2": {
    "sheet": 0,
-   "x": 194,
+   "x": 914,
    "y": 694,
    "w": 44,
    "h": 24,
@@ -486,7 +492,7 @@
   },
   "mount-destrier/edge-mane-3": {
    "sheet": 0,
-   "x": 246,
+   "x": 966,
    "y": 694,
    "w": 49,
    "h": 23,
@@ -500,8 +506,8 @@
   },
   "mount-destrier/edge-tail-1": {
    "sheet": 0,
-   "x": 1601,
-   "y": 611,
+   "x": 337,
+   "y": 694,
    "w": 47,
    "h": 26,
    "wL": 0.480712,
@@ -514,7 +520,7 @@
   },
   "mount-destrier/edge-tail-2": {
    "sheet": 0,
-   "x": 303,
+   "x": 1023,
    "y": 694,
    "w": 49,
    "h": 21,
@@ -528,8 +534,8 @@
   },
   "mount-destrier/edge-tail-3": {
    "sheet": 0,
-   "x": 1544,
-   "y": 611,
+   "x": 280,
+   "y": 694,
    "w": 49,
    "h": 27,
    "wL": 0.492582,
@@ -654,8 +660,8 @@
   },
   "mount-destrier/flash-mane-1": {
    "sheet": 0,
-   "x": 1768,
-   "y": 611,
+   "x": 504,
+   "y": 694,
    "w": 47,
    "h": 25,
    "wL": 0.477745,
@@ -668,8 +674,8 @@
   },
   "mount-destrier/flash-mane-2": {
    "sheet": 0,
-   "x": 1438,
-   "y": 611,
+   "x": 174,
+   "y": 694,
    "w": 45,
    "h": 29,
    "wL": 0.459941,
@@ -682,8 +688,8 @@
   },
   "mount-destrier/flash-mane-3": {
    "sheet": 0,
-   "x": 1656,
-   "y": 611,
+   "x": 392,
+   "y": 694,
    "w": 48,
    "h": 25,
    "wL": 0.486647,
@@ -696,7 +702,7 @@
   },
   "mount-destrier/flash-tail-1": {
    "sheet": 0,
-   "x": 86,
+   "x": 806,
    "y": 694,
    "w": 46,
    "h": 24,
@@ -710,7 +716,7 @@
   },
   "mount-destrier/flash-tail-2": {
    "sheet": 0,
-   "x": 414,
+   "x": 1134,
    "y": 694,
    "w": 47,
    "h": 19,
@@ -724,8 +730,8 @@
   },
   "mount-destrier/flash-tail-3": {
    "sheet": 0,
-   "x": 1823,
-   "y": 611,
+   "x": 559,
+   "y": 694,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -850,8 +856,8 @@
   },
   "mount-destrier/mane-1": {
    "sheet": 0,
-   "x": 1878,
-   "y": 611,
+   "x": 614,
+   "y": 694,
    "w": 47,
    "h": 25,
    "wL": 0.477745,
@@ -864,8 +870,8 @@
   },
   "mount-destrier/mane-2": {
    "sheet": 0,
-   "x": 1491,
-   "y": 611,
+   "x": 227,
+   "y": 694,
    "w": 45,
    "h": 29,
    "wL": 0.459941,
@@ -878,8 +884,8 @@
   },
   "mount-destrier/mane-3": {
    "sheet": 0,
-   "x": 1712,
-   "y": 611,
+   "x": 448,
+   "y": 694,
    "w": 48,
    "h": 25,
    "wL": 0.486647,
@@ -892,7 +898,7 @@
   },
   "mount-destrier/tail-1": {
    "sheet": 0,
-   "x": 140,
+   "x": 860,
    "y": 694,
    "w": 46,
    "h": 24,
@@ -906,7 +912,7 @@
   },
   "mount-destrier/tail-2": {
    "sheet": 0,
-   "x": 469,
+   "x": 1189,
    "y": 694,
    "w": 47,
    "h": 19,
@@ -920,8 +926,8 @@
   },
   "mount-destrier/tail-3": {
    "sheet": 0,
-   "x": 1933,
-   "y": 611,
+   "x": 669,
+   "y": 694,
    "w": 47,
    "h": 25,
    "wL": 0.474777,
@@ -934,7 +940,7 @@
   },
   "rider/cape-1": {
    "sheet": 0,
-   "x": 926,
+   "x": 1337,
    "y": 611,
    "w": 77,
    "h": 45,
@@ -948,7 +954,7 @@
   },
   "rider/cape-2": {
    "sheet": 0,
-   "x": 1096,
+   "x": 1507,
    "y": 611,
    "w": 81,
    "h": 42,
@@ -962,7 +968,7 @@
   },
   "rider/cape-3": {
    "sheet": 0,
-   "x": 1274,
+   "x": 1685,
    "y": 611,
    "w": 74,
    "h": 38,
@@ -1032,7 +1038,7 @@
   },
   "rider/flash-cape-1": {
    "sheet": 0,
-   "x": 1011,
+   "x": 1422,
    "y": 611,
    "w": 77,
    "h": 45,
@@ -1046,7 +1052,7 @@
   },
   "rider/flash-cape-2": {
    "sheet": 0,
-   "x": 1185,
+   "x": 1596,
    "y": 611,
    "w": 81,
    "h": 42,
@@ -1060,7 +1066,7 @@
   },
   "rider/flash-cape-3": {
    "sheet": 0,
-   "x": 1356,
+   "x": 1767,
    "y": 611,
    "w": 74,
    "h": 38,
@@ -1140,6 +1146,155 @@
    "ay": 0.63667,
    "from": [
     "assets-src/rider/original/t2_rider.png"
+   ]
+  },
+  "ui-kit/digit_0": {
+   "sheet": 0,
+   "x": 965,
+   "y": 611,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_1": {
+   "sheet": 0,
+   "x": 1178,
+   "y": 611,
+   "w": 30,
+   "h": 47,
+   "wL": 0.306353,
+   "hL": 0.474353,
+   "ax": 0.483871,
+   "ay": 0.5
+  },
+  "ui-kit/digit_2": {
+   "sheet": 0,
+   "x": 1216,
+   "y": 611,
+   "w": 33,
+   "h": 46,
+   "wL": 0.336,
+   "hL": 0.464471,
+   "ax": 0.5,
+   "ay": 0.489362
+  },
+  "ui-kit/digit_3": {
+   "sheet": 0,
+   "x": 1298,
+   "y": 611,
+   "w": 31,
+   "h": 46,
+   "wL": 0.316235,
+   "hL": 0.464471,
+   "ax": 0.5,
+   "ay": 0.489362
+  },
+  "ui-kit/digit_4": {
+   "sheet": 0,
+   "x": 1008,
+   "y": 611,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_5": {
+   "sheet": 0,
+   "x": 926,
+   "y": 611,
+   "w": 31,
+   "h": 50,
+   "wL": 0.316235,
+   "hL": 0.504,
+   "ax": 0.5,
+   "ay": 0.529412
+  },
+  "ui-kit/digit_6": {
+   "sheet": 0,
+   "x": 1051,
+   "y": 611,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_7": {
+   "sheet": 0,
+   "x": 1257,
+   "y": 611,
+   "w": 33,
+   "h": 46,
+   "wL": 0.336,
+   "hL": 0.464471,
+   "ax": 0.5,
+   "ay": 0.489362
+  },
+  "ui-kit/digit_8": {
+   "sheet": 0,
+   "x": 1137,
+   "y": 611,
+   "w": 33,
+   "h": 47,
+   "wL": 0.336,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/digit_9": {
+   "sheet": 0,
+   "x": 1094,
+   "y": 611,
+   "w": 35,
+   "h": 47,
+   "wL": 0.355765,
+   "hL": 0.474353,
+   "ax": 0.5,
+   "ay": 0.5
+  },
+  "ui-kit/health_fill": {
+   "sheet": 0,
+   "x": 1244,
+   "y": 694,
+   "w": 142,
+   "h": 17,
+   "wL": 1.442824,
+   "hL": 0.168,
+   "ax": 0,
+   "ay": 0.5
+  },
+  "ui-kit/health_rim": {
+   "sheet": 0,
+   "x": 1849,
+   "y": 611,
+   "w": 162,
+   "h": 29,
+   "wL": 1.640471,
+   "hL": 0.296471,
+   "ax": 0.5,
+   "ay": 0.483333,
+   "from": [
+    "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
+   ]
+  },
+  "ui-kit/health_track": {
+   "sheet": 0,
+   "x": 4,
+   "y": 694,
+   "w": 162,
+   "h": 29,
+   "wL": 1.640471,
+   "hL": 0.296471,
+   "ax": 0.5,
+   "ay": 0.483333,
+   "from": [
+    "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
    ]
   }
  },
@@ -1228,7 +1383,21 @@
   "assets-src/rider/keys/cape-hang-2.png": "beae723b7f7b6a81830bee7c00cb2427c565f98082727a2ee7ae8a4cd8264bc8",
   "assets-src/rider/keys/cape-hang-3.png": "88e9630857635d9f665ea3be0414e853650c6dec9577af2cd5a558c6193bef82",
   "assets-src/rider/keys/knight.png": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c",
-  "assets-src/rider/part.json": "4807ea5746d4b862602447d791f680e31da258161ad09817cc7a82d50b9b410b"
+  "assets-src/rider/part.json": "4807ea5746d4b862602447d791f680e31da258161ad09817cc7a82d50b9b410b",
+  "assets-src/ui-kit/field/digit_0.png": "9b3a4a6c7a71bc82c8dabf8bfed66159dc1262264e15acfd13850d5e96c9a37a",
+  "assets-src/ui-kit/field/digit_1.png": "666d2180b56ecf14f4d70c633adc3edeeeb2ef569ad94fc6535bf340c7a04822",
+  "assets-src/ui-kit/field/digit_2.png": "cd96ecfad42c1559ee42dca17475e5b756da7ca9d1c3a3a712562e626ee56bb7",
+  "assets-src/ui-kit/field/digit_3.png": "044389ffff2b2f12cae8a50aa692fe28570ed6a08ce43f632faf75a7883243ed",
+  "assets-src/ui-kit/field/digit_4.png": "5fc2b9109e065ca401bd8bf4e5771ef80d0aa61cc6c481fdfa69948c6fd8298b",
+  "assets-src/ui-kit/field/digit_5.png": "a00bd52ac3b770f5887c5a6fee562eee5b7fae67e1116e45c39d4570b28070dc",
+  "assets-src/ui-kit/field/digit_6.png": "d1efaf4799fd6d282979368f163bf4daf1e7d2824dae8867dc00dbeba72884d1",
+  "assets-src/ui-kit/field/digit_7.png": "47b884e313b12ff53b4b91af4331caf26c8264923fbc347f5a7a3a1f532bc9c7",
+  "assets-src/ui-kit/field/digit_8.png": "b576fa1baea97c0f72ed9d0486d2f1a22d882904d52f8675a7150a81d7ee6b74",
+  "assets-src/ui-kit/field/digit_9.png": "f1240190ff8761bf6316968e80034e3fa07ac68fade75803de45da0b00bee928",
+  "assets-src/ui-kit/field/health_fill.png": "ad63c7b8b3788ddb50a0d2186d59f901550ee86e818cc3ed1ee41bd9c69e89f2",
+  "assets-src/ui-kit/field/health_rim.png": "562d4a16ea93167687366bd6fbdb83ce8bbca089f978b55f08ca9c0ba5e43635",
+  "assets-src/ui-kit/field/health_track.png": "1a1ef29a724a6f1be49bd9140fab1c227878e2bc2313678c163122985dcf9ef0",
+  "assets-src/ui-kit/part.json": "617a5245e89429cecbbf3c4c205b707619577c09e40ed1016ca58ac6a5c1bdfb"
  },
  "originals": {
   "assets-src/fx-greatsword/original/t1_swing.png": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
@@ -1239,7 +1408,8 @@
   "assets-src/mount-destrier/original/t2_mane.png": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
   "assets-src/rider/original/t1_rider.png": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2",
   "assets-src/rider/original/t2_rider.png": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea",
-  "assets-src/rider/original/t3_cape.png": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  "assets-src/rider/original/t3_cape.png": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
+  "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
  },
- "memoryBytes": 5931008
+ "memoryBytes": 5963776
 }

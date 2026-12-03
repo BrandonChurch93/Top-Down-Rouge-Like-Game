@@ -12,6 +12,13 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WORLD 3 KIT (on top of WORLD 3 e5031175: FX 3 and the kit)
+
+- Holds WORLD 3 e5031175 whole, the effects' aa2ce94e (FX 3, by Q7's mail of 4:19 AM MT as the lead's word) and the kit's 5d5b8ad3 (in place of b36d3a50). `public/assets/ui/` is written by `node pipeline/art/ui_kit.mjs` (Q8's script) and committed here; the kit's part `ui-kit` goes into `common` by `npm run art`.
+- The shared pack: 92 frames, `common-0.webp` 2048x728, 867,982 bytes, 5,963,776 bytes of picture memory; the first load asks 902,986 bytes of it (WORLD 3: 508,671). FX 3's nine frames of the greatsword's swing are 354,556 of those bytes and no run draws them until the scene lists the weapon's shape.
+- `npm run marks`: PASS on the commit below the kit (a3b0d4ae: WORLD 3 and FX 3; 103 pictures), FAIL with the kit: 13 faults, all the kit's (11 WebP originals the tool cannot read, the font). `tools/marks.mjs` is the tools builder's.
+- The stills and the mipmap measure were not taken again on this rev: they are WORLD 3's.
+
 ## WORLD 3 (the lead's words of 3:02, 3:15, 3:45 and 3:59 AM MT: what the painters handed since WORLD 2, on T23; no red or green-cluster gem in a pack; `npm run view` through the door; the mipmap measure again)
 
 - Holds main 1f6cef35 (T23) and the newest rev each painter mailed me green before 4:15 AM MT: the bodies' 11e18eb3 (BODY WINGS, over BODY RIM daaa74fc and f9cbc8b3), the floors' b4eab3c5 (CHEST a68541e5, SOLIDS 867fdd50, GEMS 0a2fa363, FLOOR LAND), the giants' d477f413 (GIANT 2, over GIANT f8749277), the marks' 9417f6d8 (MARKS, over MARKS 1 b49ab56), the effects' 9f4da7a3 (FX 2, over 7fa6108, 3ad0a13 and FX 1 6a53fbe), the rider's a9afc1c0 (RIDER 2, over b9594977). No conflict in any merge. The door's `install()` calls `paintFloors()`, `installBodies()`, `installEffects()`, `installRider()`, `installBig()`, `installMarks()`. The kit (5d5b8ad3, over b36d3a50) is its own rev on top, see below. The effects' FX 3 aa2ce94e (4:17 AM MT, `fx-greatsword`) came after the pack was closed: WORLD 4.

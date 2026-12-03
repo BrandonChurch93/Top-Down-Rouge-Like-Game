@@ -1,0 +1,834 @@
+{
+  "packer": "ui_kit",
+  "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of. The screens read kit/register.json, not this file.",
+  "sources": {
+    "assets-src/ui-kit/made/part.json": "e290689f68825850fa712fd734e67a8867dabd442c0792a590c679d95f870ddb",
+    "assets-src/ui-kit/kit.json": "1108a50639f4a64ef8fc33d8911d478524dfaa91c1a0710e34f0854bd076400c"
+  },
+  "originals": {
+    "assets-src/ui-kit/fonts/Vollkorn-wght.ttf": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d",
+    "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+    "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+    "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
+    "assets-src/ui-kit/original/floor.iron.floor.webp": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
+    "assets-src/ui-kit/original/floor.parchment.floor.webp": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f",
+    "assets-src/ui-kit/original/frame.ready.frame.webp": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86",
+    "assets-src/ui-kit/original/key.square.cap.webp": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
+    "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+    "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+    "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
+    "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+    "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+    "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
+    "assets-src/ui-kit/original/redraw/button.disabled.plate.png": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+    "assets-src/ui-kit/original/redraw/button.gold.normal.png": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "assets-src/ui-kit/original/redraw/button.iconbox.pause.png": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
+    "assets-src/ui-kit/original/redraw/button.small.gold.normal.png": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
+    "assets-src/ui-kit/original/redraw/button.small.iron.normal.png": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+    "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+    "assets-src/ui-kit/original/redraw/card.frame.default.frame.png": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "assets-src/ui-kit/original/redraw/header.plate.plate.png": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "assets-src/ui-kit/original/redraw/icon.banish.png": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+    "assets-src/ui-kit/original/redraw/icon.coin_stack.png": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+    "assets-src/ui-kit/original/redraw/icon.hold.png": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+    "assets-src/ui-kit/original/redraw/icon.horseshoe.png": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034",
+    "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
+    "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+    "assets-src/ui-kit/original/redraw/icon.skip.png": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8",
+    "assets-src/ui-kit/original/redraw/icon.skull.large.png": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8",
+    "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
+    "assets-src/ui-kit/original/redraw/panel.crest.crest.png": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "assets-src/ui-kit/original/redraw/pill.dark.pill.png": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+    "assets-src/ui-kit/original/redraw/pill.dark.plain.png": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+    "assets-src/ui-kit/original/redraw/pill.dark.riveted.png": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
+    "assets-src/ui-kit/original/redraw/pill.pale.pill.png": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+    "assets-src/ui-kit/original/redraw/pips.diamond.empty.png": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+    "assets-src/ui-kit/original/redraw/pips.diamond.filled.png": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+    "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+    "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
+    "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+    "assets-src/ui-kit/original/redraw/seal.seal.png": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+    "assets-src/ui-kit/original/redraw/seal.star.pale.png": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
+    "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
+    "assets-src/ui-kit/original/redraw/section.pill.pill.png": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+    "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
+    "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "assets-src/ui-kit/original/redraw/well.art.normal.png": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+    "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+    "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d"
+  },
+  "sheets": [
+    {
+      "file": "fonts/Vollkorn-wght.ttf",
+      "bytes": 577864,
+      "sha256": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d"
+    },
+    {
+      "file": "kit/bar.boss.notch.webp",
+      "bytes": 181442,
+      "sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e"
+    },
+    {
+      "file": "kit/bar.boss.track.png",
+      "bytes": 129477,
+      "sha256": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28"
+    },
+    {
+      "file": "kit/bar.health.track.png",
+      "bytes": 108847,
+      "sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010"
+    },
+    {
+      "file": "kit/bar.xp.track.webp",
+      "bytes": 54196,
+      "sha256": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03"
+    },
+    {
+      "file": "kit/button.disabled.png",
+      "bytes": 441227,
+      "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7"
+    },
+    {
+      "file": "kit/button.gold.png",
+      "bytes": 209285,
+      "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab"
+    },
+    {
+      "file": "kit/button.iconbox.pause.png",
+      "bytes": 60184,
+      "sha256": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855"
+    },
+    {
+      "file": "kit/button.small.gold.png",
+      "bytes": 195418,
+      "sha256": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3"
+    },
+    {
+      "file": "kit/button.small.iron.png",
+      "bytes": 161631,
+      "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1"
+    },
+    {
+      "file": "kit/card.frame.dark.png",
+      "bytes": 92881,
+      "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a"
+    },
+    {
+      "file": "kit/card.frame.default.png",
+      "bytes": 49035,
+      "sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578"
+    },
+    {
+      "file": "kit/divider.webp",
+      "bytes": 55690,
+      "sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79"
+    },
+    {
+      "file": "kit/floor.iron.webp",
+      "bytes": 1617060,
+      "sha256": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703"
+    },
+    {
+      "file": "kit/floor.parchment.webp",
+      "bytes": 1745222,
+      "sha256": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f"
+    },
+    {
+      "file": "kit/frame.ready.webp",
+      "bytes": 45926,
+      "sha256": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86"
+    },
+    {
+      "file": "kit/header.plate.png",
+      "bytes": 263593,
+      "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2"
+    },
+    {
+      "file": "kit/icon.banish.png",
+      "bytes": 8745,
+      "sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797"
+    },
+    {
+      "file": "kit/icon.boss_skull.png",
+      "bytes": 22588,
+      "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
+    },
+    {
+      "file": "kit/icon.coin.png",
+      "bytes": 5935,
+      "sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d"
+    },
+    {
+      "file": "kit/icon.hold.png",
+      "bytes": 5188,
+      "sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192"
+    },
+    {
+      "file": "kit/icon.horseshoe.png",
+      "bytes": 5403,
+      "sha256": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034"
+    },
+    {
+      "file": "kit/icon.pause.png",
+      "bytes": 8573,
+      "sha256": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d"
+    },
+    {
+      "file": "kit/icon.reroll.png",
+      "bytes": 6358,
+      "sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24"
+    },
+    {
+      "file": "kit/icon.skip.png",
+      "bytes": 7329,
+      "sha256": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8"
+    },
+    {
+      "file": "kit/key.square.webp",
+      "bytes": 93670,
+      "sha256": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6"
+    },
+    {
+      "file": "kit/marker.chest.png",
+      "bytes": 17805,
+      "sha256": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6"
+    },
+    {
+      "file": "kit/node.badge.webp",
+      "bytes": 75052,
+      "sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534"
+    },
+    {
+      "file": "kit/panel.crest.png",
+      "bytes": 53527,
+      "sha256": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e"
+    },
+    {
+      "file": "kit/panel.frame.webp",
+      "bytes": 296134,
+      "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4"
+    },
+    {
+      "file": "kit/pill.dark.plain.png",
+      "bytes": 28110,
+      "sha256": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e"
+    },
+    {
+      "file": "kit/pill.dark.png",
+      "bytes": 31912,
+      "sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4"
+    },
+    {
+      "file": "kit/pill.dark.riveted.png",
+      "bytes": 126989,
+      "sha256": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92"
+    },
+    {
+      "file": "kit/pill.pale.png",
+      "bytes": 13083,
+      "sha256": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674"
+    },
+    {
+      "file": "kit/pips.diamond.empty.png",
+      "bytes": 5107,
+      "sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0"
+    },
+    {
+      "file": "kit/pips.diamond.filled.png",
+      "bytes": 5497,
+      "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037"
+    },
+    {
+      "file": "kit/pips.star.filled.png",
+      "bytes": 74905,
+      "sha256": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068"
+    },
+    {
+      "file": "kit/plate.boss_name.png",
+      "bytes": 227916,
+      "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+    },
+    {
+      "file": "kit/plate.level.png",
+      "bytes": 27022,
+      "sha256": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45"
+    },
+    {
+      "file": "kit/plate.note.png",
+      "bytes": 128994,
+      "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf"
+    },
+    {
+      "file": "kit/register.json",
+      "bytes": 36076,
+      "sha256": "3dd2f4ee70a46684041ff2557c47ceeb0782c6b315b540a9e1345c310e869f6b"
+    },
+    {
+      "file": "kit/seal.png",
+      "bytes": 72796,
+      "sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc"
+    },
+    {
+      "file": "kit/seal.star.pale.png",
+      "bytes": 13806,
+      "sha256": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b"
+    },
+    {
+      "file": "kit/seal.star.wax.png",
+      "bytes": 14099,
+      "sha256": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b"
+    },
+    {
+      "file": "kit/section.pill.png",
+      "bytes": 79889,
+      "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6"
+    },
+    {
+      "file": "kit/section.strip.iron.webp",
+      "bytes": 506384,
+      "sha256": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713"
+    },
+    {
+      "file": "kit/slot.hud.final.png",
+      "bytes": 178605,
+      "sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75"
+    },
+    {
+      "file": "kit/slot.hud.png",
+      "bytes": 50656,
+      "sha256": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76"
+    },
+    {
+      "file": "kit/slot.webp",
+      "bytes": 171680,
+      "sha256": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d"
+    },
+    {
+      "file": "kit/strip.parchment.png",
+      "bytes": 60850,
+      "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4"
+    },
+    {
+      "file": "kit/timer.flourish.png",
+      "bytes": 13726,
+      "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3"
+    },
+    {
+      "file": "kit/well.art.png",
+      "bytes": 227623,
+      "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
+    }
+  ],
+  "frames": {
+    "Vollkorn-wght.ttf/whole": {
+      "sheet": 0,
+      "from": [
+        "assets-src/ui-kit/fonts/Vollkorn-wght.ttf"
+      ]
+    },
+    "bar.boss.notch/whole": {
+      "sheet": 1,
+      "x": 0,
+      "y": 0,
+      "w": 192,
+      "h": 1054,
+      "from": [
+        "assets-src/ui-kit/original/bar.boss.notch.notch.webp"
+      ]
+    },
+    "bar.boss.track/whole": {
+      "sheet": 2,
+      "x": 0,
+      "y": 0,
+      "w": 2074,
+      "h": 94,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
+      ]
+    },
+    "bar.health.track/whole": {
+      "sheet": 3,
+      "x": 0,
+      "y": 0,
+      "w": 943,
+      "h": 130,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.health.track.track.png"
+      ]
+    },
+    "bar.xp.track/whole": {
+      "sheet": 4,
+      "x": 0,
+      "y": 0,
+      "w": 2056,
+      "h": 52,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp"
+      ]
+    },
+    "button.disabled/whole": {
+      "sheet": 5,
+      "x": 0,
+      "y": 0,
+      "w": 2083,
+      "h": 210,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.disabled.plate.png"
+      ]
+    },
+    "button.gold/whole": {
+      "sheet": 6,
+      "x": 0,
+      "y": 0,
+      "w": 842,
+      "h": 300,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.gold.normal.png"
+      ]
+    },
+    "button.iconbox.pause/whole": {
+      "sheet": 7,
+      "x": 0,
+      "y": 0,
+      "w": 250,
+      "h": 245,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.iconbox.pause.png"
+      ]
+    },
+    "button.small.gold/whole": {
+      "sheet": 8,
+      "x": 0,
+      "y": 0,
+      "w": 1278,
+      "h": 192,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.small.gold.normal.png"
+      ]
+    },
+    "button.small.iron/whole": {
+      "sheet": 9,
+      "x": 0,
+      "y": 0,
+      "w": 1115,
+      "h": 192,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.small.iron.normal.png"
+      ]
+    },
+    "card.frame.dark/whole": {
+      "sheet": 10,
+      "x": 0,
+      "y": 0,
+      "w": 1160,
+      "h": 447,
+      "from": [
+        "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png"
+      ]
+    },
+    "card.frame.default/whole": {
+      "sheet": 11,
+      "x": 0,
+      "y": 0,
+      "w": 1075,
+      "h": 374,
+      "from": [
+        "assets-src/ui-kit/original/redraw/card.frame.default.frame.png"
+      ]
+    },
+    "divider/whole": {
+      "sheet": 12,
+      "x": 0,
+      "y": 0,
+      "w": 1393,
+      "h": 211,
+      "from": [
+        "assets-src/ui-kit/original/divider.divider.webp"
+      ]
+    },
+    "floor.iron/whole": {
+      "sheet": 13,
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024,
+      "from": [
+        "assets-src/ui-kit/original/floor.iron.floor.webp"
+      ]
+    },
+    "floor.parchment/whole": {
+      "sheet": 14,
+      "x": 0,
+      "y": 0,
+      "w": 1530,
+      "h": 969,
+      "from": [
+        "assets-src/ui-kit/original/floor.parchment.floor.webp"
+      ]
+    },
+    "frame.ready/whole": {
+      "sheet": 15,
+      "x": 0,
+      "y": 0,
+      "w": 352,
+      "h": 346,
+      "from": [
+        "assets-src/ui-kit/original/frame.ready.frame.webp"
+      ]
+    },
+    "header.plate/whole": {
+      "sheet": 16,
+      "x": 0,
+      "y": 0,
+      "w": 1390,
+      "h": 240,
+      "from": [
+        "assets-src/ui-kit/original/redraw/header.plate.plate.png"
+      ]
+    },
+    "icon.banish/whole": {
+      "sheet": 17,
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.banish.png"
+      ]
+    },
+    "icon.boss_skull/whole": {
+      "sheet": 18,
+      "x": 0,
+      "y": 0,
+      "w": 99,
+      "h": 109,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.skull.large.png"
+      ]
+    },
+    "icon.coin/whole": {
+      "sheet": 19,
+      "x": 0,
+      "y": 0,
+      "w": 58,
+      "h": 42,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.coin_stack.png"
+      ]
+    },
+    "icon.hold/whole": {
+      "sheet": 20,
+      "x": 0,
+      "y": 0,
+      "w": 61,
+      "h": 75,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.hold.png"
+      ]
+    },
+    "icon.horseshoe/whole": {
+      "sheet": 21,
+      "x": 0,
+      "y": 0,
+      "w": 49,
+      "h": 51,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.horseshoe.png"
+      ]
+    },
+    "icon.pause/whole": {
+      "sheet": 22,
+      "x": 0,
+      "y": 0,
+      "w": 75,
+      "h": 78,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.pause.png"
+      ]
+    },
+    "icon.reroll/whole": {
+      "sheet": 23,
+      "x": 0,
+      "y": 0,
+      "w": 69,
+      "h": 65,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.reroll.png"
+      ]
+    },
+    "icon.skip/whole": {
+      "sheet": 24,
+      "x": 0,
+      "y": 0,
+      "w": 75,
+      "h": 62,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.skip.png"
+      ]
+    },
+    "key.square/whole": {
+      "sheet": 25,
+      "x": 0,
+      "y": 0,
+      "w": 304,
+      "h": 298,
+      "from": [
+        "assets-src/ui-kit/original/key.square.cap.webp"
+      ]
+    },
+    "marker.chest/whole": {
+      "sheet": 26,
+      "x": 0,
+      "y": 0,
+      "w": 156,
+      "h": 90,
+      "from": [
+        "assets-src/ui-kit/original/redraw/marker.chest.plate.png"
+      ]
+    },
+    "node.badge/whole": {
+      "sheet": 27,
+      "x": 0,
+      "y": 0,
+      "w": 251,
+      "h": 255,
+      "from": [
+        "assets-src/ui-kit/original/node.badge.badge.webp"
+      ]
+    },
+    "panel.crest/whole": {
+      "sheet": 28,
+      "x": 0,
+      "y": 0,
+      "w": 407,
+      "h": 113,
+      "from": [
+        "assets-src/ui-kit/original/redraw/panel.crest.crest.png"
+      ]
+    },
+    "panel.frame/whole": {
+      "sheet": 29,
+      "x": 0,
+      "y": 0,
+      "w": 1439,
+      "h": 917,
+      "from": [
+        "assets-src/ui-kit/original/panel.frame.frame.webp"
+      ]
+    },
+    "pill.dark.plain/whole": {
+      "sheet": 30,
+      "x": 0,
+      "y": 0,
+      "w": 381,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pill.dark.plain.png"
+      ]
+    },
+    "pill.dark/whole": {
+      "sheet": 31,
+      "x": 0,
+      "y": 0,
+      "w": 302,
+      "h": 90,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pill.dark.pill.png"
+      ]
+    },
+    "pill.dark.riveted/whole": {
+      "sheet": 32,
+      "x": 0,
+      "y": 0,
+      "w": 821,
+      "h": 156,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pill.dark.riveted.png"
+      ]
+    },
+    "pill.pale/whole": {
+      "sheet": 33,
+      "x": 0,
+      "y": 0,
+      "w": 206,
+      "h": 54,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pill.pale.pill.png"
+      ]
+    },
+    "pips.diamond.empty/whole": {
+      "sheet": 34,
+      "x": 0,
+      "y": 0,
+      "w": 60,
+      "h": 63,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pips.diamond.empty.png"
+      ]
+    },
+    "pips.diamond.filled/whole": {
+      "sheet": 35,
+      "x": 0,
+      "y": 0,
+      "w": 60,
+      "h": 63,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pips.diamond.filled.png"
+      ]
+    },
+    "pips.star.filled/whole": {
+      "sheet": 36,
+      "x": 0,
+      "y": 0,
+      "w": 256,
+      "h": 241,
+      "from": [
+        "assets-src/ui-kit/original/pips.star_filled.png"
+      ]
+    },
+    "plate.boss_name/whole": {
+      "sheet": 37,
+      "x": 0,
+      "y": 0,
+      "w": 1809,
+      "h": 159,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.boss_name.png"
+      ]
+    },
+    "plate.level/whole": {
+      "sheet": 38,
+      "x": 0,
+      "y": 0,
+      "w": 407,
+      "h": 58,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.level.plate.png"
+      ]
+    },
+    "plate.note/whole": {
+      "sheet": 39,
+      "x": 0,
+      "y": 0,
+      "w": 1066,
+      "h": 150,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.note.plate.png"
+      ]
+    },
+    "register/whole": {
+      "sheet": 40
+    },
+    "seal/whole": {
+      "sheet": 41,
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "h": 240,
+      "from": [
+        "assets-src/ui-kit/original/redraw/seal.seal.png"
+      ]
+    },
+    "seal.star.pale/whole": {
+      "sheet": 42,
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 120,
+      "from": [
+        "assets-src/ui-kit/original/redraw/seal.star.pale.png"
+      ]
+    },
+    "seal.star.wax/whole": {
+      "sheet": 43,
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 120,
+      "from": [
+        "assets-src/ui-kit/original/redraw/seal.star_wax.png"
+      ]
+    },
+    "section.pill/whole": {
+      "sheet": 44,
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 120,
+      "from": [
+        "assets-src/ui-kit/original/redraw/section.pill.pill.png"
+      ]
+    },
+    "section.strip.iron/whole": {
+      "sheet": 45,
+      "x": 0,
+      "y": 0,
+      "w": 2078,
+      "h": 214,
+      "from": [
+        "assets-src/ui-kit/original/section.strip.iron.webp"
+      ]
+    },
+    "slot.hud.final/whole": {
+      "sheet": 46,
+      "x": 0,
+      "y": 0,
+      "w": 440,
+      "h": 440,
+      "from": [
+        "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png"
+      ]
+    },
+    "slot.hud/whole": {
+      "sheet": 47,
+      "x": 0,
+      "y": 0,
+      "w": 220,
+      "h": 220,
+      "from": [
+        "assets-src/ui-kit/original/redraw/slot.hud.slot.png"
+      ]
+    },
+    "slot/whole": {
+      "sheet": 48,
+      "x": 0,
+      "y": 0,
+      "w": 414,
+      "h": 414,
+      "from": [
+        "assets-src/ui-kit/original/slot.slot.webp"
+      ]
+    },
+    "strip.parchment/whole": {
+      "sheet": 49,
+      "x": 0,
+      "y": 0,
+      "w": 771,
+      "h": 93,
+      "from": [
+        "assets-src/ui-kit/original/redraw/strip.parchment.strip.png"
+      ]
+    },
+    "timer.flourish/whole": {
+      "sheet": 50,
+      "x": 0,
+      "y": 0,
+      "w": 200,
+      "h": 99,
+      "from": [
+        "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png"
+      ]
+    },
+    "well.art/whole": {
+      "sheet": 51,
+      "x": 0,
+      "y": 0,
+      "w": 564,
+      "h": 540,
+      "from": [
+        "assets-src/ui-kit/original/redraw/well.art.normal.png"
+      ]
+    }
+  }
+}
