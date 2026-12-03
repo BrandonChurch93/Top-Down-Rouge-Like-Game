@@ -6,6 +6,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { planTable } from '../../../src/data/plan-tables';
+import { attackAt, frameOf, poseAt } from '../../../src/world/bodies/clip';
+import { regularBody } from '../../../src/world/bodies/regular';
+
+/** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
+const STEPS = 4;
 
 /** Each body: its part, its look, its class in the plan's table, and which side of the approved key stands for the drawn length. */
 const BODIES = [
@@ -63,13 +68,72 @@ describe(`the ${B.name}'s keys`, () => {
     expect(new Set(names).size).toBe(names.length);
     for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
     // the keys, and for each of them the outline pair and the flash that derive.py makes of it
-    const keys = names.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
+    // (the frames of a head's own layer stand under crest/ and are counted in their own test below)
+    const whole = part.frames.filter((f) => !f.file.startsWith('crest/')).map((f) => f.name);
+    const keys = whole.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
     expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
     for (const k of keys) {
-      expect(names, k).toContain(`edge-${k}`);
-      expect(names, k).toContain(`flash-${k}`);
+      expect(whole, k).toContain(`edge-${k}`);
+      expect(whole, k).toContain(`flash-${k}`);
     }
-    expect(names).toHaveLength(keys.length * 3);
+    expect(whole).toHaveLength(keys.length * 3);
+    if (B.of === '') expect(names).toHaveLength(whole.length);
+  });
+
+  it.skipIf(B.of === '')('holds, as an elite, the head of every key as a layer of its own, cut by code from that key (ENEMIES-animation.md l.32)', () => {
+    const crest = read<{ still: string[]; heads: Record<string, [number, number, number, number]> }>('crest.json');
+    const keys = Object.keys(index.keys);
+    expect(Object.keys(crest.heads).sort()).toEqual(keys.slice().sort());
+    const { width, height } = index.canvas;
+    for (const [k, [cx, cy, rx, ry]] of Object.entries(crest.heads)) {
+      // the oval lies on the canvas and over the key's own box
+      expect(cx - rx, k).toBeGreaterThan(0);
+      expect(cy - ry, k).toBeGreaterThan(0);
+      expect(cx + rx, k).toBeLessThan(width);
+      expect(cy + ry, k).toBeLessThan(height);
+      const [x, y, w, h] = index.keys[k]!.box;
+      expect(cx, k).toBeGreaterThan(x);
+      expect(cx, k).toBeLessThan(x + w);
+      expect(cy, k).toBeGreaterThan(y);
+      expect(cy, k).toBeLessThan(y + h);
+    }
+    const layer = new Map(part.frames.filter((f) => f.file.startsWith('crest/')).map((f) => [f.name, f] as const));
+    const from = new Map(part.frames.map((f) => [f.name, (f as { from?: string }).from] as const));
+    const kinds = ['nohead', 'head', 'flash-nohead', 'flash-head'];
+    let count = 0;
+    for (const k of keys) {
+      for (const kind of kinds) {
+        const f = layer.get(`${kind}-${k}`);
+        // a key the head never travels from holds its head alone: where the head of the key before goes to
+        if (kind !== 'head' && crest.still.includes(k)) { expect(f, `${kind}-${k}`).toBeUndefined(); continue; }
+        expect(f, `${kind}-${k}`).toBeDefined();
+        expect(f!.file).toBe(`crest/${kind}/${k}.png`);
+        // the same untouched file of the tool as the key it is cut from
+        expect(from.get(`${kind}-${k}`), `${kind}-${k}`).toBe(from.get(k));
+        expect(from.get(k), k).toMatch(/^original\//);
+        count++;
+      }
+    }
+    expect(layer.size).toBe(count);
+    // `still` is what the clips say: the keys a pose never travels from (clip.ts), and no other
+    const body = regularBody(B.look, B.part, true);
+    const travels = new Set<string>();
+    const card = [...body.clips.attacks.values()][0]!;
+    const span = card.times.tell + card.times.strike + card.times.recovery;
+    const see = (at: Parameters<typeof poseAt>[1], now: number): void => {
+      const pose = poseAt(body.clips, at, now);
+      if (pose.toward !== undefined) travels.add(frameOf(pose));
+    };
+    for (let t = 0; t <= span * STEPS; t++) {
+      const a = attackAt(card, t / STEPS);
+      if (a.state !== 'move') see({ id: 0, state: a.state, until: t / STEPS + a.left }, t / STEPS);
+    }
+    for (let t = 0; t <= body.clips.move.ticks * STEPS; t++) see({ id: 0 }, t / STEPS);
+    for (let t = 0; t <= body.clips.idle.ticks * STEPS; t++) see({ id: 0, speed: 0 }, t / STEPS);
+    for (let t = 0; t < body.clips.hit.ticks * STEPS; t++) see({ id: 0, hitAt: 0 }, t / STEPS);
+    for (let t = 0; t < body.clips.arrival.ticks * STEPS; t++) see({ id: 0, since: 0 }, t / STEPS);
+    for (let t = 0; t <= body.clips.death.ticks * STEPS; t++) see({ id: 0, deadAt: 0 }, t / STEPS);
+    expect(keys.filter((k) => !travels.has(k)).sort()).toEqual(crest.still.slice().sort());
   });
 
   it('cuts every key from a sheet of the tool that stands untouched beside it', () => {

@@ -27,7 +27,11 @@ export function momentOf(item: WorldItem): Moment {
 export interface RegularBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
-  /** The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`. */
+  /**
+   * The part of the sheets that holds its keys: frames are `<part>/<clip>-<n>`, `<part>/edge-...`, `<part>/flash-...`;
+   * of a body with a head of its own layer also `<part>/head-...`, `<part>/nohead-...` (each with its share of
+   * the outline pair) and the flash of both (assets-src/<part>/crest.py).
+   */
   readonly part: string;
   readonly clips: BodyClips;
   /** The drawn length in L its part is packed at: its class's, or the Elite's for an elite. */
@@ -50,7 +54,10 @@ export interface RegularBody {
  */
 export function regularBody(id: string, part: string, elite = false, veteran = false): RegularBody {
   const body = bodyOfPlan(id);
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true) : clipsOf(body, regularClipTable());
+  // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
+  // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
+  // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, regularClipTable());
   return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
 }
 
@@ -61,6 +68,30 @@ export function mixRgb(a: number, b: number, share: number): number {
 }
 /** A channel of a colour 0xRRGGBB: its mask and where red and green stand. The layout of a colour, not numbers of the game. */
 const BYTE = 0xff, RED_SHIFT = 16, GREEN_SHIFT = 8;
+
+/** Where the middle of a frame lies from its anchor, in L of the picture's own space (x toward its facing, y down). */
+function middleOf(f: FrameFacts): readonly [number, number] {
+  return [(HALF - f.ax) * f.wL, (HALF - f.ay) * f.hL];
+}
+const HALF = 1 / 2;
+
+/**
+ * How far the head of the key `key` stands from its place in the key at this moment of its travel toward the
+ * frame `toward`, in L of the picture's own space; null where the head stands in its key or the part has no
+ * head of its own for either frame. The way is the straight line between the middles of the two heads, no
+ * turn, and no longer than `capL`: a head that would have to go farther goes that far and the key's cut
+ * carries the rest.
+ */
+export function headShift(part: string, key: string, toward: string | undefined, travel: number | undefined, frames: FrameBook, capL: number): readonly [number, number] | null {
+  if (toward === undefined || travel === undefined || travel <= 0) return null;
+  const here = frames(`${part}/head-${key}`), there = frames(`${part}/head-${toward}`);
+  if (!here || !there || !frames(`${part}/nohead-${key}`)) return null;
+  const a = middleOf(here), b = middleOf(there);
+  const dx = b[0] - a[0], dy = b[1] - a[1], far = Math.hypot(dx, dy);
+  if (!(far > 0)) return null;
+  const k = far > capL ? (capL / far) * travel : travel;
+  return [dx * k, dy * k];
+}
 
 /** The turn: the rim's line is the body's own shape laid this many times round it, a step of the turn apart. */
 const TURN = 2 * Math.PI;
@@ -95,6 +126,11 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     ] : []),
     ...(rim ? [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }] : []),
   ];
+  // PICK (game-plan/ENEMIES-animation.md l.71, of the small motion: `The amplitude stays under the squash limit
+  // enemy_squash_height_share`; the plan gives a layer's travel no length of its own): the head travels no
+  // farther from its place in a key than the squash limit's share of the body's drawn length, so that it never
+  // leaves its neck (the body under it is closed by code, not painted).
+  const headCapL = body.drawnL * body.clips.motion.squashShare;
   return (item: WorldItem, sink: WorldSink): void => {
     const pose = poseAt(body.clips, momentOf(item), sink.now ?? 0);
     const key = frameOf(pose);
@@ -108,7 +144,22 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * shadowShare * scale, shadow.hL * shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
-    const w = f.wL * scale * item.facing, h = f.hL * scale * (1 + pose.squash), rot = pose.tilt * item.facing;
+    const rot = pose.tilt * item.facing;
+    // A body that fades is drawn whole: a head laid over its closed neck would show the neck through it.
+    const shift = alpha >= 1 ? headShift(body.part, key, pose.toward, pose.travel, frames, headCapL) : null;
+    // One picture of the key, moved by (sx, sy) L of the picture's own space: it moves by its anchor, so the
+    // facing's mirror, the squash and the lean take a moved head with the body.
+    const one = (name: string, x: number, y: number, rgb: number, a: number, sx = 0, sy = 0): void => {
+      const p = frames(`${body.part}/${name}`);
+      if (p) sink.picture(`${body.part}/${name}`, x, y, p.wL * scale * item.facing, p.hL * scale * (1 + pose.squash), rot, rgb, a, p.ax - sx / p.wL, p.ay - sy / p.hL);
+    };
+    // One layer of the key (`kind` empty, `edge-` or `flash-`): the whole key's, or, while the head travels,
+    // what stays and the head moved by its shift.
+    const lay = (kind: string, x: number, y: number, rgb: number, a: number): void => {
+      if (!shift) { one(`${kind}${key}`, x, y, rgb, a); return; }
+      one(`${kind}nohead-${key}`, x, y, rgb, a);
+      one(`${kind}head-${key}`, x, y, rgb, a, shift[0], shift[1]);
+    };
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -124,18 +175,18 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
           // its whole width would stand as a black band wider than any line of the picture and then drop
           // at one tick (seen on the strips of Dec 3, 4:20 AM MT).
           const r = look.darkOutsideL * scale + (pixelL > 0 ? line.px * pixelL : line.l * scale) * (1 - dark);
-          for (const [dx, dy] of RIM_ROUND) {
-            sink.picture(`${body.part}/flash-${key}`, item.x + dx * r, item.y + dy * r, shape.wL * scale * item.facing, shape.hL * scale * (1 + pose.squash), rot, rgb, 1, shape.ax, shape.ay);
-          }
+          for (const [dx, dy] of RIM_ROUND) lay('flash-', item.x + dx * r, item.y + dy * r, rgb, 1);
         }
       }
     }
-    sink.picture(`${body.part}/${key}`, item.x, item.y, w, h, rot, WHITE, alpha, f.ax, f.ay);
-    const edge = frames(`${body.part}/edge-${key}`);
-    if (edge) sink.picture(`${body.part}/edge-${key}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * (1 + pose.squash), rot, WHITE, alpha, edge.ax, edge.ay);
-    if ((item.flags & FLAG.flash) !== 0) {
-      const flash = frames(`${body.part}/flash-${key}`);
-      if (flash) sink.picture(`${body.part}/flash-${key}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * (1 + pose.squash), rot, WHITE, alpha, flash.ax, flash.ay);
+    if (!shift) {
+      lay('', item.x, item.y, WHITE, alpha);
+      lay('edge-', item.x, item.y, WHITE, alpha);
+    } else {
+      // what stays, then the head over it: each holds its own share of the outline pair (crest.py)
+      one(`nohead-${key}`, item.x, item.y, WHITE, alpha);
+      one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
     }
+    if ((item.flags & FLAG.flash) !== 0) lay('flash-', item.x, item.y, WHITE, alpha);
   };
 }

@@ -18,7 +18,9 @@ The elite of a body is that body at the Elite class's drawn length (game-plan/BA
   4. writes part.json: the regular's, with this part's name, the form `elite`, the Elite's length, read from
      the plan's table and never typed, and the frames and sets of the keys it holds;
   5. runs the regular's own derive.py on this folder, so that edge/ holds the outline pair at the plan's widths
-     in L at THIS size (LR323: world sizes, so a thinner share of a larger body) and flash/ the white shape.
+     in L at THIS size (LR323: world sizes, so a thinner share of a larger body) and flash/ the white shape;
+  6. runs crest.py where crest.json stands: the head of each key cut as a layer of its own (ENEMIES-animation.md
+     l.32, `plus head or crest`), into crest/, with its frames in part.json and its files in marks.json.
 A copy and not a path into the regular's folder: the sheets' packer (pipeline/art/pack.mjs) takes a frame's file
 and its `from` only from inside the part's own folder. Git keeps one blob for both.
 """
@@ -143,6 +145,11 @@ def main():
     with open(marks_path, 'w') as f:
         json.dump(marks, f, indent=1)
         f.write('\n')
+    if os.path.exists(os.path.join(HERE, 'crest.json')):
+        crest = importlib.util.spec_from_file_location('crest', os.path.join(HERE, 'crest.py'))
+        mod = importlib.util.module_from_spec(crest)
+        crest.loader.exec_module(mod)
+        mod.main()
     print(f'{NAME}: {len(names)} keys at {length} L ({FEEL} l.{line}): {len(shared)} of assets-src/{regular}, {len(names) - len(shared)} its own ({", ".join(sorted(own["sheets"])) or "none"})')
 
 

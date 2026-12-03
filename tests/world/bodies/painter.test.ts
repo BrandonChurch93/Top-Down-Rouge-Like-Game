@@ -227,6 +227,91 @@ describe('the painter of a regular painted body', () => {
     expect(own.length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
   });
 
+  it('moves an elite\'s head as a layer of its own between keys: eased by the tick, no farther than the squash limit, the same in a replay', () => {
+    const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
+    const elite = regularBody(ELITE.id, ELITE.part, true);
+    expect(elite.clips.layered).toBe(true);
+    expect(body.clips.layered).toBe(false);
+    // a book whose heads stand `step` L farther along the facing with each key of a clip, and as far down
+    const HEAD = { wL: 0.4, hL: 0.5 };
+    const book = (step: number): FrameBook => (name) => {
+      const m = /\/(?:flash-)?head-[a-z]+-(\d+)$/.exec(name);
+      return m ? { ...HEAD, ax: 0.5 - (Number(m[1]) * step) / HEAD.wL, ay: 0.5 - (Number(m[1]) * step) / HEAD.hL } : { wL: 1, hL: 2, ax: 0.5, ay: 0.9 };
+    };
+    const move = elite.clips.move, half = (move.starts[0]! + move.starts[1]!) / 2;
+    const p = (n: string): string => `${ELITE.part}/${n}`;
+    const capL = drawnLengthL('Elite') * codeMotionOfRegular().squashShare;
+    const near = capL / 4;
+    // on the tick a key begins the head stands in its key: the whole key, as a body with no layer
+    const rest = sink(0);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), rest.sink);
+    expect(rest.laid.slice(-2).map((l) => l.frame)).toEqual([p('move-1'), p('edge-move-1')]);
+    expect(rest.laid.some((l) => l.frame.includes('head-'))).toBe(false);
+    // half way through the key: what stays, then the head over it, moved (each holds its share of the outline pair)
+    const mid = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), mid.sink);
+    expect(mid.laid.slice(-2).map((l) => l.frame)).toEqual([p('nohead-move-1'), p('head-move-1')]);
+    const rings = mid.laid.slice(1, -2);
+    expect(rings.length).toBeGreaterThanOrEqual(32);
+    rings.forEach((l, i) => expect(l.frame).toBe(i % 2 === 0 ? p('flash-nohead-move-1') : p('flash-head-move-1')));
+    const moved = (laid: Laid[], frame: string): [number, number] => {
+      const l = laid.filter((x) => x.frame === frame).at(-1)!, home = book(near)(frame)!;
+      // the head moves by its anchor: the shift in L of the picture's own space
+      return [(home.ax - l.ax!) * home.wL, (home.ay - l.ay!) * home.hL];
+    };
+    // `ease-in-out` is half gone at half the time; the way is the whole way to the next key's head
+    // (to the 6th place: the easing is found by bisection, clip.ts)
+    for (const f of ['head-move-1', 'flash-head-move-1']) {
+      expect(moved(mid.laid, p(f))[0], f).toBeCloseTo(near / 2, 6);
+      expect(moved(mid.laid, p(f))[1], f).toBeCloseTo(near / 2, 6);
+    }
+    for (const l of mid.laid.slice(-2)) expect([l.x, l.y, l.alpha]).toEqual([3, 4, 1]);
+    expect(moved(mid.laid, p('nohead-move-1'))).toEqual([0, 0]);
+    // it only goes forward within a key, and arrives where the next key's head stands
+    let before = 0;
+    for (let t = move.starts[0]!; t < move.starts[1]!; t += (move.starts[1]! - move.starts[0]!) / 16) {
+      const s = sink(t);
+      regularPainter(elite, book(near))(item({ form: 'elite' }), s.sink);
+      const at = t === move.starts[0]! ? 0 : moved(s.laid, p('head-move-1'))[0];
+      expect(at).toBeGreaterThanOrEqual(before);
+      expect(at).toBeLessThanOrEqual(near + 1e-12);
+      before = at;
+    }
+    expect(before).toBeGreaterThan(near * 0.9);
+    // a head that would go farther than the limit goes the limit's length and no more
+    for (const share of [1 / 4, 1 / 2, 15 / 16]) {
+      const far = sink(move.starts[0]! + (move.starts[1]! - move.starts[0]!) * share);
+      regularPainter(elite, book(capL * 4))(item({ form: 'elite' }), far.sink);
+      const l = far.laid.filter((x) => x.frame === p('head-move-1')).at(-1)!, home = book(capL * 4)(p('head-move-1'))!;
+      const went = Math.hypot((home.ax - l.ax!) * home.wL, (home.ay - l.ay!) * home.hL);
+      expect(went).toBeLessThanOrEqual(capL + 1e-12);
+      if (share === 1 / 2) expect(went).toBeCloseTo(capL / 2, 6);
+    }
+    // the same moment lays the same parts, live or in a replay; a mirrored body mirrors the head with it
+    const again = sink(half), left = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite' }), again.sink);
+    regularPainter(elite, book(near))(item({ form: 'elite', facing: -1 }), left.sink);
+    expect(again.laid).toEqual(mid.laid);
+    expect(left.laid.at(-1)!.sx).toBe(-mid.laid.at(-1)!.sx);
+    expect(left.laid.at(-1)!.ax).toBe(mid.laid.at(-1)!.ax);
+    // a fading body is drawn whole, and so is a body of a part with no head of its own
+    const fading = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite', flags: FLAG.untargetable }), fading.sink);
+    expect(fading.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, p('move-1'), p('edge-move-1')]);
+    const none = sink(half);
+    regularPainter(elite, (name) => (name.includes('head-') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 0.9 }))(item({ form: 'elite' }), none.sink);
+    expect(none.laid.slice(-2).map((l) => l.frame)).toEqual([p('move-1'), p('edge-move-1')]);
+    // a hit's flash covers both layers
+    const flash = sink(half);
+    regularPainter(elite, book(near))(item({ form: 'elite', flags: FLAG.flash }), flash.sink);
+    expect(flash.laid.slice(-2).map((l) => l.frame)).toEqual([p('flash-nohead-move-1'), p('flash-head-move-1')]);
+    // the last key of a tell is held and left by a cut: the head stands in it (ENEMIES-animation.md l.50, l.55)
+    const card = [...elite.clips.attacks.values()][0]!;
+    const hold = sink(card.times.tell - 1);
+    regularPainter(elite, book(near))(item({ form: 'elite', ...({ state: 'tell', until: card.times.tell } as object) }), hold.sink);
+    expect(hold.laid.some((l) => l.frame.includes('head-'))).toBe(false);
+  });
+
   it('reads the plan\'s lines as they stand in game-plan/ today', () => {
     expect((read() as { values: unknown }).values).toEqual(kept.values);
   });

@@ -147,6 +147,16 @@ try {
         death: [...clips.deathStarts.map((s, k) => ({ death: (s + (k + 1 < clips.deathStarts.length ? clips.deathStarts[k + 1] : clips.death)) / 2 })).slice(0, elite ? -1 : undefined), ...(elite ? [0, 1 / 6, 1 / 3, 1 / 2, 3 / 4].map((q) => ({ death: clips.deathStarts.at(-1) + (clips.death - clips.deathStarts.at(-1)) * q })) : [])],
         rest: [{ idle: clips.idle / 4 }, { idle: (clips.idle * 3) / 4 }, { arrival: clips.arrival / 6 }, { arrival: clips.arrival / 2 }, { arrival: (clips.arrival * 5) / 6 }, { hit: 0 }, { hit: clips.hit * 0.75 }, { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
       };
+      // an elite's head on its own layer (the crest): the first key of the walk from its first tick to its
+      // last and the second key's first tick; then the same of the tell's first key and of the strike's
+      const through = (make, from, to) => [0, 1 / 4, 1 / 2, 3 / 4, 31 / 32].map((q) => make(from + (to - from) * q)).concat([make(to)]);
+      if (elite) {
+        strips.crest = [
+          ...through((t) => ({ walk: t }), 0, clips.move / 4),
+          ...through((t) => ({ hook: t }), hook.keys.windup[0], hook.keys.windup[1]),
+          ...through((t) => ({ hook: hook.tell + t }), hook.keys.strike[0], hook.keys.strike[1]),
+        ];
+      }
       for (const [label, moments] of Object.entries(strips)) {
         // an elite's strips: 100 percent and 300 percent (the rim's own proof), a regular's 100 and 400
         for (const zoom of elite ? [1, 3] : [1, 4]) {
