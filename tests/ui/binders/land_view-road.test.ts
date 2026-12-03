@@ -90,6 +90,10 @@ describe('the road of the Land view', () => {
     expect(press(NEW, START)).toEqual({ kind: 'open', view: NEW, screen: OPENS.loadout, with: { level: levelName(NEW.land, NEW.level) } });
     expect(BINDERS[OPENS.loadout]).toBeDefined();
     expect(press({ ...NEW, level: ALL[ONE]! }, START)).toBeNull();
+    // A level won picked again: START rides that level, not the level to win next.
+    const again: LandView = { ...NEW, cleared: [ALL[NONE]!], level: ALL[NONE]! };
+    expect(frontierOf(again)).toBe(ALL[ONE]);
+    expect(press(again, START)).toEqual({ kind: 'open', view: again, screen: OPENS.loadout, with: { level: levelName(again.land, ALL[NONE]!) } });
     for (const id of [...Object.keys(DEAD), 'menu.common.cancel']) expect(press(NEW, id)).toBeNull();
   });
   it('the view of an account: its wallet, the land the opener names or the land of the level to win next, its levels won, the pick kept while it is open', () => {
