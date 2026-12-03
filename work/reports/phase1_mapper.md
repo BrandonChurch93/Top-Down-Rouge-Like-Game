@@ -1,5 +1,36 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 5 on T26: the answers (Dec 3, 2026, 5:26 AM MT)
+
+Ordered by the lead at 5:17 AM MT: mail the 2.7 questions to their owners, one mail an owner, each with my pick; the lead's eleven in one mail; place the four points of BUILD-24 in rev 5. `work/OWED.md` on `agent/phase2-map`, rev `6f9ab845`, on the same main as rev 4 (`4d7e88cd`: no landing since). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
+
+### What it holds
+
+- 265 open rows of 307 ids (MEASURED by the script): nothing 112, another owner 67, the lead 46, not owed 20, CONTRACT 4 7, Brandon 7, UNKNOWN 4, the data 2. Closed 1 (O189, MEASURED on main by `git grep`), new 10 (O298 to O307), moved 30.
+- The lead's three answers: O268 is B's fill (O120 waits on it); the six rows of the composer are G2's (O70, O76, O79, O83, O86, O88), each with the line "not approved" until Brandon has seen the file; M9 over the boss, kit and lords' cards is four rows now (O187 J, O298 J2, O299 L1, O300 L2).
+- The owners' answers: ten mails went out at 5:19 to 5:20 AM MT (D, D2, F, G3, H, T1, J, V1, G, B), ten came back by 5:24 AM MT. Of rev 4's 31 UNKNOWN rows, 29 are placed and 2 stand (O138, O195: with the lead, each with my pick). Where an answer differed from my pick the row holds the answer: O192 (half built in ENEMIES 2), O50 (`Hand.died` is not built), O87 (`nameOf` is done; the lords' lore waits on DV17), O107 (the reading of rule 8's last line is owed, J's pick J2), O110 (four signatures not built), O222 (no gate line, not owed), O189 (closed).
+- BUILD-24: seven rows for its four points, a row an owner (O301 D, O302 F, O303 Q1, O304 Q3; O305 D2; O306 S1; O307 L2). Its text is in no file I can read: the rows hold the lead's words, and the gate line of five is UNKNOWN (asked of the lead in 2.7).
+
+### MEASURED
+
+- No whole test for this rev: main did not move, and since `4ed13699` (whole run 4:50 to 5:00 AM MT: 4,640 passed, 0 failed, 92 skipped, 11 todo; build 703 files) only `work/OWED.md` and this file moved (MEASURED by `git diff --stat`).
+- Two answers checked against main: `host.unlink(e, out)` at `src/sim/enemies/elites/play.ts` l.376 (O50); the seven screens of O189, each named in a binder.
+
+### Faults of mine
+
+- The ten mails to the owners say "5:22 AM MT" in their first line; the clock read 5:19 to 5:20 when they went. I wrote the time without reading it.
+- My mail to the lead of 5:09 AM MT said "five rows" of the composer and named six (set right in the mail of 5:21).
+
+### PICKS
+
+None in a file of the game. The picks mailed with the questions are in the rows as the answers left them; O175 (Brandon) and O143 (not owed) are placed by what the kit and the register say, before the lead's word on them.
+
+### NOT DONE
+
+- The answers are STATED by their senders; two were checked against main, the others not.
+- One new question is out and not answered: the frames half of determinism (O95), asked of I at 5:26 AM MT.
+- No report was read whole for rev 5; sections 2.5, 2.6, 4 and 5 are rev 4's.
+
 ## OWED rev 4 and ASKS rev 23 on T26 (Dec 3, 2026, 5:08 AM MT)
 
 Ordered by the lead at 3:32 AM MT (rev 4 after the landings: the order by name in 2.2; the UNKNOWN rows, each with its one question) and at 4:49 AM MT (T26 LANDED: "OWED rev 4 on this main: the owners' rows of CONTRACT 3 as they stand, R24 to R47 beside them"). `work/OWED.md` and `work/CONTRACT-3-ASKS.md` on `agent/phase2-map`, rev `2de657e8`, which holds main `4d7e88cd` (merge `751fa6e6`). `agent/parts` holds it by merge `4ed13699`; no file of PARTS moved (PARTS 4 `0e63f02` is on main). `src/data/MANIFEST.json` is not moved.
