@@ -89,7 +89,10 @@ and `packs.turn_right`; `packs.frame` takes a tap on a phone while a preview sta
   with their own page's boxes (PICK 8); the plinth's turning itself (the count is kept, nothing draws it).
 - Seam 8's two unproved halves; M12.16 (waits for the text file after T21 LANDED, with G); the wiring in
   files that exist (the door on Main, the Settings row, the run's hooks) after T21 LANDED.
-- `npm test` whole on this head.
+- (Done after this entry was written, 2:03 AM MT, MEASURED on 6b11724 = 6279b1f merged with main 3da2954:
+  `npm test` 173 files, 172 passed, 1 failed; 2302 tests, 2269 passed, 1 failed (M12.5), 32 skipped; tsc exit
+  0 inside it; `npm run build` exit 0. M12.13 since takes the reader's field `code`: a sheet of parts that
+  code made owes no original, as agreed with the tools agent at 1:59 AM MT.)
 
 ## Dec 3, 2026, 1:41 AM MT: after the lead's mail of 1:30 AM MT (not a finished rev: M12.5 is red until DV15 is on main)
 
