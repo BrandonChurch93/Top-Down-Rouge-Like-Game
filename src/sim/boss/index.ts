@@ -549,7 +549,7 @@ function hazardOf(state: State, own: BossOwn): Hazard | undefined {
 }
 
 /**
- * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152).
+ * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.153, the Origin line).
  * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
  */
 function front(boss: Enemy, aim: number): Vec {
@@ -1329,9 +1329,9 @@ function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
 
 /**
  * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle, as long as the card's reach. The
- * Hook's is from the body's front (l.152 "a lane, cone or line starts at the front edge of the boss's body").
+ * Hook's is from the body's front (l.153 "a lane, cone or line starts at the front edge of the boss's body").
  * PICK (ENEMIES-behaviours.md l.193, the Giant Shield Shove, "2.25 L long, 70-degree stationary Cone at the
- * body's feet", against ENEMIES-bosses.md l.152, the front edge, of which l.150 says "A card says so when it
+ * body's feet", against ENEMIES-bosses.md l.153, the front edge, of which l.150 says "A card says so when it
  * differs"): the Shove's fan is from the body's feet, its centre, as its card writes it and as the Giant
  * Cut-in's lane is. To undo: one word in fanFrom.
  */
