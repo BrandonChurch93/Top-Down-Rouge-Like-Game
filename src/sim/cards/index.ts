@@ -1,0 +1,236 @@
+// S7 of work/PHASE-1-MAP.md: experience and levels, the hand queue, the Level up hand and its four tools
+// (game-plan/GAME-PLAN-exact-rules.md, sections A to C; game-plan/BALANCE.md, section 7).
+//
+// Every hand is drawn through ctx.draw('levelUp', handNo, op, ...): op 0 is the first deal, and each Reroll
+// and each Banish refill takes the next op, so a hand shown again from the same state draws nothing new
+// (exact-rules H3). What the contract's HandOverlay does not name (which place a landed Hold took) is read
+// back from the hand's own stored deal in state.draws.levelUp.
+import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
+import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
+import type { Deal } from './hand';
+import { kindOf } from './pool';
+import { xpNeed } from './xp';
+
+/** The source word of Skip's credit: the one source that is not multiplied by the Experience gain (exact-rules C5). */
+export const SKIP_SOURCE = 'skip';
+
+/**
+ * The least Skip pays (exact-rules C5, l.41: "rounded down in the smallest XP unit and never less than 1"; LR234).
+ * PICK: the plan gives this floor no setting name (a fault of the plan, listed in the report), so it is named
+ * here, once, and the test reads it from here.
+ */
+export const SKIP_FLOOR_XP = 1;
+
+function hand(state: State): HandOverlay | null {
+  const overlay = state.run.overlay;
+  return overlay !== null && overlay.kind === 'hand' ? overlay : null;
+}
+
+/** Each new hand, reroll and refill starts the guard anew (exact-rules B5; card_input_delay_s). */
+function guard(state: State, ctx: Ctx): number {
+  return state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s'));
+}
+
+/** Exact-rules C3: a reserve that is no longer a legal pick is released and its charge comes back. */
+function checkHold(state: State): void {
+  const held = state.xp.held;
+  if (held === null || legalPicks(state).includes(held)) return;
+  state.xp.held = null;
+  state.charges.hold += 1;
+  const open = hand(state);
+  if (open) for (const card of open.cards) if (card.item === held) card.held = false;
+}
+
+function close(state: State): void {
+  state.run.overlay = null;
+}
+
+function noteLevel(state: State): void {
+  const list = state.stats.levelByMinute;
+  const minute = state.clock.minute;
+  // A minute with no level-up reads the level the rider held when it passed.
+  while (list.length < minute) list.push(list.length > 0 ? list[list.length - 1]! : state.xp.level - 1);
+  list[minute] = state.xp.level;
+}
+
+function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
+  if (!(amount > 0)) return;
+  // The Experience gain upgrade and Scholar's Crown apply to every source but Skip (BALANCE.md l.370; exact-rules C5).
+  const credit = source === SKIP_SOURCE ? amount : amount * state.build.derived.xpMult;
+  const xp = state.xp;
+  xp.current += credit;
+  ctx.emit({ type: 'xpGained', amount: credit, source });
+  // Exact-rules F4: after Clear the level still advances, but no hand is queued and pending ones are discarded.
+  const drafting = state.run.phase === 'live' && state.clock.held !== 'cleared';
+  while (xp.current >= xpNeed(xp.level)) {
+    const cost = xpNeed(xp.level);
+    xp.current -= cost;
+    xp.level += 1;
+    // PICK (exact-rules A4, B1: a queued hand "stores its level and the XP cost paid"): the level stored is the run level reached.
+    if (drafting) xp.handQueue.push({ level: xp.level, cost });
+    noteLevel(state);
+    ctx.emit({ type: 'levelEarned', level: xp.level });
+  }
+  if (!drafting) xp.handQueue.length = 0;
+}
+
+function grant(state: State, ctx: Ctx, item: DataId): void {
+  const slot = slotOf(state, item);
+  if (slot) {
+    if (!isRankTarget(state, slot)) throw new Error(`"${item}" can take no rank now: it is at rank_cap, not in base form, banished or closed (exact-rules A5)`);
+    slot.rank += 1;
+  } else {
+    if (!legalPicks(state).includes(item)) throw new Error(`"${item}" is no legal new item now: it is out of the pool, banished, closed, or its row is full (exact-rules A3)`);
+    const row = kindOf(item) === 'weapon' ? state.build.weapons : state.build.relics;
+    row.push({ item, rank: 1, form: 'base', since: state.clock.tick, own: {} });
+  }
+  ctx.modules.weapons.rebuild(state, ctx);
+  checkHold(state);
+}
+
+function openHand(state: State, ctx: Ctx): void {
+  const entry = state.xp.handQueue.shift();
+  if (!entry) return;
+  // Exact-rules B1, C3: the build, the Hold and the pool are read at opening; a reserve is validated just before.
+  checkHold(state);
+  const handNo = state.xp.handsShown + 1;
+  state.xp.handsShown = handNo;
+  const deal = ctx.draw<Deal>('levelUp', handNo, 0, (stream) => dealHand(state, stream, handNo));
+  // A Hold that landed is fulfilled: the charge stays spent and it is not held on for another hand.
+  if (deal.arrived !== null) state.xp.held = null;
+  const cards = withFallbacks(deal.items.map((item, i) => itemCard(state, item, item === deal.arrived, deal.guaranteed[i] === true)));
+  state.run.overlay = { kind: 'hand', handNo, level: entry.level, cost: entry.cost, cards, inputFrom: guard(state, ctx), banishAsk: null, op: 1 };
+  if (state.stats.firstCardTick < 0) state.stats.firstCardTick = state.clock.tick;
+  ctx.emit({ type: 'handOpened', handNo, cards: structuredClone(cards) });
+}
+
+function pick(state: State, ctx: Ctx, open: HandOverlay, position: number): void {
+  const card = open.cards[position];
+  if (!card) return;
+  close(state);
+  if (card.item !== null) {
+    // Exact-rules C3: picking the very item reserved in this hand releases the reserve and refunds its charge.
+    if (state.xp.held === card.item) {
+      state.xp.held = null;
+      state.charges.hold += 1;
+    }
+    grant(state, ctx, card.item);
+    state.stats.cards += 1;
+  } else if (card.kind === 'heal') {
+    // Exact-rules B3: full_build_heal of the current maximum health; the rider module caps it at the maximum.
+    ctx.modules.rider.heal(state, ctx, ctx.data.number('full_build_heal') * state.rider.maxHp, 'full_build_heal');
+  } else {
+    // The field credits it as collected gold, with the land's factor and the Gold gain (exact-rules B3, G3).
+    ctx.modules.field.addGold(state, ctx, ctx.data.number('full_build_gold'), 'full_build_gold');
+  }
+  ctx.emit({ type: 'handPicked', handNo: open.handNo, position, card: structuredClone(card) });
+  ctx.checkpoint('afterPick');
+}
+
+function skip(state: State, ctx: Ctx, open: HandOverlay): void {
+  // Exact-rules C1: a fallback-only hand takes no Skip; it asks for a fallback pick.
+  if (!open.cards.some((c) => c.item !== null)) return;
+  // Exact-rules C5, LR234: the hand's own paid cost times skip_xp_share, rounded down, never under 1.
+  const credit = Math.max(SKIP_FLOOR_XP, Math.floor(open.cost * ctx.data.number('skip_xp_share')));
+  close(state);
+  ctx.emit({ type: 'handSkipped', handNo: open.handNo, xp: credit });
+  gainXp(state, ctx, credit, SKIP_SOURCE);
+  ctx.checkpoint('afterPick');
+}
+
+function reroll(state: State, ctx: Ctx, open: HandOverlay): void {
+  if (state.charges.reroll <= 0 || !canReroll(state, open.cards, open.handNo)) return;
+  const items = ctx.draw<(DataId | null)[]>('levelUp', open.handNo, open.op, (stream) => rerollItems(state, stream, open.cards, open.handNo));
+  open.op += 1;
+  state.charges.reroll -= 1;
+  open.cards = open.cards.map((card, i) => (items[i] === card.item || items[i] == null ? card : itemCard(state, items[i]!, false, card.guaranteed)));
+  open.inputFrom = guard(state, ctx);
+  ctx.emit({ type: 'toolUsed', tool: 'reroll', handNo: open.handNo, position: null });
+  ctx.checkpoint('afterTool');
+}
+
+function hold(state: State, ctx: Ctx, open: HandOverlay, position: number): void {
+  const card = open.cards[position];
+  // Exact-rules C3: one displayed legal item, never a fallback; at most one reserve going out.
+  if (!card || card.item === null || state.charges.hold <= 0 || state.xp.held !== null) return;
+  state.charges.hold -= 1;
+  state.xp.held = card.item;
+  card.held = true;
+  ctx.emit({ type: 'toolUsed', tool: 'hold', handNo: open.handNo, position });
+  ctx.checkpoint('afterTool');
+}
+
+function banish(state: State, ctx: Ctx, open: HandOverlay, position: number): void {
+  const card = open.cards[position];
+  if (!card || card.item === null) return;
+  const item = card.item;
+  state.charges.banish -= 1;
+  state.build.banished.push(item);
+  // Exact-rules C4: a reserve made for a future hand is released and refunded; a Hold already delivered into this hand is not.
+  if (state.xp.held === item) {
+    state.xp.held = null;
+    state.charges.hold += 1;
+  }
+  const refill = ctx.draw<{ item: DataId | null; guaranteed: boolean }>('levelUp', open.handNo, open.op, (stream) => refillItem(state, stream, open.cards, card.guaranteed, open.handNo));
+  open.op += 1;
+  const next: HandCard[] = open.cards.slice();
+  if (refill.item !== null) next[position] = itemCard(state, refill.item, false, refill.guaranteed);
+  else next.splice(position, 1);
+  // With no legal item left the tail is built again with the distinct fallbacks, Heal then Gold.
+  open.cards = withFallbacks(next);
+  open.banishAsk = null;
+  open.inputFrom = guard(state, ctx);
+  ctx.emit({ type: 'toolUsed', tool: 'banish', handNo: open.handNo, position });
+  ctx.checkpoint('afterTool');
+}
+
+function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
+  const open = hand(state);
+  if (!open) return;
+  // Cancel returns to the same hand (exact-rules C6); it commits nothing, so the guard does not hold it.
+  if (input.type === 'cancel') {
+    open.banishAsk = null;
+    return;
+  }
+  // Exact-rules B5: nothing commits before the guard has run out.
+  if (state.run.gateTick < open.inputFrom) return;
+  if (open.banishAsk !== null) {
+    // Exact-rules C4, C6: while the confirm stands, only its own two buttons act.
+    if (input.type === 'confirm') banish(state, ctx, open, open.banishAsk);
+    return;
+  }
+  switch (input.type) {
+    case 'pick':
+      pick(state, ctx, open, input.position);
+      return;
+    case 'skip':
+      skip(state, ctx, open);
+      return;
+    case 'reroll':
+      reroll(state, ctx, open);
+      return;
+    case 'hold':
+      hold(state, ctx, open, input.position);
+      return;
+    case 'banish': {
+      // Exact-rules C4: one displayed legal item, never a fallback; it asks for a confirm first.
+      const card = open.cards[input.position];
+      if (card && card.item !== null && state.charges.banish > 0) open.banishAsk = input.position;
+      return;
+    }
+    default:
+      return;
+  }
+}
+
+export const cards: CardsModule = {
+  init() {},
+  openHand,
+  overlayInput,
+  gainXp,
+  xpForNextLevel: (state) => xpNeed(state.xp.level),
+  legalRanks(state) {
+    return [...state.build.weapons, ...state.build.relics].filter((slot) => isRankTarget(state, slot)).map((slot) => slot.item);
+  },
+  grant,
+};
