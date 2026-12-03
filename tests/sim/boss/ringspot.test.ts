@@ -107,8 +107,37 @@ function reachSpots(knight: Vec, reach: number, step: number): Vec[] {
 }
 
 describe("the ring's slide off the solid props at its lock (ENEMIES-bosses.md l.78, l.165; LR71; the lead's pick of Dec 3, 2026, 12:13 AM MT)", () => {
-  it('the slide stands behind one named switch of the module, on', () => {
-    expect(RING_SLIDES_OFF_PROPS).toBe(true);
+  // The lead's ruling of Dec 3, 2026, 12:56 AM MT: the switch is off for t21 and on again with t22 (the spot
+  // offered through the warning). The tests that ask for the slide in a fight run only with the switch on;
+  // with it off the one below runs in their place. The tests of ringSpot itself run either way.
+  const slides = it.runIf(RING_SLIDES_OFF_PROPS);
+  const stays = it.runIf(!RING_SLIDES_OFF_PROPS);
+
+  it('the slide stands behind one named switch of the module', () => {
+    expect(typeof RING_SLIDES_OFF_PROPS).toBe('boolean');
+  });
+
+  stays('with the switch off, in the fight the ring locks round the knight where he is, a prop at its wall or not, and nothing is moved', () => {
+    for (const fight of [0, 1]) {
+      for (let k = 0; k < 8; k++) {
+        const f = bossFixture();
+        const { r, clear, keep } = widths(f);
+        warn(f, fight);
+        const knight = { ...f.state.rider.pos };
+        const solids = [put(medium, at(knight, (k * Math.PI) / 4, r))];
+        f.state.field.solids = solids;
+        const before = JSON.stringify(solids);
+        until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
+        const ring = f.state.boss!.ring!;
+        // The spot the slide would take is another one: the test bites when the switch is on.
+        expect(away(ringSpot(solids, knight, r, clear, keep), knight)).toBeGreaterThan(0);
+        expect({ x: ring.x, y: ring.y }).toEqual(knight);
+        expect(f.state.rider.pos).toEqual(knight);
+        expect(JSON.stringify(f.state.field.solids)).toBe(before);
+        expect(ring.locked).toBe(true);
+        expect(events(f, 'ringLocked').length).toBe(1);
+      }
+    }
   });
 
   it('with no prop, with a prop wholly outside the wall, and with a prop inside way_out_clear_L or more from the wall, the ring locks round the knight where he is', () => {
@@ -193,7 +222,7 @@ describe("the ring's slide off the solid props at its lock (ENEMIES-bosses.md l.
     expect(got).toBeLessThan(pockets(solids, knight, r, clear));
   });
 
-  it('in the fight: the ring locks at the spot, the knight and the props stay where they are, the boss enters inside the wall boss_entry_min_L or more from the knight on its marker\'s side', () => {
+  slides('in the fight: the ring locks at the spot, the knight and the props stay where they are, the boss enters inside the wall boss_entry_min_L or more from the knight on its marker\'s side', () => {
     for (const fight of [0, 1]) {
       for (let k = 0; k < 8; k++) {
         const f = bossFixture();
@@ -220,7 +249,7 @@ describe("the ring's slide off the solid props at its lock (ENEMIES-bosses.md l.
     }
   });
 
-  it("the props it slides off are the field's own of the place where the field gives them: asked round the knight as far as a wall in the slide's reach could meet one", () => {
+  slides("the props it slides off are the field's own of the place where the field gives them: asked round the knight as far as a wall in the slide's reach could meet one", () => {
     const f = bossFixture();
     const { r, clear, keep } = widths(f);
     const asked: { pos: Vec; reach: number }[] = [];
@@ -327,5 +356,22 @@ describe("the boss's own body blocks the way out (ENEMIES-bosses.md l.144, l.145
     lock(f, { x: ring.x, y: ring.y }, at(ring, 1, b.radius + f.data.number('rider_body_radius_L')));
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('hook');
+  });
+
+  it('a knight the ring\'s wall holds inside the giant\'s body is told the Hook: the body blocks by the part of it he is not in (measured with the rider\'s soft shove, the Ogre at the wall, tick 1163)', () => {
+    for (const k of [0, 1, 2, 3, 4, 5, 6, 7]) {
+      const f = giantBeforeHook();
+      const ring = f.state.boss!.ring!;
+      const b = bossBody(f);
+      const body = f.data.number('rider_body_radius_L');
+      const a = (k * Math.PI) / 4;
+      // The giant's edge on the wall, the knight's edge on the wall beside its middle: he stands in its body.
+      const giant = at(ring, a, ring.r - b.radius);
+      const knight = at(ring, a, ring.r - body);
+      expect(away(giant, knight)).toBeLessThan(b.radius);
+      lock(f, giant, knight);
+      expect(own(f).phase).toBe('tell');
+      expect(own(f).attack).toBe('hook');
+    }
   });
 });
