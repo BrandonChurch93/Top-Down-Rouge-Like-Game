@@ -44,6 +44,13 @@ export interface KitPart {
   fixed?: boolean;
   /** A bar track's groove, or an art well's floor: px in from the left, the top, the right and the bottom of the picture (research/round7/compose/SCHEMA.md l.545). */
   well?: [number, number, number, number];
+  /**
+   * The well's own shape (SCHEMA.md l.544, "a bar fill cut to the shape of its track's well"; l.545, how the tool
+   * reads it on the track's picture): a picture of the pack with the size, the caps and the bleed of the part's
+   * own, white where the well is and clear elsewhere. The painter lays it as it lays the track and shows a fill
+   * only inside it. Without it a fill lies in the well's box (`well`).
+   */
+  well_mask?: string;
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
@@ -118,6 +125,7 @@ function faultOf(row: unknown): string | null {
   if (row.kind === 'plate' && !isPair(row.caps)) return 'is a plate with no caps';
   if (row.states !== undefined && !(isObject(row.states) && Object.values(row.states).every((s) => typeof s === 'string'))) return 'gives states that are no names';
   if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
+  if (row.well_mask !== undefined && !isFile(row.well_mask)) return 'names a well shape that is no file of the pack';
   if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
   return null;
 }
@@ -406,8 +414,20 @@ export function wellOf(register: KitRegister, piece: Piece | undefined, rect: Re
 }
 
 /** Every address the register's pictures are loaded from, each once. */
+/**
+ * The shape of a track's well as the painter lays it over the track drawn in `rect`: the track's own laying with
+ * the well shape's picture in place of the track's, or null where the register gives the track no shape.
+ */
+export function wellShape(register: KitRegister, piece: Piece | undefined, rect: Rect): Exclude<Laid, { kind: 'stand_in' | 'tiles' }> | null {
+  if (piece === undefined) return null;
+  const mask = rowOf(register, piece)?.row.well_mask;
+  const laid = lay(register, piece, rect);
+  if (mask === undefined || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
+  return { ...laid, address: addressOf(mask) };
+}
+
 export function addressesOf(register: KitRegister): string[] {
-  return [...new Set(Object.values(register.parts).map((row) => addressOf(row.file)))].sort();
+  return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
