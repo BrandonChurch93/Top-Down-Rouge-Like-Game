@@ -47,6 +47,16 @@ export interface PageView {
   notice: PackNotice | null;
   /** The thing in focus, by its place among what the pack gives. */
   selected: number;
+  /**
+   * The two phones (PACKS.md section 5, the composed `thing_tapped` and `thing_in_focus`): the thing selected is
+   * shown by the preview in the picture's own box, from a tap or the focus on a tile until the focus leaves the
+   * tiles (touch: until the frame is tapped). The iPad and the computer show the preview always.
+   */
+  shown: boolean;
+  /** The control the focus stands on with keys or a controller; null with touch or a pointer. */
+  focus: string | null;
+  /** The turns asked of the preview's plinth since the thing was selected: one more for each turn right, one fewer for each turn left. */
+  turns: number;
 }
 export type View = ListView | PageView;
 
@@ -57,6 +67,8 @@ export const CONTROL = {
   tryAgain: 'packs.try_again',
   buy: 'packs.buy',
   frame: 'packs.frame',
+  turnLeft: 'packs.turn_left',
+  turnRight: 'packs.turn_right',
   card: (pack: string): string => `packs.card.${pack}`,
   thing: (thing: string): string => `packs.thing.${thing}`,
 } as const;

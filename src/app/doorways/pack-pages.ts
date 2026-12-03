@@ -51,6 +51,12 @@ export interface PackPages {
   focusOrder(family: Family, textPct: number): Promise<readonly string[]>;
   /** A press on a control of the page that stands, by its id. Answers whether anything was taken. */
   act(control: string): boolean;
+  /**
+   * Where the focus stands with keys or a controller, by the control's id (one of `focusOrder`); null when the
+   * player goes on by touch or a pointer. The page shows the legend and the focus by it, and on the two phones
+   * the preview of a thing in focus (PACKS.md section 5).
+   */
+  focus(control: string | null): void;
   /** Back on the page that stands: a pack's page to the list, the list to Main (the pages close). */
   back(): void;
 

@@ -315,16 +315,85 @@ function graftPackParts(top: El[], from: El[]): void {
   }
 }
 
+/** The composed pages of a preview and of the keys: a thing tapped, a thing in focus, the page opened with keys or a controller. */
+const ARRANGED = { tapped: 'thing_tapped', focus: 'thing_in_focus', keys: 'opened_with_controller' } as const;
+const PREVIEW_ART = 'preview art ';
+/** What stands with a look on its plinth and not with a weapon in its medallion. */
+const OF_THE_PLINTH = ['plinth', 'Turn left', 'Turn right', 'turn cap '] as const;
+const TURN: Readonly<Record<string, string>> = { 'Turn left': CONTROL.turnLeft, 'Turn right': CONTROL.turnRight };
+const WEAPON = 'menu.packs.kind_weapon';
+
+/**
+ * The composed page a pack's page is laid over when a preview or the keys ask another than the action's own,
+ * or null. PICK (PACKS.md section 5, "The thing in focus is shown by the Store's own preview, where its kind
+ * has one"; the composed pages' PROPOSAL of the preview: "the medallion for a weapon, the figure on its
+ * turning plinth for a look"): a weapon stands in the medallion and every other kind on the plinth, for the
+ * composed pages show a weapon and an armour and the Store's own screen is not laid yet. PICK (the same
+ * PROPOSAL, "a thing tapped or focused is shown by the Store's preview in the picture's own box"): no composed
+ * page shows a notice with a preview or with the keys' legend, so while a notice stands the page is laid as
+ * its action's own page.
+ */
+function arranged(view: PageView, rest: El[]): string | null {
+  if (view.notice !== null) return null;
+  const room = rest.some((el) => el.name.startsWith(PREVIEW_ART)); // the iPad and the computer: the preview stands always
+  const thing = view.pack.gives[view.selected];
+  const look = thing !== undefined && kindKey(thing) !== WEAPON;
+  const preview = room ? look : view.shown && thing !== undefined;
+  if (view.focus !== null) return preview ? ARRANGED.focus : ARRANGED.keys;
+  return preview ? ARRANGED.tapped : null;
+}
+
+/**
+ * The action's place of one composed page, put on another: what the action's own page (`rest`) holds that the
+ * plain price page does not is laid in, moved as the price button moved, and what it lacks is taken out.
+ * The dim, the store's sheet and a notice are not of the action's place and stay where they were composed.
+ */
+function actionOnto(top: El[], rest: El[], plain: El[]): void {
+  const names = (els: El[]): Set<string> => new Set(els.map((el) => el.name));
+  const [inRest, inPlain] = [names(rest), names(plain)];
+  const was = plain.find((el) => el.name === 'price');
+  const now = top.find((el) => el.name === 'price');
+  if (!was || !now) return;
+  const [dx, dy] = [boxOf(now)[0] - boxOf(was)[0], boxOf(now)[1] - boxOf(was)[1]];
+  const stays = (el: El): boolean => el.name === 'dim layer' || el.name === SHEET || el.name.startsWith('notice ');
+  const at = top.indexOf(now);
+  const added = rest.filter((el) => !inPlain.has(el.name)).map((el) => {
+    const copy = clone(el);
+    if (!stays(el)) { const [x, y, w, h] = boxOf(el); copy.box = [x + dx, y + dy, w, h]; }
+    return copy;
+  });
+  top.splice(at + 1, 0, ...added);
+  for (const el of [...top]) if (inPlain.has(el.name) && !inRest.has(el.name)) top.splice(top.indexOf(el), 1);
+}
+
 /**
  * A pack's page, laid: the composed page of the action that stands, with the pack's own parts on the boxes
- * of the composed page that shows this pack (`packPartsFor`), its tiles on that page's grid.
+ * of the composed page that shows this pack (`packPartsFor`), its tiles on that page's grid. Where a preview
+ * or the keys ask it, the composed page of that moment with the action's place laid on it (`arranged`).
  */
 export async function bindPage(view: PageView, family: Family, textPct: number, sheetStandIn: boolean): Promise<LayoutFile> {
-  const file = clone(await loadPackLayout(PAGE, pageBase(view), family, textPct));
-  const top = file.elements as El[];
   const { pack, action } = view;
-  const parts = await packPartsFor(pack, top, family, textPct);
-  if (parts !== null) graftPackParts(top, parts);
+  const base = pageBase(view);
+  let file = clone(await loadPackLayout(PAGE, base, family, textPct));
+  let top = file.elements as El[];
+  const moment = arranged(view, top);
+  if (moment === null) {
+    const parts = await packPartsFor(pack, top, family, textPct);
+    if (parts !== null) graftPackParts(top, parts);
+  } else {
+    // PICK (the same lines): the three composed pages of a preview and of the keys show Sample Pack A alone,
+    // so every pack is laid on their boxes, its tiles on their grid.
+    const rest = top;
+    file = clone(await loadPackLayout(PAGE, moment, family, textPct));
+    top = file.elements as El[];
+    if (base !== ACTION_MOMENT.price) actionOnto(top, rest, (await loadPackLayout(PAGE, ACTION_MOMENT.price, family, textPct)).elements as El[]);
+    const thing = pack.gives[view.selected];
+    // A weapon's medallion does not turn: on a page composed with the plinth, the plinth and its turns leave.
+    if (thing !== undefined && kindKey(thing) === WEAPON) {
+      for (const el of [...top]) if (OF_THE_PLINTH.some((n) => el.name.startsWith(n))) top.splice(top.indexOf(el), 1);
+    }
+    for (const el of top) { const turn = TURN[el.name]; if (turn !== undefined) el.control = turn; }
+  }
 
   const frame = named(top, 'card the pack');
   if (frame) frame.control = CONTROL.frame;
@@ -355,6 +424,11 @@ export async function bindPage(view: PageView, family: Family, textPct: number, 
 
   bindThings(top, pack, view.selected);
   await bindNotice(top, view.notice, family, textPct);
+  // The focus, with keys or a controller: on the one control it stands on.
+  for (const el of each(top)) {
+    delete el.focus;
+    if (view.focus !== null && el.control === view.focus) el.focus = true;
+  }
   bands(top);
   return file;
 }

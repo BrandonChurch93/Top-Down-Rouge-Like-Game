@@ -46,7 +46,7 @@ export function createPackPages(options: PackPagesOptions): PackPagesModel {
   const packs = inOrder(list);
   const byId = new Map(packs.map((p) => [p.id, p]));
 
-  let at: { page: 'list' } | { page: 'pack'; id: PackId; selected: number } | null = null;
+  let at: { page: 'list' } | { page: 'pack'; id: PackId; selected: number; shown: boolean; focus: string | null; turns: number } | null = null;
   let prices: Prices = { status: 'unasked', strings: {}, canPay: false };
   let buying: PackId | null = null;
   let notice: PackNotice | null = null;
@@ -108,7 +108,7 @@ export function createPackPages(options: PackPagesOptions): PackPagesModel {
       return v;
     }
     const pack = byId.get(at.id)!;
-    const v: PageView = { page: 'pack', pack, action: actionOf(pack), notice, selected: at.selected };
+    const v: PageView = { page: 'pack', pack, action: actionOf(pack), notice, selected: at.selected, shown: at.shown, focus: at.focus, turns: at.turns };
     return v;
   }
 
@@ -204,7 +204,7 @@ export function createPackPages(options: PackPagesOptions): PackPagesModel {
         const pack = packs.find((p) => CONTROL.card(p.id) === control);
         if (!pack) return false;
         // A card opens the pack's page. It never starts a purchase (PACKS.md section 4).
-        at = { page: 'pack', id: pack.id, selected: 0 };
+        at = { page: 'pack', id: pack.id, selected: 0, shown: false, focus: null, turns: 0 };
         notice = null;
         showNotices();
         return true;
@@ -217,10 +217,28 @@ export function createPackPages(options: PackPagesOptions): PackPagesModel {
         void run(() => buy(pack));
         return true;
       }
+      // The plinth's two turns (the composed `Turn left` and `Turn right`): the preview's own, counted here.
+      if (control === CONTROL.turnLeft || control === CONTROL.turnRight) {
+        at = { ...at, turns: at.turns + (control === CONTROL.turnRight ? 1 : -1) };
+        return true;
+      }
+      // The frame takes no press but one: on the two phones a tap on it puts the pack's picture back (PACKS.md section 5, the composed `thing_tapped`).
+      if (control === CONTROL.frame) {
+        if (!at.shown) return false;
+        at = { ...at, shown: false };
+        return true;
+      }
       const thing = pack.gives.findIndex((t) => CONTROL.thing(t) === control);
       if (thing < 0) return false;
-      at = { ...at, selected: thing };
+      at = { ...at, selected: thing, shown: true, turns: thing === at.selected ? at.turns : 0 };
       return true;
+    },
+    focus(control: string | null): void {
+      if (at?.page !== 'pack') return;
+      if (control === null) { at = { ...at, focus: null }; return; }
+      const thing = byId.get(at.id)!.gives.findIndex((t) => CONTROL.thing(t) === control);
+      // The preview stands while the focus is on a tile, and leaves with it.
+      at = thing < 0 ? { ...at, focus: control, shown: false } : { ...at, focus: control, selected: thing, shown: true, turns: thing === at.selected ? at.turns : 0 };
     },
     back,
 
