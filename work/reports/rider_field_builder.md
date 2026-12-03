@@ -2,6 +2,48 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 5:31 AM MT: B BARRIERS e53c2fbb and B C3 HAZARD 4485be55 (on B PILLARS 70cd7940, holds main 4d7e88cd)
+
+### B BARRIERS e53c2fbb: the field's raise and lower (Contract 3, S1)
+
+What it holds:
+- `src/sim/field/barriers.ts` (new): `raiseBarrier`, `lowerBarrier`, `barriersStep`. `src/sim/field/index.ts`: the module's `raise(state, ctx, ask)` and `lower(state, ctx, id)` (never absent on the built field), and `barriersStep` as the first thing of `cleanUp` (step 15), before the phase is asked: a barrier is taken off in the first tick at or past its `until`, whatever the run's phase.
+- A barrier is laid as asked, a copy of the shape; `ownerId`, `passUntilClear` and `stopsShots` are copied only where given (as the stub does). `state.field.barriers` stands in rising id order.
+- At the raise the gems, the coins and the pickups (marks, no radius) and the props (their radius) under it go to the nearest free place, by the field's own `freePlace`, which now counts the barriers.
+- With `passUntilClear` the field notes who overlaps it at the raise: the enemy ids in the list's order (a body's `radius`; a gone body is not noted), then `RIDER_PASSING` (his `rider_body_radius_L`). Step 15 takes out a body that is clear of it, gone or no longer in the list, and the knight once he is clear. Nobody is noted again.
+- `src/sim/field/solids.ts`, `solidsNear`: the live barriers within the reach, after the level's solids, in the order they stand (as the contract's `solidsOf`).
+- `src/sim/rider/index.ts`, `solidsAbout`: a barrier whose `passing` holds `RIDER_PASSING` does not hold him. Every other barrier holds him as a solid does, in the hit grace too (BALANCE-feel.md l.251: "never ... Sand Ridges"); one raised over him without the word puts him straight out on his next step (the slide off a solid, as it was).
+- Tests: `tests/sim/field/barriers.test.ts` (11), `tests/sim/rider/barriers.test.ts` (5), and the last skip of `tests/sim/field/pickups.test.ts` (l.189) opened and moved onto `field.raise`.
+
+MEASURED:
+- `npx tsc --noEmit`: clean. `npx vitest run tests/sim/field tests/sim/rider`: 30 files, 577 passed, 0 failed, 0 skipped.
+- Bite: with the rider's `passing` filter out, 1 of the 5 rider tests fails (the pass until clear); with `barriersStep` run only in the live phase, 1 of the 11 field tests fails (the `until` in the settling).
+- Whole run on e53c2fbb in the second clone (5:19 to 5:28 AM MT): `npm test` exit 1: 350 files, 349 passed, 1 failed; 4,701 passed, 1 failed, 90 skipped, 11 todo. `npm run build` exit 0 (703 files, 18,561,317 bytes). The one red is `tests/sim/boss/over-ride.test.ts` l.286, as on a1d037ad and 70cd7940 (the boss agent's; its mend is ae17e97c by the lead's mail of 5:17 AM MT).
+
+PICK (1, `src/sim/field/barriers.ts`): a barrier's id. The contract says whose it is ("no solid of the level and no other barrier of the run has it", `types.ts` l.923 to l.924) and not what it is. The ids fall from -1: a cell's solid has the cell's number, zero or more, and a pillar its place in the plan's order, so no id under zero is a solid's. The stub's ids rise from 1 and would meet the pillars' 1 to 7. The count is kept in `state.field.own.barriersLaid`, there only once a barrier was laid, so a run with none hashes as before. To undo: `nextId`.
+
+STATED, not mine: the enemies' own pass of a barrier (`Barrier.passing` holds their ids; the field writes it, their step reads it), the weapons' and the enemies' shots at `stopsShots`. UNKNOWN: whether any reader of `solidsNear` outside my folders wants the level's solids without the barriers (none failed in the whole run).
+
+### B C3 HAZARD 4485be55: the rider reads `effect`, `again` and `group` (Contract 3, H2 to H5; the lead's mail of 5:17 AM MT)
+
+What it holds (`src/sim/rider/words.ts`, new; read in `move` and `takeHits` of `src/sim/rider/index.ts`):
+- `effect`: a hazard with one never hurts: step 10 skips it. `'slow'`: in step 5 his speed is multiplied by the least `share` of the live slow patches his centre is in (the point test of the hazard's shape with no radius, at his place before the step); nothing is kept, so the tick he is out he rides at his own speed (ENEMIES-behaviours.md l.542).
+- `again`, read only where `once` is false. Absent: as before. `'overlap'`: one landed hit an overlap; armed again on the first tick on which no live hazard of that clock touches his hurt circle. `{ every }`: the next landing at the tick of the last plus `every`. The clock is the group's where the hazard has a group, else the hazard's own.
+- `group`: a landed hit of a hazard with a group spends every live `once` hazard of that number on that tick. With `groupUntil` the group stays spent while the tick is under it, and a `once` mark of that number is spent the first tick step 10 reads it, in its tell too. With none it stays spent while a live hazard carries the number (so a shot laid on the very tick the last carrier ended is still spent: the number is free from the first tick on which no live hazard carries it).
+- His memories are `rider.own.words` (`spent`, `over`, `next`), there only while they hold something: a run in which no hazard carries a word has the state and the hash it had (a test asks it).
+- Tests: `tests/sim/rider/words.test.ts` (15): `effect` 4 (one of them: a slow patch slows and does not hurt), `again` 6, `group` 5.
+
+MEASURED:
+- `npx tsc --noEmit`: clean. `npx vitest run tests/sim/rider tests/sim/field`: 31 files, 592 passed, 0 failed, 0 skipped. No whole run (the lead's word: focused proofs only).
+- Bite, `tests/sim/rider/words.test.ts` with one reading taken out at a time: `effect` not read in step 10, 2 fail; no slow, 3 fail; `again` not read, 4 fail; `group` not read, 4 fail.
+- Which hazards on main 4d7e88cd carry each word (`git grep` over `src/sim/enemies`, `src/sim/director`, `src/sim/boss`): as a field of the hazard, `effect` 0, `share` 0, `again` 0, `group` 0, `groupUntil` 0. They carry stand-ins in `own`, which the rider does not read: `own.effect: 'none'` at 6 places of the enemies (banner.ts l.163, summoner.ts l.185, sapper.ts l.196, skirmisher.ts l.87, splitter.ts l.100 and l.254; each a hazard that is never live), `own.group` at 4 (sapper.ts l.108, l.109, l.113; skirmisher.ts l.175), and the elites' `own.g` at 1 (elites/play.ts, `lay`). So today the rev changes no hit of the game; it bites when the makers move onto the fields.
+
+PICKS (2, `src/sim/rider/words.ts`):
+- A slow patch with no `share`, or one outside (0, 1], slows nothing (`types.ts` l.771 gives the bounds and not what lies outside them; a share of zero would pin him, which no card does: ENEMIES-lords.md l.34). To undo: one `if`.
+- "Once" an overlap, and "once" in `every` ticks, are counted in hits that landed (ENEMIES-elites.md l.177, "Graze once per rider overlap"; ENEMIES-bosses.md l.158; `types.ts` l.754 to l.757), as a `once` hazard is spent by "its first landed hit" (l.732). A touch his safety, a block or the model's way turned away starts no clock. To undo: call `wordsLanded` on a touch.
+
+NOT DONE of the row: `state.field.bounds`; the solids' new classes; `cards.atClear` in `beginClear`; `propBroken`, `itemDropped`, `freezeEnded`, `pickupCollected.size`; `rider.reviveSafetyUntil` and `auraEnded`; `stats.firstSteerTick`; `rider.rearHoof`; `RunStart.keptAlive`; `lord_hit_grace_s`; `riderMoved`, `riderTurned`, `riderBumped`. Not touched: the Rise again spends every hazard in its tell, a slow patch or a neutral mark among them, as it did.
+
 ## Dec 3, 2026, 5:15 AM MT: B PILLARS 70cd7940 (on a1d037ad, holds main 4d7e88cd)
 
 What it holds (my row of "What each owner fills", `src/sim/contract/README.md` l.447 to l.459: the Courtyard's pillars and gates through the contract's reader):

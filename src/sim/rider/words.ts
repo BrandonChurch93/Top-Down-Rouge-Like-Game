@@ -43,7 +43,7 @@ export function hurts(h: Hazard): boolean {
  * current movement speed. No effect outside, no lingering slow, no stacking"; "acts when the rider's
  * ground pivot is inside the painted shape"). The least share of the live patches his centre is in; one
  * where he is in none. Nothing is kept: the tick he is out of it he rides at his own speed.
- * PICK (src/sim/contract/types.ts l.775, "the speed share of an `effect: 'slow'` patch, above 0 and at most
+ * PICK (src/sim/contract/types.ts l.771, "the speed share of an `effect: 'slow'` patch, above 0 and at most
  * 1", does not say what a patch with no share, or one outside those bounds, does): it slows nothing. A
  * share of zero or less would pin him, which no card of the plan does (ENEMIES-lords.md l.34: "No hit
  * changes the knight's ground position or steering"). To undo: the one `if` below.
@@ -100,8 +100,8 @@ export function mayLand(w: WordsOwn, h: Hazard): boolean {
  * group with it (types.ts, H2: "The hazards of one cast share one hit"); a hazard that stays starts the
  * clock of its `again`.
  * PICK (game-plan/ENEMIES-elites.md l.177, "Graze once per rider overlap"; ENEMIES-bosses.md l.158, "one
- * Graze at most once a second"; types.ts l.759 to l.762 say "once" and not once of what): a hit that
- * landed, as a `once` hazard is spent by "its first landed hit" (types.ts l.733). A touch that his safety,
+ * Graze at most once a second"; types.ts l.754 to l.757 say "once" and not once of what): a hit that
+ * landed, as a `once` hazard is spent by "its first landed hit" (types.ts l.732). A touch that his safety,
  * a block or the model's way turned away starts no clock. To undo: call this on a touch.
  */
 export function wordsLanded(w: WordsOwn, hazards: readonly Hazard[], h: Hazard, now: Tick): void {
