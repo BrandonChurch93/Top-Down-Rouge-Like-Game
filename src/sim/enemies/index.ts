@@ -3,8 +3,8 @@
 // card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
 // the far removal and the clean-up. It imports the contract, the data and nothing of another module.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, hitGuarded, noteDeparture, sharedStatus } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
+import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
 import { clipShare } from './clip';
 import type { BodyDef, CardDef } from './bodies';
@@ -52,6 +52,10 @@ interface Ai {
   gy: number;
   /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
   left: number[];
+  /** The turn, 1 or -1, a ground body keeps round a solid that stands in its way; 0 while its way is clear. */
+  round: number;
+  /** The id of that solid; -1 while the way is clear. */
+  roundOf: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -195,6 +199,77 @@ function leadPoint(state: State): Vec {
   return { x: state.rider.pos.x + lx, y: state.rider.pos.y + ly };
 }
 
+const NO_SOLIDS: readonly Solid[] = [];
+
+/**
+ * The solids that stop this body (contract 2; BALANCE-feel.md l.326: they "stop ground bodies only"): those
+ * near the view for a ground body, none for a body that flies. Read through solidsOf, never bare.
+ */
+function solidsFor(state: State, def: BodyDef): readonly Solid[] {
+  return def.flies ? NO_SOLIDS : solidsOf(state);
+}
+
+/**
+ * The way a ground body in pursuit takes this tick (BALANCE-feel.md l.331: "lightweight local avoidance
+ * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
+ * ENEMIES-behaviours.md l.25: it "walks straight if clear, and otherwise keeps the nearer free side of a
+ * solid object until the goal opens. If both sides are equally clear, keep the side picked on arrival").
+ * (ux, uy) is the straight way to the goal `to`, `d` how far it is. The answer is a unit vector: the
+ * straight way when no feeler meets a solid, else the way along the edge of the solid met first, on its
+ * nearer free side. The tangent slide itself is moveRound's, where the step is taken.
+ * PICK (l.331 gives the feelers' length and their count and no more): the feelers leave the body's two
+ * sides, at its radius from its centre, and run level with the straight way, so together they sweep the
+ * band the body would walk; each is no longer than the way to the goal. The nearer free side of the solid
+ * a feeler meets first is the side of the straight way its middle does not lie on (for a round solid that
+ * is the side whose feeler goes the farther, l.331's "clearer side"; before the flat face of a long one
+ * the feelers' lengths would lead to its middle, not to its nearer end); with its middle on the way
+ * itself, the side picked on arrival. The side is kept as the turn round that solid (`ai.round`,
+ * `ai.roundOf`) "until the goal opens": until the body's own width, swept straight to the goal, no longer
+ * meets that solid.
+ * While it is kept the body walks along the solid's edge where it stands, and comes no nearer to it. A
+ * goal that lies in the solid cannot open: the body walks straight at it and the slide takes it as near
+ * as the solid lets it.
+ */
+function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: number, uy: number, d: number): Vec {
+  if (solids.length === 0) return { x: ux, y: uy };
+  let met: Solid | null = null;
+  if (ai.round !== 0) {
+    const kept = solids.find((s) => s.id === ai.roundOf);
+    const shut = kept !== undefined && solidGap(kept.shape, to.x, to.y, e.radius) >= 0 && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
+    if (shut) met = kept;
+    else {
+      ai.round = 0;
+      ai.roundOf = -1;
+    }
+  }
+  if (met === null) {
+    const ahead = Math.min(planNumber('feeler_ahead_L'), d);
+    const rays = planNumber('feeler_rays');
+    // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
+    let near: SolidHit | null = null;
+    for (let i = 0; i < rays; i++) {
+      const off = rays > 1 ? e.radius * ((2 * i) / (rays - 1) - 1) : 0;
+      const x0 = e.pos.x - uy * off;
+      const y0 = e.pos.y + ux * off;
+      const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
+      if (hit !== null && (near === null || hit.t < near.t)) near = hit;
+    }
+    if (near === null || solidGap(near.solid.shape, to.x, to.y, e.radius) < 0) return { x: ux, y: uy };
+    met = near.solid;
+    // Which side of the straight way the solid's middle lies on: over 0 the side +1.
+    const mid = (met.shape.y - e.pos.y) * ux - (met.shape.x - e.pos.x) * uy;
+    const side = mid < 0 ? 1 : mid > 0 ? -1 : ai.side;
+    // Along the solid's edge: square to the way out of it, toward that side; where that is square to the
+    // side too, forward. Kept as the turn round the solid, which the goal's moving does not change.
+    const out = solidNormal(met.shape, e.pos.x, e.pos.y);
+    const lateral = (out.x * ux + out.y * uy) * side;
+    ai.round = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+    ai.roundOf = met.id;
+  }
+  const n = solidNormal(met.shape, e.pos.x, e.pos.y);
+  return { x: (0 - n.y) * ai.round, y: n.x * ai.round };
+}
+
 /** Where a body in pursuit heads. */
 function goal(state: State, e: Enemy, def: BodyDef): Vec {
   const rider = state.rider;
@@ -331,10 +406,12 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // its planted share of what waits (BALANCE-build.md l.112: "a pose written as planted has zero movement").
   // A push is applied here before the card moves on, so the pose is the one the asker saw: for a writer that
   // asked pushShare the guard changes nothing while the planted share is 0, as the data has it.
+  const solids = solidsFor(state, def);
   const shared = sharedStatus(e);
   if (shared.push) {
-    // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring.
-    const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push);
+    // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
+    // a solid of the field.
+    const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push, solids);
     e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }
@@ -382,7 +459,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     // sweep of this tick (the swept test). A cone stands.
     if (card.kind === 'lane') {
       const step = card.reachL / ctx.ticks(card.strikeS);
-      e.pos = { x: e.pos.x + ai.dx * step, y: e.pos.y + ai.dy * step };
+      // A solid stops a travelling strike body (ENEMIES-behaviours.md l.25): it slides along the solid's
+      // edge as any ground step does and loses the part of its travel that goes into it.
+      e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ai.dx * step, ai.dy * step);
       e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
       const h = hazardOf(state, ai);
       if (h && h.phase !== 'spent') h.shape = { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: card.widthL / 2 };
@@ -399,7 +478,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     // ruling 4 of Dec 2, 2026, 10:43 PM MT); what slows a body slows it as before.
     const speed = gaitSpeed(ctx.data, GAITS.indexOf('Sprint')) * e.slowMult;
     e.vel = { x: ai.fx * speed, y: ai.fy * speed };
-    e.pos = { x: e.pos.x + e.vel.x * dt, y: e.pos.y + e.vel.y * dt };
+    // A ground body of a stampede slides past a solid in its lane and keeps its heading.
+    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, e.vel.x * dt, e.vel.y * dt);
     return;
   }
 
@@ -423,9 +503,12 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
   if (d > 0) {
     const stepLen = Math.min(reach, d);
-    const ux = (to.x - e.pos.x) / d;
-    const uy = (to.y - e.pos.y) / d;
-    e.pos = { x: e.pos.x + ux * stepLen, y: e.pos.y + uy * stepLen };
+    // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
+    // along its edge (moveRound).
+    const way = wayRound(solids, e, ai, to, (to.x - e.pos.x) / d, (to.y - e.pos.y) / d, d);
+    const ux = way.x;
+    const uy = way.y;
+    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ux * stepLen, uy * stepLen);
     e.vel = { x: ux * stepLen / dt, y: uy * stepLen / dt };
     const r = dist(e.pos, state.rider.pos);
     if (r > 0) {
@@ -562,6 +645,12 @@ export const enemies: EnemiesModule = {
     mine.forEach((e, i) => think(state, ctx, e, defs[i]!, active));
     separate(ctx, mine);
     holdGap(state, ctx, mine);
+    // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
+    // is put straight out of any it stands in.
+    mine.forEach((e, i) => {
+      const solids = solidsFor(state, defs[i]!);
+      if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+    });
   },
 
   cleanUp(state: State, ctx: Ctx): void {
@@ -599,7 +688,11 @@ export const enemies: EnemiesModule = {
     // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
     // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
     const carries = (request.form === 'regular' || request.form === 'event') && ctx.stream('gold.carrier').next() < ctx.data.number('gold_carrier_share');
-    const toRider = { x: state.rider.pos.x - request.pos.x, y: state.rider.pos.y - request.pos.y };
+    // A ground body is born clear of every solid (ENEMIES-behaviours.md l.29, "Skip blocked or unsafe
+    // points"; contract 2, FieldModule.freePlace): the field gives the place nearest the one asked where the
+    // body is free, the place itself when it is. A body that flies is left where it was asked.
+    const at = def.flies ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, def.radius) ?? request.pos;
+    const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
     const ai: Ai = {
@@ -608,11 +701,11 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [],
+      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
-      pos: { x: request.pos.x, y: request.pos.y }, prev: { x: request.pos.x, y: request.pos.y }, vel: { x: 0, y: 0 },
+      pos: { x: at.x, y: at.y }, prev: { x: at.x, y: at.y }, vel: { x: 0, y: 0 },
       radius: def.radius, hurtRadius: def.hurtRadius, hp: request.hp ?? maxHp, maxHp,
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
