@@ -7,13 +7,13 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { enemyCards, levels, settingNumber, settingWord } from '../../../src/data/index';
 import { addHazard, parseLevelId, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/index';
-import type { ItemKind } from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, MARK_DRAW_ORDER, veteranFromLevel } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, veteranFromLevel } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
+import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
 let viewModule: ViewModule;
@@ -200,5 +200,102 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
       // The health mark's item carries no bit of the body's but the untargetable one.
       expect(at.health.every((bit) => bit === 0)).toBe(true);
     }
+  });
+
+  it('the ground carries a lord\'s locked ring, on the spot the ring is drawn on, and no other fight\'s nor an unlocked one', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const state = dev.state;
+      const fight = state.boss!;
+      expect(fight && fight.ring).toBeTruthy();
+      const r = settingNumber('boss_arena_radius_L');
+      const knight = state.rider.pos;
+      const model = new SceneModel();
+      const pair = (alpha: number): { ground: DrawItem; arena: DrawItem | undefined } => {
+        const list = copy(model.list(state, alpha));
+        const ground = list.filter((it) => it.kind === 'ground');
+        expect(ground.length).toBe(1);
+        // The ring's word is the model's own, used again: a copy of it is kept here.
+        const g = ground[0]!;
+        return { ground: { ...g, lordRing: g.lordRing ? { ...g.lordRing } : undefined }, arena: list.find((it) => it.kind === 'arena') };
+      };
+      fight.stage = 'fight';
+      fight.ring = { x: knight.x, y: knight.y, r, locked: true };
+      // A locked ring of a fight whose role is not told, and of another role: nothing on the ground.
+      delete fight.role;
+      model.tick(state, dev.events);
+      expect(pair(0).ground.lordRing).toBeUndefined();
+      fight.role = `${LORD_ROLE}s`;
+      expect(pair(0).ground.lordRing).toBeUndefined();
+      // A lord's: the ring, on the shown spot, between two ticks as the arena's item is.
+      fight.role = LORD_ROLE;
+      const spots = [3, 2, 1].map((n) => ({ x: knight.x + r / (n + 1), y: knight.y - r / (n + 2) }));
+      for (const spot of spots) {
+        state.clock.tick++;
+        fight.ringShown = { ...spot };
+        model.tick(state, []);
+        for (const alpha of [0, 0.25, 0.5, 1]) {
+          const { ground, arena } = pair(alpha);
+          expect(ground.lordRing).toEqual({ x: arena!.x, y: arena!.y, r });
+          expect(arena!.flags & FLAG.set).toBe(FLAG.set);
+        }
+        expect(pair(1).ground.lordRing).toEqual({ ...spot, r });
+      }
+      // Half way between the last two shown spots, not on the rules' ring.
+      const [before, last] = [spots[spots.length - 2]!, spots[spots.length - 1]!];
+      expect(pair(0.5).ground.lordRing!.x).toBeCloseTo((before.x + last.x) / 2, 12);
+      expect(pair(0.5).ground.lordRing!.x).not.toBeCloseTo(fight.ring.x, 6);
+      // No other item carries it.
+      for (const it of model.list(state, 0)) if (it.kind !== 'ground') expect(it.lordRing, it.kind).toBeUndefined();
+      // The lord's ring not locked yet (his warning), and the fight dead: none.
+      fight.ring.locked = false;
+      expect(pair(0).ground.lordRing).toBeUndefined();
+      fight.ring.locked = true;
+      expect(pair(0).ground.lordRing).toBeDefined();
+      fight.stage = 'dead';
+      expect(pair(0).ground.lordRing).toBeUndefined();
+      // No fight at all.
+      state.boss = null;
+      expect(pair(0).ground.lordRing).toBeUndefined();
+    }
+  });
+
+  it('R7, R19: a living body\'s item says what it does now: its own act, and the fight\'s pose for a body of the fight', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const fight = state.boss!;
+    const model = new SceneModel();
+    model.tick(state, dev.events);
+    const itemOf = (id: number): DrawItem => copy(model.list(state, 0)).find((it) => it.kind === 'enemy' && it.id === id && it.deadAt === undefined)!;
+    const said = (it: DrawItem) => [it.state, it.stateSince, it.until, it.card];
+    const boss = state.enemies.find((e) => e.id === fight.enemyId)!;
+    const other = state.enemies.find((e) => e.id !== fight.enemyId && e.form !== 'boss')!;
+    expect(boss && other).toBeTruthy();
+    // Nothing written by the rules: nothing said, on any item of the list.
+    for (const e of state.enemies) { delete e.act; }
+    delete fight.pose;
+    delete fight.enemyIds;
+    for (const it of model.list(state, 0)) expect([it.kind, it.state, it.stateSince, it.until, it.card]).toEqual([it.kind, undefined, undefined, undefined, undefined]);
+    // A body's own act: its four words, as the rules write them.
+    const tick = state.clock.tick;
+    const span = ticksOf(settingNumber('arrival_grace_s'));
+    other.act = { state: 'tell', since: tick - span, until: tick + span, card: 'a test card', dir: { x: 1, y: 0 } };
+    expect(said(itemOf(other.id))).toEqual([other.act.state, other.act.since, other.act.until, other.act.card]);
+    expect(said(itemOf(boss.id))).toEqual([undefined, undefined, undefined, undefined]);
+    // The fight's pose is the state of the fight's body, beside the ticks and the card of its own act.
+    fight.pose = 'opening';
+    expect(said(itemOf(boss.id))).toEqual([fight.pose, undefined, undefined, undefined]);
+    boss.act = { state: 'recover', since: tick, until: tick + span * 2, card: 'a test strike', dir: { x: 0, y: 1 } };
+    expect(said(itemOf(boss.id))).toEqual([fight.pose, boss.act.since, boss.act.until, boss.act.card]);
+    // It is not the state of a body outside the fight; it is of one that shares the fight's bar.
+    expect(itemOf(other.id).state).toBe(other.act.state);
+    fight.enemyIds = [boss.id, other.id].sort((p, q) => p - q);
+    expect(itemOf(other.id).state).toBe(fight.pose);
+    // An empty pose is none: the body's own act stands.
+    fight.pose = '';
+    expect(itemOf(boss.id).state).toBe(boss.act.state);
+    expect(itemOf(other.id).state).toBe(other.act.state);
+    // The health mark and the rider carry none of it.
+    for (const it of model.list(state, 0)) if (it.kind !== 'enemy') expect([it.kind, it.state, it.card]).toEqual([it.kind, undefined, undefined]);
   });
 });

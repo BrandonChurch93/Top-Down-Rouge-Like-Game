@@ -11,7 +11,7 @@ import { enemyById, parseLevelId, stepSeconds, ticksOf } from '../../sim/contrac
 import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, MARK_DRAW_ORDER, WARNING_ENTRY,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, LORD_ROLE, MARK_DRAW_ORDER, WARNING_ENTRY,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -151,6 +151,9 @@ export class SceneModel {
    * before it, so that the ring lies between two ticks as every body does. `fight` -1: none is kept.
    */
   private readonly ringAt = { fight: -1, tick: -1, x: 0, y: 0, px: 0, py: 0 };
+  private readonly ringDrawn = { x: 0, y: 0 };
+  /** The ground's word of a lord's locked ring, used again at every picture. */
+  private readonly lordRing = { x: 0, y: 0, r: 0 };
   private ringDiedAt = -1;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
@@ -643,6 +646,25 @@ export class SceneModel {
   }
 
   /**
+   * The spot a fight's ring is drawn on in this picture (shownRing), between two ticks as every body is where
+   * the scene was ticked with this tick, else the spot as it stands. The place given is the model's own, used
+   * again at the next call.
+   */
+  private ringDrawnAt(fight: BossFight, now: number, a: number): { x: number; y: number } {
+    const at = this.ringAt;
+    const out = this.ringDrawn;
+    if (at.fight === fight.fight && at.tick === now) {
+      out.x = lerp(at.px, at.x, a);
+      out.y = lerp(at.py, at.y, a);
+    } else {
+      const spot = shownRing(fight);
+      out.x = spot.x;
+      out.y = spot.y;
+    }
+    return out;
+  }
+
+  /**
    * The bit of a veteran for a body of a form (kit/REQUESTS.md R46). PICK (game-plan/ENEMIES-elites.md l.24
    * gives the veteran trim to the named elites; ENEMIES-animation.md l.32 says "Elite" in a table of
    * classes): the rule's own line is taken, a named elite on a level of its land from veteranFromLevel on.
@@ -661,7 +683,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.endAt = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.endAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -756,6 +778,16 @@ export class SceneModel {
     ground.look = this.landOf(state);
     ground.x2 = cam.w + 2 * reach;
     ground.y2 = cam.h + 2 * reach;
+    // A lord's locked ring (kinds.ts, DrawItem.lordRing): the floor's painter keeps its rim's own things out of it.
+    const lords = state.boss;
+    if (lords && lords.ring && lords.ring.locked && lords.stage !== 'dead' && lords.role === LORD_ROLE) {
+      const spot = this.ringDrawnAt(lords, now, a);
+      const ring = this.lordRing;
+      ring.x = spot.x;
+      ring.y = spot.y;
+      ring.r = lords.ring.r;
+      ground.lordRing = ring;
+    }
 
     // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids"):
     // on the ground, under every mark of a danger, which they never hide (game-plan/BALANCE-feel.md l.326:
@@ -813,10 +845,8 @@ export class SceneModel {
       it.form = 'dead';
       it.t = this.bandFades > 0 ? clamp01((now + a - this.ringDiedAt) / this.bandFades) : 1;
     } else if (fight && fight.ring && fight.stage !== 'dead') {
-      const at = this.ringAt;
-      const kept = at.fight === fight.fight && at.tick === now;
-      const spot = kept ? at : shownRing(fight);
-      const it = this.item('arena', fight.fight, kept ? lerp(at.px, at.x, a) : spot.x, kept ? lerp(at.py, at.y, a) : spot.y, fight.ring.r);
+      const spot = this.ringDrawnAt(fight, now, a);
+      const it = this.item('arena', fight.fight, spot.x, spot.y, fight.ring.r);
       it.form = fight.stage;
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
@@ -923,6 +953,15 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
+      // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
+      const act = e.act;
+      if (act) {
+        it.state = act.state;
+        it.stateSince = act.since;
+        it.until = act.until;
+        it.card = act.card;
+      }
+      if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -1101,14 +1140,11 @@ function blowAngle(state: State, x: number, y: number): number {
 const NO_SOLIDS: readonly Solid[] = [];
 
 /**
- * The tick a solid was cleared by a lord's ring, or undefined for one that stands. The field stamps
- * `clearedAt` on the cleared entries of state.field.solids (the lead's mail of Dec 3, 2026, 3:08 AM MT, line
- * 2); the word comes into the rules' contract with its next cut (`Solid.clearedAt?: number`), and until then
- * it is read here by its name, in this one place: a solid without it stands.
+ * The tick a solid was cleared by a lord's ring, or undefined for one that stands: the field stamps
+ * `Solid.clearedAt` on the cleared entries of state.field.solids (CONTRACT 3).
  */
 export function clearedAtOf(solid: Solid): number | undefined {
-  const at = (solid as { clearedAt?: unknown }).clearedAt;
-  return typeof at === 'number' ? at : undefined;
+  return solid.clearedAt;
 }
 
 /** A shot: a live capsule that is spent by its first landed hit. It flies over the bodies. */
@@ -1123,12 +1159,13 @@ function placeIn(v: unknown): { x: number; y: number } | null {
  * The one spot the ring is drawn on, faint and locked, which is the camera's aim as well (addendum 007, rule
  * 6: "neither the faint ring nor the picture moves by a step in one frame"; Decision 137: "the scene's ring,
  * faint and locked, and the camera's aim read it and nothing else"). The lead's order of Dec 3, 2026, 4:38 AM
- * MT: the fight's own field `ringShown` where it stands (CONTRACT 3), else the same name in the fight's bag
- * (where the boss module writes it until then: src/sim/boss/index.ts l.84 to l.90, "ringShown is the spot of
- * this tick, for the scene"), else the rules' ring itself. Call it only for a fight with a ring.
+ * MT: the fight's own field `ringShown` where it stands (CONTRACT 3, src/sim/contract/types.ts, BossFight),
+ * else the same name in the fight's bag (where the boss module wrote it before that cut and keeps it beside
+ * the field until the lead says: src/sim/boss/index.ts, "ringShown is the spot of this tick, for the
+ * scene"), else the rules' ring itself. Call it only for a fight with a ring.
  */
 function shownRing(fight: BossFight): { x: number; y: number } {
-  return placeIn((fight as { ringShown?: unknown }).ringShown) ?? placeIn(fight.own['ringShown']) ?? fight.ring!;
+  return fight.ringShown ?? placeIn(fight.own['ringShown']) ?? fight.ring!;
 }
 
 /**

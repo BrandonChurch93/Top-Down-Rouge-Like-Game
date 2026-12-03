@@ -299,7 +299,7 @@ describe('the model of a level\'s scene', () => {
     placeBody(dev.state, { ...PHASE_1_BODIES[0], body: 'enemy_la1_no_such_body' }, 0, 0);
     expect(() => model.list(dev.state, 0)).toThrow(/enemy_la1_no_such_body/);
     dev = fresh();
-    // A kind the contract does not hold (its next cut types the word as PickupKind): written past the type.
+    // A kind the contract does not hold (CONTRACT 3 types the word as PickupKind): written past the type.
     (dev.state.field.pickups[0]! as { kind: string }).kind = 'no_such_pickup';
     expect(() => model.list(dev.state, 0)).toThrow(/no_such_pickup/);
     dev = fresh();

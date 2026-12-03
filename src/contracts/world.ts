@@ -154,6 +154,29 @@ export interface WorldItem {
    */
   readonly liveAt?: number | undefined;
   readonly endAt?: number | undefined;
+  /**
+   * What a living body does now (kind enemy; kit/REQUESTS.md R7, R19), as the rules' contract says it
+   * (src/sim/contract/types.ts, EnemyAct and BossFight.pose). `state`: for a body of a fight (the fight's
+   * `enemyId` or one of its `enemyIds`) the fight's `pose` where its owner writes one ('entry', 'approach',
+   * 'tell', 'strike', 'recovery', 'rest', 'opening' ... : each owner lists the words of its roles); else
+   * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
+   * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
+   * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
+   * on every other kind. Whether a tell is the card's first is the painter's to reckon (`until` less
+   * `stateSince` beside the card's tell).
+   */
+  readonly state?: string | undefined;
+  readonly stateSince?: number | undefined;
+  readonly until?: number | undefined;
+  readonly card?: string | undefined;
+  /**
+   * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
+   * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`
+   * item's own x, y) and its radius, in L, so that the floor's painter keeps the things of a level's rim
+   * out of the ring (the lead's mail of Dec 3, 2026, 4:03 AM MT, the scene's Question 1). Absent: no lord's
+   * ring is locked. The object is the scene's own, used again at the next picture: read it, do not keep it.
+   */
+  readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
 }
 
 /**

@@ -89,12 +89,20 @@ export interface DrawItem {
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
   liveAt: number | undefined;
   endAt: number | undefined;
+  /** kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19). */
+  state: string | undefined;
+  stateSince: number | undefined;
+  until: number | undefined;
+  card: string | undefined;
+  /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
+  lordRing: { x: number; y: number; r: number } | undefined;
 }
 
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, lordRing: undefined,
   };
 }
 
@@ -264,6 +272,12 @@ export function veteranFromLevel(): number {
   }
   return veteranFrom;
 }
+
+/**
+ * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
+ * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
+ */
+export const LORD_ROLE = 'lord';
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;

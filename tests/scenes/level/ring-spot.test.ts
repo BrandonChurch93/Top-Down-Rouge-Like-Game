@@ -56,10 +56,10 @@ describe('the ring is drawn at the shown spot', () => {
     expect(at()).toEqual(ring);
     fight.own = { ...fight.own, ringShown: { ...bag } };
     expect(at()).toEqual(bag);
-    (fight as unknown as { ringShown: Vec }).ringShown = { ...field };
+    fight.ringShown = { ...field };
     expect(at()).toEqual(field);
     // A bag of another form is not read: the ring stands.
-    delete (fight as unknown as { ringShown?: Vec }).ringShown;
+    delete fight.ringShown;
     fight.own = { ...fight.own, ringShown: 'none' };
     expect(at()).toEqual(ring);
   });
