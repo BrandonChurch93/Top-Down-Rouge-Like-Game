@@ -839,3 +839,39 @@ describe('contract 3: the Blight Curse shows each strike of a curse as a thread 
     });
   });
 });
+
+describe('a body no weapon has marked', () => {
+  // The statuses' two readings pass such a body by (src/sim/weapons/frame.ts, tickStatuses and showStatuses):
+  // what they leave of it is what the whole reading leaves of a body with nothing in its bag.
+  it('every weapon at its first rank and its evolved row and every fusion: a body out of every reach shows nothing, is told nothing, keeps an empty bag, and its speed is made whole on every tick', () => {
+    const lost = settingNumber('status_chill_slow_per_stack');
+    let marked = 0;
+    for (const c of CARRIED) {
+      const id = name(c);
+      const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+      field(fx);
+      // Behind the rider and to his side, two views off: no weapon aims there and no shape reaches it.
+      const far = still(fx, -(fx.state.view.w + fx.state.view.w) * fx.state.rider.facing, fx.state.view.h + fx.state.view.h);
+      const hp = far.hp;
+      const untouched = (): void => {
+        expect(far.slowMult, id).toBe(1);
+        expect('shown' in far, id).toBe(false);
+        expect(Object.keys(far.status), id).toEqual([]);
+        expect(far.hp, id).toBe(hp);
+      };
+      let ticks = 0;
+      const seen = watch(fx, span(fx), () => {
+        if (ticks > 0) untouched();
+        ticks += 1;
+        // A slow another hand wrote: slowMult is the weapons' to write (types.ts, Enemy.slowMult), whole for a bare body.
+        far.slowMult = 1 - lost;
+      });
+      untouched();
+      expect(seen.laid.filter((l) => l.id === far.id), id).toEqual([]);
+      expect(seen.shown.filter((s) => s.has(far.id)), id).toEqual([]);
+      // The bodies in reach are marked meanwhile: the weapon was at work beside the bare body.
+      marked += seen.shown.filter((s) => s.size > 0).length;
+    }
+    expect(marked).toBeGreaterThan(0);
+  });
+});
