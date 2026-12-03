@@ -2,6 +2,158 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 13, the way out asked and the Chime-Staff a part (Dec 3, 2026, 11:44 AM MT), branch agent/elites, code rev 512d1c4e
+
+Holds ELITES 12 whole. Main 34a176cf, which holds 2b954df4 (T31 LANDED) is merged (3f8753e7). `src/data/MANIFEST.json` is not moved
+by me. As ELITES 12, this rev is green only together with the data's DV23 7b122c42 (the Obsidian Lance-Charge's
+cue): the whole run below is on a local merge with it, never pushed.
+
+### 1. The way out (item 1 of ELITES 11's list; ENEMIES-behaviours.md l.39)
+
+The hand asks the owner's frame, which asks the rider (`Host.place(e, laid)`, `Host.room(e | null, laid)`,
+src/sim/enemies/hand.ts `hasRoom`); it probes nothing itself and tells the rider nothing itself.
+
+| What is warned | Asked when | Of what | With no way out |
+|---|---|---|---|
+| A card's first warning | the tick it would begin, after its own When and after a place is free | every shape of the first act that hurts, each as it would lie, from the tick it first hurts to the tick it ends | no mark, no wind-up, no beat, no place taken; asked again by the module's hold |
+| The same, the body still holding its place | the same tick | the same, through `room` | the same |
+| Each later act of a card (the Wolf's lunges l.108, every veteran trim, l.24) | the tick the act would begin, from where the body stands | that act's shapes | the act is not begun; the card ends into its recovery as the plain card |
+| The link Twin-Blade Rush into X-Cleave Finish (l.376) | the tick the rush stops | the finish as it would lie were it locked now (PICK, below) | the rush ends in its own recovery |
+| The Jarl Frost-Splinters (l.309) | the tick the cleave's strike ends, together | the splinters | "the shockwave finishes cleanly without splinters" |
+| Each Troll Bile Pool, the wake's and the veteran's spill (l.177, l.192) | as each is laid | its disk from the tick it lies to the tick it dries | the spot is skipped |
+| Ashen Finality's ring (l.390) | at the death, with no body (`room(null, ...)`) | its disk from the tick it bursts to the tick it is over | no ring is shown |
+
+- play.ts: `shaped`, `askedOf` (left out: a mark that never hurts; a mark that follows a shot to its end,
+  whose place is not known before; a mark that asks for itself when laid), `takePlace`.
+- tests/sim/enemies/elites/bed.ts: the bed's host answers `place` and `room` from `bed.room` and records every
+  asking (`bed.asked`); on every tick of every ride of the folder `wayHolds` reads that no shape that hurts was
+  laid unasked. `PLAYS` (a ride for each of the 32 cards) moved here from m9.test.ts.
+- tests/sim/enemies/elites/way-out.test.ts, new, 74 tests: the rows above, and a sweep of the 32 cards plain
+  and veteran: what is asked is what is then laid to hurt, shape for shape and tick for tick, and every card
+  asks at least once.
+- The cards' `waits` (cards.ts) no longer name the way out: `TRIM_WAY_OUT` is gone (12 uses), and five
+  lines that named an `EscapeGap` say what still waits (the rings "clamped" to clear ground l.218, the cap of
+  the splinters l.309, the pool's and the ring's place of the warnings l.174, l.390).
+
+### 2. The Chime-Staff, a part that can be broken (item 3; ENEMIES-elites.md l.540 to l.547; addendum 012, rule 3)
+
+- cards.ts: `Prop {ahead, hurtR, bodyR, hp, recovery}` on the Resonant Chime-Staff's card, every number by
+  its name: `plant_L` and `brokenRecovery_s` of the card, `enemy_light_hurt_radius_L`,
+  `enemy_light_body_radius_L` and `hp_light` of the settings. No setting is made.
+- play.ts `plant`: on the tell's first tick the module bears a part (contract 3A3; `enemies.spawn`, form
+  'part', `parent` the Caller) `plant_L` ahead along the lock, where the arc is centred. Its target circle is
+  `enemy_light_hurt_radius_L` about that foot (rule 3). Its health is `hp_light` as grown as its holder.
+- `aimable`: a target while a pulse of it is warned (the first tell, a veteran's echo tell); no target in the
+  chime itself.
+- `partHit` (the frame's Hand.partHit): the hand keeps the staff's health; what lands is no more than is left;
+  the hit that takes the last breaks it (`shatter`): this cast's marks are spent with no hurt, the links are
+  snapped (`host.unlink`), the Cadence's refresh is cancelled, the moment 'staffBroken' is sent (cue L079), and
+  the recovery is `brokenRecovery_s`, silent (no beat of the attack); the cooldown counts from its end.
+- Unbroken, it is recalled (`host.escape`) as the recovery begins; a veteran's stands through the echo. A
+  Caller that leaves forgets it; the module takes a part off with its holder (index.ts `leave`, MEASURED in
+  the real module by a kill in the tell).
+- "Cannot start while its Chime-Staff is planted or reforming" (l.551): the machine plays one card at a time
+  and the staff stands only within its own card; a test holds the Cadence due all the while.
+- Tests: chime-caller.test.ts, 10 more (the bed); module.test.ts, 4 more (the real module: born by its
+  `spawn`, struck through its `damage`, the holder killed, recalled). The test the lead asked: the staff's
+  `hurtRadius` is `settingNumber('enemy_light_hurt_radius_L')`, in the bed and in the real module.
+- UNKNOWN still: the painted width of the staff at play size.
+
+### 3. The small thing
+
+tests/sim/enemies/elites/bed.ts: the comment says DV23 (the lead's word of 10:05 AM MT).
+
+### 4. Rule-offs, MEASURED (each rule taken off alone, the tests named beside it run, then put back)
+
+The way out, on the scratch tree (de71edab with the owner's c7e0aeed, never pushed), the folder's failures:
+the pivot's ask off 7; the later acts' ask off 13; the late marks asked in the first ask 3; the pools' ask off
+21; the chain's ask off 8; the chain asked from the tick it is asked 1; the Finality's ask off 1; the Finality
+asked with its body 1; a held place asking nothing 1; asked from a tick late 212; the `ends` marks asked 1;
+the marks that never hurt asked 10.
+Run again on the landed tree (3f8753e7 with the work; the folder has 1 failure there without DV23, counted
+out): the late marks in the first ask 4; the chain asked from the tick it is asked 2; the Finality asked with
+its body 2; a held place asking nothing 2; the `ends` marks asked 2; the marks that never hurt asked 11.
+
+The staff, chime-caller.test.ts and module.test.ts together (40 tests), on the scratch tree and again on the
+landed tree, failures: planted at the lock and not
+ahead 2; the target circle not written 2; the target circle the body row's 2; the body circle not written 2;
+not grown 2; always a target 2; the arc not spent 3; the links not snapped 1; the refresh not cancelled 1; no
+moment 3; the recovery the card's own 3; not recalled 3; more landing than is left 2; `leave` keeping the part
+1; a hit landing on a thing that is no target 1.
+
+### 5. MEASURED on this machine
+
+- The landed tree before the commit (3f8753e7 with the work, the tree of 512d1c4e): `npx tsc --noEmit` clean;
+  the quick list (tests/sim/enemies, tests/engine-math.test.ts, tests/no-clock.test.ts,
+  tests/sim/boss/elites-t0.test.ts) 68 files, 982 passed, 1 failed: obsidian-scarab-guard.test.ts, "a cue for
+  Obsidian Lance-Charge, tell", red without the data's DV23 by design (ELITES 12). So the pushed sha alone is
+  red by that one test until DV23 lands with it.
+- The whole run, on the local merge e0fe61d3 (512d1c4e with the data's DV23 7b122c42; never pushed; my two
+  folders byte for byte those of 512d1c4e), niced, one at a time. Two runs, both told:
+  - Run 13, 11:08 AM MT: `npm test` exit 1. 599 files passed of 600, 9,236 passed, 0 failed, 46 skipped, 15
+    todo of 9,314; 1 error: "Worker exited unexpectedly with signal SIGTERM during started state while
+    running test file tests/sim/integration/run-wide.test.ts" (its 17 tests not run). The worker printed no
+    line of its own before it. `free -m` read at 11:26 AM MT, after the run, not at the minute: 7,957 total,
+    788 used, 1,918 free, 7,168 available, no swap; dmesg holds no line of a kill for memory. Beside this run I
+    had my own rides of the Boar Raider's question going (node, nice 19, one at a time, 13 rides): my doing,
+    and the likeliest cause, UNKNOWN whether it is the cause. `npm run build` exit 0.
+  - Run 14, 11:27 AM MT, the same tree, nothing of mine beside it: `npm test` exit 0. 600 files of 600, 9,253
+    passed, 0 failed, 46 skipped, 15 todo of 9,314; 972.38 s. `npm run build` exit 0.
+  I do not call run 13 green: it is the SIGTERM of run-wide.test.ts again, on a loaded machine.
+- Main moved after my merge to d6a3d888 (three commits of kit/ text: addenda 013 and 014, the progress
+  record). They are not merged here: no run of mine ran on them.
+- The rule-offs of section 4 marked "on the landed tree" were run on 3f8753e7 with the work.
+
+### 6. PICKS: 65 (play.ts 38, cards.ts 26, reads.ts 1), five of them new
+
+- play.ts, at the chain: the way out of the X-Cleave Finish is asked on the tick the rush stops, of the finish
+  as it would lie were it locked then (l.376 names the choice at the pivot and no tick of the check).
+- play.ts `plant`: the staff's health is the Light row's as grown as its holder (l.540 names the class and no level).
+- play.ts `plant`: the part carries its holder's body id (the data holds no body of a staff).
+- play.ts `aimable`: in the chime itself the staff is no target (l.542 and l.547 name the tells as the time it
+  may be broken and nothing of a hit after).
+- cards.ts, the staff's body circle: the Light row's `enemy_light_body_radius_L` (l.540 and the addendum name
+  the class and the target circle; it touches and blocks nothing).
+
+### 7. NOT DONE, in the order I take it
+
+1. The snag through `Host.follow` and the regulars' site rest (the owner's ENEMIES 10 to 13, not on main).
+2. The Fae Glamour copy and step of the Huntsman (l.439 to l.441): it goes through the land rule's
+   `Host.ruleStart` and `Host.aim` of ENEMIES 13, absent until the rule lands (the owner's note of 10:09 AM MT).
+3. The Finality's and the pool's place of the warnings once the body is gone (l.390, l.174): the frame's
+   place is a body's. Asked of the owner below.
+4. The rings of l.218 moved ("clamped") to clear ground; walls' clips (l.188, l.390, l.479, LR71).
+
+### 8. QUESTION to the owner (D), with my pick
+
+A warning that outlives its body (the Finality's ring, l.390: "using an elite `WarningBudget` place"; a pool,
+l.174): does the frame hold a place with no body? My pick until it does: `room(null, laid)` alone, no place.
+
+### 9. The elite Boar Raider's first strike (the lead's ask of 11:02 AM MT; BUILD-24's line)
+
+Not my hand: the elite Boar Raider is a regular in its elite form (the Swarmer's elite card, Raking Pair, the
+enemies module's own code); its slots are ENEMIES-behaviours.md l.676 to l.688.
+
+MEASURED on main 34a176cf (2b954df4 and two kit text records), by a scratch script that is not committed:
+bots/levels-ride.ts `levelRide`, the test rider `kept-alive` (thinks as `all`, keptAlive), the window `wide`,
+the attackBeat events of bodies of form 'elite', ticks as state.clock.tick after the step.
+
+| Level | Seed | Elite Boar Raider | Nearest to the knight |
+|---|---|---|---|
+| LA1.1 | 20261202, 0, 1, 2, 3, 4, 5, 6 | 0 tells, 0 strikes in all eight rides (two bodies a ride) | 0.90 L to 2.15 L |
+| LA1.2 | 20261202 | 0 tells, 0 strikes | 0.91 L |
+| LA1.3 | 20261202 | arrives 5400 (slot index 0); tell 5780, strike 5826 (Graze, in the view), recovery 5832 | in range |
+| LA1.4 | 20261202 | 0 tells, 0 strikes | 1.08 L |
+| LA1.5 | 20261202 | arrives 5400; tell 5562, strike 5608, second tell 5858 | in range |
+
+Why none in LA1.1, MEASURED tick by tick: on every tick the body was free to start (on screen, the grace over,
+no hold, no cooldown), the knight was farther than the card's range (0.85 L, read from the card), so its When
+never held; the body was gone before it closed (killed or withdrawn: not read). With a rider that steers nowhere (`none`, LA1.1, seed 20261202) the three elite Boar Raiders lived 7,199,
+6,776 and 4,239 ticks and came to 1.35 L, 0.92 L and 0.68 L: free to start and out of range on 6,975, 6,806
+and 4,303 ticks, free and in range on 4 ticks in all (the third body), and no tell was laid on those 4. Why
+the body does not close on a knight that stands, and what refused the 4 ticks (the land's place or the way
+out, the two things asked after the range), I did not read: UNKNOWN, the owner's code; mailed to the owner.
+
 ## ELITES 12, the cut of the bed's owed cues (Dec 3, 2026, 10:03 AM MT), branch agent/elites, one commit on ELITES 11 fc5407c7
 
 Asked by the data's owner at 9:23 AM MT and ruled by the lead at 9:42 and 9:51 AM MT: this rev is listed only
