@@ -44,7 +44,7 @@ const longRide = (f: Fixture): number => Math.ceil((Math.PI * RING_R + Math.PI *
 const toWall = (f: Fixture): number => Math.ceil(RING_R / (f.state.build.derived.mountSpeed * stepSeconds())) + f.ctx.ticks(settingNumber('rider_accel_s'));
 
 describe('the ring\'s wall', () => {
-  it('holds a rider steered straight out: he stands on the wall, tick after tick, the view on him', () => {
+  it('holds a rider steered straight out: he stands on the wall, tick after tick', () => {
     const f = fixture();
     const fight = ringAbout(f);
     const { x: cx, y: cy } = fight.ring!;
@@ -57,7 +57,6 @@ describe('the ring\'s wall', () => {
       expect(f.state.rider.prev).toEqual({ x: cx + MOST, y: cy });
       // Straight into the wall no part of his motion is along it: the horse stands against it.
       expect(f.state.rider.vel).toEqual({ x: 0, y: 0 });
-      expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(f.state.rider.pos);
     }
   });
 
@@ -140,7 +139,8 @@ describe('the ring\'s wall', () => {
       steer(f, DIAGONAL, -DIAGONAL);
       tick(f, ticks(f));
       const { pos, prev, vel, facing } = f.state.rider;
-      return JSON.stringify({ pos, prev, vel, facing, view: { x: f.state.view.x, y: f.state.view.y } });
+      // The rider alone: where the rectangle stands in a ring fight is the camera's (tests/sim/rider/camera.test.ts).
+      return JSON.stringify({ pos, prev, vel, facing });
     };
     const far = (f: Fixture): number => toWall(f) + longRide(f);
     const free = ride(() => undefined, far);
