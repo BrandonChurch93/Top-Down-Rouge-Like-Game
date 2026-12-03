@@ -38,6 +38,136 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## CALTROP CLOCK and the 3B line: lingering ground's one shared clock; my files ready for a Hazard.shape that is an AnyShape (Dec 3, 2026, 7:52 AM MT)
+
+Over main 7fcf9876 (T29 LANDED, merged into the branch: it holds DV18's `lingering_ground_every_s`).
+
+THE PLAN. ENEMIES-bosses.md l.158: "Lingering ground (caltrops, pools, clouds): touching any number of
+patches of the same attack is one Graze at most once a second, on one shared clock." The Marksman's card
+says it again, l.338: "Each ring touched is a Graze, at most once a second."
+
+WHAT IS BUILT.
+
+- `lingering(ctx, patches)` in `src/sim/boss/role.ts`: the patches of one laying become one group (contract
+  3, H2: the number is the first patch's id) and land again at most once in `lingering_ground_every_s`
+  (H3: `again = { every }`, the ticks of the data's number, one tick at least). The rider keeps the clock
+  (`src/sim/rider/words.ts`); a role writes the words and nothing else. No number of the game is typed.
+- Asked in three places, each of patches that stay (`once` false), when they are laid:
+  - `runner.ts`, the Caltrop Run's spill (`startCaltrop`): the patches of one spill;
+  - `marksman.ts`, Fall Back: the caltrop rings of one leap;
+  - `beat.ts`, a signature's `Ground` with `once: false` (the ground laid at a call or a landing): the
+    patches of one laying. Ground a hit spends (`once: true`) carries neither word, as before.
+- The two WAITS lines of the heads of `runner.ts` and `marksman.ts` ("the rider's own safety after a hit is
+  all that spaces their touches yet") are gone; each head now says what is built and cites l.158 (they
+  cited l.157, which is the line of rings and cones).
+
+WHAT IT MOVES OUTSIDE MY FILES (no file of another owner is edited).
+
+- SIGNS B's `warlord-la6.ts` lays its rifts by a `Ground` with `once: false`: they now share the one clock
+  with no edit of its file. Its comment at l.125 cites "ENEMIES-bosses.md l.157" for lingering ground; the
+  line is l.158. Mailed to SIGNS B, theirs to mend.
+- Any other signature whose `Ground` stays gets the same words. A signature that wants ground that stays
+  WITHOUT the shared clock has no seam for it today: none of the cards I read asks for one (l.158 is a
+  shared rule, "A card says so when it differs", l.151).
+
+THE TESTS (two todos of mine are tests now, the Runner's and the Marksman's: 18 todo before, 16 after; the
+beat's test is new).
+
+- `tests/sim/boss/role-helpers.ts`: `landings(hazards, from, upTo, touched)` plays the RIDER'S OWN reading
+  (`wordsBegin`, `mayLand`, `wordsLanded` of `src/sim/rider/words.ts`, the three its hazard step calls,
+  `src/sim/rider/index.ts` l.1551 to l.1571), so the
+  test asks what the rider would do with the words and not only that the words are written.
+  `sharedClock(f, patches)` throws unless: two patches or more; each stays; each is of the first's group;
+  each lands again by the data's clock; and a rider who (a) stands on all of them, (b) stands on one, (c)
+  steps from one to the next every tick, is hit at liveAt, liveAt + every, ... and at no other tick. It
+  sets its own condition: a clock shorter than two ticks throws (the test could not tell it from none).
+  His safety after a hit is NOT played there: only the hazards' own words space the hits.
+- `runner.test.ts`: "touching any number of the caltrop patches of one spill is one Graze at most once in
+  lingering_ground_every_s, on one shared clock (l.158); another spill has a clock of its own" (a second
+  spill's group is not the first's).
+- `marksman.test.ts`: "touching any number of the caltrop patches of a Fall Back is one Graze at most once
+  in lingering_ground_every_s, on one shared clock (l.158, l.338)".
+- `beat.test.ts`: "ground that stays is lingering ground: ...; ground a hit spends carries no such word"
+  (a `Ground` of the test's own with `once` false, then the same with `once` true).
+
+MUTATIONS, each run on the three files and undone (MEASURED: 172 passed, 3 todo before; after each, 3
+failed, 169 passed):
+
+| Mutation in `lingering` | Red | The words of the failure |
+| --- | --- | --- |
+| no group written | 3 | "patch 1 is of group undefined, the first of 1" |
+| the clock a tick longer | 3 | "patch 1 lands again by {"every":61}, the data's clock is 60 ticks" |
+| a group a patch (its own id) | 3 | "patch 2 is of group 2, the first of 1" |
+
+MEASURED on this rev, on my machine (the trial in a fresh clone is the judge):
+
+- Quick list on the clock's commit 4ddd88a8 (`npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts`): 104 files passed, 1,843 passed, 0 failed, 10 skipped, 16 todo; exit 0. The M9 line still reads 58 with a mark, 2
+  without, 60 played.
+- `npx tsc --noEmit`: exit 0.
+- THE WHOLE `npm test` on the clock's commit 4ddd88a8 (before the 3B line; 7:35 to 7:50 AM MT): exit 0;
+  523 files passed; 8,064 passed, 0 failed, 45 skipped, 19 todo. `npm run build` on it: exit 0.
+- On the head (the 3B line over it): `npx tsc --noEmit` exit 0; the quick list again: 104 files passed,
+  1,845 passed, 0 failed, 10 skipped, 16 todo, exit 0 (two tests more: `ownShape` and the box); `npm run
+  build` exit 0, dist/ 2,536 files. The whole `npm test` was NOT run again on the head: the 3B line moves
+  one line of `skylord.ts` behind a reading that gives the same shape back, and tests' types.
+
+THE 3B LINE (J's mail of 7:35 AM MT: contract 3B turns `Hazard.shape` into an `AnyShape` after T30 lands;
+each cure rides with its owner's next rev). Built so that it compiles on main as it is AND with the
+contract's line widened:
+
+- `ownShape(shape: AnyShape): Shape | null` in `role.ts`: a role's reading back of the shape of a hazard it
+  laid; a box (contract 3, H1, a weapon's shape) is none of a role's and answers null. It takes an AnyShape,
+  so it compiles before the widening and after (a comparison with 'box' typed in a role's file does not
+  compile today: TS2367, MEASURED).
+- `skylord.ts`, the Cross Dive's second lane (was l.1064): the lane's shape is read by `ownShape` before the
+  frame's way-out check. No behaviour moves: the Skylord lays that lane as a capsule.
+- `tests/sim/boss/role-helpers.ts`: `awayFrom` and `inside` take an AnyShape, with the box's case (its
+  middle, its half length along (hx, hy), its half width across: as J's `helpers.ts`). That cures
+  `bombardier.test.ts`, `runner.test.ts`, `skylord.test.ts`, `skylord-la1.test.ts`, `skylord-la8.test.ts`.
+  `warlord.test.ts`: its `hurts` takes `{ shape: AnyShape }`.
+- `roles.test.ts`, two new tests: `ownShape` gives a role's four shapes back as they are and a box as none;
+  the helpers' reading of a box (inside, along, across, off a corner; the lengths are the test's own).
+- MEASURED in a worktree of this rev with `src/sim/contract/types.ts` l.728 widened on the side (nothing of
+  it committed), `npx tsc --noEmit -p .`: of `src/sim/boss/*.ts` and `tests/sim/boss/*.ts` three lines are
+  left, none in a file of mine: `src/sim/boss/runner-la2.ts` l.121 (SIGNS A: its `reachOf` takes a Shape),
+  `src/sim/boss/warlord-la8.ts` l.170 (SIGNS B: its `holds` takes a Shape), `tests/sim/boss/skylord-la6.test.ts`
+  l.132 (SIGNS B: its `capsules` takes Shape[]). Mailed to each. The lords' folder and the others' lines
+  of that run are not mine and not counted here.
+
+NOT DONE.
+
+- A hit of the rider on lingering ground through the WHOLE step (his safety after a hit, his armour) is
+  not played in my tests: the rider's folder is B's (`tests/sim/rider/words.test.ts` is its own).
+- The Bombardier's way of running: ruled at 7:50 AM MT (the manager's BUILD-28, 3a: build my pick); it is
+  the next rev, with 3b's measures.
+- The Warchief's two sizes: owed when a fight of its own level plays.
+- The Bridge's gates and the wall's edge: when the manager rules.
+
+ANSWERS OWED BY THE LEAD'S MAIL OF 7:50 AM MT (read in the code, not measured by a test of mine: STATED).
+
+- 3d, a helper killed by the Bombardier's blast: `src/sim/boss/bombardier.ts` l.483 asks
+  `ctx.modules.enemies.kill(state, ctx, e.id, null)`: a kill with no weapon. By `src/sim/enemies/index.ts`
+  l.1105 to l.1131 that is a kill of the run's: `state.stats.kills` and `killsByMinute` rise by one, the
+  departure is noted with credit true and weapon null, `enemyKilled` is sent with `credit: true`, `helper:
+  true`, `weapon: null`; a helper pays no experience, gold or chest (`paysNothing`). So it IS counted, and
+  an on-kill effect that reads the departure's credit plays (Blight Curse's burst reads `left.credit`,
+  `src/sim/weapons/blight_curse.ts` l.119); one that asks the killing weapon sees none. The other way is
+  the enemies' own (`index.ts` l.785 to l.792: a death that is no kill of the rider's, no count, no event).
+- The measure "caught 12 of 12" (BOMBARDIER 2, below, the line of truth): it IS of the run built, the pick
+  at the head of `act` in `bombardier.ts` ("away from where the rider stood when the barrel was set, by the
+  same fleeing stride, so along the ring wall where the wall is in its way"), in a scratch with DV17's
+  names at 5:11 AM MT. Not of another run.
+- H's levels (a met fight not won, the level cleared, each the level's Runner): I read it as J does. The
+  Runner's two ends are the plan's (ENEMIES-bosses.md l.119 "if it runs out, the Runner leaves and the
+  level goes on"; l.543 "If it gets away: it rides through the gate and is gone ... The waves and clock
+  resume, and the level goes on"; l.186 "A Runner that escapes pays no chest"). In `runner.ts`
+  the escape bar is the ticks left of `runner.escape_s` by the role's own clock (`lived`; `sayFight`): it
+  runs through the whole fight wherever the rider is, as l.119 and l.542 have it, so a rider who does not
+  ride it down in that time sees it leave. H's mail and rides did not reach me: whether an all-upgrades
+  rider who CHASES catches the stronger Runner is UNKNOWN and not measured by me (FOX TRAIL, below,
+  measured a rider on one Runner's trail, not a kill).
+
 ## WALL SHOTS: a shot ends at a map's wall; three owed tests; one line of mine corrected (Dec 3, 2026, 7:16 AM MT)
 
 A CORRECTION FIRST. ROLES SOLIDS said, and the lead's word of 6:45 AM MT reads my pick (1) by it: "on a
