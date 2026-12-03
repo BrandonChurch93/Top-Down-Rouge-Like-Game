@@ -3,6 +3,64 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 9, Dec 3, 2026, 9:21 AM MT: main d2f4fe5b merged (T30 LANDED); R6 under the lord's body with the real rider's shove
+
+Holds rev 8 (6c1cf3e5), main d2f4fe5b (T30 LANDED, the lead's mail of 9:13 AM MT; merged at ae37929e, the
+trailer on the merge) and the first lords' agent's frame at f645beea, with its reset (614ad8d1) as it came
+with main. `src/data/MANIFEST.json` not moved by me. The rev is the commit that lays this report on the
+branch; the code under it is db7395d0. No file under src/ of mine moved: one test more in
+`tests/sim/boss/lords/archon-cards.test.ts`.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- The line rev 8 left open ("can a fight bring R6 to no axis with room?"), asked of the real rider, whose
+  shove is on main (`RiderModule.shoveWay`, addendum 008, rule 3): the knight under the lord's body at six
+  places of the lord (where he stands, the ring's middle, at the wall on the gate line, on a diagonal and
+  between them, and a knight's width off the wall), 36 bearings and 12 distances from his middle to his rim,
+  at the card's named tell. Held: the shove names a way at every place, and an axis has room at every place.
+  So in his ring, where the wall is round and no prop stands (addendum 009, rule 8), no place asked brings
+  R6 to "no axis has room" at its own tell. It is a measure of 2,592 asks, not a proof; the case itself is
+  still held by rev 8's test, by the test's hand.
+
+### MEASURED (9:14 to 9:21 AM MT by this sandbox's clock; whole runs niced, one at a time)
+
+- NO whole `npm test` (the trial is the judge). On the tree of db7395d0: `node tools/plan-values.mjs --check`
+  exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 136 files passed, 0 failed; 2,416 tests:
+  2,395 passed, 0 failed, 10 skipped, 11 todo; exit 0 (tests/sim/boss/lords is 46 files of them). `npm run
+  build` exit 0: dist/ 2,708 files, 69,383,165 bytes, no file of 50 MB or more. (The merge alone, ae37929e:
+  the same list 136 files, 2,394 passed, 0 failed; build exit 0.)
+- Before each push, the lords' folder whole with engine-math and no-clock, in the copy: the merge 719
+  passed, 0 failed; with the new test 720 passed, 0 failed.
+- R6 with the real rider under the body: 2,592 asks (272 of them held at the ring's wall; the lord's middle
+  is asked once a bearing): the shove names no way at 0; no axis with room at 0.
+- A fault put in archon.ts in the copy, the later pair counted as marks on the first beat (l.719 "so it does
+  not close floor on the first beat"): 2 tests red, the two of rev 8 and rev 9 and no other (35 passed).
+  A second, no axis ever fits: 6 red.
+- On main's data (DV20 is in it) the gates' sound lines are keyed by a number and are said: lines asked and
+  said, land 5: 31 of 31; land 6: 31 of 31; land 7: 33 of 33; land 8: 33 of 33; 0 lines no event can say; 0
+  waiting. Still not asked: D006 for the three lords who call no helper.
+- The rides (seed 20261203): LA5.10 152, LA6.10 138, LA7.10 154, LA8.10 184 locks, as rev 6; the knight
+  over the body at a lock 0 in all four. M9: 28 with a ground mark, 2 without. The march: as rev 6.
+
+### PICKS
+
+- None new.
+
+### NOT DONE
+
+1. `Hazard.liveAt` per mark: ruled OFF by the lead. The lord's own step onto the knight: with the manager
+   (my five lines of 8:17 AM MT). R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures
+   by place wait for names.
+
+### QUESTIONS
+
+- None.
+
 ## LORDS 5 TO 8 rev 8, Dec 3, 2026, 8:23 AM MT: R6 brought to "no axis has room" (the lead's ask of 8:15 AM MT)
 
 Holds rev 7 (42036d47), main 7fcf9876 and the first lords' agent's frame at f645beea, as rev 7. `src/data/
