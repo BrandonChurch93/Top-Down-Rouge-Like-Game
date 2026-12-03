@@ -9,6 +9,7 @@ import * as armoury from '../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../src/ui/binders/codex_bestiary';
 import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
+import { patience } from './fit/patience';
 import { FAMILIES, WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
@@ -102,14 +103,8 @@ describe('a pane opens room for longer words and closes it for shorter', () => {
 });
 
 describe('every entry of the Codex on the page of its kind', () => {
-  /**
-   * PICK (G, Dec 3, 4:27 AM MT: a patience by name on the test, as CHECK_MS of tests/ui/carry-screen.test.ts): a
-   * test that lays every entry on every file of a page kind in a window. MEASURED alone, Dec 3, 4:35 AM MT, a
-   * sandbox of four cores: the longest 1,657 ms; the same walk as one test of the Bestiary's binder took 4,112 ms
-   * alone and 9,230 ms beside five other folders (G, trial t25), past vitest's own 5,000 ms with no assertion
-   * failing. vitest's own time-out is not touched.
-   */
-  const EVERY_ENTRY_MS = 30_000;
+  // Each test that lays every entry on every file of a page kind in a window has its own time limit, by its
+  // name in tests/ui/fit/patience.ts (the lead's ruling of Dec 3, 2026, 1:58 PM MT); vitest's own is not touched.
   const apart = (a: LayoutElement, b: LayoutElement): boolean => bottom(a) <= b.box![Y]! || bottom(b) <= a.box![Y]!;
   /** The pairs of boxes side by side under one parent that the file keeps apart from top to foot and the laid page does not. */
   function crowded(file: LayoutElement[], laid: LayoutElement[], at: string): string[] {
@@ -148,7 +143,7 @@ describe('every entry of the Codex on the page of its kind', () => {
       }
     }
     expect(seen).toBeGreaterThan(0);
-  }, EVERY_ENTRY_MS);
+  }, patience('ownWordsBestiary'));
 
   it.each(FAMILIES)('the Armoury in %s: each entry\'s own words fit the boxes they took, nothing the file keeps apart meets, the pane keeps its box', (family) => {
     const a = armoury.shownView();
@@ -165,7 +160,7 @@ describe('every entry of the Codex on the page of its kind', () => {
         expect(panesOf(els).map((p) => p.box), at).toEqual(panesOf(file.elements).map((p) => p.box));
       }
     }
-  }, EVERY_ENTRY_MS);
+  }, patience('ownWordsArmoury'));
 
   it('a file bound for the account it was composed for stands as composed: no box of its own words moves', () => {
     for (const [screen, bind] of [['codex_armoury', armoury.bind], ['codex_bestiary', bestiary.bind]] as const) {
@@ -206,7 +201,7 @@ describe('every entry of the Codex on the page of its kind', () => {
       bestiary.bind(asAccount, { screen: 'codex_bestiary', state: null, ui, file });
       expect(elsewhere).toEqual(asAccount);
     }
-  }, EVERY_ENTRY_MS);
+  });
 
   it.each(FAMILIES)('the Armoury\'s binder lays the road\'s view in %s as its reducer left it, grown', (family) => {
     const ui = freshRunUi();
@@ -225,7 +220,7 @@ describe('every entry of the Codex on the page of its kind', () => {
       }
     }
     expect(seen).toBeGreaterThan(0);
-  }, EVERY_ENTRY_MS);
+  }, patience('ownWordsArmouryView'));
 
   it('composes in the four windows: the pane of a page with longer words scrolls further', () => {
     const moment = bestiary.PAGES.body;

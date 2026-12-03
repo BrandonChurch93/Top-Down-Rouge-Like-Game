@@ -22,10 +22,9 @@ import type { Kit } from '../../src/ui/paint';
 import showcase from '../../config/showcase.json';
 import { SEED, WINDOW_NAMES, composed, makeCore, pastDeathMoment, quietField, toHand } from '../app/helpers';
 import { FUSE, chestModules, fallingModules } from './binders/run_screens_helpers';
+import { patience } from './fit/patience';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
-/** The time one window's walk may take, in ms: a test's patience, not a number of the game. */
-const WALK_MS = 240_000;
 const [RUN, MENUS]: Hold[] = ['run', 'menus'];
 const OTHER = process.env.DK_KIT_REGISTER;
 const REGISTER: KitRegister = OTHER === undefined ? COMMITTED : readRegister(JSON.parse(readFileSync(OTHER, 'utf8'))).register;
@@ -248,7 +247,7 @@ describe('the pictures a ride\'s screens ask', () => {
       console.log(`hold in a ride, ${window}: ${w.places.size} places of ${screensOf(w).length} screens drawn ${[...w.places.values()].reduce((a, b) => a + b, 0)} times, ${w.presses} presses, ${w.left} of them left the ride, ${w.unpressed} controls of places not reached again left unpressed; ${w.pictures.size} pictures asked, ${w.misses.length} of them let go in a ride`);
       console.log(`hold in a ride, ${window}, the screens: ${screensOf(w).filter((id) => !w.shown.includes(id)).join(' ')}; shown with no ride: ${w.shown.join(' ')}`);
       expect(w.misses).toEqual([]);
-    }, WALK_MS);
+    }, patience('holdRideWalk'));
   }
 
   it('RED CONTROL: on a register whose every row is of hold menus the first ride\'s screens ask pictures the ride has let go, each said with its place and its rows', () => {
@@ -258,5 +257,5 @@ describe('the pictures a ride\'s screens ask', () => {
     expect(w.pictures.size).toBeGreaterThan(0);
     expect(w.misses.length).toBeGreaterThanOrEqual(w.pictures.size);
     for (const miss of w.misses) expect(miss).toMatch(/^[a-z_]+\/[a-z_0-9]+: \S+ \(\S.*\)$/);
-  }, WALK_MS);
+  }, patience('holdRideRedControl'));
 });

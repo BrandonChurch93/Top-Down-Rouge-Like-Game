@@ -11,10 +11,9 @@ import type { Family, Rect } from '../../src/ui/window-rule';
 import { iconStrokes } from '../../src/ui/icon-strokes';
 import { NO_KIT } from '../../src/ui/kit-register';
 import { nameOf, words } from '../../src/ui/words';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
-/** The time a walk of every carried file may take, in ms: a test's patience, not a number of the game. */
-const WALK_MS = 60_000;
 
 const BOX: Rect = { x: 100, y: 60, width: 900, height: 500 };
 const PART: Rect = { x: 100, y: 60, width: 900, height: 200 };
@@ -136,5 +135,5 @@ describe('the painter and a part in sight (Item.clip)', () => {
     }
     expect(files).toBeGreaterThan(0);
     console.log(`paint-clip: ${files} carried files hold an item with a clip; ${masked} drawn under a mask (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}); ${stoodFor} stand-in rings left out for an icon drawn by strokes`);
-  }, WALK_MS);
+  }, patience('paintClipMask'));
 });

@@ -8,10 +8,9 @@ import { GLYPH_BOX, glyphOf, iconStrokes, STROKED_ICONS, strokesOf } from '../..
 import { NO_KIT, readRegister, type KitRegister } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
-/** The time a walk of every carried file may take, in ms: a test's patience, not a number of the game. */
-const WALK_MS = 60_000;
 
 const GLYPHS: Record<string, string> = icons.glyphs;
 const near = (a: number, b: number): void => expect(Math.abs(a - b)).toBeLessThan(1e-9);
@@ -117,7 +116,7 @@ describe('the icons drawn by strokes (icon.arrow, icon.plus)', () => {
     }
     for (const [part, n] of count) console.log(`icons by strokes: ${part}: ${n.alone} alone, ${n.beside} beside words, in ${n.files.size} files`);
     expect([...count.values()].reduce((sum, n) => sum + n.alone + n.beside, 0)).toBeGreaterThan(0);
-  }, WALK_MS);
+  }, patience('paintIconsNamed'));
 });
 
 describe('the painter draws an icon by strokes', () => {
