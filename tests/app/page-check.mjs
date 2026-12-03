@@ -737,16 +737,27 @@ try {
     await run(() => { window.game.pressControl('run.result.main_menu'); });
     const SAMPLED = 30;
     const held = await frames(SAMPLED);
-    // A key and a click while the wait stands: neither is a press on a menu that is not laid.
-    await page.keyboard.press('Enter');
-    await page.mouse.click(640, 360);
-    const after = await frames(2);
+    const fetched = waiting.length;
+    // Where the site is asked again and the files are held back the wait stands as long as they are held: a key
+    // and a click then are no press on a menu that is not laid. Where the kit kept the bytes of the menus'
+    // pictures (src/ui/paint.ts, keptIo) nothing is asked again and the wait is the pictures' decoding alone:
+    // the frames from the press on are read as they come, and a frame that holds is never after one that does not.
+    // (A frame may stand between the wait's end and the menu's first picture: it holds nothing, shows the screen
+    // before still and takes no press.)
+    let after = [];
+    if (fetched > 0) {
+      await page.keyboard.press('Enter');
+      await page.mouse.click(640, 360);
+      after = await frames(2);
+    }
     const all = Array.isArray(held) && Array.isArray(after) ? [...held, ...after] : [];
     const waited = all.filter((f) => f.holding);
-    const fetched = waiting.length;
-    say(all.length === SAMPLED + 2 && all.every((f) => f.screen === 'main_menu') && waited.every((f) => f.laid.startsWith('defeat/') && f.controls === 0) && all.filter((f) => !f.holding).every((f) => f.laid.startsWith('main_menu/'))
-      && (fetched === 0 || waited.length === all.length),
-      `menus: Defeat left for Main with the kit's files held back (${fetched} asked of the site and held; ${askedBefore} asked before): on ${waited.length} of ${all.length} painted frames the page says holding, the canvas keeps ${JSON.stringify([...new Set(waited.map((f) => f.laid))])} and no control can be pressed; a key and a click change nothing: ${JSON.stringify(all[all.length - 1] ?? held)}`);
+    const lastHeld = all.map((f) => f.holding).lastIndexOf(true);
+    const inOrder = all.slice(0, lastHeld + 1).every((f) => f.holding);
+    say(all.length === SAMPLED + after.length && all.every((f) => f.screen === 'main_menu') && waited.every((f) => f.laid.startsWith('defeat/') && f.controls === 0) && all.filter((f) => !f.holding).every((f) => (f.laid.startsWith('main_menu/') && f.controls > 0) || (fetched === 0 && f.laid.startsWith('defeat/') && f.controls === 0))
+      && all.length > 0 && all[all.length - 1].laid.startsWith('main_menu/') === (fetched === 0)
+      && inOrder && (fetched === 0 ? asked === askedBefore : waited.length === all.length),
+      `menus: Defeat left for Main (${fetched} of the kit's files asked of the site again and held back; ${askedBefore} asked before the ride ended${fetched === 0 ? '; the kit kept their bytes' : ''}): on ${waited.length} of ${all.length} painted frames the page says holding, the canvas keeps ${JSON.stringify([...new Set(waited.map((f) => f.laid))])} and no control can be pressed${fetched > 0 ? '; a key and a click change nothing' : '; no frame holds after one that does not, and no menu is laid on a frame that holds'}: ${JSON.stringify(all[all.length - 1] ?? held)}`);
     shut = false;
     for (const route of waiting) void route.continue();
     const came = await until(() => window.game.world().holding === false && window.game.laid() !== null && window.game.laid().startsWith('main_menu/'), 60000);
