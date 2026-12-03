@@ -4075,6 +4075,14 @@
   },
   "kitNumbers": {
     "cards": {
+      "B4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "B4",
+        "numbers": {
+          "Recovery.skid_s": 0.9
+        },
+        "strikeClass": "Heavy"
+      },
       "Bo1": {
         "file": "game-plan/ENEMIES-bosses.md",
         "heading": "Bo1",
@@ -4223,6 +4231,7 @@
     "names": [
       "Recovery.back_L",
       "Recovery.inside_L",
+      "Recovery.skid_s",
       "Strike.across_L",
       "Strike.count",
       "Strike.leading_L",
@@ -4258,7 +4267,8 @@
       "M4",
       "Bo1",
       "Bo3",
-      "Bo4"
+      "Bo4",
+      "B4"
     ]
   },
   "landMults": {
@@ -5355,6 +5365,54 @@
         3,
         6
       ]
+    },
+    "tell_key_curve_x1": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.42
+    },
+    "tell_key_curve_x2": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.58
+    },
+    "tell_key_curve_y1": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_key_curve_y2": {
+      "raw": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "tell_last_key_curve_x1": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_last_key_curve_x2": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.58
+    },
+    "tell_last_key_curve_y1": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
+    "tell_last_key_curve_y2": {
+      "raw": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "travelling_band_thick_L": {
       "raw": "Travelling bands are 0.6 L thick unless the card says otherwise",

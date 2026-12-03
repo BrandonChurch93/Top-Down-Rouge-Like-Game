@@ -99,6 +99,14 @@ export type ProseValueName =
   | "stampede_lane_wide_L"
   | "swarmer_hooks_in_progress_max"
   | "swarmer_hooks_in_progress_max_from_land"
+  | "tell_key_curve_x1"
+  | "tell_key_curve_x2"
+  | "tell_key_curve_y1"
+  | "tell_key_curve_y2"
+  | "tell_last_key_curve_x1"
+  | "tell_last_key_curve_x2"
+  | "tell_last_key_curve_y1"
+  | "tell_last_key_curve_y2"
   | "travelling_band_thick_L"
   | "w_bell_chain_jump_later_s"
   | "w_bulwark_wave_from_L"
@@ -515,6 +523,7 @@ export interface CourtyardPoint { x_L: number; y_L: number }
 /** One ring of pillars: how many, how far each stands from the centre along x and along y, and its points in the plan's order. */
 export interface CourtyardRing { count: number; offset_L: number; points: CourtyardPoint[] }
 export type KitNumberCard =
+  | "B4"
   | "Bo1"
   | "Bo3"
   | "Bo4"
@@ -535,6 +544,7 @@ export type KitNumberCard =
 export type KitNumberKey =
   | "Recovery.back_L"
   | "Recovery.inside_L"
+  | "Recovery.skid_s"
   | "Strike.across_L"
   | "Strike.count"
   | "Strike.leading_L"

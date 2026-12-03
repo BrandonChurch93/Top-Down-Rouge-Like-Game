@@ -9049,6 +9049,23 @@
   },
   "kitNumbers": {
     "cards": {
+      "B4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 289,
+        "names": {
+          "Recovery.skid_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /Otherwise a ([\\d.]+) s skid after the second run/",
+            "line": 296,
+            "read": "Recovery/Otherwise a ([\\d.]+) s skid after the second run/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 34
+            }
+          }
+        }
+      },
       "Bo1": {
         "file": "game-plan/ENEMIES-bosses.md",
         "line": 372,
@@ -9501,11 +9518,11 @@
     "counts": {
       "byCard": 0,
       "byName": 0,
-      "byPattern": 19,
+      "byPattern": 20,
       "byPlace": 0,
       "byWords": 13,
-      "cards": 16,
-      "numbers": 32
+      "cards": 17,
+      "numbers": 33
     },
     "file": "game-plan/ENEMIES-bosses.md",
     "how": "the kit cards of the where file: each key (the field's label, a point, the name) by its read (a place among the field's measures, the plan's words before the number, or the plan's words as a pattern: figures or a count in a word)",
@@ -10221,6 +10238,54 @@
         "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 12)",
         "line": 80,
         "words": "Swarmer Hooks in progress; at most three from LA6 onward"
+      },
+      "tell_key_curve_x1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 1 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_x2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 3 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_y1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 2 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_key_curve_y2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 4 of 4 of the plan's words \"Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 100)",
+        "line": 49,
+        "words": "Between keys each moving layer travels with `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_x1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 1 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_x2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 3 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_y1": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 2 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
+      },
+      "tell_last_key_curve_y2": {
+        "file": "game-plan/ENEMIES-animation.md",
+        "how": "number 4 of 4 of the plan's words \"the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)\" (pipeline/views.where.tsv line 101)",
+        "line": 49,
+        "words": "the travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)"
       },
       "travelling_band_thick_L": {
         "file": "game-plan/ENEMIES-bosses.md",
