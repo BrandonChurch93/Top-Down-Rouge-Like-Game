@@ -1,7 +1,7 @@
 // The contract's own parts: the state at tick 0, the fixture, the hash's rule, the context, the data reader,
 // the stubs. Every number of the game is read from the data.
 import { describe, expect, it } from 'vitest';
-import { DATA_SET_HASH, levels, settingNumber } from '../../../src/data/index';
+import { DATA_SET_HASH, eliteTimesS, levels, quarterBonusMarksS, settingNumber, views } from '../../../src/data/index';
 import {
   CAP_ROW_NAMES, EVENT_TYPES, MODEL_WAY_STREAM, MODULE_NAMES, PLAN_DRAWS, REPLAY_FORMAT, RULE_STREAMS, STREAM_NAMES, SimCtx, addEnemy, buildData, capRowOf,
   OPTION_NAMES, enemyById, firstRideStart, gateClosed, hashState, levelId, makeFixture, makeState, optionOn, parseLevelId, quarterMarksS, setOptions, setViewBase, stubModules, viewOf,
@@ -43,10 +43,39 @@ describe('the data reader', () => {
     expect(level.fights.map((f) => f.atS)).toEqual(row.fights.map((f) => f.at_s));
     expect(level.fights.map((f) => f.last)).toEqual(row.fights.map((_, i) => i === row.fights.length - 1));
     expect(level.eliteTimesS).toEqual(row.columns!['Elites']!.value);
+    expect(level.eliteTimesS).toEqual(eliteTimesS(row.level));
     expect(level.lengthS).toBe(settingNumber('level_length_s'));
     // A quarter, a half and three quarters of the level's length, as the setting's own words say.
     expect(level.quarterMarksS).toEqual([level.lengthS / 4, level.lengthS / 2, (level.lengthS * 3) / 4]);
     expect(level.fights[level.fights.length - 1]!.atS).toBe(level.lengthS);
+  });
+  it('gives every level of every land the elite times of its row of elite_times_s and its length (contract 3A), and a card that writes its own clocks agrees', () => {
+    const all = levels.flatMap((land) => land.levels.map((row) => ({ land, row })));
+    expect(all.length).toBe(levels.length * levels[0]!.levels.length);
+    let written = 0;
+    for (const { land, row } of all) {
+      const id = levelId({ land: land.number, level: row.level });
+      const table = views.eliteTimes.rows.filter((r) => r.levels.includes(row.level));
+      expect(table.length, id).toBe(1);
+      const times = data.level(id).eliteTimesS;
+      expect(times, id).toEqual(table[0]!.times_s);
+      expect(times.length, id).toBeGreaterThan(0);
+      // The level's length: its last fight stands at its end, and no elite comes at or past it.
+      const level = data.level(id);
+      const lord = row.fights.some((f) => f.lord === true);
+      expect(level.lengthS, id).toBe(settingNumber(lord ? 'lord_level_length_s' : 'level_length_s'));
+      expect(level.fights[level.fights.length - 1]!.atS, id).toBe(level.lengthS);
+      expect(times.every((s) => s < level.lengthS), id).toBe(true);
+      expect(level.quarterMarksS, id).toEqual(quarterBonusMarksS(level.lengthS));
+      const cell = row.columns?.['Elites']?.value;
+      if (Array.isArray(cell)) {
+        written += 1;
+        expect(cell, id).toEqual(times);
+      }
+    }
+    // The first level's own card writes its clocks: the run of LA1.1 reads the same numbers as before.
+    expect(Array.isArray(levels[0]!.levels[0]!.columns?.['Elites']?.value)).toBe(true);
+    expect(written).toBeGreaterThan(0);
   });
   it('gives the lord level its own marks', () => {
     const land = levels[0]!;
