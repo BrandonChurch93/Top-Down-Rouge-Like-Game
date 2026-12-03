@@ -1,5 +1,136 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## J3, SIGNS B: land 8, Dawnreach Terrace, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 4:38 AM MT. The branch holds main 1f6cef35 (T23 LANDED), `agent/boss-2` 6ee02593
+(merge 4a12dbcf) and `agent/saves` 00daab49 (merge ba7196b8): my two branches hold each other and there
+is one report file, this one, with one history (the lead's cure of 3:45 AM MT). The SAVES sections below
+are the ones of `agent/saves`, byte for byte.
+The counts of the whole tree are in the mail `SIGNS B LA8 <rev>`. Card:
+`game-plan/boss-cards/LA8-dawnreach-terrace.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Keep the Head (Seraph of the Long Watch, Skylord, l.140 to l.147) | `src/sim/boss/skylord-la8.ts`, `tests/sim/boss/skylord-la8.test.ts` (26 tests) | `begin`, `tick` (the diameter moved on, the watch hand), `laneOf` (every dive along the next diameter with the clock), `before` (at the end of the rest after a Head Drop: the head lifted, or the reach) | `skylord.la8`: `{ turn, told, hand, reached }` |
+| Break the Square (Hierarch, Warlord, l.169 to l.175) | `src/sim/boss/warlord-la8.ts`, `tests/sim/boss/warlord-la8.test.ts` (60 tests, 3 of them todo until DV16; 58 on DV16) | `begin`, `called` (the guards are the square), `tick` (the astrolabe, the posts, the knight's stride), `staggers` (the square broken) | `warlord.la8`: `{ formed, open, next, align, reform, turns, posts, within, through, owed, broke }` |
+| Rails (Sun-Coffer Chariot, Runner, l.197 to l.202) | `src/sim/boss/runner-la8.ts`, `tests/sim/boss/runner-la8.test.ts` (53 tests, 3 of them todo until DV16; 52 on DV16) | `begin`, `halt`, `pace` (Walk on the inner rail and on its way back to a rail), `stride` (along the rails, the glint, the branch), `tips`, `holds` | `runner.la8`: `{ on, leg, glint, visit }` |
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{skylord,warlord,runner}-la8.test.ts` on the branch (the data names none
+  of the six numbers of land 8 yet): 3 files, 133 passed, 0 failed, 6 todo (26; 57 and 3 todo; 50 and 3 todo).
+- The same three files on a scratch never pushed, the branch with DV16 d79eb59 merged (the data names all
+  six): 3 files, 136 passed, 0 failed, 0 todo (26, 58, 52). The nine files of lands 6, 7 and 8 there: 265
+  passed, 0 failed, 5 todo; `tests/sim/boss/` whole there: 38 files, 734 passed, 10 skipped, 21 todo.
+- The mutation check of point 9: 35 changes of `skylord-la8.ts`, 35 caught. 56 of `warlord-la8.ts`, 56
+  caught (the first run caught 48 of 54; six holes of the tests, each has its test now, and two changes
+  more were made and caught). 78 of `runner-la8.ts`: 77 caught, 1 changes no answer
+  (the radius of a spoke's end swapped in `endOf`: a spoke's end is read for its bearing alone, the leg
+  after a spoke is always a circle that places by the angle, and `away` measures along the tangent). One
+  of the 77 never ends (the aim turned the other way: the chariot never comes to its rail and the test
+  rides for ever); it was stopped after 40 s and is counted caught. The first run of 81 changes caught
+  59; the 22 holes are in the section below.
+- The inner rail's quarter at Walk takes 1.96 s by the plan's numbers (3.0 L, a quarter of its circle 4.71
+  L, Walk 0.6 of 4 L a second): inside the 2.0 s of `chariot.tilt_open_s`, so a visit of one quarter is
+  open from its first stride to its last.
+- By the plan's numbers no leg of the rails is shorter than the glint's second at a Run (the spoke is 3.5
+  L, 1.09 s at a Run of 3.2 L a second); in a Sprint burst the spoke is (0.80 s), and its glint is then
+  lit as the spoke is entered.
+- The Hierarch's door cannot always be ridden through (QUESTION 1 below): at the ring's wall, 5.4 L from
+  the ring's middle, the side of its square away from a knight in the middle lies at 6.9 L, beyond the
+  6 L wall.
+
+### THE RUNNER'S 22 HOLES, AND THE GUARDS TAKEN OUT (d033e226, bde45ade, dc2a6635)
+
+The first mutation run of `runner-la8.ts` missed 22 of 81 changes. Seventeen were holes of the tests and
+each has its test now: the heading on every rail and on the junction's tick, branches as near at an outer
+junction, never back the way it came, the nearest rail between two as near (31 bearings at the middle
+radius, and the ring's middle), carried off a spoke and off the inner rail, the roll back's head, turn and
+the rest of its stride, the visit at nought off the inner rail, the glint to the tick, the turn on a spoke
+and on a circle. Five were lines that change no answer; they are taken out of the source, and the lead
+asked which test proves each (his mail of 4:34 AM MT says four; there are five):
+
+1. `own.on &&` in `tipped`: `leg` is null whenever the chariot is off the rails. Proved by "carried off
+   %s it is off the rails at once, its visit over" (a spoke, the inner rail: the whole state is `on`
+   false, `leg` null, `glint` null, `visit` 0 on that tick) and by "a chariot that stands on its rail on
+   a tick it does not flee keeps its leg and its glint; one carried off it holds none".
+2. `railsOf(ctx) !== null &&` in `tips`: with no rails the chariot is never on a leg. Proved by "with
+   every number but %s there are no rails" (each of the three numbers taken away in turn: `tips` false)
+   and by "while the data lacks a number of the rails there are none" (`tips` false on every tick).
+3. The same guard in `holds`. Proved by the same four cases: the Runner's rest ends tick for tick as the
+   role's own.
+4. `own.glint = null; own.visit = 0;` on the arrival at a rail: both are already so whenever it is off.
+   Proved by "from the gate it came in at it rolls to the nearest rail" (`leg` and `glint` null on every
+   tick of the way), by "the seam leaves a chariot the role has carried off its leg to roll back to the
+   nearest rail at Walk" and the two "carried off" cases (off the rails the whole state is `on` false,
+   `leg` null, `glint` null, `visit` 0), and by "once on them it is on a rail at every tick" (the visit
+   is nought on every tick off the inner rail).
+5. `head = along(...).head` at a junction: the stride's own last line sets the head from the leg it ends
+   on. Proved by "it heads the way it rides: along its rail", which reads the head on every tick of all
+   three rails, the junction's tick among them.
+
+One change of state, not a guard: `visit` is set to nought at every junction and counted up only on the
+inner rail (before: only at the junction that leaves it). Proved by the same "once on them" test and by
+"each visit has its own time: a second visit is open again" (nought on the spoke out, one on the next
+visit). And the Sprint's stride onto the inner rail is exact (bde45ade): what is left of the stride after
+the spoke's end is ridden along the inner rail, proved to nine places by "a visit is one quarter of the
+inner rail: it takes the next spoke out" (l.667 of the test: the way ridden is the stride less the
+spoke's rest).
+
+### FOUND ON DV16's DATA
+
+- DV16 names `warlord.keep_L`, and the Warlord then walks away from a knight nearer than that in its
+  rest. The square is centred on the Hierarch at every tick (PICK, l.170), so it walks with it. A knight
+  who rides for the open side rides after a door that backs away at Slow; he is faster, and the tests
+  that ride him in pass on both data sets.
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord (l.141, l.142, l.147): "the last" dive is the last one flown, so a lane told and not flown is
+  told again and the hand did not lie; a Cross Dive whose second lane the kit's own check cancels moves
+  the hand on from its first; no hand lies while a dive attack is told or flown; the Seraph reaches down
+  at the rest's end; "within `seraph.guard_range_L` of the head" is the knight's middle from the head's
+  middle; it hovers at the head's own place; there is one head, so a head still on the floor when a Head
+  Drop comes round is lifted for the drop with no reach.
+- Warlord (l.170 to l.173): the astrolabe's clock runs from the fight's first tick; the open side is
+  chosen on the tick the rings stand in line; on the diagonal the side open now, then the first round
+  the compass from north; an alignment whose away side lies in a live mark (its middle or either end)
+  keeps its side; a square that forms takes the most-away side in no live mark; "through the open side"
+  is a stride from outside to inside that crosses that side's line between its ends; "within
+  `hierarch.inside_L`" is middle to middle; the square is centred on the Hierarch each tick; the guards
+  are the square (no guard, no square; it forms again at the next call); a call does not turn a standing
+  square; broken at once, with the stand owed until a Mace Reave under way has struck.
+- Runner (l.194, l.198, l.199): the branch "away" is the one whose first step points most along the line
+  from the knight to the junction, of two alike the first (the rail it rides before the spoke, with the
+  clock before against it, outward before inward); it never turns back on its rail; a visit to the inner
+  rail is one quarter of it, then the next spoke out wherever the knight is; the glint is lit on the
+  first tick the way left is no more than it rides in `chariot.glint_s` at that tick's stride, and the
+  branch is chosen then and never again; the nearest rail between two as near is the outer circle, then
+  the inner, then the spokes from north round; it rolls to the nearest rail at Walk at the fight's first
+  tick as after a Leap the Rail; its rest does not end while it rides tipped.
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- The guards' walk to their posts, their holding and facing (l.170): `warlord.la8` holds each guard's
+  post, facing and whether it is clear (`posts`); the enemies' module reads no state of a role yet.
+- The head as a solid (l.141): only the field writes solids; the head stops nobody yet.
+- The rails, the glint, the watch hand, the astrolabe, the headless poses: the picture's; each reads its
+  state from `fight.own`.
+- The six numbers the card writes with no name are asked of the data agent and are in DV16 d79eb59
+  (`chariot.rail_outer_L`, `chariot.rail_inner_L`, `chariot.glint_s`, `hierarch.align_s`,
+  `hierarch.reform_s`, `hierarch.post_clear_L`). Until DV16 is on the branch (it comes with the next
+  landing) the tests of their own values are todo and the others run on stand-ins from the data.
+- "open for as long as it stays on the inner rail" (l.199) against an attack begun there: asked of J2 at
+  4:04 AM MT, answered at 4:13 AM MT (`agent/boss-2` 66288fa0: while `tips` answers true the role begins
+  no attack). On the branch since 4a12dbcf; the test "the knight who cuts across
+  while it is tipped finds it open" holds it.
+
+### QUESTIONS, with the pick (mailed to the lead)
+
+1. l.170 "the open side is the one most away from the knight" with ENEMIES-bosses.md l.477 "keeping 5 L
+   away" in a ring of 6 L: a Hierarch that has backed to the wall holds its door beyond the wall until a
+   chime turns it to a flank. PICK: as the card says; nothing is typed to move the door.
+
 ## J3, SIGNS B FIX: the empty suite of runner-la7 on DV16's data, branch `agent/signs-b`, Dec 3, 2026
 
 Written Dec 3, 2026, 4:18 AM MT. The lead's mail of 4:12 AM MT: trial t24 ended red on
