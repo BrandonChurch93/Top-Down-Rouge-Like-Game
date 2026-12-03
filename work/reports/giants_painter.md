@@ -25,7 +25,7 @@ Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; S
 ### What I saw (I looked at every picture the run changed, reduced to fit, and at six frames of each clip)
 
 - The giant: at his approved size in the four windows; the tell's raised cleaver, the cone before him, the ring whole. The health mark stands over the cleaver's tip (R12).
-- The Ogre: the Breaker Charge's tell is his crouch behind the club, the lane laid before him; in the upright phone he is whole and the knight and the flail are in the same picture. The hit number stands over the bar above him (R12). The strip holds two white hits.
+- The Ogre: the Breaker Charge's tell is his crouch behind the club, the lane laid before him; in the upright phone he is whole and the knight and the flail are in the same picture. The hit number stands over the bar above him (R12). The strip holds white hits, the knight's blows landing through the tell and the run.
 - The Captain: at his approved size, the gold rim whole, among the pack's regulars inside his cone; the lane of another card crosses the picture. In the wide and sideways windows he stands low in the picture, whole. A dark square with a pale edge lies on the ground under him in all four windows: not a frame of this part; UNKNOWN whose (the scene's stand-in of something else, I did not trace it).
 - The hit sheet: on, the white shape; reduced, the body plainly darker and no bright shape; off, the body unchanged. At 100 percent the reduced hit reads as a dimmed body.
 
