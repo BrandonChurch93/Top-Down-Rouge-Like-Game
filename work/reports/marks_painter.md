@@ -1,7 +1,68 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:24 AM MT (352 working minutes).
+
+## MARKS 7 (Dec 3, 2026, 8:00 to 8:24 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
+
+Branch `agent/world-marks`, rev 04d84865 (the code) and the commit after it (the proof made again and this
+report). Main is NOT merged past 7fcf9876 (the lead's mail of 8:01 AM MT: merge only after T30 LANDED).
+
+- THE ROUND ENDS (the lead's mails of Dec 3, 2026, 7:55 and 7:59 AM MT, BUILD-28 2d; ruled 7:59 point 3 and
+  8:09). `seam.ts`: `markOf(item)` reads the footprint's word of an item (`WorldItem.mark?: string`, which the
+  scene writes from the rules' `Hazard.mark.kind` in SCENE 27 for t31; F's mail of 8:12 AM MT) and
+  `MarkKind` is the contract's own type. `paint.ts`: a capsule is square for no word, `none`, `lane` and
+  `stampede` (the approved FX6-3 and FX6-5) and the capsule itself, round at both ends, for every other
+  kind: "as wide as the disk, round at both ends, half a disk past the length and half a disk behind the
+  origin" is what a capsule of the shot's radius is. PICK 14 (paint.ts, SQUARE_MARKS; the lead's 7:55 mail,
+  FX6-3, FX6-5; src/sim/contract/types.ts l.653 for `none`): ruled.
+- THE LIST THE LEAD ASKED (7:59 point 3; MEASURED by git grep on origin/main 717d0290): no card of main says
+  a round kind in the state. One hazard writes `Hazard.mark` at all, the Skylord's second Stampede lane
+  (src/sim/boss/skylord.ts l.789, kind `stampede`): square, unchanged. The scene of main writes no word on
+  an item. So this rev changes no painted look on main; the first change is t31 (D2's `boltLine`, F's word).
+  In the data only: `boltLine` on the kit cards M1 Fan Volley, M2 Tracking Burst, M4 Bolt Wall, R2 Knife
+  Flick; `fissure` on W6 Crown in the Oak (pipeline/GROUND-MARKS.tsv l.86, l.134 to l.151); `clamp` nowhere.
+  MEASURED on the page: the still of step 40047 of this rev against MARKS 6's differs in 1,304 pixels, all in
+  one box of 38 x 83 px around a damage number (see the last point); no pixel of a mark differs.
+- NOTHING OF MY FOLDER THROWS THE PICTURE AWAY (the two places MARKS 6 stated as not cured):
+  `paintNumbers` (numbers.ts): a palette word of the sink that the plan's table does not hold paints the
+  setting's own palette and is said once by `console.warn`; the setting's own word with no row still throws
+  (the data is broken, and the test of the data is red first). `field.ts`: a number style with no plain
+  colour keeps the digit's white face, said once; `faceOf` and `NUMBER_STYLES` are what the test asks.
+- THE PROOF FOR A SHAPE NO CARD OF MAIN LAYS: `dev/install-swept.ts` names the row `hazard` again after the
+  app's boot with a painter that hands every lane on with the word `boltLine`; `still.mjs --swept`;
+  `proof.mjs --swept <x>,<y>,<w>,<h>` lays the pair, each still the only one of its page. The picture says
+  what it is: a lane of the ride painted as the footprint `boltLine`, not a card that says it.
+- THE PROOF MADE AGAIN, all of it (--fresh), with this rev's code on the same own ride on main 7fcf987: 20
+  files in assets-src/marks/proof (MADE.txt), and the four record pairs of ride 1f6cef35 as before. The lane
+  is now the longest laying of the Breaker Charge (4.96 L; steps 40747 40779 40805; live 40813), so the lane
+  pair, the four windows, the stand-in pair, the accent pair, the clip (from step 40746) and the contrast
+  screen of LA1 show a whole lane; MARKS 6's showed the one cut short at the ring (0.81 L).
+- NOT MINE, MEASURED, for F: a still of one step is not one picture. The number 77 over the ogre stands at
+  another height and fade in two stills of step 40047 of the same ride, by which stills the page took
+  before it (after step 40009 in one page, first of its page in the other); the state is equal (114
+  checkpoints met in both). The marks read `it.t` as handed; the scene's list of effects is what differs.
+
+MEASURED on 04d84865 with the new proof's screens in the tree (the quick list, NOT the whole `npm test`):
+`npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks tests/engine-math.test.ts
+tests/no-clock.test.ts tests/doorways/rights.test.ts tests/world/index.test.ts`: 6 files, 153 passed, 0
+failed, 0 skipped (the marks' own 3 files: 132 passed); `npm run build` exit 0, 2,536 files, 67,976,907
+bytes. `npm run mark-floor -- --check`: PASS LA1 3.84:1 in colour, 3.84:1 in grey, 98.6% (the new screen,
+step 40779); PASS LA8 6.27:1, 6.25:1, 100.0%; LA2 not in the list. `npm run marks`: PASS 195 pictures (185
+named by a row, 10 with no row; 144 with a block, 51 with none).
+
+What a fresh eye would fault (kit/FAULTS.md's kinds; no number given):
+- the lane's wash lies over the arena's ring and over the pillar at its near end (asked of the scene);
+- in the swept pair the round line's far end covers less ground than the square's corners: that is the
+  ruled shape, and the first moment of the tell shows the ogre as a white flash (the scene's, not a mark);
+- the live lane of the accent pair is short: the charge's lane at its first live step is what is left of it.
+
+NOT DONE: the whole `npm test` on this rev (the trial judges); the round line on a card that says
+`boltLine` (none on main: after t31, from a ride); SCENE 22's `sink.wash`; LA2's contrast screen.
+QUESTION (my pick: leave it): F's 8:12 mail says a footprint that is a box comes as the look `capsule`
+"as the capsule that lies in it end to end". A box of a kind other than `lane` and `stampede` (a
+`fissure` strip, a `clamp`) would then be painted round by the ruling. No card of main says one; I keep the
+ruling and name it here so the first such card is looked at.
 
 ## MARKS 6 (Dec 3, 2026, 7:05 to 8:00 AM MT): main 7fcf9876 merged; the fault of the look `entry` cured; PICKS 1 to 7 by the data's names; the dev page after the app's boot
 
