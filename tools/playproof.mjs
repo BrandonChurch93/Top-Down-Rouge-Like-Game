@@ -638,6 +638,10 @@ async function buildFake(rider) {
  * ways and the stick's settings give other steers, and the rider must see where he really is.
  */
 async function buildLiveRider(rules, level) {
+  // bots/ is the riders' (agent H). Where it is not in the tree the proof says so and what brings it.
+  if (!existsSync(at('bots/policy.ts'))) {
+    throw new Error('--live needs bots/policy.ts (the riders\' decide and makeMind), and it is not in this tree: bring it with `git fetch origin agent/riders && git checkout origin/agent/riders -- bots`, or merge the riders\' branch');
+  }
   const { build } = await import('vite');
   const dir = at(OUT, 'rider');
   mkdirSync(dir, { recursive: true });
