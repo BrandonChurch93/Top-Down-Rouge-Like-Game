@@ -2,6 +2,7 @@
 // where a browser does, and a word whose room is made narrower than the word is told as a miss (so a pass of
 // tests/ui/fit.test.ts is a finding, not a silence).
 import { describe, expect, it } from 'vitest';
+import text from '../../src/data/text.json';
 import styles from '../../src/data/ui/styles.json';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { nameOf, words } from '../../src/ui/words';
@@ -20,7 +21,9 @@ const CLOSE = 3;
 describe('the measure of the fit test', () => {
   it('holds a width for every way the styles of the data set a word, and the font lacks no character of the text file', () => {
     for (const name of Object.keys(rows)) expect(Object.keys(table.proof), name).toContain(modeOf(name));
-    expect(table.missing).toEqual([]);
+    // A mark the face lacks is in no string of the text file: it stands in a layout alone and is a picture, measured by its box (fit.test.ts).
+    const said = Object.values((text as unknown as { strings: Record<string, string> }).strings).join('');
+    expect(table.missing.filter((ch) => said.includes(ch))).toEqual([]);
   });
 
   it('adds up to the whole line as HarfBuzz shapes it, for every line the table keeps', () => {
