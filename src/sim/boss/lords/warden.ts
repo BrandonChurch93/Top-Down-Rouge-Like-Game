@@ -6,12 +6,11 @@
 // His order (I: W1, W3, W2. II: W4, W2, W5. III: W1, W5, W6), his fallback (W1), his signature (W6), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
 import type { Ctx, Shape, Vec } from '../../contract/index';
-import { bodyIdOf } from '../kit';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
 import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, spend } from './frame';
-import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
+import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, head, rad, toWall, unitOf } from './geometry';
-import { PLACE, countWord, measure, measureCount, named, words } from './numbers';
+import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const WARDEN_LAND = 2;
@@ -191,40 +190,6 @@ function toFlanks(c: CardCtx): void {
   });
 }
 
-/** "Two base Dire Wolves at once. W4 adds up to two. Post-call rest: 2.95 s." (l.135). */
-function wardenHelpers(ctx: Ctx, section: LordSection): LordHelpers {
-  const line = words(section.heading, 'Helpers');
-  const found = /^(\w+) base (.+?) at once\./.exec(line);
-  if (!found) throw new Error(`${section.name}'s Helpers line names no base regular and no count at once`);
-  // The line names the pack ("Dire Wolves"); the catalogue names one of it. The land's base regular is the
-  // one whose shown name the pack's begins with, letter for letter up to its plural's ending.
-  const pack = found[2]!;
-  const stem = (s: string): string => s.replace(/(ves|s)$/, '').replace(/f$/, '');
-  const names = new Set<string>();
-  for (const group of Object.values(ctx.data.tables.catalogue)) {
-    for (const id of group.order) {
-      const name = group.items[id]!['Shown name']?.raw;
-      if (name && stem(name) === stem(pack)) names.add(name);
-    }
-  }
-  let name: string | null = null;
-  for (const n of names) {
-    try {
-      bodyIdOf(ctx.data, section.land, n);
-      name = n;
-      break;
-    } catch {
-      // Not a body of this land.
-    }
-  }
-  if (name === null) throw new Error(`${section.name}'s helpers, "${pack}", are no body of land ${section.land} in the catalogue`);
-  return {
-    name,
-    cap: countWord(found[1]!.toLowerCase()),
-    postCallRestS: measure(section.heading, 'Helpers', 's', measureCount(section.heading, 'Helpers', 's') - 1),
-  };
-}
-
 export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
   const h = section.cardHeading;
   const w5 = h['W5']!;
@@ -243,7 +208,8 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
   const w4 = h['W4']!;
   return {
     section,
-    helpers: wardenHelpers(ctx, section),
+    // "Two base Dire Wolves at once ... Post-call rest" (l.135), from the data's view of his fight.
+    helpers: lordHelpers(ctx.data, section.land),
     cards: {
       W1: antlerRush('W1', h['W1']!),
       // PICK (W2 l.151 "A wedge moves left to right through the edge" names no side to stand on): his own
