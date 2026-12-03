@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 27, the 77 of step 40047: one step is one picture (written Dec 3, 8:39 AM MT)
+## SCENE 27, the 77 of step 40047: one step is one picture (written Dec 3, 8:38 AM MT)
 
 Branch `agent/scene-27`. The lead's mail of 8:30 AM MT, point 2; the marks' painter's (Q6's) case of 8:40 by its stamp.
 
@@ -34,11 +34,13 @@ WHICH IS AT FAULT: neither the stills' clock nor the number's life. It was the n
   regular: expected +0 to be 0.55"), 1 failed, 7 passed; put back, it passes.
 - One older test of mine read a bare figure after the painter was in and leaned on the kept height
   ("starts a damage number over a painted body clear of the mark's top"): it now reads the bare one first.
-- MEASURED on this rev, 8:37 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
+- MEASURED on this rev, 8:36 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
   tests/no-clock.test.ts tests/engine-math.test.ts`: 32 files, 212 passed, 0 failed, 0 skipped.
+- MEASURED on the code of this rev, 8:39 AM MT: `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0
+  (paths not relative 0, outside addresses that could be loaded 0).
 - PICKS in my folders: 59 (none new). MANIFEST not moved.
 
-NOT DONE: the merge of main (T30 not landed at 8:39), and with it the ride test and the built-page still on
+NOT DONE: the merge of main (T30 not landed at 8:38), and with it the ride test and the built-page still on
 the rev (ready on scratch, as below). Other kinds whose height or place is kept at the event from a
 registered painter: UNKNOWN, not searched beyond the number.
 
