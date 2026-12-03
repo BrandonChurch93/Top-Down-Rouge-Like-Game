@@ -4,7 +4,9 @@
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that sovereign.ts names.
 import { describe, expect, it } from 'vitest';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
-import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep } from './helpers';
+import { F3_WAIT_SHIELDS } from '../../../../src/sim/boss/lords/sovereign';
+import { enemies } from '../../../../src/sim/enemies/index';
+import { NEAR, TEST_WEAPON, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { take } from './plan-lords';
@@ -276,12 +278,139 @@ describe('F3 Glacier Draws In', () => {
     tick(f);
     expect(ring.r).toBeCloseTo(nearer + bodyR);
     expect(rims(f)[0]!.shape).toMatchObject({ rInner: rim, rOuter: ring.r });
-    // He rides inside: the wall stands at the new rim and the card goes to its recovery.
+    // He rides inside: the wall stands at the new rim and the card goes to its recovery, on that tick.
     rideTo(f, on(f, SOUTH, rim! - 1));
     tick(f);
     expect(ring.r).toBe(rim);
-    tick(f);
     expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3' });
+  });
+
+  // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 3): "from the end of F3's strike,
+  // for as long as the rider is outside the wall drawn in, the lord is as in a phase break, unhittable and
+  // harmless (l.38) ... he tells nothing (l.411); the open sector keeps the sign of a rim that does not hurt
+  // (l.31). All of it ends on the tick the rider stands inside. One switch, on."
+  describe('the wait after its strike (the manager\'s ruling BUILD-22, point 3)', () => {
+    /** A weapon's hit by the game's own door: the one place that turns a hit on an untargetable body away. */
+    const struck = (f: LordFixture, amount: number) => enemies.damage(f.state, f.ctx, { enemyId: lordBody(f).id, amount, weapon: TEST_WEAPON, crit: false });
+    /** To F3's strike with the bodiless rider outside the future rim, two of his bodies inside the old wall. */
+    function outsideAtStrike(): { f: LordFixture; spot: Vec } {
+      const f = sovereign();
+      enter(f);
+      const spot = on(f, SOUTH, ringOf(f).r - 2 * kit(f).riderBodyR);
+      rideTo(f, spot);
+      toPhase(f, 2);
+      untilStep(f, 'strike', 'F3');
+      return { f, spot };
+    }
+
+    it('the switch is on', () => {
+      expect(F3_WAIT_SHIELDS).toBe(true);
+    });
+
+    it('through the strike\'s own time he can be hit ("use the planted staff as a chance to hit"); from its end, while the rider is outside, no hit reaches him, nothing hurts, he tells nothing and the sign of the rim stands', () => {
+      const { f } = outsideAtStrike();
+      const body = lordBody(f);
+      const of = f.ctx.ticks(strikeS!);
+      // After the i-th tick of the strike: its own time runs to the of-th.
+      for (let i = 1; i < of; i++) {
+        tick(f);
+        expect(own(f)).toMatchObject({ step: 'strike', card: 'F3' });
+        expect(body.targetable).toBe(true);
+        expect(view(f).shield).toBe(false);
+      }
+      const before = body.hp;
+      const hitsBefore = events(f, 'enemyHit').length;
+      expect(struck(f, 1).dealt).toBe(1);
+      expect(body.hp).toBe(before - 1);
+      // The wait: three times the strike's own length, a hit on every tick.
+      for (let t = 0; t < 3 * of; t++) {
+        tick(f);
+        expect(own(f)).toMatchObject({ step: 'strike', card: 'F3', phase: 2 });
+        expect(body.targetable).toBe(false);
+        expect(struck(f, body.maxHp)).toEqual({ dealt: 0, killed: false });
+        // The frame's own door turns the hit away too, and the HUD is told of the shield (l.42).
+        expect(hit(f, body.maxHp)).toEqual({ dealt: 0, killed: false });
+        expect(own(f).shielded).toBe(true);
+        expect(view(f).shield).toBe(true);
+        expect(body.hp).toBe(before - 1);
+        expect(hazards(f)).toHaveLength(0);
+        expect(f.state.boss!.open).toBe(false);
+        expect(rims(f)).toHaveLength(1);
+        expect(rims(f)[0]!.shape).toMatchObject({ kind: 'ring', rInner: rim, rOuter: ringOf(f).r });
+      }
+      expect(events(f, 'enemyHit')).toHaveLength(hitsBefore + 1);
+      expect(events(f, 'riderHit')).toHaveLength(0);
+    });
+
+    it('it ends on the tick the rider stands inside, his whole circle (PICK): on that tick the recovery begins and a hit reaches him; a rider whose pivot alone is inside still waits', () => {
+      const { f } = outsideAtStrike();
+      const body = lordBody(f);
+      const bodyR = kit(f).riderBodyR;
+      until(f, () => !body.targetable, 'the wait');
+      // His pivot inside the new rim and his circle across it: still outside.
+      rideTo(f, on(f, SOUTH, rim! - bodyR / 2));
+      tick(f);
+      expect(own(f)).toMatchObject({ step: 'strike', card: 'F3' });
+      expect(body.targetable).toBe(false);
+      expect(ringOf(f).r).toBeCloseTo(rim! + bodyR / 2);
+      // His whole circle inside, touching the new rim from within.
+      rideTo(f, on(f, SOUTH, rim! - bodyR));
+      // The next world tick is the first on which he stands inside (the fixture's tick moves the clock on first).
+      const rodeIn = f.state.clock.tick + 1;
+      tick(f);
+      expect(ringOf(f).r).toBe(rim);
+      expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3', from: rodeIn });
+      expect(body.targetable).toBe(true);
+      expect(view(f).shield).toBe(false);
+      expect(struck(f, 1).dealt).toBe(1);
+      expect(rims(f)).toHaveLength(0);
+      expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+      toTell(f, 'F4', () => rideTo(f, ringOf(f)));
+      expect(own(f)).toMatchObject({ phase: 2, slot: 0, loop: 0 });
+    });
+
+    it('MEASURED for the ruling: a rider who stays outside for as long as a lord\'s level is long, a hit on every tick: the lord took no damage and told nothing; the fight took up on the tick he rode in', () => {
+      const { f } = outsideAtStrike();
+      const body = lordBody(f);
+      until(f, () => !body.targetable, 'the wait');
+      const hp = body.hp;
+      // A span of the test: as many ticks as the lord's level is long.
+      const span = f.ctx.ticks(f.data.number('lord_level_length_s'));
+      let dealt = 0;
+      let told = 0;
+      let marks = 0;
+      for (let t = 0; t < span; t++) {
+        dealt += struck(f, body.maxHp).dealt;
+        tick(f);
+        if (own(f).step !== 'strike' || own(f).card !== 'F3') told += 1;
+        marks += hazards(f).length;
+      }
+      expect(dealt).toBe(0);
+      expect(body.hp).toBe(hp);
+      expect(told).toBe(0);
+      expect(marks).toBe(0);
+      expect(own(f).phase).toBe(2);
+      rideTo(f, ringOf(f));
+      // The next world tick is the first on which he stands inside (the fixture's tick moves the clock on first).
+      const rodeIn = f.state.clock.tick + 1;
+      tick(f);
+      expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3', from: rodeIn });
+      expect(body.targetable).toBe(true);
+      console.log(`F3's wait, a rider outside the wall drawn in for ${span} ticks, a hit of the lord's whole health on every tick: damage the lord took ${hp - body.hp}, steps that were not F3's strike ${told}, marks laid ${marks}; he rode in on tick ${rodeIn} and F3's recovery began on tick ${own(f).from}`);
+    });
+
+    it('a Rise again in the wait: he is at rest and can be hit again; F3 is not replayed', () => {
+      const { f } = outsideAtStrike();
+      const body = lordBody(f);
+      until(f, () => !body.targetable, 'the wait');
+      f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+      tick(f);
+      expect(own(f).step).toBe('rest');
+      expect(body.targetable).toBe(true);
+      expect(struck(f, 1).dealt).toBe(1);
+      until(f, () => { rideTo(f, ringOf(f)); return own(f).step === 'tell'; }, 'the next tell');
+      expect(own(f)).toMatchObject({ card: 'F4', phase: 2, slot: 0 });
+    });
   });
 
   it('is not replayed by a Rise again, in the loop or in its own tell; cut short, the wall still comes in harmlessly', () => {

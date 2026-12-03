@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Writes part.json from keys.json and keys/index.json: every key, its edge and its flash as a frame, each with the
+tool's untouched file it was cut from; the sets the painter asks by clip. Run after cut-keys.py, before derive.py.
+The size is the class's drawn length, read from the plan's table by its row, not typed: game-plan/BALANCE-feel.md,
+table Enemy class, row Giant, column Drawn length (L)."""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+SPEC = json.load(open(os.path.join(HERE, 'keys.json')))
+INDEX = json.load(open(os.path.join(HERE, 'keys', 'index.json')))['keys']
+BODY_ID, FORM, CLASS = 'enemy_la1_giant_boar_raider', 'giant', 'Giant'
+
+
+def drawn_length():
+    path = os.path.join(ROOT, 'game-plan', 'BALANCE-feel.md')
+    lines = open(path, encoding='utf-8').read().split('\n')
+    head = next(i for i, l in enumerate(lines) if l.startswith('| Enemy class |') and 'Drawn length (L)' in l)
+    col = [c.strip() for c in lines[head].strip('|').split('|')].index('Drawn length (L)')
+    for i in range(head + 2, len(lines)):
+        if not lines[i].startswith('|'):
+            break
+        cells = [c.strip() for c in lines[i].strip('|').split('|')]
+        if cells[0] == CLASS:
+            return float(cells[col]), i + 1
+    raise SystemExit('the plan gives no drawn length for ' + CLASS)
+
+
+def main():
+    L, line = drawn_length()
+    names = [n for sheet in SPEC['sheets'].values() for n in sheet if n not in ('cal', 'unused')]
+    frames, sets = [], {}
+    for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
+        for n in names:
+            frames.append({'name': pre + n, 'file': f'{sub}/{n}.png', 'from': INDEX[n]['sheet']})
+    for n in names:
+        sets.setdefault(n.rsplit('-', 1)[0], []).append(n)
+    part = {
+        'part': os.path.basename(HERE), 'pack': 'la1',
+        'size': {'px': SPEC['reference']['heightPx'], 'L': L,
+                 'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
+                         f"{SPEC['reference']['heightPx']} px is the Giant Boar Raider's height on the approved sheet EN3, to which "
+                         "cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and "
+                         "fails if this number parts from it."},
+        'anchor': [SPEC['canvas']['footX'], SPEC['canvas']['footY']],
+        'frames': frames,
+        'looks': [{'kind': 'enemy', 'look': BODY_ID, 'form': FORM, 'sets': sets}],
+    }
+    with open(os.path.join(HERE, 'part.json'), 'w') as f:
+        json.dump(part, f, indent=2)
+        f.write('\n')
+    print(len(frames), 'frames,', len(sets), 'sets,', L, 'L at line', line)
+
+
+if __name__ == '__main__':
+    main()

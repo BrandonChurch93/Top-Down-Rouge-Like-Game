@@ -1,0 +1,13 @@
+A sprite sheet of three game objects, cut-outs on a fully transparent background: the three experience gems of picture 1 painted once more for the game, in one row with wide clear empty space between them, none touching another. Each keeps exactly the shape, the facets, the lean and the colour it has in picture 1.
+
+Left, the small gem: the slim cyan-blue crystal shard at the upper left of picture 1: long and narrow, pointed at both ends, leaning to the right, pale icy cyan facets with a deeper blue shaded side. It is the smallest of the three, about half as tall as the large gem is wide.
+
+Middle, the middle gem: the broad violet diamond at the upper right of picture 1: a wide four-pointed diamond standing on its point, as wide as it is tall, with one bright centre point where its four large facets meet, clear violet with a pale lilac upper facet and a deep purple lower facet. It is larger than the shard.
+
+Right, the large gem: the emerald cluster at the lower left of picture 1: three tall pointed emerald-green crystal peaks rising from one shared base, the middle peak the tallest, the two outer ones leaning outward, one small low crystal at the front of the base. It is the largest of the three, wider than it is tall.
+
+Each gem has one crisp, even, dark outline all round it, as in picture 1. No shadow at all: nothing under or beside any gem, no ground, no floor, no grass; the game lays the shadows itself.
+
+Style and finish: hand-painted game art, as the small blue gems lying on the grass in picture 2 (the finished game view): flat hand-brushed facets with a little painted wear and grain, matte rather than glassy, no mirror shine, few and large facets, so that each still reads when it is drawn only 25 pixels wide. Light from the upper left.
+
+No coins, no gold, no red, no crimson, no orange, no magenta, no pink, no letters, no numbers, no symbols, no sparkle stars, no glints, no glow, no light rays, no shadow, no frame, no border, no background colour, no text.

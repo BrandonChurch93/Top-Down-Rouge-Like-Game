@@ -9,8 +9,8 @@
 // none is a number of the game, and all end with the stand-in.
 //
 // The first land keeps the ground of Phase 1 (table.ts, the stand-in `level.ground`): it has no row here.
-// Nothing of the game draws these yet: the row of the draw table and the model's word for the land are wired
-// after the lead's T21 LANDED (new files only until then).
+// The model gives the ground's item its land (`look`, the land's code) and the ground's row of table.ts lays
+// the land's floor from here; a painter of src/world/ named for that land's ground takes its place.
 import { mix32 } from '../../core/rng';
 import { levels, planTable } from '../../data/index';
 import type { SceneStandIn } from '../../contracts/level-scene';
