@@ -6,6 +6,7 @@ import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
+import type { Hazard, Shape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
@@ -13,7 +14,7 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -282,6 +283,58 @@ function loadLane(row: string, share: number): Record<string, number | string> {
   const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
   const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
   return { hazard: lane.id, phase: lane.phase, share, x: sx(x), y0: sy(y0), y1: sy(y1), bodyY: sy(at), halfPx: half * px, pxPerL: px };
+}
+
+/**
+ * The demo state with the marks of SCENE 29's fourth revision laid on it by hand, for their still
+ * (dev/neutral-still.mjs): three hazards whose effect is solid (kinds.ts, WARNING_SOLID: a round, a lane and
+ * a cut), each beside the same shape as a danger's tell; and the demo's first elite put outside the right
+ * edge of the view as the rules bring one on (the spawn margin and his radius), not yet on screen (kinds.ts,
+ * RING_COMING). `inside`: the elite stands half his body inside the edge instead, the tick after the rules
+ * had him on screen. It is no ride of the rules. The lengths are the page's own, in the knight's radii, no
+ * number of the game. Gives the places in px of the canvas.
+ */
+function loadNeutral(row: string, inside: boolean): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const PLACE = { down: 5, apart: 7, round: 1.5, long: 4, half: 0.75, cut: 3 };
+  const tick = state.clock.tick;
+  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const x = state.rider.pos.x - r * PLACE.apart * 1.5;
+  const y = state.rider.pos.y + r * PLACE.down;
+  const lay = (shape: Shape, solid: boolean): void => {
+    addHazard(state, {
+      ownerId: -1, owner: 'enemies', attack: 'a mark of the dev page', class: 'Hit', phase: 'tell', shape,
+      liveAt: tick + span, endAt: tick + span * 2, once: false, own: {}, tellAt: tick - span,
+      ...(solid ? { effect: EFFECT_SOLID as Hazard['effect'] } : {}),
+    });
+  };
+  for (const [row2, solid] of [[0, true], [1, false]] as const) {
+    const at = y + row2 * r * PLACE.cut * 1.5;
+    lay({ kind: 'circle', x, y: at, r: r * PLACE.round }, solid);
+    lay({ kind: 'capsule', x0: x + r * PLACE.apart - r * PLACE.long / 2, y0: at, x1: x + r * PLACE.apart + r * PLACE.long / 2, y1: at, r: r * PLACE.half }, solid);
+    lay({ kind: 'sector', x: x + r * PLACE.apart * 2, y: at + r, rInner: r, rOuter: r * PLACE.cut, dir: -Math.PI / 2, halfAngle: Math.PI / 4 }, solid);
+  }
+  const elite = state.enemies.find((e) => ELITE_FORMS.includes(e.form) && !e.gone)!;
+  const v = state.view;
+  // Outside first, as the rules bring him on: the scene sees him there and keeps the way he comes.
+  elite.pos = { x: v.x + v.w / 2 + settingNumber('spawn_ring_margin_L') + elite.radius, y: v.y - v.h / 4 };
+  elite.prev = { x: elite.pos.x, y: elite.pos.y };
+  elite.vel = { x: 0, y: 0 };
+  elite.onScreenTick = -1;
+  scene.tick(state, []);
+  state.clock.tick++;
+  if (inside) {
+    elite.pos = { x: v.x + v.w / 2, y: elite.pos.y };
+    elite.prev = { x: elite.pos.x, y: elite.pos.y };
+    elite.onScreenTick = tick;
+  }
+  scene.tick(state, []);
+  const px = Math.max(width / v.w, height / v.h);
+  const sx = (n: number): number => width / 2 + (n - v.x) * px;
+  const sy = (n: number): number => height / 2 + (n - v.y) * px;
+  return { elite: elite.id, body: elite.body, onScreenTick: elite.onScreenTick, tick: state.clock.tick, eliteX: sx(elite.pos.x), eliteY: sy(elite.pos.y), eliteR: elite.radius * px, marksX0: sx(x - r * PLACE.round * 2), marksX1: sx(x + r * PLACE.apart * 2 + r * PLACE.cut * 1.5), marksY0: sy(y - r * PLACE.cut * 1.5), marksY1: sy(y + r * PLACE.cut * 2.5), pxPerL: px };
 }
 
 function need(): State {
@@ -574,6 +627,7 @@ const sceneDev = {
   loadGoing,
   loadCleared,
   loadLane,
+  loadNeutral,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */

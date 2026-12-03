@@ -156,6 +156,41 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(bursts).toBeGreaterThan(0);
   });
 
+  it('one step is one picture: a death is listed by the painters registered at the picture, not those registered when the body died', () => {
+    // Two models ride one run, tick for tick. `late` is ticked with no painter of a body registered (a page
+    // stepped with no picture between, its packs not yet in); `early` with one. Then each picture is taken
+    // with the same painters for both: the two lists must be one list, the dead and the bursts with them.
+    const painter: WorldPainter = (item, s) => { s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1); };
+    const run = madeRun();
+    const state = run.dev.state;
+    const late = new SceneModel();
+    const early = new SceneModel();
+    const seen = { deadPainted: 0, burstsPainted: 0, deadBare: 0, burstsBare: 0 };
+    for (let n = 0; n < STEPS; n++) {
+      const events = run.step();
+      late.tick(state, events);
+      paintBodies(painter);
+      early.tick(state, events);
+      // The picture with the painter in.
+      const paintedLate = copy(late.list(state, 0.5));
+      expect(paintedLate, `step ${n}, painted`).toEqual(copy(early.list(state, 0.5)));
+      seen.deadPainted += dead(paintedLate).length;
+      seen.burstsPainted += paintedLate.filter((it) => it.kind === 'burst').length;
+      // The picture with the painter gone again.
+      unregister('enemy', ANY, ANY);
+      painted = false;
+      const bareLate = copy(late.list(state, 0.5));
+      expect(bareLate, `step ${n}, bare`).toEqual(copy(early.list(state, 0.5)));
+      seen.deadBare += dead(bareLate).length;
+      seen.burstsBare += bareLate.filter((it) => it.kind === 'burst').length;
+    }
+    // The run did kill, and each picture was its painters': the dead and no burst with one, the burst and no dead with none.
+    expect(seen.deadPainted).toBeGreaterThan(0);
+    expect(seen.burstsPainted).toBe(0);
+    expect(seen.deadBare).toBe(0);
+    expect(seen.burstsBare).toBeGreaterThan(0);
+  });
+
   it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark and no burst of the scene\'s over it', () => {
     const asked: DrawItem[] = [];
     paintBodies((item, s) => {
