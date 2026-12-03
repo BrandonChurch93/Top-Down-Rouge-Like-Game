@@ -1,19 +1,23 @@
-// The parts register (npm run parts): the register and the data agree by kind, read here a second time and not
-// through the register's own list; nothing is ever removed; the script never moves a state; a kind is struck in one line.
-import { readFileSync } from 'node:fs';
+// The parts register (npm run parts): the register and the sources agree by kind, read here a second time and not
+// through the register's own list; no row of the kit's table (kit/03-METHOD.md) is left without parts; nothing is
+// ever removed; making the register never moves a state; a kind is struck in one line.
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as script from '../../pipeline/parts.mjs';
+import { everyStandIn } from '../../src/scenes/level/parts';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, STATES, REGISTER_FILE, STAND_INS_FILE, buildRegister, compare, readSources, recordText, serialize, standInCountStated, standInLines } = script as any;
+const { KINDS, STATES, REGISTER_FILE, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 const json = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'));
 const cfg = json('config/showcase.json');
 const data: string = cfg.paths.data;
 const register = json(REGISTER_FILE);
-type Part = { id: string; kind: string; unit: string; state: string; file: string | null; hash: string | null; gone?: true };
+type Part = { id: string; kind: string; row: string; unit: string; state: string; file: string | null; hash: string | null; sample?: true; gone?: true };
 const parts: Part[] = register.parts;
 const held = parts.filter((p) => !p.gone);
 const byKind = (kind: string) => held.filter((p) => p.kind === kind);
@@ -26,6 +30,10 @@ function dataCounts(): Record<string, number> {
   const sound = json(`${data}sound.json`);
   const text = json(`${data}text.json`);
   const stated = standInCountStated(recordText(root, STAND_INS_FILE));
+  const kit = JSON.parse(recordText(root, KIT_PARTS_FILE));
+  const systems: { header: string[]; rows: string[][] }[] = json(`${data}plan-tables/GAME-PLAN-systems.json`).tables;
+  const rowsOf = (first: string, last: string) => systems.filter((t) => t.header[0] === first && t.header.at(-1) === last).reduce((n, t) => n + t.rows.length, 0);
+  const forms = group('Armoury and build IDs') * 2 + group('Armoury and build IDs (Fusion ID)');
   return {
     body: Object.keys(catalogue).filter((g) => g.startsWith('Bestiary / LA')).reduce((n, g) => n + group(g), 0),
     attack: group('Bestiary / Attacks'),
@@ -33,7 +41,10 @@ function dataCounts(): Record<string, number> {
     weapon: group('Armoury and build IDs'),
     evolved_form: new Set(Object.values(catalogue['Armoury and build IDs'].items).map((i: any) => i['Evolved ID'].raw)).size,
     fusion: group('Armoury and build IDs (Fusion ID)'),
+    weapon_effect: forms,
     relic: Object.keys(json(`${data}relics.json`).items).length,
+    pickupsAndChests: rowsOf('Pickup', 'Picture'),
+    status: rowsOf('Status', 'Icon'),
     mount: group('Stable'),
     mutation_stage: Object.keys(text.strings).filter((k) => /^card\.mutation\..+\.line$/.test(k)).length,
     armour: group('Store and Outfitter / Armour'),
@@ -43,23 +54,94 @@ function dataCounts(): Record<string, number> {
     card_frame: group('Store and Outfitter / Card Frames'),
     screen: json(`${data}ui/screens_run.json`).counts.screens + json(`${data}ui/screens_menus.json`).counts.screens,
     screen_stand_in: stated.lines,
-    scene_stand_in: readFileSync(join(root, 'src/scenes/level/STAND-INS.md'), 'utf8').split('\n').filter((l) => l.startsWith('| `level.')).length,
+    // The kit's own counts: its summary, not its lists (the script reads the lists).
+    kit_piece: kit.summary.parts,
+    icon: kit.summary.small_icons + kit.summary.medals + kit.summary.icons_cut_from_passed_sheets + kit.summary.icons_standing_cut_outs + kit.summary.pickup_reference_drawings,
+    // The scene's own list, as the scene gives it (src/scenes/level/parts.ts).
+    scene_stand_in: everyStandIn().length,
     sound_cue: Object.keys(sound.cues).length,
-    music_line: Object.keys(sound.music).length,
+    film: methodTable().filter((r) => /film/i.test(r.name)).reduce((n, r) => n + r.units.length, 0),
     weaponsOfTheWeaponsFile: Object.keys(weapons.weapons).length,
     fusionsOfTheWeaponsFile: Object.keys(weapons.fusions).length,
   };
+}
+
+/** The table of kit/03-METHOD.md, read here a second time: the first cell and the units of each of its rows. */
+function methodTable(): { name: string; units: string[] }[] {
+  const lines = recordText(root, METHOD_FILE).split('\n') as string[];
+  const at = lines.findIndex((l) => l.startsWith('| Part or group | Unit |'));
+  const out: { name: string; units: string[] }[] = [];
+  for (let i = at + 2; lines[i]?.startsWith('|'); i += 1) {
+    const cells = lines[i]!.split('|').map((c) => c.trim());
+    out.push({ name: cells[1]!, units: [...cells[2]!.matchAll(/`([^`]+)`/g)].map((m) => m[1]!) });
+  }
+  return out;
 }
 
 describe('parts/PARTS.json beside the data', () => {
   const counts = dataCounts();
   const on: string[] = KINDS.filter((k: any) => k.on).map((k: any) => k.kind);
 
-  it('holds, for every kind that is registered, as many parts as the data holds', () => {
-    const table = on.map((kind) => ({ kind, register: byKind(kind).length, data: counts[kind] }));
+  it('holds, for every kind that is registered, as many parts as the sources hold', () => {
+    const count = (kind: string) => (kind === 'pickup' || kind === 'field_chest' ? undefined : counts[kind]);
+    const table = on.map((kind) => ({ kind, register: byKind(kind).length, data: count(kind) })).filter((r) => r.data !== undefined);
     for (const row of table) expect(row, `the kind ${row.kind}`).toEqual({ kind: row.kind, register: row.data, data: row.data });
-    expect(held.length).toBe(on.reduce((n, kind) => n + counts[kind], 0));
+    // the pickups and the chests on the field are the rows of one table of the plan
+    expect(byKind('pickup').length + byKind('field_chest').length).toBe(counts.pickupsAndChests);
+    expect(byKind('pickup').length).toBeGreaterThan(0);
+    expect(byKind('field_chest').length).toBeGreaterThan(0);
+    expect(held.length).toBe(table.reduce((n, r) => n + r.data!, 0) + counts.pickupsAndChests);
     expect(Object.keys(register.counts.by_kind).sort()).toEqual([...on].sort());
+    expect(register.counts.parts).toBe(held.length);
+  });
+
+  it('leaves no row of the table of kit/03-METHOD.md without parts, and puts every part in one row and a unit of that row', () => {
+    const table = methodTable();
+    expect(table.length).toBeGreaterThan(0);
+    expect(register.rows.map((r: any) => r.name)).toEqual(table.map((r) => r.name));
+    const again = rowTable(parts, register.rows);
+    for (const [i, row] of table.entries()) {
+      const mine = register.rows[i];
+      const own = mine.row === FIRST_LEVEL_ROW ? held.filter((p) => p.sample) : held.filter((p) => p.row === mine.row);
+      expect(own.length, `the row "${row.name}" has no part`).toBeGreaterThan(0);
+      expect(mine.parts).toBe(own.length);
+      expect(again[i].parts).toBe(own.length);
+      // every unit the row names by itself holds a part of it; a part of a row is in a unit of the row, or is the whole game's
+      if (mine.row !== FIRST_LEVEL_ROW) {
+        for (const unit of row.units.filter((u) => !/-[0-9]+$/.test(u))) expect(own.filter((p) => p.unit === unit).length, `the row "${row.name}" in the unit ${unit}`).toBeGreaterThan(0);
+        for (const p of own) expect(p.unit === 'game' || mine.units.includes(p.unit), `${p.kind}:${p.id} in ${p.unit}`).toBe(true);
+      }
+      for (const state of Object.keys(mine.by_state)) expect(STATES).toContain(state);
+    }
+    // every part that stands is in a row of the table, and the rows hold every part once
+    const rowKeys = new Set(register.rows.map((r: any) => r.row));
+    for (const p of held) expect(rowKeys.has(p.row) && p.row !== FIRST_LEVEL_ROW, `${p.kind}:${p.id} in the row ${p.row}`).toBe(true);
+    expect(register.rows.filter((r: any) => r.row !== FIRST_LEVEL_ROW).reduce((n: number, r: any) => n + r.parts, 0)).toBe(held.length);
+    // a row with no part is a fault of the check
+    const none = rowTable(parts.filter((p) => p.row !== 'film'), register.rows).filter((r: any) => r.parts === 0);
+    expect(none.map((r: any) => r.row)).toEqual(['film']);
+  });
+
+  it('names the scene\'s stand-ins as the scene itself does (src/scenes/level/parts.ts)', () => {
+    expect(byKind('scene_stand_in').map((p) => p.id)).toEqual(everyStandIn());
+  });
+
+  it('counts the music once: every music line of the data is a cue, and the heard things are the cues', () => {
+    const sound = json(`${data}sound.json`);
+    for (const id of Object.keys(sound.music)) expect(sound.cues[id], `the music line ${id}`).toBeDefined();
+    expect(byKind('sound_cue').length).toBe(Object.keys(sound.cues).length);
+    expect(byKind('music_line')).toEqual([]);
+    for (const p of byKind('sound_cue')) expect(p.unit).toBe('game');
+    expect(held.filter((p) => p.row === 'sound').length).toBe(Object.keys(sound.cues).length);
+  });
+
+  it('marks the first level\'s parts: the first land\'s floor, bodies of that land, the knight and a mount, starting weapons', () => {
+    const first = json(`${data}levels.json`).lands[0];
+    const sample = held.filter((p) => p.sample);
+    expect(sample.filter((p) => p.kind === 'land_ground').map((p) => p.id)).toEqual([first.code]);
+    for (const p of sample.filter((q) => q.kind === 'body' || q.kind === 'attack')) expect(p.unit).toBe(`land-${first.number}`);
+    for (const kind of ['body', 'mount', 'weapon', 'weapon_effect', 'scene_stand_in']) expect(sample.filter((p) => p.kind === kind).length, kind).toBeGreaterThan(0);
+    expect(register.counts.sample).toBe(sample.length);
   });
 
   it('reads the two files of the weapons alike: the catalogue and src/data/weapons.json name the same weapons and fusions', () => {
@@ -95,6 +177,8 @@ describe('parts/PARTS.json beside the data', () => {
       for (const kind of ['body', 'attack', 'land_ground']) expect(byKind(kind).filter((p) => p.unit === `land-${land.number}`).length, `${kind} of land ${land.number}`).toBeGreaterThan(0);
     }
     for (const kind of ['body', 'attack', 'land_ground']) for (const p of byKind(kind)) expect(p.unit).toMatch(/^land-[0-9]+$/);
+    // the floor a land's stand-in draws is in that land's unit
+    for (const land of lands.slice(1) as any[]) expect(byKind('scene_stand_in').find((p) => p.id === `level.ground.${land.code}`)?.unit).toBe(`land-${land.number}`);
   });
 
   it('reads as many stand-in lines out of STAND-INS.md as the file itself counts', () => {
@@ -130,8 +214,34 @@ describe('the rules of the register', () => {
     const after = buildRegister(sources, moved);
     expect(after.parts[0].state).toBe('built');
     expect(after.counts.by_state).toEqual({ built: 1, 'stand-in': before.parts.length - 1 });
+    // a painted piece is `built` and passes: its row counts it, and the check finds no fault in it
+    const row = rowTable(after.parts, sources.rows).find((r: any) => r.row === after.parts[0].row);
+    expect(row.by_state.built).toBe(1);
+    const record = compare(after, buildRegister(sources, after));
+    expect([record.missing, record.extra, record.badState, record.emptyRows]).toEqual([[], [], [], []]);
+    expect(record.register.byState.built).toBe(1);
     const bad = { ...before, parts: before.parts.map((p: Part, i: number) => (i === 0 ? { ...p, state: 'approved' } : p)) };
     expect(() => buildRegister(sources, bad)).toThrow(/state "approved"/);
+  });
+
+  it('moves a state by --state alone, part by named part, and refuses a part or a state it does not know', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'parts-'));
+    try {
+      const out = join(dir, 'PARTS.json');
+      copyFileSync(join(root, REGISTER_FILE), out);
+      const first = held[0]!;
+      const run = (...moves: string[]) => spawnSync(process.execPath, [join(root, 'pipeline/parts.mjs'), '--out', out, '--state', ...moves], { encoding: 'utf8' });
+      expect(run(`${first.kind}:${first.id}=built`).status).toBe(0);
+      const moved = JSON.parse(readFileSync(out, 'utf8'));
+      expect(moved.parts[0].state).toBe('built');
+      expect(moved.counts.by_state.built).toBe(1);
+      expect(moved.parts.length).toBe(parts.length);
+      expect(run(`${first.kind}:no_such_part=built`).status).toBe(1);
+      expect(run(`${first.kind}:${first.id}=approved`).status).toBe(1);
+      expect(JSON.parse(readFileSync(out, 'utf8')).parts[0].state).toBe('built');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('strikes a kind in one line: with `on: false` the kind registers nothing and the other kinds stand', () => {

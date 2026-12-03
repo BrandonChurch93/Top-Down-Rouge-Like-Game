@@ -1,5 +1,62 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 2: the register by the table of kit/03 (Dec 3, 2026, 1:52 AM MT)
+
+Ordered by the lead at 1:28 AM MT (the manager's BUILD-19, answer 1). Branch `agent/parts`, over R1 `20bbc10`, with main `3da2954` merged in (two merges, no rebase). Files: `pipeline/parts.mjs`, `parts/PARTS.json`, `tests/tools/parts.test.ts`, this file. `package.json` is not touched again; `src/data/MANIFEST.json` is not moved.
+
+### What changed
+
+- The script reads four sources more: `references/kit/kit_parts.json` (the 64 pieces of the interface kit and the 147 icons in their 14 classes), the table of `kit/03-METHOD.md` (its 13 rows and their units, read from the file, not typed), `src/scenes/level/standins.ts` with the floors of the lands after the first, and the plan tables of `src/data/plan-tables/` (statuses, pickups, chests on the field).
+- Every part has a `row` (one of the 13 of the table) beside its `kind`, `unit`, `state`, `file` and `hash`. The register's head holds `rows`: each row with its name, its units, its count and its count by state.
+- `npm run parts -- --check` fails on a row of the table with no part (`emptyRows` of the record), and prints the count by kind beside the data's and the count by row.
+- The music is counted once: the kind `music_line` is struck in its one line; its 24 lines of R1 are kept and marked `gone` (nothing is removed); the 24 ids are among the 1,356 `sound_cue`. Every sound part is unit `game`.
+- A state moves by one way only: `npm run parts -- --state <kind>:<id>=built [...]` (states: `stand-in`, `built`, `passed`). Making the register again never moves a state, so a piece the quality team has built stays `built` and passes the check. A test moves one part to `built` and holds that the check finds no fault and the row counts it.
+
+### MEASURED: by row of the table of kit/03-METHOD.md (`npm run parts -- --check`, exit 0, on `74e879e` with the work)
+
+| Row of the table | Parts | Kinds in it |
+|---|---|---|
+| The shared look | 9 | `scene_stand_in` 9 (the flash, the hazard and warning paint, the arena, the two sparks, the burst, the ring, the number) |
+| The first level of Borderland Keep | 18 | the parts marked `sample: true`, which stand in their own rows too: body 5, attack 2, land_ground 1, weapon 4, weapon_effect 4, mount 1, scene_stand_in 1 (the knight) |
+| The floor and the props of a land | 20 | land_ground 8, scene_stand_in 12 |
+| The bodies of a land and their motion | 268 | body 176, attack 87, scene_stand_in 5 |
+| The knight, the mounts, the armour looks and dyes | 72 | mount 9, armour 19, dye 24, horse_cloth 6, banner 13, scene_stand_in 1 (`level.rider`) |
+| The mutation lines and their stages | 18 | mutation_stage 18 |
+| The weapons, evolved forms, fusions and their effects | 85 | weapon 18, evolved_form 18, fusion 6, weapon_effect 42, scene_stand_in 1 |
+| Relics, pickups, chests on the field, statuses | 30 | relic 12, pickup 6, field_chest 2, status 6, scene_stand_in 4 |
+| The screens of a run | 153 | screen 21, screen_stand_in 61, card_frame 7, kit_piece 64 |
+| The menu screens | 151 | screen 26, screen_stand_in 125 |
+| Icons | 147 | icon 147 |
+| Sound events | 1356 | sound_cue 1356 |
+| The showcase film | 1 | film 1 |
+
+Total 2310 parts in 25 kinds (the 12 rows without the first level sum to 2310; the first level's 18 are among them), register and data equal kind by kind; every state `stand-in`; 24 lines kept marked `gone`. By unit: land-1 34, land-2 34, land-3 34, land-4 35, land-5 35, land-6 35, land-7 36, land-8 36, arsenal 169, rider 90, screens-run 193, screens-menus 204, game 1365, sample 9, film 1.
+
+By kind, register and data equal in each: body 176, attack 87, land_ground 8, weapon 18, evolved_form 18, fusion 6, weapon_effect 42, relic 12, pickup 6, field_chest 2, status 6, mount 9, mutation_stage 18, armour 19, dye 24, horse_cloth 6, banner 13, card_frame 7, screen 47, screen_stand_in 186, kit_piece 64, icon 147, scene_stand_in 32, sound_cue 1356, film 1.
+
+### MEASURED: the tests
+
+- `npx vitest run tests/tools/parts.test.ts tests/scenes/level/parts.test.ts` on `74e879e` with the work: 2 files, 19 passed, 0 failed (15 of them in `tests/tools/parts.test.ts`). `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- `npm test`, whole, on `e80ec97` with the work (main `f878077` merged; main's two commits since move `kit/` only): 166 files, 2228 passed, 1 failed, 32 skipped. The one failure is not of the parts: `tests/scenes/level/going.test.ts`, "ends no going in sight", timed out at 5000 ms while the whole suite ran; run alone right after it passes in 2604 ms (7 of 7). The whole suite was not run again after the second merge.
+- The test counts each kind a second time by its own code, from the files, not through the script: the kit's own summary for the pieces and the icons, the plan tables for the statuses, pickups and chests, `everyStandIn()` of `src/scenes/level/parts.ts` for the scene's ids, the 13 rows of the table read from `kit/03-METHOD.md`.
+
+### PICKS (each behind one list of the script, to be struck or moved in one line)
+
+1. The film: one part, `film:film`, by the unit's key in `config/showcase.json`, until the film addendum names its shots (kit/03 l.59).
+2. A part has one row and one unit. The first level's parts keep their own row and unit and carry `sample: true`; the row "first level" counts those (kit/03 l.48). Marked: the ground of LA1, the five bodies of level 1 and their attacks, the knight, the mount that Start opens, the four weapons whose plan cell begins "Starter" and their effects.
+3. The kit's pieces stand in the row of a run's screens, unit `screens-run`: both halves use them and the sample needs them first (kit/03 l.55).
+4. One `weapon_effect` a form: 18 weapons, 18 evolved forms, 6 fusions, 42 (kit/03 l.53).
+5. The knight is `scene_stand_in:level.rider`, unit `rider` (kit/03 l.51); the plan gives him no id.
+6. The scene's ids are placed in rows by the list `SCENE_ROWS`; a thing every land uses is unit `game` (the lead's ruling Q1 of 12:47 AM MT).
+7. The icons' units by the list `ICON_CLASSES`: weapons, evolved, fused and relics are `arsenal`; the rest `screens-run` or `screens-menus` (kit/03 l.57). The kit names 8 Stats icons for a count of 17; they are numbered 1 to 17.
+8. Statuses 6, pickups 6, chests on the field 2: read from the plan tables of `src/data/plan-tables/` (kit/03 l.54).
+9. `music_line` is struck, not deleted: its 24 old lines stay, marked `gone`.
+
+### NOT DONE
+
+- "The screens a first run meets" (kit/03 l.48) are not marked `sample`: the data holds no list of them. UNKNOWN which they are until an owner names them.
+- No part is `built`: the script never moves a state by itself, and no owner has named a built piece. The quality team moves one with `--state`.
+
 ## R1, the parts register: second rev (Dec 3, 2026, 12:45 AM MT)
 
 One kind more than the first rev below, asked by the scene's owner (his mail of 12:37 AM MT): `scene_stand_in`, the stand-in lines the level scene declares of itself in `src/scenes/level/STAND-INS.md` (read as it stands; the file is the scene owner's and the script only reads the code-marked id that opens each table row). Unit `game`: a line of the scene is drawn in every land.
