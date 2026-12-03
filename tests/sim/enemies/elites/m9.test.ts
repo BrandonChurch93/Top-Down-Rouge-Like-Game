@@ -8,54 +8,10 @@
 import { describe, expect, it } from 'vitest';
 import { attackCardLaysMark, attackCardsOf } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { half, makeEliteBed, runOut, start } from './bed';
-import type { EliteBed } from './bed';
+import { makeEliteBed, PLAYS, runOut, start } from './bed';
+import type { Play, PlayNumber } from './bed';
 
-type N = (key: string) => number;
-interface Play { heading: string; rider: (n: N) => { x: number; y: number }; setup?: (bed: EliteBed, n: N) => void }
-
-const mid = (n: N): { x: number; y: number } => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 });
-const far = (n: N): { x: number; y: number } => ({ x: n('range_L'), y: 0 });
-const near = (n: N): { x: number; y: number } => ({ x: half(n('range_L')), y: 0 });
-const reach = (n: N): { x: number; y: number } => ({ x: n('reach_L'), y: 0 });
-/** A rally needs a body to link: a walker of the caster's land inside its reach. */
-const ally = (bed: EliteBed, n: N): void => void bed.regular(half(n('reach_L')), 0);
-
-/** The 32 cards in the plan's order, each with the rider where its "When" has him (as in the card's own test). */
-const PLAYS: Play[] = [
-  { heading: 'Shield-Wall Rally, Ironclad Captain', rider: reach, setup: ally },
-  { heading: 'Heavy Cleave, Ironclad Captain', rider: near },
-  { heading: 'Kennel Call, Houndmaster', rider: mid },
-  { heading: 'Chain-Collar Lash, Houndmaster', rider: mid },
-  { heading: 'Triple Briar Lunge, Alpha Dire Wolf', rider: mid },
-  { heading: 'Pack Snarl, Alpha Dire Wolf', rider: reach, setup: ally },
-  { heading: 'Crossed Hex-Wands, Elder Briar Witch', rider: mid },
-  { heading: 'Briar Ring Call, Elder Briar Witch', rider: far },
-  { heading: 'Acid Stampede, Bile-Belly Troll', rider: mid },
-  { heading: 'Belly Belch, Bile-Belly Troll', rider: (n) => ({ x: half(n('near_L')), y: 0 }) },
-  { heading: 'Drowned Toll, Coven Mire-Witch', rider: far, setup: ally },
-  { heading: 'Mire Grasp, Coven Mire-Witch', rider: mid },
-  { heading: 'Obsidian Lance-Charge, Obsidian Scarab-Guard', rider: mid },
-  { heading: 'Horn-Toss Fissure, Obsidian Scarab-Guard', rider: mid },
-  { heading: 'Solar Standard, Sun-Priestess', rider: reach, setup: ally },
-  { heading: 'Sunburst Split-Orb, Sun-Priestess', rider: far },
-  { heading: 'Glacial Cleave, Frost Giant Jarl', rider: near },
-  { heading: 'Frost-Wake Drag, Frost Giant Jarl', rider: mid },
-  { heading: 'Crystal Hail Fan, Blizzard Caller', rider: mid },
-  { heading: 'Drift Summon, Blizzard Caller', rider: far },
-  { heading: 'Twin-Blade Rush, Dread Champion', rider: far },
-  { heading: 'X-Cleave Finish, Dread Champion', rider: far },
-  { heading: 'Tri-Orb Barrage, Brimstone Warlock', rider: mid },
-  { heading: 'Cinder Muster, Brimstone Warlock', rider: far },
-  { heading: 'Glamour Spear-Vault, Huntsman of the Glade', rider: mid },
-  { heading: 'Chain-Snare Orbit, Huntsman of the Glade', rider: near },
-  { heading: 'Fairy Ring Snare, Armillary Countess', rider: mid },
-  { heading: 'Armillary Ring-Volley, Armillary Countess', rider: mid },
-  { heading: 'Cardinal Bastion March, Judicator of the Gate', rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: half(n('axis_L')) }) },
-  { heading: 'Judgement Halberd-Cross, Judicator of the Gate', rider: (n) => ({ x: half(n('range_L')), y: half(n('range_L')) }) },
-  { heading: 'Resonant Chime-Staff, Chime Caller', rider: mid },
-  { heading: 'Harmonic Cadence, Chime Caller', rider: reach, setup: ally },
-];
+type N = PlayNumber;
 
 interface Laid { marks: number; before: boolean; hurt: number; neutral: number; did: number }
 

@@ -5,6 +5,7 @@
 // short reach comes to strike it. No number of the game is typed here; ORDER is the one number of the test.
 import { settingNumber } from '../../../src/data/index';
 import { appendFileSync } from 'node:fs';
+import { expect } from 'vitest';
 import { makeFixture } from '../../../src/sim/contract/index';
 import { taughtBodies } from '../../../src/sim/director/index';
 import { STEER_GRID, buildModules, checkReplay, createSim } from '../../../src/sim/index';
@@ -38,6 +39,12 @@ export function enemiesNoteDepartures(): boolean {
   modules.enemies.kill(fx.state, fx.ctx, e.id, null);
   return fx.state.departed.some((d) => d.enemyId === e.id);
 }
+
+/**
+ * A ride asked for apart from its replay: every ride of the weapons' is, so that the ride and its replay are a
+ * test apiece, each within the test's own limit (a split is a change of the time's bound, not of an ask).
+ */
+export const SPLIT = true;
 
 /** The real weapons, with one more weapon in the build from the start. */
 function carrying(item: string, rank: number, form: Form): WeaponsModule {
@@ -226,6 +233,22 @@ export function ride(item: string, rank: number, form: Form, split = false): Rid
   else if (split) out.again = again;
   else again();
   return out;
+}
+
+/**
+ * The replay's test of a split ride: the ride came back and did not throw, so its replay is owed; it is run
+ * here, and plays again equal, checkpoint by checkpoint.
+ */
+export function replayed(r: Ride | null): void {
+  expect(r).not.toBeNull();
+  const rode = r!;
+  expect(rode.threw).toBeNull();
+  expect(rode.again).not.toBeNull();
+  rode.again!();
+  expect(rode.replay).not.toBeNull();
+  expect(rode.replay!.checkpoints).toBeGreaterThan(0);
+  expect(rode.replay!.difference).toBeNull();
+  expect(rode.replay!.equal).toBe(true);
 }
 
 /** One line of a ride's facts, for the report of the test. */

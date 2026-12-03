@@ -27,25 +27,62 @@ const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
 const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number }>;
 
+/** The units the command sets whole: every view of the config, the one clip among them. */
+const WHOLE = ['sample', 'game'];
+/**
+ * The units it sets in part (the eight views that waited on the capture alone), each with the views it does
+ * not plan: those wait on another agent's part, and the config says of each who that is (`waitsOn`).
+ */
+const WAITS: Record<string, string[]> = {
+  rider: ['still2', 'still3', 'still4', CLIP],
+  arsenal: ['still1', 'still2', 'still3', CLIP],
+  'screens-run': [CLIP],
+  'screens-menus': ['still2', 'still4', CLIP],
+};
+
 describe('the plan of the units this command sets', () => {
-  it('names a view of the config for every rule, a rule there is for every view of a ride, and a clip\'s length where a clip is planned', () => {
+  it('plans the units set whole and the units set in part, and no other', () => {
+    expect(Object.keys(plan)).toEqual([...WHOLE, ...Object.keys(WAITS)]);
+  });
+
+  it('plans every view of the config for a unit set whole, and its one clip with a length', () => {
     const cfg = real();
+    for (const unit of WHOLE) {
+      const p = plan[unit]!;
+      expect(Object.keys(p.views), unit).toEqual(Object.keys(cfg.units[unit]!.views));
+      expect(Object.keys(p.views).filter((v) => kindOf(v) === 'clip'), unit).toEqual([CLIP]);
+      expect(p.clipSeconds, unit).toBeGreaterThan(0);
+    }
+  });
+
+  it('plans, for a unit set in part, every view of the config but those named as waiting on another, and the config says on whom each of those waits', () => {
+    const cfg = real();
+    for (const [unit, waits] of Object.entries(WAITS)) {
+      const p = plan[unit]!;
+      const ofConfig = cfg.units[unit]!.views as Record<string, { waitsOn?: unknown; second?: unknown; screen?: unknown }>;
+      expect(waits.length, unit).toBeGreaterThan(0);
+      for (const view of waits) {
+        expect(Object.keys(ofConfig), `${unit}.${view}`).toContain(view);
+        expect(ofConfig[view]!.waitsOn, `${unit}.${view}`).toEqual(expect.stringMatching(/\S/));
+        // A view that waits is not set: it has no second of a ride and no screen.
+        expect(ofConfig[view]!.second ?? null, `${unit}.${view}`).toBeNull();
+        expect(ofConfig[view]!.screen, `${unit}.${view}`).toBeUndefined();
+      }
+      expect(Object.keys(p.views), unit).toEqual(Object.keys(ofConfig).filter((view) => !waits.includes(view)));
+      // The clip of each of these units waits, so none plans a clip's length.
+      expect(waits, unit).toContain(CLIP);
+      expect(p.clipSeconds, unit).toBeUndefined();
+    }
+  });
+
+  it('names a rule there is for every planned view of a ride, and a screen of the plan\'s lists for a view of a screen', () => {
     const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
     for (const [unit, p] of Object.entries(plan)) {
-      const ofConfig = Object.keys(cfg.units[unit]!.views);
-      expect(Object.keys(p.views).length, unit).toBeGreaterThan(0);
       for (const [view, rule] of Object.entries(p.views)) {
-        expect(ofConfig, `${unit}.${view}`).toContain(view);
         if (!isScreenRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
         // A screen named by its id is a screen of the plan's lists, with a first moment.
         const id = screenOfRule(rule) as string | null;
         if (id !== null) expect(firstMomentOf(io, id), `${unit}.${view}`).toEqual(expect.any(String));
-      }
-      const clips = Object.keys(p.views).filter((v) => kindOf(v) === 'clip');
-      if (clips.length === 0) expect(p.clipSeconds, unit).toBeUndefined();
-      else {
-        expect(clips, unit).toEqual([CLIP]);
-        expect(p.clipSeconds, unit).toBeGreaterThan(0);
       }
     }
   });

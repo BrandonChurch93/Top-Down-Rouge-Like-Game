@@ -7,7 +7,7 @@
 // number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { addHazard, shapeBox, ticksOf } from '../../../src/sim/contract/index';
-import type { Hazard, HazardMark, Shape, State } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, HazardMark, Shape, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { CUT_BEHIND, GROUND_AND_SHOT, isGround, isShot, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import { hazardLook, riderRadius } from '../../../src/scenes/level/kinds';
@@ -100,9 +100,12 @@ describe('a hazard\'s printed footprint in the picture', () => {
     const none = lay(b, capsule(b, R, R * 2), true, { mark: { kind: 'none', shape: capsule(b, R, R * 9), from: tick } });
     expect(itemsOf(b, none)).toEqual([]);
     expect(isGround(none, tick)).toBe(false);
-    // Live, a `once` capsule of it is a shot as every shot with no footprint is.
+    // Live, a `once` capsule of it is no shot either (the lead's ruling of Dec 3, 2026, 12:10 PM MT: "a
+    // hazard of mark kind none is listed as nothing at all, a missile neither"): a Hound's Cut-in.
     none.phase = 'live';
-    expect(itemsOf(b, none).map((it) => it.kind)).toEqual(['shot']);
+    expect(itemsOf(b, none)).toEqual([]);
+    expect(isShot(none)).toBe(false);
+    expect(isGround(none, tick)).toBe(false);
     // A staying hazard of the kind `none` is not drawn, live either.
     const stays = lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, false, { mark: { kind: 'none', shape: { kind: 'circle', x: b.x, y: b.y, r: R }, from: tick } });
     stays.phase = 'live';
@@ -112,6 +115,38 @@ describe('a hazard\'s printed footprint in the picture', () => {
     b.state.clock.tick = tick + SPAN;
     // From that tick it is drawn, from the footprint and not from the shape that hurts.
     expect(itemsOf(b, later)[0]!).toMatchObject({ kind: 'hazard', mark: 'ring', look: hazardLook('ring', 'Hit'), size: R * 2, size2: R });
+  });
+
+  it('lists nothing at all for a hazard of the kind `none`, in its tell and live, whatever its shape and whether it is spent by its first hit', () => {
+    const tick = bed().state.clock.tick;
+    const shapes = (b: Bed): Shape[] => [
+      capsule(b, R, R * 2),
+      { kind: 'circle', x: b.x, y: b.y, r: R },
+      { kind: 'sector', x: b.x, y: b.y, rInner: 0, rOuter: R * 2, dir: 0, halfAngle: Math.PI / 4 },
+      { kind: 'ring', x: b.x, y: b.y, rInner: R, rOuter: R * 2 },
+    ];
+    let controls = 0;
+    for (const once of [true, false]) {
+      for (let i = 0; i < shapes(bed()).length; i++) {
+        for (const phase of ['tell', 'live'] as const) {
+          const b = bed();
+          const shape = shapes(b)[i]!;
+          const h = lay(b, shape, once, { mark: { kind: 'none', shape, from: tick } });
+          h.phase = phase;
+          // Every item a hazard can be listed as (itemsOf: on the ground, a shot, a warning of it at the edge).
+          const all = (): DrawItem[] => itemsOf(b, h);
+          expect(all(), `${shape.kind} ${phase} once ${once}`).toEqual([]);
+          expect(isShot(h)).toBe(false);
+          expect(isGround(h, tick)).toBe(false);
+          // RED CONTROL: the same hazard with no footprint is listed, on the ground or as a shot.
+          delete h.mark;
+          const kinds = all().map((it) => it.kind);
+          expect(kinds.length, `${shape.kind} ${phase} once ${once}, no mark`).toBeGreaterThan(0);
+          controls += 1;
+        }
+      }
+    }
+    expect(controls).toBeGreaterThan(0);
   });
 
   it('gives a box as the capsule that lies in it: the rectangle that holds the capsule is the box', () => {
@@ -163,6 +198,33 @@ describe('a hazard\'s printed footprint in the picture', () => {
     // Past the far end nothing is left to cut: the two ends are one place. Behind the start nothing is cut.
     expect(keptLane(laneOf(told)!, capsule(b, R * 40, R * 41))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
     expect(keptLane(laneOf(told)!, capsule(b, -R * 9, -R * 8))).toEqual(laneOf(told));
+    // What hurts as a box (the lead's order of Dec 3, 2026, 10:12 AM MT: "a box is not skipped in silence"):
+    // the cut lies at its hindmost corner along the lane. Along the lane: its middle less its half length.
+    const box = (x: number, hx: number, hy: number, w: number): AnyShape => ({ kind: 'box', x, y: b.y, hx, hy, w });
+    const lane0 = laneOf(told)!;
+    expect(keptLane(lane0, box(b.x + R * 10.5, R / 2, 0, R)).x0).toBeCloseTo(b.x + R * 10 + R);
+    // As a capsule whose back lies at the same place.
+    expect(keptLane(lane0, box(b.x + R * 10.5, R / 2, 0, R)).x0).toBeCloseTo(keptLane(lane0, capsule(b, R * 11, R * 11)).x0);
+    // Across the lane (its half vector from side to side): its middle less its half width.
+    expect(keptLane(lane0, box(b.x + R * 10, 0, R * 2, R / 2)).x0).toBeCloseTo(b.x + R * 10 - R / 2 + R);
+    // Askew, at a right angle's half: the reach of its half vector and of its half width along the lane, each by its share.
+    const askew = Math.SQRT1_2;
+    expect(keptLane(lane0, box(b.x + R * 10, R * 2 * askew, R * 2 * askew, R)).x0).toBeCloseTo(b.x + R * 10 - R * 2 * askew - R * askew + R);
+    // The same box turned end for end is the same box: the same cut.
+    expect(keptLane(lane0, box(b.x + R * 10, -R * 2 * askew, -R * 2 * askew, R))).toEqual(keptLane(lane0, box(b.x + R * 10, R * 2 * askew, R * 2 * askew, R)));
+    // A box with no length has no way it lies: its half width is taken whole, as a circle of that radius.
+    expect(keptLane(lane0, box(b.x + R * 10, 0, 0, R))).toEqual(keptLane(lane0, { kind: 'circle', x: b.x + R * 10, y: b.y, r: R }));
+    // Past the far end, and behind the start, as a capsule there. The body's circle is read with a box too.
+    expect(keptLane(lane0, box(b.x + R * 40, R, 0, R))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
+    expect(keptLane(lane0, box(b.x - R * 8, R, 0, R))).toEqual(lane0);
+    expect(keptLane(lane0, box(b.x + R * 10.5, R / 2, 0, R), { x: b.x + R * 10.5, y: b.y, r: R * 2 }).x0).toBeCloseTo(b.x + R * 10.5 - R * 2 + R);
+    // In the picture: a live lane whose hurt shape is a box (a strip of ground struck, src/sim/contract/types.ts, BoxShape).
+    h.shape = box(b.x + R * 10.5, R / 2, 0, R) as Hazard['shape'];
+    expect(itemsOf(b, h)[0]!).toMatchObject({ kind: 'hazard', mark: 'lane', x2: b.x + R * 21, size: R, form: 'live' });
+    expect(itemsOf(b, h)[0]!.x).toBeCloseTo(b.x + R * 10 + R);
+    // A shape that lies along no lane (a sector, a ring) clears nothing: the lane whole.
+    expect(keptLane(lane0, { kind: 'ring', x: b.x + R * 10, y: b.y, rInner: 0, rOuter: R })).toEqual(lane0);
+    expect(keptLane(lane0, { kind: 'sector', x: b.x + R * 10, y: b.y, rInner: 0, rOuter: R, dir: 0, halfAngle: askew })).toEqual(lane0);
     // The body that runs it (the lead's ruling of Dec 3, 2026, 8:41 AM MT): where its circle's back lies
     // farther back than the back of what hurts, the cut lies there, so it never crosses the body.
     const whole = laneOf(told)!;

@@ -221,7 +221,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   const failed: string[] = [];
   const quiet = (pack: string): Promise<boolean> =>
     !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base).catch((e: unknown) => {
-      failed.push(`${pack}: ${e instanceof Error ? e.message : String(e)}`);
+      // named once: the shared pack is asked for anew at each level's start while it does not stand
+      const line = `${pack}: ${e instanceof Error ? e.message : String(e)}`;
+      if (!failed.includes(line)) failed.push(line);
       return false;
     });
   const ready = quiet(SHARED);

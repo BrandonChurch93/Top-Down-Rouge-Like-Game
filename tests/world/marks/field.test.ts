@@ -6,7 +6,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fieldNumberSize, settingNumber, views } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
-import { installField } from '../../../src/world/marks/index';
+import { guarded, installField } from '../../../src/world/marks/index';
 import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, NUMBER_STYLES, STEP_OF_EM, faceOf, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
 
 interface Picture { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean }
@@ -212,7 +212,8 @@ describe('with the field\'s pictures held', () => {
     const painters: unknown[] = [];
     expect(installField((kind, look, form, painter) => { seen.push(`${kind}|${look}|${form}`); painters.push(painter); })).toBe(true);
     expect(seen).toEqual(['number|*|*', 'health|*|*']);
-    expect(painters).toEqual([number, health]);
+    expect(painters).toEqual([guarded('number', number), guarded('health', health)]);
+    expect(painters).not.toContain(number);
     const plain = recorder();
     health(item({ x: 2, y: 5, size: unitL, value: 0.6 }), plain.sink);
     const faint = recorder();
