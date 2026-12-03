@@ -1,5 +1,203 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ADDENDUM 011: the far side of the added attack's place (Dec 3, 2026, 8:41 AM MT)
+
+Branch agent/boss, f86b0e45, on the count order 6ab03d67, on J LA8 9ae970d6, on J ADDENDUM 010 e8176c1c. Holds
+main b370ceda (addendum 011). A rule mover: src/sim/boss/index.ts. Tests: tests/sim/boss/giant-heavy.test.ts,
+tests/sim/boss/giant-flanker.test.ts. src/data/MANIFEST.json is not moved. The order: kit/addenda/011-a-mend-to-010.md,
+rules 1 to 4 and 6; the lead's mails of 8:30 and 8:33 AM MT.
+
+### What it holds
+
+- Rule 3. `tooFar` (index.ts): the rider is beyond the far end of the added attack's When, middle to middle:
+  the Bulwark Slam's `within_L`, the Pounce Chain's `to_L`, both the kit's values of the data. The Wall Breaker's
+  When has no far end and is as it was. In `beginStep`, at the loop's last place, a rider who is too far opens
+  the slot that an inherited move has (addendum 005): the giant walks at him and tries the added attack on
+  every tick, and on the first tick the When holds the attack starts with its check at the lock as written.
+- The slot's length. `slotTicks` reads the added attack's own tell, strike and recovery at their plain values:
+  for the chain the first lane's tell, every lunge, every crouch and the recovery; the loop's longer first tell
+  is not in it.
+- Rule 4. A slot that closes with nothing started is passed: the opening follows, no rest is laid and no
+  inherited move is told.
+- Rule 2. The near side is not touched: where the When fails and the rider is not too far, the inherited move is
+  told in the place or the land's rest stands there, as e8176c1c built it. The PICK of e8176c1c on the Giant
+  Heavy (rule 4 read for the Slam's place) is gone: addendum 011 rules it.
+- The count (the lead's order of 8:30 AM MT, in 6ab03d67 and here). In the 300 s readings of the three giants a
+  map by loop records what stood in the added attack's place: the added attack, the inherited move, the rest,
+  or a far slot that closed. The sum equals the loops, none is counted twice, and for the rider who rides
+  away no tick of a far slot on which the When held went by with the slot still open (`idle` 0).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/giant-charger.test.ts`:
+  3 files, 59 passed, 0 failed.
+- Rule 6, first measure. The Giant Heavy's rider who only rides away for 300 s, with the mend: 29 loops, 30
+  Shoves, 29 Slams, 0 places passed, 0 rests in the Slam's place, 0 hits. Before e8176c1c: 29 loops, 30 Shoves,
+  29 Slams. He reads as he did.
+- Rule 6, second measure. Before e8176c1c the place stood open for the same length as rule 3's: the tell, the
+  strike and the recovery of the added attack at their plain values (the `slotTicks` that 3794c5b7 took out is
+  put back word for word; STATED from that commit's diff). MEASURED now: the Slam's slot 168 ticks, 2.8 s
+  (tell 1 s, strike 0.8 s, recovery 1 s, read by name: the manager's sum of 1.0 + 0.8 + 1.0 s holds); the
+  chain's slot 186 ticks, 3.1 s (tell 0.9 s, three lunges of 0.3 s, two crouches of 0.15 s, recovery 1 s).
+- The Giant Pack Flanker's rider who only rides away for 300 s: 28 loops, 29 chains, 87 lanes, 2 Cut-ins, 0
+  places passed, 0 hits. The Giant Charger's: 18 loops, 18 Wall Breakers, 37 Rams, 0 passed. The riders who
+  stay at the body read as in e8176c1c (Heavy 33 loops, 1 Slam, 32 Shoves in its place; Flanker 33 loops, 33
+  Cut-ins in the chain's place).
+- Four mutants, each red and put back: `tooFar` never true (6 tests red); the slot without its recovery (2
+  red); no try in the far slot (4 red); a rest laid where the far slot closes (2 red).
+- `npx vitest run tests/sim/boss` at f86b0e45: 106 files, 1,873 passed, 0 failed, 10 skipped, 18 todo. The focused run in a scratch tree at f86b0e45 (nine paths, tsc, plan-values, build): its counts are in the mail.
+
+### PICKS
+
+None new. One fewer than e8176c1c (the Giant Heavy's place).
+
+### NOT DONE
+
+- The whole `npm test` was not run by me: the focused run only.
+- A far slot that closes was not met by any rider of the 300 s readings (0 passed for all three giants); it is
+  shown by the two tests that hold the stub rider a hair beyond the far end on every tick.
+- LA7 Standing Stone is laid aside half-written (not committed).
+
+## J LA8: Loose Drum, the Gold-Seam Titan's signature (Dec 3, 2026, 8:21 AM MT)
+
+Branch agent/boss, fcf2b4e1, on J ADDENDUM 010 e8176c1c. Holds main 717d0290. A rule mover:
+src/sim/boss/breaker-la8.ts (new), breaker.ts (two seams), index.ts (the frame asks them), roles.ts
+(`breakerSigns()` holds it). Test: tests/sim/boss/breaker-la8.test.ts (new). src/data/MANIFEST.json is not
+moved. Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.55 to l.60.
+
+### What it holds
+
+- The drum (l.56). At the lock of an Overhead Smash the signature keeps the Landing ring and the Titan's line;
+  as the Smash ends it has the field lay a barrier (the contract's field.raise, `passUntilClear`): a capsule
+  `titan.drum_long_L` long and `titan.drum_across_L` across, its middle on the ring's edge farthest from the
+  Titan, its long axis on the compass axis nearest to across the line, for `titan.drum_life_s`. It is no
+  hazard. It leaves the field with the Titan (ENEMIES-bosses.md l.111).
+- Low (l.56). New seam `low` (breaker.ts): the ids of the signature's low barriers. `runLane` does not end a
+  Charge's lane at one. The Smash's ring and the Quake's band were never clipped by a solid (STATED).
+- The roll line (l.56, l.59). `Drum.shown` from the first tick the knight's middle is within
+  `titan.drum_line_within_L` of its side; it stays. The picture reads it from fight.own['breaker.la8'].
+- The push and the roll (l.57). The knight who steers into its side pushes it: the field takes the barrier
+  off (field.lower) and the drum rolls its axis, away from him, `titan.drum_roll_speed_L_s` a second, until it
+  meets the Titan, another body, a solid or the ring of light, where it is gone (`brokeAt`, `brokeX`,
+  `brokeY`, `brokeOn` for the gold dust). It hurts and stops nobody.
+- The stagger (l.57; ENEMIES-bosses.md l.161). New seam `stunned` (breaker.ts), asked on every tick of a tell:
+  every mark of the Titan still in its tell is spent, the attack is not played, and the Titan stands open
+  `titan.drum_stagger_open_s` with the opening bonus (phase 'earned', pose 'drumStagger'); the loop goes on
+  from the attack's place with the rest used up. In a rest or a closed recovery the seam `earned` gives the
+  same. A drum that strikes it in a strike waits for the strike's end ("marks already striking finish").
+
+### PICKS: 9 new (src/sim/boss/breaker-la8.ts 8, src/sim/boss/index.ts 1)
+
+1. The drum lies from the tick the Smash ends, its middle on the ring's far edge; where that puts a part of it
+   past the ring of light its middle is drawn toward the ring's middle until its length is inside.
+2. It rolls square to its long axis (l.57 "rolls along its compass axis" could name the long axis; l.58 has it
+   roll along the Titan's line); a line evenly between the two compass axes rolls east and west.
+3. "Its side": the knight's middle between the drum's two ends along its long axis; the 1 L runs from his
+   middle to the drum's edge; the line is the roll axis, both ways, and stays once shown.
+4. "Riding into": his steering, held one more tick at `knight_ride_speed_L_s`, would carry his body into the
+   drum from its side. Leaning, riding along it or meeting an end pushes nothing.
+5. A pushed drum is no solid: the barrier is taken off, the knight (4.0 against 3.2 L/s) rides through it, and
+   it does not break on him.
+6. A solid prop or another lying drum breaks a rolling drum as a body does.
+7. A drum that strikes the Titan in a strike, a Wall Stun or while it is open staggers it on the first tick of
+   a tell, a rest or a closed recovery after; in a tell the attack's place is used up.
+8. A Rise again leaves the drums and drops a stagger not yet taken.
+9. index.ts `runLane`: a Charge runs its whole lane over a lying drum, which lies on.
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/breaker-la8.test.ts`: 1 file, 24 passed. Four mutants of the rule each failed
+  a test (no pass-until-clear; no `low`; marks not spent in `stunned`; no side test) and were put back.
+- The card's "push it in the middle of a Charge tell" (l.58) can be done with the numbers as they are: the
+  drum lies 480 ticks; the plain Titan's next Charge is told 405 ticks after the Smash ends and goes live 471
+  ticks after it; the stronger form's Twin Charge is told 318 and live 396 ticks after it (the test's READING
+  lines).
+- `npx vitest run tests/sim/boss`: 106 files, 1,871 passed, 10 skipped, 18 todo. `npx tsc --noEmit -p .` exit 0.
+- On a scratch tree at fcf2b4e1: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound
+  tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: Test Files 182 passed (182); Tests 2788 passed | 39 skipped | 18 todo (2845);
+  exit 0. `npx tsc --noEmit -p .` exit 0. `node tools/plan-values.mjs --check` exit 0. `npm run build` exit 0
+  (2,536 files, 67,992,631 bytes).
+
+### NOT DONE
+
+- The whole `npm test` (the trial's). No run with the real field and the real rider: the fixture's field is the
+  contract's stub with the fixture's own stand-in for a barrier's life.
+- The picture and the sound of the drum (the roll to its stop, the gold line, the dust, the four key poses,
+  the fresh drum knitted on in the opening): the state is there to read, no contract word carries it.
+- LA7 Standing Stone; DV20 and DV21's names (not on main).
+
+## J ADDENDUM 010: a giant and the rider against its body (Dec 3, 2026, 7:57 AM MT)
+
+Branch agent/boss, on J GIANTS 2 49f641a5. Holds main 717d0290 (merge 5c7cf95f, the addendum's two files under
+kit/addenda/ and nothing else). A rule mover: src/sim/boss/index.ts; kit.ts moves a comment. Tests:
+giant-flanker, giant-charger, giant-heavy, helpers.ts (`tickWithHits`). src/data/MANIFEST.json is not moved.
+
+### What it holds (kit/addenda/010-a-giant-against-its-body.md)
+
+- Rule 1. The When of the Giant Cut-in and of the Giant Ram has no near end: `lungeHolds` reads the row's far
+  end alone, so both hold "from the row's far end down to the touch and nearer". The far end, the run, the
+  lane, the tell and the way-out check at the lock are as they were. The regulars' rows are not mine.
+- Rule 3. The data holds the two near ends only as the cards' words (Pipeline's mail of 7:53 AM MT, MEASURED on
+  DV20 08bb3421). Pipeline lays them in DV21 (t31) as `proseNumber('giant_cut_in_from_L')` and
+  `proseNumber('giant_ram_from_L')`, each with a row of pipeline/OVERRIDES.tsv (1.05 and 1.65 to 0). Until it
+  is on main the boss reads no near end at all; with DV21 the kit reads the two names and the test compares.
+- Rule 4. `beginStep`: on the first tick of the added attack's place the attack starts if its When holds
+  (`tries`); if not, the inherited move is tried there as in its own slot (its range, its run, the way-out
+  check for the mark that would lock) and told with its own full tell; if that cannot start either,
+  `restInstead`: the land's rest stands in the place, then the opening. The place is no slot: no tick of it is
+  a walk, and it is never passed. The inherited slots of addendum 005 stand as built.
+- Rule 6. The four picks on a When's measure (centre to centre) and the pick on the chain's count are the
+  addendum's words now; the pick of `restInstead` on a giant's added attack is rule 4's.
+- PICKS: 7 gone (index.ts 6, kit.ts 1), 1 new, src/sim/boss/index.ts in `beginStep`: rule 4 is read for the
+  Bulwark Slam's place as for the other two, so a rider beyond 4 L, for whom the Shove (2.5 L) cannot start
+  either, meets the land's rest in that place, where the giant walked up and tried before. To undo: one
+  condition.
+
+### MEASURED: rule 8, 300 s each (the tests of "addendum 010, rule 8" in the three giant tests print them)
+
+`npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-charger.test.ts
+tests/sim/boss/giant-heavy.test.ts`: 3 files, 57 passed. The rider is the real rider (rider.move, and step 10,
+rider.takeHits, by which the hits are counted as `riderHit`); the test keeps him alive by filling his health
+after each tick. "Stays" rides at the giant and stands where the bodies touch, and never leaves a mark.
+"Stays and steps" does the same and rides each told mark's way out, the place the way-out check counted
+(BossOwn.way), at full speed. "Rides away" is the rider of addendum 005's measure.
+
+| Giant | Rider | Loops | Openings | Inherited told | Added told | Hits on him |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pack Flanker (Gargoyle Hound) | stays | 33 | 33 | 100 Cut-ins | 0 chains | 100 |
+| Pack Flanker | stays and steps | 33 | 33 | 101 Cut-ins | 0 chains | 0 |
+| Pack Flanker | rides away | 28 | 28 | 2 Cut-ins | 29 chains, 87 lanes | 0 |
+| Charger | stays | 26 | 26 | 79 Rams | 0 Wall Breakers | 79 |
+| Charger | stays and steps | 26 | 26 | 79 Rams | 0 Wall Breakers | 0 |
+| Charger | rides away | 18 | 18 | 37 Rams | 18 Wall Breakers | 0 |
+| Heavy | stays | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 102 |
+| Heavy | stays and steps | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 0 |
+| Heavy | rides away | 32 | 32 | 17 Shoves | 16 Slams, 16 rests in the place | 0 |
+
+- No place of an added attack was passed in any of the nine rides.
+- The rider who only rides away reads as before on the Pack Flanker (28 loops, 28 openings, 29 chains, 87
+  lanes) and on the Charger (18 loops, 37 Rams, 18 Wall Breakers). On the Heavy he does NOT: before, 29 loops,
+  30 Shoves, 29 Slams; now 32 loops, 17 Shoves, 16 Slams and 16 rests in the Slam's place. Reason, STATED:
+  before, the Slam's place was a slot in which the Ogre walked into its 4 L and then told the Slam; by rule 4
+  the place is decided on its first tick, and at that tick he is beyond 4 L in half the loops. That is the new
+  PICK above.
+- Every rush told at the rider who stays and never moves lands (100 of 100, 79 of 79, 102 of 102). Every one
+  is left in time by the way the check counted (0 hits in the three rides).
+- The addendum's UNKNOWN, "the rider whose circle lies over the body, behind the lane's start": not measured
+  apart; the rider's solid body (SOLID_INSIDE) keeps "stays" at the touch, where the lane's start is.
+
+### MEASURED: the rev
+
+- On a scratch at 5c7cf95f (the tip less one comment of index.ts, the new PICK, and this report), `npx vitest
+  run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 181 files passed, 0 failed; 2,764 passed, 0 failed, 39
+  skipped, 18 todo; `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0;
+  `npm run build` exit 0. The same on the tip: in the rev's mail.
+
+### NOT DONE
+
+- The whole `npm test`. The two near ends as names of the data (DV21). DV20's stand-ins. LA7, LA8.
+
 ## J GIANTS 2: on T29's main, the onShield cure, the 3B line, the signatures of lands 5 and 4 (Dec 3, 2026, 7:42 AM MT)
 
 Branch agent/boss. It takes J GIANTS 57fb7bc4's place and holds all of it. On 57fb7bc4: e53319c8 (onShield),

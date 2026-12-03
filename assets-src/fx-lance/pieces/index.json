@@ -1,51 +1,52 @@
 {
-  "sheet": "original/t1_lance.png",
-  "sha256": "e94c3177f90393563979884a9acccc0ac435a7858d44f8e768eed4c0ef5ca574",
+  "sheet": "original/t2_lance.png",
+  "sha256": "78eaaa52d616b343a4e2888c1891fd08af1449510ff69353afc3fcd8a7e6015c",
   "canvas": 1024,
   "thrustBox": [
-    131,
-    222,
-    1599,
-    304
+    79,
+    189,
+    1709,
+    342
   ],
-  "heart": 1468,
-  "middleRow": 263,
-  "bandPx": 58,
-  "tipPxPainted": 191,
-  "tipPx": 128,
-  "bodyPxPainted": 1277,
+  "heart": 1608,
+  "middleRow": 266,
+  "bandPx": 65,
+  "burstPx": 149,
+  "tipPxPainted": 641,
+  "tipPx": 260,
+  "bodyPxPainted": 989,
   "bodyPx": 480,
   "afterBox": [
-    259,
-    634,
-    1540,
-    710
+    131,
+    605,
+    1676,
+    699
   ],
-  "afterPxPainted": 1281,
+  "afterPxPainted": 1545,
   "afterPx": 480,
   "pieces": {
     "thrust-tip": {
       "paintBox": [
-        384,
-        471,
+        252,
+        435,
         512,
-        553
+        584
       ]
     },
     "thrust-body": {
       "paintBox": [
         32,
-        474,
+        468,
         512,
-        550
+        561
       ]
     },
     "after": {
       "paintBox": [
         32,
-        442,
+        463,
         512,
-        518
+        556
       ]
     }
   }

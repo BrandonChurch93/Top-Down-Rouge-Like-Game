@@ -150,6 +150,7 @@ export const banner: Hand = {
     k.hz = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: NEUTRAL_CLASS, phase: 'tell',
       shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: num(heading, 'range_L') }, liveAt: k.until, endAt: k.until, once: true, raw: 0,
+      effect: 'none',
       own: { hand: OUTLINE, effect: 'none' },
     }).id;
     return 'busy';
