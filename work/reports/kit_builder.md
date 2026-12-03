@@ -19,7 +19,7 @@ Takes made: 2. Takes kept: 0 (both gpt_image_2_6_flare: `icon.guide_arrow` take 
 - `tests/world/kit/ui_kit.field.test.ts` (6 tests): the files by sha256, the pack's reader takes the part with no fault, the unit read by name, the digits' cells, the largest number of the four windows not enlarged, the track's ends the kit's pixel for pixel.
 - The proof: `assets-src/ui-kit/proof/Dusk Knight - kit field, the numbers and the enemy's health mark at the game's size in the four windows - 3752x1187.png`. No approved picture shows either thing; the sideways phone has no approved picture at all.
 
-### MEASURED on this rev (holds main 1f6cef35), Dec 3, 2026, 3:50 to 4:02 AM MT
+### MEASURED on this rev (holds main 1f6cef35), Dec 3, 2026, 3:44 to 4:03 AM MT (the whole test run twice: before the words for the marks were added, and on the rev itself)
 
 - `npm test`: exit 0; 238 test files passed, 1 skipped, 0 failed; 3,222 tests passed, 0 failed, 42 skipped; tsc inside it, no error.
 - `npm run build` with the kit written (`node pipeline/art/ui_kit.mjs`): exit 0; 756 files, 26,950,113 bytes.
