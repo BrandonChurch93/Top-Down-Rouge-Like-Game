@@ -19,10 +19,12 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import type { Gait, Hand, Host, Laid, SmallChild } from './frame';
+import { shotsEnded } from './skirmisher';
+import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { anyRuleEnds, rulesDied, rulesEnded, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
@@ -58,6 +60,8 @@ interface Ai {
   far: number;
   /** The hazard of the attack in progress; -1 when none. */
   hz: number;
+  /** 1 from a pair's first rush that a solid or a root stopped short until its recovery ends; absent on any other. */
+  cutShort?: number;
   /** A rally: the tick its link ends, the body that linked it, and whether its next Graze strike is raised. */
   rallyUntil: number;
   rallyBy: number;
@@ -433,24 +437,25 @@ function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
  *    laid, so that a patch is read as the patch it is and a hit as a hit; with none it is taken off again.
  *    Asked once, told as begun or cancelled, as a later warning of a card is (roomFor).
  */
-function followUp(state: State, ctx: Ctx, e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null {
+function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
   const ai = aiOf(e);
   const b = bookOf(state, ctx);
   const passes = !e.gone && ai.place !== undefined && ai.off !== 1;
   if (!passes && placesUsed(b, e) >= b.budget) return null;
-  const h = addHazard(state, init);
+  // A cast of several (Host.cast) is one instance: all of it on the ground, one asking, one place.
+  const laid = inits.map((init) => addHazard(state, init));
   const rider = ctx.modules.rider as unknown as WayOutSide;
   if (rider.wayOut !== undefined) {
     const open = rider.wayOut(state, ctx, []) !== null;
     tellWay(state, ctx, open ? 'begun' : 'cancelled');
     if (!open) {
-      state.hazards.pop();
+      state.hazards.length -= laid.length;
       return null;
     }
   }
   if (passes) freePlace(e);
   b.used += 1;
-  return h;
+  return laid;
 }
 
 /**
@@ -1090,6 +1095,19 @@ function snagAtTip(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
   leaveSnag(state, ctx, hostOf(state, ctx), e, { x: ai.ox + ai.dx * card.reachL, y: ai.oy + ai.dy * card.reachL });
 }
 
+/**
+ * The last completed movement of one of the module's own cards is over (LandRule.ended; l.544, l.568: "Only
+ * the last completed movement of a pair"): a cone's end is its fan's tip, from where the cut was locked
+ * along its bearing to its reach (Briar Snags' own anchor, and the land rules' of the list); a lane's is
+ * the stopped feet. `blocked`: a solid or a root stopped the rush short.
+ */
+function cardEnded(state: State, ctx: Ctx, e: Enemy, card: CardDef, blocked: boolean): void {
+  const ai = aiOf(e);
+  if (card.kind === 'cone') snagAtTip(state, ctx, e, card);
+  const at = card.kind === 'cone' ? { x: ai.ox + ai.dx * card.reachL, y: ai.oy + ai.dy * card.reachL } : { x: e.pos.x, y: e.pos.y };
+  rulesEnded(state, ctx, hostOf(state, ctx), e, { at, dir: { x: ai.dx, y: ai.dy }, card: card.heading, blocked });
+}
+
 /** One tick of one body of the module's own cards: its machine and its motion. `active` counts the attacks in progress by card name. */
 function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>): void {
   const ai = aiOf(e);
@@ -1116,9 +1134,11 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.hz = -1;
     // Briar Snags (l.539, "Once per completed Hook ... Anchor at Hook fan tip"; l.544, "in a linked pair
     // only the last completed cut can leave a snag"): a single cut, or the second of a pair.
-    if (card.kind === 'cone' && (!card.pair || ai.cut === 1)) snagAtTip(state, ctx, e, card);
+    if (!card.pair || ai.cut === 1) cardEnded(state, ctx, e, card, false);
   } else if (ai.st === 'recover' && tick >= ai.until) {
     const again = card.pair && ai.cut === 0 ? aim(state, e, card, true, solids) : null;
+    const short = ai.cutShort === 1;
+    delete ai.cutShort;
     // "Recheck range, terrain and safe route; skip the follow-up if any fail" (l.141): the second warning
     // asks the way out once, and is given up with none.
     if (again && roomFor(state, ctx, cardLaid(state, ctx, e, card, again))) {
@@ -1126,7 +1146,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
     } else {
       // The first cut of a pair whose second does not follow was its last completed cut (l.544).
-      if (card.kind === 'cone' && card.pair && ai.cut === 0) snagAtTip(state, ctx, e, card);
+      if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
       ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
@@ -1154,6 +1174,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         ai.until = tick + ctx.ticks(card.recoveryS);
         ai.hz = -1;
         e.vel = { x: 0, y: 0 };
+        // A rush that a solid or a root stopped is over where it stopped: of a pair the last, or the first
+        // when no second follows (told at its recovery's end, with the note kept here).
+        if (!card.pair || ai.cut === 1) cardEnded(state, ctx, e, card, true);
+        else ai.cutShort = 1;
       } else {
         e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
         // "Move the front of a 0.52 L deep hurtbox along the lane, using the full width and clipping its
@@ -1260,7 +1284,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
     },
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
-    follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, init),
+    follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
+    cast: (e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null => followUp(state, ctx, e, inits),
+    ended: (e: Enemy, end: RuleEnd): void => rulesEnded(state, ctx, host, e, end),
     free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
@@ -1376,7 +1402,10 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
   leave(state, ctx, e);
   // Cinder Fall (l.588): "Death from an ally blast may start one only if it is a real gameplay death".
-  if (died) cinderFall(state, ctx, hostOf(state, ctx), e);
+  if (died) {
+    cinderFall(state, ctx, hostOf(state, ctx), e);
+    rulesDied(state, ctx, hostOf(state, ctx), e);
+  }
   if (!paysNothing(e)) {
     ctx.modules.field.drop(state, ctx, e, false);
     if (isElite(e)) ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
@@ -1539,6 +1568,8 @@ export const enemies: EnemiesModule = {
       // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
       const host = hostOf(state, ctx);
       for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
+      // The land rules of the list (rules.ts), once a tick.
+      rulesTick(state, ctx, host);
       // The bodies of this tick, the children of that step among them; a child born while the bodies think
       // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
       // A part (contract 3A3) stands where it was planted: it is no body of the tick's thought or crowd.
@@ -1628,6 +1659,8 @@ export const enemies: EnemiesModule = {
     }
     // Briar Snags: a Thorn Archer's bolt that ended on this tick leaves its snag, before the spent leave.
     if (state.hazards.some((h) => h.own['snag'] === true && h.phase === 'spent')) snagsWhereShotsEnd(state, ctx, hostOf(state, ctx));
+    // The land rules of the list: a Skirmisher's shot that ended on this tick, before the spent leave.
+    if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
@@ -1756,6 +1789,7 @@ export const enemies: EnemiesModule = {
     // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
     // let go of what was its own; a removal never comes this way.
     cinderFall(state, ctx, hostOf(state, ctx), e);
+    rulesDied(state, ctx, hostOf(state, ctx), e);
     state.stats.kills += 1;
     const minute = state.clock.minute;
     while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);

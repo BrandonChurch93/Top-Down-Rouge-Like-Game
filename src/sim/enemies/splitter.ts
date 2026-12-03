@@ -188,7 +188,10 @@ export const splitter: Hand = {
         // Briar Snags (l.539, "Once per completed ... Shell Snap strike ... Clamp box far-face midpoint"):
         // the middle of the box's far side, its length along the locked bearing from the feet.
         const len = num(heading, 'boxLength_L');
-        leaveSnag(state, ctx, host, e, { x: e.pos.x + k.dx * len, y: e.pos.y + k.dy * len });
+        const far = { x: e.pos.x + k.dx * len, y: e.pos.y + k.dy * len };
+        leaveSnag(state, ctx, host, e, far);
+        // The land rules of the list: the same point, the snap's locked bearing.
+        host.ended?.(e, { at: far, dir: { x: k.dx, y: k.dy }, card: heading, blocked: false });
       }
       return 'busy';
     }
