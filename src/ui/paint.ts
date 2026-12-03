@@ -17,6 +17,8 @@
 // AN ICON BESIDE WORDS (R58): the word carries its icon (compose.ts `Beside`); the two are one group, placed by
 // the words' drawn width (src/ui/beside.ts). The icon is the kit's picture of its name, else its strokes, else a
 // ring in its ink (the STAND-IN of an icon the kit has not cut).
+// IN ITS TRACK'S WELL (SCHEMA.md l.544): a fill whose item names its track (`well`: the track's piece and rect) is
+// shown only inside the well's own shape, where the register gives the track one (`well_mask`).
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
@@ -25,7 +27,7 @@ import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item } from './compose';
 import { iconStrokes, STROKED_ICONS } from './icon-strokes';
-import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import type { Rect } from './window-rule';
 
@@ -87,6 +89,8 @@ export function committedKit(): Kit {
 
 /** The part of a composed item, where compose.ts tells it (an item of a layout's `part`). */
 const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
+/** The track a fill lies in, told on the fill's item: the track's piece and the rect the track is drawn in. */
+const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item as { well?: { piece: Piece; rect: Rect } }).well;
 
 /**
  * The holder of an item that carries a `clip` (src/ui/compose.ts: a word or a mark kept in a window that cuts,
@@ -101,6 +105,16 @@ export class Cut extends Container {
     for (const one of drawn) this.addChild(one);
     this.addChild(this.window);
     this.mask = this.window;
+  }
+}
+
+/** What is drawn of a fill is shown only inside a shape: the well of its track. The shape is the holder's mask and its last child. */
+export class Shaped extends Container {
+  constructor(readonly shape: Container, drawn: readonly Container[]) {
+    super();
+    for (const one of drawn) this.addChild(one);
+    this.addChild(shape);
+    this.mask = shape;
   }
 }
 
@@ -130,7 +144,8 @@ export class ScreenPainter {
         const list = this.pool.get(child.label) ?? [];
         list.push(child);
         this.pool.set(child.label, list);
-      } else child.destroy();
+        // A holder (a part in a state, a mirrored part, a fill in its well) is let go with what it holds; no word lies in one.
+      } else child.destroy({ children: true });
     };
     for (const child of this.root.removeChildren()) {
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
@@ -157,7 +172,9 @@ export class ScreenPainter {
     let g: Graphics | null = null;
     const add = (item: Item, made: readonly Container[]): void => {
       g = null;
-      const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, made)] : made;
+      const shape = item.kind !== 'text' ? this.wellOver(item) : null;
+      const inWell = shape !== null ? [new Shaped(shape, made)] : made;
+      const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
       if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) this.root.addChild(one);
     };
@@ -194,30 +211,7 @@ export class ScreenPainter {
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
     const picture = (): Container => {
-      // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
-      // it a quarter against the clock, compose.py l.146): the file's left is the read picture's foot, its top the
-      // left, its right the top, its foot the right. The file is laid in its own shape and turned a quarter back
-      // about its top left corner, which lies at the read picture's left foot.
-      const turned = laid.turned === true;
-      let part: Container;
-      let foot = laid.height;
-      if (laid.kind === 'slices') {
-        const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
-        const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
-        slices.width = turned ? laid.height : laid.width;
-        slices.height = turned ? laid.width : laid.height;
-        slices.scale.set(laid.scale);
-        foot = laid.height * laid.scale;
-        part = slices;
-      } else {
-        const whole = new Sprite(texture);
-        whole.width = turned ? laid.height : laid.width;
-        whole.height = turned ? laid.width : laid.height;
-        part = whole;
-      }
-      part.label = laid.part;
-      part.position.set(laid.x, turned ? laid.y + foot : laid.y);
-      if (turned) part.rotation = -QUARTER_TURN;
+      const part = pictureOf(laid, texture);
       part.alpha = item.alpha;
       return part;
     };
@@ -395,6 +389,18 @@ export class ScreenPainter {
     }
   }
 
+  /** The shape of the well of the track a fill names, laid over the track, or null: no track named, no shape in the register, its picture not loaded. */
+  private wellOver(item: Item): Container | null {
+    const track = trackOf(item);
+    if (track === undefined) return null;
+    const laid = wellShape(this.kit.register, track.piece, track.rect);
+    const texture = laid === null ? undefined : this.kit.texture(laid.address);
+    if (laid === null || texture === undefined) return null;
+    const shape = pictureOf(laid, texture);
+    shape.label = `${laid.part}:well`;
+    return shape;
+  }
+
   /**
    * A word and the icon beside it, as one group: the words are fitted in the room the icon and the gap leave,
    * then both are placed by the words' drawn size. The icon is under its words in the list (it is drawn first).
@@ -441,6 +447,35 @@ export class ScreenPainter {
     this.drain();
     this.root.destroy({ children: true });
   }
+}
+
+/** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
+function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture: Texture): Container {
+  // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
+  // it a quarter against the clock, compose.py l.146): the file's left is the read picture's foot, its top the
+  // left, its right the top, its foot the right. The file is laid in its own shape and turned a quarter back
+  // about its top left corner, which lies at the read picture's left foot.
+  const turned = laid.turned === true;
+  let part: Container;
+  let foot = laid.height;
+  if (laid.kind === 'slices') {
+    const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
+    const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
+    slices.width = turned ? laid.height : laid.width;
+    slices.height = turned ? laid.width : laid.height;
+    slices.scale.set(laid.scale);
+    foot = laid.height * laid.scale;
+    part = slices;
+  } else {
+    const whole = new Sprite(texture);
+    whole.width = turned ? laid.height : laid.width;
+    whole.height = turned ? laid.width : laid.height;
+    part = whole;
+  }
+  part.label = laid.part;
+  part.position.set(laid.x, turned ? laid.y + foot : laid.y);
+  if (turned) part.rotation = -QUARTER_TURN;
+  return part;
 }
 
 /** The pictures of a part mirrored in its own box: left to right ('h') or top to bottom ('v'). */
