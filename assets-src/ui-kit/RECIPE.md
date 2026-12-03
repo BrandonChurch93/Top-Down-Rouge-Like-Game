@@ -12,6 +12,8 @@ Since KIT 4: kept 2. Take 2 of `icon.close` is kept, laid smaller, by the lead's
 
 Since KIT 5 (Dec 3, 2026, by the lead's mail of 8:09 AM MT): the kit's screens are five, the three of the order and the run's two ends, Victory and Defeat. Nine parts more, seven files more under `original/` (the last seven rows of the table of Where the pictures come from), none lacking, no take made: 5 made and 2 kept as before. Why, and the words measured against the rule: Victory and Defeat (KIT 5), at the end.
 
+Since Dec 3, 2026, 8:56 AM MT (the lead's order, on the screens' painter's finding): two names are taken ahead of their screens, `well.art.chosen` and `well.art.locked`, the chosen and the locked tile of every grid (the last two rows of the table of Where the pictures come from). Why: The chosen and the locked tile, below Victory and Defeat.
+
 The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
@@ -91,6 +93,8 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 | `pennant.victory` | `original/redraw/pennant.victory.pennant.png` | `references/kit/parts/redraw/pennant.victory.pennant.png` | `f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2` | 780 x 197 | not judged | pennant.victory.pennant.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 | `plate.row` | `original/redraw/plate.row.normal_t3.webp` | `references/kit/parts/redraw/plate.row.normal_t3.webp` | `bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef` | 2040 x 478 | fault: cap join: read by eye, not by dE | plate.row.normal_t3.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
 | `section.strip.gold` | `original/redraw/section.strip.gold.strip.png` | `references/kit/parts/redraw/section.strip.gold.strip.png` | `4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207` | 864 x 108 | not judged | section.strip.gold.strip.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `well.art.chosen` | `original/redraw/well.art.chosen.png` | `references/kit/parts/redraw/well.art.chosen.png` | `507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358` | 564 x 540 | not judged | well.art.chosen.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `well.art.locked` | `original/redraw/well.art.locked.png` | `references/kit/parts/redraw/well.art.locked.png` | `1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee` | 564 x 540 | not judged | well.art.locked.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 
 ## The face
 
@@ -282,6 +286,16 @@ What the measure does not see, and what a fresh eye faults in the stills (kinds 
 The sheets: `proof/Dusk Knight - kit words, Victory in the wide window, before, in the run and after KIT 5 - 5856x1158.png` and `proof/Dusk Knight - kit words, Defeat in the wide window and Victory on the upright phone after KIT 5 - 3171x2634.png`, made by `proof_words.py` from the stills of `tests/world/kit/stills.mjs` and of the ride.
 
 MEASURED on the seven new files: none carries content credentials (five PNG with no `caBX` chunk; in the two WebP the bytes `caBX`, `C2PA` and `c2pa` do not stand). The kit's files under `original/`, the folder `takes/` apart, are 58 now and were 51 (MEASURED, `git ls-files` and `find`).
+
+### The chosen and the locked tile (taken ahead of their screens)
+
+The finding (the screens' painter, G3, by mail of Dec 3, 2026, 8:55 AM MT; the lead's order of 8:56 AM MT): the register held the one row `well.art`, and the carried layouts name `well.art.chosen` and `well.art.locked` as parts of their own; the painter finds no row and draws its plain dark plate, so a chosen tile read like a locked one on every grid. CHECKED by me before the build, MEASURED over `src/ui/layouts/` at this branch's rev: `well.art` 3,853 elements, `well.art.chosen` 286 (in `abandon_confirm`, `buy_confirm`, `codex_armoury`, `codex_bestiary`, `loadout`, `outfitter`, `stable`), `well.art.locked` 14,425 (the same and `codex_achievements`); G3's counts on its tree are 4,031, 331 and 15,088 (STATED by G3; the layouts of main are more than this branch's). None of those screens is one of the kit's (`SCREENS`), which is why the kit did not hold them: the cause is the kit's, not the painter's.
+
+The cure: `AHEAD` in `pipeline/art/ui_kit.mjs`, the names taken ahead of their screens. Each is asked by the layouts of screens outside the order; the script reads which (the register's `asked_by`), takes the record's row and the kit's file byte for byte like every part, and lays them in the register. Nothing is generated and no take is made: the slicing record holds both rows (`research/round7/compose/parts/parts.json`, `well.art.chosen` and `well.art.locked`, kind `piece`, 564 x 540, status `not judged`), and the kit holds both files (`references/kit/parts/redraw/well.art.chosen.png`, `well.art.locked.png`; `references/kit/parts/README.md` l.206, l.207: RA4c take 1 and RA4l take 1, "laid whole, 564x540, no slices, no mirror", not judged). The record's own wells are kept as they stand: `well.art` 8, 8, 8, 12; chosen 10, 13, 10, 13; locked 10, 11, 10, 13; `fixed` stands on `well.art` alone (the record's, not mine).
+
+MEASURED after: 70 parts on 63 pictures, 3 by code, 0 lacking, 67 files, 11,378,307 bytes (was 68 parts on 61 pictures, 65 files, 10,912,141 bytes).
+
+NOT DONE here, said to the lead: the carried layouts name 97 names the register does not hold (MEASURED at this rev: 167 names asked by all the layouts, 70 held), since the kit's screens are six of the game's; G3 mails the list, and what the references hold is cured by this same rule.
 
 ### Pause (KIT 6): the three icons the record does not hold
 

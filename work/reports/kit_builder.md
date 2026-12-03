@@ -2,6 +2,16 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT WELLS (the chosen and the locked tile, taken ahead of their screens; rides WORLD 7)
+
+By the lead's order of Dec 3, 2026, 8:56 AM MT, on G3's finding of 8:55 AM MT. Ahead of KIT 6; Pause is NOT in this rev.
+
+- THE CAUSE, the kit's: the register held `well.art` alone; `well.art.chosen` and `well.art.locked` are asked only by screens outside the kit's list, so the painter drew its plain dark plate for both. CHECKED before the build, MEASURED over `src/ui/layouts/` at this branch: `well.art` 3,853 elements, chosen 286, locked 14,425 (G3's counts on main's tree: 4,031, 331, 15,088, STATED by G3).
+- THE CURE: `AHEAD` in `pipeline/art/ui_kit.mjs`, names taken ahead of their screens; the screens that ask each are read from the layouts into the register's `asked_by`. Both rows and both files are the record's own (`references/kit/parts/redraw/well.art.chosen.png`, `well.art.locked.png`; README.md l.206, l.207, not judged), byte copies. No take, nothing generated.
+- MEASURED: 70 parts on 63 pictures, 3 by code, 0 lacking, 67 files, 11,378,307 bytes (was 68, 61, 65, 10,912,141).
+- THE SHEET (`proof/Dusk Knight - kit tiles, a chosen, a plain and a locked tile on the Codex armoury at the game's size - 3624x1158.png`): the Codex armoury's `early` moment in the wide window, drawn through the door on this tree with the kit written (`node tests/world/kit/stills.mjs codex_armoury`, 22 stills made, the kit's 64 files answered in each window), and the three tiles cut from that still three times as large. SEEN by me: the chosen tile has a bright gold rim, the plain tile a thin pale rim and a lit middle, the locked tile is darker with the thin rim. The cream square with a ring on the locked tiles and in the header is the painter's sign of a piece the register lacks (`icon.padlock`, `icon.back`: no screen of the kit's asks them yet).
+- NOT DONE: the 97 names more that the layouts of the other screens ask and the register does not hold (MEASURED at this rev: 167 names asked by all the layouts, 70 held); G3 mails its list, the same rule cures what the references hold.
+
 ## PAUSE TAKES (three icons offered for KIT 6; no rev to merge)
 
 By the lead's order of Dec 3, 2026, 8:46 AM MT. Not KIT 6: Pause is not in the kit's screens yet (that waits for WORLD 7's cut), the pack is not moved (MEASURED: `node pipeline/art/ui_kit.mjs --check`, 68 parts, 65 files, 10,912,141 bytes, whole).

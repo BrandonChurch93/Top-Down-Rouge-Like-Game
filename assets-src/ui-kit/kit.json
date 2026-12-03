@@ -1121,6 +1121,40 @@
       "original": "original/redraw/well.art.normal.png",
       "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
     },
+    "well.art.chosen": {
+      "kind": "piece",
+      "size": [
+        564,
+        540
+      ],
+      "status": "not judged",
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "source": "references/kit/parts/redraw/well.art.chosen.png",
+      "original": "original/redraw/well.art.chosen.png",
+      "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358"
+    },
+    "well.art.locked": {
+      "kind": "piece",
+      "size": [
+        564,
+        540
+      ],
+      "status": "not judged",
+      "well": [
+        10,
+        11,
+        10,
+        13
+      ],
+      "source": "references/kit/parts/redraw/well.art.locked.png",
+      "original": "original/redraw/well.art.locked.png",
+      "sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee"
+    },
     "icon.guide_arrow": {
       "kind": "piece",
       "status": "kept by the lead",

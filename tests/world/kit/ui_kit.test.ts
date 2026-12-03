@@ -7,7 +7,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
@@ -54,6 +54,24 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(l.why.length, l.name).toBeGreaterThan(0);
       if (l.states === undefined) expect(register.parts[l.name], l.name).toBeUndefined();
     }
+  });
+
+  it('lays the names taken ahead of their screens: the chosen and the locked tile, each a picture of its own, asked by screens outside the order', () => {
+    expect(AHEAD).toEqual(['well.art.chosen', 'well.art.locked']);
+    const asks = asksOf(ROOT);
+    const files = new Set<string>([register.parts['well.art'].file]);
+    for (const name of AHEAD) {
+      const row = register.parts[name];
+      expect(row, name).toBeDefined();
+      expect(row.from, name).toBe(`assets-src/ui-kit/original/redraw/${name}.png`);
+      expect(row.size, name).toEqual(register.parts['well.art'].size);
+      expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
+      expect(row.asked_by?.length ?? 0, name).toBeGreaterThan(0);
+      for (const screen of row.asked_by ?? []) expect(SCREENS, `${name} asked by ${screen}`).not.toContain(screen);
+      files.add(row.file);
+    }
+    // Three tiles, three pictures: no one of them stands in for another.
+    expect(files.size).toBe(AHEAD.length + 1);
   });
 
   it('writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names)', () => {
