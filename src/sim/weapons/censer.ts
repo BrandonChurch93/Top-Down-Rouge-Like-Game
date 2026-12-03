@@ -47,7 +47,8 @@ function tick(f: Fire): void {
   // Stable id order (BALANCE-build.md l.200: deaths are processed in stable id order).
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id)) {
     const before = e.hp;
-    const result = hit(f, e, damage, { smite });
+    // For a guard: a field, an area hit; its centre is the knight's place.
+    const result = hit(f, e, damage, { smite, from: at, area: true });
     if (!heals) continue;
     // On a boss the kill effect goes off once for each step of its health this tick took it past
     // (BALANCE-weapons.md l.815; ENEMIES-bosses.md l.175): the one count of frame.ts, killEffects.

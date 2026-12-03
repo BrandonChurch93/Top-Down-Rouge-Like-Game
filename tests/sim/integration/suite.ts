@@ -7,7 +7,7 @@ import { CAP_STEPS, bedRun, factLines, inputsByTick, level, otherOrder, realModu
 import type { BedRider, BedRun, BedSave } from './bed';
 
 /** The bed's tests have ten minutes each, not five seconds. */
-const LONG = 600_000;
+export const LONG = 600_000;
 
 const ROUTES: readonly EndRoute[] = ['clear', 'death', 'endRun', 'restart', 'leave'];
 
