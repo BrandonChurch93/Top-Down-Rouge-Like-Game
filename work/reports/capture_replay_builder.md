@@ -1,5 +1,40 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## PLAYPROOF 1: the reveal of a change a chest made, in the play proof's seam, written Dec 3, 2026, 3:06 PM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: G's mail of 1:59 PM MT (a chest that evolves or fuses plays the reveal of kit/addenda/012-sizes-and-lengths.md rule 9: before Collect the screen is `evolution` or `fusion`, not `chest`; passed by `run.chest.skip`, then `run.evolve.continue`; with Quick Chests on no reveal starts) and the lead's of 2:39 PM MT ("YES to your pick: teach the play proof's seam the two screens and the one control, tolerant of a build without the reveal ... hand the rev in with its tests on the fake BEFORE t34 starts").
+
+### What it holds, a line a thing (code b8e48a89 on main 3717e06c; two files, both mine)
+1. tools/playproof.mjs, `SEAM.screens.reveals` = the two screens, `SEAM.controls.revealContinue` = the one control, with G's mail and the addendum named in the comment.
+2. tools/playproof.mjs, `chestOwnPress(controls)`, exported and pure: the enabled Skip, else the enabled Continue, else null (the rider waits a step).
+3. The state-reading rider's ride (--live, the gate's): where the screen gives no control for his chest answer, the proof presses `chestOwnPress` in the place of the Skip alone. It is the proof's own press and no answer of the rider's, as the Skip was; he gives his answer again after it.
+4. The tape's ride (--rider FILE, --hand-rider): on a screen of `reveals` the proof presses `chestOwnPress` and steps on; before, such a screen threw "the proof has no device action for".
+5. The count `collected` of a ride's record: a press of the proof's own counts no chest collected (it rose with the rider's answer and fell only where there was nothing to press, so every Skip left it one too high; with the Continue it would have been two). Nothing reads the count but the record and the moment Quick Chests is given (after the first chest collected, on a screen of the run).
+6. tests/capture/playproof.test.ts, three tests: Skip before Continue and nothing else; never a control that takes no press; the reveal screens are named apart from the chest, the run and the results, and the four controls are four names.
+7. A build without the reveal never shows the two screens and never gives the Continue: nothing of the proof asks for them (the tolerance the lead asked for).
+
+### MEASURED on this machine
+- On b8e48a89 (agent/capture with main 3717e06c merged), whole `npm test`, niced, 2:46 to 3:04 PM MT: exit 0, 620 files passed, 9,514 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo. `npx tsc --noEmit -p .` exit 0. `npm run build` exit 0 (2,911 files, 77,476,236 bytes; 0 outside addresses that could be loaded).
+- tests/capture alone on f90a55ad: 12 files, 187 passed (184 before; the three new).
+- With the screens' tip, on a scratch never pushed (JUDGED T33d 922c415b + origin/agent/screens 87234d42 + f90a55ad, no conflict, src/data not moved), built: `node tools/judged.mjs --check`, 2:45 to 2:48 PM MT, exit 0, "PASS 15 views of the config found again at their seconds in their replays"; `node tools/view.mjs --replay judged/la1-1-none-seed-20261202-ipad.json --second 402.533 --window ipad` (the view screens-run still3, "iPad: Chest"): step 24,152, "the screen chest/chest_summary_no_redraw", 61 checkpoints met. The reveal does not move that view.
+- Read, not run: in the screens' src/app/core.ts (87234d42) the reveal is the app's own (it starts at the step that takes a chest's choice of a change; its Skip and Continue are no inputs of the rules), so a replay in the page steps through it by the stored Collect and my capture needs no change for it. The riders' stored rides hold such chests: replays/la1-1-all-seed-0.json chooses a change at steps 19,855, 24,804, 29,639, 35,903; la1-1-none-seed-0.json at 27,235, 32,078, 33,210.
+
+### STATED
+- The names of the two screens and of the control: G's mail. On main today (3717e06c) src/data/text.json holds `run.evolve.continue` once and src/ui/layouts holds the folders evolution and fusion (counted).
+
+### UNKNOWN
+- The ride itself. No test rides the proof's loop on a page (the fake's page shows a chest with its Collect alone, tests/capture/fake/game.ts l.128 to 129, and no reveal), so points 3, 4 and 5 are measured by no test: only the function they call is. The one play proof ride the lead ordered (landed main + 87234d42 + this rev, a scratch never pushed) measures point 3 and 5; its line follows.
+- Point 4 (the tape's ride) after that ride too: a rider's file as a tape reaches no late chest by keys or a stick (the proof's own word, tools/playproof.mjs l.12 to 13), so no ride of today reaches a reveal that way.
+
+### NOT DONE
+- A reveal in the fake's page, so that `node tools/playproof.mjs --fake` rides point 4: not written; it is a change of tests/capture/fake/game.ts and a whole run more, and t34's list closes first. Next rev, if the lead wants it.
+
+### PICKS
+None new: 44 in 13 files, as before.
+
+### Not taken up
+- The tools agent's mail of 2:52 PM MT (tools/walk-not-owed.tsv on agent/gate f9c6cc54: whether `npm run walk` itself reads the list and exits red on a ninth pair with no layout): my pick is that the walk stays as it is, a pair with no layout counted "not composed for it", and the gate's line WALK judges by the list. One reader of the list, one place that turns red; easiest to undo. Said to the lead as a question.
+
 ## JUDGED T33d, and the death moment in four windows and by the press of Fall, written Dec 3, 2026, 2:35 PM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mails of 1:58 PM MT (t33c will not land; record anew on t33d's tip; the two UNKNOWN of the section below: "one line to me before, if either can be measured on a scratch of trial/t33d's tip with 86bd35c9 and your tip today") and 2:01 PM MT (trial/t33d 50d5c2e4: "Record anew on exactly this parent, by path ... then --check and npm run replay; one mail with the sha, and whether a single step or view moved against ca79e95f").
