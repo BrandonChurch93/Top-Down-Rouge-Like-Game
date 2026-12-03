@@ -582,7 +582,7 @@ Its third commit, `865bf051` (C's finding of 5:22 AM MT, MEASURED by C on a merg
 
 BED C3 holds 3A2 by three merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
 
-## Contract 3A3: a part of the enemies (`agent/integration`, on main `b636686e`; Dec 3, 2026, 6:20 AM MT)
+## Contract 3A3: a part of the enemies (`agent/integration`, on main `b636686e`; Dec 3, 2026, 6:14 AM MT)
 
 D2's ask of 5:36 AM MT, taken by the lead (his mail of 5:40 AM MT): the form `part` may be owner 'enemies' as well as 'boss' (the Chime Caller's planted Chime-Staff, ENEMIES-elites.md l.551, l.554). Words in `src/sim/contract/types.ts` (`EnemyForm`, `Enemy.parent`) and the README; no field, no call. Two PICKs marked there: an enemies' part names its holder in `parent`; it is aimed at and hit like the elite that holds it. The bed's watch no longer holds a part to the owner 'boss'; it holds an enemies' part to a holder in `parent` that is no part. One test in `tests/sim/contract/contract3.test.ts`; two wrong writes and one right one in `contract3-fills.test.ts` (34 tests now). It rides on the bed's branch because the watch is there: it holds BED C3 and main `b636686e` (T28, merged clean at `54d274f8`).
 
