@@ -56,7 +56,12 @@ function stand(f: Fixture, x: number, y: number): void {
   f.state.rider.pos = { x, y };
   f.state.rider.prev = { x, y };
 }
-const marked = (state: State): ClearedSolid[] => (state.field.solids as ClearedSolid[]).filter((s) => s.clearedAt !== undefined);
+/**
+ * The list bare, as the field keeps it and the picture reads it (state.field.solids). The contract's solidsOf
+ * is what blocks: from Contract 3 it leaves a cleared entry out, so it cannot show the mark the list keeps.
+ */
+const listed = (state: State): readonly ClearedSolid[] => (state.field.solids ?? []) as ClearedSolid[];
+const marked = (state: State): ClearedSolid[] => listed(state).filter((s) => s.clearedAt !== undefined);
 
 describe('addendum 009: the solids inside a lord\'s ring stop blocking for the rest of the level', () => {
   it('every solid any part of which lies inside the circle is cleared, in id order, with the tick; one whole outside stays', () => {
@@ -91,17 +96,21 @@ describe('addendum 009: the solids inside a lord\'s ring stop blocking for the r
     stand(f, at.x, at.y);
     // The camera comes up with him: until the list holds every solid of the circle.
     const inside = about(f, at.x, at.y).filter((s) => solidGap(s.shape, at.x, at.y, 0) < RING);
-    for (let i = 0; !inside.every((s) => solidsOf(f.state).some((x) => x.id === s.id)); i++) {
+    for (let i = 0; !inside.every((s) => listed(f.state).some((x) => x.id === s.id)); i++) {
       ride(f);
       expect(i).toBeLessThan(ticksOf((SIDE * LAST) / FULL));
     }
     const lockTick = f.state.clock.tick;
     const got = field.clearSolids(f.state, f.ctx, at.x, at.y, RING);
-    const inView = got.filter((s) => solidsOf(f.state).some((x) => x.id === s.id));
+    const inView = got.filter((s) => listed(f.state).some((x) => x.id === s.id));
     expect(inView.length).toBeGreaterThan(0);
     expect(marked(f.state)).toEqual(inView);
     // Every other entry of the list is as it was: no mark.
-    for (const s of solidsOf(f.state) as ClearedSolid[]) expect(s.clearedAt).toBe(got.some((x) => x.id === s.id) ? lockTick : undefined);
+    for (const s of listed(f.state)) expect(s.clearedAt).toBe(got.some((x) => x.id === s.id) ? lockTick : undefined);
+    // What blocks (solidsOf) holds every entry that carries no mark, in the list's order, and none besides
+    // but a cleared one where the contract still gives it.
+    expect((solidsOf(f.state) as ClearedSolid[]).filter((s) => s.clearedAt === undefined)).toEqual(listed(f.state).filter((s) => s.clearedAt === undefined));
+    for (const s of solidsOf(f.state)) expect(listed(f.state)).toContain(s);
     // He rides away until none of them is in the list, and back.
     rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: 0, tick: f.state.run.gateTick });
     let away = 0;

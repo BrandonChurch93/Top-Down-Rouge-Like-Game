@@ -2,6 +2,13 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 3:54 AM MT: B 009 FIX (287e55f plus one test's mend): the red of trial t24 in tests/sim/field/cleared.test.ts
+
+- The cause: the test "the list keeps a cleared solid with clearedAt ..." read the list through the contract's `solidsOf(state)`. CONTRACT 3 (83b27c6f, in the trial) makes `solidsOf` leave a cleared entry out, so the test could no longer see the mark it asks for. No rule of the field is wrong: the list (`state.field.solids`) keeps the mark as before.
+- The mend (the test alone; no file of src/ moved): the test reads the list bare, as the picture does (`state.field.solids`), and asks all it asked: every cleared solid in the list carries `clearedAt` of the lock's tick, every other entry none, on every tick after and when the view comes back. It asks two things more: what `solidsOf` gives holds every unmarked entry of the list in the list's order, and nothing that is not in the list. Nothing it asked is dropped.
+- MEASURED on trial/t24 2a4755c1 with the mend laid on it (checked out, read only, never merged): `npx vitest run tests/sim/field/cleared.test.ts` 8 passed of 8 (before the mend: 1 failed of 8, `expected 0 to be greater than 0` at l.101); `npx vitest run tests/sim/field tests/sim/rider` 26 files, 515 passed, 0 failed, 2 skipped; `npx tsc --noEmit` clean.
+- MEASURED on this branch (holds fa0ae7a1): the same two commands: 26 files, 515 passed, 0 failed, 2 skipped; tsc clean. The whole `npm test` and the build were NOT run on this rev (one test file moved since dfd43e0's whole run).
+
 ## Dec 3, 2026, 3:33 AM MT: B 009 and B1 WALLS (holds fa0ae7a1): a lord's cleared solids, the walled maps, the Bridge's solids
 
 Commits since B1 cc8876a, in order:
