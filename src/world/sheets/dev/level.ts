@@ -15,7 +15,7 @@ import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
-import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint } from '../../index';
+import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint, SHARED } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED, installBodies } from '../../bodies/index';
 
@@ -107,6 +107,8 @@ const sheetsLevel = {
     door?.leave(level);
     return entered(packOf(level));
   },
+  /** The shared pack let go too (the door keeps it for the page's life): after it nothing painted is left. */
+  leaveShared(): boolean { leave(SHARED); return entered(SHARED); },
   leave: (pack: string = PACK) => leave(pack),
   entered: (pack: string = PACK) => entered(pack),
   /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */

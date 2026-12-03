@@ -14,7 +14,37 @@
 // has begun: the next run's id and seed are drawn from it, so a page opened again never gives the same
 // run twice). The ids of `ranks` and `purchases` are checked for their form only, until the data carries
 // the table of permanent upgrades.
-import { catalogue, levels } from '../../data/index';
+//
+// SAVES 2 (Dec 3, 2026: the holes the menu screens found, work/reports/screens_helper_2.md on
+// agent/screens-2). Three keys more, each of which may be left out of a code, and a shape for `pending`:
+// - `revealed`: the reveal flags of exact-rules l.71 (E3, "write the reveal flag"), one a found weapon, by
+//   its id. Revealed is not bought: what is bought stands in `unlocks.weapons`.
+// - `fresh`: the things that carry the NEW badge, by id (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends
+//   it: "a thing is NEW from the moment it is revealed, won or granted until it has stood whole in view
+//   once in its own place"). The save keeps the list; who shows a thing takes its id out.
+// - `last_land`: the code of the land of the last ride begun, null before the first. H1 (l.119) has the
+//   profile store the "map", and SCREENS-menus.md l.603 speaks of "the current land" under the knight
+//   marker (LR412); which land is current the plan does not say (UNKNOWN there). PICK: the land last ridden.
+// - `pending` (H5, l.127: "Save the result navigation when earned reveals or the ending remain unseen";
+//   F6, l.89: "Main shows View victory for an unfinished presentation; it points to that saved Victory ...
+//   If several are deferred, show the oldest first"): a list, oldest first, of the Victories with something
+//   unseen, each by its run's id with what is still unseen of F6's three: the mount's reveal, the land whose
+//   fog lifts, the ending. PICK: the names `run_id`, `mount`, `land`, `ending`; the plan names none.
+//
+// SAVES 3 (Dec 3, 2026: the ask of the Main menu, work/reports/screens_helper_2.md on agent/screens-2). One
+// key more, which may be left out of a code:
+// - `doors`: the doors of Main earned for good (exact-rules l.145, I3: "Show Codex locked with the first
+//   boss kill condition and Stable locked with the first mutation condition until earned"). No other key
+//   tells either: `records.bestiary` is tallied when a ride is settled and does not say which entry is a
+//   boss, and nothing of the account knows of a mutation. A door is named as src/data's text names its lock
+//   line (`menu.main.<door>_lock`), and only a door with such a line is one: no door's name is typed here.
+//   PICK (I3 says "until earned" and names no moment of the write): who hears the boss killed or the
+//   mutation's stage writes the door then with `changeAccount` (H2, l.121: account changes commit at
+//   once), so a ride closed or lost after it keeps the door open. The save writes none itself: it hears
+//   no event of a ride.
+// The saved ride is no key of the account: it is its own record (H1 "at most one active run"; the export
+// holds the account only, GAME-PLAN-settings.md l.340). Whether one is saved: `Saves.hasRun()`.
+import { catalogue, levels, strings } from '../../data/index';
 import { copy, isObject } from './json';
 import type { Json } from './json';
 import type { SaveRules } from './numbers';
@@ -38,6 +68,21 @@ export interface Receipt {
   end: Json;
 }
 
+/**
+ * A Victory whose earned presentation is not seen to its end (exact-rules l.89, F6; l.127, H5). What has
+ * been seen is emptied; an entry with nothing unseen is taken out of the list.
+ */
+export interface Pending {
+  /** The settled run it points to: the id of its receipt (F6: "it points to that saved Victory"). */
+  run_id: string;
+  /** The mount whose reveal is unseen; empty when none is. */
+  mount: string;
+  /** The code of the land whose fog is to lift on the World Map; empty when none is. */
+  land: string;
+  /** True while the ending and the credits are unseen. */
+  ending: boolean;
+}
+
 export interface Account {
   account_schema_version: number;
   gold: number;
@@ -52,9 +97,18 @@ export interface Account {
   ranks: Record<string, number>;
   purchases: string[];
   receipts: Record<string, Receipt>;
-  pending: Json[];
+  /** The Victories with something unseen, oldest first. */
+  pending: Pending[];
   first_ride: string[];
   rides: number;
+  /** The found weapons revealed (E3), by id. */
+  revealed: string[];
+  /** The things that carry the NEW badge, by id. */
+  fresh: string[];
+  /** The code of the land of the last ride begun; null before the first. */
+  last_land: string | null;
+  /** The doors of Main earned (I3), each by the name its lock line has in src/data's text. */
+  doors: string[];
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -142,6 +196,10 @@ export function newAccount(rules: SaveRules): Account {
     pending: [],
     first_ride: [],
     rides: 0,
+    revealed: [],
+    fresh: [],
+    last_land: null,
+    doors: [],
   };
 }
 
@@ -151,6 +209,11 @@ export function newAccount(rules: SaveRules): Account {
 const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0;
 const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const isName = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+
+/** The lock line of a door of Main in src/data's text (SCREENS-menus.md l.576). */
+export const lockLine = (door: string): string => `menu.main.${door}_lock`;
+/** A door of Main that is locked until earned: one whose lock line src/data's text holds. */
+export const isDoor = (door: string): boolean => Object.prototype.hasOwnProperty.call(strings, lockLine(door));
 
 /** A list of ids, each once and each known. */
 function listFault(what: string, value: unknown, known: (id: string) => boolean): string | null {
@@ -196,6 +259,24 @@ function receiptFault(id: string, value: unknown, known: KnownIds): string | nul
     mount_awarded_id: (v) => (v === '' || (typeof v === 'string' && known.mounts.has(v)) ? null : `${what} names the unknown mount ${JSON.stringify(v)}`),
     end: () => null,
   });
+}
+
+function pendingFault(value: unknown, known: KnownIds): string | null {
+  if (!Array.isArray(value)) return 'pending is not a list';
+  const seen = new Set<string>();
+  for (const entry of value) {
+    const fault = shapeFault('a pending presentation', entry, {
+      run_id: (v) => (isName(v) && !seen.has(v) ? null : `pending names the run ${JSON.stringify(v)} twice, or names none`),
+      mount: (v) => (v === '' || (typeof v === 'string' && known.mounts.has(v)) ? null : `pending names the unknown mount ${JSON.stringify(v)}`),
+      land: (v) => (v === '' || (typeof v === 'string' && known.lands.has(v)) ? null : `pending names the unknown land ${JSON.stringify(v)}`),
+      ending: (v) => (typeof v === 'boolean' ? null : 'pending holds no yes or no for the ending'),
+    });
+    if (fault !== null) return fault;
+    const e = entry as Pending;
+    if (e.mount === '' && e.land === '' && !e.ending) return `the pending presentation of ${e.run_id} has nothing unseen`;
+    seen.add(e.run_id);
+  }
+  return null;
 }
 
 /** The check of each key. The first four are the plan's (check_settings.py l.191); the rest are this file's. */
@@ -270,9 +351,15 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
         return null;
       },
     },
-    pending: { required: false, fault: (v) => (Array.isArray(v) && v.every(isObject) ? null : 'pending is not a list of objects') },
+    pending: { required: false, fault: (v) => pendingFault(v, known) },
     first_ride: { required: false, fault: (v) => listFault('first_ride', v, isName) },
     rides: { required: false, fault: (v) => (isCount(v) ? null : 'rides is not a whole count') },
+    revealed: { required: false, fault: (v) => listFault('revealed', v, (id) => known.weapons.has(id)) },
+    // PICK (LR430 names "a thing ... revealed, won or granted" and no list of kinds): every id the account
+    // may hold of the data: a weapon, a mount, a cosmetic, a level, a Bestiary entry, a deed.
+    fresh: { required: false, fault: (v) => listFault('fresh', v, (id) => known.weapons.has(id) || known.mounts.has(id) || anyCosmetic(id) || known.levels.has(id) || known.bestiary.has(id) || known.deeds.has(id)) },
+    last_land: { required: false, fault: (v) => (v === null || (typeof v === 'string' && known.lands.has(v)) ? null : `last_land names the unknown land ${JSON.stringify(v)}`) },
+    doors: { required: false, fault: (v) => listFault('doors', v, isDoor) },
   };
 }
 
@@ -289,7 +376,17 @@ export function accountFault(value: unknown, rules: SaveRules): string | null {
     const fault = check.fault(value[key]);
     if (fault !== null) return fault;
   }
+  // A pending presentation points to a Victory that is kept (F6): its run has a receipt here.
+  const receipts = isObject(value['receipts']) ? value['receipts'] : {};
+  for (const entry of (value['pending'] as unknown as Pending[] | undefined) ?? []) {
+    if (!(entry.run_id in receipts)) return `the pending presentation of ${entry.run_id} points to no receipt`;
+  }
   return null;
+}
+
+/** A land's code by its number, as the rules' state names a land; null for a number the data does not hold. */
+export function landCode(land: number): string | null {
+  return levels.find((l) => l.number === land)?.code ?? null;
 }
 
 export type AccountRead =

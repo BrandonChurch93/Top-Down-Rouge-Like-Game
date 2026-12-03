@@ -84,10 +84,27 @@ describe('M2, the parts register against the data', () => {
     expect(builtOne.state).toBe('PASS');
     expect(builtOne.text).toContain('states: built 1, stand-in 2; equal');
     expect(g.readM2({ ...base, allowed: null, record: { ...record, badState: ['c'] } }).state).toBe('FAIL');
-    expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('a', 'enemy'), part('c', 'weapon')] } }).text).toContain('1 id stand twice');
+    expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('a', 'enemy'), part('c', 'weapon')] } }).text).toContain('1 part stand twice');
     expect(g.readM2({ ...base, command: { shown: 'x', code: 1 } }).state).toBe('FAIL');
     expect(g.readM2({ ...base, record: null }).text).toContain('there is no record');
     expect(g.readM2({ ...base, register: null }).state).toBe('FAIL');
+  });
+  it('reads a part as its kind and its id, and a line marked gone as kept and counted apart', () => {
+    // The register's own rules (pipeline/parts.mjs): one id may stand in two kinds; nothing is removed, a line is marked gone.
+    const two = { parts: [part('a', 'enemy'), part('a', 'weapon'), part('b', 'enemy')] };
+    expect(g.readM2({ ...base, register: two }).state).toBe('PASS');
+    const kept = { parts: [...register.parts, { ...part('S001', 'music_line'), gone: true }, { ...part('S002', 'music_line'), gone: true }] };
+    const said = { ...record, gone: ['music_line:S001', 'music_line:S002'] };
+    const r = g.readM2({ ...base, register: kept, record: said });
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain('3 parts, and 2 lines kept of parts the data no longer names');
+    expect(r.text).not.toContain('music_line');
+    // A gone line hides nothing: a part the data names and the live register lacks still fails, and so does a count that is not the record's.
+    const hidden = { parts: [part('a', 'enemy'), { ...part('b', 'enemy'), gone: true }, part('c', 'weapon')] };
+    expect(g.readM2({ ...base, register: hidden, record: { ...record, gone: ['enemy:b'], missing: ['enemy:b'] } }).text).toMatch(/count 2 is not the data's 3.*differ in 1 kind: enemy.*1 named by the data and missing/);
+    expect(g.readM2({ ...base, register: kept, record }).text).toContain('the record lists 0 lines marked gone and the register marks 2');
+    // A gone line that stands beside a live line of its kind and id is the part twice.
+    expect(g.readM2({ ...base, register: { parts: [...register.parts, { ...part('a', 'enemy'), gone: true }] }, record: { ...record, gone: ['enemy:a'] } }).text).toContain('1 part stand twice');
   });
   it('asks a hash of a part that names a file, and the field of every part', () => {
     const named = { ...part('a', 'enemy'), file: 'art/a.webp' };
@@ -214,24 +231,39 @@ describe('M12, one line a seam', () => {
 
 describe('M7, the plan\'s check of record on a copy', () => {
   const C = g.TEXT_CHECK;
-  const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', kept: 'a\nb\nc', keptPath: C.report };
+  const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', freshPath: `${C.copy}/${C.report}`, kept: 'a\nb\nc', keptPath: C.kept, plan: 'a\nb\nc', planPath: C.report };
   it('runs under out/work/ and never where the planning record lies', () => {
     expect(C.copy.startsWith('out/work/')).toBe(true);
     expect(C.report.startsWith(`${C.folder}/`)).toBe(true);
     expect(C.needs.some((n) => n === 'game-plan')).toBe(true);
+    // The build's kept report is the build's own: not under research/, which the build never edits.
+    expect(C.kept.startsWith('work/gate/')).toBe(true);
+    expect(read(C.kept).length).toBeGreaterThan(0);
   });
   it('asks for exit 0, and names a fresh report that differs from the kept one without failing for it', () => {
     expect(g.readTextCheck(base)).toMatchObject({ faults: [] });
-    expect(g.readTextCheck(base).text).toContain('the fresh report equals the kept one');
+    expect(g.readTextCheck(base).text).toContain(`the fresh report equals the build's kept one (${C.kept})`);
+    expect(g.readTextCheck(base).text).toContain(`the fresh report equals the plan's kept one, which the build does not edit (${C.report})`);
+    expect(g.readTextCheck(base).text).not.toContain('to renew it');
+    // Fresh against the build's kept one: a difference is said with the copy that renews it, and fails nothing.
     const differs = g.readTextCheck({ ...base, fresh: 'a\nB\nc\nd' });
     expect(differs.faults).toEqual([]);
-    expect(differs.text).toContain('differs from the kept one');
-    expect(differs.text).toContain('in 2 lines: l.2, 4');
+    expect(differs.text).toContain(`differs from the build's kept one (${C.kept}) in 2 lines: l.2 fresh "B", kept "b"; l.4 fresh "d", kept ""`);
+    expect(differs.text).toContain(`to renew it: cp ${C.copy}/${C.report} ${C.kept}`);
+    // The plan's kept one is older than the plan: how it differs is said, it fails nothing, and no copy over it is named.
+    const older = g.readTextCheck({ ...base, plan: 'A\nb\nc' });
+    expect(older.faults).toEqual([]);
+    expect(older.text).toContain(`the fresh report equals the build's kept one`);
+    expect(older.text).toContain(`differs from the plan's kept one, which the build does not edit (${C.report}) in 1 line: l.1 fresh "a", kept "A"`);
+    expect(older.text).not.toContain('to renew it');
+    expect(g.readTextCheck({ ...base, plan: null }).text).toContain(`the plan's kept report ${C.report} is not in the commit`);
     expect(g.linesThatDiffer('a\nb', 'a\nb')).toEqual([]);
     const red = g.readTextCheck({ ...base, code: 1, lastLine: 'ERRORS: 2' });
     expect(red.faults).toEqual(['python3 -m x exit code 1 (ERRORS: 2)']);
     expect(g.readTextCheck({ ...base, fault: 'git archive exit code 128' }).faults).toHaveLength(1);
-    expect(g.readTextCheck({ ...base, kept: null }).faults).toEqual([]);
+    const none = g.readTextCheck({ ...base, kept: null });
+    expect(none.faults).toEqual([]);
+    expect(none.text).toContain(`the build's kept report ${C.kept} is not there`);
   });
   it('joins the tests\' line: red when either is red, not built while no test is the measure\'s', () => {
     const ok = { faults: [], text: 'the check' };
@@ -419,6 +451,40 @@ describe('the blockout proof', () => {
   });
 });
 
+describe('the pictures\' marks, a line of the gate from the first pack\'s landing', () => {
+  const whole = { assertions: true, bound: true, signed: true, chain: true };
+  const picture = (path: string, more: Record<string, unknown> = {}) => ({ path, there: true, row: 3, block: true, proof: whole, ...more });
+  const record = { refused: { model: 'badmodel_5' }, pictures: [picture('a.png'), picture('b.png', { row: null }), { path: 'c.png', there: false, row: 4 }], shipped: [{ file: 'public/assets/la1/la1-0.webp', faults: [] }], faults: [] as string[] };
+  const base = { code: 0, lastLine: 'marks: PASS  2 pictures read', path: 'marks.json', record, command: 'npm run marks' };
+
+  it('passes on the command\'s PASS and says the counts of its record: the pictures, the blocks that hold, what ships', () => {
+    const r = g.readMarks(base);
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain(`${record.pictures.filter((p) => p.there).length} pictures read (1 named by a row of ASSETS.md)`);
+    expect(r.text).toContain('2 with a block, 2 of them whole');
+    expect(r.text).toContain('1 of 1 shipped file traced');
+    expect(r.text).toContain('who holds the certificate is not checked');
+    // A tree on which nothing ships has nothing to trace, and says so.
+    const none = g.readMarks({ ...base, record: { ...record, shipped: [] } });
+    expect(none.state).toBe('PASS');
+    expect(none.text).toContain('no file ships yet');
+  });
+
+  it('fails on a fault of the record, by name with its owner; on an exit code; on a last line that is no PASS; with no record', () => {
+    const fault = 'a.png: its block does not hold: it is not of this file\'s bytes';
+    const r = g.readMarks({ ...base, code: 1, lastLine: 'marks: FAIL', record: { ...record, pictures: [picture('a.png', { proof: { ...whole, bound: false } })], faults: [fault] } });
+    expect(r.state).toBe('FAIL');
+    expect(r.text).toContain('1 with a block, 0 of them whole');
+    expect(r.text).toContain(fault);
+    expect(r.text).toContain('Owner of a fault: the painter');
+    expect(g.readMarks({ ...base, code: 1 }).state).toBe('FAIL');
+    expect(g.readMarks({ ...base, lastLine: 'marks: something else' }).text).toContain('does not begin "marks: PASS"');
+    expect(g.readMarks({ ...base, record: null }).state).toBe('FAIL');
+    expect(g.readMarks({ ...base, record: null }).text).toContain('wrote no record marks.json');
+    expect(g.readMarks({ ...base, record: { fault: 'no JSON' } }).state).toBe('FAIL');
+  });
+});
+
 describe('the judged list present', () => {
   const view = { seed: 4, level: 'A.1', second: 12.5, window: 'wide' };
   const units = { film: { views: { still1: { seed: null } } }, rider: { views: { still1: view, clip: { ...view, replay: 'replays/a.json' } } } };
@@ -513,7 +579,7 @@ describe('what the plan gives the readers today', () => {
       const run = gate.textCheckRun(none);
       expect(run.fault).toContain('git archive HEAD');
       expect(run.code).toBeNull();
-      expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
+      expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.kept, planPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
     } finally {
       rmSync(none, { recursive: true, force: true });
     }

@@ -1,6 +1,7 @@
-Placeholders declared: 58
-Keys with text: 792; rank card keys: 72; total keys: 864
-Tightest five strings (lines used / lines allowed, then widest line / room width): card.mutation.mutation_fire_scorched_earth.line 2/2, 249.9/250 pt; menu.packs.restore 1/1, 187.2/187.3 pt; run.chest.choice_keeps_fusion 2/2, 299.8/300 pt; run.hud.level 1/1, 75.9/76 pt; run.hud.kills 1/1, 103.3/103.5 pt
+Placeholders declared: 50
+Keys with text: 710; rank card keys: 72; total keys: 782
+Tightest five strings (lines used / lines allowed, then widest line / room width): card.mutation.mutation_fire_scorched_earth.line 2/2, 249.9/250 pt; run.chest.choice_keeps_fusion 2/2, 299.8/300 pt; run.card.banish_new 2/2, 312.4/313 pt; run.chest.choice_closes 2/2, 298.5/300 pt; run.hud.land_rule_la8 2/2, 358.2/361 pt
+Rows of keys a ruling retired, still in the file (fit checked; they leave with the deletes of sections C and C2 of list/text_file_edits_g2.md): line 405 menu.land.event_found (RULINGS-G2 P2C-106 (b), no key takes its place); line 606 menu.settings.key_bindings.prompt (RULINGS-7 TX4, use menu.remap.capture); line 607 menu.settings.key_bindings.reset (RULINGS-7 TX4, use menu.remap.reset)
 Weapon settings in the weapons file closing table: 312
 Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
 Existing Bestiary entries checked: 104 (104 expected), longest 7 lines of 8

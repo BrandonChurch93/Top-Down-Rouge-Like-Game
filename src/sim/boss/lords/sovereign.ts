@@ -12,7 +12,7 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, steerOf } from './late';
@@ -146,15 +146,13 @@ function glacier(code: string, heading: string): LordCard {
     },
     strike(c) {
       const ring = c.fight.ring!;
-      const tick = c.state.clock.tick;
       // PICK (l.411 "passable inward, not outward" gives the wall no pace): from the strike's first tick the
       // wall stands at the rider's outer edge or at the new rim, whichever is farther out, and only ever
       // comes in. It follows him inward and never moves him.
       ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
-      // "No following tell until the rider stands inside" (l.411): the strike is held while he is outside.
-      // PICK (l.411 names no end of the wait but "the card falls back to a harmless rim reset", which has no
-      // time): he waits as long as the rider stays out.
-      if (ring.r > rim && tick + 1 >= c.own.until) c.own.until += 1;
+      // "No following tell until the rider stands inside" (l.411): the wait after the strike's own time is the
+      // lord's (sovereign, tend), where the frame reads it before it ends a step. The sign of the rim that does
+      // not hurt stands for as long as he waits (the ruling: "the open sector keeps the sign", l.31).
       for (const p of c.own.props) {
         if (p.card !== code) continue;
         p.shape = band(c);
@@ -412,6 +410,17 @@ function crownOfRime(code: string, heading: string): LordCard {
   };
 }
 
+/**
+ * F3's wait. HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 3; the lead's mail of 3:45
+ * AM MT, C.3): "from the end of F3's strike, for as long as the rider is outside the wall drawn in, the lord
+ * is as in a phase break, unhittable and harmless (ENEMIES-lords.md l.38), shown as one (shield hatch and text
+ * cue, l.42); he tells nothing (l.411); the open sector keeps the sign of a rim that does not hurt (l.31). All
+ * of it ends on the tick the rider stands inside. One switch, on." Nothing is built for l.411's "harmless rim
+ * reset" (the same ruling: "defined nowhere"). Off: he waits as long, tells nothing, and can be hit while he
+ * waits (the build of LORD 5 rev 1).
+ */
+export const F3_WAIT_SHIELDS: boolean = true;
+
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
@@ -428,6 +437,23 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
     // the new rim, whichever is farther out, and only ever comes in, as in F3's own strike.
     tend(c) {
       const ring = c.fight.ring!;
+      const { own } = c;
+      const tick = c.state.clock.tick;
+      // F3's wait (the ruling above F3_WAIT_SHIELDS). The frame calls this before it ends a step, so the wait
+      // ends, and F3's recovery begins, on the very tick the rider stands inside.
+      // PICK (the ruling: "What inside means (his whole circle or his pivot) is your pick, logged"): his whole
+      // circle. The wall stands at his outer edge while he is outside (F3's strike), so he stands inside on
+      // the tick the wall has come in to the new rim.
+      const past = own.card === 'F3' && own.step === 'strike' && tick >= own.from + own.strikeTicks;
+      if (past) {
+        ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+        own.until = ring.r > rim ? tick + 1 : tick;
+      }
+      // As in a phase break: the frame's shield for a card (frame.ts, shield; LordOwn.shielded) turns every hit
+      // away, takes him off the weapons' targets and shows the shield hatch (seam.ts, lordView). The frame
+      // drops it at a Rise again and at the next tell; here it falls on the tick the rider stands inside.
+      const waits = F3_WAIT_SHIELDS && past && ring.r > rim;
+      if (waits !== own.shielded) shield(c, waits);
       if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
       // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
       if (c.own.phase === rimPhase && (c.own.step === 'break' || (c.own.card === 'F3' && (c.own.step === 'tell' || c.own.step === 'strike')))) return;

@@ -1,0 +1,59 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-2; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key.",
+ "reference": {
+  "key": "EN1-2",
+  "lengthPx": 549
+ },
+ "canvas": {
+  "width": 1152,
+  "height": 640,
+  "footX": 576,
+  "footY": 600
+ },
+ "sheets": {
+  "t2_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "hit-1",
+   "hit-2"
+  ],
+  "t2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t2_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t3_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ],
+  "t2_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3"
+  ]
+ }
+}
