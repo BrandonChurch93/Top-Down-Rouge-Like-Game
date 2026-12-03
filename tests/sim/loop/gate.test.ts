@@ -1,0 +1,432 @@
+// The loop itself (work/PHASE-1-MAP.md, section 2): the gate of step 0, the clocks and the schedule of steps
+// 2 and 3, the order of the steps over the registry, Clear, and the order of the rewards (exact-rules F1, F2,
+// F4, G6).
+import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { STEPS, stubBoss, stubCards, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
+import type { BossModule, InputBody, Modules, RiderModule } from '../../../src/sim/contract/index';
+import { createSim } from '../../../src/sim/loop/index';
+import type { Sim } from '../../../src/sim/loop/index';
+import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
+
+/** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
+const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.'));
+/** Those that run in every live tick, whatever is due. */
+const ALWAYS = ['director.spawn', 'rider.move', 'enemies.move', 'boss.move', 'weapons.fire', 'field.collect', 'rider.takeHits', 'rider.regen', 'rider.death', 'enemies.cleanUp', 'field.cleanUp'];
+/** What the gate may call: the overlays' inputs, steering, what opens after a closed overlay, and the end by a prompt. */
+const GATE = ['rider.steer', 'cards.overlayInput', 'chests.overlayInput', 'rider.overlayInput', 'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun'];
+
+function inOrder(calls: string[], order: string[]): boolean {
+  let at = 0;
+  for (const call of calls) {
+    const found = order.indexOf(call, at);
+    if (found < 0) return false;
+    at = found + 1;
+  }
+  return true;
+}
+
+describe('the order of a tick', () => {
+  it('every live tick of a whole run calls the registry in the order of STEPS, and every function of STEPS is called', () => {
+    const log: string[] = [];
+    const sim = testSim(spied(testModules(), log));
+    log.length = 0; // the inits
+    const seen = new Set<string>();
+    let live = 0;
+    let settling = 0;
+    let phase = sim.state.run.phase;
+    ride(sim, new TestRider(), () => false, (_inputs, report, state) => {
+      const calls = log.splice(0);
+      for (const call of calls) seen.add(call);
+      const firstWorld = calls.findIndex((c) => c === 'field.quarter' || c === 'director.spawn');
+      if (!report.worldTick) {
+        expect(calls.every((c) => GATE.includes(c)), calls.join(' ')).toBe(true);
+      } else if (phase === 'settling') {
+        // Steering is still stored; of the world only the settlement runs (exact-rules F4).
+        expect(calls.filter((c) => c !== 'rider.steer')).toEqual(['field.settle']);
+        settling += 1;
+      } else {
+        expect(firstWorld).toBeGreaterThanOrEqual(0);
+        expect(calls.slice(0, firstWorld).every((c) => GATE.includes(c)), calls.join(' ')).toBe(true);
+        // A call from one module to another inside a step (a chest dropped by the field) is no step of the loop.
+        const tick = calls.slice(firstWorld).filter((c) => WORLD.includes(c));
+        expect(inOrder(tick, WORLD), tick.join(' ')).toBe(true);
+        if (!tick.includes('field.beginClear')) for (const call of ALWAYS) expect(tick, call).toContain(call);
+        live += 1;
+      }
+      phase = state.run.phase;
+    });
+    for (const call of STEPS.flatMap((s) => s.calls).filter((c) => !c.startsWith('loop.') && c !== 'rider.overlayInput')) expect(seen, call).toContain(call);
+    expect(live).toBeGreaterThan(0);
+    expect(settling).toBe(ticksOf(settingNumber('victory_settle_s')));
+  });
+
+  it('in the tick of Clear the steps 10 to 14 do not run; then only the settlement runs, for victory_settle_s, to Victory', () => {
+    const log: string[] = [];
+    const sim = testSim(spied(stubModules(), log));
+    ride(sim, new TestRider(), (state) => state.clock.held === 'cleared');
+    expect(sim.state.run.phase).toBe('live');
+    log.length = 0;
+    sim.step();
+    const skipped = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
+    expect(STEPS.filter((s) => s.skippedAfterClear).map((s) => s.n)).toEqual([10, 11, 12, 13, 14]);
+    for (const call of log) expect(skipped, call).not.toContain(call);
+    expect(log).toEqual(['director.spawn', 'rider.move', 'enemies.move', 'boss.move', 'weapons.fire', 'field.beginClear', 'field.collect', 'enemies.cleanUp', 'field.cleanUp']);
+    expect(sim.state.run.phase).toBe('settling');
+    const cleared = sim.state.clock.tick;
+    const wave = sim.state.clock.wave;
+    log.length = 0;
+    idle(sim, ticksOf(settingNumber('victory_settle_s')));
+    expect(new Set(log)).toEqual(new Set(['field.settle']));
+    expect(sim.state.run.phase).toBe('victory');
+    expect(sim.state.run.end).toEqual({ route: 'clear', tick: cleared + ticksOf(settingNumber('victory_settle_s')), bankedGold: 0, runLevel: 1, kills: 0 });
+    expect(sim.state.clock.wave).toBe(wave);
+  });
+});
+
+describe('the gate (step 0)', () => {
+  function atHand(): Sim {
+    const sim = testSim();
+    // The first hand of the script that opens with nothing behind it.
+    ride(sim, new TestRider(), (state) => state.run.overlay?.kind === 'hand' && state.xp.handQueue.length === 0 && state.field.touchedChests.length === 0);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    return sim;
+  }
+
+  it('while a hand is open no world tick runs, however often step() is called; the gate\'s own clock counts on', () => {
+    const sim = atHand();
+    const { tick, wave } = sim.state.clock;
+    const gate = sim.state.run.gateTick;
+    const hash = sim.hash();
+    for (let i = 0; i < ticksOf(1); i++) expect(sim.step().worldTick).toBe(false);
+    expect(sim.state.clock.tick).toBe(tick);
+    expect(sim.state.clock.wave).toBe(wave);
+    expect(sim.state.run.gateTick).toBe(gate + ticksOf(1));
+    expect(sim.hash()).not.toBe(hash); // the gate's clock is part of the state
+    // The pick closes it, and the world goes on in the same call.
+    const report = sim.step([{ type: 'pick', position: 0 }]);
+    expect(report.worldTick).toBe(true);
+    expect(sim.state.clock.tick).toBe(tick + 1);
+  });
+
+  it('steering given under a hand is stored, so that it stands when the world goes on', () => {
+    const sim = atHand();
+    const pos = { ...sim.state.rider.pos };
+    sim.step([{ type: 'steer', x: 0, y: 0 }]);
+    expect(sim.state.rider.steer).toEqual({ x: 0, y: 0 });
+    expect(sim.state.rider.pos).toEqual(pos);
+    sim.step([{ type: 'pick', position: 0 }]);
+    expect(sim.state.rider.pos).toEqual(pos);
+  });
+
+  it('Pause stands over a hand: the pick is not taken until Resume, and Resume alone does not close the hand', () => {
+    const sim = atHand();
+    sim.step([{ type: 'pause' }]);
+    sim.step([{ type: 'pick', position: 0 }]);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.step([{ type: 'resume' }]).worldTick).toBe(false);
+    expect(sim.state.run.pause).toBeNull();
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.step([{ type: 'pick', position: 0 }]).worldTick).toBe(true);
+    expect(sim.state.run.overlay).toBeNull();
+  });
+
+  it('the window\'s freeze runs no world tick and takes no choice; the thaw lets the world go on', () => {
+    const sim = testSim(stubModules());
+    idle(sim, ticksOf(1));
+    const tick = sim.state.clock.tick;
+    expect(sim.step([{ type: 'freeze' }]).worldTick).toBe(false);
+    idle(sim, ticksOf(1));
+    expect(sim.state.clock.tick).toBe(tick);
+    expect(sim.step([{ type: 'thaw' }]).worldTick).toBe(true);
+    expect(sim.state.clock.tick).toBe(tick + 1);
+  });
+
+  it('a changed window is written to the view, in L', () => {
+    const sim = testSim(stubModules());
+    const { w, h } = sim.state.view;
+    const input: InputBody = { type: 'view', w: Math.round(h * 1000), h: Math.round(w * 1000) };
+    sim.step([input]);
+    expect(sim.state.view.w).toBeCloseTo(h, 3);
+    expect(sim.state.view.h).toBeCloseTo(w, 3);
+    expect(sim.state.view.w * 1000).toBe(input.type === 'view' ? input.w : 0);
+  });
+
+  it('every input is stamped with the tick of the gate at which it was taken', () => {
+    const sim = atHand();
+    const gate = sim.state.run.gateTick;
+    sim.step([{ type: 'reroll' }]);
+    sim.step();
+    sim.step([{ type: 'pick', position: 0 }]);
+    const inputs = sim.replay().inputs;
+    expect(inputs.slice(-2)).toEqual([{ type: 'reroll', tick: gate }, { type: 'pick', position: 0, tick: gate + 2 }]);
+  });
+});
+
+describe('Pause and its prompts (exact-rules G6)', () => {
+  function paused(): Sim {
+    const sim = testSim(stubModules());
+    idle(sim, ticksOf(1));
+    sim.step([{ type: 'pause' }]);
+    return sim;
+  }
+  const prompt = (which: 'leave' | 'endRun' | 'restart', answer: 'ask' | 'confirm' | 'cancel'): InputBody[] => [{ type: 'prompt', prompt: which, answer }];
+
+  it.each(['endRun', 'restart'] as const)('"%s" ends the run only after its own confirm; Cancel goes back to Pause and ends nothing', (which) => {
+    const sim = paused();
+    sim.step(prompt(which, 'confirm')); // no confirm without the ask
+    expect(sim.state.run.end).toBeNull();
+    sim.step(prompt(which, 'ask'));
+    expect(sim.state.run.pause).toEqual({ stage: which });
+    sim.step([{ type: 'resume' }]); // Resume is a row of Pause, not of the prompt
+    expect(sim.state.run.pause).toEqual({ stage: which });
+    sim.step(prompt(which, 'cancel'));
+    expect(sim.state.run.pause).toEqual({ stage: 'menu' });
+    expect(sim.state.run.end).toBeNull();
+    sim.step(prompt(which, 'ask'));
+    const report = sim.step(prompt(which, 'confirm'));
+    expect(sim.state.run.end?.route).toBe(which);
+    expect(sim.state.run.phase).toBe('ended');
+    expect(report.checkpoints.map((c) => c.why)).toEqual(['end']);
+    expect(report.worldTick).toBe(false);
+  });
+
+  it('Save and leave makes the paused checkpoint and ends nothing; End the run can be asked from the Leave prompt', () => {
+    const sim = paused();
+    const tick = sim.state.clock.tick;
+    sim.step(prompt('leave', 'ask'));
+    const report = sim.step(prompt('leave', 'confirm'));
+    expect(report.checkpoints.map((c) => c.why)).toEqual(['pause']);
+    expect(sim.state.run.end).toBeNull();
+    expect(sim.state.run.pause).toEqual({ stage: 'menu' });
+    expect(sim.state.clock.tick).toBe(tick);
+    sim.step(prompt('leave', 'ask'));
+    sim.step(prompt('endRun', 'ask'));
+    sim.step(prompt('endRun', 'confirm'));
+    expect(sim.state.run.end?.route).toBe('endRun');
+  });
+
+  it('a prompt of Pause given when the run is not paused does nothing', () => {
+    const sim = testSim(stubModules());
+    sim.step(prompt('endRun', 'ask'));
+    sim.step(prompt('endRun', 'confirm'));
+    expect(sim.state.run.end).toBeNull();
+    expect(sim.state.run.pause).toBeNull();
+  });
+
+  it('a run that is over runs no tick and takes no input', () => {
+    const sim = paused();
+    sim.step(prompt('endRun', 'ask'));
+    sim.step(prompt('endRun', 'confirm'));
+    const hash = sim.hash();
+    const report = sim.step([{ type: 'steer', x: 1, y: 1 }, { type: 'pause' }]);
+    expect(report.worldTick).toBe(false);
+    expect(report.checkpoints).toEqual([]);
+    expect(sim.state.rider.steer).toEqual({ x: 0, y: 0 });
+    expect(sim.state.run.pause).toBeNull();
+    expect(sim.hash()).not.toBe(hash); // only the gate's clock moved
+    expect(sim.state.run.gateTick).toBeGreaterThan(0);
+  });
+});
+
+describe('the clocks and the schedule (steps 2 and 3)', () => {
+  it('the wave clock meets every mark of the level once: the quarters, the elite slots, the minutes, the fights', () => {
+    const sim = testSim(stubModules());
+    const elites: number[] = [];
+    const quarters: number[] = [];
+    const fights: number[] = [];
+    let minutes = 0;
+    ride(sim, new TestRider(), () => false, (_inputs, report, state) => {
+      if (!report.worldTick || state.run.phase !== 'live') return;
+      for (const slot of state.due.elites) elites[slot] = state.clock.wave;
+      for (const quarter of state.due.quarters) quarters[quarter] = state.clock.wave;
+      for (const event of report.events) if (event.type === 'bossWarning') fights[event.fight] = state.clock.wave;
+      if (state.due.minuteChanged) {
+        minutes += 1;
+        expect(state.clock.minute).toBe(minutes);
+        expect(state.clock.wave).toBe(minutes * ticksOf(60));
+      }
+    });
+    expect(elites).toEqual(level.eliteTimesS.map((s) => ticksOf(s)));
+    expect(quarters).toEqual(level.quarterMarksS.map((s) => ticksOf(s)));
+    expect(fights).toEqual(level.fights.map((f) => ticksOf(f.atS)));
+    expect(minutes).toBe(Math.floor(level.lengthS / 60));
+    expect(sim.state.gold.quarters).toBe(level.quarterMarksS.length);
+    expect(sim.state.fightsDone).toEqual(level.fights.map((_f, i) => i));
+    // With the stubs no fight holds the clock: the wave clock ran as long as the level, and the world a tick
+    // more to Clear, then the settlement.
+    expect(sim.state.clock.wave).toBe(ticksOf(level.lengthS));
+    expect(sim.state.run.end?.tick).toBe(ticksOf(level.lengthS) + 1 + ticksOf(settingNumber('victory_settle_s')));
+  });
+
+  it('the wave clock stands still during a warning and a fight, and goes on after; the world clock runs through', () => {
+    // A boss of the test: the warning holds the clock for one second, the fight for one more, then waves go on.
+    const second = ticksOf(1);
+    const holding: BossModule = {
+      ...stubBoss,
+      warning(state, ctx) {
+        const fight = state.due.bossWarning!;
+        state.due.bossWarning = null;
+        state.clock.held = 'warning';
+        state.boss = {
+          fight, last: false, card: ctx.data.level(state.meta.start.level).fights[fight]!.card, enemyId: -1, stage: 'warning',
+          warningUntil: state.clock.tick + second, ring: null, open: false, openUntil: 0, own: { fightUntil: state.clock.tick + 2 * second },
+        };
+      },
+      move(state) {
+        const boss = state.boss;
+        if (boss === null) return;
+        if (boss.stage === 'warning' && state.clock.tick >= boss.warningUntil) {
+          boss.stage = 'fight';
+          state.clock.held = 'fight';
+        } else if (boss.stage === 'fight' && state.clock.tick >= (boss.own['fightUntil'] as number)) {
+          state.fightsDone.push(boss.fight);
+          state.boss = null;
+          state.clock.held = 'none';
+        }
+      },
+    };
+    const sim = testSim({ ...stubModules(), boss: holding });
+    const at = ticksOf(level.fights[0]!.atS);
+    idle(sim, at);
+    expect(sim.state.clock.held).toBe('warning');
+    expect(sim.state.clock.wave).toBe(at);
+    const held: string[] = [];
+    while (sim.state.clock.held !== 'none') {
+      sim.step();
+      held.push(sim.state.clock.held);
+      expect(sim.state.clock.wave).toBe(at);
+      expect(sim.state.due.elites).toEqual([]);
+    }
+    expect(held).toContain('fight');
+    expect(sim.state.clock.tick).toBe(at + 2 * second);
+    sim.step();
+    expect(sim.state.clock.wave).toBe(at + 1);
+    expect(sim.state.clock.tick).toBe(at + 2 * second + 1);
+  });
+});
+
+describe('the order of the rewards (exact-rules F1)', () => {
+  it('a touched chest opens before a hand earned on the same tick; the hands follow with no live tick between; then live play', () => {
+    const log: string[] = [];
+    const script = testScript();
+    const both = script.chests.find((t) => script.hands.includes(t))!;
+    const sim = testSim(spied(testModules(), log));
+    ride(sim, new TestRider(), (state) => state.clock.tick === both);
+    expect(sim.state.run.overlay?.kind).toBe('chest');
+    expect(sim.state.xp.handQueue.length).toBe(script.hands.filter((t) => t === both).length);
+    log.length = 0;
+    sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    sim.step([{ type: 'pick', position: 0 }]);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.state.clock.tick).toBe(both);
+    expect(log).toEqual(['chests.overlayInput', 'cards.openHand', 'cards.overlayInput', 'cards.openHand']);
+    log.length = 0;
+    const report = sim.step([{ type: 'pick', position: 0 }]);
+    // The last one closed: the rider is told once, and the world goes on in the same call.
+    expect(log.slice(0, 2)).toEqual(['cards.overlayInput', 'rider.rewardsClosed']);
+    expect(log.filter((c) => c === 'rider.rewardsClosed').length).toBe(1);
+    expect(report.worldTick).toBe(true);
+    expect(sim.state.clock.tick).toBe(both + 1);
+  });
+
+  it('a boss warning due on the tick of a hand starts after the reward pause, with the wave clock standing at its time', () => {
+    const log: string[] = [];
+    const script = testScript();
+    const at = ticksOf(level.fights[0]!.atS);
+    expect(script.hands).toContain(at);
+    const sim = testSim(spied(testModules(), log));
+    ride(sim, new TestRider(), (state) => state.clock.tick === at);
+    expect(sim.state.run.overlay?.kind).toBe('hand');
+    expect(sim.state.due.bossWarning).toBe(0);
+    expect(log).not.toContain('boss.warning');
+    idle(sim, ticksOf(1));
+    expect(log).not.toContain('boss.warning');
+    const report = sim.step([{ type: 'pick', position: 0 }]);
+    expect(report.worldTick).toBe(true);
+    expect(log.filter((c) => c === 'boss.warning').length).toBe(1);
+    expect(report.events.some((e) => e.type === 'bossWarning')).toBe(true);
+    expect(sim.state.clock.tick).toBe(at + 1);
+    expect(sim.state.clock.wave).toBe(at + 1 - 1);
+    expect(sim.state.due.bossWarning).toBeNull();
+  });
+
+  /** A rider of the test who falls on one tick: with a charge the revive prompt opens, else the run ends. */
+  function fallingRider(at: number, revive: boolean): RiderModule {
+    return {
+      ...stubRider,
+      death(state, ctx) {
+        if (state.clock.tick !== at) return;
+        if (revive) {
+          state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick };
+          ctx.emit({ type: 'revivePrompt' });
+          ctx.checkpoint('revivePrompt');
+        } else ctx.modules.field.endRun(state, ctx, 'death');
+      },
+      overlayInput(state, ctx, input) {
+        if (input.type !== 'prompt' || input.prompt !== 'revive') return;
+        state.run.overlay = null;
+        ctx.checkpoint('reviveChoice');
+        if (input.rise) ctx.emit({ type: 'revived' });
+        else ctx.modules.field.endRun(state, ctx, 'death');
+      },
+    };
+  }
+
+  function fallOn(revive: boolean): { sim: Sim; log: string[]; at: number } {
+    const log: string[] = [];
+    const script = testScript();
+    const at = script.chests.find((t) => script.hands.includes(t))!;
+    const modules: Modules = { ...testModules(), rider: fallingRider(at, revive) };
+    const sim = createSim(testStart(), TEST_SEED, 'computer', spied(modules, log));
+    ride(sim, new TestRider(), (state) => state.clock.tick === at);
+    return { sim, log, at };
+  }
+
+  it('a fatal hit wins over the tick\'s chest and hands: none opens, and the run ends by death', () => {
+    const { sim, at } = fallOn(false);
+    expect(sim.state.run.phase).toBe('defeat');
+    expect(sim.state.run.end?.route).toBe('death');
+    expect(sim.state.run.end?.tick).toBe(at);
+    expect(sim.state.run.overlay).toBeNull();
+    expect(sim.state.field.touchedChests.length).toBe(1);
+    expect(sim.state.xp.handQueue.length).toBeGreaterThan(0);
+    expect(sim.state.log.checkpoints[sim.state.log.checkpoints.length - 1]!.why).toBe('end');
+  });
+
+  it('the revive is resolved first, then the touched chest, then the earned hands, then combat', () => {
+    const { sim, log, at } = fallOn(true);
+    expect(sim.state.run.overlay?.kind).toBe('revive');
+    const order: string[] = ['revive'];
+    log.length = 0;
+    sim.step([{ type: 'prompt', prompt: 'revive', rise: true }]);
+    order.push(sim.state.run.overlay?.kind ?? 'none');
+    sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
+    order.push(sim.state.run.overlay?.kind ?? 'none');
+    sim.step([{ type: 'pick', position: 0 }]);
+    order.push(sim.state.run.overlay?.kind ?? 'none');
+    expect(sim.state.clock.tick).toBe(at);
+    sim.step([{ type: 'pick', position: 0 }]);
+    order.push(sim.state.run.overlay?.kind ?? 'none');
+    expect(order).toEqual(['revive', 'chest', 'hand', 'hand', 'none']);
+    expect(sim.state.clock.tick).toBe(at + 1);
+    expect(sim.state.run.phase).toBe('live');
+    expect(log.slice(0, 2)).toEqual(['rider.overlayInput', 'chests.open']);
+  });
+
+  it('Fall at the revive prompt ends the run by death and opens nothing', () => {
+    const { sim } = fallOn(true);
+    sim.step([{ type: 'prompt', prompt: 'revive', rise: false }]);
+    expect(sim.state.run.end?.route).toBe('death');
+    expect(sim.state.run.overlay).toBeNull();
+    expect(sim.state.field.touchedChests.length).toBe(1);
+  });
+
+  it('a module that neither opens a queued hand nor takes it off the queue is named, not asked for ever', () => {
+    const modules: Modules = { ...stubModules(), field: scriptedField({ hands: [ticksOf(1)], chests: [] }), cards: { ...stubCards, openHand: () => {} } };
+    const sim = testSim(modules);
+    idle(sim, ticksOf(1) - 1);
+    expect(() => sim.step()).toThrow(/cards\.openHand/);
+  });
+});
