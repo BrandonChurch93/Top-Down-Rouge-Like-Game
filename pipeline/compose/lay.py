@@ -3,17 +3,20 @@
 
     python3 -B pipeline/compose/lay.py <module>                 the build's own moments (moments/<module>.py), three Text sizes
     python3 -B pipeline/compose/lay.py <module> --prove         the planning's moments, each compared byte for byte with main's
-    python3 -B pipeline/compose/lay.py <module> --tool <copy>   the composer taken from a copy outside the repo
-    python3 -B pipeline/compose/lay.py <module> --tool <copy> --render <folder outside the repo>
+    python3 -B pipeline/compose/lay.py <module> --standin       with the stand-in art library (standin/), no picture read
+    python3 -B pipeline/compose/lay.py <module> --tool <copy> --render <folder>     both outside the repo: the pictures
 
 The composer (research/round7/compose/) is read and never written: no bytecode, no picture cache, no layout file
 is laid under research/ (the manager's BUILD-27). Layout files go to pipeline/compose/layouts/<module>/, named
 <moment>_<shape>[_t125|_t150].json as the composer's make.py names them; every moment laid here carries
-`not_approved` in its id. Pictures are written only with --render, by a copy of the composer outside the repo.
-The painted art is not in the repo's tree: standin/artlib.py answers for it, and --prove is the gate of that
-stand-in (a module is laid here only after its planning files rebuild byte-equal).
+`not_approved` in its id. The picture cache dk/art.py would write beside the composer goes to --cache, a folder
+outside the repo (the layout names each picture `art/cache/<id>.webp` all the same). Pictures of a screen are
+written only with --render, by a copy of the composer outside the repo.
+The painted art: the planning's art/artlib.py (on main since 5e88c7a7) cuts each piece out of the repo's git
+objects. --standin puts standin/artlib.py in its place (what stood before the art folder landed).
 --prove counts apart the files that are equal but for the root a path is named from (ROOTS below).
-Exit code: 0 all laid (or all equal, the root of a path aside); 1 a file differs, a lint MISS or a library MISS; 2 a layout not built.
+Exit code: 0 all laid (or all equal, the root of a path aside); 1 a file differs, a lint MISS or a library MISS;
+2 a layout not built.
 """
 import argparse, importlib, importlib.util, json, os, re, subprocess, sys
 sys.dont_write_bytecode = True
@@ -40,43 +43,47 @@ def _load(name, path):
     sys.modules[name] = m; spec.loader.exec_module(m); return m
 
 
-def _stage(tool, write_cache):
-    """Put the composer on the path with the stand-in art library before it, and keep it from writing where it stands."""
+def _stage(tool, cache, standin):
+    """Put the composer on the path and keep it from writing where it stands: the picture cache goes to `cache`.
+    The art library is the planning's (<tool>/art/artlib.py, read from the repo's git objects), or with standin
+    the stand-in of standin/."""
     sys.path.insert(0, tool)
-    _load('artlib', os.path.join(HERE, 'standin', 'artlib.py'))
     from PIL import Image
+    if standin: artlib = _load('artlib', os.path.join(HERE, 'standin', 'artlib.py'))
+    else:
+        sys.path.insert(0, os.path.join(tool, 'art')); import artlib
+        if not os.path.exists(os.path.join(artlib.REPO, '.git')): artlib.REPO = REPO       # the planning machine's root: the pictures are read from this repo's objects
     real_open = Image.open
-
-    seen, px = {}, {}
+    from dk import shapes, el, art
+    at = os.path.join(os.path.abspath(shapes.ROOT), 'art', 'cache') + os.sep
 
     def open_(fp, *a, **k):
         if isinstance(fp, str) and not os.path.exists(fp):
             if fp.startswith(KIT_AT): fp = os.path.join(REPO, fp[len(KIT_AT):])          # the planning's parts.json names its kit pictures from another root: read them from this repo
-            elif os.path.abspath(fp) in px: return Image.new('RGBA', px[os.path.abspath(fp)], (0, 0, 0, 0))      # a cache picture that was not written: the stand-in's empty picture, at its size
+            elif os.path.abspath(fp).startswith(at): fp = os.path.join(cache, os.path.abspath(fp)[len(at):])      # a cache picture: it stands in `cache`, not beside the composer
         return real_open(fp, *a, **k)
     Image.open = open_
-    from dk import shapes, el, art, tiles
     if not os.path.exists(os.path.join(shapes.ROOT, 'kit', 'kit_parts.json')):        # the composer's kit/ is in no tree: the kit's list is the repo's
         ids = {p['id'] for p in json.load(open(os.path.join(REPO, 'references', 'kit', 'kit_parts.json'), encoding='utf-8'))['parts']}
         pj = os.path.join(shapes.ROOT, 'parts', 'parts.json')
         if os.path.exists(pj): ids |= set(json.load(open(pj, encoding='utf-8')))
         el._kit = ids
-    if write_cache: return
-    import artlib
+    os.makedirs(cache, exist_ok=True)
 
     def path(pid, max_px=640, *, S=None, box=None):
-        """dk.art.path with no file written: the same name, and the picture's pixels told to dk.tiles."""
+        """dk.art.path, line for line, the file written to `cache`: the layout takes the same name."""
         art.info(pid)
         if S is not None and box is not None:
             need = max(box.w, box.h) * S.k
             max_px = next((v for v in (640, 1280, 2560) if v >= need - 0.5), 2560)
         rel = os.path.join('art', 'cache', f'{pid}.webp') if max_px == 640 else os.path.join('art', 'cache', f'{pid}_{max_px}.webp')
-        if rel not in seen:
+        out = os.path.join(cache, os.path.basename(rel))
+        if not os.path.exists(out):
             im = artlib.piece(pid)
-            if max(im.size) <= 640 and max_px > 640: seen[rel] = path(pid); return seen[rel]
+            if max(im.size) <= 640 and max_px > 640: return path(pid)          # the source has no more: one file
             if max(im.size) > max_px: im.thumbnail((max_px, max_px), Image.LANCZOS)
-            tiles._PX[rel] = im.size; px[os.path.join(shapes.ROOT, rel)] = im.size; seen[rel] = rel
-        return seen[rel]
+            im.save(out, quality=88, method=4)
+        return rel
     art.path = path
 
 
@@ -97,11 +104,16 @@ def main(argv=None):
     ap.add_argument('--moment', action='append'); ap.add_argument('--out', default=os.path.join(HERE, 'layouts'))
     ap.add_argument('--render', default=None, help='a folder outside the repo for the pictures; needs --tool outside the repo')
     ap.add_argument('--no-lint', action='store_true')
+    ap.add_argument('--standin', action='store_true', help='the stand-in art library of standin/ (no picture read)')
+    ap.add_argument('--cache', default=None, help='the folder of the picture cache, outside the repo (default: /tmp/dk-compose-cache/real or /standin)')
     a = ap.parse_args(argv)
     tool = os.path.abspath(a.tool); inside = _inside(tool, REPO); name = a.module
     if a.render and (inside or _inside(a.render, REPO)): print('ERROR --render writes pictures: give --tool and --render outside the repo'); return 2
     if inside and not _inside(a.out, os.path.join(REPO, 'pipeline', 'compose')) and _inside(a.out, REPO): print('ERROR --out is pipeline/compose/ or outside the repo'); return 2
-    _stage(tool, write_cache=not inside)
+    cache = os.path.abspath(a.cache or os.path.join('/tmp', 'dk-compose-cache', 'standin' if a.standin else 'real'))
+    if _inside(cache, REPO): print('ERROR --cache is a folder outside the repo'); return 2
+    if not a.standin and not os.path.exists(os.path.join(tool, 'art', 'artlib.py')): print('ERROR the composer has no art/artlib.py: merge main 5e88c7a7 or later, or give --standin'); return 2
+    _stage(tool, cache, a.standin)
     from dk import shapes, chrome
     mod = importlib.import_module(f'screens.{name}')
     planning = mod.moments(); ids = {m['id'] for m in planning}
@@ -156,6 +168,8 @@ def main(argv=None):
         for l in [l for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith('MISS')][:12]: print('LINT  ' + l.strip()[:300])
         print(f'lint (dk.measure --fit-layout): {"MISS, exit " + str(r.returncode) if r.returncode else "PASS"}'); code = max(code, 1 if r.returncode else 0)
     if a.render:
+        import shutil
+        shutil.copytree(cache, os.path.join(tool, 'art', 'cache'), dirs_exist_ok=True)        # the copy's own cache: compose.py reads the pictures beside it
         for sc, fs in files.items():
             if not fs: continue
             out = os.path.join(os.path.abspath(a.render), name, f'{sc:g}'); os.makedirs(out, exist_ok=True)
