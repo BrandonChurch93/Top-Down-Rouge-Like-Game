@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
+import { dropAddresses } from '../lib/util.mjs';
 import { readFirstRun, FirstRunError } from '../lib/firstrun.mjs';
 
 const first = loadData('first-run.json');
@@ -17,7 +18,8 @@ const wherePath = 'pipeline/first-run.where.tsv';
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
 const lineCache = new Map();
 const planLine = (file, n) => {
-  if (!lineCache.has(file)) lineCache.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n'));
+  // The made data keeps the words of a link and drops its address; so does the plan line it is held against.
+  if (!lineCache.has(file)) lineCache.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n').map(dropAddresses));
   return lineCache.get(file)[n - 1];
 };
 

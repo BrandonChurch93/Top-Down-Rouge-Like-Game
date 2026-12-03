@@ -12,47 +12,47 @@
         [
           "Apple Developer Program",
           "99 USD a year",
-          "STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/)"
+          "STATED, read by me, Apple, Become a member"
         ],
         [
           "Google Play developer account",
           "US$25 once",
-          "STATED, read by me, [Google, Get started with Play Console](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en)"
+          "STATED, read by me, Google, Get started with Play Console"
         ],
         [
           "A company in Idaho, if he chooses one. Its form is his and a tax professional's; as an example, a limited liability company filed online",
           "US$100",
-          "STATED, read by me, [Idaho Secretary of State, Business Forms](https://sos.idaho.gov/business-forms/)"
+          "STATED, read by me, Idaho Secretary of State, Business Forms"
         ],
         [
           "The company's tax number (EIN)",
           "nothing",
-          "STATED, read by me, [IRS, Get an employer identification number](https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number)"
+          "STATED, read by me, IRS, Get an employer identification number"
         ],
         [
           "D-U-N-S number",
           "nothing; the faster service has a price that is UNKNOWN",
-          "STATED, read by me, [Dun & Bradstreet, Get a D-U-N-S Number](https://www.dnb.com/en-us/smb/duns/get-a-duns.html)"
+          "STATED, read by me, Dun & Bradstreet, Get a D-U-N-S Number"
         ],
         [
           "A .com web address",
           "11.81 dollars a year at one registrar",
-          "STATED, [Porkbun](https://porkbun.com/tld/com)"
+          "STATED, Porkbun"
         ],
         [
           "Hosting the privacy page, the support page and the ad file",
           "nothing beyond the address",
-          "STATED, read by me, [GitHub Docs, What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)"
+          "STATED, read by me, GitHub Docs, What is GitHub Pages?"
         ],
         [
           "ElevenLabs, the cheapest paid plan",
           "6 dollars a month billed monthly, with the first month at 1 dollar; 5 dollars a month billed yearly",
-          "STATED, read by the checker, [ElevenLabs, Pricing](https://elevenlabs.io/pricing)"
+          "STATED, read by the checker, ElevenLabs, Pricing"
         ],
         [
           "A US trademark application, if he files",
           "350 dollars for each class",
-          "STATED, [USPTO](https://www.uspto.gov/trademarks/basics/how-much-does-it-cost)"
+          "STATED, USPTO"
         ],
         [
           "A lawyer, if he asks one",
@@ -278,58 +278,58 @@
       "rows": [
         [
           "Apple: who can join",
-          "A person. A one person business with no registered company must join as a person (STATED, [Apple, Developer Account Help](https://developer.apple.com/help/account/membership/program-enrollment/))",
-          "A legal entity. Trade names are refused (STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/))"
+          "A person. A one person business with no registered company must join as a person (STATED, Apple, Developer Account Help)",
+          "A legal entity. Trade names are refused (STATED, read by me, Apple, Become a member)"
         ],
         [
           "Apple: what it needs",
-          "An Apple Account with two-factor authentication turned on (STATED, [Apple Developer Program](https://developer.apple.com/programs/enroll/)). His legal name and a street address; a P.O. box is refused (STATED, [Apple Developer Support](https://developer.apple.com/support/identity-verification/)). Apple may ask for a government ID (STATED, [Apple Developer Support](https://developer.apple.com/support/identity-verification/))",
-          "The same Apple Account. A D-U-N-S number, a working website on the company's own address, a work email at that address (STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/))"
+          "An Apple Account with two-factor authentication turned on (STATED, Apple Developer Program). His legal name and a street address; a P.O. box is refused (STATED, Apple Developer Support). Apple may ask for a government ID (STATED, Apple Developer Support)",
+          "The same Apple Account. A D-U-N-S number, a working website on the company's own address, a work email at that address (STATED, read by me, Apple, Become a member)"
         ],
         [
           "Apple: cost",
-          "99 USD a year (STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/))",
-          "99 USD a year (STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/))"
+          "99 USD a year (STATED, read by me, Apple, Become a member)",
+          "99 USD a year (STATED, read by me, Apple, Become a member)"
         ],
         [
           "Apple: wait",
-          "He can buy the membership at the time of enrolling (STATED, [Apple, Developer Account Help](https://developer.apple.com/help/account/membership/program-enrollment/))",
-          "He waits for Apple to verify the company first (STATED, [Apple, Developer Account Help](https://developer.apple.com/help/account/membership/program-enrollment/)). How long: UNKNOWN (looked on [Apple Developer Program](https://developer.apple.com/programs/enroll/))"
+          "He can buy the membership at the time of enrolling (STATED, Apple, Developer Account Help)",
+          "He waits for Apple to verify the company first (STATED, Apple, Developer Account Help). How long: UNKNOWN (looked on Apple Developer Program)"
         ],
         [
           "Apple: shown in public",
-          "His legal name as the seller (STATED, read by me, [Apple, Become a member](https://developer.apple.com/programs/enroll/)). In the European Union, if he is a trader: an address or P.O. box, a phone number and an email (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements))",
-          "The company's name. In the European Union, if a trader: the address tied to the D-U-N-S number, a phone and an email (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements))"
+          "His legal name as the seller (STATED, read by me, Apple, Become a member). In the European Union, if he is a trader: an address or P.O. box, a phone number and an email (STATED, Apple, App Store Connect Help)",
+          "The company's name. In the European Union, if a trader: the address tied to the D-U-N-S number, a phone and an email (STATED, Apple, App Store Connect Help)"
         ],
         [
           "Apple: changing later",
-          "A person's account can later be changed into a company's by contacting Apple (STATED, [Apple, Developer Account Help](https://developer.apple.com/help/account/membership/program-enrollment/))",
+          "A person's account can later be changed into a company's by contacting Apple (STATED, Apple, Developer Account Help)",
           ""
         ],
         [
           "Google Play: cost",
-          "US$25 once (STATED, read by me, [Google, Get started with Play Console](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en))",
-          "US$25 once (STATED, read by me, [Google, Get started with Play Console](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en))"
+          "US$25 once (STATED, read by me, Google, Get started with Play Console)",
+          "US$25 once (STATED, read by me, Google, Get started with Play Console)"
         ],
         [
           "Google Play: what it needs",
-          "A government ID and a card in the same legal name may be asked; a real Android phone must be proved (STATED, read by me, [Google, Get started with Play Console](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en))",
-          "A D-U-N-S number (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en)); a document check and a website check (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/10841920?hl=en))"
+          "A government ID and a card in the same legal name may be asked; a real Android phone must be proved (STATED, read by me, Google, Get started with Play Console)",
+          "A D-U-N-S number (STATED, Google, Play Console Help); a document check and a website check (STATED, Google, Play Console Help)"
         ],
         [
           "Google Play: before going public",
-          "A closed test with at least 12 testers opted in for 14 days in a row (STATED, read by me, [Google, App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)), then a review of about seven days or less (STATED, read by me, [Google, App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en))",
-          "The rule is written only for personal accounts. No page says in so many words that a company is free of it: UNKNOWN (looked on [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en))"
+          "A closed test with at least 12 testers opted in for 14 days in a row (STATED, read by me, Google, App testing requirements for new personal developer accounts), then a review of about seven days or less (STATED, read by me, Google, App testing requirements for new personal developer accounts)",
+          "The rule is written only for personal accounts. No page says in so many words that a company is free of it: UNKNOWN (looked on Google, Play Console Help)"
         ],
         [
           "Google Play: shown in public",
-          "His legal name, country and developer email; and Google's next sentence: `If you monetize on Google Play, Google displays your full address.` (STATED, read by me, [Google, Required information to create a Play Console developer account](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en)). From the first thing sold that is STATED; for an ad alone it is UNKNOWN (below). As a trader, from March 1, 2027, a phone number and an address, to users everywhere (STATED, read by me, [Google, Trader status declaration](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en))",
-          "The legal name, D-U-N-S number, legal address, developer email and developer phone (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en))"
+          "His legal name, country and developer email; and Google's next sentence: `If you monetize on Google Play, Google displays your full address.` (STATED, read by me, Google, Required information to create a Play Console developer account). From the first thing sold that is STATED; for an ad alone it is UNKNOWN (below). As a trader, from March 1, 2027, a phone number and an address, to users everywhere (STATED, read by me, Google, Trader status declaration)",
+          "The legal name, D-U-N-S number, legal address, developer email and developer phone (STATED, Google, Play Console Help)"
         ],
         [
           "Google Play: changing later",
-          "Google's sentence `This selection determines the verifications you're required to complete, and cannot be changed later.` (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en)) stands on a page for accounts created before September 2023 (STATED, read by the checker (CHECK4), [Google, Verifying your Play Console developer account (for accounts created before September, 2023)](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en)). For an account made today it is UNKNOWN. A second account costs US$25, and a game can be transferred to it; whether from a personal account to an organization's is UNKNOWN (STATED, read by the lead (P2C-158), [Google, Transfer apps to a different developer account](https://support.google.com/googleplay/android-developer/answer/6230247?hl=en))",
-          "The same sentence, on the same page (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/14177239?hl=en))"
+          "Google's sentence `This selection determines the verifications you're required to complete, and cannot be changed later.` (STATED, Google, Play Console Help) stands on a page for accounts created before September 2023 (STATED, read by the checker (CHECK4), Google, Verifying your Play Console developer account (for accounts created before September, 2023)). For an account made today it is UNKNOWN. A second account costs US$25, and a game can be transferred to it; whether from a personal account to an organization's is UNKNOWN (STATED, read by the lead (P2C-158), Google, Transfer apps to a different developer account)",
+          "The same sentence, on the same page (STATED, Google, Play Console Help)"
         ],
         [
           "Extra cost",
@@ -357,23 +357,23 @@
       "rows": [
         [
           "Inside testers",
-          "Up to 100 people who are users on the account. No review (STATED, [Apple, TestFlight](https://developer.apple.com/testflight/))",
-          "Internal testing: up to 100 testers, builds arrive within minutes (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en)), may skip review (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en))"
+          "Up to 100 people who are users on the account. No review (STATED, Apple, TestFlight)",
+          "Internal testing: up to 100 testers, builds arrive within minutes (STATED, Google, Play Console Help), may skip review (STATED, Google, Play Console Help)"
         ],
         [
           "Outside testers",
-          "Up to 10,000 people by email or public link (STATED, [Apple, TestFlight](https://developer.apple.com/testflight/)). The first build must pass a review (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview)); how long that takes is UNKNOWN (looked on [Apple, TestFlight](https://developer.apple.com/testflight/))",
-          "Closed test. On a personal account this is the test of 12 testers for 14 days (STATED, read by me, [Google, App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)). The privacy and content forms must be complete first (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en))"
+          "Up to 10,000 people by email or public link (STATED, Apple, TestFlight). The first build must pass a review (STATED, Apple, App Store Connect Help); how long that takes is UNKNOWN (looked on Apple, TestFlight)",
+          "Closed test. On a personal account this is the test of 12 testers for 14 days (STATED, read by me, Google, App testing requirements for new personal developer accounts). The privacy and content forms must be complete first (STATED, Google, Play Console Help)"
         ],
         [
           "How long a build lasts",
-          "90 days (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview))",
+          "90 days (STATED, Apple, App Store Connect Help)",
           "not stated on the pages read"
         ],
         [
           "What else",
           "",
-          "A person in the internal test cannot also be in the closed test (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en)). A report runs by itself on upload: Google installs the build on real devices and tries it for several minutes (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9842757?hl=en))"
+          "A person in the internal test cannot also be in the closed test (STATED, Google, Play Console Help). A report runs by itself on upload: Google installs the build on real devices and tries it for several minutes (STATED, Google, Play Console Help)"
         ]
       ],
       "section": [
@@ -392,42 +392,42 @@
         [
           "Apple, today",
           "Built with Xcode 26 or later",
-          "STATED, [Apple Developer News](https://developer.apple.com/news/upcoming-requirements/)"
+          "STATED, Apple Developer News"
         ],
         [
           "Apple, from April 2027 (no day given)",
           "Built with the iOS 27 tools; runs on iOS 15 or later",
-          "STATED, read by me, [Apple, Submitting](https://developer.apple.com/app-store/submitting/)"
+          "STATED, read by me, Apple, Submitting"
         ],
         [
           "Apple, from April 2027",
           "Screenshots for the folding iPhone with every submission",
-          "STATED, read by me, [Apple, Prepare and submit your apps for iPhone Duo](https://developer.apple.com/news/?id=kkphp5qo)"
+          "STATED, read by me, Apple, Prepare and submit your apps for iPhone Duo"
         ],
         [
           "Google, today",
           "A new app targets Android 16, API level 36",
-          "STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)"
+          "STATED, Google, Play Console Help"
         ],
         [
           "Google, from Feb 1, 2027",
           "16 KB memory pages, or the update is refused",
-          "STATED, [Android Developers](https://developer.android.com/guide/practices/page-sizes)"
+          "STATED, Android Developers"
         ],
         [
           "Google, from August 2027",
           "Targets Android 17, API level 37",
-          "STATED, read by me, [Android Developers, Elevating apps: new adaptive quality standards on Google Play](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards)"
+          "STATED, read by me, Android Developers, Elevating apps: new adaptive quality standards on Google Play"
         ],
         [
           "Google, from August 2027",
           "Games keep their state through folding, turning and resizing",
-          "STATED, read by me, [Android Developers, Elevating games: new large screens and foldables quality](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)"
+          "STATED, read by me, Android Developers, Elevating games: new large screens and foldables quality"
         ],
         [
           "The shell's floor today",
           "iOS 16 and Android 8 (Capacitor 9)",
-          "STATED, [Capacitor](https://capacitorjs.com/docs/ios), STATED, [Capacitor](https://capacitorjs.com/docs/android)"
+          "STATED, Capacitor, STATED, Capacitor"
         ]
       ],
       "section": [
@@ -445,98 +445,98 @@
       "rows": [
         [
           "Name",
-          "2 to 30 characters (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/)); one name, one app in each language (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app)). `Dusk Knight`",
-          "30 characters or less (STATED, read by me, [Google, Metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842?hl=en)); no emojis, no capitals for effect, no ranking or price words (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9898842?hl=en)). `Dusk Knight`"
+          "2 to 30 characters (STATED, Apple, App Store Connect Help); one name, one app in each language (STATED, Apple, App Store Connect Help). `Dusk Knight`",
+          "30 characters or less (STATED, read by me, Google, Metadata policy); no emojis, no capitals for effect, no ranking or price words (STATED, Google, Play Console Help). `Dusk Knight`"
         ],
         [
           "Short line",
-          "Subtitle, at most 30 characters (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/))",
-          "Short description, required, at most 80 characters (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en))"
+          "Subtitle, at most 30 characters (STATED, Apple, App Store Connect Help)",
+          "Short description, required, at most 80 characters (STATED, read by me, Google, Add preview assets to showcase your app)"
         ],
         [
           "Description",
-          "At most 4000 characters, plain text (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information))",
-          "At most 4,000 characters (STATED, read by me, [Google, Best practices for your store listing](https://support.google.com/googleplay/android-developer/answer/13393723?hl=en))"
+          "At most 4000 characters, plain text (STATED, Apple, App Store Connect Help)",
+          "At most 4,000 characters (STATED, read by me, Google, Best practices for your store listing)"
         ],
         [
           "Keywords or tags",
-          "Keywords, 100 bytes, no names of other apps or companies (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information))",
-          "At most five tags (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859673?hl=en))"
+          "Keywords, 100 bytes, no names of other apps or companies (STATED, Apple, App Store Connect Help)",
+          "At most five tags (STATED, Google, Play Console Help)"
         ],
         [
           "Category",
-          "A main and a second category, and up to two game subcategories (STATED, [Apple, App Store pages for developers](https://developer.apple.com/app-store/categories/)). Vampire Survivors is Games with Casual and Action (MEASURED by `apple_store_researcher`, [Apple, iTunes Search](https://itunes.apple.com/search?term=vampire+survivors&entity=software&country=us&limit=2))",
+          "A main and a second category, and up to two game subcategories (STATED, Apple, App Store pages for developers). Vampire Survivors is Games with Casual and Action (MEASURED by `apple_store_researcher`, Apple, iTunes Search)",
           "Chosen in the Console; the list was not read: UNKNOWN"
         ],
         [
           "Age rating",
-          "A questionnaire. Frequent cartoon or fantasy violence, or frequent weapons, gives 13+ (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/age-ratings-values-and-definitions)); swords count as weapons (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/age-ratings-values-and-definitions)). 13+ is expected (S20): Vampire Survivors is 13+ on the App Store (STATED, [App Store](https://apps.apple.com/us/app/vampire-survivors/id6444525702)). New questions must be answered by Jan 12, 2027 (STATED, [Apple Developer News](https://developer.apple.com/news/?id=yxkh08us))",
-          "A questionnaire in the Console; wrong answers may get the app removed or suspended (STATED, read by the checker, [Google, Content ratings](https://support.google.com/googleplay/android-developer/answer/188189?hl=en)). The exact questions are not on a public page: UNKNOWN (looked on [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/188189?hl=en))"
+          "A questionnaire. Frequent cartoon or fantasy violence, or frequent weapons, gives 13+ (STATED, Apple, App Store Connect Help); swords count as weapons (STATED, Apple, App Store Connect Help). 13+ is expected (S20): Vampire Survivors is 13+ on the App Store (STATED, App Store). New questions must be answered by Jan 12, 2027 (STATED, Apple Developer News)",
+          "A questionnaire in the Console; wrong answers may get the app removed or suspended (STATED, read by the checker, Google, Content ratings). The exact questions are not on a public page: UNKNOWN (looked on Google, Play Console Help)"
         ],
         [
           "Audience",
-          "Never Made for Kids: once approved there an app can never leave (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/))",
-          "Age groups 13 and up only. If any chosen group includes children, the Families policy applies (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9867159?hl=en)); ages 13 to 15 may count as children in some places (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9867159?hl=en))"
+          "Never Made for Kids: once approved there an app can never leave (STATED, Apple, App Store Connect Help)",
+          "Age groups 13 and up only. If any chosen group includes children, the Families policy applies (STATED, Google, Play Console Help); ages 13 to 15 may count as children in some places (STATED, Google, Play Console Help)"
         ],
         [
           "Privacy answers",
-          "Required for every new app and must cover partners' code (STATED, [Apple, App Store pages for developers](https://developer.apple.com/app-store/app-privacy-details/)). 1.0: collects no data (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy))",
-          "The Data safety form, required from the closed test on (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)). 1.0: collects nothing"
+          "Required for every new app and must cover partners' code (STATED, Apple, App Store pages for developers). 1.0: collects no data (STATED, Apple, App Store Connect Help)",
+          "The Data safety form, required from the closed test on (STATED, Google, Play Console Help). 1.0: collects nothing"
         ],
         [
           "Privacy answers at 1.1",
-          "What the ad network's code collects (STATED, [Apple, App Store pages for developers](https://developer.apple.com/app-store/app-privacy-details/)), answered from the ad kit's own data disclosure page (STATED, read by the checker, [Google AdMob for developers, data disclosure for iOS](https://developers.google.com/admob/ios/privacy/data-disclosure))",
-          "What the ad code collects (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)), answered from the ad kit's own data disclosure page (STATED, [Google AdMob for developers](https://developers.google.com/admob/android/privacy/play-data-disclosure)); the ads declaration, which puts a Contains ads label on the listing (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en))"
+          "What the ad network's code collects (STATED, Apple, App Store pages for developers), answered from the ad kit's own data disclosure page (STATED, read by the checker, Google AdMob for developers, data disclosure for iOS)",
+          "What the ad code collects (STATED, Google, Play Console Help), answered from the ad kit's own data disclosure page (STATED, Google AdMob for developers); the ads declaration, which puts a Contains ads label on the listing (STATED, Google, Play Console Help)"
         ],
         [
           "Privacy policy",
-          "A web address, required (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/)), and reachable inside the game (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
-          "A public web address, not a PDF (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9888076?hl=en)), required even if nothing is collected, and inside the app (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9888076?hl=en)). It names the developer shown in the listing (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9888076?hl=en))"
+          "A web address, required (STATED, Apple, App Store Connect Help), and reachable inside the game (STATED, read by me, Apple, App Review Guidelines)",
+          "A public web address, not a PDF (STATED, Google, Play Console Help), required even if nothing is collected, and inside the app (STATED, Google, Play Console Help). It names the developer shown in the listing (STATED, Google, Play Console Help)"
         ],
         [
           "Support",
-          "A support web address, required. It `must lead to actual contact information (legal address, email address, telephone number), as may be required by local law` (STATED, read by me, [Apple, Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information))",
-          "A contact email, shown on the store page (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/113477))"
+          "A support web address, required. It `must lead to actual contact information (legal address, email address, telephone number), as may be required by local law` (STATED, read by me, Apple, Platform version information)",
+          "A contact email, shown on the store page (STATED, Google, Play Console Help)"
         ],
         [
           "Copyright",
-          "A line with the owner's name (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information))",
+          "A line with the owner's name (STATED, Apple, App Store Connect Help)",
           "not asked as a field on the pages read"
         ],
         [
           "Icon",
-          "1024 by 1024 px, square; the system rounds the corners (STATED, [Apple Developer](https://developer.apple.com/design/human-interface-guidelines/app-icons))",
-          "512 by 512 px, 32-bit PNG, at most 1024 KB (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en))"
+          "1024 by 1024 px, square; the system rounds the corners (STATED, Apple Developer)",
+          "512 by 512 px, 32-bit PNG, at most 1024 KB (STATED, read by me, Google, Add preview assets to showcase your app)"
         ],
         [
           "Wide picture",
           "not asked",
-          "Feature graphic, 1024 by 500 px, no transparency (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en))"
+          "Feature graphic, 1024 by 500 px, no transparency (STATED, read by me, Google, Add preview assets to showcase your app)"
         ],
         [
           "Phone pictures",
-          "1 to 10 for each device size. Required by the page's list: at least one for iPhone with Dynamic Island (medium display), 1179 by 2556 or 1206 by 2622 px (STATED, read by me, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications)). The page's table also marks iPhone with Face ID (large display) as required where none is given for iPhone with Dynamic Island (large display), whose sizes include 1290 by 2796 px (STATED, read by me, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications)). The plan captures both: 1179 by 2556 px and 1290 by 2796 px. No transparency (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications))",
-          "To publish: 2 to 8, each side 320 to 3,840 px (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)), the long side at most 2.3 times the short (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)). To be eligible for Google Play's recommendations, a game gives at least three of real play at 9:16, 1080 by 1920 px or more, or three at 16:9, 1920 by 1080 px or more (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)). The plan captures Google Play's own upright set (below)"
+          "1 to 10 for each device size. Required by the page's list: at least one for iPhone with Dynamic Island (medium display), 1179 by 2556 or 1206 by 2622 px (STATED, read by me, Apple, Screenshot specifications). The page's table also marks iPhone with Face ID (large display) as required where none is given for iPhone with Dynamic Island (large display), whose sizes include 1290 by 2796 px (STATED, read by me, Apple, Screenshot specifications). The plan captures both: 1179 by 2556 px and 1290 by 2796 px. No transparency (STATED, Apple, App Store Connect Help)",
+          "To publish: 2 to 8, each side 320 to 3,840 px (STATED, read by me, Google, Add preview assets to showcase your app), the long side at most 2.3 times the short (STATED, read by me, Google, Add preview assets to showcase your app). To be eligible for Google Play's recommendations, a game gives at least three of real play at 9:16, 1080 by 1920 px or more, or three at 16:9, 1920 by 1080 px or more (STATED, read by me, Google, Add preview assets to showcase your app). The plan captures Google Play's own upright set (below)"
         ],
         [
           "Tablet pictures",
-          "At least one for the iPad 13-inch display, required if the app runs on iPad. The page gives 2064 by 2752 px upright and 2752 by 2064 px sideways, and also 2048 by 2732 and 2732 by 2048 px (STATED, read by me, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications)). The plan captures sideways, 2752 by 2064 px",
-          "At least 4, each side 1,080 to 7,680 px, at 16:9 for sideways pictures (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)). The plan's are sideways"
+          "At least one for the iPad 13-inch display, required if the app runs on iPad. The page gives 2064 by 2752 px upright and 2752 by 2064 px sideways, and also 2048 by 2732 and 2732 by 2048 px (STATED, read by me, Apple, Screenshot specifications). The plan captures sideways, 2752 by 2064 px",
+          "At least 4, each side 1,080 to 7,680 px, at 16:9 for sideways pictures (STATED, read by me, Google, Add preview assets to showcase your app). The plan's are sideways"
         ],
         [
           "Folding phone pictures",
-          "From April 2027: 1398 by 2034 px for the outer display, 2007 by 2853 px for the inner display, each listed the other way up too (STATED, read by me, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications))",
-          "From April 2027: at least 3 (STATED, read by me, [Android Developers, Elevating games: new large screens and foldables quality](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)). The form takes 3 to 8, each side 960 to 3,840 px: one at 1:1, one at 4:3 or 3:4, one at 16:10 or 10:16 (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en))"
+          "From April 2027: 1398 by 2034 px for the outer display, 2007 by 2853 px for the inner display, each listed the other way up too (STATED, read by me, Apple, Screenshot specifications)",
+          "From April 2027: at least 3 (STATED, read by me, Android Developers, Elevating games: new large screens and foldables quality). The form takes 3 to 8, each side 960 to 3,840 px: one at 1:1, one at 4:3 or 3:4, one at 16:10 or 10:16 (STATED, read by me, Google, Add preview assets to showcase your app)"
         ],
         [
           "Film",
-          "App preview: up to three per size, 15 to 30 seconds, at most 500 MB and 30 pictures a second (STATED, read by me, [Apple, App preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications)); iPhone 886 by 1920 px upright (STATED, read by me, [Apple, App preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications))",
-          "One YouTube address, public or unlisted, ads off (STATED, read by me, [Google, Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en)); only the first 30 seconds play by themselves (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en))"
+          "App preview: up to three per size, 15 to 30 seconds, at most 500 MB and 30 pictures a second (STATED, read by me, Apple, App preview specifications); iPhone 886 by 1920 px upright (STATED, read by me, Apple, App preview specifications)",
+          "One YouTube address, public or unlisted, ads off (STATED, read by me, Google, Add preview assets to showcase your app); only the first 30 seconds play by themselves (STATED, Google, Play Console Help)"
         ],
         [
           "Notes to the reviewer",
-          "Up to 4000 bytes (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information))",
-          "none; sign in details only where parts are locked (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en))"
+          "Up to 4000 bytes (STATED, Apple, App Store Connect Help)",
+          "none; sign in details only where parts are locked (STATED, Google, Play Console Help)"
         ]
       ],
       "section": [
@@ -555,27 +555,27 @@
         [
           "Apple",
           "A submission",
-          "`typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours` (STATED, read by me, [Apple, App Review](https://developer.apple.com/distribute/app-review/))"
+          "`typically reviewing at least 50% of submissions in less than 24 hours and 90% in less than 48 hours` (STATED, read by me, Apple, App Review)"
         ],
         [
           "Apple",
           "The first build for outside testers",
-          "UNKNOWN (looked on [Apple, TestFlight](https://developer.apple.com/testflight/))"
+          "UNKNOWN (looked on Apple, TestFlight)"
         ],
         [
           "Google",
           "The request of a personal account to go public",
-          "`Review usually takes seven days or less, but can occasionally take longer.` (STATED, read by me, [Google, App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en))"
+          "`Review usually takes seven days or less, but can occasionally take longer.` (STATED, read by me, Google, App testing requirements for new personal developer accounts)"
         ],
         [
           "Google",
           "An app or update",
-          "`review times of up to seven days or longer in exceptional cases`, for certain accounts (STATED, read by me, [Google, Publish your app](https://support.google.com/googleplay/android-developer/answer/9859751?hl=en))"
+          "`review times of up to seven days or longer in exceptional cases`, for certain accounts (STATED, read by me, Google, Publish your app)"
         ],
         [
           "The ad network",
           "The published app",
-          "`Reviews typically take 2-3 days, but in some cases we may require more time` (STATED, read by me, [Google AdMob, About app readiness](https://support.google.com/admob/answer/10564477?hl=en))"
+          "`Reviews typically take 2-3 days, but in some cases we may require more time` (STATED, read by me, Google AdMob, About app readiness)"
         ]
       ],
       "section": [
@@ -593,122 +593,122 @@
       "rows": [
         [
           "Apple 4.2, Minimum Functionality",
-          "`Your app should include features, content, and UI that elevate it beyond a repackaged website.` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "`Your app should include features, content, and UI that elevate it beyond a repackaged website.` (STATED, read by me, Apple, App Review Guidelines)",
           "The whole game is inside the app and plays with no network. It is not a site in a frame: no address bar, no links out except Settings rows, Back and haptics by the phone, saving in the phone's own storage. The notes to the reviewer say so"
         ],
         [
           "Apple 2.5.2",
-          "`Apps should be self-contained in their bundles` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "`Apps should be self-contained in their bundles` (STATED, read by me, Apple, App Review Guidelines)",
           "Every file ships in the app. No code is downloaded. No live update service is used"
         ],
         [
           "Apple 2.5.6",
-          "Web content in an app must use Apple's own WebKit (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Web content in an app must use Apple's own WebKit (STATED, Apple, App Review Guidelines)",
           "Capacitor uses Apple's web view"
         ],
         [
           "Apple 2.5.19 (the number as the page gives it)",
-          "`Don’t include any hidden, dormant, or undocumented features in your app` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
-          "1.0 carries no ad code and no purchase code and reads no remote switch (section 4, the paragraph on seams). The notes for review of 1.0 say that the game holds no ads and no purchases. Each new feature of a later build is named in its notes (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))"
+          "`Don’t include any hidden, dormant, or undocumented features in your app` (STATED, read by me, Apple, App Review Guidelines)",
+          "1.0 carries no ad code and no purchase code and reads no remote switch (section 4, the paragraph on seams). The notes for review of 1.0 say that the game holds no ads and no purchases. Each new feature of a later build is named in its notes (STATED, Apple, App Review Guidelines)"
         ],
         [
           "Apple 2.1(a), App Completeness",
-          "Final versions, working links, no placeholder, tested on device (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Final versions, working links, no placeholder, tested on device (STATED, read by me, Apple, App Review Guidelines)",
           "The privacy and support pages are live before the first test build. The measurement of section 5 and the test builds come first"
         ],
         [
           "Apple 2.4.2",
-          "No excessive heat or battery drain (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "No excessive heat or battery drain (STATED, Apple, App Review Guidelines)",
           "The pass line of section 5 names heat"
         ],
         [
           "Apple 4.1, Copycats",
-          "`Don’t simply copy the latest popular app on the App Store` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "`Don’t simply copy the latest popular app on the App Store` (STATED, read by me, Apple, App Review Guidelines)",
           "The game has its own name, look, mount and lands. No other game's name stands in the name, icon or keywords"
         ],
         [
           "Apple 4.3(b), Spam",
-          "`Don’t submit apps that are indistinguishable from what's already widely available.` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "`Don’t submit apps that are indistinguishable from what's already widely available.` (STATED, read by me, Apple, App Review Guidelines)",
           "The listing's first pictures show what is its own: the rider and the mount"
         ],
         [
           "Apple 5.2.1",
-          "Sent in by whoever `owns or has licensed the intellectual property` (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Sent in by whoever `owns or has licensed the intellectual property` (STATED, read by me, Apple, App Review Guidelines)",
           "Section 7: the employer's answer in writing and the ledger of rights"
         ],
         [
           "Apple 2.3.3, 2.3.8, 2.3.10",
-          "Screenshots show the app in use; 4+ pictures; no other platforms (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Screenshots show the app in use; 4+ pictures; no other platforms (STATED, read by me, Apple, App Review Guidelines)",
           "Section 9"
         ],
         [
           "Apple 1.1.2",
-          "No realistic killing or torture; enemies may not be a real group (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "No realistic killing or torture; enemies may not be a real group (STATED, Apple, App Review Guidelines)",
           "The enemies are made up creatures of a made up land, not a real group of people"
         ],
         [
           "Apple 5.1.1(i)",
-          "A privacy policy link in the listing and inside the app (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "A privacy policy link in the listing and inside the app (STATED, read by me, Apple, App Review Guidelines)",
           "The `Privacy policy` row of section 16"
         ],
         [
           "Apple 5.1.4",
-          "An app outside the Kids Category may not suggest children are its main audience (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "An app outside the Kids Category may not suggest children are its main audience (STATED, Apple, App Review Guidelines)",
           "The audience is 13 and up (S20)"
         ],
         [
           "Apple 4.2.3",
-          "A first launch download must be announced with its size (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "A first launch download must be announced with its size (STATED, Apple, App Review Guidelines)",
           "There is none"
         ],
         [
           "Apple 2.5.18, from 1.1",
-          "Ads fit the age rating, can be closed, and can be reported (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Ads fit the age rating, can be closed, and can be reported (STATED, read by me, Apple, App Review Guidelines)",
           "Section 11; the `Report an ad` row"
         ],
         [
           "Apple 3.2.2, from 1.1",
-          "A reward for watching an ad is allowed; an app made mainly for ads is not (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "A reward for watching an ad is allowed; an app made mainly for ads is not (STATED, read by me, Apple, App Review Guidelines)",
           "One ad a run at most, only by the player's press"
         ],
         [
           "Apple 5.1.2(i), from 1.1",
-          "Tracking needs permission, and nothing may depend on allowing it (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
+          "Tracking needs permission, and nothing may depend on allowing it (STATED, read by me, Apple, App Review Guidelines)",
           "No tracking and no advertising identifier (S12)"
         ],
         [
           "Google, web views",
-          "An app whose main purpose is a web view of a website is not allowed without the owner's permission (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9899034?hl=en))",
+          "An app whose main purpose is a web view of a website is not allowed without the owner's permission (STATED, Google, Play Console Help)",
           "The game is his own and is bundled, not a site"
         ],
         [
           "Google, code",
-          "No executable code from outside Google Play; JavaScript in a web view is exempt (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9888379?hl=en))",
+          "No executable code from outside Google Play; JavaScript in a web view is exempt (STATED, Google, Play Console Help)",
           "Nothing is downloaded"
         ],
         [
           "Google, quality",
-          "Apps that crash or give a poor experience are not allowed (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9898783?hl=en))",
+          "Apps that crash or give a poor experience are not allowed (STATED, Google, Play Console Help)",
           "Sections 5 and 8; the report on upload"
         ],
         [
           "Google, names",
-          "Titles and icons so close to existing products that users may be misled are forbidden (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9888374?hl=en))",
+          "Titles and icons so close to existing products that users may be misled are forbidden (STATED, Google, Play Console Help)",
           "Section 7, the name"
         ],
         [
           "Google, violence",
-          "Fictional violence in a game is generally allowed; gratuitous violence is not (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9878810?hl=en))",
+          "Fictional violence in a game is generally allowed; gratuitous violence is not (STATED, Google, Play Console Help)",
           "The fighting is fantasy fighting; the rating forms are answered as the game is"
         ],
         [
           "Google, ads, from 1.1",
-          "Full screen ads that appear unexpectedly are forbidden (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9857753?hl=en)); ads the player chooses are outside that rule (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/12271244?hl=en))",
+          "Full screen ads that appear unexpectedly are forbidden (STATED, Google, Play Console Help); ads the player chooses are outside that rule (STATED, Google, Play Console Help)",
           "The ad plays only after the press"
         ],
         [
           "Google, children",
-          "A listing that looks made for children when it says it is not may be rejected (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9867159?hl=en))",
+          "A listing that looks made for children when it says it is not may be rejected (STATED, Google, Play Console Help)",
           "Section 9, audience"
         ]
       ],
@@ -844,48 +844,48 @@
       "rows": [
         [
           "Agreement",
-          "The Paid Apps Agreement; without it the app can only be free (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements), STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-app-pricing/set-a-price)). It must be active even to test a purchase in the sandbox: `The agreement must be Active to test In-App Purchases in the sandbox environment.` (STATED, read by me, [Apple, App Store Connect Help: Overview for configuring In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases))",
-          "A payments profile, which is the merchant account (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en), STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/3092739?hl=en)). A Console and a payments profile can be linked once only and never unlinked (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/3092739?hl=en))"
+          "The Paid Apps Agreement; without it the app can only be free (STATED, Apple, App Store Connect Help, STATED, Apple, App Store Connect Help). It must be active even to test a purchase in the sandbox: `The agreement must be Active to test In-App Purchases in the sandbox environment.` (STATED, read by me, Apple, App Store Connect Help: Overview for configuring In-App Purchases)",
+          "A payments profile, which is the merchant account (STATED, Google, Play Console Help, STATED, Google, Play Console Help). A Console and a payments profile can be linked once only and never unlinked (STATED, Google, Play Console Help)"
         ],
         [
           "Tax form",
-          "A US developer fills in a W-9, after the agreement (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-tax-information/provide-tax-information))",
-          "A W-9 inside the payments profile (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/7163598?hl=en))"
+          "A US developer fills in a W-9, after the agreement (STATED, Apple, App Store Connect Help)",
+          "A W-9 inside the payments profile (STATED, Google, Play Console Help)"
         ],
         [
           "Bank",
-          "Bank details, after the tax forms (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-banking-information/enter-banking-information))",
-          "In the payments profile (STATED, [Google Play](https://play.google.com/about/developer-distribution-agreement.html))"
+          "Bank details, after the tax forms (STATED, Apple, App Store Connect Help)",
+          "In the payments profile (STATED, Google Play)"
         ],
         [
           "The kind of product",
-          "A pack bought once and kept is a Non-Consumable (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/in-app-purchase-types))",
-          "A one-time product of the non-consumable kind (STATED, read by me, [Android Developers: One-time products](https://developer.android.com/google/play/billing/one-time-products); STATED, read by me, [Google, Play Console Help: Understand product types and catalog considerations](https://support.google.com/googleplay/android-developer/answer/16431770?hl=en)). Its older name is in-app product (STATED, read by me, [Google, Play Console Help: Overview of one-time products](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en))"
+          "A pack bought once and kept is a Non-Consumable (STATED, Apple, App Store Connect Help)",
+          "A one-time product of the non-consumable kind (STATED, read by me, Android Developers: One-time products; STATED, read by me, Google, Play Console Help: Understand product types and catalog considerations). Its older name is in-app product (STATED, read by me, Google, Play Console Help: Overview of one-time products)"
         ],
         [
           "The store's own purchase system",
-          "Required to unlock content in the app (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
-          "Required for digital goods (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en)); in the US not while a court order stands (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/15582165?hl=en)). Play Billing Library version 8 or later (STATED, [Android Developers](https://developer.android.com/google/play/billing/deprecation-faq)); the newest is 9.1.0 (STATED, read by me, [Android Developers: Google Play Billing Library release notes](https://developer.android.com/google/play/billing/release-notes))"
+          "Required to unlock content in the app (STATED, read by me, Apple, App Review Guidelines)",
+          "Required for digital goods (STATED, Google, Play Console Help); in the US not while a court order stands (STATED, Google, Play Console Help). Play Billing Library version 8 or later (STATED, Android Developers); the newest is 9.1.0 (STATED, read by me, Android Developers: Google Play Billing Library release notes)"
         ],
         [
           "Restoring",
-          "Lasting purchases must be restorable (STATED, read by me, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)); Apple requires a restore mechanism (STATED, [Apple Developer](https://developer.apple.com/in-app-purchase/)); the store returns every such purchase the account owns (STATED, [Apple Developer Documentation](https://developer.apple.com/documentation/storekit/transaction/currententitlements))",
-          "The billing code can list what the account owns (STATED, [Android Developers](https://developer.android.com/google/play/billing/integrate)). A purchase not acknowledged within three days is refunded (STATED, [Android Developers](https://developer.android.com/google/play/billing/integrate)). Whether Google asks for a restore control is UNKNOWN (looked on [Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+          "Lasting purchases must be restorable (STATED, read by me, Apple, App Review Guidelines); Apple requires a restore mechanism (STATED, Apple Developer); the store returns every such purchase the account owns (STATED, Apple Developer Documentation)",
+          "The billing code can list what the account owns (STATED, Android Developers). A purchase not acknowledged within three days is refunded (STATED, Android Developers). Whether Google asks for a restore control is UNKNOWN (looked on Integrate the Google Play Billing Library into your app)"
         ],
         [
           "The store's share",
-          "15 percent in the Small Business Program, which must be applied for (STATED, [Apple, App Store pages for developers](https://developer.apple.com/app-store/small-business-program/))",
-          "10% service fee plus 5% billing fee on the first 1 million US dollars a year, where it has rolled out (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/112622?hl=en))"
+          "15 percent in the Small Business Program, which must be applied for (STATED, Apple, App Store pages for developers)",
+          "10% service fee plus 5% billing fee on the first 1 million US dollars a year, where it has rolled out (STATED, Google, Play Console Help)"
         ],
         [
           "Random items",
-          "Odds shown before purchase (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
-          "Odds shown before purchase (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en))"
+          "Odds shown before purchase (STATED, Apple, App Review Guidelines)",
+          "Odds shown before purchase (STATED, Google, Play Console Help)"
         ],
         [
           "Review",
-          "Purchases must be complete and visible to the reviewer (STATED, [Apple, App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/))",
-          "Support answers expected within three business days (STATED, [Google, Play Console Help](https://support.google.com/googleplay/android-developer/answer/113477))"
+          "Purchases must be complete and visible to the reviewer (STATED, Apple, App Review Guidelines)",
+          "Support answers expected within three business days (STATED, Google, Play Console Help)"
         ],
         [
           "In the game",
@@ -908,48 +908,48 @@
       "rows": [
         [
           "The product",
-          "An In-App Purchase of the Non-Consumable type (STATED, [Apple, App Store Connect Help](https://developer.apple.com/help/app-store-connect/reference/in-app-purchase-types))",
-          "A one-time product (STATED, read by me, [Android Developers: One-time products](https://developer.android.com/google/play/billing/one-time-products))"
+          "An In-App Purchase of the Non-Consumable type (STATED, Apple, App Store Connect Help)",
+          "A one-time product (STATED, read by me, Android Developers: One-time products)"
         ],
         [
           "A name for his own lists",
-          "The reference name, up to 64 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information))",
+          "The reference name, up to 64 characters (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information)",
           "none read"
         ],
         [
           "Product id",
-          "Letters, numbers, hyphens, periods and underscores, up to 100 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). It cannot be edited afterwards (STATED, read by me, [Apple, App Store Connect Help: View and edit In-App Purchase information](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/view-and-edit-in-app-purchase-information))",
-          "`Product IDs must start with a number or lowercase letter and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.).` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). It cannot be changed or used again (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "Letters, numbers, hyphens, periods and underscores, up to 100 characters (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information). It cannot be edited afterwards (STATED, read by me, Apple, App Store Connect Help: View and edit In-App Purchase information)",
+          "`Product IDs must start with a number or lowercase letter and can contain numbers (0-9), lowercase letters (a-z), underscores (_), and periods (.).` (STATED, read by me, Google, Play Console Help: Create an in-app product). It cannot be changed or used again (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "Name shown to players",
-          "The display name, 2 to 30 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information))",
-          "The title, up to 55 characters, 25 advised (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "The display name, 2 to 30 characters (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information)",
+          "The title, up to 55 characters, 25 advised (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "Description",
-          "45 characters at most (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information))",
-          "Up to 200 characters (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "45 characters at most (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information)",
+          "Up to 200 characters (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "Picture",
           "A picture for review only (below)",
-          "A product icon: `Your product icon is shown on your store listing and during the purchase flow.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). Its size is `512 x 512 pixels` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)), a 32-bit PNG of up to 1 MB, with no text, promotion or branding in it. Whether a product must have one is UNKNOWN (not said in the sentences read)"
+          "A product icon: `Your product icon is shown on your store listing and during the purchase flow.` (STATED, read by me, Google, Play Console Help: Create an in-app product). Its size is `512 x 512 pixels` (STATED, read by me, Google, Play Console Help: Create an in-app product), a 32-bit PNG of up to 1 MB, with no text, promotion or branding in it. Whether a product must have one is UNKNOWN (not said in the sentences read)"
         ],
         [
           "How many at once",
           "not a setting of this type",
-          "The page offers `Allow multi-quantity checkout for this product.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)). It stays off: a pack is bought once"
+          "The page offers `Allow multi-quantity checkout for this product.` (STATED, read by me, Google, Play Console Help: Create an in-app product). It stays off: a pack is bought once"
         ],
         [
           "Putting it on offer",
           "With a version of the app (below)",
-          "`Save your changes and click Activate to make your in-app product available to users.` (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "`Save your changes and click Activate to make your in-app product available to users.` (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "How many products",
-          "Up to 10,000 for an app (STATED, read by me, [Apple, App Store Connect Help: Overview for configuring In-App Purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases))",
-          "1,000 for an app by default (STATED, read by me, [Google, Play Console Help: Understand product types and catalog considerations](https://support.google.com/googleplay/android-developer/answer/16431770?hl=en))"
+          "Up to 10,000 for an app (STATED, read by me, Apple, App Store Connect Help: Overview for configuring In-App Purchases)",
+          "1,000 for an app by default (STATED, read by me, Google, Play Console Help: Understand product types and catalog considerations)"
         ]
       ],
       "section": [
@@ -970,97 +970,97 @@
           "Dec 2, 2026",
           "The CocoaPods index is expected to go read only",
           "The store build: Capacitor 9 no longer uses it",
-          "STATED, [Ionic](https://ionic.io/blog/capacitor-9-now-generally-available)"
+          "STATED, Ionic"
         ],
         [
           "Jan 12, 2027",
           "Apple's new age questions must be answered for every app",
           "The App Store listing, if the app record exists by then",
-          "STATED, [Apple Developer News](https://developer.apple.com/news/?id=yxkh08us)"
+          "STATED, Apple Developer News"
         ],
         [
           "January 2027",
           "Android developer verification starts its worldwide roll out",
           "The Google Play account; registered through Play Console. The test build of section 3: adb stays as it is",
-          "STATED, [Android Developers](https://developer.android.com/blog/posts/android-developer-verification-2027), STATED, read by `google_play_researcher` (LOOKUP-6), [Android developer verification, Frequently asked questions](https://developer.android.com/developer-verification/guides/faq)"
+          "STATED, Android Developers, STATED, read by `google_play_researcher` (LOOKUP-6), Android developer verification, Frequently asked questions"
         ],
         [
           "Feb 1, 2027",
           "Google's trader declaration must be completed",
           "The Google Play account, if it exists by then",
-          "STATED, read by me, [Google, Trader status declaration](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en)"
+          "STATED, read by me, Google, Trader status declaration"
         ],
         [
           "Feb 1, 2027",
           "Google Play refuses updates without 16 KB memory pages",
           "The store build and its plugins",
-          "STATED, [Android Developers](https://developer.android.com/guide/practices/page-sizes)"
+          "STATED, Android Developers"
         ],
         [
           "February 2027",
           "Google Play requires code optimisation for larger apps, by Capacitor's words",
           "The store build",
-          "STATED, [Capacitor](https://capacitorjs.com/docs/updating/9-0)"
+          "STATED, Capacitor"
         ],
         [
           "March 1, 2027",
           "A trader's contact details are shown to Google Play users everywhere",
           "Own name or company (section 6)",
-          "STATED, read by me, [Google, Trader status declaration](https://support.google.com/googleplay/android-developer/answer/17594752?hl=en)"
+          "STATED, read by me, Google, Trader status declaration"
         ],
         [
           "March 1, 2027",
           "Android developer verification `will be in effect`; the day for a phone in the United States is UNKNOWN",
           "The test build of section 3: a downloaded file is then blocked unless the phone's advanced flow is on; adb stays",
-          "STATED, read by `google_play_researcher` (LOOKUP-6), [Android developer verification, Resources for app distributors](https://developer.android.com/developer-verification/guides/distributor-resources), STATED, read by `google_play_researcher` (LOOKUP-6), [Android developer verification, Frequently asked questions](https://developer.android.com/developer-verification/guides/faq)"
+          "STATED, read by `google_play_researcher` (LOOKUP-6), Android developer verification, Resources for app distributors, STATED, read by `google_play_researcher` (LOOKUP-6), Android developer verification, Frequently asked questions"
         ],
         [
           "April 2027 (no day given)",
           "Apple: built with the iOS 27 tools",
           "The Mac and Xcode",
-          "STATED, read by me, [Apple, Submitting](https://developer.apple.com/app-store/submitting/)"
+          "STATED, read by me, Apple, Submitting"
         ],
         [
           "April 2027",
           "Apple: screenshots for the folding iPhone",
           "The listing",
-          "STATED, read by me, [Apple, Prepare and submit your apps for iPhone Duo](https://developer.apple.com/news/?id=kkphp5qo), STATED, read by me, [Apple, Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications)"
+          "STATED, read by me, Apple, Prepare and submit your apps for iPhone Duo, STATED, read by me, Apple, Screenshot specifications"
         ],
         [
           "April 2027",
           "Google Play: at least 3 screenshots of a folding phone for games",
           "The listing",
-          "STATED, read by me, [Android Developers, Elevating games: new large screens and foldables quality](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)"
+          "STATED, read by me, Android Developers, Elevating games: new large screens and foldables quality"
         ],
         [
           "May 30, 2027",
           "Capacitor 8's maintenance ends",
           "The shell's version rule",
-          "STATED, [Capacitor](https://capacitorjs.com/docs/main/reference/support-policy)"
+          "STATED, Capacitor"
         ],
         [
           "June 16, 2027",
           "dusknight.com (one k) is registered to another party until this day",
           "The name; nothing to do",
-          "MEASURED by `rights_and_name_researcher`, [Verisign, domain record](https://rdap.verisign.com/com/v1/domain/dusknight.com)"
+          "MEASURED by `rights_and_name_researcher`, Verisign, domain record"
         ],
         [
           "August 2027",
           "Google Play: games keep their state through folding, turning and resizing",
           "The window rule",
-          "STATED, read by me, [Android Developers, Elevating games: new large screens and foldables quality](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play)"
+          "STATED, read by me, Android Developers, Elevating games: new large screens and foldables quality"
         ],
         [
           "August 2027",
           "Google Play: new and updated apps target Android 17, API level 37",
           "The store build",
-          "STATED, read by me, [Android Developers, Elevating apps: new adaptive quality standards on Google Play](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards)"
+          "STATED, read by me, Android Developers, Elevating apps: new adaptive quality standards on Google Play"
         ],
         [
           "Fixed dates set by Google",
           "Old versions of the billing code are retired",
           "Packs only",
-          "STATED, [Android Developers](https://developer.android.com/google/play/billing/deprecation-faq)"
+          "STATED, Android Developers"
         ]
       ],
       "section": [

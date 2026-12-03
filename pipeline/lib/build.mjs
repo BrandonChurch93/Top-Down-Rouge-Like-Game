@@ -14,7 +14,7 @@ import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { makeIndexTs } from './indexts.mjs';
-import { sha256, gitBlobId, stableJson, cmp } from './util.mjs';
+import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
 export class BuildError extends Error {}
 
@@ -177,7 +177,16 @@ export function buildData(root, opt = {}) {
 
   // The made files.
   const files = {};
-  const put = (name, value) => { files[name] = stableJson(value); };
+  // No made file outside provenance/ holds an outside address: a link of the plan keeps its words there,
+  // and the whole text with its address is kept in provenance/outside-addresses.json (the page never imports it).
+  const addresses = {};
+  const put = (name, value) => {
+    if (name.startsWith('provenance/')) { files[name] = stableJson(value); return; }
+    const found = [];
+    files[name] = stableJson(withoutAddresses(value, found));
+    if (found.length) addresses[name] = found;
+    if (ADDRESS.test(files[name])) throw new BuildError(`${config.paths.data}${name} would hold an outside address that is not a Markdown link; the reader does not know how to drop it`);
+  };
   put('settings.json', settings);
   put('provenance/settings.json', settingsProv);
   put('text.json', { strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, placeholders: words.placeholders });
@@ -202,6 +211,7 @@ export function buildData(root, opt = {}) {
   put('provenance/rosters.json', firstRun.rosters.provenance);
   for (const [name, v] of Object.entries(ui)) put(`ui/${name}.json`, v);
   put('provenance/ui.json', uiProv);
+  put('provenance/outside-addresses.json', addresses);
   put('provenance/not-parsed.json', notParsed);
   put('provenance/setting-tables.json', tablesRead);
   put('provenance/differ-inside-the-plan.json', { settings: disagreements, words: otherWords.differ });
@@ -235,6 +245,7 @@ export function buildData(root, opt = {}) {
     catalogue: catalogue.counts,
     enemyCards: enemyCards.counts,
     uiFiles: Object.keys(ui).length,
+    textsWithAnOutsideAddressDropped: Object.values(addresses).reduce((n, l) => n + l.length, 0),
   };
 
   const hashOf = (names) => sha256(names.sort(cmp).map((n) => `${n}\n${sha256(files[n])}\n`).join(''));

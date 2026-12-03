@@ -2405,55 +2405,55 @@
         [
           "DR-1",
           "In-run gold number scale (`LR19`)",
-          "Gold Coin = 1, Coin Bag = 10, Rich Coin Bag = 100 ([Pickups](https://vampire.survivors.wiki/w/Pickups)); chests pay 100 to 1,000 base gold ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)); runs yield hundreds to low thousands of gold ([Economy](https://teemo.dev/game-design/vampire-survivors/systems/economy-and-resource-design/)).",
-          "Lost runs pay 2,500 gold into 100 to 200 gold upgrade nodes ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); chests award a large lump sum of gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Gold Coin = 1, Coin Bag = 10, Rich Coin Bag = 100 (Pickups); chests pay 100 to 1,000 base gold (Treasure Chest); runs yield hundreds to low thousands of gold (Economy).",
+          "Lost runs pay 2,500 gold into 100 to 200 gold upgrade nodes (Dumb Game Lab); chests award a large lump sum of gold (Level Winner).",
           "N/A",
           "STATED (`LR19`, `game-plan/BALANCE.md`): Count gold in hundreds and thousands (`coin` = 1, `pouch` = 10, `purse` = 50, `chest_gold` = 60/150/250, `clear_bonus` = 150, `lord_clear_bonus` = 300, start values). Screens strictly use `game-plan/BALANCE.md` start values."
         ],
         [
           "DR-2",
           "Run level display, single top-left wax seal, & XP bar color (`LR10`, `LR57`)",
-          "Full-width XP bar across the top edge with the run level number at the top-left corner ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Level up](https://vampire.survivors.wiki/w/Level_up)).",
-          "XP/dust bar spans the top center of the battle screen ([Talk Android](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/)); exact level label placement UNKNOWN.",
-          "Halls of Torment shows Player Level directly alongside the XP meter and Health/Max ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Full-width XP bar across the top edge with the run level number at the top-left corner (UI Walkthrough, Level up).",
+          "XP/dust bar spans the top center of the battle screen (Talk Android); exact level label placement UNKNOWN.",
+          "Halls of Torment shows Player Level directly alongside the XP meter and Health/Max (Halls of Torment UI).",
           "STATED (`LR10`, `LR57`): Keep full-width bright cyan-blue XP bar across the top and run level badge (`Level 36` at `15:00` in checked sample C `Seed 20069`) top-left wearing the crimson wax seal on every device shape (as on `UI18-1`), with NO second seal on the boss plate."
         ],
         [
           "DR-3",
           "Player health display: top-left bar + thin bar under mount (`LR10`)",
-          "Short red health bar directly under the character sprite, NOT on the top bar, so eyes stay on the hero ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
-          "Has a battle HP bar ([Pocket Gamer](https://www.pocketgamer.com/survivor-io/guide/)); exact on-screen placement UNKNOWN from opened sources.",
-          "Halls of Torment shows numeric Health/Max on the HUD ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Short red health bar directly under the character sprite, NOT on the top bar, so eyes stay on the hero (UI/UX Design).",
+          "Has a battle HP bar (Pocket Gamer); exact on-screen placement UNKNOWN from opened sources.",
+          "Halls of Torment shows numeric Health/Max on the HUD (Halls of Torment UI).",
           "STATED (`LR10`, `LR35`): Show both the thin red bar directly under the mount (with a setting in `game-plan/GAME-PLAN-settings.md` to hide it) and the full-length numeric health bar top-left (`112 / 120` at `15:00` in checked sample C `Seed 20069`; `knight_health = 100` base, `150` at 5 ranks of `up_health`, start values)."
         ],
         [
           "DR-4",
           "Kill counter on the live HUD (`LR10`, `LR33`, `LR35`)",
-          "Shows enemy kill count in the top-right corner beside gold ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
-          "Tracks run kills (`17`, `80`, `176`, `202` kills measured; [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); exact live HUD placement UNKNOWN.",
-          "Halls of Torment shows Enemies Slain count on the live HUD ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Shows enemy kill count in the top-right corner beside gold (UI Walkthrough, UI/UX Design).",
+          "Tracks run kills (`17`, `80`, `176`, `202` kills measured; Dumb Game Lab); exact live HUD placement UNKNOWN.",
+          "Halls of Torment shows Enemies Slain count on the live HUD (Halls of Torment UI).",
           "STATED (`LR10`, `LR33`, `LR35`): Compact skull icon + kill count (`7,989` at `15:00` in checked sample C `Seed 20069`, `game-plan/BALANCE.md` section 10) **beside Gold** on computer, iPad, and sideways phone, and **under Gold, right aligned** on upright phone (`LR35`). Never counts boss-warning field clear or helper fade as kills (`LR33`)."
         ],
         [
           "DR-5",
           "Equipped slots (6+6), rank pips, and evolution `READY` mark (`LR10`)",
-          "6 weapon slots and 6 passive slots in the top-left corner ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/)); weapon levels shown when leveling up and pausing ([Level up](https://vampire.survivors.wiki/w/Level_up)).",
-          "6 Active Skill slots and 6 Passive Skill slots, each leveling to 5 stars plus Evo ([Skill Guide](https://onechilledgamer.com/survivor-io-skill-guide/), [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "6 weapon slots and 6 passive slots in the top-left corner (UI Walkthrough); weapon levels shown when leveling up and pausing (Level up).",
+          "6 Active Skill slots and 6 Passive Skill slots, each leveling to 5 stars plus Evo (Skill Guide, Dumb Game Lab).",
           "N/A",
           "STATED (`LR10`): Keep 6 weapon slots (top row) and 6 relic slots (bottom row), never place a relic in the weapon row, show rank pips on every filled slot, and show a `READY` mark when a rank-5 weapon has its relic. Beats VS's bare icons by showing evolution readiness mid-fight."
         ],
         [
           "DR-6",
           "Off-screen arrows, boss arena clarity, gems left on grass, and true play-view scale",
-          "Edge-of-screen directional arrows point to pickups and treasure chests ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/)); no live boss HP bar in base HUD ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
-          "Directional on-screen pointer leads directly to dropped elite chests ([Pocket Gamer](https://www.pocketgamer.com/survivor-io/guide/)); boss arrival clears the field into a fixed boss arena (`game-plan/ENEMIES-bosses.md` section 1, `game-plan/GAME-PLAN-systems.md` D28).",
-          "Halls of Torment uses edge arrows for objectives and ends stages with a dedicated boss encounter ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Edge-of-screen directional arrows point to pickups and treasure chests (UI Walkthrough); no live boss HP bar in base HUD (UI/UX Design).",
+          "Directional on-screen pointer leads directly to dropped elite chests (Pocket Gamer); boss arrival clears the field into a fixed boss arena (`game-plan/ENEMIES-bosses.md` section 1, `game-plan/GAME-PLAN-systems.md` D28).",
+          "Halls of Torment uses edge arrows for objectives and ends stages with a dedicated boss encounter (Halls of Torment UI).",
           "STATED (`LR29`, `LR32`, `LR41`, `LR42`, `LR55`, `LR62`, `LR63`, `game-plan/BALANCE-feel.md`): Edge arrows for unopened chests, lord bar with 3-phase notches (`LR41`), Runner `30 s` / `Escaping` bar paused when untargetable (`LR32`, `LR63`), moving-then-locking arena ring (`LR29`), dropped gems/coins left on grass (`LR62`), Lands 2 to 8 ground marks (`LR42`, `LR55`), and true play-view `px/L` scale (`Size check` & `View choice`)."
         ],
         [
           "DR-7",
           "Upright phone boss bar, single top-left seal, & kill count placement (`UI18-2`, `LR11`, `LR35`, `LR57`)",
-          "Mobile portrait mode exists ([Options](https://vampire.survivors.wiki/w/Options)), but VS has no live boss bar to place ([UI/UX Design](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/)).",
+          "Mobile portrait mode exists (Options), but VS has no live boss bar to place (UI/UX Design).",
           "Portrait-first mobile HUD; exact boss bar coordinates UNKNOWN from opened sources.",
           "N/A (specific to Dusk Knight's `UI18-2` layout and Brandon message 37).",
           "STATED (`LR11`, `LR35`, `LR57`) + MEASURED fix: Move crimson wax seal onto top-left `Level 35` badge and remove second seal from boss plate (`LR57`); keep full-length HP bar and centered Timer; put kill count **under Gold, right aligned** (`x = 780..927`, `art y = 142..182` on 941 px grid); center `Castellan Vane` below kill pill (`art y = 194..232`); stretch boss bar full right-of-slots (`x = 389..927`, `art y = 238..272`, flush with slot bottom)."
@@ -2461,64 +2461,64 @@
         [
           "DR-8",
           "Level-up card count, uniform Card Frame border, labelled badges, fallback hand, and phone rows (`UI3-1`, `LR8`, `LR9`, `LR23`, `LR24`, `LR60`)",
-          "Offers 3 choices by default (4th only via Luck); no rarity frames on level-up; shows NEW, level, and discovered evolution partner ([Level up](https://vampire.survivors.wiki/w/Level_up)).",
-          "Always 3 choices per level-up ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)); rarity frames, NEW badges, and evolution synergy reminder text on level-up cards UNKNOWN from opened sources.",
+          "Offers 3 choices by default (4th only via Luck); no rarity frames on level-up; shows NEW, level, and discovered evolution partner (Level up).",
+          "Always 3 choices per level-up (Level Winner, Dumb Game Lab); rarity frames, NEW badges, and evolution synergy reminder text on level-up cards UNKNOWN from opened sources.",
           "N/A",
           "STATED (`LR8`, `LR9`, `LR23`, `LR24`, `LR60`): Strictly 3 unique cards (3 columns on computer/iPad, 3 wide rows on sideways phone, 3 stacked rows on upright phone); short hands fill with `Heal` (`full_build_heal = 10%`) then `Gold` (`full_build_gold = 25 x land factor`), or 2 fallback cards with tools dimmed (`LR24`). All cards wear the equipped Card Frame cosmetic; badges carry all meaning; `overlay_safety_s = 0.4 s` on final close back to live play (`LR60`)."
         ],
         [
           "DR-9",
           "Level-up card tools (`Reroll`, `Banish`, `Hold`, `Skip`) (`UI3-1`, `LR28`, `LR38`)",
-          "Reroll, Skip (retaining some experience, exact percentage not stated on wiki), and Banish ([Level up](https://vampire.survivors.wiki/w/Level_up)). No Hold/Lock.",
-          "Reroll unlocked via Evolution Tree; cannot skip or drop choices ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). No Banish or Hold.",
-          "Halls of Torment provides Reroll, Banish (without losing your pick), and Memorize/Hold via Potion of Memories ([Potions](https://hot.fandom.com/wiki/Potion)); Brotato provides free Lock ([Shop](https://brotato.wiki.spellsandguns.com/Shop)).",
+          "Reroll, Skip (retaining some experience, exact percentage not stated on wiki), and Banish (Level up). No Hold/Lock.",
+          "Reroll unlocked via Evolution Tree; cannot skip or drop choices (Level Winner). No Banish or Hold.",
+          "Halls of Torment provides Reroll, Banish (without losing your pick), and Memorize/Hold via Potion of Memories (Potions); Brotato provides free Lock (Shop).",
           "STATED (`LR28`, `LR38`, `game-plan/GAME-PLAN-exact-rules.md` C1 to C6): Keep all four tools (`Reroll`, `Banish` with carried-item confirmation per `LR38`, `Hold`, and `Skip` returning `skip_xp_share = 10%` start value) with exact helper captions (`game-plan/GAME-PLAN-text.md`) and Back disabled (`LR28`)."
         ],
         [
           "DR-10",
           "Chest summary details, Runner war chests, & chest animation skipping (`UI13-1` to `UI13-4`, `LR25`, `LR28`, `LR60`, `LR66`)",
-          "Chests grant 1, 3, or 5 upgrades plus gold; skipping is locked for the first 6 chests (and 5-item chests until 50 seen), then ESC/right-click/B skips ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
-          "Chests award 1, 3, or 5 owned-item upgrades plus lump gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Skip behavior UNKNOWN from opened sources.",
+          "Chests grant 1, 3, or 5 upgrades plus gold; skipping is locked for the first 6 chests (and 5-item chests until 50 seen), then ESC/right-click/B skips (Treasure Chest).",
+          "Chests award 1, 3, or 5 owned-item upgrades plus lump gold (Level Winner). Skip behavior UNKNOWN from opened sources.",
           "N/A",
           "STATED (`LR25`, `LR28`, `LR60`, `LR66`, `game-plan/GAME-PLAN-exact-rules.md` D1 to D5): Show Evolve/Fuse choice screen + `Not now` when ready (`LR25`); caught Runner war chest pays 3 or 5 items never 1 (`LR66`); show item name, rank change, plan wording, and verified `BALANCE.md` gold (`+60`/`+150`/`+250`); skippable from chest 1; Back does nothing (`LR28`); `overlay_safety_s = 0.4 s` on Collect back to live play (`LR60`)."
         ],
         [
           "DR-11",
           "Chest redraw perk button (`UI13-1`, `LR6`, `LR21` revised)",
-          "Base Vampire Survivors chests cannot be rerolled ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "Base Vampire Survivors chests cannot be rerolled (Treasure Chest).",
           "Chest reroll UNKNOWN / not present in opened guides.",
-          "Halls of Torment's Hallucinogenic Elixir rerolls chest items ([Potions](https://hot.fandom.com/wiki/Potion)).",
+          "Halls of Torment's Hallucinogenic Elixir rerolls chest items (Potions).",
           "STATED (`LR6`, `LR21` revised): `single_chest_redraw` (`6,000` gold once, start value) grants 1 redraw charge per run (`chest_redraw_charges = 1`). Shown as `Redraw (1)` beside `Collect` when owned, dims to `Redraw (0)` after use, or stays at `Redraw (1)` dimmed if no alternate roll exists, and is absent until bought."
         ],
         [
           "DR-12",
           "Evolution vs Fusion animation clarity, freed slot, and plan-backed text (`UI14-1`, `UI14-2`, `LR13`)",
-          "Evolution replaces base weapon and leaves passive intact; Union removes both base weapons and frees 1 weapon slot ([Evolution](https://vampire.survivors.wiki/w/Evolution)).",
-          "Evolved weapon replaces base weapon (5 stars + level-1 passive), passive stays ([Skill Guide](https://onechilledgamer.com/survivor-io-skill-guide/)).",
+          "Evolution replaces base weapon and leaves passive intact; Union removes both base weapons and frees 1 weapon slot (Evolution).",
+          "Evolved weapon replaces base weapon (5 stars + level-1 passive), passive stays (Skill Guide).",
           "N/A",
           "STATED (`LR13`, `game-plan/GAME-PLAN-systems.md` D10, D11): In `UI14-1`, `Gilded Spurs` stays whole and stays in its slot while `Knight's Lance` becomes `Sunderlance` (exact plan wording + `Uses Knight's Lance at rank 5. Gilded Spurs stays.` + `Radiant Glory`). In `UI14-2`, both weapons shatter into `Comet Flail`, the crimson wax seal is restored on Moment 4, exact plan wording is shown, the card states `One weapon slot freed`, and the freed slot is drawn empty."
         ],
         [
           "DR-13",
           "Pause screen contents and `LR59` Leave prompt (`UI11-1`, `LR27`, `LR28`, `LR59`)",
-          "Pause opens current build, full stats sidebar, map, Grim Grimoire evolution recipes, Options, Resume, and Quit ([UI Walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Options](https://vampire.survivors.wiki/w/Options)).",
-          "Pause includes a Total Damage tab tracking damage by skill/weapon ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)) alongside build and pause options ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
-          "Halls of Torment Pause offers tabbed Character stats, Traits and Abilities, Settings, and Quit ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Pause opens current build, full stats sidebar, map, Grim Grimoire evolution recipes, Options, Resume, and Quit (UI Walkthrough, Options).",
+          "Pause includes a Total Damage tab tracking damage by skill/weapon (AllClash) alongside build and pause options (Dumb Game Lab).",
+          "Halls of Torment Pause offers tabbed Character stats, Traits and Abilities, Settings, and Quit (Halls of Torment UI).",
           "STATED (`LR27`, `LR28`, `LR59`, `game-plan/GAME-PLAN-systems.md` D35, D54): Redraw `UI11-1` with run time, gold so far, hits taken, tabbed `BUILD` + `STATS` showing 6+6 items with ranks, live damage per weapon, evolution/fusion partners, four buttons (`RESUME`, `SETTINGS`, `RESTART`, `LEAVE`), no standalone Save button on Pause (`LR27`), Back-to-resume (`LR28`), and `LEAVE` opening the `LR59` Leave prompt (`SAVE AND LEAVE` or `END THE RUN` + `CANCEL`; capitals by LR498)."
         ],
         [
           "DR-14",
           "Victory and Defeat breakdowns, `LR68` fight readout, `LR58` buy hint, `LR75` background, and post-clear flow (`UI11-2`, `UI11-4`)",
-          "Results show stage, time, gold, level reached, enemies defeated, full weapon table (Level, Damage, Time Used, DPS with top Damage and top DPS highlighted), item list, Unlocks, and `DONE` ([Results](https://vampire.survivors.wiki/w/Results)).",
-          "Results show run time, kills, gold and XP rewards ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)), and per-skill damage chart ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)).",
-          "Halls of Torment Results show run stats and completed quests before returning to Camp ([Halls of Torment UI](https://survivorslikes.com/videogame/halls-of-torment/)).",
+          "Results show stage, time, gold, level reached, enemies defeated, full weapon table (Level, Damage, Time Used, DPS with top Damage and top DPS highlighted), item list, Unlocks, and `DONE` (Results).",
+          "Results show run time, kills, gold and XP rewards (Dumb Game Lab), and per-skill damage chart (AllClash).",
+          "Halls of Torment Results show run stats and completed quests before returning to Camp (Halls of Torment UI).",
           "STATED (`LR19`, `LR22`, `LR23`, `LR26` revised, `LR58`, `LR68`, `LR75`): Victory shows **first** with itemized gold, level, weapon damage/DPS, unlocks + `Weapon revealed: {weapon}`, and 4 buttons (the main one reads `NEXT LEVEL` on levels 1 to 9 and, by LR374, a PROPOSAL of Project Planner, `CONTINUE` on a lord's level, where it opens `Mount won` -> map on lords 1 to 7, or `Gryphon` -> ending & credits on Dawn Archon). Defeat keeps Brandon's `UI11-4` background (`LR75`), separates `Gold kept` and `Gold lost` (`LR22`), adds first-defeat buy hint (`LR58`), shows boss/lord name + remaining-health bar as it stood (with phase marks for a lord) on any defeat inside a ring (`LR68`), and offers `RETRY`, `UPGRADES`, `MAIN MENU`."
         ],
         [
           "DR-15",
           "`SEALS 2/3` stage rating on Victory (`UI11-2`, `LR12`)",
-          "No 3-star or 3-seal per-run rating on Victory ([Results](https://vampire.survivors.wiki/w/Results)).",
-          "No 3-seal rating mentioned on battle results in opened sources; chapter challenge tiers live outside the main victory popup ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "No 3-star or 3-seal per-run rating on Victory (Results).",
+          "No 3-seal rating mentioned on battle results in opened sources; chapter challenge tiers live outside the main victory popup (Dumb Game Lab).",
           "N/A",
           "STATED (`LR12`): Removed. It is in no plan and was added by the painter; removing it keeps Victory clear and focused on progression and unlocks."
         ]

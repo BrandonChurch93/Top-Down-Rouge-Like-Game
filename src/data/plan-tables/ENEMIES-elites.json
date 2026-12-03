@@ -162,8 +162,8 @@
           "E1",
           "Named land-specific elites with two distinct authored moves each, arriving on Level 1 (not gated behind late difficulty)",
           "See `D24` and `D37`: Vampire Survivors uses timed chest-bearing waves/bosses and Survivor.io schedules timed elite/mini-boss spawns, while bespoke multi-move named elite kits per land are UNKNOWN in opened baseline sources.",
-          "Elites spawn only from Danger 2 onward (waves 11 to 18), using 17 unique elites (8 Crash Zone, 9 Abyss) with bespoke attack patterns and never repeating the same elite in a normal run ([Brotato Wiki: Elite and Horde Waves](https://brotato.wiki.spellsandguns.com/Elite_and_Horde_Waves), [Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Timed stage Elites appear from the first Hall onward (Haunted Caverns schedules Sturdy, Shield and Mage Skeleton Elites at 27:40, 19:45 and 11:40 remaining), while Agony mode adds yellow-outlined Champions with unique modifiers per Hall ([Halls of Torment Wiki: Haunted Caverns](https://hot.fandom.com/wiki/Haunted_Caverns), [Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion)).",
+          "Elites spawn only from Danger 2 onward (waves 11 to 18), using 17 unique elites (8 Crash Zone, 9 Abyss) with bespoke attack patterns and never repeating the same elite in a normal run (Brotato Wiki: Elite and Horde Waves, Game Design Lab: Brotato Enemies & Bosses).",
+          "Timed stage Elites appear from the first Hall onward (Haunted Caverns schedules Sturdy, Shield and Mage Skeleton Elites at 27:40, 19:45 and 11:40 remaining), while Agony mode adds yellow-outlined Champions with unique modifiers per Hall (Halls of Torment Wiki: Haunted Caverns, Halls of Torment Wiki: Champion).",
           "Two bespoke named elites per land (16 total) arriving from Level 1 onward on the shared 5-slot level clock (`ENEMIES-behaviours.md`, `BALANCE.md`), each with two authored moves distinct from its base role and from the other 15 elites (including distinct LA8 lessons under LR53).",
           "Gives every single land immediate signature mini-bosses from the first run (like Halls of Torment's timed elites) with Brotato's bespoke attack identity, rather than locking elite spectacle behind hard modes or relying on stat-boosted regular reskins."
         ],
@@ -171,8 +171,8 @@
           "E2",
           "One Level 6 veteran-trim behaviour upgrade per elite (LR54) instead of mid-fight HP/timer mutations",
           "See `D25`: Vampire Survivors and Survivor.io escalate enemy stats across wave minutes and chapters; visual mid-level veteran-trim combat twists for named elites are UNKNOWN in opened baseline sources.",
-          "Every elite shifts mid-fight through 1 to 2 Mutation phases triggered by whichever arrives first of an HP threshold (usually 60% or 70% HP) or elapsed seconds (usually 25 s), accelerating or altering patterns ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies), [Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Standard stage elites escalate by stage and Torment/Agony Rank rather than mid-fight phase mutations; Champions scale spawn cadence and stats with AR and TR ([Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion)).",
+          "Every elite shifts mid-fight through 1 to 2 Mutation phases triggered by whichever arrives first of an HP threshold (usually 60% or 70% HP) or elapsed seconds (usually 25 s), accelerating or altering patterns (Brotato Wiki: Enemies, Game Design Lab: Brotato Enemies & Bosses).",
+          "Standard stage elites escalate by stage and Torment/Agony Rank rather than mid-fight phase mutations; Champions scale spawn cadence and stats with AR and TR (Halls of Torment Wiki: Champion).",
           "Keep each elite's two signature moves crisp and readable inside a busy 10-minute horde run (reserving 3-phase shifts for Lords under LR41), and upgrade each elite on Level 6 via its blackened bone-white veteran trim that visibly warns exactly one new rider-answered behaviour on one card (LR54), while `BALANCE.md` owns all numeric veteran scaling (counts, lengths, durations, cooldowns).",
           "Preserves clean one-glance readability in packed waves without piling multi-phase boss scripts or dual hidden changes onto mid-wave elites, while ensuring every Level 6 veteran-trim sheet signals one clear tactical upgrade worth drawing."
         ],
@@ -180,8 +180,8 @@
           "E3",
           "Guaranteed upgrade chest + pouch on kill only; clean boss withdrawal preserving health (LR4)",
           "See `D24` (and `ENEMIES-bosses.md` `D2`/`D3`): Vampire Survivors chest bosses persist without despawning and Survivor.io clears waves around boss rings; staggered post-boss elite re-entry preserving health is a Dusk Knight LR4 choice.",
-          "Killing an elite drops 10 materials plus a red Legendary Loot Crate (one guaranteed Tier 4 item and 100 HP heal in normal runs; regular crate in Endless). Elites are exempt from the 100-enemy despawn cull; exact wave-end persistence is UNKNOWN ([Brotato Wiki: Elite and Horde Waves](https://brotato.wiki.spellsandguns.com/Elite_and_Horde_Waves), [Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Slain Elites drop Scrolls of Mastery (3 ability choices) or Bottle Chests (and beginner guides note Treasure Chests for Equipment), while Bosses drop 3-item Equipment Chests and Champions roll Red Champion Chests, Scrolls, Tomes, Extra Buckets or Gold ([Halls of Torment Wiki: Pickup](https://hot.fandom.com/wiki/Pickup), [Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion), [IGN: Halls of Torment Beginner's Guide](https://www.ign.com/wikis/halls-of-torment/Beginner's_Guide)).",
+          "Killing an elite drops 10 materials plus a red Legendary Loot Crate (one guaranteed Tier 4 item and 100 HP heal in normal runs; regular crate in Endless). Elites are exempt from the 100-enemy despawn cull; exact wave-end persistence is UNKNOWN (Brotato Wiki: Elite and Horde Waves, Game Design Lab: Brotato Enemies & Bosses).",
+          "Slain Elites drop Scrolls of Mastery (3 ability choices) or Bottle Chests (and beginner guides note Treasure Chests for Equipment), while Bosses drop 3-item Equipment Chests and Champions roll Red Champion Chests, Scrolls, Tomes, Extra Buckets or Gold (Halls of Torment Wiki: Pickup, Halls of Torment Wiki: Champion, IGN: Halls of Torment Beginner's Guide).",
           "Each killed scheduled elite drops one upgrade chest (`chest_odds` and `chest_gold` in `BALANCE.md`), elite experience and a gold pouch. Far-behind elites never despawn (re-entering at the edge with preserved health). On boss warning (LR4), living elites withdraw cleanly with health and cooldown intact, dropping no unpaid chest, and return in arrival order every `elite_return_gap_s` 0.50 s after a middle boss ends (slain or escaped Runner, per `ENEMIES-bosses.md`).",
           "Guarantees a clean boss duel without deleting the player's earned damage on an elite or handing out unearned chests for free, matching Brotato's despawn protection and high-value crate payoff."
         ],
@@ -189,8 +189,8 @@
           "E4",
           "Constant tells across all lands (LR50) with strict FX6 danger marks, 0.70 s elite / 0.80 s Heavy floors and 2.1 L escape checks (LR471 (13) point 13)",
           "See `D5` and `D9`: Vampire Survivors mostly omits floor telegraphs while Survivor.io warns boss/elite danger zones without published 0.70 s / 0.80 s floors or 2.1 L escape checks (exact lead times UNKNOWN).",
-          "Brotato elites fire dense projectile circles, random slashes and rapid charges during waves; exact telegraph lead seconds are UNKNOWN in opened wiki tables ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
-          "IGN confirms elites and bosses typically use projectile attacks, while specific elite telegraph durations and shapes are UNKNOWN in opened sources ([IGN: Halls of Torment Beginner's Guide](https://www.ign.com/wikis/halls-of-torment/Beginner's_Guide)).",
+          "Brotato elites fire dense projectile circles, random slashes and rapid charges during waves; exact telegraph lead seconds are UNKNOWN in opened wiki tables (Brotato Wiki: Enemies).",
+          "IGN confirms elites and bosses typically use projectile attacks, while specific elite telegraph durations and shapes are UNKNOWN in opened sources (IGN: Halls of Torment Beginner's Guide).",
           "Every damaging elite strike locks its exact FX6 danger footprint before damage starts with one constant tell time across all 8 lands (LR50; no land tell trim), respecting `TellFloor` 0.70 s elite, `HeavyTellFloor` 0.80 s Heavy, `WarningBudget` (rising from 2 to 4 across lands) and `EscapeGap` 2.1 L (`ENEMIES-behaviours.md`).",
           "Built for mounted touch play on a vertical phone screen: fair readable shapes, consistent muscle-memory timings across every land, and guaranteed escape routes let skilled riding beat elites cleanly without random bullet-hell damage."
         ],
@@ -198,8 +198,8 @@
           "E5",
           "Readable, interruptible squad buffs with named settings (no silent passive stat walls)",
           "See `D18`: Interruptible War Banner / commander squad rally auras with named speed and strike-class boosts are UNKNOWN in opened Vampire Survivors and Survivor.io sources.",
-          "Brotato explicitly prevents elites from receiving Buffer or Stonefish buffs, keeping elite toughness clear ([Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Agony Champions carry distinct yellow outlines and stage modifiers, though individual modifier lists are UNKNOWN on the Champion wiki page ([Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion)).",
+          "Brotato explicitly prevents elites from receiving Buffer or Stonefish buffs, keeping elite toughness clear (Game Design Lab: Brotato Enemies & Bosses).",
+          "Agony Champions carry distinct yellow outlines and stage modifiers, though individual modifier lists are UNKNOWN on the Champion wiki page (Halls of Torment Wiki: Champion).",
           "Support elites (Ironclad Captain, Alpha Dire Wolf, Coven Mire-Witch, Sun-Priestess, Chime Caller) announce buffs via neutral broken bone-gold/bone-green rings (never red), apply explicit `BALANCE.md` settings (`rally_speed_classes_up`, `rally_strike_class`, `CaptainBraceKnockback`), cap targets, display ally pennants, and snap every link on caster death (or Captain's Heavy Cleave Recovery, or shattering Chime Caller's planted Chime-Staff).",
           "Turns enemy leadership into an active tactical puzzle: the rider sees exactly who is rallied, what changed, and how to break the buff immediately."
         ],
@@ -207,8 +207,8 @@
           "E6",
           "LR39 key-pose animation standard (4/4/3 baseline, separate eased layers, no static holds over 0.25 s)",
           "See `D22`: Vampire Survivors uses compact pixel loops and Survivor.io uses short mobile cycles; per-phase elite Wind-up/Strike/Recovery key counts are UNKNOWN in opened baseline sources.",
-          "Brotato uses compact 2D arena sprites without published per-phase key-pose tables; exact elite frame counts are UNKNOWN ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
-          "Halls of Torment uses pre-rendered dark-fantasy sprites; exact per-attack elite frame counts are UNKNOWN ([Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion)).",
+          "Brotato uses compact 2D arena sprites without published per-phase key-pose tables; exact elite frame counts are UNKNOWN (Brotato Wiki: Enemies).",
+          "Halls of Torment uses pre-rendered dark-fantasy sprites; exact per-attack elite frame counts are UNKNOWN (Halls of Torment Wiki: Champion).",
           "Every elite move uses at least `max(3, ceil(tell_s / 0.35))` Wind-up keys (4 keys standard up to 1.40 s), one Strike key per damage beat (4 keys with overshoot/settle), and at least 3 breathing Recovery keys, mirrored from one facing with weapon, arms, cloak, wings, halo, detachable chime-staff, hoop or chains eased on separate layers so no picture freezes past 0.25 s (LR39).",
           "Directly meets Brandon's Nov 28, 2026 animation bar so a build agent never guesses poses or plays a choppy slideshow on 1.8x centerpiece enemies."
         ],
@@ -216,8 +216,8 @@
           "E7",
           "Exact regular land rules vs distinctly named elite-only effects (LR42, LR52, LR55)",
           "See `D29` to `D36`: Vampire Survivors stage fixtures and Survivor.io chapter hazards are documented per regular wave, while shared elite-to-land-rule grammar is UNKNOWN in opened baseline sources.",
-          "Brotato elites belong to either Crash Zone or The Abyss pools without shared per-biome regular-to-elite hazard grammar ([Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Halls of Torment ties elites thematically to their Hall (for example Magma Elite slimes in Ember Grounds) ([Halls of Torment Wiki: Ember Grounds](https://hot.fandom.com/wiki/Ember_Grounds)).",
+          "Brotato elites belong to either Crash Zone or The Abyss pools without shared per-biome regular-to-elite hazard grammar (Game Design Lab: Brotato Enemies & Bosses).",
+          "Halls of Torment ties elites thematically to their Hall (for example Magma Elite slimes in Ember Grounds) (Halls of Torment Wiki: Ember Grounds).",
           "Under LR52 and LR55, elites using a land's real rule use it identically to `ENEMIES-behaviours.md` sharing `LandRule.*Cap` (LA2 Briar Snags on Alpha's single final stop; LA4 Sand Ridges on Scarab-Guard's exact near-face offsets and last completed rush; LA7 Fae Glamour 0.22 s step copy at 0.96 L on Huntsman), while any altered elite mechanic is a separately named elite-only effect with its own distinct mark and card lines that never touches `LandRule.*Cap` (LA2 Hex-Cross Root Glyph, LA3 Troll Bile Pools, LA5 Jarl Frost-Splinters, LA6 Ashen Finality / Cinder Burst, LA7 Closing Rim Echo, LA8 cardinal moves and Resonant Chime-Staff).",
           "Reinforces each land's signature lesson without silently bending regular land rules or blurring two different mechanics under the same ground mark."
         ],
@@ -225,8 +225,8 @@
           "E8",
           "Class words only in elite cards; `BALANCE.md` owns every number (LR43, LR44)",
           "See `D3` and `D25`: Vampire Survivors and Survivor.io tie enemy durability and damage to per-minute/chapter multipliers; separating class words from one `BALANCE.md` authority is a Dusk Knight LR43/LR44 architecture rule.",
-          "Brotato publishes flat numerical wave formulas (+700/+750 HP/wave, +1.5 damage/wave) ([Game Design Lab: Brotato Enemies & Bosses](https://teemo.dev/game-design/brotato/systems/enemies-and-bosses-reference/)).",
-          "Halls of Torment publishes flat Champion HP pools (mostly 5,000 base) and 150% damage multipliers per Hall ([Halls of Torment Wiki: Champion](https://hot.fandom.com/wiki/Champion)).",
+          "Brotato publishes flat numerical wave formulas (+700/+750 HP/wave, +1.5 damage/wave) (Game Design Lab: Brotato Enemies & Bosses).",
+          "Halls of Torment publishes flat Champion HP pools (mostly 5,000 base) and 150% damage multipliers per Hall (Halls of Torment Wiki: Champion).",
           "Every elite card states health (`Elite`, plus `Light` for Chime Caller's planted Chime-Staff), damage (`Graze`, `Hit`, `Heavy`) and movement (`Slow`, `Walk`, `Run`, `Sprint`) strictly by class word (`BALANCE.md` section 4 owns the numbers); elites carry no hidden recovery opening multiplier (opening bonuses `open_bonus_boss`, `open_bonus_giant`, `open_bonus_lord` stay with bosses, giants and lords per LR44).",
           "Keeps one single source of truth for numbers so balancing changes in `BALANCE.md` never drift out of sync with attack cards."
         ]
