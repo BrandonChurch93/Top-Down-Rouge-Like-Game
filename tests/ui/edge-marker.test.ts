@@ -11,7 +11,7 @@ import { stampedeLaneWidthL } from '../../src/sim/director/index';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { compose } from '../../src/ui/compose';
 import { bossMarker, bossMarkerForm, bossSafe, CHEVRON, CHEVRON_SOURCE, entryChevrons, entryOf, eventMarks, hudSafe, markerSource, pinOnBorder, ringBearings } from '../../src/ui/edge-marker';
-import { hudTopWithBarShare } from '../../src/ui/hud-top';
+import { hudRowShare, hudTopShare } from '../../src/ui/hud-top';
 import type { Side } from '../../src/ui/edge-marker';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -98,16 +98,19 @@ describe('the boss\'s marker under the boss\'s bar', () => {
     it(`${window}: at the top border it stands below the bar, lower than the row's border; the other sides are the same`, () => {
       const { core, state, body } = withBoss(window, (v) => ({ x: v.x, y: v.y - v.h }));
       const lay = core.layout();
-      const share = hudTopWithBarShare(lay, BASE);
+      const share = hudTopShare(lay, BASE);
+      const rowL = hudRowShare(lay, BASE) * state.view.base.h;
       const v = state.view;
-      expect(share * v.base.h).toBeGreaterThan(v.base.hudTop);
-      const safe = bossSafe(v, share);
-      const row = hudSafe(v);
-      expect(safe.top - row.top).toBeCloseTo((share * v.base.h - v.base.hudTop) * v.zoom, NEAR);
+      // The view's own strip is the boss's block, deeper than the row alone.
+      expect(v.base.hudTop).toBeCloseTo(share * v.base.h, NEAR);
+      expect(v.base.hudTop).toBeGreaterThan(rowL);
+      const safe = bossSafe(v);
+      const row = hudSafe(v, rowL);
+      expect(safe.top - row.top).toBeCloseTo((v.base.hudTop - rowL) * v.zoom, NEAR);
       expect({ ...safe, top: row.top }).toEqual(row);
       const source = markerSource(state)!;
       const form = bossMarkerForm(layoutFile(source.id, source.moment, lay.family))!;
-      const marker = bossMarker(form, state, lay, share)!;
+      const marker = bossMarker(form, state, lay)!;
       const file = layoutFile('boss_bar', 'bar_giant', lay.family);
       const done = compose({ ...file, elements: [marker] }, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale });
       const box = done.items.flatMap((item) => ('rect' in item ? [item.rect] : []))[0]!;

@@ -1,5 +1,5 @@
-// The top HUD strip (work/CAMERA.md, "Who builds what", G): the bottom of its row, and of the row with the boss's
-// bar, measured on the family's composed layout of the boss's bar (boss_bar/bar_giant) as the window rule pins it
+// The top HUD strip (work/CAMERA.md, "Who builds what", G): the bottom of the boss's block (the row with the boss's
+// bar), and of the row alone, measured on the family's composed layout of the boss's bar (boss_bar/bar_giant) as the window rule pins it
 // (LR515 (e)).
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
@@ -46,23 +46,23 @@ export function stripBottomPx(file: LayoutFile, lay: WindowLayout, parts: readon
 }
 
 /**
- * The top HUD strip as a share of the window's height: the bottom of the top row as composed (the experience bar,
- * the plates, the clock, Pause), WITHOUT the boss's bar.
- * The lead's ruling of Dec 2, 8:57 PM MT (work/CAMERA.md): "`hudTop` is the bottom of the top row as composed,
- * WITHOUT the boss's bar"; with the bar in it a ring that the plan's table says fits (game-plan/BALANCE-feel.md
- * l.55 to l.60) would not fit under the cap on the sideways phone. The build's slots are not of the strip either:
- * they stand in the left corner. The test beside this file prints the measures.
+ * The top HUD strip as a share of the window's height: the bottom of the boss's block as composed (the top row
+ * with the boss's bar and its name plate), the same value always: for the ease, the lock and the way back.
+ * The manager's ruling of Dec 2, 9:16 PM MT, as the lead mailed it at 9:18 PM MT (it overrules the lead's of
+ * 8:57 PM MT): the boss's bar must never cover the arena floor or a danger mark (game-plan/SCREENS-run.md l.993),
+ * and the whole ring fits in the HUD-clear rectangle (game-plan/BALANCE-feel.md l.176). The build's slots are
+ * not of the strip: they stand in the left corner. The test beside this file prints the measures.
  */
 export function hudTopShare(lay: WindowLayout, textPct: number): number {
-  return stripBottomPx(bossBarFile(lay, textPct), lay, ['row']) / lay.heightPx;
+  return stripBottomPx(bossBarFile(lay, textPct), lay, ['row', 'boss']) / lay.heightPx;
 }
 
 /**
- * The same with the boss's bar: the app's own knowledge, for what it lays under the bar while a bar shows (the
- * boss's edge marker at the top border). The rules read only the row.
+ * The top row alone (the experience bar, the plates, the clock, Pause): the app's own knowledge, for what it
+ * lays at the border in the field, where no boss's block stands on the screen. The rules never read it.
  */
-export function hudTopWithBarShare(lay: WindowLayout, textPct: number): number {
-  return stripBottomPx(bossBarFile(lay, textPct), lay, ['row', 'boss']) / lay.heightPx;
+export function hudRowShare(lay: WindowLayout, textPct: number): number {
+  return stripBottomPx(bossBarFile(lay, textPct), lay, ['row']) / lay.heightPx;
 }
 
 /** The same for a window as config/showcase.json or the page gives it. */

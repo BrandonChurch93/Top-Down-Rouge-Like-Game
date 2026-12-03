@@ -29,7 +29,7 @@ export interface SafeRect { left: number; right: number; top: number; bottom: nu
  * The HUD-safe rectangle of the view, in L of the ground.
  * PICK (BALANCE-feel.md l.405 does not say what a zoom does to the insets): the strip is the window's at 1.00x
  * times the zoom that stands, as it covers that much ground; the two insets are L of the ground.
- * `stripL` is the strip in L at 1.00x: the view's own hudTop (the top row), or a taller one the app knows of.
+ * `stripL` is the strip in L at 1.00x: the view's own hudTop (the boss's block), or the row alone, which the app knows of.
  */
 export function hudSafe(view: State['view'], stripL: number = view.base.hudTop): SafeRect {
   const side = proseNumber('edge_marker_inset_sides_bottom_L');
@@ -107,7 +107,7 @@ export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout,
   if (pin === null) return null;
   return place(form, `${FORM}, ${pin.side}`, pin, pin.side, view, lay, () => true);
 }
-/** The HUD-safe rectangle the boss's marker is pinned on: the strip is the row with the boss's bar when its share is given. */
+/** The HUD-safe rectangle the boss's marker is pinned on: the view's own strip (the boss's block), or another share when one is given. */
 export const bossSafe = (view: State['view'], barShare?: number): SafeRect => hudSafe(view, barShare === undefined ? view.base.hudTop : barShare * view.base.h);
 
 // The attack-entry chevrons of an event's warning (game-plan/BALANCE-feel.md l.105, l.127: "attack-entry
@@ -177,9 +177,11 @@ export function ringBearings(gapDir: number, gapL: number, landR: number): numbe
 const num = (h: Hazard, key: string): number | null => (typeof h.own[key] === 'number' ? (h.own[key] as number) : null);
 
 /** The chevrons of the event marks that stand in the state, as elements to lay over the HUD. */
-export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayout): LayoutElement[] {
+export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const view = state.view;
-  const safe = hudSafe(view);
+  // The border is laid from the HUD as it stands on the screen: the row's share is given in the field, where no
+  // boss's block stands; with none given it is the view's own strip (the boss's block).
+  const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
   const out: LayoutElement[] = [];
   const add = (pin: Pinned): void => { out.push(place(form, `${CHEVRON}, ${pin.side}`, pin, OPPOSITE[pin.side], view, lay, isChevronPart)); };
   for (const h of state.hazards) {

@@ -2,7 +2,7 @@
 // at the level's clear the empty bar with the name of the level's last fight. See src/ui/bind.ts for a
 // binder's shape; what the two boss screens share is in ./boss_warning.
 import { enemyById } from '../../sim/contract/index';
-import { bindHud, named, setVars, share } from '../bind';
+import { bindHud, byKey, named, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import { bossName, fightOf, hudKeys } from './boss_warning';
 
@@ -14,6 +14,10 @@ export const bind: Binder = (elements, { state }) => {
   bindHud(elements, state);
   const fight = fightOf(state);
   if (fight !== null) setVars(elements, 'run.boss.bar_name', { boss: bossName(state, fight) });
+  // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
+  // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
+  // top would sit on the plate's top edge.
+  for (const el of byKey(elements, 'run.boss.bar_name')) el.valign = 'middle';
   // The fill is the boss's body's health of its maximum; with no body standing (it fell, or the level is
   // cleared) the bar is empty, as the layout of bar_level_clear holds it.
   const body = state.boss !== null && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;

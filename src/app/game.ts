@@ -8,11 +8,12 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
+import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
 import { bossMarker, bossMarkerForm, CHEVRON_SOURCE, entryChevrons, eventMarks, markerSource } from '../ui/edge-marker';
-import { hudTopWithBarShare } from '../ui/hud-top';
+import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
@@ -116,8 +117,19 @@ export const createGame: CreateGame = (options): AppGame => {
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
-  core.onStep = (state, events) => scene.tick(state, events);
-  core.onRun = () => scene.reset();
+  // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
+  // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
+  // run and at each change. The scene is told what the rules hold, so a replay shows as it was recorded.
+  let calmTold: boolean | null = null;
+  const tellCalm = (): void => {
+    const state = core.state();
+    const on = state !== null ? optionOn(state, core.data, 'reduceMotion') : core.options().reduceMotion;
+    if (on === calmTold) return;
+    scene.setReduceMotion(on);
+    calmTold = on;
+  };
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  core.onRun = () => { scene.reset(); calmTold = null; tellCalm(); };
 
   function fit(): void {
     const win = core.window();
@@ -164,8 +176,11 @@ export const createGame: CreateGame = (options): AppGame => {
       }
       const form = from === null ? null : bossMarkerForm(from);
       if (form !== null) {
-        const marker = screen.id === 'boss_bar' ? bossMarker(form, state, lay, hudTopWithBarShare(lay, pct)) : null;
-        const more = [...entryChevrons(form, state, lay), ...(marker === null ? [] : [marker])];
+        // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
+        // field no boss's block stands on the screen, and the chevrons' border is laid from the row alone.
+        const barShown = screen.id === 'boss_bar';
+        const marker = barShown ? bossMarker(form, state, lay) : null;
+        const more = [...entryChevrons(form, state, lay, barShown ? undefined : hudRowShare(lay, pct)), ...(marker === null ? [] : [marker])];
         if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...more] };
       }
     }
