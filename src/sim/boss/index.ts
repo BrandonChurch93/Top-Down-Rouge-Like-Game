@@ -7,9 +7,9 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 
@@ -69,8 +69,31 @@ export type BossOwn = {
   tripped: boolean;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
+  /**
+   * The turn it keeps round a solid that stands in its walk (wayRound): 1 or -1, 0 when it keeps none; the
+   * solid's id, -1 with none; and whether it has turned to that solid's other side, the first being shut.
+   */
+  round: number;
+  roundOf: number;
+  roundTurned: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
+  /**
+   * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
+   * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
+   * is fight.ring. ringShown is the spot of this tick, for the scene. ringShownOff is what the camera reads:
+   * it runs before this module in a tick, so it is handed the offset of its next tick, from the knight's
+   * place of that tick while the ring is not locked and from the locked centre after; its aim of a tick is
+   * then ringShown of that tick to the last bit. It is nothing where the shown spot rests.
+   */
+  ringShown: { x: number; y: number };
+  ringShownOff: { x: number; y: number };
+  /**
+   * What the latest way-out check found, null where it found none: the way out of the body where the knight
+   * lay over it and the place that counted (addendum 008, rule 3). Written for the proof of its rule 6 and
+   * the counts of its rule 8; no rule reads it.
+   */
+  way: WayOut | null;
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -192,10 +215,11 @@ function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: num
 /**
  * The switch of the ring's slide off the solid props at its lock (ringSpot). On: the ring slides. Off: it locks
  * round the knight where he is, as it did, and the way-out check alone answers for a prop at its wall.
- * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT, put to the manager as the game question; ENEMIES-bosses.md
- * l.78 slides the ring off "a wall or solid edge of the map" and names no prop): to undo, false here.
+ * RULED (the manager's addendum 007, kit/addenda/007-a-ring-and-the-solids.md, rule 2, on ENEMIES-bosses.md
+ * l.78, which slides the ring off "a wall or solid edge of the map" and names no prop). The switch is the
+ * lever of its rule 10: the other choice is Brandon's, and false here is how his word is taken.
  */
-export const RING_SLIDES_OFF_PROPS = false;
+export const RING_SLIDES_OFF_PROPS = true;
 
 /**
  * How many props make a pocket at the wall of a ring: a prop the wall crosses, or one that stands inside with
@@ -226,9 +250,11 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * nearest spot of any piece of ground these bound is the knight's own place, the foot of his place on one of
  * them, or a point where two cross: a list of so many points and no more, each looked at once, so the search
  * ends.
- * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT; l.78 names no case of no legal spot): where no spot in the
- * slide's reach is free of pockets, the ring takes the spot of the list with the fewest such props, the
- * nearest of those, and the way-out check answers for what is left. To undo: RING_SLIDES_OFF_PROPS.
+ * RULED (addendum 007, rule 4; l.78 names no case of no legal spot): where no spot in the slide's reach is free
+ * of pockets, the ring takes the spot of the list with the fewest such props, the nearest of those, and the
+ * way-out check answers for what is left.
+ * OWED (addendum 007, rule 5, the walled fields): the rules' state holds no wall of a map (LA1.1 is an Open
+ * Field); what yields at a map wall is built with the first walled level, when the contract carries its walls.
  */
 export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number): Vec {
   let best = { x: knight.x, y: knight.y };
@@ -261,23 +287,73 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   return best;
 }
 
+/**
+ * Where the ring would lock if the warning ended on this tick (addendum 007, rules 2 and 6): the knight's
+ * place, slid off the solid props that would make a pocket at its wall (ringSpot). The Open Field has no wall
+ * and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
+ * every one a wall in the slide's reach could meet: the field's own list of the place where it gives one,
+ * else the state's list near the view. way_out_clear_L and boss_arena_slide_keep_inside_L are read from the
+ * data by name (the kit's wayOutClearL; here).
+ */
+function lockSpot(state: State, ctx: Ctx, r: number): Vec {
+  const knight = state.rider.pos;
+  if (!RING_SLIDES_OFF_PROPS) return { x: knight.x, y: knight.y };
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - keep) ?? solidsOf(state);
+  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep);
+}
+
+/**
+ * One tick of the shown ring (addendum 007, rule 6: "the faint ring shows where the fight will be, and
+ * nothing steps ... Where the would-be spot jumps as the knight passes a prop, the drawn ring glides to it,
+ * and the camera's rule at a ring is aimed at the same spot. How it glides is the Builder's pick").
+ * PICK (rule 6 leaves the glide to the build; the lead's pick of Dec 3, 2026, 1:30 AM MT): the wall locks
+ * whole and at once at the would-be spot of the lock's tick, and no reader of the rules reads a gliding
+ * number. What glides is what is drawn. Through the warning the shown spot rides with the knight and only its
+ * offset from him moves, by a fixed length a tick toward the would-be spot's offset: with no prop in reach
+ * the shown ring is centred on him at every tick, however fast he rides (l.78). From the lock on the shown
+ * spot moves by that length toward the locked centre and rests on it. The length is made of named numbers:
+ * knight_ride_speed_L_s x (the ring's radius less boss_arena_slide_keep_inside_L) /
+ * boss_arena_slide_keep_inside_L, a tick's share of it, so that a shown ring one whole slide behind is on the
+ * wall no later than a knight who stood the keep-inside deep can ride to it. (The contract carries no top
+ * speed of the knight for a tick: the setting stands for it.) To undo: write the ring's own place into
+ * ringShown and nothing into ringShownOff.
+ * One spot, to the last bit: the camera runs before this module in a tick (the rider's step 5), so the spot
+ * of a tick is made of the offset the tick before left (the knight's place of this tick plus it, or the
+ * locked centre plus it), which is the sum the camera made on this tick; then the offset of the next tick
+ * is made. A jump of the would-be spot so shows a tick later, in the picture and in the ring alike.
+ */
+function glideRing(state: State, ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  const ring = fight.ring!;
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  const step = (kitFor(state, ctx).rideLs * (ring.r - keep)) / keep / ctx.data.stepHz;
+  const knight = state.rider.pos;
+  const from = ring.locked ? ring : knight;
+  own.ringShown = { x: from.x + own.ringShownOff.x, y: from.y + own.ringShownOff.y };
+  // Where the offset goes: nothing from a locked centre; from the knight, the would-be spot's offset now.
+  const to = ring.locked ? { x: 0, y: 0 } : { x: ring.x - knight.x, y: ring.y - knight.y };
+  own.ringShownOff = toward(own.ringShownOff, to, step);
+}
+
+/** A place moved toward another by a length at most: the other place itself where it is that near. */
+function toward(from: Vec, to: Vec, step: number): Vec {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  if (d <= step) return { x: to.x, y: to.y };
+  return { x: from.x + (dx / d) * step, y: from.y + (dy / d) * step };
+}
+
 function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const ring = fight.ring!;
-  // The Open Field has no wall and no solid edge of the map; its solid props stay where they stand (l.165;
-  // LR71) and the ring slides off them (ringSpot). The props asked for are every one a wall in the slide's
-  // reach could meet: the field's own list of the place where it gives one, else the state's list near the view.
-  const knight = state.rider.pos;
-  let spot = { x: knight.x, y: knight.y };
-  if (RING_SLIDES_OFF_PROPS) {
-    const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
-    const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * ring.r - keep) ?? solidsOf(state);
-    spot = ringSpot(props, knight, ring.r, kit.wayOutClearL, keep);
-  }
-  ring.x = spot.x;
-  ring.y = spot.y;
+  // The ring locks where it would lock on this tick (lockSpot): move() wrote that spot into the ring before
+  // it called here. The shown ring is not moved: where it has not arrived it goes on (glideRing), its
+  // offset counted from the locked centre from here on and no longer from the knight.
   ring.locked = true;
+  own.ringShownOff = { x: own.ringShownOff.x - (ring.x - state.rider.pos.x), y: own.ringShownOff.y - (ring.y - state.rider.pos.y) };
   ctx.emit({ type: 'ringLocked', fight: fight.fight });
 
   const levelId = state.meta.start.level;
@@ -587,20 +663,67 @@ interface Kept {
  * damage; a knight shut in by a solid, the wall and the boss was told at for that ground, which he cannot
  * reach. The body stands in the list as one more round solid, so a ride is slid round it as round a prop.
  * PICK (the same line): no mark of the boss is live while a tell is laid.
+ * THE KNIGHT OVER THE BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3 and 4, which mend rule 1 of
+ * addendum 007 for this one case): where his circle lies over the body of the boss or the giant as a tell
+ * locks, that body does not shut him in where he can ride out of it. The way out of it is the shove's own way
+ * for a knight who does not steer, the soonest, and it is one function of the rider's module (shoveWay; read
+ * here, never copied). The check starts from the place where his circle is first clear, with the reach less
+ * what that ride takes; from there it is the check as above, no place inside the body and no path across it.
+ * Where neither side is free, or the ride out leaves no reach, the check fails (rule 4): the role's plain
+ * attack, and the rest where that fails too (l.145).
+ * PICK (rule 3, "How the time is reckoned is the Builder's pick, so long as the check never counts him clear
+ * sooner than the game's own movement brings him clear at the no-upgrades riding speed"): the length of the
+ * way out over the no-upgrades stride of a tick, rounded up to whole ticks; that many strides are taken from
+ * the reach. To undo: take the bare length.
+ * OWED (CONTRACT 3, RiderModule.shoveWay, asked of the mapper on Dec 3, 2026): until the contract carries it
+ * the method is read guarded; with a rider's module that has none the check runs from his own place as
+ * before, which is rule 1 of addendum 007 to the letter.
  */
 function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
+  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark);
+  bossOwn(fight).way = way;
+  return way !== null;
+}
+
+/** The way a way-out check found: the way out of the boss's body where he lay over it, and the place that counts. Plain data. */
+export type WayOut = {
+  /** The place his circle is first clear of the body, and the ticks the ride there was counted at; null where he was not over it. */
+  clear: { at: { x: number; y: number }; ticks: number } | null;
+  /** The centre of the clear disk that counts and is in reach. */
+  place: { x: number; y: number };
+};
+
+/** What the rider's module answers for the shove's way (addendum 008, rule 3; B's word of Dec 3, 2026, 1:47 AM MT). */
+interface ShoveWay { x: number; y: number; at: Vec; far: number }
+type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
+
+function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept): WayOut | null {
+  const boss = enemyById(state, fight.enemyId);
+  const body = ctx.data.number('rider_body_radius_L');
+  let rider = knight;
+  let reach = reachOf(kit, tellS);
+  let clear: WayOut['clear'] = null;
+  const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
+  if (shoveWay && boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
+    const way = shoveWay(state, ctx, boss, knight);
+    if (way === null) return null;
+    const stride = kit.rideLs / ctx.data.stepHz;
+    const ticks = Math.ceil(way.far / stride);
+    reach -= ticks * stride;
+    if (reach <= 0) return null;
+    rider = { x: way.at.x, y: way.at.y };
+    clear = { at: { x: way.at.x, y: way.at.y }, ticks };
+  }
   const ring = fight.ring!;
   const fromSolid = kit.wayOutClearL / 2;
   const floor: Circle = { x: ring.x, y: ring.y, r: ring.r - fromSolid };
   const { edges, corners, counts } = mark(kit.safeGapL / 2);
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
-  const boss = enemyById(state, fight.enemyId);
   // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
   const solids: readonly Solid[] = boss && !boss.gone
     ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
     : solidsOf(state);
-  const body = ctx.data.number('rider_body_radius_L');
   // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];
@@ -611,7 +734,6 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
     for (const other of edges) places.push(...edgesCross(edge, other));
     for (let k = i + 1; k < added.length; k++) places.push(...edgesCross(edge, added[k]!));
   }
-  const reach = reachOf(kit, tellS);
   for (const p of places) {
     if (!counts(p) || !within(floor, p)) continue;
     if (!placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)) continue;
@@ -620,10 +742,10 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
     // No path is shorter than the straight line.
     if (Math.sqrt(dx * dx + dy * dy) - fromSolid > reach) continue;
     // The straight way there, for his body less the arithmetic's own width: a line of sight itself is clear.
-    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return true;
-    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return true;
+    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return { clear, place: { x: p.x, y: p.y } };
+    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return { clear, place: { x: p.x, y: p.y } };
   }
-  return false;
+  return null;
 }
 
 /**
@@ -913,6 +1035,15 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
       own.toWall = end <= c.lengthL;
       own.lane = Math.min(c.lengthL, end);
+      // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
+      // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
+      // of Dec 3, 2026, 1:15 AM MT): a solid that leaves the lane shorter than one tick of the run at the
+      // Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
+      // attack fails its check (l.145; restInstead), and walks round the solid in it. Told all the same, the
+      // Charge ended at once in a Wall Stun that takes the next rest's place, so an Ogre leaning on a solid
+      // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
+      // To undo: drop the line.
+      if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return restInstead(state, ctx, fight);
       strikeS = own.lane / c.paceLs;
       const lane: Shape & { kind: 'capsule' } = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
       // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
@@ -1074,9 +1205,12 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   return true;
 }
 
-/** Walk straight at the rider (Walk), held inside the ring. */
+/**
+ * Walk at the rider (Walk), held inside the ring; round a solid that stands in the way (wayRound).
+ */
 function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
   // It stops when its body meets the rider's.
@@ -1088,16 +1222,94 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.
   const solids = solidsOf(state);
-  const to = moveRound(solids, from.x, from.y, boss.radius, ((rider.x - from.x) / away) * stride, ((rider.y - from.y) / away) * stride);
+  const ux = (rider.x - from.x) / away;
+  const uy = (rider.y - from.y) / away;
+  const way = wayRound(solids, kit, own, boss, ux, uy, room);
+  const to = moveRound(solids, from.x, from.y, boss.radius, way.x * stride, way.y * stride);
   boss.pos.x = to.x;
   boss.pos.y = to.y;
   holdInRing(fight, boss);
+  const walled = boss.pos.x !== to.x || boss.pos.y !== to.y;
   // In the corner of a solid and the ring's wall the wall may put it back into the solid: it then stands
   // where it stood at the tick's start, as the knight does there.
   if (!placeFree(solids, boss.pos.x, boss.pos.y, boss.radius, -EDGE)) {
     boss.pos.x = from.x;
     boss.pos.y = from.y;
   }
+  // The ring's wall held it on a step round a solid: that side of the solid is shut. It turns to the solid's
+  // other side, once for that solid (wayRound's PICK).
+  if (walled && own.round !== 0 && !own.roundTurned) {
+    own.round = -own.round;
+    own.roundTurned = true;
+  }
+}
+
+/**
+ * The way a boss or a giant takes on a tick of its walk (BALANCE-feel.md l.331: "lightweight local avoidance
+ * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
+ * ENEMIES-behaviours.md l.25: a ground body "walks straight if clear, and otherwise keeps the nearer free
+ * side of a solid object until the goal opens. If both sides are equally clear, keep the side picked on
+ * arrival"; BALANCE-feel.md l.326: solids stop "the knight, ground enemies and bosses"). (ux, uy) is the
+ * straight way at the rider, `room` how far it walks before its body meets his. The answer is a unit vector:
+ * the straight way where nothing is felt, else the way along the edge of the solid felt first, on its nearer
+ * free side. The slide itself is moveRound's, where the step is taken.
+ * It is this module's own, built as the enemies' module builds a ground body's (the same lines of the plan):
+ * a module of the rules reads no other module's folder.
+ * PICK (l.331 gives the feelers' length and their count and no more; the lead's order of Dec 3, 2026, 1:15 AM
+ * MT, on a boss held by a solid): the feelers leave the body's two sides, at its radius from its centre, and
+ * run level with the straight way, no longer than the walk left; and the body itself is felt for over the
+ * same length, since a Small prop is narrower than a boss's body and can stand between its two feelers. The
+ * nearer free side of the solid is the side of the straight way its middle does not lie on; with its middle
+ * on the way itself, the side the boss entered by (own.side, "the side picked on arrival"). The side is kept
+ * as the turn round that solid until the goal opens: until the body, swept straight to where it would stop
+ * by the rider, no longer meets that solid. Where the ring's wall shuts the kept side the boss turns to the
+ * other side, once for that solid (walk). To undo: answer (ux, uy).
+ */
+function wayRound(solids: readonly Solid[], kit: Kit, own: BossOwn, boss: Enemy, ux: number, uy: number, room: number): Vec {
+  if (solids.length === 0) return { x: ux, y: uy };
+  const stop = { x: boss.pos.x + ux * room, y: boss.pos.y + uy * room };
+  if (own.round !== 0) {
+    const kept = solids.find((s) => s.id === own.roundOf);
+    if (kept !== undefined) {
+      const n = solidNormal(kept.shape, boss.pos.x, boss.pos.y);
+      // The goal is open when the body, swept straight to where it would stop by the rider, no longer meets
+      // the solid: a stop that lies in the solid is not open either.
+      const shut = solidGap(kept.shape, stop.x, stop.y, boss.radius) < 0 || firstHit([kept], boss.pos.x, boss.pos.y, stop.x, stop.y, boss.radius - EDGE) !== null;
+      if (shut) return { x: (0 - n.y) * own.round, y: n.x * own.round };
+    }
+    own.round = 0;
+    own.roundOf = -1;
+    own.roundTurned = false;
+  }
+  const ahead = Math.min(kit.feelerAheadL, room);
+  let near: SolidHit | null = firstHit(solids, boss.pos.x, boss.pos.y, boss.pos.x + ux * ahead, boss.pos.y + uy * ahead, boss.radius - EDGE);
+  // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
+  for (let i = 0; i < kit.feelerRays; i++) {
+    const off = kit.feelerRays > 1 ? boss.radius * ((2 * i) / (kit.feelerRays - 1) - 1) : 0;
+    const x0 = boss.pos.x - uy * off;
+    const y0 = boss.pos.y + ux * off;
+    const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
+    if (hit !== null && (near === null || hit.t < near.t)) near = hit;
+  }
+  if (near === null) {
+    own.roundOf = -1;
+    own.roundTurned = false;
+    return { x: ux, y: uy };
+  }
+  const met = near.solid;
+  if (own.roundOf !== met.id) {
+    own.roundOf = met.id;
+    own.roundTurned = false;
+  }
+  // Which side of the straight way the solid's middle lies on: over 0 the side +1.
+  const mid = (met.shape.y - boss.pos.y) * ux - (met.shape.x - boss.pos.x) * uy;
+  const side = mid < 0 ? 1 : mid > 0 ? -1 : own.side;
+  // Along the solid's edge: square to the way out of it, toward that side; where that is square to the
+  // side too, forward. Kept as the turn round the solid, which the rider's moving does not change.
+  const out = solidNormal(met.shape, boss.pos.x, boss.pos.y);
+  const lateral = (out.x * ux + out.y * uy) * side;
+  own.round = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+  return { x: (0 - out.y) * own.round, y: out.x * own.round };
 }
 
 // The ring wall and the rider (ENEMIES-bosses.md l.84): the rider module holds him, in its step 5, while the
@@ -1380,6 +1592,7 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
     state.clock.held = 'warning';
+    const spot = lockSpot(state, ctx, kit.ringR);
     const own: BossOwn = {
       kind,
       // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
@@ -1407,7 +1620,14 @@ export const boss: BossModule = {
       turns: [],
       tripped: false,
       rose: false,
+      round: 0,
+      roundOf: -1,
+      roundTurned: false,
       unheld: 0,
+      // It appears where the ring would lock now: there is nothing yet to glide from.
+      ringShown: { x: spot.x, y: spot.y },
+      ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
+      way: null,
     };
     state.boss = {
       fight: index,
@@ -1416,8 +1636,9 @@ export const boss: BossModule = {
       enemyId: -1,
       stage: 'warning',
       warningUntil: tick + ctx.ticks(kit.warningS),
-      // Drawn faint and moving with the rider until it locks (l.78).
-      ring: { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false },
+      // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
+      // what is drawn faint is own.ringShown.
+      ring: { x: spot.x, y: spot.y, r: kit.ringR, locked: false },
       open: false,
       openUntil: 0,
       own,
@@ -1439,8 +1660,10 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     if (fight.stage === 'warning') {
       const ring = fight.ring!;
-      ring.x = state.rider.pos.x;
-      ring.y = state.rider.pos.y;
+      const spot = lockSpot(state, ctx, ring.r);
+      ring.x = spot.x;
+      ring.y = spot.y;
+      glideRing(state, ctx, fight);
       if (!own.cleared && tick >= own.clearAt) {
         own.cleared = true;
         clearField(state, ctx);
@@ -1448,6 +1671,7 @@ export const boss: BossModule = {
       if (tick >= fight.warningUntil) startFight(state, ctx, fight);
       return;
     }
+    glideRing(state, ctx, fight);
     const body = enemyById(state, fight.enemyId);
     if (!body || body.gone) return;
     runLoop(state, ctx, fight, body);
