@@ -1,5 +1,24 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## The whole run with SAVES 12 on the trial's tree, Dec 3, 2026
+
+Written Dec 3, 2026, 3:10 PM MT, on the lead's mail of 2:52 PM MT ("a whole npm test, niced and alone, on a
+never-pushed scratch of trial/t33d 50d5c2e4 + f3288dcb + 97ec33d5 + ab594765").
+
+- The scratch: trial/t33d 50d5c2e4 + agent/integration f3288dcb + a261843a + eb0fc32f, then 97ec33d5 and
+  ab594765 merged in, both without a conflict (local sha bee7b797, never pushed). MEASURED: all four of
+  the named revs are ancestors of it.
+- MEASURED, the three steps of `npm test` one after the other, each `nice -n 15`, nothing beside them,
+  2:52 PM to 3:10 PM MT:
+  - `node tools/plan-values.mjs --check`: exit 0.
+  - `tsc --noEmit`: exit 1 on ONE line, tests/world/marks/footprints.test.ts l.13 (TS2739), not mine: the
+    integration's known one, cured by the marks' rev in the same trial (STATED, the lead, 2:45 PM MT).
+    `npm test` as written stops there, so the vitest step was run after it by hand.
+  - `vitest run`, whole: exit 0. 667 files passed, 0 failed; 10,285 tests passed, 1 expected fail,
+    47 skipped, 14 todo; 1,043 s. No time-out, no file run again.
+- Beside the run of 2:25 PM MT (666 files, 10,263 passed, without SAVES 11, SAVES 12 and 97ec33d5):
+  one file and 22 tests more, none fewer.
+
 ## SAVES 12: the Victories owed stay as earned; BUILD-32 2 (e) and 2 (g) land 7, Dec 3, 2026
 
 Written Dec 3, 2026, 2:51 PM MT. Rev: agent/saves ab594765 (over SAVES 11 0d61317e; origin/main 3717e06c is in
