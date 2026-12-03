@@ -2,6 +2,33 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 7:54 AM MT, Dec 3: FLOOR 5, rev 3 (the switch: the painter lays the pillar); holds main 7fcf9876 (T29)
+
+The lead's word of 6:59 AM MT: make the switch commit without a new order as soon as main holds `pillar`. T29 landed at 7:29 AM MT (main 7fcf9876, with SCENE 21 510fd482 and the cure a15d2de2). Tested tree 50463da6dd37aa5bdeea73844870550d876f54d1; the rev mailed adds this block alone.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The merge of origin/main 7fcf9876 (723e753b, with its trailer). One conflict, `tests/world/floors/solids.test.ts`: main holds the cure alone, this branch the cure with FLOOR 5's lines on it; this branch's file kept whole.
+- The switch (50463da6): `WAITING = ()` in `assets-src/floor-la1/solids.py` (l.55), `OWED = []` in the test (l.45); `src/world/floors/solids.json`'s three pillar rows move from `waiting` to `solids` (13 rows, none waiting). The painter (`solids.ts`, by class) is unchanged and now names a painter for `pillar`. No picture, no frame, no `part.json` and no reading moved since 0a4b3886, so Q1's pack of it is the same.
+
+### MEASURED
+
+- The whole run on 50463da6, 7:34 to 7:49 AM MT: `npm test` exit 1: 520 files, 519 passed, 1 failed; 7,972 tests passed, 1 failed, 45 skipped, 21 todo; 896.78 s. The one red is `tests/world/sheets/held.test.ts` l.58, the known case: 22 faults, each that the pack of public/assets/la1 is behind `assets-src/floor-la1` (the three pillar frames named and not in the pack among them). `npm run build` exit 0: 2,536 files, 67,976,828 bytes. `npx tsc --noEmit` 0.
+- The quick list: `npx vitest run tests/world/floors tests/scenes/level tests/engine-math.test.ts tests/no-clock.test.ts` 28 files, 213 passed; `make.py --check` 0; `floor_pixels.py` pass.
+- Marks by main's own `tools/marks.mjs --rev 50463da6...` (the gate that landed with T29): PASS, 199 pictures read, 148 with a block, 51 with none, 0 not read. The thrown-away worktree of the older gate 16a06c64, which the lead named at 2:13 AM MT, now says FAIL on this rev: 40 with no block and 11 not read, all of `assets-src/ui-kit` and `public/assets/ui/kit` and one of `public/assets/common`, none of my folders; it is behind main's gate.
+- The game's own painter draws the pillar: `tests/world/floors/dev/floor-still.mjs --demo` at the wide window and the upright phone (the scene's demo state, its pillar the solid of id 4). In both stills the pillar's plinth and flowers show, and the rest stands under the food barrel, the boss, a damage number and a health bar (R51 is the scene agent's), so no still is committed.
+
+### NOT DONE
+
+- A clean still of the pillar from the game's painter (waits for R51 or for the look through the door on Q1's WORLD 5, which the lead ordered at 7:21 AM MT).
+- A pillar against a crowd at game size: the sim's eight pillars are owed (`src/sim/field/maps.ts`), so no run stands one.
+
+### Takes (made / in use)
+
+No take this rev. Pillar sheet 2/1; pillar reference 1/1; all others as in FLOOR 5's first block below.
+
 ## 7:18 AM MT, Dec 3: FLOOR 5, rev 2 (take 2 of the pillar's sheet, in use); holds main 5e88c7a7
 
 Ordered by the lead at 6:59 AM MT after FLOOR 5 23d516f7: one take more of the sheet (the outline at the small solids' weight; no leaf skirt; the stone warmer and more weathered, the blocks smaller; the three unlike at a glance), the prompt written down before the call, take 1 kept by name, no take 3 without the lead's word. Tested tree 6547bb3af5e469a00fd05e2eaba3ea58038e84da; the rev mailed adds this block alone.
