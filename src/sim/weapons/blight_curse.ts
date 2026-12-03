@@ -7,7 +7,7 @@
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addRot, aimable, animScale, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas } from './frame';
+import { addRot, aimable, animScale, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
 
@@ -30,17 +30,6 @@ interface Mark extends JsonObject {
   id: number; until: Tick; x: number; y: number;
   /** For a boss: the whole steps of boss_kill_proc_every_share of its health it had lost at the last look. */
   steps: number;
-}
-
-/**
- * A return of LR78 (BALANCE-weapons.md l.103): it rolls nothing, adds no status and takes no bonus, so it
- * does not go through the frame's `hit`.
- * STAND-IN (the frame exports no plain send of a made amount): the amount goes to enemies.damage here and
- * is counted to the weapon as the frame counts a hit.
- */
-function sendReturn(f: Fire, e: Enemy, amount: number): void {
-  const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit: false });
-  f.state.stats.damageByWeapon[f.id] = (f.state.stats.damageByWeapon[f.id] ?? 0) + result.dealt;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
@@ -77,7 +66,7 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
   if (t.back >= 0) {
     // The chain stays alive until its returns are drawn; they are dropped when the body is gone (l.104).
     if (!standing(last)) { t.left = 0; return; }
-    sendReturn(f, last, t.back);
+    send(f, last, t.back);
     t.left -= 1;
     t.nextAt = f.now + gap;
     return;
