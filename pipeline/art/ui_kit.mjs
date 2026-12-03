@@ -60,6 +60,17 @@ export const AHEAD = [
   'tab', 'button.iconbox', 'plate.lesson.stud', 'plate.wallet', 'chip', 'header.bar', 'path.dash', 'button.dock',
   'medallion.element', 'plaque.land', 'icon.turn_left', 'key.wide', 'bar.fill.gold', 'bar.groove.track',
   'frame.page.rails.t1', 'node', 'plinth', 'cap.bumper', 'badge', 'plate.notice.stud',
+  // KIT 6 rev 3: the next twenty of the same list, in its order. `cap.trigger.wide` and `panel.gold` are held by
+  // the record as a proof's file (references/drafts/round-7/kit/proofs/), taken as its row names them by the
+  // lead's yes of Dec 3, 2026, 9:15 AM MT; their rows of the register say so (`proof`).
+  'banner.save', 'panel.parchment.ornament', 'cap.round', 'cap.trigger.wide', 'tag.new', 'panel.parchment.frame',
+  'plate.name.mount', 'panel.gold', 'plate.notice', 'button.warn', 'frame.page.corners.t2', 'button.second2',
+  'flourish.rule', 'plate.lesson', 'tooltip', 'tooltip.pointer', 'ring.medallion', 'card.frame.gold', 'field.text',
+  'banner.danger',
+  // KIT 6 rev 4: the last ten of the list. `scroll.thumb` and `scroll.track` are the two the record marks
+  // `turned`; the register carries the word (the lead's yes of Dec 3, 2026, 9:15 AM MT; kit/REQUESTS.md R61).
+  'base.knight', 'card.frame.evolved', 'seal.collar', 'scroll.thumb', 'scroll.track', 'button.disabled.run970',
+  'pill.dark.plain.h160', 'cap.small', 'button.danger.c.t1', 'button.danger',
 ];
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
@@ -84,7 +95,7 @@ export const TAKES = 'takes';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
 /** What a row of the register carries over from the record as it stands. */
-const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
@@ -122,6 +133,9 @@ const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 /** The size of a PNG or a WebP, read from its header. */
+/** The size of a row's picture as its file lies: the record's `size`, turned back where the record says `turned`. */
+const own = (row) => (row.turned === true ? [row.size?.[1], row.size?.[0]] : [row.size?.[0], row.size?.[1]]);
+
 export function sizeOf(bytes, name = 'the picture') {
   const b = Buffer.from(bytes);
   if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
@@ -360,7 +374,8 @@ export function build(root = ROOT) {
       const bytes = readFileSync(path);
       if (sha256(bytes) !== row.sha256) faults.push(`${name}: ${from} is not the file kit.json holds (sha256)`);
       const size = sizeOf(bytes, from);
-      if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
+      const said = own(row);
+      if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${said.join(' x ')}${row.turned ? ' (its size, turned back)' : ''}`);
       files.set(out, bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
@@ -382,11 +397,20 @@ export function build(root = ROOT) {
     if (kind === 'plate' && !Array.isArray(row.caps)) return { why: 'a plate with no caps in the record' };
     const pic = picture(name);
     if (!pic) return { why: 'its original is not there' };
-    const out = { file: pic.file, size: row.size, frame: { x: 0, y: 0, w: row.size[0], h: row.size[1] }, kind };
+    // `size` and `frame` are the picture's own, as the file lies. A row the record marks `turned` is a picture
+    // painted upright that the record measured lying down: its `size` there is after a quarter turn, and its
+    // caps lie along the picture's height (the first at the top, the second at the bottom). The register says
+    // `turned` and gives the file's own box; the painter lays it (kit/REQUESTS.md R61).
+    const [w, h] = own(row);
+    const out = { file: pic.file, size: [w, h], frame: { x: 0, y: 0, w, h }, kind };
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
     if (row.kind !== kind) out.kit_kind = row.kind;
+    // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
+    // file, not a part's. The row says so by the record's path, so that Brandon's list can name it (the lead's
+    // word of Dec 3, 2026, 9:15 AM MT).
+    if (typeof row.source === 'string' && !row.source.startsWith(KIT_FILES)) out.not_a_part = row.source;
     out.from = pic.from;
     return { row: out };
   };
@@ -505,7 +529,7 @@ export function build(root = ROOT) {
     const licence = licences.get(path);
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
-    const [w, h] = kit.rows[name].size;
+    const [w, h] = own(kit.rows[name]);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -526,8 +550,7 @@ export function build(root = ROOT) {
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
 
 /** --check: what lies in public/assets/ui/ against what the sources give now. The faults by name; none when whole. */
-export function check(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function check(root = ROOT, out = join(root, OUT), made = build(root)) {
   const faults = [...made.faults];
   const have = walk(out);
   for (const [path, bytes] of made.files) {
@@ -539,8 +562,7 @@ export function check(root = ROOT, out = join(root, OUT)) {
 }
 
 /** Write public/assets/ui/ whole: what was there and is no longer made goes. */
-export function write(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function write(root = ROOT, out = join(root, OUT), made = build(root)) {
   if (made.faults.length) return made;
   rmSync(out, { recursive: true, force: true });
   for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }

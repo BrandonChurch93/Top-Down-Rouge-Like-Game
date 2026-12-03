@@ -2,13 +2,79 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 3: the thirty parts left of the sixty
+
+Written Dec 3, 2026, 10:01 AM MT. No take, nothing generated. One sha for the thirty, where the lead's yes of 9:15 AM MT was to batches: MY PICK, since a whole run of this hour takes more than half an hour beside the others' runs and one fits before the list of t32 closes, two do not. Two sheets, one for the twenty and one for the ten.
+
+- THE THIRTY: `AHEAD` of `pipeline/art/ui_kit.mjs` holds the rest of G3's sixty (its measure 7b2aa78d) in its order. With rev 2's twenty and the three held before, every one of the sixty that has a file in the record is a row of the register. MEASURED (`--take`, then `--check`): 181 parts on 167 pictures, 6 by code, 1 lacking, 171 files, 23,012,752 bytes (rev 2: 151 on 138, 142 files, 16,924,779).
+- A PROOF'S FILE, NOT A PART'S (the lead's yes of 9:15 AM MT): `cap.trigger.wide` is `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png`; `panel.gold` is `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png`. Both are taken as the record's row names them (\"a draft take, not judged, a hand row of the tool builder\"). The register's row of each carries `not_a_part` with that path, so Brandon's list can name the two; `slot.hud.final` (held since KIT 1, the same folder) carries it too. A test holds the three names.
+- TURNED (the lead's yes of 9:15 AM MT; R61 is his row for G3): the record marks `scroll.thumb` and `scroll.track` `turned`. The files are painted upright (36 x 127, 206 x 538); the record's `size` and `caps` are of the picture lying down. The register gives the file's own box and `turned: true`; the caps are then the top and the bottom. `kit.json` keeps the record's row. NOT THE KIT'S: until `src/ui/kit-register.ts` reads `turned` (its l.177 lays a plate's caps left and right), the scroll bar of the World map is drawn with the caps on the wrong sides; it is on the sheet as it is drawn now. UNKNOWN: which side each number of `scroll.track`'s `well` is of after the turn; carried as the record writes it.
+- `button.warn` is the record's `copy_of` `button.iron`: a row, no file of its own.
+- THE RECORD'S FAULTS ride in the rows' `status` (nine of the thirty: `panel.parchment.frame`, `frame.page.corners.t2`, `button.second2`, `tooltip.pointer`, `field.text`, `card.frame.evolved`, `scroll.track`, `button.danger.c.t1`, `button.danger`), in its own words in the recipe's table.
+- THE TOOLS OF THE PROOF: `tests/world/kit/stills.mjs` takes `<screen>/<moment>` to draw one moment; `assets-src/ui-kit/proof_cuts.py` takes `1c` for the cuts alone, each band's caption naming its still.
+
+| Part | Kind | The file, as it lies | Status | Elements that name it (MEASURED, all carried layouts) | Screens that ask it |
+|---|---|---|---|---|---|
+| `banner.save` | plate | `kit/banner.save.png` 1337 x 285 | not judged | 168 | main_menu, save_notices, settings, title |
+| `panel.parchment.ornament` | piece | `kit/panel.parchment.ornament.png` 216 x 162 | not judged | 234 | buy_confirm, refund_confirm, upgrades |
+| `cap.round` | piece | `kit/cap.round.webp` 297 x 304 | passed | 231 | buy_confirm, controller_lost, loadout, outfitter, remap_keys, settings, stable, store, world_map |
+| `cap.trigger.wide` | plate | `kit/cap.trigger.wide.png` 1405 x 462 (a proof's file, not a part's) | not judged | 182 | loadout, outfitter, remap_keys, stable, store |
+| `tag.new` | plate | `kit/tag.new.png` 240 x 87 | not judged | 147 | abandon_confirm, main_menu, resume_panel, store |
+| `panel.parchment.frame` | frame | `kit/panel.parchment.frame.webp` 721 x 720 | fault | 156 | buy_confirm, refund_confirm, upgrades |
+| `plate.name.mount` | plate | `kit/plate.name.mount.png` 1416 x 154 | not judged | 144 | mount_won, stable |
+| `panel.gold` | frame | `kit/panel.gold.png` 1283 x 861 (a proof's file, not a part's) | not judged | 132 | abandon_confirm, main_menu, resume_panel, save_notices |
+| `plate.notice` | frame | `kit/plate.notice.png` 1391 x 139 | not judged | 114 | codex_armoury, found_banner, land_rules, main_menu |
+| `button.warn` | plate | `kit/button.iron.png` 1500 x 156 (the picture of `button.iron` in another colour) | not judged | 120 | abandon_confirm, delete_save, end_run_confirm, leave_prompt, restart_confirm, resume_panel, save_notices |
+| `frame.page.corners.t2` | piece | `kit/frame.page.corners.t2.png` 1500 x 800 | fault | 120 | campaign_ending, mount_won |
+| `button.second2` | plate | `kit/button.second2.png` 1242 x 222 | fault | 99 | abandon_confirm, main_menu, resume_panel |
+| `flourish.rule` | piece | `kit/flourish.rule.png` 1185 x 72 | not judged | 96 | credits |
+| `plate.lesson` | frame | `kit/plate.lesson.png` 1189 x 133 | not judged | 89 | resume_panel, teach_captions |
+| `tooltip` | frame | `kit/tooltip.webp` 759 x 314 | not judged | 36 | main_menu, resume_panel, settings |
+| `tooltip.pointer` | piece | `kit/tooltip.pointer.webp` 239 x 217 | fault | 36 | main_menu, resume_panel, settings |
+| `ring.medallion` | piece | `kit/ring.medallion.png` 411 x 375 | not judged | 60 | buy_confirm, store |
+| `card.frame.gold` | frame | `kit/card.frame.gold.png` 1191 x 531 | not judged | 51 | evolve_fuse_choice |
+| `field.text` | frame | `kit/field.text.png` 969 x 154 | fault | 48 | import_save |
+| `banner.danger` | plate | `kit/banner.danger.png` 715 x 153 | not judged | 36 | boss_warning, teach_captions |
+| `base.knight` | piece | `kit/base.knight.png` 123 x 45 | not judged | 36 | land_view |
+| `card.frame.evolved` | frame | `kit/card.frame.evolved.webp` 2046 x 602 | fault | 36 | evolution, fusion |
+| `seal.collar` | piece | `kit/seal.collar.png` 216 x 137 | not judged | 34 | evolution, fusion |
+| `scroll.thumb` | plate | `kit/scroll.thumb.png` 36 x 127 (turned) | not judged | 27 | world_map |
+| `scroll.track` | plate | `kit/scroll.track.webp` 206 x 538 (turned) | fault | 27 | world_map |
+| `button.disabled.run970` | plate | `kit/button.disabled.run970.webp` 2080 x 214 | not judged | 24 | save_notices, settings |
+| `pill.dark.plain.h160` | plate | `kit/pill.dark.plain.h160.png` 847 x 160 | not judged | 18 | evolution, fusion |
+| `cap.small` | piece | `kit/cap.small.webp` 386 x 208 | passed | 12 | remap_keys |
+| `button.danger.c.t1` | plate | `kit/button.danger.c.t1.webp` 1589 x 300 | fault | 9 | delete_save |
+| `button.danger` | plate | `kit/button.danger.png` 676 x 204 | fault | 3 | delete_save |
+
+THE SHEETS (cuts of stills drawn through the door by the game's painter on this tree, at the game's size, nothing smoothed):
+
+- `assets-src/ui-kit/proof/Dusk Knight - kit rev 3, the twenty parts on their screens, cut at the game's size - 1889x5833.png`: the twenty, from 14 stills (main_menu second_tab and saved, upgrades short_gold on the iPad, stable focus_tile_row, resume_panel boss_note, land_rules land_rule_la3, delete_save step1, mount_won gryphon, credits first_viewing, settings save_export_done, store new_badge, evolve_fuse_choice choice_one_fusion, import_save invalid, boss_warning warning_boss).
+- `assets-src/ui-kit/proof/Dusk Knight - kit rev 3, the last ten parts on their screens, cut at the game's size - 2015x1979.png`: the ten, from 7 stills (land_view level_open, fusion fusion_m4, world_map scrolled on the sideways phone, save_notices other_tab, remap_keys controller_caps_nintendo, delete_save step2 wide and on the upright phone).
+
+WHAT I SEE ON THEM (looked at by me, MEASURED by eye, no number):
+
+- DRAWN AS PICTURES, whole, where the layout lays them: `banner.save`, `panel.gold`, `button.second2`, `tag.new`, `panel.parchment.frame`, `panel.parchment.ornament`, `cap.round`, `cap.trigger.wide`, `plate.name.mount`, `plate.lesson`, `plate.notice`, `button.warn`, `flourish.rule`, `tooltip`, `tooltip.pointer`, `ring.medallion`, `card.frame.gold`, `field.text` (error), `banner.danger`; `base.knight`, `card.frame.evolved`, `seal.collar`, `pill.dark.plain.h160`, `button.disabled.run970` (disabled), `cap.small`, `button.danger.c.t1`, `button.danger`.
+- NOT RIGHT, and not the kit's: `frame.page.corners.t2` (and `frame.page.rails.t1` of rev 2) on Mount won. The layout lays the whole frame's picture (1050 x 560) behind small clipped windows, one a corner and one a run of a rail; `src/ui/compose.ts` l.270 to l.285 (`cut`) cuts a clipped item by making its rect smaller, and the painter then lays the whole picture in the smaller rect. The page's frame shows as a row of little boxes at the page's edges. Kind of `kit/FAULTS.md`: a part not drawn as painted. Asked of the lead in one line for `kit/REQUESTS.md`.
+- NOT RIGHT until R61: `scroll.track` and `scroll.thumb` on the World map's pan bar (sideways phone). The upright picture is laid lying down with its caps on the wrong sides: a dark strip with a thin rim and a flat gold bar. It reads as a scroll bar; the painted ends do not show.
+- NOT A GOOD WITNESS: Resume Run panel. Through the door the page's own panel covers the layout's `Resume card` and `LEVEL SELECT`, so `panel.gold`, `button.second2` and `tag.new` are shown on the Main menu's `saved` instead; `plate.lesson` is from the panel's still.
+- `plate.name.mount` and `ring.medallion` stand on the stand-in's purple ground of their screens (the screen's ground is not the kit's).
+- The tooltip's word sits high in its plate on Settings (the layout's box of the word, G's).
+
+MEASURED on this tree: `node pipeline/art/ui_kit.mjs --take`, then `--check`: 181 parts on 167 pictures, 6 by code, 1 lacking, 171 files, 23,012,752 bytes, whole. Quick list at the tests' own times (`npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`): 5 files, 48 passed, 0 failed; the slowest test of the kit's folder 569 ms. `npx tsc --noEmit`: 0. `npm run marks`: PASS (310 pictures read). `node pipeline/art/ui_kit.contrast.mjs`: 8,100 words in sight, 6,984 measured, 0 under their floor, 1,116 not measured (the same as rev 2: it reads the kit's own six screens). The stills' build (`npm run build` by `tests/world/kit/stills.mjs`): exit 0. The whole `npm test`: see the line under this section's head when it has ended.
+
+ALSO IN THIS REV, the test's time: `check` and `write` of `pipeline/art/ui_kit.mjs` take a build already made (third argument), and the test "checks what it wrote as whole ..." gives them the file's one build; it made five and took 2,884 ms on a quiet machine with rev 3's files (MEASURED), under the same 5000 ms that rev 2 broke in the contrast file. After: no test of the folder over 569 ms.
+
+NOT DONE: `seal.seal.png` stays listed (G's layout). The painter's: `turned` (R61), the glyph rows of `by_code` (`icon.arrow`, `icon.plus`), `flip` of an element (no file of `src/ui/` reads it), an icon beside words (R58), a picture inside a `clip` box (`src/ui/compose.ts` l.270 to l.285). The licence frame's `from` waits on R49 (MEASURED 9:40 AM MT: `tools/marks.mjs` of origin/main does not hold it). The two stills through the door on Q1's tree wait on its WORLD rev.
+
 ## KIT 6 rev 2a: the contrast test holds its time
 
 Written Dec 3, 2026, 9:57 AM MT. Q1's finding, MEASURED by it on its joined tree (WORLD 7's tree with main d2f4fe5b and rev 2 24855793): `tests/world/kit/ui_kit.contrast.test.ts`, two tests red, each "Test timed out in 5000ms" ("the head plate of the gold's rows ..." and "reckons a control turned off ..."), the file alone on an idle machine 5,632 and 5,629 ms; on rev 1 the file alone passes. My own quick lists of rev 2 ran with `--testTimeout=60000` (the machine was loaded), so they did not show it: MY FAULT, a quick list is run at the test's own time from now.
 
 - THE CAUSE: `facesOf` of `pipeline/art/ui_kit.contrast.mjs` decodes every picture of the register, and rev 2 holds 138 pictures where rev 1 held 67. The test's file asks it three times of the same build: once as it loads, and once inside each of the two tests.
 - THE CURE: the faces of a build are held by the build's own object (a WeakMap), so the same build is read once. No time of a test is lengthened and no test is changed.
-- MEASURED after: see the mail's counts in the section above this one when it is written; the file's two tests, alone, at the test's own time.
+- MEASURED after, on ba186153 in a fresh worktree, the kit written anew (151 parts, 142 files, 16,924,779 bytes), at the tests' own times, load 4.5: quick list 5 files, 46 passed, 0 failed; the two tests 2 ms and 7 ms; tsc 0.
+- STATED, the whole `npm test` of rev 2 24855793 (niced, in a thrown-away worktree after `npm run art` and `npm run kit`, 9:32 to 9:56 AM MT, beside others' runs): 572 files, 569 passed, 3 failed; 8,815 tests passed, 4 failed, 46 skipped, 14 todo. The red: `tests/doorways/picture-memory.test.ts` M12.8 (Q1's ledger, until it packs); the contrast file's two (this section); `tests/ui/carry.test.ts`, "the carry writes nothing under pipeline/compose/ ...", timed out at its own 120000 ms under the load (green on Q1's idle run of the same rev). `npm run build`: exit 0.
+- STATED, the whole `npm test` of rev 1 87d038f1 (before the merge of main d2f4fe5b): 521 files, 520 passed, 1 failed (M12.8); 7,982 tests passed, 1 failed, 45 skipped, 21 todo.
 
 ## KIT 6 rev 2: Pause bound, every icon of every screen, the twenty parts the most elements name
 

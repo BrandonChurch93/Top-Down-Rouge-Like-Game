@@ -148,7 +148,9 @@ export function facesOf(made) {
       else {
         const { width: w, height: h } = img;
         // A plate: between its caps, the middle half of its height. A frame with a middle of its own: inside its slice. A piece: its middle half both ways.
-        const box = row.kind === 'plate' && row.caps && w - row.caps[1] > row.caps[0] ? [row.caps[0], h >> 2, w - row.caps[1], h - (h >> 2)]
+        // A plate the record marks `turned` runs down its picture: its caps are the top and the bottom.
+        const box = row.kind === 'plate' && row.turned === true && row.caps && h - row.caps[1] > row.caps[0] ? [w >> 2, row.caps[0], w - (w >> 2), h - row.caps[1]]
+          : row.kind === 'plate' && row.caps && w - row.caps[1] > row.caps[0] ? [row.caps[0], h >> 2, w - row.caps[1], h - (h >> 2)]
           : row.kind === 'frame' ? [row.slice.left, row.slice.top, w - row.slice.right, h - row.slice.bottom]
             : [w >> 2, h >> 2, w - (w >> 2), h - (h >> 2)];
         const colour = median(img, ...box);

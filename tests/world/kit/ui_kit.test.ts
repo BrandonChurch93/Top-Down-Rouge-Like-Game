@@ -11,7 +11,7 @@ import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, 
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
-type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[] };
+type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; turned?: boolean; not_a_part?: string };
 type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
 type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_file: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
@@ -185,11 +185,41 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       }
       if (row.kind === 'plate') {
         const [l, r] = row.caps!;
-        expect(l > 0 && r > 0 && l + r < w, name).toBe(true);
+        // A plate the record marks `turned` runs down its picture: its caps are the top and the bottom.
+        expect(l > 0 && r > 0 && l + r < (row.turned === true ? h : w), name).toBe(true);
       }
       for (const [state, to] of Object.entries(row.states ?? {})) expect(register.parts[to], `${name} | ${state}`).toBeDefined();
       if (row.floor !== undefined) expect(register.parts[row.floor], `${name}: floor`).toBeDefined();
       if (row.copy_of !== undefined) expect(register.parts[row.copy_of]?.file, name).toBe(row.file);
+    }
+  });
+
+  it('says `turned` of the two pictures the record measured lying down, with the file\'s own upright box', () => {
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; turned?: boolean; original?: string }>;
+    const turned = Object.entries(register.parts).filter(([, row]) => row.turned !== undefined).map(([name]) => name).sort();
+    expect(turned).toEqual(Object.keys(rows).filter((name) => rows[name]!.turned !== undefined && register.parts[name] !== undefined).sort());
+    expect(turned).toEqual(['scroll.thumb', 'scroll.track']);
+    for (const name of turned) {
+      const row = register.parts[name]!;
+      expect(row.turned, name).toBe(true);
+      // The record's size is the picture after a quarter turn; the register's is the file's own, taller than wide.
+      expect(row.size, name).toEqual([rows[name]!.size[1], rows[name]!.size[0]]);
+      expect(row.size[1] > row.size[0], name).toBe(true);
+      expect(row.kind, name).toBe('plate');
+    }
+  });
+
+  it('says of a row whose picture is not a part of the kit (a draft\'s or a proof\'s file) the record\'s own path to it', () => {
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { source?: string; original?: string }>;
+    const named = Object.entries(register.parts).filter(([, row]) => row.not_a_part !== undefined).map(([name]) => name).sort();
+    expect(named).toEqual(['cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
+    for (const [name, row] of Object.entries(register.parts)) {
+      const source = rows[name]?.source;
+      const outside = typeof source === 'string' && !source.startsWith('references/kit/parts/');
+      expect(row.not_a_part, name).toBe(outside ? source : undefined);
+      if (!outside) continue;
+      expect(source!.startsWith('references/drafts/'), name).toBe(true);
+      expect(row.from.startsWith(`${SRC}/original/drafts/`), name).toBe(true);
     }
   });
 
@@ -246,18 +276,20 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   });
 
   it('checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write', () => {
+    // One build for the writing and the four checks (the test above holds that two builds give the same bytes):
+    // the sources are read once here, so the test's time does not grow fivefold with the kit.
     rmSync(WORK, { recursive: true, force: true });
-    write(ROOT, WORK);
-    expect(check(ROOT, WORK).faults).toEqual([]);
+    write(ROOT, WORK, made);
+    expect(check(ROOT, WORK, made).faults).toEqual([]);
     const first = Object.values(register.parts)[0]!.file;
     const kept = readFileSync(join(WORK, first));
     writeFileSync(join(WORK, first), Buffer.concat([kept, Buffer.from([0])]));
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not what the sources give now`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/${first} is not what the sources give now`]);
     rmSync(join(WORK, first));
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not there`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/${first} is not there`]);
     writeFileSync(join(WORK, first), kept);
     writeFileSync(join(WORK, 'kit/stray.png'), kept);
-    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/kit/stray.png is a file the kit did not write`]);
+    expect(check(ROOT, WORK, made).faults).toEqual([`${OUT}/kit/stray.png is a file the kit did not write`]);
   });
 
   it('holds what lies in public/assets/ui/, where it lies there, to the sources as they are now', () => {
