@@ -366,7 +366,12 @@ function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
     bag.zone = null;
     return;
   }
-  bag.rallied = bag.rallied.filter((id) => { const o = enemyById(state, id); return o !== undefined && !o.gone && linked(state, o); });
+  const held = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
+  // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,
+  // those alone (Host.unlink with targets, ../frame.ts); a body that comes back in is a body that comes in.
+  const out = held.filter((o) => hypot(o.pos.x - z.x, o.pos.y - z.y) > z.r);
+  if (out.length > 0) host.unlink(e, out);
+  bag.rallied = held.filter((o) => !out.includes(o)).map((o) => o.id);
   const room = z.targets - bag.rallied.length;
   if (room <= 0) return;
   const come = eligibleNear(state, z, z.r).slice(0, room);
