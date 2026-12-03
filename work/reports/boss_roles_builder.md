@@ -29,6 +29,49 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## SKYLORD r4: the land's block that rolls on (the Great Roc's S2; Dec 3, 2026, 4:37 AM MT)
+
+By the lead's word to SIGNS A (4:25 AM MT, LA4 (b); passed to me by SIGNS A at 4:27): the Great Roc's
+rolling column drum is the role's, not a signature's. Files: `src/sim/boss/skylord.ts`, new
+`tests/sim/boss/skylord-roll.test.ts` (7 tests). Holds main 1f6cef35 (T23).
+
+- The kit by the land's card: `drop.roll { class, lenL, s, wideL }` where the land's Skylord card (the
+  data's `bossCards`) names settings that end in `.roll_len_L`, `.roll_s`, `.roll_width_L`; null in every
+  other land. No body's name and no land's number is typed. Class `Hit` (LA4-scorched-wastes.md l.123).
+- Tell (l.123 "both filling 1.0 s"; l.131 "never rolls ... without showing its full ... lane"): the ring and,
+  with it, a capsule lane as wide as `roll_width_L` from the ring's middle along the way of the flight to
+  where the drum halts. One way-out check on both; with none it rests (l.145).
+- Strike: the block lands Heavy for the card's strike; then the drum rolls on its own clock (a held tick
+  too) while the Skylord flies to the wall: the lane's hazard is live, its shape the drum's way in the
+  tick. At the roll's end it halts: the kit's block, `skylord.block_life_s` from there; `landed` is asked
+  then. The flight's time is the kit's: the roll adds nothing to the loop.
+- Stops (l.128 "stopping cleanly at 3.0 L or at the first solid pillar or wall"): the ring wall and the
+  Skylord's own fallen blocks that still lie when the block lands.
+- A Rise again: in the tell the lane goes with the ring; in the roll the drum halts where it is, a block.
+- Bag: `roll { hazard, x0, y0, x1, y1, from, until } | null`.
+
+PICKS (4, all in `skylord.ts`):
+1. l.123 "3.0 L long in flight direction" names no flight: the way it flies to above the rider, from where
+   it is at the lock to the locked spot; the lane runs from the ring's middle, where the drum lands
+   (ENEMIES-bosses.md l.750 "rolls 3 L after landing").
+2. l.128 names the stop and no measure of it: the drum halts where its rim, half the kit's block across,
+   touches the wall or a fallen block; a drum that lands touching one does not roll (no lane is told).
+3. l.123 "over 0.6 s" is the whole lane's time: a drum stopped short rolls at the same pace, for the lesser
+   time; one tick at least.
+4. l.131 "its full 3.0 L Charge lane" beside l.128's stop: the lane told is the way the drum will roll, cut
+   where it will stop (the mark never shows ground the drum does not reach).
+
+WAITS: the drum and the blocks as solids (the field's solids of CONTRACT 3, when it is on main); a solid
+pillar that is not a block of the Skylord's own (Addendum 007: a ring locks clear of solid props, so none
+stands in it today). The Owl's 2 L log (`owl.drop.obstacle_length_L`, LA2-blackwood-weald.md l.108) is the
+same kind of thing (the land's own S2) and is NOT BUILT: a block is a circle in the bag; my pick is to
+build it with the solids.
+
+MEASURED (Dec 3, 2026, 4:37 AM MT): `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`: 30 files passed; 502
+tests: 476 passed, 10 skipped, 16 todo, 0 failed. With SIGNS A's 24 added boss files copied in and removed
+(their skylord-la4 with it): tsc 0; 12 files, 249 passed, 17 todo. mathcheck: same bits. Whole `npm test`
+and `npm run build`: NOT RUN on this rev.
+
 ## SEAMS r3: `Beat.again`, `BeatMark.afterS` (SIGNS A's ask of 4:36 AM MT; Dec 3, 2026, 4:32 AM MT)
 
 Files: `src/sim/boss/beat.ts`, `tests/sim/boss/beat.test.ts`. Holds main 1f6cef35 (T23).
