@@ -27,24 +27,26 @@
 //                    goes to opening and restarts loop; if it escapes underground and breaches, proceeds to
 //                    Strider Snap-Charge), opening."
 //
-// What it gives the role: a beat in place of the rest after R2 (the neutral swirl for the dig's time), and on
-// each tick of the dig whether the rider reached the swirl (`beatTick`: the dig ends, the Strider stands open,
-// spills its coins and skips R3).
+// What it gives the role: a beat in place of the rest after R2 (the neutral swirl for the dig's time), on each
+// tick of the dig whether the rider reached the swirl (`beatTick`: the dig ends, the Strider stands open,
+// spills its coins and skips R3), and at the dig's own unbroken end a second beat in the same place (the
+// dive: the body under, the wake, the Landing ring that fills, the breach).
 // Its state: the loop it last dug in, whether this dig was collapsed.
 //
-// Every number is read by its name from src/data/. No number of the game is typed here.
+// Every number is read by its name from src/data/. No number of the game is typed here. Three numbers the
+// card writes with no name on this tree are handed in (`given`; asked of the data agent, DV17's
+// `goldthief.wake_L`, `goldthief.breach_ring_L`, `goldthief.breach_fill_s`): the wake "5.0 L ahead", the
+// "1.4 L Landing ring" and its "1.0 s fill" (l.187). With any of them not handed in a dig the rider does
+// not reach ends with no dive: the Strider goes on to R3 at once, and by l.189 ("never breaches from a
+// completed dive without a ... Landing ring") nothing breaches.
 //
 // WAITS:
-// - The dive and the breach (l.187): three numbers the card writes with no name (asked of the data agent):
-//   the wake "5.0 L ahead", the "1.4 L Landing ring" and its "1.0 s fill"; and three things the role does not
-//   do for a signature yet (asked of the roles' owner): the body gone under (no target) for
-//   `goldthief.dive_s`, the escape clock paused through it (LR63), and the body brought up at the ring's
-//   place. Until then a dig the rider does not reach ends with no dive: the Strider goes on to R3 at once,
-//   and by l.189 ("never breaches from a completed dive without a ... Landing ring") nothing breaches.
-import { hypot } from '../../core/math';
-import type { BossFight, Json } from '../contract/index';
-import { laySignOwn, signOwn } from './role';
-import type { Signature } from './role';
+// - The picture of the wake (l.187 "a harmless moving sand-ridge wake"): the beat's neutral line from the
+//   dig to the ring's place stands in the role's bag (`inter.neutral`); how it moves is the scene's.
+import { cos, hypot, sin } from '../../core/math';
+import type { BossFight, Ctx, Enemy, Json } from '../contract/index';
+import { laySignOwn, signOwn, tellSeconds } from './role';
+import type { Beat, Signature } from './role';
 import { runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
@@ -53,6 +55,19 @@ export const SAND_PLUNGE_COLLAPSE_KEY = 'runner.la4';
 
 /** The name on the land card (l.185). */
 export const SAND_PLUNGE_COLLAPSE = 'Sand-Plunge Collapse';
+
+/** The name of the dive's beat: its Landing ring's `attack` (l.187 "breach strike"). */
+export const SAND_PLUNGE_BREACH = 'Sand-Plunge Breach';
+
+/** The card's numbers with no name in the data on this tree (the file's head). */
+export interface PlungeGiven {
+  /** l.187 "a harmless moving sand-ridge wake 5.0 L ahead". */
+  wakeL?: number;
+  /** l.187 "a locked 1.4 L Landing ring". */
+  ringL?: number;
+  /** l.187 "1.0 s fill before breach". */
+  fillS?: number;
+}
 
 export type PlungeOwn = {
   /** The loop it last dug in; -1 before the first dig. */
@@ -74,8 +89,68 @@ export function plungeOwn(fight: BossFight): PlungeOwn {
  */
 const PASSED = ['gore'].length;
 
-/** Sand-Plunge Collapse, for the Runner's role: `runner(frame, [sandPlungeCollapse()])`. */
-export function sandPlungeCollapse(): Signature<RunnerSeams> {
+/**
+ * Happens (l.187), the rider did not reach the swirl: "the Strider plunges underground for `goldthief.dive_s`
+ * (invulnerable while submerged, escape clock paused per LR63, leaving a harmless moving sand-ridge wake 5.0 L
+ * ahead) and erupts inside a locked 1.4 L Landing ring (1.0 s fill before breach, breach strike
+ * `goldthief.breach_strike_s`, Hit, breach recovery `goldthief.breach_recovery_s` before R3)". Asked by the
+ * role at the dig's own unbroken end (Beat.again): a collapsed dig asks nothing.
+ * PICK (l.187 "5.0 L ahead" names no line): along the way it heads (the role's `head`) from where it dug; the
+ * ring's middle is that place, brought inside the ring wall as the role holds its body there (holdInRing),
+ * and the Strider comes up on it.
+ * PICK (l.187 gives the dive `goldthief.dive_s` and the ring "1.0 s fill before breach"; `goldthief.
+ * unreachable_max_s` equals the dive): the fill is the dive's last part: the ring locks the dive's time less
+ * the fill after it went under (BeatMark.afterS), and the breach is the tick it comes up.
+ * PICK (ENEMIES-bosses.md l.146 lengthens every tell of a first loop; the role adds that time to a beat's
+ * tell, and the body is under for the beat's tell): the first loop's time goes to the FILL, not to the time
+ * under: the tell handed to the role is the dive less that time, and the ring locks that much sooner, at the
+ * soonest as it goes under. So it is never under longer than `goldthief.dive_s`.
+ * The wake is the beat's neutral line from the dig to the ring's place (the card names no width): no hazard
+ * (l.189 "Never deals damage ... along a completed dive's sand wake").
+ * No way out of the ring in its fill (LR29; the role's check): the beat is not played, there is no dive and
+ * no breach (l.189), and R3 follows the dig.
+ */
+function diveOf(given: PlungeGiven) {
+  return (ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null => {
+    if (given.wakeL === undefined || given.ringL === undefined || given.fillS === undefined) return null;
+    const bag = runnerOwn(fight);
+    const own = plungeOwn(fight);
+    const ring = fight.ring;
+    if (own.loop !== loop || own.collapsed || bag.leaving || !ring) return null;
+    let x = body.pos.x + cos(bag.head) * given.wakeL;
+    let y = body.pos.y + sin(bag.head) * given.wakeL;
+    const out = hypot(x - ring.x, y - ring.y);
+    const most = ring.r - body.radius;
+    if (out > most && out > 0) {
+      x = ring.x + ((x - ring.x) / out) * most;
+      y = ring.y + ((y - ring.y) / out) * most;
+    }
+    const diveS = ctx.data.number('goldthief.dive_s');
+    // The first loop's longer tell, as the role will add it to this beat's tell.
+    const longer = tellSeconds(ctx.data, bag, diveS) - diveS;
+    return {
+      name: SAND_PLUNGE_BREACH,
+      marks: [
+        { class: null, shape: { kind: 'capsule', x0: body.pos.x + 0, y0: body.pos.y + 0, x1: x + 0, y1: y + 0, r: 0 } },
+        { class: 'Hit', shape: { kind: 'circle', x: x + 0, y: y + 0, r: given.ringL }, afterS: Math.max(0, diveS - given.fillS - longer) },
+      ],
+      clearOf: null,
+      tellS: Math.max(0, diveS - longer),
+      strikeS: ctx.data.number('goldthief.breach_strike_s'),
+      recoveryS: ctx.data.number('goldthief.breach_recovery_s'),
+      openS: 0,
+      instead: true,
+      by: body.id,
+      face: null,
+      helpers: null,
+      under: { toward: { x: x + 0, y: y + 0 } },
+    };
+  };
+}
+
+/** Sand-Plunge Collapse, for the Runner's role: `runner(frame, [sandPlungeCollapse(given)])`. */
+export function sandPlungeCollapse(given: PlungeGiven = {}): Signature<RunnerSeams> {
+  const dive = diveOf(given);
   return {
     land: 4,
     role: 'Runner',
@@ -98,7 +173,9 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        */
       beat(_state, ctx, fight, body, joint) {
         const bag = runnerOwn(fight);
-        if (joint.last !== (bag.strong ? 'cart' : 'flick') || joint.next !== 'rest') return null;
+        if (joint.next !== 'rest') return null;
+        if (joint.last === SAND_PLUNGE_COLLAPSE) return dive(ctx, fight, body, joint.loop);
+        if (joint.last !== (bag.strong ? 'cart' : 'flick')) return null;
         const own = plungeOwn(fight);
         if (own.loop === joint.loop || bag.leaving) return null;
         own.loop = joint.loop;
@@ -112,6 +189,8 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
           recoveryS: 0,
           openS: 0,
           instead: true,
+          // At the dig's own end the role asks once more: the dive, in the same rest's place.
+          again: true,
           by: body.id,
           face: null,
           helpers: null,

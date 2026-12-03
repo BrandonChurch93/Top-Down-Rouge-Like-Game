@@ -11,7 +11,8 @@ import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
-import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY, plungeOwn, sandPlungeCollapse } from '../../../src/sim/boss/runner-la4';
+import { SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY, plungeOwn, sandPlungeCollapse } from '../../../src/sim/boss/runner-la4';
+import type { PlungeGiven } from '../../../src/sim/boss/runner-la4';
 import { NEAR, at, phaseLog, rideTo, roleFixture, standing, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -22,9 +23,21 @@ const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 /** The Wastes. */
 const LAND = sandPlungeCollapse().land;
 
+const DATA = roleFixture((frame) => runner(frame, []), 'Runner', false, LAND).data;
+/**
+ * The stand-ins for the card's three numbers with no name in the data on this tree (LA4 l.187 "5.0 L ahead",
+ * "1.4 L Landing ring", "1.0 s fill"; the signature's head): each a number of the data by its own name, so
+ * that no number of the game is typed here. They go when DV17's names are on main.
+ */
+const GIVEN: Required<PlungeGiven> = {
+  wakeL: DATA.number('greatroc.gust_len_L'),
+  ringL: DATA.number('greatroc.gust_close_L'),
+  fillS: DATA.number('goldthief.plunge_tell_s'),
+};
+
 /** The Gold-Thief: the Runner's role with the Wastes' signature. */
-function thief(strong = false) {
-  const sign = sandPlungeCollapse();
+function thief(strong = false, given: PlungeGiven = {}) {
+  const sign = sandPlungeCollapse(given);
   const f: F = roleFixture((frame) => runner(frame, [sign]), 'Runner', strong, LAND);
   f.answer = () => true;
   const seams = sign.seams;
@@ -33,6 +46,8 @@ function thief(strong = false) {
     sign,
     /** The joint of the rest right before R3: after the Knives, after the Tail-Whip in the stronger form. */
     afterKnives: (loop = 0, next = 'rest'): Joint => ({ next, last: strong ? 'cart' : 'flick', nth: 1, step: 1, loop }),
+    /** The joint the role asks once more at the dig's own end (Beat.again). */
+    afterDig: (loop = 0, next = 'rest'): Joint => ({ next, last: SAND_PLUNGE_COLLAPSE, nth: 1, step: 1, loop }),
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
     tick: (now: BeatNow) => seams.beatTick!(f.state, f.ctx, f.fight, f.body, now),
   };
@@ -128,7 +143,93 @@ describe('Sand-Plunge Collapse: Happens (l.187), Can do (l.188)', () => {
     expect(t.tick(now(t))).not.toBeNull();
   });
 
-  it.todo('undisturbed, it dives goldthief.dive_s, gone under and no target, the escape clock paused (LR63), and breaches in its Landing ring (goldthief.breach_strike_s, Hit, goldthief.breach_recovery_s) before R3: the wake "5.0 L ahead", the "1.4 L Landing ring" and its "1.0 s fill" have no name (LA4 l.187, asked of the data agent), and the role does not take a body under for a signature (asked of its owner)');
+  /** A Thief that dug in its loop and was not reached: the role's second ask is next. */
+  function dug(strong = false, given: PlungeGiven = GIVEN): Thief {
+    const t = thief(strong, given);
+    const ring = t.f.fight.ring!;
+    // At the ring's middle, heading along the first axis: the wake's end lies inside the wall.
+    t.f.body.pos.x = ring.x;
+    t.f.body.pos.y = ring.y;
+    runnerOwn(t.f.fight).head = 0;
+    expect(GIVEN.wakeL).toBeLessThan(ring.r - t.f.body.radius);
+    expect(t.beat(t.afterKnives())).toMatchObject({ instead: true, again: true });
+    return t;
+  }
+  /** The first loop's longer tell (ENEMIES-bosses.md l.146), as the role adds it. */
+  const longer = (t: Thief) => tellSeconds(t.f.data, runnerOwn(t.f.fight), 0);
+
+  it('undisturbed, the role asks once more at the dig\'s end: the dive, under toward the handed wake\'s end ahead; a neutral wake to it; one Hit ring of the handed size there, breach goldthief.breach_strike_s, recovery goldthief.breach_recovery_s', () => {
+    for (const strong of [false, true]) {
+      const t = dug(strong);
+      const beat = t.beat(t.afterDig())!;
+      const end = at(t.f.body.pos, runnerOwn(t.f.fight).head, GIVEN.wakeL);
+      expect(beat).toMatchObject({ name: SAND_PLUNGE_BREACH, instead: true, by: t.f.body.id, clearOf: null, helpers: null, face: null });
+      expect(beat.again).toBeFalsy();
+      expect(far(beat.under!.toward, end)).toBeLessThan(NEAR);
+      expect(beat.marks).toHaveLength(2);
+      const [wake, ring] = beat.marks;
+      expect(wake).toEqual({ class: null, shape: { kind: 'capsule', x0: t.f.body.pos.x, y0: t.f.body.pos.y, x1: beat.under!.toward.x, y1: beat.under!.toward.y, r: 0 } });
+      expect(ring).toMatchObject({ class: 'Hit', shape: { kind: 'circle', x: beat.under!.toward.x, y: beat.under!.toward.y, r: GIVEN.ringL } });
+      expect(ring!.once).toBeFalsy();
+      expect(beat.strikeS).toBe(n(t.f, 'goldthief.breach_strike_s'));
+      expect(beat.recoveryS).toBe(n(t.f, 'goldthief.breach_recovery_s'));
+      expect(beat.openS).toBeFalsy();
+    }
+  });
+
+  it('the fill is the dive\'s last part: the ring locks goldthief.dive_s less the handed fill after it went under; a first loop\'s longer tell goes to the fill, never to the time under', () => {
+    const t = dug();
+    const dive = n(t.f, 'goldthief.dive_s');
+    expect(longer(t)).toBeGreaterThan(0);
+    expect(dive - GIVEN.fillS - longer(t)).toBeGreaterThan(0);
+    const first = t.beat(t.afterDig())!;
+    // The role adds the first loop's time to the tell it is handed: the whole is the dive.
+    expect(tellSeconds(t.f.data, runnerOwn(t.f.fight), first.tellS)).toBeCloseTo(dive);
+    expect(first.marks[1]!.afterS).toBeCloseTo(dive - GIVEN.fillS - longer(t));
+    // A later loop tells plain: the dive whole, the fill as handed.
+    const later = dug();
+    runnerOwn(later.f.fight).loop = 1;
+    plungeOwn(later.f.fight).loop = 1;
+    expect(longer(later)).toBe(0);
+    const plain = later.beat(later.afterDig(1))!;
+    expect(plain.tellS).toBe(dive);
+    expect(plain.marks[1]!.afterS).toBeCloseTo(dive - GIVEN.fillS);
+    // A fill as long as the dive, or longer: the ring locks as it goes under, no sooner.
+    for (const fillS of [dive, dive + GIVEN.fillS]) {
+      const whole = dug(false, { ...GIVEN, fillS });
+      expect(whole.beat(whole.afterDig())!.marks[1]!.afterS).toBe(0);
+    }
+  });
+
+  it('a wake that would end beyond the ring wall: the ring\'s place is brought inside the wall, where the role holds its body', () => {
+    const t = dug();
+    const ring = t.f.fight.ring!;
+    const most = ring.r - t.f.body.radius;
+    const p = at(ring, 0, most - GIVEN.wakeL / 2);
+    t.f.body.pos.x = p.x;
+    t.f.body.pos.y = p.y;
+    const beat = t.beat(t.afterDig())!;
+    expect(far(beat.under!.toward, at(ring, 0, most))).toBeLessThan(NEAR);
+    expect(beat.marks[1]!.shape).toMatchObject({ x: beat.under!.toward.x, y: beat.under!.toward.y });
+  });
+
+  it('with the wake, the ring or the fill not handed in there is no dive', () => {
+    for (const given of [{}, { ringL: GIVEN.ringL, fillS: GIVEN.fillS }, { wakeL: GIVEN.wakeL, fillS: GIVEN.fillS }, { wakeL: GIVEN.wakeL, ringL: GIVEN.ringL }]) {
+      const t = dug(false, given);
+      expect(t.beat(t.afterDig())).toBeNull();
+    }
+  });
+
+  it('no dive from a collapsed dig, from another loop\'s dig, or at another joint', () => {
+    const fell = dug();
+    ridesIn(fell, 1 / 2);
+    expect(fell.tick(now(fell))).not.toBeNull();
+    expect(fell.beat(fell.afterDig())).toBeNull();
+    const other = dug();
+    expect(other.beat(other.afterDig(1))).toBeNull();
+    expect(other.beat(other.afterDig(0, 'gore'))).toBeNull();
+    expect(other.beat(other.afterDig())).not.toBeNull();
+  });
 });
 
 describe('Sand-Plunge Collapse: Never (l.189)', () => {
@@ -137,6 +238,13 @@ describe('Sand-Plunge Collapse: Never (l.189)', () => {
     runnerOwn(t.f.fight).leaving = true;
     expect(t.beat(t.afterKnives())).toBeNull();
     expect(plungeOwn(t.f.fight).loop).toBeLessThan(0);
+  });
+
+  it('never dives once it rides for the gate (LR32)', () => {
+    const t = thief(false, GIVEN);
+    expect(t.beat(t.afterKnives())).not.toBeNull();
+    runnerOwn(t.f.fight).leaving = true;
+    expect(t.beat(t.afterDig())).toBeNull();
   });
 
   it('the swirl is neutral: no mark of the beat has a class', () => {
@@ -151,8 +259,8 @@ describe('Sand-Plunge Collapse, through the role', () => {
   /** The rider kept on its heels, `away` L behind it, so that the loop's attacks play. */
   const chase = (t: Thief, away = t.f.kit.gore.withinL / 2) => rideTo(t.f, at(t.f.body.pos, bag(t).head + Math.PI, away));
   /** The loop run to the dig's first tick, the rider chasing outside the swirl. */
-  function atDig(strong = false): Thief {
-    const t = thief(strong);
+  function atDig(strong = false, given: PlungeGiven = {}): Thief {
+    const t = thief(strong, given);
     expect(t.f.kit.gore.withinL / 2).toBeGreaterThan(n(t.f, 'goldthief.burrow_ring_L'));
     until(t.f, () => {
       chase(t);
@@ -205,6 +313,132 @@ describe('Sand-Plunge Collapse, through the role', () => {
       expect(t.f.state.clock.tick - from).toBe(t.f.ctx.ticks(n(t.f, 'goldthief.collapse_open_s')) + opening.ticks);
       expect(far(t.f.body.pos, t.f.fight.ring!)).toBeLessThanOrEqual(t.f.fight.ring!.r);
     }
+  });
+
+  const diving = (t: Thief) => bag(t).attack === SAND_PLUNGE_BREACH;
+  const ringOf = (t: Thief) => standing(t.f).filter((h) => h.attack === SAND_PLUNGE_BREACH);
+  /** The dig run out undisturbed to the tick it ends: what the role plays next stands in the bag. */
+  function digEnds(t: Thief): void {
+    until(t.f, () => {
+      chase(t);
+      return !digging(t);
+    }, 'the dig ends');
+  }
+  /** The loop run on, undisturbed, to the dig of the loop after this one. */
+  function nextDig(t: Thief): void {
+    const loop = bag(t).loop;
+    until(t.f, () => {
+      chase(t);
+      return bag(t).loop > loop && digging(t);
+    }, 'the next loop\'s dig');
+  }
+
+  it('undisturbed, with the dive handed in: it goes under at the dig\'s end for goldthief.dive_s, no target and no touch, the escape clock standing; the ring fills its last part and breaches where it comes up; R3 follows with no rest', () => {
+    for (const strong of [false, true]) {
+      for (const loops of [0, 1]) {
+        const t = atDig(strong, GIVEN);
+        if (loops > 0) {
+          digEnds(t);
+          nextDig(t);
+        }
+        const first = bag(t).loop === 0 && !bag(t).rose;
+        expect(first).toBe(loops === 0);
+        const extra = first ? tellSeconds(t.f.data, bag(t), 0) : 0;
+        const touch = t.f.body.contact;
+        digEnds(t);
+        // The same tick: the dive, in the rest's place.
+        expect(diving(t)).toBe(true);
+        const began = t.f.state.clock.tick;
+        const from = { ...t.f.body.pos };
+        const end = bag(t).inter!.under!;
+        const lived = bag(t).lived;
+        const dive = t.f.ctx.ticks(n(t.f, 'goldthief.dive_s'));
+        const lock = t.f.ctx.ticks(n(t.f, 'goldthief.dive_s') - GIVEN.fillS - extra);
+        expect(lock).toBeGreaterThan(0);
+        let under = 0;
+        let open = 0;
+        until(t.f, () => {
+          const k = t.f.state.clock.tick - began;
+          if (t.f.body.targetable) return true;
+          expect(t.f.body.contact, `tick ${k}`).toBe(false);
+          expect(far(t.f.body.pos, from)).toBeLessThan(NEAR);
+          expect(bag(t).lived).toBe(lived);
+          // The ring: none until its lock, then a tell where it will come up.
+          expect(ringOf(t), `tick ${k}`).toHaveLength(k < lock ? 0 : 1);
+          if (k >= lock) expect(ringOf(t)[0]).toMatchObject({ phase: 'tell', class: 'Hit', shape: { kind: 'circle', x: end.x, y: end.y, r: GIVEN.ringL } });
+          under += 1;
+          open += t.f.fight.open ? 1 : 0;
+          chase(t);
+          return false;
+        }, 'it comes up');
+        expect(under).toBe(dive);
+        expect(under).toBeLessThanOrEqual(t.f.ctx.ticks(n(t.f, 'goldthief.unreachable_max_s')));
+        // The breach: it stands on the ring's middle, a target again, its touch as it was; the ring is live.
+        expect(far(t.f.body.pos, end)).toBeLessThan(NEAR);
+        expect(t.f.body.contact).toBe(touch);
+        const ring = ringOf(t)[0]!;
+        expect(ring.phase).toBe('live');
+        const live = t.f.state.clock.tick;
+        until(t.f, () => {
+          chase(t);
+          return ring.phase !== 'live';
+        }, 'the breach is spent');
+        expect(t.f.state.clock.tick - live).toBe(Math.max(1, t.f.ctx.ticks(n(t.f, 'goldthief.breach_strike_s'))));
+        const spent = t.f.state.clock.tick;
+        const log = phaseLog(t.f, () => {
+          chase(t);
+          open += t.f.fight.open ? 1 : 0;
+          return !diving(t);
+        });
+        expect(t.f.state.clock.tick - spent).toBe(t.f.ctx.ticks(n(t.f, 'goldthief.breach_recovery_s')));
+        expect(log.some((p) => p.phase === 'rest')).toBe(false);
+        expect(open).toBe(0);
+        // The clock ran again from the breach.
+        expect(bag(t).lived).toBeGreaterThan(lived);
+        until(t.f, () => {
+          chase(t);
+          expect(bag(t).phase).not.toBe('rest');
+          return bag(t).attack === 'gore';
+        }, 'R3');
+      }
+    }
+  });
+
+  it('the way out is checked against the fill alone, and a ring with no way out is not played: no dive, no breach, R3 follows the dig (l.189)', () => {
+    const t = atDig(false, GIVEN);
+    const isRing = (marks: { kind: string }[]) => marks.length === 1 && marks[0]!.kind === 'circle' && (marks[0] as Circle).r === GIVEN.ringL;
+    let asked = 0;
+    t.f.answer = (marks) => {
+      if (!isRing(marks)) return true;
+      asked += 1;
+      return false;
+    };
+    const before = t.f.calls.wayOut.length;
+    until(t.f, () => {
+      chase(t);
+      expect(diving(t)).toBe(false);
+      expect(t.f.body.targetable).toBe(true);
+      expect(ringOf(t)).toHaveLength(0);
+      return bag(t).attack === 'gore';
+    }, 'R3');
+    expect(asked).toBe(1);
+    const check = t.f.calls.wayOut.slice(before).find((c) => isRing(c.marks))!;
+    const dive = t.f.ctx.ticks(n(t.f, 'goldthief.dive_s'));
+    const lock = t.f.ctx.ticks(n(t.f, 'goldthief.dive_s') - GIVEN.fillS - tellSeconds(t.f.data, { ...bag(t), loop: 0 }, 0));
+    expect(check.tellS).toBeCloseTo((dive - lock) / t.f.data.stepHz);
+  });
+
+  it('collapsed, with the dive handed in: no dive follows; the loop\'s opening, and the loop restarts', () => {
+    const t = atDig(false, GIVEN);
+    const loop = bag(t).loop;
+    chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
+    until(t.f, () => t.f.fight.open, 'it opens');
+    until(t.f, () => {
+      chase(t);
+      expect(diving(t)).toBe(false);
+      expect(t.f.body.targetable).toBe(true);
+      return bag(t).loop > loop;
+    }, 'the loop restarts');
   });
 
   it('once a loop: each loop digs once', () => {
