@@ -336,13 +336,19 @@ export interface HitOptions {
   /**
    * Where the hit comes from, for a guard (the manager's ruling of Dec 2, 2026, Part 1 point 1): the place of
    * the body that flies or turns on its own (an arrow, the Flail's ball, a blast's centre); the knight's place
-   * when not given (a cut, a thrust, a gust); null for a strike with no place on the ground (a bolt from the
-   * sky, a curse), which passes a guard.
+   * when not given (a cut, a thrust, a gust); null for a strike with no place on the ground.
+   * PICK (game-plan/ENEMIES-behaviours.md l.163, "measured to the attack origin or incoming projectile", says
+   * nothing of a strike that has neither; the lead's pick of Dec 2, 2026, 10:47 PM MT): a strike with no place
+   * on the ground (a bolt from the sky, a curse) carries no origin and passes a guard in full.
    */
   from?: Vec | null;
   /** True for a hit of a burst or a field (BALANCE-weapons.md l.48 to l.58): an area hit, which no guard halves. */
   area?: boolean;
-  /** True when the weapon's pierce count at this hit is 1 or more, or all, whatever gave it. */
+  /**
+   * True when the weapon's pierce count at this hit is 1 or more, or all, whatever gave it.
+   * PICK (ENEMIES-behaviours.md l.163, "weapons flagged as piercing bypass guard", names no source of the
+   * pierce; the lead's pick of Dec 2, 2026, 10:47 PM MT): a relic's pierce counts as a row's does.
+   */
   pierces?: boolean;
 }
 

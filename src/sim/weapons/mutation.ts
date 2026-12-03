@@ -133,8 +133,9 @@ function record(m: Books, own: JsonObject, dealt: number): void {
 
 /**
  * A direct mutation hit: table health x P, under the line's and the build's ledgers; no crit of its own.
- * `guard` is what a guard reads of it (frame.ts, guardFacts): the lead's pick of Dec 2, 2026, 10:47 PM MT, "a
- * mutation's hit carries the origin and the kind of its own body if it has one, else none".
+ * `guard` is what a guard reads of it (frame.ts, guardFacts).
+ * PICK (ENEMIES-behaviours.md l.163 names weapons only; the lead's pick of Dec 2, 2026, 10:47 PM MT): a
+ * mutation's hit carries the origin and the kind of its own body if it has one, else none.
  */
 function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
