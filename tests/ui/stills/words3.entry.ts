@@ -9,7 +9,10 @@ import { committedKit, ScreenPainter } from '../../../src/ui/paint';
 import { treatmentDress } from '../../../src/ui/treatment';
 
 const rows = styles.treatments as Record<string, { color?: string }>;
-const DRESSED = Object.keys(rows).filter((name) => treatmentDress(name) !== null).sort();
+// `?unit=<px>`: the treatments in one colour instead, each with its row's shadow at that many px a layout unit (a made-up unit of this look).
+const unit = Number(new URLSearchParams(location.search).get('unit') ?? '');
+const plain = unit > 0;
+const DRESSED = Object.keys(rows).filter((name) => (plain ? rows[name]?.color !== undefined : treatmentDress(name) !== null)).sort();
 const GROUNDS = ['ink', 'light'].map((name) => parsePaint(rows[name]?.color ?? '')?.color ?? 0);
 const weight = Math.max(...Object.values(styles.styles as Record<string, { weight?: number }>).map((style) => style.weight ?? 0));
 
@@ -32,9 +35,9 @@ async function look(): Promise<void> {
   const one = (half * 3) / 5;
   GROUNDS.forEach((_, g) => DRESSED.forEach((name, r) => {
     const dress = treatmentDress(name);
-    const text = `${name} ${dress?.base?.stroke ?? ''}`;
-    const color = { color: GROUNDS[(g + 1) % GROUNDS.length] ?? 0, alpha: 1 };
-    const word = (rect: Item['rect'], sizePx: number, lines: number): Item => ({ kind: 'text', rect, text, color, sizePx, weight, align: 'center', valign: 'middle', lines, lineHeight: 1, alpha: 1, treatment: name });
+    const text = `${name} ${dress?.base?.stroke ?? ''}`.trim();
+    const color = (plain ? parsePaint(rows[name]?.color ?? '') : null) ?? { color: GROUNDS[(g + 1) % GROUNDS.length] ?? 0, alpha: 1 };
+    const word = (rect: Item['rect'], sizePx: number, lines: number): Item => ({ kind: 'text', rect, text, color, sizePx, weight, align: 'center', valign: 'middle', lines, lineHeight: 1, alpha: 1, treatment: name, ...(plain ? { unit } : {}) });
     const x = g * half;
     const y = r * band;
     items.push(word({ x, y, width: one, height: (band * 2) / 3 }, band / LARGE, 1));
