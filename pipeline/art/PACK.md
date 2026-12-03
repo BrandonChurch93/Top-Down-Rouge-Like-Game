@@ -115,7 +115,7 @@ All of it is given by `src/world/index.ts`, the one file the scene reads.
 
 | Name | What |
 | --- | --- |
-| `install(base?)` | THE APP'S ONE DOOR (kit/REQUESTS.md, R8). Names the floor's painter (`paintFloors` of src/world/floors/) and the bodies' (`installBodies` of src/world/bodies/), starts the shared pack's load (`common`), and gives `{ ready, enter(level), leave(level), faults() }`. `enter('LA1.1')` loads the land's pack (`packOf`: the land's code in small letters) and answers true once its pictures stand; false, never a throw, where there is no pack, where a load failed, and under Node: the scene then draws its stand-ins. `leave(level)` frees the land; the shared pack stays. |
+| `install(base?)` | THE APP'S ONE DOOR (kit/REQUESTS.md, R8). Names the floor's painter (`paintFloors` of src/world/floors/) and the bodies' (`installBodies` of src/world/bodies/), starts the shared pack's load (`common`), and gives `{ ready, enter(level), leave(level), faults() }`. `enter('LA1.1')` loads the land's pack (`packOf`: the land's code in small letters) and answers true once its pictures stand; false, never a throw, where there is no pack, where a load failed, and under Node: the scene then draws its stand-ins. `leave(level)` frees the land; the shared pack stays. It asks only for a pack of `src/world/sheets/packs.json`, the list `npm run art` writes beside the loader and the check holds to `public/assets/`: a land with no pack costs no request, so no page logs a file that is not there (the capture's page counts such a line as a fault, `tools/lib/game-page.mjs` l.63). |
 | `enter(pack, base?)` | loads `<base><pack>/pack.json` and its sheets; true once the pack's painters stand. Under Node it answers false and asks for no file. |
 | `leave(pack)` | the pack's painters leave the register, its textures are freed. |
 | `paint(pack, kind, look, form, painter)` | names a painter whose frames lie in a pack. Its line is in the register only while the pack's textures stand; before, and after `leave`, `lookFor` answers null and the scene lays its stand-in. |
@@ -145,6 +145,8 @@ The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`)
 8. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
 
 A folder of `assets-src/` with no `part.json` is a NOTE, not a fault.
+
+The check also holds `src/world/sheets/packs.json` to the packs on disk. A folder of `public/assets/` is this pack's when its `pack.json` names its `packer` by number. Any other folder (none, or a `pack.json` whose `packer` is a word: the interface kit's `public/assets/ui/` with `"packer": "ui_kit"`, agreed with the screens' helper and the kit's builder on Dec 3, 2:36 and 2:45 AM MT) is another script's: the check leaves it alone with a note, the pack never writes in it or removes it, and no part may name a pack after it.
 
 ## The measure of the texture format
 

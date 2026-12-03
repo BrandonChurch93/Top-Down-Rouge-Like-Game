@@ -1,7 +1,11 @@
 // The app's one door (kit/REQUESTS.md, R8): `install()` of src/world/index.ts. Under Node it loads nothing;
 // on a page with no pack on disk it answers false, names the fault, and leaves the scene its stand-ins.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
+import { PACKS } from '../../../src/world/sheets/load';
+import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
 
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -46,6 +50,25 @@ describe('the door of the painted world', () => {
     vi.stubGlobal('fetch', () => Promise.resolve({ ok: true, status: 200, json: () => Promise.reject(new SyntaxError('<')) }));
     await expect(install('/nowhere/').enter('LA1')).resolves.toBe(false);
     expect(lookFor('ground', '', '')).toBeNull();
+  });
+
+  it('asks for no file of a land that has no pack, and names no fault for it', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('document', {});
+    vi.stubGlobal('fetch', (url: string) => { asked.push(url); return Promise.resolve({ ok: false, status: 404 }); });
+    const world = install('/nowhere/', []);
+    await expect(world.ready).resolves.toBe(false);
+    await expect(world.enter('LA1.1')).resolves.toBe(false);
+    expect(PACKS).not.toContain('la99');
+    await expect(install('/nowhere/', [SHARED]).enter('LA99.1')).resolves.toBe(false);
+    expect(asked.filter((u) => !u.includes(`/${SHARED}/`))).toEqual([]);
+    expect(world.faults()).toEqual([]);
+  });
+
+  it('knows the packs that lie in public/assets/, and no other', () => {
+    const dir = join(ROOT, 'public/assets');
+    const onDisk = existsSync(dir) ? readdirSync(dir).filter((n) => mine(join(dir, n))).sort() : [];
+    expect([...PACKS]).toEqual(onDisk);
   });
 
   it('is safe twice, and leaves the shared pack standing', async () => {
