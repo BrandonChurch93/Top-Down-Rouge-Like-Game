@@ -29,6 +29,7 @@ import relicsJson from './relics.json';
 import tablesJson from './tables.json';
 import attackCardsJson from './attack-cards.json';
 import soundTriggersJson from './sound-triggers.json';
+import soundEndsJson from './sound-ends.json';
 ${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
@@ -177,6 +178,33 @@ export type EliteAttackCard =${union([...views.eliteAttacks.order])};
 /** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
 export type EliteAttackMeasure =${union([...views.eliteAttacks.names])};
 export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
+/** A behaviour's card whose numbers the view reads by the keys of pipeline/behaviour-numbers.where.tsv. */
+export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
+/** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
+export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
+/** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
+/** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
+export type EliteBodyName =${union([...views.eliteBodies.order])};
+/** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
+export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** A lord whose fight the view holds, by the name of its heading in the lords' file. */
+export type LordFightName =${union([...views.lordFights.order])};
+/** The helpers a lord calls: the body (a Bestiary id), how many a call brings, the most alive at once and the plan's words for that cap, the card that calls them, the rest after a call, and the helper's own attack where the lord's line gives it. */
+export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
+/** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
+export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
+/** A ring of the Walled Courtyard's pinned pillars, by the plan's word. */
+export type CourtyardPillarRing =${union([...views.courtyardPillars.order])};
+/** A point of the Walled Courtyard, in L from its centre, as the plan writes its pairs. */
+export interface CourtyardPoint { x_L: number; y_L: number }
+/** One ring of pillars: how many, how far each stands from the centre along x and along y, and its points in the plan's order. */
+export interface CourtyardRing { count: number; offset_L: number; points: CourtyardPoint[] }
+export type KitNumberCard =${union([...views.kitNumbers.order])};
+/** The keys of the kit cards' numbers: the field's label, a point, the name (_L in L, _deg in degrees; a name without a unit is a count). */
+export type KitNumberKey =${union([...views.kitNumbers.names])};
+export interface KitNumbers { heading: KitNumberCard; file: string; numbers: Partial<Record<KitNumberKey, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
@@ -207,6 +235,11 @@ export interface Views {
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
+  behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
+  kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
+  courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -275,6 +308,36 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
 /** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
 export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** Whether the view of the named elites' bodies holds this key for this elite. */
+export function eliteBodyHas(elite: string, name: string): boolean {
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure] !== undefined;
+}
+/** A number of a named elite's body (its band, its retreat distance), by the elite's name and the key. Throws for what the view does not hold: no number is fallen back to. */
+export function eliteBodyNumber(elite: string, name: string): number {
+  const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
+  if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
+  return v;
+}
+/** The fight of a lord by its name. Throws for a name the lords' file has no heading for. */
+export function lordFight(lord: string): LordFight {
+  const f = (views.lordFights.lords as Record<string, LordFight | undefined>)[lord];
+  if (f === undefined) throw new Error('the plan holds no fight of a lord called ' + lord);
+  return f;
+}
+/** The fight of the lord of a land, by the land's code (LA1 to LA8). Throws for a land that has no lord. */
+export function lordFightOfLand(land: string): LordFight {
+  const name = views.lordFights.order.find((n) => views.lordFights.lords[n].land === land);
+  if (name === undefined) throw new Error('the plan holds no lord for the land ' + land);
+  return views.lordFights.lords[name];
+}
+/** One ring of the Walled Courtyard's pinned pillars (the plan's words: inner, outer). Throws for a ring the plan's line does not name. */
+export function courtyardPillarRing(ring: string): CourtyardRing {
+  const r = (views.courtyardPillars.rings as Record<string, CourtyardRing | undefined>)[ring];
+  if (r === undefined) throw new Error('the plan names no ring of the Walled Courtyard pillars called ' + ring);
+  return r;
+}
+/** Every pinned pillar of the Walled Courtyard, ring by ring in the plan's order: as many as courtyard_pillar_count. */
+export function courtyardPillars(): CourtyardPoint[] { return views.courtyardPillars.order.flatMap((ring) => views.courtyardPillars.rings[ring].points); }
 /** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
 export function bossHelperCap(role: string): number {
   const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];
@@ -307,6 +370,26 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A behaviour's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function behaviourAttack(card: BehaviourAttackCard): BehaviourAttack { return views.behaviourAttacks.cards[card]; }
+/** True when the behaviour's card holds this key. */
+export function behaviourAttackHas(card: BehaviourAttackCard, name: BehaviourAttackMeasure): boolean { return views.behaviourAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a behaviour's card by its key. Throws when the card holds none. */
+export function behaviourAttackNumber(card: BehaviourAttackCard, name: BehaviourAttackMeasure): number {
+  const v = views.behaviourAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the view of the kit cards' numbers holds this name for this field of this kit card. */
+export function kitNumberHas(code: string, field: string, name: string): boolean {
+  return (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey] !== undefined;
+}
+/** A number a kit card's field holds and names no measure for (what the card names itself, kitCardNumber reads). Throws when the view holds none. */
+export function kitNumber(code: string, field: string, name: string): number {
+  const v = (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey];
+  if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
 }
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
@@ -522,6 +605,19 @@ export function soundTrigger(name: string): SoundTrigger {
 /** Whether a cue's moment is keyed by its own words (no beat of an attack, no event of the rules names it yet). */
 export function soundCueIsLoose(cue: string): boolean { return (soundTriggers.loose as string[]).includes(cue); }
 
+// What ends each loop of the sound list: for every cue the plan makes to loop, its lines of trigger and key
+// (the same shape as the lines that start it; an end told by any of its lines ends the loop).
+export interface SoundEnds { loops: SoundCueId[]; ends: Record<string, SoundTriggerLine[]>; counts: { loops: number; lines: number; byHand: number; byTrigger: Record<string, number> } }
+export const soundEnds = soundEndsJson as unknown as SoundEnds;
+/** True for a cue the plan makes to loop. */
+export function soundCueIsLoop(cue: string): boolean { return Object.hasOwn(soundEnds.ends, cue); }
+/** The lines that end one loop. Throws when the cue is no loop of the plan's sound list. */
+export function soundEndLines(cue: string): SoundTriggerLine[] {
+  const lines = soundEnds.ends[cue];
+  if (!lines) throw new Error('the sound ends hold no loop ' + cue);
+  return lines;
+}
+
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
 export interface PlanTableFile { file: string; tables: PlanFileTable[] }
@@ -567,6 +663,7 @@ const PARTS = [
   ['// The tables of their own: the statuses', 'tables'],
   ['// The attack cards under one shape:', 'attack-cards'],
   ['// What fires each sound cue:', 'sound-triggers'],
+  ['// What ends each loop of the sound list:', 'sound-ends'],
   ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
   ['/** The hash of the whole data set.', 'manifest'],
 ];

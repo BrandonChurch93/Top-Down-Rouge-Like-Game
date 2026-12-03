@@ -5268,6 +5268,10 @@
       "recovery_s": 0.72,
       "set": "elites",
       "strikeClass": "Heavy",
+      "strikeClasses": [
+        "Heavy",
+        "Graze"
+      ],
       "strike_s": 0.58,
       "tell_s": 0.95,
       "unclear": []
@@ -5457,6 +5461,10 @@
       "recovery_s": 0.52,
       "set": "elites",
       "strikeClass": "Hit",
+      "strikeClasses": [
+        "Hit",
+        "Graze"
+      ],
       "strike_s": 0.62,
       "tell_s": 0.9,
       "unclear": []
