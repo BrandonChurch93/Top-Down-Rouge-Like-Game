@@ -6,6 +6,7 @@ import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, viewOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, SimData, SimEvent, State } from '../sim/contract/index';
+import { redrawDim } from '../ui/binders/chest';
 import { freshRunUi, runScreen } from '../ui/flow';
 import type { RunUi, ScreenNow } from '../ui/flow';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
@@ -225,7 +226,7 @@ export function createCore(options: CoreOptions): Core {
         return 'none';
       }
       if (control === 'run.chest.collect') return send({ type: 'prompt', prompt: 'chestCollect' });
-      if (control === 'run.chest.redraw') return state.charges.redraw > 0 ? send({ type: 'prompt', prompt: 'chestRedraw' }) : 'none';
+      if (control === 'run.chest.redraw') return redrawDim(state, overlay) === null ? send({ type: 'prompt', prompt: 'chestRedraw' }) : 'none';
       return 'none';
     }
     return 'none';

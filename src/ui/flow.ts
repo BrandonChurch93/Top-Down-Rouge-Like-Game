@@ -1,6 +1,7 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
 import type { State } from '../sim/contract/index';
+import { redrawDim } from './binders/chest';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -54,9 +55,11 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
       if (overlay.choices.length > 1) return at('evolve_fuse_choice', 'choice_two_changes');
       return at('evolve_fuse_choice', 'choice_one_evolution');
     }
-    if (overlay.places.length <= 1) return at('chest', 'chest_summary_one');
-    if (!state.meta.start.purchases.chestRedraw) return at('chest', 'chest_summary_no_redraw');
-    return at('chest', state.charges.redraw > 0 ? 'chest_summary_redraw_1' : 'chest_summary_redraw_0');
+    const one = overlay.places.length <= 1;
+    // Not bought: no Redraw is offered. Bought and dim: the file that carries the line saying why.
+    if (!state.meta.start.purchases.chestRedraw) return at('chest', one ? 'chest_summary_one' : 'chest_summary_no_redraw');
+    if (redrawDim(state, overlay) !== null) return at('chest', 'chest_summary_redraw_0');
+    return at('chest', one ? 'chest_summary_one' : 'chest_summary_redraw_1');
   }
   if (state.boss !== null && state.boss.stage === 'warning') return at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
   if (state.boss !== null && state.boss.stage === 'fight') return at('boss_bar', 'bar_giant');

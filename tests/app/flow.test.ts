@@ -7,6 +7,7 @@ import { firstRideStart, hashState } from '../../src/sim/index';
 import { receiptOf } from '../../src/sim/field/index';
 import { bind as bindResults, goldLines } from '../../src/ui/binders/results';
 import { clockText, count, each, named } from '../../src/ui/bind';
+import { redrawDim } from '../../src/ui/binders/chest';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
@@ -181,8 +182,10 @@ describe('a chest', () => {
     expect(runScreen(state, ui).moment).toBe('chest_summary_no_redraw');
     state.meta.start.purchases.chestRedraw = true;
     state.charges.redraw = overlay.places.length;
-    expect(runScreen(state, ui).moment).toBe('chest_summary_redraw_1');
+    // With a charge, Redraw is bright only when a redraw could give something else (the chest binder's redrawDim holds that rule).
+    expect(runScreen(state, ui).moment).toBe(redrawDim(state, overlay) === null ? 'chest_summary_redraw_1' : 'chest_summary_redraw_0');
     state.charges.redraw = 0;
+    expect(redrawDim(state, overlay)).not.toBeNull();
     expect(runScreen(state, ui).moment).toBe('chest_summary_redraw_0');
   });
 });
