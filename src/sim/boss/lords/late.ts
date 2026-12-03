@@ -62,3 +62,33 @@ export function crossing(at: Vec, dir: number, full: number, wedge: number, reac
   const done = Math.max(0, Math.min(1, share));
   return { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: reach, dir: dir + turn * ((full - w) * done - (full - w) / 2), halfAngle: w / 2 };
 }
+
+/** How often the search of `curveOf` halves its span: each halving is one more binary digit of the answer. */
+const HALVINGS = 48;
+/**
+ * A timing curve by its two handles, as the plan writes its eases (game-plan/ENEMIES-animation.md l.49,
+ * "cubic-bezier(x1, y1, x2, y2)"): the curve from (0, 0) to (1, 1) whose handles stand at (x1, y1) and
+ * (x2, y2); the function gives the share of the way done at a share `s` of the time. With both handles'
+ * x inside 0 to 1 the time only grows along the curve, so the point of a time is found by halving: plain
+ * arithmetic, the same on every machine.
+ */
+export function curveOf(x1: number, y1: number, x2: number, y2: number): (s: number) => number {
+  if (x1 < 0 || x1 > 1 || x2 < 0 || x2 > 1) throw new Error('a timing curve whose handles stand outside the time: its time would run back');
+  const axis = (a: number, b: number, t: number): number => {
+    const u = 1 - t;
+    return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t;
+  };
+  return (s) => {
+    if (s <= 0) return 0;
+    if (s >= 1) return 1;
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < HALVINGS; i++) {
+      const mid = (low + high) / 2;
+      if (axis(x1, x2, mid) < s) low = mid;
+      else high = mid;
+    }
+    return axis(y1, y2, (low + high) / 2);
+  };
+}
+

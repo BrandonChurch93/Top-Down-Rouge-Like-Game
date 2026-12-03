@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
+import { curveOf } from '../../../../src/sim/boss/lords/late';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
@@ -1166,3 +1167,55 @@ describe('her copies as the contract\'s figures and their moments (contract 3, B
     expect(moments(g).slice(none).filter((m) => m === 'lordSteps')).toHaveLength(0);
   });
 });
+
+// The plan writes its eases as timing curves by two handles (game-plan/ENEMIES-animation.md l.49). The
+// numbers below are numbers of arithmetic, none of the game's: thirds, and handles chosen by the test.
+describe('a timing curve by its two handles (late.ts, curveOf)', () => {
+  const STEPS = 1000;
+  const shares = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
+
+  it('starts at nothing and ends at the whole, and outside the time it stands at its ends', () => {
+    const curve = curveOf(1 / 4, 0, 3 / 4, 1);
+    expect(curve(0)).toBe(0);
+    expect(curve(1)).toBe(1);
+    expect(curve(-1)).toBe(0);
+    expect(curve(2)).toBe(1);
+  });
+
+  it('with its handles on thirds of the time, at rest at both ends, it is the plain cubic that starts and ends at rest', () => {
+    const curve = curveOf(1 / 3, 0, 2 / 3, 1);
+    for (const s of shares) expect(curve(s)).toBeCloseTo(s * s * (3 - 2 * s), 12);
+  });
+
+  it('with both handles on the straight line it is an even pace', () => {
+    const curve = curveOf(1 / 5, 1 / 5, 7 / 10, 7 / 10);
+    for (const s of shares) expect(curve(s)).toBeCloseTo(s, 12);
+  });
+
+  it('a curve whose handles mirror each other is the same run backward; it never goes back; and it is not the cubic of thirds', () => {
+    const curve = curveOf(2 / 5, 0, 3 / 5, 1);
+    let last = 0;
+    let off = 0;
+    for (const s of shares) {
+      expect(curve(1 - s)).toBeCloseTo(1 - curve(s), 12);
+      expect(curve(s)).toBeGreaterThanOrEqual(last);
+      last = curve(s);
+      off = Math.max(off, Math.abs(curve(s) - s * s * (3 - 2 * s)));
+    }
+    expect(off).toBeGreaterThan(1 / STEPS);
+    // Slow at both ends: behind an even pace early, ahead of it late.
+    expect(curve(1 / 4)).toBeLessThan(1 / 4);
+    expect(curve(3 / 4)).toBeGreaterThan(3 / 4);
+  });
+
+  it('a curve with a handle at the very start (an ease out) is ahead of an even pace all the way', () => {
+    const curve = curveOf(0, 0, 3 / 5, 1);
+    for (const s of shares.slice(1, -1)) expect(curve(s)).toBeGreaterThan(s);
+  });
+
+  it('refuses handles outside the time', () => {
+    expect(() => curveOf(-1 / 10, 0, 1 / 2, 1)).toThrow(/outside the time/);
+    expect(() => curveOf(1 / 2, 0, 11 / 10, 1)).toThrow(/outside the time/);
+  });
+});
+
