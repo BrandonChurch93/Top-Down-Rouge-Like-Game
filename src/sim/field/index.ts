@@ -10,6 +10,7 @@ import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObj
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
+import { barriersStep, lowerBarrier, raiseBarrier } from './barriers';
 import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
 import { borderInside, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
@@ -656,7 +657,7 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
 }
 
 /** The field as it is built: CONTRACT 2's three calls of the solids and Contract 3's clearSolids (addendum 009) are optional on a field and are here. */
-type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace' | 'clearSolids'>> & {
+type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace' | 'clearSolids' | 'raise' | 'lower'>> & {
   /**
    * The walls of the run's level by the clear ground inside them, or null on an Open Field (./maps.ts). A
    * stand-in of the field's until the contract carries the bounds (the ask L1 of CONTRACT 3).
@@ -836,6 +837,8 @@ export const field: BuiltField = {
 
   /** Step 15: the gem merge, and the schedules of the wave clock (the food opportunity, the standard prop). */
   cleanUp(state, ctx) {
+    // Contract 3 (S1): a barrier is taken off at its `until`, whatever the run's phase.
+    barriersStep(state, ctx);
     if (state.run.phase !== 'live') return;
     // A gem is merged where it is placed, so the ground never holds more than gem_merge_over. This pass
     // holds the same for a list another hand has filled: the newest gems join by the same rule.
@@ -937,6 +940,19 @@ export const field: BuiltField = {
    */
   freePlace(state, ctx, pos, radius) {
     return freePlace(state, ctx, pos, radius);
+  },
+
+  /**
+   * Contract 3 (S1), for the enemies, the boss and the director: lay a solid for a time, which blocks and
+   * never hurts, and give its id (./barriers.ts).
+   */
+  raise(state, ctx, ask) {
+    return raiseBarrier(state, ctx, ask);
+  },
+
+  /** Contract 3 (S1): take a barrier off before its `until`. True when there was one of that id. */
+  lower(state, _ctx, id) {
+    return lowerBarrier(state, id);
   },
 
   /**

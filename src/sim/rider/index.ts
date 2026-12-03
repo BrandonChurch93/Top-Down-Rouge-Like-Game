@@ -4,8 +4,8 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
+import { RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import type { Barrier, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -1094,7 +1094,15 @@ function holdInRing(state: State, ctx: Ctx): boolean {
  * rule 2): the field's solidsNear gives none such, and the contract's solidsOf leaves them out (Contract 3).
  */
 function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
-  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
+  const near = ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
+  // Contract 3 (S1; types.ts, Barrier): a barrier that was raised over him he passes until he is once
+  // clear of it. The field notes him in its `passing` and takes him out; he only reads it.
+  return near.some(passed) ? near.filter((s) => !passed(s)) : near;
+}
+
+/** True for a barrier the knight still passes (Barrier.passing holds RIDER_PASSING). */
+function passed(s: Solid): boolean {
+  return s.class === 'barrier' && ((s as Barrier).passing?.includes(RIDER_PASSING) ?? false);
 }
 
 /**

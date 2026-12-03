@@ -262,12 +262,17 @@ export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: num
  * solids stop ground bodies only). A cleared solid blocks nothing and is not given (addendum 009, rule 2:
  * "the way-out check, the placing of a card's shapes and every body's path count such a prop as not
  * there"); who wants it for its picture reads the list. On a Bridge these are its solids near the rails
- * (l.323), on a Walled Courtyard its eight pinned pillars (l.305).
+ * (l.323), on a Walled Courtyard its eight pinned pillars (l.305). A barrier that is passed until clear
+ * (Barrier.passing) is given too: who passes it reads that list himself.
  */
 export function solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[] {
   const cleared = clearedOf(state);
-  return solidsOfCells(state, ctx, pos.x - reach, pos.y - reach, pos.x + reach, pos.y + reach)
+  const near = solidsOfCells(state, ctx, pos.x - reach, pos.y - reach, pos.x + reach, pos.y + reach)
     .filter((s) => cleared[s.id] === undefined && solidGap(s.shape, pos.x, pos.y, 0) <= reach);
+  // Contract 3 (S1): the live barriers with them, after the level's solids and in the order they stand
+  // (as the contract's solidsOf gives them), so no reader reads twice.
+  for (const b of state.field.barriers ?? []) if (solidGap(b.shape, pos.x, pos.y, 0) <= reach) near.push(b);
+  return near;
 }
 
 /**

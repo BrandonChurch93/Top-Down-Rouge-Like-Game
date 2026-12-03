@@ -186,13 +186,11 @@ describe('the pickups on the maps and the ground B1 builds', () => {
     }
   });
 
-  it.skip('SKIPPED until CONTRACT 3 carries a solid laid for a time (my ask 4b: a Sand Ridge, ENEMIES-behaviours.md l.510; the Great Roc\'s drum, boss-cards/LA4-scorched-wastes.md l.128): a gem, a coin and a pickup dropped on one are laid free of it', () => {
+  it('a solid laid for a time (Contract 3, S1: field.raise; a Sand Ridge, ENEMIES-behaviours.md l.510; the Great Roc\'s drum, boss-cards/LA4-scorched-wastes.md l.128): a gem, a coin and a pickup dropped on one are laid free of it', () => {
     const f = fieldFixture();
-    // The barrier's list is the contract's to name; until it is cut this reads the name asked for.
-    const barriers = ((f.state as unknown as { barriers?: unknown[] }).barriers ??= []);
     const r = settingNumber('prop_small_radius_L');
     const at = { x: f.state.view.w, y: 0 };
-    barriers.push({ id: 0, shape: { kind: 'circle', x: at.x, y: at.y, r }, until: Number.MAX_SAFE_INTEGER, owner: 'enemies' });
+    field.raise(f.state, f.ctx, { shape: { kind: 'circle', x: at.x, y: at.y, r }, until: Number.MAX_SAFE_INTEGER, owner: 'enemies' });
     field.place(f.state, f.ctx, { kind: 'gem', pos: { ...at }, xp: settingNumber('xp_fodder') });
     field.place(f.state, f.ctx, { kind: 'coin', pos: { ...at }, gold: settingNumber('coin'), line: LINE.coin });
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { ...at }, pickup: PICKUP.food, amount: settingNumber('food_heal') });
