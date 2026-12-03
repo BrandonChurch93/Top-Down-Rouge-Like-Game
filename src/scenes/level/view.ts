@@ -7,7 +7,7 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
+import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
 import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { SimEvent, State } from '../../sim/contract/index';
@@ -19,10 +19,24 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
-import { markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { inMark, shotClearL } from './in-mark';
+
+/**
+ * The label of the one layer of the ground looks (kit/REQUESTS.md R70; kinds.ts, GROUND_SHAPE_LOOKS,
+ * groundAlphaMax): a child of a picture's box that holds every part of the knight's weapons' shapes that lie
+ * on the ground, drawn first into a picture of their own and that picture then laid at the plan's most
+ * opacity of a ground effect. Inside it each part is laid at its own strength over that most, so one look
+ * alone is drawn as strong as it asked, and looks that lie over each other never pass the most.
+ */
+export const GROUND_LAYER = 'ground looks';
+
+/** True for an item of the list that is laid in the ground looks' layer. */
+function isGroundLook(it: DrawItem): boolean {
+  return it.kind === 'shape' && isGroundShape(it.look);
+}
 
 /** No list: between two pictures nothing is being laid. */
 const NO_ITEMS: readonly DrawItem[] = [];
@@ -92,10 +106,21 @@ interface Layer {
   shown: number;
   /** How many of the parts shown are pictures. */
   pictures: number;
+  /**
+   * 0 for a picture's own layer. For the ground looks' layer (GROUND_LAYER) the most opacity it is shown
+   * at: a part is laid in it at its strength over this, and no part of it is a wash.
+   */
+  most: number;
+  /** The ground looks' layer of this picture's layer: made when the first ground look is laid. */
+  ground?: Layer;
+  /** Of the ground looks' layer: the turn right before it in the picture's box, which closes the wash's gate where a wash stood open before the layer. */
+  head?: Turn;
+  /** Whether the picture being laid has opened its ground looks' layer yet. */
+  grounded: boolean;
 }
 
-function makeLayer(): Layer {
-  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], used: 0, shown: 0, pictures: 0 };
+function makeLayer(most = 0): Layer {
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], used: 0, shown: 0, pictures: 0, most, grounded: false };
 }
 
 export class LevelView implements LevelScene {
@@ -344,19 +369,77 @@ export class LevelView implements LevelScene {
     layer.pictures = 0;
     layer.gate = 0;
     layer.washed = false;
+    layer.grounded = false;
     this.washItem = -1;
     this.marks = 0;
     this.laying = list;
     for (let i = 0; i < list.length; i++) {
       this.item = i;
-      layItem(list[i]!, this.sink, this.onPainter);
+      const it = list[i]!;
+      // The ground looks are laid in their one layer (R70), everything else in the picture's own.
+      if (isGroundLook(it)) this.into = this.groundOf(layer);
+      else this.into = layer;
+      layItem(it, this.sink, this.onPainter);
     }
+    this.into = layer;
     this.laying = NO_ITEMS;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
     layer.shown = layer.used;
+    const ground = layer.ground;
+    if (ground) {
+      if (!layer.grounded) ground.used = 0;
+      this.hide(ground, ground.used);
+      ground.shown = ground.used;
+      if (!layer.grounded) ground.head!.node.visible = false;
+      ground.box.visible = layer.grounded && ground.used > 0;
+    }
     return k;
+  }
+
+  /**
+   * The ground looks' layer of a picture's layer (GROUND_LAYER), opened at the first ground look of the
+   * picture: it is put among the box's children at the place of the order the list has come to, right
+   * before the shape of the next place, so that it lies over all that was laid before it and under all that
+   * is laid after. It moves among the children only when that place is another than the picture before's.
+   * A wash that stood open is closed by a turn right before the layer: the layer is no wash.
+   */
+  private groundOf(layer: Layer): Layer {
+    let ground = layer.ground;
+    if (!ground) {
+      ground = makeLayer(groundAlphaMax());
+      ground.box.label = GROUND_LAYER;
+      ground.box.filters = [new AlphaFilter({ alpha: ground.most, resolution: 'inherit', antialias: 'inherit' })];
+      ground.head = this.makeTurn();
+      layer.ground = ground;
+    }
+    if (layer.grounded) return ground;
+    layer.grounded = true;
+    ground.used = 0;
+    ground.pictures = 0;
+    const box = layer.box;
+    const at = layer.used;
+    let g = layer.parts[at];
+    if (!g) {
+      g = new Graphics(this.shapes.disc);
+      g.visible = false;
+      layer.parts.push(g);
+      this.addPart(layer, g);
+    }
+    const next = layer.turns[at]?.node ?? g;
+    const head = ground.head!;
+    if (box.children[box.getChildIndex(next) - 1] !== ground.box) {
+      if (ground.box.parent === box) box.removeChild(head.node, ground.box);
+      box.addChildAt(head.node, box.getChildIndex(next));
+      box.addChildAt(ground.box, box.getChildIndex(next));
+    }
+    // The gate, where it stands open, is shut right before the layer, in the picture the wash is counted
+    // in; the parts laid after the layer find it shut.
+    head.mark = 0;
+    head.node.visible = layer.gate !== 0;
+    layer.gate = 0;
+    return ground;
   }
 
   /** Hides every part of a layer from a place of the order on, up to the last one shown. */
@@ -369,6 +452,13 @@ export class LevelView implements LevelScene {
       if (turn) turn.node.visible = false;
     }
     if (from === 0 && layer.tail) layer.tail.node.visible = false;
+    if (from === 0 && layer.ground) {
+      this.hide(layer.ground, 0);
+      layer.ground.shown = 0;
+      layer.ground.pictures = 0;
+      layer.ground.box.visible = false;
+      layer.ground.head!.node.visible = false;
+    }
   }
 
   /**
@@ -456,6 +546,11 @@ export class LevelView implements LevelScene {
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
     const layer = this.into;
+    if (layer.most > 0) {
+      // In the ground looks' layer: no wash, and the part's strength over the most the layer is shown at.
+      mark = 0;
+      alpha = Math.min(1, alpha / layer.most);
+    }
     let g = layer.parts[layer.used];
     if (!g) {
       g = new Graphics(ctx);
@@ -495,6 +590,7 @@ export class LevelView implements LevelScene {
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     const layer = this.into;
+    if (layer.most > 0) alpha = Math.min(1, alpha / layer.most);
     const at = layer.used;
     let g = layer.parts[at];
     if (!g) {
@@ -538,7 +634,7 @@ export class LevelView implements LevelScene {
 
   /** Every part lets go of a shape made for its numbers, and those shapes are destroyed. */
   private dropDynamicShapes(): void {
-    for (const layer of [this.world, this.ghost]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
+    for (const own of [this.world, this.ghost]) for (const layer of own.ground ? [own, own.ground] : [own]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
     for (const ctx of this.dynamic.values()) ctx.destroy();
     this.dynamic.clear();
   }
@@ -582,7 +678,8 @@ export class LevelView implements LevelScene {
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
   counts(): { parts: number; pool: number; dynamicShapes: number; pictures: number } {
-    return { parts: this.world.shown, pool: this.world.parts.length, dynamicShapes: this.dynamic.size, pictures: this.world.pictures };
+    const ground = this.world.ground;
+    return { parts: this.world.shown + (ground ? ground.shown : 0), pool: this.world.parts.length + (ground ? ground.parts.length : 0), dynamicShapes: this.dynamic.size, pictures: this.world.pictures + (ground ? ground.pictures : 0) };
   }
 
   destroy(): void {

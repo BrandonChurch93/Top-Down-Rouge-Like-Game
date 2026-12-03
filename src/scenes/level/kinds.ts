@@ -747,6 +747,17 @@ export function isGroundShape(look: string): boolean {
   return GROUND_SHAPE_LOOKS.includes(look);
 }
 
+/**
+ * The most opacity the ground looks are drawn at, all of them together (kit/REQUESTS.md R70, the lead's
+ * pick of one cap; game-plan/BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`: ground effects "never
+ * draw above this opacity anywhere, so a ground danger mark under them reads"). A share above 0, 1 at most.
+ */
+export function groundAlphaMax(): number {
+  const most = settingNumber('weapon_ground_alpha_max');
+  if (!(most > 0) || most > 1) throw new Error(`The most opacity of a ground effect is a share above 0 and 1 at most, got ${most}`);
+  return most;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 
