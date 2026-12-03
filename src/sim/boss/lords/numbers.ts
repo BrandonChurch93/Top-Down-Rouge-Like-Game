@@ -136,9 +136,11 @@ function restOfLand(land: number): number {
 function hitMultOf(data: SimData, land: number): number {
   const columns = data.columns('lord_hit_land_mult');
   const v = columns[`Land ${land}`];
-  // PICK (BALANCE.md l.1042 "lands 1 to 3: 1, except lord_hit_land_mult 1.08 in land 1, LR58"): the data holds
-  // the columns of lands 4 to 8 only; a land without a column takes no factor. Land 1's own value is owed by
-  // the data (asked by name): NOT DONE until it is there, and named so in the report.
+  // STAND-IN (BALANCE.md l.254 "Lands 1 to 3 are 1 in every row"; l.263 "(land 1: 1.08, LR58)"; l.1042): the
+  // data holds the columns of lands 4 to 8 only (the data agent's DV15: a view of all eight lands is NOT DONE
+  // there), so a land without a column takes no factor. That is the plan's value for lands 2 and 3 and NOT
+  // for land 1, whose 1.08 no file of src/data holds and this file does not type: NOT DONE until the data
+  // has it, named so in the report.
   return typeof v === 'number' ? v : 1;
 }
 
