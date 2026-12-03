@@ -75,6 +75,12 @@ describe('the door of the painted world', () => {
     expect(asked).toContain('/nowhere/la1/pack.json');
     expect(world.faults().some((f) => f.startsWith('la1: '))).toBe(true);
     expect(world.faults().some((f) => f.startsWith(`${SHARED}: `))).toBe(true);
+    // the door asks for the shared pack anew at each level's start while it does not stand: a fault is named
+    // once, however often the same pack fails the same way (else the list grows by two lines a level)
+    await expect(world.enter('LA1.1')).resolves.toBe(false);
+    expect(asked.filter((u) => u === '/nowhere/common/pack.json').length).toBeGreaterThan(1);
+    expect(world.faults().filter((f) => f.startsWith(`${SHARED}: `))).toHaveLength(1);
+    expect(world.faults().filter((f) => f.startsWith('la1: '))).toHaveLength(1);
     expect(entered('la1')).toBe(false);
     expect(lookFor('ground', '', '')).toBeNull();
     for (const b of PAINTED) expect(lookFor('enemy', b.id, 'regular')).toBeNull();
