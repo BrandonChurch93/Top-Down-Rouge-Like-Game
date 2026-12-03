@@ -37,10 +37,12 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
 
 /**
  * `flip` on a part: its picture mirrored in its own box, "h" left to right, "v" top to bottom (SCHEMA.md l.55);
- * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes.
+ * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes. `well` on a bar's
+ * fill (the file's `well: true`, SCHEMA.md l.544): its track's piece and the rect the track is drawn in, whole,
+ * for the painter that cuts the fill to the shape of the track's well; the fill's own `rect` is the well's box.
  */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside };
 
 /**
@@ -477,7 +479,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       let beside: Beside | null = null;
@@ -560,6 +562,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const item = items[i]!;
           item.rect = { ...item.rect, y: item.rect.y - at };
           if (item.clip !== undefined) item.clip = { ...item.clip, y: item.clip.y - at };
+          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: { ...item.well.rect, y: item.well.rect.y - at } };
         }
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         scrolls.push({ name: el.name, rect, over, at });

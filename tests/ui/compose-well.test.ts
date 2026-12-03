@@ -7,11 +7,20 @@ import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { COMMITTED, NO_KIT, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
-import type { LayoutFile } from '../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
+/** A file composed with its lists moved as `scroll` says: the items, and the lists that scroll. */
+function moved(file: LayoutFile, scroll: Record<string, number>): { items: Item[]; scrolls: { name: string; over: number }[] } {
+  const family = file.shape as Family;
+  const ref = referenceSize(family);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
+  const out = compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, scroll, well: (piece: Piece, rect: Rect): Rect => wellOf(COMMITTED, piece, rect) });
+  return { items: out.items, scrolls: out.scrolls };
+}
 
 function composed(file: LayoutFile, register: KitRegister | null): Item[] {
   const family = file.shape as Family;
@@ -51,12 +60,17 @@ describe('a bar\'s fill in its track\'s well', () => {
         if (part !== null && trackParts.has(part)) track = i;
         if (part === null || !fillParts.has(part)) {
           expect(same(kit[i]!.rect, plain[i]!.rect), `${screen}/${name} item ${i} ${part}: only a fill moves`).toBe(true);
+          expect((kit[i] as { well?: unknown }).well, `${screen}/${name} item ${i} ${part}: only a fill names a track`).toBeUndefined();
           continue;
         }
         expect(track, `${screen}/${name} item ${i} ${part}: a fill follows its track`).toBeGreaterThanOrEqual(0);
         fills += 1;
         const where = `${screen}/${name} ${part} in ${partOf(kit[track])}`;
         const box = kit[track]!.rect, fill = kit[i]!.rect, before = plain[i]!.rect;
+        // The fill's item names its track for the painter: the track's piece and the rect the track is drawn in, whole.
+        const told = (kit[i] as { well?: { piece: Piece; rect: Rect } }).well;
+        expect(told?.piece, `${where}: the fill tells its track's piece`).toEqual(pieceOf(kit[track]!));
+        expect(told !== undefined && same(told.rect, box), `${where}: the fill tells its track's rect ${JSON.stringify(told?.rect)} of ${JSON.stringify(box)}`).toBe(true);
         const inner = wellOf(COMMITTED, pieceOf(kit[track]!), box);
         if (same(inner, box)) {
           // No picture of the track, or a picture with no well: the fill lies as it did.
@@ -78,5 +92,52 @@ describe('a bar\'s fill in its track\'s well', () => {
     console.log(`fills in a well: ${fills} drawn fills in the carried files; ${inWell} lie in the well of the kit's picture of their track (${[...tracksWithWell].sort().join(', ') || 'none'}); ${asBefore} lie as before, their track has no picture with a well (${[...tracksWithout].sort().join(', ') || 'none'})`);
     expect(fills).toBeGreaterThan(0);
     expect(inWell + asBefore).toBe(fills);
+  });
+
+  it('a track with its fill laid in a list that scrolls: with the list moved the fill tells the rect its track is drawn in, moved as far', () => {
+    // No carried file lays a bar in a list that scrolls, so one is made of a carried file: its own track, with its
+    // fill, is laid again as the first row of its own list that scrolls. Nothing of the bar or the list is typed here.
+    let made = 0, lists = 0, bars = 0;
+    for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
+      const bar = everyElement(file).find(({ el }) => el.part !== undefined && el.box !== undefined && (el.children ?? []).some((c) => c.well === true && (c.amount ?? 0) > 0));
+      const still = moved(file, {});
+      if (bar === undefined || still.scrolls.length === 0) continue;
+      lists += 1;
+      const list = still.scrolls[0]!;
+      const copy = JSON.parse(JSON.stringify(file)) as LayoutFile;
+      const row = everyElement(copy).find(({ el }) => el.name === list.name && el.clip === 'y')!.el;
+      const { pin: _pin, ...track } = JSON.parse(JSON.stringify(bar.el)) as LayoutElement & { pin?: unknown };
+      const [, , w, h] = track.box as [number, number, number, number];
+      row.children = [{ ...track, name: `${track.name} in the list`, box: [0, 0, w, h] }, ...(row.children ?? [])];
+      const fillsOf = (items: Item[]): { told: { piece: Piece; rect: Rect }; track: Rect }[] => items.flatMap((item, i) => {
+        const told = (item as { well?: { piece: Piece; rect: Rect } }).well;
+        if (told === undefined) return [];
+        let at = i - 1;
+        while (at >= 0 && partOf(items[at]) !== told.piece.part) at -= 1;
+        expect(at, `${screen}/${name} item ${i}: the fill's track`).toBeGreaterThanOrEqual(0);
+        return [{ told, track: items[at]!.rect }];
+      });
+      const top = moved(copy, {});
+      const over = top.scrolls.find((l) => l.name === list.name)?.over ?? 0;
+      expect(over, `${screen}/${name}: the list still scrolls`).toBeGreaterThanOrEqual(1);
+      // Moved by less than the bar is high, so the bar is cut by the list's window and not gone from it.
+      const before = fillsOf(top.items);
+      const laid = before.find((f) => !fillsOf(still.items).some((s) => same(s.told.rect, f.told.rect)));
+      expect(laid, `${screen}/${name}: the bar laid in the list is drawn`).toBeDefined();
+      const by = Math.min(over, laid!.track.height / 2);
+      const after = fillsOf(moved(copy, { [list.name]: by }).items);
+      for (const f of [...before, ...after]) expect(same(f.told.rect, f.track), `${screen}/${name}: told ${JSON.stringify(f.told.rect)}, the track stands at ${JSON.stringify(f.track)}`).toBe(true);
+      // The bars in the list (the one laid here and the list's own) are the fills whose tracks moved, each up as far as the list did.
+      const gone = before.filter((b) => !after.some((a) => same(a.told.rect, b.told.rect)));
+      const come = after.filter((a) => !before.some((b) => same(a.told.rect, b.told.rect)));
+      expect(gone.length, `${screen}/${name}: a bar moved with its list`).toBeGreaterThan(0);
+      expect(come.length, `${screen}/${name}: no bar is lost by the move`).toBe(gone.length);
+      for (const g of gone) expect(come.some((c) => c.told.rect.x === g.told.rect.x && near(g.told.rect.y - c.told.rect.y, by)), `${screen}/${name}: the bar at ${JSON.stringify(g.told.rect)} moved up by ${by}`).toBe(true);
+      bars += gone.length;
+      made += 1;
+    }
+    console.log(`a bar laid in a list that scrolls: ${made} of ${lists} carried files that hold a bar with a fill and a list that scrolls; ${bars} bars moved with their list, each fill telling its track's rect before and after`);
+    expect(made).toBeGreaterThan(0);
+    expect(made).toBe(lists);
   });
 });
