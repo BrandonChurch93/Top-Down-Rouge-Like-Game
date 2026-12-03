@@ -38,45 +38,76 @@ export function widths(): Promise<void> {
 export const widthsOwed = (): Promise<void> | null => (owed && faces === null ? asked : null);
 
 /** dk/measure.py l.1497: the line height where the element names none. */
-const LINE_HEIGHT = 1.2;
+export const LINE_HEIGHT = 1.2;
 /** dk/measure.py l.54, l.60 (_over): the browser lays out in 64ths of a px, and a line one 64th over still stays. */
 const SUB = 64;
 /** The composed boxes stand on halves of a unit of the layout: a box of words is its lines' height, up to the next half. */
 const HALF = 2;
 /** Less than this of a unit is the same place (the files write three decimals at the most). */
 const HAIR = 1e-3;
-const WJ = '\u2060';
-const NBSP = '\u00a0';
+export const WJ = '\u2060';
+export const NBSP = '\u00a0';
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 
-function faceOf(style: string | undefined): { face: Face; tracking: number } | null {
+function faceOf(style: string | undefined, weight?: number, trackingEm?: number): { face: Face; tracking: number } | null {
   const row = style === undefined ? undefined : styleRows[style];
   if (row === undefined) return null;
   if (faces === null) { owed = true; void widths(); return null; }
-  const tracking = row.tracking_em ?? 0;
-  const face = faces[row.font]?.[String(row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
+  const tracking = trackingEm ?? row.tracking_em ?? 0;
+  const face = faces[row.font]?.[String(weight ?? row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
   return face === undefined ? null : { face, tracking };
 }
 
-const clean = (text: string): string => text.replace(/[ \t\r\n\f]+/g, ' ').replace(/^ +| +$/g, '');
-const over = (w: number, room: number): boolean => Math.ceil(w * SUB - 1e-6) > Math.floor(room * SUB + 1e-6) + 1;
+/**
+ * The measure of a style for the breaker's port (src/ui/line-break.ts; dk/measure.py `_style` and `_w`): the
+ * width of one line at a size, `hangs` when a space that hangs follows it. An element's own `weight` or
+ * `tracking_em` stands for the style's where it gives one. Null where the style, its face at that weight, or
+ * the table (not come yet: `widthsOwed`) is not known.
+ */
+export function lineMeasure(style: string | undefined, weight?: number, trackingEm?: number): ((line: string, size: number, hangs?: boolean) => number) | null {
+  const known = faceOf(style, weight, trackingEm);
+  return known === null ? null : (line, size, hangs = false) => lineWidth(line, known.face, known.tracking, size, hangs);
+}
+
+export const clean = (text: string): string => text.replace(/[ \t\r\n\f]+/g, ' ').replace(/^ +| +$/g, '');
+export const over = (w: number, room: number): boolean => Math.ceil(w * SUB - 1e-6) > Math.floor(room * SUB + 1e-6) + 1;
 const isDigit = (c: string): boolean => c >= '0' && c <= '9';
 const isAlnum = (c: string): boolean => /[\p{L}\p{N}]/u.test(c);
 
-/** dk/measure.py _w: the width of one line in the layout's units; `hangs` when a space that hangs follows it. */
-function lineWidth(line: string, face: Face, tracking: number, size: number, hangs: boolean): number {
+/** The most lines a face keeps the measure of: a count of entries of this module's own memory, no number of the game. */
+const LINES_KEPT = 16384;
+const measured = new WeakMap<Face, Map<string, readonly [number, number]>>();
+
+/** One line in em of a face, before any size or spacing: [its advances and pairs summed, its letters that take spacing]. Kept by the line: the same words are measured at every size and room. */
+function lineEm(line: string, face: Face, hangs: boolean): readonly [number, number] {
+  let kept = measured.get(face);
+  if (kept === undefined) { kept = new Map(); measured.set(face, kept); }
+  const key = hangs ? line + '\u0000' : line;
+  const had = kept.get(key);
+  if (had !== undefined) return had;
   const chars = [...line];
   let em = 0;
+  let spaced = 0;
   chars.forEach((c, i) => {
     em += face.adv[c] ?? 0;
     const next = i + 1 < chars.length ? chars[i + 1]! : hangs ? ' ' : null;
     if (next !== null) em += face.pair[c + next] ?? 0;
+    if (c !== WJ) spaced += 1;
   });
-  return (em + (chars.length - chars.filter((c) => c === WJ).length) * tracking) * size;
+  const out = [em, spaced] as const;
+  if (kept.size >= LINES_KEPT) kept.clear();
+  kept.set(key, out);
+  return out;
+}
+
+/** dk/measure.py _w: the width of one line in the layout's units; `hangs` when a space that hangs follows it. */
+function lineWidth(line: string, face: Face, tracking: number, size: number, hangs: boolean): number {
+  const [em, spaced] = lineEm(line, face, hangs);
+  return (em + spaced * tracking) * size;
 }
 
 /** dk/measure.py _breaks: where a line may end (before t[i]). */
-function breaks(t: string): number[] {
+export function breaks(t: string): number[] {
   const out: number[] = [];
   for (let i = 1; i < t.length; i++) {
     const a = t[i - 1]!, b = t[i]!;
