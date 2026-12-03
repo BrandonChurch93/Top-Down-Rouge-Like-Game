@@ -2,7 +2,101 @@
 
 Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Boise date`.
 
-## ROLE Warlord r1 (Dec 3, 2026, 1:07 AM MT)
+## ROLE Runner r1 (Dec 3, 2026, 1:17 AM MT, fccf909)
+
+### What it holds
+
+- `src/sim/boss/runner.ts` (new): the Runner's four kit cards, its run, its escape and its gold
+  (ENEMIES-bosses.md l.530 to l.595).
+  - R1 Caltrop Spill: when the rider is behind it within the card's range; the card's count of Landing
+    rings in a line behind it, `runner.caltrop.spacing_L` apart, each of the card's radius, the first ring's
+    rim at the back edge of its body; a ring that would lie beyond the ring wall is left out. Graze, lingering
+    for the card's time. It runs on through tell and strike (l.540) and the patches outlive the card: they
+    stand in `own.patches` and the role spends each at its own end. No recovery: the rest follows at once.
+  - R2 Knife Flick (plain attack): the card's count of Bolt lines in a fan of the card's angle backward at
+    the rider, the fan's middle on him, each from the body's edge to the ring wall, the card's width; Hit,
+    `once`; through the strike each line's hazard is the piece its knife flew on this tick. A plain attack
+    that fails its own check rests (l.145).
+  - R3 Wheel and Gore: the loop's last card. It stands and wheels in the tell (`runner.gore.tell_s`); the
+    lane is the card's width and length from its front edge toward the rider, cut at the ring wall; the charge
+    takes `runner.gore.travel_s` for a whole lane and hurts in its leading `boss_leading_edge_L`, Heavy; then
+    `runner.opening_s`, open, and the loop's count goes up.
+  - R4 Cart Fishtail (stronger form, after the Flick as the loop of l.550 and the land card write it): a cone
+    of the card's angle and reach behind the cart, Heavy; at the strike's end the cart thumps down and spills
+    the land's coins (LA1: `fox.cart_thump.coins`), counted in the trail's cap.
+  - The run (l.540, l.541): at `speed_run` of the knight's ride, always away from the rider, along the inside
+    of the ring wall when the wall is in its way. A card is played when its When holds; until then it runs.
+  - The escape (l.542): `own.lived` counts the ticks it could be hit; at `runner.escape_s` it is `leaving`:
+    it finishes the attack under way, starts no other, takes no opening, and rides at Run for the farther of
+    the top and bottom gates from the knight; at the gate `own.escaped` is true and its phase is `gone`.
+  - The gold (l.544, l.545): every `runner.spill_every_share` of its health lost it spills the land's
+    pouches and coins through `field.place`, in the land-1 values the data names, never past
+    `runner.trail_gold_cap`.
+  - Rise again (l.161): it spends its marks and patches, rests the land's time and starts the loop from its
+    first card; the escape clock keeps its count.
+- `tests/sim/boss/runner.test.ts` (new): 32 tests and 5 marked todo. R1 4, R2 3, R3 4, R4 4, the run 4 (+2
+  todo), the escape 5 (+3 todo with the shared clock), the gold 2, the loop 6.
+
+### MEASURED
+
+- On fccf909, 1:17 to 1:21 AM MT: `npm test` exit 0, 163 files, 2271 passed, 0 failed, 31 skipped, 9 todo
+  (2311); `npx tsc --noEmit` clean; `npm run build` exit 0 (dist 698 files).
+- Before the commit, on the same tree: `npx vitest run tests/sim/boss` 15 files, 203 passed, 9 todo;
+  `npm run mathcheck` 0 differ.
+- The 9 todo are mine (4 of the Warlord, 5 of the Runner). The 31 skipped are not mine.
+- The first run of runner.test.ts failed 3 of 32: R2's lines are spent, not gone, at the strike's end (the
+  test was wrong); the flight dithered where a rider rode straight at it (the role was wrong: pick 13 below
+  is the mend); the escape test's rider let cards be played (the test was wrong).
+
+### WAITS
+
+- For the data agent (no stand-in typed; each behind a test marked todo, the motion off):
+  `runner.burst_s` (l.541 "every 5 s it bursts to Sprint for 1 s": the 5 is `runner.burst_every_s`, the 1 has
+  no name; until it has one the Runner never bursts), `runner.helpers_at_s` (l.546 "after 10 s": until named
+  no Pack Flanker is let loose).
+- Read off the card's words until named: R1's and R2's counts, R2's fan and R4's cone in degrees.
+- A uniform way to the land's R4 coins: today `CART_COINS` in runner.ts names land 1's setting
+  (`fox.cart_thump.coins`) and no other land's; a land without a name spills none at the thump.
+- For CONTRACT 3: the gates in the ring wall (`ring.gates`), so the gate unbars and the scene can show it;
+  `bossEscaped`, so the director takes the Runner out, fades its helpers and pays the ring at
+  `runner.escape_payout_levels` (today the role only says `own.escaped`); steering round a solid block on the
+  way to the gate (`field.raise`, `solidsOf`); the one shared clock of lingering ground (l.157: today each
+  patch is a hazard of its own).
+
+### For the frame (the boss agent)
+
+- A hazard that outlives its attack (R1's patches) is spent by the role at its `endAt`; nobody else spends
+  it. If the frame clears a boss's hazards at an attack's end it must leave these.
+- The Runner is never out of reach (land card: `fox.unreachable_max_s` = 0), so `own.lived` runs on every
+  tick of the live fight but the ticks of a rest after a revive, which the frame gives through `rest`.
+- `own.escaped` is the role's word that it got away. Until `bossEscaped` lands the frame must take the body
+  out itself or the Runner stands at the gate, in the phase `gone`, and does nothing.
+
+### PICKS (14 in runner.ts, each in a comment that opens with the word, with its plan line)
+
+1. l.550 and l.587: the land's rest follows the slotted Cart Fishtail as it follows the Flick.
+2. l.555 and l.567 "the rider is behind it": behind is the half of the floor at its back.
+3. l.545: an event that would carry the trail past the cap spills nothing, not a part.
+4. l.545 "a spray of coins behind it": evenly along the back half of its body's rim.
+5. l.556 "in a line behind it": the first ring's rim touches the back edge of its body.
+6. l.568 "a fan of 30 degrees": the angle is the whole fan, its middle on the rider.
+7. l.153: the knives leave from the edge of the body toward the rider (the body card names no hand point in
+   the data yet).
+8. l.578: the Charge lane is a capsule whose round ends lie inside the card's length.
+9. l.589, l.590: the cart is the back edge of the body; the cone opens from there, straight behind it.
+10. l.550: between cards, while no card's When holds, it runs; it takes the card of its place as soon as
+    that card's When holds.
+11. The cards' When: ranges are measured from middle to middle, as the frame's Giant Hook, but for the Cart
+    Fishtail, measured from the cart.
+12. l.550 "No opening while it is running for the gate": an opening under way when the clock runs out ends
+    at once.
+13. l.541 "curving along the inside of the ring wall": straight away from the rider; where the wall is in the
+    way, along it to the side its way leans; it turns back along the wall only when the rider is more ahead
+    of it than beside it.
+14. l.546, l.107: the Pack Flankers enter through the ring wall at the two ends of the line through the rider
+    at right angles to the line from the Runner to him (off until the data names their time).
+
+## ROLE Warlord r1 (Dec 3, 2026, 1:06 AM MT, 9364533)
 
 ### What it holds
 
@@ -37,9 +131,9 @@ Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Bois
 
 - On bc63415 (the same tree but for the guards' order, see below), 1:00 to 1:05 AM MT: `npm test` exit 0,
   162 files, 2239 passed, 0 failed, 31 skipped, 4 todo (2274); `npm run build` exit 0 (dist 698 files).
-- On this rev, 1:05 to 1:07 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/sim/boss` 14 files, 171
-  passed, 4 todo; `npm run mathcheck` 0 differ. The whole `npm test` and the build on this rev: the numbers
-  stand in my mail of the rev, run after this file was written.
+- On 9364533, 1:06 to 1:10 AM MT: `npm test` exit 0, 162 files, 2239 passed, 0 failed, 31 skipped, 4 todo;
+  `npx tsc --noEmit` clean; `npm run build` exit 0; `npx vitest run tests/sim/boss` 14 files, 171 passed, 4
+  todo; `npm run mathcheck` 0 differ.
 - The 4 todo are mine and wait for a name or for CONTRACT 3 (below). The 31 skipped are not mine.
 
 ### What changed after bc63415
