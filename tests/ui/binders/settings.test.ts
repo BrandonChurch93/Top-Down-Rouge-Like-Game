@@ -1,0 +1,407 @@
+// The Settings screen's rows: the rows read from the plan's table (src/ui/settings-rows.ts), the binder that
+// lays a view's values on a group's list, and its reducer. Every expectation is read from the data, the plan's
+// table or the layouts as carried; no word shown and no number of the game is typed.
+import { describe, expect, it } from 'vitest';
+import { planTable, settings, strings } from '../../../src/data/index';
+import type { SettingName } from '../../../src/data/index';
+import { each, find, kids } from '../../../src/ui/bind';
+import type { BindContext } from '../../../src/ui/bind';
+import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, viewOf } from '../../../src/ui/binders/settings';
+import type { SettingsView } from '../../../src/ui/binders/settings';
+import { BINDERS } from '../../../src/ui/bound';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../../../src/ui/settings-rows';
+import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
+import { words } from '../../../src/ui/words';
+import { carried, pressable, said, unanswered, uncontrolled } from './g2-kit';
+import type { Carried } from './g2-kit';
+
+type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolean; at_end?: boolean };
+const FILES = carried('settings');
+const ROWS = settingRows();
+const [ON, OFF] = flagWords();
+const DISABLED = 'disabled';
+const HALF = 1 / 2; // the middle of a slider: a place a press lands, not a number of the game
+const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
+/** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
+function shown(of: Carried, view?: SettingsView, alone = false): LayoutElement[] {
+  const elements = structuredClone(of.file.elements);
+  bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(alone ? {} : { sibling: sibling(of) }), ...(view ? { view } : {}) } as BindContext);
+  return elements;
+}
+const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
+const rowOf = (elements: LayoutElement[], setting: string): LayoutElement | null => rowsOn(elements).find((r) => r.setting === setting)?.row ?? null;
+const numberIn = (text: string): number => Number(/\d+(?:\.\d+)?/.exec(text)?.[0]);
+
+/** The value a row shows, read off its own parts; undefined where the row is forced and shows none of its own. */
+function reading(row: LayoutElement, plan: SettingRow): string | number | undefined {
+  if (plan.kind === 'choice') {
+    const toggle = part(row, 'toggle'), stepper = part(row, 'stepper');
+    if (toggle !== null) {
+      const choice = toggle.on === true ? ON : OFF;
+      // The word beside the toggle says the same as the toggle.
+      expect(kids(row).some((k) => k.text_key === choiceWords(plan, choice)!.key), plan.setting).toBe(true);
+      return choiceValue(choice);
+    }
+    const at = plan.choices.findIndex((c) => { const w = choiceWords(plan, c)!; return w.key === stepper!.text_key && said({ ...stepper!, ...(w.vars ? { vars: w.vars } : {}) }) === said(stepper); });
+    expect(at, plan.setting).toBeGreaterThanOrEqual(0);
+    // The ends the file marks are the first and the last choice of the plan's order.
+    expect(stepper!.at_start === true, plan.setting).toBe(at === 0);
+    expect(stepper!.at_end === true, plan.setting).toBe(at === plan.choices.length - 1);
+    return choiceValue(plan.choices[at]!);
+  }
+  if (plan.kind !== 'range') return undefined;
+  const slider = part(row, 'slider')!;
+  if (slider.state === DISABLED) return undefined;
+  const value = numberIn(said(kids(row).find((k) => k.role === undefined && k !== kids(row)[0] && (k.text !== undefined || k.text_key !== undefined))!));
+  // The slider stands at the share of the range its words say.
+  expect(slider.value, plan.setting).toBe(shareOf(plan, value));
+  return value;
+}
+/** The view a composed file shows, read off the file itself. */
+function viewOn(elements: LayoutElement[]): SettingsView {
+  const values: Record<string, string | number> = {};
+  let forced = false;
+  for (const { row, setting } of rowsOn(elements)) {
+    const plan = settingRow(setting)!;
+    if (plan.kind === 'other') continue;
+    const value = reading(row, plan);
+    if (value === undefined) forced = true; else values[setting] = value;
+  }
+  return { ...viewOf(values), calm: forced };
+}
+/** The list the Screen shake row stands in. */
+const listOn = (elements: LayoutElement[]): LayoutElement => find(elements, (el) => kids(el).some((r) => r === rowOf(elements, SHAKE.setting)))!;
+const APP_OWN = new Set(['scroll', 'focus', 'control']);
+/** That list without what the app owns of it: its place of scroll, the ring of focus and the plate under it. */
+function listed(elements: LayoutElement[]): unknown {
+  const list = structuredClone(listOn(elements));
+  for (const row of kids(list)) delete row.part;
+  return JSON.parse(JSON.stringify(list, (k, v: unknown) => (APP_OWN.has(k) ? undefined : v)));
+}
+/** A file that holds a setting's row, and the row's kind of control. */
+const holder = (setting: string, role: string): Carried => FILES.find((c) => { const row = rowOf(c.file.elements, setting); return row !== null && part(row, role) !== null && row.state !== DISABLED; })!;
+
+describe('the rows of the Settings, read from the plan', () => {
+  it('holds every row of the plan\'s table, each with the default of the data and a label of the text', () => {
+    const table = planTable('GAME-PLAN-settings').tables[0]!;
+    expect(ROWS.length).toBe(table.rows.length);
+    for (const row of ROWS) {
+      expect(row.default, row.setting).toBe(settings[row.setting as SettingName].value);
+      expect(`menu.settings.${row.setting}.label` in strings, row.setting).toBe(true);
+      expect(table.rows.some((cells) => cells.some((c) => c.includes(row.setting)) && cells.includes(row.group)), row.setting).toBe(true);
+    }
+  });
+
+  it('a range\'s default stands on a step inside its ends; a choice\'s default is one of its choices; a flag is on or off', () => {
+    for (const row of ROWS) {
+      if (row.kind === 'range') {
+        expect(row.least, row.setting).toBeLessThan(row.most);
+        expect(onStep(row, Number(row.default)), row.setting).toBe(row.default);
+        expect(atShare(row, shareOf(row, Number(row.default))), row.setting).toBe(row.default);
+        expect([atShare(row, [].length), atShare(row, [row].length)], row.setting).toEqual([row.least, row.most]);
+      } else if (row.kind === 'choice') {
+        expect(choiceAt(row, row.default), row.setting).toBeGreaterThanOrEqual(0);
+        expect(new Set(row.choices).size, row.setting).toBe(row.choices.length);
+        if (row.flag) expect(row.choices, row.setting).toEqual([ON, OFF]);
+      }
+    }
+    // The rows that are neither: no list of the composed files holds a control of theirs.
+    for (const row of ROWS.filter((r) => r.kind === 'other')) for (const c of FILES) { const el = rowOf(c.file.elements, row.setting); expect(el === null || (part(el, 'slider') === null && part(el, 'stepper') === null && part(el, 'toggle') === null), `${c.name} ${row.setting}`).toBe(true); }
+  });
+
+  it('every choice has its words in the text, one key a choice; a number the plan writes is in the words shown', () => {
+    for (const row of ROWS.filter((r): r is ChoiceRow => r.kind === 'choice')) {
+      const all = row.choices.map((c) => choiceWords(row, c));
+      for (const [i, w] of all.entries()) {
+        expect(w, `${row.setting} ${row.choices[i]}`).not.toBeNull();
+        expect(w!.key in strings, w!.key).toBe(true);
+        if (Number(row.choices[i]) > [].length) expect(words(w!.key, w!.vars), w!.key).toContain(row.choices[i]!);
+      }
+      expect(new Set(all.map((w) => words(w!.key, w!.vars))).size, row.setting).toBe(row.choices.length);
+    }
+  });
+});
+
+/** The rows whose composed sample is not the default of the data, by moment. A moment not named shows every default. */
+const NOT_DEFAULT: Record<string, string[]> = {
+  stepper_choice: ['damage_numbers', 'frame_cap'],
+  slider_forced_zero: ['screen_shake_pct', 'flashing', 'reduce_motion'],
+  text_size_125: ['text_size_pct'],
+  text_size_150: ['text_size_pct'],
+};
+
+describe('the binder of the Settings\' rows', () => {
+  it('is found by its file; every row of every composed file is the binder\'s showing of the values read off it', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(FILES.length).toBeGreaterThan([].length);
+    const held = new Set<string>();
+    for (const c of FILES) {
+      const view = viewOn(c.file.elements);
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(c.file.elements);
+      for (const { setting } of rowsOn(c.file.elements)) held.add(setting);
+    }
+    // Every row of the plan's table but the hidden one stands in a composed file.
+    expect(ROWS.filter((r) => !held.has(r.setting)).map((r) => r.kind)).toEqual(['other']);
+  });
+
+  it('bound with the data\'s defaults, a file says what it was composed to say, but for the rows named', () => {
+    const differing: Record<string, Set<string>> = {};
+    const cut = (elements: LayoutElement[], settings: string[]): LayoutElement[] => { for (const r of rowsOn(elements)) if (settings.includes(r.setting)) { delete r.row.children; delete r.row.state; } return elements; };
+    for (const c of FILES) {
+      const made = shown(c), mine = rowsOn(made), theirs = rowsOn(c.file.elements);
+      expect(mine.map((r) => r.setting), c.name).toEqual(theirs.map((r) => r.setting));
+      // The rows whose sample is not the default; each says the default once bound.
+      const named = theirs.filter((r) => { const plan = settingRow(r.setting)!; return plan.kind !== 'other' && reading(r.row, plan) !== plan.default; }).map((r) => r.setting);
+      for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
+      for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
+      // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
+      if (c.moment !== SHAKE.forced) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(structuredClone(c.file.elements), named));
+    }
+    expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
+  });
+
+  it('names each row\'s control by its setting: a toggle\'s row, a slider, a stepper\'s two arrows', () => {
+    for (const c of FILES.filter((f) => f.size === '')) {
+      const made = shown(c), live = pressable(c.file, made);
+      for (const { row, setting } of rowsOn(made)) {
+        const plan = settingRow(setting)!;
+        if (plan.kind === 'other') continue;
+        const ids = part(row, 'stepper') !== null ? [lessControl(setting), moreControl(setting)] : [settingControl(setting)];
+        const own = part(row, 'toggle') !== null ? row : part(row, 'stepper') ?? part(row, 'slider')!;
+        expect(own.control, `${c.name} ${setting}`).toBe(settingControl(setting));
+        // A dim row takes no press; a row in sight does.
+        if (isDim(viewOf({}), setting)) for (const id of ids) expect(live, `${c.name} ${id}`).not.toContain(id);
+      }
+    }
+  });
+});
+
+/** The names and boxes of a list and all it holds, and the height of its rows. */
+const shape = (list: LayoutElement): unknown => [(list as LayoutElement & { content_h?: number }).content_h, [...each([list])].map((el) => [el.name, el.box])];
+/** OWED: the lists with no composed forced row of Screen shake: the list beside a touch device's key legend. */
+const NO_FORCED_ROW: Record<string, string[]> = {
+  focus_group_tab: ['ipad', 'sideways_phone', 'upright_phone'],
+  focus_rail_and_row: ['ipad', 'sideways_phone', 'upright_phone'],
+};
+
+describe('Reduce Motion and the dim row', () => {
+  it('Reduce Motion active: the Screen shake row is the forced row of its sibling moment, and takes no press', () => {
+    const calm: SettingsView = { ...viewOf({}), calm: true };
+    expect(isCalm(calm)).toBe(true);
+    // The player's own choice wins over the device's.
+    expect(isCalm({ ...viewOf({ [SHAKE.by]: OFF }), calm: true })).toBe(false);
+    expect(isCalm(viewOf({ [SHAKE.by]: ON }))).toBe(true);
+    const value = settingRow(SHAKE.setting) as RangeRow;
+    const plainView: SettingsView = { ...viewOf({ [SHAKE.by]: OFF, [SHAKE.setting]: value.least + value.step }), calm: true };
+    let seen = [].length, taller = [].length;
+    const own: Record<string, Set<string>> = {};
+    for (const c of FILES) {
+      const row = rowOf(c.file.elements, SHAKE.setting);
+      if (row === null) continue;
+      const forced = FILES.find((f) => f.moment === SHAKE.forced && f.family === c.family && f.size === c.size)!;
+      const plain = FILES.find((f) => f.moment === SHAKE.plain && f.family === c.family && f.size === c.size)!;
+      const made = shown(c, calm), back = shown(c, plainView);
+      const shake = rowOf(made, SHAKE.setting)!;
+      // Reduce Motion active: the row is dim, at none, says the forced words, and takes no press.
+      expect(shake.state, c.name).toBe(DISABLED);
+      expect(part(shake, 'slider')!.value, c.name).toBe(shareOf(value, value.least));
+      expect(find(kids(shake), (k) => k.text_key === SHAKE.words), c.name).not.toBeNull();
+      if (c.size === '') for (const control of [settingControl, lessControl, moreControl]) expect(pressable(c.file, made), c.name).not.toContain(control(SHAKE.setting));
+      // Every other row says what the view holds.
+      for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(calm.values[r.setting]); }
+      // The player's own off: the plain row, with the value.
+      expect(rowOf(back, SHAKE.setting)!.state, c.name).toBeUndefined();
+      expect(reading(rowOf(back, SHAKE.setting)!, value), c.name).toBe(value.least + value.step);
+      // The list keeps its own place of scroll, and nothing outside the list is changed.
+      for (const elements of [made, back]) {
+        expect((listOn(elements) as LayoutElement & { scroll?: number }).scroll, c.name).toBe((listOn(c.file.elements) as LayoutElement & { scroll?: number }).scroll);
+        expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(c.file.elements.filter((el) => el.name !== listOn(elements).name));
+      }
+      const kind = row.state === DISABLED ? forced : plain;
+      if (JSON.stringify(shape(listOn(c.file.elements))) === JSON.stringify(shape(listOn(kind.file.elements)))) {
+        // A list of the shape of its own kind's moment is the other moment's whole list, bound with the same view.
+        expect(listed(made), c.name).toEqual(listed(shown(forced, calm)));
+        expect(listed(back), c.name).toEqual(listed(shown(plain, plainView)));
+        expect(uncontrolled(kids(shake)), c.name).toEqual(kids(rowOf(forced.file.elements, SHAKE.setting)!));
+      } else {
+        // A list of its own shape has no composed forced row: the plain row is dimmed where it stands.
+        (own[c.moment] ??= new Set()).add(c.family);
+        expect(shape(listOn(made)), c.name).toEqual(shape(listOn(c.file.elements)));
+      }
+      // With no sibling at hand no list is taken: the plain row is dimmed where it stands, the forced row stays the file's.
+      const alone = shown(c, row.state === DISABLED ? plainView : calm, true);
+      expect(shape(listOn(alone)), c.name).toEqual(shape(listOn(c.file.elements)));
+      expect(rowOf(alone, SHAKE.setting)!.state, c.name).toBe(DISABLED);
+      // Why the whole list and not the one row: at a larger Text size the forced row is taller than the plain one.
+      if (JSON.stringify(rowOf(forced.file.elements, SHAKE.setting)!.box) !== JSON.stringify(rowOf(plain.file.elements, SHAKE.setting)!.box)) taller += [c].length;
+      seen += [c].length;
+    }
+    expect(seen).toBeGreaterThan([].length);
+    expect(taller).toBeGreaterThan([].length);
+    // OWED: the moments whose list has no composed forced row, with the families it lacks it in.
+    expect(Object.fromEntries(Object.entries(own).map(([m, f]) => [m, [...f].sort()]))).toEqual(NO_FORCED_ROW);
+    for (const control of [settingControl, lessControl, moreControl]) expect(press(calm, control(SHAKE.setting), HALF)).toBeNull();
+  });
+
+  it('the row that needs another setting is dim with its reason until that setting stands at its choice; nothing in the list moves', () => {
+    const boxes = (elements: LayoutElement[]): unknown[] => [...each(elements)].map((el) => el.box);
+    const free = viewOf({ [NEEDS.by]: NEEDS.choice });
+    expect((settingRow(NEEDS.by) as ChoiceRow).choices).toContain(NEEDS.choice);
+    expect(isDim(viewOf({}), NEEDS.setting)).toBe(true);
+    expect(press(viewOf({}), settingControl(NEEDS.setting))).toBeNull();
+    expect(press(free, settingControl(NEEDS.setting))?.kind).toBe('deed');
+    let seen = [].length;
+    for (const c of FILES) {
+      const row = rowOf(c.file.elements, NEEDS.setting);
+      if (row === null) continue;
+      const dim = shown(c), live = shown(c, free);
+      expect(rowOf(dim, NEEDS.setting)!.state, c.name).toBe(DISABLED);
+      expect(find(dim, (el) => el.text_key === NEEDS.reason)!.hidden, c.name).toBeUndefined();
+      expect(rowOf(live, NEEDS.setting)!.state, c.name).toBeUndefined();
+      expect(part(rowOf(live, NEEDS.setting)!, 'toggle')!.state, c.name).toBeUndefined();
+      expect(find(live, (el) => el.text_key === NEEDS.reason)!.hidden, c.name).toBe(true);
+      expect(boxes(live), c.name).toEqual(boxes(c.file.elements));
+      if (c.size === '') {
+        expect(pressable(c.file, dim), c.name).not.toContain(settingControl(NEEDS.setting));
+        expect(pressable(c.file, live), c.name).toContain(settingControl(NEEDS.setting));
+      }
+      seen += [c].length;
+    }
+    expect(seen).toBeGreaterThan([].length);
+  });
+});
+
+/** The live controls of the Settings that are not a row's: the frame's, each with why this reducer leaves it. */
+const DEAD: Record<string, string> = {
+  back: 'the road\'s',
+  pause: 'the run\'s, under the panel',
+  'menu.settings.group_sound': 'a tab: the frame\'s',
+  'menu.settings.group_display': 'a tab: the frame\'s',
+  'menu.settings.group_danger': 'a tab: the frame\'s',
+  'menu.settings.group_controls': 'a tab: the frame\'s',
+  'menu.settings.group_gameplay': 'a tab: the frame\'s',
+  'menu.settings.group_save': 'a tab: the frame\'s',
+  'menu.settings.export': 'the Save group: the frame\'s',
+  'menu.settings.import': 'the Save group: the frame\'s',
+  'menu.settings.delete': 'the Save group: the frame\'s',
+  'menu.settings.credits': 'the Save group: the frame\'s',
+  'menu.settings.restore': 'the Save group: the frame\'s',
+  'menu.save.export_btn': 'the Save group: the frame\'s',
+  'menu.save.retry': 'the Save group: the frame\'s',
+  'menu.save.take_over': 'the Save group: the frame\'s',
+  'menu.settings.key_bindings.label': 'the tapped row that opens the key view: no composed screen of it; the frame\'s',
+};
+
+describe('the road of the Settings\' rows', () => {
+  /** The step of a press, which is a deed that sets the one value and stays. */
+  function set(view: SettingsView, control: string, along?: number): SettingsView {
+    const step = press(view, control, along);
+    expect(step?.kind, control).toBe('deed');
+    if (step?.kind !== 'deed') throw new Error(control);
+    expect(step.then).toBe('stay');
+    const setting = step.deed['setting'] as string;
+    expect(step.deed).toEqual({ type: SET, setting, value: step.view.values[setting] });
+    // The one value changes, and no other.
+    expect({ ...step.view, values: { ...step.view.values, [setting]: view.values[setting] } }).toEqual(view);
+    expect(step.view.values[setting]).not.toBe(view.values[setting]);
+    // The view made again of the values after the deed is the step's.
+    expect(viewOf(step.view.values, view)).toEqual(step.view);
+    return step.view;
+  }
+  /** What every row of a file reads, bound with a view. */
+  const readings = (of: Carried, view: SettingsView): Record<string, string | number | undefined> => Object.fromEntries(rowsOn(shown(of, view)).filter((r) => settingRow(r.setting)!.kind !== 'other').map((r) => [r.setting, reading(r.row, settingRow(r.setting)!)]));
+  /** The row shows the view's value, and every other row what it showed. */
+  function shows(of: Carried, was: SettingsView, now: SettingsView, setting: string): void {
+    const before = readings(of, was), after = readings(of, now);
+    expect(after[setting], `${of.name} ${setting}`).toBe(now.values[setting]);
+    // Reduce Motion is the one setting that changes another row: the Screen shake row it forces.
+    const forces = setting === SHAKE.by ? { [SHAKE.setting]: before[SHAKE.setting] } : {};
+    expect({ ...after, ...forces, [setting]: before[setting] }, `${of.name} ${setting}`).toEqual(before);
+  }
+
+  it('a toggle\'s row turns it, and turns it back', () => {
+    const flags = ROWS.filter((r): r is ChoiceRow => r.kind === 'choice' && r.flag);
+    expect(flags.length).toBeGreaterThan([].length);
+    for (const row of flags) {
+      const of = holder(row.setting, 'toggle') ?? FILES.find((c) => rowOf(c.file.elements, row.setting) !== null)!;
+      const first = row.setting === NEEDS.setting ? viewOf({ [NEEDS.by]: NEEDS.choice }) : viewOf({});
+      const turned = set(first, settingControl(row.setting));
+      expect(turned.values[row.setting]).toBe(row.choices.find((c) => c !== first.values[row.setting]));
+      shows(of, first, turned, row.setting);
+      expect(set(turned, settingControl(row.setting))).toEqual(first);
+      // A toggle has no arrows to miss: its row is the one touch thing.
+      expect(part(rowOf(of.file.elements, row.setting)!, 'toggle'), row.setting).not.toBeNull();
+    }
+  });
+
+  it('a stepper\'s arrows walk its choices in the plan\'s order and stop at its two ends', () => {
+    const steppers = ROWS.filter((r): r is ChoiceRow => r.kind === 'choice' && !r.flag);
+    expect(steppers.length).toBeGreaterThan([].length);
+    for (const row of steppers) {
+      const of = holder(row.setting, 'stepper');
+      let view = viewOf({ [row.setting]: choiceValue(row.choices[0]!) });
+      expect(press(view, lessControl(row.setting)), row.setting).toBeNull();
+      // The plate between the arrows takes no press.
+      expect(press(view, settingControl(row.setting)), row.setting).toBeNull();
+      for (const choice of row.choices.slice([row].length)) {
+        const next = set(view, moreControl(row.setting));
+        expect(next.values[row.setting], row.setting).toBe(choiceValue(choice));
+        shows(of, view, next, row.setting);
+        view = next;
+      }
+      expect(press(view, moreControl(row.setting)), row.setting).toBeNull();
+      for (const choice of row.choices.slice().reverse().slice([row].length)) {
+        view = set(view, lessControl(row.setting));
+        expect(view.values[row.setting], row.setting).toBe(choiceValue(choice));
+      }
+      expect(press(view, lessControl(row.setting)), row.setting).toBeNull();
+    }
+  });
+
+  it('a slider takes the value where a press lands, steps by its step, and stops at its two ends', () => {
+    const sliders = ROWS.filter((r): r is RangeRow => r.kind === 'range');
+    expect(sliders.length).toBeGreaterThan([].length);
+    for (const row of sliders) {
+      const of = holder(row.setting, 'slider');
+      const start = viewOf({ [row.setting]: atShare(row, HALF) });
+      // A press with no place along the slider sets nothing; a press where the slider stands sets nothing.
+      expect(press(start, settingControl(row.setting)), row.setting).toBeNull();
+      expect(press(start, settingControl(row.setting), HALF), row.setting).toBeNull();
+      const least = set(start, settingControl(row.setting), [].length);
+      expect(least.values[row.setting], row.setting).toBe(row.least);
+      shows(of, start, least, row.setting);
+      expect(press(least, lessControl(row.setting)), row.setting).toBeNull();
+      let view = least, steps = [].length;
+      while (view.values[row.setting] !== row.most) {
+        const next = set(view, moreControl(row.setting));
+        expect(Number(next.values[row.setting]), row.setting).toBeCloseTo(Number(view.values[row.setting]) + row.step, row.decimals);
+        shows(of, view, next, row.setting);
+        view = next;
+        steps += [row].length;
+      }
+      expect(steps, row.setting).toBe(Math.round((row.most - row.least) / row.step));
+      expect(press(view, moreControl(row.setting)), row.setting).toBeNull();
+      expect(set(least, settingControl(row.setting), [row].length)).toEqual(view);
+      expect(set(view, lessControl(row.setting)).values[row.setting], row.setting).toBe(onStep(row, row.most - row.step));
+    }
+  });
+
+  it('every live control of every composed moment is a row\'s, taken by the reducer or at its end, or is named DEAD', () => {
+    for (const c of FILES.filter((f) => f.size === '')) {
+      const view = viewOn(c.file.elements), live = pressable(c.file, shown(c, view));
+      const left = unanswered(live, (id) => press(view, id, HALF) ?? press(view, id, [].length), DEAD);
+      // What is left is a stepper's arrow at the end its value stands at, or a slider with one place... none.
+      for (const id of left) {
+        const row = ROWS.find((r) => id === lessControl(r.setting) || id === moreControl(r.setting));
+        expect(row?.kind, `${c.name} ${id}`).toBe('choice');
+        const at = choiceAt(row as ChoiceRow, view.values[row!.setting]!);
+        expect(id, `${c.name} ${id}`).toBe(at === 0 ? lessControl(row!.setting) : moreControl(row!.setting));
+        expect([0, (row as ChoiceRow).choices.length - 1], `${c.name} ${id}`).toContain(at);
+      }
+    }
+    // No control of another screen is this reducer's.
+    for (const id of Object.keys(DEAD)) expect(press(viewOf({}), id), id).toBeNull();
+  });
+});
