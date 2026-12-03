@@ -29,6 +29,13 @@ The table, the words and what a fresh eye finds are in `assets-src/floor-la1/REC
 
 No change needed: `tests/world/floors/solids.test.ts` l.45 holds `OWED` by name (empty since the pillar), and its classes are `SOLID_CLASSES`; a class the rules add later reddens l.62 until it is painted or named owed. A lord's barrier counted by `PROP_CLASSES` is the rules' owner's (B) and the scene's; no file of mine takes `barrier` away.
 
+### MEASURED, the whole run (3:43 to 4:03 PM MT, niced, alone: nothing ran beside it)
+
+- On a scratch that is never pushed, 4577cc7d = trial/t34 5e001e6f + agent/world-floors 2334e1ec (the lead's word of 3:40 PM MT): whole `npm test` exit 1: 707 files, 706 passed, 1 failed; 10,835 tests passed, 1 failed, 1 expected fail, 46 skipped, 12 todo; 1,179 s. tsc 0 (the run's own). `npm run build` exit 0, dist/ 3,338 files.
+- The one red, named: `tests/world/sheets/held.test.ts`, the known case: 15 sources of mine are ahead of the pack that the sheets' painter makes (`paving_a` to `paving_f`, `wear_a` to `wear_e` of FLOOR 7; `gem_tier0` to `gem_tier2` and `assets-src/props-la1/part.json` of this rev). MEASURED on 2334e1ec: `node pipeline/art/pack.mjs --out /tmp/p8pack` exit 0, la1: 1,021 frames, 2 sheets; nothing of the tree written.
+- A first whole run on 2334e1ec over main alone was begun at 3:37 PM MT and stopped by me at 3:42 PM MT when the lead's mail named trial/t34 as the tree to run on; it gave no count.
+- On 2334e1ec (holds main f7c9f80a): the quick list 41 files, 295 tests passed (`tests/world/floors tests/scenes/level tests/engine-math.test.ts tests/no-clock.test.ts`), run at 2334e1ec's parent tree b1bcb9c6 plus documents only; `npx tsc --noEmit -p .` 0; both `make.py --check` exit 0; `node tools/marks.mjs --rev 2334e1ec...` PASS, 343 pictures.
+
 ### Observed, not mended
 
 - `floor_pixels.py` now runs about 7 minutes (2 minutes 20 before): the broad blurs and the folds. It is run by hand when a layout or a frame changes; no test runs it.
