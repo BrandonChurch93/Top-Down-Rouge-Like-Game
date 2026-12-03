@@ -12,6 +12,7 @@ import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
+import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, markerSource } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
@@ -164,20 +165,25 @@ export const createGame: CreateGame = (options): AppGame => {
     }
     stale = false;
     const state = core.fixed() ? null : core.state();
-    let laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+    // A composed file another takes from: asked for when it is first needed, used when it has come.
+    const borrow = (id: string, from: string, textPct: number): LayoutFile | null => {
+      const held = loadedLayout(id, from, lay.family, textPct);
+      if (held === null) {
+        const load = loadLayout(id, from, lay.family, textPct);
+        pending.add(load);
+        void load.finally(() => pending.delete(load));
+      }
+      return held;
+    };
+    // The chest's summary takes Redraw and the overflow's note from the files that hold them (src/ui/chest-extras.ts);
+    // until they have come the screen is not laid, as a screen whose own layout has not come.
+    const whole = screen.id === 'chest' ? chestFile(file, state, (from, textScale) => borrow(screen.id, from, pctOf(textScale))) : file;
+    if (whole === null) { stale = true; return; }
+    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed());
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
-      // A composed file a marker's form is taken from: asked for when it is first needed, used when it has come.
-      const formFile = (source: { id: string; moment: string }): LayoutFile | null => {
-        const from = loadedLayout(source.id, source.moment, lay.family, pct);
-        if (from === null) {
-          const load = loadLayout(source.id, source.moment, lay.family, pct);
-          pending.add(load);
-          void load.finally(() => pending.delete(load));
-        }
-        return from;
-      };
+      const formFile = (source: { id: string; moment: string }): LayoutFile | null => borrow(source.id, source.moment, pct);
       // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
       const arrows = core.store.guideArrows();
       const elites = arrows && elitesToFind(state).length > 0;
