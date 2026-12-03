@@ -9,7 +9,7 @@ import type { Drum } from '../../../src/sim/boss/breaker-la8';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, body, bossBody, bossFixture, enter, events, hazard, hit, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, body, bossBody, bossFixture, enter, events, hazard, hit, momentOf, moments, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = looseDrum();
@@ -434,6 +434,72 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     expect(other.hp).toBe(hp);
     expect(other.gone).toBe(false);
     expect(d(f).hit).toBe(false);
+  });
+
+  it('what it says (beats.ts, sayMoment): the roll on the tick the push starts it, once; the break on the tick it breaks on the ring of light or on a body, and the shins where it breaks on the Titan, one of the two and never both; a drum nobody pushes says nothing', () => {
+    const ROLL = /drum_roll_rumble/;
+    const SHINS = /drum_hit_shins/;
+    const BREAK = /reaches the ring of light or a helper and breaks/;
+    const names = (f: BossFixture): string[] => [momentOf(f, ROLL), momentOf(f, SHINS), momentOf(f, BREAK)];
+    const aside = (f: BossFixture): void => {
+      const ring = f.state.boss!.ring!;
+      bossBody(f).pos = { x: ring.x, y: ring.y - ring.r / 2 };
+    };
+    {
+      // On the ring of light.
+      const f = titan();
+      const [roll, , breaks] = names(f);
+      smashed(f);
+      expect(moments(f, ...names(f))).toEqual([]);
+      aside(f);
+      pushWest(f);
+      const pushed = f.state.clock.tick;
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }]);
+      until(f, () => {
+        aside(f);
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeOn).toBe('ring');
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }, { moment: breaks, tick: d(f).brokeAt }]);
+      expect(d(f).brokeAt).toBe(f.state.clock.tick);
+    }
+    {
+      // On a body in its way.
+      const f = titan();
+      const [roll, , breaks] = names(f);
+      smashed(f);
+      const dr = drum(f);
+      aside(f);
+      body(f, { x: dr.x - half(f) * 4, y: dr.y });
+      pushWest(f);
+      const pushed = f.state.clock.tick;
+      until(f, () => {
+        aside(f);
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeOn).toBe('body');
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }, { moment: breaks, tick: f.state.clock.tick }]);
+    }
+    {
+      // On the Titan.
+      const f = titan();
+      const [roll, shins] = names(f);
+      smashed(f);
+      untilPhase(f, 'rest', 'smash');
+      const broke = strikes(f);
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: broke - 1 }, { moment: shins, tick: broke }]);
+      until(f, () => own(f).loop === 1, 'the next loop');
+      expect(moments(f, ...names(f))).toHaveLength(2);
+    }
+    {
+      // A drum whose time runs out unrolled.
+      const f = titan();
+      smashed(f);
+      until(f, () => d(f).drums.length > 0, 'the drum lies');
+      until(f, () => d(f).drums.length === 0, 'the drum is gone');
+      expect(d(f).brokeAt).toBe(-1);
+      expect(moments(f, ...names(f))).toEqual([]);
+    }
   });
 
   it('a rolling drum never hurts the knight: it is no hazard, and a knight in its way neither stops nor breaks it', () => {

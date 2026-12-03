@@ -10,7 +10,7 @@ import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
-import { beatsBegin, kitNameOf, sayAct, sayMarks } from './beats';
+import { beatsBegin, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
@@ -1233,10 +1233,23 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * When of its added attack does not hold and its inherited move cannot start either (beginStep).
  */
 function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
+  bossOwn(fight).attack = '';
+  restBegins(state, ctx, fight);
+}
+
+/**
+ * A rest of the loop begins, the land's rest long. Its moment is said for the body whose cue is keyed to it
+ * (beats.ts, `sayMoment`; B241, the Giant Frost Draugr's groan, game-plan/sound/cues.tsv: "the rest (pose 2,
+ * the slow chest heave), once in a rest").
+ * PICK (the cue's words name "a rest" and not the rest after a Rise again, ENEMIES-bosses.md l.196 "returns
+ * to its rest pose"): the moment is said for a rest of the loop, and not after a Rise again. To undo: the
+ * same call in `rest`.
+ */
+function restBegins(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
-  own.attack = '';
   own.phase = 'rest';
   own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
+  if (own.beats.who !== null) sayMoment(ctx, own.beats.who, 'B241');
 }
 
 /** The aim a tell locks: at the rider; the body's last facing when he stands on its very centre. */
@@ -1995,8 +2008,7 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
     return;
   }
   if (skipRest) return beginStep(state, ctx, fight, boss, own.step + 1);
-  own.phase = 'rest';
-  own.until = tick + ctx.ticks(kit.restS);
+  restBegins(state, ctx, fight);
 }
 
 /** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
@@ -2369,6 +2381,9 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
       if (own.attack === 'warcry') callHelpers(state, ctx, fight);
+      // "the Quake Stomp band travels" (game-plan/sound/cues.tsv, B440, the family ground_rumble): the tick
+      // the band goes live and starts outward. Said for the bodies whose cue is keyed to it (beats.ts).
+      if (own.attack === 'quake') sayMoment(ctx, boss, 'B440');
       if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
       return;
     }
@@ -2386,6 +2401,10 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         own.phase = 'wallStun';
         own.until = tick + ctx.ticks(kit.breaker.wallStunS);
         setOpen(state, ctx, fight, true, own.until);
+        // "a Breaker Charge reaches the ring wall" (game-plan/sound/cues.tsv: B507 the Ogre's wall crack, B083
+        // the Sentinel's hedge creak, B553 the Colossus's bell on the pilings, B454 the family wall_crack):
+        // the Wall Stun's first tick. Each is said for the body whose cue is keyed to it (beats.ts).
+        sayMoment(ctx, boss, 'B507', 'B083', 'B553', 'B454');
         if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'wallStun');
         return;
       }
@@ -2483,6 +2502,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         return nextPhase(state, ctx, fight, boss);
       }
       setOpen(state, ctx, fight, false, tick);
+      signOf(state)?.seams.closed?.(state, ctx, fight, boss);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
       // opening, as the loop has no rest there to use up.

@@ -124,6 +124,12 @@ export interface BreakerSeams {
    * the next plain rest, as `earned` does; null: the loop goes on as after the attack.
    */
   resolved?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
+   * An opening this signature earned the rider (`earned`, `resolved`, `stunned`) is over on this tick: the
+   * Breaker stands closed, before the loop goes on. Not asked where the opening was laid over another that
+   * runs on, and not at a Rise again or the Breaker's death, which cut it.
+   */
+  closed?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The loop's own opening is over and a new loop begins. */
   looped?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The rider rose again (boss.rest): every tell and strike is spent and the loop starts again. */

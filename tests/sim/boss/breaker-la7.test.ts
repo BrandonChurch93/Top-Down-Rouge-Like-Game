@@ -5,12 +5,12 @@
 // in, when it is shown and when not, and the tantrum a knight in the strip earns. Every expected number is
 // read from the settings, the kit's cards or off the kit's own marks.
 import { describe, expect, it } from 'vitest';
-import { kitCardNumber, levels } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../src/data/index';
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Barrier, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import type { Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
@@ -87,6 +87,18 @@ function stone(f: BossFixture): Barrier {
   return b;
 }
 
+/** The beats said under the signature's own name (beats.ts, sayBeat): the stone's glint. */
+function glints(f: BossFixture): SimEvent[] {
+  return events(f, 'attackBeat').filter((e) => e.type === 'attackBeat' && e.attack === SIGN.name);
+}
+
+/** The glint of the stone that stands, as it is said: a tell of no hazard and no class, at the stone, with no tick of a strike. */
+function glintOf(f: BossFixture, tick: number): SimEvent {
+  const b = bossBody(f);
+  const st = stone(f).shape;
+  return { type: 'attackBeat', id: b.id, hazard: -1, body: b.body, attack: SIGN.name, class: 'none', beat: 'tell', pos: { x: st.x, y: st.y }, tick } as SimEvent;
+}
+
 describe('Standing Stone: wired (LA7-gloaming-glade.md l.52)', () => {
   it('the Breaker of land 7 carries it, and its fight begins with no stone on the floor', () => {
     const sign = breakerSigns().find((x) => x.land === LAND);
@@ -125,6 +137,37 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(f.state.hazards.filter((h) => h.phase !== 'spent')).toHaveLength(1);
     // It stands clear of the Boggart that drove it in.
     expect(solidGap(b.shape, bossBody(f).pos.x, bossBody(f).pos.y, bossBody(f).radius)).toBeGreaterThanOrEqual(0);
+  });
+
+  it('what it says (beats.ts, sayBeat): the stone\'s glint, a tell under the signature\'s name, on the tick it is driven in, once a stone; the data keys a cue to it', () => {
+    const f = boggart();
+    smashLocked(f);
+    until(f, () => {
+      if (own(f).phase === 'tell') expect(glints(f)).toEqual([]);
+      return own(f).phase === 'strike';
+    }, 'the Smash\'s strike');
+    const planted = f.state.clock.tick;
+    expect(glints(f)).toEqual([glintOf(f, planted)]);
+    // The plan's sound list keys a cue to this very beat of this body.
+    const key = [bossBody(f).body, SIGN.name, 'tell'].join(SOUND_KEY_JOIN);
+    expect(Object.values(soundTriggers.cues).flat().filter((l) => l.trigger === 'attackBeat' && l.key === key)).toHaveLength(1);
+    // The stone stands to the loop's end and glints no second time; the next loop's stone glints anew.
+    until(f, () => own(f).loop === 1, 'the next loop');
+    expect(glints(f)).toHaveLength(1);
+    until(f, () => barriers(f).length > 0, 'the next loop\'s stone');
+    expect(glints(f)).toHaveLength(2);
+    expect(glints(f)[0]!.tick).toBe(planted);
+    expect(glints(f)[1]).toEqual(glintOf(f, f.state.clock.tick));
+  });
+
+  it('a field that raises no stone: nothing stands, and no glint is said', () => {
+    const f = boggart();
+    (f.ctx.modules.field as { raise?: unknown }).raise = undefined;
+    smashLocked(f);
+    untilPhase(f, 'strike', 'smash');
+    expect(barriers(f)).toHaveLength(0);
+    expect(s(f).solid).toBe(-1);
+    expect(glints(f)).toEqual([]);
   });
 
   it('it never falls or moves: it stands where it landed through the Smash\'s recovery, the rest, the Quake and the opening, and the Boggart hauls it out as the opening ends', () => {
@@ -256,6 +299,22 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     expect(solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius)).toBeGreaterThanOrEqual(0);
     tick(f);
     expect(stone(f).passing ?? []).toEqual([]);
+  });
+
+  it('what it says: the glint on the tick the run ends and the stone is driven in at the lane\'s end; a run into the ring wall says none', () => {
+    const f = boggart();
+    secondCharge(f, f.data.number('breaker.smash.range_L') + NEAR);
+    until(f, () => {
+      if (own(f).phase !== 'recovery') expect(glints(f)).toEqual([]);
+      return own(f).phase === 'recovery';
+    }, 'the Charge\'s recovery');
+    expect(glints(f)).toEqual([glintOf(f, f.state.clock.tick)]);
+    const g = boggart();
+    const ring = g.state.boss!.ring!;
+    lock(g, 'charge', 'charge', { x: ring.x, y: ring.y }, { x: ring.x + ring.r - g.data.number('rider_body_radius_L'), y: ring.y });
+    untilPhase(g, 'wallStun');
+    until(g, () => own(g).loop === 1, 'the next loop');
+    expect(glints(g)).toEqual([]);
   });
 
   it('a run that ends in the ring wall takes the Wall Stun and plants no stone: none stands in that loop', () => {
@@ -846,6 +905,30 @@ describe('Standing Stone: the tantrum (l.54, l.55, l.57)', () => {
       return own(f).loop === 1;
     }, 'the next loop');
     expect(seen).toEqual(['recovery', 'opening', 'tell']);
+  });
+
+  it('what it says (beats.ts, sayMoment): the tantrum\'s pound on the tick the tantrum begins, once; with the knight outside the strip none', () => {
+    const f = boggart();
+    const pound = momentOf(f, /boggart_tantrum_pound/);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    const inStripNow = inStrip(f, lee.fromL + lee.halfL, 0);
+    strike(f, () => inStripNow);
+    until(f, () => {
+      if (own(f).phase === 'recovery') expect(moments(f, pound)).toEqual([]);
+      return own(f).phase !== 'recovery';
+    }, 'the end of the Quake\'s recovery');
+    expect(own(f).phase).toBe('earned');
+    const from = f.state.clock.tick;
+    expect(moments(f, pound)).toEqual([{ moment: pound, tick: from }]);
+    until(f, () => own(f).loop === 1, 'the next loop');
+    expect(moments(f, pound)).toEqual([{ moment: pound, tick: from }]);
+    const g = boggart();
+    sheltered(g);
+    const out = outside(g);
+    strike(g, () => out);
+    until(g, () => own(g).loop === 1, 'the next loop');
+    expect(moments(g, pound)).toEqual([]);
   });
 
   it('the tick the band passes the stone decides: inside on that tick alone earns it, inside on every tick but that one does not', () => {
