@@ -35,6 +35,8 @@ describe('the door of the painted world', () => {
     expect(Object.keys(FLAG)).not.toContain('reduceMotion');
     // The two lists are one: every key of this one is the scene's with the same bit, and every key of the scene's
     // is read here by its name with the same bit, on a main with and without SCENE 29.
+    // When the scene's list on main holds `reduceMotion` (SCENE 29 landed), the uncounted key goes: `reduceMotion`
+    // becomes a plain key of FLAG and the line is whole again, `Object.keys(FLAG).sort()` equal to the scene's.
     const scene = SCENE_FLAG as Record<string, number>;
     const here = FLAG as unknown as Record<string, number>;
     for (const k of Object.keys(FLAG)) expect(scene[k], k).toBe(here[k]);
