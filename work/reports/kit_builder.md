@@ -2,6 +2,176 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+
+
+## KIT 7: the hold of every picture, one file for two rows of one original (12:12 PM MT, Dec 3, 2026)
+
+The lead's rulings of 12:03 PM MT on the proposal below: (1) two holds, yes, in the kit rev after WORLD 9; (2) the ledger's count stays the judge; (3) one file for each byte-same pair, with a test that both names still resolve; (4) node.open kept, hold menus. "Agree the field's name and values ... by mail before you cut."
+
+AGREED BY MAIL BEFORE THE CUT (each STATED by its sender):
+- The ledger's keeper (sandbox_prober, 12:08 PM MT): yes; the ledger reads `hold` from `sheets[]` of public/assets/ui/pack.json and nowhere else; any other word is a fault; a picture with no `hold` counts as base; peak = base (run and unmarked) + the heaviest of (menus, each land).
+- The sheets' painter (12:08 PM MT): yes to all four; `sheets[].hold` troubles nothing of its.
+- The screens' painter (screens_helper_3, 12:08 PM MT): yes; an unknown field on a row passes today; it will refuse a `hold` that is neither word and read a row with no `hold` as run; a `copy_of` row must carry its own `file`, `size`, `kind` and what its kind is laid by; the save banner over a run screen must be run.
+- The screens' agent (screens_app_builder, 12:07 PM MT, "STATED from the code and the plan, not run"): Mount won stays run (the run's state stands under it when built); also standing while a land is loaded: Upgrades from Victory or Defeat with its two prompts, and from Pause Settings, then Remap keys and Credits; Import and Delete take no press in a run. Loadout, Land view, Main, the Store, the Stable, the Outfitter and the Codex stand only after the run is left.
+
+WHAT THE REV HOLDS:
+- `hold`, `run` or `menus`, on every row of the register with a `file` and on every picture's row of the pack's `sheets`. Worked out by `holdsOf` (pipeline/art/ui_kit.mjs) from the carried layouts and the data's two screen lists. The menus screens that can stand in a run are one list, `OVER_A_RUN`, each row a PICK with its line: Settings, Remap keys, Credits, Mount won, Upgrades, the refund prompt, the buy prompt's three moments over Upgrades, and the save notices' two moments over Settings. The build fails if the data gains a cross reference the list does not stand by.
+- One file for two rows of one original: `plate.stat` and `box.block` ship as `kit/box.block.webp`; `icon.skull.large` and `icon.boss_skull` as `kit/icon.boss_skull.png`. The second row says `copy_of` and keeps its own kind and numbers.
+- `assets-src/ui-kit/held_measure.mjs` now reads the hold from the pack and works none out.
+
+MEASURED on the working tree before the commit:
+- `node pipeline/art/ui_kit.mjs` and `--check`: 182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22,520,070 bytes, whole (rev 4: 173 pictures, 177 files, 23,043,253 bytes).
+- `node assets-src/ui-kit/held_measure.mjs`: the kit 171 pictures, 114.2 MB loaded (rev 4: 116.2). Hold run: 117 pictures, 87.1 MB. Hold menus: 54 pictures, 27.1 MB. The ledger's measure of this tree as it counts today: base 128.5 MB, LA1 71.2 MB, peak 199.8 MB of 300. By the two holds: in a run 172.6 MB, in the menus 128.5 MB, so the peak 172.6 MB.
+- THE PROPOSAL SAID 158.9 MB; the cut gives 172.6 MB. The difference is the screens' agent's fact, not known to me at the proposal: Upgrades with its two prompts, Credits and Mount won stand over a run; with the two save notices' moments their pictures are 15.7 MB more than Settings and Remap keys alone (MEASURED on this tree: 71.4 MB by the proposal's rule, 87.1 MB by the cut's; the proposal's own 158.9 MB was on rev 4's tree, 2 MB heavier by the two pairs).
+- Kit quick list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts): 8 files, 70 passed. tsc 0. `npm run marks`: PASS, 342 pictures, 0 with no row. `wells/make.py --check`: whole.
+- `tests/world/kit/ui_kit.hold.test.ts`, 10 tests. Each of these changes to the script, put in and taken out again, turned it red: no picture given `run` (4 failed); a file for every row again (2 failed); the row of Mount won dropped from the list (3 failed); no `copy_of` on the second row (1 failed); the menus screens of a run forgotten (2 failed).
+- SEEN: stills of Pause (pause_stats) in the four windows after the cut are the same px as the stills kept from before it (the stat plates are `plate.stat`, now read from `kit/box.block.webp`). The stills of Defeat (defeat_standard: `box.block`, `plate.stat`, `icon.skull.large`) differ from the kept ones only in the box of the word GOLD on its plate, which main centred since the kept still was taken (8:24 AM MT); the skull, the stat plates and the block are the same px.
+
+MEASURED, the whole run of 5989e5e5 (KIT 7) in a thrown-away worktree after `npm run art` (exit 0) and `npm run kit`, at the tests' own times, niced, alone, 12:13 PM to 12:31 PM MT (972 s): `npm test`: plan-values passed; tsc 0; vitest 599 files, 598 passed, 1 failed; 9,166 tests passed, 1 failed, 46 skipped, 15 todo. The one red: `tests/doorways/picture-memory.test.ts` M12.8, the committed ledger is not current with this rev's pictures (two files fewer); it is the sheets' painter's to write when it packs, as on rev 3 and rev 4. `npm run build`: exit 0, 0 outside addresses that could be loaded. `npm run kit` there: 182 parts on 171 pictures, 175 files, 22,520,070 bytes.
+
+NOT DONE: nothing releases a picture yet (the painter is the screens' agent's, the ledger the keeper's); no browser measure of the peak by hold (the keeper's check, once the loader releases). UNKNOWN: the decode time of the menus' 27.1 MB when the menus stand again.
+
+The pictures of hold menus, heaviest first (MEASURED, the file's header times four bytes):
+
+| picture | bytes loaded | asked by |
+|---|---|---|
+| kit/plaque.land.png | 5,249,148 | world_map |
+| kit/panel.gold.png | 4,418,652 | abandon_confirm main_menu resume_panel save_notices |
+| kit/plinth.webp | 2,835,072 | abandon_confirm buy_confirm loadout outfitter store |
+| kit/button.danger.c.t1.webp | 1,906,800 | delete_save |
+| kit/well.art.chosen.png | 1,218,240 | abandon_confirm buy_confirm codex_armoury codex_bestiary loadout outfitter stable |
+| kit/well.art.locked.png | 1,218,240 | abandon_confirm buy_confirm codex_achievements codex_armoury codex_bestiary loadout outfitter stable |
+| kit/button.second2.png | 1,102,896 | abandon_confirm main_menu resume_panel |
+| kit/button.dock.png | 1,067,520 | abandon_confirm main_menu resume_panel save_notices |
+| kit/field.text.png | 596,904 | import_save |
+| kit/button.danger.png | 551,616 | delete_save |
+| kit/node.cleared.webp | 497,024 | land_view |
+| kit/node.locked.webp | 495,616 | land_view |
+| kit/node.open.webp | 492,800 | no carried layout |
+| kit/scroll.track.webp | 443,312 | world_map |
+| kit/scroll.track.well.png | 443,312 | world_map |
+| kit/chip.selected.png | 408,720 | codex_armoury codex_bestiary |
+| kit/chip.unselected.png | 406,848 | codex_armoury codex_bestiary |
+| kit/icon.achievement.all_six_ablaze.png | 207,936 | codex_achievements |
+| kit/icon.achievement.bound_in_union.png | 207,936 | codex_achievements |
+| kit/icon.achievement.dawnbringer.png | 207,936 | codex_achievements |
+| kit/icon.achievement.forge_master.png | 207,936 | codex_achievements |
+| kit/icon.achievement.keeper_of_the_bestiary.png | 207,936 | codex_achievements |
+| kit/icon.achievement.rider_of_every_beast.png | 207,936 | codex_achievements |
+| kit/icon.achievement.slayer_of_hosts.png | 207,936 | codex_achievements |
+| kit/icon.achievement.unbroken_oath.png | 207,936 | codex_achievements |
+| kit/icon.achievement.unscathed.png | 207,936 | codex_achievements |
+| kit/badge.iron.png | 167,904 | abandon_confirm buy_confirm loadout outfitter stable |
+| kit/icon.padlock.png | 167,040 | abandon_confirm buy_confirm codex_achievements codex_armoury codex_bestiary land_view loadout outfitter stable store world_map |
+| kit/icon.element.blight.png | 138,384 | stable |
+| kit/icon.element.fire.png | 138,384 | stable |
+| kit/icon.element.frost.png | 138,384 | stable |
+| kit/icon.element.holy.png | 138,384 | stable |
+| kit/icon.element.steel.png | 138,384 | stable |
+| kit/icon.element.storm.png | 138,384 | stable |
+| kit/node.current.png | 128,832 | land_view |
+| kit/tag.new.png | 83,520 | abandon_confirm main_menu resume_panel store |
+| kit/icon.laurel_padlock.png | 64,680 | codex_achievements |
+| kit/bar.groove.track.png | 61,800 | codex_achievements |
+| kit/bar.groove.track.well.png | 61,800 | codex_achievements |
+| kit/icon.horse.gold.png | 57,564 | abandon_confirm main_menu resume_panel save_notices |
+| kit/medallion.element.png | 56,640 | stable |
+| kit/icon.book.png | 49,632 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.turn_left.png | 27,360 | abandon_confirm buy_confirm loadout outfitter stable store |
+| kit/base.knight.png | 22,140 | land_view |
+| kit/icon.land_badge.flame.png | 20,448 | land_view |
+| kit/icon.land_badge.tower.png | 20,160 | land_view |
+| kit/icon.tick.png | 19,272 | abandon_confirm buy_confirm codex_achievements land_view loadout outfitter stable |
+| kit/scroll.thumb.png | 18,288 | world_map |
+| kit/pips.dot.empty.png | 15,372 | stable |
+| kit/pips.dot.filled.png | 15,372 | stable |
+| kit/icon.crossed_swords.png | 7,560 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.castle.png | 7,020 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.crown.png | 3,312 | land_view |
+| kit/path.dash.travelled.png | 1,188 | land_view |
+
+## The kit's picture memory: which pictures are held only while their screens stand (a proposal, 11:48 AM MT, Dec 3, 2026)
+
+The lead's asking of 11:45 AM MT: "which of the kit's pictures are held only while their screen stands, and the picture ledger's peak then". Owed with the sheets' painter as one proposal before WORLD 9 is handed. Nothing of the game is changed by this section; the handed rev stays 013fa433.
+
+HOW IT WAS MEASURED: `node assets-src/ui-kit/held_measure.mjs` on the tree of rev 4 after `node pipeline/art/ui_kit.mjs` (it prints, it writes nothing). It reads the register and the pictures under public/assets/ui/, every carried layout under src/ui/layouts/ (47 screens), the half of each screen from src/data/ui/screens_run.json and screens_menus.json, and the ledger's own measure (src/app/doorways/picture-memory.mjs: width times height times four bytes).
+
+MEASURED:
+- The kit is 173 pictures, 116.2 MB once loaded, all of it in the ledger's base. The ledger's measure of this tree: base 130.5 MB (14.3 MB outside the kit), LA1 71.2 MB, peak 201.7 MB of 300 MB.
+- How it is loaded today (READ, src/ui/paint.ts l.38-48, `kitOf`): every picture of the register is loaded once and none is released.
+- Asked by the HUD: 25 pictures, 7.7 MB.
+- Of a run (a screen of the run half asks it, or Settings or Remap keys, which Pause opens, or it is built into a control of those): 95 pictures, 73.3 MB.
+- Of the menus alone: 77 pictures, 42.3 MB. The heaviest: plaque.land 5.25 MB (World map), frame.page.corners.t2 and frame.page.rails.t1 4.80 MB each (Mount won, Campaign ending), panel.gold 4.42 MB, plinth 2.84 MB, panel.parchment.frame 2.08 MB, button.danger.c.t1 1.91 MB (Delete save).
+- Asked by one screen alone: 42 pictures, 17.4 MB (World map 6.2 MB, Delete save 2.5 MB, Evolve or fuse 2.5 MB, Achievements 2.1 MB, Land view 1.2 MB, the rest under 1 MB a screen).
+- Asked by no carried layout and built into nothing: node.open, 0.5 MB.
+- Shipped twice, byte for byte the same picture under two names: box.block.webp and plate.stat.webp (1.90 MB each loaded); icon.boss_skull.png and icon.skull.large.png (0.04 MB each).
+
+THE PROPOSAL (my half; the ledger's half is the sheets' painter's):
+1. Two holds, by the data's own halves. The pictures of a run stay loaded. The pictures of the menus alone are released when a land is loaded and loaded again when the menus stand. The register would carry the hold of each picture (one word a row, worked out from the layouts and the two screen lists as the measure does; no list typed but the two screens Pause opens, marked as a PICK with the data's lines).
+2. The peak then, MEASURED on this tree: in a run 158.9 MB (14.3 MB of base outside the kit, LA1 71.2 MB, the kit's 73.3 MB of a run); in the menus 130.5 MB (no land loaded); the ledger's peak the greater, 158.9 MB against 201.7 MB today. What is added for a menu screen later then costs nothing against a land.
+3. NOT proposed: a hold a screen inside the run (Level up's pictures loaded when Level up opens). MEASURED it would leave 7.7 MB of the kit beside a land; but a picture decoded at the moment a screen opens is a stall in play, and Level up, the chest and Pause open in the middle of a fight. UNKNOWN how long the decode is; nobody measured it.
+4. One file for the two byte-same pairs (the second name a row with `copy_of`, as icon.tick.dark is today): 1.9 MB less, in both holds' sums where they fall. Mine, in the next kit rev, if the lead says yes.
+5. What is not mine: the painter that loads and releases by the hold (src/ui/paint.ts, the screens' agent); the ledger that counts two holds and a land (src/app/doorways/picture-memory.mjs and pipeline/PICTURE-MEMORY.tsv); the moment a land is released after the lord falls (Mount won stands then: if the land is still loaded under it, the 10.5 MB it asks that a run does not hold count in a run, 169.4 MB; MEASURED by the same walk with Mount won added to the run's screens). UNKNOWN to me: the weight of the lands after LA1.
+
+THE SHEETS' PAINTER'S HALF (its mail of 11:56 AM MT, its words shortened; STATED by it, not measured by me):
+- Yes to two holds. In the ledger `menus` would be one more group never held together with a land: peak = base + the heaviest of (menus, each land), where base holds the run's kit. The same sum as mine.
+- The ledger's script (src/app/doorways/picture-memory.mjs) is not its folder; it only runs it and commits pipeline/PICTURE-MEMORY.tsv. Its owner is UNKNOWN to it by name (commit dcfe3356). With the script, tests/doorways/picture-memory.test.ts and picture-memory-check.mjs must move: the check proves in a browser that a land's textures are given back, and needs the same proof for `menus`.
+- How the register says the hold, its pick: a field `hold` on each row of kit/register.json, carried by my script into public/assets/ui/pack.json. No file moves.
+- WORLD 8 bc9c8a4d, MEASURED by it: 170 pictures; base 168 files, 128.3 MB; LA1 2 files, 71.2 MB; peak 199.5 MB of 300. A later land's weight: UNKNOWN (LA1 alone is packed).
+- MEASURED by it in a browser (M12.8's check, its scratch merge 3c45f295): 33 textures held on the HUD; peak 91.2 MB wide, 93.3 MB iPad, 92.3 MB sideways phone; 3.6 to 5.6 MB on the Title; 19.9 to 22.1 MB after the run. So the page holds far less today than the ledger says: the ledger counts every shipped picture as loaded. UNKNOWN: whether a picture decoded by the loader and not yet drawn is held outside that count. The proposal must say which of the two "held" means.
+
+The measure's table, a screen a line (MB it asks counts what stands behind a prompt too, as its layouts carry it):
+
+| screen | half | pictures it asks | MB | it alone asks | MB |
+|---|---|---|---|---|---|
+| abandon_confirm | menus | 37 | 33.6 | 0 | 0.0 |
+| app_icon | menus | 0 | 0.0 | 0 | 0.0 |
+| banish_confirm | run | 35 | 18.7 | 0 | 0.0 |
+| boss_bar | run | 23 | 7.6 | 0 | 0.0 |
+| boss_warning | run | 18 | 3.4 | 0 | 0.0 |
+| buy_confirm | menus | 54 | 41.6 | 0 | 0.0 |
+| campaign_ending | menus | 9 | 19.3 | 0 | 0.0 |
+| chest | run | 33 | 19.7 | 0 | 0.0 |
+| codex_achievements | menus | 32 | 23.7 | 12 | 2.1 |
+| codex_armoury | menus | 25 | 25.7 | 0 | 0.0 |
+| codex_bestiary | menus | 23 | 25.6 | 0 | 0.0 |
+| controller_lost | run | 36 | 20.2 | 1 | 0.2 |
+| credits | menus | 27 | 17.8 | 1 | 0.3 |
+| defeat | run | 21 | 24.8 | 0 | 0.0 |
+| delete_save | menus | 15 | 15.4 | 2 | 2.5 |
+| end_run_confirm | run | 31 | 19.5 | 0 | 0.0 |
+| evolution | run | 27 | 13.3 | 0 | 0.0 |
+| evolve_fuse_choice | run | 24 | 8.9 | 1 | 2.5 |
+| found_banner | run | 18 | 3.7 | 0 | 0.0 |
+| fusion | run | 32 | 16.8 | 0 | 0.0 |
+| hud | run | 25 | 7.7 | 1 | 0.1 |
+| import_save | menus | 18 | 17.0 | 1 | 0.6 |
+| kit_swatch | menus | 21 | 17.5 | 0 | 0.0 |
+| land_rules | run | 20 | 4.5 | 0 | 0.0 |
+| land_view | menus | 21 | 9.9 | 8 | 1.2 |
+| leave_prompt | run | 31 | 19.5 | 0 | 0.0 |
+| level_up | run | 38 | 19.2 | 0 | 0.0 |
+| loadout | menus | 22 | 22.1 | 0 | 0.0 |
+| main_menu | menus | 32 | 20.0 | 0 | 0.0 |
+| mount_won | menus | 12 | 20.5 | 0 | 0.0 |
+| outfitter | menus | 27 | 29.6 | 0 | 0.0 |
+| pause | run | 31 | 19.5 | 0 | 0.0 |
+| post_revive | run | 16 | 3.0 | 0 | 0.0 |
+| refund_confirm | menus | 34 | 24.6 | 0 | 0.0 |
+| remap_keys | menus | 18 | 17.4 | 1 | 0.3 |
+| restart_confirm | run | 31 | 19.5 | 0 | 0.0 |
+| resume_panel | menus | 33 | 24.3 | 0 | 0.0 |
+| revive_prompt | run | 21 | 10.4 | 0 | 0.0 |
+| save_notices | menus | 34 | 36.3 | 0 | 0.0 |
+| settings | menus | 39 | 25.2 | 0 | 0.0 |
+| stable | menus | 35 | 28.7 | 9 | 0.9 |
+| store | menus | 26 | 22.9 | 0 | 0.0 |
+| teach_captions | run | 43 | 28.9 | 0 | 0.0 |
+| title | menus | 27 | 10.7 | 0 | 0.0 |
+| upgrades | menus | 34 | 25.7 | 0 | 0.0 |
+| victory | run | 18 | 17.5 | 1 | 0.6 |
+| world_map | menus | 22 | 22.5 | 4 | 6.2 |
+
 ## KIT 6 rev 4: the wells as pictures, the knob, the gold fill's mark, the sheet's cut
 
 Written Dec 3, 2026, 11:22 AM MT. On main 34a176cf merged into the branch (880e2e4e; the lead's order of 11:02 AM and 11:14 AM MT). The whole of what was done and seen: `assets-src/ui-kit/RECIPE.md`, KIT 6 rev 4. No take, nothing generated.
