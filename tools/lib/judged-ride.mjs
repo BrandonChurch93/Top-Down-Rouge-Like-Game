@@ -41,7 +41,9 @@ export async function windowStart(rules, cfg, name) {
  * page does for the Ride of the Title.
  * @param {{ sim: object, data: object, load: (file: string) => Promise<object> }} rules
  * @param {{ read: (file: string) => string }} io
- * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string }, firstRun?: boolean, buildCommit?: string }} ask
+ * `keptAlive` is the contract's switch of a test (RunStart.keptAlive, src/sim/contract/types.ts): off unless
+ * asked, and a ride that has it says so in its file's start.
+ * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string }, firstRun?: boolean, buildCommit?: string, keptAlive?: boolean }} ask
  */
 export async function recordRide(rules, io, ask) {
   const bots = await rules.load(BOTS);
@@ -51,11 +53,17 @@ export async function recordRide(rules, io, ask) {
   const recipes = bots.readRecipes(io.read(bots.SYSTEMS_FILE), io.read(bots.BUILD_FILE), bots.weaponIdsByName(data)).value;
   const start = bots.riderStart(ask.rider, { level: ask.level, view: ask.start.view, modelWay: false, data });
   if (ask.firstRun) start.firstRun = true;
+  if (ask.keptAlive) start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), ask.seed, ask.start.capRow, sim.buildModules(), { data, buildCommit: ask.buildCommit ?? '' });
   const mind = bots.makeMind({ data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
   const replay = bots.playRun(run, mind, { data, aliveAtS: [] }).replay;
   if (replay.end === null || replay.end === undefined) throw new Error(`the ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}) reached no end`);
   return replay;
+}
+
+/** True where a replay file says its ride was a test's with the knight kept alive (RunStart.keptAlive). */
+export function keptAlive(replay) {
+  return replay?.start?.keptAlive === true;
 }
 
 /**

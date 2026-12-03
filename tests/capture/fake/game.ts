@@ -126,8 +126,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     }
   }
 
-  function startRun(start: RunStart, seed: number, row: CapRowName): void {
-    sim = createSim(start, seed, row, buildModules(), {});
+  function startRun(start: RunStart, seed: number, row: CapRowName, buildCommit?: string): void {
+    sim = createSim(start, seed, row, buildModules(), buildCommit === undefined ? {} : { buildCommit });
     screen = { id: 'hud', moment: null };
     queued = [];
     waiting = [];
