@@ -709,7 +709,7 @@
           "new_value": "0",
           "overridesLine": 3,
           "plan_value": "0.05",
-          "reason": "a shake that never rests marks no event; measured shaking on 68% to 100% of the ticks from minute 2",
+          "reason": "a shake that never rests marks no event; measured shaking on 67.1% of the steps of one ride (the scene agent, Dec 2, 2026, 10:14 PM MT)",
           "who_asked": "the Rougelite manager, mail of Dec 2, 2026, 10:03 PM MT"
         },
         "words": "Light weapon hits apply `0.03 to 0.05 L`"
@@ -723,7 +723,7 @@
           "new_value": "0",
           "overridesLine": 2,
           "plan_value": "0.03",
-          "reason": "a shake that never rests marks no event; measured shaking on 68% to 100% of the ticks from minute 2",
+          "reason": "a shake that never rests marks no event; measured shaking on 67.1% of the steps of one ride (the scene agent, Dec 2, 2026, 10:14 PM MT)",
           "who_asked": "the Rougelite manager, mail of Dec 2, 2026, 10:03 PM MT"
         },
         "words": "Light weapon hits apply `0.03 to 0.05 L`"
@@ -879,6 +879,18 @@
         "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 32)",
         "line": 101,
         "words": "| 0.50 x requested distance |"
+      },
+      "heavy_shieldbearer_GuardArc_deg": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`GuardArc` <n> degrees full centred on its facing\" (pipeline/views.where.tsv line 90)",
+        "line": 163,
+        "words": "`GuardArc` 100 degrees full centred on its facing"
+      },
+      "heavy_shieldbearer_tougher_tier_GuardArc_deg": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Tougher tier stays Heavy and uses a <n>-degree `GuardArc`\" (pipeline/views.where.tsv line 91)",
+        "line": 175,
+        "words": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`"
       },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",

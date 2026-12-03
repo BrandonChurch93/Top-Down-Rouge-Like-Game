@@ -1,7 +1,7 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import { partnerLine } from '../card-lines';
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, bindHud, byKey, clockText, count, kids, named, setPips, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, count, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
@@ -16,7 +16,7 @@ function statValues(state: State): Record<string, string> {
     'run.pause.stat_gold': count(state.gold.collected),
     'run.pause.stat_hits': count(state.stats.hitsTaken),
     'run.pause.stat_kills': count(state.stats.kills),
-    'run.pause.stat_health': words('run.hud.health', { hp: count(Math.ceil(state.rider.hp)), max_hp: count(state.rider.maxHp) }),
+    'run.pause.stat_health': words('run.hud.health', healthVars(state.rider)),
     'run.pause.stat_reroll_left': count(c.reroll),
     'run.pause.stat_banish_left': count(c.banish),
     'run.pause.stat_hold_left': count(c.hold),

@@ -3,8 +3,8 @@
 // card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
 // the far removal and the clean-up. It imports the contract, the data and nothing of another module.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, noteDeparture, sharedStatus } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
+import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
 import { clipShare } from './clip';
 import type { BodyDef, CardDef } from './bodies';
@@ -52,6 +52,10 @@ interface Ai {
   gy: number;
   /** The ticks left of each card's cooldown when an elite withdrew; given back to the body that returns. */
   left: number[];
+  /** The turn, 1 or -1, a ground body keeps round a solid that stands in its way; 0 while its way is clear. */
+  round: number;
+  /** The id of that solid; -1 while the way is clear. */
+  roundOf: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -160,14 +164,21 @@ function planted(e: Enemy): boolean {
  * in a tell or a strike; any other elite other_elite_push_share_most, _planted in a tell or a strike; none on
  * a giant or a boss.
  * PICK (BALANCE-build.md l.102, l.103, l.112, "a pose written as planted"): the data marks no pose of a card
- * as planted, so every tell and strike of an elite's card is taken as planted and every recovery of the named
- * elite as a named recovery. A body another module owns shows no pose here: it takes its moving share.
+ * as planted, so every tell and strike of an elite's card is taken as planted. A body another module owns
+ * shows no pose here: it takes its moving share.
+ * A named elite's recovery (the manager's ruling 2 of Dec 2, 2026, 10:43 PM MT): the lower of the table and
+ * the card, once (l.112: "the push table above is the class ceiling; an enemy card may only lower it for a
+ * pose"): the Rally's Recovery is a "0.25x guarded push" (ENEMIES-elites.md l.46), the Cleave's the table's
+ * own (l.57). A card whose Recovery names no share takes the table's.
  */
-function shareOf(e: Enemy): number {
+function shareOf(ctx: Ctx, e: Enemy): number {
   if (e.form === 'giant' || e.form === 'boss') return 0;
   if (e.form === 'namedElite') {
     if (planted(e)) return planNumber('named_elite_push_share_planted');
-    return e.owner === 'enemies' && aiOf(e).st === 'recover' ? planNumber('named_elite_push_share_named_recovery') : planNumber('named_elite_push_share_moving');
+    if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
+    const table = planNumber('named_elite_push_share_named_recovery');
+    const card = bodyDef(ctx.data, e.body, e.form).cards[aiOf(e).card]?.recoveryPush ?? null;
+    return card === null ? table : Math.min(table, card);
   }
   if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
   return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
@@ -186,6 +197,88 @@ function leadPoint(state: State): Vec {
     ly *= cap / len;
   }
   return { x: state.rider.pos.x + lx, y: state.rider.pos.y + ly };
+}
+
+const NO_SOLIDS: readonly Solid[] = [];
+
+/**
+ * The solids that stop this body (contract 2; BALANCE-feel.md l.326: they "stop ground bodies only"): those
+ * near the view for a ground body, none for a body that flies. Read through solidsOf, never bare.
+ */
+function solidsFor(state: State, def: BodyDef): readonly Solid[] {
+  return def.flies ? NO_SOLIDS : solidsOf(state);
+}
+
+/**
+ * The way a ground body in pursuit takes this tick (BALANCE-feel.md l.331: "lightweight local avoidance
+ * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
+ * ENEMIES-behaviours.md l.25: it "walks straight if clear, and otherwise keeps the nearer free side of a
+ * solid object until the goal opens. If both sides are equally clear, keep the side picked on arrival").
+ * (ux, uy) is the straight way to the goal `to`, `d` how far it is. The answer is a unit vector: the
+ * straight way when no feeler meets a solid, else the way along the edge of the solid met first, on its
+ * nearer free side. The tangent slide itself is moveRound's, where the step is taken.
+ * PICK (l.331 gives the feelers' length and their count and no more): the feelers leave the body's two
+ * sides, at its radius from its centre, and run level with the straight way, so together they sweep the
+ * band the body would walk; each is no longer than the way to the goal. The nearer free side of the solid
+ * a feeler meets first is the side of the straight way its middle does not lie on (for a round solid that
+ * is the side whose feeler goes the farther, l.331's "clearer side"; before the flat face of a long one
+ * the feelers' lengths would lead to its middle, not to its nearer end); with its middle on the way
+ * itself, the side picked on arrival. The side is kept as the turn round that solid (`ai.round`,
+ * `ai.roundOf`) "until the goal opens": until the body's own width, swept straight to the goal, no longer
+ * meets that solid.
+ * While it is kept the body walks along the solid's edge where it stands, and comes no nearer to it. A
+ * goal that lies in the solid cannot open: the body walks straight at it and the slide takes it as near
+ * as the solid lets it.
+ */
+function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: number, uy: number, d: number): Vec {
+  if (solids.length === 0) return { x: ux, y: uy };
+  let met: Solid | null = null;
+  if (ai.round !== 0) {
+    const kept = solids.find((s) => s.id === ai.roundOf);
+    const shut = kept !== undefined && solidGap(kept.shape, to.x, to.y, e.radius) >= 0 && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
+    if (shut) met = kept;
+    else {
+      ai.round = 0;
+      ai.roundOf = -1;
+    }
+  }
+  if (met === null) {
+    const ahead = Math.min(planNumber('feeler_ahead_L'), d);
+    const rays = planNumber('feeler_rays');
+    // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
+    let near: SolidHit | null = null;
+    for (let i = 0; i < rays; i++) {
+      const off = rays > 1 ? e.radius * ((2 * i) / (rays - 1) - 1) : 0;
+      const x0 = e.pos.x - uy * off;
+      const y0 = e.pos.y + ux * off;
+      const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
+      if (hit !== null && (near === null || hit.t < near.t)) near = hit;
+    }
+    if (near === null || solidGap(near.solid.shape, to.x, to.y, e.radius) < 0) return { x: ux, y: uy };
+    met = near.solid;
+    // Which side of the straight way the solid's middle lies on: over 0 the side +1.
+    const mid = (met.shape.y - e.pos.y) * ux - (met.shape.x - e.pos.x) * uy;
+    const side = mid < 0 ? 1 : mid > 0 ? -1 : ai.side;
+    // Along the solid's edge: square to the way out of it, toward that side; where that is square to the
+    // side too, forward. Kept as the turn round the solid, which the goal's moving does not change.
+    const out = solidNormal(met.shape, e.pos.x, e.pos.y);
+    const lateral = (out.x * ux + out.y * uy) * side;
+    ai.round = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+    ai.roundOf = met.id;
+  }
+  const n = solidNormal(met.shape, e.pos.x, e.pos.y);
+  return { x: (0 - n.y) * ai.round, y: n.x * ai.round };
+}
+
+/**
+ * The half angle of a body's guard on the level being ridden: the tougher tier's from the level tier2_from_level
+ * of a land on (BALANCE.md l.230, "level 6 of each land"; ENEMIES-rosters.md l.23).
+ * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): the rules hold no
+ * tier of a body; of the tougher tier they take this one line, the wider arc, by the level's number alone.
+ */
+function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
+  if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
+  return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
 /** Where a body in pursuit heads. */
@@ -324,10 +417,12 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // its planted share of what waits (BALANCE-build.md l.112: "a pose written as planted has zero movement").
   // A push is applied here before the card moves on, so the pose is the one the asker saw: for a writer that
   // asked pushShare the guard changes nothing while the planted share is 0, as the data has it.
+  const solids = solidsFor(state, def);
   const shared = sharedStatus(e);
   if (shared.push) {
-    // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring.
-    const share = (planted(e) ? shareOf(e) : 1) * clipShare(state, e, shared.push);
+    // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
+    // a solid of the field.
+    const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push, solids);
     e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }
@@ -375,7 +470,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     // sweep of this tick (the swept test). A cone stands.
     if (card.kind === 'lane') {
       const step = card.reachL / ctx.ticks(card.strikeS);
-      e.pos = { x: e.pos.x + ai.dx * step, y: e.pos.y + ai.dy * step };
+      // A solid stops a travelling strike body (ENEMIES-behaviours.md l.25): it slides along the solid's
+      // edge as any ground step does and loses the part of its travel that goes into it.
+      e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ai.dx * step, ai.dy * step);
       e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
       const h = hazardOf(state, ai);
       if (h && h.phase !== 'spent') h.shape = { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: card.widthL / 2 };
@@ -387,10 +484,13 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   if (ai.st !== 'move') return;
 
   if (ai.lane === 1) {
-    // A stampede body keeps its heading and never tells.
-    const speed = speedOf(state, ctx, e, def);
+    // A stampede body keeps its heading and never tells. It crosses at the Sprint in place of its gait
+    // (BALANCE-feel.md l.114, the row Event Stampede: 4.40 L/s, the Sprint of BALANCE.md l.86; the manager's
+    // ruling 4 of Dec 2, 2026, 10:43 PM MT); what slows a body slows it as before.
+    const speed = gaitSpeed(ctx.data, GAITS.indexOf('Sprint')) * e.slowMult;
     e.vel = { x: ai.fx * speed, y: ai.fy * speed };
-    e.pos = { x: e.pos.x + e.vel.x * dt, y: e.pos.y + e.vel.y * dt };
+    // A ground body of a stampede slides past a solid in its lane and keeps its heading.
+    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, e.vel.x * dt, e.vel.y * dt);
     return;
   }
 
@@ -414,9 +514,12 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
   if (d > 0) {
     const stepLen = Math.min(reach, d);
-    const ux = (to.x - e.pos.x) / d;
-    const uy = (to.y - e.pos.y) / d;
-    e.pos = { x: e.pos.x + ux * stepLen, y: e.pos.y + uy * stepLen };
+    // Straight at the goal where the way is clear; round a solid that stands in it (wayRound), sliding
+    // along its edge (moveRound).
+    const way = wayRound(solids, e, ai, to, (to.x - e.pos.x) / d, (to.y - e.pos.y) / d, d);
+    const ux = way.x;
+    const uy = way.y;
+    e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ux * stepLen, uy * stepLen);
     e.vel = { x: ux * stepLen / dt, y: uy * stepLen / dt };
     const r = dist(e.pos, state.rider.pos);
     if (r > 0) {
@@ -528,6 +631,28 @@ function leave(state: State, e: Enemy): void {
   unlink(state, e.id);
 }
 
+/**
+ * No minus zero is left in a body. A step of no length along a direction below zero gives one (a body held
+ * still, a body slowed to nothing); the text of a save holds it as a plain zero, and the state would not come
+ * back from that text as it went. Adding a zero makes a minus zero a plain one and leaves every other number
+ * as it is; the sign of a zero is never read (the engine-math ruling).
+ */
+function plainZeros(e: Enemy): void {
+  const ai = aiOf(e);
+  e.pos.x += 0;
+  e.pos.y += 0;
+  e.prev.x += 0;
+  e.prev.y += 0;
+  e.vel.x += 0;
+  e.vel.y += 0;
+  ai.fx += 0;
+  ai.fy += 0;
+  ai.dx += 0;
+  ai.dy += 0;
+  ai.gx += 0;
+  ai.gy += 0;
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -553,6 +678,13 @@ export const enemies: EnemiesModule = {
     mine.forEach((e, i) => think(state, ctx, e, defs[i]!, active));
     separate(ctx, mine);
     holdGap(state, ctx, mine);
+    // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
+    // is put straight out of any it stands in.
+    mine.forEach((e, i) => {
+      const solids = solidsFor(state, defs[i]!);
+      if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+      plainZeros(e);
+    });
   },
 
   cleanUp(state: State, ctx: Ctx): void {
@@ -590,7 +722,11 @@ export const enemies: EnemiesModule = {
     // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
     // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
     const carries = (request.form === 'regular' || request.form === 'event') && ctx.stream('gold.carrier').next() < ctx.data.number('gold_carrier_share');
-    const toRider = { x: state.rider.pos.x - request.pos.x, y: state.rider.pos.y - request.pos.y };
+    // A ground body is born clear of every solid (ENEMIES-behaviours.md l.29, "Skip blocked or unsafe
+    // points"; contract 2, FieldModule.freePlace): the field gives the place nearest the one asked where the
+    // body is free, the place itself when it is. A body that flies is left where it was asked.
+    const at = def.flies ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, def.radius) ?? request.pos;
+    const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
     const ai: Ai = {
@@ -599,11 +735,11 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [],
+      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
-      pos: { x: request.pos.x, y: request.pos.y }, prev: { x: request.pos.x, y: request.pos.y }, vel: { x: 0, y: 0 },
+      pos: { x: at.x, y: at.y }, prev: { x: at.x, y: at.y }, vel: { x: 0, y: 0 },
       radius: def.radius, hurtRadius: def.hurtRadius, hp: request.hp ?? maxHp, maxHp,
       spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
       slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
@@ -619,19 +755,34 @@ export const enemies: EnemiesModule = {
     let amount = hit.amount;
     const def = bodyDef(ctx.data, e.body, e.form);
     const ai = aiOf(e);
-    // The Captain's guard (ENEMIES-elites.md l.35): a hit from inside his frontal arc is cut by the guard's
-    // share, but in the recovery of his damaging card. PICK: the hit comes from where the rider stands
-    // (EnemyHit holds no bearing).
-    if (def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally')) {
-      const dx = state.rider.pos.x - e.pos.x;
-      const dy = state.rider.pos.y - e.pos.y;
-      const d = hypot(dx, dy);
-      const facing = d > 0 ? (dx * ai.fx + dy * ai.fy) / d : 1;
-      if (facing >= cos(def.guardHalf)) amount *= def.guardMult;
-    }
+    // The Captain's guard (ENEMIES-elites.md l.35; ENEMIES-behaviours.md l.163): up while he moves, rallies
+    // and winds up, down in the recovery of his damaging card. The pose and the share are this module's; what
+    // a guard takes is the contract's one reading (hits.ts, hitGuarded): a direct hit of a weapon that does
+    // not pierce, from a place inside the frontal arc, is cut to the guard's share; an area hit, a tick of a
+    // status, a hit that pierces and a hit from behind pass in full.
+    // PICK (the lead's, Dec 2, 2026, 10:47 PM MT, on the manager's ruling of 10:43 PM MT, Part 1 point 1, which
+    // leaves it to the build): a hit that says its kind and names no place it comes from passes in full. A hit
+    // that fills nothing (a sender not yet on contract 2) is read as before: direct, from where the rider
+    // stands.
+    // The Heavy Shieldbearer's guard is the same guard by its behaviour (ENEMIES-behaviours.md l.163, "A guard
+    // in motion or wind-up"; l.172, the Shield Shove's Recovery: "guard down"; l.183, the Braced Shove's:
+    // "0.72 s unguarded"). Its facing follows the rider while it walks and stands still from the tell on
+    // ("stops turning during a tell"), so a hit from its side in the wind-up passes in full.
+    // PICK (ENEMIES-behaviours.md l.163 names motion and wind-up, l.172 the Recovery, and says nothing of the
+    // Strike of 0.14 s between them): the guard stands through the Strike and falls with the Recovery, as the
+    // Captain's does.
+    const half = guardHalfOf(state, ctx, def);
+    const up = half > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally');
+    const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);
+    if (guarded) amount *= def.guardMult;
     const dealt = Math.min(amount, e.hp);
     e.hp -= dealt;
-    ctx.emit({ type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y } });
+    // Contract 2: `guarded` on a hit the guard cut (the amount is what landed after it), `smite` as the
+    // weapons gave it; each key is absent when it is not true.
+    ctx.emit({
+      type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
+      ...(hit.smite === true ? { smite: true } : {}), ...(guarded ? { guarded: true } : {}),
+    });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
     return { dealt, killed };
@@ -655,8 +806,13 @@ export const enemies: EnemiesModule = {
     }
     // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
     // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
-    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper', pos: { x: e.pos.x, y: e.pos.y } });
-    noteDeparture(state, e, true, weapon);
+    // Contract 2: `burning` is the departure's own (noteDeparture reads the body's shared status); the key is
+    // absent when the body did not die burning.
+    const left = noteDeparture(state, e, true, weapon);
+    ctx.emit({
+      type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper',
+      ...(left.burning === true ? { burning: true } : {}), pos: { x: e.pos.x, y: e.pos.y },
+    });
   },
 
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
@@ -677,8 +833,10 @@ export const enemies: EnemiesModule = {
   // push a body takes for its class and its pose on this tick (BALANCE-build.md l.100 to l.112). A number
   // from 0 to 1; the asker multiplies its distance by it once, then caps the product at control_push_cap_L.
   // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
-  pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
-    return shareOf(enemy);
+  // Contract 2 hands the place the push comes from as a fourth argument, for the cards that split the share
+  // by side; no card this module reads by name splits it, so it is not taken.
+  pushShare(_state: State, ctx: Ctx, enemy: Enemy): number {
+    return shareOf(ctx, enemy);
   },
 
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
@@ -690,7 +848,7 @@ export const enemies: EnemiesModule = {
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
       if (e.gone || e.hp <= 0) continue;
-      const share = shareOf(e);
+      const share = shareOf(ctx, e);
       if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;
@@ -703,7 +861,8 @@ export const enemies: EnemiesModule = {
       const shared = sharedStatus(e);
       const has = shared.push;
       if (has && has.tick === tick && Math.sqrt(has.x * has.x + has.y * has.y) >= Math.abs(d)) continue;
-      shared.push = { x: ux * d, y: uy * d, tick };
+      // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
+      shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
   },
 };

@@ -4,6 +4,7 @@ export * from './stats';
 export * from './plan';
 export * from './manager';
 export * from './policy';
+export * from './solids';
 export * from './riders';
 export * from './play';
 export * from './table';
