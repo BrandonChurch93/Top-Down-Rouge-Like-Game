@@ -3,6 +3,35 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 8 FIX, Dec 3, 2026: e5b3d1f9, two tests mended for trial t24; rule 7's "2 of 469" measured again
+
+No rule moved: two test files only (clear.test.ts, ride-suite.ts). Still on main fa0ae7a1; trial/t24 was
+read in a scratch worktree only, never merged.
+
+- RED ON trial/t24 2a4755c1 (MEASURED at 84a844e's tests): `clear.test.ts`, 2 failed of 8: "rule 2, from the
+  tick of the lock ..." (expected 0 marks, got 1) and "a field that has no clearing ..." (expected props 1 and
+  2 to stand, got none). Cause: CONTRACT 3's stub field (`src/sim/contract/stubs.ts`) has `clearSolids` now,
+  and both tests took the fixture's field (a copy of the stub) to have none. The frame did what it should.
+- The fix: `fieldClearsNothing(f)` takes the call away from the fixture's own copy of the field in those two
+  tests. MEASURED: e5b3d1f9's two test files laid over trial/t24, tests/sim/boss/lords: 31 files passed, 420
+  passed, 0 failed (L2's lands 5 to 8 in it); tsc 0. On my own tree the folder is green too.
+- MEASURED on trial/t24, the field's own clearing (B 009 through CONTRACT 3; the log line says "the field's own
+  clearing"), 50 locks a level: props with a part inside the outer edge after the lock 0 in all eight lands;
+  cleared at a lock: sums 72/73/71/65 (lands 1 to 4), the same as the stand-in gave; `solidsOf` leaves them out.
+- Rule 7's "2 of 469" (rev 4), owed again on t22's rules. The ride now counts it itself (a test of
+  `ride-suite.ts`, logged as `LORD OVER, the ride of ...`): a lock is a card told or the harmless recovery of
+  l.30 in a card's place. MEASURED, the ride's own rider, seed 20261203:
+  - on fa0ae7a1 (my tree): 427 locks (104/97/110/116); the knight's circle over the lord's body at 0; at the
+    ring's wall, clear of the body, at 183 (37/84/0/62);
+  - on trial/t24: 416 locks (93/97/110/116); over the body 0; at the wall 172 (26/84/0/62).
+  The two of rev 4 (both LA2.10, in the open) do not come again: with t22's shove and the way round a body
+  the ride's rider is not over the lord at any lock. What a knight over the body is told is held by
+  `over-ride.test.ts` (576 placed locks and 1,118 steered ones, rev 8), not by the ride.
+
+### MANAGER (addendum 008, rule 7, one line; it replaces the line of rev 4)
+
+On t22's rules a knight over a lord's body is told a card with the time of his way out of the body taken from his reach (MEASURED: 446 of 446 such locks in the steered fights, 0 hits before he was clear), and in the four level-10 rides it did not happen at all: 0 of 427 locks (it was 2 of 469).
+
 ## Rev 8, Dec 3, 2026: LORD 009 (the field cleared when a lord's ring locks) and the knight over a lord's body on B's shove; main fa0ae7a1 (t22) merged
 
 Holds main fa0ae7a1 (merged at 3:17 AM MT, no conflict). Two things, both asked: addendum 009 (the lead's
