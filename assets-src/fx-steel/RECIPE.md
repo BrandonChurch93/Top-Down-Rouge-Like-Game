@@ -29,6 +29,7 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 - PICK (`game-plan/GAME-PLAN-systems.md` l.59 and l.588, "blood is a short fading spray, never pools"): no piece is a pool, and at the end of a death's life nothing is laid (held by a test).
 - PICK (`part.json`, size): 112 px of the source stand for `enemy_fodder_body_radius_L`, the radius a regular body's death is painted for, so that the flash with its streaks is about 0.77 L wide and the spray about 0.6 L long on a regular body, as the flash and the spray stand to the Boar Raider in FX4-2_m1 and FX4-3_m1 (STATED by eye on the approved pictures). A larger body's death is larger by the same share (`upTo: enemy_elite_body_radius_L`). No number of the game is typed: the size is the setting's.
 - PICK (the shares of `LOOK` in `src/world/effects/steel.ts`): how far each piece grows, when the flash ends, when the spray parts and fades. Each is a share of the piece's painted size or of the effect's life, set by eye against FX4-2_m1 to _m3 and FX4-3_m1 to _m3; none is a length, a speed or a time of the game.
+- PICK (`kit/03-METHOD.md` l.107, "Trails, fades and spin are by code"; the lead's word of Dec 3, 3:45 AM MT, "five deaths in one place hide the fall ... approved FX4-3 shows each body whole"): FX 2 thins the death for a crowd, by code and by script and with no new take. `pieces.json` gives `dust-1` and `dust-2` a `soften` of 18 pixels of the canvas: `cut.py` blurs colour and alpha together (premultiplied), so the painted lobes' dark rim is gone and the dust is soft as in FX4-2_m2; `original/t1_matter.png` is untouched, the two pieces are made anew by the script. In `LOOK`: the dust is laid at about half its width and at 0.55 of its alpha; the spray and the splinters stay about the body (`sprayGrow`, `shardGrow`); the embers of a death fly out to about a body's height beyond the body as thin streaks (`farGrow`) and are gone at 0.8 of the death's life (`emberGone`), before the body's last key ends (agreed with /root/bodies_builder, Dec 3, 3:08 AM MT).
 - PICK (`game-plan/GAME-PLAN-settings.md` l.34, `vfx_brightness_pct` "dims player weapon effects"): the glow pieces' alpha is multiplied by the setting; the matter pieces are not light and stay.
 
 ## Takes: 2 made, 2 kept (the tripwire's count, a piece: the glow pieces 1 of 12, the matter pieces 1 of 12)
@@ -40,13 +41,15 @@ Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (
 
 ## What a fresh eye would fault (no number until the comparison sets exist)
 
-By the kinds of `kit/FAULTS.md`, on the proof sheet `proof/Dusk Knight - Steel death blood on and off beside FX4-3 and FX4-2 at the game size - 3000x3656.jpg`:
+By the kinds of `kit/FAULTS.md`. After FX 2, on the sheets of `proof/` (the strip sheet, the four windows, the death at 100 and 400 percent, who draws what):
 
-- The dust is drawn in harder lobes with a dark outline than the soft, airy dust of FX4-2_m1; at the game's size it reads as dust, at 400 percent as a bush.
-- The approved streaks fly further than a body's length; the game's embers stay within about one body. A wider scatter costs more of the screen in a crowd, so it waits on the level's proof.
-- The splinters are few and large beside FX4-2_m2's small chips.
-- The blow has no direction: the scene's item gives neither where the hit came from nor the weapon, so the spray flies to a side chosen by the body's id (asked of the lead for `kit/REQUESTS.md`).
+- In a crowd the flashes and the sprays of deaths that fall on one tick still stand side by side as one bright, busy patch for the flash's short time (the heart is gone at 0.3 of the life) and cover the chests of the falling bodies; approved FX7-1 and FX4-3 keep each spark apart and each body whole.
+- At the game's size the spray is a few dark specks: blood on and blood off are near to one another at 100 percent, and tell apart at 400.
+- The splinters are now so small that they are hardly seen at 100 percent; FX4-2_m2's are the body's own gear (a shield, an axe), which is the bodies' painter's to throw, not this piece's.
+- The blow has no direction until the scene's angle is on main (R15, in SCENE 16): the spray flies to a side chosen by the body's id.
 - The white slash of the approved pictures is the Greatsword's swing (P11), not part of this piece, and is not drawn yet.
+
+Cured in FX 2 (they stood here after FX DEATH and FX 1): the dust's hard lobes with a dark outline; the embers that stayed within one body; the few large splinters; the dust rings and sprays wider than a body that lay over the gems. LESSENED, not cured: five deaths in one place. Each flash is now smaller than its body and the dust is thin, so at 9 ticks the falling bodies show; at 3 ticks five sparks and five sprays side by side still cover the chests of the five (the sheet `Who draws what`), where approved FX4-3 shows each body whole.
 
 ## The prompts, whole
 

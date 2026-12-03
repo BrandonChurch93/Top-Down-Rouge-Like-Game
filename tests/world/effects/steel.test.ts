@@ -56,7 +56,8 @@ describe('the death of a body by Steel', () => {
       if (t > 0 && t < 1) {
         expect(names(a.laid).some((n) => n.startsWith('blood')), `blood on at ${t}`).toBe(true);
         expect(names(b.laid).includes('grit'), `blood off at ${t}`).toBe(true);
-        expect(names(b.laid).includes('embers'), `blood off at ${t}`).toBe(true);
+        // the light is gone before the body's last key ends; the grit stays to the end
+        expect(names(b.laid).includes('embers'), `blood off at ${t}`).toBe(t < LOOK.emberGone);
       }
     }
   });

@@ -16,7 +16,7 @@ What it does, and nothing else:
 No colour is repainted and nothing is painted in or out.
 """
 import hashlib, json, os
-from PIL import Image
+from PIL import Image, ImageFilter
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +57,11 @@ def origin_of(cell, how):
     raise SystemExit('unknown origin ' + how)
 
 
+def soften(rgba, radius):
+    # 'RGBa' is PIL's premultiplied mode: colour and alpha are blurred together and no dark fringe is left
+    return np.array(Image.fromarray(rgba, 'RGBA').convert('RGBa').filter(ImageFilter.GaussianBlur(radius)).convert('RGBA'))
+
+
 def main():
     spec = json.load(open(os.path.join(HERE, 'pieces.json')))
     side = spec['canvas']
@@ -89,6 +94,10 @@ def main():
             lost = int((cell[:, :, 3] > 24).sum() - (canvas[:, :, 3] > 24).sum())
             if lost:
                 raise SystemExit(f"{piece['name']}: {lost} painted pixels fall off the canvas")
+            if piece.get('soften'):
+                # the approved dust is soft (FX4-2_m2): the painted lobes' dark rim is blurred away, colour and
+                # alpha together (premultiplied, so no dark fringe), by `soften` pixels of the canvas
+                canvas = soften(canvas, piece['soften'])
             Image.fromarray(canvas, 'RGBA').save(os.path.join(HERE, 'pieces', piece['name'] + '.png'))
             ys, xs = np.nonzero(canvas[:, :, 3] > 24)
             index[piece['name']] = {
@@ -96,6 +105,8 @@ def main():
                 'origin': [round(float(ox), 1), round(float(oy), 1)], 'how': piece['origin'], 'glow': s['glow'],
                 'paintBox': [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
             }
+            if piece.get('soften'):
+                index[piece['name']]['soften'] = piece['soften']
     json.dump(index, open(os.path.join(HERE, 'pieces', 'index.json'), 'w'), indent=2)
     open(os.path.join(HERE, 'pieces', 'index.json'), 'a').write('\n')
     for k, v in index.items():
