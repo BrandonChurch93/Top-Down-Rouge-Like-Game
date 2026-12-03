@@ -11,7 +11,7 @@
  * @typedef {object} ConfigEnv
  * @property {string | null} packageName  the name in package.json
  * @property {(path: string) => PathState} pathState
- * @property {{ manifestFound: boolean, sparse: boolean, total: number, checked: number, mismatched: string[], missing: string[], notInManifest: string[] }} approved
+ * @property {{ manifestFound: boolean, manifestTracked: boolean, sparse: boolean, total: number, checked: number, mismatched: string[], missing: string[], notInManifest: string[] }} approved
  * @property {(file: string) => string | null} sha256  the sha256 of a file on disk, or null when it is not there
  * @property {{ exists: boolean, commit: string | null }} data  src/data/ and the plan commit it was made from
  * @property {string[]} planSettingNames  names of settings of the plan; none may be a key of the config
@@ -165,8 +165,18 @@ export function validateConfig(cfg, env) {
 
   // 8. The approved pictures, by hash (kit/08-BUILD-ORDER.md, Phase 0, step 12).
   const a = env.approved;
-  if (!a.manifestFound) {
-    errors.push(`${cfg.paths.manifest} is missing: the approved pictures cannot be checked`);
+  if (!a.manifestFound && a.sparse && a.manifestTracked) {
+    // The manifest is tracked by git and this sparse clone did not check it out: like the pictures
+    // themselves, that is neither a pass nor a fault of the config. It is said, and the work goes on.
+    notChecked.push(
+      `the approved pictures: NOT CHECKED. This is a sparse clone and ${cfg.paths.manifest} itself is tracked by git and not checked out, ` +
+      `so no hash of ${cfg.paths.approved} could be read. The hash check has not passed. On a machine that holds ${cfg.paths.approved} it checks every hash.`,
+    );
+  } else if (!a.manifestFound) {
+    errors.push(
+      `${cfg.paths.manifest} is missing: the approved pictures cannot be checked ` +
+      `(${a.manifestTracked ? 'git tracks it and this clone is not sparse, so it is gone from disk' : 'git does not track it'})`,
+    );
   } else {
     for (const f of a.mismatched) errors.push(`approved picture differs from ${cfg.paths.manifest}: ${f}`);
     for (const f of a.notInManifest) errors.push(`${cfg.paths.approved} holds a file that ${cfg.paths.manifest} does not name: ${f}`);
@@ -239,4 +249,28 @@ export function runtimeView(cfg, result) {
     packs: cfg.build.packs,
     notChecked: result.notChecked,
   };
+}
+
+/** The line that says the approved pictures were not checked, or null when the hash check ran whole. */
+export function approvedNotChecked(result) {
+  return result.notChecked.find((n) => n.startsWith('the approved pictures: NOT CHECKED')) ?? null;
+}
+
+/** What --require-approved asks: null when the hash check ran whole, or the words of the failure. */
+export function requireApproved(result) {
+  const line = approvedNotChecked(result);
+  return line ? `config: FAIL. --require-approved was given and the approved pictures were not checked. ${line}` : null;
+}
+
+
+/**
+ * The state of gate line M1 (kit/07-QUALITY-GATES.md). It is green only when the build and the tests
+ * end with exit code 0 and the approved pictures were checked against their manifest. A clone that
+ * could not check them is NOT CHECKED: not a pass.
+ * @param {{ buildCode: number | null, testCode: number | null, configFault: string | null, approvedNotChecked: string | null }} m
+ * @returns {'PASS' | 'FAIL' | 'NOT CHECKED'}
+ */
+export function m1State(m) {
+  if (m.buildCode !== 0 || m.testCode !== 0 || m.configFault) return 'FAIL';
+  return m.approvedNotChecked ? 'NOT CHECKED' : 'PASS';
 }

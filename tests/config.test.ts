@@ -2,13 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { assertConfig, runtimeView, validateConfig } from '../src/core/config.mjs';
+import { approvedNotChecked, assertConfig, m1State, requireApproved, runtimeView, validateConfig } from '../src/core/config.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const real = () => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8'));
 
-type Approved = { manifestFound: boolean; sparse: boolean; total: number; checked: number; mismatched: string[]; missing: string[]; notInManifest: string[] };
-const allChecked: Approved = { manifestFound: true, sparse: false, total: 3, checked: 3, mismatched: [], missing: [], notInManifest: [] };
+type Approved = { manifestFound: boolean; manifestTracked: boolean; sparse: boolean; total: number; checked: number; mismatched: string[]; missing: string[]; notInManifest: string[] };
+const allChecked: Approved = { manifestFound: true, manifestTracked: true, sparse: false, total: 3, checked: 3, mismatched: [], missing: [], notInManifest: [] };
 
 function env(over: Record<string, unknown> = {}) {
   return {
@@ -72,9 +72,44 @@ describe('the config validator', () => {
     expect(r.notChecked.join('\n')).toMatch(/the approved pictures: NOT CHECKED\. This is a sparse clone and 3 of the 3 files/);
     expect(r.notes.join('\n')).not.toMatch(/hashes equal/);
   });
-  it('fails when the manifest itself is gone', () => {
-    const e = env({ approved: { ...allChecked, manifestFound: false } });
-    expect(errorsOf(real(), e).join('\n')).toMatch(/MANIFEST\.sha256 is missing/);
+  // A manifest that git tracks and a sparse clone did not check out is treated as the pictures are.
+  const manifestNotCheckedOut = () => env({ approved: { ...allChecked, manifestFound: false, manifestTracked: true, sparse: true, total: 0, checked: 0 } });
+  it('says NOT CHECKED, and is no fault, when the manifest is tracked and not checked out in a sparse clone', () => {
+    const r = validateConfig(real(), manifestNotCheckedOut() as never);
+    expect(r.errors).toEqual([]);
+    expect(r.notChecked.join('\n')).toMatch(/the approved pictures: NOT CHECKED\. This is a sparse clone and references\/approved\/MANIFEST\.sha256 itself is tracked by git and not checked out/);
+    expect(r.notes.join('\n')).not.toMatch(/hashes equal/);
+    expect(() => assertConfig(real(), manifestNotCheckedOut() as never)).not.toThrow();
+  });
+  it('case (a): a manifest not checked out stays a fault with --require-approved', () => {
+    const r = validateConfig(real(), manifestNotCheckedOut() as never);
+    expect(requireApproved(r)).toMatch(/^config: FAIL\. --require-approved was given and the approved pictures were not checked\./);
+    // Where the hash check ran whole, --require-approved has nothing to say.
+    expect(requireApproved(validateConfig(real(), env() as never))).toBeNull();
+  });
+  it('case (b): a manifest not checked out leaves gate line M1 NOT CHECKED, never green', () => {
+    const line = approvedNotChecked(validateConfig(real(), manifestNotCheckedOut() as never));
+    expect(line).not.toBeNull();
+    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: line })).toBe('NOT CHECKED');
+    // The same holds where the manifest is there and the pictures are not.
+    const pictures = env({ approved: { ...allChecked, sparse: true, checked: 0, missing: ['a.png', 'b.png', 'c.png'] } });
+    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: approvedNotChecked(validateConfig(real(), pictures as never)) })).toBe('NOT CHECKED');
+    // Green only with both exit codes 0 and every hash checked; a failing build or test is a fail either way.
+    expect(m1State({ buildCode: 0, testCode: 0, configFault: null, approvedNotChecked: approvedNotChecked(validateConfig(real(), env() as never)) })).toBe('PASS');
+    expect(m1State({ buildCode: 1, testCode: 0, configFault: null, approvedNotChecked: line })).toBe('FAIL');
+    expect(m1State({ buildCode: 0, testCode: 1, configFault: null, approvedNotChecked: null })).toBe('FAIL');
+    expect(m1State({ buildCode: 0, testCode: 0, configFault: 'a fault', approvedNotChecked: null })).toBe('FAIL');
+    expect(m1State({ buildCode: null, testCode: 0, configFault: null, approvedNotChecked: null })).toBe('FAIL');
+  });
+  it('case (c): a missing manifest is a fault in a clone that is not sparse, and when git does not track it', () => {
+    const whole = env({ approved: { ...allChecked, manifestFound: false, manifestTracked: true, sparse: false } });
+    expect(errorsOf(real(), whole).join('\n')).toMatch(/MANIFEST\.sha256 is missing: the approved pictures cannot be checked \(git tracks it and this clone is not sparse/);
+    expect(() => assertConfig(real(), whole as never)).toThrow(/MANIFEST\.sha256 is missing/);
+    for (const sparse of [true, false]) {
+      const untracked = env({ approved: { ...allChecked, manifestFound: false, manifestTracked: false, sparse } });
+      expect(errorsOf(real(), untracked).join('\n')).toMatch(/MANIFEST\.sha256 is missing: the approved pictures cannot be checked \(git does not track it\)/);
+      expect(validateConfig(real(), untracked as never).notChecked.join('\n')).not.toMatch(/the approved pictures/);
+    }
   });
   it('fails on a plan.commit that is not the commit src/data/ was made from, and says so when it cannot tell', () => {
     expect(errorsOf(real(), env({ data: { exists: true, commit: 'deadbeef' } })).join('\n')).toMatch(/plan\.commit is .* was made from deadbeef/);

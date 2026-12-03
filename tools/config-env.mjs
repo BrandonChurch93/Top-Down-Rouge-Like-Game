@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { at, config, readJson } from './lib.mjs';
-import { assertConfig, validateConfig } from '../src/core/config.mjs';
+import { assertConfig, requireApproved, validateConfig } from '../src/core/config.mjs';
 
 function git(...a) {
   try {
@@ -30,7 +30,12 @@ function inTree(commit, path) {
 export function approvedCheck(cfg) {
   const folder = cfg.paths.approved;
   const manifest = cfg.paths.manifest;
-  const out = { manifestFound: existsSync(at(manifest)), sparse: isSparse(), total: 0, checked: 0, mismatched: [], missing: [], notInManifest: [] };
+  const out = {
+    manifestFound: existsSync(at(manifest)),
+    // Tracked: the index of this clone names it (true in a sparse clone that did not check it out).
+    manifestTracked: git('ls-files', '--error-unmatch', '--', manifest) !== null,
+    sparse: isSparse(), total: 0, checked: 0, mismatched: [], missing: [], notInManifest: [],
+  };
   if (!out.manifestFound) return out;
   const named = new Set();
   for (const line of readFileSync(at(manifest), 'utf8').split('\n')) {
@@ -97,4 +102,4 @@ export function printResult(result, log = console.log) {
   for (const n of result.notes) log(`config: ${n}`);
 }
 
-export { validateConfig };
+export { requireApproved, validateConfig };

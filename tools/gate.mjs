@@ -7,6 +7,8 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { args, at, config, mt } from './lib.mjs';
 import { record } from './browser.mjs';
 import { measureScene } from './measure-scene.mjs';
+import { loadConfig } from './config-env.mjs';
+import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 
 const a = args();
 const phase = String(a.phase ?? '');
@@ -35,11 +37,24 @@ function run(script) {
   const test = run('test');
   const count = test.out.match(/Tests\s+(\d+) passed(?:.*?\((\d+)\))?/);
   const failedTests = test.out.match(/Tests\s+.*?(\d+) failed/);
-  const ok = build.code === 0 && test.code === 0;
-  say('M1', ok ? 'PASS' : 'FAIL',
+  // The approved pictures against their manifest: a clone that could not check them is not green.
+  let configFault = null;
+  let notChecked = null;
+  let approvedNote = '';
+  try {
+    const { result } = loadConfig();
+    notChecked = approvedNotChecked(result);
+    approvedNote = notChecked ?? result.notes.find((n) => n.startsWith('the approved pictures')) ?? 'the approved pictures: no line';
+  } catch (e) {
+    configFault = String(e.message ?? e).split('\n').filter(Boolean).join(' ');
+  }
+  log.push(`===== the config and the approved pictures, ${mt()}`, configFault ?? approvedNote);
+  const state = m1State({ buildCode: build.code, testCode: test.code, configFault, approvedNotChecked: notChecked });
+  say('M1', state,
     `npm run build exit code ${build.code} (${build.seconds.toFixed(1)} s); npm test exit code ${test.code} (${test.seconds.toFixed(1)} s` +
     `${count ? `, ${count[1]} tests passed` : ''}${failedTests ? `, ${failedTests[1]} failed` : ''}); at commit ${head}` +
-    `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; log out/work/gate/phase-0.log`);
+    `${dirty ? `, with ${dirty} uncommitted paths in the working tree (not a clean clone)` : ', working tree clean'}; ` +
+    `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-0.log`);
 }
 
 // ---- M3: not this agent's.
@@ -159,5 +174,10 @@ mkdirSync(at('out/work/gate'), { recursive: true });
 writeFileSync(at('out/work/gate/phase-0.log'), [`gate, phase 0, ${mt()}`, ...lines.map((l) => `gate: ${l.id} ${l.state} ${l.text}`), '', ...log].join('\n') + '\n');
 writeFileSync(at('out/work/gate/phase-0.json'), JSON.stringify(record({ made: mt(), phase: 0, lines }), null, 2) + '\n');
 const failed = lines.filter((l) => l.state === 'FAIL').map((l) => l.id);
-console.log(`gate: phase 0, the checks built here: ${failed.length ? `FAIL (${failed.join(', ')})` : 'PASS (M1, M6, M15)'}; M3 is not built here, so the Phase 0 gate as a whole is not shown by this run`);
-process.exit(failed.length ? 1 : 0);
+const unchecked = lines.filter((l) => l.state === 'NOT CHECKED').map((l) => l.id);
+const green = lines.filter((l) => l.state === 'PASS').map((l) => l.id);
+console.log(
+  `gate: phase 0, the checks built here: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length ? 'NOT GREEN' : 'PASS'}` +
+  `; pass: ${green.join(', ') || 'none'}; fail: ${failed.join(', ') || 'none'}; not checked: ${unchecked.join(', ') || 'none'}` +
+  `; M3 is not built here, so the Phase 0 gate as a whole is not shown by this run`);
+process.exit(failed.length || unchecked.length ? 1 : 0);
