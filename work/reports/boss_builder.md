@@ -1,5 +1,119 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LA7: Standing Stone, and the giants' DV20 names (Dec 3, 2026, 9:23 AM MT)
+
+Branch agent/boss, f569efc2 and this report's commit on it, on J ADDENDUM 011 32d73689. Holds main d2f4fe5b (T30 landed; merge 3f4085b7, with
+the trailer). Rule movers: src/sim/boss/index.ts, src/sim/boss/breaker.ts, src/sim/boss/breaker-la7.ts,
+src/sim/boss/kit.ts. Tests: tests/sim/boss/breaker-la7.test.ts (new), tests/sim/boss/m9.test.ts,
+tests/sim/boss/helpers.ts, tests/sim/boss/giant-charger.test.ts, tests/sim/boss/giant-flanker.test.ts.
+src/data/MANIFEST.json is not moved. The card: game-plan/boss-cards/LA7-gloaming-glade.md l.52 to l.58.
+
+### What it holds
+
+- The stone (stage 1, 44f53dfe). A Smash plants a round solid stone, `boggart.stone_across_L` across, where it
+  struck, pulled whole inside the ring; a lane of the Twin Charge that ends in the wall plants one at the wall
+  on its first Charge. It is a passUntilClear barrier the field raises (`field.raise`): the Boggart walks out
+  of its own stone a step a tick; what the barrier stops is the field's to say. It stands to the end of the
+  opening; a Rise again takes it up. A Wall Stun plants none.
+- The strip (stage 2, 701af6c7, a74205ab). At the lock of a Quake's tell the signature is asked for a strip
+  (`shelter`). It gives one where the stone stands more than `boggart.stone_min_from_L` from the Boggart, middle
+  to middle, nearer than the band's far end, with both near corners inside the ring, with no solid in the
+  strip's whole width from the stone's far side to the wall, and where the rider reaches the strip's middle
+  line in the tell (the frame's `ridesTo`, the same reach the Quake's gap is held to). Else it gives none and
+  the Quake is the kit's.
+- The Quake with a strip. The band is laid in pieces: nearer than the stone's far side one sector with the
+  kit's gap; beyond it sectors on both sides of a wedge round the strip's line. The live band is cut once a
+  tick by the strip's angle at the band's inner edge, so the clear floor is never narrower than the strip
+  (the lead's ruling of 8:30 AM MT). The tell is laid in rings a band's thickness deep, each cut at its outer
+  edge, so no floor the tell shows clear is ever hurt. The pieces of one cast carry `group`, the id of the
+  attack's own hazard.
+- The tantrum. On the first strike tick the band has passed the stone's far side, the knight's middle is in
+  the strip or not: once, for the cast. Where he is, the recovery is followed by a beat of no hazard with the
+  pose word `tantrum` for `boggart.tantrum_open_s`, open, and then the kit's opening follows as it would. In
+  the stronger form, whose Twin Charge is slotted after the Quake (l.58), the Twin Charge's tell starts as the
+  tantrum ends, the rest between them used up, and the opening follows the Twin Charge.
+- The giants (f569efc2). The Pounce Chain's count of lanes, the Wall Breaker's far range and ring time, and the
+  Ram's length and leading depth are read by the data's names of DV20 (`kitNumber('G2','Tell','count')`,
+  `kitNumber('G3','When','from_L')`, `kitNumber('G3','Strike','ring_s')`,
+  `inheritedAttackNumber(GIANT_RAM,'laneLength_L' | 'frontDepth_L')`). The three stand-in readers and their
+  two PICKs are gone from kit.ts. The tests assert each name against the card's own words.
+
+### The frame's changes (for A and F)
+
+- breaker.ts: `BreakerLee = { dir, halfL, fromL }`; seam `shelter(state, ctx, fight, boss, now, reaches)`;
+  seams `live` and `soft`; `BreakerNow.place`; `after` may give a beat of no seconds, over on the tick it is
+  asked at.
+- index.ts: BossOwn `lee: BreakerLee | null` and `pieces: number[]`; `quakePieces`, `layPieces`, `spendPieces`;
+  `solidsFor`. `quakeShape` is gone; `bandShape` still serves the Bulwark Slam.
+- A hazard of a Quake carries `group` where it is laid in pieces: up to 15 tell pieces and 3 live pieces
+  MEASURED. A reader that counts one hazard a Quake counts the group.
+- The scene reads the strip from `fight.own['breaker.la7'].lee`: `{ x, y, dir, halfL, fromL, toL }`, the
+  stone's place, the strip's heading, half width and its ends from the Boggart's middle.
+
+### MEASURED
+
+- Focused run in a second worktree at f569efc2, niced: `npx vitest run tests/sim/boss tests/sim/integration
+  tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 202 files, 3,103 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0. `node tools/plan-values.mjs --check`
+  0. `npm run build` 0 (dist/ holds 2,708 files).
+- The whole `npm test` is NOT run by me (the trial is its judge).
+- `npx vitest run tests/sim/boss/breaker-la7.test.ts`: 26 passed (12 of the stone, 8 of the strip, 6 of the
+  tantrum).
+- Mutants, `python3 /tmp/mutants.py`, each alone against breaker-la7.test.ts, at a74205ab: 23 of 23 red. Live
+  cut at the outer edge; tell cut at the inner edge; near part not split; pieces not spent; no group; the zero
+  beat waits a tick; least distance dropped; least distance strict; wall cut dropped; solid sweep dropped;
+  sweep half as wide; reach dropped; reach to the strip's edge; band reach dropped; tantrum whatever; tantrum
+  judged every tick; near end dropped; tantrum open for the opening's time; strip kept after the strike; no
+  soft; Wall Stun plants; Smash plants at the lock; boss stopped by its own stone (red only after the test was
+  made stronger: the first run of it was green).
+- The widest overrun of the live band into floor beyond the straight strip's edge, by a scratch test (deleted):
+  0.185 L at a Smash stone with the Boggart where it struck (stone's far side 3.350 L); 0.317 L at the nearest
+  stone a strip is shown for (far side 1.951 L). The formula is halfL x band thickness / fromL (0.188 and
+  0.323). My 0.2 L of 8:30 AM was the standard case alone. The test asserts the ceiling by that formula, no
+  typed number.
+- The narrowest clear width the tell shows: 1.828 L (Smash stone), 1.706 L (nearest stone), against the
+  strip's 2.1 L. The live clear floor is never narrower than 2.1 L (asserted on every strike tick).
+- The tantrum's times seen: recovery ends, 90 ticks of the tantrum (1.5 s), 120 ticks of the opening (2 s).
+- Giants: `npx vitest run tests/sim/boss/giant-charger.test.ts tests/sim/boss/giant-flanker.test.ts
+  tests/sim/boss/giant.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/breaker-la7.test.ts
+  tests/sim/boss/m9.test.ts`: 6 files, 132 passed.
+
+### A test I changed, said plainly
+
+tests/sim/boss/m9.test.ts keyed a mark by the hazard's id and asked that every told id goes live. With the
+Quake in pieces the tell's pieces are not one for one the strike's, so two of its tests went red at 701af6c7.
+It now keys a mark by `h.group ?? h.id`: one cast is one mark. This loosens M9 for a cast in pieces; what it no
+longer proves there is proved by floor in breaker-la7.test.ts (no floor the tell shows clear is hurt on any
+strike tick; every floor that hurts was told). tests/sim/boss/helpers.ts: the stub field notes a body under a
+passUntilClear solid and clears it once clear, as the contract's field does (STATED from the contract's words).
+
+### PICKS (14 new, 2 gone)
+
+breaker-la7.ts (12): the stone is round, `boggart.stone_across_L` across; it is pulled whole inside the ring;
+none where a solid leaves no room; it stands to the opening's end; a second Charge into the wall plants none; a
+Rise again takes it up; the 1.2 L is middle to middle; a strip is cut by the wall where a near corner is
+outside the ring; the strip's whole width is tested by a swept circle; the rider's reach is the nearest place
+of the middle line, within halfL less his hurt radius; the pass is judged on the first tick the band is beyond
+the stone's far side, by the knight's middle; the tantrum begins as the recovery ends. index.ts (2): the live
+band's wedge is cut at the band's inner edge; the tell's rings are cut at their outer edge. Gone from kit.ts
+(2): the Ram's length and depth; the two unnamed measures of card G3.
+
+### NOT DONE, NOT TESTED
+
+- A Rise again during a Quake with a strip, or with a tantrum owed: the code clears both (STATED), no test.
+- The strip against the real rider's hit: the tests judge places of the floor, no ride of the real rider.
+- DV21's four names (`proseNumber('giant_cut_in_from_L')` and the rest) and `bossSignature(id)`: not on main
+  d2f4fe5b; read after T31 lands.
+- The strip's near end as laid is an arc round the Boggart through the stone's far side: a lens beside the
+  stone, as deep as fromL less sqrt(fromL^2 - halfL^2), is clear too.
+
+### QUESTIONS, each with my pick
+
+1. The overrun above 0.2 L for a near stone (0.317 L at the nearest). My pick: one cut a tick stands, the
+   ceiling is the formula's. To undo: cut the live band in two rings (halves every figure).
+2. The tell's clear width under 2.1 L (1.706 L at the least). My pick: the hazards stay as built, so nothing
+   shown clear hurts, and the scene draws the straight strip and its ivory edge lines from `lee`.
+
 ## J ADDENDUM 011: the far side of the added attack's place (Dec 3, 2026, 8:41 AM MT)
 
 Branch agent/boss, f86b0e45, on the count order 6ab03d67, on J LA8 9ae970d6, on J ADDENDUM 010 e8176c1c. Holds
