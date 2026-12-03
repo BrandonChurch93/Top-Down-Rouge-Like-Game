@@ -46,7 +46,7 @@ function tick(f: Fire): void {
     });
   }
   const at = f.state.rider.pos;
-  // Area scales the width and the length; the length is held to the Ray's own cap (l.855), never below the
+  // Area scales the width and the length; the length is held to the Ray's own cap (l.859), never below the
   // row's own length.
   const authored = row(f, 'length_L');
   const length = Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_L')));
