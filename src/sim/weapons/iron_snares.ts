@@ -13,7 +13,7 @@ import type { Fire, WeaponDef } from './frame';
 import { planWord } from './plan_words';
 import { sized } from './shapes';
 
-interface Snare extends JsonObject {
+export interface Snare extends JsonObject {
   x: number; y: number;
   /** The tick it arms, and the tick it vanishes when nothing has sprung it. */
   armAt: Tick; until: Tick;
@@ -45,7 +45,8 @@ function places(f: Fire): Vec[] {
   return out;
 }
 
-function drop(f: Fire, snares: Snare[]): void {
+/** One drop: the row's count of snares at their places, the oldest waiting ones gone past the cap. */
+export function drop(f: Fire, snares: Snare[]): void {
   const armAt = f.now + f.ctx.ticks(planWord('w_snares_armed_after_s'));
   // "a snare that is not sprung vanishes after this; Duration lengthens it" (l.619).
   // PICK (BALANCE-weapons.md l.619 names the setting the armed life and no start): the life runs from the
@@ -59,18 +60,18 @@ function drop(f: Fire, snares: Snare[]): void {
   }
 }
 
-/** A live snap or bite: every foe in the snap radius once, the row's damage, root and Bleed. */
-function snap(f: Fire, s: Snare): void {
+/** A live snap or bite: every foe in the snap radius once, the damage given, the row's root, and Bleed when it has a time. */
+function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
   const at: Vec = { x: s.x, y: s.y };
   const radius = sized(f, row(f, 'snap_radius_L'));
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => !s.hit.includes(b.id) && inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     s.hit.push(e.id);
     // For a guard: a burst (l.605), an area hit from the snare's place.
-    const result = hit(f, e, row(f, 'damage'), { from: at, area: true });
+    const result = hit(f, e, damage, { from: at, area: true });
     // "a boss springs a snare like any foe and takes full damage; root becomes a short slow" (l.626): the frame's root.
     root(f, e, row(f, 'root_s'));
-    addBleed(f, e, result.basis, row(f, 'bleed_s'), num('w_snares_bleed_stacks_per_hit'));
+    if (bleedS > 0) addBleed(f, e, result.basis, bleedS, num('w_snares_bleed_stacks_per_hit'));
   }
 }
 
@@ -100,6 +101,15 @@ function tick(f: Fire): void {
     f.own['dropped'] = true;
     drop(f, snares);
   }
+  f.own['snares'] = spring(f, snares, row(f, 'damage'), row(f, 'bleed_s')) as Json;
+}
+
+/**
+ * The snares' own turn of a tick: the waiting ones vanish at their life's end or spring on a foe, the sprung
+ * ones snap (the Maw pulls and bites). Returns the snares still alive; `sprung` is told of each snare on the
+ * tick it springs, before its snap. A Bleed time of 0 lays no Bleed (a fusion's row with none).
+ */
+export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number, sprung?: (s: Snare) => void): Snare[] {
   const maw = rowHas(f, 'bites');
   const bites = maw ? row(f, 'bites') : 1;
   // "a snap is live for 0.10 s" (l.134): the hit span of the row; a bite is a snap.
@@ -117,6 +127,7 @@ function tick(f: Fire): void {
       }
       s.sprungAt = f.now;
       if (maw) pull(f, s);
+      sprung?.(s);
     }
     // PICK (BALANCE-weapons.md l.623, "time between the three bites", names no time of the first): the
     // first bite begins on the tick the jaw springs, each later one a gap after the one before.
@@ -125,10 +136,10 @@ function tick(f: Fire): void {
       s.bites += 1;
       s.hit = [];
     }
-    if (into < (s.bites - 1) * gap + live) snap(f, s);
+    if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
     if (s.bites < bites || into < (bites - 1) * gap + live - 1) kept.push(s);
   }
-  f.own['snares'] = kept as Json;
+  return kept;
 }
 
 export const ironSnares: WeaponDef = { id: 'iron_snares', key: 'snares', prefix: 'w', tick };
