@@ -72,6 +72,12 @@ describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', 
     }
   });
 
+  // MEASURED on the scene's own item (Dec 3, 2026, the tree of main 7fcf9876): five turns each 1 to 4 ticks after
+  // the last jump on the third, fourth and fifth (at 3 ticks apart by a width of 1.0, where a step of the flip
+  // is a third); at 5 ticks apart none does. The scene names one turn before, and whether THAT turn began
+  // inside a turn it does not say. Asked of the lead with RIDER 7.
+  it.todo('takes a third turn inside the second up where the second stood (the item names one turn before only)');
+
   it('under Reduce motion the scene names neither turn, and he is whole at the new facing on every tick', () => {
     const { model, state } = begin();
     model.setReduceMotion(true);

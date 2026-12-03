@@ -1,5 +1,44 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 7 (main 7fcf9876 merged; item 3 of RIDER 6's list: the double turn on the scene's own item; what it leaves open; branch agent/world-rider)
+
+Start: 2:32 AM MT (the lead's mail). Written at 7:58 AM MT, 326 minutes since the start, of which about 118 I stood still (5:23 to 6:12, and 6:22 to 7:30 with nothing ordered). Labels as below. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- main 7fcf9876 merged (T29; no conflict; never rebased).
+- `src/world/rider/index.ts`: `momentOf` reads `sinceBefore` from the contract (`src/contracts/world.ts` l.130, R22, on main since T29); the cast is gone.
+- `tests/world/rider/double-turn.test.ts` (new): the painter on the scene's own item (the scene's model stepped, his facing turned, turned back 1 to 5 ticks later): the scene names the turn before; no jump of width on any tick; no picture of no width at any quarter of a tick; whole again in the time he was away. Under Reduce motion the scene names neither turn. MEASURED that the test can fail: with `sinceBefore` not read it fails (a step of 1.667 where 0.333 is allowed).
+- `proof/Dusk Knight - Rider turns inside turns tick by tick, own ride of la1-1-none-seed-0 steps 549 to 560 and 2434 to 2457 - 2160x1800.png` and `assets-src/rider/turns-proof.py`. Rows 1 and 2: he turns at steps 552 and 555, and the second turn starts where the first stood (cured). Rows 3 to 6: he turns at 2437, 2440, 2443, 2446 and 2449 (open, below).
+
+### STILL OPEN: a third turn inside the second (flicker or pop)
+
+- MEASURED on the scene's own item (a scratch test, not committed; five turns in a row, each `gap` ticks after the last; the flip is 6 ticks, a step of it a third of his width): gap 1: jumps on the third, fourth and fifth turn, the worst 1.667; gap 2: the same turns, 1.333; gap 3: the same, 1.0; gap 4: the same, 0.667; gap 5: none. Two turns: none at any gap (the committed test).
+- MEASURED on my own ride (the scan of `proof.mjs --scan 2500` on this tree): one such row in 2,500 steps, the turns at 2437, 2440, 2443, 2446, 2449 (a wiggle of the stick); on the sheet the jumps are at 2443, 2446 and 2449: he goes from nearly whole to a sliver in one tick, three times in a fifth of a second. Pairs of turns inside the flip in the same 2,500 steps: 154 and 157, 552 and 555, 1043 and 1046, 2365 and 2368, all cured.
+- Why: the item names one turn before (`sinceBefore`) and does not say whether THAT turn began inside a turn. The painter takes it that it began from his whole width; in a row of three that is wrong. A painter that keeps nothing cannot tell the two apart from two ticks. Before T29 every turn inside a turn jumped; now the first of a row does not and the later ones do.
+- What would cure it, for the lead to rule (nothing is asked of the scene by me until then): one tick in place of `sinceBefore`, kept by the scene tick by tick: the tick a whole flip to his facing would have begun for him to stand where he stands. On a turn: `p` = the lesser of the flip's ticks and (this tick less that tick of the turn before), or the flip's ticks where there was no turn before; the new one = this tick less (the flip's ticks less `p`). The painter then runs one plain flip from it. MEASURED on a model of mine (a scratch, not committed; 2,000 random rows of 1 to 25 turns in 70 ticks, 200,000 ticks): the worst step a third, no jump, no width of nought. The price: the scene reads `facing_flip_s`. The other way, the last six ticks he turned on, keeps the flip's time out of the scene and asks more fields of the item.
+- A `todo` in `tests/world/rider/double-turn.test.ts` names it.
+
+### MEASURED
+
+- The whole `npm test`, in a thrown-away worktree of c6de1848 (`/tmp/wt`, `git worktree add --detach`, the same sparse list, `node_modules` linked) after `npm run art` there: `git status` after the pack named nothing but the link (main's pack is the pack of my sources now); `npm test` exit 0: 521 files passed, 0 failed; 7,975 tests passed, 0 failed, 45 skipped, 21 todo; 907 s (7:34 to 7:49 AM MT). `npm run build` there exit 0: `dist/` holds 2,536 files, 67,974,730 bytes. The worktree removed after; nothing of `public/assets/` committed.
+- After that run this rev changed: one `it.todo` and its comment in `tests/world/rider/double-turn.test.ts`, the recipe, this report, the new sheet and its script. Run on the final tree: `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/sheets tests/packs tests/world/rider`: 18 files, 138 tests passed, 1 todo; `npx tsc --noEmit -p .` exit 0. The whole test was not run again for the todo.
+- A thing of Q1's I saw, told to Q1: `tests/world/sheets/held.test.ts`, its second test, ran alone on this machine in 1.9 to 5.2 s over twelve runs and timed out (the limit is 5 s) in 3 of them, all three in the minutes after my browser runs; never by an assertion. In the whole run it took 2.2 s.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`), on the new sheet
+
+- Rows 3 to 6: flicker or pop, three times (above).
+- Rows 1 and 2: for three ticks running he is a sliver or near it (a sixth, a sixth, a half of his width): one thing reads as another, briefly; it is the squash the plan names, held longer because he turned twice.
+- The stand-in fan of the effects lies over him on five of the twelve pictures of rows 1 and 2 (not of this unit).
+
+### NOT DONE
+
+- The third turn inside the second (above). Items 4, 5 and 6 of RIDER 6's list, as ruled at 6:22 AM MT. The stills and the clip of `proof/` are of the tree 4d7e88cd and were not made anew (they wait on RIDE T30 for a committed replay).
+
+### QUESTIONS, each with my pick
+
+- The third turn inside the second: leave it, or one line for `kit/REQUESTS.md`? My pick: the line, the one tick above in place of `sinceBefore`; until it is ruled the fault stands as an open item and the painter is not changed.
+
 ## Dec 3, 2026, RIDER 6 (the lead's order of 5:40 AM MT: what of the rider's unit of LA1.1 is still a stand-in or unproved in the four windows, in my order, and the first built that needs no new picture; Q1's finding of 6:15 AM MT; branch agent/world-rider, main b636686e merged)
 
 Start: 2:32 AM MT (the lead's mail). Written at 6:19 AM MT, 227 minutes since the start (of which about 50, from 5:23 to 6:12, I stood still: the 5:40 mail was of low priority and did not wake me). Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
