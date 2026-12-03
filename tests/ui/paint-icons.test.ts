@@ -161,7 +161,23 @@ describe('the painter draws an icon by strokes', () => {
     }
   });
 
-  it('any other icon keeps its stand-in ring; an icon by strokes with no ring on its box has no colour and draws nothing', () => {
+  it('in the colour the composer tells on the icon\'s box (`ink`), with a ring after it or none; the ring\'s own colour is not read then', () => {
+    const TOLD = { color: 0x654321, alpha: 0.6 };
+    for (const part of STROKED_ICONS) {
+      for (const items of [[{ ...box(part), ink: TOLD }], [{ ...box(part), ink: TOLD }, ring()], [{ ...box(part), ink: TOLD }, ring(BOXES[1]!)]] as Item[][]) {
+        const painter = shown(NO_KIT, items);
+        // A ring on another box is no stand-in of this icon: it is drawn after it.
+        const other = items.length > 1 && items[1]!.rect !== BOX;
+        expect(painter.root.children.length).toBe(other ? 2 : 1);
+        expect([painter.root.children[0]!.constructor, painter.root.children[0]!.label]).toEqual([pixi.Graphics, part]);
+        const strokes = iconStrokes(part, BOX)!;
+        expect(drawnOf(painter.root.children[0]).map((d) => [d.action, d.data.style.color, d.data.style.alpha, d.data.style.width])).toEqual(strokes.map((s) => ['stroke', TOLD.color, TOLD.alpha * ALPHA, s.width]));
+        painter.destroy();
+      }
+    }
+  });
+
+  it('any other icon keeps its stand-in ring; an icon by strokes with no colour told and no ring on its box draws nothing', () => {
     const other = shown(NO_KIT, [box('icon.made_up'), ring()]);
     expect(other.root.children.length).toBe(1);
     expect(other.root.children[0]!.label).not.toBe('icon.made_up');

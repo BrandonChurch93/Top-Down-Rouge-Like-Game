@@ -162,7 +162,7 @@ export class ScreenPainter {
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
       const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
-      if (stroked !== null) { add(item, [stroked]); i += 1; continue; }
+      if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
       if (item.clip !== undefined) {
         const own = new Graphics();
         shape(own, item);
@@ -300,10 +300,15 @@ export class ScreenPainter {
    * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
    * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
    */
-  private stroked(item: Item, next: Item | undefined): Graphics | null {
+  private stroked(item: Item, next: Item | undefined): { drawn: Graphics; ring: boolean } | null {
     const piece = pieceOf(item);
-    if (piece === undefined || next === undefined || next.kind !== 'ring' || next.stroke === null) return null;
-    if (next.rect.x !== item.rect.x || next.rect.y !== item.rect.y || next.rect.width !== item.rect.width || next.rect.height !== item.rect.height) return null;
+    if (piece === undefined || item.kind === 'text') return null;
+    // The stand-in ring of the icon: the item after its box, on the same box.
+    const ring = next !== undefined && next.kind === 'ring' && next.stroke !== null
+      && next.rect.x === item.rect.x && next.rect.y === item.rect.y && next.rect.width === item.rect.width && next.rect.height === item.rect.height ? next : null;
+    // The strokes' colour: the one the composer tells on the icon's box (`ink`), else the stand-in ring's.
+    const ink = item.ink !== undefined ? { color: item.ink.color, alpha: item.ink.alpha * item.alpha } : ring !== null ? { color: ring.stroke!.color, alpha: ring.stroke!.alpha * ring.alpha } : null;
+    if (ink === null) return null;
     const strokes = iconStrokes(piece.part, item.rect);
     if (strokes === null) return null;
     const g = new Graphics();
@@ -311,9 +316,9 @@ export class ScreenPainter {
     for (const stroke of strokes) {
       stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
       // The compose tool's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
-      g.stroke({ color: next.stroke.color, alpha: next.stroke.alpha * next.alpha, width: stroke.width, cap: 'round', join: 'round' });
+      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: 'round', join: 'round' });
     }
-    return g;
+    return { drawn: g, ring: ring !== null };
   }
 
   /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
