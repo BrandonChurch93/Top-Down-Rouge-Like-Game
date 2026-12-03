@@ -238,7 +238,10 @@ export interface LordSection {
   entry: (string | null)[];
   fallback: string;
   signature: string;
-  /** True when his Fight order has him "Reset in the gate-side half" at a gate (Vane's, l.54). */
+  /**
+   * True when his Fight order has him reset at a gate (Vane's "Reset in the gate-side half", l.54): the view
+   * carries where (LordFight.reset, DV19), null for a lord who stands through his break.
+   */
   resets: boolean;
   /** The heading of each attack card in the data, by its code. */
   cardHeading: Record<string, string>;
@@ -247,13 +250,10 @@ export interface LordSection {
   opensLand: number | null;
 }
 
-/** "Reset in the gate-side half" (Vane's Fight order, l.54): the one word of a section the view does not carry. */
-const RESETS = /\bReset in the gate-side half\b/;
-
 /**
  * A lord's section: his fight's order, entry cards, plain fallback, signature, mount and land from the data's
  * view of the lords' fights (DV16, views.lordFights by the land's code), where the pipeline reads the plan's
- * words once; the headings from the levels' rows. No pattern over the plan's words stands here but RESETS.
+ * words once; the headings from the levels' rows. No pattern over the plan's words stands here.
  */
 /** The levels' row of a land that has a lord, and the land's code (LA1 to LA8), by which the views name it. */
 function lordRow(land: number): { row: (typeof levels)[number] & { lord: NonNullable<(typeof levels)[number]['lord']> }; code: string } {
@@ -283,7 +283,7 @@ export function lordSection(_data: SimData, land: number): LordSection {
     entry: [...fight.phaseEntry],
     fallback: fight.fallback,
     signature: fight.signature,
-    resets: RESETS.test(words(heading, 'Fight order')),
+    resets: fight.reset !== null,
     cardHeading,
     mount: fight.firstClear.mount,
     opensLand: next ? next.number : null,
