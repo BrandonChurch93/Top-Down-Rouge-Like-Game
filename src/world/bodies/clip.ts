@@ -1,0 +1,252 @@
+// Which key of a painted body shows at a moment, and what the code adds to it (squash, tilt, a breath).
+// Pure arithmetic on the tick of the rules: no picture, no clock of the machine, no memory. The same moment
+// gives the same pose, live or in a replay. Every time is the plan's, read by name in plan.ts.
+//
+// The rules of game-plan/ENEMIES-animation.md this file holds (LR39, moved pose to pose):
+//   section 4, l.46 to l.50  the tell: n keys, the last reached at a share of the tell and held to its end;
+//                            a body with no moving layer changes key by a cut, squash and tilt carry the motion;
+//   section 4, l.55          the snap: a cut to the first strike key on the tick the tell ends;
+//   section 4, l.59          strike keys split the strike evenly, the motion fastest just after the cut;
+//   section 4, l.63, l.64    recovery keys evenly spaced, and none moves back toward the last tell pose;
+//   section 5, l.70 to l.72  no picture stands still longer than the hold; in the last tell hold the small
+//                            motion builds and never settles.
+import type { BodyOfPlan, CardTicks, CodeMotion, RegularClips } from './plan';
+import { cardTicks, codeMotionOfRegular, regularClipTable, stepHz } from './plan';
+import { ticksOf } from '../../sim/contract/ticks';
+
+export type ClipName = 'move' | 'idle' | 'arrival' | 'windup' | 'strike' | 'recovery' | 'hit' | 'death';
+
+/** One clip: the tick each of its keys begins (from the clip's own start; not rounded: `now` is not either). */
+export interface Clip {
+  readonly name: ClipName;
+  readonly starts: readonly number[];
+  /** Its length in ticks. A loop begins again after it; any other clip holds its last key. */
+  readonly ticks: number;
+  readonly loop: boolean;
+}
+
+/** The three clips of one attack card, with the card's times in ticks as the rules count them. */
+export interface AttackClips { readonly card: string; readonly times: CardTicks; readonly windup: Clip; readonly strike: Clip; readonly recovery: Clip }
+
+export interface BodyClips {
+  readonly id: string;
+  readonly move: Clip;
+  readonly idle: Clip;
+  readonly arrival: Clip;
+  readonly hit: Clip;
+  readonly death: Clip;
+  /** By the card's heading in the plan (`Hook, Swarmer`), in the plan's order. */
+  readonly attacks: ReadonlyMap<string, AttackClips>;
+  readonly motion: CodeMotion;
+}
+
+/** The keys a painter has for a body: how many pictures stand for each clip. */
+export type KeysPainted = Readonly<Record<ClipName, number>>;
+
+function even(name: ClipName, keys: number, ticks: number, loop = false): Clip {
+  return { name, starts: Array.from({ length: keys }, (_, k) => (ticks * k) / keys), ticks, loop };
+}
+
+/**
+ * The keys of a tell of `tellS` seconds: n = max(the least, ceil(T / a key's longest), the card's own count),
+ * key k of n at lastShare x T x (k - 1) / (n - 1), the last held to T (ENEMIES-animation.md l.46, l.47, l.80).
+ */
+export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: CodeMotion): Clip {
+  const n = Math.max(m.tellKeysMin, Math.ceil(tellS / m.tellKeyEveryS), cardKeys);
+  const starts = Array.from({ length: n }, (_, k) => (m.tellLastKeyShare * tellTicks * k) / (n - 1));
+  return { name: 'windup', starts, ticks: tellTicks, loop: false };
+}
+
+/** The clips of a regular body, timed by the plan's clip table and by the cards of its role. */
+export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular()): BodyClips {
+  const hz = stepHz();
+  const attacks = new Map<string, AttackClips>();
+  for (const card of body.cards) {
+    const times = cardTicks(card);
+    attacks.set(card, {
+      card, times,
+      windup: tellKeys(times.tellS, times.tell, table.tellKeys, m),
+      strike: even('strike', table.strikeKeys, times.strike),
+      recovery: even('recovery', table.recoveryKeys, times.recovery),
+    });
+  }
+  return {
+    id: body.id,
+    // a pose a second by the body's gait; not rounded to whole ticks, so the rate is the plan's at any step rate
+    move: even('move', table.moveKeys, (table.moveKeys * hz) / table.movePoseRate[body.gait], true),
+    idle: even('idle', table.idleKeys, (table.idleKeys * hz) / table.idlePoseRate, true),
+    arrival: even('arrival', table.arrivalKeys, ticksOf(table.arrivalS)),
+    hit: even('hit', table.hitKeys, ticksOf(table.hitS)),
+    death: even('death', table.deathKeys, ticksOf(table.deathS)),
+    attacks,
+    motion: m,
+  };
+}
+
+/** The key of a clip that shows `t` ticks after the clip began (0 for its first). */
+export function keyAt(clip: Clip, t: number): number {
+  const at = clip.loop ? ((t % clip.ticks) + clip.ticks) % clip.ticks : Math.min(Math.max(t, 0), clip.ticks);
+  let k = 0;
+  while (k + 1 < clip.starts.length && clip.starts[k + 1]! <= at) k++;
+  return k;
+}
+
+/**
+ * What the scene's item may say of a body's moment. Every field is optional: what the item does not say, the
+ * body does not show (R7 of kit/REQUESTS.md brings state, until and card with CONTRACT 3; speed, since, hitAt
+ * and the dead body with step 2 of R1). Ticks are ticks of the rules.
+ */
+export interface Moment {
+  readonly id: number;
+  readonly state?: 'move' | 'tell' | 'strike' | 'recover' | undefined;
+  /** The tick the state ends (a stun moves it on, so the pose stands still while the body is stunned: LR80). */
+  readonly until?: number | undefined;
+  /** The card it plays, by its heading in the plan. Absent: the first card of the body's role. */
+  readonly card?: string | undefined;
+  /** The tick it came onto the field. */
+  readonly since?: number | undefined;
+  /** The tick of its last hit. */
+  readonly hitAt?: number | undefined;
+  /** Its speed in L a second; 0 stands idle. Absent: it walks. */
+  readonly speed?: number | undefined;
+  /** The tick it died. */
+  readonly deadAt?: number | undefined;
+}
+
+/** A pose: the key to show and what the code adds. */
+export interface Pose {
+  readonly clip: ClipName;
+  /** The key within the clip, from 0. */
+  readonly key: number;
+  /** Ticks into the clip. */
+  readonly t: number;
+  /** The height's change as a share of the height: above 0 taller, under 0 squashed. Within the plan's limit. */
+  readonly squash: number;
+  /** The lean in radians, toward the facing above 0 and away from it under 0. Within the plan's limit. */
+  readonly tilt: number;
+  readonly alpha: number;
+}
+
+// ---- easings of the plan (ENEMIES-animation.md l.49): CSS cubic-bezier through (x1, y1), (x2, y2) ----
+function bezier(x1: number, y1: number, x2: number, y2: number, x: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  // the parameter whose x is the share asked: bisection, exact enough at 2^-20 and the same on every machine
+  let lo = 0, hi = 1;
+  for (let i = 0; i < BISECTIONS; i++) {
+    const mid = (lo + hi) / 2;
+    const bx = 3 * (1 - mid) * (1 - mid) * mid * x1 + 3 * (1 - mid) * mid * mid * x2 + mid * mid * mid;
+    if (bx < x) lo = mid; else hi = mid;
+  }
+  const u = (lo + hi) / 2;
+  return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+}
+/** Steps of the bisection: a count of arithmetic, not a number of the game. */
+const BISECTIONS = 20;
+/** `ease-in-out`, cubic-bezier(0.42, 0, 0.58, 1), and `ease-out`, cubic-bezier(0, 0, 0.58, 1): CSS's own, named by the plan (l.49). */
+const EASE = { x1: 0.42, x2: 0.58 } as const;
+export const easeInOut = (x: number): number => bezier(EASE.x1, 0, EASE.x2, 1, x);
+export const easeOut = (x: number): number => bezier(0, 0, EASE.x2, 1, x);
+
+// ---- the shares of the plan's two limits that the code motion uses ----
+// PICKS, every one a share of `enemy_squash_height_share` or of `enemy_facing_tilt_deg`, so that no motion
+// passes the plan's limit (game-plan/ENEMIES-animation.md l.29 gives the two limits; l.71: "the amplitude
+// stays under the squash limit"). The plan gives the limits and not their use clip by clip.
+/** The breath of an idle body and the bob of a walk: half the limit, up and down. PICK (ENEMIES-animation.md l.71). */
+const BREATH_SHARE = 1 / 2;
+/** The lean of a walking body toward where it goes: half the limit. PICK (ENEMIES-animation.md l.29). */
+const WALK_LEAN_SHARE = 1 / 2;
+/** How deep the tell crouches at its loaded pose, and what is left of the limit for the tremble. PICK (l.47, l.72). */
+const LOAD_SHARE = 3 / 4;
+const TREMBLE_SHARE = 1 - LOAD_SHARE;
+/** The tremble's size where the hold begins, as a share of its size at the release: it builds, never settles. PICK (l.72). */
+const TREMBLE_FROM = 1 / 2;
+/** Trembles in one longest hold (`hold_still_max_s`). PICK (ENEMIES-animation.md l.70, l.72). */
+const TREMBLES_A_HOLD = 3;
+/** The hunch of the first recovery key: half the limit, gone by the clip's end. PICK (the card: "R1 hunched and overbalanced"). */
+const HUNCH_SHARE = 1 / 2;
+const TURN = 2 * Math.PI;
+
+/**
+ * How far the tell has gone toward its loaded pose, 0 to 1: `ease-in-out` from key to key and `ease-out`
+ * into the last (l.49), 1 from the last key's time to the tell's end.
+ */
+export function tellLoad(clip: Clip, t: number): number {
+  const n = clip.starts.length;
+  const k = keyAt(clip, t);
+  if (k >= n - 1) return 1;
+  const from = clip.starts[k]!, to = clip.starts[k + 1]!;
+  const share = (t - from) / (to - from);
+  return (k + (k + 1 === n - 1 ? easeOut(share) : easeInOut(share))) / (n - 1);
+}
+
+function attackPose(a: AttackClips, state: 'tell' | 'strike' | 'recover', left: number, m: CodeMotion): Pose {
+  const sq = m.squashShare, tilt = m.tiltRad;
+  if (state === 'tell') {
+    const c = a.windup, t = Math.min(Math.max(c.ticks - left, 0), c.ticks);
+    const load = tellLoad(c, t);
+    const holdFrom = c.starts[c.starts.length - 1]!;
+    let tremble = 0;
+    if (t >= holdFrom && c.ticks > holdFrom) {
+      const build = TREMBLE_FROM + (1 - TREMBLE_FROM) * ((t - holdFrom) / (c.ticks - holdFrom));
+      tremble = TREMBLE_SHARE * build * Math.sin((TURN * (t - holdFrom) * TREMBLES_A_HOLD) / m.holdTicks);
+    }
+    // it leans away from where the swing will go and sinks: loaded like a drawn bow
+    return { clip: 'windup', key: keyAt(c, t), t, squash: -sq * (LOAD_SHARE * load + tremble), tilt: -tilt * load, alpha: 1 };
+  }
+  if (state === 'strike') {
+    const c = a.strike, t = Math.min(Math.max(c.ticks - left, 0), c.ticks);
+    // the snap: on the tell's last tick the lean is full back, on the strike's first it is full forward
+    return { clip: 'strike', key: keyAt(c, t), t, squash: sq * (1 - easeOut(t / c.ticks)), tilt, alpha: 1 };
+  }
+  const c = a.recovery, t = Math.min(Math.max(c.ticks - left, 0), c.ticks);
+  const share = t / c.ticks;
+  // forward and down, easing to upright: never back past upright, never toward the tell (l.64)
+  return { clip: 'recovery', key: keyAt(c, t), t, squash: -sq * HUNCH_SHARE * Math.sin(Math.PI * share), tilt: tilt * (1 - easeInOut(share)), alpha: 1 };
+}
+
+/** The pose of a body at the moment `now` (ticks of the rules, with the share between two ticks). */
+export function poseAt(clips: BodyClips, at: Moment, now: number): Pose {
+  const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad;
+  if (at.deadAt !== undefined) {
+    const c = clips.death, t = Math.min(Math.max(now - at.deadAt, 0), c.ticks);
+    const key = keyAt(c, t), last = c.starts[c.starts.length - 1]!;
+    // it lies and goes: the last key fades to nothing by the clip's end
+    const alpha = t <= last ? 1 : 1 - easeInOut((t - last) / (c.ticks - last));
+    return { clip: 'death', key, t, squash: 0, tilt: 0, alpha };
+  }
+  if ((at.state === 'tell' || at.state === 'strike' || at.state === 'recover') && at.until !== undefined) {
+    const a = (at.card !== undefined ? clips.attacks.get(at.card) : undefined) ?? clips.attacks.values().next().value;
+    if (a) return attackPose(a, at.state, at.until - now, m);
+  }
+  if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {
+    const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
+    return { clip: 'hit', key: keyAt(c, t), t, squash: -sq * back, tilt: -tilt * back, alpha: 1 };
+  }
+  if (at.since !== undefined && now - at.since >= 0 && now - at.since < clips.arrival.ticks) {
+    const c = clips.arrival, t = now - at.since, share = t / c.ticks;
+    // it lands tall and settles: the stretch is gone by the clip's end
+    return { clip: 'arrival', key: keyAt(c, t), t, squash: sq * Math.cos(Math.PI * share) * (1 - share), tilt: 0, alpha: 1 };
+  }
+  if (at.speed !== undefined && at.speed <= 0) {
+    const c = clips.idle, t = (((now + (at.id % c.ticks)) % c.ticks) + c.ticks) % c.ticks;
+    return { clip: 'idle', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
+  }
+  // the walk: each body a step apart by its id, two bobs to a stride of two steps
+  const c = clips.move, t = (((now + (at.id % c.ticks)) % c.ticks) + c.ticks) % c.ticks;
+  return { clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+}
+
+/** The name of a pose's frame within its part: `<clip>-<key from 1>`. */
+export function frameOf(pose: Pose): string {
+  return `${pose.clip}-${pose.key + 1}`;
+}
+
+/** The whole attack of a card as one line of time, for a proof's timeline: the state and the ticks left at tick `t` from the tell's start. */
+export function attackAt(a: AttackClips, t: number): { state: 'tell' | 'strike' | 'recover' | 'move'; left: number } {
+  const { tell, strike, recovery } = a.times;
+  if (t < tell) return { state: 'tell', left: tell - t };
+  if (t < tell + strike) return { state: 'strike', left: tell + strike - t };
+  if (t < tell + strike + recovery) return { state: 'recover', left: tell + strike + recovery - t };
+  return { state: 'move', left: 0 };
+}

@@ -1,0 +1,206 @@
+// The moment of a body on the scene's item, for a painter of src/world/ (src/contracts/world.ts, WorldItem:
+// speed, since, hitAt, deadAt; kit/REQUESTS.md R1, step 2; the bodies painter's asks 2 to 6): a living body
+// says how fast it goes, since when it is on screen and when it was last hit; a body that died stays listed,
+// for a painter alone, for the longest death of the plan's clip table; and a body turns by a dead zone and a
+// hold counted in ticks. Every expected number is read from the data or from the made run itself.
+import { afterEach, describe, expect, it } from 'vitest';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { planTable, settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/index';
+import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
+import { deadBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { layItem } from '../../../src/scenes/level/table';
+import { ANY, register, unregister } from '../../../src/world/index';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
+
+let painted = false;
+function paintBodies(painter: WorldPainter): void {
+  register('enemy', ANY, ANY, painter);
+  painted = true;
+}
+afterEach(() => {
+  if (painted) unregister('enemy', ANY, ANY);
+  painted = false;
+});
+
+/** The steps of the made run a test rides: the run's own count (it kills a body every sixth step), no number of the game. */
+const STEPS = 60;
+const bodiesOf = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'enemy');
+const living = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt === undefined);
+const dead = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt !== undefined);
+
+describe('the moment of a body on the scene\'s item', () => {
+  it('reads the death\'s listed time from the plan\'s clip table: the longest of its row, and the turn from the two settings', () => {
+    const table = planTable('ENEMIES-behaviours').tables.find((t) => t.header[0] === 'Clip')!;
+    const row = table.rows.find((r) => r[0] === 'Death')!;
+    const lengths = row.slice(1).map((cell) => Number(/over ([0-9.]+) s/.exec(cell)![1]));
+    expect(lengths.length).toBe(table.header.length - 1);
+    for (const s of lengths) expect(deadBodyListedS()).toBeGreaterThanOrEqual(s);
+    expect(lengths).toContain(deadBodyListedS());
+    expect(facingDeadShare()).toBe(settingNumber('facing_flip_deadzone'));
+    expect(facingHoldS()).toBe(settingNumber('facing_flip_s'));
+  });
+
+  it('says of a living body its speed, the tick it came on screen and the tick of its last unguarded hit', () => {
+    const run = madeRun();
+    const model = new SceneModel();
+    const state = run.dev.state;
+    const lastHit = new Map<number, number>();
+    let hits = 0;
+    let never = 0;
+    state.enemies[0]!.onScreenTick = -1;
+    const hidden = state.enemies[0]!.id;
+    for (let n = 0; n < STEPS; n++) {
+      const events = run.step();
+      // Every other hit of the run is told as a guarded one: it leaves the body's last hit where it was.
+      for (const e of events) {
+        if (e.type !== 'enemyHit') continue;
+        if (e.id % 2 === 0 && n % 2 === 0) e.guarded = true;
+        else lastHit.set(e.id, e.tick);
+      }
+      for (const e of state.enemies) e.vel = { x: (e.pos.x - e.prev.x) * settingNumber('sim_step_hz'), y: (e.pos.y - e.prev.y) * settingNumber('sim_step_hz') };
+      model.tick(state, events);
+      for (const item of living(model.list(state, 0.5))) {
+        const e = state.enemies.find((b) => b.id === item.id)!;
+        expect(item.speed).toBe(Math.hypot(e.vel.x, e.vel.y));
+        expect(item.since).toBe(e.id === hidden ? undefined : e.onScreenTick);
+        expect(item.hitAt).toBe(lastHit.get(e.id));
+        if (item.hitAt === undefined) never++; else hits++;
+      }
+    }
+    // The run showed both: bodies with a hit behind them and bodies never hit.
+    expect(hits).toBeGreaterThan(0);
+    expect(never).toBeGreaterThan(0);
+  });
+
+  it('lists no dead body while no painter answers for it: the list is the one of the living, as before', () => {
+    const run = madeRun();
+    const model = new SceneModel();
+    let kills = 0;
+    for (let n = 0; n < STEPS; n++) {
+      const events = run.step();
+      kills += events.filter((e) => e.type === 'enemyKilled').length;
+      model.tick(run.dev.state, events);
+      const list = model.list(run.dev.state, 0.5);
+      expect(dead(list)).toEqual([]);
+      expect(living(list).length).toBeLessThanOrEqual(run.dev.state.enemies.length);
+    }
+    expect(kills).toBeGreaterThan(0);
+  });
+
+  it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark of the scene\'s over it', () => {
+    const asked: DrawItem[] = [];
+    paintBodies((item, s) => {
+      asked.push({ ...(item as DrawItem) });
+      s.picture('test/body', item.x, item.y, item.size, item.size, 0, 0xffffff, 1);
+    });
+    const run = madeRun();
+    const model = new SceneModel();
+    const state = run.dev.state;
+    const listed = ticksOf(deadBodyListedS());
+    const kills: { id: number; tick: number; x: number; y: number; form: string; radius: number; seenFor: number }[] = [];
+    for (let n = 0; n < STEPS; n++) {
+      // The body the run kills next is its last: what the scene must remember of it is read before it goes.
+      const before = state.enemies[state.enemies.length - 1]!;
+      const radius = before.radius;
+      const events = run.step();
+      for (const e of events) if (e.type === 'enemyKilled') kills.push({ id: e.id, tick: e.tick, x: e.pos.x, y: e.pos.y, form: e.form, radius, seenFor: 0 });
+      model.tick(state, events);
+      const list = copy(model.list(state, 0.5));
+      const now = state.clock.tick;
+      for (const item of dead(list)) {
+        const kill = kills.find((k) => k.id === item.id)!;
+        expect(kill).toBeDefined();
+        expect(item.deadAt).toBe(kill.tick);
+        expect(now).toBeLessThan(kill.tick + listed);
+        expect([item.x, item.y, item.size, item.form, item.speed]).toEqual([kill.x, kill.y, kill.radius, kill.form, 0]);
+        kill.seenFor++;
+        // The scene lays the painter's parts and nothing of its own over a dead body, whatever its form.
+        const rec = recorder();
+        expect(layItem({ ...item, form: 'elite', value: 0.5 }, rec.sink)).toBe(true);
+        expect(rec.parts).toEqual([]);
+        expect(rec.pictures.length).toBe(1);
+      }
+      // The dead lie under the living: every dead body is listed before the first living one.
+      const order = bodiesOf(list).map((item) => item.deadAt !== undefined);
+      expect(order.lastIndexOf(true)).toBeLessThan(order.indexOf(false) < 0 ? order.length : order.indexOf(false));
+      // A body is on the list once: dead or living.
+      expect(new Set(bodiesOf(list).map((item) => item.id)).size).toBe(bodiesOf(list).length);
+    }
+    expect(kills.length).toBeGreaterThan(1);
+    // A death that began and ended inside the ride and stayed in the view was listed on every tick of its time.
+    const whole = kills.filter((k) => k.seenFor > 0 && k.tick + listed <= state.clock.tick);
+    expect(whole.length).toBeGreaterThan(0);
+    expect(Math.max(...whole.map((k) => k.seenFor))).toBe(listed);
+    for (const k of whole) expect(k.seenFor).toBeLessThanOrEqual(listed);
+    // The painter was handed the dead body itself: its death's tick, and no speed.
+    expect(asked.length).toBeGreaterThan(0);
+    for (const item of asked) expect([item.deadAt !== undefined, item.speed]).toEqual([true, 0]);
+  });
+
+  it('turns a body by a dead zone and a hold, counted in ticks', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state: State = dev.state;
+    const model = new SceneModel();
+    const body: Enemy = state.enemies[0]!;
+    const share = facingDeadShare();
+    const hold = ticksOf(facingHoldS());
+    const none: SimEvent[] = [];
+    const facing = (): number => model.list(state, 0).find((it) => it.kind === 'enemy' && it.id === body.id)!.facing;
+    const step = (vx: number, vy: number): number => {
+      state.clock.tick++;
+      body.vel = { x: vx, y: vy };
+      model.tick(state, none);
+      return facing();
+    };
+    // The first look: the way it moves.
+    expect(step(1, 0)).toBe(1);
+    // Straight down the screen, its sideways speed crossing zero on every tick inside the dead zone: it keeps its side.
+    for (let n = 0; n < 4 * hold; n++) expect(step((n % 2 === 0 ? -1 : 1) * share / 2, 1)).toBe(1);
+    // Clearly to the left: it turns on that tick (its last turn is longer ago than the hold).
+    expect(step(-1, 1)).toBe(-1);
+    // Clearly to the right on the next tick: held for the hold's ticks, then it turns.
+    for (let n = 1; n < hold; n++) expect(step(1, 0)).toBe(-1);
+    expect(step(1, 0)).toBe(1);
+    // Thrown from side to side on every tick, it turns once a hold and no more often.
+    let turns = 0;
+    let last = facing();
+    const ride = 6 * hold;
+    for (let n = 0; n < ride; n++) {
+      const now = step(n % 2 === 0 ? -1 : 1, 0);
+      if (now !== last) turns++;
+      last = now;
+    }
+    expect(turns).toBeGreaterThan(0);
+    expect(turns).toBeLessThanOrEqual(ride / hold);
+    // Standing, it looks to the rider; a rider nearly straight above or under it does not turn it.
+    for (let n = 0; n < hold; n++) step(0, 0);
+    state.rider.pos = { x: body.pos.x + 1, y: body.pos.y };
+    expect(step(0, 0)).toBe(1);
+    for (let n = 0; n < hold; n++) step(0, 0);
+    state.rider.pos = { x: body.pos.x - share / 2, y: body.pos.y + 1 };
+    expect(step(0, 0)).toBe(1);
+    state.rider.pos = { x: body.pos.x - 1, y: body.pos.y };
+    expect(step(0, 0)).toBe(-1);
+  });
+
+  it('gives the same facing at any share between two ticks, and to a state it was never ticked with the plain look', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const model = new SceneModel();
+    model.tick(dev.state, []);
+    // By the body's id: the list's order is by each body's y at that share.
+    const at = (alpha: number): [number, number][] => living(model.list(dev.state, alpha)).map((item): [number, number] => [item.id, item.facing]).sort((p, q) => p[0] - q[0]);
+    expect(at(0)).toEqual(at(0.5));
+    expect(at(0.5)).toEqual(at(1));
+    // A model that was shown no tick of this state: each body looks the way it moves, or to the rider.
+    const fresh = new SceneModel();
+    for (const item of living(fresh.list(dev.state, 0))) {
+      const e = dev.state.enemies.find((b) => b.id === item.id)!;
+      const toward = e.vel.x !== 0 ? e.vel.x : dev.state.rider.pos.x - e.pos.x;
+      expect(item.facing).toBe(toward < 0 ? -1 : 1);
+    }
+  });
+});

@@ -1,0 +1,4879 @@
+{
+  "order": [
+    "statuses",
+    "pickups",
+    "mutations",
+    "mounts",
+    "upgrades",
+    "upgradeSingles",
+    "store",
+    "achievements",
+    "lessons",
+    "landLessons",
+    "landPages"
+  ],
+  "tables": {
+    "achievements": {
+      "file": "game-plan/GAME-PLAN-catalogue.md",
+      "header": [
+        "ID",
+        "Shown name",
+        "Count test",
+        "Target and unit",
+        "Also show count on",
+        "Reward ID"
+      ],
+      "heading": [
+        "Achievements"
+      ],
+      "idRule": "the first cell is the plan's own ID",
+      "order": [
+        "achievement_forge_master",
+        "achievement_bound_in_union",
+        "achievement_unscathed",
+        "achievement_all_six_ablaze",
+        "achievement_rider_of_every_beast",
+        "achievement_dawnbringer",
+        "achievement_slayer_of_hosts",
+        "achievement_keeper_of_the_bestiary",
+        "achievement_unbroken_oath"
+      ],
+      "rows": {
+        "achievement_all_six_ablaze": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Stable header, Results on change"
+            },
+            "Count test": {
+              "raw": "Highest number of different element lines at stage 3 together in one settled run. A fusion sets both parent lines to stage 3."
+            },
+            "Reward ID": {
+              "raw": "armour_dragonslayer"
+            },
+            "Shown name": {
+              "raw": "All Six Ablaze"
+            },
+            "Target and unit": {
+              "raw": "`achievement_all_lines_count`, 6 lines"
+            }
+          },
+          "lands": [],
+          "name": "achievement_all_six_ablaze",
+          "settings": [
+            "achievement_all_lines_count"
+          ],
+          "textKeys": [
+            "achievement.achievement_all_six_ablaze.task"
+          ]
+        },
+        "achievement_bound_in_union": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Armoury fusion page, Results on change"
+            },
+            "Count test": {
+              "raw": "Count different fusion IDs made through committed chest collections."
+            },
+            "Reward ID": {
+              "raw": "armour_sunward_paladin"
+            },
+            "Shown name": {
+              "raw": "Bound in Union"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "6 fusion IDs",
+              "unitInValue": "fusion IDs",
+              "value": 6
+            }
+          },
+          "lands": [],
+          "name": "achievement_bound_in_union",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_bound_in_union.task"
+          ]
+        },
+        "achievement_dawnbringer": {
+          "cells": {
+            "Also show count on": {
+              "raw": "World map header"
+            },
+            "Count test": {
+              "raw": "Count different campaign level IDs with a Clear receipt."
+            },
+            "Reward ID": {
+              "raw": "armour_crowned_marshal"
+            },
+            "Shown name": {
+              "raw": "Dawnbringer"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "80 level IDs",
+              "unitInValue": "level IDs",
+              "value": 80
+            }
+          },
+          "lands": [],
+          "name": "achievement_dawnbringer",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_dawnbringer.task"
+          ]
+        },
+        "achievement_forge_master": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Armoury header, Results on change"
+            },
+            "Count test": {
+              "raw": "Count different base weapon IDs evolved through committed chest collections. A fusion alone is not an evolution."
+            },
+            "Reward ID": {
+              "raw": "armour_crown_of_swords"
+            },
+            "Shown name": {
+              "raw": "Forge Master"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "18 weapon IDs",
+              "unitInValue": "weapon IDs",
+              "value": 18
+            }
+          },
+          "lands": [],
+          "name": "achievement_forge_master",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_forge_master.task"
+          ]
+        },
+        "achievement_keeper_of_the_bestiary": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Bestiary header"
+            },
+            "Count test": {
+              "raw": "Count different Bestiary body IDs with a true kill under G4. Tougher, veteran and stronger forms and later phases share the body's ID."
+            },
+            "Reward ID": {
+              "raw": "dye_many_coloured"
+            },
+            "Shown name": {
+              "raw": "Keeper of the Bestiary"
+            },
+            "Target and unit": {
+              "raw": "176 body IDs from the Bestiary roster (LR65)"
+            }
+          },
+          "lands": [],
+          "name": "achievement_keeper_of_the_bestiary",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_keeper_of_the_bestiary.task"
+          ]
+        },
+        "achievement_rider_of_every_beast": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Stable, Results on change"
+            },
+            "Count test": {
+              "raw": "Count distinct `mount_used_id` values on committed level 10 Clear receipts across all lands. Include the starting Destrier. Replays work; the same ridden mount never adds twice. Ignore `mount_awarded_id`."
+            },
+            "Reward ID": {
+              "raw": "armour_gravewarden"
+            },
+            "Shown name": {
+              "raw": "Rider of Every Beast"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "9 ridden mount IDs from the Stable roster",
+              "unitInValue": "ridden mount IDs from the Stable roster",
+              "value": 9
+            }
+          },
+          "lands": [],
+          "name": "achievement_rider_of_every_beast",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_rider_of_every_beast.task"
+          ]
+        },
+        "achievement_slayer_of_hosts": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Bestiary header"
+            },
+            "Count test": {
+              "raw": "Lifetime true rider kills under G4 through the terminal tick. Boss helpers, scripted clears and escapes do not add."
+            },
+            "Reward ID": {
+              "raw": "dye_galaxy"
+            },
+            "Shown name": {
+              "raw": "Slayer of Hosts"
+            },
+            "Target and unit": {
+              "raw": "`achievement_kill_total`, 250,000 kills"
+            }
+          },
+          "lands": [],
+          "name": "achievement_slayer_of_hosts",
+          "settings": [
+            "achievement_kill_total"
+          ],
+          "textKeys": [
+            "achievement.achievement_slayer_of_hosts.task"
+          ]
+        },
+        "achievement_unbroken_oath": {
+          "cells": {
+            "Also show count on": {
+              "raw": "World map lord banners, Results on change"
+            },
+            "Count test": {
+              "raw": "Count different lord body IDs beaten on a Clear receipt with zero Revive uses in that run. Buying the permanent Revive does not count as use. In the store build from version 1.1, a rise by an ad counts as a use (LR513 S13; `STORES.md` section 11)."
+            },
+            "Reward ID": {
+              "raw": "dye_obsidian_ember"
+            },
+            "Shown name": {
+              "raw": "Unbroken Oath"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "8 lord IDs",
+              "unitInValue": "lord IDs",
+              "value": 8
+            }
+          },
+          "lands": [],
+          "name": "achievement_unbroken_oath",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_unbroken_oath.task"
+          ]
+        },
+        "achievement_unscathed": {
+          "cells": {
+            "Also show count on": {
+              "raw": "Pause shows hits this run, Results on change"
+            },
+            "Count test": {
+              "raw": "At least one Clear receipt with zero hits taken in that run, per Systems. Iron Bulwark's blocked hit is not a hit."
+            },
+            "Reward ID": {
+              "raw": "armour_winged_helm"
+            },
+            "Shown name": {
+              "raw": "Unscathed"
+            },
+            "Target and unit": {
+              "kind": "number",
+              "raw": "1 qualifying clear",
+              "unitInValue": "qualifying clear",
+              "value": 1
+            }
+          },
+          "lands": [],
+          "name": "achievement_unscathed",
+          "settings": [],
+          "textKeys": [
+            "achievement.achievement_unscathed.task"
+          ]
+        }
+      }
+    },
+    "landLessons": {
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "header": [
+        "Land rule",
+        "Level 1 lesson",
+        "Level 2 lesson",
+        "Level 3 lesson",
+        "What the rider learns"
+      ],
+      "heading": [
+        "What changes from one land to the next"
+      ],
+      "idRule": "the land's code the first cell opens with",
+      "order": [
+        "LA1",
+        "LA2",
+        "LA3",
+        "LA4",
+        "LA5",
+        "LA6",
+        "LA7",
+        "LA8"
+      ],
+      "rows": {
+        "LA1": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Swarmer, then Flanker"
+            },
+            "Level 2 lesson": {
+              "raw": "Heavy, then Skirmisher"
+            },
+            "Level 3 lesson": {
+              "raw": "Sapper, then Charger"
+            },
+            "What the rider learns": {
+              "raw": "Read pursuit, a wind-up, an advancing lane and one hit at a time (LR467 (8)). No local modifier."
+            }
+          },
+          "lands": [
+            "LA1"
+          ],
+          "name": "LA1: plain roles",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA2": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Briar Thrall"
+            },
+            "Level 2 lesson": {
+              "raw": "Thorn Archer"
+            },
+            "Level 3 lesson": {
+              "raw": "Bramble Pod"
+            },
+            "What the rider learns": {
+              "raw": "A visible root patch costs speed, not health. Pick a clean path back."
+            }
+          },
+          "lands": [
+            "LA2"
+          ],
+          "name": "LA2: Briar Snags",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA3": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Marsh Leech"
+            },
+            "Level 2 lesson": {
+              "raw": "Venom Toad"
+            },
+            "Level 3 lesson": {
+              "raw": "Bloat Corpse"
+            },
+            "What the rider learns": {
+              "raw": "A direct hit can leave a second separately warned patch. Cross neither rim until it is gone."
+            }
+          },
+          "lands": [
+            "LA3"
+          ],
+          "name": "LA3: Lingering Bile",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA4": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Jackal Raider"
+            },
+            "Level 2 lesson": {
+              "raw": "Sandstone Golem"
+            },
+            "Level 3 lesson": {
+              "raw": "Dune Scorpion"
+            },
+            "What the rider learns": {
+              "raw": "The broken tan line becomes a short solid barrier. Ride around a tip or put it between you and a bolt."
+            }
+          },
+          "lands": [
+            "LA4"
+          ],
+          "name": "LA4: Sand Ridges",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA5": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Snow Stalker"
+            },
+            "Level 2 lesson": {
+              "raw": "Rime Javelineer"
+            },
+            "Level 3 lesson": {
+              "raw": "Shatter Wisp"
+            },
+            "What the rider learns": {
+              "raw": "Keep a diagonal exit from the endpoint after the first attack passes."
+            }
+          },
+          "lands": [
+            "LA5"
+          ],
+          "name": "LA5: Shatter Shards",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA6": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Hellhound"
+            },
+            "Level 2 lesson": {
+              "raw": "Obsidian Knight"
+            },
+            "Level 3 lesson": {
+              "raw": "Iron Juggernaut"
+            },
+            "What the rider learns": {
+              "raw": "Kill, ride past, then come back for gems after the distinct ember beat."
+            }
+          },
+          "lands": [
+            "LA6"
+          ],
+          "name": "LA6: Cinder Fall",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA7": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Gloam Hound"
+            },
+            "Level 2 lesson": {
+              "raw": "Will-o'-Wisp"
+            },
+            "Level 3 lesson": {
+              "raw": "Glamour Changeling"
+            },
+            "What the rider learns": {
+              "raw": "Hit or ride through the shadowless copy, or keep it and the carrier on the same side. If the carrier steps to it, read the full warning from the new origin."
+            }
+          },
+          "lands": [
+            "LA7"
+          ],
+          "name": "LA7: Fae Glamour",
+          "settings": [],
+          "textKeys": []
+        },
+        "LA8": {
+          "cells": {
+            "Level 1 lesson": {
+              "raw": "Marble Acolyte"
+            },
+            "Level 2 lesson": {
+              "raw": "Choir Cantor"
+            },
+            "Level 3 lesson": {
+              "raw": "Dawn Lancer"
+            },
+            "What the rider learns": {
+              "raw": "Read straight files, cardinal shots and independent parallel charge warnings as a grid with gaps."
+            }
+          },
+          "lands": [
+            "LA8"
+          ],
+          "name": "LA8: Geometric Formation",
+          "settings": [],
+          "textKeys": []
+        }
+      }
+    },
+    "landPages": {
+      "file": "game-plan/SCREENS-menus.md",
+      "header": [
+        "Land page",
+        "Rule to name",
+        "Teaching enemies in Levels 1, 2 and 3",
+        "Short lesson the page should make clear"
+      ],
+      "heading": [
+        "Codex and Achievements",
+        "Bestiary land pages, lords and elites"
+      ],
+      "idRule": "the words of the first cell before a bracket, a comma, a colon or a slash, in small letters with \"_\" between",
+      "order": [
+        "borderland_keep",
+        "blackwood_weald",
+        "blighted_mire",
+        "scorched_wastes",
+        "frostpeak_pass",
+        "ashen_citadel",
+        "gloaming_glade",
+        "highdawn_terrace"
+      ],
+      "rows": {
+        "ashen_citadel": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Cinder Fall"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "Ride past the fall and return for gems after the separate ember warning."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Hellhound, Obsidian Knight, Iron Juggernaut"
+            }
+          },
+          "lands": [],
+          "name": "Ashen Citadel",
+          "settings": [],
+          "textKeys": []
+        },
+        "blackwood_weald": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Briar Snags"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "The marked roots slow the rider without doing damage; keep a clear path out."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Briar Thrall, Thorn Archer, Bramble Pod"
+            }
+          },
+          "lands": [],
+          "name": "Blackwood Weald",
+          "settings": [],
+          "textKeys": []
+        },
+        "blighted_mire": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Lingering Bile"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "An attack can leave a second, separately warned patch; watch both boundaries."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Marsh Leech, Venom Toad, Bloat Corpse"
+            }
+          },
+          "lands": [],
+          "name": "Blighted Mire",
+          "settings": [],
+          "textKeys": []
+        },
+        "borderland_keep": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Plain roles"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "This land teaches the base enemies. It has no local rule."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Base enemy lessons only"
+            }
+          },
+          "lands": [],
+          "name": "Borderland Keep",
+          "settings": [],
+          "textKeys": []
+        },
+        "frostpeak_pass": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Shatter Shards"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "Leave an angled exit after the first attack passes; shards can follow."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Snow Stalker, Rime Javelineer, Shatter Wisp"
+            }
+          },
+          "lands": [],
+          "name": "Frostpeak Pass",
+          "settings": [],
+          "textKeys": []
+        },
+        "gloaming_glade": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Fae Glamour"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "A carrier can step through to a standing copy, then telegraph from its real new position. Dissolve the copy with a hit or ride through it, or circle to keep both on one side (LR55)."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Gloam Hound, Will-o'-Wisp, Glamour Changeling"
+            }
+          },
+          "lands": [],
+          "name": "Gloaming Glade",
+          "settings": [],
+          "textKeys": []
+        },
+        "highdawn_terrace": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Geometric Formation"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "Read the lanes and gaps between straight files and separate charges."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Marble Acolyte, Choir Cantor, Dawn Lancer"
+            }
+          },
+          "lands": [],
+          "name": "Highdawn Terrace",
+          "settings": [],
+          "textKeys": []
+        },
+        "scorched_wastes": {
+          "cells": {
+            "Rule to name": {
+              "raw": "Sand Ridges"
+            },
+            "Short lesson the page should make clear": {
+              "raw": "Certain strikes raise a warned ridge. Ride around an end or put it between the rider and a bolt."
+            },
+            "Teaching enemies in Levels 1, 2 and 3": {
+              "raw": "Jackal Raider, Sandstone Golem, Dune Scorpion"
+            }
+          },
+          "lands": [],
+          "name": "Scorched Wastes",
+          "settings": [],
+          "textKeys": []
+        }
+      }
+    },
+    "lessons": {
+      "file": "game-plan/GAME-PLAN-text.md",
+      "header": [
+        "Key",
+        "Text",
+        "Status",
+        "Room",
+        "Fills"
+      ],
+      "heading": [
+        "4. Run HUD and captions (Screens 1 to 3, 15, 16, 19)"
+      ],
+      "idRule": "the first name in code marks of the first cell",
+      "order": [
+        "run.teach.ride",
+        "run.teach.ride_point",
+        "run.teach.first_card",
+        "run.teach.first_card_tools",
+        "run.teach.first_chest",
+        "run.teach.first_chest_collect",
+        "run.teach.first_boss",
+        "run.teach.first_boss_alt"
+      ],
+      "rows": {
+        "run.teach.first_boss": {
+          "cells": {
+            "Fills": {
+              "raw": "First boss warning; colour word follows `danger_mark_palette` (see `run.teach.first_boss_alt`)"
+            },
+            "Room": {
+              "raw": "361/11/2"
+            },
+            "Status": {
+              "raw": "PROPOSAL (Systems section 11, first boss warning)"
+            },
+            "Text": {
+              "raw": "`A boss is coming. Red marks show where and when it will strike.`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_boss",
+          "settings": [
+            "danger_mark_palette"
+          ],
+          "textKeys": [
+            "run.teach.first_boss"
+          ]
+        },
+        "run.teach.first_boss_alt": {
+          "cells": {
+            "Fills": {
+              "raw": "Used when `danger_mark_palette` is not `default`"
+            },
+            "Room": {
+              "raw": "361/11/2"
+            },
+            "Status": {
+              "raw": "PROPOSAL"
+            },
+            "Text": {
+              "raw": "`A boss is coming. The marks show where and when it will strike.`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_boss_alt",
+          "settings": [
+            "danger_mark_palette"
+          ],
+          "textKeys": [
+            "run.teach.first_boss_alt"
+          ]
+        },
+        "run.teach.first_card": {
+          "cells": {
+            "Fills": {
+              "raw": "First hand"
+            },
+            "Room": {
+              "raw": "361/12/1"
+            },
+            "Status": {
+              "raw": "PROPOSAL (exact rules I2)"
+            },
+            "Text": {
+              "raw": "`Choose a weapon or relic`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_card",
+          "settings": [],
+          "textKeys": [
+            "run.teach.first_card"
+          ]
+        },
+        "run.teach.first_card_tools": {
+          "cells": {
+            "Fills": {
+              "raw": "First hand, under the first caption"
+            },
+            "Room": {
+              "raw": "361/12/2"
+            },
+            "Status": {
+              "raw": "PROPOSAL (exact rules C1 and C5)"
+            },
+            "Text": {
+              "raw": "`Reroll, Banish and Hold use charges. Skip is free.`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_card_tools",
+          "settings": [],
+          "textKeys": [
+            "run.teach.first_card_tools"
+          ]
+        },
+        "run.teach.first_chest": {
+          "cells": {
+            "Fills": {
+              "raw": "First chest opened, on the reveal, where Skip is (LR313). Each sentence starts a line: where its two sentences do not each hold one line, each starts on a new line and breaks inside by the line rule, if the box holds the lines; this key alone, by these words, which `research/round7/compose/dk/strings.py` reads (LR512 P2C-194 (e); the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6): keep the first five words as they are"
+            },
+            "Room": {
+              "raw": "361/12/2"
+            },
+            "Status": {
+              "raw": "PROPOSAL"
+            },
+            "Text": {
+              "raw": "`Skip the show any time. The reward is the same.`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_chest",
+          "settings": [],
+          "textKeys": [
+            "run.teach.first_chest"
+          ]
+        },
+        "run.teach.first_chest_collect": {
+          "cells": {
+            "Fills": {
+              "raw": "First chest opened, on the summary before Collect (LR313)"
+            },
+            "Room": {
+              "raw": "361/12/1"
+            },
+            "Status": {
+              "raw": "PROPOSAL"
+            },
+            "Text": {
+              "raw": "`Press Collect to take it.`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.first_chest_collect",
+          "settings": [],
+          "textKeys": [
+            "run.teach.first_chest_collect"
+          ]
+        },
+        "run.teach.ride": {
+          "cells": {
+            "Fills": {
+              "raw": "Shown with the active device's icon for `teach_ride_caption_s`"
+            },
+            "Room": {
+              "raw": "361/12/1"
+            },
+            "Status": {
+              "raw": "PROPOSAL (exact rules I2)"
+            },
+            "Text": {
+              "raw": "`Hold to ride`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.ride",
+          "settings": [
+            "teach_ride_caption_s"
+          ],
+          "textKeys": [
+            "run.teach.ride"
+          ]
+        },
+        "run.teach.ride_point": {
+          "cells": {
+            "Fills": {
+              "raw": "The ride lesson's caption on the computer where the mouse steers: while `Mouse control` is `Steer` and `Hold click to steer` is off, shown with the unlit mouse in the place of `run.teach.ride` (LR491 P2C-131 (e)); nothing is held then, the mount rides toward the pointer. The phones and the iPad keep `run.teach.ride`. Room: only the computer draws it, so it is the computer's box in px, not the upright phone's (PROPOSAL of the text tools builder): MEASURED by the Lessons writer on its layout: one line in `call` Bold at 55 px, 331 px wide, at Text size 100%"
+            },
+            "Room": {
+              "raw": "331/55/1"
+            },
+            "Status": {
+              "raw": "PROPOSAL (LR512 P2C-167 (b))"
+            },
+            "Text": {
+              "raw": "`Point to ride`"
+            }
+          },
+          "lands": [],
+          "name": "run.teach.ride_point",
+          "settings": [],
+          "textKeys": [
+            "run.teach.ride_point"
+          ]
+        }
+      }
+    },
+    "mounts": {
+      "file": "game-plan/GAME-PLAN-catalogue.md",
+      "header": [
+        "ID",
+        "Shown name",
+        "Look",
+        "Picture",
+        "Opened by"
+      ],
+      "heading": [
+        "Stable"
+      ],
+      "idRule": "the first cell is the plan's own ID",
+      "order": [
+        "mount_destrier",
+        "mount_giant_boar",
+        "mount_war_wolf",
+        "mount_aurochs",
+        "mount_sabre_cat",
+        "mount_war_bear",
+        "mount_wingless_drake",
+        "mount_ninth",
+        "mount_gryphon"
+      ],
+      "parts": {
+        "systems": {
+          "file": "game-plan/GAME-PLAN-systems.md",
+          "header": [
+            "Mount",
+            "How it is won",
+            "Picture"
+          ],
+          "heading": [
+            "8. Mounts"
+          ],
+          "idRule": "the words of the first cell before a bracket, a comma, a colon or a slash, in small letters with \"_\" between"
+        }
+      },
+      "rows": {
+        "mount_aurochs": {
+          "cells": {
+            "Look": {
+              "raw": "Heavy wild ox with long curved horns."
+            },
+            "Opened by": {
+              "raw": "First clear LA3 level 10, The Drowned Baron"
+            },
+            "Picture": {
+              "raw": "MO2-2"
+            },
+            "Shown name": {
+              "raw": "Aurochs"
+            }
+          },
+          "lands": [
+            "LA3"
+          ],
+          "name": "mount_aurochs",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Drowned Baron, LA3"
+                },
+                "Picture": {
+                  "raw": "MO2-2"
+                }
+              },
+              "name": "Aurochs"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_destrier": {
+          "cells": {
+            "Look": {
+              "raw": "Chestnut warhorse in the base tack."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "MO1-1"
+            },
+            "Shown name": {
+              "raw": "Destrier"
+            }
+          },
+          "lands": [],
+          "name": "mount_destrier",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Start"
+                },
+                "Picture": {
+                  "raw": "MO1-1"
+                }
+              },
+              "name": "Destrier"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_giant_boar": {
+          "cells": {
+            "Look": {
+              "raw": "Thick-set brown boar with broad ivory tusks."
+            },
+            "Opened by": {
+              "raw": "First clear LA1 level 10, Castellan Vane"
+            },
+            "Picture": {
+              "raw": "MO7-1"
+            },
+            "Shown name": {
+              "raw": "Giant Boar"
+            }
+          },
+          "lands": [
+            "LA1"
+          ],
+          "name": "mount_giant_boar",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat Castellan Vane, LA1"
+                },
+                "Picture": {
+                  "raw": "MO7-1"
+                }
+              },
+              "name": "Giant Boar"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_gryphon": {
+          "cells": {
+            "Look": {
+              "raw": "Pale-grey gryphon, riding on the ground with folded wings."
+            },
+            "Opened by": {
+              "raw": "First clear LA8 level 10, The Dawn Archon"
+            },
+            "Picture": {
+              "raw": "MO12-3"
+            },
+            "Shown name": {
+              "raw": "Gryphon"
+            }
+          },
+          "lands": [
+            "LA8"
+          ],
+          "name": "mount_gryphon",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Dawn Archon, LA8"
+                },
+                "Picture": {
+                  "raw": "MO12-3"
+                }
+              },
+              "name": "Gryphon, pale grey"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_ninth": {
+          "cells": {
+            "Look": {
+              "raw": "Ivory-white hart with wide branching pale antlers."
+            },
+            "Opened by": {
+              "raw": "First clear LA7 level 10, The Gloaming Queen"
+            },
+            "Picture": {
+              "raw": "MO15-1 (the working picture, LR233; the second take is MO16-1 and the pick is Brandon's, LR225 (3))"
+            },
+            "Shown name": {
+              "raw": "White Hart"
+            }
+          },
+          "lands": [
+            "LA7"
+          ],
+          "name": "mount_ninth",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Gloaming Queen, LA7"
+                },
+                "Picture": {
+                  "raw": "MO15-1, the working picture (LR233); the second take, `MO16-1`, is drawn and replaces it only if Brandon picks it (LR225 (3)); the six clear places are in section 7 (LR111)"
+                }
+              },
+              "name": "White Hart (working name)"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_sabre_cat": {
+          "cells": {
+            "Look": {
+              "raw": "Spotted cat with long pale sabres."
+            },
+            "Opened by": {
+              "raw": "First clear LA4 level 10, Pharaoh of Dust"
+            },
+            "Picture": {
+              "raw": "MO9-3"
+            },
+            "Shown name": {
+              "raw": "Sabre Cat"
+            }
+          },
+          "lands": [
+            "LA4"
+          ],
+          "name": "mount_sabre_cat",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Pharaoh of Dust, LA4"
+                },
+                "Picture": {
+                  "raw": "MO9-3"
+                }
+              },
+              "name": "Sabre Cat"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_war_bear": {
+          "cells": {
+            "Look": {
+              "raw": "Ivory-white bear with heavy shoulders."
+            },
+            "Opened by": {
+              "raw": "First clear LA5 level 10, The Winter Sovereign"
+            },
+            "Picture": {
+              "raw": "MO5-3"
+            },
+            "Shown name": {
+              "raw": "War Bear"
+            }
+          },
+          "lands": [
+            "LA5"
+          ],
+          "name": "mount_war_bear",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Winter Sovereign, LA5"
+                },
+                "Picture": {
+                  "raw": "MO5-3"
+                }
+              },
+              "name": "War Bear, ivory"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_war_wolf": {
+          "cells": {
+            "Look": {
+              "raw": "Broad-chested grey-brown war wolf."
+            },
+            "Opened by": {
+              "raw": "First clear LA2 level 10, The Horned Warden"
+            },
+            "Picture": {
+              "raw": "MO4-1"
+            },
+            "Shown name": {
+              "raw": "War Wolf"
+            }
+          },
+          "lands": [
+            "LA2"
+          ],
+          "name": "mount_war_wolf",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Horned Warden, LA2"
+                },
+                "Picture": {
+                  "raw": "MO4-1"
+                }
+              },
+              "name": "War Wolf (working name)"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        },
+        "mount_wingless_drake": {
+          "cells": {
+            "Look": {
+              "raw": "Grounded drake in ember red."
+            },
+            "Opened by": {
+              "raw": "First clear LA6 level 10, The Ashen Monarch"
+            },
+            "Picture": {
+              "raw": "MO14-2"
+            },
+            "Shown name": {
+              "raw": "Wingless Drake"
+            }
+          },
+          "lands": [
+            "LA6"
+          ],
+          "name": "mount_wingless_drake",
+          "parts": {
+            "systems": {
+              "cells": {
+                "How it is won": {
+                  "raw": "Beat the Ashen Monarch, LA6"
+                },
+                "Picture": {
+                  "raw": "MO14-2"
+                }
+              },
+              "name": "Wingless Drake, ember red"
+            }
+          },
+          "settings": [],
+          "textKeys": []
+        }
+      }
+    },
+    "mutations": {
+      "bullets": [
+        "Stage 1: a weapon of that element is carried.",
+        "Stage 2: that weapon reaches rank 3.",
+        "Stage 3: it evolves.",
+        "The highest weapon of the element counts. A fused weapon counts as stage 3 for both parents' elements.",
+        "Stages never go back down during a run. A new stage shows with a short glow on the mount and a line on the card."
+      ],
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "header": [
+        "Line",
+        "Stage 1",
+        "Stage 2",
+        "Stage 3"
+      ],
+      "heading": [
+        "7. Mount mutations",
+        "The six lines"
+      ],
+      "idRule": "the first word of the first cell, in small letters",
+      "order": [
+        "fire",
+        "storm",
+        "steel",
+        "blight",
+        "frost",
+        "holy"
+      ],
+      "parts": {
+        "places": {
+          "file": "game-plan/GAME-PLAN-systems.md",
+          "header": [
+            "Line",
+            "Its place and clearance"
+          ],
+          "heading": [
+            "7. Mount mutations",
+            "Six places on every mount"
+          ],
+          "idRule": "the first word of the first cell, in small letters"
+        }
+      },
+      "rows": {
+        "blight": {
+          "cells": {},
+          "lands": [],
+          "name": "Blight, skin (MU7)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Bare coat between the cloth hem and the knees and hocks, not on tack, wings or rider: at least `0.06 B²` in total, with one piece at least `0.12 B × 0.08 B`. Blight is a change of the coat itself, so it is tested by how much coat shows. The whole existing coat may change, but this much must stay visible after Steel and Holy are layered; avoid Storm's ridge and tail."
+                }
+              },
+              "name": "Blight"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_blight_blight_veins",
+              "name": "Blight Veins",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_blight_blight_veins.name",
+                "card.mutation.mutation_blight_blight_veins.line"
+              ],
+              "words": "dark patches, faint green veins; foes touching the mount get Rot."
+            },
+            {
+              "id": "mutation_blight_plague_hide",
+              "name": "Plague Hide",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_blight_plague_hide.name",
+                "card.mutation.mutation_blight_plague_hide.line"
+              ],
+              "words": "ashen grey-green coat, glowing veins; a rot puff when hit."
+            },
+            {
+              "id": "mutation_blight_blightborn",
+              "name": "Blightborn",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_blight_blightborn.name",
+                "card.mutation.mutation_blight_blightborn.line"
+              ],
+              "words": "bark-cracked hide, green eyes; foes dying with Rot burst and spread it."
+            }
+          ]
+        },
+        "fire": {
+          "cells": {},
+          "lands": [],
+          "name": "Fire, hooves (MU5)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Lower legs, paws/hooves and ground behind. Keep the two nearer limb ends separately traceable, with at least `0.12 B` distal length each clear of armour and cloth; do not mask the other feet where the pose shows them. Reserve a clear ground lane `0.35 B` to the rear along the foot plane; a tail or cape may cross above it but not at the trail anchor."
+                }
+              },
+              "name": "Fire"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_fire_ember_hooves",
+              "name": "Ember Hooves",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_fire_ember_hooves.name",
+                "card.mutation.mutation_fire_ember_hooves.line"
+              ],
+              "words": "embers at the hooves, short flame trail; foes crossing it take Burn."
+            },
+            {
+              "id": "mutation_fire_blazing_hooves",
+              "name": "Blazing Hooves",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_fire_blazing_hooves.name",
+                "card.mutation.mutation_fire_blazing_hooves.line"
+              ],
+              "words": "burning hooves, longer trail, more Burn."
+            },
+            {
+              "id": "mutation_fire_scorched_earth",
+              "name": "Scorched Earth",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_fire_scorched_earth.name",
+                "card.mutation.mutation_fire_scorched_earth.line"
+              ],
+              "words": "legs in flame to the knee, wide trail of scorched ground that lasts longer."
+            }
+          ]
+        },
+        "frost": {
+          "cells": {},
+          "lands": [],
+          "name": "Frost, head and breath (MU6)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Muzzle, brow and forward breath. Keep `0.12 B` of visible muzzle/cheek and a clear `0.14 B × 0.10 B` pocket immediately forward/above the brow, separate from the lance, antler beams and Holy. The muzzle projects at least `0.25 B` of open breath direction ahead; no weapon tip, tack or body crosses that lane. Frost may coat existing horns/antlers (no second pair); the crown must still show as a separate attachment."
+                }
+              },
+              "name": "Frost"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_frost_frost_breath",
+              "name": "Frost Breath",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_frost_frost_breath.name",
+                "card.mutation.mutation_frost_frost_breath.line"
+              ],
+              "words": "frosted muzzle; a short cold breath cone ahead now and then, Chill."
+            },
+            {
+              "id": "mutation_frost_rime_horns",
+              "name": "Rime Horns",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_frost_rime_horns.name",
+                "card.mutation.mutation_frost_rime_horns.line"
+              ],
+              "words": "ice horns and icicle beard; longer breath, stronger Chill."
+            },
+            {
+              "id": "mutation_frost_winter_crown",
+              "name": "Winter Crown",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_frost_winter_crown.name",
+                "card.mutation.mutation_frost_winter_crown.line"
+              ],
+              "words": "ice crown; long freezing breath that Freezes small foes."
+            }
+          ]
+        },
+        "holy": {
+          "cells": {},
+          "lands": [],
+          "name": "Holy, above and beside (MU6)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Leading shoulder socket and a halo place near it. Keep a `0.12 B × 0.10 B` near-side shoulder root in bare coat. Keep a halo place of `0.15 B × 0.09 B` in front of the rider, above or below the lance shaft. Holy is light drawn on top: up to a third of the halo place may lie over the mount's own neck, mane, crest or antler. None of it may lie on the rider, cape, lance tip or Frost's brow place. Allow one wing to project to each side; an occluded far root is tagged on the mount, never on the rider. On the Gryphon use its own two folded wings, not a second pair."
+                }
+              },
+              "name": "Holy"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_holy_halo",
+              "name": "Halo",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_holy_halo.name",
+                "card.mutation.mutation_holy_halo.line"
+              ],
+              "words": "thin gold halo; a small heal per kill."
+            },
+            {
+              "id": "mutation_holy_wings_of_light",
+              "name": "Wings of Light",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_holy_wings_of_light.name",
+                "card.mutation.mutation_holy_wings_of_light.line"
+              ],
+              "words": "brighter halo, small folded wings; a wing sweep beside the mount pushes small foes back."
+            },
+            {
+              "id": "mutation_holy_radiant_glory",
+              "name": "Radiant Glory",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_holy_radiant_glory.name",
+                "card.mutation.mutation_holy_radiant_glory.line"
+              ],
+              "words": "rayed halo, wide raised wings kept clear of the rider; a flash Smites the strongest foes on screen now and then."
+            }
+          ]
+        },
+        "steel": {
+          "cells": {},
+          "lands": [],
+          "name": "Steel, armour (MU5)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Front sternum/breast and high rump/outer flank, below the cloth rim and separate from the Holy shoulder root. One clear patch at each, at least `0.14 B × 0.09 B`; armour may grow there, not cover the Blight window or Fire feet."
+                }
+              },
+              "name": "Steel"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_steel_forged_plate",
+              "name": "Forged Plate",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_steel_forged_plate.name",
+                "card.mutation.mutation_steel_forged_plate.line"
+              ],
+              "words": "chest plate; foes rammed take Bleed."
+            },
+            {
+              "id": "mutation_steel_war_barding",
+              "name": "War Barding",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_steel_war_barding.name",
+                "card.mutation.mutation_steel_war_barding.line"
+              ],
+              "words": "flank and rump plates; foes touching the mount take damage."
+            },
+            {
+              "id": "mutation_steel_ironclad",
+              "name": "Ironclad",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_steel_ironclad.name",
+                "card.mutation.mutation_steel_ironclad.line"
+              ],
+              "words": "heavy crested plates with mail; a push pulse when hit, on a cooldown."
+            }
+          ]
+        },
+        "storm": {
+          "cells": {},
+          "lands": [],
+          "name": "Storm, mane and tail (MU7)",
+          "parts": {
+            "places": {
+              "cells": {
+                "Its place and clearance": {
+                  "raw": "Rear nape, crest/ruff/bristle or back ridge, and tail. Leave one strip `0.16 B` along the natural ridge and `0.05 B` across, plus `0.06 B` of recognizable free tail length. No electricity attachment on the forehead, anatomical antlers, horn tips or saddlecloth; reserve those spaces separately."
+                }
+              },
+              "name": "Storm"
+            }
+          },
+          "settings": [],
+          "stages": [
+            {
+              "id": "mutation_storm_static_charge",
+              "name": "Static Charge",
+              "stage": 1,
+              "textKeys": [
+                "card.mutation.mutation_storm_static_charge.name",
+                "card.mutation.mutation_storm_static_charge.line"
+              ],
+              "words": "white-gold streaks, blue sparks; foes close while galloping take Shock."
+            },
+            {
+              "id": "mutation_storm_stormcrest",
+              "name": "Stormcrest",
+              "stage": 2,
+              "textKeys": [
+                "card.mutation.mutation_storm_stormcrest.name",
+                "card.mutation.mutation_storm_stormcrest.line"
+              ],
+              "words": "mane and tail white-gold and standing, arcs on the neck; an arc leaps from the mane to a near foe now and then."
+            },
+            {
+              "id": "mutation_storm_living_lightning",
+              "name": "Living Lightning",
+              "stage": 3,
+              "textKeys": [
+                "card.mutation.mutation_storm_living_lightning.name",
+                "card.mutation.mutation_storm_living_lightning.line"
+              ],
+              "words": "mane and tail turn to lightning; arcs chain between foes."
+            }
+          ]
+        }
+      },
+      "sectionSettings": [
+        "mutation_damage_cap",
+        "mutation_heal_cap_per_s",
+        "mutation_cc_cap",
+        "mutation_stage_share",
+        "kill_heal_cap_per_s"
+      ]
+    },
+    "pickups": {
+      "bullets": [
+        "Healing, horn, keg and phial drop from breakable props (PR sheets) and a few marked enemies. Setting: drop chances.",
+        "Pickups stay on the ground until taken; they never time out, so a heal can be saved for later (D12).",
+        "On an endless map nothing earned is thrown away: past a set number of gems on the field, a new gem joins the nearest large gem and adds its experience to it, as Vampire Survivors' red gem carries the overflow. Setting: gem merge count (D19).",
+        "Gems come in three tiers by size and colour (D19)."
+      ],
+      "file": "game-plan/GAME-PLAN-systems.md",
+      "header": [
+        "Pickup",
+        "What it does",
+        "Picture"
+      ],
+      "heading": [
+        "3. The knight",
+        "Pickups (PROPOSAL names)"
+      ],
+      "idRule": "the words of the first cell before a bracket, a comma, a colon or a slash, in small letters with \"_\" between",
+      "order": [
+        "experience_gem",
+        "gold_coin",
+        "roast_haunch",
+        "rallying_horn",
+        "powder_keg",
+        "stillwater_phial",
+        "chest",
+        "war_chest"
+      ],
+      "rows": {
+        "chest": {
+          "cells": {
+            "Picture": {
+              "raw": "PA4"
+            },
+            "What it does": {
+              "raw": "Opens the chest screen"
+            }
+          },
+          "lands": [],
+          "name": "Chest",
+          "settings": [],
+          "textKeys": []
+        },
+        "experience_gem": {
+          "cells": {
+            "Picture": {
+              "raw": "PA3"
+            },
+            "What it does": {
+              "raw": "Experience; size by tier"
+            }
+          },
+          "lands": [],
+          "name": "Experience gem, small, middle, large",
+          "settings": [],
+          "textKeys": []
+        },
+        "gold_coin": {
+          "cells": {
+            "Picture": {
+              "raw": "PA4"
+            },
+            "What it does": {
+              "raw": "Gold"
+            }
+          },
+          "lands": [],
+          "name": "Gold coin, gold pouch",
+          "settings": [],
+          "textKeys": []
+        },
+        "powder_keg": {
+          "cells": {
+            "Picture": {
+              "raw": "PA4"
+            },
+            "What it does": {
+              "raw": "Kills ordinary enemies on screen; bosses and elites take a hit"
+            }
+          },
+          "lands": [],
+          "name": "Powder Keg",
+          "settings": [],
+          "textKeys": []
+        },
+        "rallying_horn": {
+          "cells": {
+            "Picture": {
+              "raw": "PA4"
+            },
+            "What it does": {
+              "raw": "Pulls every gem on screen to the knight"
+            }
+          },
+          "lands": [],
+          "name": "Rallying Horn",
+          "settings": [],
+          "textKeys": []
+        },
+        "roast_haunch": {
+          "cells": {
+            "Picture": {
+              "raw": "PA4"
+            },
+            "What it does": {
+              "raw": "Gives back a set amount of health (`food_heal`)"
+            }
+          },
+          "lands": [],
+          "name": "Roast Haunch",
+          "settings": [
+            "food_heal"
+          ],
+          "textKeys": []
+        },
+        "stillwater_phial": {
+          "cells": {
+            "Picture": {
+              "raw": "to be drawn"
+            },
+            "What it does": {
+              "raw": "Freezes ordinary enemies on screen for a short time (setting); bosses and lords slow only"
+            }
+          },
+          "lands": [],
+          "name": "Stillwater Phial",
+          "settings": [],
+          "textKeys": []
+        },
+        "war_chest": {
+          "cells": {
+            "Picture": {
+              "raw": "to be drawn"
+            },
+            "What it does": {
+              "raw": "Dropped by a caught Runner boss; rich in gold"
+            }
+          },
+          "lands": [],
+          "name": "War chest",
+          "settings": [],
+          "textKeys": []
+        }
+      }
+    },
+    "statuses": {
+      "file": "game-plan/BALANCE-build.md",
+      "header": [
+        "Status",
+        "Settings and start values",
+        "Full application on a regular",
+        "Damage check, before other bonuses"
+      ],
+      "heading": [
+        "Statuses and crowd control"
+      ],
+      "idRule": "the first word of the first cell, in small letters",
+      "order": [
+        "bleed",
+        "burn",
+        "chill",
+        "shock",
+        "smite",
+        "rot"
+      ],
+      "parts": {
+        "systems": {
+          "file": "game-plan/GAME-PLAN-systems.md",
+          "header": [
+            "Status",
+            "Element",
+            "What it does",
+            "Applied by, and from which rank",
+            "How long",
+            "How it stacks",
+            "Elites, bosses, lords",
+            "Icon"
+          ],
+          "heading": [
+            "4. Weapons",
+            "Status effects (PROPOSAL, D46)"
+          ],
+          "idRule": "the first word of the first cell, in small letters"
+        }
+      },
+      "rows": {
+        "bleed": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "One isolated stack deals 12% of its hit basis; 9 DPS with one 9 HP application per s produces 1.08 DPS steady, 10.7% of total."
+            },
+            "Full application on a regular": {
+              "raw": "Append independently. At full count replace the stack earliest to expire, ties oldest. New entries first tick after `status_dot_tick_s` and tick at expiry before ending."
+            },
+            "Settings and start values": {
+              "raw": "`status_bleed_s` = 3.0 s; `status_bleed_max_stacks` = 3; `status_bleed_dps_share` = 0.04 of its source basis per s per stack"
+            }
+          },
+          "lands": [],
+          "name": "Bleed",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Greatsword rank 1; Iron Snares rank 1; Aegis of the Last Keep; Steel mutation stage 1 (foes rammed)"
+                },
+                "Element": {
+                  "raw": "Steel"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "Full effect"
+                },
+                "How it stacks": {
+                  "raw": "Stacks up to `status_bleed_max_stacks`, each on its own timer"
+                },
+                "How long": {
+                  "raw": "`status_bleed_s` per stack"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a falling drop"
+                },
+                "What it does": {
+                  "raw": "Damage over time"
+                }
+              },
+              "name": "Bleed"
+            }
+          },
+          "settings": [
+            "status_bleed_s",
+            "status_bleed_max_stacks",
+            "status_bleed_dps_share",
+            "status_dot_tick_s"
+          ],
+          "textKeys": []
+        },
+        "burn": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "One isolated application adds 18% of its hit basis; 6 HP on a 2 s period keeps Burn up for 0.36 DPS on top of 3 DPS, 10.7% of total."
+            },
+            "Full application on a regular": {
+              "raw": "One stack. A new Burn renews the timer without resetting the tick cadence. Preserve the strongest unexpired snapshot; for same strength prefer a weapon to a mutation, then older source. A weaker renewal cannot erase a stronger Burn, and its strength cannot persist past its own timer."
+            },
+            "Settings and start values": {
+              "raw": "`status_burn_s` = 3.0 s; `status_burn_dps_share` = 0.06 of source basis per s"
+            }
+          },
+          "lands": [],
+          "name": "Burn",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Fireball rank 3; Cinder Hatchets rank 3; Pyre of Kings; Comet Flail; Frostfire Maelstrom; Fire mutation stage 1 (trail)"
+                },
+                "Element": {
+                  "raw": "Fire"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "Full effect"
+                },
+                "How it stacks": {
+                  "raw": "One stack; a new hit renews it"
+                },
+                "How long": {
+                  "raw": "`status_burn_s`, renewed by each new hit"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a flame"
+                },
+                "What it does": {
+                  "raw": "Damage over time; a foe that dies burning shows the Fire death (FX4)"
+                }
+              },
+              "name": "Burn"
+            }
+          },
+          "settings": [
+            "status_burn_s",
+            "status_burn_dps_share"
+          ],
+          "textKeys": []
+        },
+        "chill": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "Zero direct DPS from Chill/Freeze. Two Chill stacks give 24% slow; the honest gain is a larger safe opening, not assumed damage."
+            },
+            "Full application on a regular": {
+              "raw": "Chill stacks independently; consume all on Freeze. Direct Freeze is eligible without Chill but respects the same immunity. During Freeze do not apply Chill; during immunity existing Chill works, with a 2-stack max and newest replacing earliest expiry. The frozen enemy can still take hits. See the clock and mark rules below."
+            },
+            "Settings and start values": {
+              "raw": "`status_chill_s` = 2.5 s per stack; `status_chill_slow_per_stack` = 0.12 move-speed loss; `status_chill_stacks_to_freeze` = 3; `status_freeze_s` = 0.75 s; `status_freeze_immunity_s` = 4.0 s after thaw"
+            }
+          },
+          "lands": [],
+          "name": "Chill / Freeze",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Chill: Longbow rank 1, Frost Horn rank 1, Rime Glaive rank 3, Frost mutation stages 1 and 2. Freeze outright: Bow of the Long Winter, Horn of the Long Winter, Frostfire Maelstrom, Winter Crown (small foes), Stillwater Phial"
+                },
+                "Element": {
+                  "raw": "Frost"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "Elites take Chill and Freeze for half the time (the recipient table in the status section of `BALANCE-build.md`). A Freeze holds a giant, boss or lord only while it walks, rests or recovers, for half the time (`boss_freeze_resistance`); during a tell or a strike it becomes a slow of its movement for that half time and the attack's timing does not change (LR67). The Phial only slows them"
+                },
+                "How it stacks": {
+                  "raw": "Chill stacks; Freeze does not"
+                },
+                "How long": {
+                  "raw": "Chill `status_chill_s` per stack; Freeze `status_freeze_s`, then the foe cannot be frozen again for `status_freeze_immunity_s`"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a snowflake with stack pips for Chill; an ice block over the body for Freeze"
+                },
+                "What it does": {
+                  "raw": "Chill slows per stack. At `status_chill_stacks_to_freeze` stacks the foe Freezes: it cannot move or attack and still takes damage"
+                }
+              },
+              "name": "Chill, then Freeze"
+            }
+          },
+          "settings": [
+            "status_chill_s",
+            "status_chill_slow_per_stack",
+            "status_chill_stacks_to_freeze",
+            "status_freeze_s",
+            "status_freeze_immunity_s",
+            "boss_freeze_resistance"
+          ],
+          "textKeys": []
+        },
+        "rot": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "At full normal uptime 17 DPS becomes 18.36 DPS, 7.4% of total. Its stronger evolved 12% variant is 10.7% of total at full uptime."
+            },
+            "Full application on a regular": {
+              "raw": "One mark; each application refreshes its source expiry. All non-scripted damage gains the strongest unexpired bonus, including status ticks and mutation hits. The evolved Flail's larger weapon row replaces the normal bonus, it does not add to it. At equal strength prefer a weapon over a mutation, then the newest application. Only the winning mark is shown or charges its owner, with retained lower marks falling away at their own expiries."
+            },
+            "Settings and start values": {
+              "raw": "`status_rot_damage_taken` = 0.08 extra damage taken; `status_rot_s` = 3.0 s"
+            }
+          },
+          "lands": [],
+          "name": "Rot",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Spiked Flail rank 1; Blight Curse rank 1; Plague Mire rank 1; Blight mutation stages 1 and 3"
+                },
+                "Element": {
+                  "raw": "Blight"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "Full effect"
+                },
+                "How it stacks": {
+                  "raw": "One stack; renewed"
+                },
+                "How long": {
+                  "raw": "`status_rot_s`, renewed by each new hit"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a cracked spore"
+                },
+                "What it does": {
+                  "raw": "The foe takes more damage from every source (`status_rot_damage_taken`)"
+                }
+              },
+              "name": "Rot"
+            }
+          },
+          "settings": [
+            "status_rot_damage_taken",
+            "status_rot_s"
+          ],
+          "textKeys": []
+        },
+        "shock": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "One 8 HP hit each s, one charge consumed every other hit, adds 0.48 DPS, 5.7% of total; even full coverage adds 12% of eligible direct damage."
+            },
+            "Full application on a regular": {
+              "raw": "One charge; renew instead of adding. First landed direct weapon damage consumes the visible charge, except the hit applying it; do not consume on a miss, DoT, ward, mutation or pickup. An already-live weapon source takes attribution priority over a mutation source."
+            },
+            "Settings and start values": {
+              "raw": "`status_shock_bonus` = 0.12 of the next eligible weapon hit; `status_shock_s` = 2.0 s"
+            }
+          },
+          "lands": [],
+          "name": "Shock",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Thunder Bell rank 3; Storm Falcons rank 3; Wyrd Stones; Doom Bell; Storm Eagles; Stormward Snares; Storm mutation stage 1"
+                },
+                "Element": {
+                  "raw": "Storm"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "Full effect"
+                },
+                "How it stacks": {
+                  "raw": "One charge; a new Shock renews it"
+                },
+                "How long": {
+                  "raw": "Until used, or `status_shock_s`"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a spark"
+                },
+                "What it does": {
+                  "raw": "The next hit from any weapon deals extra damage (`status_shock_bonus`), then the Shock ends"
+                }
+              },
+              "name": "Shock"
+            }
+          },
+          "settings": [
+            "status_shock_bonus",
+            "status_shock_s"
+          ],
+          "textKeys": []
+        },
+        "smite": {
+          "cells": {
+            "Damage check, before other bonuses": {
+              "raw": "At most +12% of qualifying direct base, 10.7% of total in a fully marked single-target sequence."
+            },
+            "Full application on a regular": {
+              "raw": "Flag of this hit, not a debuff. Normal hits on ordinary foes. Elites, giants, bosses and lords all qualify. An ordinary helper does not inherit its caller's class."
+            },
+            "Settings and start values": {
+              "raw": "`status_smite_bonus` = 0.12 of its qualifying hit"
+            }
+          },
+          "lands": [],
+          "name": "Smite",
+          "parts": {
+            "systems": {
+              "cells": {
+                "Applied by, and from which rank": {
+                  "raw": "Knight's Lance couched hits rank 3; Censer rank 3; Saint's Ray rank 3; Cathedral of Dawn; Holy mutation stage 3"
+                },
+                "Element": {
+                  "raw": "Holy"
+                },
+                "Elites, bosses, lords": {
+                  "raw": "This is what it is for"
+                },
+                "How it stacks": {
+                  "raw": "Does not stack"
+                },
+                "How long": {
+                  "raw": "On the hit only"
+                },
+                "Icon": {
+                  "raw": "To be drawn: a short burst of rays at the hit"
+                },
+                "What it does": {
+                  "raw": "That hit deals extra damage to an elite, boss or lord (`status_smite_bonus`); ordinary foes take the plain hit"
+                }
+              },
+              "name": "Smite"
+            }
+          },
+          "settings": [
+            "status_smite_bonus"
+          ],
+          "textKeys": []
+        }
+      }
+    },
+    "store": {
+      "file": "game-plan/GAME-PLAN-catalogue.md",
+      "groups": [
+        "Weapons",
+        "Armour",
+        "Dyes",
+        "Banners",
+        "Card Frames",
+        "Horse Cloth"
+      ],
+      "header": [
+        "ID",
+        "Shown name",
+        "Look",
+        "Picture",
+        "Opened by",
+        "Price (gold)"
+      ],
+      "heading": [
+        "Store and Outfitter"
+      ],
+      "idRule": "the first cell is the plan's own ID",
+      "order": [
+        "greatsword",
+        "knight_lance",
+        "spiked_flail",
+        "longbow",
+        "pyre_nova",
+        "rune_stones",
+        "iron_snares",
+        "plague_mire",
+        "cinder_hatchets",
+        "rime_glaive",
+        "saints_ray",
+        "storm_falcons",
+        "armour_default",
+        "armour_borderland_keep",
+        "armour_blackwood_weald",
+        "armour_blighted_mire",
+        "armour_scorched_wastes",
+        "armour_frostpeak_pass",
+        "armour_ashen_citadel",
+        "armour_fae_court",
+        "armour_winged_lancer",
+        "armour_tourney_champion",
+        "armour_lion_knight",
+        "armour_raven_knight",
+        "armour_old_legion",
+        "armour_winged_helm",
+        "armour_crown_of_swords",
+        "armour_crowned_marshal",
+        "armour_dragonslayer",
+        "armour_sunward_paladin",
+        "armour_gravewarden",
+        "dye_default",
+        "dye_steel",
+        "dye_fire",
+        "dye_frost",
+        "dye_storm",
+        "dye_holy",
+        "dye_blight",
+        "dye_azure_and_gold",
+        "dye_forest_green_and_silver",
+        "dye_sand_and_turquoise",
+        "dye_royal_purple_and_silver",
+        "dye_tarnished",
+        "dye_gilded",
+        "dye_blackened",
+        "dye_pale_bone",
+        "dye_yellow_and_black",
+        "dye_black_and_white",
+        "dye_verdigris_copper",
+        "dye_damascus_steel",
+        "dye_hammered_bronze",
+        "dye_weathered_stone",
+        "dye_galaxy",
+        "dye_many_coloured",
+        "dye_obsidian_ember",
+        "banner_default",
+        "banner_charging_boar",
+        "banner_white_tower",
+        "banner_silver_crescent",
+        "banner_black_raven",
+        "banner_golden_stag",
+        "banner_silver_wolf",
+        "banner_upright_bear",
+        "banner_gold_key",
+        "banner_smiths_anvil",
+        "banner_broad_oak",
+        "banner_white_horseshoe",
+        "banner_coiled_serpent",
+        "card_frame_default",
+        "card_frame_riveted_iron",
+        "card_frame_carved_oak",
+        "card_frame_gold_filigree",
+        "card_frame_castle_stone",
+        "card_frame_stitched_leather",
+        "card_frame_antler_bone",
+        "horse_cloth_crimson_sunbursts",
+        "horse_cloth_midnight_chevrons",
+        "horse_cloth_pine_leaves",
+        "horse_cloth_amber_steps",
+        "horse_cloth_ivory_loops",
+        "horse_cloth_copper_lozenges"
+      ],
+      "rows": {
+        "armour_ashen_citadel": {
+          "cells": {
+            "Look": {
+              "raw": "Blackened steel, flame spike and swept dragon-scale shoulders."
+            },
+            "Opened by": {
+              "raw": "First clear LA6 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,400",
+              "value": 1400
+            },
+            "Shown name": {
+              "raw": "Ashen Citadel"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA6"
+          ],
+          "name": "armour_ashen_citadel",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_blackwood_weald": {
+          "cells": {
+            "Look": {
+              "raw": "Dark bronze-green plate under an antler crest and oak-leaf shoulders."
+            },
+            "Opened by": {
+              "raw": "First clear LA2 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "900",
+              "value": 900
+            },
+            "Shown name": {
+              "raw": "Blackwood Weald"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA2"
+          ],
+          "name": "armour_blackwood_weald",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_blighted_mire": {
+          "cells": {
+            "Look": {
+              "raw": "Pewter kettle brim, reed tuft and trailing oilcloth."
+            },
+            "Opened by": {
+              "raw": "First clear LA3 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,000",
+              "value": 1000
+            },
+            "Shown name": {
+              "raw": "Blighted Mire"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA3"
+          ],
+          "name": "armour_blighted_mire",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_borderland_keep": {
+          "cells": {
+            "Look": {
+              "raw": "Battlement crest, square shoulders and plain gold-edged steel."
+            },
+            "Opened by": {
+              "raw": "First clear LA1 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "600",
+              "value": 600
+            },
+            "Shown name": {
+              "raw": "Borderland Keep"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA1"
+          ],
+          "name": "armour_borderland_keep",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_crown_of_swords": {
+          "cells": {
+            "Look": {
+              "raw": "Sword-blade crown, bladed shoulders and two sheathed swords."
+            },
+            "Opened by": {
+              "raw": "achievement_forge_master"
+            },
+            "Picture": {
+              "raw": "CO2-2"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Crown of Swords"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_crown_of_swords",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_crowned_marshal": {
+          "cells": {
+            "Look": {
+              "raw": "Raised gold coronet, double plume and trailing three-sun cloak."
+            },
+            "Opened by": {
+              "raw": "achievement_dawnbringer"
+            },
+            "Picture": {
+              "raw": "CO2-3"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Crowned Marshal"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_crowned_marshal",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_default": {
+          "cells": {
+            "Look": {
+              "raw": "Base steel plate, plain gold trim, crimson plume and sunburst cloak."
+            },
+            "Opened by": {
+              "raw": "Owned from start"
+            },
+            "Picture": {
+              "raw": "KN1-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Knight's Plate"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_default",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_dragonslayer": {
+          "cells": {
+            "Look": {
+              "raw": "Fossil-ivory dragon jaw with three teeth over a dark shoulder."
+            },
+            "Opened by": {
+              "raw": "achievement_all_six_ablaze"
+            },
+            "Picture": {
+              "raw": "CO10-1"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Dragonslayer"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_dragonslayer",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_fae_court": {
+          "cells": {
+            "Look": {
+              "raw": "Seed-shell helm, curled jade petal shoulders and long split cloak."
+            },
+            "Opened by": {
+              "raw": "First clear LA7 level 10"
+            },
+            "Picture": {
+              "raw": "CO9-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,500",
+              "value": 1500
+            },
+            "Shown name": {
+              "raw": "Fae Court"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA7"
+          ],
+          "name": "armour_fae_court",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_frostpeak_pass": {
+          "cells": {
+            "Look": {
+              "raw": "Pale steel fins, broad white fur shoulders and a fur-edged cloak."
+            },
+            "Opened by": {
+              "raw": "First clear LA5 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,200",
+              "value": 1200
+            },
+            "Shown name": {
+              "raw": "Frostpeak Pass"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA5"
+          ],
+          "name": "armour_frostpeak_pass",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_gravewarden": {
+          "cells": {
+            "Look": {
+              "raw": "Black hood and one box lantern hung from a crooked back pole."
+            },
+            "Opened by": {
+              "raw": "achievement_rider_of_every_beast"
+            },
+            "Picture": {
+              "raw": "CO10-3"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Gravewarden"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_gravewarden",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_lion_knight": {
+          "cells": {
+            "Look": {
+              "raw": "Broad bronze lion mask inside a blunt scalloped mane."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO9-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,300",
+              "value": 1300
+            },
+            "Shown name": {
+              "raw": "Lion Knight"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_lion_knight",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_old_legion": {
+          "cells": {
+            "Look": {
+              "raw": "Square transverse brush crest and broad overlapping pewter bands."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO9-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "800",
+              "value": 800
+            },
+            "Shown name": {
+              "raw": "Old Legion"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_old_legion",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_raven_knight": {
+          "cells": {
+            "Look": {
+              "raw": "Beaked blue-black visor, narrow stepped shoulders."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO9-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,500",
+              "value": 1500
+            },
+            "Shown name": {
+              "raw": "Raven Knight"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_raven_knight",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_scorched_wastes": {
+          "cells": {
+            "Look": {
+              "raw": "Sand-gold lamellar, high wrapped helm and sail-wide cloak."
+            },
+            "Opened by": {
+              "raw": "First clear LA4 level 10"
+            },
+            "Picture": {
+              "raw": "CO1-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,100",
+              "value": 1100
+            },
+            "Shown name": {
+              "raw": "Scorched Wastes"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA4"
+          ],
+          "name": "armour_scorched_wastes",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_sunward_paladin": {
+          "cells": {
+            "Look": {
+              "raw": "Broad linked fan of gilded sun rays behind a closed silver helm."
+            },
+            "Opened by": {
+              "raw": "achievement_bound_in_union"
+            },
+            "Picture": {
+              "raw": "CO10-2"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Sunward Paladin"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_sunward_paladin",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_tourney_champion": {
+          "cells": {
+            "Look": {
+              "raw": "Single high half-moon jousting guard with gold-and-ivory edging."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO9-1 take 2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "700",
+              "value": 700
+            },
+            "Shown name": {
+              "raw": "Tourney Champion"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_tourney_champion",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_winged_helm": {
+          "cells": {
+            "Look": {
+              "raw": "Steel helmet wings, doubled cloak and high crimson pennant."
+            },
+            "Opened by": {
+              "raw": "achievement_unscathed"
+            },
+            "Picture": {
+              "raw": "CO2-1"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Winged Helm"
+            }
+          },
+          "group": "Armour",
+          "lands": [],
+          "name": "armour_winged_helm",
+          "settings": [],
+          "textKeys": []
+        },
+        "armour_winged_lancer": {
+          "cells": {
+            "Look": {
+              "raw": "Low sallet and two banks of horizontal silver shoulder feathers."
+            },
+            "Opened by": {
+              "raw": "First clear LA8 level 10"
+            },
+            "Picture": {
+              "raw": "CO9-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,500",
+              "value": 1500
+            },
+            "Shown name": {
+              "raw": "Winged Lancer"
+            }
+          },
+          "group": "Armour",
+          "lands": [
+            "LA8"
+          ],
+          "name": "armour_winged_lancer",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_black_raven": {
+          "cells": {
+            "Look": {
+              "raw": "Spread raven over a bone-and-ochre chevron."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Black Raven"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_black_raven",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_broad_oak": {
+          "cells": {
+            "Look": {
+              "raw": "Dark green oak above pale bone and earth."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Broad Oak"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_broad_oak",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_charging_boar": {
+          "cells": {
+            "Look": {
+              "raw": "Black boar on diagonal gold and oxblood."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Charging Boar"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_charging_boar",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_coiled_serpent": {
+          "cells": {
+            "Look": {
+              "raw": "Gold snake crossing an olive-black zigzag."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Coiled Serpent"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_coiled_serpent",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_default": {
+          "cells": {
+            "Look": {
+              "raw": "Gold sunburst on crimson; use the base emblem on the same shallow swallowtail."
+            },
+            "Opened by": {
+              "raw": "Owned from start"
+            },
+            "Picture": {
+              "raw": "KN1-1 emblem; stock banner tile to draw"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Crimson Standard"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_default",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_gold_key": {
+          "cells": {
+            "Look": {
+              "raw": "Slanting gold key over deep teal and black."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Gold Key"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_gold_key",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_golden_stag": {
+          "cells": {
+            "Look": {
+              "raw": "Gold antlers below a black band on forest green."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Golden Stag"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_golden_stag",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_silver_crescent": {
+          "cells": {
+            "Look": {
+              "raw": "Upturned silver moon on midnight blue and black."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Silver Crescent"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_silver_crescent",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_silver_wolf": {
+          "cells": {
+            "Look": {
+              "raw": "Raised silver wolf above a wavy red-black seam."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Silver Wolf"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_silver_wolf",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_smiths_anvil": {
+          "cells": {
+            "Look": {
+              "raw": "Silver anvil over rust-and-charcoal quarters."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Smith's Anvil"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_smiths_anvil",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_upright_bear": {
+          "cells": {
+            "Look": {
+              "raw": "Black bear rising across ochre and rust."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Upright Bear"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_upright_bear",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_white_horseshoe": {
+          "cells": {
+            "Look": {
+              "raw": "Bone-white shoe over navy and steel stripes."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO6-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "White Horseshoe"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_white_horseshoe",
+          "settings": [],
+          "textKeys": []
+        },
+        "banner_white_tower": {
+          "cells": {
+            "Look": {
+              "raw": "Bone-white tower across slate and charcoal."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO5-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "White Tower"
+            }
+          },
+          "group": "Banners",
+          "lands": [],
+          "name": "banner_white_tower",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_antler_bone": {
+          "cells": {
+            "Look": {
+              "raw": "Pale bone strips and short dark tines above."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Antler Bone"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_antler_bone",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_carved_oak": {
+          "cells": {
+            "Look": {
+              "raw": "Leaf and acorn relief beneath iron corner straps."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Carved Oak"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_carved_oak",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_castle_stone": {
+          "cells": {
+            "Look": {
+              "raw": "Weathered masonry, mossy joints and battlements."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Castle Stone"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_castle_stone",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_default": {
+          "cells": {
+            "Look": {
+              "raw": "Clean dark border and warm gold trim from the main kit."
+            },
+            "Opened by": {
+              "raw": "Owned from start"
+            },
+            "Picture": {
+              "raw": "UI17-1 kit; updated card border to draw"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Standard Frame"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_default",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_gold_filigree": {
+          "cells": {
+            "Look": {
+              "raw": "Fine gold curls over black enamel, with amber corners."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Gold Filigree"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_gold_filigree",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_riveted_iron": {
+          "cells": {
+            "Look": {
+              "raw": "Dark plates and heavy square corner brackets."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Riveted Iron"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_riveted_iron",
+          "settings": [],
+          "textKeys": []
+        },
+        "card_frame_stitched_leather": {
+          "cells": {
+            "Look": {
+              "raw": "Tooled brown leather with brass studs and caps."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO7-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Stitched Leather"
+            }
+          },
+          "group": "Card Frames",
+          "lands": [],
+          "name": "card_frame_stitched_leather",
+          "settings": [],
+          "textKeys": []
+        },
+        "cinder_hatchets": {
+          "cells": {
+            "Look": {
+              "raw": "A fan of iron hatchets with ember edges."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA4 level 3"
+            },
+            "Picture": {
+              "raw": "WE4-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "850",
+              "value": 850
+            },
+            "Shown name": {
+              "raw": "Cinder Hatchets"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA4"
+          ],
+          "name": "cinder_hatchets",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_azure_and_gold": {
+          "cells": {
+            "Look": {
+              "raw": "Saturated azure plate and polished warm gold edging."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Azure and gold"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_azure_and_gold",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_black_and_white": {
+          "cells": {
+            "Look": {
+              "raw": "Porcelain and jet-black quarters with reversed trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Black and white dye, quartered"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_black_and_white",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_blackened": {
+          "cells": {
+            "Look": {
+              "raw": "Satin blue-black steel with pale worn edges."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO4-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Blackened finish"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_blackened",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_blight": {
+          "cells": {
+            "Look": {
+              "raw": "Chartreuse plate with bog-violet thorn trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Blight dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_blight",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_damascus_steel": {
+          "cells": {
+            "Look": {
+              "raw": "Alternating graphite and silver water-grain bands."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO12-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Patterned Damascus steel"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_damascus_steel",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_default": {
+          "cells": {
+            "Look": {
+              "raw": "Keeps the selected armour's original painted materials and trim, including base steel and gold on Knight's Plate."
+            },
+            "Opened by": {
+              "raw": "Owned from start"
+            },
+            "Picture": {
+              "raw": "KN1-1 on base; selected armour otherwise"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Original Colours"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_default",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_fire": {
+          "cells": {
+            "Look": {
+              "raw": "Burnt orange steel with gold-white edges."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Fire dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_fire",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_forest_green_and_silver": {
+          "cells": {
+            "Look": {
+              "raw": "Deep evergreen enamel with cold silver borders."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Forest green and silver"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_forest_green_and_silver",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_frost": {
+          "cells": {
+            "Look": {
+              "raw": "Ice-white plate shaded and edged in glacier cyan."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Frost dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_frost",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_galaxy": {
+          "cells": {
+            "Look": {
+              "raw": "Midnight blue enamel, a turquoise sweep and small white stars."
+            },
+            "Opened by": {
+              "raw": "achievement_slayer_of_hosts"
+            },
+            "Picture": {
+              "raw": "CO13-1 crimson cloak; CO13-2 matching cloak"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Galaxy dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_galaxy",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_gilded": {
+          "cells": {
+            "Look": {
+              "raw": "Deep yellow gold with engraved scrolls and bronze trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO4-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Gilded finish"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_gilded",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_hammered_bronze": {
+          "cells": {
+            "Look": {
+              "raw": "Dark bronze with broad shallow dents and rubbed orange edges."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO12-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Hammered bronze"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_hammered_bronze",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_holy": {
+          "cells": {
+            "Look": {
+              "raw": "Cream enamel with cream-gold rim and amber sunburst rivets."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Holy dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_holy",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_many_coloured": {
+          "cells": {
+            "Look": {
+              "raw": "Jewel-coloured plate blocks edged in black enamel."
+            },
+            "Opened by": {
+              "raw": "achievement_keeper_of_the_bestiary"
+            },
+            "Picture": {
+              "raw": "CO13-3 crimson cloak; CO13-4 matching cloak"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Many-coloured dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_many_coloured",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_obsidian_ember": {
+          "cells": {
+            "Look": {
+              "raw": "Charcoal-obsidian with narrow amber seams."
+            },
+            "Opened by": {
+              "raw": "achievement_unbroken_oath"
+            },
+            "Picture": {
+              "raw": "CO13-5 crimson cloak; CO13-6 matching cloak"
+            },
+            "Price (gold)": {
+              "raw": "None"
+            },
+            "Shown name": {
+              "raw": "Obsidian Ember dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_obsidian_ember",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_pale_bone": {
+          "cells": {
+            "Look": {
+              "raw": "Yellowed ivory grain, fine cracks and dark horn trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO4-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Pale bone finish"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_pale_bone",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_royal_purple_and_silver": {
+          "cells": {
+            "Look": {
+              "raw": "Blue-violet plate and pearl-silver edging."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Royal purple and silver"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_royal_purple_and_silver",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_sand_and_turquoise": {
+          "cells": {
+            "Look": {
+              "raw": "Matte sand-beige plate with deep turquoise trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Sand and turquoise"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_sand_and_turquoise",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_steel": {
+          "cells": {
+            "Look": {
+              "raw": "Mirror silver plate and plain silver edging."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Steel dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_steel",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_storm": {
+          "cells": {
+            "Look": {
+              "raw": "Deep indigo-blue steel with white-blue forked edging."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO3-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "250",
+              "value": 250
+            },
+            "Shown name": {
+              "raw": "Storm dye"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_storm",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_tarnished": {
+          "cells": {
+            "Look": {
+              "raw": "Pitted dark pewter, brown rust and green in old brass trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO4-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Tarnished finish"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_tarnished",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_verdigris_copper": {
+          "cells": {
+            "Look": {
+              "raw": "Aged copper with large jade oxide patches and rubbed corners."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO12-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Verdigris copper"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_verdigris_copper",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_weathered_stone": {
+          "cells": {
+            "Look": {
+              "raw": "Dry pale limestone plates, weathered veins and slate trim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO12-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Weathered stone"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_weathered_stone",
+          "settings": [],
+          "textKeys": []
+        },
+        "dye_yellow_and_black": {
+          "cells": {
+            "Look": {
+              "raw": "Matte lemon enamel with a broad black iron rim."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO11-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Yellow and black"
+            }
+          },
+          "group": "Dyes",
+          "lands": [],
+          "name": "dye_yellow_and_black",
+          "settings": [],
+          "textKeys": []
+        },
+        "greatsword": {
+          "cells": {
+            "Look": {
+              "raw": "Broad two-handed blade for alternating front cuts."
+            },
+            "Opened by": {
+              "raw": "Owned from start, starter"
+            },
+            "Picture": {
+              "raw": "WE1-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Greatsword"
+            }
+          },
+          "group": "Weapons",
+          "lands": [],
+          "name": "greatsword",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_amber_steps": {
+          "cells": {
+            "Look": {
+              "raw": "Amber ochre with a charcoal stepped border."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO8-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "300",
+              "value": 300
+            },
+            "Shown name": {
+              "raw": "Amber Steps"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_amber_steps",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_copper_lozenges": {
+          "cells": {
+            "Look": {
+              "raw": "Slate-violet folds over a matte copper diamond hem."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO8-6"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "300",
+              "value": 300
+            },
+            "Shown name": {
+              "raw": "Copper Lozenges"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_copper_lozenges",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_crimson_sunbursts": {
+          "cells": {
+            "Look": {
+              "raw": "Warm crimson with gold sunbursts and a braided scalloped hem."
+            },
+            "Opened by": {
+              "raw": "Owned from start"
+            },
+            "Picture": {
+              "raw": "CO8-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "0",
+              "value": 0
+            },
+            "Shown name": {
+              "raw": "Crimson Sunbursts"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_crimson_sunbursts",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_ivory_loops": {
+          "cells": {
+            "Look": {
+              "raw": "Warm ivory and looped deep-teal stitching."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO8-5"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "300",
+              "value": 300
+            },
+            "Shown name": {
+              "raw": "Ivory Loops"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_ivory_loops",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_midnight_chevrons": {
+          "cells": {
+            "Look": {
+              "raw": "Midnight blue with a silver band and low silver chevrons."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO8-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "300",
+              "value": 300
+            },
+            "Shown name": {
+              "raw": "Midnight Chevrons"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_midnight_chevrons",
+          "settings": [],
+          "textKeys": []
+        },
+        "horse_cloth_pine_leaves": {
+          "cells": {
+            "Look": {
+              "raw": "Pine green with a paired-leaf gold stem at the hem."
+            },
+            "Opened by": {
+              "raw": "Start"
+            },
+            "Picture": {
+              "raw": "CO8-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "300",
+              "value": 300
+            },
+            "Shown name": {
+              "raw": "Pine Leaves"
+            }
+          },
+          "group": "Horse Cloth",
+          "lands": [],
+          "name": "horse_cloth_pine_leaves",
+          "settings": [],
+          "textKeys": []
+        },
+        "iron_snares": {
+          "cells": {
+            "Look": {
+              "raw": "Toothed iron traps left in the rider's wake."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA2 level 3"
+            },
+            "Picture": {
+              "raw": "WE4-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "550",
+              "value": 550
+            },
+            "Shown name": {
+              "raw": "Iron Snares"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA2"
+          ],
+          "name": "iron_snares",
+          "settings": [],
+          "textKeys": []
+        },
+        "knight_lance": {
+          "cells": {
+            "Look": {
+              "raw": "Long steel lance with a pennon, lowered at speed."
+            },
+            "Opened by": {
+              "raw": "Start, starter"
+            },
+            "Picture": {
+              "raw": "WE1-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Knight's Lance"
+            }
+          },
+          "group": "Weapons",
+          "lands": [],
+          "name": "knight_lance",
+          "settings": [],
+          "textKeys": []
+        },
+        "longbow": {
+          "cells": {
+            "Look": {
+              "raw": "Tall wooden bow and a cold-tipped arrow."
+            },
+            "Opened by": {
+              "raw": "Start, starter"
+            },
+            "Picture": {
+              "raw": "WE1-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Longbow"
+            }
+          },
+          "group": "Weapons",
+          "lands": [],
+          "name": "longbow",
+          "settings": [],
+          "textKeys": []
+        },
+        "plague_mire": {
+          "cells": {
+            "Look": {
+              "raw": "Green-purple pools that stain the ground."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA3 level 3"
+            },
+            "Picture": {
+              "raw": "WE5-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "700",
+              "value": 700
+            },
+            "Shown name": {
+              "raw": "Plague Mire"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA3"
+          ],
+          "name": "plague_mire",
+          "settings": [],
+          "textKeys": []
+        },
+        "pyre_nova": {
+          "cells": {
+            "Look": {
+              "raw": "An expanding ring of orange fire."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA1 level 5"
+            },
+            "Picture": {
+              "raw": "WE3-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Pyre Nova"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA1"
+          ],
+          "name": "pyre_nova",
+          "settings": [],
+          "textKeys": []
+        },
+        "rime_glaive": {
+          "cells": {
+            "Look": {
+              "raw": "A curved throwing blade rimed with ice."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA5 level 3"
+            },
+            "Picture": {
+              "raw": "WE4-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,000",
+              "value": 1000
+            },
+            "Shown name": {
+              "raw": "Rime Glaive"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA5"
+          ],
+          "name": "rime_glaive",
+          "settings": [],
+          "textKeys": []
+        },
+        "rune_stones": {
+          "cells": {
+            "Look": {
+              "raw": "Chipped stones with bright storm runes."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA1 level 8"
+            },
+            "Picture": {
+              "raw": "WE3-4"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "400",
+              "value": 400
+            },
+            "Shown name": {
+              "raw": "Rune Stones"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA1"
+          ],
+          "name": "rune_stones",
+          "settings": [],
+          "textKeys": []
+        },
+        "saints_ray": {
+          "cells": {
+            "Look": {
+              "raw": "A thin gold-white beam that sweeps outward."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA6 level 3"
+            },
+            "Picture": {
+              "raw": "WE5-2"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,150",
+              "value": 1150
+            },
+            "Shown name": {
+              "raw": "Saint's Ray"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA6"
+          ],
+          "name": "saints_ray",
+          "settings": [],
+          "textKeys": []
+        },
+        "spiked_flail": {
+          "cells": {
+            "Look": {
+              "raw": "Spiked iron ball on a linked chain."
+            },
+            "Opened by": {
+              "raw": "Start, starter"
+            },
+            "Picture": {
+              "raw": "WE1-3"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "200",
+              "value": 200
+            },
+            "Shown name": {
+              "raw": "Spiked Flail"
+            }
+          },
+          "group": "Weapons",
+          "lands": [],
+          "name": "spiked_flail",
+          "settings": [],
+          "textKeys": []
+        },
+        "storm_falcons": {
+          "cells": {
+            "Look": {
+              "raw": "Spectral storm birds diving on prey."
+            },
+            "Opened by": {
+              "raw": "Reveal in LA7 level 3"
+            },
+            "Picture": {
+              "raw": "WE5-1"
+            },
+            "Price (gold)": {
+              "kind": "number",
+              "raw": "1,300",
+              "value": 1300
+            },
+            "Shown name": {
+              "raw": "Storm Falcons"
+            }
+          },
+          "group": "Weapons",
+          "lands": [
+            "LA7"
+          ],
+          "name": "storm_falcons",
+          "settings": [],
+          "textKeys": []
+        }
+      }
+    },
+    "upgradeSingles": {
+      "file": "game-plan/BALANCE.md",
+      "header": [
+        "Single purchase",
+        "Price",
+        "What it does"
+      ],
+      "heading": [
+        "2. The knight's starting numbers",
+        "Permanent upgrades"
+      ],
+      "idRule": "the first name in code marks of the first cell",
+      "order": [
+        "single_revive",
+        "single_extra_reroll",
+        "single_chest_redraw"
+      ],
+      "rows": {
+        "single_chest_redraw": {
+          "cells": {
+            "Price": {
+              "raw": "6,000, once"
+            },
+            "What it does": {
+              "raw": "Bought once and kept for good (LR21 revised, LR6): one redraw charge in every run (`chest_redraw_charges` = 1), like a Reroll, shown as Redraw (1) on the chest summary. Not one per chest. 6,000, the same as Extra Reroll, because both are now one charge a run; 8,000 was priced for a redraw on every chest (D31)."
+            }
+          },
+          "lands": [],
+          "name": "Chest redraw (`single_chest_redraw`)",
+          "settings": [
+            "single_chest_redraw",
+            "chest_redraw_charges"
+          ],
+          "textKeys": [
+            "menu.upgrades.single_chest_redraw",
+            "menu.upgrades.single_chest_redraw_desc"
+          ]
+        },
+        "single_extra_reroll": {
+          "cells": {
+            "Price": {
+              "raw": "6,000, once"
+            },
+            "What it does": {
+              "raw": "Bought once and kept for good (LR21): one more Reroll in every run."
+            }
+          },
+          "lands": [],
+          "name": "Extra Reroll (`single_extra_reroll`)",
+          "settings": [
+            "single_extra_reroll"
+          ],
+          "textKeys": [
+            "menu.upgrades.single_extra_reroll",
+            "menu.upgrades.single_extra_reroll_desc"
+          ]
+        },
+        "single_revive": {
+          "cells": {
+            "Price": {
+              "raw": "15,000, once"
+            },
+            "What it does": {
+              "raw": "Bought once and kept for good (LR21): one revive in every run, back on the field at 50% health (`revive_health`) with 2.0 s of safety (`revive_safety_s`). Never used up, never bought again. The store build's extra try by an ad (`STORES.md` section 11) is left out of every number in this file: the game is balanced as if it did not exist (LR513 S13)."
+            }
+          },
+          "lands": [],
+          "name": "Revive (`single_revive`)",
+          "settings": [
+            "single_revive",
+            "revive_health",
+            "revive_safety_s"
+          ],
+          "textKeys": [
+            "menu.upgrades.single_revive",
+            "menu.upgrades.single_revive_desc"
+          ]
+        }
+      }
+    },
+    "upgrades": {
+      "file": "game-plan/BALANCE.md",
+      "header": [
+        "Kind",
+        "Per rank",
+        "Full (rank 5)",
+        "Base price",
+        "Rank 1 to 5 prices",
+        "All 5 ranks"
+      ],
+      "heading": [
+        "2. The knight's starting numbers",
+        "Permanent upgrades"
+      ],
+      "idRule": "the first name in code marks of the first cell",
+      "order": [
+        "up_damage",
+        "up_health",
+        "up_armour",
+        "up_healing",
+        "up_attack_speed",
+        "up_area",
+        "up_mount_speed",
+        "up_pickup",
+        "up_xp",
+        "up_gold"
+      ],
+      "otherRows": [
+        {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "169,500",
+              "value": 169500
+            },
+            "Base price": {
+              "raw": ""
+            },
+            "Full (rank 5)": {
+              "raw": ""
+            },
+            "Per rank": {
+              "raw": ""
+            },
+            "Rank 1 to 5 prices": {
+              "raw": ""
+            }
+          },
+          "lands": [],
+          "name": "All 50 ranks",
+          "settings": []
+        }
+      ],
+      "rows": {
+        "up_area": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "18,000",
+              "value": 18000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,200",
+              "value": 1200
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+25%",
+              "unitInValue": "%",
+              "value": 25
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+5%",
+              "unitInValue": "%",
+              "value": 5
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "240 / 2,400 / 3,600 / 5,040 / 6,720",
+              "shape": "slashes",
+              "value": [
+                240,
+                2400,
+                3600,
+                5040,
+                6720
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Area (`up_area`)",
+          "settings": [
+            "up_area"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_area",
+            "menu.upgrades.up_area_desc"
+          ]
+        },
+        "up_armour": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "21,000",
+              "value": 21000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,400",
+              "value": 1400
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "3.0",
+              "value": 3
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "0.6 off each hit",
+              "unitInValue": "off each hit",
+              "value": 0.6
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "280 / 2,800 / 4,200 / 5,880 / 7,840",
+              "shape": "slashes",
+              "value": [
+                280,
+                2800,
+                4200,
+                5880,
+                7840
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Armour (`up_armour`)",
+          "settings": [
+            "up_armour"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_armour",
+            "menu.upgrades.up_armour_desc"
+          ]
+        },
+        "up_attack_speed": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "21,000",
+              "value": 21000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,400",
+              "value": 1400
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+15%",
+              "unitInValue": "%",
+              "value": 15
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+3%",
+              "unitInValue": "%",
+              "value": 3
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "280 / 2,800 / 4,200 / 5,880 / 7,840",
+              "shape": "slashes",
+              "value": [
+                280,
+                2800,
+                4200,
+                5880,
+                7840
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Attack speed (`up_attack_speed`)",
+          "settings": [
+            "up_attack_speed"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_attack_speed",
+            "menu.upgrades.up_attack_speed_desc"
+          ]
+        },
+        "up_damage": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "21,000",
+              "value": 21000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,400",
+              "value": 1400
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+40%",
+              "unitInValue": "%",
+              "value": 40
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+8% damage",
+              "unitInValue": "% damage",
+              "value": 8
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "280 / 2,800 / 4,200 / 5,880 / 7,840",
+              "shape": "slashes",
+              "value": [
+                280,
+                2800,
+                4200,
+                5880,
+                7840
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Damage (`up_damage`)",
+          "settings": [
+            "up_damage"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_damage",
+            "menu.upgrades.up_damage_desc"
+          ]
+        },
+        "up_gold": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "13,500",
+              "value": 13500
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "900",
+              "value": 900
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+30%",
+              "unitInValue": "%",
+              "value": 30
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+6%",
+              "unitInValue": "%",
+              "value": 6
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "180 / 1,800 / 2,700 / 3,780 / 5,040",
+              "shape": "slashes",
+              "value": [
+                180,
+                1800,
+                2700,
+                3780,
+                5040
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Gold gain (`up_gold`)",
+          "settings": [
+            "up_gold"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_gold",
+            "menu.upgrades.up_gold_desc"
+          ]
+        },
+        "up_healing": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "16,500",
+              "value": 16500
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,100",
+              "value": 1100
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+0.5 per second",
+              "unitInValue": "per second",
+              "value": 0.5
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+0.1 health per second",
+              "unitInValue": "health per second",
+              "value": 0.1
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "220 / 2,200 / 3,300 / 4,620 / 6,160",
+              "shape": "slashes",
+              "value": [
+                220,
+                2200,
+                3300,
+                4620,
+                6160
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Healing (`up_healing`)",
+          "settings": [
+            "up_healing"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_healing",
+            "menu.upgrades.up_healing_desc"
+          ]
+        },
+        "up_health": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "18,000",
+              "value": 18000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,200",
+              "value": 1200
+            },
+            "Full (rank 5)": {
+              "raw": "+50% (150)"
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+10% maximum health",
+              "unitInValue": "% maximum health",
+              "value": 10
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "240 / 2,400 / 3,600 / 5,040 / 6,720",
+              "shape": "slashes",
+              "value": [
+                240,
+                2400,
+                3600,
+                5040,
+                6720
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Health (`up_health`)",
+          "settings": [
+            "up_health"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_health",
+            "menu.upgrades.up_health_desc"
+          ]
+        },
+        "up_mount_speed": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "13,500",
+              "value": 13500
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "900",
+              "value": 900
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+15%",
+              "unitInValue": "%",
+              "value": 15
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+3%",
+              "unitInValue": "%",
+              "value": 3
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "180 / 1,800 / 2,700 / 3,780 / 5,040",
+              "shape": "slashes",
+              "value": [
+                180,
+                1800,
+                2700,
+                3780,
+                5040
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Mount speed (`up_mount_speed`)",
+          "settings": [
+            "up_mount_speed"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_mount_speed",
+            "menu.upgrades.up_mount_speed_desc"
+          ]
+        },
+        "up_pickup": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "12,000",
+              "value": 12000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "800",
+              "value": 800
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+50%",
+              "unitInValue": "%",
+              "value": 50
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+10%",
+              "unitInValue": "%",
+              "value": 10
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "160 / 1,600 / 2,400 / 3,360 / 4,480",
+              "shape": "slashes",
+              "value": [
+                160,
+                1600,
+                2400,
+                3360,
+                4480
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Pickup range (`up_pickup`)",
+          "settings": [
+            "up_pickup"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_pickup",
+            "menu.upgrades.up_pickup_desc"
+          ]
+        },
+        "up_xp": {
+          "cells": {
+            "All 5 ranks": {
+              "kind": "number",
+              "raw": "15,000",
+              "value": 15000
+            },
+            "Base price": {
+              "kind": "number",
+              "raw": "1,000",
+              "value": 1000
+            },
+            "Full (rank 5)": {
+              "kind": "number",
+              "raw": "+20%",
+              "unitInValue": "%",
+              "value": 20
+            },
+            "Per rank": {
+              "kind": "number",
+              "raw": "+4%",
+              "unitInValue": "%",
+              "value": 4
+            },
+            "Rank 1 to 5 prices": {
+              "kind": "list",
+              "of": "number",
+              "raw": "200 / 2,000 / 3,000 / 4,200 / 5,600",
+              "shape": "slashes",
+              "value": [
+                200,
+                2000,
+                3000,
+                4200,
+                5600
+              ]
+            }
+          },
+          "lands": [],
+          "name": "Experience gain (`up_xp`)",
+          "settings": [
+            "up_xp"
+          ],
+          "textKeys": [
+            "menu.upgrades.up_xp",
+            "menu.upgrades.up_xp_desc"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,198 @@
+// The views of the judged list, read (tools/views.mjs), with no browser in it. A unit is judged on fixed
+// stills and one fixed clip (kit/07-QUALITY-BAR.md l.97); the Builder sets each view under the unit in
+// config/showcase.json (`units.<id>.views`) and commits the replay they come from. This file reads a unit's
+// views by name, says what is not set yet, finds each view's replay and turns its second into a step.
+//
+// No number of the game is typed here: the step rate is the data's, the windows are config/showcase.json's.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { relative } from 'node:path';
+import { at, readJson } from '../lib.mjs';
+import { windowsOf } from '../../src/core/config.mjs';
+import { REPLAY_DIR } from './replay-run.mjs';
+
+export const CONFIG = 'config/showcase.json';
+/** The view that is a clip, by its name in `views`; every other view is a still. */
+export const CLIP = 'clip';
+export const kindOf = (name) => (name === CLIP ? 'clip' : 'still');
+
+/**
+ * How near a replay's own view (RunStart.view, the camera's rectangle) must lie to a window's shape to be
+ * that window's, as a share of the window's width over its height.
+ * PICK (kit/07-QUALITY-BAR.md l.97 names a view's window and replay and not how the two are held together;
+ * a measure of this tool, no number of the game): one part in a hundred. The four windows lie far wider apart.
+ */
+export const SHAPE_NEAR = 1 / 100;
+
+/**
+ * The views of a unit as the config holds them: [{ name, kind, view }], in the config's order.
+ * Throws when there is no such unit or it has no views at all.
+ * @param {string} unit
+ * @param {object} [cfg]
+ */
+export function unitViews(unit, cfg = readJson(CONFIG)) {
+  const units = cfg.units ?? {};
+  if (!Object.hasOwn(units, unit)) throw new Error(`There is no unit "${unit}" in ${CONFIG}. The units are: ${Object.keys(units).join(', ')}.`);
+  return viewsOf(units[unit].views, `units.${unit}.views of ${CONFIG}`);
+}
+
+/** The same from a `views` object of any place (a file given to --views). */
+export function viewsOf(views, where) {
+  if (views === null || typeof views !== 'object' || Array.isArray(views) || Object.keys(views).length === 0) throw new Error(`${where} holds no view.`);
+  return Object.entries(views).map(([name, view]) => ({ name, kind: kindOf(name), view }));
+}
+
+const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/**
+ * What a view lacks before a file can be written of it: a list of words, empty when it is whole.
+ * A view of a run needs its window, seed, level and second; a clip its length and its replay as well.
+ * PICK (kit/07-QUALITY-BAR.md l.97 gives a view a seed, a level, a second and a window; its table, l.99 on,
+ * holds views that are no moment of a run: "wide screen: Main", "iPad: the Stable with a mount shown"): a
+ * view may name a `screen` (a folder of src/ui/layouts/) and a `moment` of it in the place of seed, level
+ * and second; it is then opened as the walk opens it. A clip is always of a run.
+ * @param {{ name: string, kind: string, view: object | null }} entry
+ * @param {string[]} windows the names of the config's windows
+ */
+export function viewLacks(entry, windows) {
+  const { kind, view } = entry;
+  if (view === null || typeof view !== 'object') return ['the whole view (it is null)'];
+  const lacks = [];
+  if (typeof view.window !== 'string') lacks.push('window');
+  else if (!windows.includes(view.window)) lacks.push(`a window of the config (it names "${view.window}"; the windows are ${windows.join(', ')})`);
+  if (kind === 'still' && typeof view.screen === 'string') {
+    if (view.moment !== undefined && typeof view.moment !== 'string') lacks.push('moment as a word');
+    return lacks;
+  }
+  if (!Number.isInteger(view.seed)) lacks.push('seed');
+  if (typeof view.level !== 'string') lacks.push('level');
+  if (!isNumber(view.second) || view.second < 0) lacks.push('second');
+  if (kind === 'clip') {
+    if (!isNumber(view.lengthSeconds) || !(view.lengthSeconds > 0)) lacks.push('lengthSeconds');
+    if (typeof view.replay !== 'string') lacks.push('replay');
+  }
+  return lacks;
+}
+
+/** The replay files a view may come from when it names none: every file of replays/, read. A file that is no replay is left out. */
+export function committedReplayFiles(dir = REPLAY_DIR) {
+  if (!existsSync(at(dir))) return [];
+  const out = [];
+  for (const name of readdirSync(at(dir)).filter((n) => n.endsWith('.json')).sort()) {
+    try {
+      const replay = JSON.parse(readFileSync(at(dir, name), 'utf8'));
+      if (replay && typeof replay === 'object' && replay.start && Array.isArray(replay.inputs)) out.push({ path: `${dir}/${name}`, replay });
+    } catch { /* no JSON: no replay */ }
+  }
+  return out;
+}
+
+/** Whether a replay was recorded in a window of this shape: its own view against the window's width over its height. */
+export function replayFitsWindow(replay, window) {
+  const view = replay?.start?.view;
+  if (!view || !(view.w > 0) || !(view.h > 0)) return false;
+  const shape = window.width / window.height;
+  return Math.abs(view.w / view.h - shape) <= shape * SHAPE_NEAR;
+}
+
+/**
+ * The replay a view of a run comes from: the one it names (`replay`, a path from the repo's root or a name
+ * under replays/); else the unit's clip's, when the clip has the view's seed and level; else the one file of
+ * replays/ with the view's seed and level that was recorded in the view's window.
+ * PICK (kit/07-QUALITY-BAR.md l.97: the Builder "commits the replay they come from"; a still of the config
+ * has no `replay` field of its own): the three steps above, in that order; none found, or more than one, is
+ * a fault that names them and is never settled by a guess.
+ * Gives { path, replay }. Throws with the reason.
+ */
+export function replayOfView(entry, clip, window, files = committedReplayFiles()) {
+  const { view } = entry;
+  const named = typeof view.replay === 'string' ? view.replay : (clip && clip.view && typeof clip.view.replay === 'string' && clip.view.seed === view.seed && clip.view.level === view.level ? clip.view.replay : null);
+  if (named !== null) {
+    const tried = [named, `${REPLAY_DIR}/${named}`, `${REPLAY_DIR}/${named}.json`];
+    const path = tried.find((p) => existsSync(at(p)));
+    if (!path) throw new Error(`there is no replay file "${named}" (looked for ${tried.join(', ')})`);
+    return checked({ path: relative(at('.'), at(path)), replay: JSON.parse(readFileSync(at(path), 'utf8')) }, view, window);
+  }
+  const same = files.filter((f) => f.replay.seed === view.seed && f.replay.start.level === view.level);
+  const fits = same.filter((f) => replayFitsWindow(f.replay, window));
+  if (fits.length === 1) return fits[0];
+  if (fits.length > 1) throw new Error(`${fits.length} replays of ${REPLAY_DIR}/ hold seed ${view.seed} of ${view.level} in the window ${window.name} (${fits.map((f) => f.path).join(', ')}): the view must name its replay`);
+  throw new Error(`no replay of ${REPLAY_DIR}/ holds seed ${view.seed} of ${view.level} recorded in the window ${window.name}${same.length ? ` (${same.map((f) => f.path).join(', ')} hold${same.length === 1 ? 's' : ''} the seed and the level in another window's shape)` : ''}`);
+}
+
+function checked(found, view, window) {
+  const { replay, path } = found;
+  if (!replay || typeof replay !== 'object' || !replay.start || !Array.isArray(replay.inputs)) throw new Error(`${path} holds no replay`);
+  if (replay.seed !== view.seed || replay.start.level !== view.level) throw new Error(`${path} holds seed ${replay.seed} of ${replay.start.level}, and the view names seed ${view.seed} of ${view.level}`);
+  if (!replayFitsWindow(replay, window)) throw new Error(`${path} was recorded in another window's shape (its view is ${replay.start.view ? `${replay.start.view.w} by ${replay.start.view.h}` : 'not given'}) than ${window.name} (${window.width} x ${window.height}): a view needs a replay recorded in its own window`);
+  return found;
+}
+
+/**
+ * A second of a view as a step of its replay.
+ * PICK (kit/07-QUALITY-BAR.md l.97 says "the second" and names no clock; the wave clock stands still while a
+ * hand or a chest is open, which is where several views lie): the second counts the steps of the run from
+ * its start (the tick of an input, the hands and the pauses counted), at the data's step rate. It is the one
+ * clock on which every picture of a replay has a second of its own.
+ */
+export const stepOfSecond = (second, stepHz) => Math.round(second * stepHz);
+export const secondOfStep = (step, stepHz) => step / stepHz;
+
+/** A hair, so that a whole step written as a sum of fractions is not taken for the step after it. A guard of the arithmetic, no number of the game. */
+const HAIR = 1e-9;
+
+/**
+ * The pictures of a clip: for each, the step to stand at and where between the last two states the picture
+ * lies (alpha, above 0 and up to 1; 1 is the state as it is).
+ * @param {number} second the clip's first second
+ * @param {number} lengthSeconds
+ * @param {number} fps pictures a second
+ * @param {number} stepHz
+ */
+export function clipPictures(second, lengthSeconds, fps, stepHz) {
+  if (!(fps > 0)) throw new Error(`A clip's picture rate is above 0, got ${fps}.`);
+  const first = stepOfSecond(second, stepHz);
+  const count = Math.round(lengthSeconds * fps);
+  const out = [];
+  for (let k = 0; k < count; k++) {
+    // Whole steps where the rate divides the step rate; else the picture lies between two states.
+    const exact = first + (k * stepHz) / fps;
+    const step = Math.ceil(exact - HAIR);
+    out.push({ step, alpha: Math.min(1, Math.max(0, exact - (step - 1))) });
+  }
+  return out;
+}
+
+/** The file of a view under the unit's folder: <name>.png for a still, <name>.mp4 for a clip. */
+export const viewFile = (name, kind) => `${name}.${kind === 'clip' ? 'mp4' : 'png'}`;
+
+/** Whether git holds a file as committed and unchanged; null when git does not say. */
+export function isCommitted(path) {
+  const listed = spawnSync('git', ['ls-files', '--error-unmatch', '--', path], { cwd: at('.'), encoding: 'utf8' });
+  if (listed.error) return null;
+  if (listed.status !== 0) return false;
+  const changed = spawnSync('git', ['status', '--porcelain', '--', path], { cwd: at('.'), encoding: 'utf8' });
+  return changed.status === 0 ? changed.stdout.trim() === '' : null;
+}
+
+/** The windows of the config by name: { <name>: { width, height } }. */
+export function configWindows(cfg = readJson(CONFIG)) {
+  return windowsOf(cfg);
+}
+
+/**
+ * The moments of a replay a view can be set at, from its own checkpoints: each with its step, its second on
+ * the steps' clock and why the rules made it. The checkpoints of plain play are counted, not listed.
+ * @param {object} replay
+ * @param {number} stepHz
+ * @param {string[]} [plain] the reasons that are no moment worth a line
+ */
+export function replayMoments(replay, stepHz, plain = ['livePlay']) {
+  const moments = [];
+  let left = 0;
+  for (const c of replay.checkpoints ?? []) {
+    if (plain.includes(c.why)) { left += 1; continue; }
+    moments.push({ why: c.why, step: c.gateTick, second: secondOfStep(c.gateTick, stepHz), worldTick: c.tick });
+  }
+  return { moments, plainCheckpoints: left, steps: replay.steps, lengthSeconds: secondOfStep(replay.steps, stepHz), end: replay.end ?? null };
+}
