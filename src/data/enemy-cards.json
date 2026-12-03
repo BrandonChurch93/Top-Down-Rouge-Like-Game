@@ -260,6 +260,7 @@
           ],
           "raw": "Check existing and new damage shapes plus solid bodies against reachable space at the rider's actual speed after any crowd yield or Briar Snags slow. Add `ClearancePad` 0.15 L to the rider's body circle against solids and to the rider's hurt circle against damage. Do not rely on hit safety to approve a new warning. Use `route_probe_step_s` 0.10 s and `route_probe_directions` 16 equal compass bearings plus stopping. Follow free points reachable from the rider across those steps, checking swept travel against solids and hazard start/end times, through the latest scheduled hit. `EscapeGap` is 2.1 L of genuinely open route between two damage shapes, measured between card shapes across its tightest point; between a damage shape and a solid it is 1.63 L (`way_out_solid_L`), and between two solids 1.16 L (LR458: `way_out_clear_L` 1.16 L of floor neither painted nor solid) (LR471 (10) point 3). A place counts as a way out when a clear disk 1.16 L across fits there, and it is in reach when the rider's ground pivot can get to any point of that disk within the probe above, by a path clear of solids (LR471 (1) points 1 and 2). A standstill answer counts if it remains safe and has that same open space to move out. A corridor leading into another charge or off a ledge does not qualify. If none exists, delay the later attack, or cancel it before showing any mark or wind-up. No formation is a closed ring; no attack is restored from an interrupted boss wave. This rule applies even when a difficulty cap would allow another attack. A solid here is a wall, a pillar, a ring wall or a body that blocks (LR458 point 2). For the widths a slow patch counts as a solid, because it is painted at its card size: 1.63 L between a patch and a damage shape, 1.16 L between a patch and a solid or another patch; riding through a patch stays legal and slowed (LR471 (13) point 10). Tests of what the game does (hits, the way-out check, `EscapeGap`, `boss_safe_gap_L`, triggers, ranges) use the card's shape and the circles, as written; tests of what the player must be able to see (the whole shape on screen and clear of the HUD before a tell starts, marks that may not overlap or hide one another, the 12 px between marks that must read apart) use the painted footprint (LR333 point 8).",
           "settings": [
+            "ClearancePad",
             "EscapeGap",
             "boss_safe_gap_L",
             "way_out_clear_L",
@@ -3486,7 +3487,9 @@
             }
           ],
           "raw": "For 2.00 s the visible root disk gives no damage, but rider movement inside it uses `BriarSpeedShare` 0.85 of the current movement speed. No effect outside, no lingering slow, no stacking or control loss. An amber petal flicks when live; keep the broken perimeter visible. The patch is painted at the card's size and acts when the rider's ground pivot is inside the painted shape; harmless cues are not grown (LR333 point 9).",
-          "settings": []
+          "settings": [
+            "BriarSpeedShare"
+          ]
         },
         "Tell": {
           "measures": [
@@ -5184,6 +5187,7 @@
           ],
           "raw": "0.28 s per lunge, advancing 2.40 L along the locked lane (fixed strike travel, not a gait) with leading 0.65 L wide by 0.70 L deep hurtbox clipped inside lane, Heavy once per lunge. S1 explodes off hind claws; S2 stretches full wolf silhouette with trailing chain whip; S3 front claws carve turf to brake; S4 vine-wrapped shoulders drop low. Solid tree trunks or walls halt that lunge without extra wall damage. Strictly once at the final completed lunge stop (matching `ENEMIES-behaviours.md` and LR52, where only the last completed cut of a linked sequence can seed a snag), attempts one exact LA2 Briar Snags warned neutral amber root patch (0.90 L diameter, 0.60 s root tell, 2.00 s live, `BriarSpeedShare` 0.85 slow only, zero damage, per `ENEMIES-behaviours.md`), claiming a slot from shared `LandRule.BriarSnagsCap` (1 on L1 to L3, 2 on L4 to L10 across regulars and elites) and obeying `LandRule.SiteRest` 1.50 s, no overlap with walls or other snags, and a way round it at `EscapeGap`, the patch counted as a solid (1.63 L to a damage shape, 1.16 L to a solid or another patch), per LR471 (13) point 10; if unavailable, the lunge brakes cleanly with no snag.",
           "settings": [
+            "BriarSpeedShare",
             "EscapeGap",
             "LandRule.BriarSnagsCap"
           ]
@@ -5515,6 +5519,7 @@
           ],
           "raw": "0.16 s release pose; two 0.24 L Hit disks travel simultaneously up to 5.20 L over 0.65 s along their locked crossing rays (capped at one Hit total to rider even at the X intersection; clipped individually at solid boundary walls only, never at field pillars per LR71). S1 snaps both wrists inward at release; S2 recoil pushes elbows wide; S3 pale hair falls forward; S4 bramble skirt settles. At the exact crossing point where both bolts intersect, attempts one separately named elite-only **Hex-Cross Root Glyph** (LR52: distinct crossed-X neutral broken thorn-amber root glyph, visually distinct from regular circular LA2 `Briar Snags`, 0.90 L across, 0.60 s tell, 3 Wind-up / 1 active / 3 fade effect keys, 2.00 s live slowing movement via `BriarSpeedShare` 0.85 with zero harm and 0.30 s harmless fade, using its own `HexCrossRootCap` of 1 on Levels 1 to 3 and 2 on Levels 4 to 10 so it never consumes regular `LandRule.BriarSnagsCap`, obeying `LandRule.SiteRest` 1.50 s, no overlap and a way round it at `EscapeGap`, the glyph counted as a solid (1.63 L to a damage shape, 1.16 L to a solid or another patch), per LR471 (13) point 10); if cap is full or placement fails, both rays still fire cleanly with no glyph.",
           "settings": [
+            "BriarSpeedShare",
             "EscapeGap",
             "LandRule.BriarSnagsCap"
           ]

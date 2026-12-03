@@ -22,13 +22,21 @@ export function verifyData(dataDir, root, overridesFile) {
     const c = l.split('\t');
     overrides.set(c[0], { file: c[1], line: Number(c[2]), plan: c[3], next: c[4] });
   }
-  let read = 0;
+  let read = 0, proseSettings = 0;
   for (const [name, s] of Object.entries(settings)) {
     read++;
     const p = prov[name];
     if (!p || !p.file || !p.line) { differ.push({ name, why: 'no plan file and line' }); continue; }
     const text = lineOf(p.file, p.line);
-    if (text === undefined || !text.includes('`' + name + '`')) { differ.push({ name, why: `${p.file}:${p.line} does not hold the setting's name` }); continue; }
+    if (p.source === 'prose') {
+      // a setting the plan states only in its words: the line must hold the words, and the words the value's own text
+      const number = typeof s.raw === 'string' ? s.raw.split(' ')[0] : null;
+      if (text === undefined || !p.words || !text.includes(p.words)) differ.push({ name, why: `${p.file}:${p.line} does not hold the plan's words the setting was read from` });
+      else if (number === null || !p.words.includes(number) || Number(number.replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });
+      proseSettings++;
+      continue;
+    }
+    if (text === undefined || !(text.includes('`' + name + '`') || (p.source === 'sentence' && text.includes('`' + name + ' = ' + (typeof s.raw === 'string' ? s.raw : '') + '`')))) { differ.push({ name, why: `${p.file}:${p.line} does not hold the setting's name` }); continue; }
     const raws = typeof s.raw === 'string' ? { '': s.raw } : s.raw;
     for (const [col, raw] of Object.entries(raws)) {
       const o = overrides.get(col ? `${name}#${col}` : name);
@@ -82,5 +90,27 @@ export function verifyData(dataDir, root, overridesFile) {
       if (!same) differ.push({ name: id, why: 'the plan line does not hold the row' });
     }
   }
-  return { read, strings, soundRows, differ, overrideRows: overrides.size };
+  // The tables of their own: every row's plan line must hold the row's name and the plan's text of every cell,
+  // a joined part's line its own, a stage's line its name and words, and every text key must be a string.
+  const tables = load('tables.json').tables;
+  const tablesProv = load('provenance/tables.json');
+  let tableRows = 0;
+  for (const [tname, t] of Object.entries(tables)) {
+    const p = tablesProv[tname];
+    const hold = (id, line, name, cells, file) => {
+      const l = lineOf(file, line);
+      if (l === undefined || !l.includes(name)) { differ.push({ name: `${tname}.${id}`, why: `${file}:${line} does not hold the row's name` }); return; }
+      for (const [col, c] of Object.entries(cells)) if (!l.includes(c.raw)) differ.push({ name: `${tname}.${id}`, why: `${file}:${line} does not hold the cell "${col}"` });
+    };
+    for (const id of t.order) {
+      tableRows++;
+      const row = t.rows[id];
+      if (!row || !p?.lines?.[id]) { differ.push({ name: `${tname}.${id}`, why: 'no row or no plan line' }); continue; }
+      hold(id, p.lines[id], row.name, row.cells, p.file);
+      for (const st of row.stages ?? []) { const l = lineOf(p.file, p.lines[id]) ?? ''; if (!l.includes(`${st.name}: ${st.words}`)) differ.push({ name: `${tname}.${st.id}`, why: `${p.file}:${p.lines[id]} does not hold the stage` }); }
+      for (const [part, x] of Object.entries(row.parts ?? {})) { const q = p.parts?.[part]; if (!q?.lines?.[id]) differ.push({ name: `${tname}.${id}`, why: `no plan line of the part ${part}` }); else hold(id, q.lines[id], x.name, x.cells, q.file); }
+      for (const k of [...(row.textKeys ?? []), ...(row.stages ?? []).flatMap((st) => st.textKeys)]) if (!Object.hasOwn(text.strings, k)) differ.push({ name: `${tname}.${id}`, why: `the text file holds no key ${k}` });
+    }
+  }
+  return { read, proseSettings, tableRows, strings, soundRows, differ, overrideRows: overrides.size };
 }

@@ -1,0 +1,229 @@
+kind	set	card	form	mark	for_a_regular	attacks	attacks_with_mark	plan_file	card_line	mark_lines
+enemy	behaviours	Hook, Swarmer	cone	Cone	none	-	-	game-plan/ENEMIES-behaviours.md	78	81, 82
+enemy	behaviours	Raking Pair, elite Swarmer	cone	Cone	-	-	-	game-plan/ENEMIES-behaviours.md	90	93
+enemy	behaviours	Giant Hook, inherited giant Swarmer move	cone	Cone	-	-	-	game-plan/ENEMIES-behaviours.md	101	104
+enemy	behaviours	Crow Sweep, Carrion Crow-Swarm event only	sweep	Stampede lane	-	-	-	game-plan/ENEMIES-behaviours.md	112	115
+enemy	behaviours	Cut-in, Pack Flanker	lane	Charge lane	none	-	-	game-plan/ENEMIES-behaviours.md	127	130, 131
+enemy	behaviours	Crossing Pair, elite Pack Flanker	lane	Charge lane	-	-	-	game-plan/ENEMIES-behaviours.md	139	142
+enemy	behaviours	Giant Cut-in, inherited giant Pack Flanker move	lane	Charge lane	-	-	-	game-plan/ENEMIES-behaviours.md	150	153
+enemy	behaviours	Shield Shove, Heavy Shieldbearer	cone	Cone	none	-	-	game-plan/ENEMIES-behaviours.md	165	168, 169
+enemy	behaviours	Braced Shove, elite Heavy Shieldbearer	cone	Cone	-	-	-	game-plan/ENEMIES-behaviours.md	177	180
+enemy	behaviours	Giant Shield Shove, inherited giant Heavy Shieldbearer move	cone	Cone	-	-	-	game-plan/ENEMIES-behaviours.md	188	191
+enemy	behaviours	Ram, Telegraphed Charger	lane	Charge lane	-	-	-	game-plan/ENEMIES-behaviours.md	203	206
+enemy	behaviours	Turnback Ram, elite Telegraphed Charger	lane	Charge lane	-	-	-	game-plan/ENEMIES-behaviours.md	214	217
+enemy	behaviours	Giant Ram, inherited giant Telegraphed Charger move	lane	Charge lane	-	-	-	game-plan/ENEMIES-behaviours.md	225	228
+enemy	behaviours	Single Bolt, Skirmisher	shot	Bolt line	none	-	-	game-plan/ENEMIES-behaviours.md	240	243, 244
+enemy	behaviours	Fan Shot, elite Skirmisher	shot	Bolt line	-	-	-	game-plan/ENEMIES-behaviours.md	252	255
+enemy	behaviours	Acid Glob and Puddle, LA3 Venom Toad	shotPool	Landing ring, Bolt line	keeps Landing ring	-	-	game-plan/ENEMIES-behaviours.md	263	266
+enemy	behaviours	Lit Fuse, Sapper	fuse	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	278	281
+enemy	behaviours	Deep Fuse, elite Sapper	fuse	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	289	292
+enemy	behaviours	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	deadFuse	none	-	-	-	game-plan/ENEMIES-behaviours.md	300	303
+enemy	behaviours	Shell Snap, Splitter	box	Clamp box	none	-	-	game-plan/ENEMIES-behaviours.md	315	318, 319
+enemy	behaviours	Elite Shell Snap, elite Splitter	box	Clamp box	-	-	-	game-plan/ENEMIES-behaviours.md	327	330
+enemy	behaviours	Split, Splitter on death	split	none	-	-	-	game-plan/ENEMIES-behaviours.md	338	341
+enemy	behaviours	Backlog Brood, elite Splitter on death	split	none	-	-	-	game-plan/ENEMIES-behaviours.md	349	352
+enemy	behaviours	Raise, Summoner	raise	none	-	-	-	game-plan/ENEMIES-behaviours.md	364	367
+enemy	behaviours	Rank Raise, elite Summoner	raise	none	-	-	-	game-plan/ENEMIES-behaviours.md	375	378
+enemy	behaviours	Fairy-ring Raise, LA7 Ring-Weaver	raiseRing	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	386	389
+enemy	behaviours	Fairy-ring Rank Raise, LA7 elite Summoner	raiseRing	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	397	400
+enemy	behaviours	Rally, War Banner	rally	none	-	-	-	game-plan/ENEMIES-behaviours.md	412	415
+enemy	behaviours	Marching Rally, elite War Banner	rally	none	-	-	-	game-plan/ENEMIES-behaviours.md	423	426
+enemy	behaviours	Dive, Flier	dive	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	438	441
+enemy	behaviours	Echo Dive, elite Flier	dive	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	449	452
+enemy	behaviours	Erupt, Burrower	erupt	Fissure strip	-	-	-	game-plan/ENEMIES-behaviours.md	464	467
+enemy	behaviours	Double Break, elite Burrower	erupt	Fissure strip	-	-	-	game-plan/ENEMIES-behaviours.md	475	478
+enemy	behaviours	Back Kick, Plunderer	backCone	Cone	none	-	-	game-plan/ENEMIES-behaviours.md	490	493, 494
+enemy	behaviours	Briar Snags, LA2 Swarmer, Skirmisher and Splitter	patchSlow	none	-	-	-	game-plan/ENEMIES-behaviours.md	537	540
+enemy	behaviours	Lingering Bile, LA3 Flanker, Skirmisher and Sapper	patchHurt	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	548	551
+enemy	behaviours	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	ridge	none	-	-	-	game-plan/ENEMIES-behaviours.md	559	562
+enemy	behaviours	Shatter Shards, LA5 Flanker, Skirmisher and Sapper	shards	Bolt line	-	-	-	game-plan/ENEMIES-behaviours.md	570	573
+enemy	behaviours	Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	deathPulse	Landing ring	-	-	-	game-plan/ENEMIES-behaviours.md	581	584
+enemy	behaviours	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	copy	none	-	-	-	game-plan/ENEMIES-behaviours.md	592	595
+enemy	behaviours	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	grid	Charge lane, Bolt line	keeps Charge lane	-	-	game-plan/ENEMIES-behaviours.md	603	606
+enemy	elites	Shield-Wall Rally, Ironclad Captain	rally	none	-	-	-	game-plan/ENEMIES-elites.md	40	43
+enemy	elites	Heavy Cleave, Ironclad Captain	cone	Cone	-	-	-	game-plan/ENEMIES-elites.md	51	54
+enemy	elites	Kennel Call, Houndmaster	summon	none	-	-	-	game-plan/ENEMIES-elites.md	72	75
+enemy	elites	Chain-Collar Lash, Houndmaster	lash	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	83	86
+enemy	elites	Triple Briar Lunge, Alpha Dire Wolf	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	106	109
+enemy	elites	Pack Snarl, Alpha Dire Wolf	rally	none	-	-	-	game-plan/ENEMIES-elites.md	117	120
+enemy	elites	Crossed Hex-Wands, Elder Briar Witch	shots	Bolt line	-	-	-	game-plan/ENEMIES-elites.md	138	141
+enemy	elites	Briar Ring Call, Elder Briar Witch	summon	none	-	-	-	game-plan/ENEMIES-elites.md	149	152
+enemy	elites	Acid Stampede, Bile-Belly Troll	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	172	175
+enemy	elites	Belly Belch, Bile-Belly Troll	disk	Landing ring	-	-	-	game-plan/ENEMIES-elites.md	183	186
+enemy	elites	Drowned Toll, Coven Mire-Witch	summon	none	-	-	-	game-plan/ENEMIES-elites.md	204	207
+enemy	elites	Mire Grasp, Coven Mire-Witch	disk	Landing ring	-	-	-	game-plan/ENEMIES-elites.md	215	218
+enemy	elites	Obsidian Lance-Charge, Obsidian Scarab-Guard	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	238	241
+enemy	elites	Horn-Toss Fissure, Obsidian Scarab-Guard	strip	Fissure strip	-	-	-	game-plan/ENEMIES-elites.md	249	252
+enemy	elites	Solar Standard, Sun-Priestess	rally	none	-	-	-	game-plan/ENEMIES-elites.md	270	273
+enemy	elites	Sunburst Split-Orb, Sun-Priestess	shots	Bolt line	-	-	-	game-plan/ENEMIES-elites.md	281	284
+enemy	elites	Glacial Cleave, Frost Giant Jarl	shockwave	Shockwave ring	-	-	-	game-plan/ENEMIES-elites.md	304	307
+enemy	elites	Frost-Wake Drag, Frost Giant Jarl	cone	Cone	-	-	-	game-plan/ENEMIES-elites.md	315	318
+enemy	elites	Crystal Hail Fan, Blizzard Caller	shots	Bolt line	-	-	-	game-plan/ENEMIES-elites.md	336	339
+enemy	elites	Drift Summon, Blizzard Caller	summon	none	-	-	-	game-plan/ENEMIES-elites.md	347	350
+enemy	elites	Twin-Blade Rush, Dread Champion	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	370	373
+enemy	elites	X-Cleave Finish, Dread Champion	cone	Cone	-	-	-	game-plan/ENEMIES-elites.md	381	384
+enemy	elites	Tri-Orb Barrage, Brimstone Warlock	shots	Bolt line	-	-	-	game-plan/ENEMIES-elites.md	402	405
+enemy	elites	Cinder Muster, Brimstone Warlock	summon	none	-	-	-	game-plan/ENEMIES-elites.md	413	416
+enemy	elites	Glamour Spear-Vault, Huntsman of the Glade	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	437	440
+enemy	elites	Chain-Snare Orbit, Huntsman of the Glade	donut	Shockwave ring	-	-	-	game-plan/ENEMIES-elites.md	448	451
+enemy	elites	Fairy Ring Snare, Armillary Countess	disk	Landing ring	-	-	-	game-plan/ENEMIES-elites.md	470	473
+enemy	elites	Armillary Ring-Volley, Armillary Countess	shots	Bolt line	-	-	-	game-plan/ENEMIES-elites.md	481	484
+enemy	elites	Cardinal Bastion March, Judicator of the Gate	rush	Charge lane	-	-	-	game-plan/ENEMIES-elites.md	505	508
+enemy	elites	Judgement Halberd-Cross, Judicator of the Gate	strip	Fissure strip	-	-	-	game-plan/ENEMIES-elites.md	516	519
+enemy	elites	Resonant Chime-Staff, Chime Caller	arc	Bell-Arc	-	-	-	game-plan/ENEMIES-elites.md	538	541
+enemy	elites	Harmonic Cadence, Chime Caller	rally	none	-	-	-	game-plan/ENEMIES-elites.md	549	552
+enemy	lords	V1. Gate Sweep, Castellan Vane	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	61	64
+enemy	lords	V2. Gate Thrust, Castellan Vane	charge	Charge lane	-	-	-	game-plan/ENEMIES-lords.md	72	75
+enemy	lords	V3. Pike Wall, Castellan Vane	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	83	86
+enemy	lords	V4. Last Gate, Castellan Vane	charge	Charge lane	-	-	-	game-plan/ENEMIES-lords.md	94	97
+enemy	lords	V5. Banner Reversal, Castellan Vane	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	105	108
+enemy	lords	V6. To the Gate, Castellan Vane	spawn_marks	none	-	-	-	game-plan/ENEMIES-lords.md	116	119
+enemy	lords	W1. Antler Rush, The Horned Warden	charge	Charge lane	-	-	-	game-plan/ENEMIES-lords.md	139	142
+enemy	lords	W2. Crooked Axe, The Horned Warden	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	150	153
+enemy	lords	W3. Root Snare, The Horned Warden	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	161	164
+enemy	lords	W4. Call the Hunt, The Horned Warden	spawn_marks	none	-	-	-	game-plan/ENEMIES-lords.md	172	175
+enemy	lords	W5. Cut Down the Trail, The Horned Warden	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	183	186
+enemy	lords	W6. Crown in the Oak, The Horned Warden	fissure	Fissure strip	-	-	-	game-plan/ENEMIES-lords.md	194	197
+enemy	lords	B1. Anchor Fall, The Drowned Baron	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	217	220
+enemy	lords	B2. Bog Gates, The Drowned Baron	ring	Shockwave ring	-	-	-	game-plan/ENEMIES-lords.md	228	231
+enemy	lords	B3. Mire Breath, The Drowned Baron	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	239	242
+enemy	lords	B4. Undertow Mooring, The Drowned Baron	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	250	253
+enemy	lords	B5. The Toll Returns, The Drowned Baron	ring	Shockwave ring	-	-	-	game-plan/ENEMIES-lords.md	261	264
+enemy	lords	B6. Empty Basin, The Drowned Baron	segments	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	272	275
+enemy	lords	D1. Twin Pillar Sight, Pharaoh of Dust	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	295	298
+enemy	lords	D2. Sandstorm Wall, Pharaoh of Dust	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	306	309
+enemy	lords	D3. Beneath the Crown, Pharaoh of Dust	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	317	320
+enemy	lords	D4. Sarcophagus Mouth, Pharaoh of Dust	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	328	331
+enemy	lords	D5. Crossed Horizons, Pharaoh of Dust	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	339	342
+enemy	lords	D6. The Two Sand Glasses, Pharaoh of Dust	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	350	353
+enemy	lords	D7. Pillars of the Last Door, Pharaoh of Dust	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	361	364
+enemy	lords	F1. Boreal Sweep, The Winter Sovereign	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	384	387
+enemy	lords	F2. Needles in the Snow, The Winter Sovereign	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	395	398
+enemy	lords	F3. Glacier Draws In, The Winter Sovereign	other	none	-	-	-	game-plan/ENEMIES-lords.md	406	409
+enemy	lords	F4. Low Diamonds, The Winter Sovereign	charge	Charge lane	-	-	-	game-plan/ENEMIES-lords.md	417	420
+enemy	lords	F5. Glass Faults, The Winter Sovereign	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	428	431
+enemy	lords	F6. Avalanche Gate, The Winter Sovereign	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	439	442
+enemy	lords	F7. Crown of Rime, The Winter Sovereign	ring	Shockwave ring	-	-	-	game-plan/ENEMIES-lords.md	450	453
+enemy	lords	A1. Furnace Lance, The Ashen Monarch	charge	Charge lane, Cone	-	-	-	game-plan/ENEMIES-lords.md	473	476
+enemy	lords	A2. Iron Thurible, The Ashen Monarch	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	484	487
+enemy	lords	A3. Bellows Close, The Ashen Monarch	ring	Shockwave ring	-	-	-	game-plan/ENEMIES-lords.md	495	498
+enemy	lords	A4. Rake the Furnace, The Ashen Monarch	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	506	509
+enemy	lords	A5. Ember Litany, The Ashen Monarch	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	517	520
+enemy	lords	A6. Hung Chain, The Ashen Monarch	disk	Landing ring, Cone	-	-	-	game-plan/ENEMIES-lords.md	528	531
+enemy	lords	A7. Last Draught, The Ashen Monarch	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	539	542
+enemy	lords	G1. Thorn Courtesy, The Gloaming Queen	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	562	565
+enemy	lords	G2. Mirror Court, The Gloaming Queen	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	573	576
+enemy	lords	G3. Bad Ground for Dancing, The Gloaming Queen	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	584	587
+enemy	lords	G4. Loose the Pale Hunt, The Gloaming Queen	spawn_marks	none	-	-	-	game-plan/ENEMIES-lords.md	595	598
+enemy	lords	G5. Kindly Lie, The Gloaming Queen	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	606	609
+enemy	lords	G6. Thorn Through Glass, The Gloaming Queen	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	617	620
+enemy	lords	G7. Silver Footfall, The Gloaming Queen	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	628	631
+enemy	lords	G8. Last Court, The Gloaming Queen	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	639	642
+enemy	lords	R1. Justiciar Point, The Dawn Archon	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	662	665
+enemy	lords	R2. Divide the Terrace, The Dawn Archon	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	673	676
+enemy	lords	R3. Procession of Blades, The Dawn Archon	lane	Stampede lane	-	-	-	game-plan/ENEMIES-lords.md	684	687
+enemy	lords	R4. Marble Sentence, The Dawn Archon	disk	Landing ring	-	-	-	game-plan/ENEMIES-lords.md	695	698
+enemy	lords	R5. The Three Edicts, The Dawn Archon	segments	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	706	709
+enemy	lords	R6. First Light, The Dawn Archon	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	717	720
+enemy	lords	R7. Hinge Line, The Dawn Archon	beam	Bolt line	-	-	-	game-plan/ENEMIES-lords.md	728	731
+enemy	lords	R8. A Terrace Apart, The Dawn Archon	cone	Cone	-	-	-	game-plan/ENEMIES-lords.md	739	742
+kit	kit	B1 Breaker Charge	lane	Charge lane	-	-	-	game-plan/ENEMIES-bosses.md	257	260
+kit	kit	B2 Overhead Smash	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	267	270
+kit	kit	B3 Quake Stomp	shockwaveRing	Shockwave ring	-	-	-	game-plan/ENEMIES-bosses.md	277	280
+kit	kit	B4 Twin Charge	lane	Charge lane	-	-	-	game-plan/ENEMIES-bosses.md	289	292
+kit	kit	M1 Fan Volley	boltLine	Bolt line	-	-	-	game-plan/ENEMIES-bosses.md	312	315
+kit	kit	M2 Tracking Burst	boltLine	Bolt line	-	-	-	game-plan/ENEMIES-bosses.md	323	326
+kit	kit	M3 Fall Back	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	333	336
+kit	kit	M4 Bolt Wall	boltLine	Bolt line	-	-	-	game-plan/ENEMIES-bosses.md	346	349
+kit	kit	Bo1 Keg Lob	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	372	375
+kit	kit	Bo2 Fuse Roll	lane	Charge lane, Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	383	386
+kit	kit	Bo3 Powder Ring	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	394	397
+kit	kit	Bo4 Great Barrel	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	406	409
+kit	kit	S1 Swoop	lane	Stampede lane	-	-	-	game-plan/ENEMIES-bosses.md	429	432
+kit	kit	S2 Block Drop	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	439	442
+kit	kit	S3 Rookery Call	shockwaveRing	Shockwave ring	-	-	-	game-plan/ENEMIES-bosses.md	450	453
+kit	kit	S4 Cross Swoop	lane	Stampede lane	-	-	-	game-plan/ENEMIES-bosses.md	462	465
+kit	kit	W1 Call to Arms	entryMark	none	-	-	-	game-plan/ENEMIES-bosses.md	487	490
+kit	kit	W2 Rallying Roar	gust	none	-	-	-	game-plan/ENEMIES-bosses.md	497	500
+kit	kit	W3 Scimitar Reave	cone	Cone	-	-	-	game-plan/ENEMIES-bosses.md	507	510
+kit	kit	W4 Muster Line	lane	Stampede lane	-	-	-	game-plan/ENEMIES-bosses.md	519	522
+kit	kit	R1 Caltrop Spill	landingRing	Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	554	557
+kit	kit	R2 Knife Flick	boltLine	Bolt line	-	-	-	game-plan/ENEMIES-bosses.md	565	568
+kit	kit	R3 Wheel and Gore	lane	Charge lane	-	-	-	game-plan/ENEMIES-bosses.md	575	578
+kit	kit	R4 Cart Fishtail	cone	Cone	-	-	-	game-plan/ENEMIES-bosses.md	587	590
+kit	kit	G1 Warcry Rally	shockwaveRing	Shockwave ring	-	-	-	game-plan/ENEMIES-bosses.md	625	628
+kit	kit	G2 Pounce Chain	lane	Charge lane	-	-	-	game-plan/ENEMIES-bosses.md	635	638
+kit	kit	G3 Wall Breaker	lane	Charge lane, Landing ring	-	-	-	game-plan/ENEMIES-bosses.md	646	649
+kit	kit	G4 Bulwark Slam	shockwaveRing	Shockwave ring	-	-	-	game-plan/ENEMIES-bosses.md	656	659
+boss	boss	LA1 Siege-Breaker Ogre	-	B1 Breaker Charge: lane, Charge lane; B2 Overhead Smash: landingRing, Landing ring; B3 Quake Stomp: shockwaveRing, Shockwave ring; B4 Twin Charge (stronger form): lane, Charge lane	-	4	4	game-plan/boss-cards/LA1-borderland-keep.md	18	31, 32, 33, 34
+boss	boss	LA1 Brigand Quarrelmaster	-	M1 Fan Volley: boltLine, Bolt line; M2 Tracking Burst: boltLine, Bolt line; M3 Fall Back: landingRing, Landing ring; M4 Bolt Wall (stronger form): boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA1-borderland-keep.md	46	59, 60, 61, 62
+boss	boss	LA1 Powder-Badger	-	Bo1 Keg Lob: landingRing, Landing ring; Bo2 Fuse Roll: lane, Charge lane, Landing ring; Bo3 Powder Ring: landingRing, Landing ring; Bo4 Great Barrel (stronger form): landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA1-borderland-keep.md	73	87, 88, 89, 90
+boss	boss	LA1 Battlement Gargoyle	-	S1 Swoop: lane, Stampede lane; S2 Block Drop: landingRing, Landing ring; S3 Rookery Call: shockwaveRing, Shockwave ring; S4 Cross Swoop (stronger form): lane, Stampede lane	-	4	4	game-plan/boss-cards/LA1-borderland-keep.md	102	115, 116, 117, 118
+boss	boss	LA1 Skull-Banner Warchief	-	W1 Call to Arms: entryMark, none; W2 Rallying Roar: gust, none; W3 Scimitar Reave: cone, Cone; W4 Muster Line (stronger form): lane, Stampede lane	-	4	2	game-plan/boss-cards/LA1-borderland-keep.md	129	142, 143, 144, 145
+boss	boss	LA1 Fox Plunder-Rider	-	R1 Caltrop Spill: landingRing, Landing ring; R2 Knife Flick: boltLine, Bolt line; R3 Wheel and Gore: lane, Charge lane; R4 Cart Fishtail (stronger form): cone, Cone	-	4	4	game-plan/boss-cards/LA1-borderland-keep.md	156	169, 170, 171, 172
+boss	giant	LA1 Giant Boar Raider	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA1-borderland-keep.md	185	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA1 Giant Gargoyle Hound	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA1-borderland-keep.md	198	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA1 Giant Battering Rammer	-	Giant Ram, inherited giant Telegraphed Charger move: lane, Charge lane; G3 Wall Breaker: lane, Charge lane, Landing ring	-	2	2	game-plan/boss-cards/LA1-borderland-keep.md	211	game-plan/ENEMIES-bosses.md:609
+boss	boss	LA2 Hollow Sentinel	-	B1 Uproot Rush: lane, Charge lane; B2 Twin Root Hammer: landingRing, Landing ring; B3 Underroot Pulse: shockwaveRing, Shockwave ring; B4 Split-Trunk Rush: lane, Charge lane	-	4	4	game-plan/boss-cards/LA2-blackwood-weald.md	13	26, 27, 28, 29
+boss	boss	LA2 Briar Huntmistress	-	M1 Briar Fan: boltLine, Bolt line; M2 Drawn Thorn Burst: boltLine, Bolt line; M3 Burr Leap: landingRing, Landing ring; M4 Living Bow Wall: boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA2-blackwood-weald.md	40	53, 54, 55, 56
+boss	boss	LA2 Rotcap Sporemother	-	Bo1 Spore Lob: landingRing, Landing ring; Bo2 Puffball Bowl: lane, Charge lane, Landing ring; Bo3 Four-Cap Plot: landingRing, Landing ring; Bo4 Bellows Sack: landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA2-blackwood-weald.md	66	80, 81, 82, 83
+boss	boss	LA2 Hollowmoon Owl	-	S1 Foldwing Dive: lane, Stampede lane; S2 Deadfall Drop: landingRing, Landing ring; S3 Rookery Screech: shockwaveRing, Shockwave ring; S4 Four-Eye Cross Dive: lane, Stampede lane	-	4	4	game-plan/boss-cards/LA2-blackwood-weald.md	93	107, 108, 109, 110
+boss	boss	LA2 Wolfmother Thane	-	W1 Gather the Pack: entryMark, none; W2 Counting Howl: gust, none; W3 Hook Across the Moss: cone, Cone; W4 Old Hunt Procession: lane, Stampede lane	-	4	2	game-plan/boss-cards/LA2-blackwood-weald.md	120	134, 135, 136, 137
+boss	boss	LA2 Reliquary Hart	-	R1 Scatter Briar Seeds: landingRing, Landing ring; R2 Flint-Kick Fan: boltLine, Bolt line; R3 Antler Wheel: lane, Charge lane; R4 Shrine Swing: cone, Cone	-	4	4	game-plan/boss-cards/LA2-blackwood-weald.md	147	161, 162, 163, 164
+boss	giant	LA2 Giant Briar Thrall	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA2-blackwood-weald.md	184	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA2 Giant Dire Wolf	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA2-blackwood-weald.md	194	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA2 Giant Barkskin Treant	-	Giant Shield Shove, inherited giant Heavy Shieldbearer move: cone, Cone; G4 Bulwark Slam: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA2-blackwood-weald.md	203	game-plan/ENEMIES-bosses.md:610
+boss	boss	LA3 Drowned Colossus	-	B1 Breakwater Rush: lane, Charge lane; B2 Sunken Bell Fall: landingRing, Landing ring; B3 Deadwater Stamp: shockwaveRing, Shockwave ring; B4 Cracked Bell Rush: lane, Charge lane	-	4	4	game-plan/boss-cards/LA3-blighted-mire.md	13	26, 27, 28, 29
+boss	boss	LA3 Fen Hydra-Spawn	-	M1 Five-Throat Fan: boltLine, Bolt line; M2 Three-Neck Pursuit: boltLine, Bolt line; M3 Backwater Submerge: landingRing, Landing ring; M4 Ten-Glob Wall: boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA3-blighted-mire.md	39	52, 53, 54, 55
+boss	boss	LA3 Marsh-Gas Ferryman	-	Bo1 Marsh Jar Toss: landingRing, Landing ring; Bo2 Bladder Punt: lane, Charge lane, Landing ring; Bo3 Quayside Lamps: landingRing, Landing ring; Bo4 Cage Release: landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA3-blighted-mire.md	65	79, 80, 81, 82
+boss	boss	LA3 Bloodfen Mosquito Queen	-	S1 Lance-Beak Dive: lane, Stampede lane; S2 Mud Clot Drop: landingRing, Landing ring; S3 Swarm Whine: shockwaveRing, Shockwave ring; S4 Double-Whine Cross: lane, Stampede lane	-	4	4	game-plan/boss-cards/LA3-blighted-mire.md	92	106, 107, 108, 109
+boss	boss	LA3 Drowned Bell-Captain	-	W1 Green Watch Call: entryMark, none; W2 Bank-Turn Toll: gust, none; W3 Rust Hook Sweep: cone, Cone; W4 Lantern Procession: lane, Stampede lane	-	4	2	game-plan/boss-cards/LA3-blighted-mire.md	120	134, 135, 136, 137
+boss	boss	LA3 Toadback Smuggler	-	R1 Spawn Spill: landingRing, Landing ring; R2 Hook-Knife Flick: boltLine, Bolt line; R3 Toad Wheel Leap: lane, Charge lane; R4 Sea-Chest Swing: cone, Cone	-	4	4	game-plan/boss-cards/LA3-blighted-mire.md	148	162, 163, 164, 165
+boss	giant	LA3 Giant Bog Drowned	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA3-blighted-mire.md	185	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA3 Giant Marsh Leech	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA3-blighted-mire.md	194	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA3 Giant Mire Troll	-	Giant Shield Shove, inherited giant Heavy Shieldbearer move: cone, Cone; G4 Bulwark Slam: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA3-blighted-mire.md	204	game-plan/ENEMIES-bosses.md:610
+boss	boss	LA4 Giant Dune Scorpion	-	B1 Pincer Lunge: lane, Charge lane; B2 Stinger Drop: landingRing, Landing ring; B3 Carapace Quake: shockwaveRing, Shockwave ring; B4 Twin Scuttle (stronger form): lane, Charge lane	-	4	4	game-plan/boss-cards/LA4-scorched-wastes.md	22	35, 36, 37, 38
+boss	boss	LA4 Jackal Sun-Archer	-	M1 Sun-Fan Volley: boltLine, Bolt line; M2 Reflected Pursuit: boltLine, Bolt line; M3 Bronze Caltrop Vault: landingRing, Landing ring; M4 Horizon Barrage (stronger form): boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA4-scorched-wastes.md	51	64, 65, 66, 67
+boss	boss	LA4 Cinder Dung-Roller	-	Bo1 Cinder Clod Fling: landingRing, Landing ring; Bo2 Blazing Sphere Bowl: lane, Charge lane, Landing ring; Bo3 Buried Ember Ring: landingRing, Landing ring; Bo4 Magma Boulder (stronger form): landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA4-scorched-wastes.md	80	93, 94, 95, 96
+boss	boss	LA4 Great Roc	-	S1 Desert Talon Dive: lane, Stampede lane; S2 Column Drum Drop: landingRing, Landing ring; S3 Desert Eyrie Cry: shockwaveRing, Shockwave ring; S4 Sun-Cross Dive (stronger form): lane, Stampede lane	-	4	4	game-plan/boss-cards/LA4-scorched-wastes.md	109	122, 123, 124, 125
+boss	boss	LA4 Sand-Khan of the Jackals	-	W1 Outrider Summons: entryMark, none; W2 Sun-Disc Flare: gust, none; W3 Khopesh Hook: cone, Cone; W4 Dune Phalanx (stronger form): lane, Stampede lane	-	4	2	game-plan/boss-cards/LA4-scorched-wastes.md	138	151, 152, 153, 154
+boss	boss	LA4 Gold-Thief on a Sand Strider	-	R1 Bronze Burr Spill: landingRing, Landing ring; R2 Back-Saddle Knives: boltLine, Bolt line; R3 Strider Snap-Charge: lane, Charge lane; R4 Sledge Tail-Whip (stronger form): cone, Cone	-	4	4	game-plan/boss-cards/LA4-scorched-wastes.md	167	180, 181, 182, 183
+boss	giant	LA4 Giant Sand Skitterer	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA4-scorched-wastes.md	201	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA4 Giant Jackal Raider	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA4-scorched-wastes.md	222	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA4 Giant Sandstone Golem	-	Giant Shield Shove, inherited giant Heavy Shieldbearer move: cone, Cone; G4 Bulwark Slam: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA4-scorched-wastes.md	243	game-plan/ENEMIES-bosses.md:610
+boss	boss	LA5 Avalanche Ettin	-	B1 Glacier Rush: lane, Charge lane; B2 Pine-Trunk Slam: landingRing, Landing ring; B3 Snowslide Stomp: shockwaveRing, Shockwave ring; B4 Twin Avalanche: lane, Charge lane	-	4	4	game-plan/boss-cards/LA5-frostpeak-pass.md	9	22, 23, 24, 25
+boss	boss	LA5 Frostbow Draugr	-	M1 Frost Fan: boltLine, Bolt line; M2 Rime Bead: boltLine, Bolt line; M3 Hoarfrost Vault: landingRing, Landing ring; M4 Glacier Volley: boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA5-frostpeak-pass.md	35	48, 49, 50, 51
+boss	boss	LA5 Icebound Mortarman	-	Bo1 Frost Shell Lob: landingRing, Landing ring; Bo2 Glacier Bowl: lane, Charge lane, Landing ring; Bo3 Rime-Mine Ring: landingRing, Landing ring; Bo4 Glacial Keg: landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA5-frostpeak-pass.md	61	74, 75, 76, 77
+boss	boss	LA5 Crag Wyvern Matriarch	-	S1 Crag Swoop: lane, Stampede lane; S2 Ice-Boulder Drop: landingRing, Landing ring; S3 Glacial Breath and Call: shockwaveRing, Shockwave ring; S4 Twin Crag Cross: lane, Stampede lane	-	4	4	game-plan/boss-cards/LA5-frostpeak-pass.md	87	100, 101, 102, 103
+boss	boss	LA5 Mammoth Bull	-	W1 Frost-Horn Muster: entryMark, none; W2 Bull's Trumpet: gust, none; W3 Iron-Tusk Sweep: cone, Cone; W4 Shieldwall March: lane, Stampede lane	-	4	2	game-plan/boss-cards/LA5-frostpeak-pass.md	113	126, 127, 128, 129
+boss	boss	LA5 Draugr Sled-Robber	-	R1 Ice-Caltrop Toss: landingRing, Landing ring; R2 Frost-Knife Fan: boltLine, Bolt line; R3 Sled-Horn Ram: lane, Charge lane; R4 Runner Fishtail: cone, Cone	-	4	4	game-plan/boss-cards/LA5-frostpeak-pass.md	140	153, 154, 155, 156
+boss	giant	LA5 Giant Frost Draugr	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA5-frostpeak-pass.md	170	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA5 Giant Snow Stalker	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA5-frostpeak-pass.md	184	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA5 Giant Glacial Ram	-	Giant Ram, inherited giant Telegraphed Charger move: lane, Charge lane; G3 Wall Breaker: lane, Charge lane, Landing ring	-	2	2	game-plan/boss-cards/LA5-frostpeak-pass.md	198	game-plan/ENEMIES-bosses.md:609
+boss	boss	LA6 Basalt Behemoth	-	B1 Magma Rush: lane, Charge lane; B2 Column Crush: landingRing, Landing ring; B3 Rift Stomp: shockwaveRing, Shockwave ring; B4 Twin Magma Rush: lane, Charge lane	-	4	4	game-plan/boss-cards/LA6-ashen-citadel.md	9	22, 23, 24, 25
+boss	boss	LA6 Ruin Arbalester	-	M1 Slag Fan: boltLine, Bolt line; M2 Cinder Bead: boltLine, Bolt line; M3 Ember Vault: landingRing, Landing ring; M4 Furnace Fan: boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA6-ashen-citadel.md	35	48, 49, 50, 51
+boss	boss	LA6 Twin Forge-Wardens	-	Bo1 Quad-Barrel Lob: landingRing, Landing ring; Bo2 Ingot Bowl: lane, Charge lane, Landing ring; Bo3 Slag-Vent Slam: landingRing, Landing ring; Bo4 Molten Crucible: landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA6-ashen-citadel.md	61	74, 75, 76, 77
+boss	boss	LA6 Ember Wyrm	-	S1 Cinder Swoop: lane, Stampede lane; S2 Molten Slab Drop: landingRing, Landing ring; S3 Ash-Roost Call: shockwaveRing, Shockwave ring; S4 Twin Cinder Cross: lane, Stampede lane	-	4	4	game-plan/boss-cards/LA6-ashen-citadel.md	87	100, 101, 102, 103
+boss	boss	LA6 Marshal of Ruin	-	W1 Rift Muster: entryMark, none; W2 Citadel Warcry: gust, none; W3 Ruin Cleave: cone, Cone; W4 Ash-Guard Line: lane, Stampede lane	-	4	2	game-plan/boss-cards/LA6-ashen-citadel.md	113	126, 127, 128, 129
+boss	boss	LA6 Ashen Tithe-Rider	-	R1 Molten Tithe Spill: landingRing, Landing ring; R2 Slag-Knife Flick: boltLine, Bolt line; R3 Hound Gore: lane, Charge lane; R4 Chest-Chain Whip: cone, Cone	-	4	4	game-plan/boss-cards/LA6-ashen-citadel.md	139	152, 153, 154, 155
+boss	giant	LA6 Giant Ash Thrall	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA6-ashen-citadel.md	169	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA6 Giant Hellhound	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA6-ashen-citadel.md	183	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA6 Giant Iron Juggernaut	-	Giant Ram, inherited giant Telegraphed Charger move: lane, Charge lane; G3 Wall Breaker: lane, Charge lane, Landing ring	-	2	2	game-plan/boss-cards/LA6-ashen-citadel.md	197	game-plan/ENEMIES-bosses.md:609
+boss	boss	LA7 Briar Boggart	-	B1 Breaker Charge: lane, Charge lane; B2 Overhead Smash (plants the stone): landingRing, Landing ring; B3 Quake Stomp (bare-handed): shockwaveRing, Shockwave ring; B4 Twin Charge (stronger form): lane, Charge lane	-	4	4	game-plan/boss-cards/LA7-gloaming-glade.md	33	47, 48, 49, 50
+boss	boss	LA7 Lantern Courtier	-	M1 Fan Volley: boltLine, Bolt line; M2 Lure Bolts (Tracking Burst): boltLine, Bolt line; M3 Fall Back (through the vine arch): landingRing, Landing ring; M4 Bolt Wall (stronger form): boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA7-gloaming-glade.md	61	75, 76, 77, 78
+boss	boss	LA7 Spore Duchess	-	Bo1 Cap Lob (Keg Lob): landingRing, Landing ring; Bo2 Puffball Bowl (Fuse Roll): lane, Charge lane, Landing ring; Bo3 Curtsey of Spores (Powder Ring): landingRing, Landing ring; Bo4 Great Cap (stronger form): landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA7-gloaming-glade.md	89	103, 104, 105, 106
+boss	boss	LA7 Death's-Head Moth	-	S1 Swoop: lane, Stampede lane; S2 Dust Ball (Block Drop): landingRing, Landing ring; S3 Rookery Call: shockwaveRing, Shockwave ring; S4 Cross Swoop (stronger form): lane, Stampede lane	-	4	4	game-plan/boss-cards/LA7-gloaming-glade.md	117	131, 132, 133, 134
+boss	boss	LA7 Hollow Herald	-	W1 Call to Arms: entryMark, none; W2 Rallying Roar: gust, none; W3 Standard Reave (Scimitar Reave): cone, Cone; W4 Muster Line (stronger form): lane, Stampede lane	-	4	2	game-plan/boss-cards/LA7-gloaming-glade.md	145	159, 160, 161, 162
+boss	boss	LA7 Hob Horse-Thief	-	R1 Burr Spill (Caltrop Spill): landingRing, Landing ring; R2 Pin Flick (Knife Flick): boltLine, Bolt line; R3 Wheel and Rear (Wheel and Gore): lane, Charge lane; R4 Coffer Swing (stronger form): cone, Cone	-	4	4	game-plan/boss-cards/LA7-gloaming-glade.md	173	187, 188, 189, 190
+boss	giant	LA7 Giant Redcap Cutthroat	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA7-gloaming-glade.md	204	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA7 Giant Gloam Hound	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA7-gloaming-glade.md	217	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA7 Giant Blackthorn Knight	-	Giant Shield Shove, inherited giant Heavy Shieldbearer move: cone, Cone; G4 Bulwark Slam: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA7-gloaming-glade.md	231	game-plan/ENEMIES-bosses.md:610
+boss	boss	LA8 Gold-Seam Titan	-	B1 Breaker Charge: lane, Charge lane; B2 Overhead Smash: landingRing, Landing ring; B3 Quake Stomp (Four Gaps): shockwaveRing, Shockwave ring; B4 Twin Charge (stronger form): lane, Charge lane	-	4	4	game-plan/boss-cards/LA8-dawnreach-terrace.md	36	50, 51, 52, 53
+boss	boss	LA8 Arbiter of Rays	-	M1 Fan of Bearings (Fan Volley): boltLine, Bolt line; M2 Bearing Shots (Tracking Burst): boltLine, Bolt line; M3 Fall Back: landingRing, Landing ring; M4 Bolt Wall (stronger form): boltLine, Bolt line	-	4	4	game-plan/boss-cards/LA8-dawnreach-terrace.md	64	78, 79, 80, 81
+boss	boss	LA8 Smoke-Chain Bearer	-	Bo1 Coal Cast (Keg Lob): landingRing, Landing ring; Bo2 Censer Bowl (Fuse Roll): lane, Charge lane, Landing ring; Bo3 Lattice (Powder Ring): landingRing, Landing ring; Bo4 Great Censer (stronger form): landingRing, Landing ring	-	4	4	game-plan/boss-cards/LA8-dawnreach-terrace.md	92	106, 107, 108, 109
+boss	boss	LA8 Seraph of the Long Watch	-	S1 Clockwise Dive (Swoop): lane, Stampede lane; S2 Head Drop (Block Drop): landingRing, Landing ring; S3 Rookery Call: shockwaveRing, Shockwave ring; S4 Cross Dive (stronger form): lane, Stampede lane	-	4	4	game-plan/boss-cards/LA8-dawnreach-terrace.md	121	135, 136, 137, 138
+boss	boss	LA8 Hierarch of the Host	-	W1 Call to Arms: entryMark, none; W2 Rallying Roar: gust, none; W3 Mace Reave (Scimitar Reave): cone, Cone; W4 Muster Line (stronger form): lane, Stampede lane	-	4	2	game-plan/boss-cards/LA8-dawnreach-terrace.md	150	164, 165, 166, 167
+boss	boss	LA8 Treasury Chariot	-	R1 Nail Spill (Caltrop Spill): landingRing, Landing ring; R2 Dart Throw (Knife Flick): boltLine, Bolt line; R3 Leap the Rail (Wheel and Gore): lane, Charge lane; R4 Coffer Flare (stronger form): cone, Cone	-	4	4	game-plan/boss-cards/LA8-dawnreach-terrace.md	178	192, 193, 194, 195
+boss	giant	LA8 Giant Marble Acolyte	-	Giant Hook, inherited giant Swarmer move: cone, Cone; G1 Warcry Rally: shockwaveRing, Shockwave ring	-	2	2	game-plan/boss-cards/LA8-dawnreach-terrace.md	209	game-plan/ENEMIES-bosses.md:607
+boss	giant	LA8 Giant Brazen Eye-Wheel	-	Giant Cut-in, inherited giant Pack Flanker move: lane, Charge lane; G2 Pounce Chain: lane, Charge lane	-	2	2	game-plan/boss-cards/LA8-dawnreach-terrace.md	223	game-plan/ENEMIES-bosses.md:608
+boss	giant	LA8 Giant Dawn Lancer	-	Giant Ram, inherited giant Telegraphed Charger move: lane, Charge lane; G3 Wall Breaker: lane, Charge lane, Landing ring	-	2	2	game-plan/boss-cards/LA8-dawnreach-terrace.md	236	game-plan/ENEMIES-bosses.md:609
