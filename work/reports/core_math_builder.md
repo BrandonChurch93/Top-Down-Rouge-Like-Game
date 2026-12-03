@@ -1,5 +1,124 @@
 # Report of core_math_builder (newest on top)
 
+## The keys of the middle bosses against the seam's rules 1 and 2 (the lead's mail of 12:58 PM MT; J's seam mail), Dec 3, 2026, Mountain Time
+
+No code changed. Read and ridden on 9f463c74 (main 470a8a74 with CONTRACT 3B). The scripts were scratch, deleted.
+
+### MEASURED (1:01 to 1:04 PM MT): the 514 attackBeat lines of the 72 middle bodies in src/data/sound-triggers.json
+
+The view's 514 lines are the pairing's 514 (0 only in one). Each line's attack word, against the data
+(attack-cards.json `bosses`, kit-cards.json, the view bossSignatures) and the code's names (src/sim/boss/kit.ts):
+
+- 466 lines: the kit's own name of a card that the body's own boss card lists (tell 239, strike 219, recovery 8).
+- 30 lines: the name of a giant's inherited move as kit.ts has it (Giant Hook, Giant Cut-in, Giant Ram, Giant
+  Shield Shove; tell 16, strike 12, recovery 2).
+- 17 lines: the signature's name of the body's role boss, as the view bossSignatures has it (17 names, all `tell`,
+  all must).
+- 1 line: none of the three. B114 `enemy_la2_giant_briar_thrall|Briar Snags|tell` (must).
+- A land's name of a card: 0 lines. A beat other than tell, strike, recovery: 0 lines.
+
+The same 514 against what each body showed on the rides of tests/sound/bosses.ts (a hazard of owner `boss` under the
+key's attack, new in `tell` or going `tell` to `live`; or Enemy.act in the beat's state with the card):
+442 lines have what rule 1 looks at today (407 a hazard and the act, 7 a hazard alone, 28 the act alone); 72 have
+neither. The 72, by kind:
+
+1. A beat the card never shows, on any body of the role (3 lines). `Powder Ring|recovery`: B031 (should, LA1
+   Powder-Badger), B306 (must, LA7 Spore Duchess): Enemy.act of all 8 Bombardiers goes tell and strike with Bo3 and
+   never recover. `Call to Arms|strike`: B262 (should, LA6 Marshal of Ruin): W1 lays no mark, and Enemy.act of all
+   8 Warlords goes tell and recover with W1 and never strike.
+2. A name that is no kit card's and no signature's (1 line): B114 above. Briar Snags is the land rule of LA2
+   (ENEMIES-rosters.md l.146); src/sim/enemies/landrule.ts lays a snag with owner `enemies`; no hazard of either
+   owner under that name stood in the giant's rides.
+3. A signature's tell with no hazard under the signature's name (16 of the 17 lines; the one that has one is
+   B165 Venom Spray). Rule 2 gives these to sayBeat or to the hazard's name: owed by the signatures' owners.
+4. Not shown by my rides at all, so UNKNOWN: Pounce Chain (G2), 28 lines of 8 giants; Wall Breaker (G3), 13 lines
+   of 3 giants (the fourth, LA8 Giant Dawn Lancer, showed it); the LA1 Fox Plunder-Rider, 11 lines (its
+   Enemy.act was `move` on every tick, no hazard of its own).
+
+As written, rule 1's `kitCard(code).name` gives no name for an inherited move: Enemy.act.card of a giant in its
+inherited move is the plan's heading ("Giant Cut-in, inherited giant Pack Flanker move"), no code of
+kit-cards.json. The hazard's attack is `Giant Cut-in`, as the key. Two lines hang on the act alone:
+`Giant Cut-in|recovery`, B117 and B210 (both must).
+
+### MEASURED: the ends of loops of the 72 bodies in src/data/sound-ends.json (13 lines beside lastGone.body 29)
+
+- attackBeat with a beat the seam names in no rule, 8 lines: `lock` 2 (B137, `enemy_la3_bloodfen_mosquito_queen`
+  at Swoop and at Cross Swoop), `end` 6 (Fuse Roll: B443 of 3 bodies, B584, B603, B670).
+- hazardEnded.owner whose attack word is the cue's id, 3 lines: `enemy_la7_deaths_head_moth|B314` (must),
+  `enemy_la8_gold_seam_titan|B358` (must), `enemy_la8_arbiter_of_rays|B368` (could). Rule 1 says hazardEnded
+  under Hazard.attack, a card's name.
+- bossBeat 2 lines (B038 at B045, B384 at B391): rule 3.
+
+bossBeat in the triggers view: 134 lines of the 72 bodies, every moment a cue's id.
+
+J's mail counts 18 signature names; the data has 17 in these keys, and Briar Snags is the 18th word.
+
+## SOUND 13: the silent cues of the middle bosses as an owed list that only falls; the UNKNOWN three by a ride, Dec 3, 2026, Mountain Time
+
+On the lead's order of 12:48 PM MT. Code sha 9f463c74 (on f998da9d, the merge of main 470a8a74, T32).
+
+### What it holds
+
+- tests/sound/bosses.ts: `middleBosses()` (each card of each land once in its plain form and once in its stronger
+  form where a level holds it: 120 rows of 72 bosses) and `bossRide(row, rider, end)`: the fight in the real boss
+  module (the boss tests' fixture, bossFixture), entered by its warning; a knight who stands or one who chases
+  (he rides where the body was LAG_S ago); `long` (RIDE_S of ticks or to the fight's own end, no blow) or `kill`
+  (to the first opening, a blow of FIRST_BLOW of the body's health, to the opening's end, then a blow of all its
+  health a tick until dead). RIDE_S, LAG_S and FIRST_BLOW are the script's own, no number of the game.
+- tests/sound/owed.test.ts, 6 tests. Each boss is ridden three ways per row (stand, chase, chase and kill); the
+  sound hears the events (signalsOf, cuesOf); a line of the pairing is a boss's when its key begins with the
+  boss's body or is the boss's card; a line no ride asked for is silent.
+  1. every boss stands, has lines, and is killed by the ride that kills;
+  2. no line is of two bosses;
+  3. red control: with bossOpen struck out of the rides, lines fall silent and each is a line of bossOpen;
+  4. no line outside the owed list is silent (a sender was dropped);
+  5. no listed line sounds, and each is a line of its boss (the list is lowered in the rev that brings the sender);
+  6. says what is owed.
+- tests/sound/owed.json: the list, by boss ("LA4 Great Roc": its lines as `cue trigger key`). Made with
+  `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`, which only lowers it: a line that would be added
+  is told and nothing is written.
+
+### MEASURED
+
+- The list (12:55 PM MT, on the tree of 9f463c74): 648 lines in 490 cues of 72 of 72 middle bosses, of 983 lines
+  in 684 cues that are theirs. By trigger: attackBeat 514, bossBeat 134. By tier of cue: must 333, should 154,
+  could 3. The same numbers as the measure of 12:38 PM.
+- The UNKNOWN three, by the rides (312 rides: 120 rows, 72 of them also killed; 16.5 s): all three sound.
+  enemyHit.body: 87 of 87 lines asked (144 enemyHit in the 72 rides that kill). bossKilled: 72 of 72 lines (72
+  of 72 rides killed). bossOpen: 61 of 61 lines, the Runners' with them: each of the 24 rides of a Runner by the
+  chasing knight had its openings; none of the 16 by the standing knight had one (the Runner escapes at 2,009
+  ticks). The other lines asked: ringLocked 71, enemySpawned.body 41, bossEscaped 3.
+- Red controls by hand (12:56 PM MT, undone, the file compared equal after): B183's line taken out of the list:
+  test 4 fails and names it; a line that is none of the pairing put in: test 5 fails and names it; the write mode
+  on the list without B183's line: refuses and names it.
+- On 9f463c74 alone (12:57 PM MT): `nice -n 15 npx tsc --noEmit` exit 1, 3 errors, none in a file of mine:
+  src/scenes/level/model.ts l.1266 and tests/sim/boss/warlord-ride.ts l.182, l.187 (CONTRACT 3B against the tree
+  of main). `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 10 files
+  (9 passed, 1 failed), 92 tests (90 passed, 2 failed, 0 skipped): the 2 are tests/sound/hunt.test.ts, which
+  waits on the weapons' senders (81dcd209).
+- On a scratch never pushed, e6feccf2 = 9f463c74 + the weapons' 81dcd209 + the scene's rev 6 08e5cea9 + the tip
+  of agent/boss-2 9c8a88a3 (it mends warlord-ride.ts; whether T33 holds it is UNKNOWN to me) (12:59 to 1:01 PM
+  MT): tsc exit 0. The same focused run: 10 files passed, 92 tests passed, 0 failed, 0 skipped.
+  `nice -n 15 npm run build` exit 0, 2,911 files, 77,484,883 bytes. Without 9c8a88a3 (d6b7a96b): tsc exit 1 on
+  warlord-ride.ts alone, and the build fails at tsc.
+- Not run: the whole `npm test`.
+
+### PICKS
+
+27 marked, none new.
+
+### NOT DONE
+
+- A sender that tells too often or at the wrong tick is not held: a line counts as asked when it is asked once.
+- The lords are not in the list (the lords' frame sends its beats).
+- A line of a boss whose key begins with neither its body nor its card is not counted its own.
+
+### QUESTION
+
+The list is strict both ways, as tests/engine-math-owed.json is: a rev that brings a sender reddens test 5
+until the list is lowered. The list is in tests/sound/, which only I write. My pick: it stays strict, and I lower
+it in a rev listed beside the sender's; or the lead lets the sender's owner run the one command in his rev.
+
 ## B183 and the middle bosses' beats: a measure for the lead (his mail of 12:37 PM MT), Dec 3, 2026, Mountain Time
 
 No code changed. Measured on 339def73 (main 34a176cf with CONTRACT 3B; origin/main d6a3d888 differs in nothing
