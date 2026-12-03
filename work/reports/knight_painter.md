@@ -1,5 +1,41 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 5 (a stop in a picture, for the question of the cape's fall that waits on Brandon's eye; branch agent/world-rider)
+
+Start: 2:32 AM MT (the lead's mail). Written at 5:23 AM MT, 171 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev and nothing of the game changed: the dev page, two scripts and the proofs only. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- STATED, the lead's mail of 5:07 AM MT: no `haltedAt` is asked until Brandon has seen a stop. The ride of `replays/la1-1-none-seed-0.json` holds one start and no stop, so until now there was no stop to show him; RIDER 3 measured the fall on a stop by test only. The lead's mail of 5:17 names nothing further for me ("next as ordered at 5:07" is the pair, which is RIDER 4), so I made the picture that question waits on.
+
+### What it holds
+
+- `src/world/rider/dev/level.ts`, `letGo(at, again)`: MY OWN RIDE with a stop in it. From the step `at` on the replay's steering is left out; at `at` the stick is let go (a steer of nothing), at `again` the replay's last steering before `at` is given anew; every other input of the replay is played as it stands. `proof.mjs --stop <at>,<again> --from <step> --to <step>` rides it in the wide window, writes a picture a step to `out/work/rider/stop/` (never committed), the clip and `proof/stop.json`; it writes no still and leaves `proof/level.json` alone. `assets-src/rider/stop-proof.py` lays the strip.
+- The clip, 3 seconds at 60 a second: `assets-src/rider/proof/Dusk Knight - Rider stop and start, own ride on the inputs of la1-1-none-seed-0 with the stick let go at step 260 and given again at step 330, steps 221 to 400 - 1920x1080.mp4` (5,472,170 bytes). A gallop, the stop, a stand of a little over a second on the two halt keys with the cape and the tail hanging and swinging, the start, a hit.
+- The strip at 100 %, no word on it: `assets-src/rider/proof/Dusk Knight - Rider from gallop to halt and off again tick by tick, own ride with the stick let go at step 260, steps 259 to 270 and 329 to 340 - 2160x1200.png`: the upper two rows the stop, the lower two the start.
+
+### MEASURED
+
+- `proof/stop.json`: the stick let go at step 260; he stands from step 264 (four ticks, `rider_stop_s`); steering given again at 330, he is off from step 331; a hit at step 350; a turn at 241. The data set of the tree is `23fe4078` (DV16), the replay's is `c6ca5081`: an own ride on this tree's rules, as every proof of mine.
+- Looked at tick by tick at 400 % (steps 260 to 265): the cape is level at 260, lower at each of 261, 262 and 263, and the painted hanging cape at 264; the tail the same.
+- The whole `npm test`: NOT RUN, by the lead's word of 5:07 and 5:17 AM MT (no whole test of mine; the trial judges). Run on this rev: `npx vitest run tests/world/rider` 4 files, 30 tests, all pass; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0, `dist/` holds 703 files. `src/world/rider/index.ts` and the pack are as in RIDER 4.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`)
+
+- The legs: he is on a gallop key, legs in the air, up to the last tick of the stop, and on four planted legs the tick after (flicker or pop). The rules give the stop four ticks; the painter has no key between gallop and halt.
+- The cape's fall is over in those four ticks, 0.07 s: at the game's speed it reads as a switch more than as a fall (motion that stutters). This is the question below.
+- The start: the cape is level again five ticks after the steering is given, while the horse is already on a full gallop key from the first tick (flicker or pop).
+- In the last steps of the strip a pale stand-in line shows under him; it is none of the rider's layers (UNKNOWN whose: I did not trace it).
+
+### NOT DONE
+
+- A longer fall: it needs `haltedAt` (below). A key between gallop and halt for the legs: a take, not made; no line of the plan names one.
+- RIDER 3's and RIDER 4's NOT DONE stand.
+
+### QUESTIONS, each with my pick
+
+- With the stop now to be seen: is a fall of four ticks enough, or does the cape settle over a longer time of its own after he stands? A longer one needs the tick he halted on the rider's item (`haltedAt`, one line for `kit/REQUESTS.md`) and a time the plan does not give. My pick: put the clip to Brandon with RIDER 4's pair; ask nothing of the scene until he answers.
+
 ## Dec 3, 2026, RIDER 4 (the lead's ruling of 5:07 AM MT: the cape's edge goes to Brandon as a pair, the cape without the edge kept by name, one line to turn it on; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 5:13 AM MT, 161 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev; every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
