@@ -35,6 +35,7 @@
     "gate": "node tools/gate.mjs",
     "modes": "node tools/modes-check.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
+    "seams": "node tools/seams.mjs",
     "probe": "node tools/probe.mjs",
     "packs": "node tools/packs.mjs",
     "marks": "node tools/marks.mjs",

@@ -4,11 +4,14 @@
 // view and, for a sound that loops, when it leaves (the sound owner's lines of Dec 3, 2026, 2:03 AM MT:
 // `scene.propInView` and `scene.propOutOfView`, keyed by the prop).
 //
-// The scene draws none of these props itself: where they stand is asked of a source, once a tick, with the
-// rules' view. Until a painter of src/world/ gives one (setPropSource), no signal is sent. Everything here
-// moves in ticks of the rules: the same run gives the same signals at any picture rate, live or in a replay.
+// The scene draws none of these props itself: where they stand is asked once a tick, with the rules' view,
+// of the painted world (src/world/index.ts, propsInView: the feeds of the painters that lay them, each
+// answering only while its pack's textures stand). Where no pack with a feed stands, no signal is sent.
+// Everything here moves in ticks of the rules: the same run gives the same signals at any picture rate, live
+// or in a replay.
 import { soundCues } from '../../data/index';
 import type { State } from '../../sim/contract/index';
+import { propsInView } from '../../world/index';
 
 /** The two words the scene sends, as the sound's table of triggers names them. */
 export const PROP_IN_VIEW = 'scene.propInView';
@@ -67,8 +70,8 @@ export type PropSource = (view: State['view']) => readonly PropPlace[];
 let source: PropSource | null = null;
 
 /**
- * The one who knows where the sounding props stand (a painter of src/world/ that lays them), or null for
- * none. With none the scene sends no signal: it draws no such prop of its own.
+ * A source that stands in the place of the painted world's feeds (a proof page, a test), or null for none:
+ * the scene then asks src/world/ (propsInView), and sends no signal where that answers nothing.
  */
 export function setPropSource(find: PropSource | null): void {
   source = find;
@@ -96,10 +99,11 @@ export class PropSounds {
     const v = state.view;
     const now = this.now;
     now.clear();
-    if (source) {
+    const places = source ? source(v) : propsInView(v);
+    if (places.length > 0) {
       const halfW = v.w / 2;
       const halfH = v.h / 2;
-      for (const p of source(v)) {
+      for (const p of places) {
         const r = p.r ?? 0;
         if (Math.abs(p.x - v.x) > halfW + r || Math.abs(p.y - v.y) > halfH + r) continue;
         if (now.has(p.key)) continue;

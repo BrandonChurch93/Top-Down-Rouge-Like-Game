@@ -2,7 +2,7 @@
 // No number of the game is here.
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { planPoint } from '../../contract/index';
-import type { Shape, Vec } from '../../contract/index';
+import type { AnyShape, Shape, Vec } from '../../contract/index';
 
 /** One turn in radians and in degrees: units of angle, no numbers of the game. */
 export const TURN = Math.PI * 2;
@@ -106,9 +106,33 @@ export function head(from: Vec, aim: number, length: number, wide: number, depth
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
 }
 
-/** True when a point lies in a shape (the lords' own reading of their marks: the way out, a helper's entry). */
-export function inShape(s: Shape, p: Vec, grow = 0): boolean {
+/**
+ * A mark a lord laid himself, as the Shape it was laid as (frame.ts, `lay` takes a Shape): for the one reader
+ * that hands it on as a Shape (a prop of the picture's seam, seam.ts LordProp). A hazard's shape is any shape
+ * of the contract (CONTRACT 3, H1: the box among them); a box here is no mark of a lord's and is refused aloud.
+ */
+export function ownShape(s: AnyShape): Shape {
+  if (s.kind === 'box') throw new Error('a lord lays no box: this mark is not his');
+  return s;
+}
+
+/**
+ * True when a point lies in a shape (the lords' own reading of their marks: the way out, a helper's entry):
+ * any shape of the contract, the box among them (CONTRACT 3, H1). No lord lays a box; the case is the
+ * contract's own words of it (types.ts, BoxShape: its middle, its HALF length along as a vector, its HALF
+ * width across, square ends), grown round as the others are.
+ */
+export function inShape(s: AnyShape, p: Vec, grow = 0): boolean {
   switch (s.kind) {
+    case 'box': {
+      const half = hypot(s.hx, s.hy);
+      // PICK (types.ts, BoxShape, names no box of no length; shapeBox of two equal ends makes one): no
+      // side to lie along, so its half width is all it has, round the middle. No lord lays a box.
+      if (half === 0) return hypot(p.x - s.x, p.y - s.y) <= s.w + grow;
+      const along = Math.abs((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half;
+      const across = Math.abs((p.y - s.y) * s.hx - (p.x - s.x) * s.hy) / half;
+      return hypot(Math.max(0, along - half), Math.max(0, across - s.w)) <= grow;
+    }
     case 'circle':
       return hypot(p.x - s.x, p.y - s.y) <= s.r + grow;
     case 'ring': {

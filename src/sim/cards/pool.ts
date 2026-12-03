@@ -3,7 +3,7 @@
 // draw weights. Nothing here is state: every table is made once from src/data/ and never changes.
 import { cardWeights as dataCardWeights, catalogue, firstRun, fusions, settings } from '../../data/index';
 import type { PlanTable } from '../../data/index';
-import type { DataId } from '../contract/index';
+import type { DataId, LevelId } from '../contract/index';
 
 export type ItemKind = 'weapon' | 'relic';
 
@@ -44,6 +44,10 @@ export const RELIC_IDS: readonly DataId[] = relicList.rows.map((row) => {
 const weaponTable = tableOf('weapons', (t) => t.header.includes('Starter or found') && t.header.includes('Relic'));
 const partner = new Map<DataId, DataId>();
 const alwaysOpen: DataId[] = [];
+// The reveal schedule (exact-rules E1, game-plan/GAME-PLAN-exact-rules.md l.67: "the one reveal schedule owned
+// by GAME-PLAN-systems.md (LR23)"): the same table's cell of a found weapon, "Found, LA4 level 3".
+const FOUND_IN = /^Found, (LA\d+) level (\d+)$/;
+const lentAt = new Map<LevelId, DataId>();
 for (const row of weaponTable.rows) {
   const id = weaponIdOfName.get(row['Weapon']!.raw);
   const relic = relicIdOfName.get(row['Relic']!.raw);
@@ -51,10 +55,34 @@ for (const row of weaponTable.rows) {
   partner.set(id, relic);
   // GAME-PLAN-systems.md l.186, l.187: in the card pool from the first run are the four starters and the weapons "Open from run 1".
   const how = row['Starter or found']!.raw;
-  if (how.startsWith('Starter') || how.startsWith('Open from run 1')) alwaysOpen.push(id);
+  if (how.startsWith('Starter') || how.startsWith('Open from run 1')) {
+    alwaysOpen.push(id);
+    continue;
+  }
+  const found = FOUND_IN.exec(how);
+  if (!found) throw new Error(`The weapons table row "${row['Weapon']!.raw}" is no starter, not open from run 1 and found in no level: "${how}"`);
+  const level = `${found[1]}.${found[2]}` as LevelId;
+  if (lentAt.has(level)) throw new Error(`The weapons table finds two weapons in ${level}: one level lends one weapon`);
+  lentAt.set(level, id);
 }
 /** The weapons in every run's pool, in the catalogue's order. */
 export const ALWAYS_OPEN: readonly DataId[] = WEAPON_IDS.filter((id) => alwaysOpen.includes(id));
+
+/** The reveal schedule (exact-rules E1): each found weapon and the one level that lends it, in the weapons table's order. */
+export const REVEAL_SCHEDULE: readonly { level: LevelId; weapon: DataId }[] = [...lentAt].map(([level, weapon]) => ({ level, weapon }));
+
+/**
+ * The loan of a Ride, for `RunStart.loan` (exact-rules A3, E1, E5; GAME-PLAN-exact-rules.md l.13, l.67, l.75):
+ * the found weapon the reveal schedule gives this level, while it is not bought; null on every other level
+ * ("no other level lends it") and once it is bought ("Before purchase, every later Ride on this reveal level
+ * lends it again"). Bought is as the start says it: the save's bought card-pool unlocks (`RunStart.poolUnlocks`,
+ * src/sim/contract/types.ts). Whoever lays the run's start calls this once at Ride; the cards read the answer
+ * from the start only (hand.ts).
+ */
+export function loanAt(level: LevelId, poolUnlocks: readonly DataId[]): DataId | null {
+  const weapon = lentAt.get(level);
+  return weapon === undefined || poolUnlocks.includes(weapon) ? null : weapon;
+}
 
 const evolvedOf = new Map<DataId, DataId>(WEAPON_IDS.map((id) => [id, armoury.items[id]!['Evolved ID']!.raw]));
 const baseOfEvolved = new Map<DataId, DataId>([...evolvedOf].map(([base, evolved]) => [evolved, base]));

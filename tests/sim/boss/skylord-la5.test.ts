@@ -5,16 +5,10 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Matriarch's
 // whole loop run through the role (the last describe), to prove the answers are played.
-//
-// Three numbers the card writes with no name are handed in here (the signature's WAITS): the cone's width,
-// its length and the breath's time. Their stand-ins are an angle, a length and a time read from the data, of
-// no meaning but that they are an angle, a length and a time: when the data names the card's own, the
-// hand-in goes.
 import { describe, expect, it } from 'vitest';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { FROST_BREATH, FROST_BREATH_KEY, breathOwn, interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
-import type { BreathGiven } from '../../../src/sim/boss/skylord-la5';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, NEAR, rideTo, roleFixture, standing, tick, until } from './role-helpers';
@@ -27,14 +21,16 @@ type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: nu
 const LAND = interruptibleFrostBreath().land;
 const DATA = roleFixture((frame) => skylord(frame, []), 'Skylord', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-ins (see the head). */
-const GIVEN: Required<BreathGiven> = { coneDeg: n('queen.meal.cone_deg'), lenL: n('greatroc.gust_len_L'), breathS: n('greatroc.gust_s') };
-const HALF = radians(GIVEN.coneDeg) / 2;
+/** The cone's width and length (LA5 l.106) and the breath's time (l.107), by their names. */
+const CONE = n('matriarch.breath_cone_deg');
+const LEN = n('matriarch.breath_len_L');
+const BREATH = n('matriarch.breath_s');
+const HALF = radians(CONE) / 2;
 const CUT = { openS: n('matriarch.breath_interrupt_open_s'), coins: 0, skip: 0, slowTo: null };
 
 /** The Matriarch: the Skylord's role with the Pass's signature. */
-function matriarch(given: BreathGiven = GIVEN, strong = false, land = LAND) {
-  const sign = interruptibleFrostBreath(given);
+function matriarch(strong = false, land = LAND) {
+  const sign = interruptibleFrostBreath();
   const f: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', strong, land);
   f.answer = () => true;
   const seams = sign.seams;
@@ -52,8 +48,8 @@ const now = (m: Matriarch, phase: BeatNow['phase'] = 'tell', name = FROST_BREATH
   return { name, phase, from: t, until: t + 1, began: t };
 };
 /** The Matriarch at the ring's middle, the rider to her right: the cone is locked on him. */
-function breathing(given: BreathGiven = GIVEN, strong = false) {
-  const m = matriarch(given, strong);
+function breathing(strong = false) {
+  const m = matriarch(strong);
   const ring = m.f.fight.ring!;
   m.f.body.pos.x = ring.x;
   m.f.body.pos.y = ring.y;
@@ -72,24 +68,10 @@ describe('Interruptible Frost Breath: its place', () => {
     expect(breathOwn(m.f.fight)).toEqual({ dir: 0, cut: false });
     expect(JSON.parse(JSON.stringify(m.f.fight.own[FROST_BREATH_KEY]))).toEqual(m.f.fight.own[FROST_BREATH_KEY]);
   });
-
-  it('with any hand-in missing it is off whole: no cone in S3\'s place, and no blow cuts anything', () => {
-    for (const missing of ['coneDeg', 'lenL', 'breathS'] as const) {
-      const given: BreathGiven = { ...GIVEN };
-      delete given[missing];
-      const m = matriarch(given);
-      expect(m.beat(m.beforeCall()), missing).toBeNull();
-    }
-    const m = matriarch({});
-    ridesRound(m, Math.PI);
-    expect(m.hit(now(m))).toBeNull();
-  });
-
-  it.todo('the cone\'s 90 deg and 3.0 L and the breath\'s 0.4 s by their own names: the card writes them with no name (LA5 l.106, l.107; asked of the data agent)');
 });
 
 describe('Interruptible Frost Breath, Sees (LA5 l.106)', () => {
-  it('in S3\'s place: one cone from the front edge of her body toward the rider, the handed width and length, told matriarch.s3_tell_s', () => {
+  it('in S3\'s place: one cone from the front edge of her body toward the rider, matriarch.breath_cone_deg wide and matriarch.breath_len_L long, told matriarch.s3_tell_s', () => {
     const m = breathing();
     const beat = m.laid;
     expect(beat.instead).toBe(true);
@@ -109,7 +91,7 @@ describe('Interruptible Frost Breath, Sees (LA5 l.106)', () => {
     expect(beat.face).toBe(cone.dir);
     expect(breathOwn(m.f.fight).dir).toBe(cone.dir);
     expect(cone.rInner).toBe(0);
-    expect(cone.rOuter).toBe(GIVEN.lenL);
+    expect(cone.rOuter).toBe(LEN);
     expect(cone.halfAngle).toBeCloseTo(HALF, 12);
   });
 
@@ -123,11 +105,11 @@ describe('Interruptible Frost Breath, Sees (LA5 l.106)', () => {
 });
 
 describe('Interruptible Frost Breath, Happens (LA5 l.107)', () => {
-  it('undisturbed: the cone is a Hit, live the handed breath, then the kit\'s S3 recovery, and the kit\'s Fliers are called at its end', () => {
+  it('undisturbed: the cone is a Hit, live matriarch.breath_s, then the kit\'s S3 recovery, and the kit\'s Fliers are called at its end', () => {
     const m = breathing();
     expect(m.laid.marks[0]!.class).toBe('Hit');
     expect(m.laid.marks[0]!.once).not.toBe(true);
-    expect(m.laid.strikeS).toBe(GIVEN.breathS);
+    expect(m.laid.strikeS).toBe(BREATH);
     expect(m.laid.recoveryS).toBe(m.f.kit.call.recoveryS);
     expect(m.laid.helpers).toEqual({ behaviour: 'Flier', count: m.f.kit.call.fliers });
   });
@@ -183,9 +165,9 @@ describe('Interruptible Frost Breath, Never (LA5 l.109)', () => {
   it('never threatens behind her during S3: the one mark covers no place at her back or her flanks', () => {
     const m = breathing();
     const cone = m.laid.marks[0]!.shape;
-    expect(inside(cone, at(m.f.body.pos, 0, m.f.body.radius + GIVEN.lenL / 2))).toBe(true);
+    expect(inside(cone, at(m.f.body.pos, 0, m.f.body.radius + LEN / 2))).toBe(true);
     for (const turn of [Math.PI, Math.PI / 2, -Math.PI / 2]) {
-      for (const away of [m.f.body.radius, m.f.body.radius + GIVEN.lenL / 2, GIVEN.lenL]) {
+      for (const away of [m.f.body.radius, m.f.body.radius + LEN / 2, LEN]) {
         expect(inside(cone, at(m.f.body.pos, turn, away)), `a turn of ${turn}, ${away} away`).toBe(false);
       }
     }
@@ -194,7 +176,7 @@ describe('Interruptible Frost Breath, Never (LA5 l.109)', () => {
 
 describe('Interruptible Frost Breath, the stronger form (LA5 l.110)', () => {
   it('the Dread Matriarch breathes the same cone, and the same blow cuts it', () => {
-    const m = breathing(GIVEN, true);
+    const m = breathing(true);
     expect(skylordOwn(m.f.fight).strong).toBe(true);
     expect(m.laid.marks).toHaveLength(1);
     expect(m.laid.tellS).toBe(n('matriarch.s3_tell_s'));
@@ -209,7 +191,7 @@ describe('Interruptible Frost Breath, through the role', () => {
   const breath = (m: Matriarch) => standing(m.f).filter((h) => h.attack === FROST_BREATH);
   /** The loop run to the breath's first tick; every hazard of the kit's own S3 seen on the way is counted. */
   function atBreath(strong = false): { m: Matriarch; rings: number } {
-    const m = matriarch(GIVEN, strong);
+    const m = matriarch(strong);
     let rings = 0;
     until(m.f, () => {
       rings += standing(m.f).filter((h) => h.attack === m.f.kit.call.name).length;
@@ -218,7 +200,7 @@ describe('Interruptible Frost Breath, through the role', () => {
     return { m, rings };
   }
 
-  it('undisturbed: the full tell, the cone live for the handed breath, the kit\'s Fliers under the cap, never open, no ring of the kit\'s S3, and the loop goes on', () => {
+  it('undisturbed: the full tell, the cone live for matriarch.breath_s, the kit\'s Fliers under the cap, never open, no ring of the kit\'s S3, and the loop goes on', () => {
     for (const strong of [false, true]) {
       const { m, rings } = atBreath(strong);
       expect(rings).toBe(0);
@@ -236,7 +218,7 @@ describe('Interruptible Frost Breath, through the role', () => {
       expect(m.f.calls.helpers).toHaveLength(0);
       const live = m.f.state.clock.tick;
       until(m.f, () => breath(m).length === 0, 'the breath is spent');
-      expect(m.f.state.clock.tick - live).toBe(Math.max(1, m.f.ctx.ticks(GIVEN.breathS)));
+      expect(m.f.state.clock.tick - live).toBe(Math.max(1, m.f.ctx.ticks(BREATH)));
       expect(m.f.calls.helpers).toHaveLength(Math.min(m.f.kit.call.fliers, m.f.kit.helperCap));
       for (const h of m.f.calls.helpers) expect(h.behaviour).toBe('Flier');
       let ring = 0;
@@ -254,14 +236,14 @@ describe('Interruptible Frost Breath, through the role', () => {
 
   it('"When she lands" (l.106), "grounded" (l.107): on the ground from the breath\'s first tick to its end, in the air before it and when the loop is taken up', () => {
     for (const strong of [false, true]) {
-      const m = matriarch(GIVEN, strong);
+      const m = matriarch(strong);
       let air = 0;
       until(m.f, () => {
         if (!inBeat(m) && bag(m).air !== 'ground') air += 1;
         return inBeat(m);
       }, 'the breath');
       expect(air).toBeGreaterThan(0);
-      expect(breathing(GIVEN, strong).laid).toMatchObject({ ground: true, elsePlain: true, instead: true });
+      expect(breathing(strong).laid).toMatchObject({ ground: true, elsePlain: true, instead: true });
       until(m.f, () => {
         if (inBeat(m)) expect(bag(m).air).toBe('ground');
         return !inBeat(m);
@@ -272,7 +254,7 @@ describe('Interruptible Frost Breath, through the role', () => {
 
   it('a cone with no way out (LR29) is not laid, and the kit\'s ring is never shown in its place (l.106): the role\'s plain attack is played there, the Block Drop', () => {
     for (const strong of [false, true]) {
-      const m = matriarch(GIVEN, strong);
+      const m = matriarch(strong);
       const loop = bag(m).loop;
       m.f.answer = (marks) => !marks.some((s) => s.kind === 'sector');
       const seen: string[] = [];
@@ -338,7 +320,7 @@ describe('Interruptible Frost Breath, through the role', () => {
   });
 
   it('in another land the same Skylord plays the kit\'s own S3', () => {
-    const other = matriarch(GIVEN, false, LAND - 1);
+    const other = matriarch(false, LAND - 1);
     until(other.f, () => skylordOwn(other.f.fight).attack === 'call', 'the kit\'s S3');
     expect(standing(other.f).filter((h) => h.attack === FROST_BREATH)).toHaveLength(0);
   });

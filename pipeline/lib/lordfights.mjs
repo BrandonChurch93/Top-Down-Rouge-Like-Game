@@ -22,7 +22,7 @@ const ROMAN = ['I', 'II', 'III'];
  */
 export function readLordFights(md, lands, landProv, bodyId, mounts) {
   const lords = {}, provenance = {}, order = [];
-  const counts = { lords: 0, phases: 0, slots: 0, entryCards: 0, withHelpers: 0, withoutHelpers: 0, mounts: 0, landsOpened: 0 };
+  const counts = { lords: 0, phases: 0, slots: 0, entryCards: 0, withHelpers: 0, withoutHelpers: 0, mounts: 0, landsOpened: 0, resets: 0 };
   lands.forEach((land, i) => {
     if (!land.lord) throw new LordFightError(`${md.file}: land ${land.number} (${land.name}) has no lord's section`);
     const { line: from, endLine: to } = landProv[i].lord, name = land.lord.name, at = `${md.file}, ${name}`;
@@ -54,6 +54,14 @@ export function readLordFights(md, lands, landProv, bodyId, mounts) {
       if (once) counts.entryCards++;
     }
     const fallback = card(m[4], 'the plain fallback', fo.line), signature = card(m[5], 'the signature', fo.line);
+    // "Reset in the gate-side half." closes the line of the lord who resets his place at a gate; the plan's own
+    // words of the place are kept, null for a lord whose line says no reset. A line that speaks of a reset in
+    // other words stops the build.
+    const said = (fo.text.match(/\breset/gi) ?? []).length;
+    const rs = /\. Reset in the ([^.]+)\.$/.exec(fo.text);
+    if (said !== (rs ? 1 : 0)) throw new LordFightError(`${md.file} line ${fo.line}: the line "Fight order" of ${name} speaks ${said} times of a reset and no longer ends "Reset in the <place>."`);
+    const reset = rs ? rs[1] : null;
+    if (reset !== null) counts.resets++;
 
     // "Two base Battering Rammers, cap two; ... Post-call rest: 2.25 s" or "None. ..."
     const he = bullet('Helpers');
@@ -89,7 +97,7 @@ export function readLordFights(md, lands, landProv, bodyId, mounts) {
     counts.mounts++;
     if (opened.length === 1) counts.landsOpened++;
 
-    lords[name] = { land: land.code, name, phases, phaseEntry, fallback, signature, helpers, firstClear: { mount: mountIds[0], picture: f[2], opensLand: opened.length === 1 ? opened[0].code : null, words: f[3] } };
+    lords[name] = { land: land.code, name, phases, phaseEntry, fallback, signature, reset, helpers, firstClear: { mount: mountIds[0], picture: f[2], opensLand: opened.length === 1 ? opened[0].code : null, words: f[3] } };
     provenance[name] = { file: md.file, line: from, fightOrder: fo.line, helpers: he.line, deathAndReward: dr.line };
     order.push(name);
     counts.lords++;
