@@ -1,5 +1,95 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J GIANTS 2: on T29's main, the onShield cure, the 3B line, the signatures of lands 5 and 4 (Dec 3, 2026, 7:42 AM MT)
+
+Branch agent/boss. It takes J GIANTS 57fb7bc4's place and holds all of it. On 57fb7bc4: e53319c8 (onShield),
+310d9941 (the merge of main 7fcf9876, T29), then a commit of small things, 1dd0102e (LA5), 77221097 (LA4); the
+tip is the commit of this report on 77221097, which moves no code. A rule mover: src/sim/boss/index.ts,
+roles.ts and two new files. src/data/MANIFEST.json is not moved. Nothing outside src/sim/boss/,
+tests/sim/boss/ and this report.
+
+### What it holds
+
+- A's FINDING on onShield (A's mail of 7:20 AM MT; the lead's of 7:21): cured on my side, the second way. The
+  half that the shield guards is measured in `onShield` itself (`dx*cos(aim) + dy*sin(aim) >= -EDGE*hypot`), so
+  a place exactly abeam is on the shield, as the PICK says; `inGuardArc` is not used and not turned. One test
+  in tests/sim/boss/giant-heavy.test.ts hits from abeam on both sides, exact places among them.
+- On T29's main: `LoopOwn.card` (J2's, RUNNER RING d725f5f7) is read with no cast in `showFight`, and the PICK
+  that stood for it is gone; tests/sim/boss/over-ride.test.ts is strict on the rider's SOLID_INSIDE (B's
+  a1d037ad): it asks that the switch is on and that no lock finds the knight inside the boss's body.
+- 3B line (the lead's mail of 7:25): tests/sim/boss/giant-heavy.test.ts `sector(s: AnyShape)`. MEASURED with
+  Hazard.shape widened on the side (types.ts l.728, not committed), `npx tsc --noEmit -p .`: no line of mine is
+  left. The lines left under src/sim/boss and tests/sim/boss are J2's (runner-la2.ts, skylord.ts,
+  warlord-la8.ts and seven test files; mailed to J2 at 7:35 AM MT) and L1's (lords/).
+- LA5, Two-Head Quarrel (src/sim/boss/breaker-la5.ts, tests/sim/boss/breaker-la5.test.ts, 12 tests;
+  game-plan/boss-cards/LA5-frostpeak-pass.md l.27 to l.33). The blind side: a sector `ettin.blind_arc_deg`
+  wide to the Ettin's left, from `ettin.blind_from_L` to `ettin.blind_to_L`. The hold is counted on every
+  tick in the `tick` seam; whole after `ettin.blind_hold_s`, it makes the heads quarrel on the first tick the
+  frame asks (`earned`): open for `ettin.quarrel_open_s` in the rest's place, pose word `quarrel`, once a
+  loop. After the Quake Stomp's strike three Landing rings (`ettin.chunk.ring_L`, told `ettin.chunk.tell_s`
+  and the first loop's extra, class `ettin.chunk.class`) at the three bearings from the gap's centre line,
+  `ettin.chunk.dist_L` from the Ettin; a ring that would touch the ring wall or the gap's sector is not
+  dropped. State for the scene under fight.own['breaker.la5']: mid, inside, held, ready, quarrelled, chunks.
+- LA4, Venom Spray (src/sim/boss/breaker-la4.ts, tests/sim/boss/breaker-la4.test.ts, 9 tests;
+  game-plan/boss-cards/LA4-scorched-wastes.md l.40 to l.44). As the Smash's strike is over,
+  `scorpion.spray_lines` Bolt lines from the stinger's tip (the Smash ring's middle), a step of
+  `scorpion.spray_line_apart_deg` apart with the body in the middle of a wedge; they fill for
+  `scorpion.spray_tell_s` (and the first loop's extra), fire for `scorpion.spray_strike_s`, one cast with one
+  hit (Hazard.group, `again: { every }`), each with `tellAt` and `mark: { kind: 'boltLine' }`. A rider who,
+  while they fill or fire, stands in a wedge at `scorpion.spray_clear_from_L` or more from the tip and within
+  `scorpion.spray_flank_within_L` of the body's edge makes the Smash's open recovery `scorpion.spray_open_s`
+  long in all. State under fight.own['breaker.la4']: x, y, pinned, lines, from, liveAt, endAt, wrench.
+
+### PICKS (8 new, 1 gone; `rg -n PICK src/sim/boss/breaker-la5.ts src/sim/boss/breaker-la4.ts`)
+
+- breaker-la5.ts: l.81 the blind side is the Ettin's left, a quarter turn before its facing; l.92 its two
+  distances are counted from the Ettin's middle; l.114 the gap's sector has no near and no far end; l.177 a
+  hold that is whole while the Ettin tells, strikes or stands open waits for the first tick the frame asks (a
+  rest's or a closed recovery's), since l.31 "never shortens any tell"; l.204 a chunk's ring hurts as long as
+  card B2's Landing ring.
+- breaker-la4.ts: l.94 the measures of "in a safe wedge, at least 3.1 L from the tip, within 2.5 L of the flank"
+  (the flank is the body's edge, whichever side; his body touches no line); l.152 the lines are told on the tick
+  the Smash's strike is over; l.198 the Scorpion is threatened on the first tick he stands so, and the recovery is then
+  `scorpion.spray_open_s` in all from its first tick.
+- Gone: index.ts, "a role's bag carries no card code yet".
+
+### A reading the manager may want (rule 6)
+
+- LA5: an Ettin that rests faces the rider on every tick (ENEMIES-bosses.md l.249 "always facing him"), so he
+  is never on its flank while it rests: the hold can only be made while its facing is locked (a tell, a
+  strike, an open recovery, a Wall Stun, the opening). In play the quarrel therefore comes after a Smash or a
+  Wall Stun that he flanked, in the rest's place. If the card means a hold between tells with the Ettin
+  turning slowly, the frame needs a turn rate, which no line names.
+- LA4: with the first loop's extra tell the lines end 1.35 s after the impact, 0.15 s after card B2's plain
+  1.2 s recovery; the recovery is not made longer for it.
+
+### MEASURED
+
+- On a scratch at 1dd0102e (the tip less LA4 and this report), `npx vitest run tests/sim/boss
+  tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 180 files passed, 0 failed; 2,752 passed, 0 failed, 39
+  skipped, 18 todo; `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0;
+  `npm run build` exit 0, 2,536 files, 67,986,588 bytes.
+- On a scratch at 77221097 (the tip less this report, which moves no code), the same four commands: vitest 181
+  files passed, 0 failed; 2,761 passed, 0 failed, 39 skipped, 18 todo; `npx tsc --noEmit -p .` exit 0;
+  `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0, 2,536 files, 67,989,204 bytes.
+- A probe test not committed, on 1dd0102e: `boss.warning` on each of the 224 fight rows of the 80 levels: 216
+  taken, 8 throw, all 8 the lords' rows (LA1.10 to LA8.10, fight 2); `lords.warning` (L1's) on the same 224:
+  224 begun, 0 thrown.
+- `node tools/picks.mjs --check`: red on my tree, "work/PICKS.md is not what a fresh writing gives": the
+  lead's file, not written by me.
+
+### NOT DONE
+
+- The whole `npm test` on this rev (the focused run above stands for it; the trial is the judge).
+- The giants' stand-in names of DV20 (`pounceLanes`, `giantRam` longL and deepL, `unnamedOfG3`): DV20 08bb3421
+  is not on main; they are read from the data in the rev after it lands.
+- The Venom Spray is not put to the frame's way-out check: by the card's own arithmetic a rider beyond 1.27 L
+  of the tip fits between two lines, and no line names a check for it. The ring wall's cut of a wedge is not
+  measured.
+- The signatures of lands 7 (Standing Stone: a hole in the Quake's hurt behind a solid) and 8 (Loose Drum).
+- attackBeat, bossBeat, hazardEnded; BossFight.phase and `dread`; BossFight.grounds; rule 5 of addendum 007.
+
 ## J GIANTS REV: J 3A2, the Giant Charger (G3), the Giant Heavy (G4), M9, the lane mark (Dec 3, 2026, 7:12 AM MT)
 
 Branch agent/boss, on b3e17f9b (J G2, which holds main b636686e). Five parts, each its own commit: 0de2a176
