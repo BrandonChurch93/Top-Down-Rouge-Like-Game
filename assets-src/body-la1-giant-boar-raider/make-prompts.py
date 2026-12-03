@@ -208,6 +208,131 @@ P["t3_rest"] = "\n\n".join([WHO + " Image 3 is the same character in a resting p
     "flared wide, the eyes squeezed shut, the mane bristling up, the shoulders raised; and the shield sinks a little, to his hip.",
     GEAR + " His rear hand grips the cleaver's handle in every figure; the cleaver never floats and the hand is never empty."])
 
+# ---- the second round (the lead's order of Dec 3, 2026, 3:10 AM MT): the cleaver as EN3 paints it, the walk's
+# two contact keys, the stakes of the entry. Image 3 is the cleaver of EN3 alone, close (passed-in/EN3-giant-cleaver-close.png).
+CLEAVER = ("a long, broad, curved butcher's chopper: the whole blade bends in one gentle curve like a wide heavy scimitar, its back edge "
+           "thick and smooth, its cutting edge one long outward-curving belly with chipped, jagged, blood-rusted teeth, the blade growing "
+           "wider toward its end, and the end cut off blunt with one notch in it, never pointed")
+WHO2 = WHO.replace("one broad square butcher's cleaver with a rust-stained notched blade in his rear hand", "one great cleaver in his rear hand (" + CLEAVER + ")") + \
+    (" Image 3 is his cleaver alone, seen close, cut from image 2: paint the cleaver in every figure with exactly this shape, this "
+     "curve, this jagged curved edge, this notched blunt end and this rust.")
+assert WHO2 != WHO + " Image 3"
+GEAR2 = GEAR.replace("one broad square butcher's cleaver with a notched rust-stained blade; it never grows, never becomes a sword or an axe, and there is only one.",
+    CLEAVER + ", as image 3 shows it close. It is never a straight rectangular slab, never a square kitchen cleaver, never a sword and "
+    "never an axe; the curve of the blade and the curved jagged cutting edge are plain to see in every figure, from whatever side the "
+    "blade is seen; it never grows or shrinks, and there is only one.")
+assert GEAR2 != GEAR
+
+P["t2_hookstrike"] = "\n\n".join([WHO2, sheet(4), "The poses, left to right:\n" + FIRST + "\n"
+    "These three are the strike of a wide cleaver hook that is thrown forward, toward the right of the picture, the way he faces; in "
+    "all three the cleaver is in front of him, on the right side of his body, never behind his back; the feet stay planted in the same "
+    "place in all three and he does not lunge; the round shield stays on his leading arm at his near side, in front of his hip, in all three.\n"
+    "2. Strike one, the hit: the cleaver arm stretched straight out toward the right at chest height as far as it goes, the long curved "
+    "blade at the very front of the figure, seen flat from its side so that its whole curved shape shows, its curved jagged edge leading, "
+    "against the empty background; the torso whipped round to the front, the rear heel planted.\n"
+    "3. Strike two, the follow-through across the body: the cleaver arm sweeps on down and across in front of his belly, the fist in "
+    "front of the leading thigh, the long curved blade pointing down and forward in front of the leading knee against the empty "
+    "background, seen flat from its side, the shoulders rotated past square, the snout low behind the arm.\n"
+    "4. Strike three, the overshoot and settle: the cleaver has swung through to rest low beyond his leading shin, the notched end of "
+    "the curved blade near the ground line in front of the leading foot, the torso bowed forward over the lead leg, the head down.",
+    GEAR2])
+
+P["t2_crytell"] = "\n\n".join([WHO2, sheet(4), "The poses, left to right:\n" + FIRST + "\n"
+    "These three are the wind-up of his war cry; he stands in the same place in all three with the feet planted wide, and each pose is "
+    "a clearly different silhouette from the one before.\n"
+    "2. Cry one, the first bang: the shield held out in front of his chest, its round face toward the viewer, and the flat of the "
+    "cleaver struck against the shield's face: the cleaver arm is across his chest and the long curved blade lies flat on the shield, "
+    "its whole curved shape and jagged edge showing against the wood.\n"
+    "3. Cry two, between the bangs: the cleaver arm swung wide open away from the shield, out behind him at shoulder height with the "
+    "long curved blade standing upright against the empty background, seen flat from its side, the shield still held out in front, the "
+    "chest swelling, the mouth beginning to open.\n"
+    "4. Cry three, the head thrown back: the head thrown far back, the snout pointing up at the sky, the jaws wide open, the tusks up; "
+    "the chest thrust out; both arms spread wide open, the shield out to the front side and the cleaver out to the rear side, both "
+    "held away from the body at hip height, the curved blade hanging seen flat from its side.",
+    GEAR2])
+
+P["t4_rest"] = "\n\n".join([WHO2, sheet(3), "The poses, left to right:\n" + FIRST + "\n"
+    "These two are his rest between attacks; the feet stand in the same place in both.\n"
+    "2. Rest two: he stands upright and easy with the great cleaver resting on his rear shoulder: the rear fist beside his ear grips "
+    "the handle, the long curved blade lies across the top of the rear pauldron and sticks out behind him and upward against the empty "
+    "background, seen flat from its side, its back edge down on the pauldron and its curved jagged edge up, its notched blunt end the "
+    "farthest thing behind him; the shield is lowered in front of his belly.\n"
+    "3. Rest three, the snort: the same pose as figure 2 in every part but the head and the shield: the rear arm, the fist beside the "
+    "ear and the cleaver across the shoulder are exactly as in figure 2, and so are the legs and feet. Only this changes: he thrusts his "
+    "head forward and down, the snout pushed out low in front of his chest, the nostrils flared wide, the eyes squeezed shut, the mane "
+    "bristling up, the shoulders raised; and the shield sinks a little, to his hip.",
+    GEAR2 + " His rear hand grips the cleaver's handle in every figure; the cleaver never floats and the hand is never empty."])
+
+P["t2_move"] = "\n\n".join([WHO2, sheet(5).replace("key poses", "figures").replace("Every pose", "Every figure").replace("every pose", "every figure").replace("no pose touches", "no figure touches") +
+    " The top of the mane reaches almost the same height in all five: he never crouches or squats, the body rises and sinks only very slightly.",
+    "Figure 1 is the exact pose of image 1, copied unchanged. Figures 2 to 5 are the four keys of his walk cycle, a slow, heavy, "
+    "lumbering march toward the right. The head, the pauldrons and the shield in front of his chest are held almost still; the legs "
+    "change from key to key, and the cleaver arm swings a little against the legs. Read each key by its two boots: the NEAR boot is the "
+    "one on the viewer's side, painted whole and in front; the FAR boot is the one on the other side of his body, painted partly hidden "
+    "and a little darker.\n"
+    "2. Contact A: the NEAR boot is the front foot: it is planted far ahead of him, to the right, heel down, the near leg straight and "
+    "reaching. The FAR boot is the back foot: far behind him, to the left, on its toe. The widest stride. The cleaver hand hangs a "
+    "little behind his hip.\n"
+    "3. Passing A: all his weight stands on the straight NEAR leg directly under the body; the FAR leg is lifted and bent, its knee "
+    "coming forward beside the standing leg, its boot off the ground. The feet are close together.\n"
+    "4. Contact B, the mirror stride of figure 2 and plainly different from it: the FAR boot is now the front foot, planted far ahead "
+    "of him to the right, heel down; the NEAR boot is now the back foot, far behind him to the left, up on its toe, its sole turned "
+    "toward the viewer, the near knee bent and the near thigh sloping backward. Seen as a silhouette, the big whole boot is at the "
+    "left, at the rear, where in figure 2 it was at the right, at the front. The cleaver hand hangs a little in front of his hip.\n"
+    "5. Passing B: all his weight stands on the straight FAR leg under the body; the NEAR leg is lifted in front, knee high and bent, "
+    "its boot clear off the ground.\n"
+    "In figures 2 to 5 the shield is held up in front of his chest on the leading arm and the cleaver hangs low in the rear hand, "
+    "blade down, clear of the legs, seen flat from its side.", GEAR2])
+
+P["t2_entry"] = "\n\n".join([WHO2, sheet(4), "The poses, left to right:\n" + FIRST + "\n"
+    "These three are his entry into the fight.\n"
+    "2. Entry one, through the stakes: he shoulders forward shield first, the round shield thrust out ahead of him at chest height, his "
+    "head ducked down behind its rim, the leading shoulder driving, the rear leg pushing, the cleaver held back low behind him. He is "
+    "breaking through a fence of sharpened wooden stakes: in this figure only, three rough sharpened wooden stakes, each about as tall "
+    "as his belt, stand on the ground line right in front of his shield and legs, snapped and knocked aside by the shield, leaning away "
+    "from him to the right, one of them broken in two, with a few pale splinters in the air around the shield's rim. The stakes are "
+    "plain weathered wood with pale sharpened tips; they belong to this figure alone and touch no other figure.\n"
+    "3. Entry two: standing square, he bangs the flat of the cleaver against the face of the shield: the cleaver arm is brought across "
+    "his chest so that the long curved blade lies flat on the shield's front, held at chest height in front of him. No stakes.\n"
+    "4. Entry three: he snorts, head thrown up, snout and tusks raised high, chest out, the shield lowered to his side at the hip, the "
+    "cleaver held out low at the rear, seen flat from its side, feet planted wide. No stakes.", GEAR2])
+
+P["t3_move"] = "\n\n".join([WHO2 + " Image 4 is the same character in the first key of his walk, already painted: the leg on the "
+    "viewer's side steps out in front.",
+    sheet(5).replace("key poses", "figures").replace("Every pose", "Every figure").replace("every pose", "every figure").replace("no pose touches", "no figure touches") +
+    " The top of the mane reaches almost the same height in all five: he never crouches or squats.",
+    "Figure 1 is the exact pose of image 1, copied unchanged. Figures 2 to 5 are the four keys of his slow, heavy walk toward the "
+    "right. From the belt up, figures 2 to 5 are all exactly the body of image 4: the same head, pauldrons, arms, shield in front of "
+    "the chest and cleaver hanging low in the rear hand. Only the legs differ.\n"
+    "2. Contact A: the exact pose of image 4, copied unchanged: the leg on the viewer's side is the front leg, its big boot planted far "
+    "out to the right; the leg on the far side trails behind to the left.\n"
+    "3. Passing A: he stands on the straight leg of the viewer's side, directly under the body; the far-side leg is lifted and bent, "
+    "passing beside it, its boot off the ground. The feet are close together.\n"
+    "4. Contact B: figure 2 one step later, with the two legs the other way round. The leg on the viewer's side has stayed behind: it "
+    "is now the trailing leg, stretched back to the LEFT, its knee slightly bent, its heel lifted and only its toe on the ground, so "
+    "that the whole big boot of the viewer's side stands at the far LEFT of the figure, behind him, under the hanging cleaver. The "
+    "far-side leg has swung through and is planted in front, to the RIGHT: of that leg only the shin and a smaller, darker boot show, "
+    "past the near thigh and the fur kilt. In silhouette figure 4 is the opposite of figure 2: the large boot is at the rear, the "
+    "small boot at the front.\n"
+    "5. Passing B: he stands on the straight far-side leg under the body; the leg of the viewer's side is lifted in front of him, the "
+    "knee raised high and bent, its big boot clear off the ground.\n"
+    "The stride of figures 2 and 4 is equally wide.", GEAR2])
+
+# Round 2, after the Hook's strike was painted with EN3's curved chopper: the tell, the opening and the fall still held the
+# straight slab of round 1, so the blade changed its shape between the tell and the hit. The same poses, the gear of round 2.
+def round2(name, swaps=()):
+    t = P[name].replace(WHO, WHO2).replace(GEAR, GEAR2)
+    for a, b in (("the broad blade", "the long curved blade"), ("the cleaver's blade tip", "the notched blunt end of the cleaver's curved blade")) + tuple(swaps):
+        t = t.replace(a, b)
+    assert WHO2 in t and GEAR2 in t
+    return t
+
+
+P["t2_hooktell"] = round2("t1_hooktell")
+P["t2_openflinch"] = round2("t1_openflinch")
+P["t2_death"] = round2("t1_death", (("the cleaver lying on the ground beside him", "the cleaver lying flat on the ground beside him, its whole long curved blade in plain sight, as large as in figure 1"),
+                                    ("falling beside his leg", "falling beside his leg, as large as in figure 1")))
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}

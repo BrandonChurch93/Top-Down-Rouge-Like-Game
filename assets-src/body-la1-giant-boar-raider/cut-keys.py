@@ -16,7 +16,8 @@ What it does, and nothing else:
      stands on the ground beside the boots, keys.json names the boots' own columns on the sheet (`stance`),
      or the ground line's row where a pose lies below its neighbours (`ground`);
   5. writes keys/<name>.png and keys/index.json (the box of the paint, the factor, the sheet, its sha256).
-No colour is changed and nothing is painted in or out.
+No colour is changed and nothing is painted in; the only paint left out is a stray mark of the tool that is no part
+of a figure, named by its box in keys.json (`leaveOut`).
 """
 import hashlib, json, os, sys
 from PIL import Image
@@ -55,6 +56,14 @@ def main():
         raw = open(path, 'rb').read()
         sha = hashlib.sha256(raw).hexdigest()
         im = Image.open(path).convert('RGBA')
+        left_out = spec.get('leaveOut', {}).get(sheet, [])
+        if left_out:
+            # Faint stray marks of the tool beside a figure, each named by its box in keys.json: left out of the
+            # working copy only (the sheet in original/ keeps its bytes).
+            px0 = np.array(im)
+            for (bx0, by0, bx1, by1) in left_out:
+                px0[by0:by1, bx0:bx1, 3] = 0
+            im = Image.fromarray(px0, 'RGBA')
         a = np.array(im)[:, :, 3]
         cols = runs((a > ALPHA_MIN).sum(axis=0) > 1, GAP_MIN)
         cols = [c for c in cols if c[1] - c[0] > 40]

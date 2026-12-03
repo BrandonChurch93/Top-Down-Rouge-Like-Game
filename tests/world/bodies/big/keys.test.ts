@@ -28,7 +28,7 @@ interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
   keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
 }
-interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]> }
+interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]>; ground?: Record<string, number> }
 
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
@@ -98,7 +98,10 @@ for (const B of BODIES) {
         expect(x, name).toBeGreaterThan(0);
         expect(y, name).toBeGreaterThan(0);
         expect(x + w, name).toBeLessThan(width);
-        expect(y + h, name).toBeLessThanOrEqual(footY);
+        // A key stands on the foot line; only where keys.json names the boots' own ground row may paint lie
+        // below it (a blade or a stake on the ground nearer the viewer than the boots), and never off the canvas.
+        if (spec.ground?.[name] === undefined) expect(y + h, name).toBeLessThanOrEqual(footY);
+        else expect(y + h, name).toBeLessThan(height);
       }
     });
 
