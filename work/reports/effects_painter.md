@@ -2,7 +2,7 @@
 
 ## FX 12: the Sunderlance's burst (the evolved Lance's line ends in it): a piece, its painter, its proof
 
-Written 6:37 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 11 (3d45668c). One take, kept. Not mailed as a rev: its whole test waits for T29 LANDED.
+Written 6:36 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 11 (3d45668c). One take, kept. Not mailed as a rev: its whole test waits for T29 LANDED.
 
 - WHY: `work/SAMPLE-MAP.md` 1.4 (MEASURED there: a first run reached the Sunderlance) and FX 7's own note: the rules lay one more circle for one tick at the lane's end and "no piece is painted for it yet".
 - THE PIECE: new part `assets-src/fx-sunder/` (take 1 of 1, `gpt_image_2_6_flare`, FX4-1 and FX7-1 passed in; `original/t1_sunder.png` untouched, sha256 in its recipe; `cut.py` lays the measured rim round at 330 px; `part.json` sizes it by `w_lance_burst_radius_L_evolved`, pack `common`). One row at the end of ASSETS.md.
