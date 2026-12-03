@@ -27,7 +27,8 @@ const RAD_PER_DEG = (Math.PI * 2) / DEG_PER_TURN;
  * cancelled the same way, with the 0.9 s skid").
  * PICK (the same line gives the skid no setting name, and the data's card B4 names no measure of it and no
  * time in its Recovery label): it is read as the one time of that card's Recovery field that is not the Wall
- * Stun's, and it throws where the field holds none or two that differ. OWED by the data: a name for it.
+ * Stun's, and it throws where the field holds none or two that differ. A STAND-IN: the lead orders a name for
+ * it of the data (the lead's mail of Dec 3, 2026, 4:12 AM MT); this read goes when the name lands.
  */
 function twinSkidS(wallStunS: number): number {
   const times = kitCard('B4').fields['Recovery']!.measures.filter((m) => m.unit === 's' && m.value !== wallStunS).map((m) => m.value);
@@ -48,6 +49,11 @@ export type BossKind = 'giant' | 'breaker' | 'role';
 export interface AttackTimes {
   /** The attack's name on its card. */
   name: string;
+  /**
+   * The code of its card, as Hazard.card and EnemyAct.card hold it (the contract's H8): a kit card's code;
+   * for an enemy's card the plan's heading, the key the data's attack cards are read by (src/data/attack-cards.ts).
+   */
+  code: string;
   tellS: number;
   /** For a charge the strike's length follows the lane: null here. */
   strikeS: number | null;
@@ -109,6 +115,7 @@ function giantHook(): Kit['giant']['hook'] {
   const of = (field: string, name: string) => enemyCardNumber(GIANT_HOOK, field, name);
   return {
     name: 'Giant Hook',
+    code: GIANT_HOOK,
     tellS: of('Tell', 'duration_s'),
     strikeS: of('Strike', 'duration_s'),
     recoveryS: of('Recovery', 'duration_s'),
@@ -161,6 +168,7 @@ export function kitOf(data: SimData, land: number): Kit {
       hook: giantHook(),
       warcry: {
         name: 'Warcry Rally',
+        code: 'G1',
         tellS: kitCardNumber('G1', 'Tell', 'filling_s'),
         strikeS: kitCardDurationS('G1', 'Strike'),
         recoveryS: kitCardDurationS('G1', 'Recovery'),
@@ -182,6 +190,7 @@ export function kitOf(data: SimData, land: number): Kit {
       openBonus: n('open_bonus_boss'),
       charge: {
         name: 'Breaker Charge',
+        code: 'B1',
         tellS: n('breaker.charge.tell_s'),
         strikeS: null,
         recoveryS: kitCardDurationS('B1', 'Recovery'),
@@ -194,6 +203,7 @@ export function kitOf(data: SimData, land: number): Kit {
       },
       smash: {
         name: 'Overhead Smash',
+        code: 'B2',
         tellS: n('breaker.smash.tell_s'),
         strikeS: kitCardDurationS('B2', 'Strike'),
         recoveryS: kitCardDurationS('B2', 'Recovery'),
@@ -206,6 +216,7 @@ export function kitOf(data: SimData, land: number): Kit {
       },
       quake: {
         name: 'Quake Stomp',
+        code: 'B3',
         tellS: n('breaker.quake.tell_s'),
         strikeS: kitCardDurationS('B3', 'Strike'),
         recoveryS: kitCardDurationS('B3', 'Recovery'),
@@ -221,6 +232,7 @@ export function kitOf(data: SimData, land: number): Kit {
       },
       twin: {
         name: 'Twin Charge',
+        code: 'B4',
         tellS: n('breaker.twin.tell_s'),
         strikeS: null,
         recoveryS: twinSkidS(n('breaker.wall_stun_s')),

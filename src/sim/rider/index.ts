@@ -4,13 +4,14 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State, Vec } from '../contract/index';
+import { NO_TICK, RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
+import type { WordsOwn } from './words';
+import type { Barrier, Bounds, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
-import type { Walls } from '../field/maps';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
 export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
@@ -47,7 +48,21 @@ interface RiderOwn {
   kinds: Record<HitKind, KindCount>;
   /** The camera at a ring (work/CAMERA.md). */
   cam: CameraOwn;
+  /** What he remembers of the hazards' `group` and `again` (./words.ts); absent while it holds nothing. */
+  words?: WordsOwn;
+  /** What he touched at the end of the last step 5 (riderBumped, tellBumps); absent while he touches nothing. */
+  bumped?: Bump[];
 }
+
+/** What a riderBumped names (Contract 3, R6), in the order the events of one tick are sent. */
+type Bump = 'small' | 'heavy' | 'ringWall' | 'boss';
+const BUMPS: readonly Bump[] = ['small', 'heavy', 'ringWall', 'boss'];
+
+/**
+ * Contract 3 (R11; src/sim/contract/types.ts l.114: "the knight's health never falls under 1"): the least
+ * health a hit leaves a knight who is kept alive. The contract's own number: the plan has no setting of it.
+ */
+const KEPT_ALIVE_HP = 1;
 
 /**
  * The camera's own part (rider.own.cam). Plain data.
@@ -140,7 +155,8 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
  *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
  *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
- *    offset (state.boss.own.ringShownOff: the shown spot's offset for this tick, from the knight's place
+ *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
+ *    spot's offset for this tick, from the knight's place
  *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
  *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
  *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
@@ -213,8 +229,11 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
     }
-    // The shown spot, as the boss's glide has it for this tick.
-    const off = placeOf(fight?.own.ringShownOff);
+    // The shown spot, as the boss's glide has it for this tick: the fight's own field (Contract 3, B12:
+    // BossFight.ringShownOff), and where the fight has none yet, the key of the boss's own part that held
+    // it before the contract did (its owner moves it from fight.own to the fight; README, "What each
+    // owner fills"). The field stands over the key.
+    const off = fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff);
     cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
     cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
   }
@@ -272,10 +291,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
   // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too.
-  const walls = wallsAbout(state, ctx);
-  if (walls !== null) {
-    x = heldAtEdge(ctx, x, w, walls.halfX);
-    y = heldAtEdge(ctx, y, h, walls.halfY);
+  const ground = state.field.bounds;
+  if (ground !== undefined) {
+    x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1);
   }
   view.x = x;
   view.y = y;
@@ -292,8 +311,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * Courtyard and Bridge): the camera clamps so the outer wall stops at camera_wall_overscan_L = 1.5 L inside
  * the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond the
  * wall"). The rectangle's edge goes no farther past the wall's inner face than camera_wall_overscan_L, on
- * either side. `half` is the clear ground from the start to the wall on this axis; null where the map has
- * no wall that way, and the centre is as it was.
+ * either side. `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3);
+ * null where the map has no wall that way, and the centre is not held on that side.
  * The field camera's own centre (fx, fy) is not held: it follows him as on open ground, and he is never
  * past a wall, so the rectangle leaves the edge by no jump when he rides back.
  * PICK (BALANCE-feel.md l.175 does not say what a window does that is wider than the map and the overscan
@@ -304,10 +323,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the
  * strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes.
  */
-function heldAtEdge(ctx: Ctx, at: number, span: number, half: number | null): number {
-  if (half === null) return at;
-  const most = half + ctx.data.number('camera_wall_overscan_L') - span / 2;
-  return most <= 0 ? 0 : Math.max(-most, Math.min(most, at));
+function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null): number {
+  const over = ctx.data.number('camera_wall_overscan_L');
+  const least = lo === null ? -Infinity : lo - over + span / 2;
+  const most = hi === null ? Infinity : hi + over - span / 2;
+  if (least >= most) return (lo! + hi!) / 2;
+  return Math.max(least, Math.min(most, at));
 }
 
 /**
@@ -561,6 +582,63 @@ function throughBodies(state: State, ctx: Ctx): readonly Enemy[] {
   r.vel.x = vx * mult;
   r.vel.y = vy * mult;
   return whole ?? NO_BODIES;
+}
+
+/**
+ * His own step as the hold left it, against the solid bodies (the manager's mail BUILD-23, Dec 3, 2026,
+ * 4:34 AM MT, point 2: "`the part of his own step that points at the body's middle` is taken from the step
+ * as the hold leaves it, not from his speed alone"). throughBodies takes that part from his speed; what is
+ * left runs along the flank, and a wall or a solid that holds it can turn it into a step along the wall,
+ * toward the place under the body's middle. So, after the hold: his own step ends no nearer a solid body's
+ * middle than it began where it began over the body, and no nearer than the body's rim where it began
+ * outside it. A step that does is taken along its own line as far as it does not: from over the body not
+ * at all (along a straight step the way to the middle falls from the first or never), and he stands where
+ * the tick began, with no speed, for the shove to move him; from outside, to the rim, and he stands on it.
+ * Not for a body through which his step is whole (throughBodies, shutIn), not on wide stilts (standOf), and
+ * not in the grace (move calls it outside the grace alone). The bodies in id order.
+ * PICK (the manager's sentence says the part is taken from the held step and not how): the held step is
+ * cut short on its own line, so that what a wall or a solid made of it is not turned a second time.
+ * MEASURED, Dec 3, 2026 (the same giant at the same wall): a knight who rides along the wall at the body
+ * from outside stands on its rim, 0.9600 L from its middle, for as long as he steers so. To undo: no call
+ * of it in move.
+ */
+function offTheMiddles(state: State, ctx: Ctx, whole: readonly Enemy[]): void {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  for (const e of state.enemies) {
+    if (e.gone || standOf(state, e) !== 'solid' || whole.includes(e)) continue;
+    const reach = body + e.radius;
+    const mx = e.pos.x - r.prev.x;
+    const my = e.pos.y - r.prev.y;
+    const wasSq = mx * mx + my * my;
+    const least = Math.min(Math.sqrt(wasSq), reach);
+    const nearer = (): boolean => {
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      return Math.sqrt(dx * dx + dy * dy) < least - roundingAt(r.pos);
+    };
+    if (!nearer()) continue;
+    const sx = r.pos.x - r.prev.x;
+    const sy = r.pos.y - r.prev.y;
+    // The share of the step at which it first reaches the rim: |m - t s| = reach, the lesser root. From
+    // over the body there is none to take.
+    const toRim = wasSq - least * least;
+    const along = sx * mx + sy * my;
+    const lenSq = sx * sx + sy * sy;
+    const under = along * along - lenSq * toRim;
+    const share = toRim > 0 && lenSq > 0 && under >= 0 ? Math.max(0, Math.min(1, (along - Math.sqrt(under)) / lenSq)) : 0;
+    r.pos.x = r.prev.x + sx * share;
+    r.pos.y = r.prev.y + sy * share;
+    r.vel.x *= share;
+    r.vel.y *= share;
+    if (share === 0) continue;
+    holdBySolids(state, ctx);
+    if (!nearer()) continue;
+    r.pos.x = r.prev.x;
+    r.pos.y = r.prev.y;
+    r.vel.x = 0;
+    r.vel.y = 0;
+  }
 }
 
 /** No body: the list of the bodies through which his step of the tick is taken whole, where there is none. */
@@ -838,9 +916,33 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   // tick goes the side that way lies on.
   if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
   const thumb = (steer.x * lx + steer.y * ly) / line;
-  if (thumb > part) return 1;
-  if (thumb < -part) return -1;
+  // How far the body's middle lies toward the left way's end along that line, from where he stands: a
+  // thumb that points back under the body turns no shove (backUnder).
+  const under = ((s.body.pos.x - r.pos.x) * lx + (s.body.pos.y - r.pos.y) * ly) / line;
+  if (thumb > part && !backUnder(under, s.reach)) return 1;
+  if (thumb < -part && !backUnder(-under, s.reach)) return -1;
   return right.far < left.far - s.reach * WAY_TIE ? -1 : 1;
+}
+
+/**
+ * True where a thumb's side lies back under the body: along the wall that way he first comes nearer the
+ * body's middle (`toward`: how far the middle lies that way along the wall, from where he stands). Such a
+ * thumb turns no shove (SOLID_INSIDE): the shove goes the shorter way, as for a knight who does not steer
+ * along the wall. Dead in line with the middle neither side lies under it, and the thumb is whole.
+ * The manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2: "the thumb's sentence of addendum 008,
+ * rule 2, gives way by that rule's own last line ...: a thumb that points back under the body does not
+ * turn the shove." MEASURED before it, Dec 3, 2026 (a giant two of his radii from a Courtyard wall, the
+ * knight under it, steering along the wall toward the body's middle and turning his steer as he passes
+ * it): over the body on 1,200 ticks of 1,200, between 0.360 and 0.381 L from its middle; the shove
+ * went his way, back under the body, from either side.
+ * PICK (the manager's sentence does not say how near the line a middle is "under" his thumb): a middle
+ * that lies his thumb's way along the wall's line by more than WAY_TIE of the body's reach, the same hair
+ * by which sideOf tells two ways of one length. No new number. To undo: `return false`.
+ * Where one side is shut nothing is changed: a thumb toward the shut side stops the shove while he steers
+ * so (the lead's word of Dec 3, 2026, 4:29 AM MT on my question 1).
+ */
+function backUnder(toward: number, reach: number): boolean {
+  return SOLID_INSIDE && toward > reach * WAY_TIE;
 }
 
 /** The shove's way for a standing knight at a place round each side of a body (standingWay). */
@@ -913,11 +1015,120 @@ function standingWay(state: State, ctx: Ctx, body: Enemy, from: Vec, forced: 1 |
 }
 
 /**
- * The way out from under a body (shoveWay): a unit, the way of the first step; the place his circle is
- * first clear of the body; the length of the way in L. Asked of the contract as RiderModule.shoveWay and
- * ShoveWay (the mapper's R12); until it carries them, the type stands here.
+ * How near the ring's wall is a touch: the root of the machine's own step of a number, of the reach. The
+ * wall puts him on its rim to the machine's last digit, to either side of it; a tick on which he rests
+ * there is a tick of the touch.
  */
-export interface ShoveWay { x: number; y: number; at: Vec; far: number }
+const RIM = Math.sqrt(Number.EPSILON);
+
+/**
+ * Contract 3 (R6; SOUND.md M008, M009, A031, B004): riderBumped on the first tick of a touch, at his place
+ * as step 5 left it. He touches
+ *  - 'small', 'heavy': a body that stands so against the mount (standOf: BALANCE-feel.md l.249, l.250) and
+ *    whose circle his body's circle reaches, or is no farther off than one step of the mount along its
+ *    flank leaves it (the third reading under);
+ *  - 'boss': a solid body the same way (a giant, a boss, a lord: the bodies the soft shove puts him off);
+ *  - 'ringWall': the wall of a locked ring, where his circle stands against it (holdInRing).
+ * In the post-hit grace no body binds him (l.251) and none is a touch; the ring's wall is.
+ * PICK (src/sim/contract/events.ts l.190, "the first tick of the knight's touch with a solid, the ring's
+ * wall or a boss's body", names four values of `into` and no solid of the ground among them): a prop, a
+ * pillar, a barrier and a map's wall tell nothing.
+ * PICK (the same line does not say whether a second body touched while the first is still touched is a
+ * first tick): the touch is by `into`. One event when he comes to touch any body of that word after a tick
+ * with none of it, with the id of the first such body in the list's order; the ring's wall has no id. To
+ * undo: keep the ids touched in place of the words.
+ * PICK (the same line, "the first tick of the knight's touch", does not say how near a touch is): a body
+ * is touched while the gap of the two circles is no more than a straight step of the mount along its flank
+ * opens (the reach squared and the step squared: mountSpeed by the step's seconds, no number of mine). A
+ * straight step from a rim ends off it, so he slides round a body a hair clear of it on every tick (MEASURED
+ * Dec 3, 2026: with the bare reach, 0 events on 24 rides at a boss's middle; with the machine's own digit
+ * for a rim, 1 to 5 a ride); that is one touch, not one a tick. To undo: the bare reach.
+ * PICK (the same line says "the knight's touch" and not who came to whom; SOUND.md l.255 "The mount rides
+ * through a group of small enemies", l.256 "The mount meets a heavy enemy head on", l.587 "the horse walks
+ * into a boss", l.1586 "Each time the horse is stopped by the wall"): a touch is told when it begins while
+ * he rides (his riding speed over nothing). A body that walks into a standing knight is a touch that
+ * began, kept and not told; riding into it or off it then tells nothing. To undo: take `riding` out of the telling.
+ */
+function tellBumps(state: State, ctx: Ctx, riding: boolean): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  const body = ctx.data.number('rider_body_radius_L');
+  const step = state.build.derived.mountSpeed * stepSeconds();
+  const ids: Partial<Record<Bump, number>> = {};
+  let any = false;
+  if (state.enemies.length > 0 && !phasing(state)) {
+    for (const e of state.enemies) {
+      if (e.gone) continue;
+      const stand = standOf(state, e);
+      if (stand === 'none') continue;
+      const into: Bump = stand === 'solid' ? 'boss' : stand;
+      if (ids[into] !== undefined) continue;
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      const reach = body + e.radius;
+      if (dx * dx + dy * dy > reach * reach + step * step) continue;
+      ids[into] = e.id;
+      any = true;
+    }
+  }
+  let wall = false;
+  const fight = state.boss;
+  if (fight !== null && fight.ring !== null && fight.ring.locked && fight.stage !== 'dead') {
+    const dx = r.pos.x - fight.ring.x;
+    const dy = r.pos.y - fight.ring.y;
+    const most = Math.max(0, fight.ring.r - body) * (1 - RIM);
+    wall = dx * dx + dy * dy >= most * most;
+  }
+  if (!any && !wall && own.bumped === undefined) return;
+  const before = own.bumped;
+  const now: Bump[] = [];
+  for (const into of BUMPS) {
+    const id = ids[into];
+    if (into === 'ringWall' ? !wall : id === undefined) continue;
+    now.push(into);
+    if (!riding || (before !== undefined && before.includes(into))) continue;
+    if (id === undefined) ctx.emit({ type: 'riderBumped', into });
+    else ctx.emit({ type: 'riderBumped', into, id });
+  }
+  if (now.length > 0) own.bumped = now;
+  else delete own.bumped;
+}
+
+/**
+ * The end of step 5, after his place and his facing are final (Contract 3): stats.firstSteerTick (G3),
+ * rider.rearHoof (W5) and the events riderMoved, riderTurned and riderBumped (R6), each on the change only.
+ */
+function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean, faced: 1 | -1): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  // G3 (SCREENS-run.md l.907): the tick of the first steering that moved the knight.
+  if (state.stats.firstSteerTick === NO_TICK && steered && (r.pos.x !== r.prev.x || r.pos.y !== r.prev.y)) {
+    state.stats.firstSteerTick = state.clock.tick;
+  }
+  // W5 (BALANCE-build.md l.149: "Lay a trail under the rear hoof point"): behind him along his heading, which
+  // he keeps while he stands.
+  // PICK (src/sim/contract/types.ts l.310: "The offset behind his place is a named setting of the data,
+  // never typed"; BALANCE-build.md l.149 names the point and no distance, and the data holds no setting of
+  // it): the rear edge of his body's circle, rider_body_radius_L behind his place. To undo: the setting's
+  // name here, once the plan has it.
+  const back = ctx.data.number('rider_body_radius_L');
+  const hx = r.pos.x - own.dirX * back;
+  const hy = r.pos.y - own.dirY * back;
+  if (r.rearHoof === undefined) r.rearHoof = { x: hx, y: hy };
+  else {
+    r.rearHoof.x = hx;
+    r.rearHoof.y = hy;
+  }
+  // R6 (SOUND.md M004: "Input begins after the mount stood still"; M005: "the mount stops in 0.06 s and the
+  // knight stands still"). PICK (src/sim/contract/events.ts l.186, "the knight started or stopped moving",
+  // does not say whether he moves by his input or by his speed): by his riding speed, which rises from
+  // nothing on the first tick of an input and is nothing again rider_stop_s after its last. A shove moves
+  // him and is no riding; a wall that holds him does not stop it. To undo: `steered` in place of the speed.
+  const riding = own.speedUnits > 0;
+  if (riding !== wasRiding) ctx.emit({ type: 'riderMoved', moving: riding });
+  if (r.facing !== faced) ctx.emit({ type: 'riderTurned', facing: r.facing });
+  tellBumps(state, ctx, riding);
+}
 
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
@@ -954,8 +1165,16 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   if (hit.class === 'Crushing') taken = Math.min(taken, rider.maxHp * ctx.data.number('crushing_cap_share'));
   if (taken < 0) taken = 0;
   // Death is decided by the hit (ruling O11). Health is kept fractional and never shown under zero.
-  rider.hp = Math.max(0, rider.hp - taken);
-  rider.safetyUntil = tick + ctx.ticks(ctx.data.number('safety_after_hit_s'));
+  // Contract 3 (R11): with the start's keptAlive the hit lands, is counted and is sent as it is, and his
+  // health does not fall under KEPT_ALIVE_HP by it (health already under it is not raised).
+  const least = state.meta.start.keptAlive === true ? Math.min(rider.hp, KEPT_ALIVE_HP) : 0;
+  rider.hp = Math.max(least, rider.hp - taken);
+  // Contract 3 (H12; ENEMIES-lords.md l.34: "`lord_hit_grace_s` = 0.75 s after a hit prevents another
+  // damaging source from landing immediately"): a lord's landed hit holds him safe for lord_hit_grace_s in
+  // place of safety_after_hit_s. A lord is a body of form 'boss' with hpClass 'Lord' (modules.ts, takeHits).
+  const by = hit.from >= 0 ? enemyById(state, hit.from) : undefined;
+  const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
+  rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
   // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
   ownOf(state).graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
@@ -1012,20 +1231,19 @@ function holdInRing(state: State, ctx: Ctx): boolean {
  * The solids near a place of his, in id order (CONTRACT 2). Where the field has the call, by its solidsNear:
  * a pure function of the level's seed and the place, so he meets every solid wherever the view stands.
  * Where it has none (a stub), by the state's list as it stands (solidsOf), which is empty until a field
- * fills it. Either way a solid that was cleared is not among them.
+ * fills it. Either way a solid that a lord's ring cleared is not among them (kit/addenda/009-a-lords-ring.md,
+ * rule 2): the field's solidsNear gives none such, and the contract's solidsOf leaves them out (Contract 3).
  */
 function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
-  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state).filter(blocks);
+  const near = ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
+  // Contract 3 (S1; types.ts, Barrier): a barrier that was raised over him he passes until he is once
+  // clear of it. The field notes him in its `passing` and takes him out; he only reads it.
+  return near.some(passed) ? near.filter((s) => !passed(s)) : near;
 }
 
-/**
- * A solid that a lord's ring cleared stops no body (kit/addenda/009-a-lords-ring.md, rule 2): the list
- * keeps it for its picture, with the tick it was cleared. The field's solidsNear gives none such; the
- * contract's reader of the list is to leave them out (the lead's mail of Dec 3, 2026, 3:06 AM MT), and
- * until it does they are left out here.
- */
-function blocks(s: Solid): boolean {
-  return (s as { clearedAt?: number }).clearedAt === undefined;
+/** True for a barrier the knight still passes (Barrier.passing holds RIDER_PASSING). */
+function passed(s: Solid): boolean {
+  return s.class === 'barrier' && ((s as Barrier).passing?.includes(RIDER_PASSING) ?? false);
 }
 
 /**
@@ -1059,18 +1277,15 @@ function slideOffSolids(state: State, ctx: Ctx): boolean {
 }
 
 /**
- * The walls of the map about him (BALANCE-feel.md l.304, l.306: the Walled Courtyard's square, the Bridge's
- * two walls), by the clear ground inside them; null where the map has none (an Open Field) or the field
- * has no such call (a stub). The contract carries no wall yet (the ask L1 of CONTRACT 3), so the field's
- * object carries the call as its own and it is read here as solidsNear is: through ctx.modules.field.
+ * The least and the most a circle's centre may be along one way of the map (state.field.bounds, Contract 3
+ * S3: the walls' inner faces; BALANCE-feel.md l.304, l.306: the Walled Courtyard's square, the Bridge's two
+ * walls); no bound on a side with no wall. Ground narrower than the circle holds it on its middle line.
  */
-function wallsAbout(state: State, ctx: Ctx): Walls | null {
-  return (ctx.modules.field as { walls?: (state: State, ctx: Ctx) => Walls | null }).walls?.(state, ctx) ?? null;
-}
-
-/** How far a circle's centre may be from the start along a way with a wall; no bound along a way with none. */
-function wallMost(half: number | null, body: number): number {
-  return half === null ? Infinity : Math.max(0, half - body);
+function wallSpan(lo: number | null, hi: number | null, body: number): { lo: number; hi: number } {
+  const least = lo === null ? -Infinity : lo + body;
+  const most = hi === null ? Infinity : hi - body;
+  if (least > most) return { lo: (lo! + hi!) / 2, hi: (lo! + hi!) / 2 };
+  return { lo: least, hi: most };
 }
 
 /**
@@ -1082,22 +1297,22 @@ function wallMost(half: number | null, body: number): number {
  * him.
  */
 function holdInWalls(state: State, ctx: Ctx): boolean {
-  const walls = wallsAbout(state, ctx);
-  if (walls === null) return false;
+  const ground = state.field.bounds;
+  if (ground === undefined) return false;
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
-  const mostX = wallMost(walls.halfX, body);
-  const mostY = wallMost(walls.halfY, body);
+  const sx = wallSpan(ground.x0, ground.x1, body);
+  const sy = wallSpan(ground.y0, ground.y1, body);
   let moved = false;
-  if (Math.abs(r.pos.x) > mostX) {
-    const side = Math.sign(r.pos.x);
-    r.pos.x = side * mostX;
+  if (r.pos.x < sx.lo || r.pos.x > sx.hi) {
+    const side = r.pos.x < sx.lo ? -1 : 1;
+    r.pos.x = side < 0 ? sx.lo : sx.hi;
     if (r.vel.x * side > 0) r.vel.x = 0;
     moved = true;
   }
-  if (Math.abs(r.pos.y) > mostY) {
-    const side = Math.sign(r.pos.y);
-    r.pos.y = side * mostY;
+  if (r.pos.y < sy.lo || r.pos.y > sy.hi) {
+    const side = r.pos.y < sy.lo ? -1 : 1;
+    r.pos.y = side < 0 ? sy.lo : sy.hi;
     if (r.vel.y * side > 0) r.vel.y = 0;
     moved = true;
   }
@@ -1122,10 +1337,12 @@ function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
   for (const s of solidsAbout(state, ctx, x, y)) {
     if (solidGap(s.shape, x, y, body) < -rounding(far + s.shape.r + body)) return false;
   }
-  const walls = wallsAbout(state, ctx);
-  if (walls !== null) {
-    if (Math.abs(x) > wallMost(walls.halfX, body) + rounding(far + body)) return false;
-    if (Math.abs(y) > wallMost(walls.halfY, body) + rounding(far + body)) return false;
+  const ground = state.field.bounds;
+  if (ground !== undefined) {
+    const sx = wallSpan(ground.x0, ground.x1, body);
+    const sy = wallSpan(ground.y0, ground.y1, body);
+    const slack = rounding(far + body);
+    if (x < sx.lo - slack || x > sx.hi + slack || y < sy.lo - slack || y > sy.hi + slack) return false;
   }
   const fight = state.boss;
   if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return true;
@@ -1168,23 +1385,11 @@ function holdBySolids(state: State, ctx: Ctx): void {
   r.vel.y = 0;
 }
 
-/** The sources of a rise: the bought Revive's charge, and the extra try of version 1.1 (STORES.md l.620). */
-export type RiseSource = 'revive' | 'extraTry';
-
 /**
- * The names of the rise that the contract does not carry yet (asked as CONTRACT 3, item 7, Dec 3, 2026,
- * 12:32 AM MT): state.run.extraTryUsed (the plan's extra_try_used, STORES.md l.184) and state.stats.rises
- * (every rise of the run, by either source: the Unbroken Oath, STORES.md l.631). A stand-in on the
- * rider's side until the contract has them: read and written here alone, set at the rider's init.
+ * The rider as he is built: the contract's two optional calls of his (shoveWay, R12; rise, item 7 of
+ * CONTRACT 3) are here.
  */
-function awaited(state: State): { run: { extraTryUsed: boolean }; stats: { rises: number } } {
-  return state as unknown as { run: { extraTryUsed: boolean }; stats: { rises: number } };
-}
-
-export const rider: RiderModule & {
-  shoveWay(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null;
-  rise(state: State, ctx: Ctx, source: RiseSource): void;
-} = {
+export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'>> = {
   /**
    * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
    * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
@@ -1214,9 +1419,8 @@ export const rider: RiderModule & {
     r.safetyUntil = 0;
     r.contactUntil = 0;
     // STORES.md l.184: "The run save carries extra_try_used from day one, false when the Ride starts."
-    const waits = awaited(state);
-    waits.run.extraTryUsed = false;
-    waits.stats.rises = 0;
+    state.run.extraTryUsed = false;
+    state.stats.rises = 0;
     // The start's ranks reach the rider through build.derived, which the weapons module makes from the
     // start's permanent ranks in its own init, after this one (MODULE_NAMES). PICK (src/sim/contract/README.md,
     // "rider.maxHp follows maxHp"): the rider does not work the stat order a second time; he starts on the
@@ -1238,11 +1442,14 @@ export const rider: RiderModule & {
     own.cam.fy = r.pos.y + rest.y;
     state.view.x = own.cam.fx;
     state.view.y = own.cam.fy;
-    // On a walled map the rectangle is held at the map's edge from the first tick (l.175).
-    const walls = wallsAbout(state, ctx);
-    if (walls !== null) {
-      state.view.x = heldAtEdge(ctx, state.view.x, base.w, walls.halfX);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, walls.halfY);
+    // On a walled map the rectangle is held at the map's edge from the first tick (l.175). The field's init
+    // comes after this one (MODULE_NAMES) and state.field.bounds is not yet written: at this one place the
+    // bounds are asked of the field's object, which gives what its init will write.
+    const ground = state.field.bounds
+      ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
+    if (ground !== null) {
+      state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1);
     }
   },
 
@@ -1258,6 +1465,14 @@ export const rider: RiderModule & {
     followMaxHp(state);
     const r = state.rider;
     const own = ownOf(state);
+    // Contract 3 (R5, R10; SOUND.md R028): the revive's own safety is over, on the first tick at or past it.
+    // The run that ended first has no step 5, and so no event.
+    if (r.reviveSafetyUntil !== 0 && state.clock.tick >= r.reviveSafetyUntil) {
+      r.reviveSafetyUntil = 0;
+      ctx.emit({ type: 'auraEnded' });
+    }
+    const wasRiding = own.speedUnits > 0;
+    const faced = r.facing;
     const tx = r.steer.x / STEER_GRID;
     const ty = r.steer.y / STEER_GRID;
     const len = hypot(tx, ty);
@@ -1273,7 +1488,8 @@ export const rider: RiderModule & {
     if (own.speedUnits < target) own.speedUnits = Math.min(target, own.speedUnits + stopTicks);
     else if (own.speedUnits > target) own.speedUnits = Math.max(target, own.speedUnits - accelTicks);
     // BALANCE-build.md l.39: the mount's speed after its cap, then the input's share.
-    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
+    // Contract 3 (H5): a slow patch over his centre leaves him its share of that speed (./words.ts).
+    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
     // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
@@ -1289,6 +1505,7 @@ export const rider: RiderModule & {
       // His own step is held first, so that a body shoves him from where he really stands: a step through
       // the wall, taken back onto it after the shove, would else slip him under a body the shove never met.
       holdBySolids(state, ctx);
+      if (SOLID_INSIDE) offTheMiddles(state, ctx, whole);
       const shoves = shoveOff(state, ctx, whole);
       const shoved = { x: r.pos.x, y: r.pos.y };
       holdBySolids(state, ctx);
@@ -1304,6 +1521,7 @@ export const rider: RiderModule & {
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
+    afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
     // of Dec 2, 2026, 8:40 PM MT). The shake alone is the drawing's.
@@ -1325,16 +1543,39 @@ export const rider: RiderModule & {
     const r = state.rider;
     if (r.hp <= 0 || state.run.phase !== 'live') return;
     const radius = ctx.data.number('rider_hurt_radius_L');
+    // Contract 3 (H2 to H5): a hazard's `effect`, `again` and `group` (./words.ts). His memories of them
+    // are in his own part only while they hold something.
+    const own = ownOf(state);
+    const words: WordsOwn = own.words ?? {};
+    const now = state.clock.tick;
+    wordsBegin(words, state.hazards, now);
+    const touched: string[] = [];
     for (const h of state.hazards) {
+      if (h.phase === 'spent' || !hurts(h)) continue;
+      // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
+      if (ofSpentGroup(words, h)) {
+        h.phase = 'spent';
+        continue;
+      }
       if (h.phase !== 'live') continue;
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
+      const clock = overlapClock(h);
+      if (clock !== null) touched.push(clock);
+      if (!mayLand(words, h)) continue;
       const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
       const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
       const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
-      // A shot is spent by its first landed hit; a pool stays.
-      if (result.landed && h.once) h.phase = 'spent';
-      if (r.hp <= 0) return;
+      if (result.landed) {
+        // A shot is spent by its first landed hit; a pool stays.
+        if (h.once) h.phase = 'spent';
+        wordsLanded(words, state.hazards, h, now);
+      }
+      if (r.hp <= 0) break;
     }
+    wordsEnd(words, touched);
+    if (Object.keys(words).length > 0) own.words = words;
+    else delete own.words;
+    if (r.hp <= 0) return;
     for (const e of state.enemies) {
       if (!e.contact || e.gone) continue;
       const dx = e.pos.x - r.pos.x;
@@ -1401,10 +1642,9 @@ export const rider: RiderModule & {
   rise(state, ctx, source) {
     const r = state.rider;
     followMaxHp(state);
-    const waits = awaited(state);
     if (source === 'revive') r.reviveLeft -= 1;
-    else waits.run.extraTryUsed = true;
-    waits.stats.rises += 1;
+    else state.run.extraTryUsed = true;
+    state.stats.rises += 1;
     r.hp = r.maxHp * ctx.data.number('revive_health');
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
@@ -1421,9 +1661,10 @@ export const rider: RiderModule & {
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
-    // The event carries its source (asked of CONTRACT 3, item 7; until the contract's event has the field
-    // it is added here).
-    ctx.emit({ type: 'revived', source } as { type: 'revived' });
+    // Contract 3 (R5; SCREENS-run.md l.1128, l.1147): the revive's own safety, for the golden aura.
+    r.reviveSafetyUntil = state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s'));
+    // The event carries its source (CONTRACT 3, item 7).
+    ctx.emit({ type: 'revived', source });
   },
 
   /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */
@@ -1453,7 +1694,10 @@ export const rider: RiderModule & {
     const own = ownOf(state);
     // No world tick runs under an overlay, so a rise whose prompt (and any reward after it) has just closed
     // carries this tick.
-    const seconds = own.riseTick === state.clock.tick ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
+    const risen = own.riseTick === state.clock.tick;
+    const seconds = risen ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
+    // Contract 3 (R5): the revive's own safety is moved as safetyUntil is: it starts with live play (G2).
+    if (risen) r.reviveSafetyUntil = state.clock.tick + ctx.ticks(seconds);
     own.riseTick = -1;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(seconds));
   },

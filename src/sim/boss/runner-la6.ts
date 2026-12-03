@@ -36,8 +36,8 @@
 // - Nothing of the land table's Overrides: the Rider's four rows (l.152 to l.155) write one, the puddles'
 //   life (l.152 `tithe_rider.r1_patch_life_s`), and it is handed here through the seam `patchLifeS`.
 // - `tithe_rider.greed_coins` and `tithe_rider.greed_window_s` (l.159 "at least three ... within 2.0 s"): two
-//   numbers the card writes with no name, asked of the data agent on Dec 3, 2026 (laid for its DV16). While
-//   the data holds none of a name the Rider never turns.
+//   numbers the card writes with no name. They wait no more: the data names them since its DV16 (main
+//   4d7e88cd). On a data set that holds none of a name the Rider never turns.
 import type { BossFight, Ctx, Json, State, Tick } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';

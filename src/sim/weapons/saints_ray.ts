@@ -1,0 +1,95 @@
+// Weapon 16, Saint's Ray (game-plan/BALANCE-weapons.md l.843 to l.886; timing l.139). Aim: Fixed pattern;
+// fires on every cooldown. A beam appears on the facing at the end of the wind-up and turns one full circle
+// clockwise in the row's sweep time, then rests until the cooldown ends; its start angle is fixed when it
+// appears and it does not aim again; its root goes with the knight. Each foe is hit once a pass. Smite from
+// the row. Evolved (Eye of Dawn): two beams opposite each other, each turning a full circle, each with its
+// own pass. Area scales the width and the length, the length never past w_ray_length_cap_L. Projectile
+// count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe on each pass.
+import { cos, sin } from '../../core/math';
+import { CLOCKWISE, shapeBox } from '../contract/index';
+import type { Json, JsonObject, Tick, Vec } from '../contract/index';
+import { animScale, beat, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
+import type { Body, Fire, WeaponDef } from './frame';
+import { sized } from './shapes';
+
+/** One cast's turn: every beam of it turns by the same angle, each with its own list of bodies hit. */
+interface Sweep extends JsonObject {
+  /** The tick the beams appear and the ticks a full circle takes. */
+  from: Tick; ticks: number;
+  /** The angle the first beam appeared on (the facing then), and the turn already made, in whole ticks. */
+  angle: number; turned: number;
+  /** The bodies each beam has hit on this pass, a list a beam. */
+  taken: number[][];
+}
+
+/** True when a body's hurt circle touches the beam: a strip from the root along an angle, `length` long and `half` to each side. */
+export function inBeam(e: Body, root: Vec, angle: number, length: number, half: number): boolean {
+  const dx = e.pos.x - root.x;
+  const dy = e.pos.y - root.y;
+  const along = dx * cos(angle) + dy * sin(angle);
+  const across = Math.abs(dy * cos(angle) - dx * sin(angle));
+  return along >= -e.hurtRadius && along <= length + e.hurtRadius && across <= half + e.hurtRadius;
+}
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  const sweeps = ownList<Sweep>(f.own, 'sweeps');
+  if (cycle(f, cooldown)) {
+    // PICK (BALANCE-weapons.md l.871, "the sweep scales only when the cooldown is shorter than it"; the
+    // timing table l.139 gives the Ray no end time): the attack's end is the sweep's own length, so the
+    // wind-up and the sweep are scaled by period / sweep only when the period is shorter than the sweep.
+    const sweepS = row(f, 'sweep_s');
+    const scale = animScale(periodS(f, cooldown), sweepS);
+    sweeps.push({
+      from: f.now + f.ctx.ticks(num('w_ray_windup_s') * scale), ticks: f.ctx.ticks(sweepS * scale), angle: 0, turned: -1,
+      taken: Array.from({ length: row(f, 'beams') }, () => []),
+    });
+  }
+  const at = f.state.rider.pos;
+  // Area scales the width and the length; the length is held to the Ray's own cap (l.859), never below the
+  // row's own length.
+  const authored = row(f, 'length_L');
+  const length = Math.min(sized(f, authored), Math.max(authored, num('w_ray_length_cap_L')));
+  const half = sized(f, num('w_ray_width_L')) / 2;
+  const damage = row(f, 'damage');
+  const smite = rowFlag(f, 'smite');
+  for (const s of sweeps) {
+    if (f.now < s.from) continue;
+    // The start angle is fixed on the tick the beam appears (l.139).
+    if (s.turned < 0) {
+      s.angle = facingAngle(f.state);
+      s.turned = 0;
+    }
+    // This tick's turn, clockwise as the player sees it (the contract's CLOCKWISE): the wedge the beam
+    // crosses, from where it stood to where it stands.
+    const before = s.angle + (CLOCKWISE * TURN * s.turned) / s.ticks;
+    s.turned += 1;
+    const after = s.angle + (CLOCKWISE * TURN * s.turned) / s.ticks;
+    const lo = Math.min(before, after);
+    const hi = Math.max(before, after);
+    const beams = s.taken.length;
+    for (let b = 0; b < beams; b++) {
+      const turn = (b * TURN) / beams;
+      // For the scene (contract 3, W1): the beam where it stands at the end of this tick's turn.
+      show(f, `beam${b}@${s.from}`, shapeBox(at.x, at.y, at.x + cos(after + turn) * length, at.y + sin(after + turn) * length, half), { from: s.from, until: s.from + s.ticks - 1 });
+      const reaches = (body: Body) => inSector(body, at.x, at.y, length, lo + turn, hi + turn) || inBeam(body, at, before + turn, length, half) || inBeam(body, at, after + turn, length, half);
+      strikeProps(f, reaches);
+      const taken = s.taken[b]!;
+      // Stable id order.
+      for (const e of foes(f.state)) {
+        if (taken.includes(e.id) || !reaches(e)) continue;
+        taken.push(e.id);
+        // PICK (BALANCE-weapons.md l.845, "sweep 50 %, field 50 %"; ENEMIES-behaviours.md l.163): for a guard
+        // a beam's pass is a direct hit from the beam's root, the knight's place, as a cut's is; no pierce.
+        hit(f, e, damage, { smite, from: at });
+      }
+    }
+  }
+  const kept = sweeps.filter((s) => s.turned < s.ticks);
+  // The beat `end` (game-plan/SOUND.md l.326, "The full circle is done and the beam ends"); `last` is true
+  // when no sweep of this weapon is open after it (contract 3, V8).
+  sweeps.filter((s) => s.turned >= s.ticks).forEach((_, i, ended) => beat(f, 'end', at, kept.length === 0 && i === ended.length - 1));
+  f.own['sweeps'] = kept as Json;
+}
+
+export const saintsRay: WeaponDef = { id: 'saints_ray', key: 'ray', prefix: 'w', tick };

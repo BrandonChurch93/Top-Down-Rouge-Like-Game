@@ -23,7 +23,8 @@
 //   it lies to the tick it crumbles away, taken off where a signature shatters or takes it. The blocks stand
 //   in this role's bag too (`blocks`: where, how wide, until when, the barrier's id).
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
-//   the phase `tell` from the first moment and says `mark_state` in its own bag until its fill starts.
+//   the phase `tell` from the first moment; it says the contract's `mark.preview` (H7) until its fill starts,
+//   and `mark_state` in its own bag beside it.
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
@@ -32,7 +33,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
+import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
@@ -779,9 +780,13 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     });
     // The timeline of l.468: "second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s".
     const secondLiveAt = endAt + ctx.ticks(tellS);
+    // The second lane is "an outline that cannot hurt yet" (l.465) until its fill starts at the first dive's
+    // end: the contract's printed footprint says so (`mark.preview`, H7), and its tell begins then (`tellAt`).
+    const secondShape = laneShape(second, c.wideL, secondStop >= 0);
     const preview = addHazard(state, {
-      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: laneShape(second, c.wideL, secondStop >= 0),
+      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: secondShape,
       liveAt: secondLiveAt, endAt: secondLiveAt + diveTicks(ctx, kit, second), once: false, raw, own: { mark_state: 'preview' },
+      tellAt: endAt, mark: { kind: 'stampede', shape: { ...secondShape }, from: tick, preview: true },
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
@@ -1058,6 +1063,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           own.preview = -1;
           if (second && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [second.shape])) {
             second.own['mark_state'] = 'tell';
+            if (second.mark) delete second.mark.preview;
             own.hazard = second.id;
             own.dive = 2;
             // It banks out of the view at the end of the first lane; its shadow slides to the second's start.
@@ -1173,7 +1179,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     holdInRing(ring, body);
   }
 
-  return {
+  return stamped({
     role: 'Skylord',
     key: SKYLORD_KEY,
     kitOf: skylordKit,
@@ -1299,5 +1305,5 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       }
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
     },
-  };
+  }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' });
 }

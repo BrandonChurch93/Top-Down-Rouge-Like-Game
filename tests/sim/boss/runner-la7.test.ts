@@ -6,9 +6,9 @@
 // role's own loop: the knight keeps close behind the horse, so that its Burr Spill and its Pin Flick are
 // played, and is put on the shadow's head where a test pins it.
 //
-// One number of l.193 has no name in the data yet (`horsethief.shadow_head_L`, asked of the data agent, its
-// DV16): the fixture stands another number of the data in for it (signs-b-helpers.ts), so the rule is proved
-// and not the value.
+// One number of l.193 had no name in the data until its DV16 (`horsethief.shadow_head_L`, main 4d7e88cd).
+// On a data set that names it, the test of its own value runs; on one that does not, the fixture stands
+// another number of the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { buildData } from '../../../src/sim/contract/index';
 import type { Hazard } from '../../../src/sim/contract/index';

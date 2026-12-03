@@ -1,5 +1,105 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, CAPTAIN (the Ironclad Captain painted and moving in LA1.1; holds main 4d7e88cd; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 5:09 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over OGRE 0c28c746
+
+- main 4d7e88cd (T26) merged; no trial branch merged. The data set is the one of main (its hash begins 23fe4078).
+- `assets-src/body-la1-ironclad-captain/`: the Captain's part. 14 sheets of the tool in `original/`, bytes untouched; 42 keys cut from 11 of them, each with its outline pair, its flash and the elite rim (168 frames); `part.json`, `keys.json`, `marks.json`, `RECIPE.md`, the scripts, `proof/`. 14 rows at the end of table Pictures of `ASSETS.md`.
+- The keys, by the clip table's column Elite and the Captain's card (`game-plan/ENEMIES-elites.md` l.32 to l.59): move 6, idle 3, arrival 4, Shield-Wall Rally 4 + 4 + 3, Heavy Cleave 4 + 4 + 3, hit 3, death 4.
+- `src/world/bodies/big/elite.ts`: the pose and the painter of a named elite. Which key shows is read from his state, the tick it ends and his card; the rim is a frame of its own (`rim-<key>`), in through the arrival, dark through the last death key.
+- `captain.ts`: his clips on the plan's clip table of an elite and on his two cards as the rules play them (`cardsOfElite` of `src/sim/enemies/elites/`, which T26 brought; tell, strike and recovery in the rules' own ticks).
+- `plan.ts`: the column Elite of the clip table, the rim's dark colour; the three times of a boss's death read from the data where the data names them (R21, DV17), from the plan's line until then, one reading for both trees.
+- `index.ts`: BODIES holds three lines (the giant, the Ogre, the Captain).
+- The dev page and `still.mjs`: a named elite by its id (`--elite`), told by the rules' own bag of an elite; the probe says the window's middle; the clip says where the body stands in each frame.
+- Tests: `tests/world/bodies/big/captain.test.ts` (new), the Captain added to `keys.test.ts` and `painter.test.ts`, the death's times in `big.test.ts`.
+
+### MEASURED
+
+- Takes: 14 made, 11 sheets in use, all `gpt_image_2_6_flare` named in the call (each file's `caBX` says `gpt-image-2.6-flare`). A piece: move 2 of 12, idle 2, arrival 1, Rally tell 1, Rally strike 2, Rally recovery 1, Cleave tell 1, Cleave strike 1, Cleave recovery 1, hit 1, death 1. The giant's count stands at 24, the Ogre's at 19.
+- A mistake of mine: the Rally strike's second take was asked with the same words as its first (I took its sheet for a call that had failed), so it has no reason of its own and breaks rule 5 of the task mail. It is the one in use; the recipe says so on its row.
+- The death's times: on this tree the plan's line is read (the data of main does not name them). With `src/data/settings.json` of agent/data-views d30a6ea3 (DV17) put in its place and taken out again, `tests/world/bodies/big/big.test.ts` passed (20 tests): the data's three values and the plan's line agree.
+- The level: a ride of this tree (rider none, seed 0; not the committed replay, which is refused on this data set and waits for the riders' ride). The first Captain stands at step 5520 (1:30), off the screen; his arrival is shown at step 5543. The four stills are the second Heavy Cleave's tell at step 7016, tick 6876, 6 ticks before the strike, the same tick in the four windows. The first Heavy Cleave was not used: he stands outside the upright phone's window then, and a panel opens over its recovery.
+- The clip: 300 steps from step 6905, the rules standing still in none; the Cleave's tell from frame 59, strike from 116, recovery 126 to 172, then the Shield-Wall Rally whole (173, 227, 239 to 265) and the walk.
+- The ground under him is the scene's stand-in: my dev page enters the packs of the bodies only.
+- Tests, tsc, build: in the mail of this rev.
+
+### What a fresh eye would fault (kinds of `kit/FAULTS.md`; no number)
+
+- one key against the next: the falchion changes from key to key. It is longer where it is raised to command (`rally-strike-2`, `rally-strike-3`) and where the Cleave is wound (`cleave-tell-3`, `cleave-tell-4`) than at his side. The head and the shield are a little larger in the walk (`move-1` to `move-6`, enlarged from their sheet) than in the idle and the Rally beside them. The cloak is long and wide in the Rally's strike and the Cleave's tell and short in the walk and the idle.
+- does not match the approved picture: the keys were not laid against EN3-1 at 400 percent one by one. On the keys proof the helm, the plume, the red cloth at the neck, the heater shield and its edge read as EN3-1's in every key; the armour is browner than EN3-1's dark steel in every key, and the plume stands up as a tuft in the walk, the idle and the Rally where EN3-1's streams back.
+- muddy or soft: the sheets were brought to one scale by factors of 0.64 to 1.05; the walk is enlarged (1.05) and softer at 400 percent than the keys brought down.
+- outline and edge: with the ivory companion inside it, the gold rim makes three lines round him (dark, ivory, gold), heavier than the regulars' pair: he reads as cut out and laid on the ground. The rim follows every rag of the cloak, so it is jagged where the cloak is. The rim is baked into frames at the upright phone's widths; in the windows that draw a L smaller it is thinner than LR202's floor of device pixels would hold (not measured window by window).
+- motion that stutters or floats: every card is whole keys with squash and tilt by code; the arm does not swing between two keys, the plume and the cloak do not trail (see Layers). The idle is three keys that differ little. Between the Cleave's last tell key and its first strike key the blade crosses the body in one tick, with no smear.
+- a thing the picture leaves out: the Cleave's trail, the Rally's pulse and the links to the bodies it steadies, the pennants of the card, the dust of the fall are in no key (effects). The rim's two first arrival frames (`rim-arrival-1`, `rim-arrival-2`) are in the pack and never asked.
+- reads at game size: at the wide window he stands near twice as tall as a regular and a little shorter than the mounted knight; the raised falchion is the first thing read in the Cleave's tell, and the health mark lies across it (R12). In the crowd of regulars his feet are covered by them where they stand lower on the screen.
+
+### OPEN
+
+- FALLBACK (kit/03): whole painted keys with squash and tilt by code. No try of layers was made on the Captain; the three tries were the giant's (the lead's word of 3:10 AM MT lets the fallback stand). The falchion arm, the shield arm, the helm and the cloak are not painted apart.
+- The rim's width: baked at LR175's widths at the upright phone; LR202's floor of device pixels is not held on a window that draws a L smaller.
+- R19: the scene's item does not carry an elite's state, so in the game today he walks or stands through his cards; the stills marked `as the rules say` are the dev page's.
+- R12: the health mark lies across the raised falchion.
+- The death's spray: STATED by /root/effects_painter (5:02 AM MT), `bigDeathSpray` is green on agent/world-effects 40eb9895, not on main. Not called here; to be called from the painter after the last death key once it is on main.
+- The Ogre's faults: the Charge's slide is taken next. It needs a take: a run of four keys for the Charge's strike, in place of the one travel key.
+
+### NOT DONE
+
+- A proof from the committed replay (waits for the riders' ride).
+- The effects of his cards (the Cleave's trail, the Rally's pulse and links, the pennants): not this part's.
+- The keys were not laid against EN3-1 at 400 percent one by one.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, OGRE (the Siege-Breaker Ogre painted and moving in LA1.1; holds main 1f6cef35; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 4:26 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over GIANT 2 d477f413
+
+- `assets-src/body-la1-siege-breaker-ogre/`: the Ogre's part. 19 sheets of the tool in `original/`, bytes untouched; 50 keys cut from 17 of them, each with its outline pair and its flash (150 frames); `part.json`, `keys.json`, `marks.json`, `RECIPE.md`, the scripts, `proof/`. 19 rows at the end of table Pictures of `ASSETS.md`.
+- The keys, by the Ogre's card (`game-plan/boss-cards/LA1-borderland-keep.md` l.18 to l.44): move 4, entry 4, rest 3, opening 1, flinch 3, Breaker Charge 4 + 2 + 3, Overhead Smash 3 + 1 + 3, Quake Stomp 3 + 1 + 3, Wrong Foot 5, Wall Stun 4, death 3.
+- `src/world/bodies/big/ogre.ts`: the Ogre's clips, timed by the rules' kit of a Breaker, every time read by name.
+  - The Charge's strike: the travel key for the run, the impact key while the run covers its last `boss_leading_edge_L`; the clip ends on the tick the run ends, however short the lane.
+  - The states of his own: Wall Stun (four keys even over `breaker.wall_stun_s`) and Wrong Foot (three quick keys, the knee held, the push up as the opening ends).
+- `big.ts`: a body may name clips of its own by the state's word (`BigClips.own`); a state with such a clip and an end plays it to the tick it ends, else the opening's key stands. `cards.ts`: what the giant and the Ogre share of a card's attack. `plan.ts`: the boss's walk rate and shadow share, read from the plan's rows.
+- `index.ts`: BODIES holds two lines (the giant, the Ogre); `installBig()` names both. A part of a boss carries the boss's own body id: the Ogre has no part of his own (whole keys).
+- The dev page and `still.mjs`: any big body by its fight; the Ogre's own states.
+- Tests: `tests/world/bodies/big/ogre.test.ts` (new, 11), the Ogre added to `keys.test.ts` and `painter.test.ts`.
+
+### MEASURED
+
+- Takes: 19 made, 17 sheets in use, all `gpt_image_2_6_flare` named in the call (each file's `caBX` says `gpt-image-2.6-flare`). A piece: move 1 of 12, entry 1, rest 1, opening 2, flinch 1, Charge tell 1, Charge strike 1, Charge recovery 2, Smash tell and strike 1, Smash recovery 1, Quake tell and strike 1, Quake recovery 1, Wrong Foot 2 sheets of 1 take each, Wall Stun 3, death 1. The giant's count stands at 24.
+- The level: a ride of this tree (rider none, seed 0; not the committed replay, which waits on the ride of the next trial). The warning of 10:00 stands at step 38638; the still is the first Overhead Smash's tell at step 39181, tick 38635, 11 ticks before the strike, the same tick in the four windows. In this ride every Charge ends in a Wall Stun. The Ogre's standing length is drawn 126 px in the wide window (68.16 px a L); the club at the top of the Smash stands above that.
+- The clip: 300 steps from step 39060; the Smash's tell from frame 59, strike from 131, recovery 140 to 212, then the rest and the Quake Stomp's tell from 260.
+- The ground under him is the scene's stand-in: my dev page enters the packs of the bodies only.
+- Tests, tsc, build: in the mail of this rev.
+
+### What a fresh eye would fault (kinds of `kit/FAULTS.md`; no number)
+
+- one key against the next: the club is longer and thinner where it is swung high (`wallstun-1`, `wallstun-4`, `wrongfoot-3`, `smash-tell-2`) and shorter where it stands on its head (the opening, the Smash's recovery, the kneel); the head and body a little larger in `charge-recovery-1` and `charge-strike-1`.
+- does not match the approved picture: the skin is paler where the club stands on the ground (`open-1`, `smash-recovery-2`, `wallstun-3`, `wrongfoot-4`) than at rest; the keys were not laid against EN4-1 at 400 percent one by one.
+- muddy or soft: the walk, the entry and the Quake Stomp's tell are enlarged from their sheets (1.13, 1.06, 1.11 times).
+- motion that stutters or floats: the Charge's run is one travel key (he slides); the Wall Stun's and the kneel's held keys breathe by code only.
+- a thing that moves with the wrong thing: the bent stakes of `entry-1` travel with the body for that key's time.
+- a thing the picture leaves out: dust, steam, chips, splinters, the three birds of dust and the death's spray are in no key (effects); the head does not turn and the chains do not sway (no layers).
+- reads at game size: the health mark and the hit number lie across his head and the raised club in every still (R12).
+
+### OPEN
+
+- FALLBACK (kit/03): whole painted keys with squash and tilt by code. The three tries of layers were the giant's; none was made on the Ogre (the lead's word of 3:10 AM MT lets the fallback stand). The club, the chains and the head are not painted apart.
+- R19: the scene's item does not carry the fight's state, so in the game today the Ogre walks through his attacks; the stills marked `as the rules say` are the dev page's. STATED by /root/scene_builder (4:03 AM MT): it comes in SCENE 18 with `state`, `since`, `until`, `card`; `first` is to be reckoned from until less since against the card's tell. Not done here: `bigMomentOf` reads `first` from the item.
+- R20 (a dead boss stays listed; STATED in SCENE 17, not on main), R21 (the death's three times in the data), R12.
+- The death's spray: STATED by /root/effects_painter (4:24 AM MT), `bigDeathSpray` is on agent/world-effects 2d8c845a, not on main. Not called here; to be called from `painter.ts` after the last death key once it is on main.
+
+### NOT DONE
+
+- The Ironclad Captain. A proof from a committed replay.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANT 2 (the Giant Boar Raider's keys, round 2; holds main 1f6cef35; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 3:53 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says.

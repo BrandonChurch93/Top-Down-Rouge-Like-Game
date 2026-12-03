@@ -66,6 +66,8 @@ export function wrongFoot(): BreakerSignature {
     name: 'Wrong Foot',
     key: WRONG_FOOT_KEY,
     seams: {
+      // The contract's own word for it (types.ts, BossFight.pose).
+      poses: { earned: 'wrongFoot' },
       begin(_state, _ctx, fight) {
         const own: WrongFootOwn = { face: 0, faceSet: false, turns: [], tripped: false };
         fight.own[WRONG_FOOT_KEY] = own as unknown as Json;

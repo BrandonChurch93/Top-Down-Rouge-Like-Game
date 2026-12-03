@@ -1,0 +1,626 @@
+{
+ "screen": "Codex: Bestiary, land_rule_entry",
+ "screen_id": "codex_bestiary",
+ "shape": "upright_phone",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    262.0,
+    91.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    146.5,
+    95.0,
+    100.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    115.5,
+    123.5,
+    162.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      73.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      89.0,
+      3.5,
+      73.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      77.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): 2 rows of 2 and 1 tabs, each row filling the width, equal widths (176.5, 361); every label 18 pt on one line; 41.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      184.5,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      0.0,
+      60.0,
+      361.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "entry",
+   "clip": "y",
+   "box": [
+    16.0,
+    272.0,
+    361.0,
+    546.0
+   ],
+   "content_h": 677.5,
+   "children": [
+    {
+     "name": "tile Briar Thrall picture",
+     "box": [
+      0.0,
+      0.0,
+      349.0,
+      218.0
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 3.0,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Briar Thrall picture painting",
+       "box": [
+        3.0,
+        3.0,
+        343.0,
+        212.0
+       ],
+       "picture": "art/cache/LA2_1280.webp",
+       "fit": "cover",
+       "anchor": [
+        0.5,
+        0.55
+       ]
+      },
+      {
+       "name": "Briar Thrall picture picture",
+       "box": [
+        95.0,
+        7.0,
+        159.5,
+        148.5
+       ],
+       "picture": "art/cache/enemy_la2_briar_thrall.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "entry panel",
+     "box": [
+      0.0,
+      249.0,
+      349.0,
+      428.5
+     ],
+     "part": "panel.frame",
+     "effect": "panel_shadow",
+     "children": [
+      {
+       "name": "entry panel head crest",
+       "box": [
+        66.0,
+        -23.0,
+        216.5,
+        57.0
+       ],
+       "bleed": true,
+       "children": [
+        {
+         "name": "entry panel head crest sprig left",
+         "box": [
+          0.0,
+          32.0,
+          89.5,
+          25.0
+         ],
+         "part": "panel.crest",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest sprig right",
+         "box": [
+          127.0,
+          32.0,
+          89.5,
+          25.0
+         ],
+         "part": "panel.crest",
+         "flip": "h",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest seal",
+         "box": [
+          80.0,
+          0.0,
+          57.0,
+          57.0
+         ],
+         "part": "seal",
+         "bleed": true,
+         "children": [
+          {
+           "name": "entry panel head crest seal star",
+           "box": [
+            15.0,
+            14.0,
+            27.5,
+            28.5
+           ],
+           "part": "seal.star.wax",
+           "bleed": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "entry panel head word",
+       "box": [
+        19.0,
+        36.5,
+        311.0,
+        67.0
+       ],
+       "style": "title",
+       "size": 32.0,
+       "scales": false,
+       "line_height": 1.05,
+       "lines": 2,
+       "text_key": "menu.codex.entry_name",
+       "vars": {
+        "item_caps": "BRIAR THRALL"
+       }
+      },
+      {
+       "name": "entry panel head rule",
+       "box": [
+        74.5,
+        98.0,
+        200.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "entry panel head rule left",
+         "box": [
+          0.0,
+          3.5,
+          92.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "entry panel head rule right",
+         "box": [
+          108.0,
+          3.5,
+          92.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "entry panel head rule diamond",
+         "box": [
+          96.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "land",
+     "box": [
+      35.0,
+      363.0,
+      170.0,
+      19.5
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BLACKWOOD WEALD"
+     }
+    },
+    {
+     "name": "slain",
+     "box": [
+      217.0,
+      363.0,
+      97.0,
+      19.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.codex.slain",
+     "vars": {
+      "count": "–"
+     }
+    },
+    {
+     "name": "lore",
+     "box": [
+      19.0,
+      390.5,
+      311.0,
+      115.5
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 16,
+     "text": "Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.",
+     "free": true
+    },
+    {
+     "name": "land rule",
+     "box": [
+      19.0,
+      518.0,
+      311.0,
+      36.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "land rule heading",
+       "box": [
+        12.0,
+        8.0,
+        96.0,
+        20.0
+       ],
+       "part": "badge",
+       "state": "gold",
+       "style": "ink_tag",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.codex.rule_heading"
+      },
+      {
+       "name": "land rule name",
+       "box": [
+        120.0,
+        8.0,
+        179.0,
+        20.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "text_key": "menu.codex.rule_la2"
+      }
+     ]
+    },
+    {
+     "name": "land rule words",
+     "box": [
+      19.0,
+      558.0,
+      311.0,
+      38.5
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 6,
+     "text_key": "run.hud.land_rule_la2"
+    },
+    {
+     "name": "classes",
+     "box": [
+      19.0,
+      608.5,
+      311.0,
+      50.0
+     ],
+     "part": "plate.stat",
+     "role": "read",
+     "children": [
+      {
+       "name": "class 1",
+       "box": [
+        16.0,
+        8.0,
+        82.0,
+        34.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.health",
+       "vars": {
+        "class_caps": "FODDER"
+       }
+      },
+      {
+       "name": "class 2",
+       "box": [
+        114.5,
+        8.0,
+        82.0,
+        34.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.damage",
+       "vars": {
+        "class_caps": "GRAZE"
+       }
+      },
+      {
+       "name": "class rule 1",
+       "box": [
+        106.0,
+        13.0,
+        1.0,
+        24.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "class 3",
+       "box": [
+        213.0,
+        8.0,
+        82.0,
+        34.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.speed",
+       "vars": {
+        "class_caps": "WALK"
+       }
+      },
+      {
+       "name": "class rule 2",
+       "box": [
+        204.5,
+        13.0,
+        1.0,
+        24.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
