@@ -6,6 +6,27 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### STORE MEDALLION 1 (Dec 3, 2026, 7:50 AM MT): a turn is not shown on the Store's weapons; my pick for the lead's (3) taken back
+
+- MY PICK OF 7:38 AM MT WAS WRONG, and the line of O76 it came from ("the arrows are not drawn on the Store's
+  weapons tab") is not a thing owed. STATED by the planning's module, `research/round7/compose/screens/store.py`
+  `lay_preview`: `if tab == WEAPONS: scr.add(medallion(...))`, and its comment on the give-way order, "as
+  painted: the show (medallion, or figure on its plinth)". A weapon stands in a medallion; only a look stands
+  on the plinth between the two arrows. `tests/ui/binders/store.test.ts` already holds it against every file
+  ("the weapons in the medallion, each look on the plinth"). Arrows beside the medallion would be a form the
+  planning did not compose and the plan does not name. NEW PICK: nothing is composed for it.
+- A FAULT FOUND BY IT, MEASURED before the cure on all 12 files of the weapons' tab at the base text size
+  (tab_weapons, new_badge, weapons_found_none, four shapes): with a turn kept from a look's tab (my own PICK in
+  `g2/turn.ts`: the turn stays through a pick and a tab) the binder took the medallion's picture out and laid
+  the look's `PLACEHOLDER TURNED` in its place.
+- THE CURE (`src/ui/binders/store.ts`): on the weapons' tab `show` lays no turn (the medallion stands as at the
+  front) and `press` takes no arrow (null); the turn the view holds is kept and shows again on a look's tab.
+- MEASURED: `tests/ui/binders/g2-turn.test.ts` 8 passed (1 new: no arrow is composed on any file of the
+  weapons' tab, an arrow takes no press there, a turned view shows as the front's on all of them, the turn is
+  kept through the tab); tsc clean; vitest tests/ui tests/app tests/tools tests/packs
+  tests/engine-math.test.ts tests/no-clock.test.ts: 115 files passed, 0 failed; 1,569 passed, 0 failed,
+  2 skipped. NOT RUN: build, page-check, the whole npm test.
+
 ### MAIN CARD 1 (Dec 3, 2026, 7:45 AM MT): the Resume card on Main tells the ride kept (G's ask of 7:27 AM MT)
 
 - `src/ui/binders/g2/account.ts` `rideOf(account)`: the saved ride whole where `account.run` is a SavedRun of
