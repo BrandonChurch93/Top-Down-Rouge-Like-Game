@@ -20,55 +20,25 @@
 //  - "a slow patch ... counts as a solid for these widths ... riding through a patch stays legal and slowed":
 //    diskAt (the widths), strideAt (the slow); a patch stops no travel.
 import { firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
-import type { AnyShape, Bounds, Ctx, Solid, State, Tick, Vec } from '../contract/index';
-import { enemyCards } from '../../data/index';
+import { WAY_OUT_OUTCOMES } from '../contract/index';
+import type { AnyShape, Bounds, Ctx, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
+import { settingNumber } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
 import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
-/** A damage shape as a hand lays it: where it lies, the tick it first hurts, and the tick it ends (it hurts on every tick from `from` and before `to`). */
-export interface Laid {
-  shape: AnyShape;
-  from: Tick;
-  to: Tick;
-}
-
-/** A way out: the middle of the clear disk, the tick his pivot comes to it, and whether he need not move for it. */
-export interface WayOut {
-  place: Vec;
-  at: Tick;
-  still: boolean;
-}
-
-/** What a hand tells of a start it asked the way out for (the capture's reading of a ride). */
-export type WayOutOutcome = 'begun' | 'delayed' | 'cancelled' | 'begunWithNone';
-export const WAY_OUT_OUTCOMES = ['begun', 'delayed', 'cancelled', 'begunWithNone'] as const satisfies readonly WayOutOutcome[];
-
-const CARD = 'Marks, sound and reserved attacks';
-const FIELD = 'Keep a way out';
-
-/**
- * A number the line names in its own words, read from the card's raw words by its name.
- * PICK (game-plan/ENEMIES-behaviours.md l.39; the lead's mail of Dec 3, 2026, 7:12 AM MT, "Read both from
- * the card's raw by their names, marked PICK"): `route_probe_step_s` and `route_probe_directions` are no
- * settings of src/data and have no named view; they stand in the raw words of src/data/enemy-cards.json
- * alone. The number is the one that follows the name in backticks. To undo: read the two names from the
- * data once it carries them (the lead's order DV20), in probeStepS and probeBearings alone.
- */
-function namedInLine(name: string): number {
-  const raw = enemyCards.find((c) => c.heading === CARD)?.fields[FIELD]?.raw;
-  const found = raw === undefined ? null : new RegExp('`' + name + '`\\s+([0-9]+(?:\\.[0-9]+)?)').exec(raw);
-  if (found === null) throw new Error(`The card ${CARD} names no ${name} in ${FIELD}`);
-  return Number(found[1]);
-}
+// The four words of the way out are the contract's (Contract 3A5, src/sim/contract/modules.ts: LaidShape,
+// WayOut, WayOutOutcome, WAY_OUT_OUTCOMES); a damage shape as a hand lays it is `Laid` here.
+export { WAY_OUT_OUTCOMES };
+export type { Laid, WayOut, WayOutOutcome };
 
 let stepS: number | null = null;
 let bearings: readonly Vec[] | null = null;
 
-/** `route_probe_step_s`: the seconds of one step of the probe. */
+/** `route_probe_step_s`: the seconds of one step of the probe (the data's setting since DV20). */
 export function probeStepS(): number {
-  return (stepS ??= namedInLine('route_probe_step_s'));
+  return (stepS ??= settingNumber('route_probe_step_s'));
 }
 
 /** A whole turn, in radians. */
@@ -77,7 +47,7 @@ const TURN = Math.PI + Math.PI;
 /** `route_probe_directions` equal compass bearings, as unit vectors; the first along +x, each next a like part of a turn on. */
 export function probeBearings(): readonly Vec[] {
   if (bearings === null) {
-    const count = namedInLine('route_probe_directions');
+    const count = settingNumber('route_probe_directions');
     const made: Vec[] = [];
     for (let i = 0; i < count; i++) made.push({ x: cos((TURN * i) / count), y: sin((TURN * i) / count) });
     bearings = made;
