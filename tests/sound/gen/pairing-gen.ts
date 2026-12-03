@@ -208,6 +208,34 @@ const BOSS_ATTACK_NAMES = new Set<string>([
 ]);
 
 /**
+ * The kit cards a body plays only as its signature: the card's beats are the signature's, told once, under the
+ * signature's name (the bosses' sender, src/sim/boss/beats.ts l.21: "A signature's beats: the same looking, where
+ * its hazard carries the signature's name"), so the card's rows of this body are keyed by it.
+ * The Crag Wyvern Matriarch's S3 (game-plan/boss-cards/LA5-frostpeak-pass.md l.103, "Glacial Breath and Call | S3
+ * Rookery Call", and l.105 to l.107, the signature Interruptible Frost Breath: "When she lands for Glacial Breath
+ * and Call (S3) ... projects a 90 deg, 3.0 L Cone forward ... with no 360 deg Shockwave ring"): the signature's file
+ * gives "a beat in place of S3" under the signature's name (src/sim/boss/skylord-la5.ts, STATED), and with the
+ * signature played no ride hears `Rookery Call` of her (the contract agent's mail of Dec 3, 2026, 3:04 PM MT, and
+ * MEASURED by my rides on the same tree: 8 rides, the signature's tell in each, Rookery Call in none).
+ * PICK (game-plan/SOUND.md l.1144, B571: "strike of S3 Glacial Breath and Call, with the breath, only when the breath
+ * is not interrupted", and l.1259, B686: "tell of S3 Rookery Call on every member card"; l.813, B230, is the
+ * signature's own tell): the two rows of her S3 sound at the signature's tell and strike. A breath cut inside its
+ * strike has said its strike already. To undo: empty the table, and the signature's sender says the kit's name too.
+ */
+const IN_PLACE_OF: Readonly<Record<string, readonly (keyof typeof kitCards)[]>> = { enemy_la5_crag_wyvern_matriarch: ['S3'] };
+
+/** A boss's signature by its body's id, as bossAttacks() reads it (src/data/levels.json, the words before the colon). */
+function signatureOf(bodyId: string): string {
+  for (const boss of bossAttackCards()) {
+    const land = levels.find((l) => l.code === boss.land);
+    if (!land || bodyOf(boss.name, land.number)?.id !== bodyId) continue;
+    const signature = land.bosses.find((b) => b['Name']?.raw.replace(/\s*\(.*$/, '') === boss.name)?.['Signature']?.raw.split(':')[0]!.trim();
+    if (signature) return signature;
+  }
+  throw new Error(`${bodyId} has no signature in src/data/levels.json`);
+}
+
+/**
  * The attacks each boss owns, by its body's id, as the data's attack cards say it (src/data/attack-cards.json,
  * `bosses`): its kit cards and the attack added to a giant by their names, the move a giant inherits by its card's
  * name, its signature (src/data/levels.json, the words before the colon of the cell), and the rule of its land (a
@@ -632,6 +660,13 @@ export function makePairing(): Made {
       continue;
     }
     for (const p of out) if (!(p.trigger in TRIGGERS)) throw new Error(`${id}: "${p.trigger}" is no trigger of src/sound/triggers.ts`);
+    // A kit card that a body plays only as its signature is told under the signature's name (IN_PLACE_OF).
+    out = out.map((p) => {
+      if (p.trigger !== 'attackBeat') return p;
+      const [body, attack, beat] = p.key.split(KEY_JOIN);
+      const codes = IN_PLACE_OF[body!];
+      return codes?.some((code) => kitCards[code].name === attack) ? pair('attackBeat', key(body!, signatureOf(body!), beat!)) : p;
+    });
     // A row of several bodies and several attacks ("strike of an inherited Hook or Shield Shove", the family
     // swing_wood) is every body with every attack: a line whose body is a boss that does not own the attack (the
     // data's attack cards) can never fire and is not made. A row that would keep no line keeps them all.
