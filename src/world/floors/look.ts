@@ -19,17 +19,21 @@ export interface DecalKind {
   readonly share: number;
   /** May be turned by quarter turns (a thing seen from straight above); else only mirrored. */
   readonly turns: boolean;
+  /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through (a drift of grass, not a thing). */
+  readonly alpha: number;
 }
 
 /**
- * From the ground up: worn earth, then paving, then loose stones, then flowers. PICK (see the head of the file).
+ * From the ground up: drifts of darker grass, worn earth, then paving, then loose stones, then flowers. PICK
+ * (see the head of the file).
  * A kind's cells are its own (a salt of the hash), so the kinds do not line up with each other.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], cellL: 3.7, share: 0.6, turns: true },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f', 'paving_g'], cellL: 5.4, share: 0.34, turns: true },
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: false },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: false },
+  { name: 'drift', frames: ['drift_a', 'drift_b', 'drift_c', 'drift_d'], cellL: 3.3, share: 0.75, turns: true, alpha: 0.55 },
+  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], cellL: 3.7, share: 0.5, turns: true, alpha: 0.75 },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f', 'paving_g'], cellL: 5.4, share: 0.34, turns: true, alpha: 1 },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: false, alpha: 1 },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: false, alpha: 1 },
 ];
 
 /**

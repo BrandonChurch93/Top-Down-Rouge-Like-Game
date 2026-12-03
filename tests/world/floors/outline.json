@@ -1,0 +1,74 @@
+{
+ "made_by": "tests/world/floors/outline_measure.py",
+ "line": 3.0,
+ "bodies": "the stand-in bodies of the scene, as it drew them",
+ "windows": {
+  "phoneUpright": {
+   "bodies_measured": 11,
+   "worst_p10": 2.662,
+   "the_largest_body_p10 (the rider, by its size)": 2.662,
+   "the_largest_body_p10_on_the_standin_ground": 2.029,
+   "worst_p10_of_the_others": 3.425,
+   "others_under_the_line": 0,
+   "median_p10": 3.82,
+   "under_the_line": 1,
+   "worst_at": [
+    534,
+    1133,
+    161,
+    149
+   ]
+  },
+  "wide": {
+   "bodies_measured": 6,
+   "worst_p10": 2.361,
+   "the_largest_body_p10 (the rider, by its size)": 2.361,
+   "the_largest_body_p10_on_the_standin_ground": 2.029,
+   "worst_p10_of_the_others": 3.68,
+   "others_under_the_line": 0,
+   "median_p10": 4.04,
+   "under_the_line": 1,
+   "worst_at": [
+    887,
+    483,
+    134,
+    123
+   ]
+  },
+  "ipad": {
+   "bodies_measured": 10,
+   "worst_p10": 2.514,
+   "the_largest_body_p10 (the rider, by its size)": 2.514,
+   "the_largest_body_p10_on_the_standin_ground": 2.029,
+   "worst_p10_of_the_others": 3.457,
+   "others_under_the_line": 0,
+   "median_p10": 3.811,
+   "under_the_line": 1,
+   "worst_at": [
+    928,
+    742,
+    164,
+    153
+   ]
+  },
+  "phoneSideways": {
+   "bodies_measured": 8,
+   "worst_p10": 2.326,
+   "the_largest_body_p10 (the rider, by its size)": 2.326,
+   "the_largest_body_p10_on_the_standin_ground": 2.029,
+   "worst_p10_of_the_others": 3.352,
+   "others_under_the_line": 0,
+   "median_p10": 3.976,
+   "under_the_line": 1,
+   "worst_at": [
+    1201,
+    565,
+    162,
+    149
+   ]
+  }
+ },
+ "seed": 20261202,
+ "second": 30,
+ "pass": false
+}

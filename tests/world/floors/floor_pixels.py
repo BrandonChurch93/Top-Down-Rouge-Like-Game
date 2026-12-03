@@ -87,8 +87,8 @@ def draw(lay, base=None, mirrored=True, with_decals=True, layers=None):
                           [s * sx, c * sy, py - (s * sx * w / 2 + c * sy * h / 2)]], dtype=np.float64)
             M[:, 2] += M[:, 0] * 0.5 + M[:, 1] * 0.5 - 0.5  # pixel centres
             lay_ = cv2.warpAffine(pre, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-            a = lay_[..., 3:4] / 255.0
-            out = lay_[..., :3] + out * (1 - a)
+            a = lay_[..., 3:4] / 255.0 * p['alpha']
+            out = lay_[..., :3] * p['alpha'] + out * (1 - a)
     return out
 
 def edges(lay, layers=None):

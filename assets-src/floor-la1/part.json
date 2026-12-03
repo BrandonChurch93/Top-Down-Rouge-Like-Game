@@ -12,75 +12,113 @@
       "name": "base",
       "file": "base.png",
       "alone": true,
-      "opaque": true
+      "opaque": true,
+      "from": "original/floor_base_t5.png"
+    },
+    {
+      "name": "drift_a",
+      "file": "drift_a.png",
+      "from": "original/floor_drift_t2.png"
+    },
+    {
+      "name": "drift_b",
+      "file": "drift_b.png",
+      "from": "original/floor_drift_t2.png"
+    },
+    {
+      "name": "drift_c",
+      "file": "drift_c.png",
+      "from": "original/floor_drift_t2.png"
+    },
+    {
+      "name": "drift_d",
+      "file": "drift_d.png",
+      "from": "original/floor_drift_t2.png"
     },
     {
       "name": "earth_a",
-      "file": "earth_a.png"
+      "file": "earth_a.png",
+      "from": "original/floor_earth_t2.png"
     },
     {
       "name": "earth_b",
-      "file": "earth_b.png"
+      "file": "earth_b.png",
+      "from": "original/floor_earth_t2.png"
     },
     {
       "name": "earth_c",
-      "file": "earth_c.png"
+      "file": "earth_c.png",
+      "from": "original/floor_earth_t2.png"
     },
     {
       "name": "earth_d",
-      "file": "earth_d.png"
+      "file": "earth_d.png",
+      "from": "original/floor_earth_t2.png"
     },
     {
       "name": "flowers_violet",
-      "file": "flowers_violet.png"
+      "file": "flowers_violet.png",
+      "from": "original/floor_decals_t1.png"
     },
     {
       "name": "flowers_yellow",
-      "file": "flowers_yellow.png"
+      "file": "flowers_yellow.png",
+      "from": "original/floor_decals_t1.png"
     },
     {
       "name": "paving_a",
-      "file": "paving_a.png"
+      "file": "paving_a.png",
+      "from": "original/floor_decals_t1.png"
     },
     {
       "name": "paving_b",
-      "file": "paving_b.png"
+      "file": "paving_b.png",
+      "from": "original/floor_decals_t1.png"
     },
     {
       "name": "paving_c",
-      "file": "paving_c.png"
+      "file": "paving_c.png",
+      "from": "original/floor_decals_t1.png"
     },
     {
       "name": "paving_d",
-      "file": "paving_d.png"
+      "file": "paving_d.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "paving_e",
-      "file": "paving_e.png"
+      "file": "paving_e.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "paving_f",
-      "file": "paving_f.png"
+      "file": "paving_f.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "paving_g",
-      "file": "paving_g.png"
+      "file": "paving_g.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "stones_a",
-      "file": "stones_a.png"
+      "file": "stones_a.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "stones_b",
-      "file": "stones_b.png"
+      "file": "stones_b.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "stones_c",
-      "file": "stones_c.png"
+      "file": "stones_c.png",
+      "from": "original/floor_decals_t2.png"
     },
     {
       "name": "stones_d",
-      "file": "stones_d.png"
+      "file": "stones_d.png",
+      "from": "original/floor_decals_t2.png"
     }
   ]
 }

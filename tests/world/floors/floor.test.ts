@@ -240,7 +240,6 @@ describe('the painter of the ground', () => {
     const bases = pictures.map((p) => p[0] === `${PART}/base`);
     expect(bases.lastIndexOf(true)).toBeLessThan(bases.indexOf(false));
     pictures.forEach((p, i) => expect(p.slice(6)).toEqual([0xffffff, want[i]!.alpha, 0.5, 0.5]));
-    for (const p of want.filter((q) => q.frame !== `${PART}/base`)) expect(p.alpha).toBe(1);
     // The same item, the same pictures: nothing is kept between two.
     const again = sinkOf('high');
     paintGround(item, again.sink);

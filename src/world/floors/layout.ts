@@ -103,7 +103,7 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
         const x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
         const y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
         if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
-        out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot: (turn * Math.PI) / 2, alpha: 1 });
+        out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot: (turn * Math.PI) / 2, alpha: kind.alpha });
       }
     }
   }
