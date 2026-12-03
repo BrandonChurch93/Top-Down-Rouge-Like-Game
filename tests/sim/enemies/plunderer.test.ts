@@ -1,4 +1,4 @@
-// The Plunderer's hand (ENEMIES-behaviours.md l.484 to l.498): the flight, the escape's clock, the burst and
+// The Plunderer's hand (ENEMIES-behaviours.md l.486 to l.500): the flight, the escape's clock, the burst and
 // the Back Kick. Every expected number is the card's own measure by its name, a setting of the data, or the
 // view of the bed.
 import { describe, expect, it } from 'vitest';

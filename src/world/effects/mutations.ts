@@ -5,9 +5,17 @@
 //   mutation_fire   a capsule a stamp of the trail, from one place of the rear hoof to the next, r half the
 //                   trail's width, for the patch's life (l.295): the painted trail, one length a capsule;
 //   mutation_frost  a sector at the knight for ONE tick, r the breath's length (l.368): the Frost Horn's gust;
-//   mutation_steel  a circle at the knight for ONE tick, r the pulse's radius (l.265): the Iron Bulwark's wave.
-// The breath and the pulse get no painted piece of their own: the look sample holds a gust of frost and a
-// wave of iron already, and one piece on two shapes is one look (a PICK, said in work/reports).
+//   mutation_steel  a circle at the knight for ONE tick, r the pulse's radius (l.265): the Iron Bulwark's wave;
+//   mutation_storm  a circle at the knight for ONE tick, r the reach of a scan that sparked (l.337): the
+//                   Thunder Bell's strike, small, round the knight;
+//   mutation_holy   a box a side for ONE tick, from the knight out across his facing (l.432): two of the
+//                   Greatsword's cuts back to back, in gold, a wing a side;
+//   mutation_blight a circle for ONE tick, at the knight when he is hurt (l.470) and at a rotted body's death
+//                   (l.481): the Censer's smoke in the blight's green, thrown out, and at a death the Blight
+//                   Curse's strike in its middle.
+// None but the trail has a painted piece of its own: the look sample holds a gust of frost, a wave of iron,
+// a strike of lightning, a blade's light, a smoke and a strike of blight already, and one piece on two shapes
+// is one look (a PICK, said in work/reports; the lead's yes of Dec 3, 2026, 9:51 AM MT for the last three).
 //
 // Every painter is a function of its item and of the sink's `now`: no clock of the wall, no random number.
 // The trail alone also reads what it has laid before IN THE SAME PICTURE (`passOf`), and nothing older: the
@@ -15,6 +23,8 @@
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { BELL_PART, CENSER_PART, CURSE_PART } from './open';
+import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (assets-src/fx-trail/part.json). */
@@ -23,6 +33,12 @@ export const TRAIL_PART = 'fx-trail';
 export const MUTATION_FIRE = 'mutation_fire';
 export const MUTATION_FROST = 'mutation_frost';
 export const MUTATION_STEEL = 'mutation_steel';
+export const MUTATION_STORM = 'mutation_storm';
+export const MUTATION_HOLY = 'mutation_holy';
+export const MUTATION_BLIGHT = 'mutation_blight';
+
+const TURN = Math.PI * 2;
+const DEG = Math.PI / 180;
 
 const WHITE = 0xffffff;
 
@@ -208,6 +224,153 @@ export const FLASH = {
   pulseFrom: 0.35,
 } as const;
 
+// PICKS of the storm line's sparks: shares and a count.
+export const SPARKS = {
+  /** A crackle is laid at the most as large as the pack holds it (the pack never scales a picture up, and a strike blown up to the scan's reach is soft), and no wider than the scan's radius. */
+  most: 1,
+  /** The crackles stand round the knight a share of their own width apart, this many at the least. */
+  apart: 0.9,
+  fewest: 3,
+  /** A crackle is this share of its size on the tick of the scan and whole at the end. */
+  from: 0.7,
+  /** From this share of the life the sparks go out, to nothing at its end. */
+  fadeFrom: 0.3,
+  body: 0.35,
+  glow: 0.8,
+} as const;
+
+/**
+ * The storm line's sparks (Static Charge: a gallop sparks the foes near the knight, mutation.ts l.317 to
+ * l.337). It reads: x, y = the knight; size = the scan's reach; t = the share of the shown life; id = the
+ * scan's own. Crackles of the Thunder Bell's strike stand round the knight, their far ends on the scan's
+ * rim, turned by the scan's id so that two scans do not show the same crown; light before paint.
+ */
+export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0)) return;
+    const f = book(`${BELL_PART}/strike`);
+    if (!f || !(f.wL > 0)) return;
+    const t = clamp01(item.t);
+    const alpha = (1 - clamp01((t - SPARKS.fadeFrom) / (1 - SPARKS.fadeFrom))) * Math.min(1, settings(sink).brightness);
+    if (alpha <= 0) return;
+    const k = Math.min(SPARKS.most, item.size / f.wL);
+    const wide = f.wL * k;
+    const ring = item.size - wide / 2;
+    const n = Math.max(SPARKS.fewest, Math.round((TURN * ring) / (wide * SPARKS.apart)));
+    const id = Number(item.id) || 0;
+    const first = shareOf(id, 0) * TURN;
+    const u = 1 - t;
+    const grow = k * (SPARKS.from + (1 - SPARKS.from) * (1 - u * u * u));
+    for (let i = 0; i < n; i++) {
+      const a = first + (i / n) * TURN;
+      const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
+      const rot = shareOf(id, i + 1) * TURN;
+      const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.body, f.ax, f.ay, false);
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+    }
+  };
+}
+
+// PICKS of the holy line's wings.
+export const WINGS = {
+  /** The colour the blade's light is laid in: the gold of the holy line (the level's ring and the pickup's glint of fx-rings are of this gold). A colour, not a number of the game. */
+  tint: 0xffdc82,
+  /**
+   * A wing is light before paint: the upper one lies over the knight (a shape is listed over the bodies and
+   * the knight, src/contracts/world.ts), and paint at the blade's own share veiled him in the real level.
+   */
+  body: 0.2,
+  glow: 0.85,
+} as const;
+
+/**
+ * The holy line's wings (Wings of Light: a box out from each flank, across the facing, mutation.ts l.423 to
+ * l.432). The item is a box: x, y its middle, x2, y2 the middle of its far short side, size its half width.
+ * `cut`: the Greatsword's painter over ONE arc of the data (`wingArcDeg`), laid in gold (index.ts). A wing is
+ * two cuts back to back: each a crescent whose chord lies on the box's long middle line, one bulging to each
+ * side, the two mirrored so that both sweep outward and both flares meet on the far end; a feather of light
+ * a side. The chord begins at the knight's flank (`riderBodyL` out from his place along the box: "out from
+ * the flank", mutation.ts l.428; the rules' box begins in his middle, where a feather would lie on him) and
+ * ends on the box's far end. The chord and the arc give the radius; with the plan's numbers the feather lies
+ * inside the box (tests/world/effects/flashes.test.ts holds it).
+ */
+export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'box') return;
+    const half = ((facts.wingArcDeg ?? 0) * DEG) / 2;
+    if (!(half > 0) || !(half < Math.PI / 2)) return;
+    const t = flashT(item, sink, facts);
+    if (t < 0) return;
+    const hx = item.x2 - item.x, hy = item.y2 - item.y;
+    const halfLong = Math.hypot(hx, hy);
+    if (!(halfLong > 0)) return;
+    const ux = hx / halfLong, uy = hy / halfLong;
+    // the chord: from the flank to the far end
+    const flank = Math.min(Math.max(facts.riderBodyL ?? 0, 0), halfLong);
+    const halfChord = halfLong - flank / 2;
+    const mx = item.x + (ux * flank) / 2, my = item.y + (uy * flank) / 2;
+    const radius = halfChord / Math.sin(half), back = radius * Math.cos(half);
+    // the side one crescent bulges to: the long way turned a quarter against the clock (y down)
+    const nx = uy, ny = -ux;
+    const turn = Math.atan2(ny, nx);
+    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, sink);
+    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, sink);
+  };
+}
+
+// PICKS of the blight line's puff: shares and a colour.
+export const PUFF = {
+  /** The smoke's ring is this share of the rules' radius on the tick it is laid and whole at the end; it never passes the rules' radius. */
+  from: 0.4,
+  /** The blight's green over the smoke's gold (the Blight Curse's vine and strike are of this green). A colour, not a number of the game. */
+  tint: 0x9dff4a,
+  body: 0.5,
+  glow: 0.45,
+  /** At a death: the strike in the middle is laid at the most as large as the pack holds it, from this share of that. */
+  most: 1,
+  strikeFrom: 0.6,
+  /**
+   * A circle whose middle is within this share of its radius of the knight's shown place is his own puff: no
+   * strike on him. (A puff is laid at his place on one tick and listed on where it lay while he rides on, so
+   * the two places are not one after that tick.)
+   */
+  own: 0.3,
+} as const;
+
+/**
+ * The blight line's puff and its spread (Plague Hide: a puff of spores when the knight is hurt, mutation.ts
+ * l.464 to l.470; Blightborn: the rot spreads from a rotted body's death, l.474 to l.481). It reads: x, y =
+ * the circle's middle; size = its radius; x2, y2 = the knight's shown place (kit/REQUESTS.md R48); t = the
+ * share of the shown life. `radiusL`: the radius the smoke's rim was painted for (the Censer's part.json).
+ * The smoke's ring is thrown out to the rules' radius in the blight's green and thins to nothing. Where the
+ * circle is not the knight's own (a death's; `PUFF.own`), the Blight Curse's strike is laid in its middle: the rot
+ * bursts from the body. A puff is a flash of a few ticks and no ground effect that stays: the cap of
+ * game-plan/BALANCE-weapons.md l.1211 is not read here (a PICK, said in work/reports).
+ */
+export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(radiusL > 0)) return;
+    const smoke = book(`${CENSER_PART}/smoke`);
+    if (!smoke) return;
+    const t = clamp01(item.t);
+    const alpha = (1 - t) * Math.min(1, settings(sink).brightness);
+    if (alpha <= 0) return;
+    const u = 1 - t;
+    const out = 1 - u * u * u;
+    const k = (item.size / radiusL) * (PUFF.from + (1 - PUFF.from) * out);
+    const rot = shareOf(Number(item.id) || 0, 0) * TURN;
+    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * PUFF.body, smoke.ax, smoke.ay, false);
+    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, -smoke.wL * k, smoke.hL * k, -rot, PUFF.tint, alpha * PUFF.glow, smoke.ax, smoke.ay, true);
+    if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
+    const strike = book(`${CURSE_PART}/strike`);
+    if (!strike || !(strike.wL > 0)) return;
+    const s = Math.min(PUFF.most, (2 * item.size) / strike.wL) * (PUFF.strikeFrom + (1 - PUFF.strikeFrom) * out);
+    sink.picture(`${CURSE_PART}/strike`, item.x, item.y, strike.wL * s, strike.hL * s, rot, WHITE, alpha, strike.ax, strike.ay, false);
+    sink.picture(`${CURSE_PART}/strike`, item.x, item.y, strike.wL * s, strike.hL * s, rot, WHITE, alpha * PUFF.glow, strike.ax, strike.ay, true);
+  };
+}
+
 /** The numbers of the data the fit reads, by name in index.ts. */
 export interface MutationFacts {
   /**
@@ -217,6 +380,10 @@ export interface MutationFacts {
    * of the data lasts (index.ts, `sunderLifeTicks`), the one time of the data the scene's keeping covers.
    */
   flashLifeTicks: number;
+  /** The arc, in degrees, of the Greatsword's piece a wing is laid from (index.ts: the least arc of the data, `w_greatsword_arc_deg`); absent: no wing. */
+  wingArcDeg?: number;
+  /** The radius of the rider's body (`rider_body_radius_L`): a wing's feather begins this far from his place; absent: in his middle. */
+  riderBodyL?: number;
 }
 
 /** The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told. */
@@ -257,14 +424,29 @@ export interface MutationPainters {
   trail(settings: SettingsOf): WorldPainter;
   gust(settings: SettingsOf): WorldPainter;
   wave(settings: SettingsOf): WorldPainter;
+  sparks(settings: SettingsOf): WorldPainter;
+  wing(settings: SettingsOf): WorldPainter;
+  puff(settings: SettingsOf): WorldPainter;
 }
 
-/** The lines of the register: the three mutations of the look sample that lay a shape, in every form. */
+/** A circle of ONE tick under a painter that reads x, y, size and `t`: its `t` counted as `flashT` says. */
+export function flashOf(painter: WorldPainter, facts: MutationFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'circle') return;
+    const t = flashT(item, sink, facts);
+    if (t >= 0) painter({ ...item, t }, sink);
+  };
+}
+
+/** The lines of the register: the six mutations' shapes (the lines of mutation.ts that lay one), in every form. */
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
   const trail = of.trail(settings);
   return [
     { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
     { look: MUTATION_STEEL, painter: pulseOf(of.wave(settings), facts) },
+    { look: MUTATION_STORM, painter: flashOf(of.sparks(settings), facts) },
+    { look: MUTATION_HOLY, painter: wingsOf(of.wing(settings), facts) },
+    { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },
   ];
 }

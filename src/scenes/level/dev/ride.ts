@@ -4,6 +4,7 @@
 // the ground when the way is clear, picks a card from every hand and opens every chest.
 // Every number here is the dev rider's own way of riding, not a number of the game.
 import { STEER_GRID } from '../../../sim/index';
+import { isNeutralHazard } from '../kinds';
 import type { AnyShape, InputBody, Sim, SimEvent, State } from '../../../sim/index';
 
 /** The rider's round: seconds for one turn of his idle heading. */
@@ -51,7 +52,8 @@ export function rideInputs(state: State, hz: number): InputBody[] {
   };
   for (const e of state.enemies) flee(e.pos.x, e.pos.y, e.radius, e.form === 'regular' ? 1 : 4);
   for (const h of state.hazards) {
-    if (h.phase === 'spent' || h.raw === 0) continue;
+    // No fleeing from a mark that hurts nobody (kinds.ts, isNeutralHazard: by its raw or by its effect).
+    if (h.phase === 'spent' || isNeutralHazard(h)) continue;
     const c = shapeCentre(h.shape);
     flee(c.x, c.y, h.shape.kind === 'capsule' ? c.r : c.r * 0.5, 3);
   }

@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { attackCardsOf, bossAttackCards, catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
+import type { WeaponBeat } from '../../../src/sim/contract/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { mutationId } from '../../../src/sim/weapons/frame';
@@ -262,16 +263,20 @@ function attacksIn(tail: string): string[] {
 /**
  * The beats of the knight's weapons, by cue (game-plan/SOUND.md 6.2, l.271 to l.353): the words of each row, read by hand once.
  * The names are those of `weaponFired.beat` in work/CONTRACT-3-ASKS.md rev 18, W3 (a closed list); `second` (W018) and
- * `burn` (W048) are in it by rev 19 (ask 5r, its owner asked; silence by the cut is keep). A loop of a weapon (W022, W051, W058) starts at the weapon's `fire`.
+ * `burn` (W048) are in it by rev 19 (ask 5r, its owner asked; silence by the cut is keep). A loop of a weapon (W022, W051, W058) starts at the weapon's `fire`. * HIS RULING (the manager's mail BUILD-30, Dec 3, 2026, 10:34 AM MT, point 1): the Wild Hunt's two attacks each tell
+ * their own start. W044 (l.318, "a falcon dives") stays on `fire`, the dive's start, with all three of its weapons;
+ * W076 (l.350, "two homing arrows", the Hunt's alone by l.1807) is on `volley`, the tick the arrows leave (CONTRACT 3B,
+ * src/sim/contract/events.ts, WEAPON_BEATS); W077 stays on `land` (l.351). tests/sound/hunt.test.ts holds it on a ride.
+ * Each name here is one of the contract's closed list by its type (WeaponBeat): tsc holds it.
  */
-const WEAPON_BEAT: Record<string, string> = {
+const WEAPON_BEAT: Record<string, WeaponBeat> = {
   W001: 'fire', W002: 'fire', W003: 'fire', W004: 'couched', W005: 'couchedThrust', W006: 'couchedThrust', W007: 'pass', W009: 'pass',
   W010: 'fire', W011: 'fire', W012: 'fire', W013: 'land', W014: 'land', W015: 'fire', W016: 'burst', W017: 'fire', W018: 'second',
   W019: 'fire', W020: 'fire', W021: 'fire', W022: 'fire', W023: 'catch', W024: 'fire', W025: 'fire', W026: 'block', W027: 'ready',
   W028: 'fire', W029: 'fire', W030: 'snap', W031: 'end', W032: 'pull', W033: 'bite', W034: 'fire', W035: 'land', W036: 'fire',
   W037: 'jump', W038: 'fire', W039: 'bounce', W040: 'end', W041: 'fire', W042: 'summon', W044: 'fire', W045: 'land', W046: 'land',
   W048: 'burn', W050: 'fire', W051: 'fire', W052: 'end', W053: 'fire', W054: 'fire', W055: 'jump', W056: 'burst', W057: 'fire',
-  W058: 'fire', W059: 'end', W060: 'fire', W072: 'couchedThrust', W073: 'snap', W074: 'fire', W075: 'shatter', W076: 'fire',
+  W058: 'fire', W059: 'end', W060: 'fire', W072: 'couchedThrust', W073: 'snap', W074: 'fire', W075: 'shatter', W076: 'volley',
   W077: 'land', W078: 'fire', W079: 'pass',
 };
 /** The loops that sound all the time a weapon is carried. */

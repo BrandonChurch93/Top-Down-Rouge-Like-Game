@@ -94,6 +94,7 @@ const PLAYS: readonly Play[] = [
   { heading: 'Shield Shove, Heavy Shieldbearer', form: 'regular', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
   { heading: 'Braced Shove, elite Heavy Shieldbearer', form: 'elite', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
   { heading: 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter', form: 'regular', lay: none, own: { land: 'LA2', name: 'Briar Thrall' }, rides: 'Hook' },
+  { heading: 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper', form: 'regular', lay: none, own: { land: 'LA3', name: 'Marsh Leech' }, rides: 'Cut-in' },
   { heading: 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger', form: 'regular', lay: none, own: { land: 'LA6', name: 'Hellhound' }, onDeath: true },
   // The land rules that live in files of their own, each with its rows in a file of its own.
   ...RIDGES, ...SHARDS, ...GLAMOUR, ...FORMATION,
