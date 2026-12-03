@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2 } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -109,6 +109,12 @@ export type LordOwn = {
    */
   propsCleared: number;
   propsClearedOnWay: number;
+  /**
+   * The march (l.840): the last tick he marched (-1 before the first), and the length marched since the
+   * weight transfer under way began.
+   */
+  marchTick: number;
+  marched: number;
   /**
    * A card's own shield outside a break. THE MANAGER'S RULING (the manager's mail BUILD-22, Dec 3, 2026,
    * 3:39 AM MT, C.3: the wait of the Winter Sovereign's F3): while the rider is outside the wall drawn in,
@@ -586,6 +592,8 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     landedAt: -1,
     propsCleared: -1,
     propsClearedOnWay: 0,
+    marchTick: -1,
+    marched: 0,
     shielded: false,
     helpers: [],
     window: false,
@@ -743,7 +751,7 @@ export function blocks(c: CardCtx): readonly Solid[] {
 }
 
 /** Room to answer (l.30) for the marks of a card: see the note above `blocks`. What it found is kept in own.way. */
-export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
+export function wayOut(c: CardCtx, shapes: AnyShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
   const way = wayOutOf(c, shapes, tellS, refuge, places);
   c.own.way = way;
   return way !== null;
@@ -757,7 +765,7 @@ export type LordWay = {
   place: { x: number; y: number };
 };
 
-function wayOutOf(c: CardCtx, shapes: Shape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
   const { state, ctx, body } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
@@ -1036,6 +1044,40 @@ function nextStep(c: CardCtx): void {
     default:
       return;
   }
+}
+
+/** The slack of a sum of strides against a whole step: of the arithmetic, no measure of the game. */
+const MARCH_SLACK = 1e-9;
+
+/**
+ * The march (ENEMIES-lords.md l.840, "March and stop"; SOUND.md D009, D026, D043, D061: "one sound on each
+ * weight transfer"): the moment `step` of bossBeat at each weight transfer of a lord who marches. "Each weight
+ * transfer lasts the drawn step length divided by the lord's speed, so a planted foot never slides": the next
+ * transfer begins when he has marched the step's length (`lord_march_step_L`) since the last began, whatever
+ * his speed. Called on each tick he marches, with the length he went.
+ * PICK (l.840 "K1 first weight transfer; K2 opposite transfer"; l.56 "K1 left heel takes weight"; the plan
+ * names no instant of the first sound): a march says its first `step` on the first tick he moves (K1, the
+ * heel takes the weight), so a march shorter than a step is heard once; a march is the ticks he moves without
+ * a tick's stop between them. "Play K3 once on stopping": the stop says nothing (D009 names the transfers).
+ * PICK (l.840 "Floating bodies shift weight through their vortex, cloth or wings instead of borrowing boot
+ * contact"; D061 is the Pharaoh's vortex, a loop the data begins at `step`): a floating lord says `step` on
+ * the same rule; the plan gives him no other.
+ */
+function march(c: CardCtx, moved: number): void {
+  if (!(moved > 0)) return;
+  const { ctx, body, own, kit } = c;
+  const tick = c.state.clock.tick;
+  if (own.marchTick !== tick - 1) {
+    own.marched = 0;
+    moment(ctx, body, 'step');
+  } else if (own.marched >= kit.marchStepL - MARCH_SLACK) {
+    // He had gone the step's whole length when this tick began: the next transfer begins with this tick, the
+    // step's length over his speed after the last (30 ticks at Walk, not 29).
+    own.marched = Math.max(0, own.marched - kit.marchStepL);
+    moment(ctx, body, 'step');
+  }
+  own.marchTick = tick;
+  own.marched += moved;
 }
 
 /** Walk at the rider (Walk, l.34), held inside the ring; he stops when his body meets the rider's. */
@@ -1319,8 +1361,12 @@ function moveLord(state: State, ctx: Ctx): void {
     // the ring locks.
     const away = kit.ringR - kit.bodyR + (kit.standL - (kit.ringR - kit.bodyR)) * share;
     const at = along(ring, gateAngle(), away);
+    // The march in (l.840): the length he goes down the gate line of the ring, which itself rides with the
+    // rider; the rider's own riding is no step of his.
+    const before = Math.min(1, Math.max(0, tick - 1 - own.enteredAt) / Math.max(1, fight.warningUntil - own.enteredAt));
     body.pos.x = at.x;
     body.pos.y = at.y;
+    march(c, Math.abs(kit.ringR - kit.bodyR - kit.standL) * (share - before));
     // Addendum 009, rule 6: "If a prop outside the wall can stand in the lord's way at his gate or on his walk
     // in, it goes as the props of rule 2 go, when his walk needs it."
     // CAN ONE: yes. His walk in is a placing along the gate line of the faint ring, which nothing stops, and
@@ -1369,7 +1415,10 @@ function moveLord(state: State, ctx: Ctx): void {
     case 'approach': {
       const card = cardNow(c)!;
       if (card.ready(c)) startTell(c, card, false);
-      else walk(c);
+      else {
+        walk(c);
+        march(c, dist(body.pos, body.prev));
+      }
       break;
     }
     case 'tell':
@@ -1391,6 +1440,7 @@ function moveLord(state: State, ctx: Ctx): void {
       const stand = standOf(fight, kit);
       body.pos.x = own.breakFrom.x + (stand.x - own.breakFrom.x) * share;
       body.pos.y = own.breakFrom.y + (stand.y - own.breakFrom.y) * share;
+      march(c, dist(body.pos, body.prev));
       break;
     }
     default:

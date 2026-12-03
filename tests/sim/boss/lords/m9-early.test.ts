@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { AttackMarkShape } from '../../../../src/data/index';
-import type { Shape } from '../../../../src/sim/contract/index';
+import type { AnyShape } from '../../../../src/sim/contract/index';
 import { attackCard, attackCardLaysMark, attackCardsOf } from '../../../../src/data/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { enter, hazards, lordFixture, own, tick, toGate, until } from './helpers';
@@ -43,13 +43,13 @@ interface Seen {
   liveAt: number;
   neutral: boolean;
   /** The shape it was laid as (the contract's). */
-  kind: Shape['kind'];
+  kind: AnyShape['kind'];
   /** The mark it is a piece of: its own id, or the side of the card whose pieces it is one of. */
   mark: string;
 }
 
 /** The contract's shapes that a mark of each of the plan's words is laid as (of the test; lane() of the lords' geometry lays a lane as a capsule). */
-const LAID_AS: Record<AttackMarkShape, readonly Shape['kind'][]> = {
+const LAID_AS: Record<AttackMarkShape, readonly AnyShape['kind'][]> = {
   line: ['capsule'],
   lane: ['capsule'],
   strip: ['capsule'],
