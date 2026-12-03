@@ -42,7 +42,7 @@ const BODY_L: Record<string, number> = {
  * Courtyard is drawn as a Small solid: tests/scenes/level/solids.test.ts). The lead's ruling of Dec 3, 2026,
  * 6:31 AM MT. A class leaves this list in the commit that brings its picture.
  */
-const OWED: readonly string[] = ['pillar'];
+const OWED: readonly string[] = [];
 /** The scene's classes as plain words, so that a class the contract does not hold yet can be asked of them. */
 const CLASSES: readonly string[] = SOLID_CLASSES;
 /** The classes this part paints: those of its frames. */
