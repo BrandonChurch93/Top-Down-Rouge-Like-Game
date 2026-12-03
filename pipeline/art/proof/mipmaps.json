@@ -17,8 +17,8 @@
         982,
         282
       ],
-      "edge": 1252076.9,
-      "flickerPercent": 0.168,
+      "edge": 1283989.3,
+      "flickerPercent": 0.143,
       "mipLevels": 1
     },
     {
@@ -30,8 +30,8 @@
         982,
         282
       ],
-      "edge": 1016635.6,
-      "flickerPercent": 0.133,
+      "edge": 1047889.2,
+      "flickerPercent": 0.155,
       "mipLevels": 12
     },
     {
@@ -43,8 +43,8 @@
         980,
         347
       ],
-      "edge": 1045977.2,
-      "flickerPercent": 0.365,
+      "edge": 1067790.7,
+      "flickerPercent": 0.396,
       "mipLevels": 1
     },
     {
@@ -56,8 +56,8 @@
         980,
         347
       ],
-      "edge": 688698.8,
-      "flickerPercent": 0.359,
+      "edge": 704687.8,
+      "flickerPercent": 0.304,
       "mipLevels": 12
     }
   ],
