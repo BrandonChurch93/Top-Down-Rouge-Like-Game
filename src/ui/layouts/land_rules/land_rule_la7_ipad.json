@@ -1,0 +1,4197 @@
+{
+ "screen": "Land-rule lessons, land_rule_la7",
+ "screen_id": "land_rules",
+ "shape": "ipad",
+ "proposals": [
+  "P2-57: the rule of Land 7 breaks at its sentence end by the tool's key: \"Some foes cast a copy with no shadow. / Strike it, or keep both on one side.\".",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "floor of Land 7 (stand-in: the land painting LA7; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "picture": "art/cache/LA7_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    694.5,
+    243.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    686.5,
+    198.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    973.0,
+    252.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    969.0,
+    220.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    655.5,
+    253.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    652.5,
+    221.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    215.5,
+    259.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    211.0,
+    228.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    471.0,
+    265.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    467.0,
+    234.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    21.5,
+    266.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    17.5,
+    235.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    308.5,
+    267.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    305.5,
+    235.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    729.5,
+    269.5,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    722.0,
+    224.5,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    72.5,
+    276.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    68.5,
+    245.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    791.5,
+    278.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    788.5,
+    246.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    340.5,
+    280.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    337.5,
+    249.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    988.0,
+    283.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    981.5,
+    251.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    590.0,
+    283.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    585.5,
+    252.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    237.5,
+    295.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    231.0,
+    263.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    132.0,
+    301.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    126.0,
+    269.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    397.5,
+    302.5,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    389.5,
+    257.5,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    12.0,
+    307.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    6.0,
+    275.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    62.5,
+    309.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    60.0,
+    278.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    503.0,
+    311.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    496.5,
+    280.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    110.5,
+    321.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    106.0,
+    289.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    722.5,
+    329.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    718.5,
+    298.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    197.5,
+    338.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    191.0,
+    307.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    974.5,
+    346.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    970.5,
+    314.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    379.0,
+    362.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    374.5,
+    331.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    300.0,
+    362.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    296.0,
+    331.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    768.0,
+    363.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    762.0,
+    331.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    957.5,
+    378.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    954.5,
+    347.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    810.0,
+    380.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    807.0,
+    348.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    183.5,
+    379.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    176.0,
+    334.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    685.0,
+    388.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    678.5,
+    357.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    850.5,
+    391.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    846.0,
+    360.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    362.0,
+    392.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    358.0,
+    361.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    612.5,
+    397.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    608.5,
+    365.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    398.0,
+    402.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    394.0,
+    370.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    311.5,
+    412.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    307.5,
+    380.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    933.0,
+    418.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    928.5,
+    387.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    22.5,
+    419.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    16.5,
+    387.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    290.0,
+    431.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    287.5,
+    399.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    754.0,
+    447.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    750.0,
+    416.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    178.0,
+    449.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    175.5,
+    418.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    697.0,
+    453.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    693.0,
+    422.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    905.5,
+    460.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    901.0,
+    429.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    -5.5,
+    469.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    -12.0,
+    438.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    113.5,
+    469.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    109.0,
+    438.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    668.5,
+    476.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    664.5,
+    444.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    223.5,
+    477.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    217.5,
+    446.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    806.5,
+    477.5,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    799.0,
+    433.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    626.0,
+    482.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    618.5,
+    437.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    287.0,
+    485.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    279.5,
+    440.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    171.5,
+    491.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    167.0,
+    460.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    454.0,
+    502.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    450.0,
+    471.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    398.5,
+    507.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    394.0,
+    476.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    5.0,
+    510.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    1.0,
+    479.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    588.0,
+    517.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    583.5,
+    486.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    256.5,
+    533.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    254.0,
+    502.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    378.5,
+    536.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    376.0,
+    505.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    886.5,
+    537.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    880.0,
+    506.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    127.0,
+    538.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    123.0,
+    507.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    719.0,
+    543.5,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    711.0,
+    498.5,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    603.0,
+    558.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    599.0,
+    527.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    -8.0,
+    559.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    -14.0,
+    527.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    653.5,
+    560.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    649.0,
+    529.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    306.0,
+    561.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    300.0,
+    529.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    844.5,
+    562.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    837.0,
+    517.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    971.0,
+    572.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    963.5,
+    527.5,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    359.0,
+    579.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    356.0,
+    548.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    250.0,
+    583.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    245.5,
+    552.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    51.5,
+    583.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    47.5,
+    552.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    168.5,
+    604.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    166.0,
+    573.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    721.0,
+    607.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    715.0,
+    576.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    468.5,
+    613.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    464.0,
+    581.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    216.0,
+    613.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    210.0,
+    582.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    844.5,
+    617.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    840.0,
+    586.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    5.5,
+    625.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    1.0,
+    594.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    617.5,
+    626.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    613.5,
+    594.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    378.0,
+    627.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    374.0,
+    596.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    562.0,
+    633.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    559.5,
+    602.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    926.0,
+    634.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    919.5,
+    602.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    973.0,
+    640.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    969.0,
+    609.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    694.0,
+    649.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    688.0,
+    618.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    314.5,
+    659.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    308.5,
+    628.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    768.0,
+    664.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    763.5,
+    632.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    41.0,
+    666.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    38.0,
+    634.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    379.5,
+    669.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    375.5,
+    638.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    407.0,
+    670.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    400.5,
+    639.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    230.0,
+    678.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    224.0,
+    646.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    63.0,
+    681.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    57.0,
+    649.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    633.5,
+    681.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    631.0,
+    650.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    529.0,
+    684.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    524.5,
+    652.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    782.0,
+    691.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    775.5,
+    660.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    977.5,
+    691.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    974.5,
+    660.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    668.5,
+    699.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    666.0,
+    668.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    707.0,
+    700.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    703.0,
+    669.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp ground shadow",
+   "box": [
+    484.0,
+    705.5,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Will-o'-Wisp",
+   "box": [
+    481.5,
+    674.0,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    11.5,
+    706.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    7.5,
+    675.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    146.0,
+    714.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    142.0,
+    683.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight ground shadow",
+   "box": [
+    818.0,
+    715.0,
+    39.0,
+    9.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Blackthorn Knight",
+   "box": [
+    810.5,
+    670.0,
+    54.0,
+    49.5
+   ],
+   "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+   "fit": "contain",
+   "crop": [
+    12.12,
+    3.88,
+    626.42,
+    569.7
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    509.0,
+    737.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    504.5,
+    705.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    567.5,
+    748.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    563.5,
+    717.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    406.5,
+    751.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    400.0,
+    719.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    664.5,
+    752.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    658.0,
+    721.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    193.0,
+    757.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    189.0,
+    726.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    766.0,
+    761.5,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    762.0,
+    730.0,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat ground shadow",
+   "box": [
+    481.5,
+    762.0,
+    22.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Redcap Cutthroat",
+   "box": [
+    477.5,
+    730.5,
+    30.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+   "fit": "contain",
+   "crop": [
+    85.5,
+    9.88,
+    494.21,
+    563.4
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound ground shadow",
+   "box": [
+    107.0,
+    762.5,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Gloam Hound",
+   "box": [
+    100.5,
+    731.0,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "Cut-in lane fill",
+   "box": [
+    394.0,
+    425.0,
+    74.0,
+    25.5
+   ],
+   "fill": "rgba(230,57,98,.30)",
+   "rotate": -14,
+   "bleed": true
+  },
+  {
+   "name": "Cut-in lane dark border side 1",
+   "shape": "line",
+   "points": [
+    398.5,
+    459.0,
+    470.0,
+    441.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.958,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane dark border side 2",
+   "shape": "line",
+   "points": [
+    470.0,
+    441.0,
+    464.0,
+    416.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.958,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane dark border side 3",
+   "shape": "line",
+   "points": [
+    464.0,
+    416.0,
+    392.0,
+    434.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.958,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane dark border side 4",
+   "shape": "line",
+   "points": [
+    392.0,
+    434.0,
+    398.5,
+    459.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.958,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane core side 1",
+   "shape": "line",
+   "points": [
+    398.5,
+    459.0,
+    470.0,
+    441.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.9579999999999997,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane core side 2",
+   "shape": "line",
+   "points": [
+    470.0,
+    441.0,
+    464.0,
+    416.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.9579999999999997,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane core side 3",
+   "shape": "line",
+   "points": [
+    464.0,
+    416.0,
+    392.0,
+    434.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.9579999999999997,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cut-in lane core side 4",
+   "shape": "line",
+   "points": [
+    392.0,
+    434.0,
+    398.5,
+    459.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.9579999999999997,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "enemy_la7_gloam_hound ground shadow",
+   "box": [
+    368.0,
+    449.0,
+    32.0,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Gloam Hound",
+   "box": [
+    361.5,
+    417.5,
+    44.5,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_gloam_hound.webp",
+   "fit": "contain",
+   "crop": [
+    41.25,
+    9.58,
+    521.67,
+    406.67
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la7_will_o_wisp ground shadow",
+   "box": [
+    638.0,
+    328.0,
+    14.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Will-o'-Wisp",
+   "box": [
+    635.0,
+    296.5,
+    20.0,
+    34.5
+   ],
+   "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+   "fit": "contain",
+   "crop": [
+    73.18,
+    5.98,
+    358.53,
+    624.1
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    479.5,
+    397.5,
+    65.5,
+    20.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    469.0,
+    342.5,
+    86.0,
+    67.0
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    486.0,
+    412.5,
+    51.5,
+    5.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    487.0,
+    413.5,
+    39.0,
+    3.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    10.0,
+    32.0,
+    932.0,
+    17.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    124.0,
+    53.0,
+    200.0,
+    36.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      200.0,
+      36.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8160377358490566
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    168.5,
+    53.0,
+    141.0,
+    36.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    35.0,
+    53.0,
+    119.0,
+    36.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    10.0,
+    46.0,
+    50.0,
+    50.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    63.5,
+    53.0,
+    76.0,
+    36.0
+   ],
+   "style": "small",
+   "size": 20,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.0,
+    58.5,
+    24.0,
+    25.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    459.0,
+    46.0,
+    106.5,
+    50.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 40,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    410.5,
+    61.0,
+    40.5,
+    20.0
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    573.5,
+    61.0,
+    40.5,
+    20.0
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    670.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    684.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    720.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    810.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    824.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    860.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    10.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      4.0,
+      4.0,
+      36.0,
+      36.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      9.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      16.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      23.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      30.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    58.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      4.0,
+      4.0,
+      36.0,
+      36.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      2.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      9.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      16.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      23.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      30.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    56.0,
+    98.0,
+    52.0,
+    51.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    94.0,
+    97.0,
+    16.0,
+    16.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    106.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    154.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    202.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    250.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    10.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      4.0,
+      4.0,
+      36.0,
+      36.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      2.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      9.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      16.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      23.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      30.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    58.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      4.0,
+      4.0,
+      36.0,
+      36.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      2.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      9.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      16.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      23.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      30.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    106.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    154.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    202.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    250.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    950.0,
+    37.0,
+    64.0,
+    64.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 32.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 7",
+   "box": [
+    302.0,
+    104.0,
+    401.0,
+    60.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 7 stud 1",
+     "box": [
+      5.5,
+      28.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 7 stud 2",
+     "box": [
+      392.5,
+      28.5,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 7 words",
+     "box": [
+      23.0,
+      0.0,
+      355.0,
+      60.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la7"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

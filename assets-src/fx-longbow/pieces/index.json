@@ -1,0 +1,19 @@
+{
+  "sheet": "original/t1_arrow.png",
+  "sha256": "dcecb5671b498b0edf8c4efcaa88d9f26e2ad29b1e71f05f3eba5590a432def9",
+  "canvas": 1024,
+  "arrowBox": [
+    133,
+    239,
+    2075,
+    449
+  ],
+  "arrowPxPainted": 1942,
+  "arrowPx": 480,
+  "thick": 2.0,
+  "heightPx": 104,
+  "shaftPx": 28,
+  "headRootPx": 426,
+  "headPx": 54,
+  "linePx": 53.0
+}

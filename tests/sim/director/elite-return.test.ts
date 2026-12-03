@@ -158,6 +158,7 @@ describe('an elite that comes back with no cooldown left', () => {
     const first = enemyById(b.state, arrived.id)!;
     expect(first.onScreenTick).toBeLessThan(0);
     expect(attacking(first)).toBe(false);
+    const stood = { x: first.pos.x, y: first.pos.y };
     b.sim.modules.director.withdrawElites(b.state, ctx);
     expect(b.state.director.heldElites.length).toBe(1);
     b.state.director.own['returnAt'] = b.state.clock.tick + 1;
@@ -167,6 +168,10 @@ describe('an elite that comes back with no cooldown left', () => {
       const e = [...b.events].reverse().find((x) => x.type === 'eliteReturned');
       if (e && e.type === 'eliteReturned') back = e.id;
     }
+    // Contract 3, E13: the event says where it stood when it left.
+    const left = b.events.find((x) => x.type === 'eliteWithdrawn');
+    if (!left || left.type !== 'eliteWithdrawn') throw new Error('no elite withdrew');
+    expect(left.pos).toEqual(stood);
     const r = enemyById(b.state, back)!;
     // Beside the rider at once, in reach of every card of his: only the grace holds him.
     const rider = b.state.rider.pos;

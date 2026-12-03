@@ -1,0 +1,25 @@
+{
+  "part": "fx-flail",
+  "pack": "common",
+  "size": {
+    "px": 214,
+    "setting": "w_flail_ball_radius_L"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "ball",
+      "file": "pieces/ball.png",
+      "from": "original/t1_flail.png"
+    },
+    {
+      "name": "chain",
+      "file": "pieces/chain.png",
+      "from": "original/t1_flail.png"
+    }
+  ]
+}

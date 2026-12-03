@@ -1,0 +1,104 @@
+// The Credits' binder: an empty well (the plan writes no name: LR103), the moment of each road to the screen,
+// and the run's own HUD under the viewing from a paused run. Every expectation is read from the data, from
+// the state or from the layout as carried.
+import { describe, expect, it } from 'vitest';
+import { clockText, count, each, kids, named } from '../../../src/ui/bind';
+import { BINDERS, bound } from '../../../src/ui/bound';
+import { WELL, bind, creditsMoment, screens, show, shownView } from '../../../src/ui/binders/credits';
+import { freshRunUi } from '../../../src/ui/flow';
+import { words } from '../../../src/ui/words';
+import { runState } from './boss_helpers';
+import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import * as reducer from '../../../src/ui/binders/credits';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
+
+const SCREEN = 'credits';
+const files = everyFile(SCREEN);
+const TO_MAP = 'menu.credits.to_map';
+
+describe('the binder of the Credits', () => {
+  it('is found by its file; the plan writes no name, so none is shown and the well is empty in every file', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(shownView().names).toEqual([]);
+    for (const { file } of files) {
+      const elements = boundBy(bind, SCREEN, file);
+      expect(kids(named(elements, WELL)!)).toEqual([]);
+      expect(elements).toEqual(file.elements);
+      expect(said([...each(elements)].find((el) => el.text_key === 'menu.credits.title')!)).toBe(words('menu.credits.title'));
+    }
+  });
+
+  it('a name with no composed row to stand on is refused, not laid out by guess', () => {
+    const file = fileOf(SCREEN, 'first_viewing');
+    expect(() => show(structuredClone(file.elements), { names: [words('menu.app.name')] })).toThrow();
+  });
+
+  it('each road has its moment, and every moment of the folder is a road\'s: WORLD MAP shows only in the finale', () => {
+    const roads = [true, false].flatMap((finale) => [true, false].flatMap((paused) => [true, false].map((endingSeen) => ({ finale, paused, endingSeen }))));
+    expect([...new Set(roads.map(creditsMoment))].sort()).toEqual(momentsOf(SCREEN).sort());
+    for (const road of roads) {
+      const moment = creditsMoment(road);
+      for (const c of files.filter((f) => f.moment === moment)) {
+        expect(keysOf(c.file.elements).has(TO_MAP)).toBe(road.finale);
+        // Over a paused run the ground is the run: its HUD is in the file. No other ground has one.
+        expect(keysOf(c.file.elements).has('run.hud.clock')).toBe(!road.finale && road.paused);
+      }
+    }
+  });
+
+  it('over a paused run the HUD under the dim is the run\'s own', () => {
+    const state = runState();
+    const paused = files.filter((c) => c.moment === creditsMoment({ finale: false, paused: true, endingSeen: false }));
+    expect(paused.length).toBeGreaterThan(0);
+    for (const { file } of paused) {
+      const elements = boundBy(bind, SCREEN, file, state);
+      const line = (key: string): string => said([...each(elements)].find((el) => el.text_key === key)!);
+      expect(line('run.hud.clock')).toBe(words('run.hud.clock', { clock: clockText(state.clock.wave) }));
+      expect(line('run.hud.gold')).toBe(words('run.hud.gold', { gold: count(state.gold.collected) }));
+      expect(line('run.hud.kills')).toBe(words('run.hud.kills', { kills: count(state.stats.kills) }));
+      expect(line('run.hud.level')).toBe(words('run.hud.level', { run_level: state.xp.level }));
+      expect(named(elements, 'health bar fill')!.amount).toBe(state.rider.hp / state.rider.maxHp);
+      expect(kids(named(elements, WELL)!)).toEqual([]);
+    }
+  });
+
+  it('every word is a text key the data holds; and it composes in the four windows, WORLD MAP a control of the finale alone', () => {
+    for (const { file } of files) expect(wordFaults(boundBy(bind, SCREEN, file))).toEqual([]);
+    const state = runState();
+    for (const window of WINDOWS) {
+      for (const moment of momentsOf(SCREEN)) {
+        const made = inWindow(bind, SCREEN, moment, window, moment === 'from_settings_paused' ? state : null);
+        expect(made).not.toBeNull();
+        expect(made!.items.length).toBeGreaterThan(0);
+        expect(made!.controls.some((k) => k.id === TO_MAP)).toBe(moment === 'first_viewing');
+      }
+    }
+  });
+
+  it('leaves the file untouched, and a screen opened from outside as its file stands', () => {
+    const file = fileOf(SCREEN, 'from_settings');
+    const before = JSON.stringify(file);
+    expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
+    expect(JSON.stringify(file)).toBe(before);
+    expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('the Credits\' reducer', () => {
+  const DEAD: Dead[] = [];
+
+  it('takes every control a composed moment leaves live: WORLD MAP in the finale, and Back alone (the road\'s) on a later viewing', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const ids = liveControls(bind, SCREEN, moment);
+      expect(ids, moment).toEqual(moment === creditsMoment({ finale: true, paused: false, endingSeen: false }) ? [reducer.TO_MAP] : []);
+      expect(pressFaults((id) => reducer.press(shownView(), id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('WORLD MAP tells the account the ending was seen and goes to the World Map with no way back', () => {
+    const view = shownView();
+    expect(reducer.press(view, reducer.TO_MAP)).toEqual({ kind: 'deed', view, deed: { type: 'ending_seen' }, then: { screen: reducer.WORLD_MAP } });
+    expect(reducer.press(view, SCREEN)).toBeNull();
+  });
+});

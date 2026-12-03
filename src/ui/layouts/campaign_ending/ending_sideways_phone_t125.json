@@ -1,0 +1,127 @@
+{
+ "screen": "Campaign ending, ending",
+ "screen_id": "campaign_ending",
+ "shape": "sideways_phone",
+ "proposals": [
+  "P2C-62 (a), (b): the Ending keeps the Title's lettering at its named width, 305, on this shape (its room is 367 wide); the word is set at the size that fills that width, and the Round 5 painted widths are not taken."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: the Ending painting",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    528.0,
+    97.0,
+    163.0,
+    43.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      95.5,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      60.0,
+      0.0,
+      43.0,
+      43.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        11.0,
+        11.0,
+        20.5,
+        21.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    450.5,
+    140.0,
+    318.0,
+    52.5
+   ],
+   "style": "title",
+   "size": 43.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.ending.title"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    457.5,
+    200.5,
+    304.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    450.5,
+    228.5,
+    318.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "kind": "hero",
+   "text_key": "menu.common.continue"
+  }
+ ]
+}

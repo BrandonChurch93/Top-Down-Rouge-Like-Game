@@ -1,0 +1,154 @@
+# Weapons, the second hand (agent weapons_helper) — reports, newest on top
+
+Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+
+## ON T22 — rev 6376fe8, then a comment's mend + this file (Dec 3, 2026, 3:28 AM MT)
+
+6376fe8 = 7e13f09 + merge of origin/main fa0ae7a (T22 LANDED). No conflict; origin/agent/weapons had nothing
+new (778be87, already in). On top, one commit: the comment of tests/sim/weapons/stormward_snares.real.test.ts
+set right (no assertion changed), and this file.
+
+MEASURED on 6376fe8:
+
+- `npm test`, 3:16 to 3:25 AM MT: exit 0; Test Files 258: 257 passed, 0 failed, 1 skipped; Tests 3650: 3607 passed, 0 failed, 43 skipped.
+- `npx tsc --noEmit`, 3:26 AM MT: exit 0. `npm run build`, 3:26 AM MT: exit 0; dist/ 702 files, 14.21 MiB.
+- The two fusions' rides again, 3:26 AM MT (`RIDE_FACTS=/tmp/f.txt npx vitest run tests/sim/weapons/the_wild_hunt.real.test.ts tests/sim/weapons/stormward_snares.real.test.ts`: 2 files, 2 passed). The rider's rules changed in t22, and the rides with them:
+  - the_wild_hunt fusion: fight at tick 18180, stopped at 18780; dealt 24146.7 (in the fight 1384.7, to the boss 1384.7); rider's health 80.0; an active second 78.40 of 308; replay true at 40 checkpoints.
+  - stormward_snares fusion: fight at tick 18180, stopped at 18780; dealt 15294.0 (in the fight 122.8, to the boss 122.8); rider's health 86.1; an active second 65.08 of 235; replay true at 43 checkpoints.
+- So Stormward Snares now strikes the boss in the real loop (122.8), where on c2a144d it dealt nothing in the fight. The test asserted neither way and still does; its comment said the boss walks over no snare, which was true of one ride only, and is set right. After the mend, 3:27 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/weapons/stormward_snares.real.test.ts tests/engine-math.test.ts`: 2 files, 15 passed. The whole npm test was NOT run again after the comment's mend (a comment alone changed).
+
+## ON BATCH 1 — rev b9d0426 + this file (Dec 3, 2026, 3:05 AM MT)
+
+b9d0426 = 6329ac4 + merge of origin/main d8ad8b5 (BATCH 1 LANDED) + merge of origin/agent/weapons 778be87
+(the weapons agent's merge of my 6329ac4, three stand-ins' end, its mend of real_ride.ts's `marks`). Both
+merges had no conflict; I mended nothing and changed no file of mine.
+
+MEASURED on b9d0426:
+
+- `npm test`, 2:55 to 3:04 AM MT: exit 0; Test Files 250: 250 passed, 0 failed; Tests 3552: 3518 passed, 0 failed, 34 skipped.
+- `npx tsc --noEmit`, 3:04 AM MT: exit 0. `npm run build`, 3:04 AM MT: exit 0; dist/ 702 files, 14.20 MiB.
+
+STATED: the readers' guesses of the weapons that give way to DV15's views are in the weapons agent's
+src/sim/weapons/plan_words.ts; my files read through it (`planWord`) and through `proseNumber`, and hold no
+reader of their own. No change of mine is owed for DV15 until that file's names move.
+
+## A real ride a fusion — rev c2a144d + this file (Dec 3, 2026, 2:49 AM MT)
+
+c2a144d = 656230e + merge of origin/agent/weapons 3c180de (the weapons agent's real_ride.ts that takes a
+fusion; it holds main d396035) + two new files of mine, nothing else:
+
+- `tests/sim/weapons/the_wild_hunt.real.test.ts`
+- `tests/sim/weapons/stormward_snares.real.test.ts`
+
+Both to the frame of the weapons agent's frostfire_maelstrom.real.test.ts: the fusion owned from the start at
+the rank cap in the form 'fusion', the first level to the first fight and a checkpoint's time into it.
+
+MEASURED on c2a144d:
+
+- `npm test`, 2:39 to 2:48 AM MT: Test Files 215: 215 passed, 0 failed; Tests 3124: 3089 passed, 0 failed, 35 skipped.
+- `npx tsc --noEmit`, 2:49 AM MT: exit 0. `npm run build`, 2:49 AM MT: exit 0; dist/ 698 files.
+- The two rides alone, 2:38 AM MT (`RIDE_FACTS=/tmp/f.txt npx vitest run tests/sim/weapons/the_wild_hunt.real.test.ts tests/sim/weapons/stormward_snares.real.test.ts tests/engine-math.test.ts`: 3 files, 16 passed). The facts lines:
+  - the_wild_hunt fusion: fight at tick 18180, stopped at 18780; rank 5, 4 weapons; dealt 24248.0 (in the fight 1324.6, to the boss 1324.6); rider's health 70.0; a second 77.47, an active second 78.47 of 309; row 101.9/137.9; replay true at 40 checkpoints.
+  - stormward_snares fusion: fight at tick 18180, stopped at 18780; rank 5, 4 weapons; dealt 14573.2 (in the fight 0.0, to the boss 0.0); rider's health 86.2; a second 46.56, an active second 65.64 of 222; row 61.7/190.3; replay true at 45 checkpoints.
+
+Stormward Snares deals nothing in this ride's fight, and its test does not ask it to (named in the test).
+MEASURED 2:36 AM MT by a throwaway test that printed the fight (not committed): from the fight's third second
+the knight stands still at x -39.03 facing the boss, whose centre is at x -39.47 (hurt radius 0.8 L); the
+snares fall behind him at x -38.2, -37.3, -36.4; the nearest is 1.27 L from the boss's centre and springs at
+1.2 L (trigger 0.4 L + hurt radius 0.8 L), so it is 0.07 L short, and the boss is the one body on the field.
+In the same throwaway run the Iron Snares at rank 1 stood 0.36 L past the boss, its snare 1.16 L from the
+boss's centre, and sprang. So whether the boss is struck there hangs on where the knight comes to stand; the
+test asserts neither that it is nor that it is not. That a boss on a snare takes the snap, the bolt and its
+returns is held in stormward_snares.test.ts on the test's own bodies, not in the real loop (STATED).
+
+One fault found, not mended (the file is not mine to touch now): real_ride.ts reads `own['marks']` of the
+ridden weapon as the Blight Curse's list of bodies; The Wild Hunt keeps its own marks under the same key in
+another shape, so its facts line prints `removedCursed 2103`, a number that means nothing. No assertion reads
+it. My pick: I rename The Wild Hunt's key (one word in the_wild_hunt.ts and its test) when the weapons agent
+says I may touch the file.
+
+## ON T21 — rev 260c0c5 + this file (Dec 3, 2026, 2:19 AM MT)
+
+260c0c5 = 97ddf21 + merge of origin/main d396035 (T21 LANDED). The merge had no conflict; I mended nothing.
+No file of mine changed. src/data/MANIFEST.json is main's (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json` prints nothing).
+
+MEASURED on 260c0c5:
+
+- `npm test`, 2:09 to 2:18 AM MT: Test Files 210: 210 passed, 0 failed; Tests 3116: 3081 passed, 0 failed, 35 skipped.
+- `tests/sim/integration/run-wall.test.ts`, red on 1b09fe5, is green here (it is one of the 210).
+- `npx tsc --noEmit`, 2:18 AM MT: exit 0.
+- `npm run build`, 2:18 AM MT: exit 0; dist/ 698 files, 13.08 MiB; 0 paths not relative; 0 outside addresses.
+
+Why run-wall was red before (MEASURED 1:32 AM MT): it passed in my clone on main b9888f8 and f878077 (13 passed,
+4 skipped) and failed on 1b09fe5, which held b9888f8. The files 1b09fe5 held beyond main were the weapons'
+(src/sim/weapons, tests/sim/weapons). Which of them moved the ride was not looked for (UNKNOWN).
+
+NOT DONE at this rev, as below: a real ride a fusion (done since, see above).
+
+## WEAPONS-2, C2 + C3 — rev 1b09fe5 + this file (Dec 3, 2026, 1:26 AM MT)
+
+Branch agent/weapons-2. 1b09fe5 = my Stormward Snares b01fe1b + merge of origin/agent/weapons 679cb94 (the
+weapons agent's Cathedral of Dawn and its merge of my b01fe1b) + merge of origin/main b9888f8. The weapons
+agent has merged all of my work up to b01fe1b into agent/weapons (679cb94). The commit on top of 1b09fe5 holds
+this file alone. src/data/MANIFEST.json is not moved (MEASURED: `git diff --stat b2d80f9 HEAD -- src/data/MANIFEST.json` prints nothing).
+
+### What the rev holds of mine
+
+C2, four weapons, ranks 1 to 5 and the evolved form, one new file each (commits 6ce22b8, df48168, 2ebdad8, 866caa2):
+
+- `src/sim/weapons/saints_ray.ts` (Saint's Ray, its evolved form), `tests/sim/weapons/saints_ray.test.ts`, `saints_ray.real.test.ts`
+- `src/sim/weapons/rime_glaive.ts`, `tests/sim/weapons/rime_glaive.test.ts`, `rime_glaive.real.test.ts`
+- `src/sim/weapons/rune_stones.ts`, `tests/sim/weapons/rune_stones.test.ts`, `rune_stones.real.test.ts`
+- `src/sim/weapons/storm_falcons.ts`, `tests/sim/weapons/storm_falcons.test.ts`, `storm_falcons.real.test.ts`
+- `src/sim/weapons/registry.ts`: one import and one LIST line a weapon.
+
+C3, my two fusions of the split with the weapons agent (it wrote Cathedral of Dawn and Frostfire Maelstrom):
+
+- `src/sim/weapons/the_wild_hunt.ts` (Storm Falcons + Longbow), `tests/sim/weapons/the_wild_hunt.test.ts` (b9c8865).
+  For it storm_falcons.ts exports `Flock` and `flock(f, spec)`; the Falcons' own tick is one call of it. No rule of the Falcons changed (MEASURED: its 53 tests pass, below).
+- `src/sim/weapons/stormward_snares.ts` (Thunder Bell + Iron Snares), `tests/sim/weapons/stormward_snares.test.ts` (b01fe1b).
+  It imports of iron_snares.ts only `dropOnCooldown`, `spring` and the type `Snare`; no rule of the snare is copied.
+- `src/sim/weapons/registry.ts`: one import and one LIST line a fusion. `tests/sim/weapons/registry.test.ts`: my two ids off `NOT_YET` (the list is empty at 1b09fe5).
+
+Files that stood before Wave 0 and that I edited: registry.ts and registry.test.ts (named by the mails), and nothing else. The weapons agent added `export` to `inBeam` in my saints_ray.ts for its Cathedral (its commit c824f62; agreed).
+
+### MEASURED
+
+- `npm test` on 1b09fe5, 1:20 to 1:25 AM MT: Test Files 184: 183 passed, 1 failed; Tests 2751: 2718 passed, 1 failed, 32 skipped.
+- The one failure: `tests/sim/integration/run-wall.test.ts` "in a real fight a push meets the ring's wall" (`expected 0 to be greater than 0`). MEASURED 1:18 AM MT that it fails the same way before any Phase 2 weapon: `git checkout b2d80f9 && npx vitest run tests/sim/integration/run-wall.test.ts`: 1 failed, 12 passed, 4 skipped. Not of the weapons. I did not look for its cause (UNKNOWN).
+- `npx tsc --noEmit` on 1b09fe5, 1:25 AM MT: exit 0.
+- `npm run build` on 1b09fe5, 1:25 AM MT: exit 0; dist/ 698 files, 13.06 MiB; 0 paths not relative; 0 outside addresses.
+- My ten test files, 1:20 AM MT, on b01fe1b (`npx vitest run tests/sim/weapons/{saints_ray,rime_glaive,rune_stones,storm_falcons,the_wild_hunt,stormward_snares} --reporter=json`): saints_ray 40, rime_glaive 48, rune_stones 63, storm_falcons 53, the_wild_hunt 19, stormward_snares 21, each `.real.test.ts` 2; 252 passed, 0 failed.
+- The check rows the tests hold: each C2 weapon's `One target` and `Crowd` for ranks 1 to 5 and the evolved row; The Wild Hunt and Stormward Snares their fusion row's `One target`, `Crowd` and `Boss in reach` (Stormward: 61.7, 190.3, 65.9; the returns of LR78 are counted in `Boss in reach` alone, as check_weapons.py does).
+- The real rides of C2 (the `.real.test.ts` files; the lines below are what the rides printed at 12:30 to 12:49 AM MT, kept in /tmp/p2_*.txt; the rides ran again inside the npm test above and passed, but I did not read their printed numbers again). All eight: fight at tick 18180, stopped at 18780, replay true.
+  - Saint's Ray: base dealt 3516.5 (to the boss 73.4); evolved 25833.1 (431.8).
+  - Rime Glaive: base 3615.6 (99.4); evolved 6376.1 (931.5).
+  - Rune Stones: base 3828.2 (75.4); evolved 14920.2 (350.4).
+  - Storm Falcons: base 4777.6 (172.8); evolved 11109.4 (779.2).
+
+### PICKS (26 marked `PICK` in code; MEASURED by `rg -o PICK <file> | wc -l`)
+
+The weapons agent's mail to the lead counts 25 (C2 16); my count of the markers in storm_falcons.ts is 8, which makes C2 17.
+
+- `src/sim/weapons/saints_ray.ts` (2): the attack's end is the sweep's own length (BALANCE-weapons.md l.871, l.139); for a guard a beam's pass is a direct hit from the knight's place (l.845).
+- `src/sim/weapons/rime_glaive.ts` (2): a spare glaive of Quiver flies at the nearest again (l.539); the guard's place of a hit is where the glaive's stretch of this tick began (the manager's ruling of Dec 2, Part 1 point 1).
+- `src/sim/weapons/rune_stones.ts` (5): one stone's fan spacing is the two stones' (BALANCE-build.md l.24); Quiver's extras take the left edge first (l.24); a stone passing through a body on its list lands no hit, the returns alone pay (BALANCE-weapons.md l.105, l.100); the guard's place of a hit (the same ruling); the 10 x 10 L box goes with the knight (l.703, l.714).
+- `src/sim/weapons/storm_falcons.ts` (8): a round in which every foe has its two dives goes at the strongest again (l.769); a falcon waits at its even share of the circle, the turning is the picture's (l.137, l.766); a dive whose target is gone strikes where it last stood (l.137); a falcon is free when its strike ends (l.137); the guard's place of a hit (the same ruling); the dive's Shock is laid after its hits and lightning of the tick (l.771, BALANCE-build.md l.88); the first round starts on the first tick carried (l.71); a falcon Quiver added calls no lightning (BALANCE-build.md l.24).
+- `src/sim/weapons/the_wild_hunt.ts` (5; BALANCE-weapons.md l.1121, l.1122): the settings the fusion's row does not name are its parents' (w_falcons_*, w_longbow_range_L, _arrow_radius_L, _windup_s, _anim_s); every dive lays Shock; the mark is laid on the tick the dive strikes, on a target still standing, and a later dive starts its time again; while a marked foe is in reach every arrow goes at marked foes (nearest first, in turn, spares at the nearest marked again), else the Longbow's rule; an arrow homes on its foe until it has hit it or it is gone, then flies straight.
+- `src/sim/weapons/stormward_snares.ts` (4; l.1106, l.1107, l.1593, l.1239): "the snared spot" is the place of the foe that sprang the snare (the trigger circle, 0.4 L, is wider than the bolt's strike circle, 0.35 L, so a bolt on the snare's own place would miss the foe that sprang it); the strike circle and its span are the Bell's, sized by Area; every bolt hit and jump lays Shock, a return none; the Bleed time, which the fusion's row does not set, is the Snares' at their last rank.
+
+### Limits of the proof (STATED)
+
+- Stormward's `Crowd` test follows the frame's way (helper.ts `crowdReads`, iron_snares.test.ts `followed`): a clump of foes on one spot, so every foe is inside the bolt's strike circle and the jumps play no part in that reading. The jumps are held by the behaviour tests (two jumps a gap apart, the range from the body last hit, the returns). A crowd spread so that the bolt chains was not measured against the column (UNKNOWN).
+- The real-ride tests assert what a ride must hold, not what one ride happened to give.
+
+### NOT DONE
+
+- No `.real.test.ts` for a fusion: tests/sim/weapons/real_ride.ts `ride()` reads `checkRows(item)`, which has no fusion row, and that file stood before Wave 0. The weapons agent reads the order as asking it of C1 and C2 only, and lists it NOT DONE too.
+- `weaponFired` is emitted by no weapon file (it is a contract-3 item; mailed to the mapper at 12:31 AM MT).
+- The five stand-ins of mutation.ts: the weapons agent's, after T21 LANDED.
+
+### Questions, each with my pick
+
+1. A real ride for each fusion: wanted? My pick: yes, after T21 LANDED, by one small change of real_ride.ts (a fusion's row by `fusionRow`), written by whoever owns that file.
+2. Stormward's "snared spot": the foe that sprang the snare, or the snare's own place? My pick stands in code (the foe); to undo it is one line of `call` in stormward_snares.ts.

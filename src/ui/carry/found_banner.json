@@ -1,0 +1,56 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "found_banner"
+ ],
+ "files": {
+  "found_banner_computer.json": {
+   "sha256": "80455afe203cfbc28051bca33ec513ae265dabbaccb10ed9ab4413f547371ce9",
+   "bytes": 14655
+  },
+  "found_banner_computer_t125.json": {
+   "sha256": "39c7d7903fd4f54cf140f9e275dc7ba74c6a85bb9ec4fc9b4c5e29afa79acf4c",
+   "bytes": 14892
+  },
+  "found_banner_computer_t150.json": {
+   "sha256": "77b36e8422a914b2549af19b04d555bb0e3d51bcefd6982955198f6eef8bd478",
+   "bytes": 15074
+  },
+  "found_banner_ipad.json": {
+   "sha256": "a36c8c5291833ab910306a9a2472c59a679729d9ca2eb17d5a5553edbd76aa6a",
+   "bytes": 15037
+  },
+  "found_banner_ipad_t125.json": {
+   "sha256": "27a0f1dfd2b4edc2cf81e24b6626836c6b958a54a64455106df04c8183977582",
+   "bytes": 15033
+  },
+  "found_banner_ipad_t150.json": {
+   "sha256": "56735f01c08bb43cb559951f0d51d432219d4243c4516a0159de1b0b23c7d732",
+   "bytes": 15480
+  },
+  "found_banner_sideways_phone.json": {
+   "sha256": "60e07bd5dc2b7b32779a0096e011e057d2c62d524b2be3cd9d3ba15fec74ad8a",
+   "bytes": 14785
+  },
+  "found_banner_sideways_phone_t125.json": {
+   "sha256": "0d7fdf2b118328ab2852d1620e97d7c6f4915c8d7dc9e07a01ef653e65d808de",
+   "bytes": 15021
+  },
+  "found_banner_sideways_phone_t150.json": {
+   "sha256": "2fceed115a2b4903fa5e5137dd86f6af6819c938ca1291e661733406b6fe0c1a",
+   "bytes": 15630
+  },
+  "found_banner_upright_phone.json": {
+   "sha256": "78786abe9542f38d4af410857c3563d2e6704065a6ad7a3bce148dfb5caaf9d1",
+   "bytes": 13344
+  },
+  "found_banner_upright_phone_t125.json": {
+   "sha256": "9ab2fb91f0da337de12b5f1ef1d6f40425ccef6f3dcc1754518f5b86027e01ab",
+   "bytes": 13580
+  },
+  "found_banner_upright_phone_t150.json": {
+   "sha256": "6db2836036397f9817b3bc93de6509eb2c67835dad13f0b78b96ed68e4a81f97",
+   "bytes": 14026
+  }
+ }
+}

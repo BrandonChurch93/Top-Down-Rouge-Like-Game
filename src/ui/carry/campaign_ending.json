@@ -1,0 +1,56 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "ending"
+ ],
+ "files": {
+  "ending_computer.json": {
+   "sha256": "f90b5189c7bf75f4335f011f2b1e1ea0d67f5c9fa8e0e4ea1777d48c91a3e619",
+   "bytes": 11770
+  },
+  "ending_computer_t125.json": {
+   "sha256": "fc725d67c1e7c4a16a490f1915630cb4498eceec8b77bf8f42800785832a39e0",
+   "bytes": 11773
+  },
+  "ending_computer_t150.json": {
+   "sha256": "eb2e622815619bab5d28c5c1983b623a2f92255d839ae04d32639790b52a56d1",
+   "bytes": 12041
+  },
+  "ending_ipad.json": {
+   "sha256": "d32fc676a154e0e605405c6a55770270b57d6b48a8c04df22c37f258c845d3d3",
+   "bytes": 9142
+  },
+  "ending_ipad_t125.json": {
+   "sha256": "b9236a3e69308ebda55d938382eb1c3932f60999171369dfb92d9ac92a9423e2",
+   "bytes": 9143
+  },
+  "ending_ipad_t150.json": {
+   "sha256": "e888d6cf6d0ebbcfc27c5fb31021b11987d7bf518940228853a9c17e1b2f0658",
+   "bytes": 9142
+  },
+  "ending_sideways_phone.json": {
+   "sha256": "1e0fde443d47a8517b3b5fccca829e2c2dd3f3bf345f467af904dc7ae5b1f1b3",
+   "bytes": 2067
+  },
+  "ending_sideways_phone_t125.json": {
+   "sha256": "f58728ff590d811c5291c7715451878845ac6278f8b5a3b838428b416f14be87",
+   "bytes": 2068
+  },
+  "ending_sideways_phone_t150.json": {
+   "sha256": "e046f81ba80658e84baba140da0f118ce4ea24f32bb0da6951cde29237d5faae",
+   "bytes": 2067
+  },
+  "ending_upright_phone.json": {
+   "sha256": "eea2e85b496b3106f16f986727c5335b3ab74636b895e51c1488465cfd2d0134",
+   "bytes": 2063
+  },
+  "ending_upright_phone_t125.json": {
+   "sha256": "77eff921f59de46011b57303ee27a725f17960c51183e9b645a8150a4b804d45",
+   "bytes": 2064
+  },
+  "ending_upright_phone_t150.json": {
+   "sha256": "7541eb4c1380a02e634b2d37bb814633cd9952cddc016e1b0f1a74293e5078e1",
+   "bytes": 2063
+  }
+ }
+}
