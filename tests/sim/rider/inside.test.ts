@@ -489,8 +489,7 @@ describe('BUILD-23: at a straight wall no steer keeps him over a solid body', ()
   function rideSo(sc: Scene, so: (sc: Scene) => void): { over: number; last: number } {
     let over = 0;
     let last = 0;
-    const most = chordOf(sc.e);
-    for (let i = 1; i <= most + most + most; i++) {
+    for (let i = 1; i <= rideTicks(sc.e); i++) {
       so(sc);
       tick(sc.f);
       expect(sc.room()).toBeGreaterThanOrEqual(-SMALL);
@@ -505,6 +504,25 @@ describe('BUILD-23: at a straight wall no steer keeps him over a solid body', ()
   const atMiddle = (sc: Scene): void => steerAtMiddle(sc.f, sc.e);
   /** Along the wall toward the body's middle, as on this tick he sees it. */
   const alongToward = (sc: Scene): void => steer(sc.f, 0, Math.sign(sc.e.pos.y - sc.f.state.rider.pos.y) * STEER_GRID);
+  /**
+   * The boss agent's wall-steerer (its measure of Dec 3, 2026, 4:47 AM MT: "out to the wall, then along it
+   * toward the giant", "his steer turning every one or two ticks"): off the wall he steers straight at
+   * it; on it, along it toward the body's middle.
+   */
+  const outThenAlong = (sc: Scene): void => {
+    if (sc.f.state.rider.pos.x > sc.wall.x + nearOf(sc.e)) steer(sc.f, -STEER_GRID, 0);
+    else alongToward(sc);
+  };
+  /** How long a ride of rideSo is. */
+  const rideTicks = (e: Enemy): number => chordOf(e) + chordOf(e) + chordOf(e);
+  /**
+   * With the switch off the two riders stay as the boss agent measured them on main (the same mail, its
+   * lines 2 and 4): over the body on more than two thirds of the ride, and still over it at its end.
+   */
+  const stays = (sc: Scene, ride: { over: number; last: number }): void => {
+    expect(ride.over).toBeGreaterThan(chordOf(sc.e) + chordOf(sc.e));
+    expect(ride.last).toBe(rideTicks(sc.e));
+  };
 
   it('the bed is his: under the body there is no room for the knight between it and the wall, and every start of UNDER lies over the body', () => {
     const sc = bed(0);
@@ -516,11 +534,15 @@ describe('BUILD-23: at a straight wall no steer keeps him over a solid body', ()
     expect(SOFT).toBeLessThan(FULL);
   });
 
-  it('1. he steers at the body\'s middle: clear within the longest way round, and not over it again while he steers so', () => {
-    if (!SOLID_INSIDE || !SHOVE_GOES_ROUND) return;
+  it('1. he steers at the body\'s middle: clear within the longest way round, and not over it again while he steers so (with the switch off he stays over it)', () => {
+    if (!SHOVE_GOES_ROUND) return;
     for (const off of UNDER) {
       const sc = bed(off);
       const ride = rideSo(sc, atMiddle);
+      if (!SOLID_INSIDE) {
+        stays(sc, ride);
+        continue;
+      }
       expect(ride.last, `off ${off}`).toBeLessThanOrEqual(chordOf(sc.e));
       expect(ride.over, `off ${off}`).toBe(ride.last);
       // He rests on its rim, a hand from the wall at the most.
@@ -529,15 +551,37 @@ describe('BUILD-23: at a straight wall no steer keeps him over a solid body', ()
     }
   });
 
-  it('2. he steers along the wall toward the body, turning as he passes its middle: clear within the longest way round and not over it again; from outside he is never over it, and rests on its rim', () => {
-    if (!SOLID_INSIDE || !SHOVE_GOES_ROUND) return;
+  it('2. he steers along the wall toward the body, turning as he passes its middle, from the wall or out to it first: clear within the longest way round and not over it again; from outside he is never over it, and rests on its rim (with the switch off he stays over it)', () => {
+    if (!SHOVE_GOES_ROUND) return;
+    /** From the wall, and from half way and the whole way in to the line of the body's middle. */
+    const INS: readonly number[] = [0, 1 / TWO, 1];
+    let turned = 0;
     for (const off of UNDER) {
-      const sc = bed(off);
-      const ride = rideSo(sc, alongToward);
-      expect(ride.last, `off ${off}`).toBeLessThanOrEqual(chordOf(sc.e));
-      expect(ride.over, `off ${off}`).toBe(ride.last);
-      expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+      for (const inn of INS) {
+        const sc = bed(off);
+        stand(sc.f, sc.wall.x + inn * BODY, sc.wall.y + off);
+        // His steer along the wall turns as he passes the middle: counted, so that the ride is the rocking one.
+        let was = 0;
+        const ride = rideSo(sc, () => {
+          outThenAlong(sc);
+          const now = Math.sign(sc.f.state.rider.steer.y);
+          if (was !== 0 && now !== 0 && now !== was) turned += 1;
+          if (now !== 0) was = now;
+        });
+        if (!SOLID_INSIDE) {
+          if (Math.abs(off) >= HAND) stays(sc, ride);
+          continue;
+        }
+        expect(ride.last, `off ${off}, in ${inn}`).toBeLessThanOrEqual(chordOf(sc.e));
+        expect(ride.over, `off ${off}, in ${inn}`).toBe(ride.last);
+        expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+      }
     }
+    // With the switch off he rocks across the body's foot, his steer turning; with it on he is carried out,
+    // and it turns less than once a ride.
+    if (SOLID_INSIDE) expect(turned).toBeLessThan(UNDER.length * INS.length);
+    else expect(turned).toBeGreaterThan(chordOf(bed(0).e));
+    if (!SOLID_INSIDE) return;
     for (const way of [1, -1]) {
       const far = bed(0);
       const sc = bed(way * (rimOnWall(far.e) + reachOf(far.e)));
