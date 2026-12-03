@@ -9,6 +9,7 @@
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
+import { attackCards, type AttackMarkShape } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
 import { markOf, sinkOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
@@ -61,19 +62,31 @@ export function widths(n: PaintNumbers, pointL: number | undefined, danger = tru
 }
 
 /**
- * The printed footprints whose lane has square ends: the charge's lane of the approved FX6-3 and the
- * Stampede's of FX6-5 (numbers.ts, SQUARE_LANES: "the picture wins"). Every other capsule that names its
- * footprint is the capsule itself, round at both ends: the manager's word of a swept shot's line (the lead's
- * mail of Dec 3, 2026, 7:55 AM MT, BUILD-28 2d: "as wide as the disk, round at both ends, half a disk past
- * the length and half a disk behind the origin").
- * PICK (that mail; references/approved/ FX6-3 and FX6-5), ruled by the lead's mail of 7:59 AM MT, point 3:
- * square for these two kinds and for an item that names no footprint (every lane of main today: nothing
- * changes until the scene writes the word); round for every other kind.
- * PICK (src/sim/contract/types.ts l.653, "`kind` 'none' says no mark at all"): `none` is no word, so square.
+ * The ends of a lane by the footprint its item names (`item.mark`, the kind of the rules' Hazard.mark).
+ * The data says each footprint's shape in the plan's own word (src/data/attack-cards, `terms`): a `lane`
+ * (Charge lane, Stampede lane: the approved FX6-3 and FX6-5), a `box` (Clamp box: "the fixed rectangle",
+ * ENEMIES-behaviours.md l.319) and a `strip` (Fissure strip: "a fixed rectangular footprint", l.467) are
+ * rectangles, so their ends are square; a `line` (Bolt line) is the manager's word of a swept shot's line,
+ * "as wide as the disk, round at both ends, half a disk past the length and half a disk behind the origin"
+ * (the lead's mail of Dec 3, 2026, 7:55 AM MT, BUILD-28 2d): the capsule itself.
+ * PICK (those lines; the lead's rulings of 7:59 and 8:09 AM MT, mended by my mail of 8:27 AM MT): round
+ * where the data's shape of the kind's term is `line`; square for every other kind, for an item that names
+ * no footprint (every lane of main today), for `none` (types.ts l.653, "no mark at all") and for a word the
+ * data has no term of. tests/world/marks/footprints.test.ts holds every card of the data against it.
  */
-const SQUARE_MARKS: readonly MarkKind[] = ['lane', 'stampede', 'none'];
-function squareEnded(mark: string | undefined): boolean {
-  return mark === undefined || (SQUARE_MARKS as readonly string[]).includes(mark);
+export const ROUND_SHAPE: AttackMarkShape = 'line';
+/** A kind in the plan's words: `boltLine` reads "bolt line". */
+const wordsOf = (kind: string): string => kind.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`);
+/** The data's shapes of a footprint's kind: those of the terms that hold the kind's words (`lane`: both lanes). */
+export function shapesOf(kind: MarkKind | string): AttackMarkShape[] {
+  const words = ` ${wordsOf(kind)} `;
+  const shapes: AttackMarkShape[] = [];
+  for (const t of attackCards.terms) if (` ${t.term.toLowerCase()} `.includes(words) && !shapes.includes(t.shape)) shapes.push(t.shape);
+  return shapes;
+}
+/** True where a lane of that footprint has square ends. */
+export function squareEnded(mark: string | undefined): boolean {
+  return mark === undefined || !shapesOf(mark).includes(ROUND_SHAPE);
 }
 
 /** The card of a look this file has a case for, or null. */
