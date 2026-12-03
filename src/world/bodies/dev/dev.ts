@@ -7,8 +7,11 @@
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
 //   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
-//                 moves, and flashes when hit) or 'hook' (the page itself says when each body plays its
-//                 card's attack, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules);
+//                 moves, and flashes when hit), 'hook' (the page itself says when each body plays its
+//                 card's attack, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules)
+//                 or 'bare' (as 'on' with no outline pair: the frames `edge-` answer nothing; for LR323's proof);
+//   laid()        what the painters were handed in the last picture: how many look each way and whether that is
+//                 the way each body moves in the rules, and whether the living were laid in the order of the ground;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own:
 //                 one figure a moment asked;
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
@@ -21,6 +24,7 @@ import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import type { FrameBook } from '../regular';
 import { enemyAttackNumber } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { enter, entered, frame, frameInfo, register, unregister } from '../../index';
@@ -34,6 +38,8 @@ import { regularBody, regularPainter } from '../regular';
 const PACK_BASE = '/out/work/bodies/pack/';
 const PACKS = [...new Set([...PAINTED.map((b) => b.pack), 'common'])];
 const BOAR = PAINTED[0]!;
+/** The frames with no outline pair: the body bare, for LR323's proof. */
+const bareFrames: FrameBook = (name) => (name.includes('/edge-') ? null : frameInfo(name));
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
 async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
@@ -48,8 +54,9 @@ const APART = 0.381966;
 
 /** One painted body as the page holds it: the game's painter, the first attack of its card, and the page's cycle. */
 function pageBody(b: (typeof PAINTED)[number]) {
-  const body = regularBody(b.id, b.part);
+  const body = regularBody(b.id, b.part, b.elite === true);
   const real = regularPainter(body, frameInfo);
+  const bare = regularPainter(body, bareFrames);
   const hook = clipsOf(bodyOfPlan(b.id)).attacks.values().next().value!;
   /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
   const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
@@ -60,21 +67,54 @@ function pageBody(b: (typeof PAINTED)[number]) {
     return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
   };
   const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-  return { ...b, body, real, hook, cycle, hooking };
+  return { ...b, elite: b.elite === true, body, real, bare, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
-const bodyOf = (id: string) => { const b = BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
+/** A body by its part, or by its id (the regular, which stands first). */
+const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
-const counted = (id: string, p: WorldPainter): WorldPainter => (it, s) => { asked.set(id, (asked.get(id) ?? 0) + 1); p(it, s); };
+/** What the painters were handed in one picture, in the order the scene handed it. */
+let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined }[] = [];
+const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
+  asked.set(key, (asked.get(key) ?? 0) + 1);
+  handed.push({ id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt });
+  p(it, s);
+};
 
-/** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's. */
-function paint(mode: 'off' | 'on' | 'hook'): void {
+/** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
+function paint(mode: 'off' | 'on' | 'hook' | 'bare'): void {
   for (const b of BODIES) {
     for (const form of b.forms) {
       if (mode === 'off') unregister('enemy', b.id, form);
-      else register('enemy', b.id, form, counted(b.id, mode === 'hook' ? b.hooking : b.real));
+      else register('enemy', b.id, form, counted(b.part, mode === 'hook' ? b.hooking : mode === 'bare' ? b.bare : b.real));
     }
   }
+}
+
+/**
+ * The last picture's painted bodies as the scene handed them. `right`, `left`: how many look each way.
+ * `withHeading`, `against`: of the living that move sideways in the rules, how many look the way they move
+ * (the scene holds a turn for some ticks, so a body that has just turned may still look the old way).
+ * `orderBreaks`: how many of the living were handed after a body that stands lower on the screen (0: the
+ * crowd is laid in one order by the ground's place, the lower in front). `elites`: the elites among them.
+ */
+function laid(): { bodies: number; dead: number; right: number; left: number; withHeading: number; against: number; still: number; orderBreaks: number; elites: number } {
+  const st = need().state;
+  const byId = new Map(st.enemies.map((e) => [e.id, e]));
+  const out = { bodies: handed.length, dead: 0, right: 0, left: 0, withHeading: 0, against: 0, still: 0, orderBreaks: 0, elites: 0 };
+  let lowest = -Infinity;
+  for (const h of handed) {
+    if (h.facing > 0) out.right++; else out.left++;
+    if (h.form === 'elite') out.elites++;
+    if (h.dead) { out.dead++; continue; }
+    if (h.y < lowest) out.orderBreaks++;
+    lowest = Math.max(lowest, h.y);
+    const vx = byId.get(h.id)?.vel.x ?? 0;
+    if (vx === 0) out.still++;
+    else if (Math.sign(vx) === h.facing) out.withHeading++;
+    else out.against++;
+  }
+  return out;
 }
 
 // ---- the run: the real rules, ridden by inputs alone ----
@@ -124,7 +164,7 @@ function startRun(row: string, seed: number): { w: number; h: number } {
 }
 
 /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
-function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; painted: Record<string, { all: number; inView: number }>; pxPerL: number } {
+function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; painted: Record<string, { all: number; inView: number }>; heading: { right: number; left: number }; elitesInView: { id: number; body: string; x: number; y: number }[]; pxPerL: number } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   let end = 'stepCap';
@@ -137,16 +177,71 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
   }
   const st = sim.state, v = st.view;
   const painted: Record<string, { all: number; inView: number }> = {};
+  const inView = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2;
+  /** The way the painted bodies in the view move in the rules: to the right, to the left. */
+  const heading = { right: 0, left: 0 };
   for (const b of BODIES) {
-    const all = st.enemies.filter((e) => e.body === b.id);
-    painted[b.id] = { all: all.length, inView: all.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length };
+    const all = st.enemies.filter((e) => e.body === b.id && (e.form === 'elite') === b.elite);
+    painted[b.part] = { all: all.length, inView: all.filter(inView).length };
+    for (const e of all) if (inView(e)) { if (e.vel.x > 0) heading.right++; else if (e.vel.x < 0) heading.left++; }
   }
-  const first = painted[BOAR.id]!;
-  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, pxPerL: Math.max(width / v.w, height / v.h) };
+  const elitesInView = st.enemies.filter((e) => e.form === 'elite' && inView(e)).map((e) => ({ id: e.id, body: e.body, x: e.pos.x - v.x, y: e.pos.y - v.y }));
+  const first = painted[BOAR.part]!;
+  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, heading, elitesInView, pxPerL: Math.max(width / v.w, height / v.h) };
+}
+
+/**
+ * Ride on, a tick at a time, from where the run stands, until a painted body lies dying well inside the view,
+ * `share` of its death clip gone (the middle key at 0.5); at most `seconds` more of the rules' clock. "Well
+ * inside": within the middle seven tenths of the view and clear of the knight, who stands at the view's middle,
+ * by an eighth of the view's shorter side (the page's framing, no number of the game); no picture is drawn
+ * on the way until the rules' own event says a body died there. The painter must be on. Every death found on the way is counted. What was found, or null.
+ */
+function rideToDeath(seconds: number, share: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; into: number; of: number; x: number; y: number; pxPerL: number; dyingInView: number; livingNear: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  // The body whose death is waited for: no picture is drawn until the rules say a body died in the frame.
+  let waited: { id: number; until: number } | null = null;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    const st = sim.state, v = st.view, now = st.clock.tick;
+    const clear = Math.min(v.w, v.h) / 8;
+    const framed = (x: number, y: number): boolean => Math.abs(x - v.x) < v.w * 0.35 && Math.abs(y - v.y) < v.h * 0.35 && Math.hypot(x - v.x, y - v.y) > clear;
+    if (!waited) {
+      for (const e of report.events) {
+        if (e.type === 'enemyKilled' && framed(e.pos.x, e.pos.y)) { waited = { id: e.id, until: now + hz }; break; }
+      }
+    }
+    if (!waited || st.run.overlay !== null) continue;
+    if (now > waited.until) { waited = null; continue; }
+    show(0);
+    const h = handed.find((it) => it.id === waited!.id);
+    if (!h || h.deadAt === undefined) { if (now > waited.until - hz + 1) waited = null; continue; }
+    const b = BODIES.find((x) => x.id === h.look && x.forms.includes(h.form));
+    if (!b || (part !== undefined && b.part !== part) || !framed(h.x, h.y)) { waited = null; continue; }
+    const of = b.body.clips.death.ticks, into = now - h.deadAt;
+    if (into < of * share) continue;
+    if (into > of * share + 1) { waited = null; continue; }
+    const livingNear = handed.filter((o) => !o.dead && Math.hypot(o.x - h.x, o.y - h.y) < 1).length;
+    const dyingInView = handed.filter((o) => o.dead && Math.abs(o.x - v.x) < v.w / 2 && Math.abs(o.y - v.y) < v.h / 2).length;
+    return { tick: now, clockS: now / hz, id: h.id, look: h.look, form: h.form, part: b.part, into, of, x: h.x - v.x, y: h.y - v.y, pxPerL: Math.max(width / v.w, height / v.h), dyingInView, livingNear };
+  }
+  return null;
+}
+
+/** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
+function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean } | null {
+  const h = handed.find((it) => it.id === id);
+  if (!h) return null;
+  const v = need().state.view, k = Math.max(width / v.w, height / v.h);
+  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, dead: h.dead };
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
 function show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
+  handed = [];
   scene.setDiagnostic('none');
   scene.draw(need().state, alpha);
   stage.renderer.render(top);
@@ -184,8 +279,9 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  */
 async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id): Promise<{ url: string; width: number; height: number; frames: string[] }> {
   const b = bodyOf(id);
-  /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide). */
-  const CELL_W = 1.1, CELL_H = 1.0, FOOT = 0.82;
+  /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
+  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
+  const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
   if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
@@ -212,7 +308,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: 'regular', t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
+    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
     b.real(item, sink);
   });
   app.renderer.render(app.stage);
@@ -226,14 +322,14 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 }
 
 const bodiesDev = {
-  load, paint, strip, startRun, rideTo, show, png,
-  bodies: BODIES.map(({ id, part, hook, cycle, body }) => ({
-    id, part,
+  load, paint, laid, strip, startRun, rideTo, rideToDeath, where, show, png,
+  bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
+    id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
     clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks },
   })),
   /** How many times each body's painter was asked since the last call of this. */
-  asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.id, asked.get(b.id) ?? 0])); asked.clear(); return n; },
+  asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.part, asked.get(b.part) ?? 0])); asked.clear(); return n; },
 };
 
 declare global {

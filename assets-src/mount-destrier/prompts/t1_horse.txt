@@ -1,0 +1,19 @@
+Image 1 is the approved figure to match: a knight in silver plate armour with gold trim, a gold-visored helmet with a tall crimson feather plume, a red neck scarf and a long tattered crimson cape bearing a gold sunburst, couching a long lance with a dark red shaft and a long gold tip, riding a bay (warm brown) war horse with a dark brown mane and tail, a white blaze on its face, a leather bridle, a brown leather saddle and a crimson caparison (saddle cloth) with scalloped gold trim and gold sunburst emblems, seen in a three-quarter side view facing right, at a gallop. Image 2 is the approved sheet that figure comes from (its right side shows the same knight, the same lance and the same horse taken apart). Image 3 is the same horse and knight from another approved sheet. Match the hand-painted medieval fantasy game-sprite style of these images exactly: the same dark outline, the same chunky painterly brush texture, the same colours and materials, the same soft light from the top left.
+
+Draw one wide landscape sprite sheet (16:9) holding exactly 8 figures of this one same horse WITHOUT its rider, in a grid of 4 columns and 2 rows, evenly spaced, with clear empty space between them so that no figure touches or overlaps another and nothing is cut off by the picture's edge. Every figure is the same horse at the same scale, facing right in the same three-quarter side view as image 1, wearing the same leather bridle with the reins lying short on the neck, the same empty brown leather saddle with its stirrup, and the same crimson caparison with scalloped gold trim and gold sunburst emblems as in image 1. The horse's barrel, saddle and caparison keep the same size, the same shape and the same level tilt in all eight figures; only the legs, the neck and the head move.
+
+Important: every figure is drawn with NO mane and NO tail. The crest of the neck is bare smooth brown coat with no hair standing on it, there is no forelock between the ears, and the rump ends in a bare rounded croup with no tail hair at all. The mane and the tail are painted separately and laid over by the game. No rider, no knight, no lance, no cape.
+
+Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no glow, no text, no letters, no numbers, no labels, no frames, no borders.
+
+Figures 1 to 6 are the six keys of the horse's gallop cycle in order (top row left to right: 1, 2, 3, 4; bottom row: 5, 6), so that played in a loop they read as a full, powerful gallop:
+1. Gathered, in the air: all four hooves off the ground and bunched under the belly, the forelegs folded at the knee, the hind legs swung forward under the body.
+2. Hind landing: both hind hooves reach forward and touch the ground under the belly, the croup low; the forelegs still folded and lifted ahead of the chest.
+3. Drive: the hind legs push off and stretch out behind the body, while both forelegs reach far forward ahead of the chest; the whole horse stretched long, neck and head reaching forward and a little lower.
+4. Fore landing: the leading foreleg strikes the ground straight under the shoulder, the second foreleg just behind it; the hind legs trail straight out behind in the air.
+5. Fore support: the body rolls forward over both forelegs, which slant back under the chest on the ground; the hind legs begin to fold and swing forward in the air.
+6. Lift off: the forelegs leave the ground and fold up, the hind legs tucked forward under the belly, the head and neck rising a little, about to return to figure 1.
+
+Figures 7 and 8 (bottom row, third and fourth) are the same horse standing still at a halt, all four hooves planted on the ground, still facing right in the same three-quarter view:
+7. Standing square and alert, head up.
+8. The very same standing pose with the same legs and hooves in the same places, the head and neck lowered a little and the near foreleg's knee slightly relaxed.

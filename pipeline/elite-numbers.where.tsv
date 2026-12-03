@@ -314,3 +314,58 @@ Glamour Spear-Vault, Huntsman of the Glade	boxDeep_L	Strike.deep_L
 Cardinal Bastion March, Judicator of the Gate	boxWide_L	Strike.wide_L
 Cardinal Bastion March, Judicator of the Gate	boxDeep_L	Strike.deep_L
 Solar Standard, Sun-Priestess	tether_L	Strike~steps free within
+Acid Stampede, Bile-Belly Troll	poolTrailSpot_L	Strike/trail spots at ([\d.]+) L/
+Acid Stampede, Bile-Belly Troll	poolDiameter_L	Strike/locks a fixed ([\d.]+) L diameter/
+Acid Stampede, Bile-Belly Troll	poolTell_s	Strike/Landing ring with a ([\d.]+) s tell/
+Acid Stampede, Bile-Belly Troll	poolLive_s	Strike/\(live ([\d.]+) s,/
+Acid Stampede, Bile-Belly Troll	poolCap	Strike/`TrollBilePoolCap` at (\w+) live on L/
+Acid Stampede, Bile-Belly Troll	poolCapLater	Strike/and at most (\w+) live on L/
+Acid Stampede, Bile-Belly Troll	poolCapLaterFromLevel	Strike/and at most \w+ live on L(\w+) to L/
+Acid Stampede, Bile-Belly Troll	poolSiteRest_s	Strike/`LandRule.SiteRest` ([\d.]+) s/
+Acid Stampede, Bile-Belly Troll	poolEscapeGap_L	Strike/`EscapeGap` ([\d.]+) L/
+Triple Briar Lunge, Alpha Dire Wolf	snagDiameter_L	Strike/root patch \(([\d.]+) L diameter/
+Triple Briar Lunge, Alpha Dire Wolf	snagTell_s	Strike/([\d.]+) s root tell/
+Triple Briar Lunge, Alpha Dire Wolf	snagLive_s	Strike/root tell, ([\d.]+) s live/
+Triple Briar Lunge, Alpha Dire Wolf	snagSiteRest_s	Strike/`LandRule.SiteRest` ([\d.]+) s/
+Triple Briar Lunge, Alpha Dire Wolf	snagToDamage_L	Strike/([\d.]+) L to a damage shape/
+Triple Briar Lunge, Alpha Dire Wolf	snagToSolid_L	Strike/([\d.]+) L to a solid or another patch/
+Crossed Hex-Wands, Elder Briar Witch	glyphAcross_L	Strike/([\d.]+) L across/
+Crossed Hex-Wands, Elder Briar Witch	glyphTell_s	Strike/L across, ([\d.]+) s tell/
+Crossed Hex-Wands, Elder Briar Witch	glyphLive_s	Strike/([\d.]+) s live slowing/
+Crossed Hex-Wands, Elder Briar Witch	glyphFade_s	Strike/([\d.]+) s harmless fade/
+Crossed Hex-Wands, Elder Briar Witch	glyphCap	Strike/`HexCrossRootCap` of (\w+) on Levels/
+Crossed Hex-Wands, Elder Briar Witch	glyphCapLater	Strike/and (\w+) on Levels \w+ to \w+ so/
+Crossed Hex-Wands, Elder Briar Witch	glyphCapLaterFromLevel	Strike/and \w+ on Levels (\w+) to \w+ so/
+Crossed Hex-Wands, Elder Briar Witch	glyphSiteRest_s	Strike/`LandRule.SiteRest` ([\d.]+) s/
+Crossed Hex-Wands, Elder Briar Witch	glyphToDamage_L	Strike/([\d.]+) L to a damage shape/
+Crossed Hex-Wands, Elder Briar Witch	glyphToSolid_L	Strike/([\d.]+) L to a solid or another patch/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeAhead_L	Strike/= ([\d.]+) L forward of stopped feet/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeAheadOfBody_L	Strike/`enemy_elite_body_radius_L \+ ([\d.]+) L`/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeLong_L	Strike/\(([\d.]+) by [\d.]+ L temporary/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeDeep_L	Strike/\([\d.]+ by ([\d.]+) L temporary/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeTell_s	Strike/([\d.]+) s neutral broken tan bracket tell/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeSolid_s	Strike/solid ([\d.]+) s,/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeSiteRest_s	Strike/`LandRule.SiteRest` ([\d.]+) s/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeToSolid_L	Strike/([\d.]+) L to another solid/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	ridgeToDamage_L	Strike/([\d.]+) L to a damage shape/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeAhead_L	Strike/placed ([\d.]+) L forward of the far/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeLong_L	Strike/\(([\d.]+) by [\d.]+ L,/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeDeep_L	Strike/\([\d.]+ by ([\d.]+) L,/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeTell_s	Strike/([\d.]+) s broken tan bracket/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeSolid_s	Strike/([\d.]+) s solid/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeSiteRest_s	Strike/`LandRule.SiteRest` ([\d.]+) s/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeToSolid_L	Strike/([\d.]+) L to another solid/
+Horn-Toss Fissure, Obsidian Scarab-Guard	ridgeToDamage_L	Strike/([\d.]+) L to a damage shape/
+X-Cleave Finish, Dread Champion	finalityRadius_L	Changes/warns a ([\d.]+) L radius/
+X-Cleave Finish, Dread Champion	finalityTell_s	Changes/\(([\d.]+) s tell/
+X-Cleave Finish, Dread Champion	finalityEscapeGap_L	Changes/`EscapeGap` ([\d.]+) L/
+X-Cleave Finish, Dread Champion	finalityStrike_s	Changes/Hit once over ([\d.]+) s/
+X-Cleave Finish, Dread Champion	finalityFadeKeys	Changes/and (\w+) ash-fade keys/
+X-Cleave Finish, Dread Champion	finalityFade_s	Changes/ash-fade keys over ([\d.]+) s/
+Glamour Spear-Vault, Huntsman of the Glade	glamourOffset_L	When/GlamourOffset ([\d.]+) L/
+Glamour Spear-Vault, Huntsman of the Glade	glamourClearance_L	When/GlamourClearance ([\d.]+) L/
+Glamour Spear-Vault, Huntsman of the Glade	glamourAt_L	When/\)` = ([\d.]+) L/
+Glamour Spear-Vault, Huntsman of the Glade	glamourAppear_s	When/`GlamourAppear` ([\d.]+) s/
+Glamour Spear-Vault, Huntsman of the Glade	glamourStep_s	Tell/`GlamourStep` ([\d.]+) s body shift/
+Glamour Spear-Vault, Huntsman of the Glade	glamourPopRadius_L	Tell/([\d.]+) L radius pop circle/
+Glamour Spear-Vault, Huntsman of the Glade	glamourDissolve_s	Tell/`GlamourDissolve` ([\d.]+) s/

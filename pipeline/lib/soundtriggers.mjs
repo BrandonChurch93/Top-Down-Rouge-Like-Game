@@ -36,7 +36,7 @@ const COVERAGE_COLUMNS = ['thing', 'kind', 'group', 'plan_ref', 'reader_row', 'c
 function readWhere(where, cues) {
   const { header, rows } = parseTsv(where.text);
   if (header.join('\t') !== WHERE_HEADER) throw new SoundTriggerError(`${where.path}: the header must be ${WHERE_HEADER.split('\t').join(', ')}`);
-  const v = { triggers: [], words: {}, hand: new Map(), weaponBeat: new Map(), weaponCarried: new Map(), status: new Map() };
+  const v = { triggers: [], words: {}, hand: new Map(), weaponBeat: new Map(), weaponCarried: new Map(), status: new Map(), beat: new Map(), beatAsked: new Map() };
   for (const r of rows) {
     const [kind, cue, name, trigger, key = ''] = r.cells;
     const at = `${where.path}:${r.line}`;
@@ -54,7 +54,7 @@ function readWhere(where, cues) {
   for (const w of ['any', 'join', 'mutationPrefix']) if (!v.words[w]) throw new SoundTriggerError(`${where.path}: no word row "${w}"`);
   const names = new Set(v.triggers.map((t) => t.name));
   if (names.size !== v.triggers.length) throw new SoundTriggerError(`${where.path}: a trigger is listed twice`);
-  for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
+  for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status', 'beat', 'beatAsked']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
   return v;
 }
 
@@ -154,7 +154,7 @@ export function readSoundTriggers(made, coverage, where) {
   const lordOf = (words) => lords.find((l) => plain(words).startsWith(plain(l.name)));
   const lordByCode = (code) => lords.find((l) => l.attacks.some((a) => a.code === code));
 
-  const unresolved = [], loose = [], failed = [];
+  const unresolved = [], loose = [], failed = [], usedBeat = new Set();
   const out = {}, provenance = {};
 
   for (const id of cueOrder) {
@@ -186,6 +186,16 @@ export function readSoundTriggers(made, coverage, where) {
     let fires, how, field = 'name', whereLines;
     const say = (h, f, pairs) => { how = h; field = f; fires = pairs; };
     const isLoose = () => loose.push(id);
+    // A beat the row's words do not give, named by its owner in a `beat` row of the where file (`beatAsked`: a
+    // name its owner has asked for and that is not in the contract's list yet; the cue stays among the loose).
+    const beatRow = (trigger) => {
+      const rows = W.beat.get(id) ?? W.beatAsked.get(id);
+      if (!rows) return undefined;
+      if (rows.length !== 1 || rows[0].trigger !== trigger) throw new SoundTriggerError(`${id}: the where file's beat row is of ${rows.map((r) => r.trigger).join(', ')} and the cue's rule reads a beat of ${trigger}`);
+      whereLines = rows.map((p) => p.line); usedBeat.add(id);
+      if (W.beatAsked.has(id)) isLoose();
+      return rows[0].key;
+    };
 
     if (W.hand.has(id)) {
       const list = W.hand.get(id);
@@ -240,7 +250,7 @@ export function readSoundTriggers(made, coverage, where) {
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
         const attack = name.split(/[,:]/)[0].trim();
-        const beat = beatOf(name.slice(attack.length));
+        const beat = beatRow('attackBeat') ?? beatOf(name.slice(attack.length));
         if (beat === 'other') isLoose();
         say('a beat of an attack of a behaviour card: "<attack>, <beat>: <bodies>"', 'name', each('attackBeat', orAny(memberBodies()), [attack, beat]));
       }
@@ -254,8 +264,9 @@ export function readSoundTriggers(made, coverage, where) {
       } else if (body && /on death/.test(name)) say('a named elite\'s moment at its death', 'name', [pair('enemyKilled.body', body.id)]);
       else if (body) {
         // A named elite's own moment that is no tell and no strike.
-        isLoose();
-        say('a named elite\'s own moment, by its words', 'name', [pair('enemyBeat', key(body.id, plain(name.split(':')[1].split('(')[0])))]);
+        const beat = beatRow('enemyBeat');
+        if (beat === undefined) throw new SoundTriggerError(`${id}: "${name}" is a moment of a named elite that no beat row of the where file names`);
+        say('a named elite\'s own moment, a beat of the body named by its owner', 'name', [pair('enemyBeat', key(body.id, beat))]);
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         say('the move of an elite form, shown by its mark', 'name', [pair('attackBeat', key(ANY, name.split(',')[0].trim(), 'tell'))]);
@@ -273,7 +284,7 @@ export function readSoundTriggers(made, coverage, where) {
         if (/^the body dies/i.test(when)) say('the death of the card', 'plays_when', [pair('bossKilled', card)]);
         else if (/^while the body moves or rests/i.test(when) || /^rest pose/i.test(when)) say('a sound of the body while it moves or rests', 'plays_when', [pair('enemySpawned.body', body.id)]);
         else if (/\bOpening pose\b|^the opening\b|^opening\b/i.test(when)) say('the opening of the card', 'plays_when', [pair('bossOpen', card)]);
-        else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('runnerEscaped', card)] : [pair('runnerBeat', key(card, runner[1]))]);
+        else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]))]);
         else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) say('the entry of the card', 'plays_when', [pair('ringLocked', card)]);
         else if (/\bflinch\b/i.test(when)) say('a flinch of the body', 'plays_when', [pair('enemyHit.body', body.id)]);
         else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
@@ -298,8 +309,8 @@ export function readSoundTriggers(made, coverage, where) {
       else if (/^(at 3\.0 s, )?(the )?entry\b/i.test(when)) say('the shared entry: the cards the plan\'s map names', 'plays_when', memberCards().map((card) => pair('ringLocked', card)));
       else if (/^Runner caught/.test(name)) say('the Runner is caught: its chest', 'name', [pair('chestDropped', 'war')]);
       else if (/fade to ash at the boss warning/.test(name)) say('the field clears at the boss warning', 'name', [pair('fieldCleared')]);
-      else if (/^the Runner loses a fifth/.test(when)) say('the Runner drops coins', 'plays_when', [pair('runnerBeat', 'coins')]);
-      else if (/^the escape bar fills/.test(when)) say('the Runner\'s escape bar fills', 'plays_when', [pair('runnerBeat', 'gate')]);
+      else if (/^the Runner loses a fifth/.test(when)) say('the Runner drops coins', 'plays_when', [pair('bossBeat', key(ANY, 'coins'))]);
+      else if (/^the escape bar fills/.test(when)) say('the Runner\'s escape bar fills', 'plays_when', [pair('bossBeat', key(ANY, 'gate'))]);
       else if (/^while the (body|Skylord)/i.test(when)) say('a sound of the bodies the plan\'s map names, while they move', 'plays_when', each('enemySpawned.body', memberBodies()));
       else {
         // A row of a family of cards: "tell of M1 Fan Volley", "strike of B1 Breaker Charge and strike of R3 ...".
@@ -321,8 +332,8 @@ export function readSoundTriggers(made, coverage, where) {
       if (/^A weapon hits a lord/.test(name)) say('a weapon hits a lord: the lords the plan\'s map names', 'name', each('enemyHit.body', memberBodies()));
       else if (lord?.body) {
         const what = name.slice(name.indexOf(':') + 1).trim();
-        if (/^entrance/.test(what)) say('the entrance of the lord', 'name', [pair('lordWarning', lord.name)]);
-        else if (/^march/.test(what)) say('the lord\'s march between attacks', 'name', [pair('enemyBeat', key(lord.body.id, 'step'))]);
+        if (/^entrance/.test(what)) say('the entrance of the lord', 'name', [pair('bossWarning.lord', lord.name)]);
+        else if (/^march/.test(what)) say('the lord\'s march between attacks', 'name', [pair('bossBeat', key(lord.body.id, 'step'))]);
         else if (/flinch/.test(what)) say('the lord\'s effort and flinch', 'name', [pair('enemyHit.body', lord.body.id)]);
         else if (/^first gate/.test(what)) say('the lord\'s first gate', 'name', [pair('lordPhase', key(lord.name, 'first'))]);
         else if (/^second gate/.test(what)) say('the lord\'s second gate', 'name', [pair('lordPhase', key(lord.name, 'second'))]);
@@ -335,8 +346,10 @@ export function readSoundTriggers(made, coverage, where) {
         if (/after the fight/.test(what)) say('a sound of a lord\'s card after the fight', 'name', [pair('lordKilled', of.name)]);
         else {
           const beat = /^tell$/.test(what) ? 'tell' : /^strike$/.test(what) ? 'strike' : beatOf(when);
-          if (beat === 'other') isLoose();
-          say('a beat of a lord\'s attack: "<code> <attack>: <beat>"', 'name', [pair('attackBeat', key(of.body.id, heading, beat))]);
+          const moment = beat === 'other' ? beatRow('bossBeat') : undefined;
+          if (beat === 'other' && moment === undefined) isLoose();
+          if (moment !== undefined) say('a lord\'s moment that no attack\'s beat carries, named by its owner', 'name', [pair('bossBeat', key(of.body.id, moment))]);
+          else say('a beat of a lord\'s attack: "<code> <attack>: <beat>"', 'name', [pair('attackBeat', key(of.body.id, heading, beat))]);
         }
       }
       if (!fires && /^Lord strike, .*\(fallback\)$/.test(name)) {
@@ -374,7 +387,7 @@ export function readSoundTriggers(made, coverage, where) {
       else if (/war horn/.test(name)) say('the land\'s war horn', 'name', [pair('bossWarning.land', code)]);
       else {
         const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));
-        if (lord) say('the music of a lord\'s fight', 'name', [pair('lordRingLocked', lord.name)]);
+        if (lord) say('the music of a lord\'s fight', 'name', [pair('ringLocked.lord', lord.name)]);
       }
     }
 
