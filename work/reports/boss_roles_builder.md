@@ -29,6 +29,130 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## RUNNER RING: the Runner's ring at its lock, measured (addendum 007, rule 8; Dec 3, 2026, 5:46 AM MT)
+
+THE WHOLE RUN on b2737098 (Dec 3, 2026, 5:55 AM MT), MEASURED: `npm test` exit 0 (plan-values --check, tsc
+--noEmit, vitest: 352 files passed; 4,867 tests: 4,766 passed, 0 failed, 91 skipped, 10 todo); `npm run
+build` exit 0 (dist/ holds 703 files). The commit after it changes this file alone.
+
+The lead's word of 5:33 AM MT (the mapper's O107). One new file, `tests/sim/boss/runner-ring.test.ts`; no
+file of the rules is touched. The tree: agent/boss-2 with main 5228ca74 merged (859fada6). The ring's law is
+J's (`lockSpot`, `ringSpot` of src/sim/boss/index.ts), called at the Runner's radius by the frame as for every
+role; the fields are B's. Every number below is MEASURED by
+`RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts` (3 passed, 60 s; the lines it prints
+begin RUNNER RING). In the suite the same file rides a small share (4 locks and 1 fight a level, a coarse
+lattice; 3 passed, 7 s).
+
+The levels: the 24 of the data that hold a Runner's fight. By the plan's table of map shapes
+(GAME-PLAN-systems.md l.437 to l.449) 9 are Open Fields (LA1.7 to LA8.7 and LA4.2), 8 Walled Courtyards
+(LA1.3, LA1.6, LA2.3, LA3.3, LA5.3 to LA8.3) and 7 Bridges (LA2.5 to LA8.5).
+
+THE TEST'S HAND: a ride begins one tick before the Runner's mark on the wave clock, the fights before it
+written down as done; the rider is put on the field by the seed (within 40 L of the start on an open way,
+anywhere inside the walls on a walled one) and rides the warning as the bed's AwayRider does. His places are
+the measure's own, not a player's. The sweep rides nothing: a knight's place every 2 L over 100 L by 100 L
+on an open way and every 0.5 L across a walled one, seed 1 a level, places inside a prop left out.
+The plan names no width of a gate. A gate is measured by the Runner's own body (0.60 L of radius as it stands
+in its ring): "behind a gate" is a prop nearer than that to the middle line of the way out, from the wall to
+one body beyond the outer edge; "before a gate" is a prop nearer than that to the straight line from the
+ring's middle to the gate.
+
+| | Open Field, locks | Open Field, sweep | Bridge, locks | Bridge, sweep | Courtyard, locks | Courtyard, sweep |
+|---|---|---|---|---|---|---|
+| locks or places | 450 | 22,581 | 350 | 15,094 | 400 | 40,328 |
+| the ring slides off a prop | 295 (65.6%) | 15,860 (70.2%) | 129 (36.9%) | 5,186 (34.4%) | 0 | 0 |
+| the slide: median, nine in ten, farthest (L) | 0.92, 1.76, 2.85 | 0.96, 1.88, 3.51 | 0.67, 1.64, 2.02 | 0.76, 1.48, 2.68 | none | none |
+| a pocket is left (no spot free of pockets) | 0 | 0 | 0 | 0 | 0 | 0 |
+| the wall crosses a prop | 0 | 0 | 0 | 0 | 0 | 0 |
+| a prop stands whole inside (the most) | 391 (86.9%; 3) | 22,299 (98.8%; 4) | 199 (56.9%; 2) | 9,376 (62.1%; 2) | 0 | 0 |
+| a prop behind a gate (behind both) | 61 (13.6%; 3) | 3,154 (14.0%; 133) | 15 (4.3%; 0) | 555 (3.7%; 0) | 0 | 0 |
+| a prop before a gate (before both) | 125 (27.8%; 32) | 7,776 (34.4%; 1,702) | 53 (15.1%; 9) | 2,234 (14.8%; 118) | 0 | 0 |
+| a prop behind or before a gate | 146 (32.4%) | 8,898 (39.4%) | 62 (17.7%) | 2,543 (16.8%) | 0 | 0 |
+| the outer edge passes a map wall | no wall | no wall | 299 (85.4%) | 13,116 (86.9%) | 296 (74.0%) | 31,080 (77.1%) |
+| by how far: median, most (L) | | | 5.26, 9.56 | 4.46, 9.92 | 6.61, 9.04 | 5.26, 9.04 |
+| a gate lies beyond the map wall | | | 294 (84.0%) | 12,592 (83.4%) | 200 (50.0%) | 19,880 (49.3%) |
+| ground between a gate and the wall it faces: least, median, most (L) | | | -9.16, 2.00, 13.16 | -9.52, 2.00, 13.52 | -8.64, 9.06, 26.64 | -8.64, 9.14, 26.64 |
+
+At 1,200 of 1,200 ridden locks `ringSpot`, asked at the knight's place of the lock's tick, gives the locked
+ring's own spot: the sweep measures the law the locks obey. Wherever a ring slid the knight stood
+boss_arena_slide_keep_inside_L or more inside its wall (asserted on every lock and every place).
+
+THE RIDES, the fight ridden on to its end (10 seeds a level, 240 fights; the rider keeps as far from the
+Runner as the ring lets him, never catches it, and no card of its kit is ever in reach: the bag's phases are
+start, run, gate):
+
+| | Open Field | Bridge | Courtyard |
+|---|---|---|---|
+| fights | 90 | 70 | 80 |
+| the Runner got away, was killed, the fight did not end | 90, 0, 0 | 70, 0, 0 | 80, 0, 0 |
+| it took the top gate, the bottom gate | 58, 32 | 61, 9 | 78, 2 |
+| its ride to the gate, ticks: median, most | 149, 149 | 149, 149 | 149, 263 |
+| the gate it took had a prop behind it, a prop before it | 8, 17 (19 fights) | 0, 6 | 0, 0 |
+| those rides to the gate, ticks: median, most | 149, 149 | 149, 149 | none |
+| its body lay over a solid prop | 32 fights (35.6%) | 17 (24.3%) | 0 |
+| for how long, ticks: median, most; how deep at the most | 26, 67; 1.10 L | 29, 88; 1.17 L | none |
+| its body's edge was beyond a map wall (the most) | no wall | 57 fights (81.4%; 7.29 L) | 64 (80.0%; 7.65 L) |
+
+WHAT THE NUMBERS SAY, each a reading of the table and no more:
+
+- Rules 2 to 4 hold for the Runner's ring as J built them: no lock and no place of the lattice leaves a
+  pocket or a prop in the wall, and the farthest slide (3.51 L) is half the reach (7 L, the radius less the
+  2 L).
+- A prop stands at a gate, behind it or before it, at about a third of the Open Field's locks and a sixth of
+  the Bridge's. Behind both gates at once: 3 of 450 locks, 133 of 22,581 places.
+- THE RUNNER RIDES THROUGH THE PROPS. MINE, NOT DONE: runner.ts moves its body by its own step and asks no
+  solid. Its body lay over a prop in 35.6% of the Open Field's fights, up to 1.10 L deep of its 1.20 L, and
+  a prop at its gate costs it no tick (149 with and without). The header of runner.ts said a ring holds no
+  prop ("what could stand there is a barrier another module laid; none is laid in a Runner's ring today"):
+  that was wrong, a prop stands whole inside most of its rings. l.542 ("If its way to the gate is blocked by
+  a solid block, it steers round it along the wall") and GAME-PLAN-systems.md l.449 (the props "stop bodies
+  (the knight, ground enemies, bosses)") are not built for the Runner, and by the same cause for no ground
+  role of mine (the Warlord, the Marksman, the Bombardier: STATED from their code, they ask no solid either;
+  not measured). It is my next rev.
+- One width. way_out_clear_L (1.16 L) is the least gap rule 2 leaves between the wall and a prop inside. The
+  Runner's body is 1.20 L across. A Runner that runs "curving along the inside of the ring wall" (l.541)
+  cannot pass such a slot without 0.04 L of overlap. STATED as arithmetic of the two named numbers. (An
+  earlier draft of this line cited a first small ride of the measure; no log of that ride was kept, so it
+  is struck: UNKNOWN.)
+- The walled maps, as built today. `lockSpot` slides a ring off props only (J's OWED: addendum 007 rule 5
+  waits for the contract's walls; `state.field.bounds` is absent on LA1.3 and LA2.5 on this tree, MEASURED).
+  So the Runner's ring passes a map wall at three locks in four, a gate lies beyond the wall at half of the
+  Courtyard's locks and five in six of the Bridge's, and the Runner, which no map wall holds, runs up to
+  7.65 L beyond it.
+- The Bridge by the plan's numbers (arithmetic, not measured): bridge_width_L is 22 L and the Runner's ring
+  is 18.8 L at its outer edge, so a ring that lies whole on the Bridge has its centre within 1.6 L of the
+  middle line. The Bridge's walls are its top and its bottom (`wallsOf`: no wall along x), and so are the
+  Runner's gates (LR277). So on a Bridge BOTH gates face a map wall at every lock, with 0.4 to 3.6 L from
+  the gate to the wall (0 to 3.2 L of ground beyond the band), and a knight nearer than 2.4 L to a parapet
+  has no spot that keeps him 2 L inside (rule 5's case). On the Courtyard (36 L) a whole ring has its centre
+  within 8.6 L of the middle each way: the nearer gate has 0.4 to 9 L to its wall.
+- The Courtyard holds no solid prop today (0 of 40,328 places): its eight pillars are owed (the field's
+  maps.ts: their places are in no setting). The Courtyard's columns above say nothing of pillars.
+
+THE LINE FOR THE MANAGER (addendum 007, rule 8): on the 9 Open Field levels that hold a Runner, 450 ridden
+locks and 22,581 places, its ring slides off a prop at 66% and 70% (median 0.92 and 0.96 L, farthest 2.85 and
+3.51 L of a 7 L reach), never leaves a pocket or a prop in its wall, keeps a prop whole inside at 87% and
+99%, and has a prop behind a gate at 14% (behind both at 0.7% and 0.6%) and before a gate at 28% and 34%; on
+the Bridge and the Courtyard no slide off a map wall is built, so the ring passes a wall at 85% and 74% of
+locks, and by the plan's own numbers both gates of a ring that fits a Bridge face its walls 0.4 to 3.6 L off
+at every lock.
+
+QUESTIONS for the manager's rule, each with my pick:
+
+- May a gate face a prop? PICK: yes, with no second slide. Behind a gate: the Runner is gone on the tick it
+  stands in its gate (l.543 "it rides through the gate and is gone"; the frame takes the body out there), so
+  a prop behind the gate stops nothing; the scene fades it in the gate. Before a gate: l.542's own words
+  answer it, the Runner steers round along the wall; that is my rev to build, not a law of the ring. A slide
+  that also kept both gates clear is not measured here.
+- May a gate face a map wall? On the Bridge it must, whatever slides (above). PICK: the gates stay at the
+  top and the bottom (LR277) and the Runner leaves the game in its gate, as on an Open Field; the choice
+  that would not face a wall, gates at the left and the right on a Bridge, is the manager's to make and
+  breaks LR277's word.
+
+STILL OWED BY ME: the Fox's trail (the lead's word of 2:30 AM MT: how often the test riders stood on the
+trail ahead of it at R3's place, and how that ended). A ridden fight of the Fox exists on this tree; the far
+rider of this measure never brings R3 into reach, so it says nothing of it. A rider who chases is needed.
+
 ## ROLES C3 r2: the bag's card, the Runner's gates and bar, the hazards' words (Dec 3, 2026, 5:21 AM MT)
 
 On BOMBARDIER 2 7258ba74 (main 4d7e88cd). The lead's word of 5:17 AM MT: one rev. Built in a scratch tree
