@@ -41,7 +41,7 @@ The lead's ruling of 9:31 AM MT on Question 1 (YES, my pick). Holds origin/main 
   tile is in sight under the land's head. Nothing tells the eye the pane scrolls (fault 6, the manager's).
 - NOT BUILT: the two-column wide tile (a name the columns do not hold has a word wider than the tile; two
   columns of wide tiles are narrower still).
-- MEASURED on daa0385b4 (quick list, niced, 9:49 to 9:53 AM MT): 114 files passed, 0 failed; 1,349 tests:
+- MEASURED on daa0385b4 (quick list, build and hostcheck, niced, 9:49 to 9:52 AM MT): 114 files passed, 0 failed; 1,349 tests:
   1,347 passed, 0 failed, 2 skipped; tsc --noEmit clean (run again on the merged tree after the report was
   written); build 0, dist 2,896 files, 71,075,180 bytes; hostcheck PASS. After that only tests/ui/stills/screens3.mjs
   (not a test) and this file changed.
