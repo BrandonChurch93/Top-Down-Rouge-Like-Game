@@ -20,9 +20,6 @@ import type { LordKit, LordSection } from './numbers';
 
 export const ARCHON_LAND = 8;
 
-/** The kind of the prop that shows R6's later pair before it is a mark (l.719 `mark_state` = `preview`). */
-export const PREVIEW = 'preview';
-
 /** The place after the sixth of a list (numbers.ts names six): a place, no number of the game. */
 const SEVENTH = PLACE.SIXTH + 1;
 /** The width of the arithmetic: two angles this near are as far as each other. No measure of the game. */
@@ -410,12 +407,22 @@ function firstLight(code: string, heading: string): LordCard {
         h.own['part'] = 'first';
         h.own['axis'] = a;
       }
-      // The later pair, shown and no mark (THE SEAM OF THE CONTRACT: a hazard has no preview state; a prop
-      // of this kind stands for it until the first pair has struck). None when no axis fits: the frame takes
-      // the fallback then.
+      // The later pair, shown and no mark yet: the contract's preview (contract 3, H7, `HazardMark.preview`:
+      // "shown as an outline only and cannot hurt yet ...; its owner clears the key when the fill starts"),
+      // as the built Sky-lord's second lane is (src/sim/boss/skylord.ts). Each stands in its tell from this
+      // tick, its fill to start when the first pair has struck (`tellAt`) and its blow at the handover's end.
+      // "so it does not close floor on the first beat" (l.719): the frame's way-out check leaves a preview
+      // out, and its beats say 'preview' for it now and 'tell' when its fill starts (frame.ts, beats.ts).
+      // PICK (l.720 "Four Cone marks in two opposite pairs"): the footprint's family is the contract's `cone`.
+      // None when no axis fits: the frame takes the fallback then.
       if (fit >= 0) {
         for (const a of [axis + QUARTER, axis - QUARTER]) {
-          c.own.props.push({ card: code, kind: PREVIEW, shape: sectorOf(c, a, full, refugeR, ring.r), from: tick, until: strikeAt + one, solid: false });
+          const shape = sectorOf(c, a, full, refugeR, ring.r);
+          const h = lay(c, this, shape, strikeAt + of - two, two);
+          h.own['part'] = 'second';
+          h.own['axis'] = a;
+          h.tellAt = strikeAt + one;
+          h.mark = { kind: 'cone', shape: { ...shape }, from: tick, preview: true };
         }
       }
       return of;
@@ -423,7 +430,6 @@ function firstLight(code: string, heading: string): LordCard {
     strike(c, t, of) {
       const one = c.ctx.ticks(firstOff);
       const second = c.own.mem['second'] as number;
-      const start = c.state.clock.tick - t;
       if (t < one) {
         for (const h of parts(c, 'first')) sweep(c, h, (t + 1) / one);
         return;
@@ -432,17 +438,10 @@ function firstLight(code: string, heading: string): LordCard {
         // "a harmless ... handover" (l.722) begins (contract 3, V3).
         say(c, 'handover');
         for (const h of parts(c, 'first')) spend(c, h);
-        c.own.props = c.own.props.filter((p) => !(p.card === code && p.kind === PREVIEW));
-        // "the first pair has struck": the later pair is a mark from here, warned through the whole
-        // handover. "Crushing once" (l.722): not when a mark of this card has landed.
-        if (c.own.landedAt < start) {
-          const axis = c.own.mem['axis'] as number;
-          for (const a of [axis + QUARTER, axis - QUARTER]) {
-            const h = lay(c, this, sectorOf(c, a, full, refugeR, c.fight.ring!.r), start + second, of - second);
-            h.own['part'] = 'second';
-            h.own['axis'] = a;
-          }
-        }
+        // "the first pair has struck": the later pair's fill begins, warned through the whole handover:
+        // the preview's key is cleared ("its owner clears the key when the fill starts", types.ts).
+        // "Crushing once" (l.722): the frame ended it with its fellows where a first sector landed.
+        for (const h of parts(c, 'second')) if (h.mark) delete h.mark.preview;
       }
       if (t >= second) for (const h of parts(c, 'second')) sweep(c, h, (t - second + 1) / (of - second));
     },
@@ -581,10 +580,6 @@ export function archon(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
       R6: firstLight('R6', h['R6']!),
       R7: hingeLine('R7', h['R7']!, inlayR),
       R8: terraceApart('R8', h['R8']!),
-    },
-    // The later pair's preview is R6's alone: none stands when another card is under way.
-    tend(c) {
-      if (c.own.card !== 'R6' && c.own.props.some((p) => p.kind === PREVIEW)) c.own.props = c.own.props.filter((p) => p.kind !== PREVIEW);
     },
   };
 }

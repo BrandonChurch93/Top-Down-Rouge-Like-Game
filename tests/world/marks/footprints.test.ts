@@ -1,0 +1,50 @@
+// The ends of a lane against the data's footprints (the lead's mail of Dec 3, 2026, 8:22 AM MT: "one test in
+// your folder that reads the cards of src/data ... and is red on the first box footprint whose kind is not
+// none, lane or stampede, with the card named in its message"). The data names each footprint's term and
+// its shape in the plan's word (src/data/attack-cards: `terms`, and each card's marks). The painter's
+// answer for a kind is read from the same terms (paint.ts, shapesOf): here every term and every card of the
+// data is held against it, so that a footprint of a shape the painter has no answer for is met here first.
+import { describe, expect, it } from 'vitest';
+import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
+import { ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
+import type { MarkKind } from '../../../src/world/marks/seam';
+
+// Every kind of the rules' Hazard.mark: a kind the contract gains is red at tsc until it stands here.
+const KINDS = { none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true } satisfies Record<MarkKind, true>;
+const kinds = Object.keys(KINDS) as MarkKind[];
+
+/** The ends of each shape the plan words: a rectangle's are square, a line's are round, the others have none. */
+const ENDS = { lane: 'square', box: 'square', strip: 'square', line: 'round', cone: 'none', ring: 'none' } satisfies Record<AttackMarkShape, 'square' | 'round' | 'none'>;
+
+/** The kinds whose words a term holds. */
+const kindsOf = (term: string): MarkKind[] => kinds.filter((k) => shapesOf(k).length > 0 && ` ${term.toLowerCase()} `.includes(` ${k.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`)} `));
+
+describe('the ends of a lane against the footprints of the data', () => {
+  it('the data words every shape the test knows, and `line` is the round one', () => {
+    expect([...attackCards.shapes].sort()).toEqual(Object.keys(ENDS).sort());
+    expect(ENDS[ROUND_SHAPE]).toBe('round');
+    for (const t of attackCards.terms) expect(Object.keys(ENDS), `the term ${t.term}`).toContain(t.shape);
+  });
+
+  it('every kind but `none` has one shape in the data, and every term with ends has a kind', () => {
+    for (const k of kinds) expect(shapesOf(k), `the kind ${k}`).toHaveLength(k === 'none' ? 0 : 1);
+    for (const t of attackCards.terms) if (ENDS[t.shape] !== 'none') expect(kindsOf(t.term), `the term ${t.term} (${t.shape}) has no kind of Hazard.mark`).not.toHaveLength(0);
+  });
+
+  it('every card\'s footprint is painted with the ends its shape has: a box and a strip square, a line round', () => {
+    const marks = (c: { marks: AttackMark[]; eliteMarks?: AttackMark[] }): AttackMark[] => [...c.marks, ...(c.eliteMarks ?? [])];
+    let held = 0;
+    for (const card of attackCards.cards) {
+      for (const m of marks(card.groundMark)) {
+        const ends = ENDS[m.shape];
+        if (ends === 'none') continue;
+        for (const k of kindsOf(m.term)) {
+          expect(squareEnded(k), `the card "${card.card}" (${card.set}, ${card.file}) lays a ${m.term}, a ${m.shape}: the kind ${k} must be painted ${ends}`).toBe(ends === 'square');
+          held++;
+        }
+        expect(kindsOf(m.term), `the card "${card.card}" (${card.set}) lays a ${m.term} that no kind of Hazard.mark names`).not.toHaveLength(0);
+      }
+    }
+    expect(held).toBeGreaterThan(0);
+  });
+});

@@ -78,11 +78,11 @@
    "plan_line": 175,
    "opens": "Sprite sheets are 4096 px a side at most, loaded per land and released",
    "owner": "K1 with the measurement page (tools, npm run probe)",
-   "state": "MEASURED, part: the ledger is written and current (2 sheets ship: the base's 128 by 32 px and LA1's 512 by 500 px; peak the base and LA1, 1.0 MB of the plan's danger line); on the built page the count of textures peaks at 3.0 MB at most over the four judged windows, the widest texture 2048 px. NOT proved: sheets loaded per land and released (the page does not load the two sheets in the measured scene yet; 0 textures released in a run); the peak on the measurement's results screen (the tools agent's page; the count is offered as window.__pictureMemory)",
+   "state": "MEASURED green but for the results screen, on main 7fcf9876's showcase build, Dec 3, 2026, 8:04 AM MT, headless Chromium (software WebGL 2), the four judged windows: the ledger is written and current (53 picture files ship: the base's 51 and LA1's 2; the ledger's peak, the base and LA1, 113.2 MB of the plan's danger line); on the built page the count of textures peaks at 77.3 to 79.4 MB, the widest texture is the plan's sheet side and no wider; loaded per land and released: the bytes of the ledger's group LA1 (2 files, 65.5 MB) are loaded with the run of LA1.1, given back to the byte when the run is left (2 textures), and loaded again by the next ride with no second copy held. Limits: one land's sheets ship, so a second land beside the first is UNKNOWN; the run is left by window.game.openScreen (the pause's own way out is not pressed by the check); UNKNOWN on a phone. NOT proved: the peak on the measurement's results screen (the tools agent's page; the count is offered as window.__pictureMemory)",
    "proof": [
     "pipeline/PICTURE-MEMORY.tsv (the ledger, made by node src/app/doorways/picture-memory.mjs)",
     "tests/doorways/picture-memory.test.ts (M12.8)",
-    "node tests/doorways/picture-memory-check.mjs (a command on the built page; last line `picture-memory: PASS`)"
+    "node tests/doorways/picture-memory-check.mjs (a command on the built page; last line `picture-memory: PASS`; it holds the peak, the sheet side, and the land's group loaded with the run, released when the run is left and loaded again)"
    ]
   },
   {
