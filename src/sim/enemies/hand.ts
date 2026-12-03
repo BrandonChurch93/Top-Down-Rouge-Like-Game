@@ -77,6 +77,17 @@ export function inProgress(state: State, role: string): number {
   return n;
 }
 
+/**
+ * True while a body is linked by a rally, whoever laid it: the War Banner's own record (`ai.rally`) or the
+ * module's (`ai.rallyUntil`, what Host.link writes once the hands are wired). A rally's "unlinked" reads this.
+ */
+export function linked(state: State, o: Enemy): boolean {
+  const link = o.ai['rally'] as { until?: number } | undefined;
+  if (link && typeof link.until === 'number' && state.clock.tick < link.until) return true;
+  const until = o.ai['rallyUntil'];
+  return typeof until === 'number' && state.clock.tick < until;
+}
+
 /** True while the first lesson beat of a role runs (the director keeps its end in its own bag: a stand-in). */
 export function inLesson(state: State): boolean {
   const lesson = state.director.own['lessonUntil'];

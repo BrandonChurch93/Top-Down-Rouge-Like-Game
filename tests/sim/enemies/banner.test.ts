@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { banner, eligible, linkedTo, rallyTargets, underCap } from '../../../src/sim/enemies/banner';
-import { keysOf } from '../../../src/sim/enemies/hand';
+import { keysOf, linked } from '../../../src/sim/enemies/hand';
 import { num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
@@ -111,6 +111,13 @@ describe('Rally, War Banner', () => {
     const beyond = bed.put(LAND, ALLY, 'regular', { x: num(RALLY, 'range_L') + at.x, y: 0 });
     const pet = bed.put(LAND, ALLY, 'regular', at);
     pet.owner = 'boss';
+    // A body another hand's rally holds (the module's own record of Host.link): linked until that link ends.
+    const held = bed.put(LAND, ALLY, 'regular', at);
+    held.ai['rallyUntil'] = state.clock.tick + 1;
+    expect([linked(state, held), eligible(state, held)]).toEqual([true, false]);
+    held.ai['rallyUntil'] = state.clock.tick;
+    expect([linked(state, held), eligible(state, held)]).toEqual([false, true]);
+    held.gone = true;
     for (const o of [...no, child, summon, dead, pet]) expect(eligible(state, o), o.role).toBe(false);
     expect(eligible(state, beyond)).toBe(true);
     expect(rallyTargets(state, ctx, e)).toEqual([ally]);

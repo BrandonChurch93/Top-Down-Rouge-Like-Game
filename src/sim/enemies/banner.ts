@@ -9,7 +9,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, dist, enter, inProgress, keysOf, over, spendOwn, tierOf } from './hand';
+import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, tierOf } from './hand';
 import { at, NEUTRAL_CLASS, num, standIns, tierNum, words } from './reads';
 
 const ROLE = 'War Banner';
@@ -65,7 +65,8 @@ export function linkedTo(state: State, o: Enemy): number {
 export function eligible(state: State, o: Enemy): boolean {
   if (o.owner !== 'enemies' || o.gone || o.form !== 'regular') return false;
   if (NEVER.some((r) => r === o.role) || typeof o.ai['parent'] === 'number' || o.ai['summon'] !== undefined) return false;
-  return linkedTo(state, o) < 0;
+  // No stacking with a rally of another hand either (a named elite's, through the module's own record).
+  return !linked(state, o);
 }
 
 /** The bodies a rally would link from where the Banner stands: the nearest first, ties by arrival, to its count. */
