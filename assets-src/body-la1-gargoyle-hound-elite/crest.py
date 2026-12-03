@@ -64,7 +64,7 @@ def whole_pieces(m, solid, feather):
     rim: it would travel with the head). What stays is the key outside the oval's core, what goes is the key
     inside the oval; of each the largest piece is the body or the head, and every other piece no larger than
     a crumb goes over to the other side, whole, with room round it for its share of the outline pair.
-    PICK (numbers of this script's picture work, none of the game; first run without them Dec 3, 2026, 6:12 AM
+    PICK (numbers of this script's picture work, none of the game; first run without them Dec 3, 2026, 6:10 AM
     MT): a crumb is no larger than a square of three feathers a side (a fang's tip is, a paw the oval cuts from
     its leg is not: a paw must never travel with the head); the room is half a feather, the outline's width."""
     m = m.copy()
