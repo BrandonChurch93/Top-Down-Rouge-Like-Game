@@ -12,7 +12,7 @@
 // PICK (H2 and H5 name the outcome, "together", and no way): that order, on stores that keep one key at a
 // time.
 import type { State } from '../../sim/contract/index';
-import { accountFault, newAccount, previewOf, readAccount } from './account';
+import { accountFault, landCode, newAccount, previewOf, readAccount } from './account';
 import type { Account, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
 import { exportCode, encodeCode, readCode } from './export-code';
@@ -87,6 +87,11 @@ export interface Saves {
   setSetting(name: string, value: SettingValue): Promise<Saved>;
   /** The ride the store holds, as open() or the last change left it. */
   run(): RunRead;
+  /**
+   * Whether a ride is saved: one under way in this page, or one the store holds, read or refused (a ride this
+   * build may not read is kept whole until the player discards it, H9). The account holds no ride (H1).
+   */
+  hasRun(): boolean;
   /** How many rides this profile has begun: the app draws the next ride's seed from it. */
   rides(): number;
   /** A ride begins: count it, name it, and keep its first state before play unfreezes (I1). */
@@ -364,11 +369,13 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     run: () => run,
+    hasRun: () => activeRun !== null,
     rides: () => account.rides,
 
     beginRun(state) {
       const runId = runIdOf(account.rides, state.meta.seed);
-      account = { ...account, rides: account.rides + 1 };
+      // The land last ridden (account.ts, `last_land`): written with the ride's count, in the same commit.
+      account = { ...account, rides: account.rides + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
       accountDirty = true;
       runPending = runBody(runId, 'rideStart', state, rules);

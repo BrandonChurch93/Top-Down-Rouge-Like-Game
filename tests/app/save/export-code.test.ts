@@ -39,9 +39,12 @@ function fullAccount(): Account {
   account.ranks = { some_rank: 2 };
   account.purchases = ['some_purchase'];
   account.receipts = { 'r0-s7': { run_id: 'r0-s7', level, route: 'cleared', gold: 12, mount_used_id: mounts[0]!, mount_awarded_id: '', end: { route: 'cleared' } } };
-  account.pending = [{ kind: 'reveal', id: mounts[1]! }];
+  account.pending = [{ run_id: 'r0-s7', mount: mounts[1]!, land: code, ending: false }];
   account.first_ride = ['steer'];
   account.rides = 4;
+  account.revealed = [catalogue['Store and Outfitter / Weapons']!.order[0]!];
+  account.fresh = [mounts[1]!, armour[1]!];
+  account.last_land = code;
   return account;
 }
 
@@ -219,6 +222,10 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
   });
 
   it('a missing key, an unknown key and a wrong value are refused', () => {
+    const foundWeapon = catalogue['Store and Outfitter / Weapons']!.order[0]!;
+    const run = 'r0-s1';
+    const paid = { ...sample, receipts: { [run]: { run_id: run, level: `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`, route: 'x', gold: 0, mount_used_id: catalogue['Stable']!.order[0]!, mount_awarded_id: catalogue['Stable']!.order[1]!, end: null } } };
+    const waits = { run_id: run, mount: catalogue['Stable']!.order[1]!, land: levels[1]!.code!, ending: true };
     const { gold: _gold, ...noGold } = sample;
     const bad: Json[] = [
       noGold, { ...sample, extra: 1 }, { ...sample, gold: -1 }, { ...sample, gold: 0.5 }, { ...sample, gold: rules.walletMax + 1 }, { ...sample, gold: '1' },
@@ -227,7 +234,18 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
       { ...sample, unlocks: { levels: [], weapons: [], mounts: ['mount_of_no_stable'], cosmetics: [] } }, { ...sample, loadout: { starter: 'no_weapon', mount: catalogue['Stable']!.order[0]! } },
       { ...sample, receipts: { a: { run_id: 'b', level: `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`, route: 'x', gold: 0, mount_used_id: catalogue['Stable']!.order[0]!, mount_awarded_id: '', end: null } } },
       { ...sample, rides: -1 },
+      // SAVES 2: the reveal flags, the NEW list, the land last ridden, the pending presentations.
+      { ...sample, revealed: ['no_weapon'] }, { ...sample, revealed: [catalogue['Stable']!.order[0]!] }, { ...sample, revealed: [foundWeapon, foundWeapon] },
+      { ...sample, fresh: ['no_thing'] }, { ...sample, fresh: 'all' },
+      { ...sample, last_land: 'no_land' }, { ...sample, last_land: 1 },
+      { ...sample, pending: {} }, { ...sample, pending: [{ kind: 'reveal' }] },
+      // A presentation that points to no receipt, one with nothing unseen, a mount and a land the data does not hold, a run named twice.
+      { ...sample, pending: [{ ...waits, run_id: 'no_run' }] }, { ...paid, pending: [{ ...waits, mount: '', land: '', ending: false }] },
+      { ...paid, pending: [{ ...waits, mount: 'mount_of_no_stable' }] }, { ...paid, pending: [{ ...waits, land: 'no_land' }] }, { ...paid, pending: [{ ...waits, ending: 'yes' }] },
+      { ...paid, pending: [waits, waits] }, { ...paid, pending: [{ ...waits, more: 1 }] },
     ];
+    // The stage of those is itself an account: only the fault named refuses it.
+    expect(refused({ ...paid, pending: [waits], revealed: [foundWeapon], fresh: [foundWeapon, catalogue['Stable']!.order[0]!], last_land: levels[0]!.code! })).toMatchObject({ ok: true });
     for (const object of bad) expect(refused(object), canonical(object)).toMatchObject({ ok: false, reason: 'invalid' });
   });
 

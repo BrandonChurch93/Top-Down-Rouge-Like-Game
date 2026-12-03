@@ -203,6 +203,113 @@ describe('M11: a run saved, the page ended and opened again, resumes as the rule
   });
 });
 
+describe('SAVES 2: what the menu screens read of the save (exact-rules E3, F6, H1, H5; LR430)', () => {
+  const mounts = catalogue['Stable']!.order;
+  const foundWeapon = catalogue['Store and Outfitter / Weapons']!.order[0]!;
+
+  it('a new account holds no reveal flag, no NEW thing, no land last ridden and no pending presentation, and no ride is saved', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    expect(saves.account()).toMatchObject({ revealed: [], fresh: [], last_land: null, pending: [] });
+    expect(saves.hasRun()).toBe(false);
+  });
+
+  it('the land last ridden is written with the ride\'s start, in the ride\'s own commit, and stands after the page ended', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const land = levels.find((l) => l.number === page.sim.saved().meta.level.land)!.code!;
+    expect(page.saves.account().last_land).toBe(land);
+    const again = await openAgain(store.door());
+    expect(again.saves.account().last_land).toBe(land);
+    expect(again.saves.account().rides).toBe(1);
+  });
+
+  it('a ride is saved from its start until it is settled or discarded, in the page that rides and in the page opened again', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(page.saves.hasRun()).toBe(true);
+    await page.ride(2);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    expect(again.saves.hasRun()).toBe(true);
+    await again.saves.settle(settlement(1));
+    expect(again.saves.hasRun()).toBe(false);
+    expect((await openAgain(store.door())).saves.hasRun()).toBe(false);
+
+    const next = await startPage(store.door());
+    expect(next.saves.hasRun()).toBe(true);
+    await next.saves.discardRun();
+    expect(next.saves.hasRun()).toBe(false);
+    expect((await openAgain(store.door())).saves.hasRun()).toBe(false);
+  });
+
+  it('a ride this build may not read is still a saved ride until the player discards it (H9)', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const older = await openAgain(store.door(), readSaveRules({ ...planSource(), run_schema_version: { kind: 'number', raw: '', value: rules.runVersion - 1, parsed: true } }));
+    expect(older.opened.run.kind).toBe('newer');
+    expect(older.saves.hasRun()).toBe(true);
+    await older.saves.discardRun();
+    expect(older.saves.hasRun()).toBe(false);
+  });
+
+  it('a Victory\'s unseen presentation is committed with its receipt, is kept oldest first, and is emptied as it is seen (F6, H5)', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    const first = runIdOf(0, SEED);
+    const land = levels[1]!.code!;
+    await page.saves.settle({ ...settlement(3, (draft, receipt) => {
+      draft.pending.push({ run_id: receipt.run_id, mount: receipt.mount_awarded_id, land, ending: false });
+      draft.fresh.push(receipt.mount_awarded_id);
+      draft.unlocks.mounts.push(receipt.mount_awarded_id);
+    }), mountAwardedId: mounts[1]! });
+    const again = await openAgain(store.door());
+    expect(again.saves.account().pending).toEqual([{ run_id: first, mount: mounts[1]!, land, ending: false }]);
+    expect(again.saves.account().fresh).toEqual([mounts[1]!]);
+
+    // The mount's reveal seen: its part is emptied, the fog still waits. Then all of it: the entry goes.
+    await again.saves.changeAccount((draft) => { draft.pending[0]!.mount = ''; });
+    expect((await openAgain(store.door())).saves.account().pending).toEqual([{ run_id: first, mount: '', land, ending: false }]);
+    await again.saves.changeAccount((draft) => { draft.pending.shift(); draft.fresh = []; });
+    expect((await openAgain(store.door())).saves.account()).toMatchObject({ pending: [], fresh: [] });
+  });
+
+  it('a pending presentation that points to no receipt, or holds nothing unseen, is no change the account takes', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    expect(() => saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: mounts[1]!, land: '', ending: false }); })).toThrow();
+    const sim = newRide(SEED);
+    await saves.beginRun(sim.saved());
+    await saves.settle(settlement(0));
+    expect(() => saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: false }); })).toThrow();
+    await saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: true }); });
+    expect(saves.account().pending).toHaveLength(1);
+  });
+
+  it('the reveal flag of a found weapon is kept apart from what is bought, and both travel in the export code (E3)', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    await saves.changeAccount((draft) => { draft.revealed.push(foundWeapon); draft.fresh.push(foundWeapon); });
+    expect(saves.account().unlocks.weapons).toEqual([]);
+    const again = await openAgain(store.door());
+    expect(again.saves.account()).toMatchObject({ revealed: [foundWeapon], fresh: [foundWeapon] });
+    const other = createSaves({ door: memoryDoor(), rules });
+    await other.open();
+    expect((await other.confirmImport(saves.exportCode())).ok).toBe(true);
+    expect(other.account()).toMatchObject({ revealed: [foundWeapon], fresh: [foundWeapon] });
+    expect(() => saves.changeAccount((draft) => { draft.revealed.push('no_weapon'); })).toThrow();
+  });
+
+  it('a code written before these keys were named is still an account: each is then empty', () => {
+    const { revealed: _r, fresh: _f, last_land: _l, pending: _p, ...old } = newAccount(rules);
+    const saves = createSaves({ door: memoryDoor(), rules });
+    const preview = saves.previewCode(exportCode(old as Account, rules));
+    expect(preview.ok).toBe(true);
+  });
+});
+
 describe('M12.3: one doorway for saving, and it waits for an answer (game-plan/STORES.md l.168; exact-rules H1)', () => {
   it('a slow fake store behind the doorway: the game still saves and loads', async () => {
     const store = lastingStore();

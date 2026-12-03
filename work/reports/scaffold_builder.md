@@ -1,5 +1,333 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## J3, SIGNS B: land 8, Dawnreach Terrace, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 4:38 AM MT. The branch holds main 1f6cef35 (T23 LANDED), `agent/boss-2` 6ee02593
+(merge 4a12dbcf) and `agent/saves` 00daab49 (merge ba7196b8): my two branches hold each other and there
+is one report file, this one, with one history (the lead's cure of 3:45 AM MT). The SAVES sections below
+are the ones of `agent/saves`, byte for byte.
+The counts of the whole tree are in the mail `SIGNS B LA8 <rev>`. Card:
+`game-plan/boss-cards/LA8-dawnreach-terrace.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Keep the Head (Seraph of the Long Watch, Skylord, l.140 to l.147) | `src/sim/boss/skylord-la8.ts`, `tests/sim/boss/skylord-la8.test.ts` (26 tests) | `begin`, `tick` (the diameter moved on, the watch hand), `laneOf` (every dive along the next diameter with the clock), `before` (at the end of the rest after a Head Drop: the head lifted, or the reach) | `skylord.la8`: `{ turn, told, hand, reached }` |
+| Break the Square (Hierarch, Warlord, l.169 to l.175) | `src/sim/boss/warlord-la8.ts`, `tests/sim/boss/warlord-la8.test.ts` (60 tests, 3 of them todo until DV16; 58 on DV16) | `begin`, `called` (the guards are the square), `tick` (the astrolabe, the posts, the knight's stride), `staggers` (the square broken) | `warlord.la8`: `{ formed, open, next, align, reform, turns, posts, within, through, owed, broke }` |
+| Rails (Sun-Coffer Chariot, Runner, l.197 to l.202) | `src/sim/boss/runner-la8.ts`, `tests/sim/boss/runner-la8.test.ts` (53 tests, 3 of them todo until DV16; 52 on DV16) | `begin`, `halt`, `pace` (Walk on the inner rail and on its way back to a rail), `stride` (along the rails, the glint, the branch), `tips`, `holds` | `runner.la8`: `{ on, leg, glint, visit }` |
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{skylord,warlord,runner}-la8.test.ts` on the branch (the data names none
+  of the six numbers of land 8 yet): 3 files, 133 passed, 0 failed, 6 todo (26; 57 and 3 todo; 50 and 3 todo).
+- The same three files on a scratch never pushed, the branch with DV16 d79eb59 merged (the data names all
+  six): 3 files, 136 passed, 0 failed, 0 todo (26, 58, 52). The nine files of lands 6, 7 and 8 there: 265
+  passed, 0 failed, 5 todo; `tests/sim/boss/` whole there: 38 files, 734 passed, 10 skipped, 21 todo.
+- The mutation check of point 9: 35 changes of `skylord-la8.ts`, 35 caught. 56 of `warlord-la8.ts`, 56
+  caught (the first run caught 48 of 54; six holes of the tests, each has its test now, and two changes
+  more were made and caught). 78 of `runner-la8.ts`: 77 caught, 1 changes no answer
+  (the radius of a spoke's end swapped in `endOf`: a spoke's end is read for its bearing alone, the leg
+  after a spoke is always a circle that places by the angle, and `away` measures along the tangent). One
+  of the 77 never ends (the aim turned the other way: the chariot never comes to its rail and the test
+  rides for ever); it was stopped after 40 s and is counted caught. The first run of 81 changes caught
+  59; the 22 holes are in the section below.
+- The inner rail's quarter at Walk takes 1.96 s by the plan's numbers (3.0 L, a quarter of its circle 4.71
+  L, Walk 0.6 of 4 L a second): inside the 2.0 s of `chariot.tilt_open_s`, so a visit of one quarter is
+  open from its first stride to its last.
+- By the plan's numbers no leg of the rails is shorter than the glint's second at a Run (the spoke is 3.5
+  L, 1.09 s at a Run of 3.2 L a second); in a Sprint burst the spoke is (0.80 s), and its glint is then
+  lit as the spoke is entered.
+- The Hierarch's door cannot always be ridden through (QUESTION 1 below): at the ring's wall, 5.4 L from
+  the ring's middle, the side of its square away from a knight in the middle lies at 6.9 L, beyond the
+  6 L wall.
+
+### THE RUNNER'S 22 HOLES, AND THE GUARDS TAKEN OUT (d033e226, bde45ade, dc2a6635)
+
+The first mutation run of `runner-la8.ts` missed 22 of 81 changes. Seventeen were holes of the tests and
+each has its test now: the heading on every rail and on the junction's tick, branches as near at an outer
+junction, never back the way it came, the nearest rail between two as near (31 bearings at the middle
+radius, and the ring's middle), carried off a spoke and off the inner rail, the roll back's head, turn and
+the rest of its stride, the visit at nought off the inner rail, the glint to the tick, the turn on a spoke
+and on a circle. Five were lines that change no answer; they are taken out of the source, and the lead
+asked which test proves each (his mail of 4:34 AM MT says four; there are five):
+
+1. `own.on &&` in `tipped`: `leg` is null whenever the chariot is off the rails. Proved by "carried off
+   %s it is off the rails at once, its visit over" (a spoke, the inner rail: the whole state is `on`
+   false, `leg` null, `glint` null, `visit` 0 on that tick) and by "a chariot that stands on its rail on
+   a tick it does not flee keeps its leg and its glint; one carried off it holds none".
+2. `railsOf(ctx) !== null &&` in `tips`: with no rails the chariot is never on a leg. Proved by "with
+   every number but %s there are no rails" (each of the three numbers taken away in turn: `tips` false)
+   and by "while the data lacks a number of the rails there are none" (`tips` false on every tick).
+3. The same guard in `holds`. Proved by the same four cases: the Runner's rest ends tick for tick as the
+   role's own.
+4. `own.glint = null; own.visit = 0;` on the arrival at a rail: both are already so whenever it is off.
+   Proved by "from the gate it came in at it rolls to the nearest rail" (`leg` and `glint` null on every
+   tick of the way), by "the seam leaves a chariot the role has carried off its leg to roll back to the
+   nearest rail at Walk" and the two "carried off" cases (off the rails the whole state is `on` false,
+   `leg` null, `glint` null, `visit` 0), and by "once on them it is on a rail at every tick" (the visit
+   is nought on every tick off the inner rail).
+5. `head = along(...).head` at a junction: the stride's own last line sets the head from the leg it ends
+   on. Proved by "it heads the way it rides: along its rail", which reads the head on every tick of all
+   three rails, the junction's tick among them.
+
+One change of state, not a guard: `visit` is set to nought at every junction and counted up only on the
+inner rail (before: only at the junction that leaves it). Proved by the same "once on them" test and by
+"each visit has its own time: a second visit is open again" (nought on the spoke out, one on the next
+visit). And the Sprint's stride onto the inner rail is exact (bde45ade): what is left of the stride after
+the spoke's end is ridden along the inner rail, proved to nine places by "a visit is one quarter of the
+inner rail: it takes the next spoke out" (l.667 of the test: the way ridden is the stride less the
+spoke's rest).
+
+### FOUND ON DV16's DATA
+
+- DV16 names `warlord.keep_L`, and the Warlord then walks away from a knight nearer than that in its
+  rest. The square is centred on the Hierarch at every tick (PICK, l.170), so it walks with it. A knight
+  who rides for the open side rides after a door that backs away at Slow; he is faster, and the tests
+  that ride him in pass on both data sets.
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord (l.141, l.142, l.147): "the last" dive is the last one flown, so a lane told and not flown is
+  told again and the hand did not lie; a Cross Dive whose second lane the kit's own check cancels moves
+  the hand on from its first; no hand lies while a dive attack is told or flown; the Seraph reaches down
+  at the rest's end; "within `seraph.guard_range_L` of the head" is the knight's middle from the head's
+  middle; it hovers at the head's own place; there is one head, so a head still on the floor when a Head
+  Drop comes round is lifted for the drop with no reach.
+- Warlord (l.170 to l.173): the astrolabe's clock runs from the fight's first tick; the open side is
+  chosen on the tick the rings stand in line; on the diagonal the side open now, then the first round
+  the compass from north; an alignment whose away side lies in a live mark (its middle or either end)
+  keeps its side; a square that forms takes the most-away side in no live mark; "through the open side"
+  is a stride from outside to inside that crosses that side's line between its ends; "within
+  `hierarch.inside_L`" is middle to middle; the square is centred on the Hierarch each tick; the guards
+  are the square (no guard, no square; it forms again at the next call); a call does not turn a standing
+  square; broken at once, with the stand owed until a Mace Reave under way has struck.
+- Runner (l.194, l.198, l.199): the branch "away" is the one whose first step points most along the line
+  from the knight to the junction, of two alike the first (the rail it rides before the spoke, with the
+  clock before against it, outward before inward); it never turns back on its rail; a visit to the inner
+  rail is one quarter of it, then the next spoke out wherever the knight is; the glint is lit on the
+  first tick the way left is no more than it rides in `chariot.glint_s` at that tick's stride, and the
+  branch is chosen then and never again; the nearest rail between two as near is the outer circle, then
+  the inner, then the spokes from north round; it rolls to the nearest rail at Walk at the fight's first
+  tick as after a Leap the Rail; its rest does not end while it rides tipped.
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- The guards' walk to their posts, their holding and facing (l.170): `warlord.la8` holds each guard's
+  post, facing and whether it is clear (`posts`); the enemies' module reads no state of a role yet.
+- The head as a solid (l.141): only the field writes solids; the head stops nobody yet.
+- The rails, the glint, the watch hand, the astrolabe, the headless poses: the picture's; each reads its
+  state from `fight.own`.
+- The six numbers the card writes with no name are asked of the data agent and are in DV16 d79eb59
+  (`chariot.rail_outer_L`, `chariot.rail_inner_L`, `chariot.glint_s`, `hierarch.align_s`,
+  `hierarch.reform_s`, `hierarch.post_clear_L`). Until DV16 is on the branch (it comes with the next
+  landing) the tests of their own values are todo and the others run on stand-ins from the data.
+- "open for as long as it stays on the inner rail" (l.199) against an attack begun there: asked of J2 at
+  4:04 AM MT, answered at 4:13 AM MT (`agent/boss-2` 66288fa0: while `tips` answers true the role begins
+  no attack). On the branch since 4a12dbcf; the test "the knight who cuts across
+  while it is tipped finds it open" holds it.
+
+### QUESTIONS, with the pick (mailed to the lead)
+
+1. l.170 "the open side is the one most away from the knight" with ENEMIES-bosses.md l.477 "keeping 5 L
+   away" in a ring of 6 L: a Hierarch that has backed to the wall holds its door beyond the wall until a
+   chime turns it to a flank. PICK: as the card says; nothing is typed to move the door.
+
+## J3, SIGNS B FIX: the empty suite of runner-la7 on DV16's data, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 4:18 AM MT. The lead's mail of 4:12 AM MT: trial t24 ended red on
+`tests/sim/boss/runner-la7.test.ts`, "No test found in suite".
+
+- CAUSE (MEASURED by reading): the suite "Pin the Shadow, while the data names no length of the head"
+  declared its todo and its test inside `if (unnamed(HEAD))`. DV16 d79eb59 names
+  `horsethief.shadow_head_L`, the suite stood empty and vitest fails an empty suite.
+- THE MEND (60a3ff36, the test file alone): the `if` stands round the `describe`. No assertion is
+  loosened and none removed.
+- THE SAME SHAPE elsewhere (MEASURED by reading all nine test files of lands 6, 7 and 8): none.
+  `skylord-la6.test.ts` l.447 already has its `if` round the `describe`; the `if`s of `warlord-la6`,
+  `runner-la6`, `warlord-la8` and `runner-la8` stand inside suites that hold other tests.
+- FOUND BY THE PROOF ON DV16's DATA, and mended in 540e8a83 (two test files of land 8, no source): DV16
+  names more than the numbers I asked for. It names `warlord.keep_L` too, J2's name, and from then on the
+  Warlord walks away from a knight nearer than that in its rest. Eight tests of `warlord-la8.test.ts`
+  stood the knight 3 L from the Hierarch and took it for standing still: the square walked off the test's
+  marks. Now the knight "well outside" stands `warlord.keep_L` away where the data names it, and the test
+  of the Mace Reave keeps him by the open side as the Hierarch backs off. Three tests of
+  `runner-la8.test.ts` held only on the stand-ins' radii (the last stride onto the rail ends a little
+  along it; the spoke at the card's radii takes longer than the glint's second at a Run; a chariot may
+  come onto the inner rail in a Sprint's stride): each now holds on both.
+- MEASURED on both data sets, the nine test files of lands 6, 7 and 8:
+  on `agent/signs-b` 540e8a83 (the names not in the data): 9 files, 255 passed, 0 failed, 18 todo;
+  on a scratch never pushed, 540e8a83 with DV16 d79eb59 merged (the names in the data): 9 files, 258
+  passed, 0 failed, 5 todo; `tests/sim/boss/` whole there: 36 files, 642 passed, 10 skipped, 13 todo;
+  `runner-la7.test.ts` alone there: 25 passed, 1 todo, no empty suite.
+- The 5 todo that stay on DV16's data are not numbers: the hounds' copies (LA7 l.196), the haze's draw
+  order (LA7 l.140), the stilts and the rider's module (LA7 l.166), the slab as a body a weapon hits (LA6
+  l.107), Cinder Fall on a guard's death (LA6 l.135).
+- The whole run of the tree is in the mail `SIGNS B FIX <rev>`.
+
+## J3, SIGNS B: land 7, the Gloaming Glade, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 3:30 AM MT. The branch holds main fa0ae7a1 (T22 LANDED) and `agent/boss-2` 4e5128c.
+The counts of the whole tree are in the mail `SIGNS B LA7 <rev>`. Card:
+`game-plan/boss-cards/LA7-gloaming-glade.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Lost in the Dust (Death's-Head Moth, Skylord, l.136 to l.142) | `src/sim/boss/skylord-la7.ts`, `tests/sim/boss/skylord-la7.test.ts` (23 tests, 1 todo) | `begin`, `tick` (the clouds' time; the search over), `landed` (no block lies, l.132; the cloud), `before` (the Swoop after the Dust Ball: lost) | `skylord.la7`: `{ clouds: [{ id, x, y, r, until }], burst, lost, searched }` |
+| Between the Stilts (Stilt Herald, Warlord, l.164 to l.170) | `src/sim/boss/warlord-la7.ts`, `tests/sim/boss/warlord-la7.test.ts` (15 tests, 1 todo) | `begin`, `tick` (planted wide or drawn in; the feet; the knight's stride), `staggers` (the topple) | `warlord.la7`: `{ wide, x0, y0, x1, y1, crossed, fell }` |
+| Pin the Shadow (Horse-Thief, Runner, l.192 to l.198) | `src/sim/boss/runner-la7.ts`, `tests/sim/boss/runner-la7.test.ts` (28 tests, 3 todo) | `begin`, `tick` (the stretch owed, running, over), `holds` (the rest lasts while the shadow is long), `shies` (the stretch begins; the pin) | `runner.la7`: `{ owed, stretch: { from, until, step }, pinned }` |
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{skylord,warlord,runner}-la7.test.ts`: 61 passed, 0 failed, 5 todo.
+- The mutation check of point 9, run again on the tree that holds fa0ae7a1 and J2's Runner on DV15 (it
+  bursts and lets its helpers loose now): 26 changes of `skylord-la7.ts`, 26 caught; 22 of `warlord-la7.ts`, 22 caught; 27 of `runner-la7.ts`,
+  27 caught. The first run caught 21 of 25, 19 of 21 and 22 of 29. Of those 13 left alive, 5 sat on guards that could not
+  change an answer (the guards are gone from the sources); 8 were holes of the tests, and each has its test
+  now: the cloud's place off the floor's axes, the lost cloud fanned away and not a tick sooner, a Rise
+  again in the search, the feet drawn in under the body, a Freeze in the pinned opening, a Rise again in
+  it, the rest of a Rise again at the Pin Flick's place, the stretch held back in that rest. One more
+  (two clouds whose times end a tick apart) was found in the second run and has its test.
+- The Moth can be lost by the plan's numbers: its flight after the Dust Ball is 72 ticks (S2 Recovery,
+  1.2 s) and the cloud hangs 180 (`deathshead.cloud_life_s` 3.0 s).
+- The Burr Spill's patches outlast the Pin Flick: with the knight on its tail they lie 99 ticks into the
+  rest after the Pin Flick in the first loop and 111 in the second (plan fault 1 below).
+
+### PLAN FAULTS, with the pick (mailed to the lead)
+
+1. l.193 "in the rest after Pin Flick" the shadow stretches, and l.196 "No mark of the Horse-Thief's is
+   showing or live while the shadow is stretched". Both cannot hold: the Burr Spill thrown before the Pin
+   Flick still lies (kit life 4 s) when that rest begins. PICK: the rest is held until no mark of its own
+   stands, then the stretch begins (`runner-la7.ts`, `shies`).
+2. The land's rest (`boss_rest_by_land_s`, land 7: 0.586 s) is shorter than the stretch
+   (`horsethief.shadow_s` 3.0 s). PICK: the rest lasts until the shadow has shrunk back (`holds`).
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord: the cloud's size is the Dust Ball's ring (S2 Tell `radius_L`, l.137 "where the ring was"); the
+  knight is inside by his middle (l.138); the Moth is lost once a loop in both forms (l.142 writes it under
+  the stronger form); only the Swoop at the loop's next place after the Dust Ball can be lost (l.140); where
+  the cloud's nearest edge lies beyond the wall it lands a body's radius inside the wall; the cloud it is
+  lost at hangs past its 3.0 s until the search is over, when it is fanned away (l.137, l.138).
+- Skylord: l.132 `skylord.block_life_s` = 0 is the land's own value of a kit setting; it is given as the
+  seam's word "no block lies", no number of the game.
+- Warlord: the feet stand to its left and right as it faces the knight at the tick it plants (l.165 names
+  no bearing); a stride passes over the line when it starts on one side and ends on the other or on the
+  line, between the feet or on a foot (l.166).
+- Runner: the shadow runs from the body's middle against its heading (l.193); the head's middle is the
+  point half a head from the far end (l.194); the footprint is `rider_body_radius_L` (l.194); a stretch
+  snaps back at a Rise again and at the escape (l.194, l.196 name no fate).
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- Between the Stilts cannot be earned in a ridden game yet. `src/sim/rider/index.ts` l.387 to l.388
+  (`standOf`) makes every body of form `boss` solid, in the slide (l.415) and the shove (l.485); its own
+  header owes it (l.475 "the state holds no word for it yet"). The word is there now:
+  `fight.own['warlord.la7'].wide`. The rider's module is not mine. In the tests the knight is set down on
+  either side of the line.
+- `horsethief.shadow_head_L` (l.193 "its head, the last 1.0 L") has no name in the data (asked of the data
+  agent, for DV16): on the real data the shadow never stretches, proved by a test; the rule is proved on a
+  stand-in (`herald.stilt_gap_L` stands for it), and its own value's test is `named(...)`, todo now.
+- The marks drawn over the haze (l.140), the dim silhouette, the shadow's picture: the picture's.
+- A Fae Glamour copy cannot be pinned (l.196): the hounds' land rule, CONTRACT 3; only the Horse-Thief's
+  own body throws this shadow.
+
+### Set right in land 6's section below
+
+- Nine numbers were asked, not eight (five of the Wyrm, two of the Marshal, two of the Rider).
+- The land tables' Overrides of lands 6, 7 and 8 need no view by land and nothing of J2. MEASURED from the
+  three cards: LA6 l.152 `tithe_rider.r1_patch_life_s` (done, `patchLifeS`); LA7 l.132
+  `skylord.block_life_s` = 0 (done, `landed`); LA8 l.135 `skylord.swoop.aim`, l.138 `skylord.cross.aim`
+  (land 8's, `laneOf`) and l.195 `runner.fishtail.source` (the picture's). Every other row writes none.
+
+## J3, SIGNS B: land 6, the Ashen Citadel, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 2:38 AM MT. The branch is cut from `agent/boss-2` and holds its 8781c30 (the seams and
+their tests), which holds main d3960359 (T21 LANDED). The counts of the whole tree are in the mail
+`SIGNS B LA6 <rev>`. Card: `game-plan/boss-cards/LA6-ashen-citadel.md`.
+
+| Signature | File and test | Seams it answers at | Its state (`fight.own[...]`) |
+|---|---|---|---|
+| Shatter the Hot Slab (Ember Wyrm, Skylord, l.105 to l.110) | `src/sim/boss/skylord-la6.ts`, `tests/sim/boss/skylord-la6.test.ts` (24 tests, 3 todo) | `begin`, `landed` (four Slab Shard lines as the role's ground), `struck` (a hit on the slab: breaks, and the smoke's opening) | `skylord.la6`: `{ slabs: [{ block, hits }] }` |
+| Empty the Banner (Marshal of Ruin, Warlord, l.131 to l.136) | `src/sim/boss/warlord-la6.ts`, `tests/sim/boss/warlord-la6.test.ts` (24 tests, 3 todo) | `begin`, `tick` (the aura), `staggers` (the banner goes out), `called` (the Ember Rifts) | `warlord.la6`: `{ aura: 'warm' or 'ash' or 'off', empty, out }` |
+| Molten Trail and Greed Turn (Ashen Tithe-Rider, Runner, l.157 to l.163) | `src/sim/boss/runner-la6.ts`, `tests/sim/boss/runner-la6.test.ts` (20 tests, 1 todo) | `begin`, `tick` (the sweep is watched), `patchLifeS` (`tithe_rider.r1_patch_life_s`), `cooled` (a puddle's coins, or slag at the cap), `shies` (the Greed Turn) | `runner.la6`: `{ puddles, heard, turned, seen }` |
+
+`tests/sim/boss/signs-b-helpers.ts` is shared by the tests of lands 6, 7 and 8: a role's fixture on a
+land's own fight with a data handed in, and the stand-ins (below). It is outside the two patterns of the
+lead's list; nothing of `src/` reads it.
+
+### The numbers with no name (rule 2)
+
+Nine numbers the card writes with no name, asked of the data agent (its mail of 2:00 AM MT: laid as
+spelled, for DV16): `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L`,
+`ember_wyrm.slab_break_hits`, `ember_wyrm.slab_vent_range_L` (l.106, l.107); `marshal.rift_radius_L`,
+`marshal.isolate_min_guards` (l.132, l.133); `tithe_rider.greed_coins`, `tithe_rider.greed_window_s`
+(l.159). Each is read through `namedOrNull`; while the data holds none of a name its rule is off (no shard,
+no break, no smoke; no rift, the banner never out; no Greed Turn), and a test of each file proves that on
+the real data. The rule behind each number is proved on a stand-in: another number of the data stands for
+the name (never a typed number), and from the data set that holds the name on, the same tests run on the
+plan's number with no edit. The value's own tests are `named(...)`: todo now, tests then (5 of the 7 todo).
+
+### PICKS (each a PICK comment in the file, with the card's line)
+
+- Skylord: the four shards fly along the floor's own axes, from the slab's edge (l.106 names no bearing).
+- Skylord: a shard's live time is the kit's Bolt-line strike, card M1 `Strike` (ENEMIES-bosses.md l.316),
+  and it is spent by its hit (l.106 writes the tell and no flight time). A QUESTION to the lead.
+- Skylord: every hit of a weapon that dealt damage is one hit (l.107 names no least damage).
+- Skylord: "hovering" is: not on the ground and no strike of its own under way; a Swoop's tell, where the
+  role holds it out of the view, is the card's "next tell" (l.107); a diving Wyrm is never dropped (l.674).
+- Warlord: the aura lies round the Marshal's body, not the banner's place; a guard is inside by its middle;
+  the living guards are those of this fight's calls (l.132 to l.134).
+- Warlord: a strike or an opening under way is played out first; in a tell, a recovery or a rest he kneels
+  at once (l.133 names no phase; l.674). The count runs on into the next loop.
+- Runner: a trail is the puddles of one spill; a second sweep in a loop earns nothing and is not kept; a
+  coin swept on the tick it hardens counts; a clink heard as it leaves for the gate is lost (l.159).
+- Runner: a sweep in an attack is played out, the skid comes on the first fleeing tick after (l.674).
+
+### MEASURED
+
+- `npx vitest run tests/sim/boss/{runner,skylord,warlord}-la6.test.ts`: 68 passed, 0 failed, 7 todo.
+- The mutation check of point 9: 26 changes of `skylord-la6.ts`, 25 caught (the one left, the length's name
+  not checked for null, cannot change an answer: a null length lays no line; one first missed, the tell's
+  name alone lacking, has its test now); 23 of `warlord-la6.ts`, 23 caught; 6 of `runner-la6.ts` on this
+  tree, 6 caught, and 21 of 21 at its first rev (154a5f8; its rule is not changed since).
+- Through the role, not beside it: the shards and the rifts are hazards the role itself laid at the seams'
+  word (their tell longer by `boss_first_loop_extra_tell_s` in the first loop, the role's rule); the slab
+  breaks through the role's own door `hit`; the puddles cool on the role's own clock and their coins are
+  placed by the role's capped spill; the kneel and the skid are the role's own stands.
+
+### NOT DONE, and WAITS (named in each file's header)
+
+- The slab as a body a weapon can hit: the frame lays none yet (J's frame calls `role.hit` at t22) and the
+  slab's target size is the manager's to name (the lead's mail of 2:30 AM MT). No size is typed; the test
+  hands in a body that stands in the slab.
+- "never triggers Cinder Fall when any called guard dies" (l.135): the enemies' and the frame's, CONTRACT 3.
+- (Set right Dec 3, 3:30 AM MT.) The land table's Overrides (l.100 to l.103, l.126 to l.129, l.152 to
+  l.155) write one thing, the puddles' life (l.152), and it rides the seam `patchLifeS`: nothing is left.
+- The Marshal walks only by `warlord.keep_L`, which the data does not name: in the tests he stands.
+
+## SAVES 2: the account's holes the menu screens found, branch `agent/saves`, Dec 3, 2026
+
+Written Dec 3, 2026, 2:22 AM MT. The holes are those of `work/reports/screens_helper_2.md` (agent/screens-2
+4535f761, "HOLES of the save's account"). The branch holds main d3960359 (merge 6b0ae3f, no conflict). The
+counts of the whole tree are in the mail `SAVES 2 <rev>`.
+
+| Hole | What the save holds now | By the plan's line, or UNKNOWN |
+|---|---|---|
+| No saved ride in the account | Not a key of the account. `saves.hasRun(): boolean`: true from `beginRun` until `settle` or `discardRun`, in the page that rides and in the page opened again, and true for a ride this build refuses (it is kept whole until discarded). | exact-rules l.119 (H1: "one local profile and at most one active run"); GAME-PLAN-settings.md l.340 (the export holds the account only); l.135 (H9). PICK: a refused ride counts as saved. |
+| No reveal flag of a found weapon | `account.revealed: string[]`, weapon ids, each once and each a weapon of the data. Apart from `unlocks.weapons` (what is bought). | exact-rules l.71 (E3: "write the reveal flag"). The name is G2's, taken by the lead. Who writes it: the app, at the first loan card's showing (`changeAccount`). |
+| No list of things not yet seen (NEW) | `account.fresh: string[]`, ids, each once: a weapon, a mount, a cosmetic, a level, a Bestiary entry or a deed of the data. | LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it. PICK: which kinds of id may stand in it (the ruling says "a thing"). Who shows a thing takes its id out. |
+| No land last ridden | `account.last_land: string | null`, a land's code; `beginRun` writes it in the ride's own commit. | UNKNOWN in the plan: H1 has the profile store the "map", SCREENS-menus.md l.603 and LR412 speak of "the current land", and no line says which land is current. PICK: the land of the last ride begun. |
+| `pending` has no shape | `account.pending: Pending[]`, oldest first: `{ run_id, mount, land, ending }`: the Victory's run (it must have a receipt), the mount whose reveal is unseen (or empty), the code of the land whose fog is to lift (or empty), whether the ending is unseen. An entry with nothing unseen, a run named twice, a run with no receipt: refused. | exact-rules l.89 (F6: "it points to that saved Victory", "show the oldest first") and l.127 (H5: "Save the result navigation when earned reveals or the ending remain unseen"). PICK: the four names; the plan names none. Who writes it: the app, in `settle`'s `also` (the receipt's own commit), and `changeAccount` as each part is seen. |
+
+All four keys may be left out of a code (it is then empty): a code written before them is still an account
+(`account_schema_version` is not moved; no save is in the wild). `landCode(number)` gives a land's code.
+
+MEASURED, `npx vitest run tests/app/save`: 3 files, 76 passed, 0 failed (68 before). The mutation check: 12
+changes of `account.ts` and `saves.ts` (each check off, `hasRun` wrong two ways, the land not written), 12
+caught by a test of `tests/app/save`.
+
+NOT DONE: nothing of `src/ui` or `src/app/game.ts` is touched; the app hands the screens
+`{ ...saves.account(), run: saves.hasRun() ? true : null }` where G2's `Kept.run` is read.
+
 ## SAVES (V1 of work/PHASE-2-MAP.md l.200), branch `agent/saves`, Dec 3, 2026
 
 Written Dec 3, 2026, 12:56 AM MT. Every claim is MEASURED (I ran it and read the answer), STATED (another
