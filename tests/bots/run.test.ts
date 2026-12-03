@@ -3,10 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
-import { CAP_ROW, REPLAY_FOLDER, parseArgs, replayPath, runCommand } from '../../bots/command';
+import { CAP_ROW, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, parseArgs, replayPath, runCommand } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
 import { GIANT_LEVERS } from '../../bots/manager';
-import { BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
+import { BALANCE_FILE, FEEL_FILE, RIDER_NAMES, readTopHudShare, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
 import { STEP_GUARD, playRun } from '../../bots/play';
 import { makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
@@ -17,6 +17,9 @@ import { weaponIdsByName } from '../../bots/command';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+
+/** The window the riders play in, as config/showcase.json holds it. */
+const SHOWCASE = (JSON.parse(read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
@@ -356,6 +359,27 @@ describe('the command', () => {
     expect(runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), stubbed, io().made, 'abc').text).toContain('STAND-IN RULES');
     // What took health is listed by the minute it landed in.
     expect(result.text).toContain('### What the riders lose health to, minute by minute');
+  });
+
+  it('starts every rider from the window with its top HUD strip: the plan\'s share, or the share the caller hands in', () => {
+    const feel = readTopHudShare(read(FEEL_FILE), SHOWCASE.width / SHOWCASE.height);
+    const starts: RunStart[] = [];
+    const sims = api((start, seed, capRow, d) => {
+      starts.push(start);
+      return new DoubleSim(start, seed, capRow, script('clear'), d);
+    });
+    const args = parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']);
+    const plain = runCommand(args, sims, io().made);
+    const window = simIndex.viewOf(SHOWCASE.width / SHOWCASE.height, data, feel.value);
+    expect(starts[0]!.view).toEqual(window);
+    expect(starts[0]!.view.hudTop).toBeCloseTo(feel.value * window.h);
+    expect(plain.text).toContain(`l.${feel.line}`);
+    // A share handed in (the app's own function in bots/run.mjs) stands in the start, and the head says where it is from.
+    const handed = feel.value / 2;
+    const given = runCommand(args, sims, io().made, '', '', { shareOf: (name, size) => (name === WINDOW_NAME && size.width === SHOWCASE.width ? handed : 0), from: 'a test of the strip' });
+    expect(starts[1]!.view.hudTop).toBeCloseTo(handed * window.h);
+    expect(given.text).toContain('a test of the strip');
+    expect(given.text).toContain(`the plan's share is ${show(feel.value * 100, '%')}`);
   });
 
   it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {
