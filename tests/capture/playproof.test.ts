@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, routesOf, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -76,6 +76,34 @@ describe('the windows, the inputs and the seam', () => {
     expect(firstLaunchInput(wide!, INPUTS)).toBe('keyboard');
     expect(firstLaunchInput(ipad!, INPUTS)).toBe('touch');
     expect(firstLaunchInput(ipad!, ['controller'])).toBe('controller');
+  });
+
+  it('rides ruling O2: the returning route in every pair, the first launch once a window by its own input', () => {
+    // kit/PROGRESS.md l.828: the return route's proofs "in the three windows with the three inputs are owed
+    // there"; the first launch "in each window at least". The gate rides the same (routesOf with nothing asked).
+    const specs = windowSpecs();
+    const rides = specs.flatMap((w) => INPUTS.map((input) => ({ window: w, input, routes: routesOf(input, [firstLaunchInput(w, INPUTS)]) })));
+    expect(rides.length).toBe(WINDOWS.length * INPUTS.length);
+    for (const r of rides) {
+      expect(r.routes[0], `${r.window.name}-${r.input}`).toBe('returning');
+      expect(r.routes.includes('first'), `${r.window.name}-${r.input}`).toBe(r.input === (r.window.touch ? 'touch' : 'keyboard'));
+      for (const route of r.routes) expect(Object.keys(SEAM.routes)).toContain(route);
+    }
+    for (const w of specs) expect(rides.filter((r) => r.window === w && r.routes.includes('first')).length, w.name).toBe(1);
+    expect(rides.flatMap((r) => r.routes).length).toBe(WINDOWS.length * INPUTS.length + WINDOWS.length);
+    // With every input named for the first launch (--first-launch all), both routes in every pair.
+    for (const input of INPUTS) expect(routesOf(input, INPUTS)).toEqual(ROUTES_ASKED.both);
+  });
+
+  it('rides otherwise only where --routes asks, by a name it knows', () => {
+    expect(Object.keys(ROUTES_ASKED).sort()).toEqual(['both', 'first', 'returning']);
+    for (const [asked, routes] of Object.entries(ROUTES_ASKED)) {
+      for (const input of INPUTS) expect(routesOf(input, [], asked)).toEqual(routes);
+      for (const route of routes) expect(Object.keys(SEAM.routes)).toContain(route);
+    }
+    expect(ROUTES_ASKED.both.slice().sort()).toEqual(Object.keys(SEAM.routes).sort());
+    expect(routesOf(INPUTS[0]!, [], null)).toEqual(['returning']);
+    expect(() => routesOf(INPUTS[0]!, [], 'neither')).toThrow(/--routes takes/);
   });
 
   it('opens both routes of ruling O2 at a moment of Title and leads on to the Loadout', () => {

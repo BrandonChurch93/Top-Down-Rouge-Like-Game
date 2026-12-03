@@ -14,7 +14,9 @@
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
 //   --gate 1 | 2          the gate's record of that phase (2 as 1, in out/work/playproof/phase-2.json). Phase 1's: the nine pairs by the state-reading rider on the built site, the
-//                         first-launch route of each (--routes both | returning for more), the level of the first ride
+//                         returning route of each and the first launch once a window by the window's own input, 12
+//                         rides (--routes first | returning | both rides otherwise, and a pair that lacks a route
+//                         the gate is owed does not pass in the record), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
 //                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
 //                         seed, end, steps, hash, checkpoints, equal, stills, steers, answers }] }] }; `answers` is
@@ -346,6 +348,27 @@ export function firstLaunchInput(window, inputs) {
   return inputs.includes(own) ? own : inputs[0];
 }
 
+/** The names `--routes` takes, each with the routes it rides. */
+export const ROUTES_ASKED = { first: ['first'], returning: ['returning'], both: ['returning', 'first'] };
+
+/**
+ * The routes a pair rides, the returning route first. With nothing asked: the manager's ruling O2
+ * (kit/PROGRESS.md l.828: "prove both routes. The gate's words (from Main, kit/08-BUILD-ORDER.md l.91) name the
+ * return route, and its proofs in the three windows with the three inputs are owed there. The first launch is
+ * what a new save opens at Play review 1: prove it too, in each window at least"), so the returning route in
+ * every pair and the first launch where the input is one of `firstWith` (firstLaunchInput, above). The gate
+ * rides the same: the lead's ruling of Dec 3, 2026, 4:24 PM MT, which withdraws his ruling of Dec 2, 9:34 PM MT
+ * ("one route for each pair is enough (the first-time route); both routes if the time allows") that the gate
+ * rode the first launch alone by. `asked` (--routes, under --gate) rides otherwise, for a run of some pairs.
+ */
+export function routesOf(input, firstWith, asked) {
+  if (asked !== undefined && asked !== null) {
+    if (!Object.hasOwn(ROUTES_ASKED, asked)) throw new Error(`--routes takes ${Object.keys(ROUTES_ASKED).join(', ')}, not ${asked}.`);
+    return [...ROUTES_ASKED[asked]];
+  }
+  return ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+}
+
 // ----------------------------------------------------------------------------------------------------------
 // The page.
 
@@ -448,7 +471,9 @@ function driver(input, { page, cdp }, grid, zonePct) {
       // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
       if (read !== null) focus.set(now.screen, now.controls, read);
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
-      if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+      // The page's own focus did not come to the control in a round of moves and one more: said with the screen
+      // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
+      if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}: on the screen ${now.screen.id}/${now.screen.moment} the focus stands on ${read ?? reckoned[0]} after ${moved} moves${read !== null ? ' (the page\'s own focus, read)' : ''}.`);
       await next();
       focus.move(now.screen, now.controls, 1);
     }
@@ -1288,15 +1313,17 @@ export async function main(a = args()) {
         if (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name)) continue;
         const dir = `${OUT}/${name}`;
         rmSync(at(dir), { recursive: true, force: true });
-        // PICK (the lead's ruling of the gate, 9:34 PM MT: "one route for each pair is enough (the first-time
-        // route); both routes if the time allows"): the gate plays the first-launch route alone; --routes both, or returning.
-        const routes = gate !== null
-          ? (a.routes === 'both' ? ['returning', 'first'] : a.routes === 'returning' ? ['returning'] : ['first'])
-          : ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+        // The gate rides what the proof rides: O2's routes (routesOf; the lead's ruling of Dec 3, 2026, 4:24 PM MT;
+        // his ruling of Dec 2, 9:34 PM MT, the first launch alone, is withdrawn). --routes rides otherwise under
+        // --gate, and what the gate is owed and was not ridden is a fault of the pair, below.
+        const owed = routesOf(input, [firstLaunchInput(window, inputs)]);
+        const routes = routesOf(input, firstWith, gate !== null ? a.routes : undefined);
         const result = { window: window.name, input, pass: true, routes: [], faults: [] };
         let opened = null;
         try {
           for (const routeName of routes) {
+           // Each route by itself: a route that fails leaves the pair's other route ridden and said.
+           try {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
@@ -1339,12 +1366,17 @@ export async function main(a = args()) {
             // when the run reached its results and the headless replay is equal, by a death as by a Clear; the
             // record's `end` and `cleared` say which.
             if (!again.equal || played.end === null) result.pass = false;
+           } catch (e) {
+            result.pass = false;
+            result.faults.push(`the ${routeName} route: ${String(e.message ?? e).split('\n')[0]}`);
+           }
           }
-        } catch (e) {
-          result.pass = false;
-          result.faults.push(String(e.message ?? e).split('\n')[0]);
         } finally {
           if (opened) await closePage(opened, result);
+        }
+        if (gate !== null) {
+          const notRidden = owed.filter((r) => !routes.includes(r));
+          if (notRidden.length) { result.pass = false; result.faults.push(`not ridden, and owed to the gate: the ${notRidden.join(' and the ')} route (--routes ${a.routes})`); }
         }
         if (!result.pass) failed++;
         results.push(result);
