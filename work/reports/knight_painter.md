@@ -1,5 +1,39 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 10 (T31's queue: the cast of `turnFrom` out, the sheet of turns made anew; the hurt's outline beside the plan's flash on the scene's rev 4; the lead's mail of 11:02 AM MT; branch agent/world-rider, main 34a176cf merged)
+
+Start: 2:32 AM MT (the lead's mail). Written at 11:34 AM MT, 542 minutes since the start, of which about 201 I stood still (5:23 to 6:12; 6:22 to 7:30; 8:22 to 9:13; 10:31 to 11:04, with nothing ordered; my mail of the pictures said 220, which was wrong). No take was made in this rev; takes stand at 8 made, 8 kept (mount 5 of 12, rider 3 of 12). Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- `src/world/rider/index.ts`: `momentOf` reads the contract's `turnFrom` (`src/contracts/world.ts`, on main since T31) by its name; the cast is out. `tests/world/rider/double-turn.test.ts` reads it the same way, and its test of the rows of turns on the scene's own item now runs.
+- The sheet of turns inside turns made anew on main 34a176cf with this branch's painter (the committed replay, same data set: true; the wide window): `assets-src/rider/proof/Dusk Knight - Rider turns inside turns tick by tick, own ride of la1-1-none-seed-0 steps 545 to 556 and 745 to 768 - 2160x1800.png`; the sheet of the tree before is taken out. Six steps a row; in the wide window the rules' tick is the step less 20 there (read from the page at steps 545, 745 and 768). Row 1: steps 545 to 550, ticks 525 to 530 (one turn alone, at step 546). Row 2: 551 to 556, ticks 531 to 536. Row 3: 745 to 750, ticks 725 to 730 (turns at 747 and 750). Row 4: 751 to 756, ticks 731 to 736 (turns at 753 and 756). Row 5: 757 to 762, ticks 737 to 742. Row 6: 763 to 768, ticks 743 to 748. Seen: each of the four turns starts where the one before stood; no jump of width in any row.
+- The hurt's outline beside the flash on the scene's rev 4, the same ticks as RIDER 9's still: `assets-src/rider/proof/Dusk Knight - Hurt outline beside the flash as it was, on SCENE 29 rev 4 with the flash of the plan, replay la1-1-none-seed-0 hit at step 4366 - 1920x1880.png`. Made on a scratch never pushed (e45d47be of this branch merged with SCENE 29 rev 4 bd06a9a4), the committed replay, same data set: true, the hit at step 4366 (rules' tick 4266; the one hit of the first 6,000 steps on this data), the wide window. Seen: the flash is white at ticks 0 and 2 and gone at tick 6; the scene lays no ring on the floor at the hit; the outline is gone on tick 30, by the scene's `endAt`. RIDER 9's still stays beside it (the tree of main f9595466, the flash of 0.2 s, the ring on the floor); it cannot be made anew, that ride's hits moved with the data.
+- `assets-src/rider/hurt-proof.py`: a label keeps a second set of pictures apart and says on the sheet which tree and ride it is; a bar's words wider than the sheet stop the script.
+
+### MEASURED
+
+- MEASURED, the whole test at b0545932 (this rev's code and pictures; the commit after it changes this report alone), in a thrown-away worktree of that sha after `npm run art`, niced, nothing of `public/assets/` committed: `npm test` (the plan's values check, `tsc --noEmit`, `vitest run`) exit 0: 596 files of 596 passed, 0 failed; 9,139 tests passed, 0 failed, 48 skipped, 15 todo; 11:17:59 to 11:33:55 AM MT. `npm run build` exit 0. The disk of this machine was nearly full: that worktree's checkout left `assets-src/` out and read it by a link to the clone's own `assets-src/`, the clone clean at b0545932, so the files are that sha's. The trial in a fresh clone is the judge.
+- MEASURED in the clone on e45d47be (the code of this rev): `npx vitest run tests/world/rider`: 6 files, 41 passed, 0 failed, 2 skipped (the two of `hurt.test.ts` that wait for the scene's `endAt` and the flag on main); the test of `double-turn.test.ts` on the scene's own item ran and passed; `npx tsc --noEmit` exit 0.
+- MEASURED, the rules' tick against the step in the wide window, read from the proof page's `level.json`: the step less 20 at steps 545, 745 and 768 (this branch on main 34a176cf); the step less 100 at steps 4366, 4396 and 4402 (the scratch with SCENE 29 rev 4).
+- MEASURED by a scan of the first 6,000 steps of the committed replay on this tree, the wide window: one hit, at step 4366; runs of turns 3 ticks apart at steps 747 to 756, 3789 to 3798 and 5572 to 5602.
+- Both pictures seen at their full size before they were kept; no letter or number stands in the game's own picture, the words are on the bars of the sheets.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- The hurt's outline on the scene's rev 4: while the flash stands the pale line round the white shape still reads as a fatter flash (one thing reads as another); from the flash's end to the safety's end it reads as a line round him. Ticks 12 to 24 of this hit are crowded with bodies. A yellow ring at his hooves at ticks 29 and 30 stands in both rows: another effect of the scene's, not the hit's; I did not trace which.
+- The turns: through four turns 3 ticks apart he is a narrow sliver at steps 749, 750, 755 and 756 and reads as a flicker (flicker or pop); it is the plan's flip under a stick thrown to and fro, and no jump.
+
+### NOT DONE
+
+- The steady form (Reduce Motion) in a picture: the scratch held the scene's flag and not the sheets' word for it (WORLD 8 a65f43b9 is not on main). The stopgap of RIDER 9 stands until both are on main; then the cast of `world.FLAG` in `momentOf` goes.
+- The outline after a hit of the lord's on a ride (no lord in the sample).
+- Brandon's held items stand as they were (cape pair, stop strip, death moment, the hit's white shape, MO1-1, the pale lance).
+
+### QUESTIONS
+
+- None.
+
 ## Dec 3, 2026, RIDER 9 (rule 7 of addendum 012: the hurt's outline on the knight's own picture; the lead's mails of 9:30 and 9:41 AM MT; branch agent/world-rider, main 261d92f5 merged)
 
 Start: 2:32 AM MT (the lead's mail). Written at 10:21 AM MT, 469 minutes since the start, of which about 169 I stood still (5:23 to 6:12; 6:22 to 7:30; 8:22 to 9:13, with nothing ordered). No take was made in this rev; takes stand at 8 made, 8 kept (mount 5 of 12, rider 3 of 12). Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
