@@ -114,7 +114,7 @@
     }
   },
   "dataSetHash": "4a28d47863b9e3f22232c488f4bec45fb0ef05a4069b71096cca3ff3858a94b8",
-  "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
+  "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
     "catalogue.json": "012100ca98f590c2006769311ddac383e389f147d0f6cfbb287bae843c44631f",
@@ -183,7 +183,7 @@
     "views.json": "23110d7a6d2aac67d6cbb2b7f4321422addfbaa53ff895f7fdd22078808bb324",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
-  "indexTsSha256": "d35bf24309f3ecd13b35e9b599597b1054c6ffeb30304d22a2ff3db8cbd8e831",
+  "indexTsSha256": "7cf47989b8f996633c3db3b3a6582622e9bc379945b18f77f75783c69e6d99dd",
   "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
   "notRead": [],
   "planCommit": "540d55cd",
@@ -472,5 +472,24 @@
       "bytes": 14624,
       "sha256": "2bbf61356450cb7e4198609d829deead06c0f0fdbe65e9725a0cfe60a61fb851"
     }
+  },
+  "typedModulesSha256": {
+    "boss-cards.ts": "63f6a57c7a19bb1d76c6d918d54244ab32d5358c5c701f3aa7c504ab22d9ee42",
+    "catalogue.ts": "4dfb8191e1997283c5956f43609b76a7e789e5dda0e098ca05bb26caf06e3d55",
+    "enemy-card-measures.ts": "7f9f4d9bd863c02b4334043dd1197e57ba7b027a80f50976c13d6b563d1a2051",
+    "enemy-cards.ts": "d3d8dd8afb0559f3967357aa7c7a89e663a9b6bf5744e096acc0ff2f8b7164e3",
+    "first-run.ts": "1742d3ce9ffca4df44542a11d9f8c6b0ac38e155a7ff0e8fbdc0a7963e9e981c",
+    "kit-cards.ts": "67bd09b62aeeb0b36997a053b3205fb0a4927d1d18ba7002b5a1fa8547399d6c",
+    "levels.ts": "decc35bcaf94059735d0ae62521135ee647c850686e0f80a3b46e90520264cf8",
+    "manifest.ts": "7ce7dda8a9bb1b80b592b1f9819575bcd11eb4b19bca30f2401964a10125c5b2",
+    "plan-tables.ts": "ed0a713fe1d53c3fbfb913aa54200dce5737f8638e51b0e1f133a87de424dc4b",
+    "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
+    "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
+    "settings.ts": "7d9c2ee8961a7b698703a73c7eb33bf18971c25018a7efe041a0467fa3299d59",
+    "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
+    "text.ts": "05aa46ee807ce4f72409ad36687297dcdeafc3a6e3bfa61a25049f0e84d9a3ab",
+    "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
+    "views.ts": "96345b7bf3f8a37e0b5cf67bdaa3fe42e95879b4233a743c41defea85d3cdb34",
+    "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"
   }
 }

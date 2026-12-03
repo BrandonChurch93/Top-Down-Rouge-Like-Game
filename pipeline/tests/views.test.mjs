@@ -206,8 +206,9 @@ test('relics: one row for every setting of the relics, keyed by the setting\'s n
   }
 });
 
-test('plan tables: index.ts imports every file of src/data/plan-tables, so no test opens them by path', () => {
-  const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8');
+test('plan tables: the module plan-tables.ts imports every file of src/data/plan-tables, and index.ts gives its names, so no test opens them by path', () => {
+  assert.ok(fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8').includes("export * from './plan-tables';"));
+  const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables.ts'), 'utf8');
   const files = fs.readdirSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables'));
   assert.ok(files.length > 0);
   for (const f of files) assert.ok(index.includes(`from './plan-tables/${f}';`), f);

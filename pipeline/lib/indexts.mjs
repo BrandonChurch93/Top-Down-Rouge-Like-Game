@@ -1,9 +1,11 @@
-// Makes src/data/index.ts: typed access for the game code. Needs resolveJsonModule.
+// Makes the typed access for the game code: one small module per data file (src/data/settings.ts, views.ts,
+// kit-cards.ts ...), and src/data/index.ts, which gives every name of every module again under the same name.
+// A page that imports one module carries that module's data file only. Needs resolveJsonModule.
 import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-export function makeIndexTs({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -317,4 +319,84 @@ export function planTable(name: PlanTableName): PlanTableFile { return planTable
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;
 export const PLAN_COMMIT: string = manifestJson.planCommit;
 `;
+}
+
+// Where each part of the typed access goes: [the words a line of the text opens with, the module]. A part
+// runs from its line to the next part's line. A module may have several parts; they keep their order.
+const PARTS = [
+  ['export type SettingKind =', 'settings'],
+  ['export type TextKey =', 'text'],
+  ['export type SoundCueId =', 'sound'],
+  ['/** A cell of a plan table:', 'types'],
+  ['/** One need of the first playable run:', 'first-run'],
+  ['export interface RosterField ', 'rosters'],
+  ['/** What the first playable run needs', 'first-run'],
+  ['/** The regular enemies and named elites', 'rosters'],
+  ['export interface Fight ', 'levels'],
+  ['export interface BossCard ', 'boss-cards'],
+  ['export interface LandLevels ', 'levels'],
+  ['/** The boss and giant cards of every land', 'boss-cards'],
+  ['export interface CardField ', 'types'],
+  ['export interface EnemyCard ', 'enemy-cards'],
+  ['export interface CatalogueGroup ', 'catalogue'],
+  ['export interface WeaponData ', 'weapons'],
+  ['// The views: values the settings hold only as text', 'views'],
+  ['// The kit cards of the bosses file', 'kit-cards'],
+  ['/** A measure named by the plan\'s words beside it', 'types'],
+  ['export interface KitCardField ', 'kit-cards'],
+  ['/** The named measures of the enemy cards, by the card\'s heading', 'enemy-card-measures'],
+  ['// The relics, keyed by their setting names', 'relics'],
+  ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
+  ['/** The hash of the whole data set.', 'manifest'],
+];
+const HEAD = '// MADE BY pipeline/data.mjs from the plan. Never edit by hand: run "node pipeline/data.mjs".';
+
+/** The modules of the typed access and index.ts: { '<name>.ts': text }. */
+export function makeIndexTs(opt) {
+  const lines = wholeText(opt).split('\n');
+  const first = lines.findIndex((l) => l.startsWith(PARTS[0][0]));
+  const jsonImports = lines.slice(0, first).filter((l) => /^import \w+ from '\.\/.*\.json';$/.test(l));
+  const bodies = new Map(), order = [];
+  let at = null, next = 0;
+  for (let i = first; i < lines.length; i++) {
+    if (next < PARTS.length && lines[i].startsWith(PARTS[next][0])) {
+      at = PARTS[next][1]; next++;
+      if (!bodies.has(at)) { bodies.set(at, []); order.push(at); } else bodies.get(at).push('');
+    } else if (PARTS.slice(next + 1).some(([w]) => lines[i].startsWith(w))) throw new Error(`index.ts: the part "${PARTS[next][0]}" is not where the list of parts says`);
+    bodies.get(at).push(lines[i]);
+  }
+  if (next !== PARTS.length) throw new Error(`index.ts: no line opens with "${PARTS[next][0]}"`);
+  // A constant read at the top of a module (a part of a data file, a list of names) is marked as having no
+  // effect, so a bundler drops the module and its data file when a page uses none of its names: without the
+  // mark the read itself counts as an effect and "import { settingNumber } from index" carries every file.
+  const pure = (l) => {
+    const m = /^(export const \w+(?:: [\w<>\[\], |]+)? = )(.*);$/.exec(l);
+    return m && /[.(]/.test(m[2]) ? `${m[1]}/* @__PURE__ */ (() => ${m[2]})();` : l;
+  };
+  const text = Object.fromEntries(order.map((m) => [m, bodies.get(m).map(pure).join('\n').replace(/\n+$/, '') + '\n']));
+  // The types a module gives, so another module can name them (a type import carries no data).
+  const typesOf = Object.fromEntries(order.map((m) => [m, [...text[m].matchAll(/^export (?:type|interface) (\w+)/gm)].map((x) => x[1])]));
+  const used = new Set();
+  const files = {};
+  for (const m of order) {
+    const head = [HEAD];
+    const mine = jsonImports.filter((l) => new RegExp(`\\b${/^import (\w+) /.exec(l)[1]}\\b`).test(text[m]));
+    for (const l of mine) { if (used.has(l)) throw new Error(`index.ts: two modules import ${l}`); used.add(l); head.push(l); }
+    for (const other of order) {
+      if (other === m) continue;
+      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(text[m])).sort(cmp);
+      if (names.length) head.push(`import type { ${names.join(', ')} } from './${other}';`);
+    }
+    files[`${m}.ts`] = `${head.join('\n')}\n\n${text[m]}`;
+  }
+  const left = jsonImports.filter((l) => !used.has(l));
+  if (left.length) throw new Error(`index.ts: no module uses ${left.join(' ')}`);
+  files['index.ts'] = `${HEAD}
+// Typed access to the made data: every name of every module of this folder, under the same name.
+// A page that needs one data file imports that module (./settings, ./views, ./kit-cards ...) and carries
+// no other file. The provenance (plan file and line of every value) is in ./provenance/ and is imported
+// by no module, so the shipped game need not carry it.
+${order.map((m) => `export * from './${m}';`).join('\n')}
+`;
+  return files;
 }
