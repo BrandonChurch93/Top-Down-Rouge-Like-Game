@@ -20,6 +20,8 @@ export const WALK_TOOK_MS = {
   textSizeEveryElement: 1_381,
   /** compose-dead: every word of a dead state and every `as_label` child. */
   deadWords: 1_276,
+  /** compose-fade: every carried file, with a fade and with none (the greatest of three taken alone beside a whole test of another tree, 2:43 to 2:45 PM MT). */
+  fadeEveryFile: 4_552,
   /** compose-frame: each window of the page frame shows its picture at the picture's own size. */
   frameWindows: 1_004,
   /** compose-icon: the icon rides on its word. */
@@ -42,6 +44,8 @@ export const WALK_TOOK_MS = {
   scrollBarMouse: 999,
   /** compose-scroll-bar: a list told to carry no bar draws none. */
   scrollBarNone: 1_228,
+  /** compose-stepper: every stepper of every carried file (the greater of two taken alone beside a whole test of another tree, 2:36 and 2:38 PM MT). */
+  stepperEveryFile: 2_622,
   /** compose-treatment: a word the breaker breaks is told its lines. */
   treatmentLinesTold: 3_806,
   /** compose-treatment: each word names the treatment its file asks. */
