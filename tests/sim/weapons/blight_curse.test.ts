@@ -350,17 +350,19 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     expect((fx.slot.own['threads'] as unknown[]).length).toBe(maxThreads);
   });
 
-  it('a cursed boss bursts as it loses each boss_kill_proc_every_share of its health (D14); the burst strikes a foe beside it', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    // One strike of the cast takes the boss past a step or more of its health.
-    const boss = body(fx, reach / 4, damage(r) / settingNumber('boss_kill_proc_every_share'), 'boss');
-    const beside = still(fx, reach / 4 + range / 2, 0);
-    cast(fx, r);
-    expect(boss.gone).toBe(false);
-    const burst = fx.hits.filter((h) => isBurst(r, h));
-    expect(burst.length).toBeGreaterThan(0);
-    expect(burst.every((h) => h.enemyId === beside.id)).toBe(true);
-  });
+  for (const form of ['boss', 'giant'] as const) {
+    it(`a cursed ${form} bursts as it loses each boss_kill_proc_every_share of its health (D14; a giant as a boss, ENEMIES-bosses.md l.601); the burst strikes a foe beside it`, () => {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      // One strike of the cast takes the boss past a step or more of its health.
+      const boss = body(fx, reach / 4, damage(r) / settingNumber('boss_kill_proc_every_share'), form);
+      const beside = still(fx, reach / 4 + range / 2, 0);
+      cast(fx, r);
+      expect(boss.gone).toBe(false);
+      const burst = fx.hits.filter((h) => isBurst(r, h));
+      expect(burst.length).toBeGreaterThan(0);
+      expect(burst.every((h) => h.enemyId === beside.id)).toBe(true);
+    });
+  }
 
   it('on a lone boss a burst adds nothing: the cast deals its strike and the lone share of it', () => {
     const fx = weaponFixture(ID, r.rank, r.form);

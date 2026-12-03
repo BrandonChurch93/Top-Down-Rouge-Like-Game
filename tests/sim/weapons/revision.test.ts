@@ -8,7 +8,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { stepSeconds, stubField } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, FieldModule } from '../../../src/sim/contract/index';
 import { ALWAYS_OPEN } from '../../../src/sim/cards/pool';
-import { bossSteps, killEffects } from '../../../src/sim/weapons/frame';
+import { bossSteps, killEffects, stepped } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { run, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
@@ -147,34 +147,56 @@ describe('field.hitProp: a hit\'s shape that reaches a breakable prop (the contr
   });
 });
 
-describe('the one count of a boss\'s kill effects (D14, boss_kill_proc_every_share)', () => {
+describe('the one count of a boss\'s kill effects (D14, boss_kill_proc_every_share), a giant as a boss (ENEMIES-bosses.md l.601, l.175)', () => {
   const share = settingNumber('boss_kill_proc_every_share');
   const all = Math.floor(1 / share);
 
-  it('a boss at full health has lost no step, a dead boss all of them, and a step is counted only when whole', () => {
-    const fx = quiet();
-    const boss = behind(fx, 'boss');
-    expect(bossSteps(boss)).toBe(0);
-    expect(bossSteps(boss, 0)).toBe(all);
-    expect(bossSteps(boss, boss.maxHp * (1 - share / 2))).toBe(0);
-    expect(bossSteps(boss, boss.maxHp * (1 - share - share / 2))).toBe(1);
-  });
+  for (const form of ['boss', 'giant'] as const) {
+    it(`a ${form} of the boss module's is counted by steps`, () => {
+      const fx = quiet();
+      const body = behind(fx, form);
+      expect(body.owner).toBe('boss');
+      expect(stepped(body)).toBe(true);
+    });
 
-  it('a loss of health sets off one kill effect for each step it went past; the boss\'s death is the last step, not one more', () => {
-    const fx = quiet();
-    const boss = behind(fx, 'boss');
-    const full = boss.maxHp;
-    boss.hp = full * (1 - share * 2 - share / 2);
-    expect(killEffects(boss, full, false)).toBe(2);
-    const before = boss.hp;
-    boss.hp = 0;
-    expect(killEffects(boss, before, true)).toBe(all - 2);
-  });
+    it(`a ${form} at full health has lost no step, a dead one all of them, and a step is counted only when whole`, () => {
+      const fx = quiet();
+      const body = behind(fx, form);
+      expect(bossSteps(body)).toBe(0);
+      expect(bossSteps(body, 0)).toBe(all);
+      expect(bossSteps(body, body.maxHp * (1 - share / 2))).toBe(0);
+      expect(bossSteps(body, body.maxHp * (1 - share - share / 2))).toBe(1);
+    });
+
+    it(`a loss of health sets off one kill effect for each step it went past; the ${form}'s death is the last step, not one more`, () => {
+      const fx = quiet();
+      const body = behind(fx, form);
+      const full = body.maxHp;
+      body.hp = full * (1 - share * 2 - share / 2);
+      expect(killEffects(body, full, false)).toBe(2);
+      const before = body.hp;
+      body.hp = 0;
+      expect(killEffects(body, before, true)).toBe(all - 2);
+    });
+
+    it(`a body of form ${form} that the boss module does not own is counted as any other body: once, at its death`, () => {
+      const fx = quiet();
+      const body = behind(fx, form);
+      body.owner = 'enemies';
+      expect(stepped(body)).toBe(false);
+      const full = body.maxHp;
+      body.hp = full * share;
+      expect(killEffects(body, full, false)).toBe(0);
+      body.hp = 0;
+      expect(killEffects(body, full * share, true)).toBe(1);
+    });
+  }
 
   it('any other body sets off one kill effect when it is killed and none before', () => {
     const fx = quiet();
-    for (const form of ['regular', 'elite', 'giant'] as const) {
+    for (const form of ['regular', 'elite', 'namedElite', 'helper'] as const) {
       const e = behind(fx, form);
+      expect(stepped(e)).toBe(false);
       const full = e.maxHp;
       e.hp = full * share;
       expect(killEffects(e, full, false)).toBe(0);

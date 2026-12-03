@@ -210,25 +210,60 @@ function rider(it: DrawItem, s: PartSink): void {
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
   s.add('edge', it.x, it.y + r * RATIO.shadowDrop, half * RATIO.riderMark, half * RATIO.riderMark * RATIO.shadowY, 0, COLOUR.riderMark, ALPHA.riderMark * a);
-  // The mount, one L from rump to muzzle (the plan's measure, BALANCE-feel.md l.19): the barrel from the
-  // rump forward, the neck, the head ending at the muzzle; four legs and a tail. Each mass on a dark rim.
-  const barrelX = it.x - f * half * 0.25;
-  const headX = it.x + f * half * 0.74;
-  const headY = it.y - r * 0.75;
-  for (const leg of [-0.85, -0.45, 0.15, 0.45]) s.add('box', it.x + f * leg * half, it.y + r * 0.7, r * 0.26, r * 0.9, 0, dark, a);
-  s.add('tri', it.x - f * half * 1.0, it.y - r * 0.05, -f * half * 0.5, r * 0.6, f * 0.5, dark, a);
-  rim(s, barrelX, it.y, half * 0.75, r * 0.85, r * 0.6, a);
-  rim(s, headX, headY, half * 0.26, r * 0.4, r * 0.6, a);
-  s.add('disc', barrelX, it.y, half * 0.75, r * 0.85, 0, horse, a);
-  s.add('box', it.x + f * half * 0.5, it.y - r * 0.5, r * 0.75, r * 1.1, f * 0.7, horse, a);
-  s.add('disc', headX, headY, half * 0.26, r * 0.4, 0, horse, a);
-  // The knight: a cape behind, a body, a helm, a lance held forward.
-  rim(s, it.x - f * r * 0.1, it.y - r * 1.2, r * 0.7, r * 0.85, r * 0.6, a);
-  rim(s, it.x, it.y - r * 2.2, r * 0.5, r * 0.5, r * 0.6, a);
-  s.add('tri', it.x - f * r * 1.0, it.y - r * 1.1, -f * r * 1.5, r * 1.3, 0, flash ? COLOUR.flash : COLOUR.cape, a);
-  s.add('disc', it.x - f * r * 0.1, it.y - r * 1.2, r * 0.7, r * 0.85, 0, steel, a);
-  s.add('disc', it.x, it.y - r * 2.2, r * 0.5, r * 0.5, 0, steel, a);
-  s.add('box', it.x + f * half * 0.9, it.y - r * 1.2, half * 2.2, r * 0.16, -f * 0.12, COLOUR.lance, a);
+  // The mount, one L from rump to muzzle (the plan's measure, BALANCE-feel.md l.19), seen from the side so
+  // that it reads as a horse when small: a long barrel from the rump forward, a neck that rises, a head
+  // that ends at the muzzle, an ear, a mane, a tail, and four legs apart, each with a hoof. Every mass and
+  // every leg lies on a dark rim, so the whole outline holds against the ground and a crowd.
+  const edge = r * RATIO.rim;
+  const barrelX = it.x - f * half * 0.4;
+  const barrelRx = half * 0.6;
+  const barrelRy = r * 0.62;
+  const headX = it.x + f * half * 0.7;
+  const headY = it.y - r * 1.2;
+  const headRx = half * 0.3;
+  const headRy = r * 0.36;
+  // The neck: from the barrel's fore end up to the head.
+  const neckFromX = it.x + f * half * 0.05;
+  const neckFromY = it.y - r * 0.2;
+  const neckToX = it.x + f * half * 0.55;
+  const neckToY = it.y - r * 1.05;
+  const neckX = (neckFromX + neckToX) / 2;
+  const neckY = (neckFromY + neckToY) / 2;
+  const neckLong = Math.hypot(neckToX - neckFromX, neckToY - neckFromY) + r * 0.3;
+  const neckWide = r * 0.62;
+  const neckTurn = Math.atan2(neckToX - neckFromX, neckFromY - neckToY);
+  // The tail, behind the rump.
+  s.add('box', it.x - f * half * 1.08, it.y + r * 0.25, r * 0.3 + edge, r * 1.0 + edge, f * 0.35, COLOUR.rim, a);
+  s.add('box', it.x - f * half * 1.08, it.y + r * 0.25, r * 0.3, r * 1.0, f * 0.35, dark, a);
+  // Four legs: the far pair darker and a little back, the near pair in the coat's colour.
+  const legTall = r * 1.15;
+  const legWide = r * 0.24;
+  const legY = it.y + r * 0.95;
+  for (const [at, near] of [[-0.62, false], [0.02, false], [-0.86, true], [-0.16, true]] as const) {
+    const x = it.x + f * at * half;
+    s.add('box', x, legY, legWide + edge, legTall + edge, 0, COLOUR.rim, a);
+    s.add('box', x, legY, legWide, legTall, 0, near ? horse : dark, a);
+    s.add('box', x, legY + legTall / 2 - r * 0.1, legWide, r * 0.2, 0, COLOUR.rim, a);
+  }
+  rim(s, barrelX, it.y, barrelRx, barrelRy, r * 0.6, a);
+  s.add('box', neckX, neckY, neckWide + edge, neckLong + edge, neckTurn, COLOUR.rim, a);
+  rim(s, headX, headY, headRx, headRy, r * 0.6, a);
+  s.add('tri', headX - f * headRx * 0.55, headY - headRy * 1.15, r * 0.5, r * 0.34, -Math.PI / 2, COLOUR.rim, a);
+  s.add('disc', barrelX, it.y, barrelRx, barrelRy, 0, horse, a);
+  s.add('box', neckX, neckY, neckWide, neckLong, neckTurn, horse, a);
+  // The mane, along the neck's back.
+  s.add('box', neckX - f * neckWide * 0.42, neckY - r * 0.12, neckWide * 0.3, neckLong * 0.8, neckTurn, dark, a);
+  s.add('disc', headX, headY, headRx, headRy, 0, horse, a);
+  s.add('tri', headX - f * headRx * 0.55, headY - headRy * 1.1, r * 0.34, r * 0.2, -Math.PI / 2, horse, a);
+  s.add('disc', headX + f * headRx * 0.1, headY - headRy * 0.2, r * 0.07, r * 0.07, 0, COLOUR.rim, a);
+  // The knight, seated on the barrel behind the neck: a cape behind, a body, a helm, a lance held forward.
+  const seatX = it.x - f * half * 0.3;
+  rim(s, seatX, it.y - r * 1.15, r * 0.6, r * 0.8, r * 0.6, a);
+  rim(s, seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, r * 0.6, a);
+  s.add('tri', seatX - f * r * 0.85, it.y - r * 1.05, -f * r * 1.3, r * 1.2, 0, flash ? COLOUR.flash : COLOUR.cape, a);
+  s.add('disc', seatX, it.y - r * 1.15, r * 0.6, r * 0.8, 0, steel, a);
+  s.add('disc', seatX + f * r * 0.08, it.y - r * 2.1, r * 0.45, r * 0.45, 0, steel, a);
+  s.add('box', it.x + f * half * 0.75, it.y - r * 0.85, half * 2.4, r * 0.14, -f * 0.1, COLOUR.lance, a);
 }
 
 // ---------------------------------------------------------------------------------------------------
