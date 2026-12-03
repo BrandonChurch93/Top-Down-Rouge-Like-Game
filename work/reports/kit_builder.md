@@ -12,6 +12,13 @@ Takes made: 2. Takes kept: 0. Nothing new was generated. Holds main 4d7e88cd (T2
 - MEASURED with the kit written: `tests/doorways/rights.test.ts` 5 passed (red before by the face with no licence beside it, as the sheets' agent found); `npm run build` exit 1 on the text's two outside addresses, which the tools' rev BUILD LICENCE is ordered to let be; without the kit written the build is as before.
 - `npm run marks`, MEASURED in a scratch tree with the tools' MARKS KIT c80eb0c4 (agent/gate 29a78c95) and the kit written: PASS, 0 faults, 56 files under public/assets traced. The licence's frame in `public/assets/ui/pack.json` names no original, because marks takes only a picture or a typeface for one (with a `from` it gave 2 faults that no row could cure): marks therefore prints it as "made by code: register". What it truly is, a byte copy of a text, stands in pack.json `texts` (source and sha256) and in `assets-src/ui-kit/made/part.json`, and the kit's test holds the bytes. ASKED of the lead: a row for the tools' agent so that marks knows a licence text beside a font as a text original by its sha256; then the frame names it.
 
+### MEASURED on 8ef541d5 (the rev before this report's lines), Dec 3, 2026, 5:15 to 5:27 AM MT
+
+- `npm test`: exit 0; 348 test files passed, 0 failed, 0 skipped; 4,668 tests passed, 0 failed, 91 skipped, 11 todo; tsc inside it, no error.
+- `npm run build`, the kit not written (as the branch is committed): exit 0; 703 files, 18,557,122 bytes.
+- In a scratch tree pushed nowhere (this rev with agent/gate, which holds the tools' BUILD LICENCE b8208bd2 and MARKS KIT c80eb0c4), the kit written: `npm run build` exit 0 ("2 in assets/ui/fonts/OFL.txt", let be as a licence beside a font; 0 other outside addresses); `npm run marks` PASS; `tests/doorways/rights.test.ts` and `tests/world/kit`, 22 passed.
+- `npm run art -- --check`: not run again; red on this branch alone until the sheets' agent packs the part `ui-kit` (as said under KIT FIELD).
+
 ### The three screens on PAINT 2
 
 - Stills drawn Dec 3, 2026, 5:08 to 5:09 AM MT on a local tree pushed nowhere: `agent/world-kit` 7082323a with `origin/agent/screens-3` 468fd424 (PAINT 2 51a3cca7 and after). MEASURED: 80 stills, the kit's 51 files answered in each of the four windows. The twelve sheets `assets-src/ui-kit/proof/Dusk Knight - kit painted, ... .png` are made anew from them.
