@@ -17,15 +17,47 @@ const walk = (dir, out = []) => {
 };
 const rel = (p) => path.relative(DATA, p).split(path.sep).join('/');
 
-test('no file that src/data/index.ts imports holds an outside address, and index.ts imports no provenance', () => {
+test('no file that src/data/index.ts imports, itself or through its modules, holds an outside address, and none imports the provenance', () => {
+  const seen = new Set(), data = [];
+  const follow = (name) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const text = fs.readFileSync(path.join(DATA, name), 'utf8');
+    assert.ok(!ADDRESS.test(text), `${name} holds an outside address`);
+    if (!name.endsWith('.ts')) { data.push(name); return; }
+    for (const m of text.matchAll(/from '\.\/([^']+)'/g)) {
+      assert.ok(!m[1].startsWith('provenance/'), `${name} imports ${m[1]}`);
+      follow(m[1].endsWith('.json') ? m[1] : `${m[1]}.ts`);
+    }
+  };
+  follow('index.ts');
+  assert.ok(data.length > 0);
+  const made = walk(DATA).map(rel).filter((n) => n.endsWith('.json') && !n.startsWith('provenance/') && !n.startsWith('ui/'));
+  for (const n of made) assert.ok(seen.has(n), `${n} is a data file no module imports`);
+});
+
+test('the typed access: index.ts only gives the modules\' names again; a module imports its own data and, of another module, types only; no name stands twice', () => {
   const index = fs.readFileSync(path.join(DATA, 'index.ts'), 'utf8');
-  assert.ok(!ADDRESS.test(index), 'index.ts holds an outside address');
-  const imports = [...index.matchAll(/from '(\.\/[^']+)'/g)].map((m) => m[1]);
-  assert.ok(imports.length > 0);
-  for (const i of imports) {
-    assert.ok(!i.startsWith('./provenance/'), `index.ts imports ${i}`);
-    assert.ok(!ADDRESS.test(fs.readFileSync(path.join(DATA, i), 'utf8')), `${i} holds an outside address`);
+  const code = index.split('\n').filter((l) => l.trim() && !l.startsWith('//'));
+  assert.ok(code.length > 0 && code.every((l) => /^export \* from '\.\/[a-z-]+';$/.test(l)), 'index.ts holds more than export * lines');
+  const modules = code.map((l) => /'\.\/([a-z-]+)'/.exec(l)[1]);
+  assert.deepEqual([...modules].sort(), fs.readdirSync(DATA).filter((n) => n.endsWith('.ts') && n !== 'index.ts').map((n) => n.replace(/\.ts$/, '')).sort());
+  const names = new Map(), jsonOf = new Map();
+  for (const m of modules) {
+    const text = fs.readFileSync(path.join(DATA, `${m}.ts`), 'utf8');
+    for (const l of text.split('\n').filter((x) => /^import /.test(x))) {
+      const json = /^import \w+ from '\.\/([^']+\.json)';$/.exec(l);
+      if (json) { assert.ok(!jsonOf.has(json[1]), `${json[1]} is imported by ${jsonOf.get(json[1])} and ${m}`); jsonOf.set(json[1], m); continue; }
+      assert.ok(/^import type \{ [\w, ]+ \} from '\.\/[a-z-]+';$/.test(l), `${m}.ts: "${l}" is no import of its own data and no import of types`);
+    }
+    for (const x of text.matchAll(/^export (?:const|function|type|interface|class) (\w+)/gm)) {
+      assert.ok(!names.has(x[1]), `${x[1]} stands in ${names.get(x[1])} and ${m}`);
+      names.set(x[1], m);
+    }
   }
+  assert.ok(names.size > 0);
+  const manifest = JSON.parse(fs.readFileSync(path.join(DATA, 'MANIFEST.json'), 'utf8'));
+  assert.deepEqual(Object.keys(manifest.typedModulesSha256).sort(), modules.map((m) => `${m}.ts`).sort());
 });
 
 test('no made file of src/data/ outside provenance/ holds an outside address', () => {
