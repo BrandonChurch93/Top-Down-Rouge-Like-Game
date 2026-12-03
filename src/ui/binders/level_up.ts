@@ -36,26 +36,36 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
 /** The place of a box's top among its four numbers. */
 const Y = 1;
 
-/** The share of its size a glyph of the stand-in face is wide, on average: only to tell how many lines a description takes. */
-const GLYPH_SHARE = 1 / 2;
+/**
+ * The share of its size a glyph of the stand-in face is wide, on average: only to tell how many lines a
+ * description takes, so the lines under it stand clear of it. Not a value of the game.
+ */
+const GLYPH_SHARE = 9 / 20;
+
+/** What the hand's file tells of a body: the height of one stat line and the lines a description may take, from any card that carries one. */
+interface BodyForm { statHeight: number | undefined; descLines: number | undefined }
 
 /**
  * The body of a card: the sample's lines are the pattern (where they stand, how they are set), the card's own
- * lines are the content, one under the other from where the sample's first line stands.
+ * lines are the content, one under the other from where the sample's first line stands. Returns how far the
+ * card's lines end under the sample's (0 where they do not).
  */
-function bindBody(card: LayoutElement, body: LayoutElement[], lines: Line[], statHeight: number | undefined): void {
+function bindBody(card: LayoutElement, body: LayoutElement[], lines: Line[], form: BodyForm): number {
   const slots = [...body].sort((a, b) => (a.box?.[1] ?? 0) - (b.box?.[1] ?? 0));
   const first = slots[0];
-  if (first?.box === undefined) return;
+  if (first?.box === undefined) return 0;
   const [x, top, width] = first.box as [number, number, number, number];
-  const lineH = statHeight ?? slots.find((s) => / stat \d+$/.test(s.name))?.box?.[3] ?? first.box[3]!;
+  const lineH = form.statHeight ?? slots.find((s) => / stat \d+$/.test(s.name))?.box?.[3] ?? first.box[3]!;
+  const sampleEnd = Math.max(...slots.map((s) => (s.box?.[1] ?? 0) + (s.box?.[3] ?? 0)));
   let y = top;
   const made = lines.map((line, i) => {
     const isDesc = !line.key.startsWith('card.stat.') && Object.keys(line.vars).length === 0 || line.key.startsWith('run.card.fallback_');
     const pattern = slots.find((s) => isDesc === / description$/.test(s.name)) ?? first;
     const copy = structuredClone(pattern);
-    const takes = isDesc && i < lines.length - 1 ? Math.min(copy.lines ?? 1, Math.max(1, Math.ceil(words(line.key, line.vars).length * (copy.size ?? 0) * GLYPH_SHARE / width))) : 1;
-    const h = isDesc && i === lines.length - 1 ? pattern.box?.[3] ?? lineH : lineH * takes;
+    if (isDesc) copy.lines = form.descLines ?? copy.lines ?? 1;
+    const takes = isDesc ? Math.min(copy.lines ?? 1, Math.max(1, Math.ceil(words(line.key, line.vars).length * (copy.size ?? 0) * GLYPH_SHARE / width))) : 1;
+    // A description that stands alone has the whole room of the sample's lines.
+    const h = isDesc && lines.length === 1 ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
     copy.box = [x, y, width, h];
     copy.name = `${card.name} line ${i + 1}`;
     copy.text_key = line.key;
@@ -65,12 +75,17 @@ function bindBody(card: LayoutElement, body: LayoutElement[], lines: Line[], sta
     return copy;
   });
   card.children = [...kids(card).filter((k) => !slots.includes(k)), ...made];
+  return Math.max(0, y - sampleEnd);
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, statHeight: number | undefined): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: BodyForm): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
-  bindBody(card, p.body, bodyLines(c.kind, c.item, c.rank, land), statHeight);
+  const under = bindBody(card, p.body, bodyLines(c.kind, c.item, c.rank, land), form);
+  // Where the feet stand under the body (not beside it) and the card's lines end lower than the sample's, the rule and the feet go down with them.
+  const bodyX = p.body[0]?.box?.[0];
+  const below = under > 0 && bodyX !== undefined && p['footRule']?.box !== undefined && p['footRule'].box[0]! + p['footRule'].box[2]! > bodyX && p['footRule'].box[0]! <= bodyX + (p.body[0]!.box![2] ?? 0);
+  if (below) for (const el of [p['footRule']!, ...p.feet, ...p.pictures]) if (el.box !== undefined) el.box = el.box.map((v, i) => (i === Y ? v + under : v));
   // The feet: the partner line where the plan gives one. The mount's line ("Your mount gains {stage}") is not
   // told by the rules' state for a card not yet picked: it is taken off, not shown as the sample's.
   const partner = partnerLine(c.kind, c.item);
@@ -134,9 +149,10 @@ function bindHand(elements: LayoutElement[], { state }: BindContext & { state: N
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   const cards = [...each(elements)].filter(isCard);
-  // The height of one stat line on this shape, from any card of the file that carries one.
-  const statHeight = cards.flatMap((el) => kids(el)).find((k) => / stat \d+$/.test(k.name))?.box?.[3];
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, statHeight); });
+  // The form of a body on this shape, from any card of the file that carries it.
+  const parts = cards.flatMap((el) => kids(el));
+  const form: BodyForm = { statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[3], descLines: parts.find((k) => / description$/.test(k.name))?.lines };
+  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -158,7 +174,7 @@ function bindBanish(elements: LayoutElement[], { state }: BindContext & { state:
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, kids(card).find((k) => / stat \d+$/.test(k.name))?.box?.[3]);
+  if (card) bindCard(card, c, state.meta.level.land, { statHeight: kids(card).find((k) => / stat \d+$/.test(k.name))?.box?.[3], descLines: kids(card).find((k) => / description$/.test(k.name))?.lines });
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
