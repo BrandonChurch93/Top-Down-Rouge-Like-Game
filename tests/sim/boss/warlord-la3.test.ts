@@ -5,9 +5,8 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Captain's whole
 // loop run through the role (the last describe), with the clapper struck by the test, to prove they play.
 //
-// One thing the plan does not name yet is handed in here (the signature's WAITS): the clapper's size. Its
-// stand-in is a length read from the data, of no meaning but that it is a length: when the plan names the
-// clapper's size the hand-in goes.
+// The clapper's size is the manager's addendum 012, rule 2 (kit/addenda/012-sizes-and-lengths.md):
+// `bellcaptain.clapper.radius_L`, read from the data by that name; nothing is handed in.
 import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
@@ -15,7 +14,6 @@ import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { EMPTY_BANK_CLAPPER, EMPTY_BANK_CLAPPER_KEY, bankPlaces, clapperOwn, emptyBankClapper } from '../../../src/sim/boss/warlord-la3';
-import type { ClapperGiven } from '../../../src/sim/boss/warlord-la3';
 import { NEAR, at, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
@@ -26,8 +24,8 @@ type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number
 const LAND = emptyBankClapper().land;
 const DATA = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-in (see the head). */
-const GIVEN: Required<ClapperGiven> = { clapperL: n('bellcaptain.clapper.range_L') / 2 };
+/** The clapper's size as a target (addendum 012, rule 2), by its name. */
+const SIZE_NAME = 'bellcaptain.clapper.radius_L';
 /** How far inside the ring wall each stand sits (LA3 l.140), by its name. */
 const INSET = n('bellcaptain.bank.inset_L');
 /** More ticks than any loop of the role runs: read from the role's own fixture, the fight's whole clock. */
@@ -35,8 +33,8 @@ const LIMIT = DATA.stepHz * DATA.stepHz;
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** The Captain at the end of his Rallying Roar, his guards called; the rider at the ring's middle. */
-function captain(given: ClapperGiven = GIVEN, strong = false, toRoar = true) {
-  const sign = emptyBankClapper(given);
+function captain(strong = false, toRoar = true) {
+  const sign = emptyBankClapper();
   const f: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord', strong, LAND);
   f.answer = () => true;
   const ring = f.fight.ring!;
@@ -77,23 +75,29 @@ const ridesInto = (c: Captain, share: number) => rideTo(c.f, at(c.empty, Math.PI
 
 describe('Empty-Bank Clapper: its place', () => {
   it('is the Warlord\'s signature of land 3, under its own key, and lays its state there at the fight\'s start', () => {
-    const c = captain(GIVEN, false, false);
+    const c = captain(false, false);
     expect(c.sign).toMatchObject({ land: LAND, role: 'Warlord', name: EMPTY_BANK_CLAPPER, key: EMPTY_BANK_CLAPPER_KEY });
     expect(clapperOwn(c.f.fight)).toMatchObject({ tolls: 0, rung: false });
     expect(clapperOwn(c.f.fight).window).toBeLessThan(0);
     expect(JSON.parse(JSON.stringify(c.f.fight.own[EMPTY_BANK_CLAPPER_KEY]))).toEqual(c.f.fight.own[EMPTY_BANK_CLAPPER_KEY]);
   });
 
-  it('with no size handed in it is off whole: no toll, no clapper, no hit counts', () => {
-    const c = captain({});
-    expect(c.beat(c.afterRoar())).toBeNull();
-    expect(c.clapper()).toBeNull();
-    clapperOwn(c.f.fight).window = c.f.state.clock.tick + 1;
-    rideTo(c.f, c.empty);
-    expect(c.rung()).toBe(false);
+  it('the clapper\'s size as a target is bellcaptain.clapper.radius_L, read by its name each time it is asked (addendum 012, rule 2)', () => {
+    const c = captain();
+    expect(c.clapper()!.radiusL).toBe(n(SIZE_NAME));
+    expect(c.clapper()!.at).toEqual(c.empty);
+    // Another number under that name, and that name alone, is the size the seam answers.
+    const other = n(SIZE_NAME) + n('bellcaptain.clapper.range_L');
+    const asked: string[] = [];
+    const number = (name: Parameters<F['data']['number']>[0]) => {
+      asked.push(name);
+      return name === SIZE_NAME ? other : c.f.ctx.data.number(name);
+    };
+    const data = { ...c.f.ctx.data, number };
+    const ctx = new Proxy(c.f.ctx, { get: (real, key) => (key === 'data' ? data : Reflect.get(real, key, real)) });
+    expect(c.sign.seams.clapper!(c.f.state, ctx, c.f.fight, c.f.body)!.radiusL).toBe(other);
+    expect(asked).toContain(SIZE_NAME);
   });
-
-  it.todo('the clapper\'s size as a target by its own name: the card gives none (LA3 l.140 to l.142; asked of the lead for the manager): handed in until it is named');
 });
 
 describe('Empty-Bank Clapper: Sees (l.140)', () => {
@@ -197,15 +201,14 @@ describe('Empty-Bank Clapper: Can do (l.142)', () => {
     expect(c.beat(c.afterToll())).toBeNull();
   });
 
-  it('the clapper is a target at the empty bank, of the handed size, only while its window is open and it is not yet struck', () => {
+  it('the clapper is a target at the empty bank, of its named size, only while its window is open and it is not yet struck', () => {
     const c = captain();
-    expect(c.clapper()).toMatchObject({ at: c.empty, radiusL: GIVEN.clapperL, takes: false });
+    expect(c.clapper()).toMatchObject({ at: c.empty, radiusL: n(SIZE_NAME), takes: false });
     inWindow(c);
     expect(c.clapper()!.takes).toBe(true);
     ridesInto(c, 1);
     c.rung();
     expect(c.clapper()!.takes).toBe(false);
-    expect(captain({}).clapper()).toBeNull();
   });
 
   it('with no living guard both banks would be empty: no toll', () => {
@@ -344,13 +347,13 @@ describe('Empty-Bank Clapper, through the role', () => {
     expect(c.bag.guardsHeldUntil).toBeLessThanOrEqual(c.f.state.clock.tick);
   });
 
-  it('the clapper hangs at the empty bank, the handed size, a target only in its window; a weapon\'s hit there with the rider in the circle rings it: he opens bellcaptain.clapper.open_s', () => {
+  it('the clapper hangs at the empty bank, its named size, a target only in its window; a weapon\'s hit there with the rider in the circle rings it: he opens bellcaptain.clapper.open_s', () => {
     const c = captain();
     const part = () => c.f.state.enemies.find((e) => e.id === c.bag.clapper)!;
     toToll(c);
     tick(c.f);
     expect(part().pos).toEqual(c.empty);
-    expect(part().radius).toBe(GIVEN.clapperL);
+    expect(part().radius).toBe(n(SIZE_NAME));
     expect(part().targetable).toBe(false);
     until(c.f, () => clapperOwn(c.f.fight).window > c.f.state.clock.tick, 'the window');
     expect(part().targetable).toBe(true);
@@ -375,6 +378,34 @@ describe('Empty-Bank Clapper, through the role', () => {
     expect(clapperOwn(c.f.fight).tolls).toBe(1);
   });
 
+  it('with no open sign a hit on the clapper counts nothing, the rider inside its circle (addendum 012, rule 2): in the first toll\'s tell, and on every tick of the second toll', () => {
+    const c = captain();
+    const part = () => c.f.state.enemies.find((e) => e.id === c.bag.clapper)!;
+    const open = () => clapperOwn(c.f.fight).window > c.f.state.clock.tick;
+    toToll(c);
+    tick(c.f);
+    ridesInto(c, 0);
+    let struck = 0;
+    const strike = (when: string) => {
+      const whole = part().hp;
+      expect(open(), when).toBe(false);
+      part().hp -= 1;
+      tick(c.f);
+      struck += 1;
+      expect(clapperOwn(c.f.fight).rung, when).toBe(false);
+      expect(c.f.fight.open, when).toBe(false);
+      if (c.bag.clapper >= 0) expect(part().hp, when).toBe(whole);
+    };
+    expect(c.bag.inter!.part).toBe('tell');
+    strike('the first toll\'s tell');
+    until(c.f, open, 'the window');
+    until(c.f, () => !open(), 'the window\'s end');
+    const before = struck;
+    while (tolling(c)) strike('the second toll');
+    expect(struck - before).toBe(c.f.ctx.ticks(tellSeconds(c.f.data, c.bag, n('bellcaptain.bank.tell_s'))) + c.f.ctx.ticks(n('bellcaptain.clapper.window_s')));
+    expect(clapperOwn(c.f.fight).tolls).toBe(c.banks.length);
+  });
+
   it('once a loop, and again after the next loop\'s W2', () => {
     const c = captain();
     toToll(c);
@@ -386,22 +417,8 @@ describe('Empty-Bank Clapper, through the role', () => {
     expect(c.bag.loop).toBe(loop + 1);
   });
 
-  it('with no size handed in the loop is the plain kit\'s, and the role keeps no clapper', () => {
-    const key = (p: { phase: string; attack: string; ticks: number }) => `${p.attack}/${p.phase}/${p.ticks}`;
-    const plain: F = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND);
-    plain.answer = () => true;
-    rideTo(plain, { x: plain.fight.ring!.x, y: plain.fight.ring!.y });
-    const off = captain({}, false, false);
-    const a = phaseLog(plain, () => warlordOwn(plain.fight).loop >= 1).map(key);
-    const b = phaseLog(off.f, () => {
-      expect(off.bag.clapper).toBeLessThan(0);
-      return off.bag.loop >= 1;
-    }).map(key);
-    expect(b).toEqual(a);
-  });
-
   it('the stronger form: the Muster Line comes after W2 and the whole rotation (l.144)', () => {
-    const c = captain(GIVEN, true);
+    const c = captain(true);
     toToll(c);
     let other = 0;
     const log = sequence(c, () => {
