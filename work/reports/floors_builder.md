@@ -23,6 +23,8 @@ PICKS: 4, in the recipe under PICKS with their lines: the keg's longest side 0.7
 
 What a fresh eye would fault: the gems are cleaner and more of an icon than SC1's small worn gems, with a heavier outline than PA3's under the plan's dark edge; the first tier is small at the wide window. The open elite chest's wood is darker and redder than the closed one's. The open war chest's gold is duller than the line under the closed one's lid. The keg may read as a bound charge more than a keg; its fuse is thin at game size. One frame is a jump, not a lid that opens.
 
+Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 4edb3c0a3883eec0c7d05bc1e3ea28e73d1814fe`): PASS; 48 pictures read, 41 named by a row of ASSETS.md, 7 with no row (Q3's takes not kept, as before), 48 with a block, 0 with none.
+
 For Q1: the retaken gems are in, so the row of `pipeline/art/held.json` (`props-la1` `gem_tier0`, `gem_tier1`, `gem_tier2`) may go; the chest looks hold one more set, `open`; the keg comes from its own file.
 
 NOT DONE: the loot's second pass (the coin single as SC1's, all of it less of an icon); the floor's third pass (the base that repeats by itself in one crisp layer, the wear as paths, the slabs); the frame time at the upright phone's window with one layer and with two (a phone itself UNKNOWN); the outline measure on painted bodies; a soft-edged shadow frame; F's SCENE 17 (not on main): the ground's painter named for 'LA1' and no more for every land, in the next rev; the casts on `clearedAt` and `brokenAt` go when SCENE 16 is on main.
