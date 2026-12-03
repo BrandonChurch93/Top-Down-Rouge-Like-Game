@@ -2,6 +2,26 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 1:03 AM MT: RED 1 RULED by the lead, and a label of mine set right
+
+The lead, 1:02 AM MT (STATED, his mail to the boss's builder, copied to me): for t21 the boss's builder takes my patch for the test's rider and writes the hole down as a todo test; for T22 the boss's own body is left out of the way-out test for a knight whose circle overlaps it. My shove does not change, not for t21 and not after unless the manager says so.
+
+The ruling cites "any steer along the wall carries him out, B MEASURED". In my mails that line was STATED. I ran it after the ruling and mailed the lead and the boss's builder at 1:03 AM MT.
+
+MEASURED on the scratch merge `e2a247c`, the boss's fixture with my rider's real step 5, the knight pinned as in the pace test (tick 1100, 0.52 L inside the Ogre's body), steered by `state.rider.steer` for up to 200 ticks. Ticks until his circle is clear of the body:
+
+| Steer | Ticks |
+|---|---|
+| straight along the wall | 23 |
+| half along the wall, half toward the ring's middle | 25 |
+| half along the wall, half into the wall | 28 |
+| a tenth along the wall, the rest toward the middle | 38 |
+| straight at the ring's middle (through the Ogre) | 183 |
+| straight into the wall | not out in 200 |
+| none | not out in 200 |
+
+A steer with a part along the wall frees him in 0.4 to 0.6 s. A steer straight away from the wall does not for about 3 s, and then only by the drift of the arithmetic. NOT MEASURED: the same with step 10 in, where a landed Charge gives him the grace in which he passes through the body.
+
 ## Dec 3, 2026, 12:59 AM MT: A's red of the pair (the boss's `6424912` with my `191d7c17`)
 
 A's mail, 12:56 AM MT: `tests/sim/boss/pace.test.ts` l.297 is red on the pair, "expected 3 open Smash recoveries in 3 loops, got 2". Answered to A, to the boss's builder and to the lead.
