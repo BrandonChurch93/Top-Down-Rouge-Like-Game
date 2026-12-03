@@ -1,6 +1,8 @@
 // What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
 import { readFileSync, readdirSync } from 'node:fs';
 import { each, find, kids, named } from '../../../src/ui/bind';
+import type { BindContext, Binder } from '../../../src/ui/bind';
+import { freshRunUi } from '../../../src/ui/flow';
 import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
@@ -80,3 +82,18 @@ export function pressable(file: LayoutFile, elements: LayoutElement[] = file.ele
 export function unanswered(controls: readonly string[], press: (control: string) => unknown, dead: Readonly<Record<string, string>>): string[] {
   return controls.filter((id) => press(id) === null && dead[id] === undefined);
 }
+
+/** What a file shows, element by element: its name, its part, its state, its words, and whether it is hidden. Vars are read as the words they make, so a number and its digits are one. */
+export const look = (elements: LayoutElement[]): unknown[] => [...each(elements)].map((el) => [el.name, el.part ?? null, el.state ?? null, said(el), el.hidden === true]);
+/** The context a binder is handed for a carried file, with the road's view where one is given. */
+export function contextOf(screen: string, of: Carried, elements: LayoutElement[], view?: unknown): BindContext {
+  return { screen, state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(view === undefined ? {} : { view }) } as BindContext;
+}
+/** A carried file bound, with the road's view where one is given: a copy; the file stays. */
+export function boundOf(bind: Binder, screen: string, of: Carried, view?: unknown): LayoutElement[] {
+  const elements = structuredClone(of.file.elements);
+  bind(elements, contextOf(screen, of, elements, view));
+  return elements;
+}
+/** The value imports a source file names, as written. */
+export const importsOf = (path: string): string[] => [...readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8').matchAll(/^import (?!type )[^;]*? from '([^']+)';/gm)].map((m) => m[1]!);

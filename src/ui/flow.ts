@@ -2,6 +2,7 @@
 // function of the state of the rules and of the few things only the app knows.
 import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
+import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
 import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
@@ -35,7 +36,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
   if (run.end !== null) {
     if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : 'victory_first_clear');
-    const ring = state.boss !== null && state.boss.stage === 'fight' && state.boss.ring !== null;
+    const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
   }
   if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
@@ -88,7 +89,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     return at('chest', one ? 'chest_summary_one' : 'chest_summary_redraw_1');
   }
   if (state.boss !== null && state.boss.stage === 'warning') return at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
-  if (state.boss !== null && state.boss.stage === 'fight') return at('boss_bar', 'bar_giant');
+  // The bar stands through a lord's break and his death as through the fight (src/ui/bind.ts, bossStands).
+  // PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys): the fight's bar stays,
+  // empty with his health, until the stage is `dead`; then the clear's bar below.
+  if (bossStands(state)) return at('boss_bar', 'bar_giant');
   if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', 'bar_level_clear');
   // Over the plain HUD, in the order of package G3 (work/reports/screens_helper_3.md): the safety after a revive,
   // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.

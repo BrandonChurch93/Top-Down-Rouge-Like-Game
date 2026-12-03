@@ -11,10 +11,14 @@ export const DEED = {
   equipLook: 'equip_look',
   /** `mount` (its id). */
   equipMount: 'equip_mount',
+  /** `starter` (its id): the starter carried from the next ride on. */
+  equipStarter: 'equip_starter',
+  /** A ride begun: `level` (as the rules name it: the land's code, a full stop, the level), `starter` and `mount` (their ids): what RunStart needs of the screen (src/sim/contract/types.ts, RunStart.level and .loadout). */
+  ride: 'ride',
 } as const;
 
 /** Where a thing bought is kept in the account (src/app/save/account.ts: unlocks.weapons, unlocks.cosmetics, ranks, purchases). */
 export const INTO = { weapon: 'unlocks.weapons', look: 'unlocks.cosmetics', rank: 'ranks', single: 'purchases' } as const;
 
 /** The screens a press of the eight opens, by their folders. */
-export const OPENS = { buy: 'buy_confirm', refund: 'refund_confirm', land: 'land_view', store: 'store' } as const;
+export const OPENS = { buy: 'buy_confirm', refund: 'refund_confirm', land: 'land_view', store: 'store', main: 'main_menu', map: 'world_map', upgrades: 'upgrades', stable: 'stable', resume: 'resume_panel', loadout: 'loadout', outfitter: 'outfitter' } as const;

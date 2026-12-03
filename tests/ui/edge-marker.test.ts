@@ -8,6 +8,7 @@ import { cos, hypot, sin, TAU } from '../../src/core/math';
 import { addHazard } from '../../src/sim/contract/index';
 import type { Enemy, Hazard, State } from '../../src/sim/contract/index';
 import { stampedeLaneWidthL } from '../../src/sim/director/index';
+import { STANDING_STAGES } from '../../src/ui/bind';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { compose } from '../../src/ui/compose';
 import { bossMarker, bossMarkerForm, bossSafe, CHEVRON, CHEVRON_SOURCE, entryChevrons, entryOf, eventMarks, hudSafe, markerSource, pinOnBorder, ringBearings } from '../../src/ui/edge-marker';
@@ -47,6 +48,23 @@ describe('the edge marker of a boss out of view', () => {
     expect(v.y + v.h / HALF - safe.bottom).toBeCloseTo(proseNumber('edge_marker_inset_sides_bottom_L'), NEAR);
     expect(safe.top - (v.y - v.h / HALF)).toBeCloseTo(v.base.hudTop * v.zoom + proseNumber('edge_marker_inset_below_top_hud_L'), NEAR);
     expect(pinOnBorder(safe, { x: v.x, y: v.y })).toBeNull();
+  });
+
+  it('a lord out of view keeps his marker through his break and his death; none in the warning, none when he is dead (contract 3, B2)', () => {
+    const { core, state } = withBoss(WINDOWS[0]!, (v) => ({ x: v.x - v.w, y: v.y }));
+    const lay = core.layout();
+    const source = markerSource(state)!;
+    const form = bossMarkerForm(layoutFile(source.id, source.moment, lay.family))!;
+    for (const stage of STANDING_STAGES) {
+      state.boss!.stage = stage;
+      expect(markerSource(state), stage).toEqual(source);
+      expect(bossMarker(form, state, lay), stage).not.toBeNull();
+    }
+    for (const stage of ['warning', 'dead'] as const) {
+      state.boss!.stage = stage;
+      expect(markerSource(state), stage).toBeNull();
+      expect(bossMarker(form, state, lay), stage).toBeNull();
+    }
   });
 
   for (const window of WINDOWS) {

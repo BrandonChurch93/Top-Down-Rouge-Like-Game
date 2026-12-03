@@ -81,7 +81,8 @@ describe('an item of a kit part names its part to the painter', () => {
   it.each(FAMILIES)('%s: every drawn element with a `part` carries the part, its state and the pixels of one pt; no other item does', (family) => {
     const file = layoutFile('hud', 'hud_wave', family);
     const parts: LayoutElement[] = [...each(file.elements)].filter((el) => el.part !== undefined);
-    const drawn = items(file, family).filter((item) => item.kind !== 'text' && item.piece !== undefined);
+    // The faces of the parts. An icon standing alone is told by an item of its own that draws nothing (tests/ui/piece.test.ts).
+    const drawn = items(file, family).filter((item) => item.kind !== 'text' && item.piece !== undefined && (item.fill !== null || item.stroke !== null));
     expect(parts.length).toBeGreaterThan(0);
     expect(drawn.length).toBeGreaterThan(0);
     expect(drawn.length).toBeLessThanOrEqual(parts.length);

@@ -5,7 +5,7 @@
 // Every number shown is read from the state of the rules or from a named setting; every word is a text key
 // or a shown name of the data. Where the rules hold no value yet, a line shows the dash the layouts
 // themselves use for "no value" and nothing is made up.
-import type { State } from '../sim/contract/index';
+import type { BossStage, State } from '../sim/contract/index';
 import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
@@ -65,6 +65,14 @@ export function setVars(elements: LayoutElement[], key: string, vars: Record<str
   for (const el of byKey(elements, key)) el.vars = { ...el.vars, ...vars };
 }
 export const kids = (el: LayoutElement): LayoutElement[] => el.children ?? [];
+/**
+ * The stages of a fight in which the boss stands on the field (src/sim/contract/types.ts, BossStage; contract 3,
+ * B2): the fight itself, a lord's phase break, in which he is unhittable and harmless (ENEMIES-lords.md l.38),
+ * and his death, which runs after victory locks (l.43). Not the warning before the body comes, not `dead`.
+ */
+export const STANDING_STAGES: readonly BossStage[] = ['fight', 'break', 'dying'];
+/** A boss stands on the field: his bar, his edge marker and the ring heading of a defeat read this one answer. */
+export const bossStands = (state: State): boolean => state.boss !== null && STANDING_STAGES.includes(state.boss.stage);
 export const share = (part: number, whole: number): number => (whole > 0 ? Math.max(0, Math.min(1, part / whole)) : 0);
 
 /** The least whole health shown while the rider lives: the first whole number over none. Not a value of the game. */

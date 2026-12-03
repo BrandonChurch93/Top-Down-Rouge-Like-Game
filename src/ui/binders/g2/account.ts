@@ -22,6 +22,8 @@ export interface Kept {
   purchases: Readonly<Account['purchases']>;
   /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */
   receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id'>>>>;
+  /** How many rides the profile has begun. */
+  rides: Account['rides'];
   /** The saved ride, where the app has one; not a key of the account save. */
   run?: unknown;
   /**
@@ -32,6 +34,12 @@ export interface Kept {
    */
   revealed?: readonly string[];
   fresh?: readonly string[];
+  /**
+   * HOLE of the account (main 1f6cef35 keeps no flag of either): the doors of Main that are earned, by the
+   * end of their text key (`codex`: the first boss kill; `stable`: the first mutation;
+   * GAME-PLAN-exact-rules.md l.145, I3). Given by the app until the save keeps it; not named: none earned.
+   */
+  doors?: readonly string[];
 }
 
 /** The save's whole account is a Kept: tsc fails here when a key read above leaves the save or changes its type. */
@@ -42,7 +50,31 @@ const LANDS: readonly Land[] = levels.filter((l): l is Land => l.code !== undefi
 
 /** An account with nothing earned (the save's newAccount, of the keys read here). */
 export function emptyKept(): Kept {
-  return { gold: 0, clears: {}, unlocks: { weapons: [], mounts: [], cosmetics: [] }, look: {}, loadout: null, records: { achievements: {} }, ranks: {}, purchases: [], receipts: {} };
+  return { gold: 0, clears: {}, unlocks: { weapons: [], mounts: [], cosmetics: [] }, look: {}, loadout: null, records: { achievements: {} }, ranks: {}, purchases: [], receipts: {}, rides: 0 };
+}
+
+/** The lands in the plan's order, each with its code. */
+export const LANDS_KEPT: readonly Land[] = LANDS;
+/** The level as the rules name it: the land's code, a full stop, the level's number (src/sim/contract/types.ts, LevelId). */
+export const levelName = (land: string, level: number): string => `${land}.${level}`;
+/** The levels cleared of a land, by its code: each once, and only levels the land has. */
+export function clearsOf(account: Kept, code: string): number[] {
+  const land = LANDS.find((l) => l.code === code);
+  return land === undefined ? [] : land.levels.map((l) => l.level).filter((n) => (account.clears[code] ?? []).includes(n));
+}
+/**
+ * The level to win next: the first level not cleared of the first land that holds one; where every level
+ * is cleared, the last level of the last land. (A land opens when the lord of the land before has fallen:
+ * GAME-PLAN-exact-rules.md l.89, F6; a level when the level before is won: the lock line `menu.land.level_lock`.)
+ */
+export function openLevel(account: Kept): { land: string; level: number } {
+  for (const land of LANDS) {
+    const done = clearsOf(account, land.code);
+    const next = land.levels.find((l) => !done.includes(l.level));
+    if (next !== undefined) return { land: land.code, level: next.level };
+  }
+  const last = LANDS[LANDS.length - 1]!;
+  return { land: last.code, level: last.levels[last.levels.length - 1]!.level };
 }
 
 /** The levels cleared in a land, by the land's number: how the views of G2 hold them. A land's lord has fallen when all of its levels are cleared. */

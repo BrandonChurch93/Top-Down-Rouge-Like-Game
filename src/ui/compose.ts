@@ -7,12 +7,18 @@ import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import type { Piece } from './kit-register';
 import type { Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
 
-/** The kit part an item stands for, where its element names one: the part, its state, and how many screen pixels one pt of the kit is at the element. The painter draws the part's picture where it has one; the item's own fill is the stand-in. */
-export interface Piece { part: string; state?: string; pt: number }
+/**
+ * The kit part an item stands for, where its element names one (src/ui/kit-register.ts, the painter's own type):
+ * the part, its state, how many screen pixels one pt of the kit is at the element (`pt`) and one unit of the
+ * layout (`unit`), and the element's own `slice_pt` and `floor` where its file gives them. The painter draws the
+ * part's picture where it has one; the item itself is the stand-in.
+ */
+export type { Piece } from './kit-register';
 
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece }
@@ -56,6 +62,8 @@ export interface ComposeOptions {
   deviceScale: number;
   /** How far each list that scrolls has been moved, in pixels, by the list's name; none is at its top. */
   scroll?: Record<string, number>;
+  /** True for a part the kit has cut (the painter's register holds it): an icon of that name lays no stand-in face. */
+  cut?(part: string): boolean;
 }
 
 const HEX = 16;
@@ -205,7 +213,7 @@ export const STEPPER_ENDS = ['less', 'more'] as const;
  * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
  * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
  * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
- * (tests/ui/fit/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
+ * (src/ui/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
  * middle of the element's box, as high as its word would stand: the ring as the icons' ring, the cross as two
  * rows of squares corner to corner (no item of the composer is a slanted line). It ends when the kit's cut
  * caps bear the marks.
@@ -349,7 +357,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
       let plain = false;
-      const piece: Piece | null = el.part === undefined ? null : { part: el.part, ...(el.state !== undefined ? { state: el.state } : {}), pt: scale * unitsPerPt(lay.family) };
+      const pt = scale * unitsPerPt(lay.family);
+      const piece: Piece | null = el.part === undefined ? null : { part: el.part, ...(el.state !== undefined ? { state: el.state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       if (el.part !== undefined) {
         fill = faceOf(el.part, el.role, el.state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !el.part.startsWith('bar') && !el.part.startsWith('pips'));
@@ -371,9 +380,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const h = (el.icon_h ?? bh / 2) * scale;
         const on = el.part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
         const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-        if (el.icon === 'icon.pause') {
+        const alone = el.text_key === undefined && el.text === undefined;
+        // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
+        // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
+        // An icon beside words has no box here yet: the compose tool's rule for that place is not built.
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale } });
+        if (alone && options.cut?.(el.icon) === true) {
+          // the kit's piece stands for it
+        } else if (el.icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
-        } else if (el.text_key === undefined && el.text === undefined) {
+        } else if (alone) {
           // STAND-IN: every other icon is a ring until the kit's icons are cut.
           items.push({ kind: 'ring', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: on, strokeW: Math.max(1, h / 8), radius: 0, alpha: off ? a / 2 : a });
         }
