@@ -51,7 +51,7 @@ function readWhere(where, cues) {
       list.push({ trigger, key, line: r.line });
     } else throw new SoundTriggerError(`${at}: "${kind}" is no kind of row`);
   }
-  for (const w of ['any', 'join', 'mutationPrefix']) if (!v.words[w]) throw new SoundTriggerError(`${where.path}: no word row "${w}"`);
+  for (const w of ['any', 'join', 'mutationPrefix', 'giant', 'inheritedBy', 'proposal']) if (!v.words[w]) throw new SoundTriggerError(`${where.path}: no word row "${w}"`);
   const names = new Set(v.triggers.map((t) => t.name));
   if (names.size !== v.triggers.length) throw new SoundTriggerError(`${where.path}: a trigger is listed twice`);
   for (const kind of ['hand', 'weaponBeat', 'weaponCarried', 'status', 'beat', 'beatAsked']) for (const [cue, list] of v[kind]) for (const p of list) if (!names.has(p.trigger)) throw new SoundTriggerError(`${where.path}:${p.line}: "${p.trigger}" (${cue}) is no trigger of the list`);
@@ -142,11 +142,61 @@ export function readSoundTriggers(made, coverage, where) {
   const KIT_CODE = new RegExp(`\\b(${kitCodes.join('|')})\\b`, 'g');
   const kitName = (code) => made.kitCards.cards[code].name;
   const kitNames = new Set(kitCodes.map(kitName));
+  // The behaviours' cards by their headings ("<name>, <whose>": the attack cards of the set of the behaviours).
+  if (!made.attackCards?.cards || !made.attackCards?.bosses) throw new SoundTriggerError('The attack cards are not made: an attack has no card to be named by');
+  const behaviourCards = made.attackCards.cards.filter((c) => c.set === 'behaviours').map((c) => { const parts = c.card.split(', '); return { name: parts[0], who: parts.slice(1).join(', ') }; });
+  // The moves a giant inherits (the cards "Giant Hook, inherited giant Swarmer move"): the card's own name, which a
+  // giant's beat carries, and the name without the first word, as a cue row may say it ("the inherited Cut-in").
+  // The words "Giant", "inherited giant" and "PROPOSAL" are the plan's, by `word` rows of the where file.
+  const GIANT = `${W.words.giant} `, INHERITED_BY = `${W.words.inheritedBy} `, PROPOSAL = W.words.proposal;
+  const giantMoves = behaviourCards.filter((c) => c.who.startsWith(INHERITED_BY) && c.name.startsWith(GIANT)).map((c) => ({ card: c.name, short: c.name.slice(GIANT.length) }));
+  if (giantMoves.length === 0) throw new SoundTriggerError(`No card of the behaviours is a move "${INHERITED_BY}..." whose name begins "${GIANT}": the giants' beats have no name`);
+  // The name a behaviour card's attack carries: the first part of the card's heading, whole ("Acid Glob and Puddle").
+  // A cue row may say only its first words ("Acid Glob, wind-up"; "a Briar Snag"): where no card has the words as
+  // its whole name and one card alone begins with them, it is that card. Else the words stay as the row writes them.
+  const behaviourAttack = (words) => {
+    const names = behaviourCards.map((c) => c.name);
+    if (names.includes(words)) return words;
+    const begun = names.filter((n) => n.startsWith(words));
+    return begun.length === 1 ? begun[0] : words;
+  };
+  // The attacks each boss owns, by its body's id: its kit cards and the attack added to a giant by the kit's names,
+  // the move a giant inherits by its card's name, its signature (view bossSignatures) and the rule of its land (a
+  // behaviour card of its land: "Briar Snags, LA2 Swarmer, Skirmisher and Splitter").
+  const own = {};
+  for (const boss of made.attackCards.bosses) {
+    const land = made.lands.find((l) => l.code === boss.land);
+    const body = land ? bodyOf(boss.name, land.number) : undefined;
+    if (!land || !body) throw new SoundTriggerError(`"${boss.name}" of ${boss.land}, a boss of the attack cards, is no body of the Bestiary`);
+    const signature = made.bossSignatures?.bosses?.[body.id]?.name;
+    const nameOf = (attack) => (attack.kind === 'inherited' ? attack.card?.split(', ')[0] : attack.kitCard !== undefined && attack.kitCard in made.kitCards.cards ? kitName(attack.kitCard) : attack.name);
+    own[body.id] = [...new Set([...boss.attacks.map(nameOf).filter(Boolean), ...(signature ? [signature] : []), ...behaviourCards.filter((c) => c.who.startsWith(`${boss.land} `)).map((c) => c.name)])];
+  }
+  // The names a boss's beat may carry: the kit's cards, the bosses' own attacks, their signatures, the behaviours' cards.
+  const bossAttackNames = new Set([...kitNames, ...made.attackCards.bosses.flatMap((b) => b.attacks.map((a) => a.name).filter(Boolean)), ...Object.values(made.bossSignatures?.bosses ?? {}).map((b) => b.name), ...behaviourCards.map((c) => c.name)]);
+  // The attacks a boss cue's words name after "tell of", "strike of": kit cards by their codes and the moves a
+  // giant inherits, else a signature by its name, else the words themselves.
   const attacksIn = (tail) => {
     const head = tail.split(':')[0];
     const codes = [...head.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
-    if (codes.length > 0) return [...new Set(codes)];
-    return [head.replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim()];
+    // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
+    // "inherited" anywhere in the row but in a PROPOSAL ("PROPOSAL: also the tell of the inherited Cut-in").
+    const said = tail.split(PROPOSAL)[0];
+    const inherited = said.search(/\binherited\b/);
+    const giant = giantMoves.filter((move) => head.includes(move.card) || (inherited >= 0 && new RegExp(`\\b${move.short}\\b`).test(said.slice(inherited)))).map((move) => move.card);
+    if (codes.length + giant.length > 0) return [...new Set([...codes, ...giant])];
+    // "a gas pocket of the signature False Moorings": the signature by its name.
+    const signed = /\bsignature\s+(.+)$/i.exec(head);
+    const words = (signed ? signed[1] : head).replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim();
+    const name = behaviourAttack(words);
+    if (bossAttackNames.has(name)) return [name];
+    // PICK (game-plan/sound/cues.tsv l.439, B127: "the tell of every spit, one draw for each head that will fire:
+    // five together in the M1 tell (0.9 s), one before each of the three M2 lines ..., four then six in the M4
+    // tell"; l.440, B128 and l.857, B554 alike): a row that names no attack before its colon and names kit cards
+    // after it sounds at that beat of each of those cards. The sound owner's pick (agent/sound 58534f90,
+    // tests/sound/gen/pairing-gen.ts), kept here so that the two read the same.
+    const after = [...tail.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
+    return after.length > 0 ? [...new Set(after)] : [name];
   };
 
   const landCode = (n) => made.lands.find((l) => l.number === n)?.code ?? `LA${n}`;
@@ -173,7 +223,18 @@ export function readSoundTriggers(made, coverage, where) {
     return opened + 1;
   };
 
-  const unresolved = [], loose = [], failed = [], usedBeat = new Set();
+  // The attacks of the named elites, by the headings of their cards ("<attack>, <elite>": view eliteAttacks). A
+  // cue row that names an attack by the last words of its heading is keyed by the heading's whole name; a row
+  // whose elite has no such card keeps its own words.
+  const eliteCards = (made.eliteAttacks?.order ?? []).map((h) => { const at = h.lastIndexOf(', '); return { attack: h.slice(0, at), elite: h.slice(at + 2) }; });
+  const eliteCardAttack = (elite, said) => {
+    const cards = eliteCards.filter((c) => plain(c.elite) === plain(elite)).map((c) => c.attack);
+    if (cards.some((c) => plain(c) === plain(said))) return said;
+    const hits = cards.filter((c) => c.endsWith(` ${said}`));
+    return hits.length === 1 ? hits[0] : said;
+  };
+
+  const unresolved = [], loose = [], failed = [], notOwned = [], usedBeat = new Set();
   const out = {}, provenance = {};
 
   for (const id of cueOrder) {
@@ -273,18 +334,22 @@ export function readSoundTriggers(made, coverage, where) {
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
-        const attack = name.split(/[,:]/)[0].trim();
-        const beat = beatRow('attackBeat') ?? beatOf(name.slice(attack.length));
+        const said = name.split(/[,:]/)[0].trim();
+        // The attack is keyed by the whole name of its card's heading ("Acid Glob and Puddle" for the row's "Acid Glob").
+        const attack = behaviourAttack(said);
+        const beat = beatRow('attackBeat') ?? beatOf(name.slice(said.length));
         if (beat === 'other') isLoose();
-        say('a beat of an attack of a behaviour card: "<attack>, <beat>: <bodies>"', 'name', each('attackBeat', orAny(memberBodies()), [attack, beat]));
+        say(attack === said ? 'a beat of an attack of a behaviour card: "<attack>, <beat>: <bodies>"' : 'a beat of an attack of a behaviour card: "<attack>, <beat>: <bodies>", the attack by the whole name of its card\'s heading, which begins with the row\'s words', 'name', each('attackBeat', orAny(memberBodies()), [attack, beat]));
       }
     } else if (group === 'L') {
       const named = ELITE_NAME.exec(name);
       const body = named ? bodyOf(named[1], Number(named[2])) : bodyOf(name.split(':')[0]);
       if (named && body && / arrival:/.test(name)) say('the arrival of a named elite', 'name', [pair('eliteArrived', body.id)]);
       else if (named && body) {
-        const [attack, beatWord] = named[3].split(',').map((s) => s.trim());
-        say('a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>"', 'name', [pair('attackBeat', key(body.id, attack, beatOf(beatWord ?? '')))]);
+        const [said, beatWord] = named[3].split(',').map((s) => s.trim());
+        // The attack is keyed by the name its card's heading gives it ("Obsidian Lance-Charge" for the row's "Lance-Charge").
+        const attack = eliteCardAttack(named[1], said);
+        say(attack === said ? 'a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>"' : 'a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>", the attack by the name of its card\'s heading, which ends with the row\'s words', 'name', [pair('attackBeat', key(body.id, attack, beatOf(beatWord ?? '')))]);
       } else if (body && /on death/.test(name)) say('a named elite\'s moment at its death', 'name', [pair('enemyKilled.body', body.id)]);
       else if (body) {
         // A named elite's own moment that is no tell and no strike.
@@ -317,11 +382,12 @@ export function readSoundTriggers(made, coverage, where) {
         else if (/^while the (body|\w+) (walks|runs|flies|stands|moves)/i.test(when)) say('a sound of the body while it moves', 'plays_when', [pair('enemySpawned.body', body.id)]);
         else {
           // "Dread form, strike of M4 Bolt Wall", "landing or hit of G1", "release or travel of R3".
-          const of = BEAT_OF.exec(when);
-          const attacks = of ? attacksIn(of[2]).filter((a) => kitNames.has(a)) : [];
+          // A PROPOSAL of the row is not built ("the rest ...; PROPOSAL also the 0.90 s tell of the inherited Giant Hook").
+          const of = BEAT_OF.exec(when.split(PROPOSAL)[0]);
+          const attacks = of ? attacksIn(of[2]).filter((a) => kitNames.has(a) || giantMoves.some((move) => move.card === a)) : [];
           if (of && attacks.length > 0) {
             const beat = /tell|warning/i.test(of[1]) ? 'tell' : /recovery/i.test(of[1]) ? 'recovery' : 'strike';
-            say('a beat of a kit card named inside the words', 'plays_when', each('attackBeat', attacks.map((a) => key(body.id, a)), [beat]));
+            say('a beat of a kit card or of a giant\'s inherited move named inside the words', 'plays_when', each('attackBeat', attacks.map((a) => key(body.id, a)), [beat]));
           } else {
             // PICK (game-plan/SOUND.md section 6.6, l.580 on: the row names its moment in words only): a moment of
             // the card's own that no attack's beat carries is keyed by the cue's id. The sound owner's pick, kept.
@@ -400,7 +466,8 @@ export function readSoundTriggers(made, coverage, where) {
       else {
         // A land rule: an attack of ENEMIES-behaviours.md that a body of the land starts.
         const rule = /land rule, ([^:]+): (.*)$/.exec(name);
-        if (rule) say('a land rule: "land rule, <attack>: <words>"', 'name', [pair('attackBeat', key(ANY, rule[1].trim(), /starts?\b/.test(rule[2]) ? 'tell' : 'strike'))]);
+        // A beat its owner names in a `beat` row of the where file stands before the row's own words.
+        if (rule) say('a land rule: "land rule, <attack>: <words>"', 'name', [pair('attackBeat', key(ANY, rule[1].trim(), beatRow('attackBeat') ?? (/starts?\b/.test(rule[2]) ? 'tell' : 'strike')))]);
       }
     } else if (group === 'S' && land) {
       const code = landCode(Number(land[1]));
@@ -416,8 +483,22 @@ export function readSoundTriggers(made, coverage, where) {
 
     if (!fires || fires.length === 0) { failed.push(`${id} (${name} | ${when.slice(0, 90)})`); continue; }
     for (const p of fires) if (!triggerNames.has(p.trigger)) throw new SoundTriggerError(`${id}: "${p.trigger}" is no trigger of ${where.path}`);
+    // A row of several bodies and several attacks ("strike of an inherited Hook or Shield Shove", a shared row of a
+    // family) is every body with every attack: a line whose body is a boss that does not own the attack (the attack
+    // cards) can never fire and is not made. A row that would keep no line keeps them all.
+    const owned = fires.filter((p) => {
+      if (p.trigger !== 'attackBeat') return true;
+      const [body, attack] = p.key.split(KEY_JOIN);
+      return own[body] === undefined || attack === ANY || own[body].includes(attack);
+    });
+    let left;
+    if (owned.length > 0 && owned.length < fires.length) {
+      left = fires.filter((p) => !owned.includes(p)).map((p) => p.key);
+      for (const k of left) notOwned.push({ cue: id, key: k });
+      fires = owned;
+    }
     out[id] = fires;
-    provenance[id] = { ...made.cueProv[id], field, how, ...(whereLines ? { whereLines } : {}), ...(used.size > 0 ? { mapLines: [...used].sort((a, b) => a - b) } : {}) };
+    provenance[id] = { ...made.cueProv[id], field, how, ...(left ? { notOwned: left } : {}), ...(whereLines ? { whereLines } : {}), ...(used.size > 0 ? { mapLines: [...used].sort((a, b) => a - b) } : {}) };
   }
   if (failed.length > 0) throw new SoundTriggerError(`The reader pairs ${failed.length} cues with nothing:\n${failed.join('\n')}`);
 
@@ -439,7 +520,7 @@ export function readSoundTriggers(made, coverage, where) {
   };
   return {
     value,
-    provenance: { where: where.path, map: coverage.path, triggers: Object.fromEntries(W.triggers.map((t) => [t.name, { file: where.path, line: t.line }])), cues: provenance, unresolved },
+    provenance: { where: where.path, map: coverage.path, triggers: Object.fromEntries(W.triggers.map((t) => [t.name, { file: where.path, line: t.line }])), cues: provenance, unresolved, notOwned },
     counts: value.counts,
   };
 }
