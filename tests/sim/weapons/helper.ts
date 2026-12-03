@@ -21,7 +21,7 @@ export interface WeaponFixture extends Fixture {
 }
 
 /** The enemies' damage for a test: health falls by the amount, bounded by what is left; a kill marks the body gone. */
-function testEnemies(hits: Landed[]): EnemiesModule {
+export function testEnemies(hits: Landed[]): EnemiesModule {
   return {
     ...stubEnemies,
     damage(state, _ctx, hit) {

@@ -1,17 +1,31 @@
-view	plan_file	pattern
-frameStallPause	BALANCE-feel.md	Any single frame stall longer than `<n> s`
-boss_warning_field_clears_at_s	ENEMIES-bosses.md	At <n> s: the field clears
-travelling_band_thick_L	ENEMIES-bosses.md	Travelling bands are <n> L thick unless the card says otherwise
-flank_near_L	ENEMIES-behaviours.md	Run until `flank_near_L` <n> L
-flanker_lead_time_s	ENEMIES-behaviours.md	`flanker_lead_time_s` <n> s
-flanker_lead_cap_L	ENEMIES-behaviours.md	`flanker_lead_cap_L` <n> L
-flanker_side_offset_L	ENEMIES-behaviours.md	`flanker_side_offset_L` <n> L
-cut_in_range_L	ENEMIES-behaviours.md	- **When**: From <n> to <n> L, after approaching the assigned half
-cut_ins_active_max	ENEMIES-behaviours.md	<w> active Cut-ins, <w> if this is the first lesson beat
-swarmer_hooks_in_progress_max	ENEMIES-behaviours.md	At most <w> Swarmer Hooks in progress
-swarmer_hooks_in_progress_max_from_land	ENEMIES-behaviours.md	Swarmer Hooks in progress; at most <w> from LA<n> onward
-lesson_beat_s	ENEMIES-behaviours.md	The <n> s `lesson_beat_s` reserves
-GuardMultiplier	ENEMIES-behaviours.md	reduces eligible direct frontal damage to <w> (`GuardMultiplier`)
-WarningBudget	BALANCE.md	`WarningBudget` (<list> by land)
-stampede_lane_wide_L	BALANCE.md	Fodder or Light, lane <n> L wide
-CaptainRallyTargets	ENEMIES-elites.md	Selects up to `CaptainRallyTargets` <n> nearest walking regulars
+view	plan_file	pattern	agrees_with
+frameStallPause	BALANCE-feel.md	Any single frame stall longer than `<n> s`	
+boss_warning_field_clears_at_s	ENEMIES-bosses.md	At <n> s: the field clears	
+travelling_band_thick_L	ENEMIES-bosses.md	Travelling bands are <n> L thick unless the card says otherwise	
+flank_near_L	ENEMIES-behaviours.md	Run until `flank_near_L` <n> L	
+flanker_lead_time_s	ENEMIES-behaviours.md	`flanker_lead_time_s` <n> s	
+flanker_lead_cap_L	ENEMIES-behaviours.md	`flanker_lead_cap_L` <n> L	
+flanker_side_offset_L	ENEMIES-behaviours.md	`flanker_side_offset_L` <n> L	
+cut_in_range_L	ENEMIES-behaviours.md	- **When**: From <n> to <n> L, after approaching the assigned half	
+cut_ins_active_max	ENEMIES-behaviours.md	<w> active Cut-ins, <w> if this is the first lesson beat	
+swarmer_hooks_in_progress_max	ENEMIES-behaviours.md	At most <w> Swarmer Hooks in progress	
+swarmer_hooks_in_progress_max_from_land	ENEMIES-behaviours.md	Swarmer Hooks in progress; at most <w> from LA<n> onward	
+lesson_beat_s	ENEMIES-behaviours.md	The <n> s `lesson_beat_s` reserves	
+GuardMultiplier	ENEMIES-behaviours.md	reduces eligible direct frontal damage to <w> (`GuardMultiplier`)	
+WarningBudget	BALANCE.md	`WarningBudget` (<list> by land)	
+stampede_lane_wide_L	BALANCE.md	Fodder or Light, lane <n> L wide	
+CaptainRallyTargets	ENEMIES-elites.md	Selects up to `CaptainRallyTargets` <n> nearest walking regulars	
+drop_chances_roll	BALANCE-build.md	one categorical tactical roll: <items%>.	
+pickup_pull_ramp_speed_L_s	BALANCE-feel.md	accelerating to `<n> L/s` after	
+pickup_pull_ramp_after_s	BALANCE-feel.md	L/s` after `<n> s` of flight	
+pickup_pull_ramps_to_L_s	BALANCE-feel.md	(ramps to <n> L/s)	pickup_pull_ramp_speed_L_s
+window_rest_ms	rulings/LR515.md	When the size has rested for <n> ms	
+window_side_change_pct	rulings/LR515.md	either side of the window changed by more than <n>% since the last layout	
+skip_credit_least_xp	GAME-PLAN-exact-rules.md	rounded down in the smallest XP unit and never less than <n> (LR	
+bell_chain_jump_gap_s	BALANCE-weapons.md	<n> s for the Bell chain and Stormward bolts	
+rune_stone_jump_gap_s	BALANCE-weapons.md	a Rune Stone uses <n> s too	
+table:attackSpeeds	BALANCE-feel.md	Attack / speed class (max travel cap)	
+boss_entry_keys	LEAD-RULINGS.md	so a boss's <w> keys take	
+boss_entry_s	LEAD-RULINGS.md	keys take <n> s and a giant's	
+giant_entry_keys	LEAD-RULINGS.md	s and a giant's <w> take	
+giant_entry_s	LEAD-RULINGS.md	and a giant's <_> take <n> s	

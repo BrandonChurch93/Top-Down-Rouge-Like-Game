@@ -15,6 +15,7 @@ const settings = loadData('settings.json');
 const settingsProv = loadData('provenance/settings.json');
 const levels = loadData('levels.json');
 const planLine = (file, n) => fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[n - 1];
+const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
@@ -103,7 +104,7 @@ test('views: the frame stall is read from the prose, flagged so, and no setting 
 test('views: the build fails when the words a pointer names are gone from the plan, or a setting\'s text is not the shape read', () => {
   const planDir = path.dirname(CONFIG.plan.door);
   const byPath = new Map();
-  for (const f of fs.readdirSync(path.join(ROOT, planDir)).filter((n) => n.endsWith('.md'))) byPath.set(`${planDir}/${f}`, parseMd(fs.readFileSync(path.join(ROOT, planDir, f), 'utf8')));
+  readPlan(planDir, byPath);
   const wherePath = 'pipeline/views.where.tsv';
   const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
   const run = (where, s = settings) => readViews(byPath, planDir, s, settingsProv, { path: wherePath, text: where });
@@ -139,7 +140,7 @@ test('views: every value of the prose stands once in the plan, on the line its r
 test('views: a row of the where file that types a number, or whose words stand twice or not at all, fails the build', () => {
   const planDir = path.dirname(CONFIG.plan.door);
   const byPath = new Map();
-  for (const f of fs.readdirSync(path.join(ROOT, planDir)).filter((n) => n.endsWith('.md'))) byPath.set(`${planDir}/${f}`, parseMd(fs.readFileSync(path.join(ROOT, planDir, f), 'utf8')));
+  readPlan(planDir, byPath);
   const wherePath = 'pipeline/views.where.tsv';
   const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8').trimEnd();
   const run = (extra) => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text: `${text}\n${extra}\n` });
@@ -205,8 +206,9 @@ test('relics: one row for every setting of the relics, keyed by the setting\'s n
   }
 });
 
-test('plan tables: index.ts imports every file of src/data/plan-tables, so no test opens them by path', () => {
-  const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8');
+test('plan tables: the module plan-tables.ts imports every file of src/data/plan-tables, and index.ts gives its names, so no test opens them by path', () => {
+  assert.ok(fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8').includes("export * from './plan-tables';"));
+  const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables.ts'), 'utf8');
   const files = fs.readdirSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables'));
   assert.ok(files.length > 0);
   for (const f of files) assert.ok(index.includes(`from './plan-tables/${f}';`), f);
@@ -233,4 +235,45 @@ test('views: the numbers of the other text settings read are the numbers of the 
     testUpgradeSet: (v) => v.options.flatMap((o) => (o.ranks === undefined ? [] : [o.ranks])),
   };
   for (const [name, f] of Object.entries(flatNumbers)) assert.deepEqual(f(views[name]), numbersIn(settings[views[name].setting].raw), name);
+});
+
+test('views: the tactical roll, the touch stick, the level of the boss chest and the speeds stand on the plan lines their records name, with the numbers of those lines', () => {
+  const d = views.dropChances, dp = prov.dropChances;
+  assert.ok(planLine(dp.file, dp.line).includes(d.raw));
+  assert.deepEqual([...d.items.map((i) => i.percent), d.none.percent], numbersIn(d.raw));
+  for (const i of d.items) {
+    const row = planLine(dp.file, dp.rows[i.word]);
+    assert.ok(row.startsWith(`| ${i.pickup} |`) && row.includes(`\`${d.name}\`: ${i.percent}% `) && row.includes(` ${i.carrierFraction.join('/')} of `), i.word);
+  }
+  assert.ok(!Object.hasOwn(settings, d.name));
+  const t = views.touchStickSize, tl = planLine(prov.touchStickSize.file, prov.touchStickSize.line);
+  assert.ok(tl.includes(`\`${t.ofSetting} = ${settings[t.ofSetting].value}\``));
+  for (const w of t.order) for (const [k, v] of Object.entries(t.sizes[w])) assert.ok(numbersIn(tl).includes(v), `${w} ${k}`);
+  const b = views.bossChestOddsFromLevel;
+  assert.deepEqual({ file: prov.bossChestOddsFromLevel.file, line: prov.bossChestOddsFromLevel.line }, { file: settingsProv[b.ofSetting].file, line: settingsProv[b.ofSetting].line });
+  const a = views.attackSpeeds, ap = prov.attackSpeeds;
+  for (const name of a.order) {
+    const cells = planLine(ap.file, ap.rows[name]).split('|').slice(1, -1).map((c) => c.trim());
+    assert.equal(cells[0], a.classes[name].row);
+    assert.deepEqual(a.classes[name].speeds_L_s, numbersIn(cells[1]), name);
+    assert.deepEqual([a.classes[name].tell_s], numbersIn(cells[2]), name);
+  }
+});
+
+test('views: two places of the plan that a row says agree must hold the same value, or the build fails', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const pairs = Object.entries(prov.prose.values).filter(([, p]) => p.agreesWith);
+  assert.ok(pairs.length > 0);
+  for (const [name, p] of pairs) assert.deepEqual(views.prose[name].value, views.prose[p.agreesWith].value, name);
+  const [name, p] = pairs[0];
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const run = () => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text });
+  assert.deepEqual(run().values, views);
+  const md = byPath.get(p.file), raw = views.prose[name].raw;
+  const changed = raw.replace(/\d+(?:\.\d+)?/, (n) => String(Number(n) + 1));
+  byPath.set(p.file, parseMd(md.lines.join('\n').replace(raw, changed)));
+  assert.throws(run, /differ in the plan/);
 });
