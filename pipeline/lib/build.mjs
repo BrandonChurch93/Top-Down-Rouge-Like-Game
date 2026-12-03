@@ -18,6 +18,11 @@ import { sha256, gitBlobId, stableJson, cmp } from './util.mjs';
 
 export class BuildError extends Error {}
 
+/** The files of the list that are not under the root (a sparse clone without them, or a path the planning has not laid). */
+export function missingSources(root, files) {
+  return files.filter((p) => !fs.existsSync(path.join(root, p)));
+}
+
 function walk(dir, keep, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => cmp(a.name, b.name))) {
     const p = path.join(dir, e.name);
@@ -142,9 +147,15 @@ export function buildData(root, opt = {}) {
     ['kit_parts', `${config.plan.interfaceKit}kit_parts.json`],
   ];
   const uiProv = {};
+  // A list that is not in this clone is a fault, never a smaller data set: src/data/ as committed holds
+  // every list, and a run in a sparse clone without them would take them out of it.
   const notRead = [];
+  const absent = missingSources(root, uiFiles.map(([, p]) => p));
+  if (absent.length) {
+    throw new BuildError(`${absent.length} interface list${absent.length === 1 ? ' is' : 's are'} not in this clone, so ${config.paths.data} cannot be made whole: ${absent.join(', ')}. ` +
+      `In a sparse clone add them to the sparse set: git sparse-checkout add ${[...new Set(absent.map((p) => `/${p}`))].join(' ')}`);
+  }
   for (const [name, p] of uiFiles) {
-    if (!fs.existsSync(path.join(root, p))) { notRead.push({ file: p, why: 'the file is not checked out in this clone' }); continue; }
     ui[name] = JSON.parse(readSource(p));
     uiProv[name] = { file: p, sha256: sources[p].sha256 };
   }

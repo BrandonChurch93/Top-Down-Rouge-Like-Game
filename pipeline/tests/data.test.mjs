@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT, DATA, OVERRIDES, CONFIG, tmpDir, writeFiles, loadData } from './helpers.mjs';
-import { buildData } from '../lib/build.mjs';
+import { buildData, missingSources } from '../lib/build.mjs';
 import { verifyData } from '../lib/verify.mjs';
 import { OVERRIDES_HEADER, OverrideError } from '../lib/overrides.mjs';
 
@@ -29,6 +29,15 @@ const tryNew = String(base.settings[tryName].value + 1);
 test('the real pipeline/OVERRIDES.tsv has its header and no rows', () => {
   assert.equal(fs.readFileSync(OVERRIDES, 'utf8'), HEADER);
   assert.equal(base.overrides.length, 0);
+});
+
+test('an interface list that is not in the clone is named as a fault, and the real data set holds every list', () => {
+  const lists = [`${CONFIG.plan.composed}rules.json`, `${CONFIG.plan.interfaceKit}kit_parts.json`];
+  assert.deepEqual(missingSources(tmpDir('empty-root'), lists), lists);
+  assert.deepEqual(missingSources(ROOT, lists), []);
+  assert.deepEqual(base.manifest.notRead, []);
+  assert.equal(Object.keys(base.files).filter((n) => n.startsWith('ui/')).length, base.counts.uiFiles);
+  assert.ok(base.counts.uiFiles > 0);
 });
 
 test('the data is stable: two builds give the same bytes and the same data set hash', () => {
