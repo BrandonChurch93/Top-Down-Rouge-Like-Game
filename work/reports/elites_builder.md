@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 2 (Dec 3, 2026, 4:58 AM MT), branch agent/elites
+## ELITES 2 (Dec 3, 2026, 4:57 AM MT), branch agent/elites
 
 On top of rev 7 and the STATE note (both below). Holds main 4d7e88cd (T26: CONTRACT 3, DV16) and no newer rev of the enemies' owner than 5e8c2e2 (its head 1076f827 is not mailed to me and is not merged). The two
 things the lead ordered at 3:32 AM MT (item 4), the reads by DV16's views and the tether; what the STATE
