@@ -206,7 +206,7 @@ describe('the binder of the Stable', () => {
 
 /** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
 const DEAD: Readonly<Record<string, string>> = {
-  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+  back: 'the Back arrow goes to the reducer first (src/ui/road.ts); nothing is open on this screen to close, so the reducer answers null and the road returns to the opener',
 };
 
 describe('the road of the Stable', () => {
