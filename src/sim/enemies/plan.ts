@@ -1,19 +1,42 @@
-// The values of the plan that src/data/ does not hold yet (from-plan.json, written by plan-read.mjs from the
-// plan's own lines). Every read goes through these two functions, so a typed view of src/data/ swaps in here.
-import fromPlan from './from-plan.json';
+// The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
+// Every such read of the enemies goes through this file.
+import { proseNumber, proseNumbers } from '../../data/index';
 
-export type PlanName = keyof typeof fromPlan;
+const READS = {
+  flank_near_L: () => proseNumber('flank_near_L'),
+  flanker_lead_time_s: () => proseNumber('flanker_lead_time_s'),
+  flanker_lead_cap_L: () => proseNumber('flanker_lead_cap_L'),
+  flanker_side_offset_L: () => proseNumber('flanker_side_offset_L'),
+  // "From 0.70 to 1.60 L": the least range first, the greatest second.
+  cut_in_min_range_L: () => proseNumbers('cut_in_range_L')[0]!,
+  cut_in_max_range_L: () => proseNumbers('cut_in_range_L')[1]!,
+  // "two active Cut-ins, one if this is the first lesson beat".
+  cut_in_active_cap: () => proseNumbers('cut_ins_active_max')[0]!,
+  cut_in_active_cap_lesson: () => proseNumbers('cut_ins_active_max')[1]!,
+  captain_guard_multiplier: () => proseNumber('GuardMultiplier'),
+  captain_rally_targets: () => proseNumber('CaptainRallyTargets'),
+} as const;
 
-/** One number of the plan by its name. */
+export type PlanName = keyof typeof READS;
+
+/** One number of the plan's prose by the name this module gives it. */
 export function planNumber(name: PlanName): number {
-  const v = fromPlan[name].value;
-  if (typeof v !== 'number') throw new Error(`The plan value ${name} is not one number`);
+  return READS[name]();
+}
+
+/** WarningBudget: the most elite attacks in progress at once on a land (1 is the first). */
+export function warningBudget(land: number): number {
+  const byLand = proseNumbers('WarningBudget');
+  const v = byLand[land - 1];
+  if (v === undefined) throw new Error(`WarningBudget holds no number for land ${land}`);
   return v;
 }
 
-/** A list of numbers of the plan by its name. */
-export function planNumbers(name: PlanName): number[] {
-  const v = fromPlan[name].value;
-  if (!Array.isArray(v)) throw new Error(`The plan value ${name} is not a list of numbers`);
-  return v;
+/**
+ * The most Swarmer Hooks in progress at once on a land (ENEMIES-behaviours.md l.80): "at most two ...; at most
+ * three from LA6 onward". The view gives the second as the pair [the count, the land it holds from].
+ */
+export function hookCap(land: number): number {
+  const [count, fromLand] = proseNumbers('swarmer_hooks_in_progress_max_from_land');
+  return count !== undefined && fromLand !== undefined && land >= fromLand ? count : proseNumber('swarmer_hooks_in_progress_max');
 }
