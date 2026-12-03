@@ -10,7 +10,7 @@
 
 ## Dec 3, 2026, BODY CROSSING: the elite Gargoyle Hound's Crossing Pair in the level, both cuts (the lead, 7:55 AM MT, point 4)
 
-Written at 8:15 AM MT (start 12:53 AM MT; 429 working minutes). No take; no picture generated. On BODY CUTS e9c06ec8 (main 7fcf9876 merged; not merged again, t30 is running).
+Written at 8:13 AM MT (start 12:53 AM MT; 427 working minutes). No take; no picture generated. On BODY CUTS e9c06ec8 (main 7fcf9876 merged; not merged again, t30 is running).
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 - WHAT REACHES AN ELITE GARGOYLE HOUND SOONEST: not another seed. The elite slots are the plan's, by level and land, and no seed moves them: LA1.1's five are E1, A, B, A, B (ENEMIES-behaviours.md l.678 to l.688: Ironclad Captain, Boar Raider, Gargoyle Hound, Boar Raider, Gargoyle Hound) at 90, 180, 375, 450, 525 s of the wave clock (`elite_times_s`), and the wave clock stands through the first boss, warned at 300 s. So the soonest is the first boss dead and 75 s more. The round rider dies at tick 16406, before the boss's warning at 18000. The meeting rider kept alive (as for the Raking Pair) reaches it: MEASURED on this tree, seed 20261202, the boss killed at tick 60783 (wide), 59095 (iPad), 54087 (upright phone), 59664 (sideways phone); the elite Gargoyle Hound arrives at tick 65283, 63595, 58587, 64164 (1,088 s, 1,060 s, 976 s, 1,069 s).
