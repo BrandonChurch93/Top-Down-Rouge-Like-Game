@@ -19,7 +19,7 @@ src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; noth
   stages, 16 gates, E066; and these 3). The 44 the view holds by now are out of the file. The data follows in its
   next cut (its pick of the order: the maker first).
 
-### MEASURED on the tree of this head (6:14 to 6:16 AM MT), focused, as the lead ordered at 5:40 AM MT
+### MEASURED on the tree of this head (the run ended 6:16 AM MT), focused, as the lead ordered at 5:40 AM MT
 
 - `npx tsc --noEmit`: exit 0, no line.
 - `npx vitest run tests/sound`: 6 files, 64 tests passed. Printed: 1,356 cues; 37 ahead of the view; no trigger of
@@ -27,7 +27,7 @@ src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; noth
   (14,011 events, 51 cues; 2,159 events, 29 cues), no loop left sounding.
 - The whole `npm test` and the build on this head: NOT run (no whole run beside a trial; the trial is the judge).
 
-### The lead's question of 5:52 AM MT (a lord's tell with no liveAt), answered at 6:14 AM MT, and one word of it mended
+### The lead's question of 5:52 AM MT (a lord's tell with no liveAt), answered about 6:13 AM MT, and one word of it mended
 
 No row of SOUND.md for a lord's attack needs the live tick at the tell; the 'strike' beat on the live tick serves.
 MEASURED on the pairing and src/data/sound.json: 170 D cues; 55 sound at a 'tell', all one-shots, none a loop to the
@@ -35,7 +35,7 @@ strike; 56 at 'strike'; 1 at 'recovery' (D019); the one loop (D061) starts at a 
 in src/sound/. MENDED: my line said all 55 are shorter than their tell. 54 are; D036 (W4 Call the Hunt) is 1.1 s for
 a tell of 1.10 s, as long as it. The answer stands.
 
-### Found on the way, NOT DONE (MEASURED by a script on the pairing and src/data/attack-cards.json, 6:18 AM MT)
+### Found on the way, NOT DONE (MEASURED by a script on the pairing and src/data/attack-cards.json, 6:16 AM MT)
 
 Of the 935 lines of the pairing at `attackBeat`, 909 name an attack by a name the data's attack cards hold (a card's
 heading before its comma, a lord's card without its code, a boss's attack by name). 26 do not, at 24 cues:
