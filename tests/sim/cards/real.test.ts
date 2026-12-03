@@ -1,28 +1,39 @@
 // The cards beside the REAL rider and field, under the loop (createSim with buildModules(): the registry of the
-// game, in which only the weapons, the enemies, the director and the boss are still stubs). What a body would
+// game, whose weapons write build.derived from the start's ranks and the build). What a body would
 // leave is put on the ground by a small enemies module of the test, at ticks of the world, through the field's
 // own calls, so that the whole ride is in the replay. No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { buildModules, checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
-import type { SimEvent, State } from '../../../src/sim/index';
+import type { RunStart, SimEvent, State } from '../../../src/sim/index';
 import { run, scripted } from './helpers';
 import type { Script } from './helpers';
 import { xpNeed } from '../../../src/sim/cards/xp';
 
-const GEM = settingNumber('xp_fodder');
-/** The Experience gain of the test: the one that makes the smallest gem worth exactly the first level. */
-const MULT = xpNeed(1) / GEM;
+/** A gem worth, raw, exactly the first level's need: what is left over after the level is then the gain alone. */
+const GEM = xpNeed(1);
+/**
+ * The Experience gain of the test is given as the run is given it, by ranks of the permanent upgrade in the
+ * start (as many as a hand has cards, a number of the data), and read back from build.derived, which the
+ * weapons alone write.
+ */
+const XP_RANKS = settingNumber('hand_size');
+function xpStart(): RunStart {
+  const start = firstRideStart();
+  start.permanentRanks = { ...start.permanentRanks, up_xp: XP_RANKS };
+  return start;
+}
 const FIRST = 1;
 const far = (state: State) => ({ x: state.rider.pos.x + state.meta.start.view.w, y: state.rider.pos.y });
 const of = <T extends SimEvent['type']>(events: SimEvent[], type: T) => events.filter((e): e is Extract<SimEvent, { type: T }> => e.type === type);
 
 describe('the cards beside the real field and rider', () => {
-  it('the field gives raw XP and gainXp alone multiplies it: one smallest gem under an Experience gain of a level\'s need is exactly one level', () => {
-    expect(MULT).toBeGreaterThan(1);
+  it('the field gives raw XP and gainXp alone multiplies it, once: a gem of exactly a level\'s need under an Experience gain leaves the gain\'s part over', () => {
     const script: Script = { [FIRST]: (state, ctx) => ctx.modules.field.place(state, ctx, { kind: 'gem', pos: { ...state.rider.pos }, xp: GEM }) };
-    const modules = () => scripted(script, (state) => { state.build.derived.xpMult = MULT; });
-    const sim = createSim(firstRideStart(), FIRST, 'computer', modules());
+    const modules = () => scripted(script);
+    const sim = createSim(xpStart(), FIRST, 'computer', modules());
+    const MULT = sim.state.build.derived.xpMult;
+    expect(MULT).toBeGreaterThan(FIRST);
     const level = sim.state.xp.level;
     const events: SimEvent[] = [];
     run(sim, FIRST + 1, events);
@@ -30,17 +41,24 @@ describe('the cards beside the real field and rider', () => {
     expect(of(events, 'pickupCollected').filter((e) => e.kind === 'gem').map((e) => e.amount)).toEqual([GEM]);
     expect(of(events, 'xpGained')).toEqual([expect.objectContaining({ amount: GEM * MULT, source: 'gem' })]);
     expect(sim.state.xp.level).toBe(level + 1);
-    expect(sim.state.xp.current).toBe(0);
+    // Multiplied once: what is over the need is the gain's part of the gem, not nothing and not the gain twice.
+    expect(sim.state.xp.current).toBe(GEM * MULT - xpNeed(level));
+    expect(sim.state.xp.current).toBeGreaterThan(0);
+    expect(sim.state.xp.current).toBeLessThan(GEM * MULT * MULT - xpNeed(level));
     expect(of(events, 'levelEarned').length).toBe(sim.state.xp.level - level);
     // Step 13 of the same tick opened the hand; the world stands under it.
     expect(sim.state.run.overlay?.kind).toBe('hand');
     const tick = sim.state.clock.tick;
     run(sim, sim.ctx.ticks(settingNumber('card_input_delay_s')), events);
     expect(sim.state.clock.tick).toBe(tick);
+    // The ranks of the build before the pick (the ride may start with a weapon carried): the card adds one.
+    const ranks = (state: State) => [...state.build.weapons, ...state.build.relics].reduce((sum, slot) => sum + slot.rank, 0);
+    const before = ranks(sim.state);
     run(sim, FIRST, events, () => [{ type: 'pick', position: 0 }]);
     expect(sim.state.run.overlay).toBeNull();
     expect(of(events, 'handPicked').length).toBe(sim.state.xp.handsShown);
-    expect(sim.state.build.weapons.length + sim.state.build.relics.length).toBe(sim.state.stats.cards);
+    expect(sim.state.stats.cards).toBe(of(events, 'handPicked').length);
+    expect(ranks(sim.state) - before).toBe(sim.state.stats.cards);
     // The real rider took the close of the reward: its safety window of overlay_safety_s, from the tick the world stood at.
     expect(sim.state.rider.safetyUntil).toBe(tick + sim.ctx.ticks(settingNumber('overlay_safety_s')));
     expect(checkReplay(sim.replay(), modules()).equal).toBe(true);
