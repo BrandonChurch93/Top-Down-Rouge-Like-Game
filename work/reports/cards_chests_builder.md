@@ -2,6 +2,31 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A, BUILD-31 item 4 (e): the Walled Courtyard's counts on rev 2. Dec 3, 2026, 2:42 PM MT
+A report alone: the code is c2e9dee2 as handed in (4278b784); nothing of src/ or tests/ changed, no run owed.
+
+MEASURED 2:30 to 2:40 PM MT (the riders' own ride, bots/levels-ride.ts, the kept-alive rider, window wide,
+seeds 0 to 19 of LA4.3 and of LA4.9; the scratch tree of the section below with rev 2's skylord-la4.ts,
+`cmp` equal to c2e9dee2's; never committed). The rider `expected` was not ridden.
+- Walled Courtyard, LA4.3: 20 rides, 20 cleared; 23 downdrafts: 23 at the rider's bearing, 0 turned, 0 not
+  shown; 1 Stall, in 1 of the 20 rides.
+- Walled Courtyard, LA4.9: 20 rides, 19 cleared, 1 threw (seed 8, the Warlord's fight, as below); 57
+  downdrafts: 57 at the rider's bearing, 0 turned, 0 not shown; 7 Stalls, in 7 of the 20 rides.
+- Both: 80 downdrafts, 80 at his bearing, 0 turned, 0 not shown; 8 Stalls in 8 of 40 rides. The same counts
+  as before the mend: in these rides the mend changed no downdraft.
+- With the Open Field's (below): 143 downdrafts in 60 rides: 142 at his bearing, 1 turned (30.94 degrees), 0
+  not shown; 14 Stalls, in 14 of the 60 rides.
+- Why none turned on the courtyard (read from the same rides): the ring lay across a wall of the map at 47
+  of the 80 downdrafts (LA4.3 6 of 23, LA4.9 41 of 57), but the rider is inside the walls and the cone goes
+  toward him, so the wall is behind him; it fails l.131 only where he stands between the chest and a wall
+  nearer than `greatroc.gust_clear_L`, which no ride did.
+
+A FINDING, not mine to mend (the Skylord's role, J2's): at 14 of those 80 downdrafts the Roc's middle stood
+OUTSIDE state.field.bounds on the beat's first tick: LA4.3 1 (seed 17, 1.96 L beyond the wall), LA4.9 13 in
+8 rides (the farthest 1.92 L beyond). The cone is then laid from a chest outside the map's wall, inward
+across it. Whether the Great Roc may stand beyond a courtyard's wall after its cry is UNKNOWN to me (it
+flies); `toFirstWall` counts no wall the aim runs away from, so such a cone is shown whole.
+
 ## SIGNS A LA4 3 rev 2: the Roc's cone and a wall of the map; the counts of BUILD-31 item 4 (e). Dec 3, 2026, 2:31 PM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev c2e9dee2 on top of LA4 3
 9e5969e1 (code 4d8ad3cc): holds main 470a8a74, merged, never rebased. It takes LA4 3's place on t34's list
