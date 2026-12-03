@@ -2,6 +2,64 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## WORDS 2 and the rules of addendum 012, a rev after t33's: the record's line ends told word by word, arrows only off the screen, the flashing's word to the scene, a row a weapon on the results, the death moment and the reveals. Dec 3, 2026, 1:19 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 86bd35c9; this commit adds the report alone. It holds main 470a8a74 (T32 landed, addendum 015) and G3's agent/screens-3 62463c9b.
+
+### What it holds (first-parent line over WORDS 1 2c7b2bee)
+
+- cc49a91b ARROWS: an elite's or a chest's guide arrow shows only while its centre is off the screen (the lead's ruling); under the top strip counts as off. `src/ui/edge-marker.ts`, its tests.
+- 462eab7b WORDS: a text item tells the room between its letters (`tracking`, in em, the element's `tracking_em` or its style's) and names the layout's `break` and `hl`. `src/ui/compose.ts`.
+- 6f90e23b FLASHING: the level's scene is told the word of the player's flashing at boot and at each change (`src/app/world.ts` `TakesFlashing`, a stand-in until the scene's `setFlashing` of agent/scene-29 is on main; `src/app/core.ts` `flashing()`): the middle word while Reduce Motion is active and the player's is not the last.
+- 7e04f6b8 RESULTS: each weapon of the run stands in its own row of Damage by weapon; a row's plate is no place. `src/ui/binders/results.ts`, its tests.
+- b4444f1a (the content of b8b87622 laid over main 470a8a74) addendum 012 rules 4 and 9: the defeat screen opens when the death moment (`death_moment_s`) ends, counted by the steps of the page's loop; the reveal of an evolution and of a fusion plays Moments 1, 2 and 3 by themselves, each for its setting's length, Moment 4 stands until CONTINUE, Skip lands on Moment 4. `src/app/core.ts`, `src/ui/flow.ts`, the evolution and fusion binders' moments, `tests/app/death-moment.test.ts`, `tests/app/reveal.test.ts`.
+- 86bd35c9 LINE BREAKS called: the composer asks the record's line ends of each word of G3's breaker (`src/ui/line-break.ts` `linesTold`) and tells them as a list beside the word (`told?: readonly string[]`); the word's `text` is never changed. Where the widths' table has not come the screen is composed again when it has (`src/app/game.ts`). One home for the line height (`LINE_HEIGHT`, `src/ui/own-words.ts`).
+- Merges: G3's cebbb6f8, e1a31b4f, 62463c9b; main 470a8a74.
+
+### The seam of the told lines, changed once
+
+- The first seam (the word's `text` with line feeds in it and `told: true`) turned the quick list red: about 30 test files hold a word's `text` equal to the words as given, and the text then changed with a table that comes late. Changed to the list beside `text`, agreed with G3 (12:48, 12:54 PM MT); G3's painter took the list and dropped the `true` arm (agent/screens-3 1bae0a6e, after this rev).
+- MEASURED by `tests/ui/compose-treatment.test.ts` (its own line): 25,852 words told their lines, 30,942 left to the painter, over 3,129 layout files. G3's measure after the call (its mail of 1:09 PM MT, not run by me): 3 of 56,794 words break otherwise than the record, the three beside an icon.
+
+### MEASURED on 86bd35c9
+
+- `npm test` (whole, `nice -n 15`), 12:57 to 1:18 PM MT, other runs of mine beside it: 639 files passed, 0 failed; 9,656 passed, 1 expected fail, 45 skipped, 14 todo (9,716 in all); 1,219.58 s; exit 0.
+- On its tree before the last line of patience in `tests/ui/piece.test.ts`: quick list (the six folders, engine-math, no-clock) 186 files passed, 0 failed; 2,296 passed, 1 expected fail, 4 skipped, 1 todo; 158.22 s. `npx tsc --noEmit` exit 0. `npm run build` exit 0; dist 3,234 files, 82,584,700 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`: exit 0, 36 PASS.
+- The rules' tests after they were laid over main (death-moment, reveal, the evolution binder, flow, run-screens, results): 6 files, 65 passed.
+
+### The Victory on the tip (the lead's 12:37 and 12:48 PM MT), LOOKED AT
+
+- Stills of the built page, `victory/victory_unopened_chests`, wide and upright phone: the pennant, the gold strip, the three stat icons and the stat plates all draw (the kit's six Victory parts are in the landed register of 74 parts).
+- Faults SEEN there, not cured: the weapon icons of the damage rows are dark squares; on the upright phone the third row is cut by the list, which scrolls and has no scroll bar yet (LR304, below).
+
+### BUILD-31, MEASURED by a walk of the menus on the real save (wide, a profile with gold and the earned doors; the walk is now `tests/app/no-dead-control.test.ts`, in the next rev)
+
+- A page that saves: 63 places. A page whose storage refuses: 63 places, no control dead that the saving page answers; the banner on the Title and Main only.
+- A page that reads only: 23 places; one control live and dead, Delete Save's `menu.save.delete_btn` on its second step; the Settings' rows change on the page and are written nowhere (the stores' finding); the banner on the Title and Main only.
+- Dead in every standing: the Settings' own Export (`menu.settings.export`); the paste box of Import (`import_save`).
+
+### PICKS (4 new)
+
+- `src/ui/compose.ts`, `told`: a word's `text` never depends on the widths' table; the lines are a list beside it (the easiest to undo: the painter wraps as before where no list is given).
+- `src/app/core.ts`, rule 4: the screen under the death moment is the HUD as it stood (addendum 012 rule 4 names no screen).
+- `src/app/core.ts`, rule 9: the moments are counted in the steps of the page's loop, as the death moment is; while Pause or a lost controller stands the count stands.
+- `src/app/core.ts`, rule 9: with Quick Chests on no reveal starts (SCREENS-run.md l.633, l.677 give the reveal to the full chest).
+- Standing: `LINE_HEIGHT = 1.2` typed until the data lays a row (asked of the data's agent 12:36 PM MT); the arrows' "dimmer" at half strength; `calmFlashing`.
+
+### NOT DONE
+
+- The background (addendum 015 rule 1): built and measured on a local branch over the contract's c453fd49 and the stores' SAVES 11 0bf90158, neither on main; handed for the trial of the stores' cure, not pushed (the data's rule: no pushed branch holds a rev that is not on main).
+- BUILD-31's builds (the dead controls dimmed by one rule, the Settings' Export, Defeat's fresh press proved on three devices): built on a local line over this rev, next rev. The banner on the menus other than the Title and Main, and the scroll bar (LR304): not built.
+- Rule 9: no tap-anywhere Skip; no sounds; the vortex, the flash and the rays are PLACEHOLDER; a reveal is not restored on resume.
+- Resume and Abandon (ROAD 6); the lord's CONTINUE (Mount won); the loader's release by hold; the fill in `well_mask`; take over with two real tabs; `Item.shade`; the controller's default; remapped keys are not saved.
+- The scene's rev 8 (agent/scene-29 05e31912, not on main) times the knight's fall by the gate's tick after the end: this app steps no gate after the end, so the fall will stand still until the app's step is changed; to do when that rev is on main.
+- 15 icon names with no picture stay a ring; G3's UNKNOWN (the HUD's numbers 3 px higher on the proof).
+
+### Slips of mine this stretch
+
+- Two times were written in mails before the clock was read (corrected in the next mail each time); the clock is read before every time now.
+- A fast-forward of G3's head on a local line was amended with a merge message by mistake; put back at once, never pushed.
+
 ## WORDS 1, a rev after t33's: a word names its treatment, its unit and its line's height; G3's painter lays the outline and the ramp, and stands a word where the record stands it. Dec 3, 2026, 12:21 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It is CARRY 7 fb20c4c9 with the commits below, up to fe418fb6; this commit adds the report alone. It holds main d6a3d888 (through G3's 631a69267).

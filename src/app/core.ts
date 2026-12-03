@@ -128,6 +128,17 @@ export interface Core {
   act(control: string, along?: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * True for a control of the menu showing whose press this page refuses as its save stands: a page that reads
+   * only (another page writes the profile) starts no ride and changes nothing of the profile, and the Settings'
+   * Export has nothing to hand over where there is no save or the page reads only (game-plan/
+   * GAME-PLAN-exact-rules.md l.129, H6: "starting, resuming, buying, importing, exporting new progress or
+   * deleting is disabled there"). The composer draws it dead (ComposeOptions.shut): no control looks live and
+   * does nothing. One rule for every menu: the press is asked of the screen's own reducer, dry.
+   */
+  shut(control: string): boolean;
+  /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
+  saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
@@ -165,6 +176,8 @@ const DELETE_ALL = 'delete_all';
 const ONE_RIDE = 1;
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
+/** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
+const SETTINGS_EXPORT = 'menu.settings.export';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
 const ASKED = 'asked';
 const PAUSED = 'pause';
@@ -782,6 +795,28 @@ export function createCore(options: CoreOptions): Core {
     ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
   }
 
+  /** The ends of a slider's groove, as shares of it: none and all. */
+  const GROOVE_ENDS = [0, 1] as const;
+  /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
+  function shut(control: string): boolean {
+    if (fixed !== null || (sim !== null && !aside)) return false;
+    if (menu.id === SETTINGS) {
+      if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
+      if (!readsOnly()) return false;
+      if (NOT_IN_RUN.includes(control)) return true;
+      // A row of the list: any press on it that would set a value (a slider is pressed along its groove).
+      const view = settingsView();
+      return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
+    }
+    if (!readsOnly()) return false;
+    const road = ROADS[menu.id];
+    if (road === undefined) return false;
+    const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
+    if (step === null || step.kind !== 'deed') return false;
+    if (step.deed.type === DEED.ride || step.deed.type === DELETE_ALL) return true;
+    return step.deed.type !== RESET_KEYS && change(account(), step.deed) !== null;
+  }
+
   function actInMenu(control: string, along?: number): Taken {
     if (menu.id === SETTINGS) {
       if (control === BACK) return back();
@@ -790,7 +825,13 @@ export function createCore(options: CoreOptions): Core {
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
-      if (opens !== undefined) return aside && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      // Export, the Settings' own: the code of the account as the page holds it, handed over as the banner's is
+      // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
+      // l.133, H8). A page that reads only exports nothing (l.129, H6), and a page with no save has no code.
+      if (control === SETTINGS_EXPORT) return saves !== null && !readsOnly() && offered({ type: NOTICE_DEED.exportCode }) ? 'screen' : 'none';
+      // A page that reads only shows the settings and changes none (l.129, H6: "can view the last saved menu and settings read-only").
+      if (readsOnly()) return 'none';
       // A row of the list: its binder answers the press with the one value to set, and the screen stays.
       const step = pressSetting(settingsView(), control, along);
       if (step === null || step.kind !== 'deed' || step.deed.type !== SET) return 'none';
@@ -990,6 +1031,8 @@ export function createCore(options: CoreOptions): Core {
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     steer(x, y) { steering = { x, y }; },
+    shut: (control) => shut(control),
+    saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
