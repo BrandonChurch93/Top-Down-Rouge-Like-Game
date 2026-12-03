@@ -1,5 +1,24 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 12, the whole test the lead asked for (his mail of 11:34 AM MT), Dec 3, 2026, Mountain Time
+
+No code changed: SOUND 12 stays 4c7f6474 (code 8995eccd); this head adds these lines only. The lead's answer: C's
+sha is not merged into agent/sound; the trial merges the three.
+
+MEASURED, niced, on the scratch tree c3483307, never pushed (8995eccd with C's 81dcd209 and F's f484d3a5 merged),
+`npm test`, 11:35 to 11:51 AM MT (976 s of vitest): exit 1. plan-values and tsc passed. 603 files: 600 passed,
+3 failed. 9,290 tests: 9,223 passed, 5 failed, 47 skipped, 15 todo. tests/sound (7 files), tests/engine-math and
+tests/no-clock all passed; the Hunt's ride as in the focused run (W044 889, W076 845, 0 faults).
+
+The 5 failed, none in a file of mine:
+- tests/world/marks/marks.test.ts, 3 (a look `warning solid` with no case; the row `ring riderHit` with 0 cases;
+  the unknown looks' list) and tests/world/sheets/door.test.ts, 1 (the scene's flag `reduceMotion` has no bit).
+  MEASURED on F's f484d3a5 alone (a tree with no rev of mine, of C's, nor 3B), 11:55 AM: the same 4 fail (2 files,
+  4 failed, 119 passed). They are of SCENE 29 rev 4b and wait on the world's side.
+- tests/ui/carry.test.ts, 1: GitHub answered 503 to a fetch of a blob the partial clone lacked ("could not fetch
+  28bff16b... from promisor remote"). Run again alone on the same tree: failed once more (cause not kept: UNKNOWN),
+  then passed, 12:00 PM: 1 file, 8 passed, 2 skipped. The network, not the code.
+
 ## SOUND 12 (on CONTRACT 3B; W076 on the Wild Hunt's volley, and the ride's proof of its two beats), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`. It holds main 34a176cf (T31's 2b954df4 and the kit landing 32; merge 887008da) and A's
