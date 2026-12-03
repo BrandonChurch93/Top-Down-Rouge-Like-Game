@@ -2668,10 +2668,8 @@ function gotAway(fight: BossFight, role: Role): boolean {
  * half a middle boss's payment (runner.escape_payout_levels) ... The escape itself pays no chest and no gold
  * pile ... Coins it spilled ... still on the ground when it leaves stay there ... The waves and clock resume,
  * and the level goes on." No kill is counted and none is told; the body leaves with no credit.
- * PICK (l.543 "The ring breaks into experience gems worth half a middle boss's payment ... and nothing flies
- * to the knight" names the worth and neither how many gems nor where they lie): one gem of the whole worth,
- * laid on the ground at the ring's middle through field.place, for him to ride over; so many of the rider's
- * level-ups as they stand on this tick. To undo: pay it at once through cards.gainXp, as a death pays.
+ * How many gems and where they lie is the manager's addendum 012, rule 10 (kit/addenda/012-sizes-and-lengths.md;
+ * `ringGems` below); the worth is so many of the rider's level-ups as they stand on this tick, shared evenly.
  * PICK (the same line names what becomes of the coins and not of the marks it laid): every mark of the boss
  * is spent on the tick it leaves, as at a death.
  * PICK (src/sim/contract/types.ts, Stats "the tick each boss's fight began and the tick it died, in fight
@@ -2689,7 +2687,8 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   clearMade(state, ctx, fight, partsOf(state, fight));
   const ring = fight.ring;
   const worth = ctx.data.number('runner.escape_payout_levels') * ctx.modules.cards.xpForNextLevel(state, ctx);
-  ctx.modules.field.place(state, ctx, { kind: 'gem', pos: ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y }, xp: worth });
+  const places = ringGems(state, ctx, ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y });
+  for (const pos of places) ctx.modules.field.place(state, ctx, { kind: 'gem', pos, xp: worth / places.length });
   boss.targetable = false;
   ctx.modules.enemies.remove(state, ctx, boss.id, 'faded');
   departs(state, boss, false, null);
@@ -2699,6 +2698,60 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   if (TELLS_NEW_EVENTS) ctx.emit({ type: 'bossEscaped', fight: fight.fight, card: fight.card, pos: { x: boss.pos.x, y: boss.pos.y } });
   if (TELLS_NEW_EVENTS) ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('runnerExit');
+}
+
+/**
+ * Where the gems lie that a Runner's ring breaks into (kit/addenda/012-sizes-and-lengths.md, rule 10): "The
+ * ring breaks into `runner.escape_gem_count` gems. They lie on the circle where the ring's wall stood, radius
+ * `boss_arena_radius_runner_L` about the ring's middle, evenly spaced, the first at the top. Each carries the
+ * same share of the worth ... A place where no gem may lie is moved straight toward the ring's middle to the
+ * first place where one may." The top is up the screen, where y is least (the contract's ground: y grows
+ * down); the gems are laid from it the way the player sees as clockwise, and the places are the same the
+ * other way round.
+ */
+function ringGems(state: State, ctx: Ctx, middle: Vec): Vec[] {
+  const count = ctx.data.number('runner.escape_gem_count');
+  const r = ctx.data.number('boss_arena_radius_runner_L');
+  const places: Vec[] = [];
+  for (let k = 0; k < count; k++) {
+    // Measured from the top, so the first lies straight above the middle to the bit.
+    const turned = (k / count) * TURN;
+    places.push(gemPlace(state, ctx, middle, { x: middle.x + sin(turned) * r, y: middle.y - cos(turned) * r }));
+  }
+  return places;
+}
+
+/** No measure of the game: how many steps a gem's place may walk toward the ring's middle (gemPlace). */
+const GEM_STEPS = 1 << 12;
+
+/**
+ * A gem's place on the ring's circle, or the first place straight toward the ring's middle where a gem may
+ * lie (addendum 012, rule 10). Where one may lie is the field's to say: a place its `freePlace` gives back
+ * as it is, for a thing of no radius, which is what the field asks of every thing it lays (the contract's
+ * FieldModule). A field with no such call (a stub's) lets a gem lie anywhere.
+ * PICK (kit/addenda/012-sizes-and-lengths.md, rule 10, names the way, "straight toward the ring's middle to
+ * the first place where one may", and the contract's field has no call for the first free place along a
+ * way: the field's own freePlaceAlong, src/sim/field/solids.ts, is not on the contract, and is asked of the
+ * lead): the place walks toward the middle by as far as the field would move it. Out of one solid, or in
+ * from one wall, that is how far the nearest free place lies, so the walk steps over none; where two of
+ * them reach the place at once (no ground of the game by prop_min_gap_L, as the field's freePlace notes) it
+ * may step over a free place narrower than the step. Where the field would move the place by no more than
+ * a rounding the field's place is taken; a walk that comes to the middle, or that has not ended in
+ * GEM_STEPS steps, takes the field's place too. To undo: the one call of the field, once the contract has it.
+ */
+function gemPlace(state: State, ctx: Ctx, middle: Vec, at: Vec): Vec {
+  const free = ctx.modules.field.freePlace;
+  if (free === undefined) return at;
+  let p = at;
+  for (let step = 0; ; step++) {
+    const q = free(state, ctx, p, 0);
+    const off = hypot(q.x - p.x, q.y - p.y);
+    if (off === 0) return p;
+    if (off <= EDGE || step >= GEM_STEPS) return q;
+    const left = hypot(middle.x - p.x, middle.y - p.y);
+    if (left <= off) return free(state, ctx, middle, 0);
+    p = { x: p.x + ((middle.x - p.x) / left) * off, y: p.y + ((middle.y - p.y) / left) * off };
+  }
 }
 
 /** What stands in the list of the bosses' deaths for a fight whose boss got away: no tick (as the stats' other ticks that did not happen). */
