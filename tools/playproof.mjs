@@ -53,6 +53,7 @@ export const SEAM = {
     isCard: (id) => /^card:\d+$/.test(id),
     collect: 'run.chest.collect',
     notNow: 'run.chest.not_now',
+    chestSkip: 'run.chest.skip',
     pause: 'pause',
     /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
     resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
@@ -266,7 +267,10 @@ function driver(input, { page, cdp }, grid, zonePct) {
 
   if (input === 'touch') {
     let finger = null;
-    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); sent.events += 1; };
+    // The browser hands a finger's move to the page with its next picture frame, not when the event is sent
+    // (measured: without this wait the page took 72 of 247 moves). The proof waits for that frame.
+    const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+    const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); await frame(); sent.events += 1; };
     const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
     return {
       sent,
@@ -346,8 +350,10 @@ async function still(page, dir, name, stills) {
  */
 /** How many steps the page may take in one call while the state-reading rider has nothing to send. */
 const LIVE_CHUNK = 600;
+/** How far a heading the page took may lie from the rider's and still count as his, on the steering grid of 1000. */
+const STEER_NEAR = 10;
 /** How many times running the rider may give one answer on one screen before the proof says the page does not take it. */
-const LIVE_STALL = 40;
+const LIVE_STALL = 600;
 
 async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const { page } = opened;
@@ -427,6 +433,8 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     asked = [];
     let again = 0;
     let lastSaid = '';
+    let relay = false;
+    const relayNow = async () => { if (relay && clock !== null && SEAM.screens.run.includes(screen.id)) { await device.steer(aim.x, aim.y); relay = false; } };
     while (!SEAM.screens.results.includes(screen.id)) {
       if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
       if (clock.step > bound) throw new Error(`No end after ${clock.step} steps, the riders' guard.`);
@@ -440,6 +448,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
         minute = clock.minute;
         if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
       }
+      await relayNow();
       if (r.inputs.length === 0) continue;
       await meet(screen, clock);
       const stood = `${clock.step}`;
@@ -453,14 +462,22 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
           else if (input.type === 'prompt' && input.prompt === 'chestCollect') { id = SEAM.controls.collect; collected += 1; }
           else if (input.type === 'prompt' && input.prompt === 'chestChoice') id = input.position >= 0 ? SEAM.controls.card(input.position) : SEAM.controls.notNow;
           // PICK: an answer the seam names no control for (the revive prompt): the first control of the screen that takes a press.
-          const control = controls.find((c) => c.id === id && c.enabled) ?? controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
+          let control = controls.find((c) => c.id === id && c.enabled) ?? null;
+          if (control === null && input.type === 'prompt' && input.prompt.startsWith('chest')) {
+            // A chest that is still being revealed has no Collect yet: its Skip when it shows one, or the rider waits a step.
+            control = controls.find((c) => c.id === SEAM.controls.chestSkip && c.enabled) ?? null;
+            if (control === null) { if (input.prompt === 'chestCollect') collected -= 1; continue; }
+          }
+          control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
           await device.press(control, controls, screen);
         }
-        // A finger that pressed left the stick: the heading he holds is given again.
-        await device.steer(aim.x, aim.y);
+        // A finger that pressed left the stick: the heading he holds is given again once the ride shows
+        // (a finger that lands while a reward is open is no stick to the app).
+        relay = true;
       }
       await advanceUntil(1);
+      await relayNow();
       // An answer the page does not take is given again and again: the proof stops, it does not wait for the guard.
       const said = `${screen.id}/${JSON.stringify(r.inputs.filter((i) => i.type !== 'steer'))}`;
       again = said === lastSaid && r.inputs.some((i) => i.type !== 'steer') ? again + 1 : 0;
@@ -535,12 +552,15 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   // Of the steers the state-reading rider gave, how many the page took as given (the same heading, at that step or the next).
   let steers = null;
   if (asked !== null) {
-    const took = new Set(file.inputs.filter((i) => i.type === 'steer').map((i) => `${i.tick}/${i.x}/${i.y}`));
-    steers = { asked: asked.length, asGiven: asked.filter((e) => took.has(`${e.step}/${e.x}/${e.y}`) || took.has(`${e.step + 1}/${e.x}/${e.y}`)).length };
+    // "As given": the heading the page took at that step or the next lies within a hundredth of the grid of the rider's (a stick gives 384 where he said 383).
+    const took = new Map();
+    for (const i of file.inputs) if (i.type === 'steer') took.set(i.tick, i);
+    const near = (e, t) => t !== undefined && Math.abs(t.x - e.x) <= STEER_NEAR && Math.abs(t.y - e.y) <= STEER_NEAR;
+    steers = { asked: asked.length, asGiven: asked.filter((e) => near(e, took.get(e.step)) || near(e, took.get(e.step + 1))).length };
   }
   return {
     route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash,
-    picked, collected, steers, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+    picked, collected, steers, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
 
@@ -582,6 +602,7 @@ async function samePageAgain(browser, baseUrl, window, played) {
 
 /** How the page's inputs stand against the rider's own: equal, or a device turned into events gave others. */
 function againstRider(played, rider) {
+  if (rider === null) return 'the page\'s own events (the rider read the page\'s state and sent them by the device)';
   const same = JSON.stringify(played.replay.inputs) === JSON.stringify(rider.inputs) && played.replay.seed === rider.seed && JSON.stringify(played.replay.start) === JSON.stringify(rider.start);
   return same ? 'the rider\'s own inputs' : 'the page\'s own events (the device gave other inputs than the rider\'s)';
 }
@@ -764,10 +785,13 @@ export async function main(a = args()) {
   try {
     const modules = fake ? (await rules.load('tests/capture/fake/modules.ts')).buildModules : null;
     const byHand = (fake && typeof a.rider !== 'string') || Boolean(a['hand-rider']);
-    const rider = byHand
+    // The state-reading rider needs no rider's file: the level and the seeds are named (--live --level ID --seeds a,b).
+    const noTape = Boolean(a.live) && !byHand && typeof a.rider !== 'string';
+    if (noTape && (typeof a.level !== 'string' || (typeof a.seeds !== 'string' && a.seed === undefined))) throw new Error('--live with no --rider FILE needs --level ID and --seeds a,b,c (or --seed N).');
+    const rider = noTape ? { path: null, replay: null } : byHand
       ? { path: `a HAND-MADE rider (tools/playproof.mjs, handRider) on ${fake ? 'the fake\'s modules' : 'the game\'s registry'}, no rider of bots/`, replay: handRider(rules, modules) }
       : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
-    const tape = tapeOf(rider.replay);
+    const tape = noTape ? { seed: Number(typeof a.seeds === 'string' ? a.seeds.split(',')[0] : a.seed), level: rules.data.level(a.level) && a.level, steps: 0, timed: [], picks: [], collects: 0, notTurned: {} } : tapeOf(rider.replay);
     // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
     if (a.seed !== undefined) tape.seed = Number(a.seed);
     const live = a.live ? await buildLiveRider(rules, tape.level) : null;
@@ -779,9 +803,10 @@ export async function main(a = args()) {
     const launched = await launch({ gpu: Boolean(a.gpu) });
     browser = launched.browser;
     console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
-    console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
+    if (noTape) console.log(`playproof: no rider's file: level ${tape.level}, seeds ${a.seeds ?? a.seed}`);
+    else console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
 
-    if (live) console.log(`playproof: LIVE rider: bots/policy.ts (decide) reads the page's state before each step and its inputs go out as device events; the tape above gives only the level and the seed (seed ${tape.seed}); a route counts as a whole level only when it ends at Clear`);
+    if (live) console.log(`playproof: LIVE rider: bots/policy.ts (decide) reads the page's state before each step and its inputs go out as device events; a rider's file, when one is named, gives only the level and the first seed; a route counts as a whole level only when it ends at Clear`);
     if (a.measure) {
       const everies = typeof a.every === 'string' ? a.every.split(',').map(Number) : [hz, hz / 2, hz / 10].map(Math.round);
       const measured = [];
