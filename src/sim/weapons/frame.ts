@@ -56,6 +56,11 @@ export interface WeaponDef {
   prefix: 'w' | 'f';
   /** Step 7 for this weapon: its timers, its aim, its shapes, its hits (through `hit`), its statuses. */
   tick(f: Fire): void;
+  /**
+   * For a weapon with a shield: an enemy hit is about to remove rider health. True when the weapon turns it
+   * to 0 (it spends what it spends). Asked through `blockHit` of index.ts.
+   */
+  block?(f: Fire): boolean;
 }
 
 // ---------------------------------------------------------------------------------------------------

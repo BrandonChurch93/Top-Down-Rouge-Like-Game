@@ -14,7 +14,7 @@ import { sized } from './shapes';
  * more with the heading inside w_lance_couch_turn_deg of the heading when the couch began.
  * PICK (WPN l.193): "riding speed" is read as the mount's speed of the build (build.derived.mountSpeed).
  */
-function couchClock(f: Fire): { from: number; heading: number } {
+export function couchClock(f: Fire): { from: number; heading: number } {
   const r = f.state.rider;
   const speed = dist(r.pos, r.prev) / stepSeconds();
   const heading = Math.atan2(r.pos.y - r.prev.y, r.pos.x - r.prev.x);

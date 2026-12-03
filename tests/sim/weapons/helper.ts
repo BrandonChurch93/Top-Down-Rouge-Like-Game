@@ -4,7 +4,7 @@
 // typed here: every expected number is read from the data or from the plan's own check files.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { settings, weapons as weaponRows } from '../../../src/data/index';
+import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
 import { makeFixture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -36,7 +36,7 @@ function testEnemies(hits: Landed[]): EnemiesModule {
   };
 }
 
-export type Form = 'base' | 'evolved';
+export type Form = 'base' | 'evolved' | 'fusion';
 
 /**
  * A run at tick 0 that carries `weapon` alone at a rank and a form, with no crit (the plan's check has
@@ -118,6 +118,19 @@ export function checkRows(weapon: string): CheckRow[] {
       unit: 10 ** -(raw.split('.')[1]?.length ?? 0),
     };
   });
+}
+
+/** The row of the plan's check for one fusion: a fusion is carried at the rank cap, in the form 'fusion'. */
+export function fusionRow(fusion: string): CheckRow {
+  const f = fusions[fusion]!;
+  // The data keeps the fusions' one check table beside the last fusion of the plan's file: every fusion is searched.
+  const table = Object.values(fusions).flatMap((x) => x.tables ?? []).find((t) => t.header.includes('One target') && t.header.includes('Crowd'))!;
+  const r = table.rows.find((x) => x['Fusion']!.raw === f.armoury['Shown name'])!;
+  const raw = r['One target']!.raw;
+  return {
+    label: r['Fusion']!.raw, rank: settings.rank_cap.value as number, form: 'fusion',
+    one: Number(raw), crowd: Number(r['Crowd']!.raw), unit: 10 ** -(raw.split('.')[1]?.length ?? 0),
+  };
 }
 
 /** The tolerance the plan's own check holds a row to (check_weapons.py, TOL). */
