@@ -169,15 +169,19 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
 function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
   const play = playOf(e);
   const graceUntil = state.clock.tick + ctx.ticks(num(heading, 'childGrace_s'));
+  let born = 0;
   for (const [i, x] of play.xs.entries()) {
     const child = host.spawnChild(play.swarm as DataId, { x, y: play.ys[i]! }, e);
     if (!child) continue;
+    born += 1;
     child.ai['summon'] = { by: e.id, graceUntil };
     child.contact = false;
     // Its Hook waits out the grace too: the cooldowns of its cards start no sooner.
     const cds = keysOf(child).cds;
     if (Array.isArray(cds)) for (const [at, until] of cds.entries()) cds[at] = Math.max(until, graceUntil);
   }
+  // Contract 3, V2: the bodies it called arrive, once a cast.
+  if (born > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'summon' });
   play.xs = [];
   play.ys = [];
   play.marks = [];

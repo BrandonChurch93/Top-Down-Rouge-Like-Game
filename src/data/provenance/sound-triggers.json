@@ -378,8 +378,8 @@
       "how": "read by hand from the row's words",
       "line": 1322,
       "whereLines": [
-        234,
-        235
+        233,
+        234
       ]
     },
     "A064": {
@@ -388,7 +388,7 @@
       "how": "read by hand from the row's words",
       "line": 1323,
       "whereLines": [
-        236
+        235
       ]
     },
     "A065": {
@@ -397,7 +397,7 @@
       "how": "read by hand from the row's words",
       "line": 1324,
       "whereLines": [
-        237
+        236
       ]
     },
     "B001": {
@@ -462,7 +462,7 @@
       "how": "read by hand from the row's words",
       "line": 314,
       "whereLines": [
-        137
+        136
       ]
     },
     "B003": {
@@ -518,7 +518,7 @@
       "how": "read by hand from the row's words",
       "line": 316,
       "whereLines": [
-        138
+        137
       ]
     },
     "B005": {
@@ -527,7 +527,7 @@
       "how": "read by hand from the row's words",
       "line": 317,
       "whereLines": [
-        139
+        138
       ]
     },
     "B006": {
@@ -536,7 +536,7 @@
       "how": "read by hand from the row's words",
       "line": 318,
       "whereLines": [
-        140
+        139
       ]
     },
     "B007": {
@@ -545,7 +545,7 @@
       "how": "read by hand from the row's words",
       "line": 319,
       "whereLines": [
-        141
+        140
       ]
     },
     "B008": {
@@ -554,7 +554,7 @@
       "how": "read by hand from the row's words",
       "line": 320,
       "whereLines": [
-        142
+        141
       ]
     },
     "B009": {
@@ -5035,7 +5035,7 @@
       "how": "read by hand from the row's words",
       "line": 1009,
       "whereLines": [
-        143
+        142
       ]
     },
     "D002": {
@@ -5044,7 +5044,7 @@
       "how": "read by hand from the row's words",
       "line": 1010,
       "whereLines": [
-        144
+        143
       ]
     },
     "D003": {
@@ -5085,7 +5085,7 @@
       "how": "read by hand from the row's words",
       "line": 1014,
       "whereLines": [
-        145
+        144
       ]
     },
     "D007": {
@@ -5094,7 +5094,7 @@
       "how": "read by hand from the row's words",
       "line": 1015,
       "whereLines": [
-        146
+        145
       ]
     },
     "D008": {
@@ -5118,13 +5118,13 @@
     "D011": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1019
     },
     "D012": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1020
     },
     "D013": {
@@ -5220,13 +5220,13 @@
     "D028": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1036
     },
     "D029": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1037
     },
     "D030": {
@@ -5322,13 +5322,13 @@
     "D045": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1053
     },
     "D046": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1054
     },
     "D047": {
@@ -5430,13 +5430,13 @@
     "D063": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1071
     },
     "D064": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1072
     },
     "D065": {
@@ -5523,7 +5523,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1086,
       "whereLines": [
-        334
+        333
       ]
     },
     "D079": {
@@ -5553,13 +5553,13 @@
     "D083": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1091
     },
     "D084": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1092
     },
     "D085": {
@@ -5598,7 +5598,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1098,
       "whereLines": [
-        335
+        334
       ]
     },
     "D091": {
@@ -5682,13 +5682,13 @@
     "D104": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1112
     },
     "D105": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1113
     },
     "D106": {
@@ -5802,13 +5802,13 @@
     "D124": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1132
     },
     "D125": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1133
     },
     "D126": {
@@ -5928,13 +5928,13 @@
     "D145": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's first gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1153
     },
     "D146": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the lord's second gate",
+      "how": "a gate of the lord: the phase it opens, counted in the lord's own fight order",
       "line": 1154
     },
     "D147": {
@@ -6956,12 +6956,19 @@
       ]
     },
     "E066": {
-      "field": "plays_when",
+      "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "read by hand from the row's words",
+      "how": "a shot that missed ends: one line for each body the plan's map names",
       "line": 192,
-      "whereLines": [
-        127
+      "mapLines": [
+        1264,
+        1265,
+        1266,
+        1267,
+        1268,
+        1269,
+        1270,
+        1271
       ]
     },
     "E067": {
@@ -7321,7 +7328,7 @@
         1462
       ],
       "whereLines": [
-        336
+        335
       ]
     },
     "E097": {
@@ -7423,8 +7430,8 @@
       "how": "read by hand from the row's words",
       "line": 234,
       "whereLines": [
-        128,
-        129
+        127,
+        128
       ]
     },
     "L004": {
@@ -7433,7 +7440,7 @@
       "how": "read by hand from the row's words",
       "line": 235,
       "whereLines": [
-        130
+        129
       ]
     },
     "L005": {
@@ -7442,8 +7449,8 @@
       "how": "read by hand from the row's words",
       "line": 236,
       "whereLines": [
-        131,
-        132
+        130,
+        131
       ]
     },
     "L006": {
@@ -7452,8 +7459,8 @@
       "how": "read by hand from the row's words",
       "line": 237,
       "whereLines": [
-        133,
-        134
+        132,
+        133
       ]
     },
     "L007": {
@@ -7462,7 +7469,7 @@
       "how": "read by hand from the row's words",
       "line": 238,
       "whereLines": [
-        135
+        134
       ]
     },
     "L008": {
@@ -7873,7 +7880,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 306,
       "whereLines": [
-        329
+        328
       ]
     },
     "L076": {
@@ -7882,7 +7889,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 307,
       "whereLines": [
-        330
+        329
       ]
     },
     "L077": {
@@ -7897,7 +7904,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 309,
       "whereLines": [
-        331
+        330
       ]
     },
     "L079": {
@@ -7906,7 +7913,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 310,
       "whereLines": [
-        332
+        331
       ]
     },
     "L080": {
@@ -7915,7 +7922,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 311,
       "whereLines": [
-        333
+        332
       ]
     },
     "L081": {
@@ -7924,7 +7931,7 @@
       "how": "read by hand from the row's words",
       "line": 312,
       "whereLines": [
-        136
+        135
       ]
     },
     "M001": {
@@ -8111,7 +8118,7 @@
       "how": "read by hand from the row's words",
       "line": 1179,
       "whereLines": [
-        147
+        146
       ]
     },
     "P002": {
@@ -8120,7 +8127,7 @@
       "how": "read by hand from the row's words",
       "line": 1180,
       "whereLines": [
-        148
+        147
       ]
     },
     "P003": {
@@ -8129,9 +8136,9 @@
       "how": "read by hand from the row's words",
       "line": 1181,
       "whereLines": [
+        148,
         149,
-        150,
-        151
+        150
       ]
     },
     "P004": {
@@ -8140,8 +8147,8 @@
       "how": "read by hand from the row's words",
       "line": 1182,
       "whereLines": [
-        152,
-        153
+        151,
+        152
       ]
     },
     "P005": {
@@ -8150,8 +8157,8 @@
       "how": "read by hand from the row's words",
       "line": 1183,
       "whereLines": [
-        154,
-        155
+        153,
+        154
       ]
     },
     "P006": {
@@ -8160,7 +8167,7 @@
       "how": "read by hand from the row's words",
       "line": 1184,
       "whereLines": [
-        156
+        155
       ]
     },
     "P007": {
@@ -8169,7 +8176,7 @@
       "how": "read by hand from the row's words",
       "line": 1185,
       "whereLines": [
-        157
+        156
       ]
     },
     "P008": {
@@ -8178,7 +8185,7 @@
       "how": "read by hand from the row's words",
       "line": 1186,
       "whereLines": [
-        158
+        157
       ]
     },
     "P009": {
@@ -8187,7 +8194,7 @@
       "how": "read by hand from the row's words",
       "line": 1187,
       "whereLines": [
-        159
+        158
       ]
     },
     "P010": {
@@ -8196,7 +8203,7 @@
       "how": "read by hand from the row's words",
       "line": 1188,
       "whereLines": [
-        160
+        159
       ]
     },
     "P011": {
@@ -8205,7 +8212,7 @@
       "how": "read by hand from the row's words",
       "line": 1189,
       "whereLines": [
-        161
+        160
       ]
     },
     "P012": {
@@ -8214,7 +8221,7 @@
       "how": "read by hand from the row's words",
       "line": 1190,
       "whereLines": [
-        162
+        161
       ]
     },
     "P013": {
@@ -8223,7 +8230,7 @@
       "how": "read by hand from the row's words",
       "line": 1191,
       "whereLines": [
-        163
+        162
       ]
     },
     "P014": {
@@ -8232,7 +8239,7 @@
       "how": "read by hand from the row's words",
       "line": 1192,
       "whereLines": [
-        164
+        163
       ]
     },
     "R001": {
@@ -8241,7 +8248,7 @@
       "how": "read by hand from the row's words",
       "line": 1228,
       "whereLines": [
-        200
+        199
       ]
     },
     "R002": {
@@ -8250,7 +8257,7 @@
       "how": "read by hand from the row's words",
       "line": 1229,
       "whereLines": [
-        201
+        200
       ]
     },
     "R003": {
@@ -8259,7 +8266,7 @@
       "how": "read by hand from the row's words",
       "line": 1230,
       "whereLines": [
-        202
+        201
       ]
     },
     "R004": {
@@ -8268,7 +8275,7 @@
       "how": "read by hand from the row's words",
       "line": 1231,
       "whereLines": [
-        203
+        202
       ]
     },
     "R005": {
@@ -8277,7 +8284,7 @@
       "how": "read by hand from the row's words",
       "line": 1232,
       "whereLines": [
-        204
+        203
       ]
     },
     "R006": {
@@ -8286,7 +8293,7 @@
       "how": "read by hand from the row's words",
       "line": 1233,
       "whereLines": [
-        205
+        204
       ]
     },
     "R007": {
@@ -8295,7 +8302,7 @@
       "how": "read by hand from the row's words",
       "line": 1234,
       "whereLines": [
-        206
+        205
       ]
     },
     "R008": {
@@ -8304,7 +8311,7 @@
       "how": "read by hand from the row's words",
       "line": 1235,
       "whereLines": [
-        207
+        206
       ]
     },
     "R009": {
@@ -8313,8 +8320,8 @@
       "how": "read by hand from the row's words",
       "line": 1236,
       "whereLines": [
-        208,
-        209
+        207,
+        208
       ]
     },
     "R010": {
@@ -8323,7 +8330,7 @@
       "how": "read by hand from the row's words",
       "line": 1237,
       "whereLines": [
-        210
+        209
       ]
     },
     "R011": {
@@ -8332,7 +8339,7 @@
       "how": "read by hand from the row's words",
       "line": 1238,
       "whereLines": [
-        211
+        210
       ]
     },
     "R012": {
@@ -8341,7 +8348,7 @@
       "how": "read by hand from the row's words",
       "line": 1239,
       "whereLines": [
-        212
+        211
       ]
     },
     "R013": {
@@ -8350,7 +8357,7 @@
       "how": "read by hand from the row's words",
       "line": 1240,
       "whereLines": [
-        213
+        212
       ]
     },
     "R014": {
@@ -8359,7 +8366,7 @@
       "how": "read by hand from the row's words",
       "line": 1241,
       "whereLines": [
-        214
+        213
       ]
     },
     "R015": {
@@ -8368,7 +8375,7 @@
       "how": "read by hand from the row's words",
       "line": 1242,
       "whereLines": [
-        215
+        214
       ]
     },
     "R016": {
@@ -8377,7 +8384,7 @@
       "how": "read by hand from the row's words",
       "line": 1243,
       "whereLines": [
-        216
+        215
       ]
     },
     "R017": {
@@ -8386,7 +8393,7 @@
       "how": "read by hand from the row's words",
       "line": 1244,
       "whereLines": [
-        217
+        216
       ]
     },
     "R018": {
@@ -8395,7 +8402,7 @@
       "how": "read by hand from the row's words",
       "line": 1245,
       "whereLines": [
-        218
+        217
       ]
     },
     "R019": {
@@ -8404,7 +8411,7 @@
       "how": "read by hand from the row's words",
       "line": 1246,
       "whereLines": [
-        219
+        218
       ]
     },
     "R020": {
@@ -8413,7 +8420,7 @@
       "how": "read by hand from the row's words",
       "line": 1247,
       "whereLines": [
-        220
+        219
       ]
     },
     "R021": {
@@ -8422,7 +8429,7 @@
       "how": "read by hand from the row's words",
       "line": 1248,
       "whereLines": [
-        221
+        220
       ]
     },
     "R022": {
@@ -8431,7 +8438,7 @@
       "how": "read by hand from the row's words",
       "line": 1249,
       "whereLines": [
-        222
+        221
       ]
     },
     "R023": {
@@ -8440,8 +8447,8 @@
       "how": "read by hand from the row's words",
       "line": 1250,
       "whereLines": [
-        223,
-        224
+        222,
+        223
       ]
     },
     "R024": {
@@ -8450,7 +8457,7 @@
       "how": "read by hand from the row's words",
       "line": 1251,
       "whereLines": [
-        225
+        224
       ]
     },
     "R025": {
@@ -8459,7 +8466,7 @@
       "how": "read by hand from the row's words",
       "line": 1252,
       "whereLines": [
-        226
+        225
       ]
     },
     "R026": {
@@ -8468,7 +8475,7 @@
       "how": "read by hand from the row's words",
       "line": 1253,
       "whereLines": [
-        227
+        226
       ]
     },
     "R027": {
@@ -8477,7 +8484,7 @@
       "how": "read by hand from the row's words",
       "line": 1254,
       "whereLines": [
-        228
+        227
       ]
     },
     "R028": {
@@ -8486,7 +8493,7 @@
       "how": "read by hand from the row's words",
       "line": 1255,
       "whereLines": [
-        229
+        228
       ]
     },
     "R029": {
@@ -8495,7 +8502,7 @@
       "how": "read by hand from the row's words",
       "line": 1256,
       "whereLines": [
-        230
+        229
       ]
     },
     "R030": {
@@ -8504,7 +8511,7 @@
       "how": "read by hand from the row's words",
       "line": 1257,
       "whereLines": [
-        231
+        230
       ]
     },
     "R031": {
@@ -8513,7 +8520,7 @@
       "how": "read by hand from the row's words",
       "line": 1258,
       "whereLines": [
-        232
+        231
       ]
     },
     "R032": {
@@ -8522,7 +8529,7 @@
       "how": "read by hand from the row's words",
       "line": 1259,
       "whereLines": [
-        233
+        232
       ]
     },
     "S001": {
@@ -8627,7 +8634,7 @@
       "how": "read by hand from the row's words",
       "line": 1341,
       "whereLines": [
-        238
+        237
       ]
     },
     "S018": {
@@ -8636,7 +8643,7 @@
       "how": "read by hand from the row's words",
       "line": 1342,
       "whereLines": [
-        239
+        238
       ]
     },
     "S019": {
@@ -8645,7 +8652,7 @@
       "how": "read by hand from the row's words",
       "line": 1343,
       "whereLines": [
-        240
+        239
       ]
     },
     "S020": {
@@ -8654,7 +8661,7 @@
       "how": "read by hand from the row's words",
       "line": 1344,
       "whereLines": [
-        241
+        240
       ]
     },
     "S021": {
@@ -8669,7 +8676,7 @@
       "how": "read by hand from the row's words",
       "line": 1346,
       "whereLines": [
-        242
+        241
       ]
     },
     "S023": {
@@ -8678,7 +8685,7 @@
       "how": "read by hand from the row's words",
       "line": 1347,
       "whereLines": [
-        243
+        242
       ]
     },
     "S024": {
@@ -8687,7 +8694,7 @@
       "how": "read by hand from the row's words",
       "line": 1348,
       "whereLines": [
-        244
+        243
       ]
     },
     "S025": {
@@ -8696,7 +8703,7 @@
       "how": "read by hand from the row's words",
       "line": 1349,
       "whereLines": [
-        245
+        244
       ]
     },
     "S026": {
@@ -8705,7 +8712,7 @@
       "how": "read by hand from the row's words",
       "line": 1350,
       "whereLines": [
-        246
+        245
       ]
     },
     "S027": {
@@ -8714,8 +8721,8 @@
       "how": "read by hand from the row's words",
       "line": 1351,
       "whereLines": [
-        247,
-        248
+        246,
+        247
       ]
     },
     "S028": {
@@ -8724,7 +8731,7 @@
       "how": "read by hand from the row's words",
       "line": 1352,
       "whereLines": [
-        249
+        248
       ]
     },
     "S029": {
@@ -8733,7 +8740,7 @@
       "how": "read by hand from the row's words",
       "line": 1353,
       "whereLines": [
-        250
+        249
       ]
     },
     "S030": {
@@ -8742,7 +8749,7 @@
       "how": "read by hand from the row's words",
       "line": 1354,
       "whereLines": [
-        251
+        250
       ]
     },
     "S031": {
@@ -8751,7 +8758,7 @@
       "how": "read by hand from the row's words",
       "line": 1355,
       "whereLines": [
-        252
+        251
       ]
     },
     "S032": {
@@ -8760,7 +8767,7 @@
       "how": "read by hand from the row's words",
       "line": 1356,
       "whereLines": [
-        253
+        252
       ]
     },
     "S033": {
@@ -8769,7 +8776,7 @@
       "how": "read by hand from the row's words",
       "line": 1357,
       "whereLines": [
-        254
+        253
       ]
     },
     "U001": {
@@ -8778,7 +8785,7 @@
       "how": "read by hand from the row's words",
       "line": 1193,
       "whereLines": [
-        165
+        164
       ]
     },
     "U002": {
@@ -8787,7 +8794,7 @@
       "how": "read by hand from the row's words",
       "line": 1194,
       "whereLines": [
-        166
+        165
       ]
     },
     "U003": {
@@ -8796,7 +8803,7 @@
       "how": "read by hand from the row's words",
       "line": 1195,
       "whereLines": [
-        167
+        166
       ]
     },
     "U004": {
@@ -8805,7 +8812,7 @@
       "how": "read by hand from the row's words",
       "line": 1196,
       "whereLines": [
-        168
+        167
       ]
     },
     "U005": {
@@ -8814,7 +8821,7 @@
       "how": "read by hand from the row's words",
       "line": 1197,
       "whereLines": [
-        169
+        168
       ]
     },
     "U006": {
@@ -8823,7 +8830,7 @@
       "how": "read by hand from the row's words",
       "line": 1198,
       "whereLines": [
-        170
+        169
       ]
     },
     "U007": {
@@ -8832,7 +8839,7 @@
       "how": "read by hand from the row's words",
       "line": 1199,
       "whereLines": [
-        171
+        170
       ]
     },
     "U008": {
@@ -8841,7 +8848,7 @@
       "how": "read by hand from the row's words",
       "line": 1200,
       "whereLines": [
-        172
+        171
       ]
     },
     "U009": {
@@ -8850,7 +8857,7 @@
       "how": "read by hand from the row's words",
       "line": 1201,
       "whereLines": [
-        173
+        172
       ]
     },
     "U010": {
@@ -8859,7 +8866,7 @@
       "how": "read by hand from the row's words",
       "line": 1202,
       "whereLines": [
-        174
+        173
       ]
     },
     "U011": {
@@ -8868,7 +8875,7 @@
       "how": "read by hand from the row's words",
       "line": 1203,
       "whereLines": [
-        175
+        174
       ]
     },
     "U012": {
@@ -8877,7 +8884,7 @@
       "how": "read by hand from the row's words",
       "line": 1204,
       "whereLines": [
-        176
+        175
       ]
     },
     "U013": {
@@ -8886,7 +8893,7 @@
       "how": "read by hand from the row's words",
       "line": 1205,
       "whereLines": [
-        177
+        176
       ]
     },
     "U014": {
@@ -8895,7 +8902,7 @@
       "how": "read by hand from the row's words",
       "line": 1206,
       "whereLines": [
-        178
+        177
       ]
     },
     "U015": {
@@ -8904,7 +8911,7 @@
       "how": "read by hand from the row's words",
       "line": 1207,
       "whereLines": [
-        179
+        178
       ]
     },
     "U016": {
@@ -8913,7 +8920,7 @@
       "how": "read by hand from the row's words",
       "line": 1208,
       "whereLines": [
-        180
+        179
       ]
     },
     "U017": {
@@ -8922,7 +8929,7 @@
       "how": "read by hand from the row's words",
       "line": 1209,
       "whereLines": [
-        181
+        180
       ]
     },
     "U018": {
@@ -8931,7 +8938,7 @@
       "how": "read by hand from the row's words",
       "line": 1210,
       "whereLines": [
-        182
+        181
       ]
     },
     "U019": {
@@ -8940,7 +8947,7 @@
       "how": "read by hand from the row's words",
       "line": 1211,
       "whereLines": [
-        183
+        182
       ]
     },
     "U020": {
@@ -8949,7 +8956,7 @@
       "how": "read by hand from the row's words",
       "line": 1212,
       "whereLines": [
-        184
+        183
       ]
     },
     "U021": {
@@ -8958,7 +8965,7 @@
       "how": "read by hand from the row's words",
       "line": 1213,
       "whereLines": [
-        185
+        184
       ]
     },
     "U022": {
@@ -8967,7 +8974,7 @@
       "how": "read by hand from the row's words",
       "line": 1214,
       "whereLines": [
-        186
+        185
       ]
     },
     "U023": {
@@ -8976,7 +8983,7 @@
       "how": "read by hand from the row's words",
       "line": 1215,
       "whereLines": [
-        187
+        186
       ]
     },
     "U024": {
@@ -8985,7 +8992,7 @@
       "how": "read by hand from the row's words",
       "line": 1216,
       "whereLines": [
-        188
+        187
       ]
     },
     "U025": {
@@ -8994,7 +9001,7 @@
       "how": "read by hand from the row's words",
       "line": 1217,
       "whereLines": [
-        189
+        188
       ]
     },
     "U026": {
@@ -9003,7 +9010,7 @@
       "how": "read by hand from the row's words",
       "line": 1218,
       "whereLines": [
-        190
+        189
       ]
     },
     "U027": {
@@ -9012,7 +9019,7 @@
       "how": "read by hand from the row's words",
       "line": 1219,
       "whereLines": [
-        191
+        190
       ]
     },
     "U028": {
@@ -9021,7 +9028,7 @@
       "how": "read by hand from the row's words",
       "line": 1220,
       "whereLines": [
-        192
+        191
       ]
     },
     "U029": {
@@ -9030,7 +9037,7 @@
       "how": "read by hand from the row's words",
       "line": 1221,
       "whereLines": [
-        193
+        192
       ]
     },
     "U030": {
@@ -9039,7 +9046,7 @@
       "how": "read by hand from the row's words",
       "line": 1222,
       "whereLines": [
-        194
+        193
       ]
     },
     "U031": {
@@ -9048,7 +9055,7 @@
       "how": "read by hand from the row's words",
       "line": 1223,
       "whereLines": [
-        195
+        194
       ]
     },
     "U032": {
@@ -9057,7 +9064,7 @@
       "how": "read by hand from the row's words",
       "line": 1224,
       "whereLines": [
-        196
+        195
       ]
     },
     "U033": {
@@ -9066,7 +9073,7 @@
       "how": "read by hand from the row's words",
       "line": 1225,
       "whereLines": [
-        197
+        196
       ]
     },
     "U034": {
@@ -9075,7 +9082,7 @@
       "how": "read by hand from the row's words",
       "line": 1226,
       "whereLines": [
-        198
+        197
       ]
     },
     "U035": {
@@ -9084,7 +9091,7 @@
       "how": "read by hand from the row's words",
       "line": 1227,
       "whereLines": [
-        199
+        198
       ]
     },
     "W001": {
@@ -9096,7 +9103,7 @@
         3
       ],
       "whereLines": [
-        256
+        255
       ]
     },
     "W002": {
@@ -9108,7 +9115,7 @@
         5
       ],
       "whereLines": [
-        257
+        256
       ]
     },
     "W003": {
@@ -9120,7 +9127,7 @@
         7
       ],
       "whereLines": [
-        258
+        257
       ]
     },
     "W004": {
@@ -9134,7 +9141,7 @@
         11
       ],
       "whereLines": [
-        259
+        258
       ]
     },
     "W005": {
@@ -9146,7 +9153,7 @@
         13
       ],
       "whereLines": [
-        260
+        259
       ]
     },
     "W006": {
@@ -9158,7 +9165,7 @@
         15
       ],
       "whereLines": [
-        261
+        260
       ]
     },
     "W007": {
@@ -9170,7 +9177,7 @@
         17
       ],
       "whereLines": [
-        262
+        261
       ]
     },
     "W008": {
@@ -9184,7 +9191,7 @@
         21
       ],
       "whereLines": [
-        320
+        319
       ]
     },
     "W009": {
@@ -9196,7 +9203,7 @@
         23
       ],
       "whereLines": [
-        263
+        262
       ]
     },
     "W010": {
@@ -9208,7 +9215,7 @@
         25
       ],
       "whereLines": [
-        264
+        263
       ]
     },
     "W011": {
@@ -9220,7 +9227,7 @@
         27
       ],
       "whereLines": [
-        265
+        264
       ]
     },
     "W012": {
@@ -9234,7 +9241,7 @@
         31
       ],
       "whereLines": [
-        266
+        265
       ]
     },
     "W013": {
@@ -9247,7 +9254,7 @@
         34
       ],
       "whereLines": [
-        267
+        266
       ]
     },
     "W014": {
@@ -9259,7 +9266,7 @@
         36
       ],
       "whereLines": [
-        268
+        267
       ]
     },
     "W015": {
@@ -9272,7 +9279,7 @@
         39
       ],
       "whereLines": [
-        269
+        268
       ]
     },
     "W016": {
@@ -9284,7 +9291,7 @@
         41
       ],
       "whereLines": [
-        270
+        269
       ]
     },
     "W017": {
@@ -9297,7 +9304,7 @@
         44
       ],
       "whereLines": [
-        271
+        270
       ]
     },
     "W018": {
@@ -9309,7 +9316,7 @@
         46
       ],
       "whereLines": [
-        272
+        271
       ]
     },
     "W019": {
@@ -9321,7 +9328,7 @@
         48
       ],
       "whereLines": [
-        273
+        272
       ]
     },
     "W020": {
@@ -9333,7 +9340,7 @@
         50
       ],
       "whereLines": [
-        274
+        273
       ]
     },
     "W021": {
@@ -9345,7 +9352,7 @@
         52
       ],
       "whereLines": [
-        275
+        274
       ]
     },
     "W022": {
@@ -9358,7 +9365,7 @@
         55
       ],
       "whereLines": [
-        276
+        275
       ]
     },
     "W023": {
@@ -9371,7 +9378,7 @@
         58
       ],
       "whereLines": [
-        277
+        276
       ]
     },
     "W024": {
@@ -9383,7 +9390,7 @@
         60
       ],
       "whereLines": [
-        278
+        277
       ]
     },
     "W025": {
@@ -9396,7 +9403,7 @@
         63
       ],
       "whereLines": [
-        279
+        278
       ]
     },
     "W026": {
@@ -9410,7 +9417,7 @@
         67
       ],
       "whereLines": [
-        280
+        279
       ]
     },
     "W027": {
@@ -9423,7 +9430,7 @@
         70
       ],
       "whereLines": [
-        281
+        280
       ]
     },
     "W028": {
@@ -9435,7 +9442,7 @@
         72
       ],
       "whereLines": [
-        282
+        281
       ]
     },
     "W029": {
@@ -9449,7 +9456,7 @@
         76
       ],
       "whereLines": [
-        283
+        282
       ]
     },
     "W030": {
@@ -9462,7 +9469,7 @@
         79
       ],
       "whereLines": [
-        284
+        283
       ]
     },
     "W031": {
@@ -9476,7 +9483,7 @@
         83
       ],
       "whereLines": [
-        285
+        284
       ]
     },
     "W032": {
@@ -9488,7 +9495,7 @@
         85
       ],
       "whereLines": [
-        286
+        285
       ]
     },
     "W033": {
@@ -9500,7 +9507,7 @@
         87
       ],
       "whereLines": [
-        287
+        286
       ]
     },
     "W034": {
@@ -9512,7 +9519,7 @@
         89
       ],
       "whereLines": [
-        288
+        287
       ]
     },
     "W035": {
@@ -9525,7 +9532,7 @@
         92
       ],
       "whereLines": [
-        289
+        288
       ]
     },
     "W036": {
@@ -9537,7 +9544,7 @@
         94
       ],
       "whereLines": [
-        290
+        289
       ]
     },
     "W037": {
@@ -9550,7 +9557,7 @@
         97
       ],
       "whereLines": [
-        291
+        290
       ]
     },
     "W038": {
@@ -9562,7 +9569,7 @@
         99
       ],
       "whereLines": [
-        292
+        291
       ]
     },
     "W039": {
@@ -9575,7 +9582,7 @@
         102
       ],
       "whereLines": [
-        293
+        292
       ]
     },
     "W040": {
@@ -9588,7 +9595,7 @@
         105
       ],
       "whereLines": [
-        294
+        293
       ]
     },
     "W041": {
@@ -9600,7 +9607,7 @@
         107
       ],
       "whereLines": [
-        295
+        294
       ]
     },
     "W042": {
@@ -9614,7 +9621,7 @@
         111
       ],
       "whereLines": [
-        296
+        295
       ]
     },
     "W043": {
@@ -9628,7 +9635,7 @@
         115
       ],
       "whereLines": [
-        321
+        320
       ]
     },
     "W044": {
@@ -9642,7 +9649,7 @@
         119
       ],
       "whereLines": [
-        297
+        296
       ]
     },
     "W045": {
@@ -9655,7 +9662,7 @@
         122
       ],
       "whereLines": [
-        298
+        297
       ]
     },
     "W046": {
@@ -9667,7 +9674,7 @@
         124
       ],
       "whereLines": [
-        299
+        298
       ]
     },
     "W047": {
@@ -9681,7 +9688,7 @@
         128
       ],
       "whereLines": [
-        322
+        321
       ]
     },
     "W048": {
@@ -9694,7 +9701,7 @@
         131
       ],
       "whereLines": [
-        300
+        299
       ]
     },
     "W049": {
@@ -9715,7 +9722,7 @@
         135
       ],
       "whereLines": [
-        301
+        300
       ]
     },
     "W051": {
@@ -9728,7 +9735,7 @@
         138
       ],
       "whereLines": [
-        302
+        301
       ]
     },
     "W052": {
@@ -9741,7 +9748,7 @@
         141
       ],
       "whereLines": [
-        303
+        302
       ]
     },
     "W053": {
@@ -9753,7 +9760,7 @@
         143
       ],
       "whereLines": [
-        304
+        303
       ]
     },
     "W054": {
@@ -9766,7 +9773,7 @@
         146
       ],
       "whereLines": [
-        305
+        304
       ]
     },
     "W055": {
@@ -9779,7 +9786,7 @@
         149
       ],
       "whereLines": [
-        306
+        305
       ]
     },
     "W056": {
@@ -9791,7 +9798,7 @@
         151
       ],
       "whereLines": [
-        307
+        306
       ]
     },
     "W057": {
@@ -9803,7 +9810,7 @@
         153
       ],
       "whereLines": [
-        308
+        307
       ]
     },
     "W058": {
@@ -9816,7 +9823,7 @@
         156
       ],
       "whereLines": [
-        309
+        308
       ]
     },
     "W059": {
@@ -9829,7 +9836,7 @@
         159
       ],
       "whereLines": [
-        310
+        309
       ]
     },
     "W060": {
@@ -9841,7 +9848,7 @@
         161
       ],
       "whereLines": [
-        311
+        310
       ]
     },
     "W061": {
@@ -9898,7 +9905,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 88,
       "whereLines": [
-        323
+        322
       ]
     },
     "W066": {
@@ -9907,7 +9914,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 89,
       "whereLines": [
-        324
+        323
       ]
     },
     "W067": {
@@ -9916,7 +9923,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 90,
       "whereLines": [
-        325
+        324
       ]
     },
     "W068": {
@@ -9925,7 +9932,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 91,
       "whereLines": [
-        326
+        325
       ]
     },
     "W069": {
@@ -9934,7 +9941,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 92,
       "whereLines": [
-        327
+        326
       ]
     },
     "W070": {
@@ -9952,7 +9959,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 94,
       "whereLines": [
-        328
+        327
       ]
     },
     "W072": {
@@ -9964,7 +9971,7 @@
         261
       ],
       "whereLines": [
-        312
+        311
       ]
     },
     "W073": {
@@ -9976,7 +9983,7 @@
         263
       ],
       "whereLines": [
-        313
+        312
       ]
     },
     "W074": {
@@ -9988,7 +9995,7 @@
         265
       ],
       "whereLines": [
-        314
+        313
       ]
     },
     "W075": {
@@ -10000,7 +10007,7 @@
         267
       ],
       "whereLines": [
-        315
+        314
       ]
     },
     "W076": {
@@ -10012,7 +10019,7 @@
         269
       ],
       "whereLines": [
-        316
+        315
       ]
     },
     "W077": {
@@ -10024,7 +10031,7 @@
         271
       ],
       "whereLines": [
-        317
+        316
       ]
     },
     "W078": {
@@ -10036,7 +10043,7 @@
         273
       ],
       "whereLines": [
-        318
+        317
       ]
     },
     "W079": {
@@ -10048,7 +10055,7 @@
         275
       ],
       "whereLines": [
-        319
+        318
       ]
     },
     "X001": {
@@ -10090,91 +10097,91 @@
     "X007": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 109
     },
     "X008": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 110
     },
     "X009": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 111
     },
     "X010": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 112
     },
     "X011": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 113
     },
     "X012": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 114
     },
     "X013": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 115
     },
     "X014": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 116
     },
     "X015": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 117
     },
     "X016": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 118
     },
     "X017": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 119
     },
     "X018": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 120
     },
     "X019": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 121
     },
     "X020": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 122
     },
     "X021": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 123
     },
     "X022": {
@@ -10183,19 +10190,19 @@
       "how": "read by hand from the row's words",
       "line": 124,
       "whereLines": [
-        255
+        254
       ]
     },
     "X023": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 125
     },
     "X024": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the effect of a mutation stage, by the stage's name",
+      "how": "the effect of a mutation stage, by the id of the stage the row names",
       "line": 126
     }
   },
