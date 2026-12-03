@@ -2,6 +2,34 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 8, second part (Dec 3, 2026, 10:00 AM MT): the Bulwark's ride and its replay are a test apiece; main 261d92f5 merged
+
+By the lead's mail of 9:51 AM MT ("make the ride shorter or split it; the limit is not raised"). WEAPONS 8 is now three commits on WEAPONS 7 2682bfff: aff559d1 (the Curse's threads, the section below), the merge of main 261d92f5 (2bbc06be, never rebased) and the commit that adds this section. The whole `npm test` and the build are run on that last commit; their numbers are in the mail.
+
+Where the ride's time goes (MEASURED 9:56 AM MT, a CPU profile of `ride('iron_bulwark', 1, 'base')` alone and niced, 56.3 s for the ride and its replay): the first lines by their own time are contract/solids.ts `enterShape` 5.1 s, enemies/index.ts `move` 3.5 s, solids.ts `enterBox` 3.2 s, `moveRound` 2.8 s, enemies `separate` 2.7 s, solids `outFrom` 2.1 s; the first line of mine is frame.ts `showStatuses` 1.2 s, then weapons/index.ts `fire` 0.8 s. The Bulwark kills the fewest of the weapons, so its ride goes among the largest crowd (a field clearing of 153 bodies at rank 1) and the steps of the other modules cost the most; the Iron Snares' same ride took 28.0 s (MEASURED, the same run of two rides, 9:55 AM MT). So the ride is not made shorter from my folder; it is split.
+
+What it holds (files: tests/sim/weapons/real_ride.ts, tests/sim/weapons/iron_bulwark.real.test.ts; no file of src/):
+- real_ride.ts: `ride(item, rank, form, split = false)`. A split ride comes back with its replay still owed in `Ride.again`; calling it runs `sim.replay()` and `checkReplay` as before, fills `Ride.replay` and tells the ride's facts line (once, after the replay, as it was). A ride that is not split is as it was, to the line of its facts: the sixteen other rides are untouched.
+- iron_bulwark.real.test.ts: four tests where there were two, each with the same limit (`(level.lengthS + level.lengthS) * data.stepHz` ms). "the ride" asks all that `whole` asked up to the check rows (and, evolved, the rank and the row's label); "its replay" asks that the ride came back and did not throw, runs the replay, and asks the same four lines of the replay. No assertion is cut or changed; none is new but the three that guard the hand-over (the ride is there, it did not throw, its replay is owed).
+- MEASURED 9:59 AM MT, `RIDE_FACTS=/tmp/fb.txt nice -n 15 npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts`, alone: 4 passed; rank 1 the ride 27.9 s, its replay 28.1 s; evolved the ride 24.4 s, its replay 23.0 s; the limit of each is 72 s. The facts of both rides are the ones of before the split (rank 1: dealt 939.6, in the fight 78.3, to the boss 67.5, replay true at 37 checkpoints; evolved: dealt 2252.0, in the fight 325.6, to the boss 312.9, replay true at 37 checkpoints).
+
+STATED, from the whole run on 2bbc06be that I stopped at 9:53 AM MT to make this change (two workers side by side, niced): the other rides of one test each took, at most, the Censer 50.4 s, the Plague Mire 47.6 s, the Frost Horn 46.5 s, the Pyre Nova 45.4 s, the Cinder Hatchets 44.1 s, the Rime Glaive 38.3 s; the Bulwark's 58.0 s. The same split is one argument and one more test a ride for any of them; it is not made here (the order named the Bulwark's). In that same stopped run tests/ui/carry.test.ts passed (9 tests, 2 skipped, 10.5 s) with the layouts' blobs fetched first as the lead's mail of 9:41 says.
+
+## WEAPONS 8 (Dec 3, 2026, 9:38 AM MT): the Blight Curse shows each strike of a curse as a thread
+
+The rev is the commit that adds this section, on WEAPONS 7 2682bfff (main d2f4fe5b, T30). The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 8 (a report cannot hold the measure of its own commit).
+
+Why: F's mail of 9:24 AM MT, by the lead's word of 9:22: the scene's stand-in `level.weapon.trace` leaves only when every look of the kind `shape` has a painter, and `blight_curse` stood in that list with no shape laid. The plan wants the curse seen: game-plan/BALANCE-weapons.md l.102, "Each return is drawn leaving and coming back"; l.924, "The curse jumps from the nearest outward, so the player sees where it goes". F keeps the look (told 9:27 AM MT); F's answer of 9:26: one tick is enough (the scene keeps a shape that left the list for its own SHAPE_KEPT_S), and a capsule of no radius is taken as it is.
+
+What it holds (files: src/sim/weapons/blight_curse.ts, tests/sim/weapons/contract3.test.ts):
+- blight_curse.ts: one shape for each strike of a curse (a cast's first strike, each jump, each return of LR78, each strike of a Pestilence burst), named `thread<n>@<tick>`: a capsule { x0, y0, x1, y1, r } from where the thread leaves (the knight for a cast's first strike; the body last hit, or where it stood; the dead foe for a burst's first) to the body struck; a return's two ends are both on the one body. Phase 'live', from = until = the tick of the strike. No rule of damage changed: the shape is said beside the strike.
+- PICK (new, blight_curse.ts; BALANCE-weapons.md l.888 to l.935 give a curse's thread no width): the capsule's `r` is `NO_WIDTH`, its two ends alone. To undo: a width of the data in `r`.
+- contract3.test.ts, seven new tests, no number typed: at the first rank and the evolved row, a tick shows one thread for each strike it lands, on that tick alone, ending on the body struck; a cast's first thread leaves the knight, each one after leaves the body the one before struck, one jump gap apart, and a cast makes 1 + `w_curse_jumps` of them; on a lone body every return's thread has both ends on the body, with a `jump` said there on its tick; evolved, a burst's first thread leaves the dead foe a jump gap after `burst` is said there, and the burst's chain strikes the next 1 + `w_curse_pest_jumps_evolved` bodies of a line. MEASURED: with blight_curse.ts as it was, the seven fail (7 failed, 235 passed in the file); with it, 242 pass.
+
+PICKS: 96 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), one new (above).
+
+NOT DONE: shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
 ## WEAPONS 7 (Dec 3, 2026, 9:16 AM MT): main d2f4fe5b (T30) merged; a part of the enemies is no hard body (contract 3A3)
 
 The rev is the commit that adds this section, on main d2f4fe5b (T30; it holds WEAPONS 6 eab1bca8 and CONTRACT 3A3 to 3A5), merged in c92061c6, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 7 (a report cannot hold the measure of its own commit).
