@@ -5,7 +5,6 @@ src/world/bodies/dev/still.mjs wrote under out/work/bodies/ and the two approved
 Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
      python3 assets-src/body-la1-boar-raider/level-proof.py <approved EN1 sheet> <approved FX7-1>
 
-  a still a window (PNG, the game's own window, painter `on`: the body as the rules say it today);
   a sheet a window (JPEG, quality 92): the still, FX7-1 beside it at the still's own height (under it at the
      still's own width where the window stands upright), and EN1 scaled so that EN1-1 is as tall as the
      painted boar is drawn in that window (the body's drawn length times the window's pixels a L), on the
@@ -14,13 +13,13 @@ Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
      (nearest pixel), beside EN1-1 at the game's size at 100 and 400 percent; under it the same crowd with the
      page's Hook on; under that the strips of the body alone (Hook key by key; the snap tick by tick; the walk;
      idle, arrival, hit with its flash, death);
-  the pair: the wide still with no painter named (the scene's stand-ins) beside the same tick painted;
-  the clip: the frames of out/work/bodies/clip/ as an mp4 at the rules' step.
+The still of each window, the pair of stand-in and painted, and the clip hold every painted body at once: they
+are made once, by the Gargoyle Hound's level-proof.py, in assets-src/body-la1-gargoyle-hound/proof/.
 
 No size is typed: the stills' pixels a L are read from out/work/bodies/FACTS.json and the drawn length from
 the plan's table by proof.py. The pictures hold no word: the file names say what each holds.
 """
-import json, os, subprocess, sys
+import json, os, sys
 import numpy as np
 from PIL import Image, ImageChops
 
@@ -82,7 +81,8 @@ def main():
         g = ground_of(on)
         px = f['pxPerL']
         label = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}[window]
-        save(on, f'Boar Raider painted in the level {label} second {round(f["clockS"])} seed {f["seed"]}', 'png')
+        # (the still itself, the stand-in pair and the clip show every painted body alike: they are written once,
+        # by assets-src/body-la1-gargoyle-hound/level-proof.py, into that part's proof/)
         # EN1 at the game's size: EN1-1 as tall as the painted boar is drawn in this window
         k = drawn_l * px / ref.height
         e = en1.resize((round(en1.width * k), round(en1.height * k)), Image.LANCZOS)
@@ -135,8 +135,8 @@ def main():
             rows.append(row)
         strips = []
         for s in ('hook', 'snap', 'walk', 'rest'):
-            a = Image.open(os.path.join(OUT, f'strip-{window}-{s}-1x.png')).convert('RGBA')
-            b = Image.open(os.path.join(OUT, f'strip-{window}-{s}-4x.png')).convert('RGBA')
+            a = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-1x.png')).convert('RGBA')
+            b = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-4x.png')).convert('RGBA')
             strips += [a, b]
         W = max([r.width for r in rows] + [s.width + PAD * 2 for s in strips])
         H = sum(r.height for r in rows) + sum(s.height + PAD for s in strips) + PAD
@@ -148,26 +148,6 @@ def main():
             yy += PAD
             sheet.alpha_composite(s, (PAD, yy)); yy += s.height
         save(sheet, f'Boar Raider in the level {label} at 100 and 400 percent beside EN1-1, with the Hook and the strips')
-
-    # the same tick with the scene's stand-ins (no painter named) and with the painted body, wide
-    if 'wide' in names:
-        on, off = still('wide', 'on'), still('wide', 'off')
-        pair = Image.new('RGB', (PAD * 3 + off.width + on.width, PAD * 2 + on.height), ground_of(on))
-        pair.paste(off, (PAD, PAD))
-        pair.paste(on, (PAD * 2 + off.width, PAD))
-        save(pair, 'Boar Raider stand-in and painted at the same tick in the level wide')
-
-    clip = os.path.join(OUT, 'clip')
-    if os.path.isdir(clip) and os.listdir(clip):
-        c = [f for f in facts['stills'] if 'clip' in f][0]
-        what = f'Boar Raider in the level wide with the Hook {round(c["frames"] / c["perSecond"])} seconds'
-        for old in os.listdir(PROOF):
-            if old.startswith(f'Dusk Knight - {what} - '):
-                os.remove(os.path.join(PROOF, old))
-        path = os.path.join(PROOF, f'Dusk Knight - {what} - {c["width"]}x{c["height"]}.mp4')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(c['perSecond']), '-i', os.path.join(clip, '%04d.png'),
-                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-movflags', '+faststart', path], check=True)
-        print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes')
 
 
 if __name__ == '__main__':

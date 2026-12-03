@@ -6,11 +6,12 @@
 //   startRun, rideTo, show, png   the run and its picture;
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
-//   paint(mode)   the Boar Raider's line in the register: 'off', 'on' (what the rules say today:
-//                 he walks, and flashes when hit) or 'hook' (the page itself says when each boar plays the
-//                 Hook, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules);
-//   strip(...)    the body alone on a flat ground, drawn by the same painter through a sink of the page's own:
-//                 one figure a moment asked.
+//   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
+//                 moves, and flashes when hit) or 'hook' (the page itself says when each body plays its
+//                 card's attack, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules);
+//   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own:
+//                 one figure a moment asked;
+//   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Sprite } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
@@ -42,28 +43,36 @@ async function load(): Promise<{ named: number; entered: string[]; pxPerL: numbe
   return { named, entered: PACKS.filter((n) => entered(n)), pxPerL: json.pxPerL };
 }
 
-const body = regularBody(BOAR.id, BOAR.part);
-const real = regularPainter(body, frameInfo);
-const hook = clipsOf(bodyOfPlan(BOAR.id)).attacks.values().next().value!;
-/** The Hook from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-const CYCLE = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
-/** The page's own: how far apart two boars of neighbouring ids begin their Hook, as a share of the cycle. */
+/** The page's own: how far apart two bodies of neighbouring ids begin their attack, as a share of the cycle. */
 const APART = 0.381966;
 
-/** The moment the page says a boar is in, where the rules do not say yet: a Hook every cycle, each boar apart by its id. */
-function hookMoment(id: number, now: number): Partial<Moment> {
-  const t = (((now + id * APART * CYCLE) % CYCLE) + CYCLE) % CYCLE;
-  const a = attackAt(hook, t);
-  return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
+/** One painted body as the page holds it: the game's painter, the first attack of its card, and the page's cycle. */
+function pageBody(b: (typeof PAINTED)[number]) {
+  const body = regularBody(b.id, b.part);
+  const real = regularPainter(body, frameInfo);
+  const hook = clipsOf(bodyOfPlan(b.id)).attacks.values().next().value!;
+  /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
+  /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
+  const hookMoment = (id: number, now: number): Partial<Moment> => {
+    const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;
+    const a = attackAt(hook, t);
+    return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
+  };
+  const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
+  return { ...b, body, real, hook, cycle, hooking };
 }
-const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-let asked = 0;
-const counted = (p: WorldPainter): WorldPainter => (it, s) => { asked++; p(it, s); };
+const BODIES = PAINTED.map(pageBody);
+const bodyOf = (id: string) => { const b = BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
+const asked = new Map<string, number>();
+const counted = (id: string, p: WorldPainter): WorldPainter => (it, s) => { asked.set(id, (asked.get(id) ?? 0) + 1); p(it, s); };
 
-/** 'off' takes the boar's line out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's. */
+/** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's. */
 function paint(mode: 'off' | 'on' | 'hook'): void {
-  if (mode === 'off') { unregister('enemy', BOAR.id, 'regular'); return; }
-  register('enemy', BOAR.id, 'regular', counted(mode === 'hook' ? hooking : real));
+  for (const b of BODIES) {
+    if (mode === 'off') unregister('enemy', b.id, 'regular');
+    else register('enemy', b.id, 'regular', counted(b.id, mode === 'hook' ? b.hooking : b.real));
+  }
 }
 
 // ---- the run: the real rules, ridden by inputs alone ----
@@ -113,7 +122,7 @@ function startRun(row: string, seed: number): { w: number; h: number } {
 }
 
 /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
-function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; pxPerL: number } {
+function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; painted: Record<string, { all: number; inView: number }>; pxPerL: number } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   let end = 'stepCap';
@@ -125,9 +134,13 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
     scene.tick(sim.state, report.events);
   }
   const st = sim.state, v = st.view;
-  const boars = st.enemies.filter((e) => e.body === BOAR.id);
-  const inView = boars.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length;
-  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: boars.length, boarsInView: inView, pxPerL: Math.max(width / v.w, height / v.h) };
+  const painted: Record<string, { all: number; inView: number }> = {};
+  for (const b of BODIES) {
+    const all = st.enemies.filter((e) => e.body === b.id);
+    painted[b.id] = { all: all.length, inView: all.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2).length };
+  }
+  const first = painted[BOAR.id]!;
+  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, pxPerL: Math.max(width / v.w, height / v.h) };
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
@@ -152,8 +165,9 @@ const row = new Container();
 /** One moment of the strip: a tick of the Hook from its tell's start, or a named moment of another clip. */
 type StripMoment = { hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number };
 
-function momentOf(m: StripMoment): { at: Partial<Moment>; now: number; flash: boolean } {
-  const base = 1000 * CYCLE;
+function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Moment>; now: number; flash: boolean } {
+  const { hook, body } = b;
+  const base = 1000 * b.cycle;
   if ('hook' in m) { const a = attackAt(hook, m.hook); return { at: a.state === 'move' ? {} : { state: a.state, until: base + m.hook + a.left, card: hook.card }, now: base + m.hook, flash: false }; }
   if ('walk' in m) return { at: {}, now: m.walk, flash: false };
   if ('idle' in m) return { at: { speed: 0 }, now: m.idle, flash: false };
@@ -166,7 +180,8 @@ function momentOf(m: StripMoment): { at: Partial<Moment>; now: number; flash: bo
  * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own pixels
  * show), on a ground of one colour. Gives the PNG's data address and its size.
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+  const b = bodyOf(id);
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide). */
   const CELL_W = 1.1, CELL_H = 1.0, FOOT = 0.82;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
@@ -177,7 +192,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   row.removeChildren().forEach((c) => c.destroy());
   const frames: string[] = [];
   moments.forEach((m, i) => {
-    const { at, now, flash } = momentOf(m);
+    const { at, now, flash } = momentOf(b, m);
     const sink: WorldSink = {
       now,
       add: () => { /* a painted body lays no shape */ },
@@ -195,8 +210,8 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
-    real(item, sink);
+    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: 'regular', t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
+    b.real(item, sink);
   });
   app.renderer.render(app.stage);
   if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames };
@@ -210,11 +225,13 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 
 const bodiesDev = {
   load, paint, strip, startRun, rideTo, show, png,
-  body: BOAR.id,
-  hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle: CYCLE, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-  clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks },
-  /** How many times the painter was asked since the last call of this. */
-  asked(): number { const n = asked; asked = 0; return n; },
+  bodies: BODIES.map(({ id, part, hook, cycle, body }) => ({
+    id, part,
+    hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
+    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks },
+  })),
+  /** How many times each body's painter was asked since the last call of this. */
+  asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.id, asked.get(b.id) ?? 0])); asked.clear(); return n; },
 };
 
 declare global {
