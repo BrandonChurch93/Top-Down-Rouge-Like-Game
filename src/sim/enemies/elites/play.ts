@@ -13,8 +13,8 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from
 import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
-import { births, cardsOfElite, lane } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Whom } from './cards';
+import { births, cardsOfElite, flight, lane } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -300,14 +300,26 @@ function wallsOf(state: State, shots: boolean): Solid[] {
 }
 
 /**
- * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`.
- * PICK (l.20 names the clip and no test of it): a lane or a shot ends where its centre line first meets the
- * wall, so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`: how far a disk
+ * of radius `r` goes along it before it first meets one.
+ * PICK (l.20 names the clip and no test of it): a lane ends where its centre line first meets the wall (`r`
+ * 0), so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ * A shot is not under this pick: it "ends where its disk first meets a wall" (the manager's BUILD-28, 2e), so
+ * its own radius is handed in.
  */
-function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number): number {
+function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number, r = 0): number {
   if (solids.length === 0 || !(len > 0)) return len;
-  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len);
+  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len, r);
   return hit ? len * hit.t : len;
+}
+
+/**
+ * How far a shot's middle may go: to the wall its line was warned to, or to one that rose since ("an already
+ * warned Bolt ... can only become shorter, never change direction", ENEMIES-behaviours.md l.564). "A shot ends
+ * where its disk first meets a wall" (the manager's BUILD-28, 2e).
+ */
+function shotOpen(state: State, m: Extract<Motion, { k: 'sweep' }>): number {
+  return Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len, m.r));
 }
 
 /** The key under which a shot that a wall stopped is kept beside the groups that landed (`EliteBag.landed`). */
@@ -315,11 +327,34 @@ function stoppedKey(cast: number, group: number): string {
   return `${cast}:${group}:wall`;
 }
 
+/**
+ * The printed footprint of a mark whose shape that hurts is a capsule (CONTRACT 3, H7, `Hazard.mark.kind`; the
+ * lead's rulings of Dec 3, 2026, 7:59 and 8:22 AM MT: "each carries its card's own footprint"), by the word
+ * its card's Tell gives the footprint:
+ *  - a shot: 'boltLine' ("Bolt lines", l.141, l.284, l.339, l.405, l.484; the Jarl's "frost-ray lanes" of
+ *    l.309 fly as shots and are ruled with the six, BUILD-28, 2d);
+ *  - a rush: 'lane' ("Charge lane", l.109, l.175, l.241, l.373, l.440, l.508);
+ *  - a lash: 'lane' ("Charge lane FX6-2 ... anchored at his boots", l.86; "a second 3.20 L by 0.55 L lane",
+ *    l.92): the chain's head is the hurt shape that runs down a lane printed on the ground, as a rush's box;
+ *  - a strip: 'fissure' ("Fissure strip", l.252; "four perpendicular crimson Fissure-style arms", l.519).
+ * The shape printed is the mark as it was laid (a lane or a strip as far as its wall, a shot's line as far
+ * as its disk flies); the tick is the one its tell began on.
+ */
+function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+  if (form === 'shot') return motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null;
+  if (form === 'rush' || form === 'lash') return 'lane';
+  if (form === 'strip') return 'fissure';
+  return null;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
   // termination with NO Stage 2 split" (l.286).
   if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
+  // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
+  // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
+  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
   // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
@@ -331,16 +366,18 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
   }
-  // A shot's line is drawn as far as its first wall, and a strip's lane likewise (l.20; l.143, l.341, l.519).
+  // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
+  // its first wall (l.20; l.143, l.341, l.519; the manager's BUILD-28, 2d and 2e).
   if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
-    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
-    laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
+    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len, sweep.r);
+    laid.shape = flight(sweep.x, sweep.y, sweep.ux, sweep.uy, 0, sweep.open, sweep.r);
   }
   if (m.form === 'strip' && laid.line) {
     const c = laid.line;
     laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
   }
   const liveAt = tick + m.tell;
+  const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
@@ -354,6 +391,12 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     tellAt: tick,
     // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
     ...(m.cls ? {} : { effect: 'none' as const }),
+    // CONTRACT 3, H7, by the lead's ruling of Dec 3, 2026, 7:59 AM MT on the manager's BUILD-28, 2d: a shot
+    // says its printed footprint, the ground its disk sweeps, under the kind 'boltLine', from the tick its tell
+    // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
+    // By the lead's ruling of 8:22 AM MT the other marks whose shape that hurts is a capsule say theirs too
+    // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
+    ...(printed ? { mark: { kind: printed, shape: { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
@@ -370,15 +413,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
 }
 
 /**
- * How far along its line the front edge of a sweep's head is when the `at`-th of its `n` live ticks begins.
- * A lash's head goes the whole length in the strike's time. A shot is a round disk whose EDGE travels the
- * length (the pick of ./cards.ts `shotLaid`): its front edge is its own width out as it leaves and at the
- * length as it ends.
+ * How far along its line a sweep's head is when the `at`-th of its `n` live ticks begins: the front edge of a
+ * lash's head, the MIDDLE of a shot's disk (./cards.ts `shotLaid`). Either goes the whole length in its time.
  */
 function headAt(m: Extract<Motion, { k: 'sweep' }>, at: number, n: number): number {
-  if (m.disk !== true) return (m.len * at) / n;
-  const wide = Math.min(m.r + m.r, m.len);
-  return wide + ((m.len - wide) * at) / n;
+  return (m.len * at) / n;
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
@@ -404,11 +443,14 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
     // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
     let open = m.open ?? m.len;
     if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
-    // A shot ends at a wall, and at a ridge that rose since it was warned ("an already warned Bolt ... can only
-    // become shorter, never change direction", ENEMIES-behaviours.md l.564).
-    if (m.walls === true) open = Math.min(open, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+    // A shot ends at a wall, and at a ridge that rose since it was warned.
+    if (m.walls === true) open = Math.min(open, shotOpen(state, m));
     const front = Math.min(headAt(m, at + 1, n), open);
-    const back = Math.min(Math.max(0, headAt(m, at, n) - (m.disk === true ? m.r + m.r : m.back)), front);
+    // A shot in flight is the ground its disk sweeps on this tick, from where its middle was to where it is:
+    // "The shot's first step is flown on the tick of its release, so that its last ends at the reach"
+    // (../skirmisher.ts, the regular's shot).
+    if (m.disk === true) return flight(m.x, m.y, m.ux, m.uy, Math.min(headAt(m, at, n), front), front, m.r);
+    const back = Math.min(Math.max(0, headAt(m, at, n) - m.back), front);
     return lane(m.x, m.y, m.ux, m.uy, open, m.r + m.r, back, front);
   }
   if (m.k === 'grow') {
@@ -422,6 +464,18 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
 /** The marks that are due, the phases, the shapes that move and the groups that land once. */
 function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
   const tick = state.clock.tick;
+  // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
+  const stand: Rec[] = [];
+  for (const rec of bag.hz) {
+    const h = hazardOf(state, rec.id);
+    if (!h || h.phase === 'spent') {
+      if (tick < rec.end && rec.g > 0 && !bag.landed.includes(`${rec.cast}:${rec.g}`)) bag.landed.push(`${rec.cast}:${rec.g}`);
+      continue;
+    }
+    stand.push(rec);
+  }
+  bag.hz = stand;
+  // The marks that are due, after what landed is known: a mark that waits on a shot's end reads it (`lay`).
   if (bag.later.length > 0) {
     const due = bag.later.filter((l) => l.at <= tick);
     bag.later = bag.later.filter((l) => l.at > tick);
@@ -430,16 +484,7 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
       lay(state, ctx, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
-  // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
-  const kept: Rec[] = [];
-  for (const rec of bag.hz) {
-    const h = hazardOf(state, rec.id);
-    if (!h || h.phase === 'spent') {
-      if (tick < rec.end && rec.g > 0 && !bag.landed.includes(`${rec.cast}:${rec.g}`)) bag.landed.push(`${rec.cast}:${rec.g}`);
-      continue;
-    }
-    kept.push(rec);
-  }
+  const kept = bag.hz;
   bag.hz = [];
   for (const rec of kept) {
     const h = hazardOf(state, rec.id)!;
@@ -501,7 +546,7 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     const s = card.summon;
     bag.spots = births(s, lookAt(state, e, bag, -1), lock);
     for (const p of bag.spots) {
-      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
+      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
   }
   // An act that lays nothing on its first tick still tells.
@@ -628,10 +673,10 @@ function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   return host.way(e, lock.ux * act.rush, lock.uy * act.rush) >= 1;
 }
 
-/** The pools of a card in play, pending or live, whoever laid them (l.177: the cap is "across all Troll moves"). */
-function poolsInPlay(state: State, card: Card): number {
+/** The pools of a name in play, pending or live, whoever laid them (l.177: the cap is "across all Troll moves"). */
+function poolsInPlay(state: State, pool: Pool): number {
   let n = 0;
-  for (const h of state.hazards) if (h.own['pool'] === card.name && h.phase !== 'spent') n += 1;
+  for (const h of state.hazards) if (h.own['pool'] === pool.of && h.phase !== 'spent') n += 1;
   return n;
 }
 
@@ -662,24 +707,47 @@ function siteFree(state: State, ctx: Ctx, bag: EliteBag, p: Vec, r: number): boo
  * CONTRACT 3, H3: `again: 'overlap'` is "Graze once per rider overlap"; H6: `tellAt`.
  */
 function seedPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, pool: Pool, lock: Lock): void {
-  const tick = state.clock.tick;
   const stop = { x: e.pos.x, y: e.pos.y };
   const len = Math.max(0, (stop.x - lock.ox) * lock.ux + (stop.y - lock.oy) * lock.uy);
   const spots: Vec[] = [];
   for (let d = pool.spot; d < len; d += pool.spot) spots.push({ x: stop.x - lock.ux * (len - d), y: stop.y - lock.uy * (len - d) });
   const later = state.meta.level.level >= pool.laterFrom;
-  const order = later ? [...spots, stop] : [stop, ...spots];
-  const cap = later ? pool.capLater : pool.cap;
+  layPools(state, ctx, e, host, bag, card, pool, later ? [...spots, stop] : [stop, ...spots], NO_MOST);
+}
+
+/** No count of its own on the pools of one cast: the cap alone bounds them. */
+const NO_MOST = -1;
+
+/**
+ * The Flank Bile Spill of a veteran's Belly Belch (l.192): "after S1, attempts up to `min(2, TrollBilePoolCap
+ * - live_troll_pools, legal_sites)` elite-only Troll Bile Pools ... on opposite flanks of the 2.00 L ring edge
+ * (90 degrees left and right of rider bearing)".
+ * PICK (l.192 "after S1", and the Belch's S1 is its strike's first step, ./cards.ts; "of rider bearing" names
+ * no tick, and the Belch's ring is round his feet with no locked line): the pools are attempted on the
+ * strike's first tick, on the flanks of the bearing to the rider as he stands on that tick; a rider on the
+ * Troll's own centre is read on the bearing locked at the tell. To undo: `u` below.
+ */
+function spillPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, spill: Spill, lock: Lock): void {
+  const u = bearing(e.pos, state.rider.pos, { x: lock.ux, y: lock.uy });
+  layPools(state, ctx, e, host, bag, card, spill.pool, spill.sites({ x: e.pos.x, y: e.pos.y }, u.x, u.y), spill.most);
+}
+
+/** Lay a pool at each of the sites in their order that the cap, the cast's own count and the site's checks let. */
+function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, pool: Pool, order: Vec[], most: number): void {
+  const tick = state.clock.tick;
+  const cap = state.meta.level.level >= pool.laterFrom ? pool.capLater : pool.cap;
   bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
+  let laid = 0;
   for (const p of order) {
-    if (poolsInPlay(state, card) >= cap) return;
+    if (poolsInPlay(state, pool) >= cap || laid === most) return;
     if (!siteFree(state, ctx, bag, p, pool.r)) continue;
+    laid += 1;
     const liveAt = tick + pool.tell;
     const endAt = liveAt + pool.live;
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
       liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
-      own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: card.name, stays: true },
+      own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: pool.of, stays: true },
     });
     bag.sites.push({ x: p.x, y: p.y, r: pool.r, until: endAt + pool.rest });
   }
@@ -1029,6 +1097,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       k.st = 'strike';
       k.until = bag.until;
       strikeBegins(state, ctx, e, host, bag, card);
+      if (card.spill && bag.lock) spillPools(state, ctx, e, host, bag, card, card.spill, bag.lock);
       // An act none of whose marks hurts strikes with no hazard (a call's births, a rally's links).
       if (!act.marks.some((m) => m.cls !== null)) bare(ctx, e, card.name, 'strike');
     }
@@ -1236,14 +1305,18 @@ export const elites: Hand = {
       const by = enemyById(state, h.ownerId);
       if (by && keys(by).hz === h.id) keys(by).hz = -1;
       if (tick >= h.endAt) continue;
-      // A shot whose head stood at its wall when this tick began is over. "Clipped individually" (l.143,
-      // l.341): it lands nothing for its group and its flock flies on, one fewer; a mark that waits on its
-      // clean travel is not laid (l.286).
-      // The head is the disk's front edge (`headAt`): a shot that leaves with a wall nearer than its own width
-      // is over on the tick it leaves.
+      // A shot whose disk stood at its wall when this tick began is over: "a shot ends where its disk first
+      // meets a wall" (the manager's BUILD-28, 2e). "Clipped individually" (l.143, l.341): it lands nothing
+      // for its group and its flock flies on, one fewer; a mark that waits on its clean travel is not laid
+      // (l.286).
       const m = h.own['m'] as unknown as Motion;
       if (m.k === 'sweep' && m.walls === true) {
-        const open = Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+        const open = shotOpen(state, m);
+        // The line on the ground is the ground the disk will sweep: a wall that rose since makes it shorter.
+        if (h.mark && open < (m.open ?? m.len)) {
+          m.open = open;
+          h.mark.shape = flight(m.x, m.y, m.ux, m.uy, 0, open, m.r);
+        }
         if (open < m.len && headAt(m, tick - h.liveAt, h.endAt - h.liveAt) >= open) {
           h.phase = 'spent';
           for (const o of state.hazards) if (o !== h && o.phase !== 'spent' && o.own['elite'] === true && o.own['form'] === 'shot' && key(o) === key(h) && (o.own['flock'] as number) > 0) o.own['flock'] = (o.own['flock'] as number) - 1;
@@ -1252,6 +1325,15 @@ export const elites: Hand = {
           if (bag) {
             bag.hz = bag.hz.filter((r) => r.id !== h.id);
             if (g > 0 && !bag.landed.includes(stoppedKey(h.own['cast'] as number, g))) bag.landed.push(stoppedKey(h.own['cast'] as number, g));
+            // A mark that follows this shot to its end is laid where the wall ended it, and now (./cards.ts `Mark.ends`).
+            if (g > 0 && by) {
+              const cards = cardsFor(state, ctx, by);
+              for (const l of bag.later) {
+                if (l.cast !== h.own['cast'] || cards[l.card]?.acts[l.act]?.marks[l.mark]?.ends !== g) continue;
+                l.at = tick;
+                l.lock = { ...l.lock, far: open };
+              }
+            }
           }
           continue;
         }
@@ -1259,6 +1341,29 @@ export const elites: Hand = {
       const shape = moved(state, h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
       if (shape) h.shape = shape;
     }
+  },
+
+  /**
+   * The ring of a veteran's death (l.390, Ashen Finality): "an actual lethal hit ... warns a 1.10 L radius
+   * double-rimmed crimson Landing ring (0.90 s tell ... 1 impact key pulsing Hit once over 0.14 s ...; skipped
+   * cleanly on ... withdrawal ...)". The module calls this for a kill and never for a removal (../frame.ts), so
+   * a withdrawal leaves none. The ring is a hazard of its own that stays after its body (`own.stays`): the
+   * module turns its phases by the clock, and `leave` below does not end it.
+   * PICK (as the Troll's pool: SOUND.md names no cue of the ring, and under the card's name it would sound
+   * the X-Cleave's tell and strike once more): the ring sends no beat. To undo: `told` here.
+   */
+  died(state: State, ctx: Ctx, e: Enemy, host: Host): void {
+    const cards = cardsFor(state, ctx, e);
+    const card = cards.find((c) => c.death !== null);
+    if (!card || !card.death) return;
+    const d = card.death;
+    const tick = state.clock.tick;
+    const liveAt = tick + d.tell;
+    addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: d.r },
+      liveAt, endAt: liveAt + d.live, once: true, raw: host.raw(d.cls), tellAt: tick,
+      own: { elite: true, form: 'disk', harm: true, g: 0, cast: bagOf(e, cards.length).cast, flock: 0, m: { k: 'stand' }, stays: true },
+    });
   },
 
   leave(state: State, ctx: Ctx, e: Enemy): void {
