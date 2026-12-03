@@ -4,6 +4,30 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 9: the standing check of the dead plates; KIT 7 gloss merged (2:02 PM MT, Dec 3, 2026)
+
+The lead's order of 1:31 PM MT (a red in the trial: the screens' reader, with WORDS 1, draws a ramp by code only when the row gives every number of its gloss) and his word of 1:42 PM MT.
+
+WHAT IT HOLDS
+- c6f21ca8, KIT 7 gloss: ONE commit on KIT 7 596cad74, pushed as branch `agent/world-kit-gloss` (my branch held KIT 8 already and is never rewound). `bar.fill.gold` gives `gloss_strength` 0.85, `gloss_h` 0.12, `gloss_at` 0.22 and `gloss_from` (file, blob, lines, names). READ, not typed: the record's row (`research/round7/compose/parts/parts.json` l.240) names top, bottom and a gloss colour and none of the three; the compose tool draws such a ramp by its own values (`research/round7/compose/compose.py`, blob a014e721, `ramp_rows` l.530 to l.544; `gloss_h` and `gloss_at` l.539 and l.543, `gloss_strength` l.540 and l.543); `--take` reads them from that text (`glossOfTool`). The build faults a ramp by code with no `gloss_strength`, or with a gloss and no `gloss_h` or `gloss_at` (`rampFaultsOf`). Test `tests/world/kit/ui_kit.ramp.test.ts`, 4 tests. The sheets' painter packed it as WORLD 10 rev 2 d867e296 (STATED by the lead, 1:42 PM MT); it rides trial t33d.
+  PICK (the lead's order, "if the record gives the gold fill no gloss, the strength is 0"): the record gives a gloss colour, so the strength is the tool's, not 0: the gloss the composed pictures were drawn with. Undo: a `gloss_strength` in the record's own row is taken as it stands. The lead: it stands as a PICK and goes to the manager with the undo. The row stays marked the record's proposal.
+- c1606658: the merge of c6f21ca8 into `agent/world-kit` (KIT 8 kept), the trailer in its message.
+- 34a9b7be, KIT 9: `node pipeline/art/ui_kit.contrast.mjs --dead` measures every plate of the register whose row of the record says `painted_as: disabled`, by the screens' own rule (`tests/ui/compose-dead.test.ts` l.52 to l.70: the plate's middle row between its caps, every whole pixel, the ink of `states.disabled.label` against each); a PNG by the pipeline's reader, a WebP through Pillow. `--dead --write` writes `assets-src/ui-kit/dead.json` with each plate's sha256, so the record holds a WebP on a machine with no Pillow too. `tests/world/kit/ui_kit.dead.test.ts`, 4 tests: every such plate has a row and no other; the record is of the files, the ink and the floor as they stand; every plate's least ratio is at the floor or more; the live measure equals the record where the picture can be read; red controls.
+
+MEASURED
+- The dead ink `#b9b1a1`, asked 3 (`rules.json` `contrast.disabled`): `button.disabled` (PNG) 1,995 pixels, least 7.77, middle 8.09, most 8.42 to 1, the numbers the screens' own test prints; `button.disabled.run970` (WebP) 1,724 pixels, least 7.23, middle 7.83, most 8.20 to 1, as Pillow gave by hand and as the lead measured. `button.tool.spent` is drawn by code (dashed), has no picture, and is named in the record as not measured: its face is laid at a share of its alpha over what stands under it.
+- `npm run kit` on 34a9b7be: 182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22,520,539 bytes; `--check` whole. Register's by_code: cyan 1 / 0.28 / 0.37, gold 0.85 / 0.12 / 0.22, red 0; spent dashed; the two glyphs untouched.
+- Quick list: 10 files, 78 passed; tsc 0.
+- Mutations, each run and put back. Gloss: the three numbers out of kit.json, 3 failed; `gloss_at` changed by hand, 1 failed. Dead plates: the caps not left out of the row, 3 failed; the record says 2.5 on the WebP, 3 failed; the WebP plate passed over, 3 failed.
+- The whole run on 34a9b7be, a thrown-away worktree after `npm run art` and `npm run kit`, niced, 1:41 to 2:01 PM MT (vitest 1,104 s): plan-values passed; tsc passed; 625 files, 623 passed, 2 failed; 9,536 tests passed, 2 failed, 1 expected fail, 46 skipped, 14 todo; `npm run build` exit 0. The two red are the two of KIT 8's run, neither in the kit's folders: M12.8 (the ledger file is main's) and `tests/ui/compose-dead.test.ts` l.59 as main 470a8a74 holds it (its cure 1bfba5dd is in the trial, not on main; STATED by the lead).
+- NOT MEASURED by me: the screens' `tests/ui` with WORDS 1's reader on this register (not in my tree).
+
+ANSWERED BY MAIL
+- The lead (1:42 PM MT, main moved to 3717e06c by `research/round7/compose/screens/land_view.py`): no file of mine reads it or holds its blob or sha256 (MEASURED by rg); the three blobs my build reads of `research/` (compose.py a014e721, parts.json 81ffd01c, icons.json e950bbb4) are the same on 470a8a74 and 3717e06c.
+- The screens' painter (G3, 1:50 PM MT, on `hold`): its seven menus-only parts and the two dot states of `pips` are asked by no layout of a screen that stands in a ride (MEASURED by walking every layout; the list is in the mail). THE LIMIT, said to it: `hold` is what the layouts ask, by state; a binder that in a ride sets a state or a part no run screen's layout shows is not seen.
+
+NOT DONE: main 3717e06c is not merged into the branch (one file of research/, read by nothing of mine; the handed sha is the measured code and this report). `painted_as` is not carried on a picture's row of the register (the screens' reader takes the word; `src/ui/compose.ts` l.221 types the three names): not ordered, not built; named here as a thing the register could carry.
+
 ## KIT 8: the licence's frame names its original; main 470a8a74 merged (1:16 PM MT, Dec 3, 2026)
 
 The lead's mail of 12:48 PM MT (T32 landed, merge main, build on it) and the standing order (the licence frame's `from` when R49 is on main).
