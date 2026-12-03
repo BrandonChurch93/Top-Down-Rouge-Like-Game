@@ -691,15 +691,54 @@ export interface HoledShape {
 export type HazardShape = AnyShape | HoledShape;
 
 /**
+ * Contract 3 (H7): the footprint families of a danger mark, the words `HazardMark.kind` had before R71 but
+ * for 'none'. A hazard that can hurt names one of these, or 'none'.
+ */
+export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
+export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
+
+/**
+ * R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the footprint
+ * families of a mark that hurts nobody, each a word of the plan for a neutral broken mark:
+ *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at
+ *    the death point", "a growing neutral spark").
+ *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral
+ *    aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
+ *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken
+ *    circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
+ *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken
+ *    tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
+ * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its
+ * word: such a hazard never hurts and is no danger mark). So a reader that meets one of these words on a
+ * mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an
+ * effect writes `mark` with one of these words and the shape that is drawn; a hazard with an effect and no
+ * mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may
+ * carry 'none', and a danger word on it is not ruled here. neutralMarkStrays of marks.ts is the rule as a
+ * function, and the bed holds every hazard of every ride to it at every tick.
+ * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of
+ * them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters'
+ * rows under them.
+ */
+export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export type NeutralMarkKind = (typeof NEUTRAL_MARK_KINDS)[number];
+
+/** R71: every word of `HazardMark.kind`: 'none', the danger families, the neutral families, in that order. */
+export const HAZARD_MARK_KINDS = ['none', ...DANGER_MARK_KINDS, ...NEUTRAL_MARK_KINDS] as const;
+export type HazardMarkKind = (typeof HAZARD_MARK_KINDS)[number];
+
+/**
  * Contract 3 (H7; ENEMIES-behaviours.md l.81, l.82, l.493; ENEMIES-bosses.md l.465): the printed footprint
  * of a hazard, apart from the shape that hurts. `kind` 'none' says no mark at all (a regular's card, LR467
  * (1)); the other words name the footprint's family. `shape` is what is drawn. `from` is the tick it shows
  * from. `preview` true: it is shown as an outline only and cannot hurt yet (a lane locked and shown from the
  * first moment that fills later); its owner clears the key when the fill starts, so the key may change while
  * the hazard stands. The colour family and whether a card has a mark are read from the data by Hazard.card.
+ * R71: `kind` is a word of HAZARD_MARK_KINDS; a neutral one (NEUTRAL_MARK_KINDS) stands only on a hazard
+ * that has an effect, worded at that list.
  */
 export interface HazardMark {
-  kind: 'none' | 'cone' | 'lane' | 'ring' | 'boltLine' | 'fissure' | 'clamp' | 'stampede';
+  /** R71: 'none', a danger family or a neutral family (HAZARD_MARK_KINDS; the rule of the neutral ones stands there). */
+  kind: HazardMarkKind;
   shape: AnyShape;
   from: Tick;
   preview?: boolean;
@@ -831,7 +870,10 @@ export interface Hazard {
    * Absent until every maker does: the scene then takes the first tick it saw the hazard, as before.
    */
   tellAt?: Tick;
-  /** H7: the printed footprint; absent = as before, the shape itself, from the tell. */
+  /**
+   * H7: the printed footprint; absent = as before, the shape itself, from the tell. R71: a mark of a neutral
+   * kind (NEUTRAL_MARK_KINDS) is written only where `effect` is written.
+   */
   mark?: HazardMark;
   /**
    * H8 (kit/07-QUALITY-BAR.md l.41): the code of the card it plays, the key the data's tables of the cards

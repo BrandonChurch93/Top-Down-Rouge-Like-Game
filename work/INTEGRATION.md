@@ -715,3 +715,17 @@ MEASURED on a local scratch merge, never pushed, of CONTRACT 3B `3619d19e` with 
   - `tests/ui/carry.test.ts`, one ("the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/"): this machine's clone, not the pair's code. The carry asks git for a blob this partial clone does not hold, and the remote answered 503 ("could not fetch ... from promisor remote"). MEASURED again alone on the scratch (11:44) and on `agent/integration` without the scene's rev (11:46): the same failure with the same cause both times. Whether it passes in a full clone is the trial's to say.
 - `nice -n 15 npm run build` (11:44 AM MT): exit 0; dist/ holds 2,782 files, 73,308,481 bytes; paths not relative 0; outside addresses that could be loaded 0.
 A first whole run, begun at 11:12 beside my own focused runs, was stopped at 11:22 and thrown away: it showed five tests over their time limits under that load, and none of them failed in the run above.
+
+## R71: the neutral families of a printed footprint (`agent/integration`, on CONTRACT 3C `ffb7d698`; Dec 3, 2026, 12:12 PM MT)
+
+The lead's order of 12:03 PM MT, the scene's form of 11:38 AM MT. No new field: `HazardMark.kind` gains `spark`, `aura`, `spot`, `bracket` (`NEUTRAL_MARK_KINDS`), beside `DANGER_MARK_KINDS` and `HAZARD_MARK_KINDS`; the rule "a neutral kind stands only on a hazard that has an effect" is `neutralMarkStrays` of `src/sim/contract/marks.ts`, held by the bed at every tick of every ride (`tests/sim/integration/marks.ts`). The words: the contract's README, "R71".
+
+MEASURED on this tree, Dec 3, 2026, 12:05 to 12:13 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines. `src/scenes/level/model.ts(1232,129)`, the scene's line of 3B (cured by its pair). `tests/world/marks/footprints.test.ts(13,126)`, new with this cut and the marks' painter's: its record of every kind is red on purpose until the four words stand in it.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/scenes/level/hazard-mark.test.ts`: 30 files, 391 passed, 0 failed, 29 skipped. New: `tests/sim/contract/r71.test.ts` (7), `tests/sim/integration/marks.test.ts` (7).
+- The eight rides of the bed each print "the marks: hazards that carried a mark, by its word: none; a neutral word on 0, on a hazard with no effect 0": on this tree no maker writes `Hazard.mark` in a ride of the first level, so the rule is held and meets nothing yet.
+- Red by hand, each put back after: `hazard.effect === undefined` taken out of `neutralMarkStrays`: 4 tests fail (2 of r71.test.ts, 2 of marks.test.ts). The rule taken out of the bed's watch (`markFaults`): 2 tests of marks.test.ts fail, the red control's ride among them.
+
+One PICK (`types.ts`, at `NEUTRAL_MARK_KINDS`; ENEMIES-behaviours.md l.303, l.378, l.562, l.784): the four words are the scene's, one a look of the plan; the plan names the looks and no list of them.
+
+NOT DONE: no whole `npm test` and no build of this rev; no maker writes a neutral word; the marks' painter's line above.

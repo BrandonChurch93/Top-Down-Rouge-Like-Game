@@ -616,3 +616,33 @@ PICKS of this cut, each marked where it stands:
 The boss's word on the form (its mail of Dec 3, 2026, after reading `a14f166a`; STATED, nothing run by it): yes to all four. (1) One hole, a box, is enough: its Quake is one sector in the strike and one in the tell, and the strip is one `shapeBox` from the stone's far side to the ring wall, half of `boggart.lee_width_L` wide; the tell and the strike carry the same made box. (2) The rule is the plan's reading: the wedge it lays today spares a sliver beside the strip that l.53 does not. (3) The tantrum's "inside the strip" (l.54) will ask `bodyInBox(hole, x, y, rider_hurt_radius_L)`, the very question the hit asks; its PICK, listed in its rev of the flip. (4) The painter reads the hole from `Hazard.shape`; `HazardMark.shape` stays an `AnyShape` (its Quake lays no mark of its own). Its way-out check takes `wholeOf` on purpose (l.53: the strip is no way out, LR29 is checked on the kit's gap).
 
 THE FLIP (`Hazard.shape: HazardShape`) is not in this cut. It rides the cut where a probe of it prints no line that is another owner's. MEASURED on this tree with the one word flipped, Dec 3, 2026, 11:17 AM MT (`npx tsc --noEmit -p .`): 459 lines in 63 files, one of them the scene's line of 3B. By folder: `src/sim/boss/lords` 6 lines in 6 files, `src/sim/boss` 3 in 3, `src/sim/rider` 4 in 3, `src/sim/enemies/elites` 5 in 1, `src/sim/enemies` 4 in 3, `src/scenes` 3 in 2, `bots` 1 in 1: 26 lines of code. The other 433 are tests (`tests/sim/boss/lords` 272 in 15, `tests/sim/boss` 136 in 18, the enemies' 16 in 7, the rider's 4, the scene's 2, the riders' 2, mine 1), nearly all one test file's own helper typed `AnyShape` and handed `h.shape` many times: widening the helper's one parameter, or one `wholeOf`, cures a file. The 26 lines of code are the readers' list.
+
+### R71: the neutral families of a printed footprint (Dec 3, 2026; on CONTRACT 3C `ffb7d698`)
+
+The scene's form of 11:38 AM MT and the lead's order of 12:03 PM MT. The plan words four neutral broken marks that hurt nobody, and `HazardMark.kind` had no word for them, so the scene could only draw every hazard with an effect as one plain neutral look. No field is new.
+
+| What | Where |
+|---|---|
+| `DANGER_MARK_KINDS`: `cone`, `lane`, `ring`, `boltLine`, `fissure`, `clamp`, `stampede`, the families the kind had | `types.ts` |
+| `NEUTRAL_MARK_KINDS`: `spark`, `aura`, `spot`, `bracket`, the four new words | `types.ts` |
+| `HAZARD_MARK_KINDS`: `none`, then the danger families, then the neutral ones; `HazardMark.kind` is a word of it | `types.ts` |
+| `isDangerMarkKind(kind)`, `isNeutralMarkKind(kind)`; `neutralMarkStrays(hazard)`: THE RULE as a function | `marks.ts` |
+
+The four words, each a look of the plan:
+
+| Word | The plan |
+|---|---|
+| `spark` | `ENEMIES-behaviours.md` l.303: "a neutral broken spark at the death point", "a growing neutral spark" |
+| `aura` | `ENEMIES-behaviours.md` l.784, l.785: "broken neutral aura"; `ENEMIES-elites.md` l.568, the Captain's rally aura |
+| `spot` | `ENEMIES-behaviours.md` l.378: "neutral broken circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child |
+| `bracket` | `ENEMIES-behaviours.md` l.562: "neutral broken tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket" |
+
+THE RULE. A neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its word). Such a hazard never hurts (step 10 skips it) and is no danger mark, so a reader that meets a neutral word need not ask whether the hazard under it can hurt. The maker of a hazard with an effect writes `mark` with the word and the shape that is drawn; a hazard with an effect and no mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may carry `none`, and a danger word on it is not ruled here.
+
+Who holds it. `neutralMarkStrays(hazard)` is true for a hazard that breaks the rule. The bed (`tests/sim/integration/marks.ts`) asks it of every hazard at every tick of every ride, with the word's place in `HAZARD_MARK_KINDS`, and a ride with one such hazard is red by a fault that names the hazard, its attack and the word. Every ride prints a line: the hazards that carried a mark, by its word, how many carried a neutral word, and how many of those had no effect. The red control is a test of the bed itself (`tests/sim/integration/marks.test.ts`): a ride on the contract's stubs in which a hazard with no effect is laid under a neutral word is red by that fault, and the same ride with an effect is green.
+
+What it costs the readers. MEASURED on this tree (`npx tsc --noEmit -p .`): one new line, `tests/world/marks/footprints.test.ts` l.13, where the marks' painter holds a record of every kind on purpose ("a kind the contract gains is red at tsc until it stands here"). That line and the painter's answer for the four words are the marks' painter's. No other reader of `HazardMark['kind']` breaks: a list of some kinds stays a list of some kinds.
+
+PICK of this cut, marked in `types.ts`: the four words are the scene's, one a look of the plan; the plan names the looks and no list of them. To undo: the words in `types.ts`, and the painters' rows under them.
+
+Not in this cut: no maker writes a neutral word yet (the Volatile's spark, the War Banner's aura, the summoners' spots, the Sand Ridge's and the Cantor's bracket are their owners'), and the scene's reading of the words is the scene's.
