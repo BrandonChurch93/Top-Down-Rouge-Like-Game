@@ -6,6 +6,136 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 6, Dec 3, 2026, 2:02 PM MT: the count of the files (the mapper's O608), with the real director on LA8
+
+On rev 5 (01ee6803) and two merges of origin/main: 470a8a74 (T32 LANDED; merge ccb1c529) and 3717e06c
+(the composer's land_view, a research file; merge 04eb7da4). `src/data/MANIFEST.json` not moved by me.
+D's files untouched. No file of `src` changed: two files of tests are new.
+
+WHY: the lead's word of 12:37 PM MT: "YES, the mapper's O608 counted with the real director on LA8, as a
+land-rules rev after t33." O608 is the plan's check of `game-plan/ENEMIES-behaviours.md` l.533, "65 to 85%
+of Acolyte file requests enter as files", beside the row's "4 to 8" visible starts a minute; nobody held
+its count.
+
+### What it holds
+
+- `tests/sim/enemies/formation.share.ts` (new, a helper): `rideShare(level, seed, build, steps?)` rides a
+  level of LA8 in the real loop with every real module (D's director and frame, my rule, rider, field,
+  weapons, cards, chests) and counts each file the director sent: entered under its bracket, marched and
+  let go before a bracket stood, or never marched, with the count's reading of why. It only reads: the
+  director's word in a body's bag (`FILE_KEY`), the rule's `marchingIn` and the rule's bracket among the
+  hazards. `planRow` reads the row's two ranges and the table's levels from the plan's table by their
+  words; `sampleLevels` gives the sample's levels; `shareLine` writes a ride as a line.
+- `tests/sim/enemies/formation.share.test.ts` (new, 2 tests): the plan's row is read; one minute of
+  LA8.4 with the late build is ridden and the count is held to its own sums (every file the director
+  counted is in it once, each in one place, each minute's figures add up to the whole, no file larger
+  than the card lets and none of no body, the reading of why holds for most). With
+  `FORMATION_SHARE=whole` the same file rides the whole sample (12 rides) and writes
+  `out/work/formation-share.txt`; `FORMATION_SHARE_SKIP=<n>` passes over the first n rides.
+- The share is counted and written, never asserted: l.535, "These are play-review targets, not measured
+  frequencies or per-source RNG".
+
+### MEASURED: the whole sample (this sandbox, niced, 1:35 to 1:57 PM MT, on ccb1c529's tree with the helper as committed but for comment lines)
+
+The plan's row, STATED: 65 to 85% of file requests enter as files; 4 to 8 visible starts a minute.
+Upright phone window, the phone's cap row; seeds are the bed's two. "of 2+": entered with two bodies or
+more. "unseen": marched and let go before a bracket. "not": never marched; (cap, lesson, free at birth).
+
+| Level | Build | Seed | End, wave s | Kills | Requests | Entered | Share | of 2+ | Unseen | Not (cap, lesson, free) | Starts a min | Longest gap s |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| LA8.4 | new | 20261202 | clear, 600 | 0 | 188 | 137 | 72.9% | 98 | 22 | 29 (27, 2, 0) | 13.7 | 36.5 |
+| LA8.7 | new | 20261202 | death, 565 | 0 | 232 | 156 | 67.2% | 117 | 28 | 48 (48, 0, 0) | 16.6 | 33.2 |
+| LA8.10 | new | 20261202 | death, 706 | 1 | 238 | 186 | 78.2% | 143 | 30 | 22 (22, 0, 0) | 15.8 | 26.2 |
+| LA8.4 | new | 20261203 | clear, 600 | 1 | 202 | 146 | 72.3% | 100 | 21 | 35 (29, 6, 0) | 14.6 | 27.0 |
+| LA8.7 | new | 20261203 | clear, 600 | 0 | 249 | 167 | 67.1% | 135 | 28 | 54 (54, 0, 0) | 16.7 | 23.8 |
+| LA8.10 | new | 20261203 | death, 649 | 0 | 219 | 161 | 73.5% | 140 | 28 | 30 (30, 0, 0) | 14.9 | 35.3 |
+| LA8.4 | late | 20261202 | clear, 600 | 5,544 | 1,210 | 416 | 34.4% | 411 | 52 | 742 (723, 19, 0) | 41.6 | 9.5 |
+| LA8.7 | late | 20261202 | clear, 600 | 4,509 | 1,090 | 422 | 38.7% | 415 | 66 | 602 (602, 0, 0) | 42.2 | 7.3 |
+| LA8.10 | late | 20261202 | clear, 900 | 8,362 | 1,854 | 629 | 33.9% | 605 | 84 | 1,141 (1,141, 0, 0) | 41.9 | 8.8 |
+| LA8.4 | late | 20261203 | clear, 600 | 5,709 | 1,210 | 432 | 35.7% | 422 | 45 | 733 (704, 26, 3) | 43.2 | 6.1 |
+| LA8.7 | late | 20261203 | clear, 600 | 6,872 | 1,395 | 491 | 35.2% | 479 | 68 | 836 (835, 0, 1) | 49.1 | 5.9 |
+| LA8.10 | late | 20261203 | clear, 900 | 8,302 | 1,825 | 628 | 34.4% | 616 | 81 | 1,116 (1,115, 0, 1) | 41.9 | 8.1 |
+
+- The new build, six rides: 953 of 1,328 requests entered, 71.8% (a ride: 67.1 to 78.2%), inside the row's
+  65 to 85%. Of two bodies or more: 733, 55.2%. Requests 21.4 a minute, starts 15.4 a minute (the row:
+  4 to 8). Three rides ended in the knight's death before the level's end. On three rides the longest
+  time between two brackets passed 30 s (l.535, "droughts over 30 s"); how many such gaps a ride holds is
+  not counted.
+- The late build, six rides: 3,018 of 8,584 entered, 35.2% (a ride: 33.9 to 38.7%), below the row's 65%.
+  Of two bodies or more: 2,948, 34.3%. Requests 122.6 a minute, starts 43.1 a minute.
+- On every ride the count's requests equal the director's own number of files (`state.director.own.files`)
+  and no file's birth went unseen.
+- Why a file was not marched is the count's reading (INFERRED from the state before the enemies moved on
+  the tick of its birth; the rule says its why on the bracket alone, and such a file has none): the rule's
+  cap for nearly all (`LandRule.GeometricFormationCap`, three places from level 4), a lesson's beat on
+  LA8.4 alone, a free place for 0 to 3 a ride. The reading was wrong for 0 to 11 files a ride (files the
+  rule marched though the count read its places full).
+- The files by their bodies: the new build's rides hold many files of one body (37 to 78 a ride, of 188
+  to 249), the late build's few (18 to 77 of 1,090 to 1,854). INFERRED: under the new build the crowd
+  stands at the row's cap (the most bodies at once 184 to 193), and a file gets the bodies the cap leaves.
+- A first measure of ten of these rides (earlier this afternoon, before the helper counted a file's
+  bodies at its birth) gave the same figures in every column but the files by bodies.
+
+### What the count says, and what it does not
+
+- The director as it stands (ENEMIES 15: every arrival of the Acolyte's slot is a file request, D's
+  `src/sim/director/index.ts` and `file.ts`) asks 21 files a minute against a knight who kills nothing and
+  123 a minute against a knight who kills four to eight thousand. Three places from level 4 cannot hold
+  the second: the share falls to a third, and the brackets alone stand at five times the row's starts.
+- DERIVED from the row's two ranges alone: 4 to 8 starts a minute at 65 to 85% entered is about 5 to 12
+  file requests a minute (4 over 0.85; 8 over 0.65). Both builds stand above it.
+- The two builds are the ends, not the middle: the bed's rider with a new save's weapon kills next to
+  nothing on LA8, the late build clears every level. Where a player's run lies between them is UNKNOWN.
+- The starts here are the files' brackets alone; the grid's own starts (the Cantor's and the Lancer's) come
+  on top and are not counted.
+
+### PICKS (8, in the two new files; each marked there with its plan line)
+
+- `formation.share.ts`: the sample's levels read from the table's own header ("levels 4 to 10": first,
+  midway, last; l.535 names "levels 4, 7 and 10"); the fights passed over by the contract's stub of the
+  warning (l.535, "never boss arenas"); two builds of the rider, `new` and `late` (the row's "normal
+  crowds" names none); the bed's every-tick rider; the upright phone's window of config/showcase.json
+  under the phone's cap row (l.535, "full portrait runs"); a file under its bracket is entered whatever
+  its bodies, the figure of two or more beside (l.535, "its visible bracket"); every minute of the wave
+  clock counted, a lesson's among them, each minute's figures written (l.535 leaves lesson pauses out).
+- `formation.share.test.ts`: a raised limit for the minute's ride (the level's length in steps, as
+  milliseconds; the ride took 3.4 s alone and 3.8 s beside the folder's other tests).
+
+### MEASURED (this sandbox, niced, on 04eb7da4's tree with the two files as committed)
+
+- `tests/sim/enemies` and `tests/sim/director`: 86 files, 86 passed; 1,339 tests passed, 0 failed,
+  0 skipped (127 s).
+- `tests/sim/enemies/formation.share.test.ts` alone: 2 passed. Its rule-offs: nine changes of the helper,
+  one at a time, each turned a test red (no look before the enemies move; a request not noted in its
+  minute; a start counted on every tick of a bracket; every file read as marched; the cap never read full;
+  every file of one body; the midway level taken for the first; a file counted without its bracket; the
+  director's number taken for the count's own). The fifth stayed green at first: the test gained a line
+  (fewer files free at birth than refused by the cap) and it turned red.
+- `tests/no-clock.test.ts`, `tests/engine-math.test.ts`, `tests/data/modules.test.ts`: 19 tests passed.
+- `node tools/plan-values.mjs --check`: equal. `npx tsc --noEmit -p .`: exit 0. `npm run build`: exit 0.
+- The whole `npm test`: NOT run on this rev (a trial runs; the lead's word: focused folders, the trial
+  judges). Rev 5's whole run stands as mailed.
+
+### NOT DONE
+
+- The share of first Hooks by a body that entered in a visible file (l.535, "starting target 25 to 45%").
+- The grid's share of the Cantor's and the Lancer's completed attacks (the row's first share), and the
+  grid's own starts.
+- Rejection reasons as the game's own log (l.535, "Log rejection reasons"): the contract carries no channel
+  for a rule's refusal, so the count infers them. Droughts are given as a ride's longest gap alone, and
+  whether a carrier was present through it is not read.
+- Nothing of the director's request rate is built or changed by me (D's files).
+- Carried: O504 UNKNOWN; O525 (the A2 wedge, a PICK, nothing built); O526 (waits on CONTRACT 3B).
+
+### QUESTION, with my pick
+
+- With every Acolyte arrival a file request, the late build's share is 35% and the brackets 43 a minute;
+  the new build's share is in range and its brackets 15 a minute (the row: 4 to 8). MY PICK: the rule's
+  cap and its releases stay as the card has them; the request rate is the director's (D's), a budget of
+  file requests a minute for the lead to rule (the row's own numbers bound it to about 5 to 12); I build
+  nothing of it. l.535 points the same way: "review carrier mix and legal endpoints first; tune caps with
+  balance only after the route tests pass".
+
 ## LAND RULES 7-8 rev 5, Dec 3, 2026, 12:32 PM MT: the carriers' answer kept by the body's id (my rules slowed a first-level ride)
 
 On rev 4 (de990ce6) and a merge of origin/main d6a3d888 (merge e6182caf; the code's commit 1bd5880d).
