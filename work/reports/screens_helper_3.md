@@ -2,6 +2,18 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## WHOLE on 468fd424 (Dec 3, 2026, 5:05 to 5:15 AM MT): green on main 4d7e88cd with G's 1f5ec825
+
+468fd424 = 0277666d (below) merged with origin/agent/screens 1f5ec825 (G's two mends of WORLD BOOT 3: the packs'
+moments out of every build's carry, the control out of its list's sight; and my door c7d730c2).
+MEASURED, whole, my clone (four cores), nothing beside it, no kit pack in the tree: `npm test` exit 0; 392 files:
+392 passed, 0 failed, 0 skipped; 5,418 tests: 5,316 passed, 0 failed, 91 skipped, 11 todo; tsc --noEmit no error
+(inside npm test); `npm run build` exit 0; dist/ 2,481 files, 48,723,183 bytes.
+The two reds of 1669b830 (section below) are gone: 51 faults and the one line of l.87 by G's two mends, the
+one fault of mine (a sample pack's name in the game's chunk, from the old table's proof) by 678cbe65 and 533c18ec.
+bbdca671 ALONE ON MAIN 4d7e88cd WOULD FAIL tests/packs/off-build.test.ts M12.5 by that one fault (STATED from the
+run on 1669b830, which held the same table): the rev to try is this one or a later one.
+
 ## ON T26 (Dec 3, 2026, about 5:05 AM MT): main 4d7e88cd merged; CONTRACT 3 read; the table made anew
 
 Head 533c18ec and this report on top. It holds origin/main 4d7e88cd (T26; merge 3f1a4e47), G's 63c54853 and the
