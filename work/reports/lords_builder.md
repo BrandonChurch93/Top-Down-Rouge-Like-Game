@@ -3,12 +3,81 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 13, LORD SOUND 1 as mailed, Dec 3, 2026, 6:29 AM MT: main b636686e merged; the strike's tick by D018's name; M9 for lands 1 to 4; B6's T in three segments
+
+THE REV: the commit of this section's hash in the mail (this file's own commit follows it). It holds Rev 12
+(9e03bbe7: the sound rows, helperRemoved, rule 8 (b)) and, since: the merge of origin/main b636686e (f5e150bf,
+by the lead's T28 LANDED mail of 6:11 AM MT, clean by git), src/sim/boss/lords/baron.ts (B6) and tests of
+tests/sim/boss/lords/ (m9-early.test.ts new; vane-cards.test.ts; baron-cards.test.ts). Nothing else.
+
+MEASURED, 6:11 to 6:27 AM MT:
+- on the rev: tsc 0; tests/sim/boss, tests/data/modules.test.ts, tests/engine-math.test.ts,
+  tests/no-clock.test.ts (two runs): 100 files passed, 0 failed; 1,724 tests passed, 0 failed, 10 skipped,
+  19 todo; `npm run build` exit 0, dist/ 703 files, 23,543,055 bytes.
+- on the merge alone (f5e150bf): tsc 0; the same set without the new file: 99 files, 1,697 passed, 10 skipped,
+  19 todo; build exit 0, 703 files, 23,543,055 bytes.
+- THE WHOLE `npm test`: NOT MEASURED. One was begun at 6:14 AM MT and killed by me at 6:24 AM MT, before the
+  trial t29: 297 files had passed and none had failed, but I edited files of my folders under it from 6:17 AM MT,
+  so it measures no one commit and I claim nothing by it. The trial is the judge.
+
+### The lead's ask of 6:14 AM MT: is a mark's `strike` said on the tick the mark goes live?
+
+YES, and it was so in LORD BEATS 49b3933c (src/sim/boss/lords/beats.ts has not changed since). MEASURED on V3
+Pike Wall (SOUND.md D018, "Heavy once at 0.18 s"): the strike began at tick 375, both rows said `strike` at
+tick 386 (11 ticks, the card's named instant), `recovery` at 396. Held for every mark of all eight lords by
+tests/sim/boss/lords/beats.test.ts (the beat falls on the tick the state's hazard turns from tell to live), and
+now by D018's own name: vane-cards.test.ts, "the beat `strike` of each row is said on the tick the pikes
+breach ...": nothing is said on the strike's first tick, both rows say it the named instant later, on the tick
+both turn live, once each.
+
+### M9 for the lords of lands 1 to 4 (tests/sim/boss/lords/m9-early.test.ts, 26 tests)
+
+By the tools agent's mail of 6:19 AM MT (how the gate counts) and after L2's m9-late.test.ts for lands 5 to 8
+(agent/lords-2 2862fa7c), whose frame this file takes: one fight a land, the rider without a body held in
+reach, each phase two whole loops and through its gate; one test a card titled `M9: <the plan's heading>`;
+the plan's side is the data's attack cards (attackCardLaysMark, groundMark) held against the row of
+pipeline/GROUND-MARKS.tsv; a mark is a hazard of the lord first seen in its tell and no neutral cue.
+THE LINE PRINTED, MEASURED: `M9: the lords of lands 1 to 4 (Castellan Vane, The Horned Warden, The Drowned
+Baron, Pharaoh of Dust; their cards V1 ... D7): with a ground mark 23 (the plan's 23), without 2 (the plan's
+2)`. The two without are V6 To the Gate and W4 Call the Hunt. With L2's line (28 and 2, STATED by its mail)
+the lords' set is 51 and 4, the list's own counts (STATED by the tools agent's mail).
+WHERE THIS FILE DIFFERS FROM L2's, and why. Where the plan's words count the marks, L2's holds the count of
+hazards; three cards of mine lay a counted mark otherwise, MEASURED on the first run (3 red):
+- B4 Undertow Mooring, "Two curved Undertow Stampede lanes": 16 hazards. A curved lane is laid in straight
+  pieces (the contract has no curved shape), 8 a side, each with `own.side` and `own.piece`. The test counts a
+  mark laid in pieces once: 2.
+- W6 Crown in the Oak, "Two forked Fissure strips with a joined root knot": 3 hazards, the two strips and the
+  knot (a circle, hurting on the launch). The test counts the marks of the shape the plan's term names (a
+  strip is a capsule; the knot is none): 2. The knot is still held to stand as a tell before it hurts.
+- B6 Empty Basin, "Three joined Bolt segments forming a T": 2 hazards, the stem and one crossbar. HERE THE
+  RULES WERE CHANGED, not the test (below).
+FAULTS BY HAND, 2, both red: V1's mark laid already hurting (the card's test and the count red); B6 without
+one arm (the card's test and the count red).
+
+### B6 Empty Basin: the T in three segments (baron.ts)
+
+The crossbar was one hazard; it is now its two arms, parted where the stem meets it (`own.part`: `stem`,
+`back`, `forth`). The two arms are capsules of the bar's width that share that point, so together they cover
+exactly the one crossbar that stood before: no place is marked that was not, none is bare that was marked
+(a capsule cut at a point of its middle line is the two capsules). One damage event a card as before (the
+frame spends a card's fellows on a landed hit). WHY: the plan's Tell counts three segments ("Dashes carry water
+from seal to crossbar, then branch both ways", ENEMIES-lords.md l.268), and a mark the picture can draw as
+three is three in the state. No PICK: the plan's count. baron-cards.test.ts (B6) holds the three parts, the
+joint at the stem's end, the bar's full width at the joint, each arm on its own side, and one hit on the joint.
+WHAT MOVES BY IT: the Baron's phase III lays one hazard more a B6, so hazard ids after it shift and B6 says
+three `strike` beats of a mark where it said two. sound-rows.test.ts is green on it.
+
+PICKS since Rev 12: 0 (Rev 12's one stands). NOT DONE: the march's `step` (waits DV18 on main, in t29); LORD
+DATA 2 (the base rest by land, the gate shares, the keys from DV17's view, on main now); Vane's RESETS
+pattern; the 55 reads.
+
 ## Rev 12, LORD SOUND 1, Dec 3, 2026, 6:12 AM MT: 9e03bbe7, the sound rows held against a fight; helperRemoved; rule 8 (b) rewritten
 
 THE REV: 9e03bbe7 (the commit after it changes this file alone). It touches src/sim/boss/lords/frame.ts and
 tests/sim/boss/lords/ (sound-rows.test.ts and helpers-removed.test.ts new, over-ride.test.ts) and nothing else.
-No merge of main since 08aa13e8 (main 69ba195c holds nothing of the rules since 4d7e88cd that I merged; not
-merged, no LANDED mail).
+CORRECTED in Rev 13: the sentence that stood here ("main 69ba195c holds nothing of the rules ... not merged, no
+LANDED mail") was FALSE when I wrote it: main had moved to b636686e (T28 LANDED, pushed 6:03 AM MT) and I had
+not fetched. Main is merged in Rev 13.
 
 MEASURED, 5:55 to 6:10 AM MT. NO WHOLE `npm test` (the lead's order of 5:40 AM MT):
 - on 9e03bbe7: tsc 0; tests/sim/boss/lords with tests/engine-math.test.ts and tests/no-clock.test.ts: 40 files
@@ -106,13 +175,14 @@ WHAT B INSIDE LEAVES, for the manager's eye: with it on the knight is still over
 100 ticks of such a fight, always by the grace of a hit he took (and under the Warden by the lord's own step),
 never by riding in, and never at a lock; the longest stay is 51 ticks.
 
-FAULTS BY HAND, this rev: 12 put in one at a time, 11 red on the first run. Red: the life says nothing; the
-gate says nothing; the final blow says it; the beat names another body; no recovery beat; no strike beat of a
-mark; the warning without its role; rule 8 (b) with the grace not counted (4 tests red). NOT RED at first:
-lordPhase naming another card, and naming the phase left (the rows of the gates cannot be asked while the data
-keys them by a word): the test now holds the event itself, and both are red (4 tests each). The twelfth, "no
-helper says it at a gate" run against sound-rows alone, is green there by design (the life's end still says
-it) and red in helpers-removed.test.ts.
+FAULTS BY HAND, this rev (CORRECTED in Rev 13; the count that stood here was wrong): 11 faults, one at a
+time. RED ON THE FIRST RUN, 8: the life says nothing; the gate says nothing; the final blow says it; the beat
+names another body; no recovery beat; no strike beat of a mark; the warning without its role; rule 8 (b) with
+the grace not counted (4 tests red). GREEN AT FIRST, 1: lordPhase naming another card (the rows of the gates
+cannot be asked while the data keys them by a word); the test was made to hold the event itself and the fault
+is red since (4 tests). RUN ONLY AFTER THAT STRENGTHENING, 1: lordPhase naming the phase left, red (4 tests);
+what it did before I do not know. GREEN BY DESIGN where it was run, 1: "no helper says it at a gate" against
+sound-rows.test.ts alone (the life's end still says it); it is red in helpers-removed.test.ts.
 
 PICKS this rev: 1 (frame.ts, removeHelpers). NOT DONE: the march's `step` (LORD DATA 2, waits DV18 on main);
 the base rest by land and the gate shares from DV17's view (LORD DATA 2, waits a LANDED mail).
