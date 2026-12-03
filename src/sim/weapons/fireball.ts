@@ -38,7 +38,8 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
     for (const e of foes(f.state)) {
       if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;
       b.taken.push(e.id);
-      const result = hit(f, e, damage, { local: b.share });
+      // For a guard: a burst, an area hit from the blast's centre.
+      const result = hit(f, e, damage, { local: b.share, from: b, area: true });
       push(f, e, b, pushL);
       if (burn) addBurn(f, e, result.basis);
     }
@@ -59,6 +60,8 @@ function tick(f: Fire): void {
     const offset = sized(f, num('w_fireball_child_offset_L'));
     if (rowHas(f, 'blasts')) {
       // Evolved: the spot and the plus; each Quiver extra one more child on a diagonal.
+      // PICK (BALANCE-weapons.md l.346, "each extra adds one child blast on a diagonal", names no order):
+      // the first extra sits half a step of the plus clockwise of the facing, the next ones on from it.
       const children = row(f, 'blasts') - 1;
       const all = blastsAt(f, spot, landsAt, 1, children, offset, 0);
       const diagonals = blastsAt(f, spot, landsAt, share, children, offset, TURN / children / 2).slice(1, 1 + f.d.extraCount);

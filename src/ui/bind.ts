@@ -57,6 +57,24 @@ export function setVars(elements: LayoutElement[], key: string, vars: Record<str
 export const kids = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 export const share = (part: number, whole: number): number => (whole > 0 ? Math.max(0, Math.min(1, part / whole)) : 0);
 
+/** The least whole health shown while the rider lives: the first whole number over none. Not a value of the game. */
+const LEAST_SHOWN = 1;
+/** What a sum of the rules' fractions can stand under its whole (114.99999999999999 for 115). Not a value of the game. */
+const SUM_HAIR = 1e-9;
+/**
+ * Health now and most health as the HUD and the pause show them (`run.hud.health`): both rounded down
+ * (game-plan/GAME-PLAN-text.md l.44, "Health now and most health, rounded down"), so a most health of 110.4
+ * with the rider whole reads `110 / 110`, not `111 / 110`.
+ * PICK (game-plan/GAME-PLAN-text.md l.44 says nothing of a health under one whole while the rider lives; the
+ * lead's mail of Dec 3, 2026, 12:27 AM MT): health now never reads over the most health, and never 0 while
+ * the rider lives.
+ */
+export function healthVars(rider: { hp: number; maxHp: number }): { hp: string; max_hp: string } {
+  const most = Math.floor(rider.maxHp + SUM_HAIR);
+  const now = Math.min(most, Math.floor(rider.hp + SUM_HAIR));
+  return { hp: count(rider.hp > 0 ? Math.max(LEAST_SHOWN, now) : 0), max_hp: count(most) };
+}
+
 /** The pips of a rank: the first `rank` take the look of the sample's filled pip, the others its empty one. */
 export function setPips(pips: LayoutElement[], rank: number): void {
   const filled = pips.find((p) => p.state?.includes('filled'))?.state;
@@ -69,7 +87,7 @@ const READY = /^ ready /;
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
-  setVars(elements, 'run.hud.health', { hp: count(Math.ceil(rider.hp)), max_hp: count(rider.maxHp) });
+  setVars(elements, 'run.hud.health', healthVars(rider));
   setVars(elements, 'run.hud.level', { run_level: xp.level });
   setVars(elements, 'run.hud.clock', { clock: clockText(clock.wave) });
   setVars(elements, 'run.hud.gold', { gold: count(gold.collected) });
