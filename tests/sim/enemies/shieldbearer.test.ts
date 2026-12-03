@@ -231,7 +231,9 @@ describe('the tougher tier\'s wider arc, by the level', () => {
   /** A bed on a level of the first land. */
   function onLevel(level: number): Bed {
     const bed = makeBed();
+    // The level of a run stands twice in the state: as the start gave it and as two whole numbers.
     bed.state.meta.start.level = `LA${land}.${level}` as LevelId;
+    bed.state.meta.level = { land, level };
     expect(bed.data.level(bed.state.meta.start.level).level).toBe(level);
     return bed;
   }

@@ -278,7 +278,7 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
  */
 function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
   if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
-  return ctx.data.level(state.meta.start.level).level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
+  return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
 /** Where a body in pursuit heads. */
