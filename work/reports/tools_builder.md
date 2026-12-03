@@ -1,5 +1,107 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE 19 (Dec 3, 2026, 2:34 AM MT), on CONFIG LEVEL 1a0cc87d, holds origin/main d3960359
+
+The gate amendments of the lead's mail of Dec 3, 2026, 1:28 AM MT (BUILD-19, B to E) and the seams' owners'
+mails, and the lead's order of 2:28 AM MT, 2 (the kept report of M7's check renewed). Code commit 5413151e;
+the kept report 857d3e62. Files: tools/gate.mjs, tools/lib/gate2.mjs, tools/GATE-2.md,
+tools/store-seams.tsv, tests/tools/gate2.test.ts.
+
+What it holds, a line of the gate each:
+
+- LEVELS (was PROBE; `probe` is the measurement page, kit/05 l.136). The gate runs `npm run levels -- --out
+  out/work/bots/levels.md` (the riders' bots/levels.mjs; with `--out` the run stays whole and its table goes to
+  out/work/, so no tracked file is written, kit/05 l.139), reads out/work/bots/levels.json and the committed
+  table bots/out/levels.md by `git show HEAD:`. PASS: every level of src/data/levels.json in the record and in
+  the committed table; each to the level's own end, or ended another way and named (counted and named, not
+  red); each committed line of the same kind as this run's. Red: a level missing, a ride that throws, an end
+  with no name, a level with no end, a committed table that is not this tree's, a record of another commit.
+  The riders' exit 1 for a named other end alone is not red. No bots/levels.mjs: NOT BUILT.
+- M10 reads `cues` and `cuesOutside` of that record.
+- M7: the tests as before, and the plan's check of record run on a copy: `git archive HEAD` of what the check's
+  head says it needs, laid under out/work/gate/m7/, `python3 -m dk.tests.check_text_real` there with DK_REPO the
+  copy. Exit other than 0, or a copy that cannot be laid, is a fault. The fresh report beside the kept one of
+  the commit: equal or not is said, a difference is named by its lines and fails nothing.
+- M2: `allowed` gone: the states are counted and shown and fail nothing (BUILD-19, D).
+- M9: the tests, and pipeline/GROUND-MARKS.tsv: the cards with a mark and with none are counted, and the tests'
+  printed line `M9: ...` must hold both counts. No list is a fault.
+- M12: a seam may have several proofs (its tests titled `M12.<n>:` and each row of its number in the ledger);
+  each must hold. A ledger command `node <file> ...` is run once on the fresh dist/; while its file is not in
+  the tree the seam reads NOT BUILT; so does a seam of several proofs none of which is in the tree.
+  tools/store-seams.tsv: seam 7 `node tests/doorways/lost-context-check.mjs`; seam 8 the file
+  pipeline/PICTURE-MEMORY.tsv and `node tests/doorways/picture-memory-check.mjs`; seam 16
+  `node src/app/doorways/touch-wordings.mjs`; owners of 7, 8, 13, 16: K1; of 10, 11: G.
+
+Faults of mine found by a run on the real files, mended in this rev (STATED so the next reader knows the tests
+alone did not find them):
+
+- `levelsTable` read every table of bots/out/levels.md, not the levels' one: on the riders' committed table it
+  gave 284 rows and four names "twice" (phone, ipad, ipad, computer, of the caps' tables), which would have
+  failed LEVELS on a good table. It now reads the first table with the two columns, to its first break. A test
+  holds it (a file with two more tables).
+- A level whose record line has no end and no throw (`named: "not ridden"`) was counted as another end, named.
+  It is red now ("reached no end and threw nothing"). A test holds it.
+
+MEASURED (Dec 3, 2026, this clone, Node v20.20.2):
+
+- `npm test -- --reporter=default --reporter=json` on 5413151e: exit 0; 193 files, 2,738 passed, 0 failed,
+  34 skipped (2,772). The two commits on top (857d3e62, one text file under research/ that no test names, by
+  `rg -l check_text_real_output`; and this report) were not run again on the whole npm test.
+- On 857d3e62: `npx tsc --noEmit` exit 0; `npm run build` exit 0, dist/ 698 files, 13,693,715 bytes.
+  `git fetch`: origin/main is d3960359, an ancestor of this rev.
+- `npx vitest run tests/tools`: 12 files, 236 passed.
+- The readers on the riders' real files, in a throwaway worktree of origin/agent/riders 22602f53 (removed
+  after): `node bots/levels.mjs --levels LA1.1,LA1.2 --windows wide --out out/work/bots/levels.md`, exit 1,
+  28.7 s; its record (levels-part.json, the same shape) and the committed table through `readLevels`: FAIL,
+  "1 of the 2 levels ... to the level's own end ...; 1 fault: 1 level not built, the ride throws: LA1.2";
+  `levelsTable` of the committed table: 80 levels, LA1.1 to LA8.10, none twice, 1 the level's own, 79 not
+  built; `readM10` on its cues: PASS, 68 of the 1,356 cues of the list fired, 0 outside; `capsSeen`: 6 lines;
+  `groundMarks` of pipeline/GROUND-MARKS.tsv there: 228 cards, 203 with a mark, 25 with none.
+- `textCheckRun()` of tools/gate.mjs on this tree: copy laid, exit 0, 0.7 s; the line reads "the fresh report
+  differs from the kept one ... in 12 lines ... the first: "Placeholders declared: 58" where the kept one reads
+  "Placeholders declared: 50""; `git status` after: nothing of research/ or game-plan/ touched.
+- The ledger through `readM12` on this tree (no owner's file is on main yet): M12.1, M12.2, M12.6 PASS; M12.15
+  NOT DUE; the other 13 NOT BUILT, M12.7, M12.8 and M12.16 by "whose file ... is not in the tree".
+
+STATED: on this tree the riders' ride, the parts register, the list of ground marks and the doorways' checks
+are not there (they are on their owners' branches), so the gate here reads LEVELS, M2 NOT BUILT, M9 FAIL (no
+list) and the seams above NOT BUILT. The lead's machine needs python `uharfbuzz` for M7.
+
+PICKS: 3 new marks, tools/lib/gate2.mjs: `readTextCheck` (M7 on a copy, a differing report fails nothing),
+`groundMarks` (a card has no mark when its cell `mark` is the one word `none`), `readGroundMarks` (the printed
+line must hold both counts). Changed: `readLevels` (was `readProbe`), `readM2`, `readM12`.
+
+NOT DONE: a whole gate run (ordered for main once BATCH 1 LANDED is mailed). Marks as a line of the gate
+(from the first pack's landing). `research/round7/compose/list/check_text_diff.md`, the check's second file,
+is not renewed: the order named the report alone.
+
+### M7: the kept report renewed, and the 8 new placeholders
+
+MEASURED: `textCheckRun()` on HEAD's plan: exit 0, "ERRORS: none", 58 placeholders, 864 keys (792 with text, 72
+rank card keys), "968 fits, verdict differs in 22"; the same bytes as my run of 2:15 AM (`cmp`). That fresh
+report is committed over the kept one (857d3e62: 3 lines in, 4 out; laid into the index by `git hash-object`
+and `git update-index --cacheinfo`, since this clone does not check the file out). After it the gate's line
+reads "the fresh report equals the kept one".
+
+The 8 placeholders of game-plan/GAME-PLAN-text.md, section 2, that the plan of c34ab152 did not hold (by the
+check's own reading of section 2), each with the keys that use it and what fills it in src/ of this tree
+(main d3960359; MEASURED by `rg -F <key> src tests` and `rg` of the name in src/ui and src/app; STATED: a
+screen on a branch not yet on main is not seen here):
+
+| Placeholder | Plan line | Keys that use it | Filled by |
+| --- | --- | --- | --- |
+| `{charges}` | l.51 | run.card.tool_reroll, tool_banish, tool_hold (l.157 to l.159) | Level up: src/ui/binders/level_up.ts l.288 |
+| `{base_weapon}` | l.61 | run.card.partner_evolves_one (l.149); run.evolve.recipe (l.233) | Level up, the card's partner line: src/ui/card-lines.ts l.103. run.evolve.recipe: no file of src/ui or src/app names the key |
+| `{base_weapon_a}` | l.61 | run.card.partner_evolves_two (l.150) | Level up: src/ui/card-lines.ts l.103 |
+| `{base_weapon_b}` | l.61 | run.card.partner_evolves_two (l.150) | Level up: src/ui/card-lines.ts l.103 |
+| `{state}` | l.73 | menu.loadout.mount_line (l.553) | Loadout: src/ui/binders/loadout.ts l.88 |
+| `{goal}` | l.81 | menu.store.achievement_task (l.517) | no screen: no file of src/ui or src/app names the key. A line for G |
+| `{attack}` | l.83 | menu.codex.attack_name (l.612) | no screen: no file names the key. A line for G |
+| `{pack}` | l.89 | menu.packs.added, menu.packs.removed (l.532, l.533) | no screen: no file names either key. A line for G (with K1, the packs) |
+
+So: 5 of the 8 are filled by a screen on main; 3 are filled by none ({goal}, {attack}, {pack}), and
+{base_weapon} is filled on the level-up card but not on the evolution's recipe line.
+
 ## CONFIG LEVEL (Dec 3, 2026, 2:22 AM MT), on 16a06c64, holds origin/main d3960359
 
 The lead's order of 2:08 AM MT, 2 and 3. Code commit 86f77cef.

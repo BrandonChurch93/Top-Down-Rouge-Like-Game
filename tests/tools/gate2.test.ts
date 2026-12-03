@@ -1,7 +1,8 @@
 // The Phase 2 gate's readers (tools/lib/gate2.mjs), each on records and texts of the test's own: none stands
 // on what the repo holds today, but for the last block, which asks only that the plan's files still give the
 // readers something to read.
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as g from '../../tools/lib/gate2.mjs';
@@ -78,6 +79,11 @@ describe('M2, the parts register against the data', () => {
   it('fails on a count that differs, a part of another state, an id twice, a missing part, a failed command, no record', () => {
     expect(g.readM2({ ...base, record: { ...record, data: { total: register.parts.length + 1, byKind: { enemy: 3, weapon: 1 } }, missing: ['enemy:d'] } }).text).toMatch(/is not the data's.*differ in 1 kind: enemy.*1 named by the data and missing/);
     expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('b', 'enemy'), part('c', 'weapon', 'built')] } }).text).toContain('1 part not stand-in: c (built)');
+    // Phase 2 asks only that the counts are equal: with no list of allowed states, a part built by then passes and is counted.
+    const builtOne = g.readM2({ ...base, allowed: null, register: { parts: [part('a', 'enemy'), part('b', 'enemy'), part('c', 'weapon', 'built')] } });
+    expect(builtOne.state).toBe('PASS');
+    expect(builtOne.text).toContain('states: built 1, stand-in 2; equal');
+    expect(g.readM2({ ...base, allowed: null, record: { ...record, badState: ['c'] } }).state).toBe('FAIL');
     expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('a', 'enemy'), part('c', 'weapon')] } }).text).toContain('1 id stand twice');
     expect(g.readM2({ ...base, command: { shown: 'x', code: 1 } }).state).toBe('FAIL');
     expect(g.readM2({ ...base, record: null }).text).toContain('there is no record');
@@ -96,7 +102,7 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
   const settings = Object.fromEntries(g.CAP_ROWS.flatMap((row, i) => g.CAP_KINDS.map((kind, k) => [g.capSetting(row, kind), { value: 100 * (i + 1) + 50 * k }])));
   const caps = g.capsOfData(settings);
   const scene = { ok: true, text: 'the test scene' };
-  const all = (over = 0) => g.CAP_ROWS.flatMap((row) => g.CAP_KINDS.map((kind) => ({ row, kind, highest: caps[row][kind]! - 1 + over, cap: caps[row][kind]!, level: 'L1', from: 'probe.json' })));
+  const all = (over = 0) => g.CAP_ROWS.flatMap((row) => g.CAP_KINDS.map((kind) => ({ row, kind, highest: caps[row][kind]! - 1 + over, cap: caps[row][kind]!, level: 'L1', from: 'levels.json' })));
 
   it('reads the caps of the data by the settings\' names', () => {
     expect(g.capSetting('phone', 'event')).toBe('cap_event_phone');
@@ -129,20 +135,24 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
   });
 });
 
-describe('M10, the cues fired across the probe', () => {
+describe('M10, the cues fired across the rides of the levels', () => {
   const list = ['hit', 'step', 'door'];
   it('is not built while the record gives no count of cues', () => {
-    expect(g.readM10({ list, fired: null, from: 'probe.json', rides: null }).state).toBe('NOT BUILT');
+    expect(g.readM10({ list, fired: null, from: 'levels.json', rides: null }).state).toBe('NOT BUILT');
   });
   it('passes when the code fires, names the cues not reached, and fails on a cue the list does not name', () => {
-    const ok = g.readM10({ list, fired: { hit: 4, step: 0 }, from: 'probe.json', rides: 2 });
+    const ok = g.readM10({ list, fired: { hit: 4, step: 0 }, from: 'levels.json', rides: 2 });
     expect(ok.state).toBe('PASS');
     expect(ok.notReached).toEqual(['step', 'door']);
     expect(ok.text).toContain('1 of the 3 cues of the list fired at least once across 2 rides');
-    const stranger = g.readM10({ list, fired: { hit: 1, boom: 2 }, from: 'probe.json', rides: 2 });
+    const stranger = g.readM10({ list, fired: { hit: 1, boom: 2 }, from: 'levels.json', rides: 2 });
     expect(stranger.state).toBe('FAIL');
     expect(stranger.notNamed).toEqual(['boom']);
-    expect(g.readM10({ list, fired: {}, from: 'probe.json', rides: 2 }).text).toContain('no cue of the list fired');
+    expect(g.readM10({ list, fired: {}, from: 'levels.json', rides: 2 }).text).toContain('no cue of the list fired');
+    // The record's own list of cues fired outside the list is read beside the counts.
+    const outside = g.readM10({ list, fired: { hit: 1 }, outside: ['boom'], from: 'levels.json', rides: 2 });
+    expect(outside.state).toBe('FAIL');
+    expect(outside.notNamed).toEqual(['boom']);
   });
 });
 
@@ -174,11 +184,80 @@ describe('M12, one line a seam', () => {
     const out = g.readM12({ ...base, commands: { hostcheck: { shown: 'npm run hostcheck', code: 1 } }, lines: { M4: 'NOT GREEN' }, exists: () => false, tests: [t('a.test.ts', ['M12.2: x'], 'failed')] });
     expect(out.map((l) => l.state)).toEqual(['FAIL', 'FAIL', 'NOT GREEN', 'FAIL', 'NOT DUE', 'NOT BUILT']);
   });
+  it('holds a seam with several proofs only when each holds: a test, a file and a command of the ledger', () => {
+    const cmd = 'node tests/doorways/check.mjs';
+    const rows = [...ledger.filter((r) => r.n !== '6'), { n: '6', opens: 'Sound', due: '', how: 'file', proof: 'pipeline/LIST.tsv', owner: 'the seams', note: '' }, { n: '6', opens: 'Sound', due: '', how: 'command', proof: cmd, owner: 'the seams', note: '' }];
+    const many = { ...base, ledger: rows, tests: [...base.tests, t('tests/doorways/memory.test.ts', ['M12.6: the sheets'])], exists: (p: string) => p === 'art/icon.png' || p === 'pipeline/LIST.tsv', commands: { ...base.commands, [cmd]: { shown: cmd, code: 0 } } };
+    const six = (m: typeof many) => g.readM12(m)[5];
+    expect(six(many).state).toBe('PASS');
+    expect(six(many).text).toContain('proof tests/doorways/memory.test.ts (1 test of npm test, 1 passed); and pipeline/LIST.tsv; and node tests/doorways/check.mjs exit code 0');
+    expect(six({ ...many, commands: { ...base.commands, [cmd]: { shown: cmd, code: 1 } } }).state).toBe('FAIL');
+    expect(six({ ...many, exists: (p: string) => p === 'art/icon.png' }).state).toBe('FAIL');
+    expect(six({ ...many, tests: [...base.tests, t('tests/doorways/memory.test.ts', ['M12.6: the sheets'], 'failed')] }).state).toBe('FAIL');
+    // A command whose file is not in the tree was not run: the seam is not built, and says whose it is.
+    const missing = g.readM12({ ...many, tests: base.tests, commands: { ...base.commands, [cmd]: { shown: cmd, code: null, missing: 'tests/doorways/check.mjs' } } })[5];
+    expect(missing.state).toBe('NOT BUILT');
+    expect(missing.text).toMatch(/^not built: .*whose file tests\/doorways\/check\.mjs is not in the tree.*Owner: the seams/);
+    // Nothing of the seam's several proofs is in the tree yet: not built, not failed; one of them there and the file gone: failed.
+    const none = g.readM12({ ...many, tests: base.tests, exists: (p: string) => p === 'art/icon.png', commands: { ...base.commands, [cmd]: { shown: cmd, code: null, missing: 'tests/doorways/check.mjs' } } })[5];
+    expect(none.state).toBe('NOT BUILT');
+    expect(none.text).toContain('pipeline/LIST.tsv, which does not exist');
+    expect(gate.ledgerCommands(rows)).toEqual([{ proof: cmd, argv: ['node', 'tests/doorways/check.mjs'], file: 'tests/doorways/check.mjs' }]);
+  });
   it('fails a seam whose ledger row opens another way than the plan, and a plan with no list', () => {
     const moved = g.readM12({ ...base, ledger: ledger.map((r) => (r.n === '1' ? { ...r, opens: 'Another line' } : r)) });
     expect(moved[0]).toMatchObject({ state: 'FAIL' });
     expect(moved[0].text).toContain('the plan\'s list moved under the ledger');
     expect(g.readM12({ ...base, seams: [] })).toEqual([{ id: 'M12', state: 'FAIL', text: 'STORES.md holds no list of seams in its section 4' }]);
+  });
+});
+
+describe('M7, the plan\'s check of record on a copy', () => {
+  const C = g.TEXT_CHECK;
+  const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', kept: 'a\nb\nc', keptPath: C.report };
+  it('runs under out/work/ and never where the planning record lies', () => {
+    expect(C.copy.startsWith('out/work/')).toBe(true);
+    expect(C.report.startsWith(`${C.folder}/`)).toBe(true);
+    expect(C.needs.some((n) => n === 'game-plan')).toBe(true);
+  });
+  it('asks for exit 0, and names a fresh report that differs from the kept one without failing for it', () => {
+    expect(g.readTextCheck(base)).toMatchObject({ faults: [] });
+    expect(g.readTextCheck(base).text).toContain('the fresh report equals the kept one');
+    const differs = g.readTextCheck({ ...base, fresh: 'a\nB\nc\nd' });
+    expect(differs.faults).toEqual([]);
+    expect(differs.text).toContain('differs from the kept one');
+    expect(differs.text).toContain('in 2 lines: l.2, 4');
+    expect(g.linesThatDiffer('a\nb', 'a\nb')).toEqual([]);
+    const red = g.readTextCheck({ ...base, code: 1, lastLine: 'ERRORS: 2' });
+    expect(red.faults).toEqual(['python3 -m x exit code 1 (ERRORS: 2)']);
+    expect(g.readTextCheck({ ...base, fault: 'git archive exit code 128' }).faults).toHaveLength(1);
+    expect(g.readTextCheck({ ...base, kept: null }).faults).toEqual([]);
+  });
+  it('joins the tests\' line: red when either is red, not built while no test is the measure\'s', () => {
+    const ok = { faults: [], text: 'the check' };
+    expect(g.withMore({ state: 'PASS', text: 't' }, ok)).toEqual({ state: 'PASS', text: 't; the check' });
+    expect(g.withMore({ state: 'PASS', text: 't' }, { faults: ['x exit code 1'], text: 'the check' })).toEqual({ state: 'FAIL', text: 't; the check; 1 fault: x exit code 1' });
+    expect(g.withMore({ state: 'FAIL', text: 't' }, ok).state).toBe('FAIL');
+    expect(g.withMore({ state: 'NOT BUILT', text: 'not built: t' }, { faults: ['x'], text: 'the check' }).state).toBe('NOT BUILT');
+  });
+});
+
+describe('M9, the list of ground marks card by card', () => {
+  const tsv = ['# words', 'kind\tcard\tmark\tplan_file\tcard_line', 'enemy\tHook\tCone\tE.md\t7', 'enemy\tSplit\tnone\tE.md\t9', 'boss\tW1 to W4\tW1: entryMark, none; W3: cone, Cone\tB.md\t4'].join('\n');
+  const marks = g.groundMarks(tsv);
+  it('counts the cards with a mark and with none by the cell mark: the one word none is none', () => {
+    expect(marks).toEqual({ cards: 3, withMark: 2, without: 1 });
+    expect(g.groundMarks('a\tb\n1\t2')).toBeNull();
+    expect(g.groundMarks('')).toBeNull();
+  });
+  it('holds the tests\' printed counts against the list\'s two, as whole numbers', () => {
+    const base = { path: 'pipeline/GROUND-MARKS.tsv', list: marks, exists: true, printed: ['M9: 2 cards with a mark of the list\'s 2, 1 with none of the list\'s 1.'] };
+    expect(g.readGroundMarks(base)).toEqual({ faults: [], text: 'the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none' });
+    expect(g.readGroundMarks({ ...base, printed: ['M9: 12 cards with a mark, 21 with none'] }).faults).toEqual(['the count the tests print is not the list\'s (2 with a mark, 1 with none)']);
+    expect(g.readGroundMarks({ ...base, exists: false, list: null }).faults).toEqual(['there is no list pipeline/GROUND-MARKS.tsv']);
+    expect(g.readGroundMarks({ ...base, list: null }).faults).toHaveLength(1);
+    expect(g.holdsCount('2,203 cards', 203)).toBe(false);
+    expect(g.holdsCount('203 cards.', 203)).toBe(true);
   });
 });
 
@@ -218,30 +297,82 @@ describe('the blockout proof', () => {
     expect(data).toEqual({ lands: ['A', 'B'], levels: ['A.1', 'A.2', 'B.1'] });
   });
 
-  describe('the probe', () => {
-    it('is ridden by the riders\' own command, by the script only where the script is that file, else by the option, else not at all', () => {
-      const own = gate.PHASE2.probe.own;
-      expect(gate.probeCommand({ scripts: {}, own: false, option: false })).toBeNull();
-      expect(gate.probeCommand({ scripts: {}, own: true, option: false })?.argv).toEqual(['node', own]);
-      expect(gate.probeCommand({ scripts: { probe: `node ${own}` }, own: true, option: true })?.argv).toEqual(['npm', 'run', 'probe']);
-      expect(gate.probeCommand({ scripts: { probe: 'node tools/probe.mjs' }, own: true, option: false })?.argv).toEqual(['node', own]);
-      expect(gate.probeCommand({ scripts: { bots: 'node bots/run.mjs' }, own: false, option: true })?.argv).toEqual(['npm', 'run', 'bots', '--', gate.PHASE2.probe.option]);
+  describe('the ride of the levels', () => {
+    const T = g.LEVELS_TABLE;
+    it('is ridden by the riders\' own file, by the script only where the script is that file, with its table sent to out/work/', () => {
+      const R = gate.PHASE2.ride;
+      expect(gate.levelsCommand({ scripts: {}, own: false })).toBeNull();
+      expect(gate.levelsCommand({ scripts: {}, own: true })?.argv).toEqual(['node', R.own, '--out', R.out]);
+      expect(gate.levelsCommand({ scripts: { [R.script]: `node ${R.own}` }, own: true })?.argv).toEqual(['npm', 'run', R.script, '--', '--out', R.out]);
+      expect(gate.levelsCommand({ scripts: { [R.script]: 'node tools/other.mjs' }, own: true })?.argv).toEqual(['node', R.own, '--out', R.out]);
+      // The run's table never lands on the committed one: only keep and status write to tracked folders.
+      expect(R.out).not.toBe(R.table);
+      expect(R.out.startsWith('out/work/')).toBe(true);
     });
-    const levels = data.levels.map((level) => ({ level, end: 'death', error: null }));
-    const base = { built: true, command: { shown: 'node bots/probe.mjs', code: 0 }, path: 'probe.json', record: { commit: 'h1', levels }, levels: data.levels, head: 'h1' };
-    it('is not built without the riders\' option, passes when every level reached an end with no throw', () => {
-      expect(g.readProbe({ ...base, built: false }).state).toBe('NOT BUILT');
-      const r = g.readProbe(base);
+    const line = (level: string, over = {}) => ({ level, end: 'clear', ownEnd: true, named: null, throws: 0, error: null, others: '', ...over });
+    const levels = data.levels.map((level) => line(level));
+    const row = (level: string, end: string) => `| ${level} | 0 | ${end} | 9 | the same end |`;
+    const tableOf = (rows: string[]) => ['# The ride', '', `| ${T.level} | Seed | ${T.end} | Ticks | The other windows |`, '| --- | --- | --- | --- | --- |', ...rows, '', '## Another table', '', '| Cue | Fired |', '| --- | --- |', '| A.1 | 4 |'].join('\n');
+    const own = `${T.own}: clear at 10:00`;
+    const table = tableOf(data.levels.map((l) => row(l, own)));
+    const base = { built: true, command: { shown: 'npm run levels', code: 0 }, path: 'levels.json', record: { commit: 'h1', levels }, levels: data.levels, head: 'h1', tablePath: 'bots/out/levels.md', table };
+    it('reads the committed table: the cell The end of each level\'s line, and no line of another table', () => {
+      const read = g.levelsTable(table);
+      expect([...(read?.ends ?? [])]).toEqual(data.levels.map((l) => [l, own]));
+      expect(read?.twice).toEqual([]);
+      expect(g.levelsTable(tableOf([row('A.1', own), row('A.1', own)]))?.twice).toEqual(['A.1']);
+      expect(g.levelsTable('# no table\n\n| Cue | Fired |\n| --- | --- |\n| A.1 | 4 |')).toBeNull();
+    });
+    it('is not built without the riders\' command, passes when every level reached its own end in every ride', () => {
+      expect(g.readLevels({ ...base, built: false }).state).toBe('NOT BUILT');
+      const r = g.readLevels(base);
       expect(r.state).toBe('PASS');
-      expect(r.text).toContain('3 of the 3 levels');
+      expect(r.text).toContain('3 of the 3 levels of the data ridden to the level\'s own end in every ride; 0 ended another way');
     });
-    it('fails on a throw, a level with no end, a level not ridden, another commit, a failed command, no record', () => {
-      expect(g.readProbe({ ...base, record: { commit: 'h1', levels: [{ ...levels[0], error: 'TypeError: x' }, ...levels.slice(1)] } }).text).toContain('1 level threw: A.1 (TypeError: x)');
-      expect(g.readProbe({ ...base, record: { commit: 'h1', levels: [{ level: 'A.1', end: null, error: null }, ...levels.slice(1)] } }).text).toContain('1 level reached no end: A.1');
-      expect(g.readProbe({ ...base, record: { commit: 'h1', levels: levels.slice(1) } }).text).toContain('1 level of the data not in the record: A.1');
-      expect(g.readProbe({ ...base, head: 'h2' }).text).toContain('the record is of commit h1');
-      expect(g.readProbe({ ...base, command: { shown: 'x', code: 1 } }).state).toBe('FAIL');
-      expect(g.readProbe({ ...base, record: null }).state).toBe('FAIL');
+    it('names a level that ended another way and is named, and does not go red for it, though the riders\' command exits 1', () => {
+      const died = { ...base, command: { shown: 'npm run levels', code: 1 }, record: { commit: 'h1', levels: [line('A.1', { end: 'death', ownEnd: false, named: 'another end: death at 4:10' }), ...levels.slice(1)] }, table: tableOf([row('A.1', `${T.other}: death at 4:10`), ...data.levels.slice(1).map((l) => row(l, own))]) };
+      const r = g.readLevels(died);
+      expect(r.state).toBe('PASS');
+      expect(r.text).toContain('2 of the 3 levels');
+      expect(r.text).toContain('1 ended another way, named: A.1 (another end: death at 4:10)');
+      // Another ride of the level, in another window, ended another way: the record names it in `others`.
+      const window = g.readLevels({ ...base, command: { shown: 'npm run levels', code: 1 }, record: { commit: 'h1', levels: [line('A.1', { others: 'phone: death at 3:00' }), ...levels.slice(1)] } });
+      expect(window.state).toBe('PASS');
+      expect(window.text).toContain('1 ended another way, named: A.1 (phone: death at 3:00)');
+    });
+    it('is red on an end with no name, a throw, a level missing in the record or in the table, a table that is not this run\'s', () => {
+      const withLevel = (l: object) => ({ commit: 'h1', levels: [l, ...levels.slice(1)] });
+      const noName = g.readLevels({ ...base, record: withLevel(line('A.1', { end: 'death', ownEnd: false, named: null })), table: tableOf([row('A.1', 'death at 4:10'), ...data.levels.slice(1).map((l) => row(l, own))]) });
+      expect(noName.state).toBe('FAIL');
+      expect(noName.text).toContain('1 level ended another way with no name: A.1 (death)');
+      // A level that was not ridden has no end: its words are no name of another end.
+      const notRidden = g.readLevels({ ...base, record: withLevel(line('A.1', { end: null, ownEnd: false, named: 'not ridden' })), table: tableOf(data.levels.map((l) => row(l, own))) });
+      expect(notRidden.state).toBe('FAIL');
+      expect(notRidden.text).toContain('1 level reached no end and threw nothing: A.1 (not ridden)');
+      // The file's other tables are not the levels' table: a row of theirs is no level and stands twice nowhere.
+      const more = `${tableOf(data.levels.map((l) => row(l, own)))}\n\n## The caps\n\n| Window | Cap row |\n| --- | --- |\n| wide | computer |\n| ipad | computer |\n\n| Cap row | Cap |\n| --- | --- |\n| computer | 450 |\n`;
+      expect([...g.levelsTable(more)!.ends.keys()]).toEqual(data.levels);
+      expect(g.levelsTable(more)!.twice).toEqual([]);
+      const threw = g.readLevels({ ...base, record: withLevel(line('A.1', { end: null, ownEnd: false, named: 'not built: the card holds no measure', throws: 4, error: 'The card holds no measure' })), table: tableOf([row('A.1', `${T.notBuilt} (throws at 3:00)`), ...data.levels.slice(1).map((l) => row(l, own))]) });
+      expect(threw.state).toBe('FAIL');
+      expect(threw.text).toContain('1 level not built, the ride throws: A.1 (The card holds no measure)');
+      expect(g.readLevels({ ...base, record: { commit: 'h1', levels: levels.slice(1) } }).text).toContain('1 level of the data not in the record: A.1');
+      expect(g.readLevels({ ...base, table: tableOf(data.levels.slice(1).map((l) => row(l, own))) }).text).toContain('1 level of the data with no line in bots/out/levels.md: A.1');
+      // The committed table says the level ended by its own end; this run's ride threw: the table is not this tree's.
+      const stale = g.readLevels({ ...base, record: withLevel(line('A.1', { end: null, ownEnd: false, throws: 1, error: 'x' })) });
+      expect(stale.text).toContain('1 level whose committed line is not this run\'s: A.1');
+      expect(g.readLevels({ ...base, table: null }).text).toContain('the table bots/out/levels.md is not committed');
+      expect(g.readLevels({ ...base, table: '# words' }).state).toBe('FAIL');
+    });
+    it('is red on another commit, a failed command the record does not explain, no record', () => {
+      expect(g.readLevels({ ...base, head: 'h2' }).text).toContain('the record is of commit h1');
+      const failed = g.readLevels({ ...base, command: { shown: 'x', code: 1 } });
+      expect(failed.state).toBe('FAIL');
+      expect(failed.text).toContain('x exit code 1 and the record names no cause');
+      // A cue outside the list is the cause of the exit, and M10's line to fail: not this one's.
+      expect(g.readLevels({ ...base, command: { shown: 'x', code: 1 }, record: { ...base.record, cuesOutside: ['boom'] } }).state).toBe('PASS');
+      expect(g.readLevels({ ...base, record: null }).state).toBe('FAIL');
+      expect(g.readLevels({ ...base, record: { fault: 'no JSON' } }).state).toBe('FAIL');
     });
   });
 
@@ -376,12 +507,27 @@ describe('the ledger of the known items', () => {
 });
 
 describe('what the plan gives the readers today', () => {
+  it('says so when the copy for the plan\'s check of record cannot be laid', () => {
+    const none = mkdtempSync(join(tmpdir(), 'dk-m7-'));
+    try {
+      const run = gate.textCheckRun(none);
+      expect(run.fault).toContain('git archive HEAD');
+      expect(run.code).toBeNull();
+      expect(g.readTextCheck({ ...run, lastLine: '', copy: g.TEXT_CHECK.copy, keptPath: g.TEXT_CHECK.report }).faults).toHaveLength(1);
+    } finally {
+      rmSync(none, { recursive: true, force: true });
+    }
+  });
   it('gives seams, each with a row of the ledger that opens as the plan does', () => {
     const seams = g.storeSeams(read(gate.PHASE2.seams.plan));
     const ledger = g.seamsLedger(read(gate.PHASE2.seams.ledger));
     expect(seams.length).toBeGreaterThan(0);
-    expect(ledger.map((r) => Number(r.n))).toEqual(seams.map((s) => s.n));
-    for (const s of seams) expect(s.opens.startsWith(ledger[s.n - 1].opens), `seam ${s.n}`).toBe(true);
+    // Every seam has a row or more (a seam with several proofs has a row for each), in the plan's order, and no row is of another seam.
+    expect([...new Set(ledger.map((r) => Number(r.n)))]).toEqual(seams.map((s) => s.n));
+    for (const r of ledger) expect(seams[Number(r.n) - 1].opens.startsWith(r.opens), `seam ${r.n}`).toBe(true);
+    // A command of the ledger is `hostcheck` or the words of a command the gate can run.
+    const commands = ledger.filter((r) => r.how === 'command' && r.proof !== 'hostcheck');
+    expect(gate.ledgerCommands(ledger).map((c) => c.proof)).toEqual([...new Set(commands.map((r) => r.proof))]);
   });
   it('gives the names of the packs\' tests, the showcase build\'s among them', () => {
     const plan = read(gate.PHASE2.packsPlan);
