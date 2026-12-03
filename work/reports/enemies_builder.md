@@ -1,5 +1,79 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 8:27 AM MT. ENEMIES 8: Keep a way out (ENEMIES-behaviours.md l.39), on B WAY OUT 2
+
+The lead's order of 7:59 AM MT. The tree holds main 7fcf9876 and B WAY OUT 2 50288e8e (merge ec20811f).
+The enemies ask the rider's way out through `ctx.modules.rider.wayOut` / `tellWayOut` (a guarded read; the
+enemies' folder imports nothing of src/sim/rider).
+
+**What it holds**
+
+- A card's first warning (src/sim/enemies/index.ts, `takePlace`, `wayKept`): the damage shapes the card
+  would lay, with the ticks they would hurt in, are asked of the way out last, when the place is the body's
+  to take by the land's budget and before any mark or wind-up. With a way out the start is told `begun`.
+  With none it begins nothing, takes no place and notes no claim; it is told `delayed` once, asked again no
+  sooner than one `route_probe_step_s` later, told `begun` when a way out is found, and told `cancelled`
+  (cleanUp) on the first tick its body asks for its place no more, or is gone.
+- A later warning of a card under way (`Host.room`, `hasRoom`, `roomFor`): asked once; with none it is
+  given up and told `cancelled`: the second attack of the module's own pair, the Turnback Ram's return, the
+  Echo Dive's second dive, the Burrower's strip at each surfacing (given up for the harmless emergence).
+- What each hand asks for (the `Laid` of src/sim/enemies/frame.ts: a shape, from, to): the charger's lane
+  of a leg; the flier's disk; the sapper's blast; the splitter's box; the plunderer's cone; the summoner's
+  ring disk (a cast with no ring lays nothing and is not asked); the skirmisher's lane of each ray and the
+  Toad's pool where the reach ends; the module's own cards' fan or lane.
+- A card that lays no damage shape, and a bed with no rider's answer, ask nothing and are told nothing.
+- The neutral cues now carry the contract's `effect: 'none'` on the hazard itself (a rally's outline, a
+  cast's circles, a pool's reservation, a dead fuse's spark, a brood's births and the mark that waits for
+  an elite's second brood): the way out reads a hazard with no effect as damage.
+
+**MEASURED** (8:07 to 8:25 AM MT, on the working tree that is this rev)
+
+- tsc --noEmit: exit 0.
+- Focused (tests/sim/enemies, tests/sim/director, engine-math, no-clock): 71 files, 918 passed, 0 failed,
+  0 skipped (30 new: tests/sim/enemies/wayout.test.ts).
+- The riding set with tests/sound (integration, loop, bots, field/loop, app/elite-cue, seam-bodies, clip,
+  warlord-la2, sound): 40 files, 535 passed, 0 failed, 29 skipped. Run before the last changes, which
+  were to the test file alone.
+- Rule-offs (/tmp/mut10.py and /tmp/mut11.py, each put back): 31, all red in wayout.test.ts: the first
+  warning not asked; asked before the budget; delayed told at each asking; delayed not told; asked again
+  every tick; asked again after one tick; not given up in cleanUp; given up while it asks; begun not told;
+  a refused start begins; the room tells nothing; the room always given; the pair's second not asked; the
+  host with no room; a card with no shape asked; each of the ten hands' askings dropped (charger 2, flier
+  2, sapper, splitter, plunderer, summoner, skirmisher, burrower); each of the six cues without its effect.
+- Whole rides of LA1.1 on the real modules by the bed's every-tick rider (a scratch test, not committed),
+  with the way out asked and with it taken off the rider's module:
+  - seed 20261202: asked 291 times; begun 291, delayed 0, cancelled 0. The ride is the same by every line
+    of the bed's facts (46,991 world ticks, 19 hits, 1,507 kills, 320 hazards) but the count of
+    field.solidsNear calls; the hash differs, the counts being in the state.
+  - seed 20261203: asked 88 times; begun 82, delayed 3, cancelled 0. All three were a sector of a giant's
+    helper in the ring. Two began 22 and 21 ticks after their first refusal; the third was refused 3 ticks
+    before the rider died and the run ended with it held. This ride is not the same: the rider dies at
+    tick 57,912 for 68,471, with 16 hits both times.
+
+**NOT RUN**: the whole `npm test`; `npm run build`.
+
+**PICKS** (88 lines in 17 files; 4 new)
+
+- src/sim/enemies/index.ts, `wayKept` (l.39, "delay the later attack, or cancel it", no rule between the
+  two): delayed while the body goes on asking, cancelled when it stops. To undo: cancel at the first
+  refusal.
+- src/sim/enemies/index.ts, `wayKept` (l.38): a held start notes no claim on a place.
+- src/sim/enemies/plan.ts, `routeProbeStepS` (l.39): read from the plan's words of the card "Marks, sound
+  and reserved attacks"; the data's `settingNumber('route_probe_step_s')` (DV20) was not on this main. To
+  undo: one line, when it is.
+- src/sim/enemies/skirmisher.ts, `shotLaid` (l.266): the Toad's pool is asked for where the glob's reach
+  ends, not where the glob will really stop.
+
+**NOT DONE**
+
+- A start held when the run ends is told no end (measured once, above).
+- The Crow Sweep event's own start (the director's event) asks nothing; its band counts as a standing
+  hazard for the others.
+- The death cards (Dead Fuse, Split) ask nothing: they are laid by a death, not begun.
+- D2's elites' hands ask nothing until they pass their shapes to `takePlace` / `hasRoom`.
+- `begunWithNone` is never told: no start begins with none.
+- The seven land rules; attackBeat preview/lock/end; hazardEnded; Hazard.mark; the rest of the owed list.
+
 ## Dec 3, 2026, 7:56 AM MT. ENEMIES 7: CONTRACT 3A3 (a part of the enemies' own; shockSpent), and M9's printed pair
 
 The lead's order of 7:42 AM MT (3A3 first, within the half hour); A's three asks of the enemies. The tree

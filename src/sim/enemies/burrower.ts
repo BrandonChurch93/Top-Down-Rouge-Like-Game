@@ -8,7 +8,7 @@ import type { Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/inde
 import { cos, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, hasRoom, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
@@ -175,6 +175,13 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   const dir = nth === 0 ? { x: play.bx, y: play.by } : turned({ x: play.fx, y: play.fy });
   const strip = stripOf(state, ctx, e, e.pos, dir, nth);
   if (!open(state, ctx, e, e.pos) || dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !underCap(state, e, strip)) {
+    popUp(state, ctx, e);
+    return;
+  }
+  // Keep a way out (l.39), asked where the strip is known, before its ring or its wind-up: with none the
+  // warned break is given up for the harmless emergence, as for a place that is not open.
+  const tell = state.clock.tick + ctx.ticks(num(heading, nth === 0 ? 'tell_s' : 'secondTell_s'));
+  if (!hasRoom(host, e, [{ shape: strip, from: tell, to: tell + ctx.ticks(num(heading, 'strike_s')) }])) {
     popUp(state, ctx, e);
     return;
   }

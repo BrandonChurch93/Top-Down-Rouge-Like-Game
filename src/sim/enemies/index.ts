@@ -19,10 +19,10 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import type { Gait, Hand, Host, SmallChild } from './frame';
+import type { Gait, Hand, Host, Laid, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { SWITCHES, weaponSide, hookCap, planNumber, startGapS, warningBudget } from './plan';
+import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
 
@@ -92,6 +92,13 @@ interface Ai {
   since?: number;
   /** The tick it last took a place: StartGap is measured from it. */
   began?: number;
+  /**
+   * Keep a way out: a start of the body's is held for want of one. `way` is the tick it last asked for its
+   * place (the start is given up on the first tick it asks no more), `wayNext` the first tick the way out is
+   * asked again. Both absent while no start is held.
+   */
+  way?: number;
+  wayNext?: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -320,6 +327,67 @@ function placesUsed(b: Book, but: Enemy): number {
   return n;
 }
 
+/** What the rider's module gives for Keep a way out, read guarded: the contract's RiderModule does not name the two yet. */
+interface WayOutSide {
+  wayOut?(state: State, ctx: Ctx, laid: readonly Laid[]): object | null;
+  tellWayOut?(state: State, outcome: 'begun' | 'delayed' | 'cancelled' | 'begunWithNone'): void;
+}
+
+/**
+ * Keep a way out (ENEMIES-behaviours.md l.39): the damage shapes a warning would lay are asked of the
+ * rider's way out, over the hazards that stand and the solids. 'open': he keeps one. 'shut': none. 'unasked':
+ * the warning lays no damage shape (a rally, a summon's cue), or no rider's module answers (a bed).
+ */
+function askWay(state: State, ctx: Ctx, laid: readonly Laid[]): 'open' | 'shut' | 'unasked' {
+  const rider = ctx.modules.rider as unknown as WayOutSide;
+  if (laid.length === 0 || rider.wayOut === undefined) return 'unasked';
+  return rider.wayOut(state, ctx, laid) === null ? 'shut' : 'open';
+}
+
+/** Tell the rider's module how a start that asked the way out went (the capture's reading of a ride). */
+function tellWay(state: State, ctx: Ctx, outcome: 'begun' | 'delayed' | 'cancelled'): void {
+  (ctx.modules.rider as unknown as WayOutSide).tellWayOut?.(state, outcome);
+}
+
+/**
+ * Keep a way out for a card's first warning (l.39: "If none exists, delay the later attack, or cancel it
+ * before showing any mark or wind-up"; "This rule applies even when a difficulty cap would allow another
+ * attack"): true when the card may begin. With none the start is held: told as delayed once, asked again no
+ * sooner than one `route_probe_step_s` later, begun when a way out is found, and given up (cleanUp) on the
+ * first tick the body asks for its place no more.
+ * PICK (l.39 says "delay ... or cancel" and names no rule between the two): a start is delayed while its
+ * body goes on asking, and cancelled when it stops (its "When" no longer holds, it is held or gone). To
+ * undo: cancel at the first refusal, here.
+ * PICK (l.38, "earliest ready ordinary enemy"): a body whose start is held for want of a way out notes no
+ * claim on a place, so that it keeps none from a body whose card leaves a way. To undo: note the claim
+ * before the `return false` of takePlace.
+ */
+function wayKept(state: State, ctx: Ctx, e: Enemy, laid: readonly Laid[]): boolean {
+  const ai = aiOf(e);
+  const tick = state.clock.tick;
+  const says = askWay(state, ctx, laid);
+  if (says === 'shut') {
+    if (ai.way === undefined) tellWay(state, ctx, 'delayed');
+    ai.way = tick;
+    ai.wayNext = tick + Math.max(1, ctx.ticks(routeProbeStepS()));
+    return false;
+  }
+  // A held start whose card now lays nothing asks no more: it is given up, and the card begins unasked.
+  if (says === 'open') tellWay(state, ctx, 'begun');
+  else if (ai.way !== undefined) tellWay(state, ctx, 'cancelled');
+  delete ai.way;
+  delete ai.wayNext;
+  return true;
+}
+
+/** Keep a way out for a later warning of a card under way (Host.room): asked once, begun or given up. */
+function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
+  const says = askWay(state, ctx, laid);
+  if (says === 'unasked') return true;
+  tellWay(state, ctx, says === 'open' ? 'begun' : 'cancelled');
+  return says === 'open';
+}
+
 /**
  * The land's place for a card that would begin on this tick (Host.place). `unmarked`: the card lays no
  * ground mark in its tell (a regular's close strike or shot, ENEMIES-behaviours.md l.36): THE SWITCH says
@@ -346,10 +414,16 @@ function placesUsed(b: Book, but: Enemy): number {
  *    body of the new role that is refused by that hold notes no claim, as a StartGap refusal notes none: it is
  *    not ready while the hold stands. To undo: note the claim before that return.
  */
-function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
+function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: () => readonly Laid[]): boolean {
   const ai = aiOf(e);
   if (ai.place !== undefined) return true;
   const tick = state.clock.tick;
+  if (ai.way !== undefined) {
+    // A start held for want of a way out: it still asks, and the way out is asked again no sooner than one
+    // step of the probe after the last asking. Until then the body is not ready: no claim, as for StartGap.
+    ai.way = tick;
+    if (tick < ai.wayNext!) return false;
+  }
   const b = bookOf(state, ctx);
   const gap = b.gap;
   const last = b.starts.get(e.role);
@@ -386,8 +460,10 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean
       ai.since = since;
       return false;
     }
-    b.used += 1;
   }
+  // Keep a way out, asked last, when the place is the body's to take and before any mark or wind-up.
+  if (laid && !wayKept(state, ctx, e, laid())) return false;
+  if (counted) b.used += 1;
   delete ai.ask;
   delete ai.since;
   ai.place = tick;
@@ -733,9 +809,25 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
  * manager's order of BUILD-26 point 2a, as the Charger's lane (./charger.ts). To undo: the box, when the
  * contract holds one.
  */
-function laneShape(ai: Ai, from: number, to: number, width: number): Shape {
+function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): Shape {
   const r = Math.min(width, to - from) / 2;
   return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
+}
+
+/** The shape of a card's strike from a place along a bearing: its fan, or the whole of its lane. */
+function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): Shape {
+  return card.kind === 'cone'
+    ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
+    : laneShape({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL);
+}
+
+/**
+ * What a card of the module's own would lay if its tell began on this tick, for Keep a way out (l.39): the
+ * fan where the body stands, or the whole lane its cut crosses, from the tell's end through the strike.
+ */
+function cardLaid(state: State, ctx: Ctx, e: Enemy, card: CardDef, dir: Vec): Laid[] {
+  const from = state.clock.tick + ctx.ticks(card.tellS);
+  return [{ shape: cardShape(card, e.pos.x, e.pos.y, dir.x, dir.y), from, to: from + ctx.ticks(card.strikeS) }];
 }
 
 /** How far along its lane from the locked origin a body stands. */
@@ -760,9 +852,7 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   const liveAt = phase === 'tell' ? ai.until : state.clock.tick;
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
-    shape: card.kind === 'cone'
-      ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
-      : laneShape(ai, 0, card.reachL, card.widthL),
+    shape: cardShape(card, x, y, dx, dy),
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
   });
   ai.hz = hazard.id;
@@ -950,7 +1040,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.hz = -1;
   } else if (ai.st === 'recover' && tick >= ai.until) {
     const again = card.pair && ai.cut === 0 ? aim(state, e, card, true, solids) : null;
-    if (again) {
+    // "Recheck range, terrain and safe route; skip the follow-up if any fail" (l.141): the second warning
+    // asks the way out once, and is given up with none.
+    if (again && roomFor(state, ctx, cardLaid(state, ctx, e, card, again))) {
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
     } else {
@@ -1016,7 +1108,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if (!dir) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
-      if (!takePlace(state, ctx, e, !next.mark)) continue;
+      if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
       active.set(next.name, (active.get(next.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
@@ -1081,10 +1173,11 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const b = bookOf(state, ctx);
       return placesUsed(b, e) < b.budget;
     },
-    place(e: Enemy): boolean {
+    place(e: Enemy, laid?: () => readonly Laid[]): boolean {
       const card = handOf(e)?.card;
-      return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true));
+      return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true), laid);
     },
+    room: (_e: Enemy, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
@@ -1412,6 +1505,16 @@ export const enemies: EnemiesModule = {
     // despawn_far_margin_L past the edge for despawn_far_delay_s leaves with no reward; an elite is never
     // removed, it comes back to the spawn edge with its health and its cooldowns.
     const tick = state.clock.tick;
+    // Keep a way out: a start held for want of one is given up on the first tick its body asks no more
+    // (its "When" fails, it is frozen, stunned or gone).
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies') continue;
+      const ai = aiOf(e);
+      if (ai.way === undefined || (!e.gone && ai.way >= tick)) continue;
+      tellWay(state, ctx, 'cancelled');
+      delete ai.way;
+      delete ai.wayNext;
+    }
     const margin = ctx.data.number('despawn_far_margin_L');
     const delay = ctx.ticks(ctx.data.number('despawn_far_delay_s'));
     for (const e of state.enemies) {

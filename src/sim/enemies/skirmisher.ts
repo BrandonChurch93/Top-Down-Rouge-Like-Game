@@ -10,7 +10,7 @@
 import { atan2, cos, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
+import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
@@ -79,6 +79,7 @@ function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
+    effect: 'none',
     own: { hand: RESERVE, deposit: DEPOSIT, glob: -1, effect: 'none', stays: true },
   });
 }
@@ -117,6 +118,29 @@ export function rayBearings(heading: string, aim: Vec): Vec[] {
   for (let i = 1; i <= pairs; i++) {
     out.push({ x: cos(centre - spread * i), y: sin(centre - spread * i) });
     out.push({ x: cos(centre + spread * i), y: sin(centre + spread * i) });
+  }
+  return out;
+}
+
+/**
+ * What a shot's card would lay if its tell began on this tick, for Keep a way out (l.39): the whole ground
+ * each ray's shot crosses, from its release to the end of its travel; and for a Toad the pool.
+ * PICK (l.266, "At wall, rider impact or maximum range stop and begin the pool tell": where the glob stops is
+ * not known as the tell begins): the pool is laid where the centre glob's reach ends, from the end of its
+ * tell there through its live window. To undo: the last entry below.
+ */
+function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string): Laid[] {
+  const k = keysOf(e);
+  const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+  const reach = num(heading, 'shotReach_L');
+  const from = state.clock.tick + ctx.ticks(num(heading, 'tell_s'));
+  const to = from + ctx.ticks(num(heading, 'shotTravel_s'));
+  const out: Laid[] = rayBearings(heading, aim).map((dir) => ({
+    shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * reach, y1: e.pos.y + dir.y * reach, r: num(heading, 'shotDiameter_L') / 2 }, from, to,
+  }));
+  if (isToad(ctx, e)) {
+    const live = to + ctx.ticks(num(ACID, 'poolTell_s'));
+    out.push({ shape: { kind: 'circle', x: e.pos.x + aim.x * reach, y: e.pos.y + aim.y * reach, r: num(ACID, 'poolDiameter_L') / 2 }, from: live, to: live + ctx.ticks(num(ACID, 'poolLive_s')) });
   }
   return out;
 }
@@ -285,7 +309,7 @@ export const skirmisher: Hand = {
       // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
       // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
       const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
-      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state) && takePlace(host, e)) {
+      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state) && takePlace(host, e, () => shotLaid(state, ctx, e, heading))) {
         startTell(state, ctx, e, host, heading);
         return 'busy';
       }

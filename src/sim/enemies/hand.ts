@@ -4,7 +4,7 @@
 import { atan2, hypot } from '../../core/math';
 import { sharedStatus } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
-import type { CardKeys, CardStage, Host } from './frame';
+import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
 
@@ -99,9 +99,18 @@ export function faceRider(state: State, e: Enemy): void {
 /**
  * The land's place for a card that would begin on this tick (Host.place; ENEMIES-behaviours.md l.38): the
  * last question a hand asks. A host that holds no count (a bed of one hand) gives every body a place.
+ * `laid`: the damage shapes the card would lay, for Keep a way out (l.39), asked for only when a place is free.
  */
-export function takePlace(host: Host, e: Enemy): boolean {
-  return host.place ? host.place(e) : true;
+export function takePlace(host: Host, e: Enemy, laid?: () => readonly Laid[]): boolean {
+  return host.place ? host.place(e, laid) : true;
+}
+
+/**
+ * Keep a way out for a later warning of a card under way (Host.room; ENEMIES-behaviours.md l.39). A host
+ * that asks no way out (a bed of one hand) lets every warning begin.
+ */
+export function hasRoom(host: Host, e: Enemy, laid: readonly Laid[]): boolean {
+  return host.room ? host.room(e, laid) : true;
 }
 
 /** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */

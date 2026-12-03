@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -43,6 +43,17 @@ export type GuardPose = 'up' | 'down';
 /** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
 export interface SmallChild { hpClass: string; of: number }
 
+/**
+ * A damage shape of a card that would begin, as Keep a way out reads it (ENEMIES-behaviours.md l.39; the
+ * rider's wayOut): where it lies, the tick it first hurts, and the tick it ends (it hurts on every tick from
+ * `from` and before `to`). A thing that travels is laid as the whole ground it crosses.
+ */
+export interface Laid {
+  shape: AnyShape;
+  from: Tick;
+  to: Tick;
+}
+
 export interface Host {
   /**
    * The arrival grace is over, the body is on screen and no boss or lord holds it back from a new tell. The
@@ -59,9 +70,23 @@ export interface Host {
    * ordinary body, then the one refused first, ties by arrival), or StartGap stands (another body of the
    * same behaviour took a place within the gap). A refusal for want of a place notes the body's claim, which
    * lives while it asks again each tick. One place a body, whatever the card and its linked attacks.
+   * `laid`: the damage shapes the card would lay, asked for only when a place is the body's to take: Keep a
+   * way out (l.39) is asked of them before the place is taken, and with no way out the answer is false, no
+   * place is taken and no claim noted (the start is held, and asked again no sooner than one step of the
+   * probe later; given up when the body no longer asks).
    * Optional in the type alone, for a bed that builds a host of its own: the module's host always has it.
    */
-  place?(e: Enemy): boolean;
+  place?(e: Enemy, laid?: () => readonly Laid[]): boolean;
+  /**
+   * Keep a way out for a later warning of a card under way (ENEMIES-behaviours.md l.39, "delay the later
+   * attack, or cancel it before showing any mark or wind-up"; l.141, "recheck range, terrain and safe route;
+   * skip the follow-up if any fail"; l.216): the shapes the warning would lay are asked of the rider's way
+   * out, once. True: he keeps one, and the warning begins now. False: none, and the hand gives the warning
+   * up. The module tells the rider how the start went. `place` asks the same for a card's first warning, of
+   * the shapes its `laid` gives, and holds the start while there is none.
+   * Optional in the type alone, as `place` is.
+   */
+  room?(e: Enemy, laid: readonly Laid[]): boolean;
   /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
