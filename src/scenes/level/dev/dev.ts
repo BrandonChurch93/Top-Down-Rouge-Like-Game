@@ -8,11 +8,11 @@ import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
-import type { CapRowName, Sim, State } from '../../../sim/index';
+import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, WIND_REACHED_SHARE, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { CLEARED_SHOW_TICKS, LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
@@ -140,8 +140,9 @@ function startRun(row: string, seed: number, hudTopShare = 0): { view: { w: numb
  * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
  * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
  */
-function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning' | 'locked' | 'bossDead', seconds: number): Record<string, number | string | boolean> {
+function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning' | 'locked' | 'bossDead' | 'windUp', seconds: number): Record<string, number | string | boolean> {
   if (!run) throw new Error('No run is started: call sceneDev.startRun first');
+  if (stop === 'windUp') return rideToWindUp(run, seconds);
   const sim = run;
   const hz = settingNumber('sim_step_hz');
   // The most steps a stop may take: the level's whole length twice over, overlays included.
@@ -201,6 +202,89 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
     // The rectangle the rules show, and their zoom where the view carries one (work/CAMERA.md).
     viewW: st.view.w, viewH: st.view.h, zoom: zoomOf(st), pxPerL: Math.max(width / st.view.w, height / st.view.h),
     ringR: st.boss?.ring ? st.boss.ring.r : 0, ringDx: st.boss?.ring ? st.boss.ring.x - st.view.x : 0, ringDy: st.boss?.ring ? st.boss.ring.y - st.view.y : 0,
+  };
+}
+
+/** Who wrote the acts of the run shown: the rules (Enemy.act of the contract), or the dev page from the body's machine where the rules write none. */
+let actBy: 'none' | 'rules' | 'dev' = 'none';
+const devActs = new WeakSet<object>();
+const devActOf = new Map<number, { st: string; until: number; since: number }>();
+
+/**
+ * The dev page's stand-in for a rule not yet on the main it is built from: where no body of the run carries
+ * an `act` of the rules' own, each body's act is written from its machine (Enemy.ai of src/sim/enemies: the
+ * word of its phase, the tick it ends, the locked bearing), as the contract says the rules will write it
+ * (src/sim/contract/types.ts, EnemyAct). `since` is the tick the page first saw the phase. Once the rules
+ * write an act the page writes none. For a still alone; nothing of the scene reads the machine.
+ */
+function standInActs(state: State): void {
+  if (actBy === 'rules') return;
+  const tick = state.clock.tick;
+  for (const e of state.enemies) {
+    if (e.act && !devActs.has(e.act)) { actBy = 'rules'; return; }
+  }
+  for (const e of state.enemies) {
+    const ai = e.ai as { st?: unknown; until?: unknown; dx?: unknown; dy?: unknown };
+    if (typeof ai.st !== 'string' || typeof ai.until !== 'number' || typeof ai.dx !== 'number' || typeof ai.dy !== 'number') continue;
+    if (ai.st !== 'move' && ai.st !== 'tell' && ai.st !== 'strike' && ai.st !== 'recover') continue;
+    let seen = devActOf.get(e.id);
+    if (!seen || seen.st !== ai.st || seen.until !== ai.until) {
+      seen = { st: ai.st, until: ai.until, since: tick };
+      devActOf.set(e.id, seen);
+    }
+    const act: EnemyAct = { state: ai.st, since: seen.since, until: ai.st === 'move' ? tick : ai.until, card: '', dir: { x: ai.dx, y: ai.dy } };
+    devActs.add(act);
+    e.act = act;
+    actBy = 'dev';
+  }
+}
+
+/** The body whose wind-up the still waits for, by its data id; '' for any. */
+let windBody = '';
+
+/** The clear space the still's two bodies keep from the window's edge, and the most they stand apart, in the walking body's radii: the page's own framing. */
+const WIND_STILL = { edge: 4, apart: 14 } as const;
+
+/**
+ * Ride on, from `seconds` of the clock, to the first tick at which a regular stands wound up in a tell (past
+ * WIND_REACHED_SHARE of it) with another of its body walking near it, both well inside the window. Returns
+ * where the two stand on the canvas, in pixels, for the still's crop.
+ */
+function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string | boolean> {
+  const hz = settingNumber('sim_step_hz');
+  const most = 2 * hz * firstLevelLengthS();
+  let pair: { tell: number; walk: number } | null = null;
+  const px = (state: State): number => Math.max(width / state.view.w, height / state.view.h);
+  const at = (state: State, x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * px(state), y: height / 2 + (y - state.view.y) * px(state) });
+  const inside = (state: State, x: number, y: number, r: number): boolean => {
+    const p = at(state, x, y);
+    const edge = WIND_STILL.edge * r * px(state);
+    return p.x > edge && p.x < width - edge && p.y > edge && p.y < height - edge;
+  };
+  const until = (state: State): boolean => {
+    if (state.clock.tick < seconds * hz || state.run.overlay !== null) return false;
+    for (const e of state.enemies) {
+      const act = e.act;
+      if (!act || act.state !== 'tell' || e.gone || !WIND_UP_FORMS.includes(e.form) || (windBody !== '' && e.body !== windBody) || !inside(state, e.pos.x, e.pos.y, e.radius)) continue;
+      if (state.clock.tick - act.since < (act.until - act.since) * WIND_REACHED_SHARE) continue;
+      const near = state.enemies.find((o) => o.id !== e.id && o.body === e.body && !o.gone && (!o.act || o.act.state === 'move') && Math.hypot(o.vel.x, o.vel.y) > 0
+        && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) < WIND_STILL.apart * e.radius && inside(state, o.pos.x, o.pos.y, o.radius));
+      if (near) { pair = { tell: e.id, walk: near.id }; return true; }
+    }
+    return false;
+  };
+  const out = rideUntil(sim, hz, most, until, (state, events) => { standInActs(state); scene.tick(state, events); });
+  const st = sim.state;
+  const found = pair as { tell: number; walk: number } | null;
+  const tell = found ? st.enemies.find((e) => e.id === found.tell) : undefined;
+  const walk = found ? st.enemies.find((e) => e.id === found.walk) : undefined;
+  if (!tell || !walk || !tell.act) return { end: out.end === 'reached' ? 'stepCap' : out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, actBy };
+  const a = at(st, tell.pos.x, tell.pos.y);
+  const b = at(st, walk.pos.x, walk.pos.y);
+  return {
+    end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, actBy, pxPerL: px(st), enemies: st.enemies.length,
+    body: tell.body, form: tell.form, radiusL: tell.radius, card: tell.act.card, tellTicks: tell.act.until - tell.act.since, tellRun: st.clock.tick - tell.act.since,
+    dirX: tell.act.dir.x, dirY: tell.act.dir.y, tellX: a.x, tellY: a.y, walkX: b.x, walkY: b.y, walkForm: walk.form, hazardsOfIt: st.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === tell.id).length,
   };
 }
 
@@ -322,6 +406,10 @@ const sceneDev = {
   load,
   startRun,
   rideTo,
+  /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
+  windUpOf(body: string): void {
+    windBody = body;
+  },
   /** One picture on the canvas. */
   show(alpha: number, diagnostic: SceneDiagnostic): { parts: number; pool: number; dynamicShapes: number } {
     scene.setDiagnostic(diagnostic);

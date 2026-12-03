@@ -102,8 +102,8 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
         expect(b.state.clock.tick).toBe(t);
         const it = itemOf(b, e.id, 0.5);
         const parts = standIn(it);
-        // Other parts than at `move`: one more (the striking part), and the body off its place.
-        expect(parts.length).toBe(walking.length + 1);
+        // Other parts than at `move`: two more (the striking part on its dark rim), and the body off its place.
+        expect(parts.length).toBe(walking.length + 2);
         expect(parts).not.toEqual(walking);
         // The shadow keeps the place the rules hold the body at.
         expect(parts[0]).toEqual(walking[0]);

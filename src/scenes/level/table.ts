@@ -295,13 +295,20 @@ function enemy(it: DrawItem, s: PartSink): void {
     const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
     it.x = x + it.windX * by;
     it.y = y + it.windY * by;
+    it.size = r * (1 + RATIO.windSwell * Math.abs(w));
   }
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
   if (w !== 0) {
-    const part = r * RATIO.windPart * Math.abs(w);
-    s.add('tri', it.x + it.windX * r * RATIO.windPartAt, it.y + it.windY * r * RATIO.windPartAt, part, part, Math.atan2(it.windY, it.windX), flash ? COLOUR.flash : look.accent, a);
+    // The striking part: on a dark rim, as every mass of a body is, so that it stays apart from the pack.
+    const share = Math.abs(w);
+    const px = it.x + it.windX * r * RATIO.windPartAt, py = it.y + it.windY * r * RATIO.windPartAt;
+    const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
+    const turn = Math.atan2(it.windY, it.windX);
+    s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
+    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : look.accent, a);
     it.x = x;
     it.y = y;
+    it.size = r;
   }
   enemyMarks(it, s, a);
 }
