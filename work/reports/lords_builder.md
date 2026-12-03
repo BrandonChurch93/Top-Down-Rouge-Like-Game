@@ -3,6 +3,166 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 8, Dec 3, 2026: LORD 009 (the field cleared when a lord's ring locks) and the knight over a lord's body on B's shove; main fa0ae7a1 (t22) merged
+
+Holds main fa0ae7a1 (merged at 3:17 AM MT, no conflict). Two things, both asked: addendum 009 (the lead's
+mails of 3:06, 3:08 and 3:13 AM MT) and the read of the rider's shoveWay, which the lead's word of 2:28 AM MT
+held back until B SHOVE was on main (it is, with t22).
+
+### LORD 009 (kit/addenda/009-a-lords-ring.md)
+
+What is built (src/sim/boss/lords/):
+- `frame.ts`, `export const LORD_RING_CLEARS_PROPS: boolean = true` (rule 7). On: at the tick the ring locks,
+  before the first card's tell is asked its way out, the frame asks the field to clear every solid prop of
+  which any part lies inside the ring's outer edge: `clearSolids(state, ctx, ring.x, ring.y, ringR + band)`.
+  The count of what the field gave back is kept in the lord's bag, `propsCleared` (-1 before the lock and with
+  the switch off). Off: the frame asks the field nothing, which is the field as at 8bffc41.
+- Rule 1: a lord's ring locks at the rider's point and takes no slide. That was so before this rev (the
+  lords' frame never read J's slide); nothing changed, and the test now says it.
+- The outer edge is the ring's radius and the band, both by name: `LordKit.ringR` (ENEMIES-lords.md l.27) and
+  `LordKit.bandL = proseNumber('boss_arena_band_L')` (BALANCE-feel.md l.132: "plus a `0.40 L` outer stake/wall
+  band on each side ... lord ring `8 L` (`16.0 L` floor / `16.8 L` outer)"). No number typed.
+- `seam.ts`, `clearSolids`: THE SEAM. `FieldModule.clearSolids?` is not in the contract yet (CONTRACT 3 or 3B)
+  and not in the field on main (B 009). The frame reaches it through one guarded read of
+  `ctx.modules.field`; a field that has none clears nothing. When the contract names it, the cast goes.
+- My readers of the solids: every one goes through `solidsOf(state)` (frame.ts `blocks`, which the way-out
+  check and D7's point read; pharaoh.ts D3's `firstHit`). None reads `state.field.solids` bare and none reads
+  `field.solidsNear`. So a cleared prop is not there for a lord's check and cards as soon as `solidsOf` leaves
+  it out.
+- ONE THING B's clearing must do for rule 2 to hold at the lock: the cleared props must be out of
+  `solidsOf(state)` when `clearSolids` returns, not from the next `solidsWindow` on. The first card's tell and
+  its way-out check run in the same tick as the lock (frame.ts: lock, clear, `beginSlot`). The test
+  "rule 2, from the tick of the lock" fails on a clearing that is late by a tick. Mailed to B.
+
+Rule 6, the lord's way in. CAN A PROP STAND IN IT: yes, as a picture; no, as a block.
+- His walk in is a placing along the gate line of the faint ring (frame.ts, the warning stage), stopped by
+  nothing: no prop ever holds him up. But the faint ring rides with the rider for the three seconds of the
+  warning, so a prop his body crosses early can stand whole outside the outer edge of the ring that locks,
+  and rule 2 would leave it standing where he walked through it.
+- PICK (rule 6: "it goes as the props of rule 2 go, when his walk needs it"; the rule gives no measure of the
+  need): on each tick of the walk in before the lock, behind the same switch, the frame asks the field to
+  clear the props of which any part lies under his body (`clearSolids` at his place, by his body's radius).
+  Counted apart, `propsClearedOnWay`. To undo: take that one line out.
+- MEASURED (below): on 200 warnings his body came on 29 props (at most 1 a warning); 11 of the 29 stood whole
+  outside the outer edge of the ring that locked.
+
+Rule 8, the three measures. MEASURED by tests/sim/boss/lords/ride-la1-10 to ride-la4-10.test.ts (the test
+"addendum 009, rule 8"), 50 locks a level on LA1.10 to LA4.10, 200 in all: the real loop and the real field,
+the rider put somewhere on the field by the seed (as in my measure of 2:20 AM MT that the addendum quotes) and
+ridden through the warning by the bed's AwayRider. THE CLEARING IN THIS MEASURE IS THE TEST'S STAND-IN for
+B 009 round the real field (tests/sim/boss/lords/clearing-field.ts): B 009 is on no tree I can merge. The
+props, their places and the locks are the real field's; what "cleared" does is the stand-in's.
+
+| level | locks | a part inside the outer edge after the lock | cleared at a lock: median | most | sum | locks that cleared none | cleared on his walk in | of them whole outside the locked ring |
+|---|---|---|---|---|---|---|---|---|
+| LA1.10 | 50 | 0 | 1 | 3 | 72 | 3 | 7 | 3 |
+| LA2.10 | 50 | 0 | 1 | 4 | 73 | 3 | 9 | 3 |
+| LA3.10 | 50 | 0 | 1 | 4 | 71 | 4 | 6 | 3 |
+| LA4.10 | 50 | 0 | 1 | 3 | 65 | 9 | 7 | 2 |
+| all | 200 | 0 | 1 | 4 | 281 | 19 | 29 | 11 |
+
+THE LINE FOR THE MANAGER: on 200 locks (LA1.10 to LA4.10, 50 seeds each) no solid prop has a part inside the
+ring's outer edge after the lock, on the tick of the lock or on the 120 ticks after it; a lock clears 1 prop
+at the median and 4 at the most (281 in all); 19 locks clear none; measured with a stand-in for the field's
+clearing, to be measured again on B 009.
+
+It does not agree to the last lock with my measure of 2:20 AM MT (any prop in the ring at 88.5% of 200 locks,
+so 23 locks with none): that one counted props with a part inside the WALL (8 L), this one inside the OUTER
+EDGE (8.4 L), and here the props under his walk are gone before the lock. I did not run the two side by side.
+
+Tests (all new):
+- `tests/sim/boss/lords/clear.test.ts` (8 tests), the fixture, the field's clearing handed in by the test: the
+  switch is on; on each of lands 1 to 4 the field is asked once, at the tick of the lock, with the ring's
+  middle and the outer edge, and a prop inside the wall, one across the wall and one that only reaches into
+  the band go while one that touches the outer edge from outside and one far off stay, and nothing is asked
+  for the rest of the fight; from the tick of the lock (a prop that shuts every clear place out: with it the
+  first card is given up for the harmless recovery, cleared the first card is told as written); rule 6 (a prop
+  under his body goes at that tick and not before, though the ring locks so far off that it would have
+  stood; one beside his walk stays); a field with no clearing (main today): nothing asked, the props stand.
+- `ride-suite.ts` (so every `ride-la<N>-10.test.ts`, the second lords' agent's too when it merges this): the
+  whole ride now runs on the clearing field, and on no tick after the lock does a part of a solid prop lie
+  inside the outer edge (the state's list every tick, the field's own `solidsNear` once a second); and the 50
+  locks of rule 8 above. `clearing-field.ts` uses the field's own `clearSolids` when the field has one and
+  says in the test's log line which of the two measured.
+- NOT TESTED WITH THE SWITCH OFF BY A TEST: the switch is a constant of the module and a test cannot turn it.
+  MEASURED by hand instead (the constant set to false, the lords' tests run, the constant put back): the 8
+  tests of clear.test.ts fail and the 4 rides fail their rule 2 test; nothing else moves.
+
+Faults put in and taken out again (MEASURED, each run of the lords' folder): the switch off: 8 fail; the band
+left out of the edge (`ringR` alone): the 4 lock tests fail; the walk's clearing off: 5 fail.
+
+### The knight over a lord's body (kit/addenda/008-a-boss-over-the-knight.md, rules 3, 4, 6, 7)
+
+READING, for the manager's rule 7 ("A lord's body is built by the lords file's own lines; where they are
+silent, read them as here and mail the manager the reading in one line"): ENEMIES-lords.md l.28 has the shove
+("a non-damaging soft shove releases overlaps without blocking an escape") and no word on a tell that locks
+with the knight inside the body; so a lord is read as a boss is: rules 3 and 4.
+
+What is built:
+- `frame.ts`, wayOut: where the knight's circle lies over the lord's body as a tell locks, the check asks the
+  rider's module for the shove's own way (`ctx.modules.rider.shoveWay`, B's, read guarded, copied nowhere),
+  starts where his circle is first clear, takes the time of that way from his ride (PICK, the boss agent's, so
+  that a boss and a lord count alike: the way's length over the no-upgrades stride, rounded up to whole
+  ticks), and from there counts the body whole. No way (both sides shut) or no ride left: the check fails and
+  the frame's order follows (the plain fallback, then the harmless recovery). What it found is kept in
+  `LordOwn.way` (the place his circle is clear, its ticks, the counted place); no rule reads it.
+- This is the code of the side branch agent/lords-shoveway 8ef9224, brought onto the frame as it stands now
+  (the card's own places, the touching distance). That branch is done with.
+- `startTell` empties `LordOwn.way` first: a card that lays no mark in its tell asks no way out (W1 to W3 at
+  24 of 144 locks below), and it used to keep the way of the card before.
+
+MEASURED, tests/sim/boss/lords/over-ride.test.ts (8 tests, new), the fixture with THE REAL RIDER (his step,
+his shove, his shoveWay, his takeHits), phase I, loops with plain tells:
+- Rule 6, placed locks. A land: the lord's edge on the wall or half his radius off it, at 8 places of the
+  wall, the knight beside his middle or under it (3 offsets), before each of 3 slots: 144 locks, 576 on lands
+  1 to 4. Every one told a card (V1, V2; W1 to W3; B1, B3; D1, D2, D4), none took the harmless recovery. 552
+  laid a mark; from each the rider rode the check's way: clear of the body no later than the ticks counted
+  (the slowest took 100% of them), on the counted place before the strike, 0 hits (by his health and by his
+  place against every live mark), no step longer than his stride and the shove's.
+- Rule 8 (b), a rider who steers at the lord's middle for 54,000 ticks (lord_level_length_s), no weapon, so
+  phase I only:
+
+| land | locks | with the knight over the body | of those told a card | took the harmless recovery | ridden by the check's way | hits |
+|---|---|---|---|---|---|---|
+| 1 | 275 | 109 | 109 | 0 | 109 | 0 |
+| 2 | 287 | 127 | 127 | 0 | 127 | 0 |
+| 3 | 287 | 98 | 98 | 0 | 98 | 0 |
+| 4 | 269 | 112 | 112 | 0 | 112 | 0 |
+
+  THE LINE FOR THE MANAGER (rule 8, second and third measure, the lords): a rider who steers at a lord's
+  middle for the whole fight is over the body at 446 of 1,118 locks; all 446 told a card, none was swapped for
+  the harmless recovery (longest run 0); ridden by the check's way from each, 0 hits.
+- NOT MEASURED: phases II and III over the body (the fixture's rider has no weapon; the placed locks and the
+  fight above are phase I); rule 4 on the real shove (a nook of the wall and two props, both sides shut) is
+  proved for a lord only with a way handed in (way-out.test.ts, "no way out of the body"), not on the real
+  rider; rule 8's first measure (the ticks to come clear by steer) is the rider's agent's.
+- `way-out.test.ts`: the five tests of the side branch (a way handed in by the test) are in; the three older
+  tests of the pinned knight say in their names that they hold for a rider's module with no shoveWay (the
+  stub), which is no longer the game's rider.
+
+Faults put in and taken out again (MEASURED): no time taken for coming clear (`ticks = 0`): 7 fail (the 4
+placed-lock tests on rule 3's bound among them); the read of shoveWay off: 8 fail.
+
+### MEASURED for the rev
+
+See the mail's counts and the bottom of this section once the whole run is read.
+
+### PICKS of this rev (2)
+
+- PICK 13 (addendum 009 rule 6, "when his walk needs it"): a prop under his body on the walk in goes at that
+  tick. src/sim/boss/lords/frame.ts, the warning stage.
+- PICK 14 (addendum 008 rule 3, "How the time is reckoned is the Builder's pick"): whole ticks of the
+  no-upgrades stride, the boss agent's pick. src/sim/boss/lords/frame.ts, wayOutOf.
+
+### NOT DONE
+
+- The clearing on B 009 itself: the level-10 test and rule 8's measures run on a stand-in until B's rev is on
+  a tree I can merge; `clearing-field.ts` takes the field's own call from that day with no edit.
+- The show of rule 3 and the decals of rule 5 are the scene's; nothing of them here.
+- The seam to CONTRACT 3 (seam.ts) now also holds `clearSolids`; `RiderModule.shoveWay` is read by a cast.
+- Unchanged from rev 7: the place reads of the lords' cards by words and `lord_hit_land_mult` for lands 1 to 3
+  (not in DV15); D7's point not always the nearest.
+
 ## Rev 7, Dec 3, 2026: D7's point and its way out (O125); main d8ad8b5b merged; the class of a card from DV15
 
 Holds main d8ad8b5b (merged at 2:54 AM MT, no conflict; the lords' tests green on it before and after).

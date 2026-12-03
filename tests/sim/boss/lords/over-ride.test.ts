@@ -169,4 +169,55 @@ describe('the knight over a lord\'s body on the real rider (addendum 008, rules 
       expect(told).toBeGreaterThan(0);
     });
   }
+  for (const land of [1, 2, 3, 4]) {
+    it(`land ${land}, addendum 008 rule 8 (b), measured on the fixture: a rider who steers at the lord's middle for the whole fight does not put him to rest; at each lock that passed with him over the body he rides the check's way, is on the counted place before the strike and is not hit, and steers at the middle again`, () => {
+      const f = lordFixture({ land, rider: true });
+      const b = enter(f);
+      const m = { ticks: 0, locks: 0, tells: 0, over: 0, told: 0, harmless: 0, longest: 0, ridden: 0, hits: 0 };
+      let run = 0;
+      // A span of the test: as many ticks as the lord's level is long.
+      const span = f.ctx.ticks(f.data.number('lord_level_length_s'));
+      let last = { step: own(f).step, from: own(f).from };
+      while (m.ticks < span) {
+        steerAt(f, b.pos);
+        tickRidden(f);
+        m.ticks += 1;
+        const o = own(f);
+        const began = o.step !== last.step || o.from !== last.from;
+        const told = began && o.step === 'tell';
+        // The harmless recovery of l.30: a recovery that follows no strike.
+        const harmless = began && o.step === 'recovery' && last.step !== 'strike';
+        last = { step: o.step, from: o.from };
+        if (!told && !harmless) continue;
+        m.locks += 1;
+        if (told) {
+          m.tells += 1;
+          run = 0;
+        }
+        if (!over(f, b)) continue;
+        m.over += 1;
+        if (harmless) {
+          m.harmless += 1;
+          run += 1;
+          m.longest = Math.max(m.longest, run);
+          continue;
+        }
+        m.told += 1;
+        if (o.way === null) continue;
+        expect(o.way.clear, `tick ${f.state.clock.tick}`).not.toBe(null);
+        expect(o.way.clear!.ticks, `tick ${f.state.clock.tick}`).toBeGreaterThanOrEqual(1);
+        const before = f.state.clock.tick;
+        const ridden = rideTheWay(f, o.way);
+        m.ticks += f.state.clock.tick - before;
+        m.ridden += 1;
+        m.hits += ridden.hits;
+        expect(ridden.onPlaceIn, `the lock of tick ${before}, ${o.card}`).toBeGreaterThan(0);
+        expect(ridden.hits, `the lock of tick ${before}, ${o.card}`).toBe(0);
+        last = { step: own(f).step, from: own(f).from };
+      }
+      console.log(`LORD OVER, rule 8 (b), the fixture, land ${land}, a rider who steers at the lord's middle for ${m.ticks} ticks (phase I, no weapon): ${m.locks} locks (${m.tells} told a card), ${m.over} with the knight over the body; of those ${m.told} told a card and ${m.harmless} took the harmless recovery, the longest run of those ${m.longest}; ${m.ridden} locks ridden by the check's way, ${m.hits} hits`);
+      expect(m.tells).toBeGreaterThan(0);
+      if (m.over > 0) expect(m.told).toBeGreaterThan(0);
+    });
+  }
 });
