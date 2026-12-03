@@ -22,7 +22,7 @@ import { STEER_GRID, hashState, makeFixture, solidGap, stepSeconds } from '../..
 import type { BossFight, Enemy, Fixture, RiderHit, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { cellSide, solidsNear } from '../../../src/sim/field/solids';
-import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
+import { SHOVE_GOES_ROUND, SOLID_INSIDE, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
 
@@ -264,15 +264,57 @@ describe('2. which way round', () => {
     return { turn: Math.sign(sc.f.state.rider.pos.y - from), ticks, hash: hashState(sc.f.state) };
   };
 
+  /**
+   * His steer's part along the wall (y), in parts of the whole tilt, as his step keeps it where he stands in
+   * the scene. With SOLID_INSIDE (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 1: "the part
+   * of his own step that points at the body's middle is not taken") it is his steer less the part that
+   * points at the body's middle; with the switch off his steer as it is.
+   */
+  const keptAlong = (deep: number, off: number, x: number, y: number): number => {
+    if (!SOLID_INSIDE) return y / STEER_GRID;
+    const far = REACH - deep;
+    const across = Math.sqrt(far * far - off * off);
+    const inward = Math.max(0, (x * across * PUSH.x + y * off) / (far * STEER_GRID));
+    return y / STEER_GRID - (inward * off) / far;
+  };
+
   it('where his steer has a part along the wall the shove goes his way: both ways, in line and off it, and the long way under the body too', () => {
     if (!SHOVE_GOES_ROUND) return;
+    let his = 0;
+    let under = 0;
+    let atMiddle = 0;
     for (const wall of WALLS) {
       for (const { deep, off } of CASES) {
         for (const s of ALONG) {
-          for (const way of [1, -1]) expect(went(wall, deep, off, s.x, s.y * way).turn, `${wall}, depth ${deep}, off ${off}, steering ${s.name}, way ${way}`).toBe(way);
+          for (const way of [1, -1]) {
+            const kept = keptAlong(deep, off, s.x, s.y * way);
+            const name = `${wall}, depth ${deep}, off ${off}, steering ${s.name}, way ${way}`;
+            const turn = went(wall, deep, off, s.x, s.y * way).turn;
+            if (Math.abs(kept) > PART) {
+              // His way, and it is the way his whole steer leans: the part at the middle turns no thumb round.
+              expect(Math.sign(kept), name).toBe(way);
+              expect(turn, name).toBe(way);
+              his += 1;
+              // The long way under the body: the body is down the wall from him and he steers down it.
+              if (Math.abs(off) >= HAND && Math.sign(off) === way) under += 1;
+            } else {
+              // The steer points at the body's middle: what his step keeps of it is no part along the
+              // wall, and the shove takes him the shorter way, the side the body is not on.
+              expect(SOLID_INSIDE, name).toBe(true);
+              expect(Math.abs(off), name).toBeGreaterThanOrEqual(HAND);
+              expect(turn, name).toBe(-Math.sign(off));
+              atMiddle += 1;
+            }
+          }
         }
       }
     }
+    expect(his).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
+    // With the switch off every steer of ALONG is his way; with it on some point at the body's middle.
+    if (SOLID_INSIDE) expect(atMiddle).toBeGreaterThan(0);
+    else expect(atMiddle).toBe(0);
+    expect(his).toBeGreaterThan(atMiddle);
   });
 
   it('where it has none (no steer; at a flat wall, straight into it or straight away) he goes the shorter way: off the line, the side the body is not on', () => {
