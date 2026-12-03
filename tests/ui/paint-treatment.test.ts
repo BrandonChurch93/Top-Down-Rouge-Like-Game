@@ -346,7 +346,7 @@ describe('a word whose lines are told, and its letter spacing', () => {
   const laying = { wrap: true, many: true, spacing: 0, drawn: item.text };
   it('the page wraps a word of more lines than one by its room, a told one never', () => {
     expect(paint.layingOf(item)).toEqual(laying);
-    expect(paint.layingOf({ ...item, told: true })).toEqual({ ...laying, wrap: false });
+    expect(paint.layingOf({ ...item, told: [item.text] })).toEqual({ ...laying, wrap: false });
     expect(paint.layingOf({ ...item, lines: 1 })).toEqual({ ...laying, wrap: false, many: false });
   });
   it('a word told its lines as a list is drawn as those lines, a line end between them; its text stays the words as given', () => {
@@ -354,7 +354,6 @@ describe('a word whose lines are told, and its letter spacing', () => {
     const word = { ...item, told };
     expect(paint.layingOf(word)).toEqual({ ...laying, wrap: false, drawn: told.join('\n') });
     expect(word.text).toBe(item.text);
-    expect(paint.layingOf({ ...item, told: [item.text] })).toEqual({ ...laying, wrap: false });
   });
   it('the letter spacing is the word\'s tracking, in em of its size', () => {
     const tracking = 1 / 32;
