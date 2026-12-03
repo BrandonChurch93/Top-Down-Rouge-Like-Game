@@ -1,6 +1,94 @@
 # Report of /root/enemies_builder (D), newest on top
 
-## Dec 3, 2026, 12:34 PM MT. ENEMIES 18: a regular's own blow carries mark kind none
+## Dec 3, 2026, 1:17 PM MT. ENEMIES 19: BUILD-31 item 7 (e) and (f): the Burrower asks its place when its travel ends; a regular's strike that stands takes no push
+
+The manager's BUILD-31 (12:23 PM MT), item 7 (e) and (f), by the lead's order of 12:29 PM MT and its word
+of 12:37 PM MT on (f). Code 468e4e13 on ENEMIES 18 (46bfbb64); merged with origin/main 470a8a74 (T32
+landed, the lead's mail of 12:48 PM MT) as 2d2dcd40, where the runs below were measured but for the rule-offs
+(on 468e4e13, before the merge; the merge moved no file of the two mends). MANIFEST not moved. Nothing of the
+contract asked.
+
+**(e) The Burrower** (`src/sim/enemies/burrower.ts`)
+
+- The dig asks no place of the land. A body in its dig or under the soil holds none.
+- The first break asks the place where the travel ends (`surface`), last, after the open ground, the range
+  and the Erupt cap, with the strip it would lay, so that Keep a way out (ENEMIES-behaviours.md l.39) is
+  asked with the place as for every other card. With no place open, or no way out, it pops up harmlessly
+  with arrival grace (l.466: "If no place open when travel ends, pop up harmlessly with arrival grace
+  rather than wait invulnerable"); the dig's cooldown runs from there, as before.
+- The second break of a Double Break is of the place the first took (l.477, "Reserve one place across
+  both") and asks its way out alone, as before.
+- The pick this ends (the report of ENEMIES BUDGET: "the Burrower takes its place as the dig begins") is
+  taken out of the code.
+- One thing it changes beside the ruling: a first break refused for want of a way out is told as `delayed`
+  and then, on the next tick (the body asks no more), `cancelled`, as a held start of any card is; before,
+  it was told `cancelled` at once.
+
+**(f) The push** (`src/sim/enemies/index.ts`, `planted`; `plunderer.ts`; `splitter.ts`)
+
+- A body that is no elite takes no push in the strike of a card of the module: the Hook and the Shield
+  Shove (the Cut-in's travel took none before). Every class: the Heavy too. The cone lies where it was laid
+  and the body stays under it. The Recovery takes the class's own share (l.85, "Ordinary knockback and no
+  extra damage").
+- The Back Kick's strike: none (l.496, "feet anchor stays until Recovery").
+- A writer that does not ask `enemies.pushShare` and leaves a push on such a body: it is taken and moves
+  nothing, as in a tell.
+- Elites and named elites: unchanged (their planted shares are the table's).
+
+**Tests**
+
+- `tests/sim/enemies/build31.test.ts` (6, the real module). (e): alone, the place is the Burrower's on the
+  first tick of its tell and on no tick of its dig or its travel; with as many ready bodies beside it as the
+  land has places, they hold every place while it is under the soil; with a crowd that holds every place on
+  the tick its travel ends (the tick found by a run of the crowd alone; the control, the same dig with no
+  crowd, tells on that tick) it is up on that tick, no hazard of its own ever laid, targetable, its arrival
+  new, its cooldown from there, no dig within the arrival grace, and a dig after it though no place is free.
+  (f): the Hook and the Shield Shove: share 0 on every tick of the strike, a push left on the body moves
+  nothing, the feet and the cone as they were; the class's share in the Recovery and the push applied
+  whole. The Back Kick and the Shell Snap: 0 in the strike, the whole in the Recovery.
+- `tests/sim/enemies/burrower.test.ts` (3 new, the hand alone): the place asked once, on the tick the travel
+  ends, with the strip then laid; refused, the harmless emergence clear of the rider; a Double Break asks
+  one place for both breaks and the room for the second.
+- Changed to the ruling: `budget.test.ts` (the place of a card of two attacks is held from the first tell's
+  first tick: `toBe`, where a dig's first was let pass); `wayout.test.ts` (the Burrower's first warning asks
+  the place, as every card's); `build26.test.ts` (the test of the refused pick now says the strike takes
+  none).
+
+**MEASURED**
+
+- Rule-offs: 11 red of 11 (the place taken as the dig begins; none asked at the travel's end; asked for the
+  second break too; asked with nothing laid; refused, it waits under the soil; refused, it warns all the
+  same; a pop-up with no arrival grace; the module's strike takes its push; the module's Recovery planted;
+  the Back Kick's strike takes its push; the Shell Snap's strike takes its push). Two more changed nothing a
+  test can see and are not counted: a hand's `planted` is never asked in a Recovery (`planted` of index.ts
+  returns before it). The tree was the same after.
+- On 2d2dcd40, whole `npm test` (niced): EXIT 0; 625 files passed, 0 failed; 9,583 tests passed, 0 failed,
+  1 expected fail, 47 skipped, 14 todo; 1,124.38 s; tsc inside it. `npm run build`: EXIT 0.
+- On 2d2dcd40, the focused folders (tests/sim/enemies, tests/sim/director, engine-math, no-clock): 90 files,
+  1,379 passed, 0 failed.
+- Before the mends (on 46bfbb64 with the tests alone): the 9 new tests red.
+- M9 line: unchanged (with a ground mark 25, without 8).
+
+**PICKS** (100 lines in 19 files of mine under src/sim/enemies and src/sim/director; one taken out, one
+changed, one new. Not counted: elites/, and the 16 lines of formation.ts, glamour.ts and shards.ts, the land
+rules' files that came with main)
+
+- TAKEN OUT: burrower.ts, "the place is taken as the dig begins" (refused by BUILD-31 item 7 (e)).
+- CHANGED: index.ts, `planted`: the pick that a cone's strike takes its push is gone (refused, item 7 (f)).
+  In its place: the tell stays planted (ENEMIES-behaviours.md l.36, "the body stays planted for the tell";
+  the manager's BUILD-26 point 3), where item 7 (f) reads the wind-up by l.83 as taking the table's push.
+  The lead put l.36 against l.83 to the manager (12:37 PM MT). To undo: `ai.st === 'strike'` on the last
+  line of `planted`, and the hands' `planted` to the strike alone.
+- NEW: splitter.ts, `planted`: the Shell Snap is a box, not a cone; its card says "The feet anchor does not
+  advance" (l.321): read as a pose written planted, so its strike takes no push. To undo: the tell alone.
+
+**NOT DONE**
+
+- The Hierarch's guards (ENEMIES 20: built and tested in a side tree on a stand-in for `Enemy.post`).
+- `Host.rest?(e, hazard)` for the second hand; a `solid` hazard bars a rule's site (after 3B lands).
+- A Skirmisher's release (its strike) is not planted: its card writes no planted pose for it that I found.
+
+## Dec 3, 2026, 12:33 PM MT. ENEMIES 18: a regular's own blow carries mark kind none
 
 The lead's order of 12:03 PM MT, point (1), and its ruling of 12:10 PM MT. Code 8c76bd0e on b4cbf83e
 (ENEMIES 16 + 17). origin/main is d6a3d888 at 12:31 PM MT (read by git fetch): nothing to merge.
