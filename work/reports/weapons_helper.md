@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## A real ride a fusion — rev c2a144d + this file (Dec 3, 2026, 2:50 AM MT)
+
+c2a144d = 656230e + merge of origin/agent/weapons 3c180de (the weapons agent's real_ride.ts that takes a
+fusion; it holds main d396035) + two new files of mine, nothing else:
+
+- `tests/sim/weapons/the_wild_hunt.real.test.ts`
+- `tests/sim/weapons/stormward_snares.real.test.ts`
+
+Both to the frame of the weapons agent's frostfire_maelstrom.real.test.ts: the fusion owned from the start at
+the rank cap in the form 'fusion', the first level to the first fight and a checkpoint's time into it.
+
+MEASURED on c2a144d:
+
+- `npm test`, 2:39 to 2:48 AM MT: Test Files 215: 215 passed, 0 failed; Tests 3124: 3089 passed, 0 failed, 35 skipped.
+- `npx tsc --noEmit`, 2:49 AM MT: exit 0. `npm run build`, 2:49 AM MT: exit 0; dist/ 698 files.
+- The two rides alone, 2:38 AM MT (`RIDE_FACTS=/tmp/f.txt npx vitest run tests/sim/weapons/the_wild_hunt.real.test.ts tests/sim/weapons/stormward_snares.real.test.ts tests/engine-math.test.ts`: 3 files, 16 passed). The facts lines:
+  - the_wild_hunt fusion: fight at tick 18180, stopped at 18780; rank 5, 4 weapons; dealt 24248.0 (in the fight 1324.6, to the boss 1324.6); rider's health 70.0; a second 77.47, an active second 78.47 of 309; row 101.9/137.9; replay true at 40 checkpoints.
+  - stormward_snares fusion: fight at tick 18180, stopped at 18780; rank 5, 4 weapons; dealt 14573.2 (in the fight 0.0, to the boss 0.0); rider's health 86.2; a second 46.56, an active second 65.64 of 222; row 61.7/190.3; replay true at 45 checkpoints.
+
+Stormward Snares deals nothing in this ride's fight, and its test does not ask it to (named in the test).
+MEASURED 2:36 AM MT by a throwaway test that printed the fight (not committed): from the fight's third second
+the knight stands still at x -39.03 facing the boss, whose centre is at x -39.47 (hurt radius 0.8 L); the
+snares fall behind him at x -38.2, -37.3, -36.4; the nearest is 1.27 L from the boss's centre and springs at
+1.2 L (trigger 0.4 L + hurt radius 0.8 L), so it is 0.07 L short, and the boss is the one body on the field.
+In the same throwaway run the Iron Snares at rank 1 stood 0.36 L past the boss, its snare 1.16 L from the
+boss's centre, and sprang. So whether the boss is struck there hangs on where the knight comes to stand; the
+test asserts neither that it is nor that it is not. That a boss on a snare takes the snap, the bolt and its
+returns is held in stormward_snares.test.ts on the test's own bodies, not in the real loop (STATED).
+
+One fault found, not mended (the file is not mine to touch now): real_ride.ts reads `own['marks']` of the
+ridden weapon as the Blight Curse's list of bodies; The Wild Hunt keeps its own marks under the same key in
+another shape, so its facts line prints `removedCursed 2103`, a number that means nothing. No assertion reads
+it. My pick: I rename The Wild Hunt's key (one word in the_wild_hunt.ts and its test) when the weapons agent
+says I may touch the file.
+
 ## ON T21 — rev 260c0c5 + this file (Dec 3, 2026, 2:19 AM MT)
 
 260c0c5 = 97ddf21 + merge of origin/main d396035 (T21 LANDED). The merge had no conflict; I mended nothing.
@@ -18,8 +53,7 @@ Why run-wall was red before (MEASURED 1:32 AM MT): it passed in my clone on main
 4 skipped) and failed on 1b09fe5, which held b9888f8. The files 1b09fe5 held beyond main were the weapons'
 (src/sim/weapons, tests/sim/weapons). Which of them moved the ride was not looked for (UNKNOWN).
 
-NOT DONE, as below: a real ride a fusion (the lead's word of 1:30 AM MT: yes, by the one change of
-real_ride.ts, with the stand-ins' end). Not started; whose it is waits on the weapons agent's word.
+NOT DONE at this rev, as below: a real ride a fusion (done since, see above).
 
 ## WEAPONS-2, C2 + C3 — rev 1b09fe5 + this file (Dec 3, 2026, 1:26 AM MT)
 
