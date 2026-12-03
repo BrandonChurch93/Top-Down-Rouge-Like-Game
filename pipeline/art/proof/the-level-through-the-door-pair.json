@@ -51,6 +51,33 @@
     "dynamicShapes": 0,
     "pictures": 0,
     "standIns": 25,
+    "standInIds": [
+      "level.ground",
+      "level.rider",
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.hazard",
+      "level.warning",
+      "level.arena",
+      "level.shot",
+      "level.gem",
+      "level.coin",
+      "level.pickup",
+      "level.chest",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
+      "level.prop",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.burst",
+      "level.ring",
+      "level.number"
+    ],
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 65,
@@ -71,7 +98,19 @@
     "pool": 822,
     "dynamicShapes": 0,
     "pictures": 349,
-    "standIns": 11,
+    "standIns": 10,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.ring"
+    ],
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 65,
@@ -95,8 +134,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 4966233,
-      "sha256": "20be35f48abcf89f3f34290046008b53b47a955e2a0e5716e9ed734b5c35ea0c"
+      "bytes": 4965728,
+      "sha256": "f4d9c111682667977611ea3968cf01de7a91fa7a4fde0c5bbe82e90ac00db8b2"
     }
   },
   "outside": 0,
