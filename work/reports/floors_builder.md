@@ -2,6 +2,21 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:32 PM MT, Dec 3: FLOOR 10: why the plain floor's join steps on the phones (the lead's order of 4:28 PM MT); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No take, no picture, no frame, no look and no test changed. NEW: `assets-src/floor-la1/join_step.py` (a reading by hand, in no test). The table and the words: `assets-src/floor-la1/RECIPE.md`, section "Why the plain floor's join steps on the phones".
+
+- IT IS THE LAY, NOT THE PAINT. MEASURED: the frame's own join steps 1.095 down (the 28th of 1,094 columns) and 0.939 across: a line like any other. Laid as the game lays it (each tile a picture of its own), the base alone: 1.30 to 1.51 on the iPad and the phones, each the greatest of its picture. Drawn as one repeating picture: 1.02 to 1.12. The scaling softens every step but the one where no pixel is mixed from both sides.
+- AT THE EDGE ALONE? No, but greatest there: the paint's own hardest column reads 1.19 (iPad) to 1.32 (phones) and repeats with the tile; at the wide window it is above the joins.
+- It moves with the camera: 0.5 (a pixel's middle on the join) to 1.5.
+- The game's own stills (four, of 6:12 AM MT; the base drawn now lies 0.78 to 1.92 levels from them) read as the drawn base does at the joins (1.44 against 1.45; 1.41 against 1.40; 1.32 against 1.37). STATED: drawn by software; no phone's own drawing read.
+- FLOOR 8's seam meters stand as read; no test changed or loosened; no test holds the plain step.
+- The mend is not done: (a) the base as one repeating picture (the seam's and the pack's; MEASURED 1.02 to 1.12), (b) a rim on the frame (mine; not measured).
+- MEASURED on this tree, 4:31 PM MT: the quick list 42 files, 298 tests passed, 0 failed, 0 skipped; tsc not run (no TypeScript changed). The whole npm test not run (the lead's word of 4:28 PM MT: it rides in the sheets' painter's WORLD 13 rev 2).
+- Takes (made / in use), unchanged.
+
 ## 4:23 PM MT, Dec 3: FLOOR 9: the packet of the blind reading (the lead's order of 4:12 PM MT); holds main f7c9f80a
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
