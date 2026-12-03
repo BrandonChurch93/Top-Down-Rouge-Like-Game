@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -567,6 +567,55 @@ function prop(it: DrawItem, s: PartSink): void {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The solid props
+
+/**
+ * The foot of a solid, as the rules hold it (src/sim/contract/types.ts, SolidShape): a circle of the radius
+ * `r` about (x, y); or, with a half spine (hx, hy), a capsule: a box along the spine and a disc at each end.
+ * `r` may be less than the solid's own, for the layers inside its rim; the spine is the same for each.
+ */
+function solidFoot(s: PartSink, x: number, y: number, hx: number, hy: number, r: number, colour: number, alpha: number): void {
+  if (hx === 0 && hy === 0) {
+    s.add('disc', x, y, r, r, 0, colour, alpha);
+    return;
+  }
+  s.add('box', x, y, 2 * Math.hypot(hx, hy), 2 * r, Math.atan2(hy, hx), colour, alpha);
+  s.add('disc', x - hx, y - hy, r, r, 0, colour, alpha);
+  s.add('disc', x + hx, y + hy, r, r, 0, colour, alpha);
+}
+
+/** What a class adds on the pale top of its solid, at the top's place (x, y) and radius. */
+const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSink, x: number, y: number, top: number) => void> = {
+  // A pillar or a stump: a dark dot at the middle of its top.
+  small(_it, s, x, y, top) {
+    s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
+  },
+  // A tower, a shrine, a boulder: a ring on its top.
+  medium(_it, s, x, y, top) {
+    s.add('edge', x, y, top * 0.6, top * 0.6, 0, COLOUR.solidRim, 1);
+  },
+  // A wall or a log: a dark line along its spine.
+  long(it, s, x, y, top) {
+    s.add('box', x, y, 2 * Math.hypot(it.x2, it.y2), top * 0.3, Math.atan2(it.y2, it.x2), COLOUR.solidRim, ALPHA.shadow);
+  },
+};
+
+function solid(it: DrawItem, s: PartSink): void {
+  const row = SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
+  const r = it.size;
+  // A shadow a little below; the foot itself, dark, to the size the rules stop a body at and no larger;
+  // the stone inside the rim; a pale top a little up, so that it reads as a thing that stands.
+  solidFoot(s, it.x, it.y + r * RATIO.solidShadow, it.x2, it.y2, r, COLOUR.shadow, ALPHA.shadow);
+  solidFoot(s, it.x, it.y, it.x2, it.y2, r, COLOUR.solidRim, 1);
+  solidFoot(s, it.x, it.y, it.x2, it.y2, r * (1 - RATIO.solidRim), COLOUR.solid, 1);
+  const top = r * RATIO.solidTop;
+  const y = it.y - r * RATIO.solidLift;
+  solidFoot(s, it.x, y, it.x2, it.y2, top, COLOUR.solidTop, 1);
+  row(it, s, it.x, y, top);
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The scene's own marks
 
 function trace(it: DrawItem, s: PartSink): void {
@@ -645,6 +694,7 @@ function number(it: DrawItem, s: PartSink): void {
 
 export const DRAW_TABLE: Record<ItemKind, Row> = {
   ground: { standIns: ['level.ground'], parts: ground },
+  solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
   warning: { standIns: ['level.warning'], parts: warning },
@@ -679,6 +729,7 @@ export const LOOKS = {
   gemTiers: gemTiers(),
   pickups: PICKUP_LOOKS,
   props: PROP_LOOKS,
+  solids: SOLID_CLASSES,
   rings: RING_LOOKS,
   chests: CHEST_SOURCES,
 } as const;

@@ -7,10 +7,10 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { enemyById, solidsOf, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, hitWords, isBigHit,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -296,15 +296,15 @@ export class SceneModel {
         // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
-        const words = hitWords(e);
-        if (!words.guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
+        const guarded = e.guarded === true;
+        if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        this.add('spark', words.guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        this.add('spark', guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, slot, e.crit, words.smite);
+        const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
         if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
@@ -541,6 +541,24 @@ export class SceneModel {
     const ground = this.item('ground', 0, cam.x, cam.y, 0);
     ground.x2 = cam.w + 2 * reach;
     ground.y2 = cam.h + 2 * reach;
+
+    // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids"):
+    // on the ground, under every mark of a danger, which they never hide (game-plan/BALANCE-feel.md l.326:
+    // they "never block shots, danger marks, player weapons, or flyers"). They do not move: no place between two ticks.
+    // PICK, game-plan/BALANCE-feel.md l.316-326: a solid is drawn flat, under every ground body too, and no body
+    // is ever hidden behind one; the plan says what a solid stops, not what it covers, and a flat foot is the
+    // reading that hides nothing until the painted props come with their own height.
+    for (const so of solidsOf(state)) {
+      const sh = so.shape;
+      const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
+      if (!seen(sh.x, sh.y, half + sh.r)) continue;
+      const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
+      it.look = so.class;
+      if (sh.kind === 'capsule') {
+        it.x2 = sh.hx;
+        it.y2 = sh.hy;
+      }
+    }
 
     for (const p of state.field.props) {
       if (!seen(p.pos.x, p.pos.y, p.radius)) continue;
