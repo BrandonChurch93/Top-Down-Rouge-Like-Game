@@ -168,11 +168,10 @@ describe('the revive prompt (exact-rules G1, G2)', () => {
     expect(near.prev).toEqual({ x: reach / 2, y: 0 });
   });
 
-  it('Rise again: revive_health of the maximum, a charge spent, shots and tells cleared, near bodies pushed, revive_safety_s', () => {
+  it('Rise again: revive_health of the maximum, a charge spent, shots and tells cleared, no body moved by the rider, revive_safety_s', () => {
     const { f, routes } = fallen();
     const r = f.state.rider;
     const reach = settingNumber('revive_push_radius_l');
-    const push = settingNumber('revive_push_distance_l');
     const near = body(f, reach / 2, 0);
     const far = body(f, reach + reach, 0);
     const lord = body(f, 0, reach / 2, { owner: 'boss', form: 'boss' });
@@ -186,7 +185,8 @@ describe('the revive prompt (exact-rules G1, G2)', () => {
     expect(r.hp).toBe(r.maxHp * settingNumber('revive_health'));
     expect(r.reviveLeft).toBe(settingNumber('revive_charges') - 1);
     expect([shot.phase, tell.phase, pool.phase]).toEqual(['spent', 'spent', 'live']);
-    expect(near.pos).toEqual({ x: reach / 2 + push, y: 0 });
+    // With an enemies module that holds no push (the call is optional), he rises and no body is moved.
+    expect(near.pos).toEqual({ x: reach / 2, y: 0 });
     expect(far.pos).toEqual({ x: reach + reach, y: 0 });
     expect(lord.pos).toEqual({ x: 0, y: reach / 2 });
     const safe = f.state.clock.tick + ticksOf(settingNumber('revive_safety_s'));

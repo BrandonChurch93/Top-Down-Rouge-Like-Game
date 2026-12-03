@@ -1,10 +1,12 @@
 // The bodies and their attack cards, read from the data: the catalogue (the body's id and name), the rosters
 // (its role and class words), the settings (health, radii, speeds) and the enemy cards (times and sizes).
 //
-// PICK (src/data/enemy-cards.json): the data names no field for a card's times and sizes; each card field
-// holds its numbers as `measures` in the order the plan writes them. A value is read by its field, its unit
-// and its place among the measures of that unit. The reads are listed in CARD_READS below.
-import type { EnemyCard, RosterBody, SettingName } from '../../data/index';
+// A card the data names measure by measure (the view enemyAttacks: enemyAttackNumber(card, name), the six
+// cards of the first land) is read by those names. Any other card (a later land's, outside Phase 1) holds
+// its numbers only as `measures` in the order the plan writes them, and is read by its field, its unit and
+// its place among the measures of that unit: a PICK (src/data/enemy-cards.json), listed in CARD_READS below.
+import { enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
+import type { EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
 import { planNumber } from './plan';
 
@@ -71,7 +73,46 @@ export interface CardDef {
   rallyS: number;
 }
 
+/** The card's heading when the data names its measures; null for a card read by position. */
+function namedCard(card: EnemyCard): EnemyAttackCard | null {
+  return views.enemyAttacks.order.find((h) => h === card.heading) ?? null;
+}
+
+/** The damage class of a word of the data. */
+function classOf(word: string | null): DamageClass | undefined {
+  return CLASS_WORDS.find((c) => c === word);
+}
+
+/** A card of the view enemyAttacks, read by the names of its measures. */
+function namedCardDef(heading: EnemyAttackCard): CardDef {
+  const n = (name: Parameters<typeof enemyAttackNumber>[1]): number => enemyAttackNumber(heading, name);
+  const has = (name: Parameters<typeof enemyAttackHas>[1]): boolean => enemyAttackHas(heading, name);
+  // A card with a cone's angle is a cone; one with the Rally's duration is the Rally; any other is a lane.
+  const kind: CardDef['kind'] = has('cone_deg') ? 'cone' : has('CaptainRallyDuration_s') ? 'rally' : 'lane';
+  const pair = n('cuts') > 1;
+  return {
+    name: heading.split(',')[0]!.trim(), kind,
+    // A strike of no direct damage (the Rally) makes no hazard; its class word is never read.
+    class: classOf(enemyAttack(heading).strikeClass) ?? 'Graze',
+    rangeL: n('range_L'), minL: has('rangeFrom_L') ? n('rangeFrom_L') : 0,
+    cooldownS: n('cooldown_s'), tellS: n('tell_s'), strikeS: n('strike_s'), recoveryS: n('recovery_s'),
+    reachL: n('reach_L'),
+    widthL: kind === 'lane' ? n('laneWidth_L') : 0,
+    halfAngle: kind === 'cone' ? radians(n('cone_deg')) / 2 : 0,
+    pair,
+    turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
+    rallyS: kind === 'rally' ? n('CaptainRallyDuration_s') : 0,
+  };
+}
+
 export function cardDef(card: EnemyCard, role: string): CardDef {
+  const heading = namedCard(card);
+  if (heading) return namedCardDef(heading);
+  return placedCardDef(card, role);
+}
+
+/** A card the data does not name measure by measure: read by field, unit and place (CARD_READS). */
+function placedCardDef(card: EnemyCard, role: string): CardDef {
   const name = card.heading.split(',')[0]!.trim();
   const strike = card.fields['Strike'];
   const tell = card.fields['Tell'];
@@ -119,6 +160,16 @@ export interface BodyDef {
 }
 
 const cache = new WeakMap<SimData, Map<string, BodyDef>>();
+
+/** The frontal guard's whole angle in degrees of a named elite: GuardArc_deg of his cards, else by place. */
+function guardArcDeg(own: EnemyCard[], cards: readonly EnemyCard[], name: string): number | null {
+  for (const c of own) {
+    const heading = namedCard(c);
+    if (heading && enemyAttackHas(heading, 'GuardArc_deg')) return enemyAttackNumber(heading, 'GuardArc_deg');
+  }
+  const words = cards.find((c) => c.heading.includes(name) && c.fields['Class words']);
+  return words ? measure(words, 'Class words', 'degree', 0) : null;
+}
 
 function lower(word: string): string {
   return word.toLowerCase();
@@ -202,7 +253,7 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
   const sizeClass = lower(hpClass);
   const share = elite && !named ? data.numbers('elite_version_hp_by_class')[classRow(data, baseClass).index] : 1;
   if (share === undefined) throw new Error(`elite_version_hp_by_class holds no share for the class ${baseClass}`);
-  const guardDeg = named ? measure(cards.find((c) => c.heading.includes(body.name) && c.fields['Class words'])!, 'Class words', 'degree', 0) : null;
+  const guardDeg = named ? guardArcDeg(own, cards, body.name) : null;
   const def: BodyDef = {
     id, name: body.name, role, hpClass,
     hp: data.number(`hp_${sizeClass}` as SettingName) * share,
