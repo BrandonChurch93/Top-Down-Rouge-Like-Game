@@ -683,7 +683,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     },
     // To a stand's place it walks: its own gait where it does not back off (l.304).
     stride: (state, ctx, fight, body) => ((marksmanOwn(fight).pace ?? kitFor(state, ctx).walkLs) * body.slowMult) / ctx.data.stepHz,
-    helpers(state, ctx, fight, body, behaviour, count) {
+    plain(state, ctx, fight, body, next) {
+      if (next === 'rest' || next === 'opening') return false;
+      plainInstead(state, ctx, fight, body);
+      return true;
+    },
+    helpers(state, ctx, fight, body, behaviour, count, at) {
       // "Helpers: none" (l.304): the cap leaves room for none of the kit's; a signature's come in at the
       // ring wall behind it, under the cap.
       const kit = kitFor(state, ctx);
@@ -691,7 +696,15 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       let live = 0;
       for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
       const u = unitOf(angleTo(state.rider.pos, body.pos, marksmanOwn(fight).aim));
-      for (let room = Math.min(count, kit.helperCap - live); room > 0; room--) {
+      let room = Math.min(count, kit.helperCap - live);
+      if (at) {
+        for (const mark of at) {
+          if (room <= 0) break;
+          if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;
+        }
+        return;
+      }
+      for (; room > 0; room--) {
         frame.helper(state, ctx, fight, behaviour, { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r });
       }
     },

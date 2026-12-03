@@ -1,0 +1,90 @@
+start 04:44:38 AM MT, Thu Dec 03 2026; free / and /dev/shm: 1281495040   91701248 
+twin_link2 a4ffa8cc9089045e5bc251271d1c1eb98e5303ed31b269fd56da78ec0015974c; clone_skip1 096caa0ec4d372087dfaf3c48a8ece50141d49d7a89056c1d085049cdfb7399c; gitff9 03c72aae57d05309f78f2cd3c1221d45fdfb620ce4b1fac3caf85873efe55952
+## job 1, a: the good plan (4 rows: one clone file with two twins), DRYRUN then real
+plan /dev/shm/pab109/a/plan.tsv: 4 rows; already linked 0; to link 4; blocks to free 57,344 B (plan says 57,344 B for them)
+DRYRUN=1: nothing changed
+RESULT 1a DRYRUN: exit 0; nothing changed yes
+plan /dev/shm/pab109/a/plan.tsv: 4 rows; already linked 0; to link 4; blocks to free 57,344 B (plan says 57,344 B for them)
+linked 4 twin(s); blocks freed 57,344 B; free on the file system 91,598,848 -> 91,656,192 B (+57,344)
+RESULT 1a real: exit 0; twins now the clone's inode: yyyy; clone inode, size, mtime, mode before '123990 20000 1796119200 644;123991 10 1796119200 644;123992 9000 1796119200 644;' after '123990 20000 1796119200 644;123991 10 1796119200 644;123992 9000 1796119200 644;' (link counts now 3 2 2 ); clone bytes same yes; temp names left 0
+plan /dev/shm/pab109/a/plan.tsv: 4 rows; already linked 4; to link 0; blocks to free 0 B (plan says 0 B for them)
+linked 0 twin(s); blocks freed 0 B; free on the file system 91,656,192 -> 91,656,192 B (+0)
+RESULT 1f second run: exit 0; nothing changed yes
+## job 1, controls: each is the good plan with one row made wrong; the tool must stop before any change
+plan /dev/shm/pab109/b/plan.tsv: 4 rows; already linked 0; to link 3; blocks to free 36,864 B (plan says 36,864 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 3: twin differs from the plan; the two differ
+RESULT 1b: exit 3; nothing changed yes
+plan /dev/shm/pab109/c/plan.tsv: 4 rows; already linked 0; to link 3; blocks to free 45,056 B (plan says 45,056 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 5: twin has 2 links
+RESULT 1c: exit 3; nothing changed yes
+plan /dev/shm/pab109/d/plan.tsv: 5 rows; already linked 0; to link 4; blocks to free 57,344 B (plan says 57,344 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 6: twin on a closed path
+RESULT 1d: exit 3; nothing changed yes
+plan /dev/shm/pab109/e/plan.tsv: 4 rows; already linked 0; to link 3; blocks to free 53,248 B (plan says 53,248 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 4: clone file differs from the plan; the two differ
+RESULT 1e: exit 3; nothing changed yes
+plan /dev/shm/pab109/g/plan.tsv: 4 rows; already linked 0; to link 3; blocks to free 53,248 B (plan says 53,248 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 4: [Errno 2] No such file or directory: '/dev/shm/pab109/g/r6/clean/s.txt'
+RESULT 1g: exit 3; nothing changed yes
+plan /dev/shm/pab109/h/plan.tsv: 5 rows; already linked 0; to link 4; blocks to free 57,344 B (plan says 57,344 B for them)
+STOP: 1 disagreement(s) between the plan and the disk; nothing changed
+  line 6: twin path not allowed
+RESULT 1h: exit 3; nothing changed yes
+## job 2, a: a clean repo, DRYRUN
+warning: in the working copy of 'tests/eol.txt', LF will be replaced by CRLF the next time Git touches it
+prefixes: src/, tests/; repo /dev/shm/pab109/j2a/clone; DRYRUN=1: nothing will be written
+entries under the prefixes: 0 already skip-worktree; 7 taken: 7 working files equal, 0 already gone, 0 differ
+working files to remove: 7, 39 B, 28,672 B on disk
+DRYRUN=1: nothing written
+RESULT 2a DRYRUN: exit 0; index same yes; working files same yes; blobs 8 -> 8
+## job 2, b: an edited file: stop, nothing written
+prefixes: src/, tests/; repo /dev/shm/pab109/j2a/clone; real run
+entries under the prefixes: 0 already skip-worktree; 7 taken: 6 working files equal, 0 already gone, 1 differ
+working files to remove: 6, 34 B, 24,576 B on disk
+STOP: 1 working file(s) differ from their index entry; nothing written
+  src/sub/c.js: raw blob id 91811b73e71a, entry a1a845744dc5; with attributes (hash-object --path) 91811b73e71a
+RESULT 2b: exit 4; index same yes; working files same yes
+## job 2, c: the file under eol=crlf as git checkout would write it (CRLF): stop, nothing written
+prefixes: src/, tests/; repo /dev/shm/pab109/j2a/clone; real run
+entries under the prefixes: 0 already skip-worktree; 7 taken: 6 working files equal, 0 already gone, 1 differ
+working files to remove: 6, 32 B, 24,576 B on disk
+STOP: 1 working file(s) differ from their index entry; nothing written
+  tests/eol.txt: raw blob id 6d2fdd34c350, entry b663d15dc92b; with attributes (hash-object --path) b663d15dc92b = entry
+RESULT 2c: exit 4; index same yes; working files same yes; git hash-object --no-filters of it = the tool's raw id yes (both differ from the entry)
+## job 2, d: refused prefixes
+RESULT 2d '': exit 2; STOP: prefix '' empty; nothing read or written; index same yes
+RESULT 2d 'src': exit 2; STOP: prefix 'src' does not end with "/"; nothing read or written; index same yes
+RESULT 2d 'src//': exit 2; STOP: prefix 'src//' holds "//"; nothing read or written; index same yes
+RESULT 2d '/src/': exit 2; STOP: prefix '/src/' starts with "/"; nothing read or written; index same yes
+RESULT 2d 'src/../tests/': exit 2; STOP: prefix 'src/../tests/' holds ".."; nothing read or written; index same yes
+RESULT 2d 'references/': exit 2; STOP: prefix 'references/' holds one of root's four folders; nothing read or written; index same yes
+RESULT 2d 'references/drafts/round-6/': exit 2; STOP: prefix 'references/drafts/round-6/' is one of root's four folders; nothing read or written; index same yes
+RESULT 2d 'references/kit/parts/x/': exit 2; STOP: prefix 'references/kit/parts/x/' lies under one of root's four folders; nothing read or written; index same yes
+RESULT 2d 'research/': exit 2; STOP: prefix 'research/' holds one of root's four folders; nothing read or written; index same yes
+## job 2, e: the real run: clean files, one already gone, an untracked file beside them, the eol=crlf file with the blob's own (LF) bytes
+prefixes: src/, tests/; repo /dev/shm/pab109/j2a/clone; real run
+entries under the prefixes: 0 already skip-worktree; 7 taken: 6 working files equal, 1 already gone, 0 differ
+working files to remove: 6, 34 B, 24,576 B on disk
+removed 6 working file(s), 24,576 B on disk; folders left empty and removed 2; skip-worktree set on 7 entries; free 90,181,632 -> 90,206,208 B (+24,576)
+RESULT 2e: exit 0; files left under src/ tests/: 'src/untracked.tmp '; folders left: 'src '; status(-uno) '' untracked '?? src/untracked.tmp;' diff --cached lines 0 marks  7 S ; other files untouched: plain/x.txt x v1 top.md top v1; blobs 8 -> 8; object files 40 -> 40; HEAD = origin yes
+## job 2, f: a second run
+prefixes: src/, tests/; repo /dev/shm/pab109/j2a/clone; real run
+entries under the prefixes: 7 already skip-worktree; 0 taken: 0 working files equal, 0 already gone, 0 differ
+working files to remove: 0, 0 B, 0 B on disk
+nothing to do
+RESULT 2f: exit 0; index same yes; working files same yes
+## job 2, g: gitff9.py with GITFF_SKIP=src/:tests/ over an incoming change, add and delete under them, and one outside
+skip list: research/round7/, references/approved/, src/, tests/ (2 from GITFF_SKIP)
+incoming: 1 commit(s), 5 path(s): A 2, D 1, M 2
+to write: 1 file(s), 0 B held in the store, 1 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 3 file(s), 0 B held, 3 not held; skipped working files to remove: 0 (0 B)
+to delete: 1 path(s), 0 working file(s) (0 B); floor 60000000 B, free on / 1281114112 B
+written 1 file(s) 5 B; skipped 3 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 1
+fast-forwarded 4251064 -> aadcb2b (origin/main); blobs fetched one by one: 1; index differs from HEAD outside root's folders on 0 path(s)
+RESULT 2g: exit 0; HEAD = origin yes; under src/ tests/ written: 'src/untracked.tmp '; src/a.js index = new yes; src/new.js in index 1 tests/t3.txt 1 src/sub/d.js 0; plain/x.txt 'x v3'; status(-uno) '' untracked '?? src/untracked.tmp;' diff --cached lines 0 marks  8 S 
+end 04:44:46 AM MT; free / and /dev/shm: 1281032192   90095616 

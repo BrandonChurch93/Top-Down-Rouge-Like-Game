@@ -596,8 +596,75 @@ describe('the Warlord\'s loop (l.481, l.483)', () => {
   });
 
   // What waits (work/reports/boss_roles_builder.md): each is a line of the plan this role cannot play yet.
-  it.todo('hangs back at Slow, keeping its distance from the rider (l.477): waits for the data to name warlord.keep_L');
-  it.todo('guards inside the banner\'s radius take warlord.banner_guard_share less damage, not while it is open (l.477, l.483): waits for the data to name the radius and for CONTRACT 3 (Enemy.takenMult)');
-  it.todo('a hasted guard moves one speed step faster (l.502): waits for CONTRACT 3 (the rally\'s link)');
-  it.todo('guards keep their distance and hold their attacks in the Warlord\'s tells, one guard attack at a time (l.485): waits for CONTRACT 3 (Enemy.holdAttackUntil)');
+  it('hangs back at Slow in its rest, keeping warlord.keep_L from the rider (l.477)', () => {
+    const f = fixture();
+    untilPhase(f, 'rest');
+    const keep = n(f, 'warlord.keep_L');
+    // The Warlord in the ring's middle, where no wall holds its step, and the rider at half that length from it.
+    const ring = f.fight.ring!;
+    f.body.pos = { x: ring.x, y: ring.y };
+    const u = { x: 1, y: 0 };
+    rideTo(f, { x: f.body.pos.x + (u.x * keep) / 2, y: f.body.pos.y + (u.y * keep) / 2 });
+    const far = () => Math.hypot(f.body.pos.x - f.state.rider.pos.x, f.body.pos.y - f.state.rider.pos.y);
+    const before = far();
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    const stride = slow(f) / f.data.stepHz;
+    // It steps straight away from him, a stride of Slow.
+    expect(far() - before).toBeCloseTo(stride, 9);
+    expect(f.body.pos.y).toBe(ring.y);
+    // A rider farther than that length: it stands.
+    rideTo(f, { x: f.body.pos.x + u.x * keep * 2, y: f.body.pos.y + u.y * keep * 2 });
+    const stood = { ...f.body.pos };
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(f.body.pos).toEqual(stood);
+  });
+
+  it('guards inside warlord.banner_radius_L of the planted banner take the damage less warlord.banner_guard_share; a guard farther off, and every guard in the Warlord\'s opening, takes it whole (l.477, l.483; Enemy.takenMult)', () => {
+    const f = fixture();
+    until(f, () => own(f).guards.length > 1, 'the first guards');
+    const o = own(f);
+    expect(o.planted).toBe(true);
+    const guards = o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    const radius = n(f, 'warlord.banner_radius_L');
+    const [near, off] = guards;
+    near!.pos = { x: o.banner.x + radius / 2, y: o.banner.y };
+    off!.pos = { x: o.banner.x + radius * 2, y: o.banner.y };
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(near!.takenMult).toBe(1 - n(f, 'warlord.banner_guard_share'));
+    expect(off!.takenMult).toBeUndefined();
+    // "The guards' glow fades while it leans" (l.483).
+    untilPhase(f, 'opening');
+    near!.pos = { x: o.banner.x + radius / 2, y: o.banner.y };
+    tick(f);
+    expect(o.phase).toBe('opening');
+    expect(near!.takenMult).toBeUndefined();
+    // The Warlord dies: nothing of it stays on a guard.
+    untilPhase(f, 'rest');
+    near!.pos = { x: o.banner.x + radius / 2, y: o.banner.y };
+    tick(f);
+    if (o.planted) expect(near!.takenMult).toBe(1 - n(f, 'warlord.banner_guard_share'));
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(guards.every((g) => g.takenMult === undefined && g.holdAttackUntil === undefined)).toBe(true);
+  });
+
+  it('guards begin no attack in the Warlord\'s own tells: each living guard holds to the tell\'s end, and the hold is taken off after it (l.485; Enemy.holdAttackUntil)', () => {
+    const f = fixture();
+    until(f, () => own(f).guards.length > 0, 'the first guards');
+    const o = own(f);
+    const guards = () => o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    untilPhase(f, 'rest');
+    tick(f);
+    expect(guards().every((g) => g.holdAttackUntil === undefined)).toBe(true);
+    untilPhase(f, 'tell', 'roar');
+    expect(guards().length).toBeGreaterThan(0);
+    expect(guards().every((g) => g.holdAttackUntil === o.until)).toBe(true);
+    until(f, () => o.phase !== 'tell', 'the tell\'s end');
+    expect(guards().every((g) => g.holdAttackUntil === undefined)).toBe(true);
+  });
+
+  it.todo('a hasted guard moves one speed step faster (l.502): the rally\'s link is the enemies\' own bag; the contract has no word by which a boss lays it (CONTRACT 3, E7 (a), words only)');
+  it.todo('guards keep warlord.guard_keep_L from the rider in the Warlord\'s tells, and one guard attacks at a time (l.485): a guard\'s walk and its attacks\' turn are the enemies\' own; no word of the contract');
 });

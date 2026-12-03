@@ -1,0 +1,246 @@
+// The shapes of a mark, laid as the scene's unit shapes (src/contracts/world.ts, WorldSink.add). A card's
+// shape is one of three: a round (a circle, or a ring with its hole), a lane (a capsule) and a wedge (a
+// sector, with or without a hole; a ring with an open gap is a wedge whose safe wedge is the gap).
+//
+// `fill` lays the shape grown by a length as pieces that touch and never lie over one another, so a
+// translucent paint is laid once on every place. `stroke` lays a line of a width inward from the grown
+// outline, as pieces that may lie over one another: it is for paint at full strength only.
+// The offset is the true one, with round corners (GAME-PLAN-settings.md l.132): a hole and a safe wedge
+// shrink by the same length, and one that closes is painted closed.
+import type { WorldShape } from '../../contracts/world';
+
+export type Card =
+  | { readonly kind: 'round'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number }
+  | { readonly kind: 'lane'; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly r: number; readonly square?: boolean }
+  | { readonly kind: 'wedge'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number; readonly dir: number; readonly half: number; readonly ring?: boolean };
+
+/** One unit shape in a colour and a strength that the caller holds. */
+export type Lay = (shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0?: number, p1?: number) => void;
+
+const QUARTER = Math.PI / 4;
+const HALF = Math.PI / 2;
+// A share is laid in steps of this many to a whole, so that two marks of one card share one made shape.
+const SHARE_STEPS = 4096;
+
+/** A share of a radius held between 0 and 1, in the steps the made shapes are kept by. */
+export function share(v: number): number {
+  if (!(v > 0)) return 0;
+  if (v >= 1) return 1;
+  return Math.round(v * SHARE_STEPS) / SHARE_STEPS;
+}
+
+/**
+ * How a wedge grown by `g` is built.
+ * `pie`: no hole is left; the two sides meet at the apex, which is round.
+ * `band`: a hole is left open and each side ends on it with a round corner.
+ * `closing`: the safe wedge is narrower than twice `g` near the apex: it is painted closed there and opens
+ * where it is wide enough.
+ * `round`: the safe wedge closes wholly (GAME-PLAN-settings.md l.132): the shape is painted as a round.
+ */
+export type WedgeBuild = 'pie' | 'band' | 'closing' | 'round';
+
+export function wedgeBuild(card: { r: number; hole: number; half: number }, g: number): WedgeBuild {
+  if (card.half >= Math.PI) return 'round';
+  const open = card.hole - g > 0;
+  if (card.half <= HALF) return open ? 'band' : 'pie';
+  const sin = Math.sin(Math.PI - card.half);
+  if (card.r * sin <= g) return 'round';
+  if (open && card.hole * sin >= g) return 'band';
+  return 'closing';
+}
+
+/** Where along a side of a closing wedge the open part begins: the foot of the grown apex on the side. */
+function closingFrom(half: number, g: number): number {
+  return g / Math.tan(Math.PI - half);
+}
+
+/** The shape grown by `g`, in pieces that do not lie over one another. */
+export function fill(lay: Lay, card: Card, g: number): void {
+  if (card.kind === 'round') {
+    const outer = card.r + g;
+    if (outer <= 0) return;
+    lay('annulus', card.x, card.y, outer, outer, 0, share((card.hole - g) / outer));
+    return;
+  }
+  if (card.kind === 'lane') {
+    const big = card.r + g;
+    if (big <= 0) return;
+    const dx = card.x2 - card.x;
+    const dy = card.y2 - card.y;
+    const len = Math.hypot(dx, dy);
+    const turn = Math.atan2(dy, dx);
+    if (card.square) {
+      // Square ends: the rectangle that holds the grown capsule, so the area that hurts stays inside it.
+      lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len + big * 2, big * 2, turn);
+      return;
+    }
+    if (len > 0) lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len, big * 2, turn);
+    lay('half', card.x2, card.y2, big, big, turn);
+    lay('half', card.x, card.y, big, big, turn + Math.PI);
+    return;
+  }
+  const build = wedgeBuild(card, g);
+  const outer = card.r + g;
+  if (outer <= 0) return;
+  const inner = share((card.hole - g) / outer);
+  if (build === 'round') {
+    lay('annulus', card.x, card.y, outer, outer, 0, inner);
+    return;
+  }
+  lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+  if (!(g > 0)) return;
+  const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  for (const side of [-1, 1] as const) {
+    const e = card.dir + side * card.half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    // The side's normal away from the shape.
+    const nx = Math.cos(e + side * HALF);
+    const ny = Math.sin(e + side * HALF);
+    const mid = (from + card.r) / 2;
+    if (card.r > from) lay('box', card.x + ux * mid + nx * (g / 2), card.y + uy * mid + ny * (g / 2), card.r - from, g, e);
+    // The round corner at the side's far end: a quarter of a disc between the side's line and its normal.
+    lay('sector', card.x + ux * card.r, card.y + uy * card.r, g, g, e + side * QUARTER, QUARTER, 0);
+    // The round corner where the side ends on the hole.
+    if (build === 'band') lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + side * (Math.PI - QUARTER), QUARTER, 0);
+  }
+  if (build === 'pie') {
+    // The round apex: the part of a disc about it between the two normals, behind the shape.
+    const back = HALF - card.half;
+    if (back > 0) lay('sector', card.x, card.y, g, g, card.dir + Math.PI, back, 0);
+    return;
+  }
+  if (build === 'closing') kite(lay, card.x, card.y, card.dir, Math.PI - card.half, g);
+}
+
+/**
+ * The closed part of a safe wedge of the half angle `b` whose apex is at x, y and which opens away from
+ * `dir`: a kite from the apex to the apex grown by `g`, as two triangles on the chord between the feet of
+ * the grown apex on the two sides.
+ */
+function kite(lay: Lay, x: number, y: number, dir: number, b: number, g: number): void {
+  const cx = -Math.cos(dir);
+  const cy = -Math.sin(dir);
+  const chord = 2 * g * Math.cos(b);
+  const near = (g * Math.cos(b) * Math.cos(b)) / Math.sin(b);
+  const far = g * Math.sin(b);
+  lay('tri', x + cx * (near / 2), y + cy * (near / 2), near, chord, dir);
+  lay('tri', x + cx * (near + far / 2), y + cy * (near + far / 2), far, chord, dir + Math.PI);
+}
+
+/** A line of the width `w` inward from the outline of the shape grown by `g`. Its pieces may lie over one another. */
+export function stroke(lay: Lay, card: Card, g: number, w: number): void {
+  if (!(w > 0)) return;
+  if (card.kind === 'round') {
+    roundStroke(lay, card.x, card.y, card.r, card.hole, g, w);
+    return;
+  }
+  if (card.kind === 'lane') {
+    const big = card.r + g;
+    if (big <= 0) return;
+    const dx = card.x2 - card.x;
+    const dy = card.y2 - card.y;
+    const len = Math.hypot(dx, dy);
+    const turn = Math.atan2(dy, dx);
+    const inner = share((big - w) / big);
+    if (card.square) {
+      const ux = Math.cos(turn);
+      const uy = Math.sin(turn);
+      const mx = (card.x + card.x2) / 2;
+      const my = (card.y + card.y2) / 2;
+      const off = big - w / 2;
+      const along = len / 2 + off;
+      for (const side of [-1, 1]) {
+        lay('box', mx - uy * off * side, my + ux * off * side, len + big * 2, w, turn);
+        if (big > w) lay('box', mx + ux * along * side, my + uy * along * side, w, (big - w) * 2, turn);
+      }
+      return;
+    }
+    if (len > 0) {
+      const nx = -dy / len;
+      const ny = dx / len;
+      const off = big - w / 2;
+      for (const side of [-1, 1]) lay('box', (card.x + card.x2) / 2 + nx * off * side, (card.y + card.y2) / 2 + ny * off * side, len, w, turn);
+    }
+    lay('sector', card.x2, card.y2, big, big, turn, HALF, inner);
+    lay('sector', card.x, card.y, big, big, turn + Math.PI, HALF, inner);
+    return;
+  }
+  const build = wedgeBuild(card, g);
+  if (build === 'round') {
+    roundStroke(lay, card.x, card.y, card.r, card.hole, g, w);
+    return;
+  }
+  const outer = card.r + g;
+  if (outer <= 0) return;
+  lay('sector', card.x, card.y, outer, outer, card.dir, card.half, share((outer - w) / outer));
+  const hole = card.hole - g;
+  if (hole > 0) lay('sector', card.x, card.y, hole + w, hole + w, card.dir, card.half, share(hole / (hole + w)));
+  if (!(g > 0)) {
+    // Not grown: the two sides are lines on the card's own sides.
+    for (const side of [-1, 1] as const) {
+      const e = card.dir + side * card.half;
+      const mid = (Math.max(card.hole, 0) + card.r) / 2;
+      const nx = Math.cos(e - side * HALF);
+      const ny = Math.sin(e - side * HALF);
+      lay('box', card.x + Math.cos(e) * mid + nx * (w / 2), card.y + Math.sin(e) * mid + ny * (w / 2), card.r - Math.max(card.hole, 0), w, e);
+    }
+    return;
+  }
+  const corner = share((g - w) / g);
+  const from = build === 'band' ? card.hole : build === 'closing' ? closingFrom(card.half, g) : 0;
+  for (const side of [-1, 1] as const) {
+    const e = card.dir + side * card.half;
+    const ux = Math.cos(e);
+    const uy = Math.sin(e);
+    const nx = Math.cos(e + side * HALF);
+    const ny = Math.sin(e + side * HALF);
+    const mid = (from + card.r) / 2;
+    const off = g - w / 2;
+    if (card.r > from) lay('box', card.x + ux * mid + nx * off, card.y + uy * mid + ny * off, card.r - from, w, e);
+    lay('sector', card.x + ux * card.r, card.y + uy * card.r, g, g, e + side * QUARTER, QUARTER, corner);
+    if (build === 'band') lay('sector', card.x + ux * card.hole, card.y + uy * card.hole, g, g, e + side * (Math.PI - QUARTER), QUARTER, corner);
+  }
+  if (build === 'pie') {
+    const back = HALF - card.half;
+    if (back > 0) lay('sector', card.x, card.y, g, g, card.dir + Math.PI, back, corner);
+  }
+  if (build === 'closing') {
+    // Where the two lines meet at the grown apex: the same kite, as small as the line is wide.
+    const b = Math.PI - card.half;
+    const thin = Math.min(w, g);
+    const at = (g - thin) / Math.sin(b);
+    kite(lay, card.x - Math.cos(card.dir) * at, card.y - Math.sin(card.dir) * at, card.dir, b, thin);
+  }
+}
+
+function roundStroke(lay: Lay, x: number, y: number, r: number, hole: number, g: number, w: number): void {
+  const outer = r + g;
+  if (outer <= 0) return;
+  lay('annulus', x, y, outer, outer, 0, share((outer - w) / outer));
+  const open = hole - g;
+  if (open > 0) lay('annulus', x, y, open + w, open + w, 0, share(open / (open + w)));
+}
+
+// How far a line of straight pieces may lie off its circle, as a share of the line's width.
+const ARC_OFF = 1 / 8;
+const ARC_STEP_MOST = Math.PI / 12;
+
+/**
+ * A piece of a circle as a line of the width `w` whose middle lies at the radius `r`, from the angle `from`
+ * to the angle `to`: straight pieces of the static shape `box`, so a line that moves makes no shape of its
+ * own. The pieces lie over one another at their joints: for paint at full strength only.
+ */
+export function arcLine(lay: Lay, x: number, y: number, r: number, from: number, to: number, w: number): void {
+  const span = to - from;
+  if (!(r > 0) || !(span > 0) || !(w > 0)) return;
+  const tol = Math.min(w * ARC_OFF, r);
+  const step = Math.min(ARC_STEP_MOST, 2 * Math.acos(1 - tol / r));
+  const n = Math.max(1, Math.ceil(span / step));
+  const each = span / n;
+  const len = 2 * (r + w / 2) * Math.sin(each / 2);
+  for (let i = 0; i < n; i++) {
+    const a = from + each * (i + 0.5);
+    lay('box', x + Math.cos(a) * r, y + Math.sin(a) * r, len, w, a + HALF);
+  }
+}

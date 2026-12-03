@@ -1,29 +1,35 @@
-// THE SEAM OF THE LORDS: everything a lord's fight needs that today's contract (src/sim/contract/, before
-// CONTRACT 3) does not carry stands here and nowhere else. Each line names the ask it waits for (the asks are
-// in work/CONTRACT-3-ASKS.md, kept by the mapper; mine are listed in work/reports/lords_builder.md). When
-// CONTRACT 3 lands, this file is the one place that moves: `lordView` becomes fields of BossFight, the owed
-// events become events of the contract, the marks and the props become things of the state.
+// THE SEAM OF THE LORDS: where a lord's fight meets the contract (src/sim/contract/). Before CONTRACT 3 all of
+// what a lord needed and the contract did not carry stood here; with CONTRACT 3 (the asks' rows are named at
+// each line) most of it is the contract's own, written here once, and what the contract still does not carry
+// stays here and nowhere else.
 //
-// What waits here:
-// - the phase of the fight, its count, the break's shield and the dying (asks 1a, 1b): read from the lord's
-//   own bag by `lordView`, for the HUD's notches, its phase indicator and its shield hatch
-//   (ENEMIES-lords.md l.42);
-// - the events `lordPhase` and `lordKilled` (asks 1c, 1d): the contract's SimEvent has neither, so the frame
-//   writes them to the bag's `owed` list, each with its tick; a reader takes them with `owedSince`. The mount
-//   won and the land opened ride on `lordKilled` and stand in `lordView(...).won` once victory is locked
-//   (ENEMIES-lords.md l.43 "First win unlocks the listed cosmetic mount and the next land"). Whether the win
-//   is the first is the save's to know, not the fight's;
-// - the gate's direction (ask 1g): `lordView(...).gate`, an angle of the state's ground;
-// - neutral marks (asks 2b, 2c): an entry circle of a helper "is non-damaging" (l.41) and takes no danger
-//   fill (l.32). A Hazard has a damage class and is read by the rider as a danger, so a neutral mark is not a
-//   hazard: it stands in the bag's `marks`;
-// - props that block (ask 1h): V3's upright pikes "block but do not hurt". The contract gives a fight no
-//   solid of its own, so the pikes stand in the bag's `props` for the picture and BLOCK NOTHING (NOT DONE);
-// - a helper held outside its window (ask 1e): the frame holds it by `stunUntil` (frame.ts, holdHelper);
-// - the field's clearing of solid props (addendum 009; the lead's two mails of Dec 3, 2026, 3:06 and 3:08 AM
-//   MT; ASKS rev 21): `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]` is the field agent's and comes
-//   with CONTRACT 3 or 3B. Until the contract names it the frame reaches it through `clearSolids` below, and
-//   a field that has no such call clears nothing.
+// ON THE CONTRACT NOW, written by `shows` and `owe` below and by the frame:
+// - the phase of the fight and how many it has (B1: BossFight.phase, phases), its role (B7: 'lord', on the
+//   fight, on bossWarning and on ringLocked) and its pose (B11: the step's word);
+// - the events `lordPhase` and `lordKilled` (B3) and the state's record of a victory (B4:
+//   state.stats.lordKilled: the mount won and the land opened; ENEMIES-lords.md l.43 "First win unlocks the
+//   listed cosmetic mount and the next land"). Whether the win is the first is the save's to know;
+// - the gate's side (B6: BossRing.gate, from the warning's first tick);
+// - the end of the ring (V9: ringFell, once) and the moments of the frame and of the cards (V3: bossBeat);
+// - props that block (S1): V3's upright pikes are barriers of the field (frame.ts, standProp), where the
+//   field has `raise`;
+// - the field's clearing of solid props at the lock (addendum 009: FieldModule.clearSolids?), read guarded:
+//   a field that has no such call clears nothing;
+// - the shove's way out of his body (R12: RiderModule.shoveWay?), read guarded in frame.ts.
+//
+// WHAT STILL WAITS HERE:
+// - the stages 'break' and 'dying' (B2): behind the switch LORD_WRITES_BREAK_AND_DYING_STAGES, off, with its
+//   reason at the switch;
+// - the shield (the break's, l.38 and l.42, and a card's own, the manager's ruling C.3): the contract has no
+//   field for it. A reader outside tells it from the contract alone: after the lock, the lord's body is not
+//   targetable and the pose is not 'dying'. `lordView(...).shield` says the same (tests: contract3.test.ts);
+// - the notches' health, the card under way, the neutral marks and the props for the picture: `lordView`;
+// - neutral marks: an entry circle of a helper "is non-damaging" (l.41) and takes no danger fill (l.32).
+//   They stand in the bag's `marks`. Contract 3 has a hazard that hurts nobody (H6: Hazard.effect 'none');
+//   the move of the marks onto it is NOT DONE;
+// - a helper held outside its window: the frame holds it by `stunUntil` (frame.ts, holdHelper). Contract 3
+//   has Enemy.holdAttackUntil (E7); no rule of src/sim/enemies/ reads it yet, so the move is NOT DONE;
+// - the events with their ticks, for a reader that came after the tick: the bag's `owed` list (`owedSince`).
 import type { BossFight, Ctx, DataId, Shape, Solid, State, Tick } from '../../contract/index';
 import { gateAngle } from './geometry';
 import { gateHealth, lordKit } from './numbers';
@@ -48,8 +54,18 @@ export type LordProp = {
   shape: Shape;
   from: number;
   until: number;
-  /** True when the plan makes it solid. Nothing reads this today: the prop blocks nothing (ask 1h). */
+  /** True when the plan makes it solid: the frame then lays it with the field (frame.ts `standProp`). */
   solid: boolean;
+  /**
+   * Contract 3 (S1): the id of the barrier the field laid for a solid prop (field.raise). Absent where the
+   * prop is not solid or the field has no `raise`: the prop then stands for the picture and blocks nothing.
+   */
+  barrier?: number;
+  /**
+   * The moment said (contract 3, V3: bossBeat) when the prop is taken off, at its card's end or by a gate, a
+   * death or a Rise again alike, so that a reader who began a thing at its rise always hears its end.
+   */
+  sinks?: string;
 };
 
 /** An event the contract does not have yet, with the tick it happened on. */
@@ -58,21 +74,76 @@ export type LordOwed =
   | { type: 'lordKilled'; tick: number; fight: number; card: string; land: number; mount: string | null; opensLand: number | null };
 
 /**
- * The field's clearing, as the lead's mail of 3:08 AM MT writes it: every solid prop of which any part lies
- * within `r` of (x, y) stops blocking for the rest of the level; the field keeps which and gives back the ones
- * it cleared by this call, in id order.
+ * Ask the field to clear the solid props within `r` of a place; what it cleared (contract 3,
+ * `FieldModule.clearSolids?`; kit/addenda/009-a-lords-ring.md). None where the field has no such call.
  */
-export type ClearSolids = (state: State, ctx: Ctx, x: number, y: number, r: number) => Solid[];
-
-/** Ask the field to clear the solid props within `r` of a place; what it cleared. None where the field has no such call. */
 export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[] {
-  const field = ctx.modules.field as { clearSolids?: ClearSolids };
-  return field.clearSolids ? field.clearSolids(state, ctx, x, y, r) : [];
+  return ctx.modules.field.clearSolids?.(state, ctx, x, y, r) ?? [];
 }
 
-/** The frame's one way to write an owed event. */
-export function owe(own: LordOwn, event: LordOwed): void {
+/**
+ * The frame's one way to say a gate reached or victory locked. Contract 3 (B3, B4): the event of the contract
+ * is sent on that tick, and at a victory the same three values are kept in `state.stats.lordKilled`, "so that
+ * Results, the mount won and the save's receipt read the state and not a past event". The bag's `owed` list
+ * keeps each with its tick as before (`owedSince`), for a reader that came after the tick.
+ */
+export function owe(state: State, ctx: Ctx, own: LordOwn, event: LordOwed): void {
   own.owed.push(event);
+  if (event.type === 'lordPhase') {
+    ctx.emit({ type: 'lordPhase', fight: event.fight, card: event.card, phase: event.phase });
+    return;
+  }
+  ctx.emit({ type: 'lordKilled', fight: event.fight, card: event.card, land: event.land, mount: event.mount, opensLand: event.opensLand });
+  state.stats.lordKilled = { card: event.card, mount: event.mount, opensLand: event.opensLand };
+}
+
+/** Contract 3 (B7): the role word of a lord's fight, on the fight and on its bossWarning and ringLocked. */
+export const LORD_ROLE = 'lord';
+
+/**
+ * Contract 3 (B2): `BossStage` has 'break' and 'dying' for a lord. The frame writes them behind this switch.
+ * OFF TODAY, A QUESTION TO THE LEAD (work/reports/lords_builder.md, "LORD C3"): on the tree of trial t24 the
+ * readers outside this folder read `stage === 'fight'` alone for "the fight is on" (src/ui/binders/boss_bar.ts
+ * l.24, src/ui/flow.ts l.27 and l.74, src/ui/edge-marker.ts l.19 and l.109, src/scenes/level/model.ts l.267,
+ * src/sim/field/index.ts l.597), so with it on the bar and the ring's mark would go for the two seconds of a
+ * break and through the death. Off, the stage stays 'fight' through both and a reader tells the break and the
+ * dying by `BossFight.pose` ('break', 'dying'), which is written either way.
+ */
+export const LORD_WRITES_BREAK_AND_DYING_STAGES: boolean = false;
+
+/**
+ * Contract 3 (B11): "the role's pose, a named word for the scene, so that it need not read `own` ... a lord's
+ * are his steps (approach, tell, strike, recovery, rest, break, dying)".
+ * PICK (types.ts, BossFight.pose, lists no word for a lord's entrance or for his wait): the entrance is
+ * 'entry', the word phase 1's roles gave theirs; the wait for an old mark to drain (l.33) is 'rest', which is
+ * what he shows. To undo: other words here.
+ */
+const POSE: Record<LordOwn['step'], string> = {
+  warning: 'entry',
+  approach: 'approach',
+  tell: 'tell',
+  strike: 'strike',
+  recovery: 'recovery',
+  rest: 'rest',
+  wait: 'rest',
+  break: 'break',
+  dying: 'dying',
+};
+
+/**
+ * Contract 3 (B1, B2, B7, B11): what the fight says of itself outside the bag, written by the frame at the end
+ * of each of its steps: the phase and how many there are (the bar's notches read `phases`), the role, the pose.
+ */
+export function shows(data: SimData, fight: BossFight): void {
+  if (fight.own['kind'] !== 'lord') return;
+  const own = fight.own as LordOwn;
+  fight.phase = own.phase;
+  fight.phases = lordKit(data, own.land).phases;
+  fight.role = LORD_ROLE;
+  fight.pose = POSE[own.step];
+  if (LORD_WRITES_BREAK_AND_DYING_STAGES && fight.stage !== 'warning' && fight.stage !== 'dead') {
+    fight.stage = own.step === 'break' ? 'break' : own.step === 'dying' ? 'dying' : 'fight';
+  }
 }
 
 /** What a reader outside the lords may know of a lord's fight today. */

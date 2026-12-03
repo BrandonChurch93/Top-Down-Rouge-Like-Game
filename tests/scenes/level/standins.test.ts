@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { levels } from '../../../src/data/index';
+import { LAND_STAND_INS } from '../../../src/scenes/level/lands';
 import { STAND_INS, standInsMarkdown } from '../../../src/scenes/level/standins';
 import { STAND_IN_FLAG_COLOUR as TEST_SCENE_FLAG } from '../../../src/scenes/test/standins';
 import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
@@ -22,7 +24,10 @@ describe('the stand-ins of a level\'s scene', () => {
     const ids = STAND_INS.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const s of STAND_INS) {
-      expect(s.id).toMatch(/^level(\.[a-z]+)+$/);
+      // Words in small letters; a land's floor ends in the land's own code of the data.
+      const land = LAND_STAND_INS.includes(s) ? s.id.slice(s.id.lastIndexOf('.') + 1) : '';
+      if (land !== '') expect(levels.some((l) => l.code === land), s.id).toBe(true);
+      expect(land === '' ? s.id : s.id.slice(0, -land.length - 1)).toMatch(/^level(\.[a-z]+)+$/);
       expect(s.what.trim().length).toBeGreaterThan(0);
       expect(s.endsWhen.trim().length).toBeGreaterThan(0);
       expect(`${s.what}${s.endsWhen}`).not.toMatch(/[|\n]/);
