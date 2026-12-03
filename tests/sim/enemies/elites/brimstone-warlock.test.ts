@@ -1,0 +1,41 @@
+// Brimstone Warlock (game-plan/ENEMIES-elites.md l.394): one test a card. It reads, it lays its tell, it hurts where
+// the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
+// numbers, read by their keys.
+import { describe, expect, it } from 'vitest';
+import { half, prove } from './bed';
+
+describe('Brimstone Warlock (ENEMIES-elites.md l.394)', () => {
+  it('Tri-Orb Barrage: three shots, one after another, each its own Hit', () => {
+    prove({
+      heading: 'Tri-Orb Barrage, Brimstone Warlock',
+      rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
+      marks: 1,
+      hits: (n) => [{ x: half(n('travel_L')), y: 0 }],
+      misses: (n) => [{ x: 0, y: half(n('travel_L')) }],
+      after: (bed, seen, n) => {
+        expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'shot']);
+        expect(seen.laid.every((l) => l.group === 0 && l.cls === 'Hit')).toBe(true);
+        expect(seen.laid.map((l) => l.liveAt - l.at)).toEqual([bed.ctx.ticks(n('tell_s')), bed.ctx.ticks(n('tell2_s')), bed.ctx.ticks(n('tell3_s'))]);
+        // The next orb's tell starts the card's gap after the launch; the recovery counts from the third launch.
+        expect(seen.laid[1]!.at - seen.laid[0]!.liveAt).toBe(bed.ctx.ticks(n('gap_s')));
+        expect(seen.laid[2]!.at - seen.laid[1]!.liveAt).toBe(bed.ctx.ticks(n('gap_s')));
+        expect(seen.end - seen.laid[2]!.liveAt).toBe(bed.ctx.ticks(n('recovery_s')));
+      },
+    });
+  });
+  it('Cinder Muster: a neutral circle a child, then the births through the host', () => {
+    prove({
+      heading: 'Cinder Muster, Brimstone Warlock',
+      rider: (n) => ({ x: n('range_L'), y: 0 }),
+      marks: 3,
+      after: (bed, seen, n) => {
+        expect(n('batch')).toBe(3);
+        expect(bed.children.length).toBe(n('batch'));
+        expect(bed.bag().adds.length).toBe(n('batch'));
+        // Every child stands on a marked site, no nearer the rider than the card's clearance.
+        for (const c of bed.children) expect(Math.hypot(c.pos.x - bed.state.rider.pos.x, c.pos.y - bed.state.rider.pos.y)).toBeGreaterThanOrEqual(n('clear_L'));
+        expect(seen.laid.every((l) => l.form === 'mark')).toBe(true);
+      },
+    });
+  });
+});
