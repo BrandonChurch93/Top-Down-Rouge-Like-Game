@@ -134,6 +134,8 @@ export class SceneModel {
    */
   private riderHitAt = -1;
   private riderHitAngle = 0;
+  /** The tick at which the safety his last hit began ends (R63); -1 where he was never hit. */
+  private riderHitSafeUntil = -1;
   private riderFaced: 1 | -1 | 0 = 0;
   private riderTurnedAt = -1;
   /** The tick of his turn before that one; -1 while he has turned once or never (kit/REQUESTS.md R22). */
@@ -253,6 +255,7 @@ export class SceneModel {
     this.riderFlashUntil = 0;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
+    this.riderHitSafeUntil = -1;
     this.riderFaced = 0;
     this.riderTurnedAt = -1;
     this.riderTurnedBefore = -1;
@@ -512,6 +515,16 @@ export class SceneModel {
         const ax = by ? r.x - by.pos.x : 0;
         const ay = by ? r.y - by.pos.y : 0;
         this.riderHitAt = e.tick;
+        // The end of the safety this hit began (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md
+        // rule 7: the hurt's outline lasts "to the end of the safety which that hit starts"): the rules write
+        // it on the rider at the landing (src/sim/rider/index.ts, `rider.safetyUntil = tick + ...`, by
+        // safety_after_hit_s or lord_hit_grace_s) and send the event in that tick, so it is read here, once,
+        // and kept: a safety another rule lays later (a revive's, an overlay's) does not move it.
+        // PICK (kit/addenda/012-sizes-and-lengths.md rule 7; src/sim/contract/events.ts, riderHit, holds no
+        // such tick): the scene reads the state's timer at the tick it is told of the hit and does not work
+        // the two settings out again. A need of the contract, if this is ever wrong by a tick: the tick on
+        // the event. To undo: one line.
+        this.riderHitSafeUntil = state.rider.safetyUntil;
         this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : state.rider.facing > 0 ? Math.PI : 0;
         // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
         this.jolt(riderHitShakeL(this.shakeBy, e.class));
@@ -1096,7 +1109,11 @@ export class SceneModel {
     if (this.riderHitAt >= 0) {
       r.hitAt = this.riderHitAt;
       r.angle = this.riderHitAngle;
+      r.endAt = this.riderHitSafeUntil;
     }
+    // The player's option, said to his painter (R63): while Reduce Motion is on, in every picture, so that
+    // the hurt's outline holds one strength and the jolt is the setting's own; the scene draws neither.
+    if (this.reduceMotion) r.flags |= FLAG.reduceMotion;
     // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
     // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
     if (this.riderTurnedAt >= 0 && !this.reduceMotion) {

@@ -140,9 +140,11 @@ describe('the picture seam of a level\'s scene', () => {
     // The hit flash is the painter's: the scene lays nothing for it.
     expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
     // The bits a painter reads are the scene's own: every bit src/world/ names is the scene's bit of that
-    // name (the veteran's, R46, is the scene's and the contract's from SCENE 18; src/world/ takes it up next).
+    // name (the veteran's, R46, and Reduce Motion's, R63, are the scene's and the contract's; src/world/
+    // takes each up when its painter reads it).
+    const NOT_YET_OF_THE_WORLD: readonly string[] = ['veteran', 'reduceMotion'] satisfies (keyof typeof FLAG)[];
     expect({ ...FLAG }).toMatchObject({ ...WORLD_FLAG });
-    expect(Object.keys(FLAG).filter((k) => !(k in WORLD_FLAG)).every((k) => k === 'veteran')).toBe(true);
+    expect(Object.keys(FLAG).filter((k) => !(k in WORLD_FLAG)).every((k) => NOT_YET_OF_THE_WORLD.includes(k))).toBe(true);
     // No two bits are one.
     expect(new Set(Object.values(FLAG)).size).toBe(Object.keys(FLAG).length);
   });

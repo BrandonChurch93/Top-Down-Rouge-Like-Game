@@ -46,6 +46,13 @@ export interface WorldFlags {
    * value too (that file is not the scene's): the scene sets the bit from this rev on.
    */
   readonly veteran?: 2048;
+  /**
+   * Reduce Motion is on (kit/REQUESTS.md R63; kit/addenda/012-sizes-and-lengths.md rule 7, "With Reduce Motion
+   * on it holds one strength from its start to its end"; game-plan/GAME-PLAN-settings.md l.97): on the rider's
+   * item, in every picture drawn while the player's option is on, hit or not. Optional only until `FLAG` of
+   * src/world/index.ts carries the value too (that file is not the scene's): the scene sets the bit from this rev on.
+   */
+  readonly reduceMotion?: 4096;
 }
 
 /**

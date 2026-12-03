@@ -35,6 +35,8 @@ export const FLAG = {
   leaving: 1024,
   /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
   veteran: 2048,
+  /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
+  reduceMotion: 4096,
 } as const satisfies WorldFlags;
 
 /**
@@ -93,6 +95,11 @@ export interface DrawItem {
   brokenAt: number | undefined;
   /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
   liveAt: number | undefined;
+  /**
+   * kinds hazard, warning, shot and shape: the tick the mark ends. kind rider (kit/REQUESTS.md R63): the tick
+   * at which the safety his last hit began ends, the rules' `rider.safetyUntil` as that hit set it; absent
+   * where he was never hit. It comes and goes with `hitAt`.
+   */
   endAt: number | undefined;
   /** kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19). */
   state: string | undefined;
