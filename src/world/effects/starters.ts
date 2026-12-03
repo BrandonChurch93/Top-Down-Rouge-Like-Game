@@ -8,7 +8,7 @@
 // (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { EffectSettings, FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
 export const LANCE_PART = 'fx-lance';
@@ -54,9 +54,10 @@ export const LANCE = {
  * far end (the middle of the capsule's round end); size = the lane's HALF width; t = the share of the thrust's
  * life. `laneWidthL`: the lane's whole width the pieces were painted for (the setting part.json names). The
  * point's foremost paint lies on the capsule's foremost point when the thrust is out: the picture is as long
- * as the hit and no longer. The light is narrower than the lane (part.json's PICK): a lance is thin.
+ * as the hit and no longer. The burst at the point is as wide as the lane (part.json's PICK, take 2); the
+ * streak behind it is thinner: a lance is thin.
  */
-export function lanceThrust(book: FrameBook, settings: () => EffectSettings, laneWidthL: number): WorldPainter {
+export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
@@ -65,7 +66,7 @@ export function lanceThrust(book: FrameBook, settings: () => EffectSettings, lan
     const tip = book(`${LANCE_PART}/thrust-tip`), body = book(`${LANCE_PART}/thrust-body`), after = book(`${LANCE_PART}/after`);
     if (!tip || !body || !after) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = (item.size * 2) / laneWidthL;
     const rot = Math.atan2(dy, dx);
     const ux = dx / lane, uy = dy / lane;
@@ -107,12 +108,12 @@ export const FLAIL = {
  * afterimages lie anticlockwise of it on its circle; the ball itself turns with its chain, as a thing hung on
  * one. It is iron, not light: `vfx_brightness_pct` dims the afterimages only.
  */
-export function flailBall(book: FrameBook, settings: () => EffectSettings, ballRadiusL: number): WorldPainter {
+export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(ballRadiusL > 0)) return;
     const ball = book(`${FLAIL_PART}/ball`), chain = book(`${FLAIL_PART}/chain`);
     if (!ball || !chain) return;
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / ballRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const reach = Math.hypot(dx, dy);

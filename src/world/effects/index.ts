@@ -6,12 +6,12 @@
 // The rows of the seam they answer (src/scenes/level/model.ts, onEvent): kind `spark`, look '' for a weapon's
 // hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form.
 import * as world from '../index';
-import type { WorldKind, WorldPainter } from '../../contracts/world';
+import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
-import type { EffectSettings, FrameBook } from './steel';
+import type { DeathFacts, EffectSettings, FrameBook } from './steel';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 
@@ -56,7 +56,7 @@ export function arcsOfTheData(): number[] {
  */
 export function bigDeathSpray(book?: FrameBook): WorldPainter {
   const pack = book ?? (world as Sheets).frameInfo;
-  return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL());
+  return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL(), STONE);
 }
 
 /**
@@ -118,19 +118,44 @@ export function greatswordPainter(book: FrameBook): WorldPainter {
 }
 
 let current: EffectSettings = settingsAtStart();
+const shareOfPct = (pct: number): number => { const share = pct / PER_CENT; return share < 0 ? 0 : share > 1 ? 1 : share; };
 /**
- * The player's choice of `blood_effects` and `vfx_brightness_pct` (in hundredths, as the setting is written).
- * The seam's sink hands a painter the graphics quality only, so whoever holds the player's settings says them
- * here until the sink carries them (asked for kit/REQUESTS.md). A picture drawn after the call shows them.
+ * The player's choice of `blood_effects` and `vfx_brightness_pct` (in hundredths, as the setting is written),
+ * said here by whoever holds the player's settings while the seam's sink does not carry them. Since
+ * kit/REQUESTS.md R14 the sink does (`sink.blood`, `sink.brightnessPct`, src/contracts/world.ts l.179 to
+ * l.184): what the sink says is read first, and this is what stands where the sink says nothing.
  */
 export function setEffects(blood: boolean, brightnessPct: number): void {
   // The setting's own range (GAME-PLAN-settings.md l.34) is kept where the player sets it; here only a share.
-  const share = brightnessPct / PER_CENT;
-  current = { blood, brightness: share < 0 ? 0 : share > 1 ? 1 : share };
+  current = { blood, brightness: shareOfPct(brightnessPct) };
 }
-/** The settings the painters read now. */
-export function effects(): EffectSettings {
-  return current;
+/**
+ * The settings a painter reads for the picture it lays into `sink`: the sink's own word of each (R14), each
+ * for itself; where the sink has none, what `setEffects` said last; where nobody said anything, the plan's
+ * start (src/data/settings.json).
+ */
+export function effects(sink?: Pick<WorldSink, 'blood' | 'brightnessPct'>): EffectSettings {
+  if (!sink || (sink.blood === undefined && sink.brightnessPct === undefined)) return current;
+  return {
+    blood: sink.blood ?? current.blood,
+    brightness: sink.brightnessPct !== undefined ? shareOfPct(sink.brightnessPct) : current.brightness,
+  };
+}
+
+/**
+ * The bodies of stone: they throw grit, never blood, whatever the setting (kit/REQUESTS.md R16 gives a burst
+ * its body's id of the data).
+ * PICK (game-plan/ENEMIES-rosters.md l.52 "grey carved-stone hound", l.38 the Giant Gargoyle Hound's "mossy
+ * stone body", l.100 the Rookery Gargoyle's "grey stone winged beast"; the plan names no field for what a body
+ * is made of, and the bodies' painter asked grit for the hound, Dec 3, 2026, 3:08 AM MT): the gargoyles of the
+ * land of the look sample, by their ids of the data.
+ */
+export const STONE: ReadonlySet<string> = new Set([
+  'enemy_la1_gargoyle_hound', 'enemy_la1_giant_gargoyle_hound', 'enemy_la1_rookery_gargoyle', 'enemy_la1_battlement_gargoyle',
+]);
+/** What a death's painter is told of the bodies. */
+export function deathFacts(): DeathFacts {
+  return { dry: STONE, upToL: packedUpToL() };
 }
 
 /** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
@@ -148,7 +173,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL()));
+  paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
   return 3;

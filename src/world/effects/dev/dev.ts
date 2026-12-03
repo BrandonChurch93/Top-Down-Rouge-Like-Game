@@ -18,6 +18,7 @@
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
+import type { SettingName } from '../../../data/index';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
@@ -29,7 +30,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -83,7 +84,13 @@ const row = new Container();
 const BOAR = PAINTED[0]!;
 /** A key of another painter's body laid under a big body's spray: its PNG, its pixels a L and its foot in it. */
 type UnderKey = { url: string; pxPerL: number; ax: number; ay: number };
-type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: number; body?: boolean; facing?: 1 | -1 };
+/**
+ * `way`: the way of the blow as a share of a turn (0: to the right of the picture, a quarter: down it), with
+ * the page's own dark dot where the knight who dealt it stands; `look` and `form`: the dead body's, as the
+ * scene's burst names them (kit/REQUESTS.md R15, R16); `radius`: the setting of the body's radius, where it is
+ * not a regular's (a thin ring of it is drawn: the body is its own painter's).
+ */
+type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: number; body?: boolean; facing?: 1 | -1; way?: number; look?: string; form?: string; radius?: SettingName };
 /**
  * One figure of the Greatsword's sheet: a cut of the data's shape at a share of its life. `cut`: 1 or 2 of the
  * pair (BALANCE-weapons.md l.124), 3 the evolved cut all the way round. `rank`: 0 to 4, or -1 for the evolved
@@ -196,7 +203,7 @@ const effectsDev = {
    */
   async strip(moments: StripMoment[], px: number, zoom: number, ground: number, under?: UnderKey): Promise<{ url: string; width: number; height: number; laid: string[][]; riseL: number }> {
     /** The page's own: the room a figure gets, in L, and where its feet stand in it; a big body gets more. */
-    const roomy = moments.some((m) => m.what === 'big');
+    const roomy = moments.some((m) => m.what === 'big' || m.radius !== undefined);
     const CELL_W = roomy ? 2.4 : 1.6, CELL_H = roomy ? 2.0 : 1.5, FOOT = roomy ? 0.8 : 0.72;
     // the key of another painter's body under a big body's spray (a file of its branch, given by the caller):
     // its texture, and how far over its foot the middle of what is painted lies
@@ -226,7 +233,7 @@ const effectsDev = {
     const boar = regularBody(BOAR.id, BOAR.part);
     const boarPainter = regularPainter(boar, frameInfo);
     const painters: Record<StripMoment['what'], WorldPainter> = {
-      death: steelDeath(frameInfo, effects, r), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
+      death: steelDeath(frameInfo, effects, r, deathFacts()), hit: hitSpark(frameInfo, effects, r), guard: guardSpark(frameInfo, effects, r),
       big: bigDeathSpray(frameInfo),
     };
     const laid: string[][] = [];
@@ -251,7 +258,15 @@ const effectsDev = {
         },
       };
       const x = (i + 0.5) * CELL_W, y = FOOT * CELL_H;
-      const base = { id: m.id, x, y, x2: 0, y2: 0, size2: 0, angle: 0, arc: 0, facing: 1, value: 1, flags: 0 } as const;
+      const way = (m.way ?? 0) * Math.PI * 2;
+      const base = { id: m.id, x, y, x2: 0, y2: 0, size2: 0, angle: way, arc: 0, facing: 1, value: 1, flags: 0 } as const;
+      const bodyL = m.radius ? settingNumber(m.radius) : r;
+      if (m.way !== undefined) {
+        // the page's own mark of where the knight stands: the blow goes from him to the body
+        const far = bodyL + r * 2;
+        row.addChild(new Graphics().circle((x - Math.cos(way) * far) * px, (y - Math.sin(way) * far) * px, r * 0.35 * px).fill({ color: 0x1a1a1a, alpha: 0.8 }));
+      }
+      if (m.what === 'death' && m.radius) row.addChild(new Graphics().circle(x * px, y * px, bodyL * px).stroke({ width: 1, color: 0x000000, alpha: 0.35 }));
       if (m.body) {
         // the body under the effect: dying by its own painter at the same share of the scene's death, or
         // standing where the moment is a hit
@@ -277,7 +292,7 @@ const effectsDev = {
       const item = m.what === 'big'
         ? { ...base, y: y - riseL, kind: 'enemy', look: 'enemy_la1_giant_boar_raider', form: 'giant', size: settingNumber('enemy_giant_body_radius_L'), t: m.t, facing: m.facing ?? 1 }
         : m.what === 'death'
-        ? { ...base, kind: 'burst', look: 'regular', form: '', size: r, t: m.t }
+        ? { ...base, kind: 'burst', look: m.look ?? BOAR.id, form: m.form ?? 'regular', size: bodyL, t: m.t }
         : { ...base, kind: 'spark', look: m.what === 'guard' ? GUARD : '', form: '', size: settingNumber('pickup_collect_radius_L'), t: m.t };
       painters[m.what](item as WorldItem, sink);
       laid.push(names);

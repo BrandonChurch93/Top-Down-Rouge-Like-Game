@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
 import { ANY, lookFor } from '../../../src/world/index';
-import { GUARD, PACK, effects, installEffects, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { GUARD, PACK, STONE, deathFacts, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
 import part from '../../../assets-src/fx-steel/part.json';
@@ -150,6 +150,147 @@ describe('the sparks', () => {
     hitSpark(every, on, paintedForL())(item({ kind: 'spark', t: 0.3 }), full.sink);
     hitSpark(every, () => ({ blood: true, brightness: 0.25 }), paintedForL())(item({ kind: 'spark', t: 0.3 }), dim.sink);
     full.laid.forEach((l, i) => expect(dim.laid[i]!.alpha).toBeCloseTo(l.alpha * 0.25, 9));
+  });
+});
+
+describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
+  const death = steelDeath(every, on, paintedForL(), deathFacts());
+  const TURN = Math.PI * 2;
+  /** The spray thrown the blow's way: the last piece of blood laid (whole at first, flown apart after). */
+  const main = (l: Laid[]): Laid => l.filter((x) => /blood-[12]$/.test(x.frame)).at(-1)!;
+
+  it('throws the spray to the side the blow went, and what flies off the body the blow\'s way', () => {
+    const right = sink(), left = sink(), still = sink();
+    death(item({ t: 0.5, angle: 0 }), right.sink);
+    death(item({ t: 0.5, angle: Math.PI }), left.sink);
+    death(item({ t: 0, angle: 0 }), still.sink);
+    expect(main(right.laid).sx).toBeGreaterThan(0);
+    expect(main(left.laid).sx).toBeLessThan(0);
+    const at = (l: Laid[], piece: string): Laid => l.find((x) => x.frame.endsWith(piece))!;
+    for (const piece of ['shards', 'spark-3']) {
+      expect(at(right.laid, piece).x, piece).toBeGreaterThan(3);
+      expect(at(left.laid, piece).x, piece).toBeLessThan(3);
+      expect(at(right.laid, piece).x - 3, piece).toBeCloseTo(3 - at(left.laid, piece).x, 9);
+    }
+    // nothing is thrown at the tick of the blow, and the dust stays at the feet
+    expect(at(still.laid, 'shards').x).toBe(3);
+    expect(at(right.laid, 'dust-2').x).toBe(3);
+    // no farther than the look says, in radii of the body
+    expect(at(right.laid, 'spark-3').x - 3).toBeLessThanOrEqual(paintedForL() * LOOK.throwBy);
+  });
+
+  it('stands the spray up for a blow up the screen and lays it flat for a blow down it', () => {
+    const up = sink(), flat = sink(), down = sink();
+    death(item({ t: 0.2, angle: -TURN / 8 }), up.sink);
+    death(item({ t: 0.2, angle: 0 }), flat.sink);
+    death(item({ t: 0.2, angle: TURN / 8 }), down.sink);
+    // the piece is not mirrored (the blow goes right): turned against the clock is more upright
+    expect(main(up.laid).rot).toBeLessThan(main(flat.laid).rot);
+    expect(main(flat.laid).rot).toBeLessThan(main(down.laid).rot);
+    expect(main(flat.laid).rot - main(up.laid).rot).toBeCloseTo(Math.sin(TURN / 8) * LOOK.blowLean * TURN, 9);
+  });
+
+  it('takes the side from the body\'s id where the blow names none', () => {
+    const sides = new Set<boolean>();
+    for (let id = 1; id <= 12; id++) {
+      const s = sink();
+      death(item({ t: 0.2, id, angle: Math.PI / 2 }), s.sink);
+      sides.add(main(s.laid).sx > 0);
+      const none = sink();
+      death(item({ t: 0.2, id, angle: Number.NaN }), none.sink);
+      expect(none.laid.every((l) => Number.isFinite(l.x) && Number.isFinite(l.y) && Number.isFinite(l.rot))).toBe(true);
+    }
+    expect(sides.size).toBe(2);
+  });
+
+  it('a body of stone throws grit and never blood, with blood on', () => {
+    for (const look of STONE) {
+      for (const t of SHARES) {
+        const s = sink();
+        death(item({ t, look }), s.sink);
+        expect(names(s.laid).some((n) => n.startsWith('blood')), `${look} at ${t}`).toBe(false);
+        if (t > 0 && t < 1) expect(names(s.laid).includes('grit'), `${look} at ${t}`).toBe(true);
+      }
+    }
+    const boar = sink();
+    death(item({ t: 0.2, look: 'enemy_la1_boar_raider' }), boar.sink);
+    expect(names(boar.laid).some((n) => n.startsWith('blood'))).toBe(true);
+  });
+
+  it('an elite\'s death is larger by its radius and lays no second spray towards the knight', () => {
+    const regular = sink(), elite = sink();
+    const big = settingNumber('enemy_elite_body_radius_L');
+    death(item({ t: 0.1, form: 'regular' }), regular.sink);
+    for (const form of ['elite', 'namedElite']) {
+      const s = sink();
+      death(item({ t: 0.1, form, size: big }), s.sink);
+      expect(names(s.laid).filter((n) => n === 'blood-1').length, form).toBe(1);
+      expect(main(s.laid).sx, form).toBeGreaterThan(0);
+    }
+    death(item({ t: 0.1, form: 'elite', size: big }), elite.sink);
+    expect(names(regular.laid).filter((n) => n === 'blood-1').length).toBe(2);
+    expect(Math.abs(main(elite.laid).sx)).toBeCloseTo(Math.abs(main(regular.laid).sx) * (big / paintedForL()), 9);
+  });
+
+  it('a giant\'s, a lord\'s and a part\'s lays the blow alone, no piece larger than the pack holds pixels for', () => {
+    const giant = settingNumber('enemy_giant_body_radius_L');
+    const elite = sink();
+    death(item({ t: 0.1, form: 'elite', size: packedUpToL() }), elite.sink);
+    const flashOf = (l: Laid[]): number => Math.abs(l.find((x) => x.frame.endsWith('spark-1'))!.sx);
+    for (const form of ['giant', 'boss', 'part']) {
+      for (const t of SHARES) {
+        const s = sink();
+        death(item({ t, form, size: giant }), s.sink);
+        expect(names(s.laid).some((n) => n.startsWith('blood') || n === 'grit'), `${form} at ${t}`).toBe(false);
+      }
+      const s = sink();
+      death(item({ t: 0.1, form, size: giant }), s.sink);
+      expect(names(s.laid)).toEqual(expect.arrayContaining(['dust-1', 'shards', 'spark-1']));
+      expect(giant).toBeGreaterThan(packedUpToL());
+      expect(flashOf(s.laid), form).toBeCloseTo(flashOf(elite.laid), 9);
+    }
+  });
+
+  it('a hit\'s embers fly the blow\'s way and its heart stays on the chest', () => {
+    const a = sink(), b = sink();
+    hitSpark(every, on, paintedForL())(item({ kind: 'spark', look: '', t: 0.5, angle: 0 }), a.sink);
+    hitSpark(every, on, paintedForL())(item({ kind: 'spark', look: '', t: 0.5, angle: Math.PI / 2 }), b.sink);
+    expect(a.laid[0]!.x).toBe(3);
+    expect(b.laid[0]!.x).toBe(3);
+    expect(a.laid[1]!.x).toBeGreaterThan(3);
+    expect(b.laid[1]!.y).toBeGreaterThan(a.laid[1]!.y);
+  });
+});
+
+describe('the player\'s two settings on the sink (kit/REQUESTS.md R14)', () => {
+  it('reads each from the sink for itself, and what was said last where the sink says nothing', () => {
+    const start = settingsAtStart();
+    expect(effects({})).toEqual(start);
+    expect(effects({ blood: !start.blood })).toEqual({ blood: !start.blood, brightness: start.brightness });
+    expect(effects({ brightnessPct: 50 })).toEqual({ blood: start.blood, brightness: 0.5 });
+    expect(effects({ blood: false, brightnessPct: 1000 })).toEqual({ blood: false, brightness: 1 });
+    expect(effects({ brightnessPct: -5 }).brightness).toBe(0);
+    setEffects(false, 25);
+    expect(effects({})).toEqual({ blood: false, brightness: 0.25 });
+    expect(effects({ blood: true })).toEqual({ blood: true, brightness: 0.25 });
+    setEffects(start.blood, start.brightness * 100);
+    expect(effects()).toEqual(start);
+  });
+
+  it('a painter lays what its own sink says: one picture with blood, the next without', () => {
+    const death = steelDeath(every, effects, paintedForL(), deathFacts());
+    const a = sink(), b = sink(), c = sink();
+    death(item({ t: 0.2 }), { ...a.sink, blood: true, brightnessPct: 100 });
+    death(item({ t: 0.2 }), { ...b.sink, blood: false, brightnessPct: 100 });
+    death(item({ t: 0.2 }), { ...c.sink, blood: false, brightnessPct: 50 });
+    expect(names(a.laid).some((n) => n.startsWith('blood'))).toBe(true);
+    expect(names(b.laid).some((n) => n.startsWith('blood'))).toBe(false);
+    expect(names(b.laid).includes('grit')).toBe(true);
+    b.laid.forEach((l, i) => expect(c.laid[i]!.alpha).toBeCloseTo(l.add ? l.alpha * 0.5 : l.alpha, 9));
+    const spark = sink(), dim = sink();
+    hitSpark(every, effects, paintedForL())(item({ kind: 'spark', t: 0.3 }), { ...spark.sink, brightnessPct: 100 });
+    hitSpark(every, effects, paintedForL())(item({ kind: 'spark', t: 0.3 }), { ...dim.sink, brightnessPct: 25 });
+    spark.laid.forEach((l, i) => expect(dim.laid[i]!.alpha).toBeCloseTo(l.alpha * 0.25, 9));
   });
 });
 

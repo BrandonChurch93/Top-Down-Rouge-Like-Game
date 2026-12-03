@@ -92,6 +92,9 @@ async function open(name) {
   return { context, page, outside, errors, width, height, loaded };
 }
 
+/** The ways of a blow shown, as shares of a turn, and the share of the death they are shown at: the page's own choice. */
+const WAYS = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875];
+const WAY_AT = 0.3;
 try {
   mkdirSync(at(OUT), { recursive: true });
   if (a.strips) {
@@ -105,6 +108,14 @@ try {
       hit: { blood: true, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
       guard: { blood: true, moments: SHARES.map((t) => ({ what: 'guard', t, id: 3, body: true })) },
       'hit-half-bright': { blood: true, brightness: 50, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
+      // R15: one moment of a death, the blow from eight ways (the dark dot: where the knight stands)
+      'death-ways-blood-on': { blood: true, moments: WAYS.map((way) => ({ what: 'death', t: WAY_AT, id: 7, body: true, way })) },
+      'death-ways-blood-off': { blood: false, moments: WAYS.map((way) => ({ what: 'death', t: WAY_AT, id: 7, body: true, way })) },
+      'hit-ways': { blood: true, moments: WAYS.map((way) => ({ what: 'hit', t: WAY_AT, id: 3, body: true, way })) },
+      // R16: a body of stone with blood on; an elite's death; the blow that kills a giant (its spray comes after its keys)
+      'death-stone-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, look: 'enemy_la1_gargoyle_hound' })) },
+      'death-elite-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, form: 'elite', radius: 'enemy_elite_body_radius_L' })) },
+      'death-giant-blow': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, form: 'giant', look: 'enemy_la1_giant_boar_raider', radius: 'enemy_giant_body_radius_L' })) },
       'giant-spray-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
       'giant-spray-blood-off': { blood: false, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
       'giant-spray-facing-left': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5, facing: -1 })) },

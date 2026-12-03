@@ -9,7 +9,7 @@
 // a weapon's shape yet (CONTRACT 3's `state.shapes`, granted for SCENE 18): until it does the painters are
 // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { EffectSettings, FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
 export const FIREBALL_PART = 'fx-fireball';
@@ -81,13 +81,13 @@ export const FIREBALL = {
  * the circle of the rules when it is whole (cut.py measures the painted radius) and thins from there; the
  * dying ring lies on that circle.
  */
-export function fireballBlast(book: FrameBook, settings: () => EffectSettings, radiusL: number): WorldPainter {
+export function fireballBlast(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const blast = book(`${FIREBALL_PART}/blast`), embers = book(`${FIREBALL_PART}/embers`);
     if (!blast || !embers) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const rot = turnOf(item.x, item.y);
     const rise = t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt));
@@ -105,12 +105,12 @@ export function fireballBlast(book: FrameBook, settings: () => EffectSettings, r
  * blast it will make; t = the share of the lob. The ball is drawn above its place by the lob's height (a
  * half sine of t): a thing thrown high, seen from above. `radiusL` as the blast's.
  */
-export function fireballFlight(book: FrameBook, settings: () => EffectSettings, radiusL: number): WorldPainter {
+export function fireballFlight(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const ball = book(`${FIREBALL_PART}/ball`);
     if (!ball) return;
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const rot = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : item.angle;
@@ -141,7 +141,7 @@ export const HORN = {
  * they were laid for (the setting part.json names). The piece of the nearest angle is laid, made wider or
  * narrower by what is left, so the frost fills the cone of the rules and no more.
  */
-export function hornGust(book: FrameBook, settings: () => EffectSettings, angles: readonly number[], lengthL: number): WorldPainter {
+export function hornGust(book: FrameBook, settings: SettingsOf, angles: readonly number[], lengthL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(item.arc > 0) || !(lengthL > 0) || angles.length === 0) return;
     const whole = (item.arc * 2 * HALF_TURN_DEG) / Math.PI;
@@ -150,7 +150,7 @@ export function hornGust(book: FrameBook, settings: () => EffectSettings, angles
     const gust = book(`${HORN_PART}/gust-${deg}`), after = book(`${HORN_PART}/after-${deg}`);
     if (!gust || !after) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / lengthL;
     const wide = Math.tan(item.arc) / Math.tan((deg * Math.PI) / HALF_TURN_DEG / 2);
     const late = clamp01((t - HORN.fadeFrom) / (1 - HORN.fadeFrom));
@@ -175,12 +175,12 @@ export const BULWARK = {
  * of the wave's life. `radiusL`: the radius the ring was laid for (the setting part.json names). The ring's
  * crisp rim lies on the front; its streaks point inward and its middle is empty: the knight stays clear.
  */
-export function bulwarkWave(book: FrameBook, settings: () => EffectSettings, radiusL: number): WorldPainter {
+export function bulwarkWave(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const wave = book(`${BULWARK_PART}/wave`);
     if (!wave) return;
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const late = clamp01((clamp01(item.t) - BULWARK.fadeFrom) / (1 - BULWARK.fadeFrom));
     twice(sink, `${BULWARK_PART}/wave`, wave, item.x, item.y, wave.wL * k, wave.hL * k, 0, (1 - late * (1 - BULWARK.fadeTo)) * brightness, BULWARK.body, BULWARK.glow);
@@ -208,13 +208,13 @@ export const BELL = {
  * above, as the approved FX5-1 shows it); the strike is the round of light on the ground, on the circle of
  * the rules.
  */
-export function bellBolt(book: FrameBook, settings: () => EffectSettings, radiusL: number): WorldPainter {
+export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const bolt = book(`${BELL_PART}/bolt`), strike = book(`${BELL_PART}/strike`);
     if (!bolt || !strike) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const s = k * (BELL.from + (BELL.to - BELL.from) * t);
     twice(sink, `${BELL_PART}/strike`, strike, item.x, item.y, strike.wL * s, strike.hL * s, turnOf(item.x, item.y), (1 - clamp01((t - BELL.fadeFrom) / (1 - BELL.fadeFrom))) * brightness, BELL.body, BELL.glow);
@@ -242,12 +242,12 @@ export const CENSER = {
  * turns once. It turns by `sink.now`, the tick of the rules. The thin golden rim lies on the circle of the
  * rules; the middle is empty: the knight and what is at his side stay clear.
  */
-export function censerSmoke(book: FrameBook, settings: () => EffectSettings, radiusL: number, turnTicks: number): WorldPainter {
+export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const smoke = book(`${CENSER_PART}/smoke`);
     if (!smoke) return;
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const fresh = 1 - clamp01(item.t);
     const alpha = (CENSER.rest + (CENSER.pulse - CENSER.rest) * fresh * fresh) * brightness;
@@ -279,7 +279,7 @@ export const CURSE = {
  * painted so that they end on the struck body, every other one upside down; they show one after the other as
  * the vine grows; the strike is laid on the struck body when the vine arrives.
  */
-export function curseVine(book: FrameBook, settings: () => EffectSettings, rangeL: number): WorldPainter {
+export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const reach = Math.hypot(dx, dy);
@@ -287,7 +287,7 @@ export function curseVine(book: FrameBook, settings: () => EffectSettings, range
     const vine = book(`${CURSE_PART}/vine`), strike = book(`${CURSE_PART}/strike`);
     if (!vine || !strike) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const rot = Math.atan2(dy, dx);
     const ux = dx / reach, uy = dy / reach;
     const late = clamp01((t - CURSE.fadeFrom) / (1 - CURSE.fadeFrom));

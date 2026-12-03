@@ -125,4 +125,16 @@ describe('the spray at the end of a big body\'s death', () => {
     joined(every)(item({ t: 0.5 }), k.sink);
     expect(k.laid.length).toBeGreaterThan(0);
   });
+  it('a giant of stone crumbles to grit and never to blood, with blood on (the look its painter hands over)', () => {
+    const stone = new Set(['enemy_la1_giant_gargoyle_hound']);
+    for (const t of [0, 0.3, 0.6, 0.9]) {
+      const k = sink();
+      bigDeathSpray(every, on, unit, packedUpToL(), stone)(item({ t, look: 'enemy_la1_giant_gargoyle_hound' }), k.sink);
+      expect(k.laid.some((l) => l.frame.startsWith('blood')), `at ${t}`).toBe(false);
+      expect(k.laid.some((l) => l.frame === 'grit'), `at ${t}`).toBe(true);
+      const boar = sink();
+      bigDeathSpray(every, on, unit, packedUpToL(), stone)(item({ t }), boar.sink);
+      expect(boar.laid.some((l) => l.frame.startsWith('blood')), `the boar at ${t}`).toBe(true);
+    }
+  });
 });
