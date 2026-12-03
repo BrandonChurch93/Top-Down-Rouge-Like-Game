@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, CONFIG, loadData, numbersIn } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
-import { readViews, ViewError } from '../lib/views.mjs';
+import { readViews, readBossHelperCaps, ViewError } from '../lib/views.mjs';
 import { readEnemyAttacks } from '../lib/attacks.mjs';
 import { dropAddresses } from '../lib/util.mjs';
 
@@ -19,7 +19,7 @@ const planLine = (file, n) => fs.readFileSync(path.join(ROOT, file), 'utf8').spl
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the one made over the enemy cards (lib/attacks.mjs).
-const { enemyAttacks: attacks, ...viewsOfThePlan } = views;
+const { enemyAttacks: attacks, bossHelperCaps: helperCaps, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -269,7 +269,7 @@ test('views: the tactical roll, the touch stick, the level of the boss chest and
 
 test('views: two places of the plan that a row says agree must hold the same value, or the build fails', () => {
   const planDir = path.dirname(CONFIG.plan.door);
-  const pairs = Object.entries(prov.prose.values).filter(([, p]) => p.agreesWith);
+  const pairs = Object.entries(prov.prose.values).filter(([, p]) => p.agreesWith && !p.agreesWith.startsWith('setting:'));
   assert.ok(pairs.length > 0);
   for (const [name, p] of pairs) assert.deepEqual(views.prose[name].value, views.prose[p.agreesWith].value, name);
   const [name, p] = pairs[0];
@@ -381,4 +381,75 @@ test('enemy attacks: every card gives the names its row lists, each a number of 
   const gone = [...lines]; gone[at] = gone[at].replace(h, `${h} of no plan`);
   assert.throws(() => run(cards, gone.join('\n')), /holds no card/);
   assert.throws(() => run(cards, `${text}words\trange_L\tWhen\tAt most 9 L\n`), /the words hold a number/);
+});
+
+test('boss helper caps: the six by role stand on the line that names the setting, the same numbers as the decision record; a number that differs, a role without a boss card or a line that no longer reads so fails the build; the setting is left as it was', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const bossCards = loadData('boss-cards.json');
+  const p = prov.bossHelperCaps, c = helperCaps;
+  const md = byPath.get(p.file), line = md.lines[p.line - 1], row = md.lines[p.agreesWith.line - 1];
+  const got = readBossHelperCaps(byPath, settings, bossCards);
+  assert.deepEqual(got.value, c);
+  assert.deepEqual(got.provenance, p);
+  // the plan's own lines hold what the view gives
+  const list = c.order.map((r) => `${r} ${c.caps[r]}`).join('; ');
+  assert.ok(line.includes(`(\`${c.ofSetting}\`): ${list}.`), `${p.file}:${p.line}`);
+  assert.ok(row.startsWith(`| ${c.record} | `) && row.includes(`(${c.order.map((r) => c.caps[r]).join(', ')})`), `${p.file}:${p.agreesWith.line}`);
+  assert.deepEqual(c.order.map((r) => c.caps[r]), numbersIn(list));
+  assert.deepEqual([...new Set(Object.values(bossCards).flatMap((cards) => Object.values(cards)).map((x) => x.role).filter(Boolean))].sort(), [...c.order].sort());
+  // the setting of the data is one number still, on its own line: the view stands beside it
+  assert.equal(settings[c.ofSetting].kind, 'number');
+  assert.notEqual(`${settingsProv[c.ofSetting].file}:${settingsProv[c.ofSetting].line}`, `${p.file}:${p.line}`);
+  const withLines = (changes) => new Map([...byPath, [p.file, parseMd(md.lines.map((l, i) => changes[i + 1] ?? l).join('\n'))]]);
+  const fails = (changes, words) => assert.throws(() => readBossHelperCaps(withLines(changes), settings, bossCards), (e) => e instanceof ViewError && e.message.includes(words), words);
+  const first = c.order[0], item = `${first} ${c.caps[first]};`;
+  // one place changed and not the other
+  fails({ [p.line]: line.replace(item, `${first} ${c.caps[first] + 1};`) }, `the two lines of ${c.ofSetting} differ`);
+  fails({ [p.agreesWith.line]: row.replace(`(${c.caps[first]}, `, `(${c.caps[first] + 1}, `) }, `the two lines of ${c.ofSetting} differ`);
+  // both changed alike: read, and the new number given
+  const both = readBossHelperCaps(withLines({ [p.line]: line.replace(item, `${first} ${c.caps[first] + 1};`), [p.agreesWith.line]: row.replace(`(${c.caps[first]}, `, `(${c.caps[first] + 1}, `) }), settings, bossCards);
+  assert.equal(both.value.caps[first], c.caps[first] + 1);
+  // a role no boss card has; a role gone; the list gone; the sentence of the stronger form gone; the record no longer named
+  fails({ [p.line]: line.replace(item, `Stranger ${c.caps[first]};`) }, 'are not the roles of the boss cards');
+  fails({ [p.line]: line.replace(`${item} `, ''), [p.agreesWith.line]: row.replace(`(${c.caps[first]}, `, '(') }, 'are not the roles of the boss cards');
+  fails({ [p.line]: line.replace(`(\`${c.ofSetting}\`)`, '(the caps)') }, 'one is needed');
+  fails({ [p.line]: line.replace('A stronger form keeps the same cap.', '') }, 'no longer says');
+  fails({ [p.agreesWith.line]: row.replace(`| ${c.record} |`, '| D999 |') }, 'does not name the decision record');
+  fails({ [p.agreesWith.line]: row.replace('Helpers by role with caps', 'Helpers by role') }, 'one is needed');
+  assert.throws(() => readBossHelperCaps(byPath, {}, bossCards), ViewError);
+});
+
+test('views: a value of a table\'s row is bound to its row, and a row that says it agrees with a setting fails the build when the two numbers differ', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const bound = text.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).filter((cells) => cells[2].includes('<cells>'));
+  const withSetting = bound.filter((cells) => (cells[3] ?? '').startsWith('setting:'));
+  assert.ok(bound.length > withSetting.length && withSetting.length > 0);
+  for (const [view, , pattern, agrees] of bound) {
+    const v = views.prose[view], pp = prov.prose.values[view], line = planLine(pp.file, pp.line);
+    // the words open with the row's first cell, and the line of the record is that row
+    const head = pattern.slice(0, pattern.indexOf('<cells>'));
+    assert.ok(head.startsWith('| ') && line.startsWith(head) && line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
+    assert.equal(v.value, numbersIn(v.raw).at(-1), view);
+    if (agrees) { assert.equal(v.value, settings[agrees.slice('setting:'.length)].value, view); assert.equal(pp.agreesWith, agrees); }
+  }
+  // the same words on another row are not read: the row's name moved away from the number
+  const [view, file, pattern, agrees] = withSetting[0];
+  const pp = prov.prose.values[view], md = byPath.get(pp.file), name = agrees.slice('setting:'.length);
+  const run = (plan, s = settings) => readViews(plan, planDir, s, settingsProv, { path: wherePath, text });
+  const head = pattern.slice(0, pattern.indexOf('<cells>'));
+  const moved = new Map([...byPath, [pp.file, parseMd(md.lines.map((l, i) => (i === pp.line - 1 ? l.replace(head, '| Another body |') : l)).join('\n'))]]);
+  assert.throws(() => run(moved), (e) => e instanceof ViewError && e.message.includes('stand 0 times'));
+  // the setting differs from the row
+  const other = { ...settings, [name]: { ...settings[name], value: settings[name].value / 2 } };
+  assert.throws(() => run(byPath, other), (e) => e instanceof ViewError && e.message.includes(`the setting ${name}`) && e.message.includes('differ in the plan'));
+  // a setting that is no number, or no setting
+  assert.throws(() => run(byPath, { ...settings, [name]: { ...settings[name], kind: 'text' } }), (e) => e instanceof ViewError && e.message.includes('holds one number'));
+  assert.throws(() => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text: text.replace(agrees, 'setting:no_setting_of_the_plan') }), (e) => e instanceof ViewError && e.message.includes('holds one number'));
+  assert.ok(file.endsWith('.md'));
 });
