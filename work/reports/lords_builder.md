@@ -3,6 +3,35 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 17, LORD ON T30, Dec 3, 2026, 9:20 AM MT
+
+THE REV: this file's own commit. Since Rev 16 (f645beea):
+
+1. beb4c637, the merge of origin/main d2f4fe5b (T30 LANDED, the lead's mail of 9:13 AM MT). No conflict.
+   With it agent/lords holds: the reset (614ad8d1, merged by the lead in t30: `resets: fight.reset !==
+   null`; the branch agent/lords-reset has done its work and is not used again), the registry's line
+   (src/sim/index.ts hands `lords` as the boss module, the lead's c62d4245), DV20, the lords of lands 5 to 8
+   as of LORD 5-8 6. Main does not hold LORD PREVIEW f645beea yet (t31, also inside LORD 5-8 8).
+
+2. tests/sim/boss/lords/registry.test.ts, new, 9 tests: `buildModules().boss` is `lords`; level 10 of each
+   of the eight lands, played through `buildModules()` itself with the fights before the lord's marked done
+   and the clock one tick before his, a rider kept alive: the ring locks and the fight that stands is a
+   lord's. Why: the rides of this folder pass `boss: lords` by hand, so none of them saw that the registry
+   handed a lord's fight to nobody (the riders' 96 throws of 7:37 AM MT). FAULT BY HAND (src/sim/index.ts set
+   back to `boss` of ./boss/index in the working tree, put back by git, never committed): 9 of 9 red.
+
+MEASURED ON THIS REV'S TREE (9:14 to 9:20 AM MT, my own machine, niced): tsc --noEmit 0. vitest
+tests/sim/boss, tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 121 files
+passed, 0 failed; 2,081 passed, 10 skipped, 11 todo. The sound rows of the eight lords on main's data: "0
+not said; 0 lines no event can say; 0 waiting" for each of the eight (Vane 27 lines asked, the Warden 27,
+the Baron 28, the Pharaoh 31, the Sovereign 31, the Monarch 31, the Queen 33, the Archon 33). vitest
+tests/sim/integration, tests/sim/contract, tests/sound: 27 files passed, 0 failed; 389 passed, 29 skipped.
+npm run build: exit 0. The whole npm test: NOT run on this tree.
+
+PICKS: 0.
+
+NOT DONE: the 55 cards' reads beside the plan by a second reader.
+
 ## Rev 16, LORD PREVIEW, the registry's trial and the reset's branch, Dec 3, 2026, 8:10 AM MT
 
 THE REV: this file's own commit, on 95e9b783 (LORD MARCH). Three things, the first alone is code of the rev.
