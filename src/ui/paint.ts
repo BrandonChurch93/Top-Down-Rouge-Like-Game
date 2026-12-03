@@ -22,7 +22,7 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
@@ -67,6 +67,61 @@ export interface Kit {
 export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
+/** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
+export interface KitBytes { fetch(address: string): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+const BROWSER: KitBytes = {
+  fetch: async (address) => {
+    const got = await fetch(address);
+    if (!got.ok) throw new Error(`${got.status} ${address}`);
+    return got.blob();
+  },
+  // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
+  picture: async (bytes) => new Texture({ source: new ImageSource({ resource: await createImageBitmap(bytes), alphaMode: 'premultiply-alpha-on-upload' }) }),
+};
+
+/** A loader that keeps the bytes of some files, with what it has fetched and what it keeps, for a test and the ledger. */
+export interface KeptIo extends KitIo { /** How many times each address was fetched. */ fetched(): ReadonlyMap<string, number>; /** The bytes kept, by address. */ kept(): ReadonlyMap<string, number> }
+
+/**
+ * A loader that fetches a file once (O732: after a ride the Main menu's first frame held none of the menus'
+ * pictures while every one of their files was fetched again; MEASURED by the prober, Dec 3, 2026, 54 files,
+ * 7,060,924 bytes, 34.6 s at 1.6 Mbit/s). The packed bytes of a file `keep` names are kept when its picture is
+ * let go, and the picture is made of them again with no network; a file `keep` does not name is fetched and its
+ * bytes dropped once its picture is made (it is never let go, or is fetched again if it is). Letting a picture
+ * go destroys it and closes its bitmap: the unpacked picture leaves memory, the packed file stays.
+ * The canvas's own `Assets.unload` drops the bytes with the picture, so it cannot do this.
+ */
+export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BROWSER): KeptIo {
+  const held = new Map<string, Blob>();
+  const made = new Map<string, Texture>();
+  const fetched = new Map<string, number>();
+  return {
+    load: async (address) => {
+      let packed = held.get(address);
+      if (packed === undefined) {
+        fetched.set(address, (fetched.get(address) ?? 0) + 1);
+        packed = await bytes.fetch(address);
+        if (keep(address)) held.set(address, packed);
+      }
+      const picture = await bytes.picture(packed);
+      made.set(address, picture);
+      return picture;
+    },
+    unload: (address) => {
+      const picture = made.get(address);
+      made.delete(address);
+      if (picture !== undefined && !picture.destroyed) {
+        const bitmap = picture.source.resource as { close?: () => void } | null;
+        picture.destroy(true);
+        bitmap?.close?.();
+      }
+      return Promise.resolve();
+    },
+    fetched: () => fetched,
+    kept: () => new Map([...held].map(([address, packed]) => [address, packed.size])),
+  };
+}
+
 /** A quarter of a full turn, in the canvas's angles. */
 const QUARTER_TURN = Math.PI / 2;
 
@@ -77,7 +132,7 @@ const SHADOW_STEPS = 12;
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? ASSETS : null): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null): Kit {
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -123,6 +178,18 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
   return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch };
+}
+
+/**
+ * A browser's loader for a register: the bytes of the pictures a ride lets go (the register's rows of hold
+ * "menus": every address `heldIn` does not hold in a ride) are kept, so the menus come back with no network.
+ * A register that lets nothing go keeps nothing and is loaded by the canvas's own loader, as before.
+ */
+function browserIo(register: KitRegister): KitIo {
+  const stays = new Set(heldIn(register, 'run'));
+  const goes = addressesOf(register).filter((address) => !stays.has(address));
+  // A browser that cannot make a picture of bytes itself is loaded as before (its menus are fetched again).
+  return goes.length === 0 || typeof createImageBitmap !== 'function' ? ASSETS : keptIo((address) => !stays.has(address));
 }
 
 let committed: Kit | null = null;
