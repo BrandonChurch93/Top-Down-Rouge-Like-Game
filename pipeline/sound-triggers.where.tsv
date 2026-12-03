@@ -74,6 +74,10 @@ trigger		lordKilled	contract3	card
 trigger		bossBeatEnded	contract3	body|moment
 trigger		weaponFired.last	contract3	weapon
 trigger		ringFell	contract3	
+trigger		bossEscaped	contract3	card
+trigger		bossWarning.lord	contract3	card
+trigger		ringLocked.lord	contract3	card
+trigger		hazardEnded.owner	contract3	body|attack
 trigger		app.pause	app	
 trigger		app.resume	app	
 trigger		app.panelOpens	app	
@@ -134,8 +138,8 @@ hand	B002	helpers enter through the wall	enemySpawned.form	helper
 hand	B004	soft shove off a resting boss	riderBumped	boss
 hand	B005	boss dies: hitstop and dust shockwave	bossKilled	*
 hand	B006	Dread form is named: second horn layer	bossWarning.dread	
-hand	B007	Runner: escape bar, last five seconds, one tick	runnerBeat	lastSeconds
-hand	B008	Runner: Sprint burst	runnerBeat	sprint
+hand	B007	Runner: escape bar, last five seconds, one tick	bossBeat	*|lastSeconds
+hand	B008	Runner: Sprint burst	bossBeat	*|sprint
 hand	D001	A phase gate is reached	lordPhase	*|*
 hand	D002	The opening begins: strike now (bosses, giants and lords)	bossOpen	*
 hand	D006	A called helper is removed	enemyBeat	*|helperRemoved
@@ -161,8 +165,8 @@ hand	P014	A tactical item or food drops to the ground	itemDropped	*
 hand	U001	Pause opens and the fight freezes	app.pause	
 hand	U002	Resume: the fight goes on	app.resume	
 hand	U003	A plain notice arrives (in a run, in the menus and on the pack pages)	app.notice	
-hand	U004	Runner bar switches to `Escaping`	runnerBeat	escaping
-hand	U005	Runner escapes: the bar empties	runnerEscaped	*
+hand	U004	Runner bar switches to `Escaping`	bossBeat	*|gate
+hand	U005	Runner escapes: the bar empties	bossEscaped	*
 hand	U006	The Fallen prompt opens on the lethal frame	revivePrompt	
 hand	U007	A run begins: the ride out	runBegins	
 hand	U008	Focus moves to another control	app.focusMove	
@@ -234,7 +238,7 @@ hand	A065	Stable: stall at night (bed under the music)	app.screen	stable
 hand	S017	Warning drum beat (two beats, at 1.0 s and 2.0 s; before a boss, a giant and a lord)	bossWarning	*
 hand	S018	Boss fight music (one track for every boss of every land)	ringLocked	*
 hand	S019	Stinger: a boss is beaten and the ring opens	bossKilled	*
-hand	S020	Lord fight music (one track for the eight lords)	lordRingLocked	*
+hand	S020	Lord fight music (one track for the eight lords)	ringLocked.lord	*
 hand	S022	Stinger: the land is cleared (`Level clear` after a lord)	lordKilled	*
 hand	S023	Victory: the level is cleared and the panel arrives	runEnded	clear
 hand	S024	Victory screen music	app.screen	victory
@@ -269,7 +273,7 @@ weaponBeat	W018	Pyre of Kings: the second ring	weaponFired	second
 weaponBeat	W019	Frost Horn: the horn and the gust	weaponFired	fire
 weaponBeat	W020	Horn of the Long Winter: the wide freezing blast	weaponFired	fire
 weaponBeat	W021	Rime Glaive: the throw	weaponFired	fire
-weaponBeat	W022	Rime Glaive: the blade spins out and back	weaponFired	loop
+weaponBeat	W022	Rime Glaive: the blade spins out and back	weaponFired	fire
 weaponBeat	W023	Rime Glaive: the catch	weaponFired	catch
 weaponBeat	W024	Winter's Crescent: two glaives, front and back	weaponFired	fire
 weaponBeat	W025	Iron Bulwark: the shockwave	weaponFired	fire
@@ -295,14 +299,14 @@ weaponBeat	W045	Storm Falcons: the strike	weaponFired	land
 weaponBeat	W046	Storm Eagles: the dive calls lightning	weaponFired	land
 weaponBeat	W048	Censer: the smoke burns	weaponFired	burn
 weaponBeat	W050	Saint's Ray: the beam appears	weaponFired	fire
-weaponBeat	W051	Saint's Ray: the beam sweeps round the rider	weaponFired	loop
+weaponBeat	W051	Saint's Ray: the beam sweeps round the rider	weaponFired	fire
 weaponBeat	W052	Saint's Ray: the beam goes out	weaponFired	end
 weaponBeat	W053	Eye of Dawn: two beams appear	weaponFired	fire
 weaponBeat	W054	Blight Curse: the curse is cast and strikes	weaponFired	fire
 weaponBeat	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	weaponFired	jump
 weaponBeat	W056	Pestilence: a cursed foe dies and bursts into a new curse	weaponFired	burst
 weaponBeat	W057	Plague Mire: a pool opens	weaponFired	fire
-weaponBeat	W058	Plague Mire: the pools seethe	weaponFired	loop
+weaponBeat	W058	Plague Mire: the pools seethe	weaponFired	fire
 weaponBeat	W059	Plague Mire: a pool closes	weaponFired	end
 weaponBeat	W060	Drowned Fen: the pools spread and join	weaponFired	fire
 weaponBeat	W072	Unbroken Charge: the lance lands and the shield answers	weaponFired	couchedThrust
@@ -316,9 +320,17 @@ weaponBeat	W079	Comet Flail: the burning comet passes	weaponFired	pass
 weaponCarried	W008	Spiked Flail: the chain turns	weaponCarried	
 weaponCarried	W043	Storm Falcons: the birds circle	weaponCarried	
 weaponCarried	W047	Censer: the smoke round the knight	weaponCarried	
-status	W065	Steel hit: Bleed takes hold	statusLaid	Bleed
-status	W066	Fire hit: Burn takes hold	statusLaid	Burn
-status	W067	Frost hit: Chill takes hold	statusLaid	Chill
-status	W068	A foe Freezes	statusLaid	Freeze
-status	W069	Storm hit: Shock is set, then spent on the next hit	statusLaid	Shock
-status	W071	Blight hit: Rot takes hold	statusLaid	Rot
+status	W065	Steel hit: Bleed takes hold	statusLaid	bleed
+status	W066	Fire hit: Burn takes hold	statusLaid	burn
+status	W067	Frost hit: Chill takes hold	statusLaid	chill
+status	W068	A foe Freezes	statusLaid	freeze
+status	W069	Storm hit: Shock is set, then spent on the next hit	statusLaid	shock
+status	W071	Blight hit: Rot takes hold	statusLaid	rot
+beatAsked	L075	Elder Briar Witch: Hex-Cross Root Glyph	enemyBeat	glyph
+beatAsked	L076	Alpha Dire Wolf: Briar Snag catches	enemyBeat	snag
+beat	L078	Huntsman of the Glade: Glamour copy steps (thread-snap)	enemyBeat	copyStep
+beat	L079	Chime Caller: planted chime-staff is broken	enemyBeat	staffBroken
+beatAsked	L080	Chime Caller: Harmonic Cadence refresh pulse	enemyBeat	cadence
+beat	D078	D7 Pillars of the Last Door: the pillars pivot	bossBeat	pivot
+beat	D090	F3 Glacier Draws In: the rim closes	bossBeat	rimRises
+beat	E096	Geometric Formation: a file marches in step	attackBeat	tell

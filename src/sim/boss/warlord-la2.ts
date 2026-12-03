@@ -1,0 +1,148 @@
+// Broken Hunt Count: the signature of the Wolfmother Thane, the Warlord of the Blackwood Weald (land 2).
+// Its card: game-plan/boss-cards/LA2-blackwood-weald.md l.139 to l.144.
+//
+//   Sees    (l.140) "W2's gust passes the living wolves and leaves one, then two pale paw prints beside them
+//                    in their attack order. ... the first wolf shows its full Cut-in Charge lane, 0.9 s per
+//                    `wolfmother.hunt.tell_s`, plus first-loop extension. The successive cue starts only
+//                    after the previous lane is clear of damage."
+//   Happens (l.141) "Up to `wolfmother.hunt.max_wolves` = 2 already living wolves make their plain Cut-in on
+//                    the shown bearings; use regular Cut-in lane 1.50 L by 0.52 L and 0.26 s travel, Hit; no
+//                    additive body hit. ... Other guards hold off. ... Between lunges, hold the second wolf
+//                    through the first wolf's whole ordinary recovery so the forearm can be hit before the
+//                    next tell."
+//   Can do  (l.142) "If she is struck during the first safe help-recovery beat, she drops her hand ... and
+//                    blanks the remaining count; open `wolfmother.hunt.open_s` = 1.6 s. ... The rider may
+//                    also just dodge and let the count end."
+//   Never   (l.143) "No guard bite while her own tell runs; no overlap or attack with a clipped warning; no
+//                    chain when no eligible wolf is alive. A mark already shown runs normally rather than
+//                    snapping to the rider."
+//   The stronger form (l.144): "W4 above follows W2 and any legal signature continuation".
+//   The kit's table (l.134, W2's recovery): "Use the signature continuation only if its full lane can show".
+//
+// What it gives the role (the beat seams of beat.ts): after the Rallying Roar, a beat for each counted wolf, one after the
+// other: the wolf's whole Cut-in lane as the beat's one mark, by the wolf (its `by`), with the count's tell,
+// the Cut-in's own travel and the Cut-in's own recovery; and the word that a hit on her in the first wolf's
+// recovery blanks the rest of the count and opens her.
+// Its state: the loop the count runs in, the wolves it has counted, and whether the count is blanked.
+//
+// Every number is read by its name from src/data/. No number of the game is typed here.
+//
+// WAITS:
+// - The wolf's body down its lane, and "Other guards hold off" (l.141): the role's, with `Beat.by` and
+//   `Enemy.holdAttackUntil` (warlord.ts, WAITS FOR CONTRACT 3). A beat's time is not her own tell: the role's
+//   hold of the guards in her tells (l.143 "No guard bite while her own tell runs") is the role's as it is.
+// - A counted wolf that falls inside its own tell: the role's, by `Beat.by` (the mark of a body that is gone).
+import { enemyCardNumber } from '../../data/index';
+import type { BossFight, Json, Shape, Vec } from '../contract/index';
+import { angleTo, dist, laySignOwn, signOwn, unitOf } from './role';
+import type { Signature } from './role';
+import { warlordOwn } from './warlord';
+import type { WarlordSeams } from './warlord';
+
+/** The key of fight.own this signature keeps its state under. */
+export const BROKEN_HUNT_COUNT_KEY = 'warlord.la2';
+
+/** The beat's name: each lane's hazard carries it. */
+export const BROKEN_HUNT_COUNT = 'Broken Hunt Count';
+
+/** The enemy card the wolves' lunge is read from, and the behaviour of the guards that make it. */
+const CUT_IN = 'Cut-in, Pack Flanker';
+const WOLF = 'Pack Flanker';
+
+export type HuntOwn = {
+  /** The loop this count runs in; -1 before the first. */
+  loop: number;
+  /** The wolves this count has shown a lane for, in their order: the id of each. */
+  counted: number[];
+  /** A hit in the first wolf's recovery blanked what was left of this count. */
+  blank: boolean;
+};
+
+export function huntOwn(fight: BossFight): HuntOwn {
+  return signOwn<HuntOwn>(fight, BROKEN_HUNT_COUNT_KEY);
+}
+
+/** Broken Hunt Count, for the Warlord's role: `warlord(frame, [brokenHuntCount()])`. */
+export function brokenHuntCount(): Signature<WarlordSeams> {
+  return {
+    land: 2,
+    role: 'Warlord',
+    name: BROKEN_HUNT_COUNT,
+    key: BROKEN_HUNT_COUNT_KEY,
+    seams: {
+      begin(_state, _ctx, fight) {
+        const own: HuntOwn & Record<string, Json> = { loop: -1, counted: [], blank: false };
+        laySignOwn(fight, BROKEN_HUNT_COUNT_KEY, own);
+      },
+
+      /**
+       * Sees (l.140), Happens (l.141): after W2, and after each counted wolf's beat, the next wolf's lane.
+       * PICK (l.140 "W2's gust passes the living wolves ... the first wolf shows its full Cut-in Charge
+       * lane"; l.134 puts "the signature continuation" in W2's recovery poses): the count starts at the
+       * joint after the whole Rallying Roar, its recovery too, so that no lane's tell runs in her own.
+       * PICK (l.140 "in their attack order" names no order): the order she called them in, the order of the
+       * role's bag.
+       * PICK (l.141 "on the shown bearings" names no bearing): from the wolf toward the rider when its lane
+       * is first shown; locked there (l.143 "A mark already shown runs normally rather than snapping").
+       * PICK (l.141 "regular Cut-in lane 1.50 L by 0.52 L" names no start): the lane starts at the wolf's
+       * middle.
+       * PICK (l.134 "only if its full lane can show"; l.143 "no ... clipped warning"): a wolf whose lane
+       * would cross the ring wall is not eligible; the next living wolf in the order is asked instead.
+       */
+      beat(state, ctx, fight, body, joint) {
+        const own = huntOwn(fight);
+        const bag = warlordOwn(fight);
+        // The joint of the rest after W2, and the same joint asked again after each wolf's beat.
+        if (joint.next !== 'rest') return null;
+        if (joint.last === 'roar') {
+          own.loop = bag.loop;
+          own.counted = [];
+          own.blank = false;
+        } else if (joint.last !== BROKEN_HUNT_COUNT || own.loop !== bag.loop) return null;
+        if (own.blank || own.counted.length >= ctx.data.number('wolfmother.hunt.max_wolves')) return null;
+        const ring = fight.ring!;
+        const long = enemyCardNumber(CUT_IN, 'Strike', 'long_L');
+        const half = enemyCardNumber(CUT_IN, 'Strike', 'wide_L') / 2;
+        const rider: Vec = state.rider.pos;
+        for (const g of bag.guards) {
+          if (g.kind !== WOLF || own.counted.includes(g.id)) continue;
+          const wolf = state.enemies.find((e) => e.id === g.id && !e.gone && e.hp > 0);
+          if (!wolf) continue;
+          const u = unitOf(angleTo(wolf.pos, rider, angleTo(wolf.pos, body.pos, 0)));
+          const end = { x: wolf.pos.x + u.x * long + 0, y: wolf.pos.y + u.y * long + 0 };
+          if (dist(end, ring) + half > ring.r) continue;
+          const lane: Shape = { kind: 'capsule', x0: wolf.pos.x + 0, y0: wolf.pos.y + 0, x1: end.x, y1: end.y, r: half };
+          own.counted.push(wolf.id);
+          return {
+            name: BROKEN_HUNT_COUNT,
+            marks: [{ shape: lane, class: 'Hit' }],
+            clearOf: null,
+            tellS: ctx.data.number('wolfmother.hunt.tell_s'),
+            strikeS: enemyCardNumber(CUT_IN, 'Strike', 'time_s'),
+            // "hold the second wolf through the first wolf's whole ordinary recovery" (l.141).
+            recoveryS: enemyCardNumber(CUT_IN, 'Recovery', 'time_s'),
+            openS: 0,
+            instead: false,
+            by: wolf.id,
+            face: null,
+            helpers: null,
+          };
+        }
+        return null;
+      },
+
+      /**
+       * Can do (l.142): a hit on her in the first wolf's recovery blanks the rest of the count and opens her.
+       * PICK (l.142 "blanks the remaining count; open ... 1.6 s" does not say what a count of one wolf
+       * earns): the hit in the first wolf's recovery opens her whether a second wolf was left or not.
+       */
+      hit(_state, ctx, fight, _body, _dealt, now) {
+        const own = huntOwn(fight);
+        if (!now || now.name !== BROKEN_HUNT_COUNT || now.phase !== 'recovery') return null;
+        if (own.blank || own.counted.length !== 1 || own.loop !== warlordOwn(fight).loop) return null;
+        own.blank = true;
+        return { openS: ctx.data.number('wolfmother.hunt.open_s'), coins: 0, skip: 0, slowTo: null };
+      },
+    },
+  };
+}

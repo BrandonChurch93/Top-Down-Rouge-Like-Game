@@ -1,0 +1,257 @@
+// Outrider Fork: the signature of the Sand-Khan of the Jackals, the Warlord of the Scorched Wastes (land 4).
+// Its card: game-plan/boss-cards/LA4-scorched-wastes.md l.156 to l.162.
+//
+//   Sees    (l.157) "On W1 (Outrider Summons), two paired neutral tan sand-ripple trails race inward from the
+//                    ring wall for `sandkhan.fork_trail_s` = 1.6 s to two entry marks 4.0 L left and right of
+//                    the Khan, forming a readable V-fork split around the rider's last flank (both entry
+//                    marks at least 2.0 L from the rider). Each arm delivers one named Jackal Outrider (a
+//                    Jackal Raider carrying a small bronze pennant linked to the Khan's sun-disc standard by
+//                    a thin, harmless gold tether-ribbon ...) plus one regular guard within
+//                    `boss_helper_cap` = 6."
+//   Happens (l.158) "While either Outrider lives, both flanks keep their banner guard aura. If the rider
+//                    kills either linked Jackal Outrider within `sandkhan.fork_window_s` = 4.0 s of arrival
+//                    (before W2 fires), the snapped tether collapses the opposite flank's banner guard buff,
+//                    pauses that opposite flank's guards for 1.0 s, cancels the upcoming W2 haste if queued
+//                    next, and drops the Sand-Khan into a Broken-Flank opening for `sandkhan.fork_open_s` =
+//                    2.0 s, open (`open_bonus_boss`)."
+//   Can do  (l.159) "Read the V-fork sand ripples before the guards arrive, cut inside the fork toward the
+//                    nearer Outrider, and burst that tethered Outrider down before W2 fires to collapse the
+//                    flank and open the Khan directly."
+//   Never   (l.160) "Never spawns a sand trail or Outrider on top of the rider (always 2.0 L clear); never
+//                    deals damage from the sand trails or tether-ribbons; never awards experience, gold or
+//                    chests for Outriders or guards (LR1)."
+//   The stronger form (l.162): "Added attack: Dune Phalanx (W4) slotted after Sun-Disc Flare" (the role's
+//                    loop of the stronger form).
+//
+// What it gives the role: at a call's lock, the fork's two entry marks and the neutral trails that run to
+// them (`marksOf`); every tick, which guards of the last call came by which arm, which are its Outriders,
+// whether their window stands, and whether one fell in it (`tick`); and, once one fell, the Broken-Flank
+// opening with what the snapped tether takes from the opposite flank (`staggers`).
+// Its state: the arms of the call under way, the guards of the fork by their arm, the Outriders' ids, the
+// tick they arrived, whether the window is shut, whether the tether snapped, the guards of the broken flank.
+//
+// Every number is read by its name from src/data/. No number of the game is typed here. Three numbers the
+// card writes with no name on this tree are handed in (`given`; asked of the data agent, DV17's
+// `sandkhan.fork_side_L`, `sandkhan.fork_clear_L`, `sandkhan.fork_pause_s`): "4.0 L left and right of the
+// Khan", "at least 2.0 L from the rider" (l.157), "for 1.0 s" (l.158). With no side or no clear handed in
+// the fork is not laid: the kit's own entry marks stand, the Outriders are the first guards of the call,
+// and a snapped tether opens the Khan and takes the Roar's haste, no flank's glow and no pause (no flank
+// is known). With no pause handed in the broken flank loses its glow and is not paused.
+//
+// WAITS:
+// - What the broken flank's guards do (l.158): the role keeps the fallen glow and the pause in its bag
+//   (`noGlow`, `paused`); nothing is written on a guard until CONTRACT 3 (warlord.ts, its head).
+// - The tether-ribbon and the pennant (l.157): the picture's; `riders` in this signature's state names the
+//   two bodies.
+import { cos, sin, hypot, PI } from '../../core/math';
+import type { BossFight, Json, Shape, State, Vec } from '../contract/index';
+import { laySignOwn, signOwn } from './role';
+import type { Signature } from './role';
+import { warlordOwn } from './warlord';
+import type { Stagger, WarlordSeams } from './warlord';
+
+/** The key of fight.own this signature keeps its state under. */
+export const OUTRIDER_FORK_KEY = 'warlord.la4';
+
+/** The name on the land card (l.156). */
+export const OUTRIDER_FORK = 'Outrider Fork';
+
+/** The card's numbers with no name in the data on this tree (the file's head). */
+export interface ForkGiven {
+  /** l.157 "4.0 L left and right of the Khan". */
+  sideL?: number;
+  /** l.157 "both entry marks at least 2.0 L from the rider", l.160 "always 2.0 L clear". */
+  clearL?: number;
+  /** l.158 "pauses that opposite flank's guards for 1.0 s". */
+  pauseS?: number;
+}
+
+export type ForkOwn = {
+  /** Every guard this signature has seen in the role's bag. */
+  seen: number[];
+  /** The entry marks of the fork laid at the last call's lock, each with its arm (0 left, 1 right); none: the kit's marks stand. */
+  fork: { x: number; y: number; arm: number }[];
+  /** The guards of the fork that stands, each with the arm it came by; -1 where no fork was laid. */
+  flank: { id: number; arm: number }[];
+  /** The guards of the flank the snapped tether broke: asked of the role with the opening, then empty. */
+  broken: number[];
+  /** The Outriders of the fork that stands: the ids of their bodies. */
+  riders: number[];
+  /** The tick the fork's Outriders arrived; -1 before the first. */
+  from: number;
+  /** True once the fork's window is shut: its time ran out, W2 fired, or the tether snapped. */
+  shut: boolean;
+  /** True from the tick an Outrider fell in the window to the tick the opening is given. */
+  snapped: boolean;
+};
+
+export function forkOwn(fight: BossFight): ForkOwn {
+  return signOwn<ForkOwn>(fight, OUTRIDER_FORK_KEY);
+}
+
+/** The fork's two arms (l.157 "two ... trails", "left and right of the Khan"). */
+const ARMS = ['left', 'right'] as const;
+
+const lives = (state: State, id: number): boolean => state.enemies.some((e) => e.id === id && !e.gone && e.hp > 0);
+
+/** A quarter turn: his left and his right of the way he faces. */
+const QUARTER = PI / 2;
+
+const far = (a: Vec, b: Vec): number => hypot(a.x - b.x, a.y - b.y);
+
+/** How far a place lies from a line between two places. */
+function offLine(p: Vec, a: Vec, b: Vec): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = dx * dx + dy * dy;
+  const t = len > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len)) : 0;
+  return far(p, { x: a.x + dx * t, y: a.y + dy * t });
+}
+
+/** Outrider Fork, for the Warlord's role: `warlord(frame, [outriderFork(given)])`. */
+export function outriderFork(given: ForkGiven = {}): Signature<WarlordSeams> {
+  return {
+    land: 4,
+    role: 'Warlord',
+    name: OUTRIDER_FORK,
+    key: OUTRIDER_FORK_KEY,
+    seams: {
+      begin(_state, _ctx, fight) {
+        const own: ForkOwn & Record<string, Json> = { seen: [], fork: [], flank: [], broken: [], riders: [], from: -1, shut: true, snapped: false };
+        laySignOwn(fight, OUTRIDER_FORK_KEY, own);
+      },
+
+      /**
+       * Sees (l.157): the V-fork. Asked by the role at the lock of its Call to Arms; the role brings a mark
+       * beyond the ring wall to the wall and leaves out one nearer the rider than its card's own length.
+       * PICK (l.157 "4.0 L left and right of the Khan" names no line they are left and right of): of the way
+       * he faces at the lock, the line to the rider (the role's `aim`); arm 0 is his left.
+       * PICK (l.157 "race inward from the ring wall ... forming a readable V-fork" names no place of the wall):
+       * both trails start at one place, the wall straight behind him, and part to the two marks: a V, its
+       * point on the wall, he inside it. A trail is its middle line (the card names no width): no hazard.
+       * PICK (l.160 "Never spawns a sand trail or Outrider on top of the rider (always 2.0 L clear)" names no
+       * cure): an arm whose mark or whose trail comes nearer the rider than the handed clear is left out
+       * whole, mark and trail; with no arm left the kit's own marks stand (ENEMIES-bosses.md l.490).
+       * PICK (l.157 "Each arm delivers one named Jackal Outrider ... plus one regular guard"; the role steps
+       * one guard out of each mark, warlord.ts callGuards): each arm's mark is given twice, the arms in turn,
+       * so that the first guard of each arm comes before a second of either.
+       */
+      marksOf(state, ctx, fight, body) {
+        const own = forkOwn(fight);
+        own.fork = [];
+        const ring = fight.ring;
+        if (given.sideL === undefined || given.clearL === undefined || !ring) return null;
+        const aim = warlordOwn(fight).aim;
+        const rider = state.rider.pos;
+        const toWall = (p: Vec): Vec => {
+          const out = far(p, ring);
+          return out > ring.r && out > 0 ? { x: ring.x + ((p.x - ring.x) / out) * ring.r + 0, y: ring.y + ((p.y - ring.y) / out) * ring.r + 0 } : { x: p.x + 0, y: p.y + 0 };
+        };
+        // The wall straight behind him: back along his facing from where he stands to the ring's edge.
+        const ux = -cos(aim);
+        const uy = -sin(aim);
+        const ox = body.pos.x - ring.x;
+        const oy = body.pos.y - ring.y;
+        const along = ox * ux + oy * uy;
+        const reach = -along + Math.sqrt(Math.max(0, along * along - (ox * ox + oy * oy) + ring.r * ring.r));
+        const point = { x: body.pos.x + ux * reach + 0, y: body.pos.y + uy * reach + 0 };
+        const neutral: Shape[] = [];
+        ARMS.forEach((_, arm) => {
+          const turn = aim + (arm === 0 ? QUARTER : -QUARTER);
+          const mark = toWall({ x: body.pos.x + cos(turn) * given.sideL!, y: body.pos.y + sin(turn) * given.sideL! });
+          // The mark is its trail's end: a trail clear of him has its mark clear of him.
+          if (offLine(rider, point, mark) < given.clearL!) return;
+          own.fork.push({ x: mark.x, y: mark.y, arm });
+          neutral.push({ kind: 'capsule', x0: point.x, y0: point.y, x1: mark.x, y1: mark.y, r: 0 });
+        });
+        if (own.fork.length === 0) return null;
+        const once = own.fork.map((m) => ({ x: m.x, y: m.y }));
+        return { marks: [...once, ...once], neutral, trailS: ctx.data.number('sandkhan.fork_trail_s') };
+      },
+
+      /**
+       * Sees (l.157), Happens (l.158): the Outriders of the call that just brought its guards, and their
+       * window.
+       * PICK (l.157 "Each arm delivers one named Jackal Outrider ... plus one regular guard" names no rule
+       * for which guard is the Outrider): the first guard that came by each arm; a guard came by the arm
+       * whose mark it stands nearest on the tick the role's bag first holds it. Where no fork was laid (the
+       * file's head) the Outriders are the first as many guards of the call as the fork has arms. A new
+       * call's fork takes the last one's place.
+       * PICK (l.158 "within `sandkhan.fork_window_s` ... of arrival"): arrival is the tick the role's bag
+       * first holds them.
+       * PICK (l.158 "(before W2 fires)" names no moment): W2 fires on the first tick of the Roar's strike;
+       * the window is shut from then, whatever is left of it.
+       * PICK (l.158 "that opposite flank's guards" names no body): every guard that came by the other arm,
+       * its Outrider with them.
+       */
+      tick(state, ctx, fight) {
+        const own = forkOwn(fight);
+        const bag = warlordOwn(fight);
+        const tick = state.clock.tick;
+        const came = bag.guards.map((g) => g.id).filter((id) => !own.seen.includes(id));
+        if (came.length > 0) {
+          own.seen.push(...came);
+          own.flank = came.map((id) => {
+            const at = state.enemies.find((e) => e.id === id);
+            let arm = -1;
+            let near = Infinity;
+            if (at) {
+              for (const m of own.fork) {
+                const away = far(at.pos, m);
+                if (away < near) {
+                  near = away;
+                  arm = m.arm;
+                }
+              }
+            }
+            return { id, arm };
+          });
+          if (own.fork.length > 0) {
+            own.riders = [];
+            for (const m of own.fork) {
+              const first = own.flank.find((g) => g.arm === m.arm);
+              if (first) own.riders.push(first.id);
+            }
+          } else {
+            own.riders = came.slice(0, ARMS.length);
+          }
+          own.fork = [];
+          own.from = tick;
+          own.shut = false;
+          own.snapped = false;
+          own.broken = [];
+        }
+        if (own.shut) return;
+        if ((bag.attack === 'roar' && bag.phase === 'strike') || tick > own.from + ctx.ticks(ctx.data.number('sandkhan.fork_window_s'))) {
+          own.shut = true;
+          return;
+        }
+        const fell = own.riders.find((id) => !lives(state, id));
+        if (fell !== undefined) {
+          const arm = own.flank.find((g) => g.id === fell)?.arm ?? -1;
+          own.shut = true;
+          own.snapped = true;
+          own.broken = arm < 0 ? [] : own.flank.filter((g) => g.arm >= 0 && g.arm !== arm).map((g) => g.id);
+        }
+      },
+
+      /**
+       * Happens (l.158): the tether snapped: the Khan drops into the Broken-Flank opening,
+       * `sandkhan.fork_open_s`, once a fork; the opposite flank's guards lose their banner glow and stand
+       * paused the handed time; and the Roar's haste is taken if that Roar follows (the role's `noHaste`).
+       * Asked by the role on the ticks a stagger can be played; a snap on another tick is given on the next
+       * it asks. The standard does not topple.
+       */
+      staggers(_state, ctx, fight) {
+        const own = forkOwn(fight);
+        if (!own.snapped) return null;
+        own.snapped = false;
+        const broken = own.broken;
+        own.broken = [];
+        const fall: Stagger = { openS: ctx.data.number('sandkhan.fork_open_s'), noGlow: broken, noHaste: true };
+        if (given.pauseS !== undefined) fall.hold = { ids: broken, s: given.pauseS };
+        return fall;
+      },
+    },
+  };
+}

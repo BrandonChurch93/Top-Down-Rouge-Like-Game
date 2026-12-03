@@ -53,7 +53,7 @@ export function cuesFrom(source: TriggerSource): string[] {
 
 /**
  * The cues the rules of today can fire, by an event of the contract as it stands or by the run's start: the
- * list no count of a run may leave. Every other cue waits for CONTRACT 3, the screens or the scene.
+ * list no count of a run may leave. Every other cue waits for the screens or the scene.
  */
 export const CUES_OF_TODAY: readonly string[] = /* @__PURE__ */ cuesFrom('rules');
 

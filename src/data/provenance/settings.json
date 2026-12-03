@@ -736,6 +736,42 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bombardier.flee_within_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the distance inside which the Bombardier flees no name (game-plan/ENEMIES-bosses.md l.362); the name is the one the owner of the bosses' roles reads",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 63
+    },
+    "words": "L away at Walk; when the rider comes within 2 L it waddles away at Run"
+  },
+  "bombardier.keep_from_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the near end of the distance the Bombardier keeps no name (game-plan/ENEMIES-bosses.md l.362, \"keeps 3 to 4 L away\"); the plan states a band, so each end is a setting and no middle is made up; asked by the owner of the bosses' roles",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 61
+    },
+    "words": "How it moves: keeps 3 to 4 L away at Walk; when the rider comes within"
+  },
+  "bombardier.keep_to_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the far end of the distance the Bombardier keeps no name (game-plan/ENEMIES-bosses.md l.362)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 62
+    },
+    "words": "How it moves: keeps 3 to 4 L away at Walk; when the rider comes within"
+  },
   "bombardier.lob.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 375,
@@ -767,6 +803,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "bombardier.self_blast_stun_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the stun of a Bombardier caught in its own blast no name (game-plan/ENEMIES-bosses.md l.362); the name is the one the owner of the bosses' roles reads",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 64
+    },
+    "words": "and is stunned for 1.5 s, open"
   },
   "boss_arena_radius_L": {
     "also": [
@@ -946,6 +994,42 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "boss_death_fall_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 223,
+    "nameIsAPick": "PICK: the plan gives the fall and fade of a boss's body no name (game-plan/ENEMIES-bosses.md l.223); the name is the one the lead's list of asks gives it (row R21, Dec 3, 2026, 3:45 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 77
+    },
+    "words": "then the body falls and fades in 1.0 s"
+  },
+  "boss_death_hitstop_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 223,
+    "nameIsAPick": "PICK: the plan gives the hitstop of a boss's death no name (game-plan/ENEMIES-bosses.md l.223); the name is the one the lead's list of asks gives it (row R21, Dec 3, 2026, 3:45 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 76
+    },
+    "words": "A boss's death plays 0.12 s of hitstop"
+  },
+  "boss_death_key_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 231,
+    "nameIsAPick": "PICK: the plan gives the time of each of the four keys of a boss's death no name (game-plan/ENEMIES-bosses.md l.231); the name is the one the lead's list of asks gives it (row R21, Dec 3, 2026, 3:45 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 78
+    },
+    "words": "the four keys take 0.25 s each of the 1.0 s fall and fade"
   },
   "boss_eff": {
     "columns": {
@@ -3164,6 +3248,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "elite_veteran_from_level": {
+    "file": "game-plan/ENEMIES-elites.md",
+    "line": 24,
+    "nameIsAPick": "PICK: the plan gives the level from which the named elites wear their veteran trim no name (game-plan/ENEMIES-elites.md l.24); asked by the elites' owner as a name for \"from Level 6\"",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 66
+    },
+    "words": "Starting on Level 6 of each land, named elites appear in veteran trim"
   },
   "ember_wyrm.shard_length_L": {
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
@@ -5402,6 +5498,18 @@
     "source": "table",
     "tableLine": 67
   },
+  "found_weapon_banner_fade_s": {
+    "file": "game-plan/SCREENS-run.md",
+    "line": 927,
+    "nameIsAPick": "PICK: the plan gives the fade-out after the found weapon banner no name (game-plan/SCREENS-run.md l.927); the name is the one the third screens helper reads",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 59
+    },
+    "words": "(start value set here, PROPOSAL) followed by a `0.4 s` fade-out"
+  },
   "found_weapon_banner_s": {
     "also": [
       {
@@ -5942,6 +6050,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "goldthief.breach_fill_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 187,
+    "nameIsAPick": "PICK: the plan gives the fill of the breach's ring no name (game-plan/boss-cards/LA4-scorched-wastes.md l.187); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 75
+    },
+    "words": "(1.0 s fill before breach"
+  },
   "goldthief.breach_recovery_s": {
     "also": [
       {
@@ -5955,6 +6075,18 @@
     "line": 187,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "goldthief.breach_ring_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 187,
+    "nameIsAPick": "PICK: the plan gives the Landing ring of the breach no name (game-plan/boss-cards/LA4-scorched-wastes.md l.187); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 74
+    },
+    "words": "erupts inside a locked 1.4 L Landing ring"
   },
   "goldthief.breach_strike_s": {
     "also": [
@@ -6046,6 +6178,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "goldthief.wake_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 187,
+    "nameIsAPick": "PICK: the plan gives the length of the Gold-Thief's sand wake no name (game-plan/boss-cards/LA4-scorched-wastes.md l.187); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 73
+    },
+    "words": "leaving a harmless moving sand-ridge wake 5.0 L ahead"
+  },
   "graphics_quality": {
     "columns": {
       "Group": "Display",
@@ -6080,6 +6224,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "greatroc.gust_clear_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 131,
+    "nameIsAPick": "PICK: the plan gives the clear approach the Sand Downdraft needs before a wall or pillar no name (game-plan/boss-cards/LA4-scorched-wastes.md l.131); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 69
+    },
+    "words": "with less than 2.0 L of clear approach"
+  },
   "greatroc.gust_close_L": {
     "also": [
       {
@@ -6099,6 +6255,18 @@
     "line": 124,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "greatroc.gust_cone_deg": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 128,
+    "nameIsAPick": "PICK: the plan gives the width of the Great Roc's Sand Downdraft no name (game-plan/boss-cards/LA4-scorched-wastes.md l.128); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 68
+    },
+    "words": "neutral tan streaming sand cone, 60 degrees wide"
   },
   "greatroc.gust_len_L": {
     "also": [
@@ -7086,6 +7254,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "land_rule_caption_fade_s": {
+    "file": "game-plan/SCREENS-run.md",
+    "line": 1026,
+    "nameIsAPick": "PICK: the plan gives the fade at the end of the land rule caption no name (game-plan/SCREENS-run.md l.1026); the name is the one the third screens helper reads",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 60
+    },
+    "words": "time on screen, and it fades over its last 0.4 s"
+  },
   "land_rule_caption_s": {
     "also": [
       {
@@ -7291,6 +7471,42 @@
     "source": "table",
     "tableLine": 281
   },
+  "lord_approach_max_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 40,
+    "nameIsAPick": "PICK: the plan gives the longest approach before a card falls to the plain fallback no name (game-plan/ENEMIES-lords.md l.40); asked by the lords' owner",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 58
+    },
+    "words": "Approach at Walk up to 1.2 s if needed"
+  },
+  "lord_arena_radius_L": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 27,
+    "nameIsAPick": "PICK: the plan gives the radius of a lord's Arena ring no name (game-plan/ENEMIES-lords.md l.27); asked by the lords' owner",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 55
+    },
+    "words": "Radius is 8 L unless a card changes it"
+  },
+  "lord_arena_rider_inside_L": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 27,
+    "nameIsAPick": "PICK: the plan gives how far inside the locked ring the rider must stand no name (game-plan/ENEMIES-lords.md l.27, LR29); asked by the lords' owner",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 56
+    },
+    "words": "The locked rider must be at least 2 L inside"
+  },
   "lord_arrival_s": {
     "file": "game-plan/ENEMIES-lords.md",
     "line": 26,
@@ -7387,6 +7603,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "lord_field_clearing_at_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 26,
+    "nameIsAPick": "PICK: the plan gives the beat of the entry warning at which the field is cleared no name (game-plan/ENEMIES-lords.md l.26); asked by the lords' owner",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 54
+    },
+    "words": "At 1.0 s into the warning, apply the"
+  },
   "lord_first_clear_bonus": {
     "also": [
       {
@@ -7408,6 +7636,18 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "lord_first_loop_tell_bonus_s": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 33,
+    "nameIsAPick": "PICK: the plan gives the time added to every tell of the first pass no name (game-plan/ENEMIES-lords.md l.33, LR79); asked by the lords' owner",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 57
+    },
+    "words": "Add 0.20 s to every tell in the first pass through the Phase I loop"
   },
   "lord_flow_end_per_min": {
     "also": [
@@ -7802,6 +8042,18 @@
     "line": 336,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "marksman.fan.angle_deg": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 315,
+    "nameIsThePlans": "the kit card's own line (game-plan/ENEMIES-bosses.md l.315) is the fan of every Marksman; the Overrides cell of one land's card (game-plan/boss-cards/LA8-dawnreach-terrace.md l.78, the Arbiter of Rays) changes it for that body alone and stands in the boss cards",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 65
+    },
+    "words": "`marksman.fan.angle_deg` = 40"
   },
   "marksman.fan.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
@@ -10320,6 +10572,18 @@
     "source": "table",
     "tableLine": 67
   },
+  "sandkhan.fork_clear_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 157,
+    "nameIsAPick": "PICK: the plan gives the distance the entry marks keep from the rider no name (game-plan/boss-cards/LA4-scorched-wastes.md l.157); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 71
+    },
+    "words": "both entry marks at least 2.0 L from the rider"
+  },
   "sandkhan.fork_open_s": {
     "also": [
       {
@@ -10339,6 +10603,30 @@
     "line": 151,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "sandkhan.fork_pause_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 158,
+    "nameIsAPick": "PICK: the plan gives the pause of the opposite flank's guards when a linked Outrider falls no name (game-plan/boss-cards/LA4-scorched-wastes.md l.158); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 72
+    },
+    "words": "pauses that opposite flank's guards for 1.0 s"
+  },
+  "sandkhan.fork_side_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 157,
+    "nameIsAPick": "PICK: the plan gives the distance of the Outrider Fork's two entry marks from the Khan no name (game-plan/boss-cards/LA4-scorched-wastes.md l.157); the name is the one the signatures of lands one to four read",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 70
+    },
+    "words": "to two entry marks 4.0 L left and right of the Khan"
   },
   "sandkhan.fork_trail_s": {
     "also": [
@@ -11093,6 +11381,19 @@
     ],
     "source": "table",
     "tableLine": 176
+  },
+  "smuggler.unreachable_max_s": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 173,
+    "nameIsAPick": "PICK: the plan gives the Smuggler's unreachable time no name: it writes the word zero where the Runners of other lands name a setting that ends in .unreachable_max_s (game-plan/boss-cards/LA3-blighted-mire.md, the Runner's card, l.173); the name bears the prefix of the card's own settings (`smuggler.spill.pouches`), as hart.unreachable_max_s does for land 2",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 67
+    },
+    "words": "unreachable time is zero (LR63)"
   },
   "snare_root_s": {
     "file": "game-plan/BALANCE-build.md",
