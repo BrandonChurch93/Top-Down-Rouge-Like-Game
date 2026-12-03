@@ -1,0 +1,400 @@
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import * as gate from '../../tools/gate.mjs';
+import { distSum, sameDist, sumLines, sumOfLines } from '../../tools/lib/dist-sum.mjs';
+
+// Every record below is made up in the test: made-up hashes, made-up names of levels, riders and ends.
+// No value of the game is typed; the nine pairs are the gate's own (the capture's WINDOWS and INPUTS).
+const sha = (text: string) => createHash('sha256').update(text).digest('hex');
+const H1 = sha('one');
+const H2 = sha('two');
+
+describe('npm run gate, the one sum of a built site (tools/lib/dist-sum.mjs)', () => {
+  it('is the sha256 of the sorted "path sha256" lines, and moves with any byte and any name', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gate-dist-'));
+    try {
+      mkdirSync(join(root, 'assets'));
+      writeFileSync(join(root, 'index.html'), 'page');
+      writeFileSync(join(root, 'assets/b.js'), 'bee');
+      writeFileSync(join(root, 'assets/a.js'), 'ay');
+      const sum = distSum(root);
+      const lines = [`assets/a.js ${sha('ay')}`, `assets/b.js ${sha('bee')}`, `index.html ${sha('page')}`];
+      expect(sum.lines).toEqual(lines);
+      expect(sum.files).toBe(lines.length);
+      expect(sum.bytes).toBe('page'.length + 'bee'.length + 'ay'.length);
+      expect(sum.sha256).toBe(sha(lines.map((l) => `${l}\n`).join('')));
+      expect(sumOfLines(sumLines([{ path: 'index.html', bytes: Buffer.from('page') }, { path: 'assets/b.js', bytes: Buffer.from('bee') }, { path: 'assets/a.js', bytes: Buffer.from('ay') }]))).toBe(sum.sha256);
+      expect(sameDist({ files: sum.files, bytes: sum.bytes, sha256: sum.sha256 }, sum)).toBe(true);
+
+      writeFileSync(join(root, 'assets/b.js'), 'bea');
+      const moved = distSum(root);
+      expect(moved.bytes).toBe(sum.bytes);
+      expect(moved.sha256).not.toBe(sum.sha256);
+      expect(sameDist(sum, moved)).toBe(false);
+      expect(sameDist(null, moved)).toBe(false);
+      expect(sameDist(undefined, moved)).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+    expect(() => distSum(join(root, 'gone'))).toThrow(/no built site/);
+  });
+});
+
+describe('npm run gate, which command it runs', () => {
+  it('runs the script of package.json when it is there, else the words the lead ruled', () => {
+    const withScript = gate.commandFor({ replay: 'anything' }, 'replay', gate.RULED.replay);
+    expect(withScript.argv).toEqual(['npm', 'run', 'replay']);
+    expect(withScript.script).toBe(true);
+    const bots = gate.commandFor({ bots: 'anything' }, 'bots', gate.RULED.bots, ['--check']);
+    expect(bots.argv).toEqual(['npm', 'run', 'bots', '--', '--check']);
+    expect(bots.shown).toBe('npm run bots -- --check');
+    const without = gate.commandFor({}, 'bots', gate.RULED.bots, ['--check']);
+    expect(without.argv).toEqual([...gate.RULED.bots, '--check']);
+    expect(without.script).toBe(false);
+    expect(without.shown).toContain('package.json has no script "bots" yet');
+  });
+
+  it('refuses a phase it does not hold, before it runs anything', () => {
+    const r = spawnSync(process.execPath, ['tools/gate.mjs', '--phase', '2'], { encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('asked: phase 2');
+    expect(r.stdout).toBe('');
+  });
+});
+
+describe('npm run gate, M4 read from the records', () => {
+  const files = ['replays/a.json', 'replays/b.json'];
+  const good = () => ({
+    files,
+    replay: { shown: 'npm run replay', code: 0, record: { rates: [1, 2], results: [{ file: files[0], pass: true, hash: H1 }, { file: files[1], pass: true, hash: H2 }] } },
+    determinism: { shown: 'node tools/determinism.mjs --replays-only', code: 0, record: { replays: [{ file: files[0], equal: true, hashFirst: H1, hashSecond: H1 }, { file: files[1], equal: true, hashFirst: H2, hashSecond: H2 }] } },
+  });
+
+  it('reads NOT GREEN when replays/ holds no replay: nothing was played', () => {
+    const read = gate.readM4({ files: [], replay: null, determinism: null });
+    expect(read.state).toBe('NOT GREEN');
+    expect(read.text).toContain('holds no committed replay');
+  });
+
+  it('passes with the count of the replays and the two equal hashes of each', () => {
+    const read = gate.readM4(good());
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`${files.length} committed replays`);
+    expect(read.text).toContain(`${files[0]} ${H1} = ${H1}`);
+    expect(read.text).toContain(`${files[1]} ${H2} = ${H2}`);
+  });
+
+  it('fails when a command did not exit 0, when two plays differ, and when a replay is in no record', () => {
+    const exit = good();
+    exit.replay.code = 1;
+    expect(gate.readM4(exit).state).toBe('FAIL');
+    const exit2 = good();
+    exit2.determinism.code = 1;
+    expect(gate.readM4(exit2).state).toBe('FAIL');
+    const differ = good();
+    differ.determinism.record.replays[1]!.hashSecond = H1;
+    const read = gate.readM4(differ);
+    expect(read.state).toBe('FAIL');
+    expect(read.text).toContain(`${files[1]}: the two plays differ`);
+    const gone = good();
+    gone.replay.record.results.pop();
+    expect(gate.readM4(gone).text).toContain(`${files[1]} is not in the record of the replay command`);
+    const other = good();
+    other.replay.record.results[0]!.hash = H2;
+    expect(gate.readM4(other).state).toBe('FAIL');
+    const never = good();
+    (never as { replay: unknown }).replay = null;
+    expect(gate.readM4(never as never).state).toBe('FAIL');
+  });
+});
+
+describe('npm run gate, M5 read from the records', () => {
+  const level = 'LEVEL';
+  const table = [
+    '# A made-up table',
+    '',
+    '| Target row | Rider | Band | Reading (words) | Lever if not met |',
+    '| --- | --- | --- | --- | --- |',
+    '| First row | slow | 1 to 2 | met | - |',
+    '| Second row | slow | 1 to 2 | not met | `a_lever` |',
+    '| Second row | quick | 1 to 2 | at the edge | - |',
+    '',
+    'A sentence that says not met and is no row.',
+    '',
+    '| Other | Count |',
+    '| --- | --- |',
+    '| not met | 3 |',
+    '',
+    '| Target row | Reading |',
+    '| --- | --- |',
+    '| Third row | not met |',
+  ].join('\n');
+  const rides = [
+    { rider: 'slow', seed: 0, end: 'ended-well', steps: 10, hash: H1, error: null },
+    { rider: 'slow', seed: 1, end: { route: 'ended-badly', tick: 9 }, steps: 9, hash: H2, error: null },
+    { rider: 'quick', seed: 0, end: 'ended-well', steps: 10, hash: H1, error: null },
+  ];
+  const fileOf = (r: { rider: string; seed: number }) => gate.rideFile(level, r);
+  const good = () => ({
+    bots: { shown: 'npm run bots -- --check', code: 0 as number | null, lastLine: 'bots: PASS  the table equals the committed one' },
+    runs: [{ level, path: `${gate.BOTS_OUT}/${level}/run.json`, record: { commit: 'abc', tree: 'def', dataHash: H1, rides: structuredClone(rides) as Record<string, unknown>[], table: `bots/out/${level}.md` }, tableText: table as string | null }],
+    missing: [] as string[],
+    others: 0,
+    replay: { shown: 'node tools/replay.mjs over the files', code: 0 as number | null, record: { results: rides.map((r) => ({ file: fileOf(r), pass: true })) } },
+  });
+
+  it('reads the command\'s last line from what it printed, not from the other stream written after it', () => {
+    expect(gate.lastLineOf('a table\nbots: PASS  the words\n', 'so many runs in so long\n')).toBe('bots: PASS  the words');
+    expect(gate.lastLineOf('', 'it died: no such word\n\n')).toBe('it died: no such word');
+    expect(gate.lastLineOf('', '')).toBe('');
+    const m = good();
+    m.bots.lastLine = gate.lastLineOf('a table\nbots: PASS  the words\n', 'so many runs in so long\n');
+    expect(gate.readM5(m).state).toBe('PASS');
+  });
+
+  it('names a ride\'s replay file as the riders write it', () => {
+    expect(fileOf(rides[0]!)).toBe(`${gate.BOTS_OUT}/${level}/slow/seed-0.json`);
+  });
+
+  it('reads the rows not met by name, with the rider and the lever, from every table with a Reading column', () => {
+    expect(gate.rowsNotMet(table)).toEqual([
+      { row: 'Second row', rider: 'slow', lever: '`a_lever`', name: 'Second row, rider slow' },
+      { row: 'Third row', rider: null, lever: null, name: 'Third row' },
+    ]);
+    expect(gate.rowsNotMet('no table')).toEqual([]);
+  });
+
+  it('names a row by the heading above when the table\'s first column is the rider, and reads the first Reading column alone', () => {
+    const byRider = [
+      '### A made-up part',
+      '',
+      '| Rider | Band | Riders | Reading (words) | Model | Reading | Levers |',
+      '| --- | --- | --- | --- | --- | --- | --- |',
+      '| slow | - | a | met | b | not met | `one_lever` |',
+      '| quick | - | a | not met | b | met | `one_lever` |',
+    ].join('\n');
+    expect(gate.rowsNotMet(byRider)).toEqual([
+      { row: 'A made-up part', rider: 'quick', lever: '`one_lever`', name: 'A made-up part, rider quick' },
+    ]);
+    expect(gate.rowsNotMet(byRider.split('\n').slice(2).join('\n'))[0]!.name).toBe('a table with no heading, rider quick');
+  });
+
+  it('passes with the counts of rides, ends and replays equal; a row not met is no failed check and is named', () => {
+    const read = gate.readM5(good());
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`rides ${rides.length}`);
+    expect(read.text).toContain(`reached an end with no error ${rides.length} (2 ended-well, 1 ended-badly)`);
+    expect(read.text).toContain(`play again exactly ${rides.length} of ${rides.length}`);
+    expect(read.text).toContain('2: Second row, rider slow; Third row');
+  });
+
+  it('fails on a ride that ended in an error, and on one that reached no end', () => {
+    const m = good();
+    m.runs[0]!.record.rides[1]!.error = 'a made-up error\nwith a second line';
+    const read = gate.readM5(m);
+    expect(read.state).toBe('FAIL');
+    expect(read.text).toContain('rider slow, seed 1 ended in an error: a made-up error');
+    expect(read.text).toContain(`reached an end with no error ${rides.length - 1}`);
+    const noEnd = good();
+    noEnd.runs[0]!.record.rides[2]!.end = null;
+    expect(gate.readM5(noEnd).text).toContain('rider quick, seed 0 reached no end');
+    expect(gate.readM5(noEnd).state).toBe('FAIL');
+  });
+
+  it('fails when the command did not exit 0, when its last line is no pass, and when the run wrote no record', () => {
+    const exit = good();
+    exit.bots.code = 1;
+    exit.bots.lastLine = 'bots: FAIL  the table differs';
+    const read = gate.readM5(exit);
+    expect(read.state).toBe('FAIL');
+    expect(read.text).toContain('bots: FAIL  the table differs');
+    const line = good();
+    line.bots.lastLine = 'something else';
+    expect(gate.readM5(line).state).toBe('FAIL');
+    const none = good();
+    none.runs = [];
+    const read2 = gate.readM5(none);
+    expect(read2.state).toBe('FAIL');
+    expect(read2.text).toContain('wrote no record');
+  });
+
+  it('fails when a replay of the run is missing, is not equal, or was not played', () => {
+    const missing = good();
+    missing.missing = [fileOf(rides[2]!)];
+    missing.replay.record.results.pop();
+    const read = gate.readM5(missing);
+    expect(read.state).toBe('FAIL');
+    expect(read.text).toContain(`${fileOf(rides[2]!)} is not there`);
+    expect(read.text).toContain(`play again exactly ${rides.length - 1} of ${rides.length}`);
+    const unequal = good();
+    (unequal.replay.record.results[0] as { pass: boolean }).pass = false;
+    unequal.replay.code = 1;
+    expect(gate.readM5(unequal).state).toBe('FAIL');
+    expect(gate.readM5(unequal).text).toContain(`${fileOf(rides[0]!)} does not play again exactly`);
+    const notPlayed = good();
+    (notPlayed as { replay: unknown }).replay = null;
+    expect(gate.readM5(notPlayed as never).state).toBe('FAIL');
+    const noTable = good();
+    noTable.runs[0]!.tableText = null;
+    expect(gate.readM5(noTable).state).toBe('FAIL');
+  });
+
+  it('counts a run two riders share once, and says how many other files were not played', () => {
+    const m = good();
+    m.runs[0]!.record.rides.push({ rider: 'slow', seed: 0, end: 'ended-well', steps: 10, hash: H1, error: null });
+    m.others = 2;
+    const read = gate.readM5(m);
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`rides ${rides.length + 1}`);
+    expect(read.text).toContain(`play again exactly ${rides.length} of ${rides.length} files`);
+    expect(read.text).toContain('2 other replay files');
+  });
+});
+
+describe('npm run gate, PLAY read from the record of the nine pairs', () => {
+  const expected = gate.expectedPairs();
+  const fresh = { files: 3, bytes: 30, sha256: H1 };
+  const path = gate.PLAY_RECORD;
+  const stillOf = (pair: string) => `out/work/playproof/${pair}/01-first-title.png`;
+  const good = () => ({
+    record: {
+      commit: 'abc', tree: 'def', dirty: false, dist: { ...fresh },
+      pairs: expected.map((pair) => ({ pair, pass: true, routes: [{ route: 'first-time', seed: 1, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: true, stills: [stillOf(pair)] }] })),
+    } as Record<string, any> | null,
+    path, fresh: fresh as typeof fresh | null, expected, exists: (_: string) => true, command: gate.PLAY_COMMAND,
+  });
+
+  it('asks for nine pairs with nine different names, by the capture\'s own lists', () => {
+    expect(expected.length).toBe(9);
+    expect(new Set(expected).size).toBe(expected.length);
+    expect(gate.expectedPairs(['a', 'b'], ['x'])).toEqual(['a-x', 'b-x']);
+  });
+
+  it('reads NOT GREEN, with the command to run, when the record is missing', () => {
+    const m = good();
+    m.record = null;
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('NOT GREEN');
+    expect(read.text).toContain(`Run: ${gate.PLAY_COMMAND}`);
+  });
+
+  it('reads NOT GREEN, with the command to run, when the record is of another build', () => {
+    const m = good();
+    m.record!.dist.sha256 = H2;
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('NOT GREEN');
+    expect(read.text).toContain('is of another build');
+    expect(read.text).toContain(H1);
+    expect(read.text).toContain(H2);
+    expect(read.text).toContain(`Run: ${gate.PLAY_COMMAND}`);
+    const sameHashOtherSize = good();
+    sameHashOtherSize.record!.dist.bytes += 1;
+    expect(gate.readPlay(sameHashOtherSize).state).toBe('NOT GREEN');
+    const noDist = good();
+    delete noDist.record!.dist;
+    expect(gate.readPlay(noDist).state).toBe('NOT GREEN');
+    const noBuild = good();
+    noBuild.fresh = null;
+    expect(gate.readPlay(noBuild).state).toBe('NOT GREEN');
+    const broken = good();
+    broken.record = { fault: 'no JSON' };
+    expect(gate.readPlay(broken).state).toBe('NOT GREEN');
+  });
+
+  it('passes on nine pairs of this build, and names them and the folder of the stills', () => {
+    const read = gate.readPlay(good());
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`${expected.length} of ${expected.length} pairs passed`);
+    for (const pair of expected) expect(read.text).toContain(`${pair} (1 route`);
+    expect(read.text).toContain(`${expected.length} under out/work/playproof/`);
+  });
+
+  it('fails on a record of this build with a pair missing, not passed, not equal or with no still', () => {
+    const eight = good();
+    const dropped = eight.record!.pairs.pop().pair;
+    const read = gate.readPlay(eight);
+    expect(read.state).toBe('FAIL');
+    expect(read.text).toContain(`the pair ${dropped} is not in the record`);
+    expect(read.text).toContain(`${expected.length - 1} of ${expected.length} pairs passed`);
+
+    const notPassed = good();
+    notPassed.record!.pairs[0].pass = false;
+    expect(gate.readPlay(notPassed).state).toBe('FAIL');
+
+    const unequal = good();
+    unequal.record!.pairs[1].routes.push({ route: 'second', seed: 2, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: false, stills: [] });
+    const read2 = gate.readPlay(unequal);
+    expect(read2.state).toBe('FAIL');
+    expect(read2.text).toContain(`the pair ${expected[1]}: the headless replay is not equal on second`);
+
+    const noStill = good();
+    noStill.record!.pairs[2].routes[0].stills = [];
+    expect(gate.readPlay(noStill).text).toContain(`the pair ${expected[2]} kept no still`);
+    expect(gate.readPlay(noStill).state).toBe('FAIL');
+
+    const stillGone = good();
+    stillGone.exists = (p: string) => p !== stillOf(expected[3]!);
+    expect(gate.readPlay(stillGone).state).toBe('FAIL');
+    expect(gate.readPlay(stillGone).text).toContain(`the pair ${expected[3]}: 1 of its 1 stills is not there`);
+
+    const twice = good();
+    twice.record!.pairs.push(structuredClone(twice.record!.pairs[0]));
+    expect(gate.readPlay(twice).state).toBe('FAIL');
+
+    const moved = good();
+    moved.record!.distMovedDuringTheProof = true;
+    expect(gate.readPlay(moved).state).toBe('FAIL');
+    expect(gate.readPlay(moved).text).toContain('dist/ moved while the pairs were played');
+
+    const noRoute = good();
+    noRoute.record!.pairs[4].routes = [];
+    expect(gate.readPlay(noRoute).state).toBe('FAIL');
+  });
+
+  it('a pair with a second route passes when both are equal and one kept a still; a pair not asked is only named', () => {
+    const m = good();
+    m.record!.pairs[0].routes.push({ route: 'second', seed: 2, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: true, stills: [] });
+    m.record!.pairs.push({ pair: 'another-pair', pass: false, routes: [] });
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`${expected[0]} (2 routes`);
+    expect(read.text).toContain('not asked by this gate: another-pair');
+  });
+
+  it('finds the folder a list of stills lies in', () => {
+    expect(gate.commonFolder(['a/b/c.png', 'a/b/d/e.png', 'a/b/f.png'])).toBe('a/b/');
+    expect(gate.commonFolder(['a/b/c.png'])).toBe('a/b/');
+    expect(gate.commonFolder([])).toBeNull();
+  });
+});
+
+describe('npm run gate, the last line and the exit code', () => {
+  const line = (id: string, state: string) => ({ id, state });
+
+  it('says of phase 0 what it said before phase 1 was built', () => {
+    const all = gate.summary('0', [line('M1', 'PASS'), line('M3', 'PASS'), line('M6', 'PASS'), line('M15', 'PASS')]);
+    expect(all.code).toBe(0);
+    expect(all.line).toBe('gate: phase 0, the machine checks (M1, M3, M6, M15): PASS; pass: M1, M3, M6, M15; fail: none; not checked: none; the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here');
+    const unchecked = gate.summary('0', [line('M1', 'NOT CHECKED'), line('M3', 'PASS'), line('M6', 'FAIL'), line('M15', 'PASS')]);
+    expect(unchecked.code).toBe(1);
+    expect(unchecked.line).toContain(': FAIL (M6); pass: M3, M15; fail: M6; not checked: M1; the other lines');
+    expect(gate.summary('0', [line('M1', 'NOT CHECKED')]).line).toContain(': NOT GREEN; pass: none; fail: none; not checked: M1;');
+  });
+
+  it('is green in phase 1 only when every line passes', () => {
+    const ids = ['M1', 'M3', 'M4', 'M5', 'M6', 'M15', 'PLAY'];
+    const all = gate.summary('1', ids.map((id) => line(id, 'PASS')));
+    expect(all.code).toBe(0);
+    expect(all.line).toContain(`: PASS; pass: ${ids.join(', ')}; fail: none; not checked: none; not green: none;`);
+    const notGreen = gate.summary('1', ids.map((id) => line(id, id === 'PLAY' || id === 'M4' ? 'NOT GREEN' : 'PASS')));
+    expect(notGreen.code).toBe(1);
+    expect(notGreen.line).toContain(': NOT GREEN; pass: M1, M3, M5, M6, M15; fail: none; not checked: none; not green: M4, PLAY;');
+    const failed = gate.summary('1', ids.map((id) => line(id, id === 'M5' ? 'FAIL' : id === 'PLAY' ? 'NOT GREEN' : 'PASS')));
+    expect(failed.code).toBe(1);
+    expect(failed.line).toContain(': FAIL (M5); pass: M1, M3, M4, M6, M15; fail: M5; not checked: none; not green: PLAY;');
+  });
+});

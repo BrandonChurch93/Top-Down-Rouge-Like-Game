@@ -461,6 +461,167 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
     expect(ride(undefined)).toBeCloseTo(optionOn(f.state, f.ctx.data, 'reduceMotion') ? -lag : lead - lag, 3);
   });
 
+  // The manager's point 7 of Dec 2, 2026, 9:39 PM MT: Reduce motion's step is the rules' own. The zoom steps
+  // to the fight's zoom at the first tick of the ring's warning and steps back at the tick the ease back
+  // would end; a window that changes in a fight steps too. The view is the rules' rectangle on every tick.
+  describe('Reduce motion: the camera steps and does not ease', () => {
+    const still = (w: Window): Fixture => makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: true } } });
+    const FIT = RIDDEN.filter((w) => w.fits && w.zoom > ZOOM_NONE);
+    it('there is a window whose ring asks for a zoom', () => {
+      expect(FIT.length).toBeGreaterThan(0);
+    });
+    for (const w of FIT) {
+      describe(w.name, () => {
+        it('at the first tick of the warning the zoom is the fight\'s and the whole outer ring lies inside the HUD-clear rectangle; so it stays through the warning, the lock and the fight, the sides never other than the window\'s times that zoom', () => {
+          const f = still(w);
+          steer(f, STEER_GRID, -STEER_GRID);
+          tick(f, EASE);
+          expect(f.state.view.zoom).toBe(ZOOM_NONE);
+          warn(f);
+          const zoom = ringFit(f.ctx.data, f.state.view.base, RING_R).zoom;
+          expect(zoom.toFixed(2)).toBe(w.zoom.toFixed(2));
+          const whole = (): void => {
+            const v = f.state.view;
+            expect({ zoom: v.zoom, w: v.w, h: v.h }).toEqual({ zoom, w: v.base.w * zoom, h: v.base.h * zoom });
+            expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
+          };
+          for (let i = 1; i <= WARNING; i++) {
+            tick(f);
+            whole();
+            // The faint ring rides with him: the rectangle stands on him, up by half the strip.
+            expect(f.state.view.x).toBeCloseTo(f.state.rider.pos.x, 9);
+            expect(f.state.view.y).toBeCloseTo(f.state.rider.pos.y - f.state.view.base.hudTop * zoom / 2, 9);
+          }
+          lock(f);
+          for (let i = 0; i < EASE + EASE; i++) {
+            tick(f);
+            whole();
+          }
+        });
+
+        it('a ring that slid at its lock is stood on at the next step, whole in view, with no slide after it', () => {
+          const f = still(w);
+          toFight(f);
+          const slid = settingNumber('boss_arena_slide_keep_inside_L');
+          lock(f, slid, -slid);
+          tick(f);
+          const ring = f.state.boss!.ring!;
+          expect(f.state.view.x).toBeCloseTo(ring.x, 9);
+          expect(f.state.view.y).toBeCloseTo(ring.y - f.state.view.base.hudTop * f.state.view.zoom / 2, 9);
+          expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
+          const stood = { x: f.state.view.x, y: f.state.view.y };
+          tick(f, EASE);
+          expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(stood);
+        });
+
+        const ENDS: { name: string; end: (f: Fixture) => void; step: (f: Fixture) => void }[] = [
+          { name: 'the middle boss dead (the fight gone)', end: (f) => { f.state.boss = null; }, step: (f) => tick(f) },
+          { name: 'the rider dead (the run at its defeat)', end: (f) => { f.state.rider.hp = 0; f.state.run.phase = 'defeat'; }, step: (f) => tick(f) },
+          {
+            name: 'the last boss dead, in the settling (settleCamera, no step of his)',
+            end: (f) => { f.state.boss!.stage = 'dead'; f.state.boss!.last = true; f.state.clock.held = 'cleared'; f.state.run.phase = 'settling'; },
+            step: (f) => { f.state.clock.tick += 1; rider.settleCamera!(f.state, f.ctx); },
+          },
+        ];
+        for (const how of ENDS) {
+          it(`the way back, ${how.name}: the rectangle stands as it stood to the tick the ease back would end, and steps there to ZOOM_NONE and to the field camera's place`, () => {
+            // The same ride with motion: the tick at which its ease back ends.
+            const moving = fixture(w);
+            toFight(moving);
+            tick(moving, EASE);
+            steer(moving, 0, 0);
+            how.end(moving);
+            let ends = 0;
+            while (moving.state.view.zoom !== ZOOM_NONE) {
+              how.step(moving);
+              ends += 1;
+            }
+            expect(ends).toBe(EASE);
+
+            const f = still(w);
+            toFight(f);
+            tick(f, EASE);
+            steer(f, 0, 0);
+            const stood = { ...f.state.view };
+            how.end(f);
+            const v = f.state.view;
+            for (let i = 1; i < ends; i++) {
+              how.step(f);
+              expect({ x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom }).toEqual({ x: stood.x, y: stood.y, w: stood.w, h: stood.h, zoom: stood.zoom });
+            }
+            how.step(f);
+            expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+            // The field camera ran unseen through the fight with no lead: he stands, and it is on his rest place.
+            for (let i = 0; i < EASE * (PER_CENT / (1 + 1 + 1 + 1 + 1)); i++) how.step(f);
+            expect(v.x).toBeCloseTo(f.state.rider.pos.x + rest(f).x, 9);
+            expect(v.y).toBeCloseTo(f.state.rider.pos.y + rest(f).y, 9);
+          });
+        }
+      });
+    }
+
+    it('a window that changes in a fight: the zoom steps to the new window\'s at the next step, the ring whole in view', () => {
+      const [from, to] = [WINDOWS.find((w) => w.zoom > ZOOM_NONE)!, WINDOWS.filter((w) => w.fits && w.zoom > ZOOM_NONE).pop()!];
+      expect(to.zoom).not.toBe(from.zoom);
+      const f = still(from);
+      toFight(f);
+      tick(f, EASE);
+      const next = viewOf(to.aspect, undefined, to.share);
+      f.state.view.base = { w: next.w, h: next.h, hudTop: next.hudTop ?? 0 };
+      tick(f);
+      const v = f.state.view;
+      expect(v.zoom).toBe(ringFit(f.ctx.data, v.base, RING_R).zoom);
+      expect(v.zoom.toFixed(2)).toBe(to.zoom.toFixed(2));
+      expect({ w: v.w, h: v.h }).toEqual({ w: v.base.w * v.zoom, h: v.base.h * v.zoom });
+      expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
+    });
+
+    it('the option turned on in the middle of an ease back: what stands is held to the ease\'s end and steps there', () => {
+      const w = FIT[0]!;
+      const f = fixture(w);
+      toFight(f);
+      tick(f, EASE);
+      steer(f, 0, 0);
+      f.state.boss = null;
+      const part = Math.floor(EASE / (1 + 1));
+      tick(f, part);
+      const stood = { ...f.state.view };
+      expect(stood.zoom).toBeGreaterThan(ZOOM_NONE);
+      f.state.options = { ...f.state.options, reduceMotion: true };
+      const v = f.state.view;
+      for (let i = part + 1; i < EASE; i++) {
+        tick(f);
+        expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: stood.w, h: stood.h, zoom: stood.zoom });
+      }
+      tick(f);
+      expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+    });
+
+    it('a run with motion is not touched: with the option given off, every view of a ride through a fight and back is the view of the same ride with no option given, when the data\'s default is off', () => {
+      const w = FIT[0]!;
+      const views = (f: Fixture): string => {
+        const seen: string[] = [];
+        toFight(f, () => seen.push(JSON.stringify(f.state.view)));
+        for (let i = 0; i < EASE; i++) {
+          tick(f);
+          seen.push(JSON.stringify(f.state.view));
+        }
+        f.state.boss = null;
+        for (let i = 0; i < EASE + EASE; i++) {
+          tick(f);
+          seen.push(JSON.stringify(f.state.view));
+        }
+        return seen.join('\n');
+      };
+      const none = fixture(w);
+      const off = makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), options: { reduceMotion: false } } });
+      const on = still(w);
+      const plain = views(none);
+      expect(views(off) === plain).toBe(!optionOn(none.state, none.ctx.data, 'reduceMotion'));
+      expect(views(on) === plain).toBe(optionOn(none.state, none.ctx.data, 'reduceMotion'));
+    });
+  });
+
   // The manager's point 5 of Dec 2, 2026, 8:40 PM MT; BALANCE-feel.md l.176. A window wider than tall whose
   // ring does not fit at the cap. Two of them:
   //  - the widest window the game takes (view_max_aspect) under the top HUD share of the plan's widest window;

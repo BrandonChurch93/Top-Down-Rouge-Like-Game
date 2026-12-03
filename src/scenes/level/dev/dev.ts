@@ -12,7 +12,7 @@ import type { CapRowName, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { FLAG, blankItem, hazardLook, pickupSize } from '../kinds';
+import { FLAG, blankItem, cutFadeS, hazardLook, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
@@ -215,9 +215,23 @@ const sceneDev = {
     pointPx = pxPerPt;
     scene.resize(width, height, pxPerPt);
   },
-  /** Reduce motion on or off: the scene's own option (model.ts, setReduceMotion). */
+  /**
+   * Reduce motion on or off, as the app sets it: the scene's own option (model.ts, setReduceMotion) and, in a
+   * run, the rules' option by the input of the contract, taken with one step of the run.
+   */
   reduceMotion(on: boolean): void {
     (scene as LevelView).setReduceMotion(on);
+    if (!run) return;
+    const report = run.step([{ type: 'options', reduceMotion: on }]);
+    scene.tick(run.state, report.events);
+  },
+  /** The cross-fade's length at a step of the rules' zoom under Reduce motion, in seconds (kinds.ts). */
+  cutFadeS(): number {
+    return cutFadeS();
+  },
+  /** How much of the picture before a cut the last picture still showed, from 1 to 0 (view.ts, fade). */
+  cutFade(): number {
+    return (scene as LevelView).fadeLeft();
   },
   /** The pixels of one L in the last picture, as the scene drew it (not as the rules' view has it). */
   drawnPxPerL(): number {

@@ -63,8 +63,6 @@ export const COLOUR = {
   weapon: [0xffffff, 0xffe08a, 0xff9d5c, 0x9ad7ff, 0xc9a7ff, 0x9dffb0],
   spark: 0xffffff,
   burst: 0xffe9c2,
-  number: 0xffffff,
-  numberCrit: 0xffd23a,
   numberEdge: 0x1a1208,
   ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, riderHit: 0xff4040, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
 } as const;
@@ -113,6 +111,14 @@ export const SHAKE = {
   streamRoll: 3,
 } as const;
 
+/**
+ * The cut's own tolerance, no number of the game: two zooms nearer than this are one zoom (the end of the ease
+ * as the scene works it and as the rules reach it may differ in their last bits, and that is no step).
+ */
+export const CUT = {
+  sameZoom: 1e-9,
+} as const;
+
 /** Shares of a body's radius (from the state) or of the pickup's collect radius (from the data). */
 export const RATIO = {
   /** A thing is left out of the list when it lies this many of its sizes past the view's edge. */
@@ -140,7 +146,7 @@ export const RATIO = {
   traceWide: 0.12,
   /** A digit's height, and the step from one digit to the next, as shares of the pickup's collect radius. */
   digit: 0.6,
-  digitCrit: 0.8,
+  digitBig: 0.8,
   digitStep: 0.62,
   numberRise: 2,
   /** The dark rim round a body's mass, as a share of the body's radius. */

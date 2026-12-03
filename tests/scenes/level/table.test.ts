@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -271,11 +271,15 @@ describe('the draw table of a level\'s scene', () => {
       .toEqual(['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'd0']);
     expect(partsOf(item('number', { value: 7 })).map((p) => p.shape)).toEqual(['d7', 'd7']);
     expect(partsOf(item('number', { value: 0 })).map((p) => p.shape)).toEqual(['d0', 'd0']);
-    // A crit is larger.
+    // A big hit is larger and in the gold of the HUD's gold numerals; the others in the light of its small words.
     const plain = partsOf(item('number', { value: 7 }))[1]!;
-    const crit = partsOf(item('number', { value: 7, flags: FLAG.crit }))[1]!;
-    expect(crit.sy).toBeGreaterThan(plain.sy);
-    expect(crit.colour).not.toBe(plain.colour);
+    const big = partsOf(item('number', { value: 7, flags: FLAG.big }))[1]!;
+    expect(big.sy).toBeGreaterThan(plain.sy);
+    expect(big.colour).toBe(numberColours().big);
+    expect(plain.colour).toBe(numberColours().plain);
+    expect(big.colour).not.toBe(plain.colour);
+    // A crit that is no big hit's flag changes nothing: the flag `big` alone says it.
+    expect(partsOf(item('number', { value: 7, flags: FLAG.crit }))[1]).toEqual(plain);
   });
 
   it('lays a ground that covers the whole view in every window, with a pattern fixed to the world', () => {
