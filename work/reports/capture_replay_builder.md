@@ -1,5 +1,18 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## The death moment against the real app, measured on a scratch merge, written Dec 3, 2026, 1:20 PM MT (sandbox clock, TZ=America/Boise date)
+
+This closes the NOT DONE of JUDGED 6 below ("no test against the real app's moment"). No code of mine changes; agent/capture is e9dd53d8 (JUDGED 6 1ccce310 with main 470a8a74, T32 LANDED, merged: tsc exit 0, tests/capture 12 files, 184 passed, 12:45 PM MT).
+
+### MEASURED on this machine, in a scratch tree, never pushed
+The ride: replays/la1-1-none-seed-3.json as it stands on main 470a8a74 (the riders' own, 10,244 steps, ends by death at world tick 10,044). The command: `node tools/view.mjs --replay replays/la1-1-none-seed-3.json --tick <n> --window wide`, the built game in Chromium (SwiftShader), a fresh build each tree.
+- On origin/agent/screens 86bd35c9 alone (rule 4 of kit/addenda/012 in the app; the capture as on main, with no passing of the moment), tick 10,244, the ride's last step: "the screen hud/hud_wave", 31 checkpoints met. The moment is still on: a view of the end shows the field.
+- On the local merge of agent/capture e9dd53d8 with origin/agent/screens 86bd35c9 (no conflict), tick 10,244: "the screen defeat/defeat_standard", 31 checkpoints met. Tick 10,243, a step before: "the screen hud/hud_wave", 30 checkpoints met.
+- On the same merge: `npx tsc --noEmit -p .` exit 0; tests/capture with tests/app/death-moment.test.ts: 13 files, 190 passed; `node tools/replay.mjs replays/la1-1-none-seed-3.json`: exit 0, "31 of 31 checkpoints equal, the end equal", end hash 4002ac2020a3ca9e (the passing takes no step of the rules).
+
+### UNKNOWN
+- The same on the other three windows, and on a death by the press of Fall (the screen under the moment after `revive_prompt`): not run; no stored ride ends that way.
+
 ## JUDGED 6 for t33: the tightening owed, and the death moment passed, written Dec 3, 2026, 11:47 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of 10:15 AM MT ("OWED in your next rev (t33), a tightening: the units the command sets whole (sample, game) keep the equality and the one clip, by name; only the units of the eight views may be partial, each named in the test with the views it waits on"), the app builder's mails of 10:22 and 10:26 AM MT (kit/addenda/012-sizes-and-lengths.md l.39, rule 4, the death moment: his ask that the capture's calls pass it, and his pick of the way), the lead's mail of 11:02 AM MT (T31 LANDED, main 2b954df4; merge before the next hand-in).
