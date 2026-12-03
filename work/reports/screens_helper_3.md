@@ -2,6 +2,76 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: A WORD IN ITS TREATMENT, AND WHERE A WORD STANDS (Dec 3, 2026, 11:53 AM MT)
+
+G's mail of 11:24 AM MT, point 2: the record draws a dark outline round the HUD's numerals, the page none.
+Head 1d3657921 holds origin/agent/screens 85a1dc33 (G's field `Item.well`; my cast on it is dropped).
+
+MEASURED on 1d3657921 (11:46 to 11:49 AM MT), the quick list: 128 files; 1,459 tests: 1,457 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,227 bytes); hostcheck PASS. No whole npm test.
+
+What is built:
+
+- src/ui/treatment.ts (new, no Pixi) reads a row of styles.json `treatments` by its name. A row with a `fill`
+  is three copies of the word (compose.py l.1500 to 1511): the base under (colour, `base_dy_em`, a stroke
+  `base_stroke_em` wide in all, `base_shadow`), the edge (colour, `edge_dy_em`), the fill's ramp on top. A row
+  it cannot read whole is no dress: a word is never half dressed. MEASURED (tests/ui/paint-treatment.test.ts):
+  the styles hold 20 treatments; the 8 with a fill each read whole (cream, cut_in, gold, grey, outline,
+  outline_gold, red, white); 12 are one colour; 12 of 31 styles name a dressed treatment.
+- The painter lays the base and the edge under the word and fills the word with the ramp. The ramp is laid
+  again on each line of a word (compose.py l.951, RULINGS-5 L16 (a)), or once down all lines where a row writes
+  `fill_per_line` false (no row does today).
+- The treatment's NAME is read from the word's item through a cast, a STAND-IN: compose.ts tells a word one
+  colour. Asked of G (11:33 AM MT): `treatment?: string` on the text item. Until it lands no word of a page is
+  dressed. I did not touch compose.ts.
+
+SEEN, by the painter alone (`node tests/ui/stills/words3.mjs`, new; out/work/stills/screens-3/words/, the four
+windows, not committed): every dressed treatment on the styles' `ink` and `light` grounds, large, small and in
+two lines. Beside it the same words laid by the compose tool's own CSS in the same browser (a page made in
+/tmp, not committed): ramp, edge, stroke and shadow agree by eye; the letters' boxes agree within 1 px
+(MEASURED on cream, outline, white at 67 px and 22 px).
+
+A FAULT FOUND AND CURED, older than the treatments: where a word stands, top to foot.
+
+- MEASURED on the record's proof research/round7/compose/gallery/hud/hud_wave_upright_phone.webp against the
+  page's still: the clock's numerals stood 4 to 5 px lower on the page (size 63 px); on resume_panel
+  panel_computer.webp, ABANDON stood 3 to 6 px lower (proof rows 840 to 875, page 846 to 878).
+- The cause: the canvas lays a line from the rise of four letters it measures; the compose tool's page centres
+  the FACE's own rise and fall on the line. `lineBox` and `wordPlace` (paint.ts) put the canvas so the lines
+  stand as the page's; a word beside an icon is placed by its lines too.
+- MEASURED after: the clock rows 250 on the page, 249 on the proof; ABANDON 841 to 875 against 840 to 875;
+  the panel's heads 352 to 393 against 353 to 393 and 584 to 624 against 584 to 624.
+- NOT CURED, asked of G: compose.ts tells `lineHeight: el.line_height ?? 1`; the record's line is 1.2 of the
+  size where the file gives none (SCHEMA.md l.134 and l.270, compose.py l.943). A word at its room's TOP now
+  stands a tenth of its size high: MEASURED on resume_panel, the weapons' names (30 px, valign top) rows 527
+  to 546 on the page, 530 to 549 on the proof. Words in the middle of their room do not depend on it.
+- UNKNOWN: on the hud proof the three small words in plates (Level 21, 624, 2,504; 42 px) stand 3 px higher
+  than on the page, while the clock agrees. Their boxes in the carried file put the page's words where the
+  CSS would; whether the proof is of an older file I cannot tell. Told G.
+
+STATED, not measured:
+
+- A dim word draws each copy at the item's alpha, one over another; the compose tool dims the three as one
+  picture. A dressed dead label would look a little heavier than the record's.
+- The base's shadow is the canvas's own, cast by the stroke and by the letters, so it is a little denser than
+  the CSS one where the two lie over each other. By eye the two agree.
+- A dressed word is three canvases. The cost on a phone is UNKNOWN.
+
+NOT DONE:
+
+- The one-colour treatments' `shadow` (`0 1px 1px #000`): its lengths are px of the layout; the painter needs
+  the px of one layout unit on the item. Asked of G with the name.
+- Nothing dressed is SEEN on a page of the game until G's field lands; then stills of hud wave and level_up.
+- The kit's painter's rev 4 (agent/world-kit 013fa433, its mail of 11:42 AM MT; STATED by it, not in my tree):
+  `well_mask` on five tracks, bar.xp.track's `well` now [28, 9, 29, 11], `knob.round` a row. My painter reads
+  `well_mask` since 17e6a5b1e; a fill SEEN in its shaped well waits for that register on main. scroll.track's
+  mask lies as the file lies (upright) while its `well` is of the picture lying down: whether my `wellShape`
+  turns that mask rightly is UNKNOWN until I hold the file.
+
+PICK (1, with the plan line): the field is the treatment's name and the painter reads the row, rather than
+compose.ts telling a colour, a stroke and a shadow each (compose.py l.1500 to 1511 and styles.json
+`treatments` are one row a name; G's offer was `outline?: { color, widthPx }`).
+
 ## PAINT: R68 SEEN, THE ICONS IN ONE INK, AND MAIN (Dec 3, 2026, 11:18 AM MT)
 
 The lead's mail of 11:02 AM MT: merge main, R68 in my next rev through G, a still of the bar's fill in its well.
