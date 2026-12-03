@@ -41,6 +41,9 @@ export function verifyData(dataDir, root, overridesFile) {
       else if (s.kind === 'colour') {
         // a colour of the plan's words: the words hold it as the plan writes it
         if (typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the colour ${JSON.stringify(s.raw)}` });
+      } else if (p.namedValue !== undefined) {
+        // a named value of the plan in a word (a damage class): the words hold the word, and the word in small letters is a setting
+        if (s.kind !== 'word' || typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw) || s.raw.toLowerCase() !== p.namedValue || !Object.hasOwn(settings, p.namedValue)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a named value of the plan` });
       } else if (p.numberInAWord) {
         // the plan writes this number as a word: the words hold the word, and the word is the value's number
         if (number === null || !p.words.includes(number) || WORD_NUMBERS[number.toLowerCase()] !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a number in a word` });

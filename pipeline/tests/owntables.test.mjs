@@ -154,7 +154,7 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.ok(rows.length > 0);
   const fromProse = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'prose');
   assert.deepEqual(fromProse.sort(), rows.map((r) => r[0]).sort());
-  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0;
+  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0, namedValues = 0;
   for (const [name, file, pattern, why] of rows) {
     const s = settings[name], p = settingsProv[name];
     assert.equal(p.file, `${planDir}/${file}`);
@@ -162,9 +162,10 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     assert.ok(l.includes(p.words), name);
     // <n>: a number in figures; <w>: a number the plan writes as a word (the provenance says so)
     // <c>: a colour as the plan writes it; <any>: another number of the same words, which the row does not read
-    const mark = ['<n>', '<w>', '<c>'].filter((m) => pattern.includes(m));
+    // <k>: a named value of the plan in a word with a capital (a damage class)
+    const mark = ['<n>', '<w>', '<c>', '<k>'].filter((m) => pattern.includes(m));
     assert.equal(mark.length, 1, name);
-    const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>';
+    const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>', named = mark[0] === '<k>';
     assert.equal(p.numberInAWord === true, inAWord, name);
     const [before, after] = pattern.split(mark[0]);
     const esc = (t) => t.split('<any>').map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:[\\d,]*\\d(?:\\.\\d+)?)');
@@ -173,9 +174,10 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     const number = got[1];
     if (pattern.includes('<any>')) others++;
     if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
+    else if (named) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.namedValue, number.toLowerCase(), name); assert.ok(Object.hasOwn(settings, p.namedValue), name); namedValues++; }
     else if (inAWord) { assert.equal(s.value, { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[number.toLowerCase()], name); assert.equal(s.raw, number, name); inWords++; }
     else assert.equal(s.value, Number(number.replace(/,/g, '')), name);
-    if (!colour) assert.equal(s.kind, 'number');
+    if (!colour && !named) assert.equal(s.kind, 'number');
     assert.equal(s.parsed, true);
     assert.ok(s.raw.startsWith(number), name);
     if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`), name);
@@ -192,7 +194,7 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     }
   }
   assert.equal(picks + plans, rows.length);
-  console.log(`settings of the plan's words: ${rows.length} (${picks} names a PICK, ${plans} names the plan's own; ${inWords} numbers in a word, ${colours} colours, ${others} rows that pass another number of the same words)`);
+  console.log(`settings of the plan's words: ${rows.length} (${picks} names a PICK, ${plans} names the plan's own; ${inWords} numbers in a word, ${colours} colours, ${namedValues} named values, ${others} rows that pass another number of the same words)`);
   const plan = byPath();
   const without = Object.fromEntries(Object.entries(settings).filter(([n]) => !fromProse.includes(n)));
   const read = (text, st = without, pl = plan) => readProseSettings(pl, planDir, st, { path: where, text });
@@ -219,7 +221,13 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.throws(() => read(swap(colour, colour[2].replace('<c>', '<n>'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
   assert.throws(() => read(swap(other, other[2].replace('<any>', '<n>'))), (e) => e instanceof ProseSettingError && /one <n> \(figures\)/.test(e.message));
   assert.throws(() => read(swap(colour, `${colour[2]} <n>`)), (e) => e instanceof ProseSettingError && /places of a value/.test(e.message));
-  assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));
+  assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));  // a named value: figures where the row asks for a word of the plan, and a word with a capital that is no setting of the plan
+  const named = rows.find((r) => r[2].includes('<k>'));
+  assert.ok(named, 'a row with <k>');
+  assert.equal(read(whereTxt).provenance[named[0]].namedValue, String(settings[named[0]].value).toLowerCase());
+  assert.throws(() => read(swap(named, named[2].replace('<k>', '<n>'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  const lessOne = Object.fromEntries(Object.entries(without).filter(([n]) => n !== String(settings[named[0]].value).toLowerCase()));
+  assert.throws(() => read(whereTxt, lessOne), (e) => e instanceof ProseSettingError && /is no named value of the plan/.test(e.message));
 });
 
 test('settings: a sentence that gives its value in code marks is read as the same sentence without them, and adds no setting whose value is not one plain number', () => {

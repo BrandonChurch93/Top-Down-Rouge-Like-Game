@@ -2,12 +2,12 @@
 // marks, each under its name and from the plan's own line. No value of the game is typed here: a value is held to the
 // figures of the words it was read from.
 import { describe, expect, it } from 'vitest';
-import { proseNumber, settingNumber, settings, views } from '../../src/data';
+import { proseNumber, settingNumber, settingWord, settings, views } from '../../src/data';
 import type { ProseValueName, SettingName } from '../../src/data';
 import settingsProvenance from '../../src/data/provenance/settings.json';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
-const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; numberInAWord?: boolean; nameIsAPick?: string }>;
+const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; numberInAWord?: boolean; namedValue?: string; nameIsAPick?: string }>;
 const figures = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
 describe('the measures a signature writes without a name', () => {
@@ -48,6 +48,21 @@ describe('the measures a signature writes without a name', () => {
     expect(settings.lingering_ground_every_s.raw).toBe('a');
     expect(p.words).toContain('once a second');
     expect(settingNumber('lingering_ground_every_s')).toBe(settingNumber('scorpion.spray_lines') / settingNumber('scorpion.spray_lines'));
+  });
+  it('reads the damage class of the spray\'s line and of the chunk\'s ring as the plan\'s word, a class the plan sets', () => {
+    for (const name of ['scorpion.spray_class', 'ettin.chunk.class'] as SettingName[]) {
+      const p = prov[name]!, word = settingWord(name);
+      expect(settings[name].kind, name).toBe('word');
+      expect(p.source, name).toBe('prose');
+      expect(p.words, name).toContain(word);
+      expect(p.namedValue, name).toBe(word.toLowerCase());
+      // the word names a damage class: a setting of the plan, on the line of the class rally_strike_class names
+      const cls = prov[word.toLowerCase()]!, rally = prov[settingWord('rally_strike_class').toLowerCase()]!;
+      expect(settings[word.toLowerCase() as SettingName].kind, name).toBe('number');
+      expect([cls.file, cls.line], name).toEqual([rally.file, rally.line]);
+    }
+    expect(prov['scorpion.spray_class']!.line).toBe(prov['scorpion.spray_strike_s']!.line);
+    expect(prov['ettin.chunk.class']!.line).toBe(prov['ettin.chunk.ring_L']!.line);
   });
 });
 
