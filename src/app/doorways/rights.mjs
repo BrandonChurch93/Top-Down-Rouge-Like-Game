@@ -61,7 +61,8 @@ export function licenceBeside(file, root = ROOT) {
  * What the ledger owes for a list of shipped files.
  * `read` is the reader's answer for the pictures and the sounds, or null where no reader stands:
  *   pictures: for each file, the originals its sheet was packed from, each with the line of its row of
- *             ASSETS.md or null; `originals: null` where no pack.json names the sheet;
+ *             ASSETS.md or null; `originals: null` where no pack.json names the sheet; `code`, the parts
+ *             on the sheet that code made, with no generated picture behind them;
  *   sounds:   for each file, the line of its row of ASSETS.md, or null.
  */
 export function owed(files, read, licence = licenceBeside) {
@@ -74,7 +75,9 @@ export function owed(files, read, licence = licenceBeside) {
     for (const { file } of pictures) {
       const got = read.pictures.find((p) => p.file === file);
       if (!got || got.originals === null) faults.push(`${file}: a picture that ships with no pack.json that names it`);
-      else if (got.originals.length === 0) faults.push(`${file}: its pack.json names no original`);
+      // A sheet of parts that code made has no original by right (the reader's `code`: the parts whose
+      // manifest says "made": "code", the bodies' contact shadow for one).
+      else if (got.originals.length === 0 && (got.code ?? []).length === 0) faults.push(`${file}: its pack.json names no original, and no part of it is made by code`);
       else for (const o of got.originals) if (o.row === null) faults.push(`${file}: its original ${o.path} has no row in ASSETS.md`);
     }
     for (const { file } of sounds) {

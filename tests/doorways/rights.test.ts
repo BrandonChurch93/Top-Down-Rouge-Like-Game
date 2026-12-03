@@ -41,6 +41,9 @@ describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
     expect(owed([sheet], none).length).toBe(1);
     expect(owed([sheet], { pictures: [{ file: sheet.file, originals: null }], sounds: [] }).length).toBe(1);
     expect(owed([sheet], { pictures: [{ file: sheet.file, originals: [] }], sounds: [] }).length).toBe(1);
+    expect(owed([sheet], { pictures: [{ file: sheet.file, originals: [], code: [] }], sounds: [] }).length).toBe(1);
+    // A sheet of parts that code made owes no original.
+    expect(owed([sheet], { pictures: [{ file: sheet.file, originals: [], code: ['body-common'] }], sounds: [] })).toEqual([]);
     const part = { pictures: [{ file: sheet.file, originals: [{ path: 'a.png', row: 60 }, { path: 'b.png', row: null }] }], sounds: [] };
     expect(owed([sheet], part)).toEqual([`${sheet.file}: its original b.png has no row in ASSETS.md`]);
     const whole = { pictures: [{ file: sheet.file, originals: [{ path: 'a.png', row: 60 }] }], sounds: [] };
