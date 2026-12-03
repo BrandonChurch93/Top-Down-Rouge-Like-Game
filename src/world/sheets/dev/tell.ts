@@ -1,0 +1,139 @@
+// A body's tell through the door: the watch laid over the level page (level.ts, untouched). It reads nothing of
+// the rules' state: it stands between the scene and the painter the register answers with, and keeps what the
+// scene's item said (kit/REQUESTS.md R7, R19: `state`, `stateSince`, `until`, `card`) and which frames the
+// painter laid for it. So a picture of a tell is proof of the whole way: the rules write `Enemy.act`, the scene
+// copies it into the item, the bodies' painter picks the card's keys by it. On a tree whose scene does not say
+// what a body does, every body is seen with no state and `find` answers null.
+// The camera is read the same way: the ground's item lies at the camera's middle, and the sink says the length
+// of a device pixel. The page reads no clock. No part of the built site.
+import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { settingNumber } from '../../../data/index';
+import { lookFor, register } from '../../index';
+
+/** The item with the words of R7 and R19, absent on a tree whose contract does not hold them yet. */
+type Told = WorldItem & { readonly state?: string | undefined; readonly stateSince?: number | undefined; readonly until?: number | undefined; readonly card?: string | undefined };
+
+export interface Seen {
+  id: number; form: string; state: string | null; stateSince: number | null; until: number | null; card: string | null;
+  /** The item's place and radius in L, and the same in pixels of the window (null before a ground was seen). */
+  x: number; y: number; size: number; facing: number; px: number | null; py: number | null; rPx: number | null;
+  /** The share of the state that is spent at this picture, 0 to 1; null where the item names no ticks. */
+  share: number | null;
+  frames: string[];
+}
+
+let seen = new Map<number, Seen>();
+let cam: { x: number; y: number; pixelL: number; now: number } | null = null;
+/** Where the knight's item lay at the last picture, in L: a teller under him is no picture of a tell. */
+let knight: { x: number; y: number } | null = null;
+
+/** The sink the painter is handed: the scene's own, with the names of the pictures laid kept on the way. */
+function listening(sink: WorldSink, frames: string[]): WorldSink {
+  return new Proxy(sink, {
+    get(target, prop) {
+      if (prop === 'picture') return (frame: string, ...rest: unknown[]) => { frames.push(frame); (target.picture as (...a: unknown[]) => void)(frame, ...rest); };
+      const v = Reflect.get(target, prop) as unknown;
+      return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+    },
+  });
+}
+
+function watching(painter: WorldPainter): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const it = item as Told;
+    const now = sink.now ?? 0;
+    const whole = it.until !== undefined && it.stateSince !== undefined ? it.until - it.stateSince : 0;
+    const s: Seen = {
+      id: it.id, form: it.form, state: it.state ?? null, stateSince: it.stateSince ?? null, until: it.until ?? null, card: it.card ?? null,
+      x: it.x, y: it.y, size: it.size, facing: it.facing, px: null, py: null, rPx: null,
+      share: whole > 0 && it.stateSince !== undefined ? (now - it.stateSince) / whole : null, frames: [],
+    };
+    seen.set(it.id, s);
+    painter(item, listening(sink, s.frames));
+  };
+}
+
+/** The frame of the body itself among those laid for it: not its shadow, its outline pair, its flash, its head's layer. */
+const ownFrame = (b: Seen): string => b.frames.find((f) => !/shadow|\/(edge|flash|head|nohead)-/.test(f)) ?? '';
+/** The clip of a frame `<part>/<clip>-<n>`. */
+const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace(/-\d+$/, '');
+
+const sheetsTell = {
+  /**
+   * Stand between the scene and the painters of `look` in each of `forms`, and the ground's of the first of
+   * `grounds` that has one. After the door has entered: before it there is no painter to stand before.
+   */
+  watch(look: string, forms: readonly string[], grounds: readonly string[]): { forms: string[]; ground: string | null } {
+    const got: string[] = [];
+    for (const form of forms) {
+      const p = lookFor('enemy', look, form);
+      if (!p) continue;
+      register('enemy', look, form, watching(p));
+      got.push(form);
+    }
+    let ground: string | null = null;
+    for (const g of grounds) {
+      const p = lookFor('ground', g, '');
+      if (!p) continue;
+      register('ground', g, '', (item, sink) => { cam = { x: item.x, y: item.y, pixelL: sink.pixelL ?? 0, now: sink.now ?? 0 }; p(item, sink); });
+      ground = g;
+      break;
+    }
+    // the knight, so that a teller he covers is passed by (his item names no look and no form)
+    const k = lookFor('rider', '', '');
+    if (k) register('rider', '', '', (item, sink) => { knight = { x: item.x, y: item.y }; k(item, sink); });
+    return { forms: got, ground };
+  },
+  /** One picture drawn (the draw's `alpha`), and every watched body of it, its place in pixels of the window. */
+  ownFrame, clipOf,
+  look(alpha: number): { now: number; bodies: Seen[] } {
+    seen = new Map(); cam = null; knight = null;
+    window.sheetsLevel.show(alpha);
+    const { width, height } = window.sheetsLevel;
+    const bodies = [...seen.values()];
+    if (cam !== null) {
+      const c = cam as { x: number; y: number; pixelL: number; now: number };
+      if (c.pixelL > 0) for (const b of bodies) { b.px = width / 2 + (b.x - c.x) / c.pixelL; b.py = height / 2 + (b.y - c.y) / c.pixelL; b.rPx = b.size / c.pixelL; }
+    }
+    return { now: cam === null ? 0 : (cam as { now: number }).now, bodies };
+  },
+  /**
+   * Ride on, `stride` ticks a look, until a watched body is in the state `state` with at least `share` of it
+   * spent, wholly in the window, and another walks (its own frame is of the clip `walk`) wholly in the window too, the
+   * two not over one another, the teller not flashed by a hit and at least `clearRadii` of its radii from the
+   * knight; the `skip` first such moments are passed by. Null where the rules' clock passes
+   * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
+   */
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number } | null {
+    const hz = settingNumber('sim_step_hz');
+    const { width, height } = window.sheetsLevel;
+    const MARGIN = 6, APART = 5, CLEAR = clearRadii;
+    const inside = (b: Seen): boolean => b.px !== null && b.py !== null && b.rPx !== null && b.px > MARGIN * b.rPx && b.px < width - MARGIN * b.rPx && b.py > MARGIN * b.rPx && b.py < height - MARGIN * b.rPx;
+    let tick = 0, passed = -1, last = 0;
+    for (;;) {
+      const went = window.sheetsLevel.rideTo((tick + 1) / hz);
+      if (went.end !== 'reached') return null;
+      tick = went.tick;
+      if (tick / hz > toSeconds) return null;
+      if (tick % stride !== 0 && passed < 0) continue;
+      const got = sheetsTell.look(alpha);
+      const tellers = got.bodies.filter((b) => b.state === state && inside(b));
+      // The rules write no act while a body moves (src/sim/enemies/index.ts, setAct), so a walker's item says no
+      // state; neither does a dying one's. The walker is told from it by the clip its painter laid.
+      const walkers = got.bodies.filter((b) => (b.state === null || b.state === 'move') && clipOf(ownFrame(b)) === walk && inside(b));
+      // a moment is one body's one tell: the same body in the same tell is not counted twice
+      // not flashed white by a hit, and clear of the knight, who is drawn over a body behind him
+      const clear = (b: Seen): boolean => !b.frames.some((f) => f.includes('/flash-')) && (knight === null || Math.hypot(b.x - knight.x, b.y - knight.y) > CLEAR * b.size);
+      const t = tellers.find((b) => b.share !== null && b.share >= share && b.stateSince !== last && clear(b));
+      passed = tellers.length > 0 ? 1 : -1;
+      if (!t) continue;
+      const far = (w: Seen): number => Math.hypot((w.px ?? 0) - (t.px ?? 0), (w.py ?? 0) - (t.py ?? 0));
+      const w = walkers.filter((b) => far(b) > APART * (t.rPx ?? 0)).sort((a, b) => far(a) - far(b))[0];
+      if (!w) continue;
+      if (skip > 0) { skip--; last = t.stateSince ?? 0; continue; }
+      return { tick, now: got.now, teller: t, walker: w, tellers: tellers.length, walkers: walkers.length };
+    }
+  },
+};
+declare global { interface Window { sheetsTell: typeof sheetsTell } }
+window.sheetsTell = sheetsTell;
