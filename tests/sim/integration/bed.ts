@@ -51,6 +51,8 @@ export interface Spy {
   take(): string[];
   /** How often each function was called by another module (through ctx.modules), by name. */
   nested: Record<string, number>;
+  /** How many calls of enemies.damage gave back damage dealt: the landed hits. */
+  landed: number;
 }
 
 export function spyOn(modules: Modules): Spy {
@@ -73,7 +75,9 @@ export function spyOn(modules: Modules): Spy {
         else nested[label] = (nested[label] ?? 0) + 1;
         depth += 1;
         try {
-          return (fn as (...a: unknown[]) => unknown).apply(module, args);
+          const result = (fn as (...a: unknown[]) => unknown).apply(module, args);
+          if (label === 'enemies.damage' && (result as { dealt?: number } | undefined)?.dealt! > 0) spy.landed += 1;
+          return result;
         } finally {
           depth -= 1;
         }
@@ -81,7 +85,7 @@ export function spyOn(modules: Modules): Spy {
     }
     out[name] = wrapped;
   }
-  return {
+  const spy: Spy = {
     modules: out as unknown as Modules,
     take() {
       const taken = calls;
@@ -89,7 +93,9 @@ export function spyOn(modules: Modules): Spy {
       return taken;
     },
     nested,
+    landed: 0,
   };
+  return spy;
 }
 
 /** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
@@ -326,6 +332,8 @@ export interface Facts {
   field: { pickups: Record<string, number>; quarters: number; gold: number; banked: number; lines: Record<string, number>; gemsLeft: number; coinsLeft: number };
   events: Record<string, number>;
   nested: Record<string, number>;
+  /** The calls of enemies.damage that dealt damage: the landed hits of the weapons. */
+  landed: number;
 }
 
 function newFacts(): Facts {
@@ -341,6 +349,7 @@ function newFacts(): Facts {
     field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
     events: {},
     nested: {},
+    landed: 0,
   };
 }
 
@@ -408,6 +417,7 @@ function closeFacts(facts: Facts, state: State, steps: number, spy: Spy, firstHa
   facts.field.gemsLeft = state.field.gems.length;
   facts.field.coinsLeft = state.field.coins.length;
   facts.nested = { ...spy.nested };
+  facts.landed = spy.landed;
 }
 
 function round(n: number): number {
@@ -423,7 +433,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  ${tag('rider')}: rode ${round(f.rider.ridden)} L; hits ${f.rider.hits} (stats ${f.rider.hitsTaken}), health taken ${round(f.rider.taken)}, healed ${round(f.rider.healed)}, lowest ${round(f.rider.lowestHp)} of ${round(f.rider.maxHp)}; revive prompts ${f.rider.revivePrompts}, revived ${f.rider.revived}`,
     `  ${tag('director')}: spawned ${list(f.director.spawned)}; most bodies at once ${f.director.mostBodies}; elites arrived ${f.director.elitesArrived}; events ${f.director.events}`,
     `  ${tag('enemies')}: hazards made ${f.enemies.hazards}; killed ${f.enemies.killed} (stats.kills ${f.enemies.kills}); bodies left at the end ${f.enemies.leftAtEnd}`,
-    `  ${tag('weapons')}: hits ${f.weapons.hits}, damage ${round(f.weapons.dealt)} by events; by stats: ${list(f.weapons.byWeapon)}; carried ${f.weapons.carried.join(' ') || 'none'}; relics ${f.weapons.relics.join(' ') || 'none'}; evolved ${f.weapons.evolved}, fused ${f.weapons.fused}`,
+    `  ${tag('weapons')}: landed hits ${f.landed}, events enemyHit ${f.weapons.hits}, damage ${round(f.weapons.dealt)} by events; by stats: ${list(f.weapons.byWeapon)}; carried ${f.weapons.carried.join(' ') || 'none'}; relics ${f.weapons.relics.join(' ') || 'none'}; evolved ${f.weapons.evolved}, fused ${f.weapons.fused}`,
     `  ${tag('boss')}: warnings ${f.boss.warnings}, field clearings ${f.boss.fieldCleared}, rings locked ${f.boss.ringsLocked}, openings ${f.boss.openings}, killed ${f.boss.killed}; fights began at ${f.boss.startTicks.join(', ') || 'none'}, ended at ${f.boss.killTicks.join(', ') || 'none'}`,
     `  ${tag('cards')}: experience ${round(f.cards.xp)}, levels earned ${f.cards.levels} (run level ${f.cards.runLevel}), hands ${f.cards.hands}, picks ${f.cards.picks}, skips ${f.cards.skips}, tools ${f.cards.tools}`,
     `  ${tag('chests')}: dropped ${f.chests.dropped}, opened ${f.chests.opened}, collected ${f.chests.collected}`,
@@ -497,7 +507,10 @@ export class ScriptedRider implements BedRider {
   }
 }
 
-/** The riders' kind of input: a new steering every tick. The heading wanders by a draw of the rider's own stream. */
+/**
+ * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
+ * turns away from the bodies that come near, as a player who reads the screen would.
+ */
 export class EveryTickRider implements BedRider {
   private readonly answers = new Answers();
   private readonly stream: Stream;
@@ -512,9 +525,32 @@ export class EveryTickRider implements BedRider {
     if (answer !== null) return answer;
     // A turn of at most a twentieth of a round a tick, and a tilt anywhere from none to full.
     this.heading += this.stream.range(-Math.PI / 10, Math.PI / 10);
-    const tilt = this.stream.next();
+    let tilt = this.stream.next();
+    let x = Math.cos(this.heading);
+    let y = Math.sin(this.heading);
+    // Away from every body within a quarter of the view's width, the nearer the stronger.
+    const near = state.view.w / 4;
+    let awayX = 0;
+    let awayY = 0;
+    for (const enemy of state.enemies) {
+      const dx = state.rider.pos.x - enemy.pos.x;
+      const dy = state.rider.pos.y - enemy.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d <= 0 || d > near + enemy.radius) continue;
+      awayX += dx / (d * d * d);
+      awayY += dy / (d * d * d);
+    }
+    const away = Math.hypot(awayX, awayY);
+    if (away > 0) {
+      x = awayX / away + x / 4;
+      y = awayY / away + y / 4;
+      const n = Math.hypot(x, y);
+      x /= n;
+      y /= n;
+      tilt = 1;
+    }
     // `+ 0` so that no minus zero goes into an input: a replay file written as text would hold a zero there.
-    return [{ type: 'steer', x: Math.round(Math.cos(this.heading) * tilt * STEER_GRID) + 0, y: Math.round(Math.sin(this.heading) * tilt * STEER_GRID) + 0 }];
+    return [{ type: 'steer', x: Math.round(x * tilt * STEER_GRID) + 0, y: Math.round(y * tilt * STEER_GRID) + 0 }];
   }
 }
 
@@ -557,13 +593,15 @@ export interface BedOptions {
   /** Stop after this many calls (for a short run of a test of the bed itself). */
   capSteps?: number;
   modules?: Modules;
+  /** The start of the run; firstRideStart() when not given. */
+  start?: RunStart;
 }
 
 /** Ride a whole run of the first level and watch every tick. */
 export function bedRun(name: string, seed: number, rider: BedRider, options: BedOptions = {}): BedRun {
   const spy = spyOn(options.modules ?? buildModules());
   const cap = options.capSteps ?? CAP_STEPS;
-  const sim = createSim(start, seed, 'computer', spy.modules);
+  const sim = createSim(options.start ?? start, seed, 'computer', spy.modules);
   spy.take(); // the inits
   const facts = newFacts();
   const faults: string[] = [];

@@ -1,0 +1,5 @@
+// The bed's third run: the riders' kind of input, a new steer every tick, from firstRideStart().
+import { BED_SEEDS, EveryTickRider } from './bed';
+import { bedSuite } from './suite';
+
+bedSuite({ name: `a new steer every tick, seed ${BED_SEEDS[0]}`, seed: BED_SEEDS[0], rider: () => new EveryTickRider(BED_SEEDS[0]) });
