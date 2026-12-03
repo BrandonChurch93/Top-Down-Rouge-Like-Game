@@ -440,6 +440,29 @@ describe('contract 3: the weapons the helper built', () => {
     expect(count(seen, 'jump')).toBeLessThanOrEqual(count(seen, 'snap') * settingNumber('f_stormward_jumps'));
   });
 
+  it('unbroken_charge: each jab shows its lane, a capsule from the knight along the facing, the Lance\'s width and its last rank\'s jab length', () => {
+    const r = fusionRow('unbroken_charge');
+    const fx = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    const seen = watch(fx, span(fx));
+    const lanes = seen.shapes.flat().filter((s) => s.shape.kind === 'capsule');
+    const ids = new Set(lanes.map((s) => s.id));
+    expect(ids.size).toBeGreaterThan(0);
+    expect(ids.size).toBeLessThanOrEqual(fx.slot.own['attackNo'] as number);
+    const lastRank = checkRows('knight_lance').filter((row) => row.form === 'base').at(-1)!;
+    for (const s of lanes) {
+      if (s.shape.kind !== 'capsule') continue;
+      expect(s.weapon).toBe('unbroken_charge');
+      expect(s.phase).toBe('live');
+      expect(s.flight).toBeUndefined();
+      expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
+      expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_jab_length_L', lastRank));
+      expect(s.shape.r).toBeCloseTo(settingNumber('w_lance_lane_width_L') / 2);
+    }
+  });
+
   it('unbroken_charge: the Lance\'s beats, `land` once for an attack that hits, `block` for a hit the shield turns', () => {
     const r = fusionRow('unbroken_charge');
     const standing = weaponFixture('unbroken_charge', r.rank, r.form);
@@ -473,6 +496,7 @@ describe('contract 3: the mount\'s lines', () => {
   for (const line of lines) {
     it(`${line}: a line's beats and shapes are under \`${mutationId(line)}\`, the slot of no weapon and the base form; its statuses are told under it`, () => {
       const said: Fired[] = [];
+      let shown = 0;
       AT.forEach(([rank, form]) => {
         const id = pool.find((x) => factsOf(x)!.element.toLowerCase() === line)!;
         const fx = weaponFixture(id, rank, form);
@@ -496,9 +520,21 @@ describe('contract 3: the mount\'s lines', () => {
             expect(told).toEqual(gained);
           }
         }
+        // A shape of a line that stands one tick is the place of an effect going off: the line says a beat on that tick.
+        seen.shapes.forEach((list, i) => {
+          for (const s of list.filter((x) => x.weapon === mutationId(line) && x.from === x.until)) {
+            expect(s.from).toBe(seen.ticks[i]);
+            expect(own.some((b) => b.tick === s.from), `${line}, tick ${s.from}`).toBe(true);
+          }
+        });
+        shown += seen.shapes.flat().filter((x) => x.weapon === mutationId(line)).length;
         said.push(...own);
       });
       expect(said.length).toBeGreaterThan(0);
+      // Every line whose effect has a place of its own on the ground shows it in these rides, but the two whose
+      // only such effects answer a hit on the rider (the Steel line's pulse, the Blight line's puff) or a marked
+      // body's death (the Blight line's spread): no rider is hurt here.
+      if (!['steel', 'blight'].includes(line)) expect(shown).toBeGreaterThan(0);
     });
   }
 });
