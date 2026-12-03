@@ -406,12 +406,12 @@ function main(argv) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
     console.log(`ui kit: took ${t.rows} rows of ${RECORD} and ${t.files} files into ${SRC}/`);
   }
-  const made = has('--check') || has('--list') ? check(ROOT) : write(ROOT);
+  const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));
   const pictures = [...made.files.keys()].filter((p) => /\.(png|webp)$/.test(p)).length;
   console.log(`ui kit: ${Object.keys(made.register.parts).length} parts on ${pictures} pictures, ${Object.keys(made.register.by_code).length} by code, ${made.register.lacking.length} lacking, ${made.files.size} files, ${made.bytes} bytes${has('--check') ? made.faults.length ? '' : ', whole' : ''}`);
   for (const f of made.faults) console.error(`ui kit: FAULT: ${f}`);
-  if (made.faults.length && !has('--list')) process.exitCode = 1;
+  if (made.faults.length) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));
