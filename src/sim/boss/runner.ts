@@ -9,6 +9,9 @@
 // settings, the kit cards R1 to R4). Counts and angles the data holds in a card's words and does not name yet
 // are read off that card (cardMeasure, cardCount): WAITS for a name of the data agent.
 //
+// A land's signature changes this role only through RunnerSeams below (role.ts, Signature): the fight of a
+// land with no signature handed in, and every seam a signature leaves out, plays the plain kit.
+//
 // WAITS FOR THE DATA AGENT (asked Dec 3, 2026; the plan's words of the role, in no card, so no card's words
 // to read them off; no stand-in is typed, and what needs them stays off):
 // - `runner.burst_s` (l.541 "Every 5.0 s it bursts to Sprint for 1.0 s"): until it is named the Runner never
@@ -33,8 +36,8 @@ import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, dist, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
-import type { Frame, LoopOwn, Role, RoleKit } from './role';
+import { angleTo, cardCount, cardMeasure, dist, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import type { Frame, LoopOwn, Ring, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -251,6 +254,9 @@ export type RunnerOwn = LoopOwn & {
   /** The spills its lost health has paid, and the gold of every coin this fight spilled (land 1 gold, before the field's factors). */
   spills: number;
   spilt: number;
+  /** True while it stands open because its signature made it shy; and the place of the loop it takes up after. */
+  shied: boolean;
+  resume: number;
 };
 
 export function runnerOwn(fight: BossFight): RunnerOwn {
@@ -268,10 +274,91 @@ function orderOf(own: RunnerOwn): RunnerAttack[] {
 
 const NO_LINE: Line = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
 
+/** Where a fleeing body stands and how it rides: its place, where it heads, the side it keeps along the wall, and whether its last stride was along the wall. */
+export interface Flight {
+  x: number;
+  y: number;
+  head: number;
+  turn: number;
+  wall: boolean;
+}
+
+/**
+ * The seams a land's signature may fill (role.ts, Signature). Every seam is optional and answers in plain
+ * data; the role does the motion, the opening and the gold.
+ */
+export interface RunnerSeams {
+  /** The fight begins: a signature that keeps state lays it here. */
+  begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * One stride of its flight, of `stride` L from where it stands (`from`): where it stands after it. Null
+   * leaves the stride to the role's own rule (fleeStep).
+   */
+  stride?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, from: Flight, stride: number): Flight | null;
+  /**
+   * Asked on every tick it flees with no attack under way and has not left for the gate: an answer makes it
+   * shy. It stops, open for `openS` seconds, and spills `coins` coins (counted in runner.trail_gold_cap);
+   * after it the loop goes on from its place.
+   */
+  shies?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; coins: number } | null;
+  /** A tick on which it does not flee: it stands in a tell or an opening, charges, or rides for the gate. */
+  halt?(state: State, ctx: Ctx, fight: BossFight): void;
+}
+
+/**
+ * One stride of the Runner's flight (l.541): "always away from the rider, curving along the inside of the
+ * ring wall so it never corners itself". The role's own rule, as a plain reckoning from a place: the role
+ * rides by it, and a signature that shows the way ahead reckons the way by it.
+ * PICK (the same line names no rule of the curve): it rides straight away from the rider; where that
+ * stride would carry it into the wall it rides along the wall instead, to the side its way from the rider
+ * leans. Along the wall it keeps the side it rides to, and turns back only when the rider is more ahead of
+ * it than beside it: when its way from him leans against its ride by more than it leans out to the wall.
+ * So a rider who comes straight at it does not pin it where the wall is farthest from him: it breaks along
+ * the wall, and it neither stands nor dithers there.
+ */
+export function fleeStep(ring: Ring, bodyR: number, rider: Vec, from: Flight, stride: number): Flight {
+  const away = angleTo(rider, from, from.head);
+  let u = unitOf(away);
+  let turn = from.turn;
+  const out = dist(from, ring);
+  let wall = false;
+  if (out > 0) {
+    const nx = (from.x - ring.x) / out;
+    const ny = (from.y - ring.y) / out;
+    const outward = u.x * nx + u.y * ny;
+    if (out + outward * stride > ring.r - bodyR) {
+      // Along the wall: the step at right angles to the line from the ring's middle.
+      wall = true;
+      const lean = u.y * nx - u.x * ny;
+      if (from.wall) {
+        if (-lean * turn > outward) turn = -turn;
+      } else if (lean !== 0) {
+        turn = lean > 0 ? 1 : -1;
+      }
+      u = { x: -ny * turn, y: nx * turn };
+    }
+  }
+  let x = from.x + u.x * stride;
+  let y = from.y + u.y * stride;
+  // It stays inside the ring wall (holdInRing).
+  const far = dist({ x, y }, ring);
+  const most = ring.r - bodyR;
+  if (far > most && far > 0) {
+    x = ring.x + ((x - ring.x) / far) * most;
+    y = ring.y + ((y - ring.y) / far) * most;
+  }
+  return { x: x + 0, y: y + 0, head: angleTo({ x: 0, y: 0 }, u, from.head) + 0, turn, wall };
+}
+
 /** The Runner, on the frame's hand. */
-export function runner(frame: Frame): Role<RunnerKit> {
+export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = []): Role<RunnerKit> {
   function kitFor(state: State, ctx: Ctx): RunnerKit {
     return runnerKit(ctx.data, state.meta.level.land);
+  }
+
+  /** The seams of the land's signature, if one was handed in for this land. */
+  function seamsFor(state: State): RunnerSeams | null {
+    return seamsOf(signs, 'Runner', state.meta.level.land);
   }
 
   /** The helpers alive in the ring: the cap counts them all (l.107). */
@@ -627,6 +714,11 @@ export function runner(frame: Frame): Role<RunnerKit> {
         return beginStep(state, ctx, fight, own.step + 1);
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
+        if (own.shied) {
+          // The opening of a shy is no loop's end: the loop goes on from its place.
+          own.shied = false;
+          return beginStep(state, ctx, fight, own.resume);
+        }
         own.loop += 1;
         return beginStep(state, ctx, fight, 0);
       default:
@@ -638,41 +730,35 @@ export function runner(frame: Frame): Role<RunnerKit> {
   // The run
 
   /**
-   * One stride of its flight (l.541): "always away from the rider, curving along the inside of the ring wall
-   * so it never corners itself".
-   * PICK (the same line names no rule of the curve): it rides straight away from the rider; where that
-   * stride would carry it into the wall it rides along the wall instead, to the side its way from the rider
-   * leans. Along the wall it keeps the side it rides to, and turns back only when the rider is more ahead of
-   * it than beside it: when its way from him leans against its ride by more than it leans out to the wall.
-   * So a rider who comes straight at it does not pin it where the wall is farthest from him: it breaks along
-   * the wall, and it neither stands nor dithers there.
+   * One stride of its flight: by the land's signature where it has a say (RunnerSeams.stride), else by the
+   * role's own rule (fleeStep).
    */
-  function flee(state: State, fight: BossFight, body: Enemy, own: RunnerOwn, stride: number): void {
-    const ring = fight.ring!;
-    const away = angleTo(state.rider.pos, body.pos, own.head);
-    let u = unitOf(away);
-    const out = dist(body.pos, ring);
-    let wall = false;
-    if (out > 0) {
-      const nx = (body.pos.x - ring.x) / out;
-      const ny = (body.pos.y - ring.y) / out;
-      const outward = u.x * nx + u.y * ny;
-      if (out + outward * stride > ring.r - body.radius) {
-        // Along the wall: the step at right angles to the line from the ring's middle.
-        wall = true;
-        const lean = u.y * nx - u.x * ny;
-        if (own.wall) {
-          if (-lean * own.turn > outward) own.turn = -own.turn;
-        } else if (lean !== 0) {
-          own.turn = lean > 0 ? 1 : -1;
-        }
-        u = { x: -ny * own.turn, y: nx * own.turn };
-      }
-    }
-    own.wall = wall;
-    body.pos.x += u.x * stride;
-    body.pos.y += u.y * stride;
-    own.head = angleTo({ x: 0, y: 0 }, u, own.head) + 0;
+  function flee(state: State, ctx: Ctx, fight: BossFight, body: Enemy, own: RunnerOwn, stride: number): void {
+    const from: Flight = { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall };
+    const to = seamsFor(state)?.stride?.(state, ctx, fight, body, from, stride) ?? fleeStep(fight.ring!, body.radius, state.rider.pos, from, stride);
+    body.pos.x = to.x;
+    body.pos.y = to.y;
+    own.head = to.head;
+    own.turn = to.turn;
+    own.wall = to.wall;
+  }
+
+  /**
+   * Its signature makes it shy (RunnerSeams.shies): it stops in the opening pose, open for the seconds
+   * given, and spills the coins given behind it, counted in the fight's gold (l.545).
+   * PICK (LA1-borderland-keep.md l.176 "then stops in the opening pose ..., open" names no place of the
+   * shy in the loop; l.550 writes the loop's one opening after the Wheel and Gore): a shy is no part of
+   * the loop. After it the Runner takes the loop up where it was: the place it fled at, or the place after
+   * the rest it was in.
+   */
+  function shy(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, coins: number): void {
+    const own = runnerOwn(fight);
+    own.resume = own.phase === 'rest' ? own.step + 1 : own.step;
+    own.shied = true;
+    own.attack = '';
+    phase(state, ctx, own, 'opening', openS);
+    setOpen(state, ctx, fight, true, own.until);
+    spill(state, ctx, fight, body, 0, coins);
   }
 
   /** What the body does in its phase on this tick. */
@@ -682,6 +768,7 @@ export function runner(frame: Frame): Role<RunnerKit> {
     const ring = fight.ring!;
     const tick = state.clock.tick;
     const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
+    if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start' || own.phase === 'gate' || own.attack === 'gore') seamsFor(state)?.halt?.(state, ctx, fight);
     if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start') return;
     if (own.attack === 'gore') {
       // It stands through the tell ("the boar plants its forefeet", l.579) and charges its lane in the
@@ -736,7 +823,7 @@ export function runner(frame: Frame): Role<RunnerKit> {
       }
       return;
     }
-    flee(state, fight, body, own, stride);
+    flee(state, ctx, fight, body, own, stride);
     holdInRing(ring, body);
   }
 
@@ -802,7 +889,10 @@ export function runner(frame: Frame): Role<RunnerKit> {
         helped: false,
         spills: 0,
         spilt: 0,
+        shied: false,
+        resume: 0,
       });
+      seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
     move(state, ctx, fight, body) {
@@ -829,6 +919,12 @@ export function runner(frame: Frame): Role<RunnerKit> {
         if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
         if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight);
+        // The land's signature may make it shy while it flees with no attack under way. "It never takes
+        // away a tell" (l.674): an attack under way is played out first.
+        if (!own.leaving && (own.phase === 'run' || own.phase === 'rest')) {
+          const shies = seamsFor(state)?.shies?.(state, ctx, fight, body);
+          if (shies) shy(state, ctx, fight, body, shies.openS, shies.coins);
+        }
         if (own.phase === 'run') seek(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
@@ -851,6 +947,7 @@ export function runner(frame: Frame): Role<RunnerKit> {
       if (own.phase === 'gate' || own.phase === 'gone') return;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       own.attack = '';
+      own.shied = false;
       phase(state, ctx, own, 'rest', seconds);
       // The place before the loop's first: the rest's end begins the place after it.
       own.step = -1;

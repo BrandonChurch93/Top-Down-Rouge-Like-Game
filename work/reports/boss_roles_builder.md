@@ -2,6 +2,173 @@
 
 Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Boise date`.
 
+## SIGNATURES r1: the three land-card signatures of LA1 (Dec 3, 2026, 1:45 AM MT)
+
+The lead's word of 12:53 AM MT: the three signatures of LA1 are mine, a file each beside its role, and they
+set the pattern for the agents of the other 45. This section says first what a signature's file must hold,
+then what the three hold.
+
+### What a signature's file must hold (the pattern for the other 45)
+
+1. **Its place and its name.** `src/sim/boss/<role>-la<land>.ts` (`skylord-la1.ts`, `warlord-la1.ts`,
+   `runner-la1.ts`), new, beside its role. Its test is `tests/sim/boss/<role>-la<land>.test.ts`.
+2. **A header that is the card.** The land, the boss, the signature's name, the land card's file and lines,
+   and its four lines quoted with their line numbers: Sees, Happens, Can do, Never
+   (BOSS-CARD-FORMAT.md l.46 to l.47; the stronger form's line and the gold's line where they speak of the
+   signature). Then two short parts: what it gives the role (which seams it fills), and WAITS (what of the
+   contract or the data it waits for, and what it does until then).
+3. **One factory, one key.** It exports one function with no arguments that returns
+   `Signature<RoleSeams>` (role.ts): `{ land, role, name, key, seams }`, and the constant of its key,
+   `<NAME>_KEY = '<role key>.la<land>'` (`'skylord.la1'`). The frame hands signatures to the role's factory:
+   `skylord(frame, [stoneOnStone()])`, `warlord(frame, [strikeTheStandard()])`,
+   `runner(frame, [headOff()])`. The role picks the one of its fight's land (`seamsOf(signs, role, land)`):
+   with no signature for the land the role plays its plain kit.
+4. **It changes the role only through the role's seams.** Each role exports one interface of seams
+   (`SkylordSeams`, `WarlordSeams`, `RunnerSeams`), every seam optional. A seam is asked at one point of the
+   role's own play and answers in plain data (a length, a place, seconds, coins) or null for "as the plain
+   kit". The role does the motion, the hazards, the opening and the gold. A signature never writes the
+   role's bag, the body, the fight's `open` or a hazard. A signature that needs a point the role does not
+   ask at yet asks the role's owner for a new seam (role files are one owner's); it does not reach round.
+5. **Its numbers by name.** Every number is read from src/data by the name the land card writes
+   (`gargoyle.block_crash_open_s`, `warchief.standard_topple_share`, `fox.headoff_range_L`). None is typed.
+   A number the card writes without a name stays off behind a test marked todo, and the name is asked of
+   the data agent.
+6. **Its state under its own key.** A signature that keeps state lays it in its `begin` seam with
+   `laySignOwn(fight, KEY, {...})` and reads it with `signOwn<T>(fight, KEY)`: plain data, JSON-safe (no
+   minus zero, no Infinity, no undefined), and nothing outside that key. It exports the type and a reader
+   (`standardOwn(fight)`, `headOffOwn(fight)`) for the tests and the picture. A signature with no state
+   lays nothing (`stoneOnStone`).
+7. **The plan's four promises of every signature hold** (ENEMIES-bosses.md l.674): it never takes away a
+   tell, never hides a mark, never slows or holds the knight without its own mark. Where the card's Never
+   line says a thing never hurts, the signature lays no hazard for it.
+8. **Every PICK with its line.** A choice the card leaves open is a comment whose sentence opens with PICK
+   and cites the land card's line (tools/picks.mjs lists it).
+9. **Its tests, one describe a card line.** `Sees`, `Happens`, `Can do` (the play the card names earns the
+   opening of the seconds the card names), `Never` (one test a clause of the line), the stronger form's
+   line, and "the role with no signature handed in is unchanged". Expected numbers are read from the data
+   by name, never from the role's kit or the signature's file. Before it is mailed, a mutation check: each
+   number's name swapped or each rule switched off must fail a test (said in the report with the counts).
+
+### What the three hold
+
+- **Stone on Stone** (Gargoyle, LA1 l.120 to l.126): `skylord-la1.ts`, no state. Seams `lane` (a Swoop or
+  Cross Swoop lane drawn through a fallen block is cut where the dive's flat front first touches it, and the
+  mark is drawn back to there) and `crashed` (the dive ends there, the body lies with its front at the
+  lane's end, open for `gargoyle.block_crash_open_s`; the block is taken up). 13 tests.
+- **Strike the Standard** (Warchief, LA1 l.147 to l.153): `warlord-la1.ts`, state `{ taken, full, fell }`
+  under `warlord.la1`. Seams `begin` (the bar: `warchief.standard_topple_share` of the boss's health),
+  `struck` (a hit on a body of the fight that is not the Warlord's own fills the bar while the standard is
+  planted and stands; full, it topples, once a loop) and `raised` (a full bar again). The role breaks off
+  what it was doing (its marks spent), runs to the standard at Run, raises it with its back to the rider,
+  open for `warchief.raise_open_s`, and takes the loop up after the attack it broke off. `toppled` in the
+  Warlord's bag is the guards' glow gone out. 14 tests.
+- **Head Off** (Fox, LA1 l.174 to l.178, gold l.181): `runner-la1.ts`, state `{ trail }` under
+  `runner.la1`: the places the Runner will stand on for the next `fox.path_preview_s`, one a tick at Run.
+  Seams `begin`, `stride` (it rides along the trail by the stride's length; the trail grows only at its far
+  end, by the role's own rule of flight against where the rider is now), `shies` (the rider's body on the
+  trail's line within `fox.headoff_range_L` of its body's front edge: `runner.opening_s` open and
+  `fox.headoff.coins` coins, counted in `runner.trail_gold_cap`) and `halt` (a tick on which it does not
+  flee: the trail is gone). The role's flight is now the exported `fleeStep` (the same reckoning as before,
+  as a plain function of a place), so the trail is reckoned by the very rule the plain role rides by. 19
+  tests.
+- `role.ts`: `Signature<Seams>`, `seamsOf`, `laySignOwn`, `signOwn`.
+- The three role factories take the signatures as an optional second argument; with none the roles play as
+  in their mailed revs (their own tests are unchanged and pass).
+
+### PICKS (12 new; each in the code with its line)
+
+Stone on Stone (2 in skylord-la1.ts, 1 in skylord.ts):
+1. l.121 "drawn through a fallen block" names no measure of through: any part of the block in the lane's
+   width stops the dive, at the first touch of its flat front.
+2. l.122, l.123 "lies stunned ... at the block" name no place: the body lies with its front at the cut
+   lane's end.
+3. l.126 "A block can stop either dive of the cross" names no fate of the second lane when the first dive
+   ends against a block: the second lane is cancelled, as when its own check fails (l.465).
+
+Strike the Standard (1 in warlord-la1.ts, 2 in warlord.ts):
+4. l.149 "Once per loop" names no fate of a hit after the raising in the same loop: the standard takes no
+   damage until the next loop.
+5. l.149 "to run and raise it" names no pace: at Run.
+6. l.149 "breaks off what it was doing" names no place the loop is taken up at: what was broken off is
+   over; the land's rest and the loop's next place follow the raising, the loop's opening if the last
+   attack was broken off, and the rest and the next loop if the opening itself was.
+
+Head Off (5 in runner-la1.ts, 1 in runner.ts):
+7. l.175 names no gait for "the next `fox.path_preview_s`": the trail is as long as its Run covers in that
+   time; a burst or a slow rides the trail faster or slower and does not change it.
+8. l.178 "never a lie" names no rule of growth: the trail grows only at its far end, by the role's rule of
+   flight from that end against the rider's place on that tick.
+9. l.176 names no points for the range: along the trail, from the front edge of its body (hurt radius).
+10. l.176 "gets onto that path" names no width: the rider's body (`rider_body_radius_L`) touches the
+    trail's line.
+11. l.178 with ENEMIES-bosses.md l.579 and l.542: a trail shows only a path it will run. On the tick it
+    plants its feet for the Wheel and Gore, stands open, or leaves for the gate, the trail is gone; it is
+    laid anew when it flees again. So no Head Off while it rides for the gate (l.550).
+12. l.176 names no place of the shy in the loop: a shy is no part of the loop; after it the Runner takes
+    the loop up at the place it fled at, or the place after the rest it was in. And (ENEMIES-bosses.md
+    l.674 "never takes away a tell") it shies only with no attack under way, in its run or a rest: an
+    attack under way is played out first.
+
+### What the play shows (said so that nobody is surprised)
+
+- Head Off at the Wheel and Gore's place of the loop does not happen by the numbers of today: that card's
+  When (within 4 L) holds before a rider can come within 1.5 L in front of the Runner, so it wheels and
+  charges. The Head Off is there at the Caltrop Spill's and the Knife Flick's places (their When wants the
+  rider behind it) and in the rests. That is the plan's numbers, not a pick of mine.
+- `warchief.raise_open_s` and `boss_opening_s` hold the same value today (2.0 s), so the mutation that
+  swaps one name for the other in warlord-la1.ts fails no test. The test reads `warchief.raise_open_s`.
+
+### WAITS
+
+- **The standard as a body a weapon can hit.** The contract lets the boss add bodies of owner 'boss' and
+  brings their damage to `boss.damage`; the frame would add the standard's body where the banner is planted
+  and hand its hits to `role.hit` with that body (the Warlord's `hit` routes a body that is not
+  `fight.enemyId` to the signature). It needs a catalogue id and a size for the standard, and "The taller
+  standard is a larger target" (l.153) names no size either: asked of the data agent. Until then the tests
+  hand the role a stand-in body, and no weapon can hit the standard in a played fight.
+- The guards' smaller damage near the banner (`warlord.banner_guard_share`, 3 L) is the kit's and waits
+  for CONTRACT 3 (`Enemy.takenMult`); `toppled` in the Warlord's bag says when it is off.
+- The picture of the trail, the standard's bar and the block's crash reads the bags; nothing of the render
+  is mine.
+- The burst rides the same trail faster once `runner.burst_s` has a name.
+
+### Corrections to my Runner section below
+
+- The plan's l.541 reads "Every 5.0 s it bursts to Sprint for 1.0 s" and l.546 "let loose at 15 s". My
+  Runner section quotes l.546 as "after 10 s": that quote is wrong, the plan's word is 15 s. The plan gives
+  both numbers and names neither; the data agent has the lines.
+
+### ADDENDUM 008 (a boss over the knight)
+
+- STATED: no test of mine asserts a rest for a knight who lies under the body and could ride out. My roles
+  call the frame's `wayOut` and build nothing of the shove or of J OVER.
+
+### MEASURED
+
+- On the tree of this commit (f2bddd2 plus Head Off, the files unchanged since), 1:41 to 1:44 AM MT:
+  `npm test` exit 0, 166 files, 2317 passed, 0 failed, 31 skipped, 9 todo (2357), with its
+  plan-values --check and `tsc --noEmit`; `npm run build` exit 0.
+- `npx vitest run tests/sim/boss`: 18 files, 249 passed, 9 todo. `npm run mathcheck`: 0 differ.
+- The signatures' tests: skylord-la1 13, warlord-la1 14, runner-la1 19, all passed. The roles' own tests are
+  as mailed: skylord 24, warlord 26 and 4 todo, runner 32 and 5 todo.
+- Mutation checks (a change in the signature's file, then its test file; the file put back after):
+  - skylord-la1 (at a2846e8): two mutations, 8 and 4 tests failed.
+  - warlord-la1: once-a-loop off, 1 failed; the raised bar not emptied, 4 failed; damage counted double, 3
+    failed; `raise_open_s` swapped for `boss_opening_s`, 0 failed (the two hold one value today, above).
+  - runner-la1: range doubled, 2 failed; the rider's hurt radius for his body radius, 1; another setting's
+    coins, 3; `halt` off, 2; another time for the preview, 6; another setting's opening, 3; the trail laid
+    anew every tick (a lie), 6. One mutation I wrote changed nothing (a stride of no length) and failed no
+    test; it is no evidence either way.
+- First runs: warlord-la1 failed 3 of 14 (all three the test's staging: a body staged outside the ring, an
+  opening expected before the raising, the next loop's Call skipped for the guard cap). runner-la1 failed 7
+  of 19: five were the test's (a count off by one, a staged rider who bent the trail, the wall's place
+  asked too exactly, twice the tick the callback runs on); two were the signature's: the stride against
+  the gap of two places differed in the last bits (core/math's unit vector), so the Runner fell a hair
+  short of a place and the trail kept it. The mend is SAME (1e-9 L, no measure of the game, as ON_SPINE of
+  the contract's solids): two lengths that near are one length.
+- UNKNOWN: how the three play in a whole fight through the frame (J wires them after t22); the trial of
+  the bed with a signature on.
+
 ## ROLE Runner r1 (Dec 3, 2026, 1:17 AM MT, fccf909)
 
 ### What it holds
