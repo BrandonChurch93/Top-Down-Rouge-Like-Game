@@ -2,6 +2,148 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## REV 2 (Dec 3, 2026, about 1:40 AM MT): the other ten screens bound; the four lessons
+
+The code of the rev is 4ba0c29; the commit after it adds this section alone. Holds origin/agent/screens 8f9e07f (merged).
+
+### What the rev holds
+
+Twelve screens bound (credits and resume_panel are REV 1, below), one binder and one test a screen, and the lessons.
+Every binder follows G's frame: a plain view type, a pure `show(elements, view)`, `bind` calling it with the view
+of the lists' account (a fixture, marked PICK with its line), no import of `src/app`, no word and no number typed.
+
+- `abandon_confirm.ts` (5 tests): `show` binds the prompt (the run's land, level and clock that will be lost);
+  the ground under it stays as composed (G's ruling of 1:02 AM: main_menu and the Loadout parts have no show to call).
+- `delete_save.ts` (5), `import_save.ts` (6): `importMoment(view)` names the moment from the box and the check's
+  answer (`paste_empty`, `invalid`, `rejected_newer`, `rejected_unknown`, `preview_valid`); the preview shows the
+  code's own land, level, wallet and counts.
+- `save_notices.ts` (5): `noticeMoment(view)` names the notice (`cannot_save_banner`, `cannot_save_first_launch`,
+  `incompatible`, `unreadable`, `other_tab`, `other_tab_read_only`, `controller_lost_menu`), null where the lists
+  composed none.
+- `campaign_ending.ts` (4), `kit_swatch.ts` (4), `app_icon.ts` (5): no value of an account; the binders prove the
+  words are keys and leave the files as carried. kit_swatch and app_icon hold the computer family alone (the
+  lists composed no other): in the three other windows there is nothing to draw.
+- `codex_achievements.ts` (8): `achievementsMoment(view)`, the nine tasks from the catalogue, each row's count
+  and target (`targetOf`: the setting named in the catalogue's cell, else its number), its reward, the done mark,
+  the header's count, the sideways phone's chosen-task panel.
+- `codex_armoury.ts` (8): `armouryMoment(chosen)`, the tiles open or dark by what the account has found, made
+  and bought, the evolve recipe of the chosen entry, the `revealed` notice, the row "next to find" (the land and
+  level the next weapon is found at, read from the Store's row of the weapon).
+- `codex_bestiary.ts` (7): `bestiaryMoment(opened)`, the tiles by what was met (176 bodies of the catalogue),
+  the header's `met of total`, the opened body's slain tally (the mark of no value where none is known).
+- `teach_captions.ts` (26 tests): the lessons, below.
+- `fixtures/accounts.json`, `account.ts`: Save A, Save B, Save B's code, a new account's lessons; each value
+  with the line it is from.
+
+### The four lessons (`src/ui/binders/teach_captions.ts`)
+
+- `lessonNow(state, facts) -> { moment, keys } | null`: the pure rule of which lesson stands on a state.
+  `facts` is what the rules do not hold: `seen` (the save's keys of lessons seen), `device` (touch, keys,
+  controller, mouse_hold, mouse_point: the app's), `paletteDefault` (the setting of the marks' palette),
+  `firstHandHoldsTools` (the file's: `holdsLesson(elements, CARD_TOOLS)`), `steered` (optional, see PICK).
+  - Ride: no overlay, no warning, not steered, the run's clock under `teach_ride_caption_s` -> `teach_ride`
+    (touch, keys), `teach_ride_controller`, `teach_ride_mouse_hold`, `teach_ride_mouse_point` (`run.teach.ride_point`).
+  - First hand: `handNo` is the first -> `teach_first_hand` with the first card's lesson, and the tools' beside
+    it where the file holds both; else the tools' alone on the next hand (`teach_second_hand`), until seen.
+  - First chest: the first chest of the run (`stats.chests` is one while it is open): stage `reveal` ->
+    `teach_first_chest_reveal`, stage `summary` -> `teach_first_chest_summary`; a choice has none.
+  - First boss: the warning of the run's first boss (`stats.bossStartTicks` empty) -> `teach_first_boss`, or
+    `teach_first_boss_alt` where the palette is not the default. Either wording seen is the lesson seen.
+  - Never under Pause or on an ended run.
+- `lessonsOver(before, now, held)`: the keys to mark seen in the save: those that stood a step ago on a plate the
+  file held and stand no longer (SCREENS-run.md l.907, LR497: a lesson with no plate was not shown, is not marked).
+- `show(elements, due)`: shows the words due on their plates and hides every other lesson of the file (the
+  sideways phone at 125% holds both of the first hand's lessons on one plate: each line is shown by itself).
+- `bind`: over a run, the HUD's readings (and the warning's own words, by `boss_warning`'s bind, while a warning
+  stands) and `show(lessonNow(state, shownFacts))`. With no run the file stands as composed.
+- A test a lesson (ride 5, first hand 5, first chest 3, first boss 4), the words and the time 2, the binder 7.
+
+### MEASURED (on the head of the rev, my sandbox)
+
+- `npm test` on 4ba0c29 (the code of the rev; the commit after it adds this file alone): 182 files passed, 2439 tests passed, 0 failed, 31 skipped; `tsc --noEmit` 0 errors (inside npm test); `npm run build` exit 0.
+- My thirteen test files: 98 tests passed (credits 6, resume_panel 9, abandon_confirm 5, delete_save 5,
+  import_save 6, save_notices 5, campaign_ending 4, kit_swatch 4, app_icon 5, codex_achievements 8,
+  codex_armoury 8, codex_bestiary 7, teach_captions 26).
+- G's M7 (fit) and M8 (touch) on my thirteen folders: 0 keys not in the text file, 0 ids the build cannot name,
+  0 keys that do not fit as composed, 0 touch misses. M7's second count (every blank at its longest value) prints
+  for codex_achievements "6 keys do not fit (45 of 417 places)": G's count, not a failure of the test; not looked into.
+- Stills: `node tests/ui/stills/screens3.mjs` made 204 stills (out/work/stills/screens-3/, not committed): every
+  moment of the thirteen folders in the four windows at Text size 100%, less kit_swatch and app_icon outside the
+  wide window (no file). LOOKED AT (five sheets of four windows): codex_armoury `early`, codex_bestiary `grid`,
+  codex_achievements `list_save_a`, teach_captions `teach_first_hand` and `teach_ride`; in REV 1 credits and
+  resume_panel. The other moments' stills were made and not looked at.
+- UNKNOWN: what the screens look like at 125% and 150%. The stills script draws the 100% file alone; the binder
+  tests bind every `_t125` and `_t150` file and compose them, no still was drawn (G's fault of compose.ts at
+  those sizes stands until its mend).
+
+### Controls (ids pressed and what each should do; the road is G's)
+
+- abandon_confirm: `menu.common.cancel` -> back, the run kept. `menu.abandon.action` -> from Resume: Main Menu
+  with the receipt `menu.abandon.receipt`; from Ride: the saved run dropped, the ride starts.
+- delete_save: `menu.common.cancel` -> the step before, or Settings. `menu.common.continue` (step 1) -> step 2.
+  `menu.save.delete_btn` (step 2) -> the profile deleted, to Title.
+- import_save: `menu.common.cancel` -> Settings. `menu.common.continue` -> check the code (the moment follows
+  `importMoment`). `menu.save.import_btn` -> the profile replaced, to Title.
+- save_notices: `menu.save.export_code`, `menu.save.play_unsaved`, `menu.save.delete_btn`.
+- campaign_ending: `menu.common.continue` -> credits `first_viewing`.
+- Codex (three screens): `menu.codex.tab_armoury`, `menu.codex.tab_bestiary`, `menu.codex.tab_achievements`
+  (siblings); Back -> Main Menu. Armoury and Bestiary tiles are role `row`: press -> that entry's detail
+  (`armouryMoment(id)`, `bestiaryMoment(id)`; null where no detail was composed).
+- kit_swatch: its sample controls press nothing. teach_captions: no control of its own (Pause is the HUD's).
+
+### DEAD controls
+
+G's mend 8f9e07f (merged here) reads the roles that take a press from the plan's sizes (src/ui/compose.ts l.182:
+chip, field, icon, iconbox, small, slider, stepper are in). STATED from that line: the list of REV 1 and of my
+notes (Back, Close, the tiles of resume_panel's sideways phone, import_save's `paste box`, save_notices' `retry`,
+`export_btn`, `take_over`, the Codex chips) should now be live. NOT MEASURED by a test of mine by name: M8 prints
+"controls of the plan with no touch thing 0" for each of my folders.
+
+### PICKS (12, each marked in code with its line)
+
+1. credits `shownView`: no name is written (LR103; SCREENS-menus.md l.41).
+2. resume_panel `shownView` and Save A (list SCREENS-menus.md l.69; plan l.497, l.492).
+3. abandon_confirm `shownView` (list l.72; plan l.483).
+4. import_save: a typed code not yet checked keeps `paste_empty` with CONTINUE lit (plan l.547).
+5. import_save `shownView`: Save B's code (list l.101; plan l.547).
+6. save_notices `shownView` (list l.111).
+7. codex_achievements `shownView` (list l.200; plan l.492).
+8. codex_armoury `shownView` (plan l.476; list l.187).
+9. codex_bestiary `shownView` (list l.193; plan l.484).
+10. teach_captions `hasSteered`: until the contract holds the tick of the first steer, a rider that steers or
+    moves has steered; the app may say it outright (SCREENS-run.md l.907).
+11. teach_captions `shownFacts`: a new account, the touch device, the default palette (SCREENS-run.md l.889, l.898).
+12. teach_captions `rideCaptionSeconds`: OWED BY THE DATA. `teach_ride_caption_s` is in no setting and no view
+    of src/data (SCREENS-run.md l.69 sets it in prose). It is read by its name from the plan's own table that
+    states it (`planTable('SCREENS-run')`, the row of l.1264) and throws if the name leaves that row.
+
+### NOT WHOLE and faults (for G unless named)
+
+1. teach_captions: the lists hold ten moments, G's CARRY.json carries four (`teach_ride`, `teach_first_hand`,
+   `teach_first_chest_summary`, `teach_first_boss`). Not carried: `teach_first_boss_alt`, `teach_first_chest_reveal`,
+   `teach_second_hand` (12 files each), `teach_ride_controller` (6), `teach_ride_mouse_hold` (3),
+   `teach_ride_mouse_point` (3). `lessonNow` names all ten; six have no file to draw. teach_captions is G's folder.
+2. The lessons on a live run: a hand is the screen `level_up` and a chest is `chest`; the lesson's plate has to
+   be laid over them by the app (as the edge marker's form is borrowed). `lessonNow`, `platesOf`, `show` and
+   `lessonsOver` are what it needs; the laying and the marking in the save are not wired (src/app is not mine).
+   The hand and the chest inside the teach_captions files stay as composed (their sample cards).
+3. The ride's lesson draws the device by the file: the computer's file holds the W A S D caps, the three touch
+   families the touch ring. A keyboard on an iPad or a touch on the computer has no composed plate.
+4. CONTRACT 3 (mailed to the mapper 12:31 AM, no answer seen): `Stats.firstSteerTick` (PICK 10 goes then) and the
+   lessons seen at the run's start. Neither is needed by `lessonNow` as built: `facts` carries both.
+5. A binder cannot reach a sibling moment's file of its family and size. codex_achievements' sideways panel has
+   one composed look a file: a chosen task that is not done on a file whose sample is done hides the badge (no
+   padlock to copy); a chosen done task on a locked file throws. Pick: BindContext gives a sibling lookup.
+6. Codex details are composed for three Armoury entries (greatsword, pyre_nova, unbroken_charge) and four
+   Bestiary bodies (gargoyle hound, ironclad captain, Castellan Vane, briar thrall). `show` throws for a chosen
+   entry the account has not met; a pressed entry of another kind has no layout (the moment functions return null).
+7. `nameOf` does not know the land codes (`name_id: LA1` on the Bestiary's land chips and the import preview).
+8. Bestiary: the lore of a body is literal text in the layouts (no text key for a roster body or the lord);
+   several files compose the header's count as the dash; the phones' entry pages hold no grid.
+9. Grounds left as composed under my prompts: main_menu, settings, the Loadout parts under abandon and ride.
+   The storage banner on Main and the other-tab notice on Title have no composed moment.
+10. `menu.codex.hint_evolve` is used by no layout.
+
 ## REV 1 (Dec 3, 2026, about 1:00 AM MT): credits and resume_panel bound; all twelve screens carried
 
 ### What the rev holds
