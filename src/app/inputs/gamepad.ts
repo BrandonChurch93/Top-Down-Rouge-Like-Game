@@ -12,7 +12,11 @@ export interface PadLike { connected: boolean; axes: readonly number[]; buttons:
 
 export interface PadRead { steer: { x: number; y: number }; intents: Intent[]; active: boolean }
 
-/** `ride`: the D-pad steers and LB and RB are no tabs. Elsewhere the D-pad and the stick (neutral-reset) move the focus. */
+/**
+ * `ride`: the D-pad steers and LB and RB are no tabs. Elsewhere the D-pad and the stick (neutral-reset) move the focus.
+ * What is held is remembered across the change of screen, for the buttons and for the stick alike: a button or a
+ * lean held from the ride into a hand, a chest or the pause is no fresh one there.
+ */
 export class PadReader {
   private was: boolean[] = [];
   private stickWas = 0;
@@ -45,8 +49,10 @@ export class PadReader {
       const pressed = fresh(PAD.right) || fresh(PAD.down) ? 1 : fresh(PAD.left) || fresh(PAD.up) ? -1 : 0;
       if (pressed !== 0) intents.push({ kind: 'focus', step: pressed });
       else if (len > 0 && this.stickWas === 0 && lean !== 0) intents.push({ kind: 'focus', step: lean > 0 ? 1 : -1 });
-      this.stickWas = len > 0 ? 1 : 0;
     }
+    // The stick's rest is kept through the ride too (game-plan/GAME-PLAN-settings.md l.281: "D-pad or Left Stick
+    // (neutral-reset)"): a stick that was leaning when a screen opened moves no focus until it has been at rest.
+    this.stickWas = len > 0 ? 1 : 0;
     this.was = pad.buttons.map((b) => b.pressed);
     return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
   }

@@ -48,6 +48,12 @@ export interface AppGame extends Game {
   handLimitSteps(): number;
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
+  /**
+   * The id of the control the keys' and the controller's focus stands on, on the screen that shows: an id of
+   * controls(), the one a Confirm would land on. Null where no control takes a press, and where the pointer was
+   * the last device (no ring is drawn). Reading it moves nothing: the focus is set at a picture and at a press only.
+   */
+  focus(): string | null;
 }
 
 const MS_PER_S = 1000;
@@ -430,6 +436,7 @@ export const createGame: CreateGame = (options): AppGame => {
     moments: () => layoutMoments(),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
+    focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
