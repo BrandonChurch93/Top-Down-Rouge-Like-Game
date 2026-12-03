@@ -1,0 +1,171 @@
+{
+  "ev_stampede_lane_width_L": {
+    "value": 2,
+    "file": "game-plan/BALANCE.md",
+    "line": 325,
+    "unit": "L"
+  },
+  "elite_slot_letters": {
+    "value": [
+      {
+        "levels": "1",
+        "letters": [
+          "E1",
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "line": 680
+      },
+      {
+        "levels": "2",
+        "letters": [
+          "E2",
+          "A",
+          "E1",
+          "C",
+          "D"
+        ],
+        "line": 681
+      },
+      {
+        "levels": "3 to 5",
+        "letters": [
+          "A",
+          "E1",
+          "B",
+          "E2",
+          "D"
+        ],
+        "line": 682
+      },
+      {
+        "levels": "6 to 9",
+        "letters": [
+          "B",
+          "E2",
+          "D",
+          "E1",
+          "C"
+        ],
+        "line": 683
+      },
+      {
+        "levels": "10",
+        "letters": [
+          "C",
+          "E1",
+          "A",
+          "E2",
+          "B"
+        ],
+        "line": 684
+      }
+    ],
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 680
+  },
+  "elite_slot_bodies": {
+    "value": [
+      {
+        "land": "LA1",
+        "bodies": {
+          "E1": "Ironclad Captain",
+          "E2": "Houndmaster",
+          "A": "Boar Raider",
+          "B": "Gargoyle Hound",
+          "C": "Ogre-Knight",
+          "D": "Brigand Crossbowman"
+        },
+        "line": 688
+      },
+      {
+        "land": "LA2",
+        "bodies": {
+          "E1": "Alpha Dire Wolf",
+          "E2": "Elder Briar Witch",
+          "A": "Briar Thrall",
+          "B": "Dire Wolf",
+          "C": "Barkskin Treant",
+          "D": "Thorn Archer"
+        },
+        "line": 689
+      },
+      {
+        "land": "LA3",
+        "bodies": {
+          "E1": "Bile-Belly Troll",
+          "E2": "Coven Mire-Witch",
+          "A": "Bog Drowned",
+          "B": "Marsh Leech",
+          "C": "Mire Troll",
+          "D": "Venom Toad"
+        },
+        "line": 690
+      },
+      {
+        "land": "LA4",
+        "bodies": {
+          "E1": "Obsidian Scarab-Guard",
+          "E2": "Sun-Priestess",
+          "A": "Sand Skitterer",
+          "B": "Jackal Raider",
+          "C": "Sandstone Golem",
+          "D": "Sun-Cult Archer"
+        },
+        "line": 691
+      },
+      {
+        "land": "LA5",
+        "bodies": {
+          "E1": "Frost Giant Jarl",
+          "E2": "Blizzard Caller",
+          "A": "Frost Draugr",
+          "B": "Snow Stalker",
+          "C": "Icebound Huskarl",
+          "D": "Rime Javelineer"
+        },
+        "line": 692
+      },
+      {
+        "land": "LA6",
+        "bodies": {
+          "E1": "Dread Champion",
+          "E2": "Brimstone Warlock",
+          "A": "Ash Thrall",
+          "B": "Hellhound",
+          "C": "Obsidian Knight",
+          "D": "Cinder Acolyte"
+        },
+        "line": 693
+      },
+      {
+        "land": "LA7",
+        "bodies": {
+          "E1": "Huntsman of the Glade",
+          "E2": "Armillary Countess",
+          "A": "Redcap Cutthroat",
+          "B": "Gloam Hound",
+          "C": "Blackthorn Knight",
+          "D": "Will-o'-Wisp"
+        },
+        "line": 694
+      },
+      {
+        "land": "LA8",
+        "bodies": {
+          "E1": "Judicator of the Gate",
+          "E2": "Chime Caller",
+          "A": "Marble Acolyte",
+          "B": "Brazen Eye-Wheel",
+          "C": "Marble Praetor",
+          "D": "Choir Cantor"
+        },
+        "line": 695
+      }
+    ],
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 688
+  }
+}
