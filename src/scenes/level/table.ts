@@ -3,11 +3,11 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, lineFloorPt, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, arenaBandL, arenaWarningShare, lineFloorPt, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
-import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
+import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO, healthBarLift } from './standin-style';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -229,7 +229,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     // The health mark: a dark bar over the body and the share left, from its left end.
     const wide = r * RATIO.hpWide;
     const tall = r * RATIO.hpTall;
-    const y = it.y - r * RATIO.hpLift - (it.form === 'namedElite' ? r : 0);
+    const y = it.y - healthBarLift(it.form === 'namedElite', r);
     s.add('box', it.x, y, wide * 1.06, tall * 1.5, 0, COLOUR.hpBack, a);
     if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, y, wide * it.value, tall, 0, COLOUR.hpFill, a);
   }
@@ -424,16 +424,28 @@ function warning(it: DrawItem, s: PartSink): void {
   }
 }
 
+let arenaBand = -1;
+let arenaShare = -1;
+
+/**
+ * A boss's ring. Its band lies outside the wall, as wide as the plan's (BALANCE-feel.md l.132): in the boss's
+ * warning it is all there is, at the plan's share of its strength, with no wall (ENEMIES-bosses.md l.78);
+ * locked, it is whole and the wall rises on its inner edge (`t` the share of the rise done); when the boss
+ * is dead the wall is gone and the band fades (`t` the share of the fade done). The wall's line is held at
+ * the screen's floor.
+ */
 function arena(it: DrawItem, s: PartSink): void {
-  // The band, outside the wall: whole when the ring is locked; in the boss's warning it is all there is, at a
-  // third of its strength, with no wall (ENEMIES-bosses.md l.78). The wall: a line held at the screen's floor.
-  const locked = (it.flags & FLAG.set) !== 0;
   const r = it.size;
   if (r <= 0) return;
-  const wall = Math.max(r * LINE_SHARE.arena, lineFloorL(s));
-  const outer = r + wall * RATIO.arenaBand;
-  s.add('annulus', it.x, it.y, outer, outer, 0, COLOUR.arena, locked ? ALPHA.arenaBand : ALPHA.arenaBand * RATIO.arenaBandWarning, Math.floor((r / outer) * RATIO.lineSteps * RATIO.lineSteps) / (RATIO.lineSteps * RATIO.lineSteps));
-  if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena);
+  if (arenaBand < 0) { arenaBand = arenaBandL(); arenaShare = arenaWarningShare(); }
+  const t = Math.min(Math.max(it.t, 0), 1);
+  const dead = it.form === 'dead';
+  const locked = (it.flags & FLAG.set) !== 0 && !dead;
+  const outer = r + arenaBand;
+  const strength = dead ? 1 - t : locked ? 1 : arenaShare;
+  const steps = RATIO.lineSteps * RATIO.lineSteps;
+  s.add('annulus', it.x, it.y, outer, outer, 0, COLOUR.arena, ALPHA.arenaBand * strength, Math.floor((r / outer) * steps) / steps);
+  if (locked) markLine(s, 'arena', it.x, it.y, r, COLOUR.arena, ALPHA.arena * t);
 }
 
 function shot(it: DrawItem, s: PartSink): void {
@@ -583,7 +595,9 @@ function number(it: DrawItem, s: PartSink): void {
   const value = Math.max(0, Math.floor(it.value));
   let count = 1;
   for (let v = value; v >= 10; v = Math.floor(v / 10)) count++;
-  const y = it.y - it.size * RATIO.numberRise * (1 + it.t);
+  // It starts over the body, clear of a health bar's top (`size2`, 0 for a body with none), and rises.
+  const rise = it.size * RATIO.numberRise;
+  const y = it.y - Math.max(rise, it.size2 > 0 ? it.size2 + tall * RATIO.numberClear : 0) - rise * it.t;
   const a = 1 - it.t * it.t;
   let v = value;
   for (let i = count - 1; i >= 0; i--) {

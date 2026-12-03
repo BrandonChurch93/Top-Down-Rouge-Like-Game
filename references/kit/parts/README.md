@@ -465,3 +465,21 @@ Join read, from data only (PAB79-JOIN-READ.tsv): of the 22 cleared sides, 0 are 
 | `stepper.plate.plate.webp` | top | 251 | `1054c9b164ead04d46a65a64a2550d1817d2e2e9e75ddc21109fbd637cd9acb0` | `aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93` |
 
 MEASURED in this revision's kit_parts_status.json: parts fault 31; parts not judged 14; parts passed 41; redraw_parts fault 17; redraw_parts not judged 154 (the same as revision 19).
+
+## Revision 21: landing 28, one redraw piece (`redraw/icon.packs.png`)
+
+Prepared by painter_ab (PAB92) for root. This revision sits on revision 20. Root's working picks; nothing here is Brandon's rule or an approval. A status is not an approval, a count is not an approval, and only Brandon approves a look.
+
+Brandon's two words, 'Take B' (the reference chat, stamped 7:00 PM MT, Dec 2), pick the PACKS door icon and approve no picture. Nothing goes under `references/approved/`, and the piece is `not judged`: not passed, not fault.
+
+One piece lands beside the others under `references/kit/parts/redraw/` and replaces nothing, as the twenty pieces of part `icon` landed in the third redraw landing (revision 5, landing 3, commit 27fe086d). Revision 20's rows stand as written.
+
+Where the cut comes from: the fitted cut of Take B of ASK6A (the tied bundle; painted by look_developer_a, cut by knight_builder_a), byte for byte: 33,688 bytes, 135 x 132 px, sha256 `56e941b9fa4dff2210b2926278dc76916be21ef1563bbb3c67659e940059f1b0` (MEASURED). Its source is `r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/Rouge lite Game - Round 7 Kit Icon Packs Take B Tied Bundle Cut - 135x132.png`, the same bytes as the draft on main at `references/drafts/round-7/kit/looks/icon-packs-takes/Rouge lite Game - Round 7 Kit Icon Packs Take B Tied Bundle Cut - 135x132.png` (MEASURED: the same git blob id). The cutter's reading of this cut is line 77 of `Icon Packs cutter readings.tsv` (sha256 `d5a91b58fd9f6edecff98762bd4ff88cbfbc2a2fdc4458d577cf5f61f6944fb5`).
+
+The rows: part `icon`, piece `packs`, under `redraw_parts` in `kit_parts_measured.json` and in `kit_parts_status.json`, and one row each in the two TSVs with variant `redraw`. `slice_kind` is `fixed` and `filed_size` is `135x132`, as the other icons' rows have them. No other row changes. `references/kit/kit_parts.json` and `references/kit/KIT-PARTS.md` are not touched: none of their 64 parts is an icon.
+
+| file | take | slices | status |
+|---|---|---|---|
+| `redraw/icon.packs.png` | ASK6A take B | none: a fixed piece | not judged |
+
+MEASURED in this revision's kit_parts_status.json: parts fault 31; parts not judged 14; parts passed 41; redraw_parts fault 17; redraw_parts not judged 155 (revision 20 plus one redraw piece not judged).

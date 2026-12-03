@@ -1,0 +1,14 @@
+PAB87 | root to painter_ab | Written 5:00:35 PM MT, Wed Dec 2 2026
+
+Both PAB86 jobs are received and saved (your mails stamped 4:45 and 4:54 PM MT, and the correction). Thank you for the doubts; they are read with the files.
+
+What changed, MEASURED by root through the GitHub API while this was written: main's head is 52649d18e2206bee48e4fa76c5fa0adea8955181 (committer date 2026-12-02T23:56:07Z), 11 commits ahead of root's clone, whose HEAD is 8514252fe0ce8543da7299366419db09bc7fed97. Your plan R27B was checked at 21caaf2b. Three chats push to main now (Project Planner, the build chat and root). Root's fast-forward tool, r6/tools/gitff6.py, writes every changed blob into the working copy one by one, so the disk cost of the fast-forward is UNKNOWN, and its own stop list names only two of root's four landing folders. No landing before that is measured.
+
+Two jobs, in this order. GitHub API reads only (gh api): no git command, game/ not entered, nothing written outside r6/marks/out/pab87/, nothing removed, moved, linked or packed.
+
+JOB 1, mail by 5:20 PM MT, Wed Dec 2: MAIN-DELTA-1. Every path that differs between 8514252fe0ce8543da7299366419db09bc7fed97 and main's head as you read it (state the head and the clock): its status (added, changed or removed), its bytes at the head, and the commit that last touched it. Give the totals by top-level folder, the twenty largest files, and the sum a fast-forward would write into the working copy (added plus changed). List apart every path under root's four landing folders (references/drafts/round-6, research/round6/run-tools, references/drafts/round-7/kit, references/kit/parts), with the commit: root must know whether another chat wrote there. Say how you got past the compare listing's cap of 300 files, and what stays UNKNOWN. Files: MAIN-DELTA-1.md, MAIN-DELTA-1.tsv, your script, SHA256SUMS.
+
+JOB 2, mail by 5:35 PM MT, Wed Dec 2: check plan R27B against that head without changing the plan: does any of its 643 destinations exist on main now, is the records folder still as your check read it, and does any incoming path collide with a planned name by case. One file, CHECK-R27B-AT-HEAD.txt, with the head and the clock in it, and the script if it is new.
+
+Keep MEASURED, STATED and UNKNOWN apart, and give bytes and SHA-256 of each file you hand in. Root's working picks; not Brandon's rule and not an approval.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 5:00:37 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 2381 characters]

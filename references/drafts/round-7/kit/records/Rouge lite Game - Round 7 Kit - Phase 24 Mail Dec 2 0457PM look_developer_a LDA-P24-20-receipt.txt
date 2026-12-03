@@ -1,0 +1,9 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:57 PM MST" (the reminder that came with it); saved by root, clock read 4:58:15 PM MT, Wed Dec 2 2026]
+LDA-P24-20 received at 16:57:17 MT. All bindings verified at 16:57:30 MT (MEASURED).
+- All 6 attachments match the bytes and SHA-256 in your order, including ATTACH-37-OUT.tsv (15025 B, bda5b97ca57af4d172c3f319d801fa398cab7d904dfd228149add177abac5e0e).
+- All 9 HELD read-only files under /dev/shm/lda/P24-19/ match the manifest's bytes and SHA-256.
+- Mask types: the five sel/ selectors, HOLD-NO-WITNESS.png and d1 are L 1671×941 with values {0,255}. SOURCE-DECISION.png and PROVED.png are L 1671×941 and all 0.
+- Nothing is missing or mismatched.
+- Free bytes: / 1270358016, under the line; /dev/shm 3559464960.
+Starting Gate A under /dev/shm/lda/P24-20/ only. Seal due 5:40 PM MT.
+[no attachments]

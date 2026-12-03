@@ -1616,7 +1616,7 @@
    }
   }
  },
- "revision": "20 (PAB79, prepared for root, not landed). Revision 19 is kept, except: 18 pictures replaced at their own paths by the cutter's Edge Take A of KBA-REDRAW-63 (landing 25, Edge Mend 1, edge mend only: 22 outside lines cleared to (0, 0, 0, 0); nothing painted; 14 under parts/, 4 under parts/redraw/); each row carries the new sha256, bytes and one line of words; take, bin and measured_on_sha256 unchanged. Two stopped takes (redraw/banner.red.banner.png top, redraw/panel.parchment.ornament.corner.png left) do not land.",
+ "revision": "21 (PAB92, prepared for root, not landed). Revision 20 is kept, except: one redraw piece added beside the others, redraw/icon.packs.png (part icon, piece packs, ASK6A take B, the fitted cut byte for byte, not judged); no other row changes.",
  "redraw_parts": {
   "card.frame.default": {
    "frame": {
@@ -3168,6 +3168,23 @@
     "measured_on_sha256": "92ee8c770ade95cc9456ab8eb8f4d2eb418b22f9b614fb51bdae0009c88b792d",
     "measured_on_size": "66x66",
     "note": "a fixed piece, no run to read; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "packs": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0227",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/Icon Packs cutter readings.tsv line 77 (sha256 d5a91b58fd9f6edecff98762bd4ff88cbfbc2a2fdc4458d577cf5f61f6944fb5)",
+    "file": "redraw/icon.packs.png",
+    "filed_sha256": "56e941b9fa4dff2210b2926278dc76916be21ef1563bbb3c67659e940059f1b0",
+    "filed_size": "135x132",
+    "measured_on_sha256": "56e941b9fa4dff2210b2926278dc76916be21ef1563bbb3c67659e940059f1b0",
+    "measured_on_size": "135x132",
+    "note": "a fixed piece, no run to read; Take B of ASK6A (the tied bundle), painted by look_developer_a and cut by knight_builder_a; picked as the PACKS door icon by Brandon's two words 'Take B' (7:00 PM MT, Dec 2), which pick the icon and approve no picture; not approved by Brandon."
    }
   },
   "icon.skull": {
