@@ -2532,8 +2532,8 @@ function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
  * of Dec 3, 2026, 4:03 AM MT, "since, until of the pose now running"): in a phase of no attack they are that
  * phase's own, so a rest, an opening and an entry can be drawn by their share played. A giant walking up has
  * no end: its `until` is the tick its inherited slot closes.
- * PICK (a role's bag carries no card code yet): the frame reads `card` of the role's bag where its builder
- * writes one and '' where not. OWED by the roles: LoopOwn.card.
+ * A role's bag carries its card's code (role.ts, LoopOwn.card): the frame reads it, and '' where its builder
+ * writes none.
  */
 function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
@@ -2546,7 +2546,7 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   }
   const role = roleFor(state, ctx, fight);
   if (role && own.phase === 'role') {
-    const bag = fight.own[role.key] as unknown as LoopOwn & { card?: string };
+    const bag = fight.own[role.key] as unknown as LoopOwn;
     fight.pose = bag.phase;
     body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
     return;
