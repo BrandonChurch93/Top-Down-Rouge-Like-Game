@@ -1,5 +1,26 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED 2 (M4's proof reads judged/; the trial on the data of T21), written Dec 3, 2026, 2:35 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of Dec 3, 2:08 AM MT (Q2: judged/, widen committedReplays; Q3: the clips) and 2:28 AM MT (mail 17ba4c3 as JUDGED 2 with its whole test; set nothing before BATCH 1 LANDED and H's RIDE DV15). The code is 17ba4c3 (holds main d3960359); the rev that holds this report is in the mail.
+
+### What it holds, a line a thing
+1. `committedReplays()` of tools/lib/replay-run.mjs reads two folders, the riders' first: `replays/*.json` and `judged/*.json` (`REPLAY_DIRS`, `JUDGED_DIR`); a folder that is not there holds none. So `npm run replay` (tools/replay.mjs --twice --all-rates), tools/determinism.mjs and the gate's M4 (tools/gate.mjs reads the same list) play the judged replays as soon as one is committed.
+2. tools/playproof.mjs looks for its rider's replay in replays/ alone, as before (`committedReplays([REPLAY_DIR])`): a judged replay is of a window of its own and is not the play proof's.
+3. tools/judged.mjs takes its folder's name from the same place (`FOLDER = JUDGED_DIR`).
+
+### MEASURED on this machine (4 cores, software drawing)
+- On 17ba4c3: npm test 197 files passed, 2,699 tests passed, 0 failed, 35 skipped; tsc --noEmit clean; npm run build 698 files, 13,693,715 bytes, 0 paths not relative, 0 outside addresses.
+- judged/ does not exist yet: `committedReplays()` gives the three of replays/, which are of the data before T21 and are refused until H's ride lands (not played by me).
+- A TRIAL of the setter on the data of T21 (8e7a0a07f93b…), nothing of the repo written, `node tools/judged.mjs --set sample,game --trial out/work/judged-trial-t21`, 2:18 AM MT on 17ba4c3: exit 0, 2 units from 3 rides of seed 20261202, LA1.1, rider none, 4 m 58 s (a ride about 95 s; 42 s on the data before). phoneUpright: clear at step 45,769, 120 checkpoints equal from its file. wide: clear at step 45,723, 112 checkpoints. ipad: DEATH at step 43,413 (723.5 s), 107 checkpoints.
+- The moments on that data: sample still1 second 670.583 (116 enemies in the view), still2 709.15 (the last boss, 1 mark), still3 704.133 (hand 18 of 18, over 118 enemies), still4 413.633 (the first chest's reveal), clip 0. game still2 9.783, still3 309.383 (the first boss, 1 mark), still4 723.55 (the end), clip 0, still1 the screen title/first_ride.
+- Drawn from that trial, 2:23 AM MT: game still3 (boss_bar/bar_giant) and still4, where the page names the screen defeat/defeat_boss_ring: on this data the iPad ride of that seed ends in a death, so "the Results of the first run" is the Defeat's. The sample's clip: 20 s as 1,200 pictures at 60 a second, 1179 x 2556, 9,101,042 bytes, 4 m 6 s, the state equal to the headless play. Not looked at by eye (the stills of the earlier trial were).
+- NOT drawn: the game's clip (120 s is 7,200 pictures; at the sample clip's cost about 25 minutes and about 55 MB, in out/work/, never committed).
+
+### STATED
+- The rule `results` takes the ride's end, a clear or a death. PICK logged in tools/lib/judged-find.mjs with the others. If the game's still 4 is to be a clear, the setter rides the next seed in that window on one word in the plan.
+- `sample` and `game` are set when the lead mails BATCH 1 LANDED and H's RIDE DV15 is on main.
+
 ## JUDGED (the judged list: the printed table and the views' setter), written Dec 3, 2026, 2:01 AM MT (sandbox clock, TZ=America/Boise date)
 
 Order: the lead's mail of Dec 3, 1:30 AM MT (BUILD-19, answer 3). Head when written: 59846d0 (merge of main 3da2954); the rev that holds this report is in the mail. Proofs lie in out/work/ (ignored): out/work/view/, out/work/judged-trial/.
