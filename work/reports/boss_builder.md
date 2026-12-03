@@ -1,5 +1,103 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ELITES POS 664d8549, the t28 line, the bed on B INSIDE 2 (Dec 3, 2026, 5:38 AM MT)
+
+Branch agent/boss, tip 664d8549 = J POSE ae17e97c + one commit of tests. main was 4d7e88cd when it was made
+(5228ca74, the status's update only, is not merged in).
+
+### J ELITES POS 664d8549 (tests only)
+
+- Path: tests/sim/boss/elites-t0.test.ts alone. Its two lines that ask the event `eliteWithdrawn` whole
+  (toEqual; l.135 and l.183 before the change) name the contract's fifth field: `pos`, the elite's own place as
+  the warning's step begins; the first also asks that it is a copy and not the body's own object. Nothing
+  loosened.
+- It goes into ONE list with D's 7adb2899 (agent/enemies; the director sends `pos`,
+  src/sim/director/index.ts l.708), by the lead's word of 5:17 AM MT; agreed with D at 5:28 AM MT.
+- MEASURED alone, on 664d8549: `npx vitest run tests/sim/boss/elites-t0.test.ts` 2 failed, 3 passed (red
+  alone: main sends no `pos`).
+- MEASURED with 7adb2899 under it (a scratch: ae17e97c + 7adb2899 + the test, never pushed):
+  `npx vitest run tests/sim/boss/elites-t0.test.ts tests/sim/director tests/sim/enemies/contract3.test.ts`
+  12 files passed, 226 passed, 0 failed; `npx tsc --noEmit -p .` exit 0. The place the event named was the
+  place he stood before the step, to the last digit (he does not move in the step that withdraws him).
+- No whole npm test (the lead's word: none beside the trial's).
+
+### The t28 line
+
+- MEASURED, a scratch (origin/trial/t28 001e0d06 with ae17e97c merged over it, clean, never pushed):
+  `npx vitest run tests/sim/boss tests/sim/integration` 106 files passed, 0 failed; 1,783 passed, 0 failed,
+  39 skipped, 19 todo; `npx tsc --noEmit -p .` exit 0.
+
+### The five names of I's `--lands` ride
+
+STATED (read from the data's levels and src/sim/boss/kit.ts l.291, `kindOf`: it holds a giant whose
+`giantOf` has Swarmer, and the Breaker; the roles are J2's):
+
+| Level | Name | What it is | Where it is held |
+|---|---|---|---|
+| LA2.1 | Giant Dire Wolf | Giant Pack Flanker (card G2, Pounce Chain) | NOT BUILT, in no rev of mine |
+| LA3.1 | Marsh-Gas Ferryman | the Bombardier (second fight; the first, Giant Bog Drowned, is a Giant Swarmer, held) | J2's; wired in trial/t28 (src/sim/boss/roles.ts l.30), not ridden by me |
+| LA4.1 | Giant Jackal Raider | Giant Pack Flanker (G2) | NOT BUILT |
+| LA6.1 | Giant Hellhound | Giant Pack Flanker (G2) | NOT BUILT |
+| LA8.1 | Giant Brazen Eye-Wheel | Giant Pack Flanker (G2) | NOT BUILT |
+
+Also NOT BUILT, by the same reading: the Pack Flanker of LA1.2, LA3.2, LA5.2, LA7.2; the Giant Charger (G3)
+of LA1.4, LA5.4, LA6.4, LA8.2; the Giant Heavy (G4) of LA2.4, LA3.4, LA4.4, LA7.4. BOSSES P3 c1777721 holds
+none of them. My next rev, my pick: G2 (eight levels hang on it), then G3, G4.
+
+### The bed on B INSIDE 2 a1d037ad and on 178c0b73, on the new main
+
+Run ahead of the lead's word, in scratches that are no trial's tree: 799c4a0b (main 4d7e88cd, J POSE) with
+178c0b73 merged (a0b63679), and that with a1d037ad merged (1651bc21). The scratch test of 4:47 AM, unchanged
+(/tmp/wedge/keep/zz-inside.test.ts); the switch set off by hand for the OFF runs. Seeds 20261202 / 20261203,
+the giant of LA1.1 (lock at t18180). "Over" is B's measure (apart < reach less a hair), outside a grace.
+
+MEASURED, the middle-steerer:
+
+| Tree | Switch | Fight ticks | Over, outside a grace | Longest stay | Hooks told / hit | End | Run hash |
+|---|---|---|---|---|---|---|---|
+| a1d037ad | ON | 1,456 / 1,455 | 194 / 181 | 21 / 19 | 6 / 5 | knight dies t19635 / t19634 | c3f41d05a18e5b69 / 5377f29ceeeb0762 |
+| 178c0b73 | ON | 1,456 / 1,455 | 194 / 181 | 21 / 19 | 6 / 5 | knight dies t19635 / t19634 | 33640f310e5610a5 / 8b7201c8524cdc51 |
+| either | OFF | 10,341 / 5,514 | 10,009 / 5,243 | 9,611 / 4,883 | 63 / 1 and 33 / 1 | giant dies t28521 / t23694 | 0286cba30aa305ff / 417b7c80dba29210 |
+
+So for the middle-steerer of the bed B INSIDE 2 counts what B INSIDE counted (the runs differ only in their
+hash), and the switch is what tells: off, he lies under the giant for 97% and 95% of the fight.
+
+MEASURED, the wall-steerer: on EVERY tree, switch on or off, AND on plain ae17e97c with no B INSIDE in it:
+fight ticks 1,733 / 1,692; over outside a grace 0; over only in a grace (120 ticks); Hooks 10 told, 10 / 9
+hit; the knight dies t19912 / t19851; least apart 0.9594 / 0.9595 of a reach of 0.96. Hashes: plain and both
+OFF 70a94700f7345d34 / a82df5f34be1d594 (one ride); 178c0b73 ON 97408e3287e187e2 / aad9251dd29c5f70;
+a1d037ad ON 9a5d54a9f5323d9b / f5987c64d3c0aaff.
+
+THE FINDING: the bed's wall arm no longer makes the wedge on main 4d7e88cd, with or without B INSIDE, so its
+"0" measures no cure. At 4:47 AM (old main 4db6db71) the same rider lay under the giant for 9,837 to 9,897
+ticks. READ from a tick-by-tick trace of seed 20261202 on the old tree (d28ec7cd) and on the new (56c10297,
+the merge of main alone, before J POSE: the same 0): on the old main the knight rode straight at the place
+the giant came in, met it standing 0.72 L inside the wall in its tell, and the first grace took him under it
+to the wall; on the new main the ride before the lock is another one (the enemies' wiring landed in T26: the
+old ride's hits were 7 of contact and 2 of a regular's Hook, the new one's are the giant's Hooks alone), the
+knight reaches the wall 9 L from the giant, the giant walks to his rim and stands 1.319 L inside the wall,
+and he rocks on its rim. Which landed rev moved the ride is UNKNOWN (not bisected). The wall wedge as a set
+scene is B's (tests/sim/rider/inside.test.ts, the giant two radii from a Courtyard wall): that, and not this
+bed, measures it now. My pick: the bed keeps its middle arm; I build no new wall arm unless told.
+
+### Mails answered
+
+- The mapper (5:22 AM MT): O107: the Runner's ring wall is placed by my lockSpot with the role's radius
+  (src/sim/boss/index.ts l.2110); its gates are J2's, a lord's ring L1's; rule 8's last line (measure a
+  Runner's ring's locks, mail the manager) is J2's (the lead: yes). O110: B4 is tests/sim/boss/twin.test.ts
+  (0a2f266b); the signatures of lands 4, 5, 7, 8 are not built.
+- A (5:31 AM MT): CONTRACT 3A2 holds the bed's KINDS; TELLS_NEW_EVENTS flips in the first rev on a main that
+  holds 3A2. BED C3's lines: none is wrong for a card of mine (below).
+- J2 (5:31 AM MT): `LoopOwn.card` is in c66727b2; my cast at index.ts l.2041 goes in the rev after it is on main.
+- The pipeline (DV18 c56a8316): the names of the Breakers' signatures of lands 4, 5, 7, 8 read.
+
+### NOT DONE
+
+- G2, G3, G4 (above); the signatures of lands 4, 5, 7, 8; attackBeat, bossBeat, hazardEnded; BossFight.phase
+  and `dread`; the drop of own.ringShown and own.ringShownOff (on the lead's word); `twinSkidS` to the card's
+  `skid_s` (DV17 is in t28, not on main); TELLS_NEW_EVENTS on (after 3A2); the over-ride test's strict bound
+  (the first rev after a1d037ad is on main).
+
 ## J POSE ae17e97c on main 4d7e88cd (Dec 3, 2026, 5:14 AM MT)
 
 Branch agent/boss. It holds origin/main 4d7e88cd (T26; the merge 56c10297) and BOSSES P3 c1777721. It does not
