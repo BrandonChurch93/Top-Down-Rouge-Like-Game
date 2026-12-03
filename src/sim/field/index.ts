@@ -206,9 +206,9 @@ function placePickup(state: State, ctx: Ctx, pos: Vec, kind: string, amount: num
 }
 
 /** True when a point lies in the logical camera rectangle. */
-function inView(state: State, p: Vec): boolean {
+function inView(state: State, p: Vec, radius = 0): boolean {
   const v = state.view;
-  return Math.abs(p.x - v.x) <= v.w / 2 && Math.abs(p.y - v.y) <= v.h / 2;
+  return Math.abs(p.x - v.x) <= v.w / 2 + radius && Math.abs(p.y - v.y) <= v.h / 2 + radius;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -570,8 +570,8 @@ export const field: FieldModule = {
    *  - a helper: nothing (F2); a giant or a boss: nothing here. PICK (src/sim/contract/README.md, "who calls
    *    whom": the boss places its pile and pays the fight's reward itself): the field adds none of its own.
    * `credit` false is the field clearing of a warning (ruling O14): the gem and the carried coin are left on
-   * the ground where the body fell, with no pull (a thing is pulled only inside the rider's reach); a
-   * reserved food is not dropped and its reservation is lifted.
+   * the ground where an on-screen body fell, with no pull (a thing is pulled only inside the rider's reach), and
+   * an off-screen body leaves nothing; a reserved food is not dropped and its reservation is lifted.
    */
   drop(state, ctx, from: Enemy, credit) {
     const own = ownOf(state);
@@ -580,6 +580,9 @@ export const field: FieldModule = {
       if (credit) placePickup(state, ctx, from.pos, PICKUP.food, ctx.data.number('food_heal'));
     }
     if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss') return;
+    // Exact-rules F2, ruling O14: at a field clearing only a body on screen leaves its gem and its carried
+    // coin; one off screen is removed without loot. A body is on screen when its circle reaches the rectangle.
+    if (!credit && !inView(state, from.pos, from.radius)) return;
     const elite = from.form === 'elite' || from.form === 'namedElite';
     const xpName = elite ? 'xp_elite' : `xp_${from.hpClass.toLowerCase()}`;
     if (xpName in ctx.data.tables.settings) placeGem(state, ctx, from.pos, ctx.data.number(xpName as SettingName));
