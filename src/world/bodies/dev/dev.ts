@@ -4,6 +4,8 @@
 // alone. Nothing here is the scene's: the scene asks `lookFor`, the painter lays frames, the scene's own sink
 // draws them. The page reads no clock. On `window.bodiesDev`:
 //   startRun, rideTo, show, png   the run and its picture;
+//   rideToAct     on to a painted body that plays its attack card whole, as the rules say it (Enemy.act);
+//   ride(mode)    how the page's rider rides: 'round' or 'meet' (towards an elite, so that it plays its card);
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
 //   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
@@ -76,11 +78,15 @@ const BODIES = PAINTED.map(pageBody);
 const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
-let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined }[] = [];
+let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined; state: string | undefined; until: number | undefined; card: string | undefined; key: string }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   asked.set(key, (asked.get(key) ?? 0) + 1);
-  handed.push({ id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt });
-  p(it, s);
+  // what the scene says the body does (R7: state, until, card) and the key the painter laid for it: the first
+  // picture that is the body's own (no shadow, no line of the rim, no outline pair)
+  const said = it as WorldItem & { state?: string; until?: number; card?: string };
+  const h = { id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt, state: said.state, until: said.until, card: said.card, key: '' };
+  handed.push(h);
+  p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
 
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
@@ -131,6 +137,15 @@ scene.resize(width, height);
 let run: Sim | null = null;
 /** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
 const ROUND_S = 9;
+/**
+ * How the page's rider rides. 'round': the slow round, always (no elite of LA1.1 catches him: MEASURED on trial
+ * t29b, seed 20261202, the elite Boar Raider born at tick 10800 walked after him to the run's end and never
+ * began its card). 'meet': the same round until an elite of a painted body lives, then towards it while it
+ * moves and still while it attacks, so that its card is played in the level. Both read the state alone, so a
+ * run started again with the same seed and the same word is the same run.
+ */
+let rider: 'round' | 'meet' = 'round';
+function ride(mode: 'round' | 'meet'): void { rider = mode; }
 
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
@@ -147,6 +162,15 @@ function inputs(state: State, hz: number): InputBody[] {
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
     return [{ type: 'pick', position: 0 }];
   }
+  // The meeting rider: towards the first living elite of a painted body while it moves, still while it attacks.
+  if (rider === 'meet') {
+    const el = state.enemies.find((e) => !e.gone && BODIES.some((b) => b.elite && b.id === e.body && b.forms.includes(e.form)));
+    if (el) {
+      if (el.act && el.act.state !== 'move') return [{ type: 'steer', x: 0, y: 0 }];
+      const dx = el.pos.x - state.rider.pos.x, dy = el.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
+      return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
+    }
+  }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
   // `+ 0` so that no minus zero goes into an input.
   return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
@@ -158,10 +182,13 @@ function need(): Sim {
 }
 
 /** Start a run of the real rules in this window's view. */
-function startRun(row: string, seed: number): { w: number; h: number } {
+function startRun(row: string, seed: number, keptAlive = false): { w: number; h: number } {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, row as CapRowName, buildModules());
+  // `keptAlive`: the contract's own switch of a test (RunStart.keptAlive, R11): the knight's health never falls
+  // under 1, so the run does not end by his death; nothing else of the rules reads it. Off unless asked.
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
   scene.reset();
+  chains.clear();
   return { w: run.state.view.w, h: run.state.view.h };
 }
 
@@ -176,6 +203,7 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
     if (sim.state.run.end !== null) { end = 'runOver'; break; }
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
+    follow(sim.state);
   }
   const st = sim.state, v = st.view;
   const painted: Record<string, { all: number; inView: number }> = {};
@@ -208,6 +236,7 @@ function rideToDeath(seconds: number, share: number, part?: string): { tick: num
   while (sim.state.clock.tick < until && sim.state.run.end === null) {
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
+    follow(sim.state);
     const st = sim.state, v = st.view, now = st.clock.tick;
     const clear = Math.min(v.w, v.h) / 8;
     const framed = (x: number, y: number): boolean => Math.abs(x - v.x) < v.w * 0.35 && Math.abs(y - v.y) < v.h * 0.35 && Math.hypot(x - v.x, y - v.y) > clear;
@@ -233,12 +262,73 @@ function rideToDeath(seconds: number, share: number, part?: string): { tick: num
   return null;
 }
 
+/** One stage of an attack as the rules say it (Enemy.act, E15): its first tick, the tick it ends, and which cut of the card it is (0 the first). */
+interface Stage { state: 'tell' | 'strike' | 'recover'; since: number; until: number; cut: number }
+/** Every body's attack under way since its first tell, by the rules' own word; `framed`: it stood well inside the view on every tick of it. */
+const chains = new Map<number, { card: string; stages: Stage[]; framed: boolean }>();
+
+/** Read the attacks under way after a step of the rules. A new tell after a recovery of the same card is the card's next cut. */
+function follow(st: State): void {
+  const v = st.view;
+  const live = new Set<number>();
+  for (const e of st.enemies) {
+    const act = e.act;
+    if (!act || act.state === 'move' || e.gone) continue;
+    live.add(e.id);
+    let c = chains.get(e.id);
+    if (!c || c.card !== act.card) { c = { card: act.card, stages: [], framed: true }; chains.set(e.id, c); }
+    // an attack is played at the rider, so the middle of the view is not kept clear here (rideToDeath keeps it)
+    if (!(Math.abs(e.pos.x - v.x) < v.w * 0.35 && Math.abs(e.pos.y - v.y) < v.h * 0.35)) c.framed = false;
+    const last = c.stages[c.stages.length - 1];
+    if (last && last.state === act.state && last.since === act.since) { last.until = act.until; continue; }
+    c.stages.push({ state: act.state, since: act.since, until: act.until, cut: last ? last.cut + (act.state === 'tell' ? 1 : 0) : 0 });
+  }
+  for (const id of [...chains.keys()]) if (!live.has(id)) chains.delete(id);
+}
+
+/**
+ * Ride on, a tick at a time, from where the run stands, until a painted body (of `part`, where one is named) has
+ * played its attack card through `cuts` cuts, each a tell, a strike and a recovery, as the rules say them
+ * (Enemy.act), standing well inside the view on every tick of it (rideToDeath's framing); at most `seconds`
+ * more of the rules' clock. Nothing is drawn on the way. What was found, on the last tick of its last
+ * recovery, or `found: null` with where the ride stopped; `seen`: how many attacks of painted bodies ended on
+ * the way, by their count of cuts; `missed`: how many of the asked kind stood out of the frame or were not whole.
+ */
+function rideToAct(seconds: number, cuts: number, part?: string): { found: { tick: number; id: number; look: string; form: string; part: string; card: string; stages: Stage[] } | null; tick: number; end: string | null; seen: Record<string, number>; missed: { outOfFrame: number; notWhole: number } } {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const seen: Record<string, number> = {};
+  const missed = { outOfFrame: 0, notWhole: 0 };
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const now = sim.state.clock.tick;
+    for (const [id, c] of chains) {
+      const last = c.stages[c.stages.length - 1]!;
+      if (last.state !== 'recover' || now < last.until - 1) continue;
+      const e = sim.state.enemies.find((x) => x.id === id)!;
+      const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form));
+      if (!b) continue;
+      seen[`${b.part}: ${last.cut + 1}`] = (seen[`${b.part}: ${last.cut + 1}`] ?? 0) + 1;
+      // whole: every cut a tell, a strike and a recovery, in that order
+      const whole = c.stages.length === 3 * cuts && c.stages.every((g, i) => g.state === (['tell', 'strike', 'recover'] as const)[i % 3] && g.cut === Math.floor(i / 3));
+      if (part !== undefined && b.part !== part) continue;
+      if (!whole) { if (last.cut + 1 >= cuts) missed.notWhole++; continue; }
+      if (!c.framed) { missed.outOfFrame++; continue; }
+      return { found: { tick: now, id, look: e.body, form: e.form, part: b.part, card: c.card, stages: c.stages.map((g) => ({ ...g })) }, tick: now, end: null, seen, missed };
+    }
+  }
+  return { found: null, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String((sim.state.run.end as { kind?: unknown }).kind ?? 'ended'), seen, missed };
+}
+
 /** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
-function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean } | null {
+function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string } | null {
   const h = handed.find((it) => it.id === id);
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
-  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, dead: h.dead };
+  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
@@ -277,9 +367,10 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
 
 /**
  * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own pixels
- * show), on a ground of one colour. Gives the PNG's data address and its size.
+ * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
+ * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, widthPx = 0): Promise<{ url: string; width: number; height: number; frames: string[] }> {
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
@@ -294,8 +385,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    const sink: WorldSink & { pixelL: number } = {
+    const sink: WorldSink & { pixelL: number; widthPx: number } = {
       now,
+      // the width in device px of the window this strip stands for (R47's `widthPx`, as the scene gives it): 0 where the caller names none
+      widthPx,
       // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
       pixelL: 1 / px,
       add: () => { /* a painted body lays no shape */ },
@@ -327,7 +420,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 }
 
 const bodiesDev = {
-  load, paint, laid, strip, startRun, rideTo, rideToDeath, where, show, png,
+  load, paint, laid, strip, startRun, ride, rideTo, rideToDeath, rideToAct, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

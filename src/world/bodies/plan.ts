@@ -225,9 +225,9 @@ export function eliteRim(): EliteRim {
  * at 130 px on that phone): where the sink gives no length of a device pixel, a line's px stand for the
  * length they are on that phone, as the elite rim's do on its proof. Where it does (`sink.pixelL`, R11), each
  * line is its stated count of whole device px (`lightPx`, `darkPx`), which is the plan's count on the upright
- * phone and its least on every screen (`never under 2 px light and 1 px dark`); the plan's more px on a wider
- * screen (times the screen's width over `phoneWidthPx`, rounded up) wait on the screen's width in device px,
- * which the sink does not give (asked for kit/REQUESTS.md).
+ * phone and its least on every screen (`never under 2 px light and 1 px dark`); where the sink gives the
+ * window's width in device px too (`sink.widthPx`, R47), each line is the plan's more px of a wider screen
+ * (`ringPxAt`).
  */
 export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; phoneWidthPx: number; fromLevel: number }
 export function veteranRing(): VeteranRing {
@@ -238,6 +238,16 @@ export function veteranRing(): VeteranRing {
     phoneWidthPx: lineNumber('veteran_ring_phone_width_px'),
     fromLevel: lineNumber('veteran_from_level'),
   };
+}
+
+/**
+ * A line of the veteran ring in whole device px in a window `widthPx` device px wide (LR202, l.259: `on other
+ * screens multiply by screen width over 1179 and round up to a whole device px, never under 2 px light and 1
+ * px dark`): the line's px on the upright phone times the window's width over that phone's, rounded up, and
+ * never under its px on that phone. `widthPx` 0 (a sink that gives no width, R47): the phone's own count.
+ */
+export function ringPxAt(phonePx: number, widthPx: number, phoneWidthPx: number): number {
+  return widthPx > 0 ? Math.max(phonePx, Math.ceil((phonePx * widthPx) / phoneWidthPx)) : phonePx;
 }
 
 /** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */

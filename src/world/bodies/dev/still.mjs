@@ -15,6 +15,17 @@
 //                          painter on, and the first of them with the painter off (death-<window>-<n>.png, DEATH.json)
 //   --part body-x-elite    with --death: only a death of that part (an elite's: one still a key, at the key's middle)
 //   --within 300           with --death: how many seconds past that second a death is waited for (90 where none is given)
+//   --act 200              instead of the stills: ride to that second, then on to the first painted body that plays its
+//                          attack card whole well inside the view, as the rules say it (Enemy.act): the tell, the
+//                          strike and the recovery of each cut; then the same run again from its start (the rules are
+//                          seeded) with a still at the middle and the last tick of each tell, the first tick and
+//                          the middle of each strike and the middle of each recovery, the painter on, and the
+//                          first of them with the painter off (act-<window>-<n>-<state>.png, ACT.json)
+//   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
+//   --part, --within       with --act as with --death
+//   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
+//                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him); the run is
+//                          then started with the contract's test switch keptAlive (RunStart, R11): he does not die
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -36,6 +47,8 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const second = typeof a.at === 'string' ? Number(a.at) : 30;
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies';
+/** --meet: the meeting rider, in a run started with the contract's test switch `keptAlive` (he rides into the swarm). */
+const MEET = a.meet !== undefined;
 const PAGE = '/src/world/bodies/dev/index.html';
 /** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
@@ -59,6 +72,7 @@ const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
 const facts = [];
 const deaths = [];
+const acts = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -80,7 +94,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s]) => window.bodiesDev.startRun('computer', s), [seed]);
+    await page.evaluate(([s, m, k]) => { window.bodiesDev.ride(m); window.bodiesDev.startRun('computer', s, k); }, [seed, MEET ? 'meet' : 'round', MEET]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -112,6 +126,40 @@ try {
         }
       }
       console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${Array.from({ length: keys }, (_, k) => k).map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+      await context.close();
+      continue;
+    }
+    if (typeof a.act === 'string') {
+      const from = Number(a.act);
+      const within = typeof a.within === 'string' ? Number(a.within) : 90;
+      const only = typeof a.part === 'string' ? a.part : null;
+      const cuts = typeof a.cuts === 'string' ? Number(a.cuts) : 1;
+      const start = await page.evaluate(([sec]) => { const got = window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); return got; }, [from]);
+      const hz = Math.round(start.tick / start.clockS);
+      const rode = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToAct(w, n, p ?? undefined), [within, cuts, only]);
+      const found = rode.found;
+      const onTheWay = `attacks of painted bodies that ended on the way, by part and cut: ${Object.entries(rode.seen).map(([k, n]) => `${k} x${n}`).join(', ') || 'none'}; of the kind asked, out of the frame ${rode.missed.outOfFrame}, not whole ${rode.missed.notWhole}`;
+      if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
+      console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
+      // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
+      await page.evaluate(([s, k]) => { window.bodiesDev.startRun('computer', s, k); window.bodiesDev.paint('on'); }, [seed, MEET]);
+      const moments = found.stages.flatMap((g) => {
+        const mid = Math.floor((g.since + g.until) / 2);
+        const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
+        return ticks.filter(([, t], i, all) => all.findIndex(([, u]) => u === t) === i).map(([at, tick]) => ({ ...g, at, tick }));
+      });
+      for (const [k, m] of moments.entries()) {
+        for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
+          const shot = await page.evaluate(([t, h, mo, id]) => { const rode = window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(mo); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, tick: rode.tick, at: window.bodiesDev.where(id) }; }, [m.tick, hz, mode, found.id]);
+          const file = `${OUT}/act-${name}-${String(k + 1).padStart(2, '0')}-cut${m.cut + 1}-${m.state}-${m.at}-${mode}.${STILL_KIND}`;
+          if (shot.tick !== m.tick || !shot.at) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick} was not shown (the run stood at ${shot.tick}; the body ${shot.at ? 'was' : 'was not'} handed to its painter)`); }
+          // the painter must be handed the state the rules were in, and lay a key of that state's clip
+          const clip = { tell: 'windup', strike: 'strike', recover: 'recovery' }[m.state];
+          if (mode === 'on' && shot.at && (shot.at.state !== m.state || !shot.at.key.startsWith(`${clip}-`))) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick}: the rules say ${m.state}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); }
+          acts.push({ file, window: name, width, height, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
+        }
+      }
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
@@ -170,15 +218,15 @@ try {
         }
       }
     }
-    // the veteran ring (LR202) round each elite: the walk again, as a veteran
+    // the veteran ring (LR202) round each elite: the walk again, as a veteran, the ring's lines at this window's width
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');
       const moments = mids(clips.moveStarts, clips.move).slice(0, 2).map((t) => ({ walk: t }));
       for (const zoom of [1, 3]) {
-        const s = await page.evaluate(([m, px, z, g, b]) => window.bodiesDev.strip(m, px, z, g, 1, b, true), [moments, got.pxPerL, zoom, GROUND, part]);
+        const s = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, w), [moments, got.pxPerL, zoom, GROUND, part, width]);
         const file = `${OUT}/strip-${name}-${short}-veteran-${zoom}x.${STILL_KIND}`;
-        facts.push({ file, window: name, body: id, part, elite, veteran: true, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
+        facts.push({ file, window: name, body: id, part, elite, veteran: true, windowWidthPx: width, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
       }
     }
     console.log(`bodies still: ${name}: strips hook, snap, walk, death, rest at 1x and 4x (an elite's 3x) of ${bodies.map((b) => b.part).join(', ')}`);
@@ -203,7 +251,8 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
+  if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: MEET ? 'meet' : 'round', keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
+  else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   console.log(`bodies still: ${version}, ${drawing}`);
 } finally {
