@@ -1,5 +1,29 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 2: the account's holes the menu screens found, branch `agent/saves`, Dec 3, 2026
+
+Written Dec 3, 2026, 2:22 AM MT. The holes are those of `work/reports/screens_helper_2.md` (agent/screens-2
+4535f761, "HOLES of the save's account"). The branch holds main d3960359 (merge 6b0ae3f, no conflict). The
+counts of the whole tree are in the mail `SAVES 2 <rev>`.
+
+| Hole | What the save holds now | By the plan's line, or UNKNOWN |
+|---|---|---|
+| No saved ride in the account | Not a key of the account. `saves.hasRun(): boolean`: true from `beginRun` until `settle` or `discardRun`, in the page that rides and in the page opened again, and true for a ride this build refuses (it is kept whole until discarded). | exact-rules l.119 (H1: "one local profile and at most one active run"); GAME-PLAN-settings.md l.340 (the export holds the account only); l.135 (H9). PICK: a refused ride counts as saved. |
+| No reveal flag of a found weapon | `account.revealed: string[]`, weapon ids, each once and each a weapon of the data. Apart from `unlocks.weapons` (what is bought). | exact-rules l.71 (E3: "write the reveal flag"). The name is G2's, taken by the lead. Who writes it: the app, at the first loan card's showing (`changeAccount`). |
+| No list of things not yet seen (NEW) | `account.fresh: string[]`, ids, each once: a weapon, a mount, a cosmetic, a level, a Bestiary entry or a deed of the data. | LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it. PICK: which kinds of id may stand in it (the ruling says "a thing"). Who shows a thing takes its id out. |
+| No land last ridden | `account.last_land: string | null`, a land's code; `beginRun` writes it in the ride's own commit. | UNKNOWN in the plan: H1 has the profile store the "map", SCREENS-menus.md l.603 and LR412 speak of "the current land", and no line says which land is current. PICK: the land of the last ride begun. |
+| `pending` has no shape | `account.pending: Pending[]`, oldest first: `{ run_id, mount, land, ending }`: the Victory's run (it must have a receipt), the mount whose reveal is unseen (or empty), the code of the land whose fog is to lift (or empty), whether the ending is unseen. An entry with nothing unseen, a run named twice, a run with no receipt: refused. | exact-rules l.89 (F6: "it points to that saved Victory", "show the oldest first") and l.127 (H5: "Save the result navigation when earned reveals or the ending remain unseen"). PICK: the four names; the plan names none. Who writes it: the app, in `settle`'s `also` (the receipt's own commit), and `changeAccount` as each part is seen. |
+
+All four keys may be left out of a code (it is then empty): a code written before them is still an account
+(`account_schema_version` is not moved; no save is in the wild). `landCode(number)` gives a land's code.
+
+MEASURED, `npx vitest run tests/app/save`: 3 files, 76 passed, 0 failed (68 before). The mutation check: 12
+changes of `account.ts` and `saves.ts` (each check off, `hasRun` wrong two ways, the land not written), 12
+caught by a test of `tests/app/save`.
+
+NOT DONE: nothing of `src/ui` or `src/app/game.ts` is touched; the app hands the screens
+`{ ...saves.account(), run: saves.hasRun() ? true : null }` where G2's `Kept.run` is read.
+
 ## SAVES (V1 of work/PHASE-2-MAP.md l.200), branch `agent/saves`, Dec 3, 2026
 
 Written Dec 3, 2026, 12:56 AM MT. Every claim is MEASURED (I ran it and read the answer), STATED (another
