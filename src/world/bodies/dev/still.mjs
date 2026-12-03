@@ -1,0 +1,135 @@
+// The stills, the strips and the clip of the painted bodies, from their dev page (dev/index.html).
+//   node src/world/bodies/dev/still.mjs                the packs made of assets-src/ into out/work/bodies/pack/, then a run
+//                                                      of the real rules ridden by the dev rider to a second of the clock, in
+//                                                      the four windows: a still with no painter, one with the Boar Raider
+//                                                      painted as the rules say him today (he walks), one with the page's
+//                                                      Hook on him; and the strips of the body alone at the window's size
+//   --windows wide,ipad   only the windows named     --seed 2   another seed (1 where none is given)     --at 60   another second
+//   --out out/work/x      another folder under out/ for what it writes
+//   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
+// The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
+// The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
+// Everything goes to out/work/bodies/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const STILL_KIND = 'png';
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`bodies still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
+const second = typeof a.at === 'string' ? Number(a.at) : 30;
+const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies';
+const PAGE = '/src/world/bodies/dev/index.html';
+/** The ground of the strips: the page's own flat colour (proof.py takes it as the median of FX7-1's grass). */
+const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
+
+// The packs: the sheets' packer (pipeline/art/pack.mjs, /root/sheets_builder's), told to write under out/work/.
+const PACKER = 'pipeline/art/pack.mjs';
+if (!existsSync(at(PACKER))) { console.error(`bodies still: ${PACKER} is not in this tree yet (it is on agent/world-sheets); the stills need the packs it makes`); process.exit(1); }
+const packed = spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+process.stdout.write(packed.stdout);
+if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/bodies/dev/index.html'] },
+  cacheDir: at(`${OUT}/.vite`),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = [];
+const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [];
+    const errors = [];
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.sceneDev) && Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const loaded = await page.evaluate(() => window.bodiesDev.load());
+    await page.evaluate(([s]) => window.sceneDev.startRun('computer', s), [seed]);
+    const got = await page.evaluate(([sec]) => window.sceneDev.rideTo('clock', sec), [second]);
+    if (got.end !== 'reached') { failed = true; console.error(`bodies still: ${name}: second ${second} was not reached (${got.end})`); }
+    for (const mode of ['off', 'on', 'hook']) {
+      const shot = await page.evaluate(([m]) => {
+        window.bodiesDev.paint(m);
+        window.bodiesDev.asked();
+        const counts = window.sceneDev.show(0.5, 'none');
+        const url = window.sceneDev.png(0.5, 'none');
+        return { url, counts, asked: window.bodiesDev.asked() / 2 };
+      }, [mode]);
+      const file = `${OUT}/level-${name}-${mode}.${STILL_KIND}`;
+      const sha256 = save(file, shot.url);
+      facts.push({ file, window: name, width, height, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: shot.asked, sha256 });
+      console.log(`bodies still: ${file}  ${width}x${height}  ${got.clockS.toFixed(2)} s, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; painter ${mode}: parts ${shot.counts.parts}, boars painted ${shot.asked}`);
+    }
+    // The strips of the body alone, at this window's pixels a L: 100 percent and 400 percent.
+    const hook = await page.evaluate(() => window.bodiesDev.hook);
+    const clips = await page.evaluate(() => window.bodiesDev.clips);
+    const mid = (starts, total, from) => starts.map((s, k) => ({ hook: from + (s + (k + 1 < starts.length ? starts[k + 1] : total)) / 2 }));
+    const strips = {
+      // each key of the Hook at the middle of its time; then the last tick of the tell and the first of the strike (the snap)
+      hook: [...mid(hook.keys.windup, hook.tell, 0), ...mid(hook.keys.strike, hook.strike, hook.tell), ...mid(hook.keys.recovery, hook.recovery, hook.tell + hook.strike)],
+      snap: [{ hook: hook.tell - 2 }, { hook: hook.tell - 1 }, { hook: hook.tell }, { hook: hook.tell + 1 }],
+      walk: [0, 1, 2, 3].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 })),
+      rest: [{ idle: clips.idle / 4 }, { idle: (clips.idle * 3) / 4 }, { arrival: clips.arrival / 6 }, { arrival: clips.arrival / 2 }, { arrival: (clips.arrival * 5) / 6 }, { hit: 0 }, { hit: clips.hit * 0.75 }, { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
+    };
+    for (const [label, moments] of Object.entries(strips)) {
+      for (const zoom of [1, 4]) {
+        const s = await page.evaluate(([m, px, z, g]) => window.bodiesDev.strip(m, px, z, g), [moments, got.pxPerL, zoom, GROUND]);
+        const file = `${OUT}/strip-${name}-${label}-${zoom}x.${STILL_KIND}`;
+        const sha256 = save(file, s.url);
+        facts.push({ file, window: name, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: label, moments, frames: s.frames, sha256 });
+      }
+    }
+    console.log(`bodies still: ${name}: strips hook, snap, walk, rest at 1x and 4x`);
+    if (clipS > 0 && name === 'wide') {
+      const dir = `${OUT}/clip`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      await page.evaluate(() => window.bodiesDev.paint('hook'));
+      const hz = Math.round(got.tick / got.clockS);
+      for (let i = 0; i < clipS * hz; i++) {
+        const url = await page.evaluate(([sec]) => { window.sceneDev.rideTo('clock', sec); return window.sceneDev.png(0, 'none'); }, [second + (i + 1) / hz]);
+        writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.${STILL_KIND}`), pngBytes(url));
+      }
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * hz, perSecond: hz, fromClockS: second, painter: 'hook' });
+      console.log(`bodies still: ${dir}: ${clipS * hz} frames, one a tick, from ${second} s, Hook on`);
+    }
+    await page.evaluate(() => window.bodiesDev.paint('off'));
+    if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+    console.log(`bodies still: ${name}: packs ${loaded.frames} frames at ${loaded.pxPerL.toFixed(2)} px a L; requests to another site: ${outside.length}`);
+    if (outside.length) failed = true;
+    await context.close();
+  }
+  const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+  console.log(`bodies still: ${version}, ${drawing}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);
