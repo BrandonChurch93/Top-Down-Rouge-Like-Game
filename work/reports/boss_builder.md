@@ -84,7 +84,8 @@ switch), ae17e97c (the steerer's test, tests only).
 - Cracked Step Plates: "Graze once per second inside" (LA6 l.28) waits for a name of that second; the crack
   is a hazard with no clock of its own.
 - Bellside Sinkhole's disk stands only where the field has `raise` (the contract's optional call): B's field
-  has none yet (STATED), so in a real ride no disk stands; the lip and the longer opening need the disk.
+  has none yet (STATED: no `raise` in src/sim/field/ on main 4d7e88cd), so in a real ride no disk stands; the
+  lip and the longer opening do not wait for it (the lip is reckoned off the Smash's own ring).
 - The seam of Crossed Graft is unseen by the scene (BossFight.grounds, CONTRACT 4, N4): a NOT DONE of the
   look, not of the rules.
 - No picture was looked at.
