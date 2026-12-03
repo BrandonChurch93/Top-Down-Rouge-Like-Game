@@ -167,7 +167,7 @@
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
     "provenance/ui.json": "c7d05e91e28e985007bc928faab8ddce28bfcec2cf9e8db27f729fb97c35cc02",
-    "provenance/views.json": "fb352b4c4dd32af046fd5148b411b8720ad132abb92a6e8b065c927d70f9a18c",
+    "provenance/views.json": "8f214458c6e28532629044ec50a794171feed45bc42ef9c8c8a1c283c93a4451",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
@@ -190,7 +190,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "aa1b0accc004fc60cfd4046dd536dd208f75854549a3af45924591437e815b26",
+  "provenanceHash": "314196c014873b2bf71d026e79a87571cdf0b4cb50ce1aca9304e0c432a9f154",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

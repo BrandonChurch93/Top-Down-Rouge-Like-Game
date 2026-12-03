@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
+import type { EnemyHit } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor, pullSpeed } from '../../../src/sim/field/index';
+import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
@@ -403,7 +405,12 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
         const dx = Math.abs(p.pos.x - v.x) - p.radius;
         const dy = Math.abs(p.pos.y - v.y) - p.radius;
         expect(dx > v.w / 2 || dy > v.h / 2).toBe(true);
-        expect(Math.max(dx - v.w / 2, dy - v.h / 2)).toBeCloseTo(settingNumber('spawn_ring_margin_L'), 9);
+        // By the margin where its place is free of the solids; where a solid stood there, further out along
+        // the same bearing and never nearer (tests/sim/field/solids.test.ts holds the free place).
+        const out = Math.max(dx - v.w / 2, dy - v.h / 2);
+        if (solidsNear(f.state, f.ctx, p.pos, cellSide(f.ctx)).length === 0) expect(out).toBeCloseTo(settingNumber('spawn_ring_margin_L'), 9);
+        // (The rounding of a few sums of places of the view's size.)
+        else expect(out).toBeGreaterThanOrEqual(settingNumber('spawn_ring_margin_L') - Number.EPSILON * v.w * v.w);
         bearings.add(`${Math.sign(p.pos.x - v.x)},${Math.sign(p.pos.y - v.y)}`);
       }
     }
@@ -572,12 +579,12 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
 
   it('the Keg kills the visible ordinary bodies and helpers, and sends one hit of min(max health x share, cap) to an elite, a giant and a boss', () => {
     const killed: number[] = [];
-    const hits: { enemyId: number; amount: number; weapon: string; crit: boolean }[] = [];
+    const hits: EnemyHit[] = [];
     const f = fieldFixture({}, {
       enemies: {
         init() {}, move() {}, cleanUp() {},
         spawn: () => { throw new Error('not used'); },
-        damage(_s, _c, hit) { hits.push({ enemyId: hit.enemyId, amount: hit.amount, weapon: hit.weapon, crit: hit.crit }); return { dealt: hit.amount, killed: false }; },
+        damage(_s, _c, hit) { hits.push({ ...hit }); return { dealt: hit.amount, killed: false }; },
         kill(_s, _c, id) { killed.push(id); },
         remove() {},
       },
@@ -595,14 +602,16 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
     const giant = body(f, cx + edge, cy + edge, { form: 'giant', hpClass: 'Heavy', maxHp: (pairs[3]! / pairs[2]!) * 2 });
     const boss = body(f, cx - edge, cy + edge, { form: 'boss', hpClass: 'Boss', owner: 'boss', maxHp: pairs[5]! / pairs[4]! });
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.keg, amount: 0 });
+    const keg = { ...f.state.field.pickups.find((p) => p.kind === PICKUP.keg)!.pos };
     tick(f);
     expect(killed).toEqual([regular.id, helper.id]);
     expect(killed).not.toContain(off.id);
     expect(killed).not.toContain(warded.id);
     expect(hits).toEqual([
-      { enemyId: elite.id, amount: pairs[1]! * pairs[0]!, weapon: PICKUP.keg, crit: false },
-      { enemyId: giant.id, amount: pairs[3]!, weapon: PICKUP.keg, crit: false },
-      { enemyId: boss.id, amount: pairs[5]!, weapon: PICKUP.keg, crit: false },
+      // An area hit from where the keg lay: no frontal guard halves it (CONTRACT 2; ENEMIES-behaviours.md l.163).
+      { enemyId: elite.id, amount: pairs[1]! * pairs[0]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: giant.id, amount: pairs[3]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: boss.id, amount: pairs[5]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
     ]);
   });
 });
