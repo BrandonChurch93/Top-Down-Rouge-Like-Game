@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 3, 2026, 7:48 AM MT: the lead's order of 7:38 AM: lost-context-check line (b) mended; the tests of `unseen` and of the Store's preview places; holds 7fcf9876
+## Dec 3, 2026, 7:47 AM MT: the lead's order of 7:38 AM: lost-context-check line (b) mended; the tests of `unseen` and of the Store's preview places; holds 7fcf9876
 
 Main 7fcf9876 merged at 8cec5818 (7:31 AM MT, no conflict).
 
