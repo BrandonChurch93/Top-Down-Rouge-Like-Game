@@ -8,7 +8,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, regularClipTable, veteranRing } from './plan';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, regularClipTable, ringPxAt, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -38,22 +38,24 @@ export interface RegularBody {
   readonly drawnL: number;
   /** An elite: it wears the elite rim. */
   readonly elite: boolean;
-  /** A veteran (an elite of a level from the plan's on, LR202): it wears the veteran ring outside the rim. */
+  /**
+   * A veteran whatever its item says (LR202): it wears the veteran ring outside the rim on every item. For a
+   * page of this folder's own; in the level the item's bit says which body is one (`veteranBit`).
+   */
   readonly veteran: boolean;
 }
 
 /**
- * A body of the data and the part that holds its keys. `elite`: the body's elite, the same keys at the Elite's
- * length (its part is made of the regular's by assets-src/<part>/make.py) with the rim round it.
- * PICK (game-plan/ENEMIES-animation.md l.32: an elite is painted `As its regular, plus head or crest, and
- * cloak`, and the clip table gives it more keys): the elite has its own death (its part's own.json); until
- * the rest is painted it plays the regular's keys on the regular's clips in every other clip (plan.ts,
- * eliteClipTable).
- * `veteran`: an elite of a level from the plan's on (LR202). No form of the seam and no flag of an item says
- * so today, so no line of the register is a veteran's yet (asked for kit/REQUESTS.md).
+ * A body of the data and the part that holds its keys. `elite`: the body's elite, drawn at the Elite's length
+ * (its part is made by assets-src/<part>/make.py) with the rim round it.
+ * The elite's keys are its own in every clip but the recovery (game-plan/ENEMIES-behaviours.md l.622 to
+ * l.629, the column Elite; assets-src/<part>/own.json), at the Elite's counts and rates (plan.ts,
+ * eliteClipTable), and its attack is timed by the cards of its role's elite (plan.ts, bodyOfPlan).
+ * `veteran`: this body wears the veteran ring on every item (LR202), for a page of this folder's own. In the
+ * level an elite's item says so by its bit (`veteranBit`, R46), and the painter reads it there.
  */
 export function regularBody(id: string, part: string, elite = false, veteran = false): RegularBody {
-  const body = bodyOfPlan(id);
+  const body = bodyOfPlan(id, elite);
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
@@ -93,6 +95,15 @@ export function headShift(part: string, key: string, toward: string | undefined,
   return [dx * k, dy * k];
 }
 
+/**
+ * The bit of an item's `flags` that says a veteran (the contract's `WorldFlags.veteran`, R46: the scene sets it
+ * on a named elite of a level from the plan's on, game-plan/ENEMIES-elites.md l.24). Read by its name from the
+ * world's `FLAG` where it stands; 0 while that table does not carry it, and no item is a veteran then.
+ */
+export function veteranBit(): number {
+  return (FLAG as { readonly veteran?: number }).veteran ?? 0;
+}
+
 /** The turn: the rim's line is the body's own shape laid this many times round it, a step of the turn apart. */
 const TURN = 2 * Math.PI;
 const RIM_STEPS = 12;
@@ -101,8 +112,10 @@ const RIM_ROUND: readonly (readonly [number, number])[] = Array.from({ length: R
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `radiusL`, where given,
  * is the radius the keys were painted for, so that a body the rules made larger is drawn larger by the same share.
+ * `veteran`: the bit of an item's flags that says a veteran (`veteranBit`); an elite's item that carries it
+ * wears the veteran ring outside its rim.
  */
-export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0): WorldPainter {
+export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0, veteran = veteranBit()): WorldPainter {
   const look = edgeAndShadow();
   // PICK (game-plan/BALANCE-feel.md l.222 gives one shadow, 0.75 L wide, for every enemy; l.235 gives the
   // Fodder a drawn length under it): the shadow is no wider than the body's drawn length, and keeps the plan's shape.
@@ -117,15 +130,21 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   // pixel; `px` in whole device pixels, where it does (`sink.pixelL`, R11): a line is then its stated count of
   // device pixels in every window.
   const rim = body.elite ? eliteRim() : null;
-  const ring = body.veteran ? veteranRing() : null;
+  const ring = rim ? veteranRing() : null;
   const rimL = rim ? rim.goldL + rim.darkL : 0, rimPx = rim ? rim.goldPx + rim.darkPx : 0;
-  const rings = [
-    ...(rim && ring ? [
-      { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + ring.lightPx + ring.darkPx },
-      { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + ring.lightPx },
-    ] : []),
-    ...(rim ? [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }] : []),
-  ];
+  type Line = { rgb: number; dark: number; l: number; px: number };
+  const rimLines: Line[] = rim ? [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }] : [];
+  // The veteran's lines in a window `widthPx` device px wide (0: none given): the ring's px grow with the
+  // window's width (LR202, ringPxAt); the rim's do not (LR175 gives the same two counts on both its proofs).
+  const ringLines = (widthPx: number): Line[] => {
+    if (!ring) return rimLines;
+    const lightPx = ringPxAt(ring.lightPx, widthPx, ring.phoneWidthPx), darkPx = ringPxAt(ring.darkPx, widthPx, ring.phoneWidthPx);
+    return [
+      { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + lightPx + darkPx },
+      { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + lightPx },
+      ...rimLines,
+    ];
+  };
   // PICK (game-plan/ENEMIES-animation.md l.71, of the small motion: `The amplitude stays under the squash limit
   // enemy_squash_height_share`; the plan gives a layer's travel no length of its own): the head travels no
   // farther from its place in a key than the squash limit's share of the body's drawn length, so that it never
@@ -164,6 +183,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
     if (alpha >= 1) {
+      const worn = ring && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
+      // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count
+      const rings = worn ? ringLines((sink as { readonly widthPx?: number }).widthPx ?? 0) : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;

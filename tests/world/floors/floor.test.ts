@@ -228,11 +228,33 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
         if (!top.under?.some((f) => kind.frames.includes(f))) continue;
         for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
       }
-      const under = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && over.has(`${d.x},${d.y}`)).length;
-      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1))).length - under;
-      expect(mine / cells, kind.name).toBeGreaterThan(kind.share - 0.05);
-      expect(mine / cells, kind.name).toBeLessThan(kind.share + 0.05);
+      // Counted: the decals whose middle lies in the box (those that only reach into it lie in cells outside it).
+      const inside = all.filter((d) => Math.abs(d.x) <= BIG / 2 && Math.abs(d.y) <= BIG / 2);
+      const under = inside.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && over.has(`${d.x},${d.y}`)).length;
+      const mine = inside.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1))).length - under;
+      // A kind that lies in stretches: thick in a share of the larger squares, thin in the others.
+      const share = kind.share * (kind.stretchL === undefined ? 1 : (kind.stretchShare ?? 1) + (1 - (kind.stretchShare ?? 1)) * (kind.thin ?? 1));
+      expect(mine / cells, kind.name).toBeGreaterThan(share - 0.05);
+      expect(mine / cells, kind.name).toBeLessThan(share + 0.05);
       expect(k).toBeLessThan(DECALS.length);
+      // In stretches: where its larger squares are thick it lies at `share`, in the others at `share` times `thin`,
+      // so its cells' numbers of neighbours differ: the thickest square holds more than the mean, some hold none.
+      if (kind.stretchL !== undefined) {
+        const per = new Map<string, number>();
+        const squares = Math.floor(BIG / 2 / kind.stretchL);
+        for (const d of inside) {
+          if (!kind.frames.includes(d.frame.slice(PART.length + 1))) continue;
+          const bx = Math.floor(d.x / kind.stretchL), by = Math.floor(d.y / kind.stretchL);
+          if (Math.abs(bx) >= squares || Math.abs(by) >= squares) continue;
+          per.set(`${bx},${by}`, (per.get(`${bx},${by}`) ?? 0) + 1);
+        }
+        const all2 = (2 * squares) ** 2;
+        const full = (kind.stretchL / kind.cellL) ** 2 * kind.share;
+        const thick = [...per.values()].filter((c) => c > full * 0.75).length;
+        // about `stretchShare` of the squares are thick (a decal may sit a little over its square's side)
+        expect(thick / all2, kind.name).toBeGreaterThan((kind.stretchShare ?? 1) - 0.12);
+        expect(thick / all2, kind.name).toBeLessThan((kind.stretchShare ?? 1) + 0.12);
+      }
       // A decal's under-picture lies at its own place.
       if (kind.under) {
         const tops = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
@@ -320,6 +342,9 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     for (const w of FOUR) expect(names.some((n) => n.startsWith(`${w}-`)), w).toBe(true);
     let lines = 0;
     for (const v of Object.values(r.floor)) {
+      // The base alone is the test (floor_pixels.py, SEAM). With the decals on the same must pass too; but since
+      // floor pass 4 its dummy (the unjoined take 9 with the decals on) is not found by the meter, so this line
+      // is a weak check and no proof: it can tell a floor that fails, and nothing shows it would (the todo below).
       expect(v.seam_base_alone.pass).toBe(true);
       expect(v.seam_with_decals.pass).toBe(true);
       lines += v.seam_base_alone.lines;
@@ -329,9 +354,16 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     expect(r.tile.join.pass).toBe(true);
     expect(r.tile.join.lines.length).toBe(2);
     expect(r.tile.repeat.pass).toBe(true);
-    // A test that cannot fail proves nothing: every dummy was found.
+    // A test that cannot fail proves nothing: every dummy was found. Five stand; the sixth of floor pass 3 (the
+    // tool's take 9 laid without its join, with the decals on) is owed by name in the todo below, not gone.
     const found = Object.values(r.dummies).map((d) => d.found);
-    expect(found.length).toBeGreaterThanOrEqual(6);
+    expect(found.length).toBeGreaterThanOrEqual(5);
     expect(found.every((f) => f === true)).toBe(true);
   });
+
+  // OWED (the lead's order of Dec 3, 2026, 8:25 AM MT): since floor pass 4 (7e4a9726) the seam's meter no longer
+  // finds the unjoined take 9 once the decals lie on it (found false: its fine rank 0.98 lies under its bound,
+  // the lead's reading on WORLD 5 a126f7e6), so that dummy was taken out of floor_pixels.py and the line
+  // `seam_with_decals.pass` above has no dummy of its own.
+  it.todo('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found');
 });

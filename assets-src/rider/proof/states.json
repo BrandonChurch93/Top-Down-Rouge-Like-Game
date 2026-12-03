@@ -1,0 +1,102 @@
+{
+ "note": "MADE BY assets-src/rider/states-proof.py from src/world/rider/dev/proof.mjs --states. MY OWN RIDE in each window, not the committed replay played back.",
+ "columns": [
+  "gallop",
+  "halt",
+  "turn",
+  "hit",
+  "down"
+ ],
+ "rows": [
+  "wide screen",
+  "iPad",
+  "upright phone",
+  "sideways phone"
+ ],
+ "sheets": [
+  "Dusk Knight - Rider states in the four windows at 100 percent, own ride of la1-1-none-seed-0 - 1576x852.png",
+  "Dusk Knight - Rider states in the wide window at 400 percent, own ride of la1-1-none-seed-0 - 4896x672.png"
+ ],
+ "windows": {
+  "wide": {
+   "window": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97",
+   "sameData": false,
+   "field": "the replay's",
+   "stickLetGoAt": 389,
+   "end": "death",
+   "hpAtEnd": 0,
+   "steps": {
+    "gallop": 389,
+    "halt": 90,
+    "turn": 150,
+    "hit": 349,
+    "down": 8284
+   },
+   "pxPerL": 80
+  },
+  "ipad": {
+   "window": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97",
+   "sameData": false,
+   "field": "the window's own (viewOf)",
+   "stickLetGoAt": 525,
+   "end": "death",
+   "hpAtEnd": 0,
+   "steps": {
+    "gallop": 525,
+    "halt": 90,
+    "turn": 150,
+    "hit": 485,
+    "down": 7289
+   },
+   "pxPerL": 98.53444594169613
+  },
+  "phoneUpright": {
+   "window": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97",
+   "sameData": false,
+   "field": "the window's own (viewOf)",
+   "stickLetGoAt": 429,
+   "end": "death",
+   "hpAtEnd": 0,
+   "steps": {
+    "gallop": 429,
+    "halt": 90,
+    "turn": 150,
+    "hit": 389,
+    "down": 8200
+   },
+   "pxPerL": 96.44169222903548
+  },
+  "phoneSideways": {
+   "window": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97",
+   "sameData": false,
+   "field": "the window's own (viewOf)",
+   "stickLetGoAt": 394,
+   "end": "death",
+   "hpAtEnd": 0,
+   "steps": {
+    "gallop": 394,
+    "halt": 90,
+    "turn": 150,
+    "hit": 354,
+    "down": 8049
+   },
+   "pxPerL": 96.44169222903547
+  }
+ }
+}

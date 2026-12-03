@@ -7,8 +7,8 @@
 import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import { leftOf, rightOf } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
+import { leftOf, rightOf, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import type { Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
@@ -91,6 +91,26 @@ const strikeTicks = (f: F, seconds: number) => Math.max(1, f.ctx.ticks(seconds))
 const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const bearing = (from: Vec, to: Vec) => Math.atan2(to.y - from.y, to.x - from.x);
+/** How far a body's middle goes along a way from a place before its edge meets the ring wall: the test's own reckoning. */
+const lineToRing = (f: F, from: Vec, way: number): number => {
+  const ring = f.fight.ring!;
+  const r = ring.r - f.body.radius;
+  const ox = from.x - ring.x;
+  const oy = from.y - ring.y;
+  const along = ox * Math.cos(way) + oy * Math.sin(way);
+  return -along + Math.sqrt(Math.max(0, along * along - (ox * ox + oy * oy - r * r)));
+};
+/** How far a body's middle goes along a way from a place before its edge meets a round prop; endless when it passes it. */
+const lineToProp = (from: Vec, way: number, prop: Solid, bodyR: number, propR: number): number => {
+  if (prop.shape.kind !== 'circle') throw new Error('a round prop is asked');
+  const r = propR + bodyR;
+  const ox = from.x - prop.shape.x;
+  const oy = from.y - prop.shape.y;
+  const along = ox * Math.cos(way) + oy * Math.sin(way);
+  const disc = along * along - (ox * ox + oy * oy - r * r);
+  if (disc < 0 || -along - Math.sqrt(disc) < 0) return Infinity;
+  return -along - Math.sqrt(disc);
+};
 const near = (got: Vec, want: Vec) => {
   expect(got.x).toBeCloseTo(want.x, 9);
   expect(got.y).toBeCloseTo(want.y, 9);
@@ -219,7 +239,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
     ]);
   });
 
-  it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.404)', () => {
+  it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.406)', () => {
     const f = fixture(true);
     const t = (s: number) => f.ctx.ticks(s);
     const log = phaseLog(f, () => {
@@ -231,7 +251,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
       { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
       { phase: 'tell', attack: 'barrel', loop: 0, ticks: t(n(f, 'bombardier.barrel.tell_s') + extra(f)) },
       { phase: 'strike', attack: 'barrel', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo4', 'Strike')) },
-      // "Recovery: none for the barrel; the Bombardier goes straight into the opening" (l.408).
+      // "Recovery: none for the barrel; the Bombardier goes straight into the opening" (l.412).
       { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
     ]);
     expect(log.filter((l) => l.phase === 'tell' || l.phase === 'windup').map((l) => l.attack)).toEqual(['lob', 'lob', 'roll', 'ring', 'barrel']);
@@ -576,7 +596,7 @@ describe('Bo3 Powder Ring (l.394 to l.402)', () => {
   });
 });
 
-describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
+describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
   it('one Landing ring of the card\'s radius around the spot where it is set; after the wind-up it runs away at Run; the barrel bursts Heavy for the card\'s time; then straight into the opening where it has run to', () => {
     const f = fixture(true);
     const t = (s: number) => f.ctx.ticks(s);
@@ -604,14 +624,18 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     // The wind-up: it sets the barrel down, where it stands.
     ticks(f, windup - 1);
     expect(f.body.pos).toEqual(spot);
-    // Then it runs, at Run, away from where the rider stood when the barrel was set, wherever he rides since.
-    rideTo(f, at(spot, 3, 1));
+    // Then it runs, at Run, straight from the spot by the way that stays open longest (BUILD-28, 3a): from
+    // a spot off the ring's middle that is the way across the middle, wherever the rider stood and wherever
+    // he rides since. Here he rides into its way: the role turns for nothing and its strides are the same
+    // (what its body and his do where they meet is the frame's and the rider's, addendum 008).
     const stride = run(f) / f.data.stepHz;
-    const away = bearing(rider, spot);
+    const across = bearing(spot, middle(f));
+    rideTo(f, at(spot, across, 2));
     for (let k = 1; k <= 5; k++) {
       tick(f);
-      near(f.body.pos, at(spot, away, stride * k));
+      near(f.body.pos, at(spot, across, stride * k));
     }
+    expect(own(f).way).toBeCloseTo(across, 9);
     expect(own(f).phase).toBe('tell');
     until(f, () => own(f).phase !== 'tell', 'the tell\'s end');
     expect(f.state.clock.tick).toBe(barrel.hazard.liveAt);
@@ -624,13 +648,148 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     const stood = { ...f.body.pos };
     ticks(f, strike);
     expect(barrel.hazard.phase).toBe('spent');
-    // "Recovery: none for the barrel; ... straight into the opening wherever it has run to" (l.408).
+    // "Recovery: none for the barrel; ... straight into the opening wherever it has run to" (l.412).
     expect(own(f)).toMatchObject({ phase: 'opening', attack: '' });
     expect(f.fight.open).toBe(true);
     expect(f.body.pos).toEqual(stood);
   });
 
-  it('"If it is still inside the ring when it bursts, it takes its own blast" (l.408): the share of its health', () => {
+  /** Play a Great Barrel set at a spot with the rider at a place, to its burst: where the body stood on every tick of its run. */
+  const barrelRun = (f: F, spot: Vec, rider: Vec, laid?: () => void) => {
+    before(f, 3);
+    stage(f, spot, rider);
+    laid?.();
+    tick(f);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'barrel' });
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    ticks(f, f.ctx.ticks(kitCardDurationS('Bo4', 'Wind-up')) - 1);
+    expect(f.body.pos).toEqual(spot);
+    const stood: Vec[] = [];
+    while (f.state.clock.tick < barrel.hazard.liveAt) {
+      tick(f);
+      stood.push({ ...f.body.pos });
+    }
+    const way = own(f).way!;
+    // It is straight: every place of its run lies on the one line from the spot, no nearer the spot than the last.
+    let gone = 0;
+    for (const p of stood) {
+      const along = far(p, spot);
+      near(p, at(spot, way, along));
+      expect(along).toBeGreaterThanOrEqual(gone - NEAR);
+      // No stride is longer than Run.
+      expect(along - gone).toBeLessThanOrEqual(run(f) / f.data.stepHz + NEAR);
+      gone = along;
+    }
+    return { barrel, stood, way, ranL: gone, ticks: stood.length, clear: barrel.shape.r + f.body.hurtRadius };
+  };
+
+  it('from the ring\'s middle every way is as long: it runs away from where the rider stood when the barrel was set, straight to the ring wall, and stands there clear of its barrel (BUILD-28, 3a)', () => {
+    const f = fixture(true);
+    const radius = kitCardNumber('Bo4', 'Tell', 'radius_L');
+    const spot = middle(f);
+    const rider = at(spot, 1 / 2, radius + 1);
+    const { way, ranL, ticks: ran, clear } = barrelRun(f, spot, rider);
+    expect(way).toBeCloseTo(bearing(rider, spot), 9);
+    // What the test asks about: the run's time at Run is longer than the way to the wall, so it comes to the wall.
+    const reach = f.fight.ring!.r - f.body.radius;
+    expect((run(f) / f.data.stepHz) * ran).toBeGreaterThan(reach);
+    expect(ranL).toBeCloseTo(reach, 9);
+    expect(ranL).toBeGreaterThan(clear);
+    expect(own(f).blasted).toBe(0);
+  });
+
+  it('from a spot by the ring wall: across the ring\'s middle and on, not along the wall, whichever side the rider stood on; it is clear of its barrel (BUILD-28, 3a)', () => {
+    for (const side of [0, 1 / 2, 1, 3 / 2]) {
+      const f = fixture(true);
+      const ring = f.fight.ring!;
+      const out = 7 / 3;
+      const spot = at(middle(f), out, ring.r - f.body.radius);
+      // The rider beside it, before it, behind it (toward the middle).
+      const rider = at(spot, out + side * Math.PI, 1);
+      const { way, ranL, ticks: ran, clear } = barrelRun(f, spot, rider);
+      expect(Math.cos(way - bearing(spot, middle(f)))).toBeCloseTo(1, 9);
+      // Nothing stops it: a stride of Run on every tick of its run (on the tick of the burst it stands).
+      expect(ranL).toBeCloseTo((run(f) / f.data.stepHz) * (ran - 1), 9);
+      expect(ranL).toBeGreaterThan(clear);
+      expect(own(f).blasted).toBe(0);
+    }
+  });
+
+  it('a solid prop on the way across the ring: it takes a way that is open longer, straight, over the prop on no tick, and rounds nothing (BUILD-28, 3a; GAME-PLAN-systems.md l.449)', () => {
+    const f = fixture(true);
+    const ring = f.fight.ring!;
+    const propR = n(f, 'prop_medium_radius_L');
+    const spot = at(middle(f), 7 / 3, ring.r / 2);
+    const rider = at(spot, 7 / 3 + Math.PI / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1);
+    // The prop stands on the ring's middle: on the way across, the body's edge a stride from it.
+    const prop: Solid = { id: 1, class: 'medium', shape: solidCircle(ring.x, ring.y, propR) };
+    const { way, ranL, stood, clear } = barrelRun(f, spot, rider, () => {
+      f.state.field.solids = [prop];
+    });
+    const cut = far(spot, middle(f)) - propR - f.body.radius;
+    // Not the way across, which the prop cuts short of its barrel's reach (the condition this test asks about).
+    expect(cut).toBeLessThan(clear);
+    expect(Math.cos(way - bearing(spot, middle(f)))).toBeLessThan(1 - NEAR);
+    expect(ranL).toBeGreaterThan(cut);
+    // No shorter than the way away from where the rider stood, which is tried first.
+    const away = bearing(rider, spot);
+    const awayOpen = Math.min(lineToRing(f, spot, away), lineToProp(spot, away, prop, f.body.radius, propR));
+    expect(ranL).toBeGreaterThanOrEqual(Math.min(awayOpen, (run(f) / f.data.stepHz) * stood.length) - NEAR);
+    for (const p of stood) expect(solidGap(prop.shape, p.x, p.y, f.body.radius)).toBeGreaterThanOrEqual(-NEAR);
+    expect(ranL).toBeGreaterThan(clear);
+    expect(own(f).blasted).toBe(0);
+  });
+
+  it('a prop that stands where its straight way ends: it stops at the prop and stands there; it rounds nothing (BUILD-28, 3a "straight")', () => {
+    const f = fixture(true);
+    const propR = n(f, 'prop_medium_radius_L');
+    const spot = middle(f);
+    const rider = at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1);
+    const away = bearing(rider, spot);
+    // Laid after the way is chosen, on its line, two strides of Run past the spot's edge: the test's own hand.
+    const stride = run(f) / f.data.stepHz;
+    const prop: Solid = { id: 1, class: 'medium', shape: solidCircle(spot.x + Math.cos(away) * (f.body.radius + propR + 2 * stride), spot.y + Math.sin(away) * (f.body.radius + propR + 2 * stride), propR) };
+    before(f, 3);
+    stage(f, spot, rider);
+    tick(f);
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    ticks(f, f.ctx.ticks(kitCardDurationS('Bo4', 'Wind-up')));
+    expect(own(f).way).toBeCloseTo(away, 9);
+    near(f.body.pos, at(spot, away, stride));
+    f.state.field.solids = [prop];
+    toBurst(f, barrel.hazard);
+    near(f.body.pos, at(spot, away, 2 * stride));
+    expect(solidGap(prop.shape, f.body.pos.x, f.body.pos.y, f.body.radius)).toBeCloseTo(0, 6);
+    // It stood inside its ring at the burst: its own blast.
+    expect(own(f).blasted).toBe(1);
+  });
+
+  it('on a walled map: the way across the ring that a wall cuts short is not taken; it runs straight, inside the walls on every tick, and is clear of its barrel (BUILD-28, 3a; contract 3, S3)', () => {
+    const f = fixture(true);
+    const ring = f.fight.ring!;
+    const half = ring.r / 3;
+    // The test's own walls, by the ring's measures: a way two thirds of the ring's radius wide through its middle.
+    const b: Bounds = { x0: null, x1: null, y0: ring.y - half, y1: ring.y + half };
+    const spot = { x: ring.x, y: ring.y + half - f.body.radius };
+    const rider = { x: spot.x + kitCardNumber('Bo4', 'Tell', 'radius_L') + 1, y: spot.y };
+    const { way, ranL, stood, clear } = barrelRun(f, spot, rider, () => {
+      f.state.field.bounds = b;
+    });
+    // The way across the ring's middle runs into the far wall short of its barrel's reach.
+    const cut = b.y1! - b.y0! - 2 * f.body.radius;
+    expect(cut).toBeLessThan(clear);
+    expect(Math.cos(way - bearing(spot, middle(f)))).toBeLessThan(1 - NEAR);
+    for (const p of stood) {
+      expect(p.y - f.body.radius).toBeGreaterThanOrEqual(b.y0! - NEAR);
+      expect(p.y + f.body.radius).toBeLessThanOrEqual(b.y1! + NEAR);
+      expect(far(p, middle(f))).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+    }
+    expect(ranL).toBeGreaterThan(cut);
+    expect(ranL).toBeGreaterThan(clear);
+    expect(own(f).blasted).toBe(0);
+  });
+
+  it('"If it is still inside the ring when it bursts, it takes its own blast" (l.412): the share of its health', () => {
     const f = fixture(true);
     before(f, 3);
     const spot = at(middle(f), 7 / 3, 1);
@@ -646,7 +805,7 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
   });
 
-  it('"Any of its other kegs ... inside the ring go off with it" (l.407): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
+  it('"Any of its other kegs ... inside the ring go off with it" (l.411): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
     const seams: BombardierSeams = {};
     const f = fixture(true, seams);
     before(f, 3);
