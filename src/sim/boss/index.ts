@@ -38,6 +38,8 @@ export type BossPhase =
   | 'wallStun'
   /** An opening the rider earned by the land's signature (breaker.ts, BreakerSeams.earned): open, in place of the rest. */
   | 'earned'
+  /** The beat of the land's signature after an attack (breaker.ts, BreakerSeams.after): it stands, closed, and nothing of it hurts. */
+  | 'sign'
   /** A role of the kit plays its own loop (role.ts): its phases are in its own bag, under its key. */
   | 'role';
 
@@ -75,7 +77,7 @@ export type BossOwn = {
   marks: { x: number; y: number }[];
   /** Where the body faces, in radians: the locked aim of its last tell; a Breaker turns it to the rider while it rests (l.249). */
   face: number;
-  /** The name of the signature whose opening it stands in (phase 'earned'); '' at every other time. */
+  /** The name of the signature whose beat or opening it stands in (phases 'sign' and 'earned'); '' at every other time. */
   sign: string;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
@@ -1385,7 +1387,8 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null 
 function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  if (own.phase === 'tell' || own.phase === 'strike') {
+  // A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
+  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign') {
     own.unheld = Math.max(own.unheld, boss.stunUntil);
     return false;
   }
@@ -1539,10 +1542,33 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const sign = signOf(state);
   const got = sign?.seams.earned?.(state, ctx, fight, boss) ?? null;
   if (sign === null || got === null) return false;
+  openBy(state, ctx, fight, sign, got.openS);
+  return true;
+}
+
+/** The Breaker stands open for the seconds a signature earned the rider, in place of a rest. */
+function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature, openS: number): void {
+  const own = bossOwn(fight);
   own.sign = sign.name;
   own.phase = 'earned';
-  own.until = state.clock.tick + ctx.ticks(got.openS);
+  own.until = state.clock.tick + ctx.ticks(openS);
   setOpen(state, ctx, fight, true, own.until);
+}
+
+/**
+ * The recovery of an attack is over: the land's signature may hold the loop for a beat of its own
+ * (breaker.ts, BreakerSeams.after; land 2: Crossed Graft, breaker-la2.ts). Gives true when it does.
+ */
+function signBeat(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const own = bossOwn(fight);
+  const sign = signOf(state);
+  const extraTellS = own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0;
+  const got = sign?.seams.after?.(state, ctx, fight, boss, { attack: own.attack, extraTellS }) ?? null;
+  if (sign === null || got === null) return false;
+  own.sign = sign.name;
+  own.phase = 'sign';
+  own.from = state.clock.tick;
+  own.until = own.from + ctx.ticks(got.forS);
   return true;
 }
 
@@ -1587,7 +1613,16 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'recovery':
       if (fight.open) setOpen(state, ctx, fight, false, tick);
+      if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) return;
       return afterAttack(state, ctx, fight, boss, false);
+    case 'sign': {
+      const sign = signOf(state);
+      const got = sign?.seams.resolved?.(state, ctx, fight, boss) ?? null;
+      own.sign = '';
+      // An opening earned in the beat stands in place of the next plain rest, as one earned in a rest does.
+      if (sign !== null && got !== null) return openBy(state, ctx, fight, sign, got.openS);
+      return afterAttack(state, ctx, fight, boss, false);
+    }
     case 'wallStun':
       setOpen(state, ctx, fight, false, tick);
       return afterAttack(state, ctx, fight, boss, true);
@@ -1667,6 +1702,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       break;
     case 'recovery':
       if (own.kind === 'breaker' && !fight.open) earns(state, ctx, fight, boss);
+      break;
+    case 'sign':
+      signOf(state)?.seams.beat?.(state, ctx, fight, boss);
       break;
     case 'strike': {
       const hazard = hazardOf(state, own);
@@ -2071,6 +2109,7 @@ export const boss: BossModule = {
     own.step = FIRST_STEP - 1;
     own.attack = '';
     own.rose = true;
+    own.sign = '';
     if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);
     body.vel.x = 0;
     body.vel.y = 0;

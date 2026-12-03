@@ -10,6 +10,14 @@
 import type { BossFight, Ctx, Enemy, State } from '../contract/index';
 import type { Signature } from './role';
 
+/** What the frame tells a signature of the moment it asks at. */
+export interface BreakerNow {
+  /** The attack just played, by the frame's code name ('charge', 'smash', 'quake', 'twin'). */
+  attack: string;
+  /** The seconds every tell of this loop is longer by: the first loop's extension (l.146), or nothing. */
+  extraTellS: number;
+}
+
 /** The moments at which the frame asks a Breaker's signature. */
 export interface BreakerSeams {
   /** The fight begins: the tick the body stands in the ring. The signature lays its state. */
@@ -24,6 +32,20 @@ export interface BreakerSeams {
    * replaces the next plain rest"). Null: nothing happens.
    */
   earned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
+   * Asked on the tick the recovery of an attack ends, before the rest or the opening that follows it (not
+   * after a Wall Stun, and not after an opening the rider earned). An answer holds the loop for so many
+   * seconds: the signature's own beat, in which the Breaker stands, is not open and nothing of it hurts. A
+   * Freeze holds nothing of it, as of a tell. Null: the loop goes on.
+   */
+  after?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): { forS: number } | null;
+  /** Every tick of that beat. */
+  beat?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /**
+   * The beat is over. An answer opens the Breaker for so many seconds with the opening bonus, in place of
+   * the next plain rest, as `earned` does; null: the loop goes on as after the attack.
+   */
+  resolved?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /** The loop's own opening is over and a new loop begins. */
   looped?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The rider rose again (boss.rest): every tell and strike is spent and the loop starts again. */
