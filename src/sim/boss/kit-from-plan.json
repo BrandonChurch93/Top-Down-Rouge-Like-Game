@@ -1,0 +1,17 @@
+{
+  "note": "Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.",
+  "values": {
+    "boss.entry_s": {
+      "value": 1,
+      "unit": "s",
+      "file": "game-plan/LEAD-RULINGS.md",
+      "line": 165
+    },
+    "giant.entry_s": {
+      "value": 0.75,
+      "unit": "s",
+      "file": "game-plan/LEAD-RULINGS.md",
+      "line": 165
+    }
+  }
+}

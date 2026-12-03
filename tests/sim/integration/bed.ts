@@ -1,0 +1,725 @@
+// The integration bed: whole runs of the first level on whatever modules src/sim/index.ts holds, watched at
+// every tick. Nothing here is a module of the game and nothing here mends one: a fault is written down with
+// its tick and held up by the test.
+//
+// No number of the game is typed here: the caps, the patience and the bounds are computed from settings and
+// from the level's row. The seeds and the legs of the scripted steering are the script's own, no numbers of
+// the game.
+import { Stream } from '../../../src/core/rng';
+import {
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, resumeSim, stubModules,
+  ticksOf,
+} from '../../../src/sim/index';
+import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, State, StepReport } from '../../../src/sim/index';
+
+export const data = buildData();
+export const start: RunStart = firstRideStart(data);
+export const level = data.level(start.level);
+
+/** Whole numbers that are only the seeds of the bed. */
+export const BED_SEEDS = [20261202, 20261203] as const;
+
+/** A second of ticks: a unit of time. */
+const SECOND = ticksOf(1);
+
+/**
+ * The stated cap of a run, in calls of step(): twice the level's length. A run that reaches it has not ended
+ * by a named end (a boss no weapon can kill holds the wave clock for ever); the bed says so and holds the
+ * run's ticks to the same rules.
+ */
+export const CAP_STEPS = 2 * ticksOf(level.lengthS);
+
+/** How long the rider of the bed tries to close a hand, a chest or a prompt before he calls it stuck: run_checkpoint_s of gate ticks. */
+const PATIENCE = ticksOf(data.number('run_checkpoint_s'));
+
+// ---------------------------------------------------------------------------------------------------
+// Which modules are real
+
+const stubs = stubModules();
+
+/** The names of the modules of a registry that are not the contract's stubs. */
+export function realModules(modules: Modules = buildModules()): string[] {
+  return MODULE_NAMES.filter((name) => modules[name] !== stubs[name]);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The spy: every call the loop makes of a module, apart from the calls one module makes of another
+
+export interface Spy {
+  modules: Modules;
+  /** The calls made by the loop since the last take, as "<module>.<function>". */
+  take(): string[];
+  /** How often each function was called by another module (through ctx.modules), by name. */
+  nested: Record<string, number>;
+  /** How many calls of enemies.damage gave back damage dealt: the landed hits. */
+  landed: number;
+}
+
+export function spyOn(modules: Modules): Spy {
+  let depth = 0;
+  let calls: string[] = [];
+  const nested: Record<string, number> = {};
+  const out: Record<string, Record<string, unknown>> = {};
+  for (const name of MODULE_NAMES) {
+    const module = modules[name] as unknown as Record<string, unknown>;
+    const wrapped: Record<string, unknown> = {};
+    for (const key of Object.keys(module)) {
+      const fn = module[key];
+      if (typeof fn !== 'function') {
+        wrapped[key] = fn;
+        continue;
+      }
+      const label = `${name}.${key}`;
+      wrapped[key] = (...args: unknown[]) => {
+        if (depth === 0) calls.push(label);
+        else nested[label] = (nested[label] ?? 0) + 1;
+        depth += 1;
+        try {
+          const result = (fn as (...a: unknown[]) => unknown).apply(module, args);
+          if (label === 'enemies.damage' && (result as { dealt?: number } | undefined)?.dealt! > 0) spy.landed += 1;
+          return result;
+        } finally {
+          depth -= 1;
+        }
+      };
+    }
+    out[name] = wrapped;
+  }
+  const spy: Spy = {
+    modules: out as unknown as Modules,
+    take() {
+      const taken = calls;
+      calls = [];
+      return taken;
+    },
+    nested,
+    landed: 0,
+  };
+  return spy;
+}
+
+/** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
+const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.'));
+/** Those the contract words for every live tick, whatever is due: the steps with one call of a module and no condition. */
+const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'cards.openHand', 'boss.warning'].includes(c));
+/** The steps skipped once the level is cleared in step 8. */
+const AFTER_CLEAR: string[] = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
+/** What the gate may call (steps 0 and 1, and what opens after a closed overlay). */
+const GATE: string[] = [
+  ...STEPS.filter((s) => s.n < 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.')),
+  'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun',
+];
+
+function inOrder(calls: string[], order: string[]): boolean {
+  let at = 0;
+  for (const call of calls) {
+    const found = order.indexOf(call, at);
+    if (found < 0) return false;
+    at = found + 1;
+  }
+  return true;
+}
+
+/** What is wrong with the order of one call of step(), or null. */
+function orderFault(calls: string[], worldTick: boolean, phaseBefore: State['run']['phase']): string | null {
+  if (!worldTick) return calls.every((c) => GATE.includes(c)) ? null : 'a world step under a closed gate';
+  if (phaseBefore === 'settling') {
+    const world = calls.filter((c) => !GATE.includes(c));
+    return world.length === 1 && world[0] === 'field.settle' ? null : 'more than the settlement in a settling tick';
+  }
+  const first = calls.findIndex((c) => WORLD.includes(c) && !GATE.includes(c));
+  if (first < 0) return 'a world tick that ran no step';
+  if (!calls.slice(0, first).every((c) => GATE.includes(c))) return 'a world step before the gate was done';
+  const tick = calls.slice(first);
+  if (!tick.every((c) => WORLD.includes(c))) return `a call that is no step of STEPS: ${tick.find((c) => !WORLD.includes(c))}`;
+  if (!inOrder(tick, WORLD)) return 'out of the order of STEPS';
+  if (tick.includes('field.beginClear')) {
+    const run = tick.find((c) => AFTER_CLEAR.includes(c));
+    return run === undefined ? null : `a step that is skipped after Clear ran: ${run}`;
+  }
+  // A tick the rider's death ends early (step 12) runs no later step; every step before it must have run.
+  const last = WORLD.indexOf(tick[tick.length - 1]!);
+  const missing = ALWAYS.find((c) => WORLD.indexOf(c) <= last && !tick.includes(c));
+  return missing === undefined ? null : `a step left out: ${missing}`;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The state at every tick
+
+/** Where a value of the state is not plain data (a number that is not finite, undefined, a function, a class), or null. */
+export function notPlain(value: unknown, path: string, zeros: string[]): string | null {
+  switch (typeof value) {
+    case 'number':
+      if (!Number.isFinite(value)) return `${path} is ${String(value)}`;
+      if (Object.is(value, -0) && zeros.length === 0) zeros.push(path);
+      return null;
+    case 'string':
+    case 'boolean':
+      return null;
+    case 'object':
+      break;
+    default:
+      return `${path} is ${typeof value}`;
+  }
+  if (value === null) return null;
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i++) {
+      const fault = notPlain(value[i], `${path}[${i}]`, zeros);
+      if (fault !== null) return fault;
+    }
+    return null;
+  }
+  const proto = Object.getPrototypeOf(value) as unknown;
+  if (proto !== Object.prototype && proto !== null) return `${path} is no plain object`;
+  const object = value as Record<string, unknown>;
+  for (const key in object) {
+    // A key whose value is undefined is as if it were not there (the rule of the hash, and JSON drops it).
+    if (object[key] === undefined) continue;
+    const fault = notPlain(object[key], `${path}.${key}`, zeros);
+    if (fault !== null) return fault;
+  }
+  return null;
+}
+
+function whole(n: number): boolean {
+  return Number.isInteger(n) && n >= 0;
+}
+
+/** Ids rising and under the next id of their kind; gives a fault or null. */
+function idFault(list: readonly { id: number }[], next: number, name: string, ordered: boolean): string | null {
+  const seen = ordered ? null : new Set<number>();
+  let last = -1;
+  for (const thing of list) {
+    if (!whole(thing.id) || thing.id >= next) return `${name}: the id ${thing.id} is not under nextId ${next}`;
+    if (seen === null) {
+      if (thing.id <= last) return `${name}: the id ${thing.id} follows ${last} (ids are unique and in id order)`;
+      last = thing.id;
+    } else {
+      if (seen.has(thing.id)) return `${name}: the id ${thing.id} is there twice`;
+      seen.add(thing.id);
+    }
+  }
+  return null;
+}
+
+/** The bounds of the far removal (game-plan/BALANCE-feel.md l.400): past the screen edge by this, for longer than this. */
+const FAR_MARGIN = data.number('despawn_far_margin_L');
+/**
+ * The plan removes a non-attacking ordinary body after despawn_far_delay_s beyond the margin, and names
+ * exceptions (a cued attacker). The bed allows twice the delay before it calls a body left too far out.
+ */
+const FAR_TICKS = 2 * ticksOf(data.number('despawn_far_delay_s'));
+
+/** The watch of one run: what it remembers from tick to tick. */
+interface Watch {
+  far: Map<number, number>;
+  nextId: State['nextId'];
+  kills: number;
+  tick: number;
+  wave: number;
+  gateTick: number;
+}
+
+function newWatch(state: State): Watch {
+  return { far: new Map(), nextId: { ...state.nextId }, kills: state.stats.kills, tick: state.clock.tick, wave: state.clock.wave, gateTick: state.run.gateTick };
+}
+
+/** Every fault of the state after one call of step(). */
+function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: string[]): string[] {
+  const faults: string[] = [];
+  const plain = notPlain(state, 'state', zeros);
+  if (plain !== null) faults.push(`not plain data: ${plain}`);
+
+  // The clocks.
+  const clock = state.clock;
+  if (!whole(clock.tick) || !whole(clock.wave) || !whole(state.run.gateTick)) faults.push('a clock is no whole number');
+  if (clock.wave > clock.tick) faults.push(`the wave clock ${clock.wave} is ahead of the world clock ${clock.tick}`);
+  if (clock.tick !== watch.tick + (worldTick ? 1 : 0)) faults.push(`the world clock went from ${watch.tick} to ${clock.tick} in a call with${worldTick ? '' : ' no'} world tick`);
+  if (clock.wave < watch.wave || clock.wave > watch.wave + 1) faults.push(`the wave clock went from ${watch.wave} to ${clock.wave}`);
+  if (state.run.gateTick !== watch.gateTick + 1) faults.push(`the gate clock went from ${watch.gateTick} to ${state.run.gateTick}`);
+  watch.tick = clock.tick;
+  watch.wave = clock.wave;
+  watch.gateTick = state.run.gateTick;
+
+  // Ids.
+  const next = state.nextId;
+  for (const kind of Object.keys(next) as (keyof State['nextId'])[]) {
+    if (next[kind] < watch.nextId[kind]) faults.push(`nextId.${kind} went back from ${watch.nextId[kind]} to ${next[kind]}`);
+    watch.nextId[kind] = next[kind];
+  }
+  const ids = [
+    idFault(state.enemies, next.enemy, 'enemies', true),
+    idFault(state.hazards, next.hazard, 'hazards', true),
+    idFault(state.field.gems, next.gem, 'gems', false),
+    idFault(state.field.coins, next.coin, 'coins', false),
+    idFault(state.field.pickups, next.pickup, 'pickups', false),
+    idFault(state.field.chests, next.chest, 'chests', false),
+    idFault(state.field.props, next.prop, 'props', false),
+  ];
+  for (const fault of ids) if (fault !== null) faults.push(fault);
+
+  // Health.
+  const rider = state.rider;
+  const live = state.run.phase === 'live';
+  if (!(rider.maxHp > 0)) faults.push(`the rider's maximum health is ${rider.maxHp}`);
+  if (rider.hp > rider.maxHp) faults.push(`the rider's health ${rider.hp} is over its maximum ${rider.maxHp}`);
+  if (rider.maxHp !== state.build.derived.maxHp) faults.push(`rider.maxHp ${rider.maxHp} does not follow build.derived.maxHp ${state.build.derived.maxHp}`);
+  if (live && worldTick && rider.hp <= 0 && state.run.overlay?.kind !== 'revive') faults.push(`the rider is at ${rider.hp} health and the run goes on with no revive prompt`);
+  if (rider.facing !== 1 && rider.facing !== -1) faults.push(`the rider faces ${String(rider.facing)}`);
+  for (const enemy of state.enemies) {
+    if (!(enemy.maxHp > 0) || enemy.hp > enemy.maxHp) faults.push(`enemy ${enemy.id} (${enemy.body}) has ${enemy.hp} health of ${enemy.maxHp}`);
+    if (live && worldTick && enemy.gone) faults.push(`enemy ${enemy.id} (${enemy.body}) is gone and still in the list after the clean-up`);
+    else if (live && worldTick && enemy.hp <= 0) faults.push(`enemy ${enemy.id} (${enemy.body}) is at ${enemy.hp} health, not gone, after the tick`);
+    if (!(enemy.radius > 0) || !(enemy.hurtRadius > 0)) faults.push(`enemy ${enemy.id} (${enemy.body}) has the radius ${enemy.radius} and the hurt radius ${enemy.hurtRadius}`);
+  }
+  if (live && worldTick) for (const hazard of state.hazards) if (hazard.phase === 'spent') faults.push(`hazard ${hazard.id} (${hazard.attack}) is spent and still in the list after the clean-up`);
+  // The contract's revision 1: state.departed holds the last tick's leavings and this one's, in the order they left.
+  let leftAt = state.clock.tick - 1;
+  for (const d of state.departed) {
+    if (d.tick < leftAt || d.tick > state.clock.tick) faults.push(`state.departed holds enemy ${d.enemyId} that left at tick ${d.tick}, out of its two ticks or out of order`);
+    else leftAt = d.tick;
+    if (state.enemies.some((e) => e.id === d.enemyId && !e.gone)) faults.push(`state.departed holds enemy ${d.enemyId}, which is still on the field`);
+  }
+
+  // The counts.
+  const stats = state.stats;
+  if (!whole(stats.kills) || stats.kills < watch.kills) faults.push(`the kill count went from ${watch.kills} to ${stats.kills}`);
+  watch.kills = stats.kills;
+  if (!whole(state.xp.level) || state.xp.current < 0) faults.push(`the run level is ${state.xp.level} with ${state.xp.current} experience`);
+  for (const [name, left] of Object.entries(state.charges)) if (!whole(left)) faults.push(`the charge ${name} is ${left}`);
+  if (state.gold.collected < 0 || state.gold.banked < 0) faults.push(`gold: ${state.gold.collected} collected, ${state.gold.banked} banked`);
+  if (!(state.view.w > 0) || !(state.view.h > 0)) faults.push(`the view is ${state.view.w} by ${state.view.h}`);
+
+  // No ordinary body farther outside the field than the plan allows.
+  if (worldTick && live) {
+    const halfW = state.view.w / 2 + FAR_MARGIN;
+    const halfH = state.view.h / 2 + FAR_MARGIN;
+    const seen = new Set<number>();
+    for (const enemy of state.enemies) {
+      if (enemy.owner !== 'enemies' || enemy.form !== 'regular') continue;
+      const out = Math.abs(enemy.pos.x - state.view.x) > halfW + enemy.radius || Math.abs(enemy.pos.y - state.view.y) > halfH + enemy.radius;
+      if (!out) continue;
+      seen.add(enemy.id);
+      const ticks = (watch.far.get(enemy.id) ?? 0) + 1;
+      watch.far.set(enemy.id, ticks);
+      if (ticks === FAR_TICKS + 1) {
+        faults.push(`enemy ${enemy.id} (${enemy.body}) stood more than despawn_far_margin_L past the screen edge for more than twice despawn_far_delay_s: at ${enemy.pos.x.toFixed(2)}, ${enemy.pos.y.toFixed(2)}, the view at ${state.view.x.toFixed(2)}, ${state.view.y.toFixed(2)}`);
+      }
+    }
+    for (const id of watch.far.keys()) if (!seen.has(id)) watch.far.delete(id);
+  }
+  return faults;
+}
+
+const KINDS: readonly string[] = EVENT_TYPES;
+
+function eventFaults(events: readonly SimEvent[], state: State): string[] {
+  const faults: string[] = [];
+  for (const event of events) {
+    if (!KINDS.includes(event.type)) faults.push(`an event of no kind of the contract: ${String(event.type)}`);
+    if (!whole(event.tick) || event.tick > state.clock.tick) faults.push(`the event ${event.type} carries the tick ${event.tick} at the world tick ${state.clock.tick}`);
+    const plain = notPlain(event, `event ${event.type}`, []);
+    if (plain !== null) faults.push(`not plain data: ${plain}`);
+  }
+  return faults;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// What a run saw, per module
+
+export interface Facts {
+  loop: { steps: number; worldTicks: number; end: string; endTick: number; waveS: number; checkpoints: Record<string, number> };
+  rider: { ridden: number; hits: number; taken: number; hitsTaken: number; healed: number; lowestHp: number; maxHp: number; revivePrompts: number; revived: number };
+  director: { spawned: Record<string, number>; mostBodies: number; elitesArrived: number; events: number };
+  enemies: { hazards: number; killed: number; kills: number; leftAtEnd: number };
+  weapons: { hits: number; dealt: number; byWeapon: Record<string, number>; carried: string[]; relics: string[]; evolved: number; fused: number };
+  boss: { warnings: number; fieldCleared: number; ringsLocked: number; openings: number; killed: number; startTicks: number[]; killTicks: number[] };
+  cards: { xp: number; levels: number; runLevel: number; hands: number; picks: number; skips: number; tools: number };
+  chests: { dropped: number; opened: number; collected: number };
+  field: { pickups: Record<string, number>; quarters: number; gold: number; banked: number; lines: Record<string, number>; gemsLeft: number; coinsLeft: number };
+  events: Record<string, number>;
+  nested: Record<string, number>;
+  /** The calls of enemies.damage that dealt damage: the landed hits of the weapons. */
+  landed: number;
+}
+
+function newFacts(): Facts {
+  return {
+    loop: { steps: 0, worldTicks: 0, end: 'none', endTick: 0, waveS: 0, checkpoints: {} },
+    rider: { ridden: 0, hits: 0, taken: 0, hitsTaken: 0, healed: 0, lowestHp: 0, maxHp: 0, revivePrompts: 0, revived: 0 },
+    director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
+    enemies: { hazards: 0, killed: 0, kills: 0, leftAtEnd: 0 },
+    weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
+    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [] },
+    cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
+    chests: { dropped: 0, opened: 0, collected: 0 },
+    field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
+    events: {},
+    nested: {},
+    landed: 0,
+  };
+}
+
+function bump(counts: Record<string, number>, key: string, by = 1): void {
+  counts[key] = (counts[key] ?? 0) + by;
+}
+
+function countEvents(facts: Facts, events: readonly SimEvent[]): void {
+  for (const e of events) {
+    bump(facts.events, e.type);
+    switch (e.type) {
+      case 'enemySpawned': bump(facts.director.spawned, e.form); break;
+      case 'eliteArrived': facts.director.elitesArrived += 1; break;
+      case 'eventStarted': facts.director.events += 1; break;
+      case 'enemyKilled': facts.enemies.killed += 1; break;
+      case 'enemyHit': facts.weapons.hits += 1; facts.weapons.dealt += e.amount; break;
+      case 'evolved': facts.weapons.evolved += 1; break;
+      case 'fused': facts.weapons.fused += 1; break;
+      case 'riderHit': facts.rider.hits += 1; facts.rider.taken += e.taken; break;
+      case 'riderHealed': facts.rider.healed += e.amount; break;
+      case 'revivePrompt': facts.rider.revivePrompts += 1; break;
+      case 'revived': facts.rider.revived += 1; break;
+      case 'pickupCollected': bump(facts.field.pickups, e.kind); break;
+      case 'quarterReached': facts.field.quarters += 1; break;
+      case 'xpGained': facts.cards.xp += e.amount; break;
+      case 'levelEarned': facts.cards.levels += 1; break;
+      case 'handOpened': facts.cards.hands += 1; break;
+      case 'handPicked': facts.cards.picks += 1; break;
+      case 'handSkipped': facts.cards.skips += 1; break;
+      case 'toolUsed': facts.cards.tools += 1; break;
+      case 'chestDropped': facts.chests.dropped += 1; break;
+      case 'chestOpened': facts.chests.opened += 1; break;
+      case 'chestCollected': facts.chests.collected += 1; break;
+      case 'bossWarning': facts.boss.warnings += 1; break;
+      case 'fieldCleared': facts.boss.fieldCleared += 1; break;
+      case 'ringLocked': facts.boss.ringsLocked += 1; break;
+      case 'bossOpen': if (e.open) facts.boss.openings += 1; break;
+      case 'bossKilled': facts.boss.killed += 1; break;
+      case 'checkpoint': bump(facts.loop.checkpoints, e.why); break;
+      default: break;
+    }
+  }
+}
+
+function closeFacts(facts: Facts, state: State, steps: number, spy: Spy, firstHazard: number): void {
+  facts.loop.steps = steps;
+  facts.loop.worldTicks = state.clock.tick;
+  facts.loop.end = state.run.end === null ? 'cap' : state.run.end.route;
+  facts.loop.endTick = state.run.end === null ? state.clock.tick : state.run.end.tick;
+  facts.loop.waveS = state.clock.wave / data.stepHz;
+  facts.rider.hitsTaken = state.stats.hitsTaken;
+  facts.rider.maxHp = state.rider.maxHp;
+  facts.enemies.hazards = state.nextId.hazard - firstHazard;
+  facts.enemies.kills = state.stats.kills;
+  facts.enemies.leftAtEnd = state.enemies.length;
+  facts.weapons.byWeapon = { ...state.stats.damageByWeapon };
+  facts.weapons.carried = state.build.weapons.map((s) => `${s.item}:${s.rank}${s.form === 'base' ? '' : `:${s.form}`}`);
+  facts.weapons.relics = state.build.relics.map((s) => `${s.item}:${s.rank}`);
+  facts.boss.startTicks = [...state.stats.bossStartTicks];
+  facts.boss.killTicks = [...state.stats.bossKillTicks];
+  facts.cards.runLevel = state.xp.level;
+  facts.field.gold = state.gold.collected;
+  facts.field.banked = state.gold.banked;
+  facts.field.lines = { ...state.gold.lines };
+  facts.field.gemsLeft = state.field.gems.length;
+  facts.field.coinsLeft = state.field.coins.length;
+  facts.nested = { ...spy.nested };
+  facts.landed = spy.landed;
+}
+
+function round(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+/** The facts of a run as the lines the bed prints: one line a module. */
+export function factLines(name: string, real: readonly string[], f: Facts): string[] {
+  const tag = (module: string): string => `${module}${real.includes(module) ? '' : ' (stub)'}`;
+  const list = (counts: Record<string, number>): string => Object.entries(counts).map(([k, v]) => `${k} ${round(v)}`).join(', ') || 'none';
+  return [
+    `BED ${name}: ended by ${f.loop.end} at tick ${f.loop.endTick} (wave clock ${round(f.loop.waveS)} s), ${f.loop.steps} calls, ${f.loop.worldTicks} world ticks; checkpoints: ${list(f.loop.checkpoints)}`,
+    `  ${tag('rider')}: rode ${round(f.rider.ridden)} L; hits ${f.rider.hits} (stats ${f.rider.hitsTaken}), health taken ${round(f.rider.taken)}, healed ${round(f.rider.healed)}, lowest ${round(f.rider.lowestHp)} of ${round(f.rider.maxHp)}; revive prompts ${f.rider.revivePrompts}, revived ${f.rider.revived}`,
+    `  ${tag('director')}: spawned ${list(f.director.spawned)}; most bodies at once ${f.director.mostBodies}; elites arrived ${f.director.elitesArrived}; events ${f.director.events}`,
+    `  ${tag('enemies')}: hazards made ${f.enemies.hazards}; killed ${f.enemies.killed} (stats.kills ${f.enemies.kills}); bodies left at the end ${f.enemies.leftAtEnd}`,
+    `  ${tag('weapons')}: landed hits ${f.landed}, events enemyHit ${f.weapons.hits}, damage ${round(f.weapons.dealt)} by events; by stats: ${list(f.weapons.byWeapon)}; carried ${f.weapons.carried.join(' ') || 'none'}; relics ${f.weapons.relics.join(' ') || 'none'}; evolved ${f.weapons.evolved}, fused ${f.weapons.fused}`,
+    `  ${tag('boss')}: warnings ${f.boss.warnings}, field clearings ${f.boss.fieldCleared}, rings locked ${f.boss.ringsLocked}, openings ${f.boss.openings}, killed ${f.boss.killed}; fights began at ${f.boss.startTicks.join(', ') || 'none'}, ended at ${f.boss.killTicks.join(', ') || 'none'}`,
+    `  ${tag('cards')}: experience ${round(f.cards.xp)}, levels earned ${f.cards.levels} (run level ${f.cards.runLevel}), hands ${f.cards.hands}, picks ${f.cards.picks}, skips ${f.cards.skips}, tools ${f.cards.tools}`,
+    `  ${tag('chests')}: dropped ${f.chests.dropped}, opened ${f.chests.opened}, collected ${f.chests.collected}`,
+    `  ${tag('field')}: pickups ${list(f.field.pickups)}; quarters ${f.field.quarters}; gold collected ${round(f.field.gold)}, banked ${round(f.field.banked)}; lines: ${list(f.field.lines)}; left on the ground: ${f.field.gemsLeft} gems, ${f.field.coinsLeft} coins`,
+    `  calls between modules: ${list(f.nested)}`,
+  ];
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The riders of the bed: they read the state as a player reads the screen and answer through inputs alone
+
+export interface BedRider {
+  inputs(state: State): InputBody[];
+}
+
+/** The answers to a hand, a chest and the revive prompt, the same for both riders. */
+class Answers {
+  private overlayKey = '';
+  private openFor = 0;
+
+  /** The inputs for an open overlay; null when none is open. Throws when an overlay cannot be closed. */
+  answer(state: State): InputBody[] | null {
+    const overlay = state.run.overlay;
+    if (overlay === null) {
+      this.overlayKey = '';
+      return null;
+    }
+    const key = overlay.kind === 'hand' ? `hand ${overlay.handNo}` : overlay.kind === 'chest' ? `chest ${overlay.chestId}` : 'the revive prompt';
+    if (key !== this.overlayKey) {
+      this.overlayKey = key;
+      this.openFor = 0;
+    }
+    this.openFor += 1;
+    if (state.run.gateTick < overlay.inputFrom) return [];
+    const waited = state.run.gateTick - overlay.inputFrom;
+    if (waited > 2 * PATIENCE || this.openFor > 4 * PATIENCE) throw new Error(`${key} could not be closed by any input in ${this.openFor} gate ticks`);
+    if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+    if (overlay.kind === 'chest') {
+      if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+      return [{ type: 'prompt', prompt: 'chestCollect' }];
+    }
+    if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+    if (overlay.cards.length === 0 || waited > PATIENCE) return [{ type: 'skip' }];
+    return [{ type: 'pick', position: overlay.handNo % overlay.cards.length }];
+  }
+}
+
+/** The legs of the scripted steering: the eight ways of the compass, each ridden for LEG_S seconds, then the next. */
+const DIAGONAL = Math.round(STEER_GRID * Math.SQRT1_2);
+const LEGS: readonly (readonly [number, number])[] = [
+  [STEER_GRID, 0], [DIAGONAL, DIAGONAL], [0, STEER_GRID], [-DIAGONAL, DIAGONAL],
+  [-STEER_GRID, 0], [-DIAGONAL, -DIAGONAL], [0, -STEER_GRID], [DIAGONAL, -DIAGONAL],
+];
+const LEG_S = 3;
+
+/** The scripted rider: a round of the compass, a new leg every LEG_S seconds; the seed turns the round's first leg. */
+export class ScriptedRider implements BedRider {
+  private readonly answers = new Answers();
+  private sent = -1;
+
+  constructor(private readonly seed: number) {}
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    const leg = (Math.floor(state.clock.tick / (LEG_S * SECOND)) + this.seed) % LEGS.length;
+    if (leg === this.sent) return [];
+    this.sent = leg;
+    const [x, y] = LEGS[leg]!;
+    return [{ type: 'steer', x, y }];
+  }
+}
+
+/**
+ * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
+ * turns away from the bodies that come near, as a player who reads the screen would.
+ */
+export class EveryTickRider implements BedRider {
+  private readonly answers = new Answers();
+  private readonly stream: Stream;
+  private heading = 0;
+
+  constructor(seed: number) {
+    this.stream = new Stream(seed, 'bed.rider');
+  }
+
+  inputs(state: State): InputBody[] {
+    const answer = this.answers.answer(state);
+    if (answer !== null) return answer;
+    // A turn of at most a twentieth of a round a tick, and a tilt anywhere from none to full.
+    this.heading += this.stream.range(-Math.PI / 10, Math.PI / 10);
+    let tilt = this.stream.next();
+    let x = Math.cos(this.heading);
+    let y = Math.sin(this.heading);
+    // Away from every body within a quarter of the view's width, the nearer the stronger.
+    const near = state.view.w / 4;
+    let awayX = 0;
+    let awayY = 0;
+    for (const enemy of state.enemies) {
+      const dx = state.rider.pos.x - enemy.pos.x;
+      const dy = state.rider.pos.y - enemy.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d <= 0 || d > near + enemy.radius) continue;
+      awayX += dx / (d * d * d);
+      awayY += dy / (d * d * d);
+    }
+    const away = Math.hypot(awayX, awayY);
+    if (away > 0) {
+      x = awayX / away + x / 4;
+      y = awayY / away + y / 4;
+      const n = Math.hypot(x, y);
+      x /= n;
+      y /= n;
+      tilt = 1;
+    }
+    // `+ 0` so that no minus zero goes into an input: a replay file written as text would hold a zero there.
+    return [{ type: 'steer', x: Math.round(x * tilt * STEER_GRID) + 0, y: Math.round(y * tilt * STEER_GRID) + 0 }];
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// A run of the bed
+
+export interface BedSave {
+  /** The index of the checkpoint in the log at which the state was kept. */
+  checkpoint: number;
+  why: string;
+  overlay: boolean;
+  /** The kept state, as a text: what a save would write. */
+  json: string;
+}
+
+export interface BedRun {
+  name: string;
+  seed: number;
+  file: ReplayFile;
+  /** The hash of the state at the end. */
+  hash: string;
+  facts: Facts;
+  /** Every fault, each with the gate tick and the world tick it was seen at. At most MOST_FAULTS are kept. */
+  faults: string[];
+  /** How many faults there were, kept or not. */
+  faultCount: number;
+  /** The first place a number of the state was minus zero (it does not come back from JSON as it went), or null. */
+  minusZero: string | null;
+  saves: BedSave[];
+  capped: boolean;
+  /** Milliseconds are not measured: the bed reads no clock. */
+  steps: number;
+}
+
+const MOST_FAULTS = 12;
+
+export interface BedOptions {
+  /** Keep the state of every checkpoint, for the resume. */
+  keepSaves?: boolean;
+  /** Stop after this many calls (for a short run of a test of the bed itself). */
+  capSteps?: number;
+  modules?: Modules;
+  /** The start of the run; firstRideStart() when not given. */
+  start?: RunStart;
+}
+
+/** Ride a whole run of the first level and watch every tick. */
+export function bedRun(name: string, seed: number, rider: BedRider, options: BedOptions = {}): BedRun {
+  const spy = spyOn(options.modules ?? buildModules());
+  const cap = options.capSteps ?? CAP_STEPS;
+  const sim = createSim(options.start ?? start, seed, 'computer', spy.modules);
+  spy.take(); // the inits
+  const facts = newFacts();
+  const faults: string[] = [];
+  let faultCount = 0;
+  const zeros: string[] = [];
+  const saves: BedSave[] = [];
+  const watch = newWatch(sim.state);
+  const state = sim.state;
+  facts.rider.lowestHp = state.rider.hp;
+  const firstHazard = state.nextId.hazard;
+  const note = (found: string[]): void => {
+    for (const fault of found) {
+      faultCount += 1;
+      // The same fault tick after tick is kept once.
+      const bare = fault.replace(/-?\d+(\.\d+)?/g, '#');
+      if (faults.length < MOST_FAULTS && !faults.some((f) => f.split(': ').slice(1).join(': ').replace(/-?\d+(\.\d+)?/g, '#') === bare)) {
+        faults.push(`gate ${state.run.gateTick}, tick ${state.clock.tick}: ${fault}`);
+      }
+    }
+  };
+
+  let steps = 0;
+  let ended = 0;
+  while (state.run.end === null && steps < cap) {
+    let inputs: InputBody[];
+    try {
+      inputs = rider.inputs(state);
+    } catch (error) {
+      note([`the rider of the bed gave up: ${(error as Error).message}`]);
+      break;
+    }
+    const phaseBefore = state.run.phase;
+    const before = { x: state.rider.pos.x, y: state.rider.pos.y };
+    let report: StepReport;
+    try {
+      report = sim.step(inputs);
+    } catch (error) {
+      note([`step() threw: ${(error as Error).message}`]);
+      break;
+    }
+    steps += 1;
+    const order = orderFault(spy.take(), report.worldTick, phaseBefore);
+    if (order !== null) note([`the order of the tick: ${order}`]);
+    note(eventFaults(report.events, state));
+    note(stateFaults(state, report.worldTick, watch, zeros));
+    countEvents(facts, report.events);
+    for (const e of report.events) if (e.type === 'runEnded') ended += 1;
+    facts.rider.ridden += Math.hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
+    if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
+    if (state.enemies.length > facts.director.mostBodies) facts.director.mostBodies = state.enemies.length;
+    if (report.checkpoints.length > 0) {
+      // At a checkpoint the state goes to a text and comes back, and must hash as it did.
+      const hash = report.checkpoints[report.checkpoints.length - 1]!.hash;
+      let back = '';
+      try {
+        back = hashThroughJson(state);
+      } catch (error) {
+        back = (error as Error).message;
+      }
+      if (back !== hash) note([`the state does not come back from JSON as it went: ${back} for ${hash}`]);
+    }
+    if (options.keepSaves && report.checkpoints.length > 0 && state.run.end === null) {
+      const kept = sim.saved();
+      const last = report.checkpoints[report.checkpoints.length - 1]!;
+      saves.push({ checkpoint: kept.log.checkpoints.length - 1, why: last.why, overlay: kept.run.overlay !== null, json: JSON.stringify(kept) });
+    }
+  }
+
+  // The end, as the contract words it.
+  const end = state.run.end;
+  if (end !== null) {
+    if (ended !== 1) note([`the run ended and the event runEnded came ${ended} times`]);
+    if (end.kills !== state.stats.kills) note([`the end holds ${end.kills} kills, the stats ${state.stats.kills}`]);
+    if (end.bankedGold !== state.gold.banked) note([`the end holds ${end.bankedGold} banked gold, the state ${state.gold.banked}`]);
+    if (end.runLevel !== state.xp.level) note([`the end holds the run level ${end.runLevel}, the state ${state.xp.level}`]);
+    if (state.run.phase === 'live' || state.run.phase === 'settling') note([`the run has an end and the phase ${state.run.phase}`]);
+  }
+  closeFacts(facts, state, steps, spy, firstHazard);
+  return {
+    name, seed, file: sim.replay(), hash: sim.hash(), facts, faults, faultCount, minusZero: zeros[0] ?? null, saves,
+    capped: end === null, steps,
+  };
+}
+
+/** The inputs of a replay file by the tick of the gate at which they were taken, without their ticks. */
+export function inputsByTick(file: ReplayFile): Map<number, InputBody[]> {
+  const out = new Map<number, InputBody[]>();
+  for (const input of file.inputs) {
+    const { tick, ...body } = input;
+    const list = out.get(tick) ?? [];
+    list.push(body as InputBody);
+    out.set(tick, list);
+  }
+  return out;
+}
+
+/** Take a run up from a save of the bed and play the rest of the file. Gives the sim at the file's last call. */
+export function resumeFrom(save: BedSave, file: ReplayFile, modules: Modules = buildModules()): Sim {
+  const state = JSON.parse(save.json) as State;
+  const sim = resumeSim(state, modules);
+  const inputs = inputsByTick(file);
+  for (let at = state.run.gateTick; at < file.steps; at++) sim.step(inputs.get(at) ?? []);
+  return sim;
+}
+
+/** A registry with the same modules under the other order of its keys. */
+export function otherOrder(modules: Modules): Modules {
+  return Object.fromEntries(Object.entries(modules).reverse()) as unknown as Modules;
+}
+
+/** The hash of a state that went to a text and came back: equal to the state's own when the state is JSON-clean. */
+export function hashThroughJson(state: State): string {
+  return hashState(JSON.parse(JSON.stringify(state)) as State);
+}

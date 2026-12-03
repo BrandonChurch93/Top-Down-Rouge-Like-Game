@@ -1,0 +1,48 @@
+// Every stand-in of a level's scene, each with a stable id, what it stands for and what ends it
+// (kit/05-ARCHITECTURE.md, Placeholders). `standIns()` of the scene gives this list; the `standins` view
+// lays the flag colour over every one; STAND-INS.md beside this file holds the same list for the lead to
+// carry into parts/PARTS.json (tests/scenes/level/standins.test.ts holds the two equal).
+import type { SceneStandIn } from '../../contracts/level-scene';
+
+export const STAND_IN = true as const;
+
+const PAINTED = 'the painted part of src/world/ (the quality team) swaps in at this kind\'s row of src/scenes/level/table.ts';
+
+export const STAND_INS: readonly SceneStandIn[] = [
+  { id: 'level.ground', what: 'the ground of Open Field: a flat field with a pattern of tufts and pebbles fixed to the world, endless, with no edge', endsWhen: `the painted floor of LA1; ${PAINTED}` },
+  { id: 'level.rider', what: 'the knight on his mount: a long body of 1 L with legs, neck, head and tail, a rider with cape, helm and lance, facing left or right', endsWhen: `the painted knight and mount with their motion; ${PAINTED}` },
+  { id: 'level.enemy', what: 'each enemy body: one of five silhouettes by its role in the bestiary (upright with tusks, low with wings, round with a shield, wide with a club, a plain disc for roles of later lands), at the radius the rules give it, with a contact shadow', endsWhen: `the painted body of each enemy; ${PAINTED}` },
+  { id: 'level.enemy.form', what: 'the mark of a form under the body: a gold ring and three points for an elite, two rings and a banner for a named elite, an orange ring of six spikes for a giant, two violet rings of ten spikes for a boss (pale blue while it is open), a thin ring for a helper, a dashed ring for an event body', endsWhen: `the painted elite, giant and boss forms; ${PAINTED}` },
+  { id: 'level.enemy.health', what: 'the health mark over an elite, a named elite, a giant and a boss: a dark bar with the share left', endsWhen: 'the painted health mark of the interface kit; the boss bar itself is the screens\' and is no part of this' },
+  { id: 'level.enemy.flash', what: 'a body hit a moment ago, drawn white; a slowed body\'s blue ring; a stunned body\'s dashed mark; an untargetable body drawn faint; a gold carrier\'s dot', endsWhen: `the painted hit flash and status marks; ${PAINTED}` },
+  { id: 'level.hazard', what: 'a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class', endsWhen: `the painted ground marks and strikes; ${PAINTED}` },
+  { id: 'level.arena', what: 'the arena ring of a boss fight: dashed before it locks, whole when locked', endsWhen: `the painted arena ring; ${PAINTED}` },
+  { id: 'level.shot', what: 'a shot of an enemy or a boss in flight: a bright head and a tail back to where it was', endsWhen: `the painted shots; ${PAINTED}` },
+  { id: 'level.gem', what: 'experience gems: a diamond by tier (blue small, green middle, pink large) on a dark edge', endsWhen: `the painted gems (PA3); ${PAINTED}` },
+  { id: 'level.coin', what: 'loose gold: a coin, a pouch or a purse by the amount it holds', endsWhen: `the painted coin and pouch (PA4); ${PAINTED}` },
+  { id: 'level.pickup', what: 'pickups: the Roast Haunch, the Rallying Horn, the Powder Keg and the Stillwater Phial, each a few shapes in a pale ring', endsWhen: `the painted pickups (PA4); ${PAINTED}` },
+  { id: 'level.chest', what: 'a chest on the ground: a banded box, bronze from an elite, gold in a ring from a boss, ringed when touched', endsWhen: `the painted chest (PA4); ${PAINTED}` },
+  { id: 'level.prop', what: 'breakable props: a crate with two boards (standard), a barrel with the haunch\'s mark (food)', endsWhen: `the painted breakables of LA1; ${PAINTED}` },
+  { id: 'level.weapon.trace', what: 'a weapon\'s hit as the events give it: a short fading line from the rider\'s place to the hit, coloured by the weapon\'s slot. It stands for every weapon\'s swing, shot and area, which the frozen contract gives the scene no way to see', endsWhen: 'the contract gives the scene the weapons\' shots and shapes, and the painted weapon effects exist' },
+  { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy', endsWhen: `the painted hit effects; ${PAINTED}` },
+  { id: 'level.burst', what: 'a ring that opens and fades where an enemy died', endsWhen: `the painted death effects; ${PAINTED}` },
+  { id: 'level.ring', what: 'a thin ring that opens and fades at a pickup taken, a chest dropped, and round the rider when he is hit, healed, revived or earns a level', endsWhen: `the painted pickup, hit, heal and level effects; ${PAINTED}` },
+  { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface), rising and fading; a crit larger and gold', endsWhen: 'the painted digits of the interface kit' },
+];
+
+/** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */
+export function standInsMarkdown(): string {
+  const lines = [
+    '# The stand-ins of a level\'s scene',
+    '',
+    'Every picture of `src/scenes/level/` is stand-in art drawn by code. This is the list `standIns()` gives,',
+    'held equal to `standins.ts` by `tests/scenes/level/standins.test.ts`. It is for `parts/PARTS.json`.',
+    'The `standins` view lays the flag colour (`STAND_IN_FLAG_COLOUR` of `standin-style.ts`) over every one and frames the canvas in it.',
+    '',
+    '| id | what it stands for | what ends it |',
+    '| --- | --- | --- |',
+    ...STAND_INS.map((s) => `| \`${s.id}\` | ${s.what} | ${s.endsWhen} |`),
+    '',
+  ];
+  return lines.join('\n');
+}
