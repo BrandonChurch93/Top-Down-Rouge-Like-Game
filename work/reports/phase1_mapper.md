@@ -1,5 +1,24 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 2 and ASKS rev 21 (Dec 3, 2026, 3:09 AM MT)
+
+Ordered by the lead at 2:53 AM MT (OWED rev 2 on d8ad8b5b) and at 3:06 and 3:08 AM MT (addendum 009 into ASKS as rev 21). Both files are on `agent/phase2-map`, which holds main `83c5599a`.
+
+### What it holds
+
+- ASKS rev 21: `36ec599`. One new line, S5 (section 1.4): `Solid.clearedAt?: number` and `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]`, B's pick as the lead's mail of 3:08 AM MT states it; A says whether it is CONTRACT 3 or 3B. L1's answers of 2:46 AM MT laid on V3 and B3. 83 lines, 67 confirmed (MEASURED by the State cells: 82 and 66 before S5). A mailed at 3:07 AM MT, with J2's fact for B15.
+- OWED rev 2: `127fd5b`, `work/OWED.md`, 643 lines. 238 open rows (MEASURED by the script that wrote it): nothing 60, the lead 38, CONTRACT 3 37, UNKNOWN 36, another owner 35, not owed 11, the data 10, Brandon 6, CONTRACT 4 5. 11 rows closed since rev 1 (section 3.1), 60 new, 38 moved to another wait. Ids are kept from rev to rev; a changed row carries `*`, a new one **new**.
+- New in the file: section 2.2 (21 rows built and waiting on a landing or on t22), 2.3 (what moved), 3.1 (closed), and in section 5 the head read for each rev and whether the branch holds BATCH 1 (12 of 27 at 2:59 AM MT, MEASURED).
+- Addendum 009: ten rows (O240 to O249), one an owner, from the lead's two mails.
+- One mail to G (3:09 AM MT): the wait of O203 to O205 (three keys of the plan's text no screen names).
+
+### NOT DONE
+
+- Rows without a mark were not read again; the count of todo and skip lines on the branches and the search for the rules' stand-ins were not run again on d8ad8b5b.
+- The Phase 2 gate was not run by me (it is the tools agent's order).
+- Whether A's cut carries S1's three asks of 2:33 AM MT: UNKNOWN until `agent/contract-3` is on origin (not there at 2:59 AM MT, MEASURED).
+- The owners were not mailed their rows a second time: the order of 2:35 AM MT said once.
+
 ## PARTS 4: the register reads the data's own tables; holds d8ad8b5b (Dec 3, 2026, 3:05 AM MT)
 
 Ordered by the lead at 2:53 AM MT (BATCH 1 LANDED): merge main, never rebase; the readers' guesses give way to DV15's views. Branch `agent/parts`, over PARTS 3 `c243579` (on main since 2:49 AM MT). Files: `pipeline/parts.mjs`, `parts/PARTS.json`, this file. `src/data/MANIFEST.json` is not moved.
