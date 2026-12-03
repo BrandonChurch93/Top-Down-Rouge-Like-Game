@@ -25,7 +25,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of windows) {
+  for (const [name, size] of only === 'devices' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -113,6 +113,144 @@ try {
       }
     }
     say(faults.length === 0, `${name}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+  // The devices' wiring in the built page (APP 10): a key, a finger and a controller held across the change of
+  // screen. The record of the run (window.game.replay()) says what reached the rules.
+  if (only === null || only === 'devices') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    const lastSteer = () => run(() => { const all = window.game.replay().inputs.filter((i) => i.type === 'steer'); return { count: all.length, last: all.at(-1) ?? null, screen: window.game.screen().id }; });
+    const toHand = () => run(async () => {
+      const g = window.game;
+      const limit = g.handLimitSteps();
+      for (let n = 0; g.screen().id !== 'level_up' && n < limit; n++) g.advance(1);
+      // The hand takes a press from its own tick on (the overlay's inputFrom).
+      for (let n = 0; g.state().run.overlay !== null && g.state().run.gateTick < g.state().run.overlay.inputFrom && n < limit; n++) g.advance(1);
+      await g.draw();
+      return { screen: g.screen().id };
+    });
+    const started = await run(async () => {
+      await window.showcase.ready;
+      const g = window.game;
+      g.openScreen('title', 'first_ride');
+      await g.draw();
+      g.pressControl('menu.title.ride');
+      return { run: g.state() !== null };
+    });
+    say(started.run === true, `devices: a run from the Title: ${JSON.stringify(started)}`);
+
+    // The keyboard: a steering key that goes down while a hand shows sends nothing there, and held on it steers when the ride comes back.
+    await toHand();
+    await page.keyboard.down('KeyD');
+    await run(() => window.game.advance(2));
+    const inHand = await lastSteer();
+    await page.keyboard.press('Digit1');
+    await run(() => window.game.advance(3));
+    const afterHand = await lastSteer();
+    say(inHand.screen === 'level_up' && inHand.count === 0 && afterHand.screen !== 'level_up' && afterHand.count === 1 && afterHand.last.x > 0 && afterHand.last.y === 0,
+      `devices: a key pressed in a hand and held on steers when the ride comes back, and not before: ${JSON.stringify({ inHand, afterHand })}`);
+
+    // The window loses the keyboard: the key that is down is held no more, and its late keyup changes nothing.
+    await run(() => { window.dispatchEvent(new Event('blur')); window.game.advance(2); });
+    const blurred = await lastSteer();
+    await page.keyboard.up('KeyD');
+    await run(() => window.game.advance(2));
+    const lateUp = await lastSteer();
+    say(blurred.count === afterHand.count + 1 && blurred.last.x === 0 && blurred.last.y === 0 && lateUp.count === blurred.count,
+      `devices: the window loses the keyboard, the held key steers no more: ${JSON.stringify({ blurred, lateUp })}`);
+    // The page hidden: the same, beside what the page does when it is hidden.
+    await page.keyboard.down('KeyD');
+    await run(() => window.game.advance(2));
+    const again = await lastSteer();
+    await run(async () => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.game.advance(2);
+      delete document.hidden;
+      await window.game.draw();
+    });
+    const hidden = await lastSteer();
+    // The page is seen again with the key still down: resumed, the rider stands until the key is pressed again.
+    const seen = await run(async () => {
+      const g = window.game;
+      if (g.screen().id === 'pause') { g.pressControl('run.pause.resume'); g.advance(2); await g.draw(); }
+      const all = g.replay().inputs.filter((i) => i.type === 'steer');
+      return { count: all.length, screen: g.screen().id };
+    });
+    await page.keyboard.up('KeyD');
+    say(again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
+
+    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
+    const finger = (type, id, at) => run(({ type, id, at }) => {
+      const canvas = document.getElementById('stage');
+      const r = canvas.getBoundingClientRect();
+      const target = type === 'pointerdown' ? canvas : window;
+      target.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: r.left + r.width * at[0], clientY: r.top + r.height * at[1], bubbles: true, cancelable: true }));
+    }, { type, id, at });
+    // The stick's zone is the window's lower part; these are shares of the canvas, in the zone and far to the right of the landing.
+    const zone = await run(() => { const c = document.getElementById('stage'); const pause = window.game.controls().find((k) => k.id === 'pause'); return { pause: [(pause.x + pause.width / 2) / c.width, (pause.y + pause.height / 2) / c.height] }; });
+    const LAND = [1 / 4, 9 / 10];
+    const LEAN = [3 / 4, 9 / 10];
+    const FIRST = 1;
+    const SECOND = 2;
+    await finger('pointerdown', FIRST, LAND);
+    await finger('pointermove', FIRST, LEAN);
+    await run(() => window.game.advance(2));
+    const leaning = await lastSteer();
+    await toHand();
+    const opened = await lastSteer();
+    await finger('pointermove', FIRST, LEAN);
+    await finger('pointermove', FIRST, LAND);
+    await finger('pointermove', FIRST, LEAN);
+    await run(() => window.game.advance(2));
+    const moved = await lastSteer();
+    await run(() => { window.game.pressControl('card:0'); window.game.advance(3); });
+    const resumed = await lastSteer();
+    await finger('pointerup', FIRST, LEAN);
+    await run(() => window.game.advance(2));
+    const lifted = await lastSteer();
+    say(leaning.last.x > 0 && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last.x === 0 && opened.last.y === 0 && moved.count === opened.count
+      && resumed.screen !== 'level_up' && resumed.count === opened.count + 1 && resumed.last.x === leaning.last.x && lifted.count === resumed.count + 1 && lifted.last.x === 0,
+      `devices: the finger on the stick through a hand: no steer off the ride, the steer again when the ride comes back: ${JSON.stringify({ leaning, opened, moved, resumed, lifted })}`);
+    // A finger that went down on a control never becomes the stick.
+    await run(async () => { await window.game.draw(); });
+    await finger('pointerdown', SECOND, zone.pause);
+    await run(async () => { window.game.advance(2); await window.game.draw(); });
+    const paused = await lastSteer();
+    await run(() => { window.game.pressControl('run.pause.resume'); window.game.advance(2); });
+    await finger('pointermove', SECOND, LEAN);
+    await run(() => window.game.advance(2));
+    const dragged = await lastSteer();
+    await finger('pointerup', SECOND, LEAN);
+    say(paused.screen === 'pause' && dragged.screen !== 'pause' && dragged.count === lifted.count, `devices: a finger that went down on a control never becomes the stick: ${JSON.stringify({ paused, dragged })}`);
+
+    // The controller: it steers, goes, and comes back with A held and the stick leaning: no press and no focus step until it has been at rest.
+    const padIs = (x, a) => run(({ x, a }) => { window.__pad = x === null ? null : { connected: true, axes: [x, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: a && i === 0 })) }; }, { x, a });
+    const lost = () => run(async () => { const g = window.game; await g.draw(); return { screen: g.screen(), focus: typeof g.focus === 'function' ? g.focus() : undefined }; });
+    await padIs(1, false);
+    await run(() => window.game.advance(2));
+    const padSteers = await lastSteer();
+    await padIs(null, false);
+    await run(() => window.game.advance(2));
+    const gone = await lost();
+    await padIs(1, true);
+    await run(() => window.game.advance(30));
+    const back = await lost();
+    await padIs(0, false);
+    await run(() => window.game.advance(1));
+    await padIs(0, true);
+    await run(() => window.game.advance(2));
+    const pressed = await lost();
+    say(padSteers.last.x > 0 && gone.screen.id === 'controller_lost' && back.screen.id === 'controller_lost' && back.focus === gone.focus && pressed.screen.id !== 'controller_lost',
+      `devices: a controller that comes back with A held and the stick leaning: held, not fresh, until at rest: ${JSON.stringify({ gone, back, pressed })}`);
+    say(faults.length === 0, `devices: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
 } finally {

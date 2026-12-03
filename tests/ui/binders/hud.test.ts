@@ -6,7 +6,7 @@ import { createCore } from '../../../src/app/core';
 import { referenceWindow } from '../../../src/ui/window-rule';
 import showcase from '../../../config/showcase.json';
 import { bind, screens } from '../../../src/ui/binders/hud';
-import { clockText, count, each, named } from '../../../src/ui/bind';
+import { clockText, count, each, healthVars, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutFile } from '../../../src/ui/layouts';
@@ -37,7 +37,7 @@ describe('the binder of the HUD', () => {
     const elements = structuredClone(file.elements);
     bind(elements, { screen: 'hud', state, ui: freshRunUi(), file });
     const shown = (name: string): string => { const el = named(elements, name)!; return words(el.text_key!, el.vars); };
-    expect(shown('health')).toBe(words('run.hud.health', { hp: count(Math.ceil(state.rider.hp)), max_hp: count(state.rider.maxHp) }));
+    expect(shown('health')).toBe(words('run.hud.health', healthVars(state.rider)));
     expect(shown('level')).toBe(words('run.hud.level', { run_level: state.xp.level }));
     expect(shown('clock')).toBe(clockText(state.clock.wave));
     expect(shown('gold')).toBe(count(state.gold.collected));

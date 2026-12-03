@@ -3,8 +3,9 @@
 //
 // A card the data names measure by measure (the view enemyAttacks: enemyAttackNumber(card, name), the six
 // cards of the first land) is read by those names. Any other card (a later land's, outside Phase 1) holds
-// its numbers only as `measures` in the order the plan writes them, and is read by its field, its unit and
-// its place among the measures of that unit: a PICK (src/data/enemy-cards.json), listed in CARD_READS below.
+// its numbers only as `measures` in the order the plan writes them.
+// PICK (src/data/enemy-cards.json, a card's `measures` hold no name): such a card is read by its field, its
+// unit and its place among the measures of that unit; the readings are listed in CARD_READS below.
 import { enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
 import type { EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
@@ -71,6 +72,12 @@ export interface CardDef {
   turn: number;
   /** The Rally's radius is rangeL; how long its links last. */
   rallyS: number;
+  /**
+   * The share of a push the card's own Recovery names ("0.25x guarded push", "elite recovery push (0.50x"):
+   * BALANCE-build.md l.112, "an enemy card may only lower it for a pose". The data's measure
+   * recoveryPushShare of the view enemyAttacks; null when the data names none for the card.
+   */
+  recoveryPush: number | null;
 }
 
 /** The card's heading when the data names its measures; null for a card read by position. */
@@ -102,13 +109,13 @@ function namedCardDef(heading: EnemyAttackCard): CardDef {
     pair,
     turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
     rallyS: kind === 'rally' ? n('CaptainRallyDuration_s') : 0,
+    recoveryPush: has('recoveryPushShare') ? n('recoveryPushShare') : null,
   };
 }
 
 export function cardDef(card: EnemyCard, role: string): CardDef {
   const heading = namedCard(card);
-  if (heading) return namedCardDef(heading);
-  return placedCardDef(card, role);
+  return heading ? namedCardDef(heading) : placedCardDef(card, role);
 }
 
 /** A card the data does not name measure by measure: read by field, unit and place (CARD_READS). */
@@ -138,6 +145,11 @@ function placedCardDef(card: EnemyCard, role: string): CardDef {
     pair,
     turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
     rallyS: kind === 'rally' ? need(card, 'rallyS') : 0,
+    // The data names a Recovery's push share for the cards of the view enemyAttacks alone (recoveryPushShare).
+    // PICK (BALANCE-build.md l.112, "an enemy card may only lower it for a pose"; ENEMIES-elites.md l.244 and
+    // l.511 split a later card's share by side, which the data gives as prose and no card reads yet): a card
+    // read by place takes the class table's share, whatever its Recovery says.
+    recoveryPush: null,
   };
 }
 
@@ -154,9 +166,25 @@ export interface BodyDef {
   gait: number;
   contactClass: DamageClass;
   cards: CardDef[];
-  /** The frontal guard of the named elite: its half angle in radians (0 when none) and what it leaves of a hit. */
+  /**
+   * The frontal guard: its half angle in radians (0 when none) and what it leaves of a hit. A named elite's is
+   * his cards'; the Heavy Shieldbearer's is its behaviour's (ENEMIES-behaviours.md l.163).
+   */
   guardHalf: number;
   guardMult: number;
+  /**
+   * The half angle on a level of the tougher tier (ENEMIES-behaviours.md l.175, "Tougher tier stays Heavy and
+   * uses a 120-degree GuardArc"); guardHalf itself where the plan names no other for the tier.
+   */
+  guardHalfTough: number;
+  /**
+   * True for a body that flies: no solid of the field stops it (BALANCE-feel.md l.326, l.332;
+   * ENEMIES-behaviours.md l.25, "Fliers pass above them").
+   * PICK (the data holds no word that says a body flies; BALANCE-feel.md l.332 names "Crows, Bats, Skylord"):
+   * the bodies of the behaviour Flier, and those of the behaviour "Swarmer (event)", which is the Crow-Swarm's
+   * alone (its roster line: "surviving flocks fly straight off"). The Skylord is a boss and the boss's own.
+   */
+  flies: boolean;
 }
 
 const cache = new WeakMap<SimData, Map<string, BodyDef>>();
@@ -170,6 +198,12 @@ function guardArcDeg(own: EnemyCard[], cards: readonly EnemyCard[], name: string
   const words = cards.find((c) => c.heading.includes(name) && c.fields['Class words']);
   return words ? measure(words, 'Class words', 'degree', 0) : null;
 }
+
+/** The behaviour whose bodies carry the guard of ENEMIES-behaviours.md l.163 (its named elites carry their own). */
+const SHIELD_ROLE = 'Heavy Shieldbearer';
+
+/** The behaviours whose bodies fly (BodyDef.flies holds the reading). */
+const FLYING_ROLES = ['Flier', 'Swarmer (event)'] as const;
 
 function lower(word: string): string {
   return word.toLowerCase();
@@ -253,7 +287,14 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
   const sizeClass = lower(hpClass);
   const share = elite && !named ? data.numbers('elite_version_hp_by_class')[classRow(data, baseClass).index] : 1;
   if (share === undefined) throw new Error(`elite_version_hp_by_class holds no share for the class ${baseClass}`);
-  const guardDeg = named ? guardArcDeg(own, cards, body.name) : null;
+  // The guard. A named elite: his own cards'. A body of the behaviour Heavy Shieldbearer, regular or elite:
+  // the behaviour's GuardArc (ENEMIES-behaviours.md l.163 stands over its three cards; the elite's Braced Shove
+  // says "0.72 s unguarded" of its Recovery, so the elite guards outside it). The tougher tier's wider arc is
+  // the regular's alone (l.175 is a line of the regular's Shield Shove; the Braced Shove, l.186: "No additional
+  // tier variant").
+  const shield = !named && role === SHIELD_ROLE;
+  const guardDeg = named ? guardArcDeg(own, cards, body.name) : shield ? planNumber('shieldbearer_guard_arc_deg') : null;
+  const toughDeg = shield && !elite ? planNumber('shieldbearer_tougher_guard_arc_deg') : guardDeg;
   const def: BodyDef = {
     id, name: body.name, role, hpClass,
     hp: data.number(`hp_${sizeClass}` as SettingName) * share,
@@ -264,6 +305,8 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
     cards: own.map((c) => cardDef(c, role)),
     guardHalf: guardDeg === null ? 0 : radians(guardDeg) / 2,
     guardMult: guardDeg === null ? 1 : planNumber('captain_guard_multiplier'),
+    guardHalfTough: toughDeg === null ? 0 : radians(toughDeg) / 2,
+    flies: FLYING_ROLES.some((r) => r === role),
   };
   byKey.set(key, def);
   return def;
