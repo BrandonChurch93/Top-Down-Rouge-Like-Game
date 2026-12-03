@@ -484,6 +484,29 @@ function headless(rules, played, modules) {
   };
 }
 
+/**
+ * The page's own replay file, played again in a fresh page of the same browser and window, by the frame
+ * interface (loadReplay, toTick, checkReplay). Run only when the headless play differs: it tells a file that
+ * no engine can play again from a run that the browser plays again and Node does not (two engines giving
+ * other last bits for one piece of arithmetic). It is a diagnosis, never a pass.
+ */
+async function samePageAgain(browser, baseUrl, window, played) {
+  const opened = await openPage(browser, baseUrl, window, 'keyboard');
+  try {
+    const got = await opened.page.evaluate(async (file) => {
+      await window.showcase.loadReplay(file);
+      window.showcase.toTick(file.steps);
+      return { check: window.showcase.checkReplay(), hash: window.showcase.stateHash() };
+    }, played.replay);
+    const equal = got.check.equal && got.check.whole && got.hash === played.hash;
+    return { equal, matched: got.check.matched, recorded: got.check.recorded, hash: got.hash, words: equal ? `EQUAL in the browser (${got.check.matched} of ${got.check.recorded} checkpoints, the end and the hash): the browser and Node differ, not the file` : `DIFFERS in the browser too (${got.check.matched} of ${got.check.recorded} checkpoints equal, hash ${got.hash})` };
+  } catch (e) {
+    return { equal: false, words: `could not be played in the browser: ${String(e.message ?? e).split('\n')[0]}` };
+  } finally {
+    await opened.close();
+  }
+}
+
 /** How the page's inputs stand against the rider's own: equal, or a device turned into events gave others. */
 function againstRider(played, rider) {
   const same = JSON.stringify(played.replay.inputs) === JSON.stringify(rider.inputs) && played.replay.seed === rider.seed && JSON.stringify(played.replay.start) === JSON.stringify(rider.start);
@@ -642,6 +665,7 @@ export async function main(a = args()) {
     }
 
     const results = [];
+    let saidStandIns = null;
     for (const window of windows) {
       const firstWith = a['first-launch'] === 'all' ? inputs : [firstLaunchInput(window, inputs)];
       for (const input of inputs) {
@@ -658,8 +682,15 @@ export async function main(a = args()) {
             opened = await openPage(browser, server.url, window, input);
             const device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
             if (device.connect) await device.connect();
+            // What the page itself names as a stand-in (Game.standIns()): said once, kept with each result.
+            result.standIns = await opened.page.evaluate(() => Object.values(window.showcase.info().game?.standIns ?? {}).flat().map((s) => String(s.id ?? s)));
+            if (saidStandIns === null) {
+              saidStandIns = result.standIns;
+              console.log(`playproof: the page names ${saidStandIns.length} stand-in(s)${saidStandIns.length ? `: ${saidStandIns.join(', ')}. A stand-in that changes the rules makes the page's run another run than the registry's, and the headless replay then differs` : ''}`);
+            }
             const played = await playRoute(opened, device, tape, routeName, dir);
             const again = headless(rules, played, modules);
+            if (!again.equal && played.replay) again.words += `; the same file played again in a fresh page: ${(again.browser = await samePageAgain(browser, server.url, window, played)).words}`;
             const inputsOf = againstRider(played, rider.replay);
             writeJson(`${dir}/${routeName}-replay.json`, played.replay);
             const { replay: _replay, ...kept } = played;
