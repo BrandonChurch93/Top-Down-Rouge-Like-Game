@@ -17,7 +17,7 @@ import type { FrameBook, FrameFacts, SettingsOf } from './steel';
 export const RINGS_PART = 'fx-rings';
 /** The setting part.json sizes the pieces by: the painter is given that setting's number (index.ts reads it by name). */
 export const RINGS_PART_SETTING = 'rider_body_radius_L';
-/** The looks of the scene's rings these painters answer (src/scenes/level/kinds.ts, RING_LOOKS, less `riderHit`). */
+/** The looks of the scene's rings these painters answer (src/scenes/level/kinds.ts, RING_LOOKS). */
 export const RING_LOOKS = ['gem', 'pickup', 'chest', 'heal', 'level', 'revive', 'reviveFloor'] as const;
 /**
  * The look of a revive's floor paint: a second item of the scene at `revived`, with the same place, size and

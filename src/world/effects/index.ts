@@ -352,7 +352,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
   // now and each is painted on its shape, so the line is laid no more.
   paint(PACK, 'trace', any, any, noTrace);
-  // The field's small lights. The ring of a hit on the rider (`riderHit`) is the marks' painter's.
+  // The field's small lights.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.

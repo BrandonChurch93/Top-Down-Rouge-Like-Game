@@ -57,17 +57,16 @@ describe('the part and its pieces', () => {
     expect(part.frames.map((f) => f.name).sort()).toEqual(Object.keys(pieces.sizePx).sort());
     for (const f of part.frames) expect(f.from).toBe(pieces.sheet);
   });
-  it('answers every ring of the scene but the hit on the rider, which is the marks painter\'s', () => {
+  it('answers every ring look of the scene\'s list', () => {
     // every look the scene lists is answered; the one look of mine the scene may not hold yet is the floor
     // paint of a revive, the word of its rev 9 (a pair: SCENE 29 rev 9 dc5147cc lists it)
-    const scene = SCENE_RING_LOOKS.filter((l) => l !== 'riderHit');
+    const scene: readonly string[] = SCENE_RING_LOOKS;
     for (const look of scene) expect(RING_LOOKS as readonly string[], look).toContain(look);
     expect((RING_LOOKS as readonly string[]).filter((l) => !(scene as readonly string[]).includes(l) && l !== REVIVE_FLOOR)).toEqual([]);
     expect(REVIVE_FLOOR).toBe('reviveFloor');
     const named: string[] = [];
     installEffects({ paint: (pack, kind, look, form) => { if (kind === 'ring') named.push([pack, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(named).toEqual(RING_LOOKS.map((l) => `${PACK}|${l}|*`));
-    expect(named.some((n) => n.includes('riderHit'))).toBe(false);
   });
 });
 
