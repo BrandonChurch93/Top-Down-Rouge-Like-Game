@@ -58,7 +58,7 @@ export interface WeaponDef {
   tick(f: Fire): void;
   /**
    * For a weapon with a shield: an enemy hit is about to remove rider health. True when the weapon turns it
-   * to 0 (it spends what it spends). Asked through `blockHit` of index.ts.
+   * to 0 (it spends what it spends). Asked through `weapons.block` of index.ts (the contract's revision 1).
    */
   block?(f: Fire): boolean;
 }
@@ -254,12 +254,15 @@ export function wrap(a: number): number {
   return x;
 }
 
-export function inCircle(e: Enemy, x: number, y: number, r: number): boolean {
+/** What a shape is tested against: a place and a hurt radius (a foe; a breakable prop by its radius). */
+export interface Body { pos: Vec; hurtRadius: number }
+
+export function inCircle(e: Body, x: number, y: number, r: number): boolean {
   return Math.hypot(e.pos.x - x, e.pos.y - y) <= r + e.hurtRadius;
 }
 
 /** A band between two radii round a point (a growing ring, a ball's path). */
-export function inRing(e: Enemy, x: number, y: number, rInner: number, rOuter: number): boolean {
+export function inRing(e: Body, x: number, y: number, rInner: number, rOuter: number): boolean {
   const d = Math.hypot(e.pos.x - x, e.pos.y - y);
   return d <= rOuter + e.hurtRadius && d >= rInner - e.hurtRadius;
 }
@@ -273,12 +276,12 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
 }
 
 /** A lane or a swept shot: the segment from one point to another, with a half-width. */
-export function inCapsule(e: Enemy, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
+export function inCapsule(e: Body, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
   return segDist(e.pos.x, e.pos.y, x0, y0, x1, y1) <= r + e.hurtRadius;
 }
 
 /** A sector from angle `from` turning to angle `to` (to >= from, the positive turn), out to a radius. */
-export function inSector(e: Enemy, x: number, y: number, r: number, from: number, to: number): boolean {
+export function inSector(e: Body, x: number, y: number, r: number, from: number, to: number): boolean {
   const dx = e.pos.x - x;
   const dy = e.pos.y - y;
   const d = Math.hypot(dx, dy);
@@ -290,6 +293,18 @@ export function inSector(e: Enemy, x: number, y: number, r: number, from: number
   // The centre lies outside the two edges: the body is touched if its hurt circle reaches an edge.
   const edge = (a: number) => segDist(e.pos.x, e.pos.y, x, y, x + Math.cos(a) * r, y + Math.sin(a) * r) <= e.hurtRadius;
   return edge(from) || edge(to);
+}
+
+/**
+ * The breakable props a hit's shape reaches (the contract's revision 1): each is given to the field, which
+ * breaks it as the rider's touch does. A prop is tested by its own radius, in id order; it spends nothing
+ * of the attack (no pierce, no jump, no place on a hit list).
+ */
+export function strikeProps(f: Fire, reaches: (b: Body) => boolean): void {
+  const props = f.state.field.props;
+  if (props.length === 0) return;
+  const met = props.filter((p) => reaches({ pos: p.pos, hurtRadius: p.radius })).map((p) => p.id).sort((a, b) => a - b);
+  for (const id of met) f.ctx.modules.field.hitProp?.(f.state, f.ctx, id, f.id);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -333,8 +348,26 @@ export function takeKills(): Kill[] {
   return out;
 }
 
-function noteKill(e: Enemy, rotted: boolean): void {
-  kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+/**
+ * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175):
+ * the whole steps of boss_kill_proc_every_share of its full health a boss has lost at a health `hp`. Every
+ * kill effect of this module counts a boss by these steps and by nothing else; the boss keeps no count.
+ */
+export function bossSteps(e: Enemy, hp: number = e.hp): number {
+  return Math.floor((e.maxHp - Math.max(hp, 0)) / e.maxHp / num('boss_kill_proc_every_share'));
+}
+
+/**
+ * The kill effects a loss of health sets off, read after the damage: one for a body it killed; for a boss
+ * one for each step its health went past since `before` (its death is the last of those steps, not one more).
+ */
+export function killEffects(e: Enemy, before: number, killed: boolean): number {
+  if (e.form !== 'boss') return killed ? 1 : 0;
+  return bossSteps(e) - bossSteps(e, before);
+}
+
+function noteKills(e: Enemy, rotted: boolean, before: number, killed: boolean): void {
+  for (let n = killEffects(e, before, killed); n > 0; n--) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
 }
 
 export function credit(state: State, weapon: DataId, dealt: number): void {
@@ -359,9 +392,10 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     amount *= 1 + rotOn(f.state, e);
   }
   const rotted = rotOn(f.state, e) > 0;
+  const before = e.hp;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit });
   credit(f.state, f.id, result.dealt);
-  if (result.killed) noteKill(e, rotted);
+  noteKills(e, rotted, before, result.killed);
   return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
 }
 
@@ -371,9 +405,10 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
  */
 export function send(f: Fire, e: Enemy, amount: number): HitResult {
   const rotted = rotOn(f.state, e) > 0;
+  const before = e.hp;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit: false });
   credit(f.state, f.id, result.dealt);
-  if (result.killed) noteKill(e, rotted);
+  noteKills(e, rotted, before, result.killed);
   return { dealt: result.dealt, killed: result.killed, basis: amount, amount, crit: false };
 }
 
@@ -497,12 +532,38 @@ function controlShare(e: Enemy): number {
  */
 export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
 
+/** What a control needs of a firing: the tick and the run's services. */
+export type Clock = Pick<Fire, 'now' | 'ctx'>;
+
+/**
+ * A Freeze that is no weapon's, on one body (the contract's revision 1: the Stillwater Phial,
+ * BALANCE-build.md l.125): `freezeS` nominal, through the ordinary Freeze immunity, then starting it; the
+ * body's own share of a control stands (boss_freeze_resistance for an elite). A hard body never hard-freezes
+ * from it: it takes the speed loss `hardSlow` for `hardSlowS` seconds, the strongest slow standing.
+ */
+export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number, hardSlowS: number): void {
+  if (!alive(e)) return;
+  const s = bag(e);
+  if (hardBody(e)) {
+    slow(c, e, hardSlow, c.now + c.ctx.ticks(hardSlowS));
+    return;
+  }
+  const until = c.now + c.ctx.ticks(freezeS * controlShare(e));
+  // A Freeze that stands longer is not cut short.
+  if ((s.frozenUntil ?? 0) >= until) return;
+  s.chill = [];
+  delete s.chillShare;
+  s.frozenUntil = until;
+  s.freezeImmuneUntil = until + c.ctx.ticks(num('status_freeze_immunity_s'));
+  e.stunUntil = Math.max(e.stunUntil, until);
+}
+
 /**
  * Freeze. A regular or an elite stops (stunUntil); its Chill is consumed; immunity follows the thaw.
  * PICK (BLD l.73, LR67): a giant or a boss may hard-freeze only outside a committed tell, which this module
  * cannot see; it always takes the substituted slow (hard_body_control_slow) for the resisted length.
  */
-export function freeze(f: Fire, e: Enemy, control?: Control): void {
+export function freeze(f: Clock, e: Enemy, control?: Control): void {
   if (!alive(e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
@@ -551,7 +612,7 @@ export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void
 }
 
 /** A slow by a share of speed until a tick: the greatest single source stands. */
-export function slow(f: Fire, e: Enemy, loss: number, until: Tick): void {
+export function slow(f: Clock, e: Enemy, loss: number, until: Tick): void {
   const s = bag(e);
   if (s.slow && s.slow.until > f.now && s.slow.loss > loss) return;
   s.slow = { until, loss };
@@ -560,7 +621,7 @@ export function slow(f: Fire, e: Enemy, loss: number, until: Tick): void {
 /**
  * Root: travel stops and nothing else (LR80). The full time on a regular, elite_push_root_share on an elite;
  * a giant or a boss takes hard_body_control_slow for half the root instead.
- * STAND-IN (the contract names no root field): the root is written as slowMult 0 while it lasts.
+ * The contract's revision 1 (SharedStatus.rootUntil): the root is written as slowMult 0 while it lasts.
  */
 export function root(f: Fire, e: Enemy, seconds: number): void {
   if (!alive(e)) return;
@@ -580,7 +641,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
  * more than control_push_cap_L.
  * PICK (BLD l.71, l.72): the named elite's quarter push while moving and the planted poses are the enemy
  * cards'; this module cannot see a pose and asks the class ceiling.
- * STAND-IN (the contract gives the weapons no way to move a body): the asked displacement is left in
+ * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
  */
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
@@ -614,10 +675,11 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS:
   if (gate) amount = Math.min(amount, gate.room(d.weapon));
   if (amount <= 0) return;
   const rotted = rotOn(state, e) > 0;
+  const before = e.hp;
   const result = ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount, weapon: d.weapon, crit: false });
   credit(state, d.weapon, result.dealt);
   gate?.paid(d.weapon, result.dealt);
-  if (result.killed) noteKill(e, rotted);
+  noteKills(e, rotted, before, result.killed);
 }
 
 /**

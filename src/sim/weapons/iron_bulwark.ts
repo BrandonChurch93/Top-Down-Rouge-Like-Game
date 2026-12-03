@@ -4,13 +4,11 @@
 // two charges and its wave Bleeds. Area scales the wave; attack speed shortens the pulse and the recharge; a
 // crit rolls for each wave hit; the block itself is no damage.
 //
-// THE BLOCK IS A STAND-IN OF THE CONTRACT. The frozen contract gives rider.hurt no way to ask the weapons
-// (WeaponsModule has no `block`). The lead accepted the hook for the contract's one revision (mail, Dec 2,
-// 2026, 6:44 PM MT): `block(state, ctx, hit): boolean`, called by rider.hurt after the safety windows and
-// before armour (BALANCE-build.md l.41). Until then `bulwarkBlock` below is that hook's body and nothing
-// calls it in a run: the Bulwark fires on its pulse only.
+// The block is `weapons.block` of the contract's revision 1: rider.hurt asks it after the safety windows
+// and before armour (BALANCE-build.md l.41), through index.ts, which asks each carried weapon in slot order.
+// `bulwarkBlock` below is this weapon's answer.
 import type { Ctx, Json, JsonObject, Slot, State, Tick } from '../contract/index';
-import { addBleed, animScale, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag } from './frame';
+import { addBleed, animScale, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
@@ -59,6 +57,7 @@ function tick(f: Fire): void {
     // grows evenly from the knight to the row's radius over the hit span, reaching it on the span's last
     // tick; a foe is hit on the tick the front reaches it.
     const front = (radius * (into + 1)) / span;
+    strikeProps(f, (b) => inCircle(b, at.x, at.y, front));
     for (const e of foes(f.state)) {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;
       w.hit.push(e.id);

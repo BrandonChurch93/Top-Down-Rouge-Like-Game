@@ -320,10 +320,23 @@ function usePickup(state: State, ctx: Ctx, kind: string, amount: number): void {
       if (large < 0) ctx.modules.enemies.kill(state, ctx, e.id, null);
       else ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount: Math.min(e.maxHp * pairs[large * 2]!, pairs[large * 2 + 1]!), weapon: PICKUP.keg, crit: false });
     }
+  } else if (kind === PICKUP.phial) {
+    // The Stillwater Phial (BALANCE-build.md l.125; GAME-PLAN-systems.md l.127, "Freezes ordinary enemies on
+    // screen ...; bosses and lords slow only"). Revision 1 of the contract: the Freeze, its immunity, the
+    // elites' share and the hard bodies' slow are the weapons' (weapons.freeze); the field asks it once for
+    // each body on screen, in id order, with the Phial's three settings.
+    // PICK (l.125 names no body the Phial passes over but the hard ones): every live body whose circle
+    // reaches the screen is asked, a helper too; what a warded or untargetable body takes is the weapons'.
+    const freeze = ctx.modules.weapons.freeze;
+    if (freeze === undefined) return;
+    const freezeS = ctx.data.number('phial_freeze_s');
+    const hardSlow = ctx.data.number('phial_hard_body_slow');
+    const hardSlowS = ctx.data.number('phial_hard_body_slow_s');
+    for (const e of [...state.enemies]) {
+      if (e.gone || !inView(state, e.pos, e.radius)) continue;
+      freeze(state, ctx, e.id, freezeS, hardSlow, hardSlowS, PICKUP.phial);
+    }
   }
-  // NOT BUILT: the Stillwater Phial's freeze and slow (BALANCE-build.md l.125). A status on a body is the
-  // weapons module's part of the state and the contract names no call for it; the pickup is taken and its
-  // event sent, with no effect on the bodies.
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -438,18 +451,11 @@ export const field: FieldModule = {
       ctx.emit({ type: 'pickupCollected', kind: c.line, amount, pos: { x: c.pos.x, y: c.pos.y } });
     }
     // Exact-rules D9: a chest never opened pays its stored base gold, once, recorded apart from the coins.
-    // PICK (src/sim/contract/modules.ts, payUnopened: "Gives the gold paid", not who credits it): the number
-    // given is final gold and the field credits it. If the chests module has itself credited it through
-    // addGold during the call, it is only recorded, so that it is never paid twice.
-    const before = state.gold.collected;
-    const paid = ctx.modules.chests.payUnopened(state, ctx);
-    if (paid > 0) {
-      state.gold.chestGoldAtEnd += paid;
-      if (state.gold.collected === before) {
-        state.gold.collected += paid;
-        state.gold.lines[LINE.chestAtEnd] = (state.gold.lines[LINE.chestAtEnd] ?? 0) + paid;
-      }
-    }
+    // Revision 1 of the contract (16; the lead's ruling, D9 with G3): payUnopened gives the RAW sum and
+    // credits nothing; the field credits it here as gold earned at the clear, through the land and Gold gain
+    // multipliers once, as an opened chest's gold is. state.gold.chestGoldAtEnd records the gold so paid.
+    const raw = ctx.modules.chests.payUnopened(state, ctx);
+    if (raw > 0) state.gold.chestGoldAtEnd += credit(state, ctx, raw, LINE.chestAtEnd);
     const own = ownOf(state);
     own.flyGems = [];
     own.flyCoins = [];
@@ -622,5 +628,18 @@ export const field: FieldModule = {
   /** For the rider and the loop: the end by death, End the run, Restart or Leave. Nothing loose is pulled in (G3). */
   endRun(state, ctx, route) {
     settleRun(state, ctx, route, route === 'death' ? 'defeat' : 'ended');
+  },
+
+  /**
+   * Revision 1 of the contract, for the weapons: a weapon's hit reached a breakable prop. It breaks as at the
+   * rider's touch (its stored loot falls where it stood) and true is given; false when no such prop stands.
+   * PICK (the plan names no health of a breakable): one hit of any weapon breaks it, whatever its damage.
+   */
+  hitProp(state, ctx, propId, _by) {
+    if (state.run.phase !== 'live') return false;
+    const index = state.field.props.findIndex((p) => p.id === propId);
+    if (index < 0) return false;
+    breakProp(state, ctx, index);
+    return true;
   },
 };

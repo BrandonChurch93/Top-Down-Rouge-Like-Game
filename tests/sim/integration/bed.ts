@@ -5,9 +5,10 @@
 // No number of the game is typed here: the caps, the patience and the bounds are computed from settings and
 // from the level's row. The seeds and the legs of the scripted steering are the script's own, no numbers of
 // the game.
+import { cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, resumeSim, stubModules,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, killKind, resumeSim, stubModules,
   ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, State, StepReport } from '../../../src/sim/index';
@@ -324,6 +325,30 @@ function eventFaults(events: readonly SimEvent[], state: State): string[] {
   return faults;
 }
 
+/**
+ * The contract's revision 1, the three kinds of a kill's credit: a helper that the rider kills pays no XP,
+ * gold or chest and counts in the run's raw kills. Read before stateFaults, while the watch still holds the
+ * counts of the tick before. A thing the field drops lies where the body fell, so a new pickup or a chest
+ * at a killed helper's place is its pay.
+ */
+function creditFaults(events: readonly SimEvent[], state: State, watch: Watch): string[] {
+  const faults: string[] = [];
+  let earned = 0;
+  for (const event of events) {
+    if (event.type !== 'enemyKilled') continue;
+    const kind = killKind(event);
+    if (kind !== 'removal') earned += 1;
+    if (event.helper !== undefined && event.helper !== (event.form === 'helper')) faults.push(`enemyKilled of enemy ${event.id} says helper ${String(event.helper)} of a body of the form ${event.form}`);
+    if (kind !== 'helperKill') continue;
+    const here = (pos: { x: number; y: number }) => pos.x === event.pos.x && pos.y === event.pos.y;
+    for (const pickup of state.field.pickups) if (pickup.id >= watch.nextId.pickup && here(pickup.pos)) faults.push(`the killed helper ${event.id} left the pickup ${pickup.id} (${pickup.kind}, ${pickup.amount})`);
+    for (const other of events) if (other.type === 'chestDropped' && other.tick === event.tick && here(other.pos)) faults.push(`the killed helper ${event.id} dropped the chest ${other.id}`);
+  }
+  if (state.stats.kills - watch.kills < earned) faults.push(`${earned} kills the rider earned in the tick (helpers among them) and the run's kill count rose by ${state.stats.kills - watch.kills}`);
+  for (const d of state.departed) if (d.helper !== (d.form === 'helper')) faults.push(`state.departed says helper ${String(d.helper)} of enemy ${d.enemyId} of the form ${d.form}`);
+  return faults;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // What a run saw, per module
 
@@ -331,7 +356,7 @@ export interface Facts {
   loop: { steps: number; worldTicks: number; end: string; endTick: number; waveS: number; checkpoints: Record<string, number> };
   rider: { ridden: number; hits: number; taken: number; hitsTaken: number; healed: number; lowestHp: number; maxHp: number; revivePrompts: number; revived: number };
   director: { spawned: Record<string, number>; mostBodies: number; elitesArrived: number; events: number };
-  enemies: { hazards: number; killed: number; kills: number; leftAtEnd: number };
+  enemies: { hazards: number; killed: number; helpersKilled: number; removed: number; kills: number; leftAtEnd: number };
   weapons: { hits: number; dealt: number; byWeapon: Record<string, number>; carried: string[]; relics: string[]; evolved: number; fused: number };
   boss: { warnings: number; fieldCleared: number; ringsLocked: number; openings: number; killed: number; startTicks: number[]; killTicks: number[] };
   cards: { xp: number; levels: number; runLevel: number; hands: number; picks: number; skips: number; tools: number };
@@ -348,7 +373,7 @@ function newFacts(): Facts {
     loop: { steps: 0, worldTicks: 0, end: 'none', endTick: 0, waveS: 0, checkpoints: {} },
     rider: { ridden: 0, hits: 0, taken: 0, hitsTaken: 0, healed: 0, lowestHp: 0, maxHp: 0, revivePrompts: 0, revived: 0 },
     director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
-    enemies: { hazards: 0, killed: 0, kills: 0, leftAtEnd: 0 },
+    enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0 },
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
     boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [] },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
@@ -371,7 +396,13 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
       case 'enemySpawned': bump(facts.director.spawned, e.form); break;
       case 'eliteArrived': facts.director.elitesArrived += 1; break;
       case 'eventStarted': facts.director.events += 1; break;
-      case 'enemyKilled': facts.enemies.killed += 1; break;
+      case 'enemyKilled': {
+        const kind = killKind(e);
+        if (kind === 'removal') facts.enemies.removed += 1;
+        else facts.enemies.killed += 1;
+        if (kind === 'helperKill') facts.enemies.helpersKilled += 1;
+        break;
+      }
       case 'enemyHit': facts.weapons.hits += 1; facts.weapons.dealt += e.amount; break;
       case 'evolved': facts.weapons.evolved += 1; break;
       case 'fused': facts.weapons.fused += 1; break;
@@ -439,7 +470,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `BED ${name}: ended by ${f.loop.end} at tick ${f.loop.endTick} (wave clock ${round(f.loop.waveS)} s), ${f.loop.steps} calls, ${f.loop.worldTicks} world ticks; checkpoints: ${list(f.loop.checkpoints)}`,
     `  ${tag('rider')}: rode ${round(f.rider.ridden)} L; hits ${f.rider.hits} (stats ${f.rider.hitsTaken}), health taken ${round(f.rider.taken)}, healed ${round(f.rider.healed)}, lowest ${round(f.rider.lowestHp)} of ${round(f.rider.maxHp)}; revive prompts ${f.rider.revivePrompts}, revived ${f.rider.revived}`,
     `  ${tag('director')}: spawned ${list(f.director.spawned)}; most bodies at once ${f.director.mostBodies}; elites arrived ${f.director.elitesArrived}; events ${f.director.events}`,
-    `  ${tag('enemies')}: hazards made ${f.enemies.hazards}; killed ${f.enemies.killed} (stats.kills ${f.enemies.kills}); bodies left at the end ${f.enemies.leftAtEnd}`,
+    `  ${tag('enemies')}: hazards made ${f.enemies.hazards}; killed ${f.enemies.killed}, helpers among them ${f.enemies.helpersKilled} (stats.kills ${f.enemies.kills}; enemyKilled without credit ${f.enemies.removed}); bodies left at the end ${f.enemies.leftAtEnd}`,
     `  ${tag('weapons')}: landed hits ${f.landed}, events enemyHit ${f.weapons.hits}, damage ${round(f.weapons.dealt)} by events; by stats: ${list(f.weapons.byWeapon)}; carried ${f.weapons.carried.join(' ') || 'none'}; relics ${f.weapons.relics.join(' ') || 'none'}; evolved ${f.weapons.evolved}, fused ${f.weapons.fused}`,
     `  ${tag('boss')}: warnings ${f.boss.warnings}, field clearings ${f.boss.fieldCleared}, rings locked ${f.boss.ringsLocked}, openings ${f.boss.openings}, killed ${f.boss.killed}; fights began at ${f.boss.startTicks.join(', ') || 'none'}, ended at ${f.boss.killTicks.join(', ') || 'none'}`,
     `  ${tag('cards')}: experience ${round(f.cards.xp)}, levels earned ${f.cards.levels} (run level ${f.cards.runLevel}), hands ${f.cards.hands}, picks ${f.cards.picks}, skips ${f.cards.skips}, tools ${f.cards.tools}`,
@@ -533,8 +564,8 @@ export class EveryTickRider implements BedRider {
     // A turn of at most a twentieth of a round a tick, and a tilt anywhere from none to full.
     this.heading += this.stream.range(-Math.PI / 10, Math.PI / 10);
     let tilt = this.stream.next();
-    let x = Math.cos(this.heading);
-    let y = Math.sin(this.heading);
+    let x = cos(this.heading);
+    let y = sin(this.heading);
     // Away from every body within a quarter of the view's width, the nearer the stronger.
     const near = state.view.w / 4;
     let awayX = 0;
@@ -542,16 +573,16 @@ export class EveryTickRider implements BedRider {
     for (const enemy of state.enemies) {
       const dx = state.rider.pos.x - enemy.pos.x;
       const dy = state.rider.pos.y - enemy.pos.y;
-      const d = Math.hypot(dx, dy);
+      const d = hypot(dx, dy);
       if (d <= 0 || d > near + enemy.radius) continue;
       awayX += dx / (d * d * d);
       awayY += dy / (d * d * d);
     }
-    const away = Math.hypot(awayX, awayY);
+    const away = hypot(awayX, awayY);
     if (away > 0) {
       x = awayX / away + x / 4;
       y = awayY / away + y / 4;
-      const n = Math.hypot(x, y);
+      const n = hypot(x, y);
       x /= n;
       y /= n;
       tilt = 1;
@@ -653,10 +684,11 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     const order = orderFault(spy.take(), report.worldTick, phaseBefore);
     if (order !== null) note([`the order of the tick: ${order}`]);
     note(eventFaults(report.events, state));
+    note(creditFaults(report.events, state, watch));
     note(stateFaults(state, report.worldTick, watch, zeros));
     countEvents(facts, report.events);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
-    facts.rider.ridden += Math.hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
+    facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
     if (state.enemies.length > facts.director.mostBodies) facts.director.mostBodies = state.enemies.length;
     if (report.checkpoints.length > 0) {
