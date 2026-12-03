@@ -7,11 +7,11 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
-import { momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
+import { listMoments, momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const list = carry as unknown as { families: string[]; textSizes: number[] };
-const lists: { screen: string; source: string; moments: string[]; files: Record<string, { sha256: string; bytes: number }> }[] = screenLists();
+const lists: { screen: string; source: string; moments: string[]; build?: { source: string; moments: string[] }; files: Record<string, { sha256: string; bytes: number }> }[] = screenLists();
 
 /** The time the whole comparison may take, in ms: every layout of every carried screen is read from git. A test's patience, not a number of the game. */
 const CHECK_MS = 120_000;
@@ -33,7 +33,7 @@ describe('a screen carried by its folder alone', () => {
     for (const l of lists) {
       const told = Object.keys(l.files);
       expect(told.length, l.screen).toBeGreaterThan(0);
-      expect([...new Set(told.map((f) => momentOf(f)))].sort(), l.screen).toEqual([...l.moments].sort());
+      expect([...new Set(told.map((f) => momentOf(f)))].sort(), l.screen).toEqual([...listMoments(l)].sort());
       expect(screenNames().filter((n: string) => n.startsWith(`${l.screen}/`)).sort(), l.screen).toEqual(told.map((f) => `${l.screen}/${f}`).sort());
     }
     expect(Object.keys(screenSums()).sort()).toEqual([...screenNames()].sort());
