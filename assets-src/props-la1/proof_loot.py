@@ -7,8 +7,9 @@ shadow), JPEG of quality 92, into assets-src/props-la1/proof/.
   node tests/world/floors/dev/floor-still.mjs --demo --windows wide  the scene's fixture through the seam
   python3 assets-src/props-la1/proof_loot.py --pack <pack> --renders <renders>
 
-One sheet: the working reference the gems and the gold were painted to, the kept sheet as the tool gave it
-(on grey), the approved SC1 at 100% round its gems and coins; then the packed frames on the painted floor at
+One sheet: PA3, the gems' reference by the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), beside
+the gem sheet as the tool gave it (on grey); the working reference the gold was painted to, the loot sheet as
+the tool gave it, the approved SC1 at 100% round its gems and coins; then the packed frames on the painted floor at
 the pixels a L of each of the four windows, at 100% (one pixel of the game is one pixel of the sheet), each
 over the plan's contact shadow as src/world/floors/things.ts lays it, the gems at their lowest; then the
 scene's own fixture in the wide window through the seam, the stand-ins and the painted things, at 200%.
@@ -40,6 +41,12 @@ def font(size):
         if os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
+PA3 = 'references/drafts/round-3/clean/Rouge lite Game - Round 3 PA3 - Clean - 1672x941.png'
+
+def drafted(path):
+    """A picture of references/drafts, read from Git (the clone is a sparse one; nothing of it is written)."""
+    return Image.open(io.BytesIO(subprocess.check_output(['git', '-C', ROOT, 'show', 'HEAD:' + path])))
+
 # The pale warm grey the references were asked on (the props' reference came on it: its corner pixel).
 PALE = (219, 212, 206)
 
@@ -68,9 +75,15 @@ def main():
     ref = Image.open(REFERENCE).convert('RGBA'); pale = Image.new('RGBA', ref.size, PALE + (255,)); pale.alpha_composite(ref); ref = pale.convert('RGB'); ref = ref.resize((round(ref.width * H1 / ref.height), H1), Image.LANCZOS)
     take = on_grey(os.path.join(HERE, 'original', 'loot_sheet_t1.png'), H1)
     sc1 = approved('SC1').crop((1090, 395, 1090 + H1, 395 + H1))
-    row1 = [('the working reference (take 1), whole; its clear ground shown pale', ref), ('the sheet, take 1, as the tool gave it, on grey, whole', take),
-            ('approved SC1 round its gems and coins: crop at 100%', sc1)]
-    W = sum(p.width for _, p in row1) + PAD * (len(row1) + 1)
+    row1 = [('the gold\'s working reference (take 1), on pale; its gems give way to PA3', ref),
+            ('the loot sheet, take 1, on grey: its gold in use, its gems made no more', take),
+            ('approved SC1, crop at 100%', sc1)]
+    # the gems, by the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT): PA3's three, each in PA3's own shape
+    pa3 = drafted(PA3).convert('RGBA'); pale = Image.new('RGBA', pa3.size, PALE + (255,)); pale.alpha_composite(pa3); pa3 = pale.convert('RGB')
+    pa3 = pa3.resize((round(pa3.width * H1 / pa3.height), H1), Image.LANCZOS)
+    row0 = [('the gems\' reference: PA3 (round 3, the clean cut), whole, its clear ground shown pale', pa3),
+            ('the gem sheet, take 2, as the tool gave it, on grey, whole: a slim cyan shard, a broad violet diamond, three emerald peaks on one base', on_grey(os.path.join(HERE, 'original', 'gem_sheet_t2.png'), H1))]
+    W = max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row0, row1))
     # the packed frames on the floor, at each window's pixels a L, over the plan's shadow as the painter lays it
     sh = THINGS['shadow']; rgb = tuple(int(sh['rgb'][i:i + 2], 16) for i in (1, 3, 5))
     steps = int(look('SHADOW_STEPS', None)); step_alpha = 1 - (1 - sh['alphaPct'] / 100) ** (1 / steps)
@@ -97,7 +110,7 @@ def main():
                 panel.alpha_composite(layer)
             up = look('HOVER', 'lowL') * ppl if t['hovers'] else 0
             panel.alpha_composite(pic, (round(cx - f['ax'] * w), round(cy - up - f['ay'] * h)))
-        row2.append((f'{word} window, {ppl:.1f} px a L: packed, on the floor, 100%', panel.convert('RGB')))
+        row2.append((f'{word}, {ppl:.1f} px a L: packed, on the floor, 100%', panel.convert('RGB')))
     # the scene's fixture through the seam, wide window
     row3 = []
     for label, file, box in (('the scene\'s fixture, wide window: the stand-in gems and gold, 200%', 'floor-wide-demo-standin-ground.png', (100, 20, 1100, 120)),
@@ -109,7 +122,7 @@ def main():
         c = Image.open(os.path.join(STILLS, file)).convert('RGB').crop(box)
         row4.append((label, c.resize((c.width * 2, c.height * 2), Image.NEAREST)))
     W = max(W, max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row3, row4)))
-    rows = (row1, row2, row3, row4)
+    rows = (row0, row1, row2, row3, row4)
     H = PAD + sum(LAB + max(p.height for _, p in r) + PAD for r in rows)
     sheet = Image.new('RGB', (W, H), (24, 24, 26)); d = ImageDraw.Draw(sheet)
     y = PAD
@@ -120,7 +133,7 @@ def main():
             sheet.paste(pic, (x, y + LAB)); x += pic.width + PAD
         y += LAB + max(p.height for _, p in row) + PAD
     for old in glob.glob(os.path.join(HERE, 'proof', 'Dusk Knight - Loot LA1 gems and gold beside their reference*')): os.remove(old)
-    out = os.path.join(HERE, 'proof', f'Dusk Knight - Loot LA1 gems and gold beside their reference and SC1 at game size - {W}x{H}.jpg')
+    out = os.path.join(HERE, 'proof', f'Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - {W}x{H}.jpg')
     sheet.save(out, 'JPEG', quality=QUALITY)
     size = os.path.getsize(out)
     print('loot proof:', os.path.relpath(out, ROOT), size, 'bytes', 'OVER 3 MB' if size > MOST else '')

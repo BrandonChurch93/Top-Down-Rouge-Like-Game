@@ -2,6 +2,33 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:05 AM MT, Dec 3: GEMS (the three gems retaken to PA3 by the manager's ruling; the chests open; the keg retaken); holds main 1f6cef3
+
+The gems are built as HIS RULING, not as a pick: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT (the lead's mail of 3:45 AM MT, point C.2): ruled against red; all three tiers are PA3's, small a slim cyan shard, middle a broad violet diamond, large three emerald peaks on one base, each in PA3's own shape; the breaks stay BALANCE.md l.351's numbers; the dark edge of l.352 on each. The open chest and the keg are the lead's order of 3:26 AM MT.
+
+What the rev holds:
+
+- `assets-src/props-la1/original/gem_sheet_t2.png` (generated; `gpt_image_2_6_flare`; passed in PA3's clean cut laid on a pale ground in memory, and SC1; the gems' take 2 of 2). `make.py` cuts `gem_tier0.png`, `gem_tier1.png`, `gem_tier2.png` from it, in the plan's dark edge, at LOOT's sizes; the loot sheet's three gems (a shard, a green cluster, a red diamond) are made no more; its gold stands. The frames' names and looks are as they were, so `things.json`, the painter and the scene's words (tier0, tier1, tier2) stand.
+- `assets-src/props-la1/original/pickup_keg_t2.png` (generated; `gpt_image_2_6_flare`; passed in my chests' and pickups' reference, SC1, my props' reference; the keg's take 2 of 2): a dark keg lying on its side with a long unlit fuse, so that it is not taken for a prop. `pickup_keg.png` is made from it; the keg of the pickups' sheet is made no more.
+- `assets-src/props-la1/original/chest_open_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in my chests' and pickups' reference and SC1; take 1 of 1): the three chests with their lids open. `make.py` cuts `chest_elite_open.png`, `chest_boss_open.png`, `chest_war_open.png`, each as wide a box as the closed chest's and on the same foot; each chest look of `part.json` gains the set `open`, each chest row of `things.json` gains `open`.
+- The painter (`src/world/floors/things.ts`): a chest whose item carries the scene's flag `set` (a chest the rider touched) is laid with its open frame, on the same shadow; it reads the flag alone and holds no time.
+- Proofs (JPEG of quality 92), made again: `assets-src/props-la1/proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x1858.jpg` (PA3 beside the gem sheet, the gold beside its reference; the packed frames on the floor at the four windows at 100%; the scene's fixture through the seam); `assets-src/props-la1/proof/Dusk Knight - Chests and pickups LA1 beside their reference and SC1 at game size - 3784x1688.jpg` (the open chests' sheet and the keg added; the fixture's touched elite chest stands open through the seam). The stills ride no replay: they are the scene's own fixture through the seam.
+- Recipes: a new section at the foot of `assets-src/props-la1/RECIPE.md` (files and sha256, pictures passed in, takes, picks, faults, the three prompts whole); three rows at the end of ASSETS.md.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (3:57 to 4:04 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/props-la1/make.py --check` ok (24 files); `python3 assets-src/floor-la1/make.py --check` ok. My own tests: 3 files, 32 passed. The danger window: 0 pixels on the three gems, the keg and the three open chests (`make.py` and my own count). The pack by `npm run art -- --out /tmp/props/art` (never into public/): la1 187 frames, 2 sheets, 14,318,224 bytes of picture memory once loaded.
+
+Takes (made, kept): the gems 2, 1 (take 1 was the loot sheet's, ruled out); the keg 2, 1; the open chests' sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: floor reference 2, 1; base 10, 1 in use; decals 4, 3; earth 6, 1; drifts 2, 0; props reference 1, 1; crate 1, 1; barrel 1, 1; loot reference 1, 1; loot sheet 1, 1 (its gold); chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; solids reference 1, 1; small, medium, long sheets 1, 1 each; break sheet 1, 1.
+
+PICKS: 4, in the recipe under PICKS with their lines: the keg's longest side 0.74 L (its fuse counted) and its look; `OPENS` (the rulers that keep an open chest's box and foot); the flag that opens a chest (`set`); the gems' sizes, unchanged from LOOT. The gems' shapes and colours are no pick.
+
+What a fresh eye would fault: the gems are cleaner and more of an icon than SC1's small worn gems, with a heavier outline than PA3's under the plan's dark edge; the first tier is small at the wide window. The open elite chest's wood is darker and redder than the closed one's. The open war chest's gold is duller than the line under the closed one's lid. The keg may read as a bound charge more than a keg; its fuse is thin at game size. One frame is a jump, not a lid that opens.
+
+For Q1: the retaken gems are in, so the row of `pipeline/art/held.json` (`props-la1` `gem_tier0`, `gem_tier1`, `gem_tier2`) may go; the chest looks hold one more set, `open`; the keg comes from its own file.
+
+NOT DONE: the loot's second pass (the coin single as SC1's, all of it less of an icon); the floor's third pass (the base that repeats by itself in one crisp layer, the wear as paths, the slabs); the frame time at the upright phone's window with one layer and with two (a phone itself UNKNOWN); the outline measure on painted bodies; a soft-edged shadow frame; F's SCENE 17 (not on main): the ground's painter named for 'LA1' and no more for every land, in the next rev; the casts on `clearedAt` and `brokenAt` go when SCENE 16 is on main.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## 3:50 AM MT, Dec 3: SOLIDS (the three solid props of land 1, the break frames of the crate and the barrel); holds main 1f6cef3
 
 By the lead's order of 3:26 AM MT ("the three solids and the break frames, then the open chest frame, then the keg, then the floor's pass 3").

@@ -39,7 +39,7 @@
       "look": "tier0",
       "form": "*",
       "frame": "props-la1/gem_tier0",
-      "wL": 0.2078,
+      "wL": 0.22,
       "hovers": true
     },
     {
@@ -47,7 +47,7 @@
       "look": "tier1",
       "form": "*",
       "frame": "props-la1/gem_tier1",
-      "wL": 0.4369,
+      "wL": 0.4217,
       "hovers": true
     },
     {
@@ -55,7 +55,7 @@
       "look": "tier2",
       "form": "*",
       "frame": "props-la1/gem_tier2",
-      "wL": 0.4981,
+      "wL": 0.5225,
       "hovers": true
     },
     {
@@ -88,7 +88,8 @@
       "form": "elite",
       "frame": "props-la1/chest_elite",
       "wL": 0.5378,
-      "hovers": false
+      "hovers": false,
+      "open": "props-la1/chest_elite_open"
     },
     {
       "kind": "chest",
@@ -96,7 +97,8 @@
       "form": "boss",
       "frame": "props-la1/chest_boss",
       "wL": 0.6386,
-      "hovers": false
+      "hovers": false,
+      "open": "props-la1/chest_boss_open"
     },
     {
       "kind": "chest",
@@ -104,7 +106,8 @@
       "form": "war",
       "frame": "props-la1/chest_war",
       "wL": 0.8769,
-      "hovers": false
+      "hovers": false,
+      "open": "props-la1/chest_war_open"
     },
     {
       "kind": "pickup",
@@ -124,18 +127,18 @@
     },
     {
       "kind": "pickup",
-      "look": "keg",
-      "form": "*",
-      "frame": "props-la1/pickup_keg",
-      "wL": 0.3606,
-      "hovers": false
-    },
-    {
-      "kind": "pickup",
       "look": "phial",
       "form": "*",
       "frame": "props-la1/pickup_phial",
       "wL": 0.3544,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "keg",
+      "form": "*",
+      "frame": "props-la1/pickup_keg",
+      "wL": 0.7425,
       "hovers": false
     }
   ]

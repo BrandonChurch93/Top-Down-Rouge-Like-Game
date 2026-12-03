@@ -66,10 +66,18 @@ JOINED = 40
 # The frame, its kind, look and form of the scene (kinds.ts: gemLook, COIN_LOOKS, PICKUP_LOOKS,
 # CHEST_SOURCES), its longest side in L (before the gem's edge), the share of its own height its ground pivot
 # lies above its lowest paint, whether it hovers.
-LOOT = [
+# The gems are PA3's (HIS RULING: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, as the lead's mail of
+# 3:45 AM MT gives it: small a slim cyan shard, middle a broad violet diamond, large three emerald peaks on
+# one base, each in PA3's own shape; no red gem). They come from the gems' own sheet, take 2; the three gems
+# of the loot sheet (take 1: a shard, a green cluster, a red diamond) are left where they are, unmade.
+GEMS = [
     ('gem_tier0', 'gem', 'tier0', '*', 0.30, 0.0, True),
     ('gem_tier1', 'gem', 'tier1', '*', 0.38, 0.0, True),
     ('gem_tier2', 'gem', 'tier2', '*', 0.46, 0.0, True),
+]
+# None: a thing of the sheet that is not made (the loot sheet's three gems; the pickups' sheet's keg).
+LOOT = [
+    None, None, None,
     ('coin', 'coin', 'coin', '*', 0.30, 0.3, False),
     ('pouch', 'coin', 'pouch', '*', 0.42, 0.15, False),
     ('purse', 'coin', 'purse', '*', 0.55, 0.15, False),
@@ -92,14 +100,34 @@ CHESTS = [
 PICKUPS = [
     ('pickup_food', 'pickup', 'food', '*', 0.54, 0.25, False),
     ('pickup_horn', 'pickup', 'horn', '*', 0.58, 0.2, False),
-    ('pickup_keg', 'pickup', 'keg', '*', 0.56, 0.12, False),
+    None,
     ('pickup_phial', 'pickup', 'phial', '*', 0.50, 0.08, False),
+]
+# The keg, painted anew alone (take 2; the lead, Dec 3, 2026, 3:26 AM MT: "the keg (your own fault: it may be
+# taken for a prop)"): a dark keg lying on its side with a long pale fuse, so that its outline is no upright
+# barrel's. PICK: its longest side counts the fuse that stands off it; the keg itself is about 0.48 L long.
+KEG = [
+    ('pickup_keg', 'pickup', 'keg', '*', 0.74, 0.12, False),
 ]
 # The sheets: the tool's file, how many rows of things it holds (read in reading order), its things.
 SHEETS = [
+    ('gem_sheet_t2.png', 1, GEMS),
     ('loot_sheet_t1.png', 2, LOOT),
     ('chest_sheet_t1.png', 1, CHESTS),
     ('pickup_sheet_t1.png', 1, PICKUPS),
+    ('pickup_keg_t2.png', 1, KEG),
+]
+
+# The open chests (the scene's flag `set`: a chest the rider touched, src/contracts/world.ts): one sheet, the
+# three chests of the chests' sheet with their lids thrown open, in the same order. Each is scaled so that
+# its box is as wide as the closed chest's box, and stands on the closed chest's foot. The readings are of
+# the two sheets' own pixels, by ruler on the kept takes (the box without the lid, and without the war
+# chest's ring handles): the open box's left and right edge; the closed box's width.
+OPEN_SHEET = 'chest_open_sheet_t1.png'
+OPENS = [
+    ('elite', 'chest_elite', 'chest_elite_open', (81, 478), 407),
+    ('boss', 'chest_boss', 'chest_boss_open', (640, 1124), 516),
+    ('war', 'chest_war', 'chest_war_open', (1292, 2095), 778),
 ]
 
 # The break frames (kit/REQUESTS.md R17: a prop that broke stays in the scene's list a short time): one sheet,
@@ -247,7 +275,9 @@ def build():
         assert len(shapes) == len(named), f'{sheet_file} holds {len(shapes)} joined shapes, {len(named)} are named'
         # reading order: the upper row first, each row from the left
         shapes.sort(key=lambda b: (int((b[1] + b[3]) / 2 * rows / sheet.height), (b[0] + b[2]) / 2))
-        for (name, kind, look, form, longest_l, foot, hovers), (x0, y0, x1, y1) in zip(named, shapes):
+        for row, (x0, y0, x1, y1) in zip(named, shapes):
+            if row is None: continue
+            name, kind, look, form, longest_l, foot, hovers = row
             pad = 4
             c = sheet.crop((max(0, x0 - pad), max(0, y0 - pad), min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
             factor = longest_l * PX_PER_L / max(x1 - x0, y1 - y0)
@@ -265,8 +295,39 @@ def build():
             facts[name] = {'original': 'original/' + sheet_file, 'original_sha256': sha(open(path, 'rb').read()),
                            'box_in_the_original': [x0, y0, x1, y1], 'scaled_by': round(factor, 6), 'px': [out.width, out.height],
                            'longest_side_L': longest_l, 'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
+            facts[name]['low_px'] = int(by1)
             if kind == 'gem': facts[name]['edge_px_of_this_file'] = round(edge_px, 3)
             things.append({'kind': kind, 'look': look, 'form': form, 'frame': 'props-la1/' + name, 'wL': round((bx1 - bx0) / PX_PER_L, 4), 'hovers': hovers})
+
+    # the open chests: the box as wide as the closed chest's, on the closed chest's foot
+    path = os.path.join(HERE, 'original', OPEN_SHEET)
+    sheet = Image.open(path).convert('RGBA')
+    lab, n = ndimage.label(np.asarray(sheet)[..., 3] > JOINED, structure=np.ones((3, 3)))
+    shapes = sorted((box(lab == i) for i in range(1, n + 1)), key=lambda b: (b[0] + b[2]) / 2)
+    assert len(shapes) == len(OPENS), f'{OPEN_SHEET} holds {len(shapes)} joined shapes, {len(OPENS)} are named'
+    for (form, closed, name, (left, right), closed_box), (x0, y0, x1, y1) in zip(OPENS, shapes):
+        shut = facts[closed]
+        factor = shut['scaled_by'] * closed_box / (right - left)
+        pad = 4
+        cx0, cy0 = max(0, x0 - pad), max(0, y0 - pad)
+        out = scaled(sheet.crop((cx0, cy0, min(sheet.width, x1 + pad), min(sheet.height, y1 + pad))), factor)
+        before = danger_pct(np.asarray(out), d)
+        out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')
+        after = danger_pct(np.asarray(out), d)
+        assert after <= d['most_pct'], f'{name}: {after:.3f}% of its pixels are still in the danger window'
+        bx0, by0, bx1, by1 = box(np.asarray(out)[..., 3] > 127)
+        was = next(f for f in frames if f['name'] == closed)
+        # as far above its lowest paint as the closed chest's pivot is above the closed chest's lowest paint
+        ax, ay = ((left + right) / 2 - cx0) * factor, by1 - (shut['low_px'] - was['anchor'][1])
+        files[name + '.png'] = png_bytes(out)
+        frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + OPEN_SHEET})
+        facts[name] = {'original': 'original/' + OPEN_SHEET, 'original_sha256': sha(open(path, 'rb').read()),
+                       'box_in_the_original': [x0, y0, x1, y1], 'scaled_by': round(factor, 6), 'px': [out.width, out.height],
+                       'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
+        for l in looks:
+            if l['kind'] == 'chest' and l['form'] == form: l['sets']['open'] = [name]
+        for t in things:
+            if t['kind'] == 'chest' and t['form'] == form: t['open'] = 'props-la1/' + name
 
     # the break frames of the two props
     path = os.path.join(HERE, 'original', BREAK_SHEET)

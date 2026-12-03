@@ -6,7 +6,7 @@
   node tests/world/floors/dev/floor-still.mjs --demo --windows wide  the scene's fixture through the seam
   python3 assets-src/props-la1/proof_chest.py --pack <pack> --renders <renders>
 
-One sheet: the working reference the chests and the pickups were painted to, the two kept sheets as the tool
+One sheet: the working reference the chests and the pickups were painted to, the kept sheets as the tool
 gave them (on grey), the approved SC1 at 100% round its chest; then the packed frames on the painted floor at
 the pixels a L of each of the four windows, at 100% (one pixel of the game is one pixel of the sheet), each
 over the plan's contact shadow as src/world/floors/things.ts lays it, the gems at their lowest; then the
@@ -74,24 +74,31 @@ def main():
     sc1 = approved('SC1').crop((360, 455, 360 + H1, 455 + H1))
     row1 = [('the working reference (take 1), whole; its clear ground shown pale', ref), ('the chests\' sheet, take 1, as the tool gave it, on grey, whole', takes),
             ('approved SC1 round its chest: crop at 100%', sc1)]
-    W = sum(p.width for _, p in row1) + PAD * (len(row1) + 1)
+    H0 = 330
+    row0 = [('the open chests\' sheet, take 1, as the tool gave it, on grey, whole', on_grey(os.path.join(HERE, 'original', 'chest_open_sheet_t1.png'), H0)),
+            ('the keg, take 2, as the tool gave it, on grey, whole', on_grey(os.path.join(HERE, 'original', 'pickup_keg_t2.png'), H0))]
+    W = max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row0, row1))
     # the packed frames on the floor, at each window's pixels a L, over the plan's shadow as the painter lays it
     sh = THINGS['shadow']; rgb = tuple(int(sh['rgb'][i:i + 2], 16) for i in (1, 3, 5))
     steps = int(look('SHADOW_STEPS', None)); step_alpha = 1 - (1 - sh['alphaPct'] / 100) ** (1 / steps)
-    pw = (W - PAD * 5) // 4; ph = 240
+    pw = (W - PAD * 5) // 4; ph = 330
     row2 = []
     for key, word in WINDOWS:
         lay = layouts[f'{key}-far-high']; ppl = lay['pxPerL']
         floor = Image.open(os.path.join(RENDERS, f'{key}-far-high.png')).convert('RGBA')
         x0, y0 = (floor.width - pw) // 2, (floor.height - ph) // 2
         panel = floor.crop((x0, y0, x0 + pw, y0 + ph))
-        things = [t for t in THINGS['things'] if t['kind'] in ('chest', 'pickup')] + [t for t in THINGS['things'] if t['frame'].endswith('/crate')]
-        for i, t in enumerate(things):
-            f, pic = frame(t['frame'])
+        chests = [t for t in THINGS['things'] if t['kind'] == 'chest']
+        # line 1 the chests closed and a crate for the size, line 2 the same chests open, line 3 the pickups
+        things = [(t, t['frame']) for t in chests] + [(t, t['frame']) for t in THINGS['things'] if t['frame'].endswith('/crate')]
+        things += [(t, t['open']) for t in chests] + [(None, None)] + [(t, t['frame']) for t in THINGS['things'] if t['kind'] == 'pickup']
+        for i, (t, name) in enumerate(things):
+            if t is None: continue
+            f, pic = frame(name)
             w, h = max(1, round(f['wL'] * ppl)), max(1, round(f['hL'] * ppl))
             pic = pic.resize((w, h), Image.LANCZOS)
             col, line = i % 4, i // 4
-            cx, cy = pw * (0.12 + 0.25 * col), ph * (0.44 + 0.46 * line)
+            cx, cy = pw * (0.12 + 0.25 * col), ph * (0.27 + 0.33 * line)
             rx = 0.5 * t['wL'] * look('SHADOW_WIDE', t['kind']) * ppl; ry = rx * sh['hL'] / sh['wL']
             feather = 2 * ry * sh['featherL'] / sh['hL']
             for k in range(steps):
@@ -101,11 +108,11 @@ def main():
                 panel.alpha_composite(layer)
             up = look('HOVER', 'lowL') * ppl if t['hovers'] else 0
             panel.alpha_composite(pic, (round(cx - f['ax'] * w), round(cy - up - f['ay'] * h)))
-        row2.append((f'{word} window, {ppl:.1f} px a L: packed, on the floor, 100%', panel.convert('RGB')))
+        row2.append((f'{word}, {ppl:.1f} px a L: packed, on the floor, 100%', panel.convert('RGB')))
     # the scene's fixture through the seam, wide window
     row3 = []
-    for label, file in (('the scene\'s fixture, wide window: the stand-in chests (elite touched, boss, elite), 200%', 'floor-wide-demo-standin-ground.png'),
-                        ('the same with the pack entered: the painted chests through the seam, 200%', 'floor-wide-demo-floor.png')):
+    for label, file in (('the scene\'s fixture, wide window: the stand-in chests (elite, boss, elite touched), 200%', 'floor-wide-demo-standin-ground.png'),
+                        ('the same with the pack entered: the painted chests through the seam, the touched one open, 200%', 'floor-wide-demo-floor.png')):
         c = Image.open(os.path.join(STILLS, file)).convert('RGB').crop((100, 120, 1040, 220))
         row3.append((label, c.resize((c.width * 2, c.height * 2), Image.NEAREST)))
     row4 = []
@@ -114,7 +121,7 @@ def main():
         c = Image.open(os.path.join(STILLS, file)).convert('RGB').crop((1160, 30, 1840, 130))
         row4.append((label, c.resize((c.width * 2, c.height * 2), Image.NEAREST)))
     W = max(W, max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row3, row4)))
-    rows = (row1, row2, row3, row4)
+    rows = (row1, row0, row2, row3, row4)
     H = PAD + sum(LAB + max(p.height for _, p in r) + PAD for r in rows)
     sheet = Image.new('RGB', (W, H), (24, 24, 26)); d = ImageDraw.Draw(sheet)
     y = PAD
