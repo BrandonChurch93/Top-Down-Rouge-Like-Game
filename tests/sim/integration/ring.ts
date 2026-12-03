@@ -3,12 +3,9 @@
 // that meets the ring's wall (game-plan/BALANCE-build.md l.112; ENEMIES-bosses.md l.84). It reads the state
 // after each call and writes nothing into it. No number of the game is typed here.
 import { hypot } from '../../../src/core/math';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { sharedStatus, ticksOf } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
-// The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132). It is the rider
-// module's own name until the data's view of it (boss_arena_band_L) is on main.
-import { RING_BAND_L } from '../../../src/sim/rider/index';
 
 export interface RingFacts {
   /** The camera: the world ticks watched, from the ease's end while a fight stands with its ring. */
@@ -66,6 +63,8 @@ export function newRingWatch(): RingWatch {
 }
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
+/** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
+const RING_BAND_L = proseNumber('boss_arena_band_L');
 const TERMS = 8;
 
 /**
