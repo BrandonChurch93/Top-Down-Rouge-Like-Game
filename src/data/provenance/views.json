@@ -49,6 +49,16 @@
     "how": "the words \"From level <n> of a land\" of the one line of the plan that names the setting in code marks; the cell of the setting's own row says the same level",
     "line": 184
   },
+  "bossHelperCaps": {
+    "agreesWith": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 1254,
+      "record": "D8"
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the list \"<Role> <n>; ...\" of the one line of the plan that names the setting in brackets and code marks; the row of the decision record its section names says the same numbers in the same order; the roles are those of the boss cards",
+    "line": 107
+  },
   "bossTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
@@ -566,6 +576,11 @@
         "how": "the plan's words \"At <n> s: the field clears\" (pipeline/views.where.tsv line 3)",
         "line": 60
       },
+      "breaker.quake.gap_turn_step_deg": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"the gap turns toward the rider in <n> degree steps until it is in reach\" (pipeline/views.where.tsv line 38)",
+        "line": 280
+      },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
@@ -606,10 +621,43 @@
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
         "line": 165
       },
+      "heavy_regular_push_share": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 32)",
+        "line": 101
+      },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
         "line": 646
+      },
+      "named_elite_push_share_moving": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>| <n> x while moving;\" (pipeline/views.where.tsv line 33)",
+        "line": 102
+      },
+      "named_elite_push_share_named_recovery": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a named recovery;\" (pipeline/views.where.tsv line 34)",
+        "line": 102
+      },
+      "named_elite_push_share_planted": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 35)",
+        "line": 102
+      },
+      "other_elite_push_share_most": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Other elite |<cells>| At most <n> x,\" (pipeline/views.where.tsv line 36)",
+        "line": 103
+      },
+      "other_elite_push_share_planted": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 37)",
+        "line": 103
       },
       "pickup_pull_ramp_after_s": {
         "file": "game-plan/BALANCE-feel.md",

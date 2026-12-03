@@ -1012,7 +1012,10 @@
         },
         "When": {
           "measures": [],
-          "named": {},
+          "named": {
+            "callsUpTo": 6,
+            "cap": 6
+          },
           "raw": "any range; once per loop. Helpers: calls up to 6 of its own regular kind (cap 6). These give the crowd weapons a crowd.",
           "settings": [],
           "unclear": []
