@@ -123,6 +123,21 @@ const RECOVERY = /\brecovery\b/i;
 const beatOf = (words: string): 'tell' | 'strike' | 'recovery' | 'other' =>
   TELL.test(words) ? 'tell' : RECOVERY.test(words) ? 'recovery' : STRIKE.test(words) ? 'strike' : 'other';
 
+// PICK (game-plan/ENEMIES-behaviours.md l.797: the file of Geometric Formation enters under its "Neutral file bracket",
+// which is its tell; game-plan/SOUND.md, E096, names no beat): the march's loop starts at the file's tell. It ends at
+// the beat `end` (work/CONTRACT-3-ASKS.md rev 18, V6).
+const BEAT_BY_HAND: Readonly<Record<string, ReturnType<typeof beatOf> | undefined>> = { E096: 'tell' };
+
+// A named elite's own moment that is no tell and no strike (game-plan/SOUND.md l.572 to l.577), by the beats of
+// `enemyBeat` (work/CONTRACT-3-ASKS.md rev 18, V2: `copyStep`, `staffBroken`). The other three are not in V2's list:
+// in the list by rev 19 (ask 5t, its owner asked; silence by the cut is keep).
+const ELITE_BEAT: Readonly<Record<string, string>> = { L075: 'glyph', L076: 'snag', L078: 'copyStep', L079: 'staffBroken', L080: 'cadence' };
+const ELITE_BEAT_ASKED: readonly string[] = ['L075', 'L076', 'L080'];
+
+// A lord's moment that no attack's beat carries, by the names its owner gave for `bossBeat` (work/CONTRACT-3-ASKS.md
+// rev 18, V3: L1's `pivot`, the pillars of D7; L2's `rimRises`, the rim of F3).
+const LORD_MOMENT: Readonly<Record<string, string>> = { D078: 'pivot', D090: 'rimRises' };
+
 /** The kit card codes of the bosses file, longest first, as a pattern: B2, Bo3, R1. */
 const KIT_CODES = (Object.keys(kitCards) as (keyof typeof kitCards)[]).sort((a, b) => b.length - a.length);
 const KIT_CODE = new RegExp(`\\b(${KIT_CODES.join('|')})\\b`, 'g');
@@ -140,21 +155,26 @@ function attacksIn(tail: string): string[] {
   return [name];
 }
 
-/** The beats of the knight's weapons, by cue (game-plan/SOUND.md 6.2, l.271 to l.353): the words of each row, read by hand once. */
+/**
+ * The beats of the knight's weapons, by cue (game-plan/SOUND.md 6.2, l.271 to l.353): the words of each row, read by hand once.
+ * The names are those of `weaponFired.beat` in work/CONTRACT-3-ASKS.md rev 18, W3 (a closed list); `second` (W018) and
+ * `burn` (W048) are in it by rev 19 (ask 5r, its owner asked; silence by the cut is keep). A loop of a weapon (W022, W051, W058) starts at the weapon's `fire`.
+ */
 const WEAPON_BEAT: Record<string, string> = {
   W001: 'fire', W002: 'fire', W003: 'fire', W004: 'couched', W005: 'couchedThrust', W006: 'couchedThrust', W007: 'pass', W009: 'pass',
   W010: 'fire', W011: 'fire', W012: 'fire', W013: 'land', W014: 'land', W015: 'fire', W016: 'burst', W017: 'fire', W018: 'second',
-  W019: 'fire', W020: 'fire', W021: 'fire', W022: 'loop', W023: 'catch', W024: 'fire', W025: 'fire', W026: 'block', W027: 'ready',
+  W019: 'fire', W020: 'fire', W021: 'fire', W022: 'fire', W023: 'catch', W024: 'fire', W025: 'fire', W026: 'block', W027: 'ready',
   W028: 'fire', W029: 'fire', W030: 'snap', W031: 'end', W032: 'pull', W033: 'bite', W034: 'fire', W035: 'land', W036: 'fire',
   W037: 'jump', W038: 'fire', W039: 'bounce', W040: 'end', W041: 'fire', W042: 'summon', W044: 'fire', W045: 'land', W046: 'land',
-  W048: 'burn', W050: 'fire', W051: 'loop', W052: 'end', W053: 'fire', W054: 'fire', W055: 'jump', W056: 'burst', W057: 'fire',
-  W058: 'loop', W059: 'end', W060: 'fire', W072: 'couchedThrust', W073: 'snap', W074: 'fire', W075: 'shatter', W076: 'fire',
+  W048: 'burn', W050: 'fire', W051: 'fire', W052: 'end', W053: 'fire', W054: 'fire', W055: 'jump', W056: 'burst', W057: 'fire',
+  W058: 'fire', W059: 'end', W060: 'fire', W072: 'couchedThrust', W073: 'snap', W074: 'fire', W075: 'shatter', W076: 'fire',
   W077: 'land', W078: 'fire', W079: 'pass',
 };
 /** The loops that sound all the time a weapon is carried. */
 const WEAPON_CARRIED = ['W008', 'W043', 'W047'];
 /** The statuses a hit lays, by cue (l.340 to l.346). */
-const STATUS: Record<string, string> = { W065: 'Bleed', W066: 'Burn', W067: 'Chill', W068: 'Freeze', W069: 'Shock', W071: 'Rot' };
+// The statuses by the names of `statusLaid.status` (work/CONTRACT-3-ASKS.md rev 18, W4).
+const STATUS: Record<string, string> = { W065: 'bleed', W066: 'burn', W067: 'chill', W068: 'freeze', W069: 'shock', W071: 'rot' };
 
 /** The cues that are one line each, read by hand from the row's words. `land` in a key is filled by the cue's own land. */
 const BY_HAND: Record<string, Pair[]> = {
@@ -174,7 +194,9 @@ const BY_HAND: Record<string, Pair[]> = {
   L007: [pair('enemyBeat', key(ANY, 'summon'))], L081: [pair('eliteArrived.veteran')],
   // Bosses (6.6), the rows of every boss
   B002: [pair('enemySpawned.form', 'helper')], B004: [pair('riderBumped', 'boss')], B005: [pair('bossKilled', ANY)], B006: [pair('bossWarning.dread')],
-  B007: [pair('runnerBeat', 'lastSeconds')], B008: [pair('runnerBeat', 'sprint')],
+  // The Runner's moments are moments of `bossBeat` (work/CONTRACT-3-ASKS.md rev 18, V4 folded into V3: `coins`, `gate`,
+  // `lastSeconds`, `sprint`), of whichever body the Runner is.
+  B007: [pair('bossBeat', key(ANY, 'lastSeconds'))], B008: [pair('bossBeat', key(ANY, 'sprint'))],
   // Lords (6.7), the rows of every lord
   D001: [pair('lordPhase', key(ANY, ANY))], D002: [pair('bossOpen', ANY)], D006: [pair('enemyBeat', key(ANY, 'helperRemoved'))], D007: [pair('lordKilled', ANY)],
   // Pickups (6.8)
@@ -189,7 +211,9 @@ const BY_HAND: Record<string, Pair[]> = {
   P010: [pair('pickupCollected', PICKUP.phial)], P011: [pair('freezeEnded')], P012: [pair('chestDropped', ANY)], P013: [pair('propBroken')],
   P014: [pair('itemDropped', ANY)],
   // Interface (6.9)
-  U001: [pair('app.pause')], U002: [pair('app.resume')], U003: [pair('app.notice')], U004: [pair('runnerBeat', 'escaping')], U005: [pair('runnerEscaped', ANY)],
+  // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
+  // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).
+  U001: [pair('app.pause')], U002: [pair('app.resume')], U003: [pair('app.notice')], U004: [pair('bossBeat', key(ANY, 'gate'))], U005: [pair('bossEscaped', ANY)],
   U006: [pair('revivePrompt')], U007: [pair('runBegins')], U008: [pair('app.focusMove')], U009: [pair('app.press', 'gold')], U010: [pair('app.press', 'iron')],
   U011: [pair('app.press', 'tab')], U012: [pair('app.press', 'toggleOn')], U013: [pair('app.press', 'toggleOff')], U014: [pair('app.press', 'slider')],
   U015: [pair('app.press', 'back')], U016: [pair('app.panelOpens')], U017: [pair('app.press', 'locked')], U018: [pair('app.saveFailed')], U019: [pair('app.taskDone')],
@@ -209,7 +233,7 @@ const BY_HAND: Record<string, Pair[]> = {
   // Ambience of the menus (6.11)
   A063: [pair('app.screen', 'title'), pair('app.screen', 'main')], A064: [pair('app.screen', 'upgrades')], A065: [pair('app.screen', 'stable')],
   // The warning, the fight, the ends, the menus (6.12)
-  S017: [pair('bossWarning', ANY)], S018: [pair('ringLocked', ANY)], S019: [pair('bossKilled', ANY)], S020: [pair('lordRingLocked', ANY)],
+  S017: [pair('bossWarning', ANY)], S018: [pair('ringLocked', ANY)], S019: [pair('bossKilled', ANY)], S020: [pair('ringLocked.lord', ANY)],
   S022: [pair('lordKilled', ANY)],
   // PICK (game-plan/SOUND.md l.1706: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by
   // a clear. Phase 1 (src/sound/cues.ts) paired it with fieldCleared, the field's clearing at a boss warning.
@@ -317,7 +341,7 @@ export function makePairing(): Made {
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
         const attack = name.split(/[,:]/)[0]!.trim();
-        const beat = beatOf(name.slice(attack.length));
+        const beat = BEAT_BY_HAND[id] ?? beatOf(name.slice(attack.length));
         if (beat === 'other') loose.push(id);
         out = each('attackBeat', orAny(memberBodies(id)), [attack, beat]);
       }
@@ -330,9 +354,11 @@ export function makePairing(): Made {
         out = [pair('attackBeat', key(body.id, attack!, beatOf(beatWord ?? '')))];
       } else if (body && /on death/.test(name)) out = [pair('enemyKilled.body', body.id)];
       else if (body) {
-        // A named elite's own moment that is no tell and no strike (l.572 to l.577).
-        loose.push(id);
-        out = [pair('enemyBeat', key(body.id, plain(name.split(':')[1]!.split('(')[0]!)))];
+        // A named elite's own moment that is no tell and no strike (l.572 to l.577): a beat of the body.
+        const beat = ELITE_BEAT[id];
+        if (beat === undefined) throw new Error(`${id}: "${name}" is a moment of an elite that ELITE_BEAT does not name`);
+        if (ELITE_BEAT_ASKED.includes(id)) loose.push(id);
+        out = [pair('enemyBeat', key(body.id, beat))];
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         out = [pair('attackBeat', key(ANY, name.split(',')[0]!.trim(), 'tell'))];
@@ -350,7 +376,7 @@ export function makePairing(): Made {
         if (/^the body dies/i.test(when)) out = [pair('bossKilled', card)];
         else if (/^while the body moves or rests/i.test(when) || /^rest pose/i.test(when)) out = [pair('enemySpawned.body', body.id)];
         else if (/\bOpening pose\b|^the opening\b|^opening\b/i.test(when)) out = [pair('bossOpen', card)];
-        else if (runner) out = runner[1] === 'escape' ? [pair('runnerEscaped', card)] : [pair('runnerBeat', key(card, runner[1]!))];
+        else if (runner) out = runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]!))];
         else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) out = [pair('ringLocked', card)];
         else if (/\bflinch\b/i.test(when)) out = [pair('enemyHit.body', body.id)];
         else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
@@ -378,8 +404,8 @@ export function makePairing(): Made {
         out = memberCards(id).map((card) => pair('ringLocked', card));
       } else if (/^Runner caught/.test(name)) out = [pair('chestDropped', 'war')];
       else if (/fade to ash at the boss warning/.test(name)) out = [pair('fieldCleared')];
-      else if (/^the Runner loses a fifth/.test(when)) out = [pair('runnerBeat', 'coins')];
-      else if (/^the escape bar fills/.test(when)) out = [pair('runnerBeat', 'gate')];
+      else if (/^the Runner loses a fifth/.test(when)) out = [pair('bossBeat', key(ANY, 'coins'))];
+      else if (/^the escape bar fills/.test(when)) out = [pair('bossBeat', key(ANY, 'gate'))];
       else if (/^while the (body|Skylord)/i.test(when)) out = each('enemySpawned.body', memberBodies(id));
       else {
         // A row of a family of cards: "tell of M1 Fan Volley", "strike of B1 Breaker Charge and strike of R3 ...".
@@ -401,8 +427,10 @@ export function makePairing(): Made {
       if (/^A weapon hits a lord/.test(name)) out = each('enemyHit.body', memberBodies(id));
       else if (lord?.body) {
         const what = name.slice(name.indexOf(':') + 1).trim();
-        if (/^entrance/.test(what)) out = [pair('lordWarning', lord.name)];
-        else if (/^march/.test(what)) out = [pair('enemyBeat', key(lord.body.id, 'step'))];
+        // The entrance sounds in the warning of a fight whose role is `lord` (rev 18, B7). The march is a moment of
+        // `bossBeat`, `step` (rev 19, ask 5s: the lords' owners asked; silence by the cut is keep).
+        if (/^entrance/.test(what)) out = [pair('bossWarning.lord', lord.name)];
+        else if (/^march/.test(what)) out = [pair('bossBeat', key(lord.body.id, 'step'))];
         else if (/flinch/.test(what)) out = [pair('enemyHit.body', lord.body.id)];
         else if (/^first gate/.test(what)) out = [pair('lordPhase', key(lord.name, 'first'))];
         else if (/^second gate/.test(what)) out = [pair('lordPhase', key(lord.name, 'second'))];
@@ -415,8 +443,9 @@ export function makePairing(): Made {
         if (/after the fight/.test(what)) out = [pair('lordKilled', of.name)];
         else {
           const beat = /^tell$/.test(what) ? 'tell' : /^strike$/.test(what) ? 'strike' : beatOf(when);
-          if (beat === 'other') loose.push(id);
-          out = [pair('attackBeat', key(of.body.id, heading, beat))];
+          const moment = LORD_MOMENT[id];
+          if (beat === 'other' && moment === undefined) loose.push(id);
+          out = beat === 'other' && moment !== undefined ? [pair('bossBeat', key(of.body.id, moment))] : [pair('attackBeat', key(of.body.id, heading, beat))];
         }
       }
       if (!out && /^Lord strike, .*\(fallback\)$/.test(name)) {
@@ -456,7 +485,7 @@ export function makePairing(): Made {
       else if (/war horn/.test(name)) out = [pair('bossWarning.land', code)];
       else {
         const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));
-        if (lord) out = [pair('lordRingLocked', lord.name)];
+        if (lord) out = [pair('ringLocked.lord', lord.name)];
       }
     }
 
