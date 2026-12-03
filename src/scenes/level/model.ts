@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepSeconds, ticksOf } from
 import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, WARNING_ENTRY, WIND_UP_FORMS,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, WARNING_ENTRY, WIND_UP_FORMS, RING_GOING,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -181,6 +181,8 @@ export class SceneModel {
   /** Each living elite's place at the last tick, by his id; and the elites going off (eliteGoing). */
   private readonly elitePlace = new Map<number, ElitePlace>();
   private goings: Going[] = [];
+  /** The elites going off that the last list shows, in its order: each has a cue among the scene's marks. */
+  private readonly goingShown: Going[] = [];
   private readonly goingBy = eliteGoing();
   private readonly goingLasts = ticksOf(this.goingBy.lastS);
   private readonly pool: DrawItem[] = [];
@@ -925,12 +927,14 @@ export class SceneModel {
     // between his place of the tick before and his place of this one.
     // One whose way is done in this picture (his middle a body's width past the edge, and past what a shake
     // can bring in) is not listed.
+    this.goingShown.length = 0;
     for (const g of this.goings) {
       const x = lerp(g.px, g.x, a);
       const y = lerp(g.py, g.y, a);
       const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
       if (past >= 2 * g.radius + reach - GOING.slackL) continue;
       if (!seen(x, y, g.radius)) continue;
+      this.goingShown.push(g);
       const it = this.item('enemy', g.id, x, y, g.radius);
       it.look = bodyLook(g.body).id;
       it.form = g.form;
@@ -1115,6 +1119,23 @@ export class SceneModel {
       it.endAt = seen.tick;
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+    }
+
+    // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
+    // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
+    // the share of his going that is spent, between two ticks too.
+    // PICK (game-plan/ENEMIES-elites.md l.19, "withdraws cleanly off the nearest edge with a gold departure
+    // cue", names no layer for the cue): it lies where its kind lies, among the scene's own marks, over the
+    // bodies, the knight, the shots and the weapons' shapes, under the marks that began in play and the
+    // numbers; in the order the elites were taken off.
+    for (const g of this.goingShown) {
+      const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
+      it.look = RING_GOING;
+      it.form = g.form;
+      it.facing = g.facing;
+      it.angle = Math.atan2(g.dy, g.dx);
+      const span = g.end - g.born;
+      it.t = span > 0 ? clamp01((now + a - g.born) / span) : 1;
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.

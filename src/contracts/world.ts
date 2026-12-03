@@ -84,6 +84,12 @@ export interface WorldItem {
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
    * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
    * (as enemy). rider, arena, chest, shot, trace, number: ''.
+   * ring, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's warning, an
+   * item of its own for as long as his body is listed with `leaving`, among the scene's own marks (over the
+   * bodies, the knight, the shots and the weapons' shapes): `id` the elite's, `form` his form (elite,
+   * namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he goes,
+   * `facing` his, `t` the share of his going that is spent (0 at the tick he was taken off, towards 1 at the
+   * warning's end), `flags` 0. The scene lays nothing of the cue over a painted body.
    */
   readonly look: string;
   /**

@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -336,20 +336,26 @@ function enemySlow(it: DrawItem, s: PartSink, a: number): void {
 }
 
 /**
- * The marks laid on a body: a gold carrier's dot, the stun mark and the going's cue. The health mark is an
- * item of its own (the row `health`, kit/REQUESTS.md R38).
+ * The marks laid on a body: a gold carrier's dot and the stun mark. The health mark is an item of its own
+ * (the row `health`, kit/REQUESTS.md R38), and so is the cue of an elite's going (the row `ring`, the look
+ * `going`, R36).
  */
 function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
   const r = it.size;
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
-  if (it.flags & FLAG.leaving) {
-    // An elite going off at a boss's warning: the gold cue of his going, two points ahead of him the way
-    // he goes (the form's own gold, never a danger's red).
-    const ahead = r * RATIO.formRing;
-    for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
-      s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, a);
-    }
+}
+
+/**
+ * The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`, R36): two points
+ * ahead of him the way he goes (the form's own gold, never a danger's red). `size` is his radius, `angle`
+ * his way.
+ */
+function goingCue(it: DrawItem, s: PartSink): void {
+  const r = it.size;
+  const ahead = r * RATIO.formRing;
+  for (const step of [RATIO.leavingNear, RATIO.leavingFar]) {
+    s.add('tri', it.x + Math.cos(it.angle) * ahead * step, it.y + Math.sin(it.angle) * ahead * step, r * RATIO.leavingPoint, r * RATIO.leavingPoint, it.angle, COLOUR.elite, 1);
   }
 }
 
@@ -368,8 +374,8 @@ function health(it: DrawItem, s: PartSink): void {
 
 /**
  * Over a painted body (the picture seam): the painter lays the shadow, the body, the form's mark and the hit
- * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), the health
- * mark and the going's cue, so that no sign is lost by a painted body.
+ * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), so that
+ * no sign is lost by a painted body. The health mark and the going's cue are items of their own.
  */
 function enemyOver(it: DrawItem, s: PartSink): void {
   // No mark of the scene's over a dead body (src/contracts/world.ts, WorldItem.deadAt).
@@ -840,6 +846,7 @@ function burst(it: DrawItem, s: PartSink): void {
 }
 
 function ring(it: DrawItem, s: PartSink): void {
+  if (it.look === RING_GOING) return goingCue(it, s);
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
   const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
@@ -894,7 +901,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   chest: { standIns: ['level.chest'], parts: chest },
   enemy: {
     standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
-    over: { standIns: ['level.enemy.flash', 'level.elite.going'], parts: enemyOver },
+    over: { standIns: ['level.enemy.flash'], parts: enemyOver },
   },
   health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
@@ -904,7 +911,8 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   trace: { standIns: ['level.weapon.trace'], parts: trace },
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
-  ring: { standIns: ['level.ring'], parts: ring },
+  // The cue of an elite's going is a look of this row (R36): its stand-in is the going's own.
+  ring: { standIns: ['level.ring', 'level.elite.going'], parts: ring },
   number: { standIns: ['level.number'], parts: number },
 };
 
@@ -1017,6 +1025,12 @@ export function standInIdsLeft(): Set<string> {
       GROUND_LOOKS.forEach((look, i) => {
         if (!lookFor(kind, look, '')) left.add(row.standIns[i]!);
       });
+      continue;
+    }
+    if (kind === 'ring') {
+      // The going's cue is one look of this row, with the elites' forms: its id goes when each has a painter.
+      if (!wholeKindPainted(kind)) left.add(row.standIns[0]!);
+      if (!ELITE_FORMS.every((form) => lookFor(kind, RING_GOING, form))) left.add(row.standIns[1]!);
       continue;
     }
     const ids = wholeKindPainted(kind) ? (row.over ? row.over.standIns : []) : row.standIns;

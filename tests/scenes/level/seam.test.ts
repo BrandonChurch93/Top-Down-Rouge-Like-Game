@@ -112,7 +112,7 @@ describe('the picture seam of a level\'s scene', () => {
     }
   });
 
-  it('keeps over a painted body the status marks and the going\'s cue, and nothing else: the health mark is a row of its own', () => {
+  it('keeps over a painted body the status marks, and nothing else: the health mark and the going\'s cue are rows of their own', () => {
     paint('enemy', ANY, ANY, () => {});
     const lay = (over: Partial<DrawItem>): ReturnType<typeof recorder> => {
       const rec = recorder();
@@ -129,8 +129,8 @@ describe('the picture seam of a level\'s scene', () => {
     expect(lay({ flags: FLAG.slowed }).parts.map((p) => p.shape)).toEqual(['edgeThin']);
     expect(lay({ flags: FLAG.stunned }).parts.map((p) => p.shape)).toEqual(['dash']);
     expect(lay({ flags: FLAG.carriesGold }).parts.map((p) => p.shape)).toEqual(['disc']);
-    // An elite going off: the cue's two points and no health mark.
-    expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts.map((p) => p.shape)).toEqual(['tri', 'tri']);
+    // An elite going off: no health mark, and no cue over his body (R36: the cue is an item of the row `ring`).
+    expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts).toEqual([]);
     // The hit flash is the painter's: the scene lays nothing for it.
     expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
     // The bits a painter reads are the scene's own: every bit src/world/ names is the scene's bit of that

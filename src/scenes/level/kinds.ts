@@ -31,7 +31,7 @@ export const FLAG = {
   set: 128,
   /** The rider at zero health or under. */
   down: 256,
-  /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
+  /** An elite going off at a boss's warning (eliteGoing): no health mark; the gold cue of his going is an item of its own (RING_GOING). */
   leaving: 1024,
   /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
   veteran: 2048,
@@ -467,6 +467,12 @@ export const CHEST_SOURCES = ['elite', 'boss', 'war'] as const;
 /** What a ring of the scene's own marks. */
 export const RING_LOOKS = ['pickup', 'gem', 'riderHit', 'heal', 'level', 'chest', 'revive'] as const;
 export type RingLook = (typeof RING_LOOKS)[number];
+
+/**
+ * The look, on the kind `ring`, of the gold cue of an elite going off at a boss's warning (kit/REQUESTS.md
+ * R36): an item of its own, so that a painter can take it. Its forms are the elites' (ELITE_FORMS).
+ */
+export const RING_GOING = 'going';
 
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
