@@ -121,10 +121,10 @@ function ironThurible(code: string, heading: string): LordCard {
       if (!h) return;
       h.phase = 'live';
       // PICK (l.489 "A 0.6 L diameter hit area follows the censer ball across the fan" names no path of the
-      // ball inside the fan; l.32 "Every card marks its exact reachable danger", and the mark is the whole
+      // ball inside the fan; l.31 "Every card marks its exact reachable danger", and the mark is the whole
       // fan; l.492 "keep out of the filled fan"): the hit area is a wedge of the fan from his foot to its
       // reach, 0.6 L of arc at the fan's rim (as A6's own head is written, l.533 "a 13 degree wedge (0.7 L
-      // of arc at the 3.1 L rim)"), which crosses the fan from edge to edge at a steady pace.
+      // of arc at the 3.1 L rim ...)"), which crosses the fan from edge to edge at a steady pace.
       // PICK (l.491 "censer contact at near edge" names no side): from his left to his right as he faces the
       // locked rider, which is with the state's growing angle, as W2's hook and F1's beam cross.
       const share = of > 1 ? t / (of - 1) : 1;
@@ -379,7 +379,7 @@ function lastDraught(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
       const p = c.state.rider.pos;
-      // PICK (l.541 names the angle between the two axes and not where they point; l.29 "Sample the rider's
+      // PICK (l.541 names the angle between the two axes and not where they point; l.28 "Sample the rider's
       // ground point"): the first funnel's axis is the rider's bearing from the arena's middle (the lord's
       // locked aim turned about when he stands on it), the second lies 125 degrees on with the state's
       // growing angle; "Rotate as one pair to a legal fit": the second to the other side next, then the pair turned

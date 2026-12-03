@@ -8,6 +8,7 @@
 // see ELITE_WAITS. Each card is built as far as today's four shapes and a `once` hazard carry it.
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber } from '../../../data/index';
+import type { SettingName } from '../../../data/index';
 import type { DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
@@ -208,6 +209,39 @@ export interface Spill {
 }
 
 /**
+ * The slow patch a card leaves on the ground (the Briar Snag of l.111, the Hex-Cross Root Glyph of l.143): a
+ * thing that never hurts and slows the rider while his centre is inside it (CONTRACT 3, H5; ENEMIES-
+ * behaviours.md l.537 to l.545). Lengths in L, times in ticks.
+ */
+export interface Patch {
+  /** The body's own moment sent on the tick the patch is laid (CONTRACT 3, V2: 'snag', 'glyph'). */
+  beat: 'snag' | 'glyph';
+  /** The name its cap counts under and its warning sounds under: the land's rule, or the elite's own thing. */
+  of: string;
+  /** The land's rule it is, whose warning it sounds (SOUND.md, A055); false for a thing of the elite's own. */
+  rule: boolean;
+  /**
+   * Where and when it is attempted: 'stop', at the body's feet once the card's last strike is done (l.111,
+   * "at the final completed lunge stop"); 'cross', where the two shots of the card's first cast cross, as
+   * that strike begins (l.143, "at the exact crossing point where both bolts intersect").
+   */
+  at: 'stop' | 'cross';
+  r: number;
+  tell: number;
+  live: number;
+  /** The ticks after its end before its footprint may hold another (`LandRule.SiteRest`). */
+  rest: number;
+  cap: number;
+  capLater: number;
+  laterFrom: number;
+  /** The way round it: the least gap to a solid or another patch, and to a damage shape. */
+  toSolid: number;
+  toDamage: number;
+  /** The setting that holds the share of his speed the rider keeps inside it. */
+  share: SettingName;
+}
+
+/**
  * The Sand Ridge a card attempts once its last strike is done (l.243, l.254; ENEMIES-behaviours.md l.560 to
  * l.566): a solid for a time, across the locked bearing. Lengths in L, times in ticks.
  */
@@ -267,6 +301,7 @@ export interface Card {
   spill: Spill | null;
   death: Death | null;
   ridge: Ridge | null;
+  patch: Patch | null;
   /** The plan's name of the veteran trim this card plays (l.24), on a veteran's card; null on a plain elite's and on a card that bears none. */
   trim: string | null;
 }
@@ -399,6 +434,7 @@ interface CardInit {
   spill?: Spill;
   death?: Death;
   ridge?: Ridge;
+  patch?: Patch;
   trim?: string;
 }
 
@@ -418,9 +454,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, trim: c.trim ?? null,
     });
   };
+  /**
+   * A slow patch by its card's own names: `k` is the word the card's keys begin with ('snag', 'glyph') and
+   * `size` the key of its width. Both cards name the one setting of its slow (l.111, l.143).
+   */
+  const patchOf = (h: string, k: string, size: string, beat: Patch['beat'], of: string, rule: boolean, at: Patch['at']): Patch => ({
+    beat, of, rule, at, r: eliteNumber(h, size) / 2, tell: ticks(eliteNumber(h, `${k}Tell_s`)), live: ticks(eliteNumber(h, `${k}Live_s`)),
+    rest: ticks(eliteNumber(h, `${k}SiteRest_s`)), cap: eliteNumber(h, `${k}Cap`), capLater: eliteNumber(h, `${k}CapLater`), laterFrom: eliteNumber(h, `${k}CapLaterFromLevel`),
+    toSolid: eliteNumber(h, `${k}ToSolid_L`), toDamage: eliteNumber(h, `${k}ToDamage_L`), share: 'BriarSpeedShare',
+  });
   /** The trim a card bears, on a veteran's card alone. */
   const trimOf = (h: string): Trim | null => (veteran ? eliteTrimOf(h) : null);
   /** The class a trim's Changes name; throws where a trim that needs one names none. */
@@ -592,8 +637,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       })],
     }] : [];
     add({
-      heading: h, line: 106, form: 'rush', forms: 'rush x3, linked', rest: ticks(n('pivot_s')), ...(t ? { trim: t.name } : {}),
-      waits: ['the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3', 'the EscapeGap check before each lunge (l.108)', TRIM_WAY_OUT],
+      heading: h, line: 106, form: 'rush', forms: 'rush x3, linked + Briar Snag', rest: ticks(n('pivot_s')), ...(t ? { trim: t.name } : {}),
+      waits: ['the snag\'s fade (ENEMIES-behaviours.md l.543): the scene\'s, a hazard holds no phase after live', 'the EscapeGap check before each lunge (l.108)', TRIM_WAY_OUT],
+      // "Attempts one exact LA2 Briar Snags warned neutral amber root patch" (l.111): the land's rule, by its name.
+      patch: patchOf(h, 'snag', 'snagDiameter_L', 'snag', 'Briar Snags', true, 'stop'),
       acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s'), ...fourth],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
@@ -628,8 +675,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: trimCls(h, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(n('travel_s')), make: wand(side, t.n('trimOriginSide_L')) })),
     }] : [];
     add({
-      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging', ...(t ? { trim: t.name } : {}),
-      waits: ['the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3', TRIM_WAY_OUT],
+      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging + Hex-Cross Root Glyph', ...(t ? { trim: t.name } : {}),
+      waits: ['the glyph\'s fade (glyphFade_s, l.143): the scene\'s, a hazard holds no phase after live', TRIM_WAY_OUT],
+      // "One separately named elite-only Hex-Cross Root Glyph" (l.143): its own name and its own cap.
+      // PICK (l.143 "distinct crossed-X ... root glyph ... 0.90 L across" gives one size and no width of an
+      // arm; ENEMIES-behaviours.md l.542 "acts when the rider's ground pivot is inside the painted shape"): the
+      // glyph slows inside the circle 0.90 L across that holds its X. To undo: the shape in play.ts `seedPatch`.
+      patch: patchOf(h, 'glyph', 'glyphAcross_L', 'glyph', 'Hex-Cross Root Glyph', false, 'cross'),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side, n('side_L')) })),
@@ -751,7 +803,6 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 7. Obsidian Scarab-Guard (l.230).
   {
     const RIDGE_WAITS = [
-      'the Sand Ridge is solid once the field holds raise (CONTRACT 3, S1; the rider and field owner\'s rev B BARRIERS); until then its bracket alone',
       'the cap of one on Levels 1 to 3 (l.243: no key names it)', 'the whole route round the ridge and the doorways (ENEMIES-behaviours.md l.562, l.564)',
     ];
     const ridgeOf = (card: string, tip: number | null): Ridge => ({

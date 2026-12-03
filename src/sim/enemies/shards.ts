@@ -1,9 +1,181 @@
-// Shatter Shards, LA5 Flanker, Skirmisher and Sapper (game-plan/ENEMIES-behaviours.md l.570 to l.579): NOT BUILT. This file is the rule's own, written by its
-// builder (the lords builder); the module's list (rules.ts) holds it, and calls what it names of LandRule (frame.ts).
-import type { LandRule } from './frame';
-import { cardOf } from './reads';
+// Shatter Shards, the land rule of LA5 (ENEMIES-behaviours.md l.570 to l.579; the table of l.512; the cap of
+// l.530; the shared placement of l.519; the caps of l.524). Three thin lines from the point where a carrier's
+// attack ended, then three small disks thrown along them: one Graze for the cast.
+// The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
+// rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, the
+// three rays, their flight.
+import { firstHit, solidsOf } from '../contract/index';
+import type { Barrier, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
+import { cos, hypot, sin } from '../../core/math';
+import { enemyCardNumber } from '../../data/index';
+import { measure, radians } from './bodies';
+import type { Host, LandRule, RuleEnd } from './frame';
+import { carries, inView, layRule } from './landrule';
+import { cardOf, classOf } from './reads';
 
-const CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
+const SHARDS = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
+/** The rule's name, as its hazards carry it in `attack` and in `own.rule`. */
+export const SHARD_RULE = SHARDS.split(',')[0]!.trim();
+/** The word a shard's ray carries in Hazard.own.hand. */
+export const RAY = 'shards.ray';
+/** The bodies that carry Shatter Shards (l.512, the land rule table; l.572). */
+export const SHARD_CARRIERS: readonly string[] = ['Snow Stalker', 'Rime Javelineer', 'Shatter Wisp'];
+/**
+ * The three rays by the side they lean to, as a share of the card's angle: the parent bearing, then "35
+ * degrees to either side" (l.573). The centre is first: it is the cast's first hazard where the three are of
+ * one length.
+ */
+const SIDES: readonly number[] = [0, -1, 1];
 
-/** The rule as the module's list holds it: its name, read off its card's heading, and no call yet. */
-export const shards: LandRule = { rule: cardOf(CARD).heading.split(',')[0]!.trim() };
+/** True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579). */
+export const carriesShards = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SHARD_CARRIERS);
+
+/** The nth measure of a unit in a field of the card. */
+function read(field: string, unit: string, n: number): number {
+  const v = measure(cardOf(SHARDS), field, unit, n);
+  if (v === null) throw new Error(`The card "${SHARDS}" holds no ${unit} measure ${n} in its field ${field}`);
+  return v;
+}
+
+/**
+ * The card's measures: the tell in seconds and the angle of a side ray in radians (l.573); the disk's radius,
+ * the reach in L and the time of the flight in seconds (l.575: "three 0.18 L disks straight along their own
+ * lines, up to 2.30 L over 0.50 s").
+ */
+export function shardMeasures(): { tell: number; side: number; radius: number; reach: number; flight: number } {
+  return {
+    tell: enemyCardNumber(SHARDS, 'Tell', 'time_s'),
+    side: radians(read('Tell', 'degree', 0)),
+    radius: read('Strike', 'L', 0) / 2,
+    reach: enemyCardNumber(SHARDS, 'Strike', 'to_L'),
+    flight: enemyCardNumber(SHARDS, 'Strike', 'over_s'),
+  };
+}
+
+/**
+ * What ends a shard (l.575, "clipped individually by solid terrain"; ENEMIES-elites.md l.20, "danger marks
+ * and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at
+ * field pillars"; BALANCE-feel.md l.326, the props "never block shots, danger marks"): the solids of the
+ * class 'wall' and a barrier that says it stops shots.
+ */
+function stoppers(state: State): Solid[] {
+  return solidsOf(state).filter((s) => s.class === 'wall' || (s.class === 'barrier' && (s as Barrier).stopsShots === true));
+}
+
+/**
+ * How far a ray of `reach` L from `at` along the unit `dir` is open.
+ * PICK (l.575 names the clip and no test of it; the elites' rule of the same clip, elites/play.ts `openTo`):
+ * a ray ends where its centre line first meets what stops it, so a ray beside a wall is not cut by its own
+ * width. To undo: hand the disk's radius to firstHit.
+ */
+function openTo(solids: readonly Solid[], at: Vec, dir: Vec, reach: number): number {
+  if (solids.length === 0) return reach;
+  const hit = firstHit(solids, at.x, at.y, at.x + dir.x * reach, at.y + dir.y * reach);
+  return hit ? reach * hit.t : reach;
+}
+
+/** A number with no minus zero (the engine-math ruling: the sign of a zero is never read, so none is kept). */
+const plain = (v: number): number => v + 0;
+
+/** The stretch from `a` L to `b` L of the line from `at` along the unit `dir`, as the capsule a hazard carries. */
+function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): Hazard['shape'] {
+  return { kind: 'capsule', x0: plain(at.x + dir.x * a), y0: plain(at.y + dir.y * a), x1: plain(at.x + dir.x * b), y1: plain(at.y + dir.y * b), r };
+}
+
+/**
+ * The cast (l.572 to l.577): from the fixed point, three rays in their tell, "facing parent bearing and 35
+ * degrees to either side"; at the tell's end each throws its disk along its own line.
+ *  - "off-screen terminals make no shards": the point with the disk's radius, by the frame's inView.
+ *  - "clipped individually by solid terrain": each ray is cut where it first meets a wall (stoppers, openTo).
+ *    PICK (l.519, "Never slide a locked mark"; l.575, "A shard can only hurt while travelling within its
+ *    warned line"): the cut is read once, at the lock; what is raised after it cuts nothing. To undo: read
+ *    openTo again in `tick`.
+ *    PICK (l.572, "If all indicated ray paths do not fit safely, use the plain endpoint effect"): a ray cut to
+ *    no length is not laid and the others are; with none left, or when the frame refuses the cast (the cap,
+ *    the site, the land's place, the way out: of all the rays laid, as one), the plain endpoint. To undo: the
+ *    filter below.
+ *  - one instance, one place, one Graze (l.524, "A cast with multiple rays ... counts as one instance";
+ *    l.575, "Graze once for the group, not once per shard"): the frame counts the first ray alone; the three
+ *    share one group. The first is the longest (the centre where they are equal), so that the place it holds
+ *    is held "to the last possible harmful hit" (l.519).
+ *  - "the extra projectiles survive its death once released" (l.577); l.517, "not merely because their source
+ *    gets hit". PICK (l.577 says "once released" and names no rule for a source that dies in the shards'
+ *    tell; a Shatter Wisp is dead from its blast, so its three stand their whole tell with no source): the
+ *    rays stay from their first tick, whatever becomes of the body, for all three carriers alike. To undo:
+ *    `stays` below.
+ *  - "No residue damage"; the dust of the recovery (l.577) is the picture's alone.
+ */
+function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Vec): Hazard[] | null {
+  const m = shardMeasures();
+  if (!inView(state, at, m.radius)) return null;
+  const far = hypot(bearing.x, bearing.y);
+  if (!(far > 0)) return null;
+  const tick = state.clock.tick;
+  const liveAt = tick + ctx.ticks(m.tell);
+  const steps = ctx.ticks(m.flight);
+  const step = m.reach / steps;
+  const cls = classOf(SHARDS);
+  const solids = stoppers(state);
+  const rays = SIDES.map((side) => {
+    const turn = side * m.side;
+    const dir = { x: plain((bearing.x * cos(turn) - bearing.y * sin(turn)) / far), y: plain((bearing.x * sin(turn) + bearing.y * cos(turn)) / far) };
+    return { dir, len: openTo(solids, at, dir, m.reach) };
+  }).filter((ray) => ray.len > 0);
+  // The longest first; the sort keeps the order of equals (the centre, then the sides).
+  rays.sort((a, b) => b.len - a.len);
+  if (rays.length === 0) return null;
+  const inits = rays.map(({ dir, len }): Omit<Hazard, 'id'> => {
+    // The disk's last step ends at the ray's end: as many steps as reach it, the whole flight for a whole ray.
+    const flown = len < m.reach ? Math.min(steps, Math.ceil(len / step)) : steps;
+    const line = stretch(at, dir, 0, len, m.radius);
+    return {
+      ownerId: e.id, owner: 'enemies', attack: SHARD_RULE, class: cls, phase: 'tell',
+      shape: line, liveAt, endAt: liveAt + flown, once: true, raw: host.raw(cls), card: SHARDS, tellAt: tick,
+      mark: { kind: 'boltLine', shape: { ...line }, from: tick },
+      own: { hand: RAY, rule: SHARD_RULE, stays: true, ox: plain(at.x), oy: plain(at.y), ux: dir.x, uy: dir.y, step, len, r: m.radius },
+    };
+  });
+  const laid = layRule(state, ctx, host, e, 'LandRule.ShatterShardsCap', inits);
+  if (!laid || laid.length === 0) return null;
+  const group = laid[0]!.id;
+  for (const h of laid) h.group = group;
+  return laid;
+}
+
+export const shards: LandRule = {
+  rule: SHARD_RULE,
+
+  /**
+   * A carrier's attack ended (l.572): the cast from its endpoint, along the parent's bearing. The module
+   * tells an end once for a completed attack (the last movement of a pair, the centre shot of a fan, a live
+   * blast) and none for a Dead Fuse, a shot whose shooter fell or a body gone in its strike.
+   * PICK (l.572, "At Snow Stalker's final Cut-in stop"; "cancelled moves ... make no shards"): a rush that a
+   * solid or a root stopped short (`end.blocked`) came to its stop and was not cancelled: it casts from the
+   * stopped feet, and a ray into the wall it stopped at is cut as any other. To undo: return on end.blocked.
+   */
+  ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
+    if (carriesShards(ctx, e)) cast(state, ctx, host, e, end.at, end.dir);
+  },
+
+  /**
+   * The disks in flight: each a capsule from where it was to where it is (the swept test), from the tick the
+   * tell ends; its first step is flown on that tick, so that its last ends at the ray's end (as a bolt's,
+   * skirmisher.ts). Where a disk is follows from the clock alone: nothing is kept from tick to tick. Before
+   * its release a ray is its whole line, which is its warning and what the way out was asked of.
+   */
+  tick(state: State): void {
+    const tick = state.clock.tick;
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== RAY || h.phase === 'spent' || tick < h.liveAt || tick >= h.endAt) continue;
+      const step = h.own['step'] as number;
+      const len = h.own['len'] as number;
+      const flown = tick - h.liveAt;
+      const from = Math.min(flown * step, len);
+      const to = Math.min((flown + 1) * step, len);
+      const at = { x: h.own['ox'] as number, y: h.own['oy'] as number };
+      const dir = { x: h.own['ux'] as number, y: h.own['uy'] as number };
+      h.shape = stretch(at, dir, from, to, h.own['r'] as number);
+      h.prev = { x: plain(at.x + dir.x * from), y: plain(at.y + dir.y * from) };
+    }
+  },
+};

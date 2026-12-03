@@ -1,0 +1,223 @@
+{
+ "screen": "Mount won, war_wolf_not_approved",
+ "screen_id": "UI81",
+ "shape": "sideways_phone",
+ "proposals": [
+  "STAND-IN: the scene is drawn from art that exists: the land's painting, the placeholder's wash over it, and the mount's own picture. The eight reveal paintings are owed (the mount in its lord's land, lit by a low sun).",
+  "P2C-161 (b), P2C-170 (b) (2): the library's local dim under the box (`w.local_dim`) is marked `bleed` and is smaller than the screen; it goes with the box, the page's one block.",
+  "P2C-161 (b), P2C-170 (b) (2): the head's seal and sprigs are marked `bleed` by the library (they rise over the top edge of the head's plate or panel); they lie inside the design box and go with the page's one block.",
+  "The name is a head (SHARED N6): `display` by fit on one line, one step for all eight mounts, never above the title's step. Why: the reveal looks the same whichever mount is won."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "scene: land painting LA2",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "picture": "art/cache/LA2_2560.webp",
+   "fit": "cover",
+   "bleed": true,
+   "note": "STAND-IN: the land's painting, until the reveal painting of this mount lands (K)"
+  },
+  {
+   "name": "PLACEHOLDER reveal painting owed: War Wolf in its lord's land",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount art mount_war_wolf",
+   "box": [
+    59.0,
+    80.5,
+    414.0,
+    288.5
+   ],
+   "picture": "art/cache/mount_war_wolf.webp",
+   "fit": "contain",
+   "note": "STAND-IN: the mount's own picture marks the room the painted mount keeps"
+  },
+  {
+   "name": "local dim",
+   "box": [
+    381.0,
+    31.0,
+    514.0,
+    336.0
+   ],
+   "fill": "radial-gradient(closest-side, rgba(0,0,0,.6) 55%, rgba(0,0,0,0))",
+   "bleed": true
+  },
+  {
+   "name": "reveal panel",
+   "box": [
+    483.0,
+    107.5,
+    310.0,
+    183.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "reveal panel head crest",
+     "box": [
+      73.5,
+      -17.0,
+      163.0,
+      43.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "reveal panel head crest sprig left",
+       "box": [
+        0.0,
+        24.0,
+        67.5,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "reveal panel head crest sprig right",
+       "box": [
+        95.5,
+        24.0,
+        67.5,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "reveal panel head crest seal",
+       "box": [
+        60.0,
+        0.0,
+        43.0,
+        43.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "reveal panel head crest seal star",
+         "box": [
+          11.5,
+          10.5,
+          20.5,
+          21.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "reveal panel head word",
+     "box": [
+      44.0,
+      32.5,
+      222.0,
+      34.0
+     ],
+     "style": "title",
+     "size": 34.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.mount_won.title"
+    },
+    {
+     "name": "reveal panel head rule",
+     "box": [
+      75.0,
+      60.5,
+      160.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "reveal panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "reveal panel head rule right",
+       "box": [
+        88.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "reveal panel head rule diamond",
+       "box": [
+        76.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mount name word",
+   "box": [
+    504.0,
+    182.0,
+    268.0,
+    29.5
+   ],
+   "style": "title",
+   "size": 29.5,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.mount_won.name",
+   "vars": {
+    "mount_caps": "WAR WOLF"
+   }
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    502.0,
+    219.5,
+    272.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "menu.mount_won.continue"
+  }
+ ]
+}

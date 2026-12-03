@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { planTable, pricePerRankWeights, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { BUY, KINDS, MOMENT, REFUND, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
+import { BUILT, BUY, KINDS, MOMENT, NONE_BOUGHT, OWN, REFUND, ownOf, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView, Form } from '../../../src/ui/binders/upgrades';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
@@ -19,7 +19,10 @@ import { pressable, unanswered } from './g2-kit';
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;
 const FOLDER = new URL('../../../src/ui/layouts/upgrades/', import.meta.url);
-const FILES = readdirSync(FOLDER).filter((f) => f.endsWith('.json'));
+/** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
+const FILES = readdirSync(FOLDER).filter((f) => f.endsWith('.json') && !f.includes(BUILT));
+const LAID = new URL('../../../pipeline/compose/layouts/upgrades/', import.meta.url);
+const laid = (moment: string): { name: string; file: LayoutFile }[] => readdirSync(LAID).filter((f) => f.endsWith('.json') && NAME.exec(f)?.[1] === moment).map((name) => ({ name, file: JSON.parse(readFileSync(new URL(name, LAID), 'utf8')) as LayoutFile }));
 const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);
 const MOMENTS = [...new Set(FILES.map((f) => NAME.exec(f)![1]!))];
 const layout = (file: string): LayoutFile => JSON.parse(readFileSync(new URL(file, FOLDER), 'utf8')) as LayoutFile;
@@ -98,6 +101,70 @@ describe('the binder of Upgrades', () => {
       }
       expect(MOMENT[formOf(view)], name).toBe(MOMENT[formOf(viewOn(layout(name.replace(moment, momentOf(view))).elements))]);
     }
+  });
+
+  it('a rank the wallet pays with nothing bought: the moment whose dead REFUND says why; with anything bought, or another form, the form\'s own', () => {
+    const isReason = (el: LayoutElement): boolean => el.text_key === `${KEY}refund_none`;
+    const files = filesOf(NONE_BOUGHT);
+    expect(files.length).toBeGreaterThan([].length);
+    expect(files.some((f) => find(f.file.elements, isReason) !== null)).toBe(true);
+    for (const form of Object.keys(MOMENT) as Form[]) for (const { name, file } of filesOf(MOMENT[form])) expect(find(file.elements, isReason), name).toBeNull();
+    for (const { name, file } of files) {
+      const view = viewOn(file.elements);
+      expect(spent(view), name).toBe([].length);
+      expect(formOf(view), name).toBe('buy');
+      expect(momentOf(view), name).toBe(NONE_BOUGHT);
+      const out = shown(file, view);
+      expect(find(out, (el) => el.role === 'secondary')!.state, name).toBeDefined();
+      for (const el of each(out)) if (isReason(el)) expect(el.hidden, name).not.toBe(true);
+      // Anything bought: the reason goes, REFUND lives, and the view asks for its form's own moment.
+      const kind = KINDS[[].length]!.id;
+      const bought: ForgeView = { ...view, ranks: { ...view.ranks, [kind]: [kind].length } };
+      expect(momentOf({ ...bought, selected: kind, gold: priceOf(bought, kind)! })).toBe(MOMENT.buy);
+      const after = shown(file, bought);
+      expect(find(after, (el) => el.role === 'secondary')!.state, name).toBeUndefined();
+      for (const el of each(after)) if (isReason(el)) expect(el.hidden, name).toBe(true);
+    }
+  });
+
+  it('the build\'s own moments (not approved): each is laid in every window, shows the state it is named for, and is named only where the screen holds it', () => {
+    const held = Object.values(OWN);
+    for (const moment of held) {
+      expect(moment.endsWith(BUILT)).toBe(true);
+      expect(MOMENTS).not.toContain(moment);
+      const files = laid(moment);
+      expect(files.map((f) => f.name).sort(), moment).toEqual(FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => `${moment}_${family}${size}.json`)).sort());
+      for (const { name, file } of files) {
+        const view = viewOn(file.elements);
+        expect(ownOf(view), name).toBe(moment);
+        expect(momentOf(view, held), name).toBe(moment);
+        // Where the screen does not hold it, the planning's moment of the form.
+        expect(MOMENTS, name).toContain(momentOf(view));
+        expect(momentOf(view, held.filter((m) => m !== moment)), name).toBe(momentOf(view));
+        // The binder leaves the file saying what it was composed to say.
+        const out = shown(file, view);
+        expect(sayings(uncontrolled(out)), name).toEqual(sayings(uncontrolled(file.elements)));
+        const buy = find(out, (el) => el.role === 'primary'), refund = find(out, (el) => el.role === 'secondary')!;
+        const none = spent(view) === [].length;
+        expect(refund.state === undefined, name).toBe(!none);
+        for (const el of each(out)) if (el.text_key === `${KEY}refund_none`) expect(el.hidden, name).not.toBe(true);
+        if (moment === OWN.owned) {
+          // Owned: no plate to buy on, the word Owned in its place.
+          expect(priceOf(view, view.selected), name).toBeNull();
+          expect(buy, name).toBeNull();
+          expect([...each(out)].some((el) => el.text_key === `${KEY}owned` && !rowsOf(out).some((r) => [...each(kids(r.row))].includes(el))), name).toBe(true);
+          expect(road.press(view, BUY), name).toBeNull();
+        } else {
+          expect(none, name).toBe(true);
+          expect(buy!.state, name).toBeDefined();
+          expect(formOf(view), name).toBe(moment === OWN.single ? 'single' : 'short');
+        }
+      }
+    }
+    // The reason of the dead REFUND stands in some window of each of the two moments of nothing bought.
+    for (const moment of [OWN.single, OWN.short]) expect(laid(moment).some((f) => find(f.file.elements, (el) => el.text_key === `${KEY}refund_none`) !== null), moment).toBe(true);
+    // No other state asks for one of them.
+    for (const { name, file } of every()) { const view = viewOn(file.elements); if (ownOf(view) === null) expect(momentOf(view, held), name).toBe(momentOf(view)); }
   });
 
   it('the moment of each form of the detail card shows that form: a rank the wallet pays, one it cannot, a maxed kind, a single', () => {
