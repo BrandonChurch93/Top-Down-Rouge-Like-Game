@@ -1,0 +1,71 @@
+{
+  "bossTimes": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
+    "line": 926,
+    "rows": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Levels 1 and 2 (two bosses)",
+        "line": 315
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Levels 3 to 9 (three bosses)",
+        "line": 316
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Level 10 (lord)",
+        "line": 317
+      }
+    ]
+  },
+  "cardWeights": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
+    "line": 999
+  },
+  "eliteTimes": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
+    "line": 927,
+    "rows": [
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Levels 1 and 2 (two bosses)",
+        "line": 315
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Levels 3 to 9 (three bosses)",
+        "line": 316
+      },
+      {
+        "file": "game-plan/BALANCE.md",
+        "label": "Level 10 (lord)",
+        "line": 317
+      }
+    ]
+  },
+  "frameStallPause": {
+    "file": "game-plan/BALANCE-feel.md",
+    "how": "the measure in code marks right after the words \"Any single frame stall longer than\"; no setting holds it",
+    "line": 412
+  },
+  "gamblersBonesChestShift": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the points moved per rank from the first count of items to each other, and the odds it names for one rank, in the order written",
+    "line": 996
+  },
+  "goldRunnerTimes": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text; the length of a list is the minutes its label names",
+    "line": 975
+  },
+  "quarterBonusMarks": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
+    "line": 1009
+  }
+}
