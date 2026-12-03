@@ -5,6 +5,8 @@ import type { Core } from '../../src/app/core';
 import type { Modules, SimEvent, State } from '../../src/sim/index';
 import { firstRideStart, hashState } from '../../src/sim/index';
 import { receiptOf } from '../../src/sim/field/index';
+import { momentOf as mainMoment } from '../../src/ui/binders/main_menu';
+import type { MainView } from '../../src/ui/binders/main_menu';
 import { bind as bindResults, goldLines } from '../../src/ui/binders/results';
 import { clockText, count, each, named } from '../../src/ui/bind';
 import { redrawDim } from '../../src/ui/binders/chest';
@@ -462,7 +464,10 @@ describe('the results', () => {
     expect(again.screen().id).toBe('hud');
     expect(again.state()!.run.end).toBeNull();
     expect(core.act('run.result.main_menu')).toBe('screen');
-    expect(core.screen()).toEqual({ id: 'main_menu', moment: 'saved' });
+    // Main as its own reducer shows the account (src/ui/binders/main_menu.ts): the run has ended, so none is saved to resume.
+    const main = core.view() as MainView;
+    expect(main.run).toBe(false);
+    expect(core.screen()).toEqual({ id: 'main_menu', moment: mainMoment(main) });
     expect(core.state()).toBeNull();
   });
   it('a defeat inside a boss\'s ring heads the results with the boss\'s name and its health left', () => {
@@ -489,7 +494,8 @@ describe('the two routes of the menus (ruling O2)', () => {
   it('a returning player: Title, Main menu, Level Select, Loadout, Ride out; the model\'s way is never on (O10)', () => {
     const core = makeCore();
     core.openScreen('title', 'returning_main');
-    const road: [string, string][] = [['menu.title.main_menu', 'main_menu'], ['level_select', 'land_view'], ['menu.land.start', 'loadout']];
+    // SCREENS-menus.md l.576: "Level Select opens World Map"; l.569: the Land view's parent is the World Map, the Loadout's the chosen level.
+    const road: [string, string][] = [['menu.title.main_menu', 'main_menu'], ['level_select', 'world_map'], ['menu.map.enter', 'land_view'], ['menu.land.start', 'loadout']];
     for (const [control, screen] of road) {
       expect(composed(core).controls.some((c) => c.id === control && c.enabled), `${control} is a live control`).toBe(true);
       expect(core.act(control)).toBe('screen');

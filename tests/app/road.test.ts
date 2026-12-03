@@ -22,21 +22,25 @@ function press(core: Core, id: string): void {
 }
 const GEAR = 'settings';
 const toMain = (core: Core): void => { core.openScreen('title', 'returning_main'); press(core, 'menu.title.main_menu'); };
+/** The road from Main to the Loadout (SCREENS-menus.md l.576 "Level Select opens World Map"; l.569, the parents): the control pressed, the screen it opens. */
+const DOWN: readonly [string, string][] = [['level_select', 'world_map'], ['menu.map.enter', 'land_view'], ['menu.land.start', 'loadout']];
 
 describe('the way back', () => {
   for (const window of WINDOWS) {
     it(`${window}: Loadout, Land view and Main each go back to the screen they were opened from; the Title has no way back`, () => {
       const core = makeCore(window);
       toMain(core);
-      const main = core.screen();
-      press(core, 'level_select');
-      const land = core.screen();
-      press(core, 'menu.land.start');
-      expect(core.screen().id).toBe('loadout');
-      press(core, BACK);
-      expect(core.screen()).toEqual(land);
-      press(core, BACK);
-      expect(core.screen()).toEqual(main);
+      const stood = [core.screen()];
+      for (const [control, screen] of DOWN) {
+        press(core, control);
+        expect(core.screen().id).toBe(screen);
+        stood.push(core.screen());
+      }
+      // Back from each returns to the screen it was opened from, as it stood.
+      for (const opener of stood.slice(0, -1).reverse()) {
+        press(core, BACK);
+        expect(core.screen()).toEqual(opener);
+      }
       // Main draws no Back arrow on the touch shapes (LR124): the key takes the same route there.
       expect(takeIntent(core, new Focus(), composed(core).controls, keyIntent('Escape', 'page')!)).toBe('screen');
       expect(core.screen().id).toBe('title');
@@ -47,7 +51,7 @@ describe('the way back', () => {
     it(`${window}: the focus of a new screen lands on no Back arrow and no gear, so Confirm goes forward`, () => {
       const core = makeCore(window);
       toMain(core);
-      for (const id of ['level_select', 'menu.land.start']) {
+      for (const [id] of DOWN) {
         const controls = composed(core).controls;
         const first = new Focus().on(core.screen(), controls);
         expect(controls.find((c) => c.id === first)?.aside, `${core.screen().id}: ${first}`).toBe(false);
