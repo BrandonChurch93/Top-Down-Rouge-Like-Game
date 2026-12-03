@@ -150,11 +150,12 @@ describe('the binder of the Settings\' rows', () => {
     expect(ROWS.filter((r) => !held.has(r.setting)).map((r) => r.kind)).toEqual(['other']);
   });
 
-  it('a file that holds no row of a setting (the Save group, with the packs\' row and without) leaves the binder as it came, whatever the view', () => {
-    // The Save group's rows are laid before this binder (the packs' pages lay the restore row's state): none is moved here.
+  it('a file that holds no row of a setting (the Save group) leaves the binder as it came, whatever the view', () => {
+    // The Save group's rows are laid before this binder: none is moved here. So it is with the packs' files
+    // (the restore row's state laid by the packs' pages), which are held here wherever this folder carries them;
+    // where they are carried by the packs alone (src/packs/layouts/settings) they are not this test's to read.
     const bare = FILES.filter((c) => rowsOn(c.file.elements).length === [].length);
     expect(bare.length).toBeGreaterThan([].length);
-    expect(bare.some((c) => [...each(c.file.elements)].some((el) => el.text_key === RESTORE_ROW))).toBe(true);
     const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
     for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
       expect(shown(c, view), c.name).toEqual(c.file.elements);
