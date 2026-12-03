@@ -106,13 +106,18 @@ export const SEAM = {
     // Map"): from G's next rev the returning route passes the World Map; a build that does not open it never asks.
     return { main_menu: 'level_select', world_map: 'menu.map.enter', land_view: 'menu.land.start', loadout: 'menu.loadout.ride_out' }[screen.id] ?? null;
   },
-  screens: { run: ['hud', 'boss_warning', 'boss_bar'], hand: 'level_up', chest: 'chest', pause: 'pause', results: ['victory', 'defeat'] },
+  // reveals: G's word of Dec 3, 2026, 1:59 PM MT (kit/addenda/012-sizes-and-lengths.md, rule 9): a chest that
+  // evolves or fuses plays the reveal of that change before its Collect, on the screen `evolution` or `fusion`;
+  // its Skip lands on the card at rest and `run.evolve.continue` leaves it. A build without the reveal never
+  // shows these screens, and the proof never asks for them.
+  screens: { run: ['hud', 'boss_warning', 'boss_bar'], hand: 'level_up', chest: 'chest', reveals: ['evolution', 'fusion'], pause: 'pause', results: ['victory', 'defeat'] },
   controls: {
     card: (position) => `card:${position}`,
     isCard: (id) => /^card:\d+$/.test(id),
     collect: 'run.chest.collect',
     notNow: 'run.chest.not_now',
     chestSkip: 'run.chest.skip',
+    revealContinue: 'run.evolve.continue',
     pause: 'pause',
     /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
     resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
@@ -257,6 +262,20 @@ export function focusFollower(noFocus = SEAM.noFocus) {
     },
   };
   return follower;
+}
+
+/**
+ * The press that is the proof's own on a chest, and no answer of the rider's: the Skip of the reveal that
+ * still plays, or else the Continue of the reveal of the change the chest made, once that stands at rest.
+ * Null where the screen gives neither to press: the rider waits a step.
+ * @param {{ id: string, enabled: boolean }[]} controls
+ */
+export function chestOwnPress(controls) {
+  for (const id of [SEAM.controls.chestSkip, SEAM.controls.revealContinue]) {
+    const control = controls.find((c) => c.id === id && c.enabled);
+    if (control) return control;
+  }
+  return null;
 }
 
 /** The inputs of an open reward (a hand, a chest, a prompt): what a rider answers with, and what a press on a wrong control sends. */
@@ -683,9 +702,10 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
           // PICK (G's mail of Dec 2, 6:51 PM MT, names no control for the revive prompt): an answer the seam names no control for takes the first control of the screen that takes a press.
           let control = controls.find((c) => c.id === id && c.enabled) ?? null;
           if (control === null && input.type === 'prompt' && input.prompt.startsWith('chest')) {
-            // A chest that is still being revealed has no Collect yet: its Skip when it shows one, or the rider waits a step.
-            // That Skip is the proof's own press and no answer of the rider's: he gives his answer again after it.
-            control = controls.find((c) => c.id === SEAM.controls.chestSkip && c.enabled) ?? null;
+            // A chest that is still being revealed has no Collect yet: its Skip when it shows one, the Continue of
+            // the reveal of its change when that stands at rest, or the rider waits a step.
+            // That press is the proof's own and no answer of the rider's: he gives his answer again after it.
+            control = chestOwnPress(controls);
             own = false;
             if (control === null) { if (input.prompt === 'chestCollect') collected -= 1; continue; }
           }
@@ -728,6 +748,15 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
         await advanceUntil(1);
       }
       picked += 1;
+      steered = false;
+      continue;
+    }
+    if (SEAM.screens.reveals.includes(screen.id)) {
+      // The reveal of the change a chest made: the proof's own Skip, then its Continue; the chest's summary follows.
+      const controls = await controlsNow(screen);
+      const own = chestOwnPress(controls);
+      if (own !== null) await device.press(own, controls, screen, look);
+      await advanceUntil(1);
       steered = false;
       continue;
     }
