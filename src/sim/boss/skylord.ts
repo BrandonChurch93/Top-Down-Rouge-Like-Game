@@ -25,10 +25,13 @@
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
 //   the phase `tell` from the first moment; it says the contract's `mark.preview` (H7) until its fill starts,
 //   and `mark_state` in its own bag beside it.
+// - Every dive's lane (the Swoop's, both of the Cross Swoop) carries the contract's printed footprint
+//   (`Hazard.mark`, H7: kind `stampede`, the whole lane, from the tick its tell began), whole through its
+//   strike; the hazard's shape is what hurts on the tick (`laneMark`).
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
@@ -401,6 +404,17 @@ function laneShape(lane: Lane, wide: number, cut = false): Shape {
 }
 
 /**
+ * The printed footprint of a dive's lane (contract 3, H7; the lead's word of Dec 3, 2026, 8:16 AM MT): the
+ * whole lane, from its start to its far end, from the tick its tell began. It stands whole through the
+ * strike, while the hazard's shape is the leading part that hurts and travels (`act`): ENEMIES-animation.md
+ * l.113 "the lane behind it is cleared" is the scene's to draw, and it reads the lane and its way here, what
+ * hurts in Hazard.shape, and the herd's back as that shape's middle along the way less its radius.
+ */
+function laneMark(lane: Shape, from: Tick): HazardMark {
+  return { kind: 'stampede', shape: { ...lane }, from };
+}
+
+/**
  * Where the body's ground point stands on a lane for a front that far along it. It keeps `inside` from each
  * wall: it starts the dive there and stands there at the perch (l.433, l.435).
  * PICK (l.435 "standing 1 L inside the wall at the lane's far end"; l.433 "slides to the start of the lane"
@@ -733,6 +747,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: s.name, class: s.class, phase: 'tell', shape: mark,
       liveAt, endAt: liveAt + diveTicks(ctx, kit, lane), once: false, raw: frame.raw(state, ctx, s.class), own: {},
+      mark: laneMark(mark, tick),
     });
     own.hazard = hazard.id;
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
@@ -777,6 +792,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const endAt = liveAt + diveTicks(ctx, kit, first);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark, liveAt, endAt, once: false, raw, own: {},
+      mark: laneMark(mark, tick),
     });
     // The timeline of l.468: "second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s".
     const secondLiveAt = endAt + ctx.ticks(tellS);
@@ -786,7 +802,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const preview = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: secondShape,
       liveAt: secondLiveAt, endAt: secondLiveAt + diveTicks(ctx, kit, second), once: false, raw, own: { mark_state: 'preview' },
-      tellAt: endAt, mark: { kind: 'stampede', shape: { ...secondShape }, from: tick, preview: true },
+      tellAt: endAt, mark: { ...laneMark(secondShape, tick), preview: true },
     });
     own.hazard = hazard.id;
     own.preview = preview.id;

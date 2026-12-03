@@ -70,13 +70,17 @@ try {
       let got = { clockS: 0, enemies: 0, end: 'reached' };
       if (sec > 0) got = await page.evaluate(([s]) => window.sceneDev.rideTo('clock', s), [sec]);
       if (got.end !== 'reached') { failed = true; console.error(`floor still: ${name}: second ${sec} was not reached (${got.end})`); }
-      for (const [label, on, diagnostic] of [['standin-ground', false, 'none'], ['floor', true, 'none'], ['floor-standins', true, 'standins']]) {
-        const shot = await page.evaluate(async ([floorOn, d, assets]) => {
+      // `painted-on-standin-ground`: the pack stands (the bodies and the things painted) and the ground alone is the
+      // scene's stand-in: with the still `floor` it tells the outline measure where a painted body is.
+      for (const [label, on, diagnostic, ground] of [['standin-ground', false, 'none', true], ['floor', true, 'none', true], ['floor-standins', true, 'standins', true], ['painted-on-standin-ground', true, 'none', false]]) {
+        const shot = await page.evaluate(async ([floorOn, d, assets, painted]) => {
           if (floorOn) await window.floorDev.on(assets); else window.floorDev.off();
+          if (floorOn) window.floorDev.ground(painted);
           const counts = window.sceneDev.show(0.5, d);
           const url = window.sceneDev.png(0.5, d);
+          if (floorOn) window.floorDev.ground(true);
           return { url, counts, standing: window.floorDev.standing() };
-        }, [on, diagnostic, `/${PACK_OUT}/`]);
+        }, [on, diagnostic, `/${PACK_OUT}/`, ground]);
         if (shot.standing !== on) { failed = true; console.error(`floor still: ${name}: the pack ${on ? 'did not stand' : 'still stands'}`); }
         const bytes = pngBytes(shot.url);
         const file = `${OUT}/floor-${name}-${moment}-${label}.${STILL_KIND}`;
