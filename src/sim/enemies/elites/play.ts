@@ -60,6 +60,8 @@ export interface EliteBag {
   zone: Zone | null;
   /** Between cards: he is backing off from the rider (keepBand), until he is clear again. */
   back: boolean;
+  /** The body holds a place of the land's shared count (`takePlace`, `givePlace`). */
+  place: boolean;
 }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
@@ -105,7 +107,7 @@ export function bagOf(e: Enemy, cards: number): EliteBag {
     bag = {
       cds: Array.from({ length: cards }, () => 0), card: -1, act: 0, st: 'idle', until: 0, start: 0, lock: null, first: -1,
       cast: 0, halt: 0, hz: [], landed: [], later: [], spots: [], adds: [], guard: 'up', left: [],
-      rallied: [], rallyUntil: 0, refreshAt: -1, zone: null, back: false,
+      rallied: [], rallyUntil: 0, refreshAt: -1, zone: null, back: false, place: false,
     };
     e.ai['elite'] = bag as unknown as JsonObject;
   }
@@ -696,6 +698,53 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
   return null;
 }
 
+/**
+ * The land's shared count of attacks under way (the manager's BUILD-25; ENEMIES-behaviours.md l.38: "Reserve
+ * one global place ... from first tell through last possible damage or active spawn cue, including linked
+ * attacks", "An elite within range claims the next free place, never steals an active one"; ENEMIES-elites.md
+ * l.17: an elite "obeys the shared `WarningBudget`"). The count is the module's; the hand asks it for a place
+ * on the tick a card would begin and says when the place is free again, and counts nothing of its own.
+ * The two calls are the module's to add to the frame (../frame.ts, Host); until its rev holds them the hand
+ * asks them only where the host has them, and begins a card by `host.mayStart` alone as before.
+ */
+interface Places {
+  /** True: one place of the count is the body's from this tick. False: none is free. */
+  place?(e: Enemy): boolean;
+  /** The body's place is free again. */
+  free?(e: Enemy): void;
+}
+
+/** Ask a place for the card the body would begin on this tick. One place a body: a linked or chained attack asks none anew. */
+function takePlace(e: Enemy, host: Host, bag: EliteBag): boolean {
+  const seam = host as Host & Places;
+  if (!seam.place || bag.place) return true;
+  bag.place = seam.place(e);
+  return bag.place;
+}
+
+/**
+ * What of the body's card can still hurt, or is still announced (l.38): a mark of it that hurts lies in its
+ * tell or live; a mark of it that hurts waits to be laid; the act is in its tell (a rally and a summon are
+ * announced to the strike's first tick, when the links are on and the births are made: "Non-damaging buffs
+ * count while announced, not while their links sit on screen", "active spawn cue"); a further act or a chained
+ * card may follow ("including linked attacks"). What a card leaves to the land (`own.stays`) holds no place.
+ */
+function canHurt(state: State, e: Enemy, bag: EliteBag, cards: Card[]): boolean {
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.own['harm'] === true && h.own['stays'] !== true)) return true;
+  if (bag.later.some((l) => cards[l.card]?.acts[l.act]?.marks[l.mark]?.cls != null)) return true;
+  const card = bag.card >= 0 ? cards[bag.card] : undefined;
+  if (!card) return false;
+  if (bag.st === 'tell' || bag.st === 'pivot' || bag.st === 'chain') return true;
+  return bag.st === 'strike' && (bag.act + 1 < card.acts.length || card.chain !== undefined && card.chain !== null);
+}
+
+/** Give the body's place back on the first tick nothing of its card can hurt. */
+function givePlace(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
+  if (!bag.place || canHurt(state, e, bag, cards)) return;
+  bag.place = false;
+  (host as Host & Places).free?.(e);
+}
+
 function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   const cards = cardsFor(ctx, e);
   if (cards.length === 0) return 'free';
@@ -794,12 +843,16 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
       const lock = cards[at]!.when(look);
       if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
+      // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
+      // and asks again, whichever of its cards is ready then.
+      if (!takePlace(e, host, bag)) break;
       beginCard(state, e, host, bag, cards, at, lock);
       break;
     }
   }
   tend(state, e, host, bag, cards);
   if (bag.halt === 2) bag.halt = 1;
+  givePlace(state, e, host, bag, cards);
   return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
 }
 
@@ -881,11 +934,13 @@ export const elites: Hand = {
    * it is, whether its caster thinks on this tick or is held. A group of shots lands one hit between them
    * (l.143 "capped at one Hit total", l.341 "Hit once maximum", l.486 "capped at one Hit maximum"): when one of a flock is gone before its end, the rest go.
    */
-  tick(state: State, _ctx: Ctx, host: Host): void {
+  tick(state: State, ctx: Ctx, host: Host): void {
     // The planted zones, whether their bodies think on this tick or are held.
     for (const e of state.enemies) {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
       if (bag && bag.zone && !e.gone) tendZone(state, e, host, bag);
+      // A held body does not think: its place is given back here when its last shot in flight is gone.
+      if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(ctx, e));
     }
     const flying = new Map<string, number>();
     const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
@@ -952,5 +1007,7 @@ export const elites: Hand = {
     k.st = 'move';
     k.hz = -1;
     delete e.act;
+    // The module frees the place of a body that leaves; the bag forgets it.
+    bag.place = false;
   },
 };

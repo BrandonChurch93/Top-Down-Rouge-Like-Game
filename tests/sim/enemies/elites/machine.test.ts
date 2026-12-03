@@ -129,7 +129,7 @@ describe('the elites\' hand', () => {
     bed.bag().cds[other] = bed.state.clock.tick + left;
     const marks = bed.hazards();
     expect(marks.length).toBeGreaterThan(1);
-    elites.leave(bed.state, bed.ctx, bed.e);
+    bed.leave();
     expect(marks.every((h) => h.phase === 'spent')).toBe(true);
     expect(bed.bag().card).toBe(-1);
     expect(bed.bag().later.length).toBe(0);

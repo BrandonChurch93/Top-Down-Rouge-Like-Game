@@ -2,7 +2,7 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, prove, runOut, start } from './bed';
 
 describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
@@ -104,7 +104,7 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
     expect(late.links.length).toBe(1);
     // Nor after she left.
     const left = lay();
-    elites.leave(left.state, left.ctx, left.e);
+    left.leave();
     left.regular(0, half(n('reach_L')));
     left.step();
     expect(left.links.length).toBe(1);

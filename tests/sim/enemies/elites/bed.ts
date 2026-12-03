@@ -22,7 +22,16 @@ export interface Link { by: number; targets: number[]; until: number; speedOnly:
 export interface EliteBed extends Fixture {
   e: Enemy;
   cards: Card[];
-  host: Host;
+  /** The frame's host and the two calls of the land's shared count (the module adds them to the frame in ENEMIES BUDGET). */
+  host: Host & { place(e: Enemy): boolean; free(e: Enemy): void };
+  /** What the host answers to `place`: whether the land's count has a place free. */
+  room: boolean;
+  /** The body holds a place of the count. */
+  held: boolean;
+  /** The ticks a place was taken, given back and refused. */
+  places: { took: number[]; gave: number[]; refused: number[] };
+  /** The body leaves as the module has it leave: the hand's `leave`, and the module frees its place. */
+  leave(): void;
   links: Link[];
   /** Every unlink the hand asked of the host. */
   unlinks: { by: number; tick: number; targets?: number[] }[];
@@ -85,6 +94,25 @@ export function actHolds(bed: EliteBed): void {
   expect(Math.hypot(act!.dir.x, act!.dir.y)).toBeCloseTo(1);
 }
 
+/** True when a mark of the body that hurts lies in its tell or live (what a card leaves to the land holds no place). */
+export function canHurtNow(bed: EliteBed): boolean {
+  return bed.hazards().some((h) => h.phase !== 'spent' && h.own['harm'] === true && h.own['stays'] !== true);
+}
+
+/**
+ * The land's shared count (ENEMIES-behaviours.md l.38: "from first tell through last possible damage or active
+ * spawn cue, including linked attacks"), asked on every tick of every bed: while a mark of the body that hurts
+ * lies in its tell or live, the body holds its place; and it holds none with no card under way, no such mark
+ * and none waiting to be laid.
+ */
+export function placeHolds(bed: EliteBed): void {
+  const tick = bed.state.clock.tick;
+  const bag = bed.bag();
+  if (canHurtNow(bed)) expect(bed.held, `a mark that hurts lies and the place is held (tick ${tick})`).toBe(true);
+  if (bed.held) expect(bag.card >= 0 || canHurtNow(bed) || bag.later.length > 0, `a place is held for something (tick ${tick})`).toBe(true);
+  expect(bag.place, 'the hand\'s own note of its place is the host\'s').toBe(bed.held);
+}
+
 /** The id and the land of a body by its shown name. */
 export function idByName(name: string): { id: DataId; land: string } {
   for (const group of Object.values(catalogue)) {
@@ -120,9 +148,31 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
     ...f, e, links, unlinks: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
+    room: true, held: false, places: { took: [], gave: [], refused: [] },
+    leave: () => {
+      elites.leave(state, ctx, e);
+      bed.held = false;
+    },
     cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
     host: {
       mayStart: () => bed.may,
+      // The land's shared count, as the module's owner worded the seam (Dec 3, 2026, 5:42 AM MT): `place` is
+      // true while the body holds one and changes nothing; `free` twice does nothing.
+      place: () => {
+        if (bed.held) return true;
+        if (!bed.room) {
+          bed.places.refused.push(state.clock.tick);
+          return false;
+        }
+        bed.held = true;
+        bed.places.took.push(state.clock.tick);
+        return true;
+      },
+      free: () => {
+        if (!bed.held) return;
+        bed.held = false;
+        bed.places.gave.push(state.clock.tick);
+      },
       // No card of the sixteen moves at a gait (a rush is a fixed travel over the strike's time, ENEMIES-elites.md
       // l.177): the one that asks is the band between cards. The module's rule without what slows a body: the
       // gait's share of the knight's riding speed (BALANCE.md, the speed classes), a tick of it.
@@ -192,6 +242,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
           bed.says = null;
         } else bed.says = elites.think(state, ctx, e, bed.host);
         actHolds(bed);
+        placeHolds(bed);
         if (takes) {
           riderModule.takeHits(state, ctx);
           for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
@@ -321,6 +372,11 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(bed.e.act).toEqual({ state: 'tell', since: began, until: began + ctx.ticks(n(tellKey)), card: p.heading, dir: { x: bed.keys().fx, y: bed.keys().fy } });
   expect(bed.keys().hz).toBe(first[0]!.id);
   expect(Math.hypot(bed.keys().fx, bed.keys().fy)).toBeCloseTo(1);
+  // The land's shared count (ENEMIES-behaviours.md l.38): its place is taken on the tell's first tick.
+  expect(bed.places.took, 'a place is taken on the tell\'s first tick').toEqual([began]);
+  expect(bed.held).toBe(true);
+  // The last tick a mark of the card that hurts lay in its tell or live.
+  let lastHarm = canHurtNow(bed) ? began : -1;
 
   // It hurts where it says, and nowhere before the tell is over.
   const hits = p.hits?.(n) ?? [];
@@ -331,6 +387,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   let neutralLive = false;
   const seen = runOut(bed, at, () => {
     const tick = state.clock.tick;
+    if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
     if (live.some((h) => h.own['harm'] !== true)) neutralLive = true;
@@ -342,6 +399,15 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   expect(hit, 'the places the card hurts').toEqual(hits.map(() => true));
   expect(missed, 'the places beside it').toEqual(misses.map(() => false));
   if (hits.length === 0) expect(seen.laid.every((l) => !l.harm), 'a card of no damage lays neutral marks only').toBe(true);
+
+  // One place for the whole card, linked acts and a chained card with it, given back once: on the first tick
+  // after the last on which a mark of it that hurts lay in its tell or live ("through last possible damage");
+  // a card of no damage, on the strike's first tick ("Non-damaging buffs count while announced", "active
+  // spawn cue").
+  expect(bed.places.took, 'one place for the whole card').toEqual([began]);
+  expect(bed.places.gave, 'the place is given back at the last possible damage').toEqual([lastHarm >= 0 ? lastHarm + 1 : began + card.acts[0]!.tell]);
+  expect(bed.places.refused).toEqual([]);
+  expect(bed.held).toBe(false);
 
   // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
   // whose effect stays: from that effect's end, which its own test measures).
