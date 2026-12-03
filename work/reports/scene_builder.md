@@ -3,6 +3,57 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## BUILD-32B 6(b) (written Dec 3, 4:50 PM MT by my clock): what the interface's pieces hide of a danger mark under the top strip, sideways phone, a ring's fight, the built page
+
+UNKNOWN until now; MEASURED here. No code of the game is changed by it.
+THE RIDE: LA1.1, window phoneSideways 2556x1179, the bots' rider "none" kept alive, seed 20261202, made in
+node by the real rules (44,998 steps, world tick 44,371, route clear) and played from its replay on the
+built page (dist/) of c74f5cbd, probe mode, the game; page errors 0. (The rider "all" on the same seed:
+2,222 ticks of a ring's fight and no ground mark reached the strip's band, so that ride shows nothing.)
+THE MEASURE (out/work/scene/p5/hud-hide.mjs and hud-hide.py, git-ignored, as the other rides of p5): at
+every tick of a fight with a ring (8,453 ticks) every hazard the scene lays on the ground is asked how much
+of its printed shape lies in the strip's band, by the rider's reader `shapeGap`; 5 hazards had a part
+there, and each is shown at its worst tick twice, with the interface and without. A pixel "under a piece"
+is one where the two pictures differ. The shape's pixels are counted by `shapeGap` at each pixel's middle
+(the shape that is printed; the painter's outset about it is not counted). STATED: the picture's middle is
+the view's middle (model.ts l.930 to l.937); a shake would move it by some pixels.
+THE STRIP: `view.base.hudTop` times the zoom = 283.5 px of 1,179 (24.0%); the zoom in the ring 1.25.
+THE PIECES: the two pictures differ on rows 36 to 356. In the band (rows 0 to 283) on 294,915 of 725,904
+pixels (40.6% at tick 42435; 294,875 to 294,937 over the five ticks), columns 177 to 2,378. BELOW THE BAND, rows 284 to 356, columns 177 to 710, on 36,756
+pixels: the lower row of the weapon slots reaches 72 px under the strip the rules hold. And one small
+piece at the foot, rows 1,037 to 1,094, columns 1,120 to 1,197 (3,709 pixels).
+THE MARKS (pixels of the printed shape; in the band; of those under a piece; share):
+    tick 18589  Warcry Rally (G1, the Giant's ring), tell, a ring     116,889;   8,594;   7,722;  90%
+    tick 42435  Quake Stomp (B3, the Ogre), live, a sector            103,036;  21,027;  20,837;  99%   and 1,143 below the band
+    tick 42710  Breaker Charge (B1), live, a lane                      77,544;  32,766;  19,371;  59%
+    tick 43039  Quake Stomp, tell, a sector                           527,274;  61,623;  36,784;  60%
+    tick 43738  Quake Stomp, tell, a sector                           527,266; 132,195;  76,939;  58%   and 1,812 below the band
+Of the pixels under a piece nearly all are changed by 16 steps of a channel or more (tick 43738: 76,133 of
+76,939): the pieces are solid plates, no veil.
+WHAT I SEE (four cuts looked at, the interface on the left, off on the right, 200%; tick 43039's not):
+    tick 18589: the top of the Rally's pink disc and the Giant's own number "73" and health mark lie
+      under the boss's name plate ("Giant Boar Raider") and bar; the timer lies on the ring's wall.
+    tick 42435: the Quake's live band, red, runs under the boss's bar and the lower edge of the name
+      plate ("Siege-Breaker Ogre"); its upper edge cannot be seen with the interface on.
+    tick 42710: the Breaker Charge's live lane, red, runs up to the right through the name plate, the
+      boss's bar and the long bar at the top; about half of its part in the band shows between them.
+      A field number ("699") and a part's health mark are hidden by the plate as well.
+    tick 43738: the Quake's tell, an outlined half disc with a brown wash, lies under the timer, the name
+      plate, the boss's bar, the long top bar and the knight's own bar at the left.
+    The whole top of tick 42435 at 50% (the fifth still): two rows of six weapon slots at the left, dark
+      squares with pips and NO PICTURE of a weapon in them (the screens', not the scene's: told as seen).
+WHAT IT MEANS FOR THE SCENE: the scene draws every mark whole to the canvas's edge and reads `hudTop` for
+the coming cue's place alone; nothing of the scene moves a mark out from under a piece. Whether a mark
+in the band should be lifted over the pieces, or the pieces thinned in a fight, is not the scene's to
+pick: a QUESTION in the mail.
+Stills (out/work/scene/attach/, sha256 from the file in its place):
+    r12-hud-phoneSideways-seed20261202-none-tick18589-hazard255-with-left-without-right-200pct.png  5548cc8a86056d00c10704c21e79067d1f44cbeae187dd913b0ad591bbbaf6ab
+    r12-hud-phoneSideways-seed20261202-none-tick42435-hazard557-with-left-without-right-200pct.png  d7c94bf5d64e35038fccadf5c1716e78e1cc07f89778f94461de18bd8b2056b4
+    r12-hud-phoneSideways-seed20261202-none-tick42710-hazard558-with-left-without-right-200pct.png  055dcdecedfbd4e3c6712a8c1209679b18e8ee2516efb845f36caebccc4f5a7d
+    r12-hud-phoneSideways-seed20261202-none-tick43738-hazard563-with-left-without-right-200pct.png  caf222c7cf48a493f2ee07275adcd9cc9365006d5cbc83b275338b9753e5a848
+    r12-hud-phoneSideways-seed20261202-none-tick42435-top-420px-with-interface-50pct.png            8c8225036686b9a0cc462cb98e442560491f0c30ca72c8db157e34cef58b4b0a
+NOT DONE: the other three windows; a ride with more than one seed; the count with the painter's outset.
+
 ## SCENE 29 rev 12 (written Dec 3, 4:39 PM MT by my clock): a box with no length is its middle only; the props of the lords' view; the ground layer shown at the cap's floor
 
 Three orders: the lead's of 4:12 PM MT (the box with no length), of 4:05 PM MT (the props of lordView) and
