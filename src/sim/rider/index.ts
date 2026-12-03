@@ -7,12 +7,11 @@
 import { RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
-import type { Barrier, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
+import type { Barrier, Bounds, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
-import type { Walls } from '../field/maps';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
 export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
@@ -280,10 +279,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
   // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too.
-  const walls = wallsAbout(state, ctx);
-  if (walls !== null) {
-    x = heldAtEdge(ctx, x, w, walls.halfX);
-    y = heldAtEdge(ctx, y, h, walls.halfY);
+  const ground = state.field.bounds;
+  if (ground !== undefined) {
+    x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1);
   }
   view.x = x;
   view.y = y;
@@ -300,8 +299,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * Courtyard and Bridge): the camera clamps so the outer wall stops at camera_wall_overscan_L = 1.5 L inside
  * the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond the
  * wall"). The rectangle's edge goes no farther past the wall's inner face than camera_wall_overscan_L, on
- * either side. `half` is the clear ground from the start to the wall on this axis; null where the map has
- * no wall that way, and the centre is as it was.
+ * either side. `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3);
+ * null where the map has no wall that way, and the centre is not held on that side.
  * The field camera's own centre (fx, fy) is not held: it follows him as on open ground, and he is never
  * past a wall, so the rectangle leaves the edge by no jump when he rides back.
  * PICK (BALANCE-feel.md l.175 does not say what a window does that is wider than the map and the overscan
@@ -312,10 +311,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the
  * strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes.
  */
-function heldAtEdge(ctx: Ctx, at: number, span: number, half: number | null): number {
-  if (half === null) return at;
-  const most = half + ctx.data.number('camera_wall_overscan_L') - span / 2;
-  return most <= 0 ? 0 : Math.max(-most, Math.min(most, at));
+function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null): number {
+  const over = ctx.data.number('camera_wall_overscan_L');
+  const least = lo === null ? -Infinity : lo - over + span / 2;
+  const most = hi === null ? Infinity : hi + over - span / 2;
+  if (least >= most) return (lo! + hi!) / 2;
+  return Math.max(least, Math.min(most, at));
 }
 
 /**
@@ -1140,18 +1141,15 @@ function slideOffSolids(state: State, ctx: Ctx): boolean {
 }
 
 /**
- * The walls of the map about him (BALANCE-feel.md l.304, l.306: the Walled Courtyard's square, the Bridge's
- * two walls), by the clear ground inside them; null where the map has none (an Open Field) or the field
- * has no such call (a stub). The contract carries no wall yet (the ask L1 of CONTRACT 3), so the field's
- * object carries the call as its own and it is read here as solidsNear is: through ctx.modules.field.
+ * The least and the most a circle's centre may be along one way of the map (state.field.bounds, Contract 3
+ * S3: the walls' inner faces; BALANCE-feel.md l.304, l.306: the Walled Courtyard's square, the Bridge's two
+ * walls); no bound on a side with no wall. Ground narrower than the circle holds it on its middle line.
  */
-function wallsAbout(state: State, ctx: Ctx): Walls | null {
-  return (ctx.modules.field as { walls?: (state: State, ctx: Ctx) => Walls | null }).walls?.(state, ctx) ?? null;
-}
-
-/** How far a circle's centre may be from the start along a way with a wall; no bound along a way with none. */
-function wallMost(half: number | null, body: number): number {
-  return half === null ? Infinity : Math.max(0, half - body);
+function wallSpan(lo: number | null, hi: number | null, body: number): { lo: number; hi: number } {
+  const least = lo === null ? -Infinity : lo + body;
+  const most = hi === null ? Infinity : hi - body;
+  if (least > most) return { lo: (lo! + hi!) / 2, hi: (lo! + hi!) / 2 };
+  return { lo: least, hi: most };
 }
 
 /**
@@ -1163,22 +1161,22 @@ function wallMost(half: number | null, body: number): number {
  * him.
  */
 function holdInWalls(state: State, ctx: Ctx): boolean {
-  const walls = wallsAbout(state, ctx);
-  if (walls === null) return false;
+  const ground = state.field.bounds;
+  if (ground === undefined) return false;
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
-  const mostX = wallMost(walls.halfX, body);
-  const mostY = wallMost(walls.halfY, body);
+  const sx = wallSpan(ground.x0, ground.x1, body);
+  const sy = wallSpan(ground.y0, ground.y1, body);
   let moved = false;
-  if (Math.abs(r.pos.x) > mostX) {
-    const side = Math.sign(r.pos.x);
-    r.pos.x = side * mostX;
+  if (r.pos.x < sx.lo || r.pos.x > sx.hi) {
+    const side = r.pos.x < sx.lo ? -1 : 1;
+    r.pos.x = side < 0 ? sx.lo : sx.hi;
     if (r.vel.x * side > 0) r.vel.x = 0;
     moved = true;
   }
-  if (Math.abs(r.pos.y) > mostY) {
-    const side = Math.sign(r.pos.y);
-    r.pos.y = side * mostY;
+  if (r.pos.y < sy.lo || r.pos.y > sy.hi) {
+    const side = r.pos.y < sy.lo ? -1 : 1;
+    r.pos.y = side < 0 ? sy.lo : sy.hi;
     if (r.vel.y * side > 0) r.vel.y = 0;
     moved = true;
   }
@@ -1203,10 +1201,12 @@ function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
   for (const s of solidsAbout(state, ctx, x, y)) {
     if (solidGap(s.shape, x, y, body) < -rounding(far + s.shape.r + body)) return false;
   }
-  const walls = wallsAbout(state, ctx);
-  if (walls !== null) {
-    if (Math.abs(x) > wallMost(walls.halfX, body) + rounding(far + body)) return false;
-    if (Math.abs(y) > wallMost(walls.halfY, body) + rounding(far + body)) return false;
+  const ground = state.field.bounds;
+  if (ground !== undefined) {
+    const sx = wallSpan(ground.x0, ground.x1, body);
+    const sy = wallSpan(ground.y0, ground.y1, body);
+    const slack = rounding(far + body);
+    if (x < sx.lo - slack || x > sx.hi + slack || y < sy.lo - slack || y > sy.hi + slack) return false;
   }
   const fight = state.boss;
   if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return true;
@@ -1306,11 +1306,14 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     own.cam.fy = r.pos.y + rest.y;
     state.view.x = own.cam.fx;
     state.view.y = own.cam.fy;
-    // On a walled map the rectangle is held at the map's edge from the first tick (l.175).
-    const walls = wallsAbout(state, ctx);
-    if (walls !== null) {
-      state.view.x = heldAtEdge(ctx, state.view.x, base.w, walls.halfX);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, walls.halfY);
+    // On a walled map the rectangle is held at the map's edge from the first tick (l.175). The field's init
+    // comes after this one (MODULE_NAMES) and state.field.bounds is not yet written: at this one place the
+    // bounds are asked of the field's object, which gives what its init will write.
+    const ground = state.field.bounds
+      ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
+    if (ground !== null) {
+      state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1);
     }
   },
 

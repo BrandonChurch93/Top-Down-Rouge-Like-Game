@@ -13,7 +13,7 @@
 // the state's y grows down the screen, and every point the plan gives in L goes through planPoint. So the
 // gate G1 North stands at (0, -18) in the state, at the top of the screen.
 import { planPoint } from '../contract/index';
-import type { Ctx, State, Vec } from '../contract/index';
+import type { Bounds, Ctx, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { planTable } from '../../data/index';
 
@@ -65,6 +65,20 @@ export function wallsOf(state: State, ctx: Ctx): Walls | null {
   }
   if (shape === BRIDGE) return { halfX: null, halfY: ctx.data.number('bridge_width_L') / 2 };
   throw new Error(`the field knows no walls for the map shape "${shape}"`);
+}
+
+/**
+ * Contract 3 (S3): the legal ground of the run's level by its walls' inner faces about the start (0, 0), as
+ * the field writes it to state.field.bounds at init; null on an Open Field. A way with no wall is open
+ * (null): the Bridge along x.
+ */
+export function boundsOf(state: State, ctx: Ctx): Bounds | null {
+  const walls = wallsOf(state, ctx);
+  if (walls === null) return null;
+  return {
+    x0: walls.halfX === null ? null : -walls.halfX, y0: walls.halfY === null ? null : -walls.halfY,
+    x1: walls.halfX, y1: walls.halfY,
+  };
 }
 
 /**

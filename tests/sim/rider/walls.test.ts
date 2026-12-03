@@ -3,8 +3,8 @@
 // walled top and bottom"; l.330: "Riding diagonally into a pillar or wall preserves the full tangential
 // velocity component so the mount glides past without snagging"; l.251: the hit grace "skips enemy bodies
 // only, never terrain walls"; kit/addenda/008-a-boss-over-the-knight.md: the shove's way round a body at a
-// wall). The walls are the field's (src/sim/field/maps.ts), read through its own call until the contract
-// carries them. Every expected number is read from the data or computed from it; none is typed.
+// wall). The walls are the field's (src/sim/field/maps.ts), read from state.field.bounds, which the field writes at
+// init (Contract 3, S3). Every expected number is read from the data or computed from it; none is typed.
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';

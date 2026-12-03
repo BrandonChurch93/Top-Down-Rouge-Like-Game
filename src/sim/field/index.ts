@@ -6,13 +6,13 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
 import { PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
-import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
+import type { Bounds, Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { barriersStep, lowerBarrier, raiseBarrier } from './barriers';
 import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
-import { borderInside, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
+import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
 
 // ---------------------------------------------------------------------------------------------------
@@ -105,6 +105,11 @@ interface FieldOwn {
    * (placeProp). Absent until one waits.
    */
   propOwed?: string[];
+  /**
+   * Contract 3 (R7): the tick the Phial's freeze is over and `freezeEnded` is sent (usePickup, collect).
+   * Absent while no freeze of a Phial runs, so a run with no Phial carries the state it carried before.
+   */
+  thawAt?: number;
 }
 
 function ownOf(state: State): FieldOwn {
@@ -256,7 +261,10 @@ export function tacticalCount(state: State, kind: PickupKind): number {
 function placePickup(state: State, ctx: Ctx, pos: Vec, kind: PickupKind, amount: number, reserved = false): boolean {
   const cap = pickupCap(ctx, kind);
   if (cap !== null && !reserved && (kind === PICKUP.food ? loosePickups(state, kind) : tacticalCount(state, kind)) >= cap) return false;
-  state.field.pickups.push({ id: takeId(state, 'pickup'), pos: freePlace(state, ctx, pos, 0), kind, amount });
+  const at = freePlace(state, ctx, pos, 0);
+  state.field.pickups.push({ id: takeId(state, 'pickup'), pos: at, kind, amount });
+  // Contract 3 (R7; SOUND.md, P014: "A tactical item or food drops to the ground"): where it came to lie.
+  ctx.emit({ type: 'itemDropped', kind, pos: { x: at.x, y: at.y } });
   return true;
 }
 
@@ -493,6 +501,8 @@ function breakProp(state: State, ctx: Ctx, index: number): void {
   const prop = state.field.props[index]!;
   const own = ownOf(state);
   state.field.props.splice(index, 1);
+  // Contract 3 (R7; SOUND.md, P013: "A breakable prop breaks"): before what it held falls.
+  ctx.emit({ type: 'propBroken', pos: { x: prop.pos.x, y: prop.pos.y } });
   if (prop.kind === PROP.food) {
     placePickup(state, ctx, prop.pos, PICKUP.food, ctx.data.number('food_heal'));
   } else {
@@ -543,9 +553,16 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     // each body on screen, in id order, with the Phial's three settings.
     // PICK (l.125 names no body the Phial passes over but the hard ones): every live body whose circle
     // reaches the screen is asked, a helper too; what a warded or untargetable body takes is the weapons'.
+    const freezeS = ctx.data.number('phial_freeze_s');
+    // Contract 3 (R7; SOUND.md, P011: "The 2.0 s freeze from the Phial ends and the enemies move again"):
+    // one event, phial_freeze_s after the touch (collect sends it).
+    // PICK (src/sim/contract/events.ts l.196, "one event, sent by the field phial_freeze_s after the touch",
+    // does not say what a second Phial touched within the first one's freeze does): the freeze is laid
+    // again and ends once, phial_freeze_s after the later touch; one event then, none at the first one's
+    // time. To undo: a list of ticks in place of the one.
+    ownOf(state).thawAt = state.clock.tick + ctx.ticks(freezeS);
     const freeze = ctx.modules.weapons.freeze;
     if (freeze === undefined) return;
-    const freezeS = ctx.data.number('phial_freeze_s');
     const hardSlow = ctx.data.number('phial_hard_body_slow');
     const hardSlowS = ctx.data.number('phial_hard_body_slow_s');
     for (const e of [...state.enemies]) {
@@ -663,6 +680,11 @@ type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'sol
    * stand-in of the field's until the contract carries the bounds (the ask L1 of CONTRACT 3).
    */
   walls(state: State, ctx: Ctx): Walls | null;
+  /**
+   * What init writes to state.field.bounds, for a reader that runs before it: the rider's init comes before
+   * the field's (MODULE_NAMES) and holds the view at the map's edge from tick 0.
+   */
+  bounds(state: State, ctx: Ctx): Bounds | null;
   /** The escape gates of the run's level whose middle lies within x0 to x1 along x (./maps.ts). A stand-in as walls is. */
   gates(state: State, ctx: Ctx, x0?: number, x1?: number): Gate[];
 };
@@ -674,6 +696,9 @@ export const field: BuiltField = {
       propItem: {}, carriers: {}, seenEnemy: state.nextId.enemy, flyGemAge: [], flyCoinAge: [], receipt: null,
     };
     state.field.own = own as unknown as JsonObject;
+    // Contract 3 (S3): the legal ground of a walled map; absent on an Open Field.
+    const bounds = boundsOf(state, ctx);
+    if (bounds !== null) state.field.bounds = bounds;
     solidsWindow(state, ctx);
   },
 
@@ -694,11 +719,14 @@ export const field: BuiltField = {
     // The phase is set first, so that cards.gainXp can tell the settlement from live play: thresholds
     // crossed here advance the run level and no hand is queued or opened (F4).
     state.run.phase = 'settling';
+    // Contract 3 (C1; exact-rules F4): the cards drop the hands owed, right after the phase is set and
+    // before a gem is settled.
+    ctx.modules.cards.atClear?.(state, ctx);
     state.run.settleUntil = state.clock.tick + ctx.ticks(ctx.data.number('victory_settle_s'));
     const f = state.field;
     for (const g of f.gems) {
       ctx.modules.cards.gainXp(state, ctx, g.xp, 'gem');
-      ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: g.pos.x, y: g.pos.y } });
+      ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: g.pos.x, y: g.pos.y }, size: g.tier });
     }
     for (const c of f.coins) {
       const amount = credit(state, ctx, c.gold, c.line);
@@ -742,9 +770,17 @@ export const field: BuiltField = {
    * at the touch radius; every other thing is taken at the touch radius (BALANCE-build.md l.118).
    */
   collect(state, ctx) {
+    const own = ownOf(state);
+    // Contract 3 (R7): the Phial's freeze is over, on the first tick at or past its time.
+    // PICK (src/sim/contract/events.ts l.196 does not say what a freeze does that outlives the run; l.198
+    // says of the aura's end "not when the run ended first"): the same here. It is told while the level is
+    // live or settling; a run that ended first drops the time and tells nothing.
+    if (own.thawAt !== undefined && state.clock.tick >= own.thawAt) {
+      delete own.thawAt;
+      if (state.run.phase === 'live' || state.run.phase === 'settling') ctx.emit({ type: 'freezeEnded' });
+    }
     if (state.run.phase !== 'live' || state.rider.hp <= 0) return;
     const f = state.field;
-    const own = ownOf(state);
     const at = state.rider.pos;
     const reach = state.build.derived.pickupRadius;
     const reachSq = reach * reach;
@@ -766,7 +802,7 @@ export const field: BuiltField = {
         if (flyToward(g.pos, at, step(flown), touch)) {
           // XP is applied when collected; the cards multiply it (BALANCE-build.md l.43; exact-rules B1).
           ctx.modules.cards.gainXp(state, ctx, g.xp, 'gem');
-          ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: at.x, y: at.y } });
+          ctx.emit({ type: 'pickupCollected', kind: 'gem', amount: g.xp, pos: { x: at.x, y: at.y }, size: g.tier });
         } else {
           stay.push(g);
           fly.push(g.id);
@@ -967,6 +1003,10 @@ export const field: BuiltField = {
   /** The walls of the Walled Courtyard and of the Bridge (BALANCE-feel.md l.304, l.306); null on an Open Field. */
   walls(state, ctx) {
     return wallsOf(state, ctx);
+  },
+
+  bounds(state, ctx) {
+    return boundsOf(state, ctx);
   },
 
   /** The escape gates on those walls (BALANCE-feel.md l.307). */
