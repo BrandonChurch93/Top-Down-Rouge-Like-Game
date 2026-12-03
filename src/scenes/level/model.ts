@@ -11,7 +11,7 @@ import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
-  pickupLook, pickupSize, propLook, riderRadius, shakeNumbers, slamShakeL, warningLook,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
@@ -190,6 +190,9 @@ export class SceneModel {
     // A cut: the rules' zoom steps after a tick it stood at (under Reduce motion the rules step it at the
     // first tick of a ring's warning, at the tick the ease back would end, and at a window changed in a
     // fight). The scene draws it as a cross-fade from the rules' rectangle of the tick before (cutFade).
+    // PICK (game-plan/GAME-PLAN-settings.md l.101, "Replaces zoom swoop with a 0.20 s opacity cross-fade (or
+    // single step cut)", says not what the scene takes for a cut): a change of the rules' zoom after a tick it stood at, under the scene's own
+    // Reduce motion; so a zoom that eases makes one cross-fade at its first tick, never one a tick.
     const from = this.viewBefore;
     const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom;
     if (this.reduceMotion && stepped && this.zoomStood && from !== null) {
@@ -273,7 +276,8 @@ export class SceneModel {
       }
       case 'riderHit':
         this.riderFlashUntil = e.tick + this.life.riderFlash;
-        this.jolt(this.shakeBy.riderHitL);
+        // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
+        this.jolt(riderHitShakeL(this.shakeBy, e.class));
         this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'riderHealed':
@@ -407,7 +411,7 @@ export class SceneModel {
 
   /**
    * How much of the picture before a cut still shows, from 1 at the cut to 0 when the cross-fade has run
-   * (GAME-PLAN-settings.md l.96, the Reduce Motion column: "Instant camera cut or 0.20 s cross-fade"; the
+   * (game-plan/GAME-PLAN-settings.md l.101: "a 0.20 s opacity cross-fade (or single step cut)"; the
    * lead's pick of Dec 2, 2026, 9:45 PM MT: the cross-fade, at both steps). By the tick and the picture's
    * `alpha`, never a clock. 0 where no cut is in flight.
    */
