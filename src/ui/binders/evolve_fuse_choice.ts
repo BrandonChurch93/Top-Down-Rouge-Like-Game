@@ -1,0 +1,148 @@
+// The binder of the chest's choice of a change: one card for each evolution or fusion the open chest offers, in
+// the overlay's own order (a card is pressed by its place among the choices), and the header that says how many.
+// See src/ui/bind.ts for a binder's shape. What a change is, what it uses and what it closes are read from the
+// data (the catalogue's evolved ids, the fusions' parents, the weapons' relics) and from the build as it stands.
+import { fusions, weapons } from '../../data/index';
+import { partnerRelic } from '../../sim/cards/pool';
+import type { DataId, State } from '../../sim/contract/index';
+import { bindHud, each, kids, setText } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { hasWords, nameOf } from '../words';
+import { chestOf, itemName } from './chest';
+
+export const screens = ['evolve_fuse_choice'] as const;
+
+const KEY_TITLE = 'run.chest.choice_title_';
+const KEY_CLOSES = ['run.chest.choice_closes', 'run.chest.choice_closes_both', 'run.chest.choice_closes_fusion', 'run.chest.choice_keeps_fusion'];
+
+/** A change a chest can offer, read from the data by the id of what it makes. */
+export interface Change {
+  kind: 'evolve' | 'fuse';
+  /** The id of the evolved form or of the fusion. */
+  into: DataId;
+  /** What it uses: the base weapon and its relic, or the fusion's two parents, in the data's order. */
+  from: DataId[];
+}
+
+/** The change that makes an id: a fusion of the data, or the evolved form of a weapon of the catalogue; null for anything else. */
+export function changeOf(into: DataId): Change | null {
+  const fusion = fusions[into];
+  if (fusion !== undefined) return { kind: 'fuse', into, from: [...fusion.parents] };
+  const base = Object.keys(weapons).find((id) => weapons[id]!.armoury['Evolved ID'] === into);
+  return base === undefined ? null : { kind: 'evolve', into, from: [base, partnerRelic(base)] };
+}
+
+/** The shown name of what a change makes, by the catalogue's own columns. */
+export function changeName(change: Change): string {
+  const name = change.kind === 'fuse' ? fusions[change.into]!.armoury['Shown name'] : weapons[change.from[0]!]!.armoury['Evolved name'];
+  return name ?? nameOf(change.into);
+}
+
+/** The words a text element is given: a key of the data and its blanks. */
+export interface Line { key: string; vars: Record<string, string> }
+
+/** "Uses ...": the weapon and the relic that stays, or the two parents (game-plan/GAME-PLAN-text.md, run.chest.choice_uses_*). */
+export function usesLine(change: Change): Line {
+  const [a, b] = change.from as [DataId, DataId];
+  return change.kind === 'evolve'
+    ? { key: 'run.chest.choice_uses_evolve', vars: { weapon: nameOf(a), relic: itemName(b) } }
+    : { key: 'run.chest.choice_uses_fuse', vars: { weapon_a: nameOf(a), weapon_b: nameOf(b) } };
+}
+
+/** "What it does": the data's line of the evolved form or of the fusion; null where the data holds none. */
+export function doesKey(change: Change): string | null {
+  const key = change.kind === 'evolve' ? `card.evolved.${change.into}.desc` : `card.fusion.${change.into}.desc`;
+  return hasWords(key) ? key : null;
+}
+
+/**
+ * The line of what a change closes or keeps; null when it has none (game-plan/GAME-PLAN-text.md,
+ * run.chest.choice_closes*, run.chest.choice_keeps_fusion; exact-rules D3, D4; LR25).
+ * A fusion: the parents carried in their base form can no longer evolve; only those are listed.
+ * An evolution: its evolved form can still be fused.
+ * PICK (game-plan/SCREENS-run.md, "Every word on it" of the choice, Sample Card 1: "No lockout in this example;
+ * when shown beside Unbroken Charge, use ... choice_keeps_fusion"): the keeping line is shown when a fusion this
+ * weapon is a parent of is offered by the same chest, as the sample shows it, and not for a fusion not yet ready.
+ * run.chest.choice_closes_fusion is never shown: no weapon of the catalogue is a parent of two fusions.
+ */
+export function closesLine(state: State, change: Change, choices: readonly DataId[]): Line | null {
+  if (change.kind === 'fuse') {
+    const unevolved = change.from.filter((parent) => state.build.weapons.some((slot) => slot.item === parent && slot.form === 'base'));
+    const [a, b] = unevolved;
+    if (a === undefined) return null;
+    if (b === undefined) return { key: 'run.chest.choice_closes', vars: { weapon: nameOf(a) } };
+    return { key: 'run.chest.choice_closes_both', vars: { weapon_a: nameOf(a), weapon_b: nameOf(b) } };
+  }
+  const base = change.from[0]!;
+  const kept = choices.some((id) => fusions[id]?.parents.includes(base) === true);
+  return kept ? { key: 'run.chest.choice_keeps_fusion', vars: { weapon: changeName(change) } } : null;
+}
+
+/** The header's key: one word for a single change of each kind, another for a choice among several (SCREENS-run.md, the choice's Header). */
+export function titleKey(changes: readonly Change[]): string {
+  return `${KEY_TITLE}${changes.length > 1 ? 'multi' : changes[0]?.kind ?? 'multi'}`;
+}
+
+const isCard = (el: LayoutElement): boolean => el.name.startsWith('card ');
+const put = (el: LayoutElement, line: Line): void => { el.text_key = line.key; el.vars = { ...line.vars }; };
+
+/** One card, or the part of a card a narrow file sets apart: every element it has is bound by what it is. */
+export function bindChange(card: LayoutElement, change: Change, state: State, choices: readonly DataId[]): void {
+  const closes = closesLine(state, change, choices);
+  const does = doesKey(change);
+  const parts = kids(card);
+  parts.forEach((el, i) => {
+    for (const inner of each([el])) {
+      // STAND-IN (ui.mount-cue): the stage a change gives the mount is the weapons' to tell and the state names
+      // no stage to come, so the sample's cue is taken off rather than shown as this change's.
+      if (inner.name.startsWith('mount cue')) { inner.hidden = true; continue; }
+      // The picture of what is made, by the file's own way of naming it.
+      if (inner.picture !== undefined) inner.picture = inner.picture.replace(/[^/]+(?=\.\w+$)/, change.into);
+      if (inner.name_id !== undefined) setText(inner, changeName(change));
+      else if (inner.text_key === undefined) continue;
+      else if (inner.text_key.startsWith('run.chest.choice_badge_')) inner.text_key = `run.chest.choice_badge_${change.kind}`;
+      else if (inner.text_key.startsWith('run.chest.choice_uses_')) put(inner, usesLine(change));
+      else if (/^card\.(evolved|fusion)\..+\.desc$/.test(inner.text_key)) { if (does === null) inner.hidden = true; else inner.text_key = does; }
+      else if (KEY_CLOSES.includes(inner.text_key)) {
+        if (closes !== null) { put(inner, closes); continue; }
+        inner.hidden = true;
+        // The rule that sets the line apart goes with it.
+        const before = parts[i - 1];
+        if (inner === el && before !== undefined && before.name === 'rule') before.hidden = true;
+      }
+    }
+  });
+}
+
+export const bind: Binder = (elements, { state }) => {
+  if (state === null) return;
+  bindHud(elements, state);
+  const overlay = chestOf(state);
+  if (overlay === null) return;
+  const changes = overlay.choices.map(changeOf);
+  const known = changes.filter((c): c is Change => c !== null);
+  for (const el of each(elements)) if (el.text_key?.startsWith(KEY_TITLE) === true) el.text_key = titleKey(known);
+
+  // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
+  // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
+  // STAND-IN (ui.choice-focus): which card's words are set apart is the focus of the screen, which the run's
+  // state does not hold; the file sets apart its first card's, and so does this.
+  const place = new Map<string, number>();
+  let next = 0;
+  for (const card of [...each(elements)].filter(isCard)) {
+    const again = place.get(card.name);
+    const at = again ?? next;
+    if (again === undefined) { place.set(card.name, at); next += 1; }
+    const change = changes[at];
+    if (change === undefined || change === null) { card.hidden = true; continue; }
+    bindChange(card, change, state, overlay.choices);
+    card.control = `card:${at}`;
+  }
+  // The new names are given last, so that a file's own two names of one card were still told apart above.
+  for (const card of [...each(elements)].filter(isCard)) {
+    const at = place.get(card.name);
+    const id = at === undefined ? undefined : overlay.choices[at];
+    if (id !== undefined) card.name = `card ${id}`;
+  }
+};
