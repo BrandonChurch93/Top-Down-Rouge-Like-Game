@@ -2,6 +2,47 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: A FILL SHOWN ONLY INSIDE ITS TRACK'S WELL (Dec 3, 2026, 10:58 AM MT)
+
+G's ask of 10:52 AM MT: the fill is the well's bounding rect, not its shape (SEEN by G on the wide hud_wave
+still, about 3 px at the pointed left tip of bar.xp.track). SCHEMA.md l.544 says the fill is "cut to the shape
+of its track's well". Rev 17e6a5b1e holds origin/agent/screens f4cc800e (merged, not rebased).
+
+What reads what:
+
+- `src/ui/kit-register.ts`: a row may say `well_mask`, a file of the pack of the track picture's own size, white
+  where the well is. It is checked with the row (a row that names a shape that is no file of the pack is no row,
+  the fault `names a well shape that is no file of the pack`) and loaded with the pack (`addressesOf`).
+  `wellShape(register, piece, rect)` is the track's own `lay` with the shape's address in the picture's place, or
+  null where the register gives the track no shape.
+- `src/ui/paint.ts`: the fill's item names its track by `well: { piece, rect }` (the TRACK's piece and whole drawn
+  rect; the field is G's to add, read here through a cast until it is in `Item`). Where the track has a shape and
+  its picture is loaded, the fill lies in a holder (`Shaped`) whose mask is the shape laid as the track is laid:
+  same box, same ends, same bleed. Order: the well's shape first, then a `flip`, then a `clip`.
+- `put` now lets a holder go with what it holds (`destroy({ children: true })`), so a shape is not left behind
+  when a screen is drawn again.
+- No fallback (the lead's ruling of 8:56 AM MT on rowOf, kept here): no track told, no shape on the row, or the
+  shape's picture not loaded, and the fill is drawn in its box as before.
+
+MEASURED (10:55 to 10:57 AM MT, on 17e6a5b1e, niced): quick list (tests/ui, tests/app, tests/packs,
+engine-math, no-clock, scenes/level/seam-18) 125 files passed; 1,432 tests: 1,430 passed, 0 failed, 2 skipped.
+tsc clean. Build 0: dist 3,181 files, 75,733,258 bytes. hostcheck PASS. tests/ui/paint-well.test.ts: 8 passed.
+The committed register holds 4 parts with a well (bar.boss.track, bar.health.track, bar.xp.track, well.art) and
+0 with a shape. No whole npm test on this rev.
+
+STATED: Pixi 8.23.0 masks by the mask's red times its alpha, so a white-on-clear shape shows the fill where it
+is white. The game cannot read the shape from the track's picture by rule the way compose.py does (l.584 to 620,
+a lift of 30 of 255, a PROPOSAL there) without typing that number, so the shape is asked as a picture.
+
+NOT SEEN: no committed row has `well_mask` and no item carries `well: { piece, rect }` yet, so on the page today
+every fill is drawn as on f4cc800e. Tested on a made register and a made item only.
+
+PICK (SCHEMA.md l.544 to 545): the well's shape is a picture of the kit named by `well_mask` on the track's row,
+not a rule in the game.
+
+ASKED: of the kit's painter (10:55 AM MT), a shape for each track with a well and `well_mask` on its row; of G
+(10:55 AM MT), the field on the fill's item.
+
 ## PAINT: THE FOUR OWED, AND R58 AND THE FLIP (Dec 3, 2026, 10:31 AM MT)
 
 The lead's order of 9:54 AM MT (by_code, the two icons, the states, turned), then G's fields of 10:15 AM MT
