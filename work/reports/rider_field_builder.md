@@ -2,6 +2,21 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 12:48 AM MT: the mapper's second asks (six), answered by mail
+
+All STATED (read, not run).
+
+| Ask | Answer | My line |
+|---|---|---|
+| H3, a hazard that stays and lands again: `Hazard.again?: 'overlap' or { every: Tick }` | keep, one change of words | Read only where `once` is false. Absent means today's staying hazard (it lands again when his safety is over), not today's `once`. The clock of `every` is the group's. `ENEMIES-bosses.md` l.158 checked; `ENEMIES-elites.md` l.176 is a wind-up line in my copy. |
+| H4 and H5, the mark that never hurts and my slow patch as one field: `Hazard.effect?: 'none' or 'slow'` with `share` | keep, the enemies' builder's form | I drop my `slow?: number`. An `effect` hazard never hurts. The slow acts when his ground pivot is inside the shape, with no stacking and no lingering (`ENEMIES-behaviours.md` l.542). |
+| H2, `Hazard.group?: number` | keep | A landed hit spends every live `once` hazard of its group. |
+| H1, Shape `box` | keep | The swept test is mine (`src/sim/rider/geometry.ts`). I asked the cut to say the fields: the middle, the half-length vector, the full width. |
+| R10, event `auraEnded` | keep | Sent once, on the first tick at or past reviveSafetyUntil, not when the run ended first. |
+| V5, `pickupCollected.size` | keep | My pick: the gem's tier by `gem_tier_breaks`. |
+
+A correction to the entry below: I cited `ENEMIES-behaviours.md` l.541 for `BriarSpeedShare`. The line that holds it is l.542.
+
 ## Dec 3, 2026, 12:45 AM MT: the lead's rulings on B1-W0, and the mapper's nine asks
 
 The lead, 12:43 AM MT (STATED, his mail): B1-W0 `7aa339c5` is listed for the first trial after T21 LANDED. The three picks stand.
