@@ -245,6 +245,18 @@ let windBody = '';
 let windFirst = false;
 /** The body the ride stopped on: the one `windStep` follows. */
 let windId = -1;
+/** True where the still's body must not have been hurt since its tell began (the marks of a hit lie over a body and hide it). */
+let windUnhurt = false;
+/** Each body's health as the page last saw it, and the tick it last fell. */
+const hurtOf = new Map<number, { hp: number; at: number }>();
+
+function noteHurt(state: State): void {
+  for (const e of state.enemies) {
+    const seen = hurtOf.get(e.id);
+    if (!seen) hurtOf.set(e.id, { hp: e.hp, at: -1 });
+    else if (e.hp < seen.hp) { seen.hp = e.hp; seen.at = state.clock.tick; }
+  }
+}
 
 /** The clear space the still's two bodies keep from the window's edge, and the most they stand apart, in the walking body's radii: the page's own framing. */
 const WIND_STILL = { edge: 4, apart: 14 } as const;
@@ -277,13 +289,14 @@ function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string
         return true;
       }
       if (state.clock.tick - act.since < (act.until - act.since) * WIND_REACHED_SHARE) continue;
+      if (windUnhurt && (hurtOf.get(e.id)?.at ?? -1) >= act.since) continue;
       const near = state.enemies.find((o) => o.id !== e.id && o.body === e.body && !o.gone && (!o.act || o.act.state === 'move') && Math.hypot(o.vel.x, o.vel.y) > 0
         && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) < WIND_STILL.apart * e.radius && inside(state, o.pos.x, o.pos.y, o.radius));
       if (near) { pair = { tell: e.id, walk: near.id }; return true; }
     }
     return false;
   };
-  const out = rideUntil(sim, hz, most, until, (state, events) => { standInActs(state); scene.tick(state, events); });
+  const out = rideUntil(sim, hz, most, until, (state, events) => { standInActs(state); noteHurt(state); scene.tick(state, events); });
   const st = sim.state;
   const found = pair as { tell: number; walk: number } | null;
   const tell = found ? st.enemies.find((e) => e.id === found.tell) : undefined;
@@ -445,9 +458,10 @@ const sceneDev = {
   startRun,
   rideTo,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
-  windUpOf(body: string, first = false): void {
+  windUpOf(body: string, first = false, unhurt = false): void {
     windBody = body;
     windFirst = first;
+    windUnhurt = unhurt;
   },
   /** One more tick of the ride, following the body `rideTo('windUp', ...)` stopped on (the strip of a tell). */
   windStep,

@@ -4,6 +4,9 @@
 //                                                             another of its body walking near it; the whole window at 100
 //                                                             percent, and the two bodies cut out of it at 400 percent
 //   --windows wide,ipad   only the windows named (wide where none is given)     --seed 2     --from 20
+//   --unhurt              the body stilled has not been hurt since its tell began (the marks of a blow lie over a body and
+//                         hide it for their few ticks): wind-<window>-unhurt-..., FACTS-unhurt.json
+//   --later 4             the same still that many ticks on in the same tell (wind-<window>-later4-..., FACTS-later4.json)
 //   --body enemy_la1_gargoyle_hound   another body than the Boar Raider (any: the first that winds up)
 //   --strip [--tells]      the strip of one whole tell and strike in the first window named, tick by tick: the ride stops
 //                          on a tell's first tick and every tick from there to four past the strike's end is a cell, cut
@@ -31,6 +34,8 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`wind still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const from = typeof a.from === 'string' ? Number(a.from) : 20;
+// --later 4: the still is taken that many ticks after the ride stopped, in the same tell (a file name of its own).
+const later = typeof a.later === 'string' ? Number(a.later) : 0;
 // The body whose wind-up is stilled, by its data id (--body any: the first regular or elite that winds up).
 const body = typeof a.body === 'string' ? (a.body === 'any' ? '' : a.body) : 'enemy_la1_boar_raider';
 // The cut-out: how many times larger, and how much room it keeps about the two bodies, in the body's radii. The script's own framing.
@@ -141,7 +146,13 @@ try {
       await context.close();
       break;
     }
-    const got = await page.evaluate(([sec, b]) => { window.sceneDev.windUpOf(b); return window.sceneDev.rideTo('windUp', sec); }, [from, body]);
+    const got = await page.evaluate(([sec, b, u]) => { window.sceneDev.windUpOf(b, false, u); return window.sceneDev.rideTo('windUp', sec); }, [from, body, Boolean(a.unhurt)]);
+    if (got.end === 'reached' && later > 0) {
+      // The same tell some ticks on: the body's place and the ticks run are read again (the walking one's place is not).
+      const on = await page.evaluate(([n]) => { let now = window.sceneDev.windNow(); for (let i = 0; i < n; i++) now = window.sceneDev.windStep(); return now; }, [later]);
+      if (on.gone || on.state !== 'tell') { failed = true; console.error(`wind still: ${name}: ${later} ticks on the body is no longer in its tell (${on.state})`); await context.close(); continue; }
+      Object.assign(got, { tellX: on.x, tellY: on.y, tellRun: on.tick - on.since, tick: on.tick, clockS: got.clockS + later * (got.clockS / got.tick), later });
+    }
     if (got.end !== 'reached') { failed = true; console.error(`wind still: ${name}: no wound-up regular beside a walking one was reached (${got.end}, ${got.clockS} s, acts by ${got.actBy})`); await context.close(); continue; }
     const shot = await page.evaluate(([g, times, room]) => {
       const whole = window.sceneDev.png(0, 'none');
@@ -162,15 +173,15 @@ try {
     }, [got, TIMES, ROOM]);
     for (const [label, url, percent] of [['100', shot.whole, 100], [`${TIMES * 100}`, shot.cut, TIMES * 100]]) {
       const bytes = pngBytes(url);
-      const file = `${OUT}/wind-${name}-${label}.${STILL_KIND}`;
+      const file = `${OUT}/wind-${name}${a.unhurt ? '-unhurt' : ''}${later > 0 ? `-later${later}` : ''}-${label}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width, height, seed, percent, cutBox: percent === 100 ? null : shot.box, ...got, drawing, browser: version, errors, outside });
+      facts.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width, height, seed, unhurt: Boolean(a.unhurt), percent, cutBox: percent === 100 ? null : shot.box, ...got, drawing, browser: version, errors, outside });
       console.log(`wind still: ${file}  ${width}x${height} at ${percent} percent  ${Number(got.clockS).toFixed(2)} s of the clock; acts by ${got.actBy}; ${got.body} (${got.form}) ${got.tellRun} of ${got.tellTicks} ticks into its tell at (${Number(got.tellX).toFixed(0)}, ${Number(got.tellY).toFixed(0)}) px, aim (${Number(got.dirX).toFixed(2)}, ${Number(got.dirY).toFixed(2)}); one walking at (${Number(got.walkX).toFixed(0)}, ${Number(got.walkY).toFixed(0)}) px; hazards of the winding body ${got.hazardsOfIt}; ${Number(got.pxPerL).toFixed(1)} px a L, radius ${(got.radiusL * got.pxPerL).toFixed(1)} px`);
     }
     if (errors.length || outside.length) { failed = true; console.error(`wind still: ${name}: errors ${errors.join(' | ') || 'none'}; outside ${outside.join(' ') || 'none'}`); }
     await context.close();
   }
-  if (!a.strip) writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (!a.strip) writeFileSync(at(`${OUT}/FACTS${a.unhurt ? '-unhurt' : ''}${later > 0 ? `-later${later}` : ''}.json`), JSON.stringify(facts, null, 2) + '\n');
 } finally {
   await browser.close();
   await server.close();

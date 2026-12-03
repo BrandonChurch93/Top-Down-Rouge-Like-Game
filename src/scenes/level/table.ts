@@ -281,6 +281,10 @@ function enemy(it: DrawItem, s: PartSink): void {
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
     // as every mass of a body is, so that it stays apart from the pack and from the knight.
+    // PICK, game-plan/ENEMIES-behaviours.md l.81 ("The wind-up is the warning"): the part is laid in a
+    // warning's own colour and not in the body's accent, which is the knight's mount's cream on a Boar
+    // Raider and cannot be told from him. The item carries no damage class, so it is the stand-in's colour
+    // of a ground mark of the middle class (COLOUR.tell.Hit) for every card.
     const w = it.wind;
     const share = Math.abs(w);
     const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
@@ -288,7 +292,7 @@ function enemy(it: DrawItem, s: PartSink): void {
     const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
     const turn = Math.atan2(it.windY, it.windX);
     s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : look.accent, a);
+    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : COLOUR.tell.Hit, a);
     return;
   }
   shadow(it, s, r);
@@ -297,7 +301,7 @@ function enemy(it: DrawItem, s: PartSink): void {
   // The wind-up by code (kinds.ts, windShare; the manager's BUILD-24 point 1): through a tell the body is
   // drawn back along the locked aim, off its shadow and its form's mark, which keep the place the rules
   // hold; at the strike it is let go, ahead of its place, and comes back to it by the strike's end. The
-  // striking part, a point of the body's own accent colour ahead of it along the aim, grows as it winds:
+  // striking part, a point in a warning's colour ahead of it along the aim, grows as it winds:
   // it is laid by the body's second item, over the rider (above; model.ts).
   // PICK, game-plan/ENEMIES-animation.md l.29 and l.50: the plan names a regular's layers (the body key and
   // "the striking part") and, for a body with no moving layer, "the code squash and tilt carry the motion";

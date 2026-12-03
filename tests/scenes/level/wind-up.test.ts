@@ -11,7 +11,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { WIND_REACHED_SHARE, WIND_UP_FORMS, windShare } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { RATIO } from '../../../src/scenes/level/standin-style';
+import { COLOUR, RATIO } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
 import { register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
@@ -181,6 +181,9 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
       expect(rim.sx).toBeGreaterThan(point.sx);
       expect(rim.sy).toBeGreaterThan(point.sy);
       expect(point.colour).not.toBe(rim.colour);
+      // In a warning's colour, the same on every body: not the body's accent, which on a Boar Raider is the knight's mount's.
+      expect(point.colour).toBe(COLOUR.tell.Hit);
+      expect(point.colour).not.toBe(COLOUR.horse);
       // Ahead of the body as it is drawn (back at a tell's end, ahead at a strike's start), along the aim.
       const ahead = (point.x - it.x) * dir.x + (point.y - it.y) * dir.y;
       expect(ahead).toBeCloseTo(it.size * (at + RATIO.windPartAt), 12);
