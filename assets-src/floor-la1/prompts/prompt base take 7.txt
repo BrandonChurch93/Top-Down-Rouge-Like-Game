@@ -1,0 +1,9 @@
+A square, hand-painted ground texture for a top-down fantasy game: a meadow of short grass seen from straight above, flat to the screen, with no perspective and no horizon, filling the picture edge to edge.
+
+Image 1 is a part of the approved land painting of this game. Paint the grass of its meadow, and only its grass, in exactly its finish: crisp, fine, individually painted blades and small tufts, sharp at full size, with many small lights where the sun catches blade tips, tiny seed heads and small dry straw-coloured flecks, and here and there a thumbnail of warm tan earth showing between thin blades. The green is the deeper green of the fuller grass of image 1: a rich, slightly dusky olive green that varies from tuft to tuft, some tufts deeper and cooler, some lighter and warmer. It is not yellow, not khaki and not a wash: every part of the picture is made of small sharp strokes.
+
+The scale is fine: a single tuft is about one fortieth of the picture's width, the same size of blade and tuft as in image 1. The spread is even from edge to edge: the same mix of tufts, lights and flecks everywhere, no large patch, no path, no broad light or dark area, no gradient, nothing that stands out when the picture is repeated side by side as a tile. The four edges look like the middle.
+
+Take only the grass from image 1: not its tilt, its raised camera, its paving slabs, loose stones, worn paths, ruins, flowers or shadows.
+
+Even, shadowless, neutral light. No paving, no stones, no pebbles, no flowers, no paths, no bare patches, no cast shadows, no glow, no blur, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.

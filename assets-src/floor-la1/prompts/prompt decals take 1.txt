@@ -1,0 +1,15 @@
+A sheet of six separate small ground details for a top-down fantasy game, each seen from directly overhead, flat to the screen, with no perspective and no side faces, on a fully transparent background. Landscape picture. The six details are laid out in two rows of three, each centred in its own sixth of the picture, with wide empty transparent space between them so that none touches or comes near another or the picture's edge.
+
+Top row, left to right:
+1. A small worn group of about nine old paving slabs sunk in the ground: every slab a true flat square standing on its corner (a diamond), all on one shared diagonal square grid with thin joints, a few slabs missing or broken at the rim of the group, moss and short grass in the joints and creeping over the outer slabs.
+2. A larger worn group of about sixteen such slabs, the same slab size and the same diagonal grid, with an irregular, broken outline and one or two gaps where grass has grown through.
+3. A small group of four or five such slabs, the same slab size and grid, with two loose slabs lying a little apart.
+
+Bottom row, left to right:
+4. A low clump of tiny yellow wildflowers with a few green leaves, seen from straight above.
+5. A low clump of tiny violet wildflowers with a few green leaves, seen from straight above.
+6. A loose scatter of eight to ten small flat pale pebbles and stone chips lying on the ground, seen from straight above, each a flat rounded or chipped shape with no visible side faces.
+
+Image 1 is the approved land painting and controls the materials, colours and finish: its warm grey weathered paving stone with chipped, softly bevelled edges and moss in the joints, its small yellow and violet wildflowers, its pale stones, its crisp hand-painted game-art brushwork. Do not take its tilt or its raised camera: everything here is seen from straight above, so every slab is a flat square and shows only its top face. Image 2 shows the ground these details will lie on and the straight-down view; match its slab shape (flat diamonds on a diagonal grid) but paint the stone in the greyer, more detailed stone of image 1. Do not paint any of image 2's grass field or earth as a background.
+
+Each detail is a clean cut-out: only the thing itself, with at most a thin soft fringe of short grass blades or a faint dark contact line around the slabs where they sink into the ground. No ground plane, no background colour, no drop shadow thrown to one side, no glow, no frame, no border, no grid lines, no labels, no text, no letters, no numbers, no symbols. No saturated red, orange, pink or magenta. Even neutral light with no sun direction.
