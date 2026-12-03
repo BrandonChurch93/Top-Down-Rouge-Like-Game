@@ -29,10 +29,11 @@ the tip (the cue, this report).
   (game-plan/ENEMIES-bosses.md l.71 "each through the screen edge nearest where it left with an edge cue";
   ENEMIES-elites.md l.19 "with a gold edge cue and `arrival_grace_s`"; l.18 "never danger crimson, never the
   boss horn"; no approved picture; the lead's mail of 9:54 AM MT; F's mail of 10:21 AM MT with the item's
-  shape): the going's heads, the same gold and dark and size, pointing the way he comes (`angle`). MEASURED
-  from the data's names: the rules set him `spawn_ring_margin_L` and his radius beyond the edge, and the
-  going's heads reach under one and a quarter L ahead of his body's middle, so through the top and the left
-  edge the first pictures would show no head. So one field more was asked of F at 10:27 AM MT: `x2`, `y2` his
+  shape): the going's heads, the same gold and dark and size, pointing the way he comes (`angle`). By the
+  data's names the rules set him `spawn_ring_margin_L` and his radius beyond the edge, and the going's heads
+  reach about one and a quarter L ahead of his body's middle (my sum, not read off a picture); MEASURED by the
+  test below: at that place the going's heads lie outside the view, in part at least, through the top and
+  the left edge. So one field more was asked of F at 10:27 AM MT: `x2`, `y2` his
   drawn place held to the view. While he is outside, the first head's hindmost paint lies on the edge he
   comes through and all of the cue inside it; once he is in, the heads lie ahead of his body as the going's
   (the same parts). A second place that is no edge of his (farther than `COMING.edgeReach` times the margin
