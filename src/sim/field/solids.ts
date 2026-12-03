@@ -10,7 +10,7 @@ import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { heldIn, mapShape, OPEN_FIELD, wallsOf } from './maps';
+import { BRIDGE, heldIn, mapShape, OPEN_FIELD, wallsOf } from './maps';
 
 export { mapShape, OPEN_FIELD };
 
@@ -23,6 +23,9 @@ const DENSITY: SettingName = 'prop_density_per_100L2';
 
 /** The ground the density is counted over, in L^2: the number in the setting's own name. */
 const DENSITY_GROUND_L2 = Number(/_per_(\d+)L2$/.exec(DENSITY)?.[1]);
+
+/** The Bridge's density, per the same ground: the data's own reading of the row (BALANCE-feel.md l.323). */
+const DENSITY_BRIDGE = proseNumber('prop_density_per_100L2_bridge');
 
 /**
  * The Long solid's length and depth, in L (BALANCE-feel.md l.318, "`2.60 L` long x `1.00 L` deep"), by the
@@ -72,6 +75,7 @@ const DRAW = {
   x: hashString('field.solids/x'),
   y: hashString('field.solids/y'),
   angle: hashString('field.solids/angle'),
+  rail: hashString('field.solids/rail'),
 } as const;
 
 /** The seed of the level's solids: the run's seed and the level. */
@@ -104,9 +108,69 @@ function solidOfCell(ctx: Ctx, seed: number, side: number, i: number, j: number)
   return { id: cellId(i, j), class: cls, shape };
 }
 
-/** Every solid of the cells that the rectangle touches, in id order. A solid never leaves its own cell. */
+/**
+ * The length along x of a cell of the Bridge, in L: one solid stands in each stretch of the bridge of
+ * 100 / (the Bridge's density) L^2, the bridge's whole width across (BALANCE-feel.md l.323, "0.40 per
+ * 100 L^2 on Bridge"; l.306, bridge_width_L). The start (0, 0) is the middle of cell 0.
+ */
+export function bridgeCell(ctx: Ctx): number {
+  return DENSITY_GROUND_L2 / (DENSITY_BRIDGE * ctx.data.number('bridge_width_L'));
+}
+
+/**
+ * The solid of one cell of the Bridge, or null where the cell holds none (BALANCE-feel.md l.323, "placed
+ * near rails so the central lane stays wide").
+ *  - Its class and a Long solid's angle: as on the Open Field (solidOfCell, PICK 44).
+ *  - Its place along x: hashed in the cell's middle part, as on the Open Field, so two solids of one rail
+ *    are never nearer than prop_min_gap_L (l.324).
+ *  - PICK (l.323 says "near rails" and gives no distance and no rail; l.324 gives the least gap between a
+ *    solid and a map wall): the solid stands at one rail, by the cell's hash each rail as likely, its edge
+ *    prop_min_gap_L from the rail's face, which is the nearest the plan lets it stand. So the knight rides
+ *    between it and the rail, an escape gate on the rail is as clear of it (l.307), and the lane between
+ *    the solids of the two rails is the bridge's width less twice that gap and twice the longest solid.
+ *  - None whose edge is within prop_start_clear_L of the start (l.325).
+ */
+function solidOfBridgeCell(ctx: Ctx, seed: number, len: number, i: number): Solid | null {
+  const cls = CLASSES[Math.floor(hashUnit(seed, i, 0, DRAW.class) * CLASSES.length)] as SolidClass;
+  const gap = ctx.data.number('prop_min_gap_L');
+  const reach = reachOf(ctx, cls);
+  const room = Math.max(0, len / 2 - gap / 2 - reach);
+  const x = i * len + (2 * hashUnit(seed, i, 0, DRAW.x) - 1) * room;
+  const rail = 2 * hashUnit(seed, i, 0, DRAW.rail) < 1 ? -1 : 1;
+  const face = ctx.data.number('bridge_width_L') / 2 - gap;
+  let shape: SolidShape;
+  if (cls === 'long') {
+    const angle = hashUnit(seed, i, 0, DRAW.angle) * PI;
+    // How far the capsule reaches toward the rail: its spine's part across the bridge and its radius.
+    const lying = solidCapsule(x, 0, LONG.length, LONG.depth, angle);
+    const across = lying.kind === 'capsule' ? Math.abs(lying.hy) + lying.r : reach;
+    shape = solidCapsule(x, rail * (face - across), LONG.length, LONG.depth, angle);
+  } else {
+    shape = solidCircle(x, rail * (face - reach), reach);
+  }
+  if (solidGap(shape, 0, 0, 0) < ctx.data.number('prop_start_clear_L')) return null;
+  return { id: cellId(i, 0), class: cls, shape };
+}
+
+/**
+ * Every solid of the cells that the rectangle touches, in id order. A solid never leaves its own cell.
+ * OWED: the Walled Courtyard's eight pillars (l.305), whose places are in no setting or view of the data
+ * yet; on that shape this gives none.
+ */
 function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
-  if (mapShape(state) !== OPEN_FIELD) return [];
+  const map = mapShape(state);
+  if (map === BRIDGE) {
+    const len = bridgeCell(ctx);
+    const seed = groundSeed(state);
+    const row: Solid[] = [];
+    const last = cellOf(len, x1);
+    for (let i = cellOf(len, x0); i <= last; i++) {
+      const s = solidOfBridgeCell(ctx, seed, len, i);
+      if (s) row.push(s);
+    }
+    return row.sort((a, b) => a.id - b.id);
+  }
+  if (map !== OPEN_FIELD) return [];
   const side = cellSide(ctx);
   const seed = groundSeed(state);
   const out: Solid[] = [];
@@ -172,9 +236,8 @@ export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: num
  * Every solid that blocks whose edge is within `reach` of `pos`, in id order (BALANCE-feel.md l.326: the
  * solids stop ground bodies only). A cleared solid blocks nothing and is not given (addendum 009, rule 2:
  * "the way-out check, the placing of a card's shapes and every body's path count such a prop as not
- * there"); who wants it for its picture reads the list. OWED with the first walled level: the Walled
- * Courtyard's eight pillars (l.305) and the Bridge's solids near its rails (l.323); on those shapes this
- * gives none.
+ * there"); who wants it for its picture reads the list. On a Bridge these are its solids near the rails
+ * (l.323). OWED: the Walled Courtyard's eight pillars (l.305); on that shape this gives none.
  */
 export function solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[] {
   const cleared = clearedOf(state);
