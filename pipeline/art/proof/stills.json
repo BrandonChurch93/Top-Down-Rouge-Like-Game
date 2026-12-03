@@ -168,5 +168,159 @@
       ],
       "outside": 0
     }
-  ]
+  ],
+  "level": {
+    "seed": 20261202,
+    "second": 30,
+    "stills": [
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 1920x1080.png",
+        "window": "wide",
+        "width": 1920,
+        "height": 1080,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 25,
+        "bytes": 157301,
+        "sha256": "8224c5252606e1a1544e49304273d8c85e551a410bbf58ad96c410b2d4e285c5",
+        "before": {
+          "parts": 239,
+          "pool": 239,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 182,
+          "pool": 239,
+          "dynamicShapes": 0,
+          "pictures": 126,
+          "standIns": 22,
+          "asked": 23
+        },
+        "left": {
+          "parts": 239,
+          "pool": 239,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 2048x1536.png",
+        "window": "ipad",
+        "width": 2048,
+        "height": 1536,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 28,
+        "bytes": 413329,
+        "sha256": "79982b4eaf78545f0ff08313756fcc61567d30fcab7a1386b38344dd38383277",
+        "before": {
+          "parts": 259,
+          "pool": 259,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 172,
+          "pool": 259,
+          "dynamicShapes": 0,
+          "pictures": 113,
+          "standIns": 22,
+          "asked": 26
+        },
+        "left": {
+          "parts": 259,
+          "pool": 259,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 1179x2556.png",
+        "window": "phoneUpright",
+        "width": 1179,
+        "height": 2556,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 24,
+        "bytes": 413949,
+        "sha256": "6b192bc538f03d25fe414e5821edd1641d13141007499acfece850c007d03be9",
+        "before": {
+          "parts": 251,
+          "pool": 251,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 182,
+          "pool": 251,
+          "dynamicShapes": 0,
+          "pictures": 121,
+          "standIns": 22,
+          "asked": 24
+        },
+        "left": {
+          "parts": 251,
+          "pool": 251,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 2556x1179.png",
+        "window": "phoneSideways",
+        "width": 2556,
+        "height": 1179,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 29,
+        "bytes": 413590,
+        "sha256": "0ce2d2709e7edfcf941fdc4977836bd227a26389b45ac5000d7c3a2d5a20181a",
+        "before": {
+          "parts": 295,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 199,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 133,
+          "standIns": 22,
+          "asked": 29
+        },
+        "left": {
+          "parts": 295,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      }
+    ]
+  }
 }
