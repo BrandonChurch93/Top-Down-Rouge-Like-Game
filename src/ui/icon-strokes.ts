@@ -22,10 +22,57 @@ const STEP = /[a-zA-Z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g;
 const LINES = 'MmLlHhVv';
 
 /**
+ * The runs of one path as SVG words it in `d`, each `width` wide: moves and straight lines only (M, L, H, V,
+ * absolute or relative; pairs after a move are lines, as SVG reads them). Null for any other path (a curve, an
+ * arc, a close) and for words that are no path.
+ */
+export function runsOf(d: string, width: number): Stroke[] | null {
+  const strokes: Stroke[] = [];
+  const steps = d.match(STEP) ?? [];
+  if (steps.join('').length !== d.replace(/[\s,]/g, '').length) return null;
+  let at = 0;
+  let x = 0;
+  let y = 0;
+  let command = '';
+  let points: [number, number][] | null = null;
+  const number = (): number => Number(steps[at++]);
+  while (at < steps.length) {
+    const step = steps[at]!;
+    if (/^[a-zA-Z]$/.test(step)) {
+      if (!LINES.includes(step)) return null;
+      command = step;
+      at += 1;
+      if (at >= steps.length || /^[a-zA-Z]$/.test(steps[at]!)) return null;
+    }
+    if (command === '') return null;
+    const relative = command === command.toLowerCase();
+    const kind = command.toUpperCase();
+    if (kind === 'H') x = (relative ? x : 0) + number();
+    else if (kind === 'V') y = (relative ? y : 0) + number();
+    else {
+      if (at + 1 >= steps.length) return null;
+      x = (relative ? x : 0) + number();
+      y = (relative ? y : 0) + number();
+    }
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    if (kind === 'M') {
+      points = [[x, y]];
+      strokes.push({ width, points });
+      // The pairs that follow a move are lines to.
+      command = relative ? 'l' : 'L';
+    } else if (points === null) return null;
+    else points.push([x, y]);
+  }
+  return strokes;
+}
+
+/** Strokes that can be drawn: one at the least, each of two points or more. */
+const whole = (strokes: Stroke[]): Stroke[] | null => (strokes.length === 0 || strokes.some((stroke) => stroke.points.length < 2) ? null : strokes);
+
+/**
  * The strokes of a glyph as the data words it (an SVG fragment): only `<path>` elements with `fill='none'` and a
- * `stroke-width`, whose `d` moves and draws straight lines (M, L, H, V, absolute or relative; pairs after a move
- * are lines, as SVG reads them). Any other glyph (a filled shape, a circle, a curve) gives null: it is not
- * drawn by strokes.
+ * `stroke-width`, whose `d` moves and draws straight lines (`runsOf`). Any other glyph (a filled shape, a
+ * circle, a curve) gives null: it is not drawn by strokes.
  */
 export function strokesOf(glyph: string): Stroke[] | null {
   const strokes: Stroke[] = [];
@@ -36,44 +83,41 @@ export function strokesOf(glyph: string): Stroke[] | null {
     const width = Number(attributes.get('stroke-width'));
     const d = attributes.get('d');
     if (element[1] !== 'path' || attributes.get('fill') !== 'none' || !(width > 0) || d === undefined) return null;
-    const steps = d.match(STEP) ?? [];
-    if (steps.join('').length !== d.replace(/[\s,]/g, '').length) return null;
-    let at = 0;
-    let x = 0;
-    let y = 0;
-    let command = '';
-    let points: [number, number][] | null = null;
-    const number = (): number => Number(steps[at++]);
-    while (at < steps.length) {
-      const step = steps[at]!;
-      if (/^[a-zA-Z]$/.test(step)) {
-        if (!LINES.includes(step)) return null;
-        command = step;
-        at += 1;
-        if (at >= steps.length || /^[a-zA-Z]$/.test(steps[at]!)) return null;
-      }
-      if (command === '') return null;
-      const relative = command === command.toLowerCase();
-      const kind = command.toUpperCase();
-      if (kind === 'H') x = (relative ? x : 0) + number();
-      else if (kind === 'V') y = (relative ? y : 0) + number();
-      else {
-        if (at + 1 >= steps.length) return null;
-        x = (relative ? x : 0) + number();
-        y = (relative ? y : 0) + number();
-      }
-      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-      if (kind === 'M') {
-        points = [[x, y]];
-        strokes.push({ width, points });
-        // The pairs that follow a move are lines to.
-        command = relative ? 'l' : 'L';
-      } else if (points === null) return null;
-      else points.push([x, y]);
-    }
+    const runs = runsOf(d, width);
+    if (runs === null) return null;
+    strokes.push(...runs);
   }
-  if (read !== glyph.trim().length || strokes.length === 0 || strokes.some((stroke) => stroke.points.length < 2)) return null;
-  return strokes;
+  return read !== glyph.trim().length ? null : whole(strokes);
+}
+
+/** Strokes in a box of their own measure, laid as large as a box of the canvas holds, centred, the lines' widths at the same scale. */
+function laidIn(strokes: readonly Stroke[], [boxW, boxH]: readonly [number, number], rect: Rect): Stroke[] {
+  const scale = Math.min(rect.width / boxW, rect.height / boxH);
+  const x = rect.x + (rect.width - boxW * scale) / 2;
+  const y = rect.y + (rect.height - boxH * scale) / 2;
+  return strokes.map((stroke) => ({ width: stroke.width * scale, points: stroke.points.map(([px, py]): [number, number] => [x + px * scale, y + py * scale]) }));
+}
+
+/** The strokes of a register's row of kind glyph (src/ui/kit-register.ts `Glyph`), in the row's own box; null where a stroke is no run of straight lines. */
+export function glyphRuns(row: { strokes: readonly { d: string; width: number }[] }): Stroke[] | null {
+  const strokes: Stroke[] = [];
+  for (const stroke of row.strokes) {
+    const runs = stroke.width > 0 ? runsOf(stroke.d, stroke.width) : null;
+    if (runs === null) return null;
+    strokes.push(...runs);
+  }
+  return whole(strokes);
+}
+
+/**
+ * The strokes of an icon the register draws by code (a row of kind glyph), on the canvas: the row's `box` laid
+ * as large as the icon's box holds, centred, the lines' widths at the same scale. Null where the box of the
+ * canvas is empty or the row's strokes are no runs of straight lines.
+ */
+export function glyphStrokes(row: { box: readonly [number, number]; strokes: readonly { d: string; width: number }[] }, rect: Rect): Stroke[] | null {
+  if (rect.width <= 0 || rect.height <= 0 || !(row.box[0] > 0) || !(row.box[1] > 0)) return null;
+  const strokes = glyphRuns(row);
+  return strokes === null ? null : laidIn(strokes, row.box, rect);
 }
 
 const GLYPHS: Record<string, string> = icons.glyphs;
@@ -96,8 +140,5 @@ export function iconStrokes(part: string, rect: Rect): Stroke[] | null {
   const glyph = glyphOf(part);
   const strokes = glyph === undefined ? null : strokesOf(glyph);
   if (strokes === null) return null;
-  const scale = Math.min(rect.width, rect.height) / GLYPH_BOX;
-  const x = rect.x + (rect.width - GLYPH_BOX * scale) / 2;
-  const y = rect.y + (rect.height - GLYPH_BOX * scale) / 2;
-  return strokes.map((stroke) => ({ width: stroke.width * scale, points: stroke.points.map(([px, py]): [number, number] => [x + px * scale, y + py * scale]) }));
+  return laidIn(strokes, [GLYPH_BOX, GLYPH_BOX], rect);
 }

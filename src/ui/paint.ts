@@ -26,8 +26,8 @@ import { Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, Fi
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
-import { iconStrokes, STROKED_ICONS } from './icon-strokes';
-import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
+import { glyphStrokes, iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
@@ -48,7 +48,24 @@ export interface Kit {
   ready: Promise<void>;
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
+  /**
+   * The pictures held from now: `run` at a ride's beginning lets go every picture only the menus draw (the
+   * register's rows of hold "menus"; `heldIn`), `menus` at its end loads them again. Settles when the letting go
+   * and the loading are done; a part asked meanwhile is its stand-in. One call follows another in their order,
+   * the first after the kit is ready. Absent on a kit that loads nothing of its own (a test's).
+   */
+  hold?(word: Hold): Promise<void>;
+  /**
+   * `redraw` is called when pictures are about to be let go, after `texture` has stopped giving them and before
+   * they are destroyed: a painter draws its screen again then, so no sprite on the stage keeps a picture that is
+   * gone. Gives the call that ends the watching.
+   */
+  watch?(redraw: () => void): () => void;
 }
+
+/** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
+export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
+const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** A quarter of a full turn, in the canvas's angles. */
 const QUARTER_TURN = Math.PI / 2;
@@ -56,17 +73,25 @@ const QUARTER_TURN = Math.PI / 2;
 /** How many bands the soft edge inside a frame is drawn in (a fineness of the drawing, no number of the game). */
 const SHADOW_STEPS = 12;
 
-/** The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a register with nothing. */
-export function kitOf(register: KitRegister): Kit {
+/**
+ * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
+ * register with nothing, and nothing outside a browser unless `io` is given.
+ */
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? ASSETS : null): Kit {
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
   const waits: Promise<void>[] = [];
   const faults: string[] = [];
+  const watchers = new Set<() => void>();
+  const load = (from: KitIo, address: string): Promise<void> => from.load(address).then((texture) => {
+    textures.set(address, texture);
+    stamp += 1;
+    const failed = faults.indexOf(address);
+    if (failed >= 0) faults.splice(failed, 1);
+  }, () => { if (!faults.includes(address)) faults.push(address); });
+  if (io !== null) for (const address of addressesOf(register)) waits.push(load(io, address));
   if (typeof document !== 'undefined') {
-    for (const address of addressesOf(register)) {
-      waits.push(Assets.load<Texture>(address).then((texture) => { textures.set(address, texture); stamp += 1; }, () => { faults.push(address); }));
-    }
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
@@ -78,7 +103,26 @@ export function kitOf(register: KitRegister): Kit {
       }, () => { faults.push(addressOf(display.file)); }));
     }
   }
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready: Promise.all(waits).then(() => undefined), faults: () => faults };
+  const ready: Promise<void> = Promise.all(waits).then(() => undefined);
+  let last = ready;
+  const hold = (word: Hold): Promise<void> => {
+    // A call that failed (a loader that threw) does not stop the calls after it.
+    last = last.catch(() => undefined).then(async () => {
+      if (io === null) return;
+      const held = new Set(heldIn(register, word));
+      const gone = [...textures.keys()].filter((address) => !held.has(address));
+      if (gone.length > 0) {
+        for (const address of gone) textures.delete(address);
+        stamp += 1;
+        for (const redraw of [...watchers]) redraw();
+        await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
+      }
+      await Promise.all([...held].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+    });
+    return last;
+  };
+  const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch };
 }
 
 let committed: Kit | null = null;
@@ -210,7 +254,13 @@ export class ScreenPainter {
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
 
-  constructor(private readonly kit: Kit = committedKit()) {}
+  /** What was shown last, kept so the screen can be drawn again when the kit lets pictures go (`Kit.watch`). */
+  private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[]] | null = null;
+  private readonly unwatch: (() => void) | undefined;
+
+  constructor(private readonly kit: Kit = committedKit()) {
+    this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
+  }
 
   /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
@@ -220,6 +270,7 @@ export class ScreenPainter {
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
+    this.shown = [composed, focus, ring, over];
     const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
@@ -361,6 +412,8 @@ export class ScreenPainter {
       for (const band of bands) g.rect(band.rect.x, band.rect.y, band.rect.width, band.rect.height).fill({ color: band.color, alpha: item.alpha });
       return [g];
     }
+    // A glyph is strokes in the label's colour, which this box does not know: `stroked` draws it.
+    if (code.row.kind !== 'dashed') return null;
     const dashes = dashesOf(code.row, piece.pt, item.rect);
     const face = dashes !== null ? parsePaint(dashes.face.color) : null;
     const stroke = dashes !== null ? parsePaint(dashes.stroke) : null;
@@ -379,7 +432,8 @@ export class ScreenPainter {
   }
 
   /**
-   * An icon the record draws by strokes, or null: any other part, an icon with no glyph of strokes, or no
+   * An icon the record draws by strokes (the register's row of kind glyph under `by_code`, else the glyph of
+   * the data), or null: any other part, an icon with no glyph of strokes, or no
    * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
    * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
    * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
@@ -393,14 +447,17 @@ export class ScreenPainter {
     // The strokes' colour: the one the composer tells on the icon's box (`ink`), else the stand-in ring's.
     const ink = item.ink !== undefined ? { color: item.ink.color, alpha: item.ink.alpha * item.alpha } : ring !== null ? { color: ring.stroke!.color, alpha: ring.stroke!.alpha * ring.alpha } : null;
     if (ink === null) return null;
-    const strokes = iconStrokes(piece.part, item.rect);
+    // The register's own row of the icon (by_code, kind glyph) comes first; else the glyph of the data.
+    const code = codeOf(this.kit.register, piece);
+    const glyph = code !== null && code.row.kind === 'glyph' ? code.row : null;
+    const strokes = glyph !== null ? glyphStrokes(glyph, item.rect) : iconStrokes(piece.part, item.rect);
     if (strokes === null) return null;
     const g = new Graphics();
     g.label = piece.part;
     for (const stroke of strokes) {
       stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
-      // The compose tool's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
-      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: 'round', join: 'round' });
+      // The register's row names its ends and joins; the data's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
+      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: glyph?.cap ?? 'round', join: glyph?.join ?? 'round' });
     }
     return { drawn: g, ring: ring !== null };
   }
@@ -600,6 +657,8 @@ export class ScreenPainter {
   }
 
   destroy(): void {
+    this.unwatch?.();
+    this.shown = null;
     this.used.clear();
     this.drain();
     this.root.destroy({ children: true });

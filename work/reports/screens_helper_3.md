@@ -2,6 +2,90 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:50 PM MT)
+
+Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (a merge of origin/agent/screens
+1bce5be3a that changed no file: `git diff 0e6a0eeca 34a2dcbae` is empty), code on 0e6a0eeca; holds origin/main
+3717e06c0. The glyph rows alone are `agent/screens-3-glyph` 6d75453ac, one commit on 2c7b2bee.
+
+### 1. GLYPH ROWS (6d75453ac; the lead's ruling of 1:31 PM MT)
+
+- `src/ui/kit-register.ts`: a by_code row of kind `glyph` is read whole (`Glyph` in `ByCode`; its strokes, line end
+  and line join by name) and is no fault; `codeFaultOf` has an arm for it and faults a glyph whose strokes are not
+  runs the painter can draw. No expect of the three tests was loosened.
+- `src/ui/icon-strokes.ts`: `glyphRuns`, `glyphStrokes`, `laidIn`. `src/ui/paint.ts`: `stroked()` reads the
+  register's glyph row first and draws it with the row's end and join.
+- `tests/ui/paint-glyph.test.ts`: 6 tests, two of them red controls (a glyph that cannot be drawn is left out and
+  said by name, and a row of a kind no painter draws still faults; with no such row a made-up icon is not drawn by
+  strokes, and a picture of the same name comes first).
+- MEASURED on 6d75453ac: quick list 130 files, 1,469 tests: 1,467 passed, 0 failed, 2 skipped; tsc 0; build 0
+  (3,183 files); hostcheck PASS. MEASURED against WORLD 10's register (85bc7e17): 5 of its 6 by_code rows are held
+  whole; the one fault was bar.fill.gold with no gloss_strength, which is the kit's painter's row (STATED by the
+  lead: given in c6f21ca8).
+
+### 2. ROWOF'S STAND-IN FACE (344399ae1; the lead's YES of 1:31 PM MT, his ruling of 8:56 AM: no fallback)
+
+The rule as built, in `rowOf` of `src/ui/kit-register.ts`:
+- a state the part's row names: that named row, and null when the register does not hold it (the plain plate);
+- a state of the styles (the names under `states` of src/data/ui/styles.json, read by name): the part's own row,
+  drawn with that state's look;
+- any other state: null, the stand-in. It was the part's own picture before.
+
+MEASURED over the 3,129 carried layout files (once, at about 1:43 PM MT, on the tree that became 344399ae1; not
+run again on 0e6a0eeca): no (part, state) pair falls into "any other state", so no carried
+screen changes its drawing; 2,943 elements in 13 states of the styles keep their own picture. The only tests that
+changed are mine and used made-up states: tests/ui/paint-kit.test.ts and tests/ui/paint-states.test.ts.
+
+### 3. HOLD(WORD) ON THE PAINTER (0e6a0eeca; the screens agent's ask of 1:24 PM MT, for K1's M12.8 check)
+
+THE SEAM, as asked: the kit gives `hold(word: 'run' | 'menus'): Promise<void>`. The app calls
+`committedKit().hold?.('run')` where `world.begin` is called and `.hold?.('menus')` where `world.end` is. Those
+calls are the screens agent's, in src/app/game.ts; NOT BUILT by me and not measured in the app.
+
+What it does:
+- `heldIn(register, word)` in kit-register.ts names the pictures of a time: outside a ride every picture; in a
+  ride every picture but those that only rows with `hold: "menus"` read. A picture that a row of another word
+  reads too stays. A row with no `hold` stays (Q8: "a row with no `hold` read as "run" is fine by me").
+- `run` unloads the menus-only pictures (pixi's `Assets.unload`, which destroys the texture's source); `menus`
+  loads them again. The promise settles when that is done. Calls follow one another and follow `kit.ready`, so a
+  call made before the kit is ready, or two in a row, end as the last word says; a call that failed does not stop
+  the ones after it.
+- While a picture is away its part is the stand-in (the plain plate), the same as a missing piece.
+- A painter must not keep a sprite of a destroyed texture: `Kit.watch(redraw)` is called before anything is
+  unloaded and after anything is loaded, and `ScreenPainter` draws what it last showed again; `destroy()` ends
+  the watching.
+- `hold` and `watch` are optional on `Kit`, so the literal kits of the tests still compile. `kitOf(register, io)`
+  takes the loader (`KitIo`) so a test can count loads and unloads; in node it is null and nothing is loaded.
+
+WHERE THE WORD IS READ: from the register's rows (public/assets/ui/kit/register.json `parts[].hold`), which are the
+files this painter loads; not from pack.json `sheets[].hold`. If K1's check counts by pack.json and the two ever
+disagree, the check would see it; whether they agree on KIT 7 is UNKNOWN to me (not on main yet).
+
+MEASURED on 0e6a0eeca:
+- the committed register on this branch: 74 rows, 0 with a word; 67 pictures, 0 let go in a ride. So on main as it
+  stands `hold('run')` frees nothing; it works when KIT 7's words land.
+- tests/ui/paint-hold.test.ts, 9 tests passed: the rows read whole; in and out of a ride; RED CONTROL (no row of
+  hold menus, a ride lets nothing go); exactly the menus-only pictures unloaded once and loaded again, the others
+  never touched; order of calls; a picture that failed to load is asked again and is no fault once loaded; a
+  painter holds no sprite of a picture when it is destroyed.
+- in a browser on a WebGL canvas (`node tests/ui/stills/hold-check.mjs`, not a test; it gives every second picture
+  row the word "menus" itself, since the committed register has none): 43 rows drawn, 21 given "menus"; 67
+  pictures, 16 let go in a ride. gl.deleteTexture counted 16 when the ride began and 16 again in a second ride, 0
+  when the menus came back; menus-only pictures held in the ride 0; pictures held 51 in the ride, 67 after;
+  sprites on the stage 43 before, 26 in the ride, 43 after; kit faults 0; page faults 0. SEEN: the still after the
+  second ride (out/work/hold/after.png) shows all 43 pictures drawn again.
+- quick list: 138 files, 1,530 tests: 1,528 passed, 0 failed, 2 skipped; tsc 0; build 0 (3,234 files, 82,587,988
+  bytes); hostcheck PASS. No whole `npm test` was run.
+
+MEASURED on WORLD 10's register (85bc7e17, not on main), for the kit's painter: 125 rows of hold run, 57 of menus;
+171 files, 54 menus-only, none read by both. One thing to look at there: the run row `pips` names the menus rows
+`pips.dot.empty` and `pips.dot.filled` for its states "dot empty" and "dot filled", so in a ride those two would be
+stand-ins. The menus-only set also holds scroll.track, scroll.thumb, button.danger, chip, icon.tick, field.text and
+bar.groove.track; whether a screen opened inside a ride (pause, settings, a confirm) draws them is NOT MEASURED.
+
+NOT DONE: the two calls in game.ts (the screens agent's); the count on the real register of KIT 7 once it is on
+main; a screen opened inside a ride measured for stand-ins; R68's still of the xp bar; the shaped well fill.
+
 ## LINE BREAKS, STEP 2: AFTER THE CALL (Dec 3, 2026, 1:08 PM MT)
 
 WHO CUT THE CALL: the screens agent (G), in his compose.ts, on agent/screens 86bd35c99 (his mail of 12:57 PM MT).
