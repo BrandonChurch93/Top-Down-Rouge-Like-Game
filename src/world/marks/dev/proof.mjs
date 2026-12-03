@@ -227,7 +227,7 @@ if (fieldAsk) {
   const fs = Number(fieldAsk[1]);
   const sheetOfField = join(work, 'field.png');
   process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'field', '--out', sheetOfField, '--box', fieldAsk[2], still(fs, 'wide', '', true), p(fs)]));
-  keep(sheetOfField, `pair field number and health mark stand-in left and the game's own painted right ${of} step ${fs} same size above and 300 per cent under`);
+  keep(sheetOfField, `pair field number and health mark stand-in left and painted right ${of} step ${fs} at 100 and 300 percent`);
 }
 if (sweptAsk) {
   const sheetOfSwept = join(work, 'swept.png');
