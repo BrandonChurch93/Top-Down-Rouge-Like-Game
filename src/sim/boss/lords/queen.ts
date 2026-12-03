@@ -13,6 +13,7 @@
 // lordSection).
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
+import { attackCard } from '../../../data/index';
 import type { Ctx, Shape, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { callCard, classOf, nameOf } from './cards';
@@ -102,6 +103,13 @@ function thornCourtesy(code: string, heading: string): LordCard {
   };
 }
 
+/** The tell of a card by the data's attack card (DV15). */
+function tellOf(heading: string): number {
+  const tellS = attackCard('lords', heading).tell_s;
+  if (tellS === undefined) throw new Error(`"${heading}": the data's attack card names no tell`);
+  return tellS;
+}
+
 /**
  * G2 Mirror Court (l.575 to l.582): "Place one translucent copy 60 degrees to each side of the line from
  * arena center to the Queen, at radius 4.5 L. If she is centered use the gate axis. Omit each copy that cannot
@@ -121,13 +129,13 @@ function mirrorCourt(code: string, heading: string): LordCard {
   const paceS = measure(heading, 'Strike', 's', PLACE.FIRST);
   const lingerS = measure(heading, 'Strike', 's', PLACE.THIRD);
   return {
-    // THE SEAM OF THE DATA: the data names no time of this Tell, where two times stand ("1.55 s" and the
-    // copies' "first 0.30 s"); the tell's is the field's first, as the plan writes every Tell (the mark, then
-    // its time).
+    // THE SEAM OF THE DATA: the measures' file names no time of this Tell, where two times stand ("1.55 s"
+    // and the copies' "first 0.30 s"), so the frame's timesOf has none to give; the data's attack card names
+    // the tell's own (DV15, tell_s) and it is read from there.
     code,
     name: nameOf(heading),
     cls: classOf(heading),
-    tellS: measure(heading, 'Tell', 's', PLACE.FIRST),
+    tellS: tellOf(heading),
     recoveryS: named(heading, 'Recovery', 'duration_s'),
     openS: null,
     call: false,
