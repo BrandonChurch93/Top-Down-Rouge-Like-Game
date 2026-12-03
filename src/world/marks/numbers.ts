@@ -311,6 +311,24 @@ export function eliteRadiusL(): number {
 }
 export const GOING = { heads: 2, stepR: 0.7, armR: 0.7, armDeg: 45, lineInDarks: 2.5, edgeInDarks: 0.5 } as const;
 
+// PICK (game-plan/ENEMIES-bosses.md l.71, "each through the screen edge nearest where it left with an edge
+// cue"; ENEMIES-elites.md l.19, "with a gold edge cue and `arrival_grace_s`"; l.18, "never danger crimson,
+// never the boss horn"; no approved picture shows it; the lead's mail of Dec 3, 2026, 9:54 AM MT: the cue is
+// this part's once the scene lists it; the scene's mail of 10:21 AM MT: the row `ring`, the look `coming`):
+// the cue of an elite that comes back is the going's heads (GOING, the same gold, the same dark, the same
+// size) pointing the way he comes. The rules set him beyond the edge by `spawn_ring_margin_L` and his radius,
+// so the heads ahead of his body would lie off the window through the top and the left edge; while he is
+// outside the view the heads therefore lie just inside the edge he comes through, the first wholly inside it
+// (the item's second place: his drawn place held to the view), and once he is in they lie ahead of his body
+// as the going's do. A second place farther from him than `edgeReach` times the distance the rules set him
+// beyond an edge is no edge of his (a list that hands none): the heads then lie ahead of his body.
+// To undo: this row and `coming` of paint.ts; the scene's stand-in comes back when the row is not registered.
+/** How far beyond an edge of the view the rules set a body down, less its radius, by its name of the plan. */
+export function spawnMarginL(): number {
+  return settingNumber('spawn_ring_margin_L');
+}
+export const COMING = { edgeReach: 2 } as const;
+
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
 export const ARENA_TICKS = { stepDegWarning: 20, stepDeg: 12, fromL: 0.1, toL: 0.32, widthInDarks: 2 / 3 } as const;

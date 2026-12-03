@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { markOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
@@ -474,6 +474,25 @@ export const GOING_LOOK = 'going';
  * lists it.
  */
 export function going(it: WorldItem, sink: WorldSink): void {
+  heads(it, sink, false);
+}
+
+/** The look of the row `ring` that is the gold cue of an elite coming back (the scene's kinds.ts, RING_COMING). */
+export const COMING_LOOK = 'coming';
+
+/**
+ * The row `ring`, the look `coming`: the gold edge cue of an elite that comes back after a middle boss
+ * (game-plan/ENEMIES-bosses.md l.71). The going's heads, pointing the way he comes (`angle`); `size` is his
+ * radius; `x2`, `y2` his drawn place held to the view. While he is outside the view the heads lie just
+ * inside the edge he comes through; once he is in, ahead of his painted body and clear of it. Steady: nothing
+ * changes with `t` or with the moment.
+ */
+export function coming(it: WorldItem, sink: WorldSink): void {
+  heads(it, sink, true);
+}
+
+/** The open gold arrow heads of an elite's cue (numbers.ts, GOING and COMING): ahead of him along `angle`. */
+function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   const r = it.size;
   if (!(r > 0)) return;
   const w = widths(numbersFor(sink), sink.pointL, false, sink.pixelL);
@@ -485,9 +504,19 @@ export function going(it: WorldItem, sink: WorldSink): void {
   // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are laid
   // from its middle and the first lies wholly beyond it.
   const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
-  const first = half + wide / 2 + arm * Math.cos(turn);
   const ax = Math.cos(it.angle);
   const ay = Math.sin(it.angle);
+  let first = half + wide / 2 + arm * Math.cos(turn);
+  if (edged) {
+    // The edge he comes through: his place held to the view. Where it is his own place he is inside.
+    const ex = it.x2 - it.x;
+    const ey = it.y2 - it.y;
+    const far = Math.hypot(ex, ey);
+    // How far a head's point lies beyond the hindmost paint of that head along his way: the far corner of
+    // an arm's square end. The first head's hindmost paint then lies on the edge.
+    const inset = arm * Math.cos(turn) + (wide / 2) * Math.sin(turn);
+    if (far > 0 && far <= (spawnMarginL() + r) * COMING.edgeReach) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+  }
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the
   // right angle of GOING.armDeg) back along its arm; the gold stops one edge short of each end.

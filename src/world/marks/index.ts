@@ -1,5 +1,5 @@
 // The marks on the ground (Q6; work/SAMPLE-MAP.md 3.2, P7): the painters of the scene's rows `hazard`,
-// `warning`, `arena` and `ring` (its looks `riderHit` and `going`), registered through the seam of src/world/index.ts so that the scene's
+// `warning`, `arena` and `ring` (its looks `riderHit`, `going` and `coming`), registered through the seam of src/world/index.ts so that the scene's
 // stand-ins of those rows are no longer laid. All of it is code: nothing of this part ships as a file.
 //
 //   import { installField, installMarks } from './marks/index';
@@ -8,7 +8,7 @@
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
 import { fieldPictures, health, number } from './field';
-import { GOING_LOOK, arena, going, hazard, ring, warning } from './paint';
+import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, ring, warning } from './paint';
 
 export { paintDanger, cardOf, strikesNow, unknownLooks, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
@@ -61,8 +61,9 @@ export function guarded(kind: WorldKind, painter: WorldPainter): WorldPainter {
 /**
  * The rows this part paints: its kind, its look (`ANY` for every look) and its painter (guarded: it never
  * throws), each for every form.
- * Of the row `ring` only the ring of a hit on the rider and the gold cue of an elite going off (the look
- * `going`, kit/REQUESTS.md R36, this part's request) are this part's: the rings of heal, revive, level,
+ * Of the row `ring` only the ring of a hit on the rider and the gold cues of an elite going off (the look
+ * `going`, kit/REQUESTS.md R36, this part's request) and coming back (the look `coming`, the lead's mail of
+ * Dec 3, 2026, 9:54 AM MT) are this part's: the rings of heal, revive, level,
  * gem, pickup and chest are the effects' (Q7; agreed by mail, Dec 3, 2026, 3:06 AM MT), so that neither
  * part names every look of the row.
  */
@@ -72,6 +73,7 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   ['arena', ANY, guarded('arena', arena)],
   ['ring', 'riderHit', guarded('ring', ring)],
   ['ring', GOING_LOOK, guarded('ring', going)],
+  ['ring', COMING_LOOK, guarded('ring', coming)],
 ];
 
 /** Registers the painters of the marks; gives how many rows it registered. */

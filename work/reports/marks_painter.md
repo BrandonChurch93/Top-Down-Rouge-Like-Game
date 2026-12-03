@@ -1,7 +1,119 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes).
+
+## MARKS 12 (Dec 3, 2026, 10:31 to 10:38 AM MT): what land 2's pair measures against what, and the test that holds a pair to its floor
+
+The lead's mail of 10:31 AM MT: "say in the report which part of the lane was measured against which part of
+the floor, so that a darker floor take is caught by the same check". Over MARKS 11 28feb914.
+
+WHAT WAS MEASURED (MEASURED by a scratch script on the committed pair, the method of dev/screen.py; not committed):
+- The lane's part: its dark outer edge, the whole line round the rectangle, and the line of the same dark
+  across the lane at the front (368 px of them), 8,664 px (#240812) in all, in the pair's pixels x 102 to
+  943, y 102 to 303; the pale line (3,449 px) is read only as the partner of a dark
+  pixel within 12 px. The fill, the front and the wash are not measured by the plan's screen.
+- The floor's part: the one pixel of the bare picture under each of those 8,664 px. The pair is the cut
+  x 312 to 1359, y 267 to 674 of the approved LA2 picture at its own pixels, so the edge lies on x 414 to
+  1255, y 369 to 570 of it: the open middle of the clearing, moss, earth and grey paving, no tree and no
+  ruin. Floor luminance under the edge: 0.004 to 0.958, median 0.073, 10th percentile 0.035, 90th 0.165;
+  median of the whole cut 0.069, of the middle half of the picture 0.071, of the whole picture 0.057.
+- Which of the two lines held the mark: on 80.2% of the edge the pale line is the stronger against the floor
+  (the floor is dark there), on 19.8% the dark edge is. The 10th percentile is 3.39:1, the median 4.59:1, the
+  least 3.11:1. The worst tenth lies on floor of luminance 0.109 to 0.140, the grey paving and the mist, on
+  all four sides (top 309 px, bottom 397, left 84, right 43, the line at the front 34): not on the darkest floor.
+- WHY, and what it means for a darker take: the dark edge's luminance is 0.006 and the pale line's 0.490, so
+  the dark edge gives 3:1 on any floor lighter than 0.118 and the pale line on any floor darker than 0.130;
+  the least a paired pixel can give is 3.11:1, on floor of 0.124. So with this palette a DARKER floor scores
+  higher (the pale line carries it), not lower, and no floor at all brings a paired pixel under 3:1. What a
+  floor can fail on is the pairing (at least 95% of the dark edge with a pale pixel within 12 px) and a
+  mid-dark grey floor near 0.12, which pulls the 10th percentile towards 3.11 and never under it. Land 8 for
+  comparison: floor median 0.371, the dark edge the stronger on all but 1 px, 6.27:1. STATED, not measured:
+  the two other palettes and the highlight's wider edge have other luminances and so another floor.
+- WHAT THE CHECK DID NOT CATCH, AND NOW DOES: `mark-floor --check` reads the two committed stills; a new
+  floor take was invisible to it until somebody made the pair again. screens.json now gives a pair that is no
+  still of the game its `floor` (the picture's path, its blob in git when the pair was made, the cut), and
+  tests/world/marks/screens.test.ts (1 new test) is red when (a) the picture under that path is another blob
+  in the commit the tree stands on (`git ls-tree HEAD`, which a sparse clone answers without the file; where
+  git cannot be asked the line is not held), or (b) the floors' painter answers for that land
+  (src/world/floors/index.ts `LANDS`, read, not edited): the game paints that floor now and the pair is to
+  be made again from a still of the game, as LA1's. A pair with no `floor` must be of a land in `LANDS`.
+  MEASURED red: with one hex of LA2's blob changed the test fails with the words and the `made` command; back, it passes.
+  Not caught still (STATED): a new painted floor of LA1 itself (its pair is a still of a ride on main 7fcf987;
+  it is made again with the whole proof after T31).
+
+MEASURED on this rev (the quick list): `npx tsc --noEmit` exit 0; the five paths and tests/tools/mark-floor.test.ts:
+8 files, 187 passed, 0 failed, 0 skipped; `npm run build` exit 0, 2,708 files, 69,419,188 bytes; `mark-floor
+--check` PASS 3 of 3; `npm run marks` PASS 195. No painter's code changed since MARKS 11; no whole `npm test`.
+
+NOT DONE: as MARKS 11.
+
+## MARKS 11 (Dec 3, 2026, 10:03 to 10:31 AM MT): land 2's contrast screen; the gold edge cue of an elite coming back, painted
+
+Branch `agent/world-marks`, over MARKS 10 1f811377 and the merge of origin/main 261d92f5 (5ded4c63: Addendum
+012 and T30's replays and judged rides; nothing of the marks in it). Two commits: cdecc713 (the screen) and
+the tip (the cue, this report).
+
+- LAND 2'S CONTRAST SCREEN (screens.json, tests/world/marks/screens/): the plan's screen names three lands
+  (game-plan/GAME-PLAN-settings.md l.148: "on LA1, LA8 and the land with the lowest central-floor median
+  luminance (Round 6 proof: LA2)"); land 2 was the one not in the list. Made as land 8's pair: the painter's
+  own parts for the Breaker Charge's lane of the own ride on main d2f4fe5, at half its tell, laid by
+  dev/on-floor.ts and on-floor.py on the middle of the approved floor picture of land 2
+  (references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png, the same blob as
+  round 3's clean). No still of the game: the game has no painted level of land 2.
+  MEASURED, `npm run -s mark-floor -- --check`: `PASS LA1: 3.84:1 in colour, 3.84:1 in grey; 98.6%`;
+  `PASS LA2: outer edge #240812; dark edge 8664 px, pale edge 3449 px; 10th percentile 3.39:1 in colour,
+  3.39:1 in grey (at least 3); 100.0% of the dark edge has its pale edge within 12 px (at least 95%)`;
+  `PASS LA8: 6.27:1, 6.25:1; 100.0%`; `PASS 3 pairs, 3 measured, 3 passed; 0 faults`. My dev/screen.py gives
+  the same figures for land 2. Land 2 is the nearest to the line of the three (3.39 against at least 3).
+  What a fresh eye would fault on the land 2 picture (kit/FAULTS.md's kinds; no number): the dark outer rim
+  is nearly lost in the dark floor and the mark is held by its pale line and its fill; flat code paint with a
+  hard edge on a painted floor; the fill is strong enough to hide the paving's detail on the lit half.
+- THE GOLD EDGE CUE OF AN ELITE COMING BACK (paint.ts `coming`, `COMING_LOOK = 'coming'`; numbers.ts `COMING`,
+  `spawnMarginL()`; index.ts, a sixth row `['ring', 'coming', guarded('ring', coming)]`). PICK 16
+  (game-plan/ENEMIES-bosses.md l.71 "each through the screen edge nearest where it left with an edge cue";
+  ENEMIES-elites.md l.19 "with a gold edge cue and `arrival_grace_s`"; l.18 "never danger crimson, never the
+  boss horn"; no approved picture; the lead's mail of 9:54 AM MT; F's mail of 10:21 AM MT with the item's
+  shape): the going's heads, the same gold and dark and size, pointing the way he comes (`angle`). By the
+  data's names the rules set him `spawn_ring_margin_L` and his radius beyond the edge, and the going's heads
+  reach about one and a quarter L ahead of his body's middle (my sum, not read off a picture); MEASURED by the
+  test below: at that place the going's heads lie outside the view, in part at least, through the top and
+  the left edge. So one field more was asked of F at 10:27 AM MT: `x2`, `y2` his
+  drawn place held to the view. While he is outside, the first head's hindmost paint lies on the edge he
+  comes through and all of the cue inside it; once he is in, the heads lie ahead of his body as the going's
+  (the same parts). A second place that is no edge of his (farther than `COMING.edgeReach` times the margin
+  and his radius: a list that hands none) is taken for none, so the painter is right with or without the
+  field. `going` and `coming` share one private `heads`; the going's paint is unchanged (its tests as before).
+  Steady: `t` and the moment are not read. F's answer on the field is not in yet: UNKNOWN whether it comes.
+- TESTS (marks.test.ts, 5 new, 129 in the file): the row for both forms; inside the view the same parts as
+  the going's; outside each of the four edges every corner of every line lies inside the view and the first
+  head's hindmost paint on the edge (the going's heads there lie outside through the top and the left: red
+  without the edge rule); no jump as he comes in, steady in `t` and in the moment, nothing for no radius; a
+  second place beyond the reach is none. The rows' list and the poisoned-item test hold the sixth row.
+
+MEASURED on the tip (the quick list): `npx tsc --noEmit` exit 0; the five paths: 7 files, 170 passed, 0
+failed, 0 skipped; `npx vitest run tests/scenes tests/world tests/capture`: 70 files, 69 passed, 1 failed;
+tests 826 passed, 1 failed, 4 skipped; the one is Q1's tests/world/sheets/held.test.ts l.43, "Test timed out
+in 5000ms" (Q1's mail of 10:16 AM MT: since WORLD 5 the test carries `CHECK_MS`, it comes to main with T31).
+`npm run build` exit 0, 2,708 files, 69,419,188 bytes; `mark-floor --check` PASS 3 of 3; `npm run marks`
+PASS 195 pictures.
+THE WHOLE `npm test` ON cdecc713 (the screen's commit, before the cue's code; niced, 10:06 to 10:22 AM MT,
+956 s, after the lead's fetch of the layouts: 1 was missing of 3,914): 572 files, 571 passed, 1 failed;
+tests 8,835 passed, 1 failed, 46 skipped, 14 todo. The one: held.test.ts, the same time-out. The carry test
+passed. No whole run on the tip: the cue's code is measured by the quick list above only.
+
+READ AND NOT ACTED ON: Addendum 012 names nothing of the marks (its rule 7, the hurt's outline, is "never as
+a ring on the floor": the knight's painter's). The committed replay la1-1-none-seed-0.json of main 261d92f5
+holds the same seed, data hash, inputs and step count as my own ride on d2f4fe5 (MEASURED by reading the two
+files); its checkpoints' hashes differ from the first on (the build's commit is in them: STATED from
+bots/levels-ride.ts l.381, not measured further). Q1's mail of 10:16: WORLD 7 c53cf967 holds MARKS 9 for
+t32, MARKS 10 rides WORLD 8 for t33.
+
+NOT DONE: a still of the game with the coming cue (no scene lists it yet: after F's sha on agent/scene-29, on
+a scratch merge, at the ticks after the first boss of the ride); the whole proof on the main after T31 (the
+round `boltLine` line, the square Clamp box and Fissure strip on real cards); `markOf`'s cast; the cues are
+not held against a floor by a measure of `mark-floor`'s kind; the first arrival's "gold edge arrow"
+(ENEMIES-elites.md l.18) has no item of the scene and is nobody's row yet (QUESTION in the mail).
 
 ## MARKS 10 (Dec 3, 2026, 9:54 to 10:03 AM MT): no throw inside a painter of the marks stops the picture
 
