@@ -23,6 +23,26 @@ export interface EffectSettings {
   readonly blood: boolean;
   /** `vfx_brightness_pct` as a share from 0 to 1: dims the glow of the player's effects (l.34). */
   readonly brightness: number;
+  /**
+   * `graphics_quality` as the share of the cosmetic dust and the loose embers that is kept (l.41: the word
+   * "scales cosmetic dust, ambient particles and ground decals"); absent keeps all. The spray, the grit, the
+   * splinters and the flash's heart are the blow's own read and are never thinned by it.
+   */
+  readonly dust?: number;
+}
+/**
+ * Who says the two settings. The painter hands its sink over: the seam's sink carries the player's `blood`
+ * and `brightnessPct` once the one who shows the scene hands them (kit/REQUESTS.md R14, src/contracts/world.ts
+ * l.179 to l.184), and the reader takes them from there before anything else.
+ */
+export type SettingsOf = (sink?: WorldSink) => EffectSettings;
+
+/** What the one who names a death's painter knows of the bodies (kit/REQUESTS.md R16: a burst names its body and its form). */
+export interface DeathFacts {
+  /** The looks (ids of the data) whose body is stone and throws grit, never blood, whatever the setting. */
+  readonly dry?: ReadonlySet<string>;
+  /** The largest radius the pack keeps the pieces' pixels for: no piece is drawn larger than for a body of it. */
+  readonly upToL?: number;
 }
 
 const WHITE = 0xffffff;
@@ -53,6 +73,12 @@ export const LOOK = {
   flashAlpha: 0.85,
   /** A death's embers are thin: they are laid added, and five deaths' embers lie over one another. */
   emberAlpha: 0.75,
+  /** The share of the regular deaths that carry the flash and its embers, chosen by the body's own id: where
+   *  several fall on one tick in one place, every flash on every body made one white-orange patch over the
+   *  falling bodies (the lead's fault 7; approved FX4-2 moment 2 has no flash, FX4-3 shows each body whole).
+   *  The spray, the grit, the splinters and the dust are on every death. An elite's and a big body's blow is
+   *  always lit. */
+  flashShare: 0.5,
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
@@ -75,8 +101,19 @@ export const LOOK = {
   dustDrop: 0.25,
   /** The spray as painted flies to the upper right; it is turned this share of a turn toward straight up (FX4-3_m1). */
   sprayUp: 0.05,
-  /** The spray leans within this share of a turn about that line, to either side. */
-  sprayLean: 0.11,
+  /** The spray leans within this share of a turn about that line, to either side, by the body's own id. */
+  sprayLean: 0.05,
+  /** The blow's way (R15) leans the spray by up to this share of a turn: a blow up the screen stands it upright,
+   *  a blow down the screen lays it flat; a blow to the left throws it to the left (FX4-3_m1: every spurt flies
+   *  away from the knight's blade). */
+  blowLean: 0.07,
+  /** How far the blow throws what flies, in body radii by the end of the life: the splinters and the embers
+   *  leave the body on the far side of the knight, so a body that falls is seen and the knight's side stays clear. */
+  throwBy: 1,
+  /** The spray's foot is carried the same way by this much. */
+  sprayThrow: 0.2,
+  /** A hit's embers are thrown the blow's way by this share of a painted body radius. */
+  hitThrow: 1,
   /** The share of a turn the splinters turn while they fly. */
   shardTurn: 0.08,
   dustAlpha: 0.55,
@@ -93,10 +130,24 @@ export function shareOf(id: number, salt: number): number {
   return (h >>> 0) / 0x100000000;
 }
 
+/** Whether the thing of this id keeps a piece of which only `share` is kept: the same things every time. */
+const kept = (id: number, salt: number, share: number | undefined): boolean => share === undefined || share >= 1 || shareOf(id, salt) < share;
+
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Fast at first, slow at the end: a thing thrown. */
 const thrown = (t: number): number => 1 - (1 - t) * (1 - t);
 const mix = (pair: readonly [number, number], t: number): number => pair[0] + (pair[1] - pair[0]) * t;
+/** The way of the blow as a unit step on the screen (x to the right, y down); no way where the item names none. */
+function wayOf(item: WorldItem): readonly [number, number] {
+  const a = item.angle;
+  return Number.isFinite(a) ? [Math.cos(a), Math.sin(a)] : [0, 0];
+}
+/** A blow this near to straight up or down the screen names no side: the body's id says it. */
+const NO_SIDE = 1e-6;
+/** The forms whose body is an elite's (src/sim/contract/types.ts l.457). */
+const ELITES: ReadonlySet<string> = new Set(['elite', 'namedElite']);
+/** The forms whose body plays a long death of its own and has its spray at the end of it (bigDeathSpray). */
+const BIG_FORMS: ReadonlySet<string> = new Set(['giant', 'boss', 'part']);
 /** 1 until `from`, then down to 0 at `to`. */
 const fadeBetween = (t: number, from: number, to: number): number => (t <= from ? 1 : clamp01((to - t) / (to - from)));
 /** 1 until `from`, then down to 0 at 1. */
@@ -119,24 +170,29 @@ function put(
  * every hit, and the body's place on the ground: one hit is as large as another, and stands on the chest of a
  * regular body.
  */
-export function hitSpark(book: FrameBook, settings: () => EffectSettings, unitL: number): WorldPainter {
+export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const t = clamp01(item.t);
-    const bright = settings().brightness;
+    const set = settings(sink);
+    const bright = set.brightness;
     const k = LOOK.hitScale;
     const y = item.y - unitL * LOOK.hitLift;
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
     put(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright, true);
-    put(sink, book, 'embers', item.x, y, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
+    // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
+    const [ux, uy] = wayOf(item);
+    const far = unitL * LOOK.hitThrow * thrown(t);
+    if (!kept(item.id, 7, set.dust)) return;
+    put(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
   };
 }
 
 /** The spark of a hit a guard halved: a cold white glint and its broken ring, no orange (the shield's steel). */
-export function guardSpark(book: FrameBook, settings: () => EffectSettings, unitL: number): WorldPainter {
+export function guardSpark(book: FrameBook, settings: SettingsOf, unitL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const t = clamp01(item.t);
-    const bright = settings().brightness;
+    const bright = settings(sink).brightness;
     const k = LOOK.guardScale * mix(LOOK.guardGrow, thrown(t));
     const y = item.y - unitL * LOOK.hitLift;
     const flip = shareOf(item.id, 1) < 0.5;
@@ -148,54 +204,86 @@ export function guardSpark(book: FrameBook, settings: () => EffectSettings, unit
 
 /**
  * The death of a body by Steel, over whatever the body's own painter plays: dust at the feet, the spray (or,
- * with blood off, dark dust and embers in its place), the splinters, and the flash of the blow.
- * `unitL`: the radius the pieces were painted for; a larger body's death is larger by the same share.
+ * with blood off or on a body of stone, dark grit and embers in its place), the splinters, and the flash of
+ * the blow. `unitL`: the radius the pieces were painted for; a larger body's death is larger by the same share,
+ * up to the largest the pack keeps pixels for.
+ *
+ * What it reads of its item beside the place, the size and the share of life (kit/REQUESTS.md R15 and R16):
+ * `angle`, the way of the blow: the spray flies to that side and leans by it, and what flies is thrown that
+ *   way, off the body and away from the knight;
+ * `look`, the dead body's id of the data: a body of `facts.dry` throws grit, never blood;
+ * `form`: an elite's death is larger by its radius and lays no second spray towards the knight
+ *   (game-plan/ENEMIES-behaviours.md l.629: "Effects read larger, but keep the space near the rider clear");
+ *   a giant's, a lord's and a part's lays the flash, the dust and the splinters of the blow only: their spray
+ *   comes at the end of their own death (bigDeathSpray, called by the body's painter).
  */
-export function steelDeath(book: FrameBook, settings: () => EffectSettings, unitL: number): WorldPainter {
+export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number, facts: DeathFacts = {}): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const t = clamp01(item.t);
-    const { blood, brightness } = settings();
-    const k = unitL > 0 && item.size > 0 ? item.size / unitL : 1;
+    const set = settings(sink);
+    const brightness = set.brightness;
+    const blood = set.blood && !(facts.dry?.has(item.look) ?? false);
     const r = item.size > 0 ? item.size : unitL;
+    const most = facts.upToL !== undefined && facts.upToL > 0 ? facts.upToL : r;
+    const k = unitL > 0 ? Math.min(r, most) / unitL : 1;
     const fly = thrown(t);
-    const left = shareOf(item.id, 1) < 0.5;
+    const [ux, uy] = wayOf(item);
+    const left = Math.abs(ux) > NO_SIDE ? ux < 0 : shareOf(item.id, 1) < 0.5;
     const lean = (shareOf(item.id, 2) * 2 - 1) * LOOK.sprayLean * TURN;
     const fade = fadeAfter(t, LOOK.fadeFrom);
+    const elite = ELITES.has(item.form);
+    const long = BIG_FORMS.has(item.form);
+    const lit = elite || long || shareOf(item.id, 5) < LOOK.flashShare;
+    // what the blow throws: off the body, on the far side of the knight
+    const tx = ux * r * LOOK.throwBy * fly, ty = uy * r * LOOK.throwBy * fly;
 
     // 1. the dust at the feet, under everything: thick at first, then wider and thinner
     const dy = item.y + r * LOOK.dustDrop;
     const thick = 1 - clamp01(t / LOOK.fadeFrom);
-    put(sink, book, 'dust-1', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, thick * LOOK.dustAlpha, false);
-    put(sink, book, 'dust-2', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, (1 - thick) * fade * LOOK.dustAlpha, false);
-
-    // 2. the splinters, thrown outward and turning a little
-    put(sink, book, 'shards', item.x, item.y - r * LOOK.sprayLift * 0.5, k * mix(LOOK.shardGrow, fly), left,
-      (left ? -1 : 1) * LOOK.shardTurn * TURN * fly + lean, fadeAfter(t, LOOK.shardFade) * LOOK.shardAlpha, false);
-
-    // 3. the spray from the chest, up and to one side: whole, then flown apart, then gone. Blood off: dark dust
-    //    and embers carry the same signal in the same place (GAME-PLAN-settings.md l.33).
-    const sy = item.y - r * LOOK.sprayLift;
-    const grow = k * mix(LOOK.sprayGrow, fly);
-    // a mirrored piece flies to the upper left, so "toward straight up" turns the other way
-    const up = LOOK.sprayUp * TURN;
-    const rot = (left ? up : -up) + lean;
-    if (blood) {
-      const whole = 1 - clamp01((t - LOOK.sprayParts * 0.5) / (LOOK.sprayParts * 0.5));
-      const lean2 = (shareOf(item.id, 4) * 2 - 1) * LOOK.sprayLean * TURN;
-      const rot2 = (left ? -up : up) + lean2;
-      put(sink, book, 'blood-1', item.x, sy, grow * LOOK.secondSpray, !left, rot2, whole, false);
-      put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2, (1 - whole) * fade, false);
-      put(sink, book, 'blood-1', item.x, sy, grow, left, rot, whole, false);
-      put(sink, book, 'blood-2', item.x, sy, grow, left, rot, (1 - whole) * fade, false);
-    } else {
-      put(sink, book, 'grit', item.x, sy, grow, left, rot, fade, false);
-      put(sink, book, 'embers', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    if (kept(item.id, 6, set.dust)) {
+      put(sink, book, 'dust-1', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, thick * LOOK.dustAlpha, false);
+      put(sink, book, 'dust-2', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, (1 - thick) * fade * LOOK.dustAlpha, false);
     }
 
-    // 4. the flash of the blow, on top: the heart for the first part of the death, then its embers flying out
+    // 2. the splinters, thrown the blow's way and turning a little
+    put(sink, book, 'shards', item.x + tx, item.y - r * LOOK.sprayLift * 0.5 + ty, k * mix(LOOK.shardGrow, fly), left,
+      (left ? -1 : 1) * LOOK.shardTurn * TURN * fly + lean, fadeAfter(t, LOOK.shardFade) * LOOK.shardAlpha, false);
+
+    // 3. the spray from the chest, up and to the side the blow went: whole, then flown apart, then gone. Blood
+    //    off, or a body of stone: dark grit and embers carry the same signal in the same place
+    //    (GAME-PLAN-settings.md l.33).
+    const sy = item.y - r * LOOK.sprayLift;
+    const px = item.x + ux * r * LOOK.sprayThrow * fly, py = sy + uy * r * LOOK.sprayThrow * fly;
+    const grow = k * mix(LOOK.sprayGrow, fly);
+    // a mirrored piece flies to the upper left, so "toward straight up" turns the other way; a blow up the
+    // screen stands the spray up, a blow down the screen lays it flat
+    const up = (LOOK.sprayUp - uy * LOOK.blowLean) * TURN;
+    const rot = (left ? up : -up) + lean;
+    if (!long) {
+      if (blood) {
+        const whole = 1 - clamp01((t - LOOK.sprayParts * 0.5) / (LOOK.sprayParts * 0.5));
+        if (!elite) {
+          // the second, smaller spray to the other side, where it began: the side the knight stands on
+          const lean2 = (shareOf(item.id, 4) * 2 - 1) * LOOK.sprayLean * TURN;
+          const rot2 = (left ? -up : up) + lean2;
+          put(sink, book, 'blood-1', item.x, sy, grow * LOOK.secondSpray, !left, rot2, whole, false);
+          put(sink, book, 'blood-2', item.x, sy, grow * LOOK.secondSpray, !left, rot2, (1 - whole) * fade, false);
+        }
+        put(sink, book, 'blood-1', px, py, grow, left, rot, whole, false);
+        put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * fade, false);
+      } else {
+        put(sink, book, 'grit', px, py, grow, left, rot, fade, false);
+        put(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+      }
+    }
+
+    // 4. the flash of the blow, on top: the heart for the first part of the death, then its embers flying the
+    //    blow's way. Of the regular deaths a share only, by the body's id (LOOK.flashShare); and where grit and
+    //    its embers stand in the spray's place the flash's own embers are not laid over them.
+    if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
     put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
-    put(sink, book, 'spark-3', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    if ((blood || long) && kept(item.id, 7, set.dust)) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
   };
 }
 
@@ -220,6 +308,8 @@ export const BIG = {
   /** A puff of dust under each spurt, beside the largest the piece is packed for; its foot this share of the body's radius under the place. */
   puff: 1,
   puffDrop: 0.15,
+  /** A spurt leans within this share of a turn to either side of its line: a lying body's spurts stand every way. */
+  lean: 0.11,
 } as const;
 
 /**
@@ -227,14 +317,16 @@ export const BIG = {
  * with x, y = where the spray rises, size = the body's radius, t = the share of the spray's life, facing = the
  * side the body faces; `facing` -1 is the same picture mirrored about the place. `unitL`: the radius the
  * pieces were painted for; `upToL`: the largest radius the pack keeps their pixels for (part.json `upTo`), so
- * no piece is drawn larger than that. Blood off (or a body that does not bleed, once the caller says so by the settings
- * it hands in): dark grit in the spray's place.
+ * no piece is drawn larger than that. Blood off, or a body whose look is among `dry` (stone): dark grit in the
+ * spray's place.
  */
-export function bigDeathSpray(book: FrameBook, settings: () => EffectSettings, unitL: number, upToL: number): WorldPainter {
+export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: number, upToL: number, dry?: ReadonlySet<string>): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(unitL > 0) || !(upToL > 0)) return;
     const t = clamp01(item.t);
-    const { blood } = settings();
+    // a body of stone (its look among `dry`) throws grit, never blood
+    const set = settings(sink);
+    const blood = set.blood && !(dry?.has(item.look) ?? false);
     const side = item.facing === -1 ? -1 : 1;
     const k = item.size / unitL;
     const n = Math.min(BIG.most, Math.max(BIG.fewest, Math.round(k * BIG.each)));
@@ -243,7 +335,7 @@ export function bigDeathSpray(book: FrameBook, settings: () => EffectSettings, u
     // what the pack holds, thinning to nothing
     for (let i = 0; i < n; i++) {
       const start = (i / (n - 1)) * BIG.stagger;
-      if (t < start) continue;
+      if (t < start || !kept(item.id, 50 + i, set.dust)) continue;
       const own = (t - start) / (1 - start);
       const dx = (shareOf(item.id, 20 + i) * 2 - 1) * item.size * BIG.spread;
       put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha, false);
@@ -258,7 +350,7 @@ export function bigDeathSpray(book: FrameBook, settings: () => EffectSettings, u
       // the spurts lean to either side by turns, as painted (upper right) and mirrored
       const left = i % 2 === 1;
       const up = LOOK.sprayUp * TURN;
-      const lean = (shareOf(item.id, 40 + i) * 2 - 1) * LOOK.sprayLean * TURN;
+      const lean = (shareOf(item.id, 40 + i) * 2 - 1) * BIG.lean * TURN;
       const rot = ((left ? up : -up) + lean) * side;
       const mirror = left !== (side === -1);
       const grow = BIG.spurt * mix(LOOK.sprayGrow, fly);

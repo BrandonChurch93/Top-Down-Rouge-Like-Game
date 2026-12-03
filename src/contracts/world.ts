@@ -137,6 +137,16 @@ export interface WorldItem {
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
+   * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
+   * (the knight's painter's rule, mailed Dec 3, 2026, 8:03 AM MT; lent by the lead at 8:09 AM MT). On the
+   * tick `now` his facing changes, with `T` the flip in ticks (`facing_flip_s`, game-plan/BALANCE-feel.md):
+   * `p` is `T` where he never turned before, else the lesser of `T` and `now - turnFrom`; then
+   * `turnFrom = now - (T - p)`. So a turn begun inside an unfinished flip starts where that flip stood,
+   * through any row of turns. It can lie before tick 0. Given wherever `since` is given, absent wherever
+   * `since` is absent; `since` and `sinceBefore` stand as they were. On every other kind it is absent.
+   */
+  readonly turnFrom?: number | undefined;
+  /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
    * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the
@@ -200,6 +210,16 @@ export interface WorldItem {
    * absent while it is in the list. `liveAt` is absent.
    */
   readonly shape?: string | undefined;
+  /**
+   * kinds hazard and warning: the kind of the printed footprint the mark is drawn from, as the rules' contract
+   * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
+   * `clamp`, `stampede`); the item's places and sizes are then that footprint's, not the shape that hurts.
+   * Absent where the hazard carries no footprint (it is drawn from the shape that hurts, as before) and on
+   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies
+   * in it end to end: the rectangle that holds that capsule is the box. A lane of a run that is live is
+   * given from the back of the body that runs it to its far end (the part behind it is cleared).
+   */
+  readonly mark?: string | undefined;
   /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`

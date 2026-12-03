@@ -3,7 +3,11 @@
 clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two approved pictures.
 
 Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --fight 1 --moment tell:smash:0.85 --clip 5 --lead 1 --out <out>
-     python3 assets-src/body-la1-siege-breaker-ogre/level-proof.py <out> <approved FX7-1>
+     python3 assets-src/body-la1-siege-breaker-ogre/level-proof.py <out> <approved FX7-1> [<the attack's name>]
+
+With no third word the pictures are the Overhead Smash's, named as they were. With one ("Breaker Charge", from
+`--moment strike:charge:0.62 --clip 5 --lead 2`) every picture of the still and of the clip carries the attack's
+name, so the Smash's stay beside them.
 
   a sheet a window (JPEG, quality 92): the still with the painted Ogre told by the rules, FX7-1 beside it and the
      approved Ogre of EN4 (passed-in/EN4-1-siege-breaker-ogre-crop.png), each at the still's own height (under one
@@ -75,6 +79,8 @@ def box_about(f, part, w, h):
 
 def main():
     out, fx7_path = sys.argv[1], sys.argv[2]
+    attack = sys.argv[3] if len(sys.argv) > 3 else ATTACK
+    who = f'{BODY} {attack}' if len(sys.argv) > 3 else BODY
     out = out if os.path.isabs(out) else os.path.join(ROOT, out)
     facts = json.load(open(os.path.join(out, 'FACTS-fight1.json')))
     part = json.load(open(os.path.join(HERE, 'part.json')))
@@ -107,7 +113,7 @@ def main():
             sheet.paste(on, (PAD, PAD))
             sheet.paste(ap, (PAD * 2 + on.width, PAD))
             sheet.paste(fx, (PAD * 3 + on.width + ap.width, PAD))
-        save(sheet, f'{BODY} in its ring {LABEL[window]} beside the approved EN4-1 Ogre and FX7-1')
+        save(sheet, f'{who} in its ring {LABEL[window]} beside the approved EN4-1 Ogre and FX7-1')
 
     # ---- the close look, and the three sayings ----
     for window in ('wide', 'phoneUpright'):
@@ -132,12 +138,12 @@ def main():
         sheet.paste(cell.convert('RGB'), (PAD, PAD * 2 + bh))
         sheet.paste(c4, (PAD * 2 + bw, PAD))
         sheet.paste(e4.convert('RGB'), (PAD * 3 + bw * 5, PAD))
-        save(sheet, f'{BODY} {LABEL[window]} at 100 and 400 percent beside the approved Ogre at the game size')
+        save(sheet, f'{who} {LABEL[window]} at 100 and 400 percent beside the approved Ogre at the game size')
         if window == 'wide':
             row = Image.new('RGB', (PAD * 4 + bw * 4 * 3, PAD * 2 + bh * 4), g)
             for i, mode in enumerate(('off', 'item', 'rules')):
                 row.paste(opened(by[mode]).crop(b).resize((bw * 4, bh * 4), Image.NEAREST), (PAD + i * (PAD + bw * 4), PAD))
-            save(row, f'{BODY} wide at 400 percent stand-in then as the item says today then as the rules say')
+            save(row, f'{who} wide at 400 percent stand-in then as the item says today then as the rules say')
 
     # ---- the strips ----
     for f in facts['stills']:
@@ -162,13 +168,16 @@ def main():
         rows = -(-len(picks) // per)
         g = ground_of(Image.open(os.path.join(ROOT, f['clip'], frames[0])))
         sheet = Image.new('RGB', (PAD + per * (w * 2 + PAD), PAD + rows * (h * 2 + PAD)), g)
-        # the body walks little in one attack: one box for the whole strip, about its place at the still
-        b = box_about(wide, part, w, h)
+        # the body runs the lane in a Charge: each frame's box is about the body's own place in that frame (the
+        # clip's track), or about its place at the still where the clip gives no track
+        track = f.get('track') or []
         for i, n in enumerate(picks):
+            at = track[n] if n < len(track) else None
+            b = box_about({**wide, **at} if at else wide, part, w, h)
             im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
             sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
-        save(sheet, f'{BODY} {ATTACK} from tell to recovery every third tick at 200 percent')
-        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {ATTACK} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
+        save(sheet, f'{BODY} {attack} from tell to recovery every third tick at 200 percent')
+        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {attack} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)
         print(f'{os.path.basename(mp4)}  {os.path.getsize(mp4)} bytes; attack frames {first} to {after}; phases {phases}')

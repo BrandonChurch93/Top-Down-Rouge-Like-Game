@@ -3,6 +3,71 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## REPLAYS T31 (Dec 3, 2026, 10:16 AM MT), branch agent/riders: the three replays of trial/t31's tree
+
+The lead's mail of 9:49 AM: record the three on trial/t31 8aea6fc6 (data 9572e632), files alone, taken by path
+into the commit that lands with T31. MEASURED in a scratch worktree of trial/t31 (detached 8aea6fc64, nothing
+merged, nothing pushed from it; assets-src/ left out of its checkout), niced, the levels' ride of T30 held
+still meanwhile:
+
+- `node bots/run.mjs --record replays`, first: exit 1, "NOT WHOLE (1): la1-1-none-seed-1.json: the run now
+  ends in clear where its line said death". ONE RIDE ENDS OTHERWISE THAN ON T30: the no-upgrades rider's
+  seed 1 died at tick 14094 on trial/t30 and clears at tick 38848 on trial/t31 (39,717 steps). The other two
+  are step for step what they were: none seed 0 clear at tick 40753 (41,522 steps, 120 checkpoints), all
+  seed 0 clear at tick 38232 (39,183 steps, 129 checkpoints).
+- So the replay that proves a death is another seed's. `node bots/run.mjs --level LA1.1 --rider none --seeds
+  20` there: exit 0, 20 of 20 to an end; one death in 20, seed 3, at tick 10044 (10,244 steps), before the
+  first boss; 19 clear. Against trial/t30's rides of the same rider, 5 of 20 seeds moved (steps or end):
+  seed 1 (death to clear), 5, 7, 10 and 18 (each clear both times, by 49 to 262 steps); seed 3 died on
+  trial/t30 too, at the same step.
+  PICK (replays/README.md, "another seed is chosen by hand"; bots/record.ts l.54): the death's replay is
+  seed 3, the lowest seed of the gate's 20 whose ride ends in a defeat before the first boss on this tree,
+  and the only one. `la1-1-none-seed-1.json` is taken out and `la1-1-none-seed-3.json` put in; its line says
+  what it proves in the same words. To undo: the line and the file. No file of the repo names seed 1's
+  replay (MEASURED: `rg "la1-1-none-seed-1"` outside replays/ finds none; four dev tools and one proof name
+  seed 0's files, which stay).
+- `node bots/run.mjs --record replays`, second: exit 0, 3 of 3 in 162.6 s, data
+  9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d, build 8aea6fc64: none seed 0 clear at tick
+  40753; none seed 3 death at tick 10044 (10,244 steps, 31 checkpoints, 70,508 characters); all seed 0 clear
+  at tick 38232.
+- tests/bots/replays.test.ts and record.test.ts with the new files on this branch: 2 files, 8 passed.
+- `npm run replay` in the scratch: my three PASS (la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3: each
+  at every checkpoint, at the end, twice, and at 30, 60, 120 pictures a second). The command's own line is
+  "replay: FAIL 3 of 6" and exit 1: the three of judged/ on trial/t31's tree are T30's (data d48a39fe) and
+  are REFUSED on 9572e632, as the lead said they would be until the capture owner's new three are laid in.
+- NOT run: the whole npm test on this rev (replay files, their README and this report alone moved);
+  `node tools/determinism.mjs --replays-only`.
+- Also since the last section: the merge 944682f3e of main d2f4fe5b (T30), `npx tsc --noEmit` exit 0 on it,
+  src/ equal to trial/t30's (198fc5e8). Lines (a) and (b) of RIDE T30 went by mail (8:32 and 9:00 AM): the 24
+  levels that threw on T28 all reach their own end in the wide window on trial/t30; LA1.1's table on
+  trial/t30 against T28's: 25 of 43 numbers moved, 1 reading moved (health lost a minute, expected: not met
+  to at the edge, 10.5% to 12.0%); attacks met by tell 1,956 to 692 (none), 649 to 391 (all); hits by
+  contact 203 to 278 (none), of which the gargoyle hound's touch 173 to 237, the boar raider's 21 to 29, the
+  captain's 9 to 12 (read from the tables' "What the riders lose health to"). The 80 levels' ride (c) on
+  trial/t30 is under way; the clean measure of the budget follows it.
+
+## REPLAYS T30 (Dec 3, 2026, 8:23 AM MT), branch agent/riders: the three replays of trial/t30's tree
+
+The lead's mails of 7:59 and 8:11 AM: record the three anew on the tree t30 lands (trial/t30 1827c42b, data
+d48a39fe), mail the rev for t31 with `npm run replay`'s line. MEASURED in a scratch worktree of trial/t30
+(detached 1827c42ba, which holds agent/riders 4f7fb46fd; nothing merged, nothing pushed from it; its checkout
+leaves out assets-src/, which no rider reads):
+
+- `nice -n 10 node bots/run.mjs --record replays`: exit 0, 3 of 3 in 169.7 s, data
+  d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded, build 1827c42ba: none seed 0 clear at tick
+  40753 (41,522 steps, 120 checkpoints); none seed 1 death at tick 14094 (14,354 steps, 43 checkpoints); all
+  seed 0 clear at tick 38232 (39,183 steps, 129 checkpoints). On T28 they ended at ticks 40633, 11172, 38220.
+- `nice -n 10 npm run replay` there: my three PASS (each at every checkpoint, at the end, twice, and at 30, 60
+  and 120 pictures a second); the command's own line is "FAIL 3 of 6" and exit 1, because it also plays the
+  three files of judged/ (la1-1-none-seed-20261202-wide, -ipad, -phone-upright; the capture owner's), made on
+  the data set 941f3be4 and REFUSED on d48a39fe. Those are not mine to renew.
+- On this branch (main 7fcf9876, data 941f3be4) the three are of another data set until T30 lands: STATED,
+  `npm run replay` here refuses them, as it refused the old ones; not run. tests/bots/replays.test.ts and
+  record.test.ts with the new files: 2 files, 8 passed. The whole npm test was not run again on this rev: it
+  differs from 4f7fb46fd (522 files green) by the three replays, their README and this report.
+- NOT DONE yet: LA1.1's table on trial/t30 (the gate's 60 rides, with BUILD-25's lines) and the 80 levels'
+  table: they ride next, one at a time.
+
 ## ON T29 (Dec 3, 2026, 7:44 AM MT), branch agent/riders: main 7fcf9876 merged, the stand-in gone
 
 The lead's mails of 7:30 and 7:37 AM: T29 landed (main 7fcf9876, data 941f3be4, DV18); merge it; do not ride
