@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, planTable, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 
@@ -308,45 +308,93 @@ export function numberFloorPt(): number {
 // ---------------------------------------------------------------------------------------------------
 // A hit's flash
 
-/** The one number a pattern finds in the cells of the plan's table of what Reduce Motion changes (game-plan/GAME-PLAN-settings.md l.93 on). */
-function flashCell(pattern: RegExp, what: string): number {
-  for (const table of planTable('GAME-PLAN-settings').tables) {
-    for (const row of table.rows) {
-      for (const cell of row) {
-        const found = pattern.exec(cell);
-        if (found) {
-          const n = Number(found[1]);
-          if (!(n > 0)) throw new Error(`The plan's ${what} is no number above 0: "${found[0]}" (game-plan/GAME-PLAN-settings.md)`);
-          return n;
-        }
-      }
-    }
-  }
-  throw new Error(`The plan's tables of game-plan/GAME-PLAN-settings.md hold no ${what}`);
-}
-
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
- * l.97; the same in game-plan/ENEMIES-animation.md l.112). No setting and no data view holds it yet: it is
- * read from the plan's own cell.
+ * l.97; the same in game-plan/ENEMIES-animation.md l.112, which the data build holds equal to it).
  */
 export function hitFlashS(): number {
-  return flashCell(/(\d+(?:\.\d+)?) s `HitFlash`/, "length of an enemy's `HitFlash`");
+  return proseNumber('HitFlash_s');
 }
 
 /**
  * The most flashes one body shows in a second. PICK (game-plan/GAME-PLAN-settings.md l.96 and l.97 give the
  * flash its length and no rest between two flashes of one body; game-plan/ENEMIES-behaviours.md l.588 says a
- * bright pulse is "never a strobe"): the cap the same row of the plan gives its other pulse, the boss
- * warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes; every hit
- * still leaves its trace, its spark and its number.
+ * bright pulse is "never a strobe"): a borrowed cap, the one the same row of the plan gives its other pulse,
+ * the boss warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes;
+ * every hit still leaves its trace, its spark and its number.
  */
 export function hitFlashMostPerS(): number {
-  return flashCell(/pulse \(up to (\d+(?:\.\d+)?)\/s\)/, "most pulses a second");
+  return proseNumber('flash_vignette_pulse_max_per_s');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The shake (game-plan/BALANCE-feel.md l.177)
+
+/** A percent is a hundredth, and a degree a share of the half turn: units, no numbers of the game. */
+const PERCENT = 100;
+const HALF_TURN_DEG = 180;
+
+/** The shake's numbers, each from the plan's line: amounts in L, the roll in radians, the trauma a share of the ceiling. */
+export interface ShakeNumbers {
+  /** The player's slider, as a share from 0 to 1 (`screen_shake_pct`). */
+  share: number;
+  /** The ceiling at 100%: the most the picture moves, in L, and rolls, in radians. */
+  maxL: number;
+  maxRad: number;
+  /** The decay's length, in seconds. */
+  decayS: number;
+  /** The most trauma: a share of the ceiling. */
+  traumaMax: number;
+  /** A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to. In L. */
+  lightMinL: number;
+  lightMaxL: number;
+  riderHitL: number;
+  slamMinL: number;
+  slamMaxL: number;
+}
+
+export function shakeNumbers(): ShakeNumbers {
+  return {
+    share: settingNumber('screen_shake_pct') / PERCENT,
+    maxL: settingNumber('camera_shake_max_L'),
+    maxRad: (settingNumber('camera_shake_max_deg') * Math.PI) / HALF_TURN_DEG,
+    decayS: settingNumber('camera_shake_decay_s'),
+    traumaMax: proseNumber('camera_shake_trauma_max'),
+    lightMinL: proseNumber('camera_shake_light_hit_min_L'),
+    lightMaxL: proseNumber('camera_shake_light_hit_max_L'),
+    riderHitL: proseNumber('camera_shake_rider_hit_L'),
+    slamMinL: proseNumber('camera_shake_boss_slam_min_L'),
+    slamMaxL: proseNumber('camera_shake_boss_slam_max_L'),
+  };
+}
+
+/**
+ * The amount of a boss's hazard that turns live, in L, or 0 for one that shakes nothing. PICK
+ * (game-plan/BALANCE-feel.md l.177, "boss slams and crushes apply `0.20 to 0.28 L`", names no attack and no
+ * class): a boss's hazard of the class `Heavy` is a slam and takes the range's low end, one of the class
+ * `Crushing` is a crush and takes its high end; a `Graze` or a `Hit` of his shakes only when it lands on the
+ * rider, as the rider's hit.
+ */
+export function slamShakeL(n: ShakeNumbers, cls: DamageClass): number {
+  return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : 0;
 }
 
 // ---------------------------------------------------------------------------------------------------
 // A boss's ring
+
+/**
+ * The zoom a ring fight goes to in a window, and whether the whole ring fits in it: rule 2 of work/CAMERA.md,
+ * worked as the rider's step works it (src/sim/rider/index.ts, camera). PICK (src/sim/contract/types.ts,
+ * State.view: the contract gives the zoom of the tick and not the zoom the ease goes to): the scene works the
+ * end of the ease from the same rule and the same data, for Reduce motion's cut alone; a need of the contract.
+ */
+export function ringZoomGoal(ringR: number, base: { w: number; h: number; hudTop: number }, none: number): { zoom: number; fits: boolean } {
+  const outer = (ringR + arenaBandL()) + (ringR + arenaBandL());
+  const need = Math.max(none, outer / base.w, outer / (base.h - base.hudTop));
+  const cap = settingNumber(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
+  const zoom = settingWord('boss_camera_fit') === 'on' ? Math.min(need, cap) : none;
+  return { zoom, fits: need <= zoom };
+}
 
 /** The width of the ring's band, outside its wall, in L (game-plan/BALANCE-feel.md l.132). */
 export function arenaBandL(): number {

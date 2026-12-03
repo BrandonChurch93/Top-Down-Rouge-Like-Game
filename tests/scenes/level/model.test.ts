@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
-import { addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius, ringZoomGoal, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -488,13 +488,18 @@ describe('the model of a level\'s scene', () => {
     }
   });
 
-  it('cuts under Reduce motion: out when the rules\' ease to the ring ends, back when the ease back starts', () => {
-    const dev = demoScene(aspectOf('wide'));
+  it('cuts under Reduce motion: out to the end of the ease at the warning\'s first tick, back when the ease back starts', () => {
+    // A window the ring does not fit at 1.00x: the upright phone turned on its side.
+    const dev = demoScene(1 / aspectOf('phoneUpright'));
     const state = dev.state;
     const fight = state.boss!;
+    const ring = fight.ring!;
     const base = state.view.base;
-    const end = settingNumber('boss_camera_max_zoom_out');
-    expect(end).toBeGreaterThan(1);
+    // The end of the ease by rule 2 of work/CAMERA.md, worked here apart from the scene.
+    const outer = 2 * (ring.r + proseNumber('boss_arena_band_L'));
+    const end = Math.min(Math.max(ZOOM_NONE, outer / base.w, outer / (base.h - base.hudTop)), settingNumber('boss_camera_max_zoom_out'));
+    expect(end).toBeGreaterThan(ZOOM_NONE);
+    expect(ringZoomGoal(ring.r, base, ZOOM_NONE)).toEqual({ zoom: end, fits: true });
     const steps = ticksOf(settingNumber('boss_camera_ease_s'));
     const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
     const model = new SceneModel();
@@ -510,16 +515,20 @@ describe('the model of a level\'s scene', () => {
     };
     const size = (m: SceneModel): { w: number; h: number } => { m.list(state, 1); return { w: m.camera.w, h: m.camera.h }; };
     fight.stage = 'warning';
-    tick(1);
+    ring.locked = false;
+    tick(ZOOM_NONE);
     expect(size(model)).toEqual({ w: base.w, h: base.h });
-    // The ease out: the rules' zoom grows; the cut holds the window at 1.00x, the plain picture follows the rules.
+    // The ease out: the rules' zoom grows; from its first tick the cut shows the end of the ease, the ring's
+    // centre (the knight, until the lock) at the middle of the HUD-clear rectangle; the plain picture follows the rules.
     for (let i = 1; i <= steps; i++) {
-      tick(1 + ((end - 1) * i) / steps);
-      expect(size(model), `tick ${i} of the ease out`).toEqual({ w: base.w, h: base.h });
+      tick(ZOOM_NONE + ((end - ZOOM_NONE) * i) / steps);
+      expect(size(model), `tick ${i} of the ease out`).toEqual({ w: base.w * end, h: base.h * end });
+      expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y - (base.hudTop * end) / 2 });
       expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
     }
-    // The ease has ended (the zoom stands): the cut shows the rules' rectangle, and holds it through the fight.
+    // The ease has ended (the zoom stands): the rules' rectangle, held through the fight.
     fight.stage = 'fight';
+    ring.locked = true;
     tick(end);
     expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
     model.list(state, 1);
@@ -530,7 +539,7 @@ describe('the model of a level\'s scene', () => {
     fight.stage = 'dead';
     state.view.x = state.rider.pos.x + stride * steps;
     for (let i = 1; i < steps; i++) {
-      tick(end - ((end - 1) * i) / steps);
+      tick(end - ((end - ZOOM_NONE) * i) / steps);
       expect(size(model), `tick ${i} of the ease back`).toEqual({ w: base.w, h: base.h });
       expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y });
       expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
@@ -538,14 +547,86 @@ describe('the model of a level\'s scene', () => {
     // The ease back has ended: the rules' view again.
     state.view.x = state.rider.pos.x;
     state.view.y = state.rider.pos.y;
-    tick(1);
-    tick(1);
+    tick(ZOOM_NONE);
+    tick(ZOOM_NONE);
     model.list(state, 1);
     expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: base.w, h: base.h });
     // Off again: the rules' view at every tick.
     model.setReduceMotion(false);
     tick(end);
     expect(size(model)).toEqual({ w: state.view.w, h: state.view.h });
+  });
+
+  it('shakes by the plan\'s amounts, never past the ceiling, and leaves the camera the rules\' view', () => {
+    const n = shakeNumbers();
+    expect(n.maxL).toBe(settingNumber('camera_shake_max_L'));
+    expect(n.riderHitL).toBe(proseNumber('camera_shake_rider_hit_L'));
+    expect(n.slamMaxL).toBe(proseNumber('camera_shake_boss_slam_max_L'));
+    expect(n.lightMinL).toBeLessThan(n.lightMaxL);
+    expect(n.lightMaxL).toBeLessThan(n.riderHitL);
+    expect(n.riderHitL).toBeLessThan(n.slamMinL);
+    expect(n.slamMaxL).toBeLessThanOrEqual(n.maxL);
+    const decay = ticksOf(settingNumber('camera_shake_decay_s'));
+
+    const dev = demoScene(aspectOf('wide'));
+    const state = dev.state;
+    const weapon = state.meta.start.loadout.starter;
+    const body = state.enemies.find((e) => e.form === 'regular')!;
+    const model = new SceneModel();
+    const hit = (crit: boolean): SimEvent => ({ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: 1, crit, pos: { ...body.pos } });
+    const riderHit = (): SimEvent => ({ type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: 1, taken: 1, attack: 'a test hit', from: -1 });
+    const step = (events: SimEvent[]): number => {
+      state.clock.tick++;
+      model.tick(state, events);
+      model.list(state, 1);
+      const s = model.shake;
+      // The move and the roll stay inside what the shake's strength allows; the camera is the rules' view.
+      expect(Math.abs(s.x)).toBeLessThanOrEqual(s.amplitudeL);
+      expect(Math.abs(s.y)).toBeLessThanOrEqual(s.amplitudeL);
+      expect(Math.abs(s.roll)).toBeLessThanOrEqual((s.amplitudeL / n.maxL) * n.maxRad + Number.EPSILON);
+      expect(s.amplitudeL).toBeLessThanOrEqual(n.maxL * n.share);
+      expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
+      return s.amplitudeL;
+    };
+    // Nothing shakes before a jolt.
+    expect(step([])).toBe(0);
+    // A plain hit, then hits on every tick: the shake stays a light hit's and never climbs.
+    expect(step([hit(false)])).toBeCloseTo(n.lightMinL * n.share);
+    for (let i = 0; i < decay; i++) expect(step([hit(false), hit(false), hit(false)])).toBeCloseTo(n.lightMinL * n.share);
+    expect(step([hit(true)])).toBeCloseTo(n.lightMaxL * n.share);
+    // The rider's hit: its own amount; a lighter jolt after it does not lower it or add to it.
+    const atHit = step([riderHit()]);
+    expect(atHit).toBeCloseTo(n.riderHitL * n.share);
+    const after = step([hit(false)]);
+    expect(after).toBeLessThan(atHit);
+    expect(after).toBeGreaterThan(n.lightMaxL * n.share);
+    // It decays: each tick one part in the decay's ticks less; in the end it is 0 and stays 0.
+    let was = after;
+    for (let i = 0; i < decay; i++) {
+      const now = step([]);
+      expect(now).toBeCloseTo(was * (1 - 1 / decay));
+      was = now;
+    }
+    expect(was).toBeLessThan(atHit / 2);
+    let ticks = 0;
+    while (step([]) > 0) expect(++ticks).toBeLessThan(decay * decay);
+    expect(model.shake).toEqual({ x: 0, y: 0, roll: 0, amplitudeL: 0 });
+    // A boss's crush turning live: the high end of the slams, which the ceiling holds.
+    const crush = addHazard(state, { ownerId: -1, owner: 'boss', attack: 'a test crush', class: 'Crushing', phase: 'tell', shape: { kind: 'circle', x: 0, y: 0, r: body.radius }, liveAt: state.clock.tick + 1, endAt: state.clock.tick + decay, once: false, raw: 1, own: {} });
+    expect(step([])).toBe(0);
+    crush.phase = 'live';
+    expect(step([])).toBeCloseTo(n.slamMaxL * n.share);
+    expect(step([])).toBeLessThan(n.slamMaxL * n.share);
+    // The same picture twice: the shake is a pure function of the run.
+    const first = { ...model.shake };
+    model.list(state, 1);
+    expect(model.shake).toEqual(first);
+    // Reduce motion shakes nothing.
+    model.setReduceMotion(true);
+    expect(step([riderHit()])).toBe(0);
+    model.setReduceMotion(false);
+    model.list(state, 1);
+    expect(model.shake.amplitudeL).toBeGreaterThan(0);
   });
 
   it('reads its sizes from the data and the state', () => {

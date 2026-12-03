@@ -76,6 +76,11 @@ export class LevelView implements LevelScene {
     this.model.setReduceMotion(on);
   }
 
+  /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
+  shake(): { x: number; y: number; roll: number; amplitudeL: number } {
+    return { ...this.model.shake };
+  }
+
   /** One point of the screen in L at the last picture (0 before the first). */
   pointL(): number {
     return this.sink.pointL;
@@ -94,7 +99,17 @@ export class LevelView implements LevelScene {
     this.world.scale.set(k);
     // One point of the screen in L at this picture: the floors of a mark's line and of a digit hold in it.
     this.sink.pointL = this.pxPerPt / k;
-    this.world.position.set(this.width / 2 - cam.x * k, this.height / 2 - cam.y * k);
+    // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
+    const shake = this.model.shake;
+    if (shake.amplitudeL === 0) {
+      this.world.pivot.set(0, 0);
+      this.world.rotation = 0;
+      this.world.position.set(this.width / 2 - cam.x * k, this.height / 2 - cam.y * k);
+    } else {
+      this.world.pivot.set(cam.x + shake.x, cam.y + shake.y);
+      this.world.rotation = shake.roll;
+      this.world.position.set(this.width / 2, this.height / 2);
+    }
 
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT) this.dropDynamicShapes();
     this.used = 0;
