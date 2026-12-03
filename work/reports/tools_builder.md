@@ -73,10 +73,12 @@ On 87526a9a (it holds origin/main d2f4fe5b; this report is the one commit over i
 - `npx tsc --noEmit` exit 0. `npm run build` exit 0: 2,708 files, 69,383,286 bytes.
 - tests/tools alone, which hold every file this rev changes: 16 files, 16 passed; 321 tests passed, 0 failed.
 - `npm run seams` exit 0, 6 of 6; `npm run marks` exit 0 (above).
-- The whole `nice -n 15 npm test` on 87526a9a started 9:18:48 AM MT and had not ended at 9:33 AM MT: 201
-  files' lines printed so far, none failed. NOT DONE: its counts. By the lead's word of 7:30 AM MT the whole
-  run on my machine is mine to choose and the trial in a fresh clone is the judge; I mail it only if it ends
-  red, and write its counts here with the next rev.
+- The whole `nice -n 15 npm test` on 87526a9a, 9:18:48 to 9:34:57 AM MT (16 min 9 s), exit 0: 571 files, 571
+  passed, 0 failed; 8,807 tests passed, 0 failed, 46 skipped, 14 todo (the json of the run). It ended after
+  the mail of 9:34 AM MT, which said it NOT DONE. The merge of addendum 012 (two files of kit/addenda) was
+  laid into the tree at 9:33, while it ran. The trial t30's count on its own tree was 8,805 passed and 1
+  failed (tests/ui/carry.test.ts, by its partial clone), 8,806 run; here the carry passed (its 9 tests, 11
+  s), and the one test more is this rev's, in tests/tools/gate2.test.ts.
 - PICKS: 1 (tools/lib/gate2.mjs, `readWalk`). Nothing of work/PICKS.md; src/data/MANIFEST.json not moved.
 
 NOT DONE: no gate on d2f4fe5b (it waits for the lead's word and H's replays); no walk and no play proof on
