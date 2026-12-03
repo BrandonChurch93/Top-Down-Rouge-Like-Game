@@ -100,7 +100,7 @@ export function chosenIn(elements: LayoutElement[]): string | null {
 
 type Loose = LayoutElement & Record<string, unknown>;
 /** Give a tile the look of a sample: its part, its padlock, and what its picture has over an open one's (the darkening). */
-function wear(tile: LayoutElement, head: string, sample: LayoutElement): void {
+export function wear(tile: LayoutElement, head: string, sample: LayoutElement): void {
   tile.part = sample.part;
   const [picture, samplePicture] = [kids(tile).find((k) => k.picture !== undefined) as Loose, kids(sample).find((k) => k.picture !== undefined) as Loose];
   for (const k of Object.keys(picture)) if (!(k in samplePicture)) delete picture[k];

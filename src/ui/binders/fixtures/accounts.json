@@ -69,7 +69,16 @@
     "revealed": [],
     "made": [],
     "bought": [],
-    "armoury_source": "game-plan/SCREENS-menus.md l.476: Save A: no singles or found weapons owned or revealed. No evolved form or fusion is named as made (research/round7/compose/list/SCREENS-menus.md l.187: the found weapons are dark entries)."
+    "armoury_source": "game-plan/SCREENS-menus.md l.476: Save A: no singles or found weapons owned or revealed. No evolved form or fusion is named as made (research/round7/compose/list/SCREENS-menus.md l.187: the found weapons are dark entries).",
+    "met": [
+      "enemy_la1_boar_raider",
+      "enemy_la1_gargoyle_hound",
+      "enemy_la1_ogre_knight",
+      "enemy_la1_brigand_crossbowman",
+      "enemy_la1_siege_sapper"
+    ],
+    "slain": {},
+    "bestiary_source": "research/round7/compose/list/SCREENS-menus.md l.193: Save A: header 5 of 176 met. Which five is the composed grid's (src/ui/layouts/codex_bestiary/grid_*.json: its open tiles). l.194: no invented slain tally (game-plan/SCREENS-menus.md l.472, l.484): no body's tally is stated."
   },
   "save_b_code": {
     "source": "research/round7/compose/list/SCREENS-menus.md l.101: The pasted code is Save B: Borderland Keep 9/10, Gold 4,825, Unlocked mounts Destrier, Unlocked weapons Greatsword; save version 1. game-plan/SCREENS-menus.md l.547 (the Import preview's rows).",
@@ -105,6 +114,9 @@
     ],
     "made": [],
     "bought": [],
-    "armoury_source": "game-plan/SCREENS-menus.md l.477: Save B: Pyre Nova and Rune Stones revealed and unbought at 400 each. The recipes made (Crimson Oath, Unbroken Charge: game-plan/SCREENS-menus.md l.503) are the composed moments' own (later_reveal_recipe, sections_scrolled), not Save B's baseline."
+    "armoury_source": "game-plan/SCREENS-menus.md l.477: Save B: Pyre Nova and Rune Stones revealed and unbought at 400 each. The recipes made (Crimson Oath, Unbroken Charge: game-plan/SCREENS-menus.md l.503) are the composed moments' own (later_reveal_recipe, sections_scrolled), not Save B's baseline.",
+    "met": [],
+    "slain": {},
+    "bestiary_source": "UNKNOWN: no list or plan line states what Save B has met; no Bestiary moment is composed for it."
   }
 }
