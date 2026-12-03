@@ -76,3 +76,4 @@ reduce_motion_facing_flip_s	GAME-PLAN-settings.md	<n> s crisp instant mirror fli
 reduce_motion_mark_step1_pct, reduce_motion_mark_step2_pct, reduce_motion_mark_step3_pct	GAME-PLAN-settings.md	a steady positional step at <n>%, <n>% and <n>% of the authored tell	
 reduce_motion_mark_preview_fade_s	GAME-PLAN-settings.md	The missing pieces of the edge fade in over the same <n> s without growing along the outline	setting:mark_preview_close_s
 reduce_motion_plinth_snap_deg	GAME-PLAN-settings.md	Crisp <n> deg angle snaps on button press	
+plinth_turn_deg_per_s	GAME-PLAN-settings.md	Smooth <n> deg/s continuous turn on drag or stick hold	

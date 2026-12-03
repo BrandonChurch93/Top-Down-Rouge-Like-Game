@@ -102,6 +102,17 @@ export const LIFE_S = {
 /** The most marks of the scene's own kept at once; the oldest gives way. */
 export const EFFECT_CAP = 768;
 
+/**
+ * The shake's own tolerances, none a number of the game: the share of the ceiling under which a shake has
+ * ended (an exponential decay never ends by itself), and the three streams of its noise (across, down, roll).
+ */
+export const SHAKE = {
+  endShare: 0.01,
+  streamX: 1,
+  streamY: 2,
+  streamRoll: 3,
+} as const;
+
 /** Shares of a body's radius (from the state) or of the pickup's collect radius (from the data). */
 export const RATIO = {
   /** A thing is left out of the list when it lies this many of its sizes past the view's edge. */

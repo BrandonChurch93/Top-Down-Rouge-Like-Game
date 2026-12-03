@@ -64,6 +64,8 @@ export function setPips(pips: LayoutElement[], rank: number): void {
   pips.forEach((p, i) => { const s = i < rank ? filled : empty; if (s !== undefined) p.state = s; });
 }
 
+/** What follows a slot's name on the pieces that tell a ready evolution (`weapon slot 2 ready frame`, `... ready star`). */
+const READY = /^ ready /;
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -84,7 +86,9 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
       if (!m) continue;
       const slot = slots[Number(m[1]) - 1];
-      if (m[2] !== undefined) { if (kids(el).length === 0) el.hidden = true; continue; } // the ready frame and star: no evolution is told by the stubs
+      // The slot's ready frame and ready star: no evolution is told by the stubs. The slot's own parts (its
+      // picture, its rank pips) bear the slot's name too and are left to the slot.
+      if (m[2] !== undefined) { if (READY.test(m[2])) el.hidden = true; continue; }
       if (slot === undefined) { delete el.children; continue; }
       setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
     }

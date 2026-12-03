@@ -14,6 +14,9 @@
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
+//   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
+//   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
+//                         first chest is collected), given as the contract's input 'options' through queueInputs
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
 //   --json <file>         another place for the record (default out/work/playproof/playproof.json)
 //
@@ -436,6 +439,8 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   };
 
   // The rider who reads the page's state: he says what his device sends, the proof sends it, one step is taken.
+  const optionsGiven = [];
+  let textChanged = false;
   if (live) {
     await page.addScriptTag({ path: live.script });
     await page.evaluate((o) => window.__proofRider.start(o), { ...live.facts, seed: tape.seed });
@@ -444,6 +449,11 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     let again = 0;
     let lastSaid = '';
     let relay = false;
+    // --options: the player's option goes into the run as the contract's input 'options', through the
+    // frame interface's queueInputs (the Settings screen's own control is the app's to give): Reduce motion
+    // on from the first step; Quick Chests changed after the first chest is collected.
+    const give = async (body) => { await page.evaluate((i) => window.showcase.queueInputs([i]), { type: 'options', ...body, tick: 0 }); optionsGiven.push({ step: clock?.step ?? 0, ...body }); };
+    if (live.options?.reduceMotion !== undefined) await give({ reduceMotion: live.options.reduceMotion });
     const relayNow = async () => { if (relay && clock !== null && SEAM.screens.run.includes(screen.id)) { await device.steer(aim.x, aim.y); relay = false; } };
     while (!SEAM.screens.results.includes(screen.id)) {
       if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
@@ -459,6 +469,13 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
         if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
       }
       await relayNow();
+      // --text-change PCT: the Text size is changed once inside the run, at the first new minute; the app then
+      // sends the rules the input 'view' with the strip's new height (work/CAMERA.md), and the replay holds it.
+      if (live.textChange !== undefined && !textChanged && clock !== null && clock.minute > 0 && SEAM.screens.run.includes(screen.id)) {
+        await page.evaluate((pct) => window.showcase.setTextSize(pct), live.textChange);
+        textChanged = true;
+      }
+      if (live.options?.quickChests !== undefined && optionsGiven.length === 0 && collected > 0 && clock !== null && SEAM.screens.run.includes(screen.id)) await give({ quickChests: live.options.quickChests });
       if (r.inputs.length === 0) continue;
       await meet(screen, clock);
       const stood = `${clock.step}`;
@@ -571,9 +588,11 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   // The view the run carries (work/CAMERA.md): the start's, and the inputs of type view the page recorded. The
   // proof writes neither: both go to the headless replay as the page recorded them.
   const viewInputs = file.inputs.filter((i) => i.type === 'view');
-  const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length };
+  const optionInputs = file.inputs.filter((i) => i.type === 'options');
+  const options = { start: file.start?.options ?? null, given: optionsGiven, inputs: optionInputs.map((i) => ({ ...i })) };
+  const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length, list: viewInputs.slice(0, 4).map((i) => ({ ...i })) };
   return {
-    route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view,
+    route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view, options,
     picked, collected, steers, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
@@ -813,6 +832,22 @@ export async function main(a = args()) {
     // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
     if (a.seed !== undefined) tape.seed = Number(a.seed);
     const live = a.live ? await buildLiveRider(rules, tape.level) : null;
+    if (a['text-change'] !== undefined) {
+      if (!live) throw new Error('--text-change goes with --live.');
+      live.textChange = Number(a['text-change']);
+      console.log(`playproof: TEXT SIZE set to ${live.textChange} once inside each run, at its first new minute (the interface's setTextSize): the app sends the input 'view' with the strip's height`);
+    }
+    if (typeof a.options === 'string') {
+      if (!live) throw new Error('--options goes with --live.');
+      if (typeof rules.sim.optionOn !== 'function') throw new Error('--options: the contract of this tree has no optionOn (CONTRACT OPTIONS is not in it).');
+      // Reduce motion: on. Quick Chests: the other of what stands with no option given (the data's default).
+      live.options = {};
+      for (const name of a.options.split(',')) {
+        if (!rules.sim.OPTION_NAMES.includes(name)) throw new Error(`--options: no option ${name}; the contract names ${rules.sim.OPTION_NAMES.join(', ')}.`);
+        live.options[name] = name === 'quickChests' ? !rules.sim.optionOn({ options: {} }, rules.data, name) : true;
+      }
+      console.log(`playproof: OPTIONS given as the input 'options' through the interface's queueInputs, not by the Settings screen: ${JSON.stringify(live.options)} (Reduce motion from the first step; Quick Chests after the first chest collected)`);
+    }
     const hz = rules.data.stepHz;
     let site;
     if (fake) site = await buildFake(rider.replay);
@@ -900,7 +935,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
