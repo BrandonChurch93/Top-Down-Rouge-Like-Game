@@ -172,6 +172,9 @@ function ambushPlace(p: Pending, i: number): Vec {
  * live (liveAt and endAt are the landing tick) and deal nothing (raw 0). The stampede: its lane across the
  * screen, stampede_lane_wide_L wide. The ring: where it lands round the rider, with the bearing and the width
  * of its open gap in `own`. The ambush: a landing ring at each place a body lands.
+ * PICK (BALANCE.md l.325 to l.327 name the marks and give the lane's width and the gap, no other size): the
+ * lane goes through the place the rider stood at the warning; the ring's mark is as thick as a body and
+ * follows the rider until the ring lands; a landing ring has the radius of the body that lands on it.
  */
 function markEvent(state: State, ctx: Ctx, p: Pending): void {
   const data = ctx.data;

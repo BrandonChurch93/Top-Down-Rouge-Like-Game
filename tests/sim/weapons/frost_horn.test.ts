@@ -4,6 +4,8 @@
 // angle. Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import { addHazard } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { DEG } from '../../../src/sim/weapons/frame';
 import { checkRows, checkTolerance, crowdReads, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
@@ -35,6 +37,23 @@ function measure(r: CheckRow, n: number): number {
 const attack = (fx: WeaponFixture, r: CheckRow) => run(fx, fx.ctx.ticks(cooldown(r)));
 /** The attack up to and with the first tick of its hit span. */
 const gust = (fx: WeaponFixture) => run(fx, fx.ctx.ticks(settingNumber('w_horn_windup_s')) + 1);
+
+/** A hard body in the evolved cone, owned by the boss module. */
+function hard(fx: WeaponFixture, form: 'giant' | 'boss'): Enemy {
+  const e = still(fx, length(evolved) / 2, 0, form);
+  e.owner = 'boss';
+  return e;
+}
+
+/** A hazard of the boss module made by a body: a tell, a live strike, or one already spent. */
+function threat(fx: WeaponFixture, ownerId: number, phase: Hazard['phase']): Hazard {
+  const at = fx.state.rider.pos;
+  const now = fx.state.clock.tick;
+  return addHazard(fx.state, {
+    ownerId, owner: 'boss', attack: 'test-attack', class: 'Hit', phase, shape: { kind: 'circle', x: at.x, y: at.y, r: 0 },
+    liveAt: now, endAt: now + fx.ctx.ticks(cooldown(evolved)), once: false, own: {},
+  });
+}
 
 describe('the Frost Horn against the plan\'s check (check_weapons.py)', () => {
   it('the check holds its five ranks and its evolved row', () => {
@@ -151,16 +170,45 @@ describe('the Frost Horn: Chill and Freeze', () => {
     expect(foe.status['chill'] ?? []).toEqual([]);
   });
 
-  it('Evolved: an elite is held for the resisted share of the Freeze; a boss is slowed and never stopped', () => {
+  it('Evolved: an elite is held for the resisted share of the Freeze', () => {
     const fx = weaponFixture(ID, evolved.rank, evolved.form);
     const elite = still(fx, length(evolved) / 2, 0, 'elite');
-    const boss = still(fx, length(evolved) / 4, 0, 'boss');
     gust(fx);
-    const at = fx.hits[0]!.tick;
-    expect(elite.stunUntil).toBe(at + frozenFor(fx, settingNumber('boss_freeze_resistance')));
-    expect(boss.stunUntil).toBe(0);
-    expect((boss.status['slow'] as { loss: number }).loss).toBe(settingNumber('hard_body_control_slow'));
+    expect(elite.stunUntil).toBe(fx.hits[0]!.tick + frozenFor(fx, settingNumber('boss_freeze_resistance')));
   });
+
+  // LR67 (BALANCE-build.md l.96; the lead's ruling of Dec 2, 2026): a giant or a boss hard-freezes only with
+  // no committed tell or strike, which is a hazard of its own in its tell or live.
+  for (const form of ['giant', 'boss'] as const) {
+    it(`Evolved, LR67: a ${form} owned by the boss with no tell or strike of its own is frozen for the resisted share, and is not slowed`, () => {
+      const fx = weaponFixture(ID, evolved.rank, evolved.form);
+      const body = hard(fx, form);
+      // A spent hazard of its own and a live one of another body commit it to nothing.
+      threat(fx, body.id, 'spent');
+      threat(fx, body.id + 1, 'live');
+      gust(fx);
+      const until = fx.hits[0]!.tick + frozenFor(fx, settingNumber('boss_freeze_resistance'));
+      expect(body.stunUntil).toBe(until);
+      expect(body.status['frozenUntil']).toBe(until);
+      expect(body.status['slow']).toBeUndefined();
+      expect(body.status['freezeImmuneUntil']).toBe(until + fx.ctx.ticks(settingNumber('status_freeze_immunity_s')));
+    });
+
+    for (const phase of ['tell', 'live'] as const) {
+      it(`Evolved, LR67: a ${form} with a hazard of its own in its ${phase} is not stopped: it takes hard_body_control_slow for the resisted length, and the immunity`, () => {
+        const fx = weaponFixture(ID, evolved.rank, evolved.form);
+        const body = hard(fx, form);
+        const stun = body.stunUntil;
+        threat(fx, body.id, phase);
+        gust(fx);
+        const until = fx.hits[0]!.tick + frozenFor(fx, settingNumber('boss_freeze_resistance'));
+        expect(body.stunUntil).toBe(stun);
+        expect(body.status['frozenUntil']).toBeUndefined();
+        expect(body.status['slow']).toEqual({ until, loss: settingNumber('hard_body_control_slow') });
+        expect(body.status['freezeImmuneUntil']).toBe(until + fx.ctx.ticks(settingNumber('status_freeze_immunity_s')));
+      });
+    }
+  }
 
   it('Evolved: a thawed foe is immune for status_freeze_immunity_s: the next gusts hit and do not stop it', () => {
     const fx = weaponFixture(ID, evolved.rank, evolved.form);

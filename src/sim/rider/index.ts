@@ -418,29 +418,9 @@ export const rider: RiderModule = {
     // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
     // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces
     // it by the rules of each body's class and pose and leaves it for the body's owner to apply.
-    const pushRadius = ctx.data.number('revive_push_radius_l');
-    const pushBy = ctx.data.number('revive_push_distance_l');
-    const push = ctx.modules.enemies.push;
-    if (push !== undefined) {
-      push(state, ctx, { x: r.pos.x, y: r.pos.y }, pushRadius, pushBy);
-    } else {
-      // A stand-in for an enemies module that holds no push yet (the call is optional until every owner
-      // has filled his own): the bodies the enemies module owns move by the full revive_push_distance_l,
-      // straight away from him; a boss's body is not moved (its rest is the boss module's).
-      for (const e of state.enemies) {
-        if (e.gone || e.owner !== 'enemies') continue;
-        const dx = e.pos.x - r.pos.x;
-        const dy = e.pos.y - r.pos.y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d > pushRadius) continue;
-        const ux = d > 0 ? dx / d : r.facing;
-        const uy = d > 0 ? dy / d : 0;
-        e.pos.x += ux * pushBy;
-        e.pos.y += uy * pushBy;
-        e.prev.x = e.pos.x;
-        e.prev.y = e.pos.y;
-      }
-    }
+    // The rider moves no body: where a module holds no push (the call is optional in the contract), none
+    // is pushed.
+    ctx.modules.enemies.push?.(state, ctx, { x: r.pos.x, y: r.pos.y }, ctx.data.number('revive_push_radius_l'), ctx.data.number('revive_push_distance_l'));
     // Revision 1 of the contract: the boss rests after a Rise again (exact-rules J10; revive_boss_rest_s).
     ctx.modules.boss.rest?.(state, ctx, ctx.data.number('revive_boss_rest_s'));
     // The safety starts with live play, after any pending card or touched chest (G2): the loop then calls

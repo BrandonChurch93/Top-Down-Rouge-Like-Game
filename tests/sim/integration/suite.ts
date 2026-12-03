@@ -19,6 +19,8 @@ export interface BedSuite {
   start?: RunStart;
   /** Also: the other order of construction, and the resume from a save. */
   more?: boolean;
+  /** More tests of this run, made inside its describe; they read the run when they are run. */
+  also?: (run: () => BedRun) => void;
 }
 
 export function bedSuite(suite: BedSuite): void {
@@ -30,11 +32,14 @@ export function bedSuite(suite: BedSuite): void {
   beforeAll(() => {
     run = bedRun(suite.name, suite.seed, suite.rider(), { keepSaves: suite.more === true, start: suite.start });
     const lines = [`BED modules in: ${real.join(', ') || 'none (every module is a stub)'}`, ...factLines(run.name, real, run.facts)];
+    lines.push(`  the end's hash: ${run.hash}; checkpoints ${run.file.checkpoints.length}, the last one's hash ${run.file.checkpoints.at(-1)?.hash ?? 'none'}`);
     lines.push(`  faults: ${run.faultCount}${run.minusZero === null ? '' : `; a minus zero stood at ${run.minusZero}`}`);
     console.log(lines.join('\n'));
   }, LONG);
 
   describe(`the integration bed: ${suite.name}`, () => {
+    suite.also?.(() => run);
+
     it('ends by a named end or reaches the stated cap of calls', () => {
       if (run.capped) expect(run.steps, run.faults.join('\n')).toBe(CAP_STEPS);
       else expect(ROUTES).toContain(run.file.end!.route);

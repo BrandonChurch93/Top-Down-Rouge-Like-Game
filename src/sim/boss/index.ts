@@ -633,12 +633,33 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
   for (const mark of own.marks) {
     if (room <= 0) break;
-    // PICK (l.108 "Helpers enter at least 2 L from the rider"): a mark nearer than that when the strike comes
-    // is not used; its helper is not called.
-    if (dist(mark, state.rider.pos) < kit.helperClearanceL) continue;
-    ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos: { ...mark }, hpMult, hp: null, slot: -1 });
+    const pos = entryOf(fight, kit, mark, state.rider.pos);
+    if (!pos) continue;
+    ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos, hpMult, hp: null, slot: -1 });
     room -= 1;
   }
+}
+
+/**
+ * Where the helper of an entry mark enters when the cry strikes: on its mark, or, when the rider is nearer the
+ * mark than boss_helper_clearance_L then, through the ring wall at the nearest point of the wall, either way
+ * round from its mark, that is at least that far from him.
+ * PICK (the lead's word of Dec 2, 7:58 PM MT, on ENEMIES-bosses.md l.630 "Six regulars enter at the marks" and
+ * l.108 "Helpers enter at least 2 L from the rider through the ring wall or on an entry mark"): the two lines
+ * hold together only so. The cap stays the cap; only the spot moves. With no such point of the wall the helper
+ * is not called; that cannot happen while the ring's radius is more than the clearance, since the point of the
+ * wall farthest from a rider inside the ring is at least the ring's radius from him.
+ * Of two points as near (the rider on the line from the centre through the mark) the first of circlesCross
+ * is taken: a fixed order, no draw.
+ */
+function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec): Vec | null {
+  if (dist(mark, rider) >= kit.helperClearanceL) return { x: mark.x, y: mark.y };
+  const ring = fight.ring!;
+  // The points of the wall that stand just the clearance from him (EDGE: on the far side of the arithmetic).
+  const at = circlesCross({ x: ring.x, y: ring.y, r: ring.r }, { x: rider.x, y: rider.y, r: kit.helperClearanceL + EDGE });
+  let best: Vec | null = null;
+  for (const p of at) if (best === null || dist(p, mark) < dist(best, mark)) best = p;
+  return best;
 }
 
 /**
