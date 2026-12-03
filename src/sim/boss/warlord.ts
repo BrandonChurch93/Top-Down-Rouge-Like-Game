@@ -966,8 +966,14 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const up = own.planted && !own.toppled && own.phase !== 'start';
     if (!part || part.gone) {
       if (!up) return;
-      // A body lost while the standard stood keeps the bar as it stood: what removed it went round the
-      // frame's hand, so it neither fills the bar nor topples the standard.
+      /**
+       * PICK (BALANCE-build.md l.124 names what a Powder Keg does to an ordinary enemy and to "an elite, a
+       * giant, a boss and a lord" and names no part of a boss; LA1 l.149 fills the bar only where "the
+       * standard stands again" after a topple): a body lost while the standard stood keeps the bar as it
+       * stood. What removed it went round the frame's hand, so it neither fills the bar (a keg would mend
+       * the standard) nor topples it (a keg would open the Warchief for nothing). The other reading, the
+       * keg's one hit of a boss on the part, is the field's to give through `enemies.damage`.
+       */
       const stood = own.standard >= 0 && !own.standardLay && own.standardHp > 0 && own.standardHp < spec.full;
       part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
       if (stood) part.hp = own.standardHp;
