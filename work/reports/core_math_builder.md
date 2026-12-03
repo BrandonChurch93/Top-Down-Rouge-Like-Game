@@ -18,7 +18,7 @@ Branch `agent/sound`, main f878077 merged in (a merge, no rebase). New files, an
 - `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
 - `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
 
-### MEASURED: H's table reads the counter (Dec 3, 1:46 AM MT)
+### MEASURED: H's table reads the counter (Dec 3, 1:44 AM MT)
 
 - In a scratch branch of my clone, never pushed and deleted after: origin/agent/riders f568046 merged with 93b1117 (no conflict). `node bots/probe.mjs --levels LA1.1 --windows wide --rider expected --seeds 1 --out tmp/probe-try.md`: `probe: PASS`, 1 ride, 15.3 s.
 - The table's section `The sound cues fired (M10)` reads: `The map: src/sound/count.ts, SoundCounter (last commit 93b1117), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 64 cues fired in 1 rides, of 353 the rules of today can fire, of 1356 in the sound list.` The record out/work/bots/probe-part.json holds `cues` with 64 ids (E027 3,633 askings in that one ride; W061 7,570).
