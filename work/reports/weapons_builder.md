@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 9 (Dec 3, 2026, 10:25 AM MT): every ride of the weapons' and its replay are a test apiece
+
+By the lead's mail of 10:16 AM MT ("all sixteen rides split the same way in WEAPONS 9 for t33: a ride and its replay a test apiece, the same limit, every ask as it stands, and the report names each test's seconds after the split"). The rev is the commit that adds this section, on WEAPONS 8 c3b4b316 (main 261d92f5). The whole `npm test` and the build are run on this commit itself; their numbers are in the mail. A split is a change of the time's bound, not a cure for the crowd's cost: the profile's lines went to A (contract/solids.ts, 13.6 s of 56.3 s) and to D (enemies/index.ts, about 15 s) at 10:17 AM MT, one line each, no change asked.
+
+What it holds (files: tests/sim/weapons/real_ride.ts and the seventeen tests/sim/weapons/*.real.test.ts; no file of src/):
+- real_ride.ts: `SPLIT` and `replayed(r)` are here now, once, for all seventeen files (in WEAPONS 8 they stood in the Bulwark's file). `replayed` asks that the ride came back, did not throw and owes its replay, runs it (`Ride.again`), and asks the four lines every file asked of the replay, word for word: `replay` not null, `checkpoints` greater than 0, `difference` null, `equal` true.
+- The twelve weapons' files of one shape and the Iron Snares' (its evolved ride still asks nothing of the boss's body, comment kept): `whole` is named `rode` and holds every line it held but the replay's four; each `it` is a `describe` of the same name with "the ride" and "its replay", each with the same `LIMIT`. The asks that followed `whole` (the evolved rank and row label) stand in "the ride".
+- The four fusions' files (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn): the one test is a `describe` of the same name with "the ride" (every line but the replay's four) and "its replay".
+- blight_curse.real.test.ts: rank 1 as the others (its `curse.bursts` ask in "the ride"); the evolved ride is still ridden once (`evolvedRide`) for "the ride", "its replay" and the Pestilence tests after them, which are untouched, as are the five tests of the real removals.
+- Count of `expect(` by file, before and after (MEASURED, `grep -c`): each of the sixteen lost the replay's four and no other (29 to 25 the Curse's, 17 to 13 or 15 to 11 a fusion's, 16 to 12 the others); the Bulwark's 19 to 12 (its four and the three guards moved to real_ride.ts, which holds 7). Tests in the seventeen files: 67 where WEAPONS 8 had 41 (WEAPONS 7: 39).
+
+MEASURED 10:18 to 10:24 AM MT, `RIDE_FACTS=/tmp/fr.txt nice -n 15 npx vitest run tests/sim/weapons/*.real.test.ts`, the seventeen files alone, two workers side by side: 17 files passed; 66 passed, 1 skipped (67), 386 s. The limit of each test is 72 s; the longest test took 29.2 s. Each test's seconds:
+- blight_curse (11 tests): rank 1 the ride 17.4 s, its replay 17.0 s; evolved the ride 17.0 s, its replay 16.4 s
+- cathedral_of_dawn (2 tests): fusion the ride 16.6 s, its replay 14.2 s
+- censer (4 tests): rank 1 the ride 26.1 s, its replay 25.3 s; evolved the ride 19.0 s, its replay 18.2 s
+- cinder_hatchets (4 tests): rank 1 the ride 21.8 s, its replay 20.7 s; evolved the ride 18.3 s, its replay 18.0 s
+- frost_horn (4 tests): rank 1 the ride 23.1 s, its replay 22.5 s; evolved the ride 21.4 s, its replay 20.2 s
+- frostfire_maelstrom (2 tests): fusion the ride 18.7 s, its replay 17.8 s
+- iron_bulwark (4 tests): rank 1 the ride 29.2 s, its replay 28.1 s; evolved the ride 24.2 s, its replay 23.1 s
+- iron_snares (4 tests): rank 1 the ride 16.0 s, its replay 14.4 s; evolved the ride 18.0 s, its replay 17.5 s
+- plague_mire (4 tests): rank 1 the ride 24.9 s, its replay 22.6 s; evolved the ride 24.3 s, its replay 24.0 s
+- pyre_nova (4 tests): rank 1 the ride 23.8 s, its replay 23.1 s; evolved the ride 18.8 s, its replay 17.6 s
+- rime_glaive (4 tests): rank 1 the ride 19.5 s, its replay 18.8 s; evolved the ride 18.7 s, its replay 17.8 s
+- rune_stones (4 tests): rank 1 the ride 16.8 s, its replay 14.5 s; evolved the ride 17.2 s, its replay 16.3 s
+- saints_ray (4 tests): rank 1 the ride 16.8 s, its replay 15.6 s; evolved the ride 15.6 s, its replay 15.1 s
+- storm_falcons (4 tests): rank 1 the ride 16.4 s, its replay 15.9 s; evolved the ride 18.8 s, its replay 18.4 s
+- stormward_snares (2 tests): fusion the ride 17.6 s, its replay 17.5 s
+- the_wild_hunt (2 tests): fusion the ride 13.7 s, its replay 12.7 s
+- thunder_bell (4 tests): rank 1 the ride 16.1 s, its replay 15.0 s; evolved the ride 17.7 s, its replay 16.4 s
+In a whole run, beside the other folders' tests, a test takes longer than here (WEAPONS 8's whole run: the Bulwark's 28.7 s and 27.8 s, about as here).
+
+MEASURED: the thirty facts lines of this run (`/tmp/fr.txt`) are, sorted, the thirty of WEAPONS 8's whole run (`/tmp/f.txt`, the sixteen rides unsplit), to the letter (`diff`, 0 lines): no ride and no replay changed by the split.
+
+PICKS: 96 marks in 28 files, none new. NOT DONE: as WEAPONS 8 below.
+
 ## WEAPONS 8, second part (Dec 3, 2026, 10:00 AM MT): the Bulwark's ride and its replay are a test apiece; main 261d92f5 merged
 
 By the lead's mail of 9:51 AM MT ("make the ride shorter or split it; the limit is not raised"). WEAPONS 8 is now three commits on WEAPONS 7 2682bfff: aff559d1 (the Curse's threads, the section below), the merge of main 261d92f5 (2bbc06be, never rebased) and the commit that adds this section. The whole `npm test` and the build are run on that last commit; their numbers are in the mail.
