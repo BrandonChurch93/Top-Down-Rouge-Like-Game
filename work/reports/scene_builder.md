@@ -30,6 +30,25 @@ Branch `agent/scene-26`, on SCENE 25 2d82deea (it holds 22 to 25). The lead's or
 - What is seen changes: an entry mark is painted as a round danger mark of the knight's radius (as before
   R27), not as an entry mark of its own. NOT looked at on a still of this rev.
 
+## The Hound's and the Captain's stills of main's built page, looked at (written Dec 3, 7:58 AM MT)
+
+Stills of main 7fcf9876's built page (wide, LA1.1, seed 20261202, my ride B), taken for the lead's question
+of 7:36 AM and looked at now; copies under out/work/scene/built-main-7fcf9876/ (ignored by git).
+
+- Captain, tick 5752, 46 of 57 ticks into Heavy Cleave (file c5391bfef5b3): painted, gold rim, his curved
+  blade raised high over his head; a crimson wedge with a dark and a pink edge runs from him down and right
+  along his aim, an inner arc showing how far the tell has run; a red health bar over him. The strike is
+  told plainly, by the body and by the ground. Cut at 200 percent: attach copy
+  main-7fcf9876-built-wide-tick5752-captain-heavy-cleave-200.png.
+- Captain, tick 5623 (Shield-Wall Rally, 44 of 54): NOT looked at and cannot be: my script wrote both of the
+  Captain's stills to one file name, so the later one overwrote it.
+- Hound, tick 4073, 36 of 44 ticks into Cut-in (file d57fb2a1f700): five Hounds are in the picture, all
+  painted. Four gallop; one, right of the knight, is drawn low and flat with its legs tucked, facing left
+  as the tell's aim does (-0.98, 0.19). I take it for the winding one; UNKNOWN by place (my mapping of a
+  place of the rules to the app's canvas is wrong, so I did not prove which body it is). No mark on the
+  ground belongs to it. At 100 percent the crouch is a small difference (a body about 60 px long). Cut at
+  400 percent, the five side by side: main-7fcf9876-built-wide-tick4073-five-hounds-400.png.
+
 ## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:48 AM MT)
 
 Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code before the
