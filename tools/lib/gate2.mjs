@@ -1,0 +1,899 @@
+// The Phase 2 gate's own readers (npm run gate -- --phase 2; kit/08-BUILD-ORDER.md l.120; the lead's ruling
+// of Dec 3, 2026, 12:27 AM MT). Pure: each takes what was run or read and gives { state, text }. The run is
+// in tools/gate.mjs; what each line reads, and from whom, is written out in tools/GATE-2.md.
+//
+// A line reads PASS, FAIL, NOT GREEN (the proof is built and was not made on this build: run the command),
+// NOT BUILT (the proof does not exist yet: red, never skipped) or NOT DUE (a later phase owns it: not red).
+//
+// No number of the game is typed here: the caps, the levels, the cues, the seams, the names of the packs'
+// tests and the units are read from src/data/, game-plan/ and config/showcase.json by the run.
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const list = (items, most = 6) => (items.length > most ? `${items.slice(0, most).join(', ')} and ${items.length - most} more` : items.join(', '));
+const isCount = (v) => Number.isInteger(v) && v >= 0;
+
+// ===================================================================================================
+// The tests of a measure, read from the report of `npm test`.
+// ===================================================================================================
+
+/**
+ * Every test of a vitest JSON report (`--reporter=json`): its file from the repo's root, its titles from
+ * the outermost describe to its own, and its state as the report says it (passed, failed, skipped, pending, todo).
+ * @param {any} report @param {string} [root] the repo's folder, cut from the front of each file's path
+ */
+export function testsOf(report, root = '') {
+  const out = [];
+  const cut = root && !root.endsWith('/') ? `${root}/` : root;
+  for (const f of Array.isArray(report?.testResults) ? report.testResults : []) {
+    const file = cut && String(f.name).startsWith(cut) ? String(f.name).slice(cut.length) : String(f.name);
+    for (const t of Array.isArray(f.assertionResults) ? f.assertionResults : []) {
+      out.push({ file, titles: [...(t.ancestorTitles ?? []), t.title].map(String), status: String(t.status) });
+    }
+  }
+  return out;
+}
+
+/**
+ * The tests that are a measure's own.
+ * PICK (kit/07-QUALITY-BAR.md l.39 to l.45, rows M7 to M13, whose command is `npm test` and whose evidence is
+ * "the tests by name"; the kit names no way to tell a measure's tests from the rest): a test is a measure's
+ * when one of its titles, its own or a describe above it, begins with the measure's id and a colon ("M7: ...").
+ * @template {{ titles: string[] }} T
+ * @param {T[]} tests @param {string} id @returns {T[]}
+ */
+export function testsOfMeasure(tests, id) {
+  return tests.filter((t) => t.titles.some((title) => title.startsWith(`${id}:`)));
+}
+
+/** The tests that carry a name as a whole word in one of their titles (the packs' tests: game-plan/PACKS.md, section 12). */
+export function testsNamed(tests, name) {
+  const re = new RegExp(`(^|[^A-Za-z0-9_])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^A-Za-z0-9_])`);
+  return tests.filter((t) => t.titles.some((title) => re.test(title)));
+}
+
+/** The lines a measure's tests printed for the gate: every line of the output that begins with the id and a colon. */
+export function printedBy(output, id) {
+  const seen = new Set();
+  for (const line of String(output ?? '').split('\n')) {
+    const l = line.trimEnd();
+    if (l.startsWith(`${id}: `)) seen.add(l);
+  }
+  return [...seen];
+}
+
+/**
+ * A measure proved by tests of `npm test` (M7, M8, M9, M11).
+ * PICKS (kit/07-QUALITY-BAR.md l.39, l.40, l.41, l.43): no test of the measure reads NOT BUILT; a test of the
+ * measure that failed, or that did not run (skipped, todo), reads FAIL, since a proof that does not run proves
+ * nothing; where the kit's evidence is a count (M7, M8, M9) the tests print it on a line that begins with the
+ * id and a colon, and green tests with no such line read FAIL: the gate types and derives no count itself.
+ * @param {{ id: string, tests: { file: string, titles: string[], status: string }[], printed: string[], needsCounts: boolean, what: string, owner: string }} m
+ */
+export function readTests(m) {
+  const n = m.tests.length;
+  if (n === 0) return { state: 'NOT BUILT', text: `not built: no test of npm test is this measure's (a title that begins "${m.id}:"). ${m.what}. Owner: ${m.owner}` };
+  const files = [...new Set(m.tests.map((t) => t.file))].sort();
+  const failed = m.tests.filter((t) => t.status === 'failed');
+  const notRun = m.tests.filter((t) => t.status !== 'failed' && t.status !== 'passed');
+  const faults = [];
+  if (failed.length) faults.push(`${plural(failed.length, 'test')} failed: ${list(failed.map((t) => `${t.file} > ${t.titles.join(' > ')}`), 3)}`);
+  if (notRun.length) faults.push(`${plural(notRun.length, 'test')} did not run (${list([...new Set(notRun.map((t) => t.status))])}): ${list(notRun.map((t) => `${t.file} > ${t.titles.join(' > ')}`), 3)}`);
+  if (m.needsCounts && m.printed.length === 0) faults.push(`the tests print no count (a line that begins "${m.id}: ")`);
+  const text = `${plural(n, 'test')} of npm test in ${list(files, 4)}: ${n - failed.length - notRun.length} passed` +
+    `${m.printed.length ? `; ${m.printed.join(' | ')}` : ''}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+// ===================================================================================================
+// M7: the plan's check of record, run on a copy. M9: the list of ground marks, card by card.
+// ===================================================================================================
+
+/** Where the plan's check of record lies, what it is run by and what it needs: each as the check's own head says. */
+export const TEXT_CHECK = {
+  folder: 'research/round7/compose',
+  words: ['python3', '-m', 'dk.tests.check_text_real'],
+  // What a copy must hold (the head of research/round7/compose/dk/tests/check_text_real.py, "What it needs").
+  needs: ['research/round7/compose/dk', 'research/round7/compose/styles.json', 'research/round7/compose/fonts/Vollkorn-wght.ttf', 'research/round7/compose/fonts/NotoSans-var.ttf', 'game-plan'],
+  // The two files of the planning record it writes when it runs (its l.255 and l.289).
+  report: 'research/round7/compose/list/check_text_real_output.txt',
+  diff: 'research/round7/compose/list/check_text_diff.md',
+  copy: 'out/work/gate/m7',
+};
+
+/** The lines of two texts that are not the same, by their number from 1: the first few and the count. */
+export function linesThatDiffer(a, b) {
+  const [x, y] = [String(a).split('\n'), String(b).split('\n')];
+  const out = [];
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) out.push(i + 1);
+  return out;
+}
+
+/**
+ * M7's second half: the plan's check of record, `python3 -m dk.tests.check_text_real`, exits 0.
+ * PICKS (kit/07-QUALITY-BAR.md l.39, row M7: "The plan's check of record stays green ... exits 0"; the
+ * manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, C, and the lead's pick beside it: "a copy under
+ * out/work/, never a write in research/"): the check is run on a copy of what it needs, laid under out/work/
+ * from the commit, since it writes two files of the planning record where it runs; an exit code other than
+ * 0 reads FAIL and so does a copy that could not be laid; whether the fresh report equals the kept one is
+ * said, a difference is named by its lines and is no failure by itself.
+ * @param {{ shown: string, code: number | null, lastLine: string, copy: string, fault: string | null, fresh: string | null, kept: string | null, keptPath: string }} m
+ * @returns {{ faults: string[], text: string }}
+ */
+export function readTextCheck(m) {
+  if (m.fault) return { faults: [`the plan's check of record was not run: ${m.fault}`], text: `the plan's check of record (${m.shown}) was not run: ${m.fault}` };
+  const faults = [];
+  if (m.code !== 0) faults.push(`${m.shown} exit code ${m.code ?? 'none'}${m.lastLine ? ` (${m.lastLine})` : ''}`);
+  let beside;
+  if (m.fresh === null) beside = 'it wrote no report';
+  else if (m.kept === null) beside = `the kept report ${m.keptPath} is not in the commit, so the fresh one stands beside nothing`;
+  else if (m.fresh === m.kept) beside = `the fresh report equals the kept one (${m.keptPath})`;
+  else {
+    const lines = linesThatDiffer(m.kept, m.fresh);
+    beside = `the fresh report differs from the kept one (${m.keptPath}) in ${plural(lines.length, 'line')}: l.${list(lines.map(String), 6)} (named, no failure by itself; the first: "${String(m.fresh).split('\n')[lines[0] - 1] ?? ''}" where the kept one reads "${String(m.kept).split('\n')[lines[0] - 1] ?? ''}")`;
+  }
+  return { faults, text: `the plan's check of record, on a copy under ${m.copy} (nothing is written in research/): ${m.shown} exit code ${m.code ?? 'none'}; ${beside}` };
+}
+
+/**
+ * The list of ground marks (pipeline/GROUND-MARKS.tsv): tab-separated, a header line, `#` lines are words;
+ * one row a card, with the plan file and line of the card and the lines that name its mark or say none.
+ * PICK (kit/07-QUALITY-BAR.md l.41, row M9; the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, E: "equal
+ * to the list made card by card, each card beside the plan line that names its mark or says none"): a card
+ * has no mark when its cell `mark` is the one word `none`; every other card has one. Null when the text
+ * holds no column `mark`.
+ * @param {string} tsv @returns {{ cards: number, withMark: number, without: number } | null}
+ */
+export function groundMarks(tsv) {
+  const lines = String(tsv).split('\n').filter((l) => l.trim() !== '' && !l.startsWith('#'));
+  if (lines.length === 0) return null;
+  const at = lines[0].split('\t').map((c) => c.trim()).indexOf('mark');
+  if (at === -1) return null;
+  const marks = lines.slice(1).map((l) => (l.split('\t')[at] ?? '').trim());
+  const without = marks.filter((m) => m === 'none').length;
+  return { cards: marks.length, withMark: marks.length - without, without };
+}
+
+/** Whether a printed line holds a count as a whole number of its own ("203", not the 203 of "1203" or "2,203"). */
+export const holdsCount = (text, n) => new RegExp(`(^|[^0-9,.])${n}([^0-9,]|$)`).test(String(text).replace(/\.(\s|$)/g, ' $1'));
+
+/**
+ * M9's second half: the list's two counts beside the tests'.
+ * PICKS (as groundMarks; the lead's mail of Dec 3, 2026, 1:28 AM MT, E: "the gate's M9 line reads the test
+ * and the list's two counts"): no list reads as a fault; the tests' printed line (the one that begins "M9: ")
+ * holds both counts of the list as whole numbers, else the line reads FAIL: the count played is then not
+ * the list's.
+ * @param {{ path: string, list: { cards: number, withMark: number, without: number } | null, exists: boolean, printed: string[] }} m
+ * @returns {{ faults: string[], text: string }}
+ */
+export function readGroundMarks(m) {
+  if (!m.exists) return { faults: [`there is no list ${m.path}`], text: `the list ${m.path} is not in the tree. Owner of the list: the data (DV)` };
+  if (m.list === null) return { faults: [`${m.path} holds no column \`mark\``], text: `the list ${m.path} cannot be read (no column \`mark\`)` };
+  const text = `the list ${m.path}: ${plural(m.list.cards, 'card')}, ${m.list.withMark} with a mark, ${m.list.without} with none`;
+  const faults = [];
+  if (m.list.cards === 0) faults.push(`${m.path} holds no card`);
+  const all = m.printed.join(' | ');
+  if (m.printed.length && !(holdsCount(all, m.list.withMark) && holdsCount(all, m.list.without))) faults.push(`the count the tests print is not the list's (${m.list.withMark} with a mark, ${m.list.without} with none)`);
+  return { faults, text };
+}
+
+/**
+ * A line proved by tests of npm test and by one thing more (M7: the check of record; M9: the list): the
+ * tests' reading with the other's words after it and its faults counted in.
+ * @param {{ state: string, text: string }} tests @param {{ faults: string[], text: string }} more
+ */
+export function withMore(tests, more) {
+  const text = `${tests.text}; ${more.text}${more.faults.length ? `; ${plural(more.faults.length, 'fault')}: ${more.faults.join('; ')}` : ''}`;
+  if (tests.state === 'NOT BUILT') return { state: 'NOT BUILT', text };
+  return { state: tests.state === 'PASS' && more.faults.length === 0 ? 'PASS' : 'FAIL', text };
+}
+
+// ===================================================================================================
+// M2: the parts register against the data.
+// ===================================================================================================
+
+/** The parts of a register: a list at the top, or under `parts`. Null when it is neither. */
+export function partsOf(register) {
+  if (Array.isArray(register)) return register;
+  if (register && Array.isArray(register.parts)) return register.parts;
+  return null;
+}
+
+/**
+ * M2. PASS only if the check command exits 0, the register holds parts, each with id, kind, unit and state
+ * and the field `hash` (the hash of its file; null while the part names no file, as every stand-in does
+ * today: the mapper's mail of Dec 3, 2026, 12:46 AM MT), no id twice, and the record of the check gives the
+ * data's count by kind equal to the register's as the gate counts it, with nothing missing and nothing extra.
+ * PICKS (kit/07-QUALITY-BAR.md l.34, row M2: "the register's count beside the data's count, equal";
+ * kit/05-ARCHITECTURE.md l.106; the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, D: "M2 at Phase 2
+ * asks only that the register's count equals the data's", a part the quality team has built by then is
+ * built, and passes): the data's count by kind is taken from the record the parts' own check writes (what
+ * counts as a part is the register's maker's to say, from src/data/ and references/kit/kit_parts.json, held
+ * against the table of kit/03-METHOD.md l.47 to l.59), and the register's count is counted here; the states
+ * are counted and shown and fail nothing, but for a state the check's record lists as none of the kit's
+ * (`badState`); a list `allowed`, where one is given, is held as before; no register and no check command
+ * reads NOT BUILT.
+ * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, register: any, recordPath: string, record: any, allowed?: string[] | null }} m
+ */
+export function readM2(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ${m.path} and no command that makes and checks it (npm run parts). Owner: the parts register (R1)` };
+  const parts = partsOf(m.register);
+  const faults = [];
+  if (m.command && m.command.code !== 0) faults.push(`${m.command.shown} exit code ${m.command.code ?? 'none'}`);
+  if (parts === null) {
+    return { state: 'FAIL', text: `${m.path} ${m.register === null || m.register === undefined ? 'does not exist' : m.register.fault ? `cannot be read (${m.register.fault})` : 'holds no list of parts'}${faults.length ? `; ${faults.join('; ')}` : ''}` };
+  }
+  const allowed = Array.isArray(m.allowed) ? m.allowed : null;
+  const byKind = new Map();
+  const byState = new Map();
+  const ids = new Set();
+  let twice = 0;
+  const lacking = [];
+  const otherState = [];
+  for (const p of parts) {
+    const lacks = ['id', 'kind', 'unit', 'state'].filter((k) => typeof p?.[k] !== 'string' || p[k] === '');
+    // A part that names a file carries the file's hash; a part with no file carries the field, empty.
+    const names = typeof p?.file === 'string' && p.file !== '';
+    if (!p || !('hash' in p) || (names ? typeof p.hash !== 'string' || p.hash === '' : p.hash !== null && typeof p.hash !== 'string')) lacks.push('hash');
+    if (lacks.length) { lacking.push(`${p?.id ?? 'a part with no id'} (${lacks.join(', ')})`); continue; }
+    if (ids.has(p.id)) twice++;
+    ids.add(p.id);
+    byKind.set(p.kind, (byKind.get(p.kind) ?? 0) + 1);
+    byState.set(p.state, (byState.get(p.state) ?? 0) + 1);
+    if (allowed && !allowed.includes(p.state)) otherState.push(`${p.id} (${p.state})`);
+  }
+  if (parts.length === 0) faults.push('the register holds no part');
+  if (lacking.length) faults.push(`${plural(lacking.length, 'part')} without one of id, kind, unit, state, hash: ${list(lacking, 4)}`);
+  if (twice) faults.push(`${plural(twice, 'id')} stand twice`);
+  if (allowed && otherState.length) faults.push(`${plural(otherState.length, 'part')} not ${allowed.join(' or ')}: ${list(otherState, 4)}`);
+  const data = m.record?.data;
+  let beside = 'the data\'s count is not said';
+  if (m.record === null || m.record === undefined) faults.push(`there is no record ${m.recordPath} of the check`);
+  else if (m.record.fault) faults.push(`${m.recordPath} cannot be read (${m.record.fault})`);
+  else if (!data || !isCount(data.total) || data.byKind === null || typeof data.byKind !== 'object') faults.push(`${m.recordPath} does not give the data's count (data.total, data.byKind)`);
+  else {
+    const kinds = [...new Set([...byKind.keys(), ...Object.keys(data.byKind)])].sort();
+    const differ = kinds.filter((k) => (byKind.get(k) ?? 0) !== (data.byKind[k] ?? 0));
+    beside = `the data's ${data.total} (by kind, register beside data: ${kinds.map((k) => `${k} ${byKind.get(k) ?? 0}/${data.byKind[k] ?? 0}`).join(', ')})`;
+    if (data.total !== parts.length) faults.push(`the register's count ${parts.length} is not the data's ${data.total}`);
+    if (differ.length) faults.push(`the counts differ in ${plural(differ.length, 'kind')}: ${list(differ)}`);
+    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', gone: 'removed from the register (nothing is removed from it: kit/05-ARCHITECTURE.md l.106)', badState: 'with a state that is none of the three' };
+    for (const key of Object.keys(lists)) {
+      const v = m.record[key];
+      if (Array.isArray(v) && v.length) faults.push(`${v.length} ${lists[key]}: ${list(v.map(String), 4)}`);
+    }
+  }
+  const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(parts.length, 'part')} beside ${beside}` +
+    `; states: ${[...byState].sort().map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}${allowed ? (otherState.length ? ` (${otherState.length} not ${allowed.join(' or ')})` : ` (every part ${allowed.join(' or ')})`) : ''}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : '; equal'}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+// ===================================================================================================
+// M6: the highest count beside the cap, a row and a kind.
+// ===================================================================================================
+
+/** The rows of the caps (the contract's CapRowName) and the two kinds of cap a row has. */
+export const CAP_ROWS = ['computer', 'ipad', 'phone'];
+export const CAP_KINDS = ['ordinary', 'event'];
+/** The setting that holds a cap, by its name in the plan (kit/07-QUALITY-BAR.md l.38; src/sim/contract/data.ts, capRow). */
+export const capSetting = (row, kind) => (kind === 'event' ? `cap_event_${row}` : `cap_${row}`);
+
+/**
+ * The caps of the data, a row and a kind, read by name from src/data/settings.json. Null where the setting holds no number.
+ * @param {any} settings @param {string[]} [rows] @param {string[]} [kinds] @returns {Record<string, Record<string, number | null>>}
+ */
+export function capsOfData(settings, rows = CAP_ROWS, kinds = CAP_KINDS) {
+  /** @type {Record<string, Record<string, number | null>>} */
+  const out = {};
+  for (const row of rows) {
+    out[row] = {};
+    for (const kind of kinds) {
+      const v = settings?.[capSetting(row, kind)]?.value;
+      out[row][kind] = typeof v === 'number' && Number.isFinite(v) ? v : null;
+    }
+  }
+  return out;
+}
+
+/**
+ * The counts a record of the riders gives: `caps`, a list of { row, kind, highest, cap } (and what it likes
+ * beside: level, rider, seed). A record without the field gives none.
+ */
+export function capsSeen(record, from) {
+  const out = [];
+  for (const c of Array.isArray(record?.caps) ? record.caps : []) out.push({ row: c?.row, kind: c?.kind, highest: c?.highest, cap: c?.cap, level: c?.level ?? null, from });
+  return out;
+}
+
+/**
+ * M6 at Phase 2: the test scene as before, and for each row and each kind of cap the highest count of
+ * enemies alive that the riders saw, beside the cap.
+ * PICKS (kit/07-QUALITY-BAR.md l.38, row M6, "the highest count seen in each window beside its cap"; the lead's
+ * ruling of Dec 3, 2026, 12:27 AM MT, M6: "for the rows computer, ipad and phone, ordinary and event"): the
+ * counts are read from the field `caps` of the riders' records of this run (the run of M5 and the ride of the levels);
+ * the cap a record names must be the data's setting of that name; a row and kind no record measured reads
+ * NOT BUILT while no record carries the field at all, and FAIL once one does.
+ * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, cap: number, level: string | null, from: string }[] }} m
+ */
+export function readM6(m) {
+  const faults = [];
+  const parts = [];
+  const unmeasured = [];
+  if (!m.scene.ok) faults.push('the test scene does not hold its cap');
+  for (const row of Object.keys(m.caps)) {
+    for (const kind of Object.keys(m.caps[row])) {
+      const cap = m.caps[row][kind];
+      const name = capSetting(row, kind);
+      if (cap === null) { faults.push(`the data holds no number for ${name}`); continue; }
+      // A record that names the row and kind with `highest: null` saw no step of that kind: not measured, not 0.
+      const of = m.seen.filter((s) => s.row === row && s.kind === kind && s.highest !== null && s.highest !== undefined);
+      if (of.length === 0) { unmeasured.push(`${row} ${kind}`); continue; }
+      const bad = of.filter((s) => !isCount(s.highest));
+      if (bad.length) { faults.push(`${row} ${kind}: ${bad[0].from} gives no whole count`); continue; }
+      const top = of.reduce((a, b) => (b.highest > a.highest ? b : a));
+      const otherCap = of.find((s) => s.cap !== cap);
+      if (otherCap) faults.push(`${row} ${kind}: ${otherCap.from} holds the cap ${otherCap.cap} where ${name} is ${cap}`);
+      if (top.highest > cap) faults.push(`${row} ${kind}: ${top.highest} alive passes ${name} ${cap}${top.level ? ` (level ${top.level})` : ''}`);
+      parts.push(`${row} ${kind} ${top.highest} of ${cap}${top.level ? ` (${top.level})` : ''}`);
+    }
+  }
+  const text = `${m.scene.text}; the riders, highest count of enemies alive beside the cap of the row: ${parts.length ? parts.join('; ') : 'none measured'}` +
+    `${unmeasured.length ? `; not measured: ${unmeasured.join(', ')}` : ''}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  if (faults.length) return { state: 'FAIL', text };
+  if (unmeasured.length) {
+    return m.seen.length === 0
+      ? { state: 'NOT BUILT', text: `not built: no record of the riders carries the counts by row (the field \`caps\`); ${text}. Owner: the riders (H2)` }
+      : { state: 'FAIL', text };
+  }
+  return { state: 'PASS', text };
+}
+
+// ===================================================================================================
+// M10: the cues fired across the rides of the levels.
+// ===================================================================================================
+
+/**
+ * M10 at Phase 2: the code fires. Every cue of the list fired at least once across the rides of the levels
+ * or is named as not reached (in the log); no cue fired that the list does not name.
+ * PICKS (kit/07-QUALITY-BAR.md l.42, row M10; kit/08-BUILD-ORDER.md l.117, "Sound never holds a gate", read by
+ * the lead on Dec 3, 2026, 12:27 AM MT as: by a missing FILE; the manager's answer of Dec 3, 2026, 1:16 AM MT,
+ * BUILD-19, B: "The count is the one npm run bots prints (kit/07 l.42), over the rides of (2); an event not
+ * reached is named, and no event fires that the list does not name"): the list is the cue ids of
+ * src/data/sound.json; the counts are the field `cues` of the record of the ride of the levels, an id to its
+ * count, and the record's own `cuesOutside` is read beside them; a record without the field `cues` reads
+ * NOT BUILT; a run in which no cue of the list fired reads FAIL (then the code does not fire); a cue not
+ * reached is named and fails nothing.
+ * @param {{ list: string[], fired: Record<string, number> | null, outside?: string[] | null, from: string, rides: number | null }} m
+ */
+export function readM10(m) {
+  if (m.fired === null || m.fired === undefined || typeof m.fired !== 'object') {
+    return { state: 'NOT BUILT', text: `not built: ${m.from} gives no count of the cues fired (the field \`cues\`). Owners: the sound events (S1) for the map from the rules' and the screens' events to the cues, the riders (H2) for the count across the rides of the levels`, notReached: [], notNamed: [] };
+  }
+  const fired = m.fired;
+  const named = new Set(m.list);
+  const firedIds = Object.keys(fired).filter((id) => fired[id] > 0);
+  const notNamed = [...new Set([...firedIds.filter((id) => !named.has(id)), ...(Array.isArray(m.outside) ? m.outside.map(String) : [])])].sort();
+  const reached = m.list.filter((id) => fired[id] > 0);
+  const notReached = m.list.filter((id) => !(fired[id] > 0));
+  const faults = [];
+  if (notNamed.length) faults.push(`${plural(notNamed.length, 'cue')} fired that the list does not name: ${list(notNamed)}`);
+  if (m.list.length === 0) faults.push('the data names no cue');
+  else if (reached.length === 0) faults.push('no cue of the list fired in any ride');
+  const text = `${reached.length} of the ${m.list.length} cues of the list fired at least once${m.rides === null ? '' : ` across ${plural(m.rides, 'ride')}`} (${m.from})` +
+    `; ${notReached.length} not reached${notReached.length ? `, named in the log (the first: ${list(notReached, 4)})` : ''}; ${notNamed.length} fired that the list does not name` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text, notReached, notNamed };
+}
+
+// ===================================================================================================
+// M12: the store seams, one line a seam.
+// ===================================================================================================
+
+/** The lines of a numbered section of a plan file (`## N. ...` to the next `## `), each with its line number in the file. */
+export function sectionLines(text, number) {
+  const lines = String(text).split('\n');
+  const start = lines.findIndex((l) => new RegExp(`^## ${number}\\. `).test(l));
+  if (start === -1) return [];
+  const out = [];
+  for (let i = start + 1; i < lines.length && !/^## /.test(lines[i]); i++) out.push({ line: i + 1, text: lines[i] });
+  return out;
+}
+
+/**
+ * The seams of game-plan/STORES.md, section 4: each ticked or unticked line of the list, in order, with its
+ * number in the list, its line in the file, its opening sentence and what its own `Proved by` names.
+ */
+export function storeSeams(text, section = 4) {
+  const seams = [];
+  for (const l of sectionLines(text, section)) {
+    const m = l.text.match(/^- \[[ xX]\] (.*)$/);
+    if (!m) continue;
+    const body = m[1];
+    const stop = body.search(/[.:](\s|$)/);
+    const proved = body.match(/Proved by: (.*)$/);
+    seams.push({ n: seams.length + 1, line: l.line, opens: (stop === -1 ? body : body.slice(0, stop)).trim(), text: body, provedBy: proved ? proved[1].trim() : null });
+  }
+  return seams;
+}
+
+/** The rows of the seams' ledger (tools/store-seams.tsv): tab-separated, a header line, `#` lines are words. */
+export function seamsLedger(tsv) {
+  const lines = String(tsv).split('\n').filter((l) => l.trim() !== '' && !l.startsWith('#'));
+  if (lines.length === 0) return [];
+  const head = lines[0].split('\t').map((c) => c.trim());
+  return lines.slice(1).map((l) => Object.fromEntries(l.split('\t').map((c, i) => [head[i] ?? `col${i}`, c.trim()])));
+}
+
+/**
+ * M12: one line a seam, with its proof's path or `none`.
+ * PICKS (kit/07-QUALITY-BAR.md l.44, row M12: "one line for each line of the list, with its proof's path";
+ * game-plan/STORES.md l.164: "The build chat ticks a line only when its proof exists"; the kit names no place
+ * where a seam's proof is written down): a seam's proofs are the tests of npm test whose title begins with
+ * its id ("M12.3: ..."), all passed, and every row of its number in the ledger tools/store-seams.tsv that
+ * names a proof: a file that must exist (how `file`), a command that must exit 0 (how `command`: `hostcheck`,
+ * or the words of a command, `node <file> ...`, which the gate runs on the fresh dist/) or another line of
+ * this gate whose state it takes (how `line`). A seam with several proofs holds when each holds (seam 8: a
+ * file, a test and a command, its owner's mail of Dec 3, 2026, 1:46 AM MT). No proof reads NOT BUILT, and so
+ * does a command whose file is not in the tree, and a seam of several proofs none of which is in the tree. A row whose `opens` is not how the plan's line opens reads
+ * FAIL (the plan's list moved under the ledger). A seam the ledger gives to a later phase reads NOT DUE.
+ * @param {{
+ *   seams: { n: number, line: number, opens: string, provedBy: string | null }[], ledger: Record<string, string>[], file: string,
+ *   tests: { file: string, titles: string[], status: string }[], exists: (path: string) => boolean,
+ *   commands: Record<string, { shown: string, code: number | null, missing?: string }>, lines: Record<string, string>, phase: number,
+ * }} m
+ * @returns {{ id: string, state: string, text: string }[]}
+ */
+export function readM12(m) {
+  if (m.seams.length === 0) return [{ id: 'M12', state: 'FAIL', text: `${m.file} holds no list of seams in its section 4` }];
+  const out = [];
+  for (const s of m.seams) {
+    const id = `M12.${s.n}`;
+    const rows = m.ledger.filter((r) => Number(r.n) === s.n);
+    const row = rows[0];
+    const where = `seam ${s.n} (${m.file} l.${s.line}: "${s.opens}")`;
+    const asks = s.provedBy ? `; the plan asks: ${s.provedBy}` : '';
+    const moved = rows.find((r) => r.opens && !s.opens.startsWith(r.opens));
+    if (moved) {
+      out.push({ id, state: 'FAIL', text: `${where}: the ledger's row ${s.n} opens "${moved.opens}": the plan's list moved under the ledger` });
+      continue;
+    }
+    const due = row && /^\d+$/.test(row.due ?? '') ? Number(row.due) : m.phase;
+    if (due > m.phase) { out.push({ id, state: 'NOT DUE', text: `${where}: proof none yet; it is Phase ${due}'s${asks}` }); continue; }
+    /** @type {{ state: string, words: string }[]} */
+    const proofs = [];
+    const own = testsOfMeasure(m.tests, id);
+    if (own.length) {
+      const files = [...new Set(own.map((t) => t.file))].sort();
+      const bad = own.filter((t) => t.status !== 'passed');
+      proofs.push({ state: bad.length ? 'FAIL' : 'PASS', words: `${files.join(', ')} (${plural(own.length, 'test')} of npm test, ${own.length - bad.length} passed${bad.length ? `; not passed: ${list(bad.map((t) => `${t.titles.join(' > ')} (${t.status})`), 3)}` : ''})` });
+    }
+    for (const r of rows) {
+      const proof = r.proof && r.proof !== 'none' ? r.proof : null;
+      if (!proof) continue;
+      const note = r.note ? ` (${r.note})` : '';
+      if (r.how === 'command') {
+        const c = m.commands[proof];
+        if (c?.missing) proofs.push({ state: 'NOT BUILT', words: `the command ${proof}, whose file ${c.missing} is not in the tree${note}` });
+        else proofs.push({ state: c && c.code === 0 ? 'PASS' : 'FAIL', words: `${c ? `${c.shown} exit code ${c.code ?? 'none'}` : `the command ${proof}, which this gate did not run`}${note}` });
+      } else if (r.how === 'line') {
+        const state = m.lines[proof];
+        proofs.push({ state: state === 'PASS' ? 'PASS' : state === 'NOT GREEN' || state === 'NOT BUILT' ? state : 'FAIL', words: `the line ${proof} of this gate, which reads ${state ?? 'nothing'}${note}` });
+      } else {
+        proofs.push({ state: m.exists(proof) ? 'PASS' : 'MISSING', words: `${proof}${m.exists(proof) ? '' : ', which does not exist'}${note}` });
+      }
+    }
+    if (proofs.length === 0) { out.push({ id, state: 'NOT BUILT', text: `not built: ${where}: proof none${row?.owner ? `. Owner: ${row.owner}` : ''}${asks}` }); continue; }
+    // A file that does not exist fails its seam; where a seam has several proofs and none of them is in the tree yet, it is not built.
+    const nothingYet = proofs.length > 1 && proofs.every((p) => p.state === 'MISSING' || p.state === 'NOT BUILT');
+    for (const p of proofs) if (p.state === 'MISSING') p.state = nothingYet ? 'NOT BUILT' : 'FAIL';
+    const state = ['FAIL', 'NOT BUILT', 'NOT GREEN'].find((k) => proofs.some((p) => p.state === k)) ?? 'PASS';
+    const owner = state === 'NOT BUILT' && row?.owner ? `. Owner: ${row.owner}` : '';
+    out.push({ id, state, text: `${state === 'NOT BUILT' ? 'not built: ' : ''}${where}: proof ${proofs.map((p) => p.words).join('; and ')}${owner}${asks}` });
+  }
+  return out;
+}
+
+// ===================================================================================================
+// M13: the packs' tests by name, on the showcase build and on the proof build.
+// ===================================================================================================
+
+/** The names of the tests game-plan/PACKS.md, section 12, names: the first cell of each row of its table. */
+export function packTests(text, section = 12) {
+  const names = [];
+  for (const l of sectionLines(text, section)) {
+    const m = l.text.match(/^\| `([A-Za-z0-9_]+)` \|/);
+    if (m && !names.includes(m[1])) names.push(m[1]);
+  }
+  return names;
+}
+
+/** The test the plan names as the proof that the showcase build holds no purchase code (game-plan/PACKS.md, section 2). */
+export function showcasePackTest(text) {
+  const m = String(text).match(/The test that proves the showcase build holds no purchase code, `([A-Za-z0-9_]+)`/);
+  return m ? m[1] : null;
+}
+
+/**
+ * M13. PASS only if every test the plan names stands green by its name: the one of the showcase build among
+ * the tests of npm test, the others among the tests `npm run packs` ran on the proof build, and that command
+ * exits 0.
+ * PICKS (kit/07-QUALITY-BAR.md l.45, row M13: "the tests by name, green, on the showcase build and on the proof
+ * build"; game-plan/PACKS.md l.324: "a builder may rename a test and must keep what it proves"): a test is a
+ * name's when a title of it holds the plan's name as a whole word, so a renamed test keeps the plan's name
+ * beside its own; the test the plan gives to the showcase build is looked for in npm test, every other name in
+ * the record of `npm run packs`; no test of any name and no packs command reads NOT BUILT, a part of them FAIL.
+ * @param {{
+ *   names: string[], showcaseName: string | null, showcase: { file: string, titles: string[], status: string }[],
+ *   packs: { built: boolean, shown: string, code: number | null, recordPath: string, record: any } ,
+ * }} m
+ */
+export function readM13(m) {
+  if (m.names.length === 0) return { state: 'FAIL', text: 'game-plan/PACKS.md, section 12, names no test' };
+  const proofTests = Array.isArray(m.packs.record?.tests) ? m.packs.record.tests : [];
+  const faults = [];
+  const lacking = [];
+  let onShowcase = 0;
+  let onProof = 0;
+  let any = false;
+  for (const name of m.names) {
+    const isShowcase = name === m.showcaseName;
+    const found = testsNamed(isShowcase ? m.showcase : proofTests, name);
+    if (found.length === 0) { lacking.push(name); continue; }
+    any = true;
+    const bad = found.filter((t) => t.status !== 'passed');
+    if (bad.length) faults.push(`${name}: ${bad.length} of its ${plural(found.length, 'test')} not passed (${list([...new Set(bad.map((t) => t.status))])})`);
+    else if (isShowcase) onShowcase++;
+    else onProof++;
+  }
+  if (!any && !m.packs.built) {
+    return { state: 'NOT BUILT', text: `not built: none of the ${m.names.length} tests game-plan/PACKS.md, section 12, names stands in npm test, and there is no proof build (npm run packs: no pack code under src/ and no test of the packs yet). Owner: the store seams and the packs (K1), with tools for the command` };
+  }
+  if (m.showcaseName === null) faults.push('game-plan/PACKS.md no longer names the test of the showcase build in its section 2');
+  if (m.packs.code !== 0) faults.push(`${m.packs.shown} exit code ${m.packs.code ?? 'none'}`);
+  if (m.packs.record === null || m.packs.record === undefined) faults.push(`there is no record ${m.packs.recordPath} of the proof build`);
+  else if (m.packs.record.fault) faults.push(`${m.packs.recordPath} cannot be read (${m.packs.record.fault})`);
+  if (lacking.length) faults.push(`not built: ${plural(lacking.length, 'name')} with no test: ${list(lacking, 4)}`);
+  const text = `${m.names.length} tests named by game-plan/PACKS.md, section 12: on the showcase build (npm test) ${onShowcase} green${m.showcaseName ? ` (${m.showcaseName})` : ''}` +
+    `; on the proof build (${m.packs.shown}, exit code ${m.packs.code ?? 'none'}) ${onProof} green of ${m.names.length - (m.showcaseName ? 1 : 0)}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 6)}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+// ===================================================================================================
+// The blockout proof: the ride of the levels, the walk, a ride a land.
+// ===================================================================================================
+
+/** The words of a ride's end: a text as it is, an object by its route. Null when the ride has none. */
+function endOf(end) {
+  if (end === null || end === undefined || end === '') return null;
+  if (typeof end === 'string') return end;
+  if (typeof end === 'object' && typeof end.route === 'string') return end.route;
+  return JSON.stringify(end);
+}
+
+/**
+ * The lands of src/data/levels.json by their code, and every level by its id, in the data's order. A level's
+ * id is its land's code, a full stop and its number in the land ("LA1.1": src/sim/contract/data.ts, levelId).
+ * @param {any} levels @returns {{ lands: string[], levels: string[] }}
+ */
+export function levelsOfData(levels) {
+  const lands = Array.isArray(levels?.lands) ? levels.lands : [];
+  return {
+    lands: lands.map((/** @type {any} */ l) => String(l.code)),
+    levels: lands.flatMap((/** @type {any} */ l) => (Array.isArray(l.levels) ? l.levels : []).map((/** @type {any} */ v) => `${l.code}.${v.level}`)),
+  };
+}
+
+/** The words of the cells of the committed table of the ride of the levels (bots/out/levels.md), as the riders write them. */
+export const LEVELS_TABLE = { level: 'Level', end: 'The end', own: "the level's own", other: 'another end', notBuilt: 'not built' };
+
+/**
+ * The committed table's line of each level: the cell `The end` of the row that begins `| <level> |`, in the
+ * first table whose header row holds the columns Level and The end. The table is its header and the rows that
+ * follow it without a break: the file's other tables (the throws, the caps, the cues) are not read. A level
+ * with two rows is given in `twice`.
+ * @param {string} text @returns {{ ends: Map<string, string>, twice: string[] } | null} null when no table holds the two columns
+ */
+export function levelsTable(text) {
+  const cellsOf = (l) => l.split('|').slice(1, -1).map((c) => c.trim());
+  const lines = String(text).split('\n');
+  let at = null;
+  let from = -1;
+  for (let i = 0; i < lines.length && at === null; i++) {
+    if (!lines[i].startsWith('|')) continue;
+    const cells = cellsOf(lines[i]);
+    const [level, end] = [cells.indexOf(LEVELS_TABLE.level), cells.indexOf(LEVELS_TABLE.end)];
+    if (level !== -1 && end !== -1) { at = { level, end }; from = i + 1; }
+  }
+  if (at === null) return null;
+  const ends = new Map();
+  const twice = [];
+  for (let i = from; i < lines.length && lines[i].startsWith('|'); i++) {
+    const cells = cellsOf(lines[i]);
+    if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+    const id = cells[at.level];
+    if (!id || cells[at.end] === undefined) continue;
+    if (ends.has(id)) twice.push(id);
+    ends.set(id, cells[at.end]);
+  }
+  return { ends, twice };
+}
+
+/** How a level ended, of three: `own` (the level's own end), `other` (another end, named), `none` (a throw, or no end, or an end with no name). */
+const endKind = (cell) => (cell.startsWith(LEVELS_TABLE.own) ? 'own' : cell.startsWith(LEVELS_TABLE.other) ? 'other' : 'none');
+
+/**
+ * The blockout proof, (a): every level of the data ridden to its own end by a rider who lives.
+ * PICKS (kit/08-BUILD-ORDER.md l.120, "the blockout plays"; the manager's answer of Dec 3, 2026, 1:16 AM MT,
+ * BUILD-19, B: "An end is the level's own end, not an early death ... a level that ends another way is named
+ * ... one line a level, printed and committed"; the lead's mail of 1:28 AM MT, B: "The gate reads the
+ * committed table of `npm run levels`: a level missing, or ended another way without its name, is red"; the
+ * riders' mail of 1:46 AM MT for the shapes): the ride is the riders' `node bots/levels.mjs`, which writes
+ * out/work/bots/levels.json with `levels`, one line a level, and the table bots/out/levels.md. Red: no such
+ * command (NOT BUILT); a level of the data with no line in the committed table or none in the record; a level
+ * whose ride threw (`not built` in the table: it reached no end); a level that ended another way with no
+ * name; a level the committed table gives another kind of end than this run's record (the table is then not
+ * this tree's); a record of another commit; a command that exits other than 0 while its record shows nothing
+ * red. A level that ended another way and is named is counted and named and is not red. The riders'
+ * command exits 1 on such a level; the gate reads the record, not that exit, where the record explains it.
+ * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, record: any, levels: string[], head: string, tablePath: string, table: string | null }} m
+ */
+export function readLevels(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: the riders have no ride of every level yet (node bots/levels.mjs, which writes ${m.path} and the table ${m.tablePath}). Owner: the riders (H2)` };
+  const ran = m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : '';
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${ran}there is no record ${m.path}: no level was ridden` };
+  if (m.record.fault) return { state: 'FAIL', text: `${ran}${m.path} cannot be read (${m.record.fault})` };
+  const faults = [];
+  if (typeof m.record.commit === 'string' && m.head && m.record.commit !== m.head && !m.head.startsWith(m.record.commit) && !m.record.commit.startsWith(m.head)) faults.push(`the record is of commit ${m.record.commit}, not of ${m.head}`);
+  const rides = new Map();
+  const twice = [];
+  for (const r of Array.isArray(m.record.levels) ? m.record.levels : []) {
+    if (rides.has(r.level)) twice.push(r.level);
+    rides.set(r.level, r);
+  }
+  const table = m.table === null ? null : levelsTable(m.table);
+  if (m.table === null) faults.push(`the table ${m.tablePath} is not committed`);
+  else if (table === null) faults.push(`${m.tablePath} holds no table with the columns ${LEVELS_TABLE.level} and ${LEVELS_TABLE.end}`);
+  else if (table.twice.length) faults.push(`${plural(table.twice.length, 'level')} stand twice in ${m.tablePath}: ${list(table.twice)}`);
+  const own = [];
+  const other = [];
+  const threw = [];
+  const unnamed = [];
+  const noEnd = [];
+  const lacking = [];
+  const noLine = [];
+  const differ = [];
+  for (const level of m.levels) {
+    const r = rides.get(level);
+    let kind = null;
+    if (!r) lacking.push(level);
+    else if ((r.error !== null && r.error !== undefined && r.error !== '') || r.throws > 0) { kind = 'none'; threw.push(`${level} (${String(r.error ?? r.named ?? 'a ride threw').split('\n')[0].slice(0, 80)})`); }
+    else if (r.ownEnd === true) {
+      kind = 'own';
+      // The line is the level's first ride; where another ride of it ended another way the record names it in `others`.
+      if (typeof r.others === 'string' && r.others.trim() !== '') other.push(`${level} (${r.others.trim().slice(0, 60)})`);
+      else own.push(level);
+    }
+    // Another end is an end: a level with no end at all (not ridden) is not one, whatever words stand in `named`.
+    else if (r.end !== null && r.end !== undefined && typeof r.named === 'string' && r.named.trim() !== '') { kind = 'other'; other.push(`${level} (${r.named.slice(0, 60)})`); }
+    else if (r.end === null || r.end === undefined) { kind = 'none'; noEnd.push(`${level}${typeof r.named === 'string' && r.named ? ` (${r.named.slice(0, 60)})` : ''}`); }
+    else { kind = 'none'; unnamed.push(`${level} (${endOf(r.end) ?? 'no end'})`); }
+    if (table) {
+      const cell = table.ends.get(level);
+      if (cell === undefined) noLine.push(level);
+      else if (kind !== null && endKind(cell) !== kind) differ.push(`${level} (the table: "${cell.slice(0, 50)}"; this run: ${kind === 'own' ? LEVELS_TABLE.own : kind === 'other' ? 'another end, named' : 'no end of its own, or a throw'})`);
+    }
+  }
+  const known = new Set(m.levels);
+  const strangers = [...rides.keys()].filter((l) => !known.has(l));
+  if (m.levels.length === 0) faults.push('the data names no level');
+  if (threw.length) faults.push(`${plural(threw.length, 'level')} not built, the ride throws: ${list(threw, 3)}`);
+  if (noEnd.length) faults.push(`${plural(noEnd.length, 'level')} reached no end and threw nothing: ${list(noEnd)}`);
+  if (unnamed.length) faults.push(`${plural(unnamed.length, 'level')} ended another way with no name: ${list(unnamed)}`);
+  if (lacking.length) faults.push(`${plural(lacking.length, 'level')} of the data not in the record: ${list(lacking)}`);
+  if (noLine.length) faults.push(`${plural(noLine.length, 'level')} of the data with no line in ${m.tablePath}: ${list(noLine)}`);
+  if (differ.length) faults.push(`${plural(differ.length, 'level')} whose committed line is not this run's: ${list(differ, 3)}`);
+  if (twice.length) faults.push(`${plural(twice.length, 'level')} stand twice in the record: ${list(twice)}`);
+  if (strangers.length) faults.push(`${plural(strangers.length, 'level')} of the record not in the data: ${list(strangers)}`);
+  // The riders' command exits 1 for a named other end too: its exit is a fault only where the record names nothing red.
+  if (m.command && m.command.code !== 0 && faults.length === 0 && other.length === 0 && !(Array.isArray(m.record.cuesOutside) && m.record.cuesOutside.length)) faults.push(`${m.command.shown} exit code ${m.command.code ?? 'none'} and the record names no cause`);
+  const text = `${ran}${own.length} of the ${m.levels.length} levels of the data ridden to the level's own end in every ride` +
+    `; ${other.length} ended another way, named${other.length ? `: ${list(other, 4)}` : ''}; record ${m.path}, committed table ${m.tablePath}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
+ * Whether a record of the headless browser is of this build: null when it is, else the words why not.
+ * The same holding as the play proof's: the sum of dist/ of the fresh build (tools/lib/dist-sum.mjs).
+ * @param {any} record @param {{ files: number, bytes: number, sha256: string } | null} fresh @param {string} [freshNote]
+ */
+export function otherBuild(record, fresh, freshNote = '') {
+  if (!fresh) return `there is no fresh build to hold it against${freshNote ? ` (${freshNote})` : ''}, so the record is of no known build`;
+  const d = record?.dist;
+  if (!d || typeof d.sha256 !== 'string') return 'it does not say the sum of the dist/ it was made on';
+  if (d.sha256 !== fresh.sha256 || d.files !== fresh.files || d.bytes !== fresh.bytes) return `it is of another build: its dist is ${d.files} files, ${d.bytes} bytes, sha256 ${d.sha256}; the fresh build is ${fresh.files} files, ${fresh.bytes} bytes, sha256 ${fresh.sha256}`;
+  return null;
+}
+
+/**
+ * The blockout proof, (b), the walk: every composed screen opened in each window of the config in the
+ * headless browser, a still of each kept.
+ * PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b); work/PHASE-2-MAP.md, 4.3, CAPTURE: "written so
+ * that a new screen joins by its folder alone"): the composed screens are the folders of src/ui/layouts/; the
+ * walk is the capture's `node tools/walk.mjs`, which writes out/work/walk/walk.json with `dist` (the sum of
+ * the site it walked) and `stills`, one { screen, window, still } or more a screen and window; no such tool reads
+ * NOT BUILT; no record, or a record of another build, reads NOT GREEN with the command (the gate does not
+ * open a browser itself); a screen and window with no still, or whose still is gone, reads FAIL.
+ * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string }} m
+ */
+export function readWalk(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no walk of every composed screen yet (${m.command}, which writes ${m.path}). Owner: the capture (I1)` };
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'NOT GREEN', text: `there is no record ${m.path}: the ${plural(m.screens.length, 'composed screen')} were not walked on this build. ${run}` };
+  if (m.record.fault) return { state: 'NOT GREEN', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const other = otherBuild(m.record, m.fresh, m.freshNote);
+  if (other) return { state: 'NOT GREEN', text: `${m.path}: ${other}. ${run}` };
+  // A screen and window may hold more than one still (a moment, a text size): each named still must be
+  // there; a still's path is the repo's or stands under the record's folder (the capture's mail of Dec 3,
+  // 2026, 1:26 AM MT).
+  const dir = m.path.slice(0, m.path.lastIndexOf('/'));
+  const there = (still) => m.exists(still) || m.exists(`${dir}/${still}`);
+  const have = new Map();
+  for (const s of Array.isArray(m.record.stills) ? m.record.stills : []) {
+    const key = `${s.screen} ${s.window}`;
+    have.set(key, [...(have.get(key) ?? []), s]);
+  }
+  const lacking = [];
+  const gone = [];
+  let kept = 0;
+  for (const screen of m.screens) {
+    for (const window of m.windows) {
+      const of = have.get(`${screen} ${window}`) ?? [];
+      const bad = of.find((s) => typeof s.still !== 'string' || s.fault);
+      if (of.length === 0 || bad) { lacking.push(`${screen} in ${window}${bad?.fault ? ` (${String(bad.fault).slice(0, 60)})` : ''}`); continue; }
+      const lost = of.filter((s) => !there(s.still));
+      if (lost.length) gone.push(...lost.map((s) => s.still));
+      else kept++;
+    }
+  }
+  const faults = [];
+  if (m.record.pass === false) faults.push('the walk\'s own record says it did not pass');
+  if (m.record.whole === false) faults.push('the record is of a part of the walk');
+  if (m.screens.length === 0) faults.push('src/ui/layouts/ holds no composed screen');
+  if (lacking.length) faults.push(`${plural(lacking.length, 'screen and window')} with no still: ${list(lacking, 5)}`);
+  if (gone.length) faults.push(`${plural(gone.length, 'still')} named and gone: ${list(gone, 3)}`);
+  const text = `${kept} of ${m.screens.length * m.windows.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build; record ${m.path}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
+ * The blockout proof, (b), a ride a land: one whole ride in each land of the data, in the headless browser on
+ * the built site, from the save that opens everything.
+ * PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b): "one whole ride a land from the save that
+ * opens everything"; no file names its tool or its record): it is the play proof's `node tools/playproof.mjs
+ * --lands`, which writes out/work/playproof/lands.json with `dist` and `lands`, one { land, level, end,
+ * passed } a land; no such option reads NOT BUILT; no record or a record of another build reads NOT GREEN
+ * with the command; a land of the data with no ride, no end or a ride not passed reads FAIL.
+ * @param {{ built: boolean, path: string, record: any, command: string, lands: string[], fresh: any, freshNote?: string }} m
+ */
+export function readLands(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no ride a land from the save that opens everything yet (${m.command}, which writes ${m.path}). Owner: not named by a file; the capture's play proof with the saves (V1) is the gate's reading` };
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'NOT GREEN', text: `there is no record ${m.path}: no land was ridden on this build. ${run}` };
+  if (m.record.fault) return { state: 'NOT GREEN', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const other = otherBuild(m.record, m.fresh, m.freshNote);
+  if (other) return { state: 'NOT GREEN', text: `${m.path}: ${other}. ${run}` };
+  const rides = new Map((Array.isArray(m.record.lands) ? m.record.lands : []).map((r) => [String(r.land), r]));
+  const faults = [];
+  const said = [];
+  for (const land of m.lands) {
+    const r = rides.get(land);
+    if (!r) { faults.push(`${land}: no ride`); continue; }
+    const end = endOf(r.end);
+    if (r.passed !== true || end === null) faults.push(`${land}: ${end === null ? 'no end' : `not passed (${end})`}${r.fault ? ` (${String(r.fault).slice(0, 60)})` : ''}`);
+    else said.push(`${land} ${r.level ?? ''} ${end}`.replace(/\s+/g, ' '));
+  }
+  if (m.lands.length === 0) faults.push('the data names no land');
+  const text = `${said.length} of the ${plural(m.lands.length, 'land')} of the data ridden whole on this build${said.length ? ` (${said.join('; ')})` : ''}; record ${m.path}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+// ===================================================================================================
+// The judged list present.
+// ===================================================================================================
+
+/** The body of a `## ` section of kit/PROGRESS.md, trimmed. Null when the heading is not there. */
+export function progressSection(text, heading) {
+  const lines = String(text).split('\n');
+  const start = lines.findIndex((l) => l.trim() === `## ${heading}`);
+  if (start === -1) return null;
+  const out = [];
+  for (let i = start + 1; i < lines.length && !/^## /.test(lines[i]); i++) out.push(lines[i]);
+  return out.join('\n').trim();
+}
+
+/**
+ * The judged list present: `## Judged list` of kit/PROGRESS.md is written, and every view of every unit other
+ * than the film is set in config/showcase.json with its seed, level, second and window, its replay committed
+ * and passing M4.
+ * PICKS (kit/08-BUILD-ORDER.md l.120, "judged list written"; the lead's ruling of Dec 3, 2026, 12:27 AM MT,
+ * (3); config/showcase.json, unitsNote): the film's unit is the one with the id `film`; a view's replay is its
+ * own field `replay` where it has one (a clip), else the committed replay of its seed and its level; a view
+ * is set when its seed is a whole number, its level a level of the data, its second a number of zero or more
+ * and its window a window of the config; nothing written and no view set reads NOT BUILT, a part FAIL.
+ * The committed replays are the list the replay tools give (committedReplays of tools/lib/replay-run.mjs):
+ * replays/, and the top folder judged/ of the judged views once that list holds it (the lead's mail of
+ * Dec 3, 2026, 2:08 AM MT, 3: judged/ is allowed, written by tools/judged.mjs alone).
+ * @param {{
+ *   progress: string, units: Record<string, any>, film: string, windows: string[], levels: string[],
+ *   replays: { file: string, seed: number, level: string }[], passes: Map<string, boolean> | null,
+ * }} m
+ */
+export function readJudged(m) {
+  const body = progressSection(m.progress, 'Judged list');
+  const written = body !== null && body !== '' && !/^none\b/i.test(body);
+  const faults = [];
+  if (body === null) faults.push('kit/PROGRESS.md has no section "## Judged list"');
+  else if (!written) faults.push('kit/PROGRESS.md, Judged list, reads none');
+  const units = Object.keys(m.units).filter((id) => id !== m.film);
+  let views = 0;
+  let set = 0;
+  let withReplay = 0;
+  const notSet = [];
+  const noReplay = [];
+  const committed = new Set(m.replays.map((r) => r.file));
+  for (const id of units) {
+    const vs = m.units[id]?.views;
+    if (vs === null || typeof vs !== 'object') { faults.push(`${id} has no views`); continue; }
+    for (const [name, v] of Object.entries(vs)) {
+      views++;
+      const lacks = [];
+      if (v === null || typeof v !== 'object') { notSet.push(`${id}.${name} (the view)`); continue; }
+      if (!Number.isInteger(v.seed)) lacks.push('seed');
+      if (typeof v.level !== 'string' || !m.levels.includes(v.level)) lacks.push('level');
+      if (typeof v.second !== 'number' || !(v.second >= 0)) lacks.push('second');
+      if (typeof v.window !== 'string' || !m.windows.includes(v.window)) lacks.push('window');
+      if (lacks.length) { notSet.push(`${id}.${name} (${lacks.join(', ')})`); continue; }
+      set++;
+      const file = typeof v.replay === 'string' && v.replay !== '' ? v.replay : m.replays.find((r) => r.seed === v.seed && r.level === v.level)?.file ?? null;
+      if (file === null) noReplay.push(`${id}.${name} (no committed replay of seed ${v.seed} and level ${v.level})`);
+      else if (!committed.has(file)) noReplay.push(`${id}.${name} (${file} is not among the committed replays: replays/ and, for a judged view, judged/)`);
+      else if (!m.passes || m.passes.get(file) !== true) noReplay.push(`${id}.${name} (${file} does not pass M4)`);
+      else withReplay++;
+    }
+  }
+  if (notSet.length) faults.push(`${plural(notSet.length, 'view')} not set: ${list(notSet, 4)}`);
+  if (noReplay.length) faults.push(`${plural(noReplay.length, 'view')} without a committed replay that passes M4: ${list(noReplay, 3)}`);
+  const text = `kit/PROGRESS.md, Judged list: ${written ? 'written' : 'none'}; config/showcase.json: ${plural(views, 'view')} of the ${plural(units.length, 'unit')} other than the film, ${set} set with seed, level, second and window, ${withReplay} with a committed replay that passes M4` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 6)}` : ''}`;
+  if (!written && set === 0) return { state: 'NOT BUILT', text: `not built: ${text}. Owner: the lead (the list), the builders of each unit (the views), the riders (the replays)` };
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+// ===================================================================================================
+// The last line.
+// ===================================================================================================
+
+/**
+ * The last line of the Phase 2 gate and its exit code: 0 only when no line is red. PASS and NOT DUE are not
+ * red; FAIL, NOT BUILT, NOT GREEN and NOT CHECKED are, and each kind is listed by name.
+ * @param {{ id: string, state: string }[]} lines @param {{ checks: string, rest: string }} words
+ */
+export function summary2(lines, words) {
+  const ids = (state) => lines.filter((l) => l.state === state).map((l) => l.id);
+  const failed = ids('FAIL');
+  const notBuilt = ids('NOT BUILT');
+  const notGreen = [...ids('NOT GREEN'), ...ids('NOT CHECKED')];
+  const notDue = ids('NOT DUE');
+  const red = failed.length + notBuilt.length + notGreen.length;
+  const line = `gate: phase 2, ${words.checks}: ${failed.length ? 'FAIL' : notBuilt.length ? 'NOT BUILT' : notGreen.length ? 'NOT GREEN' : 'PASS'}` +
+    ` (${red} red of ${lines.length} lines)` +
+    `; fail: ${failed.join(', ') || 'none'}; not built: ${notBuilt.join(', ') || 'none'}; not green: ${notGreen.join(', ') || 'none'}` +
+    `; pass: ${ids('PASS').join(', ') || 'none'}${notDue.length ? `; not due: ${notDue.join(', ')}` : ''}; ${words.rest}`;
+  return { line, code: red ? 1 : 0 };
+}
