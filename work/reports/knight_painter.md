@@ -1,5 +1,30 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 8 (the cure of the third turn inside the second: the painter's half; the lead's word of 8:01 AM MT; branch agent/world-rider on main 7fcf9876)
+
+Start: 2:32 AM MT (the lead's mail). Written at 8:21 AM MT, 349 minutes since the start, of which about 118 I stood still (5:23 to 6:12; 6:22 to 7:30). Labels as below. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- The rule mailed to the scene's builder (F) at 8:02 AM MT, as the lead ordered: the rider's item carries `turnFrom`, the tick a whole flip to his facing would have begun for him to stand where he stands. On the tick `now` his facing changes: `p` = the flip's ticks where he never turned, else the lesser of the flip's ticks and `now - turnFrom`; `turnFrom = now - (the flip's ticks - p)`. STATED by F at 8:12 AM MT: it is in SCENE 27 a29b391b (branch agent/scene-27, for t31, not on main), on the seam `src/contracts/world.ts`, to the letter of the rule.
+- `src/world/rider/index.ts`: the painter reads `turnFrom` (by a cast until the contract on main names it) and then runs one plain flip from that tick; where the item carries none, nothing is changed (`sinceBefore`, as in RIDER 7).
+- `tests/world/rider/painter.test.ts`, one new test on items made by hand with the rule: each of the 2,401 rows of five turns 1 to 7 ticks apart, no jump of width and no width of nought, at any quarter of a tick; one turn inside one turn gives the widths `sinceBefore` gives; a lone turn the plain flip's. MEASURED that it can fail: with `turnFrom` not used it fails on the row 100, 101, 102, 103, 104.
+- `tests/world/rider/double-turn.test.ts`: the `todo` of RIDER 7 is now a test on the scene's own item (rows of five turns 1 to 5 ticks apart, four mixed rows): where the scene's item carries no `turnFrom` it skips itself, so on this branch it is SKIPPED, and from the landing of SCENE 27 it runs.
+
+### MEASURED
+
+- The whole `npm test` in a thrown-away worktree of 29be87b8 (this rev's painter and `painter.test.ts`; the scene's test still a `todo` there) after `npm run art` (the pack changed nothing): exit 0, 521 files passed, 0 failed; 7,976 tests passed, 0 failed, 45 skipped, 22 todo; 885 s (8:04 to 8:19 AM MT). `npm run build` there exit 0, 2,536 files, 67,974,835 bytes. Nothing of `public/assets/` committed; the worktree removed.
+- On a scratch never pushed (29be87b8 merged with SCENE 27 a29b391b, in that worktree): `tests/world/rider` and F's `tests/scenes/level/seam-rider.test.ts`: 6 files, 43 tests passed, none skipped (the scene's test of the rows RAN and passed); `tsc` exit 0. With the painter's use of `turnFrom` taken out there, the scene's test of the rows fails (a step of 1.667 where 0.333 is allowed).
+- After the whole run this rev changed: `tests/world/rider/double-turn.test.ts` (the todo made a test), the recipe's wording, this report. On the final tree of this branch: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts tests/world/sheets tests/packs`: 18 files, 139 passed, 1 skipped (that test); `npx tsc --noEmit -p .` exit 0. The whole test was not run again.
+
+### NOT DONE
+
+- The cast in `momentOf` (it goes when the contract on main names `turnFrom`). The sheet of the turns inside turns, rows 3 to 6, still shows the jumps: it is of the tree without `turnFrom` and is made anew after SCENE 27 lands. Items 4, 5, 6 of RIDER 6's list, as ruled.
+
+### QUESTIONS
+
+- None.
+
 ## Dec 3, 2026, RIDER 7 (main 7fcf9876 merged; item 3 of RIDER 6's list: the double turn on the scene's own item; what it leaves open; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 7:58 AM MT, 326 minutes since the start, of which about 118 I stood still (5:23 to 6:12, and 6:22 to 7:30 with nothing ordered). Labels as below. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

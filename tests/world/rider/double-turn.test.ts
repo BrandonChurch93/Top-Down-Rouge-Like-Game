@@ -72,12 +72,53 @@ describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', 
     }
   });
 
-  // MEASURED on the scene's own item (Dec 3, 2026, the tree of main 7fcf9876): five turns each 1 to 4 ticks after
-  // the last jump on the third, fourth and fifth (at 3 ticks apart by a width of 1.0, where a step of the flip
-  // is a third); at 5 ticks apart none does. The scene names one turn before, and whether THAT turn began
-  // inside a turn it does not say. Asked of the scene's builder by the lead's word of 8:01 AM MT (`turnFrom`, a line of
-  // kit/REQUESTS.md): the painter reads it already (painter.test.ts); this test waits for the scene's own item.
-  it.todo('takes a third turn inside the second up where the second stood (the item names one turn before only)');
+  // MEASURED on the scene's own item (Dec 3, 2026, the tree of main 7fcf9876, which gives `sinceBefore` and no
+  // `turnFrom`): five turns each 1 to 4 ticks after the last jump on the third, fourth and fifth (at 3 ticks apart
+  // by a width of 1.0, where a step of the flip is a third). The scene's builder gives `turnFrom` in SCENE 27
+  // (a29b391b, not on main at this rev): where the scene's item carries none this test is skipped, and it runs by
+  // itself from the landing on.
+  it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives turnFrom: rows of five turns 1 to 5 ticks apart, no jump of width on any tick, no picture of no width at any quarter of a tick', (ctx) => {
+    const given = (item: WorldItem): number | undefined => (item as { turnFrom?: number }).turnFrom;
+    {
+      const { model, state } = begin();
+      model.setReduceMotion(false);
+      step(model, state);
+      turn(state);
+      if (given(step(model, state)) === undefined) ctx.skip();
+    }
+    const rows: number[][] = [];
+    for (let gap = 1; gap < flip; gap += 1) rows.push([gap, gap, gap, gap]);
+    rows.push([1, 3, 2, 4], [4, 1, 1, 5], [2, 5, 1, 3], [3, 3, 1, 1]);
+    for (const row of rows) {
+      const { model, state } = begin();
+      model.setReduceMotion(false);
+      let item = step(model, state);
+      let last = poseAt(item, state.clock.tick).width;
+      const look = (): void => {
+        const w = poseAt(item, state.clock.tick).width;
+        expect(Math.abs(w - last), `gaps ${row.join(', ')}, tick ${state.clock.tick}`).toBeLessThanOrEqual(2 / flip + 1e-9);
+        last = w;
+        for (const share of [0, 0.25, 0.5, 0.75]) {
+          const laid = widths(item, state.clock.tick + share);
+          expect(laid.length).toBeGreaterThan(1);
+          for (const l of laid.slice(1)) expect(l).not.toBe(0);
+        }
+      };
+      turn(state);
+      item = step(model, state);
+      expect(given(item)).toBe(item.since);
+      look();
+      for (const gap of row) {
+        for (let k = 1; k < gap; k += 1) { item = step(model, state); look(); }
+        turn(state);
+        item = step(model, state);
+        expect(given(item)).toBeLessThanOrEqual(item.since!);
+        look();
+      }
+      for (let k = 0; k <= flip; k += 1) { item = step(model, state); look(); }
+      expect(last).toBe(state.rider.facing);
+    }
+  });
 
   it('under Reduce motion the scene names neither turn, and he is whole at the new facing on every tick', () => {
     const { model, state } = begin();
