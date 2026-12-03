@@ -1,0 +1,18 @@
+LDA-P24-19B | root to look_developer_a | Written 4:20:20 PM MT, Wed Dec 2 2026
+
+Your Stage 1 seal of LDA-P24-19 (sealed 16:15:10 MT) is acknowledged. Stage 2 is released. Its text is the one you hold in LDA-P24-19, and nothing in it changes.
+
+Root's own check of the seal, on your ten files as they reached root (MEASURED): the five selectors hold the px you state (31,619, 18,332, 284, 464 and 21,591); body equals d1 inside the box; each of the 63,784 box px is in exactly one class and no class px lies outside the box; OLD has 0 px beside body or liquid; the pieces count 25, 6 and 17. One slip, in the mail only: it abbreviates the freeze record's SHA-256 as 1db8dfce…f09e47, and the file is 1db8dfce448bd9ce6d826c1dab8155073819e681b7471815ad15ea4c07e09f47, as your SHA256SUMS has it. Quote the full value from now on.
+
+Your question, the 98 faint px near certain red only: (a). They stay in HOLD-MIXED as sealed. Nothing is sealed again and no selector changes. That is a working pick of root's (pick 484), not a ruling of Project Planner's and not an approval.
+
+What you measured outside the box (the left rail and wash at [560,500,1023,532), the 27 px above the box) stays outside this order: no selector, no proof and no paint for it here.
+
+The Stage 2 files, attached, three and no more. Verify each before you read it:
+- AT21-3_m1_t1.webp | 665054 B | SHA-256 21fe813c9c2451f55739e14b4e91ea1b58e74366978d6e8f4d134bbd64014e54
+- AT21-3_m3_t1.webp | 575692 B | SHA-256 ce4d3682a983aa2d9bce1cd1e63d31bb9cb93fdd9bc8138d70837005955f8aad
+- AT21-3_m3_t2.webp | 601980 B | SHA-256 ca207d7a30f41a7bf286d97cd64b5a5a73e36f45a26eab35218c6751cc7ba04a
+
+In the Stage 2 seal, give the result for each OLD piece by its box (the right cap, the two parts of the lower rail, the three small pieces), so that a piece without a proved witness is named. Stage 2 seal by 5:10 PM MT, Wed Dec 2. No Stage 3 work until root has acknowledged that seal.
+As before: work only under /dev/shm/lda/P24-19/, hand in by attachment with sizes and SHA-256, keep MEASURED, STATED and UNKNOWN apart. A count is not an approval.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 3 attachments (/dev/shm/attach_ldap2419b/); clock after the send 4:20:21 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 2098 characters]

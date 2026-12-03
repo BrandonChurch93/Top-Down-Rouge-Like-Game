@@ -1,0 +1,16 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 35 | AT21-1_m1_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Bind which exact AT21-1 m1 floor-boundary selector, neutral packet/class and returned disposition apply before any fresh read; return the exact native box/source pair and either root’s scoped disposition or a hold. Do not infer N8/N9 membership from dispatch. Do not substitute the loaded-head B8 hold, lane-tip unwitnessed selection, or parent-only gear question for a painted-floor question.
+
+Allowed hands: Root-only bind the target first. If subsequently authorizing a clean technical or blind hand, painter_ef is a candidate only after fresh clearance (PCD52:40 and root pick 419); exclude knight_builder_a, horse_builder_b, look_developer_b, painter_cd.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT21-1_m1_t1.webp` (635092 B; SHA-256 `ebe370534062865cc06a4fb6ae39f0b74dbda8f7f9166cbe9343f8973901bc75`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT211_base/KBA QC2 AT21-1 base d1.zip!decided/AT21-1_m1_t1_body_matte_d1.png` (5052 B; SHA-256 `ddb1bcc966c72f7d16bae15261a4cc23601835371a8493388569cc76fa3c4575`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT211_base/KBA QC2 AT21-1 base d1.zip!decided/AT21-1_m1_t1_paint_fp_d1.png` (2123 B; SHA-256 `0c74286f0bb2ee812a74c19ebd2d28e045f24f453a2de90cca2ba387b769b7a6`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT211_base/KBA QC2 AT21-1 base d1.zip!decided/AT21-1_m1_t1_staying_cue_d1.png` (1735 B; SHA-256 `ccb47def042b77c453d1109234af7c9ad386ac5db47301a7b8f4e2b97f927138`); agrees with prior inventory.
+- STATED inventory only; not accessed: `r6/marks/inbox/x_kba_QC2_T1b/KBA-QC2-T1b packet.zip` (372467 B; SHA-256 7636a3e4aa2cd162198034571c58181c96c4efa74d2c2e3558c5aa6b2ecf4e45).
+- STATED inventory only; not accessed: `r6/marks/inbox/x_kba_QC2_T2b/KBA-QC2-T2b packet.zip` (334802 B; SHA-256 794854e63b139db2f31eaa386b697e1ab659d744f33728ccaeac1b4951234e5f).

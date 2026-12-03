@@ -1,0 +1,46 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:10 PM MST" (the reminder that came with it); saved by root, clock read 12:10:46 PM MT, Wed Dec 2 2026]
+PAB82-A row 32 (AT4-3_m1_t1_bare_r3_t1, built on take 2) is handed in, 12:09 PM MT by the clock. Folder: r6/marks/out/pab82/. I did not open take 1; no line of mine needed it.
+
+Bins (definition 02), MEASURED:
+- a. FAULT on one line; every other line holds.
+  - Plants proved. Px changed: 0 outside FAR|REST, 0 on body, 0 on unresolved, 0 on fp_r1 outside REST.
+  - FAR: 7,464 changed, 29 equal. REST: 340 changed, 28 equal. Third file vs take 2: 0 changed outside REST, 340 inside.
+  - Keys: K7 7,464 (all in FAR). KC 340 (all in REST). KL 57 (29 in FAR, 28 in REST). They share 0 px pairwise; the union has 0 extra and 0 missing.
+  - KL places: [342,451,348,464) 54, [350,439,351,440) 1, [353,479,354,480) 1, [360,479,361,480) 1. All 57 equal the first pass, which equals the parent there.
+  - KC: the raw call + (−1, −4, −3) on 338 of 340 px. The 2 others, (346,463) and (345,465), match once clipped at 0.
+  - The fault, K7, proved by plants (k7bands82c.py): no single offset per channel holds. The best, (−3,−6,−5), matches 2,785 of 7,464 px.
+  - The m7 px carry 8 offsets, each filling one x-band: (−3,−6,−5) [1185,437,1263,479) 2,785; (−3,−6,−4) [1263,438,1275,479) 481 and [1299,438,1308,477) 346; (−4,−6,−4) [1275,437,1299,478) 914; (−3,−6,−3) [1308,437,1328,479) 782; (−3,−5,−3) [1328,440,1340,478) 445; (−3,−5,−4) [1340,439,1382,478) 1,476; (−1,−6,−5) [349,438,360,458) 161; (−2,−6,−5) [370,476,394,480) 66 and [360,438,361,446) 8.
+  - Take 2 equals the third file on all K7 px, so the bands come from the second file.
+- b. passed for lane, stroke and tint, each proved again on this parent (lane must-fail 16,839 of 25,692; must-pass 0).
+  - Third-file hits: FAR 0 (first pass 2,287 / 11 / 259), its 29 left px 0, REST-call 0 (120 / 18 / 6), REST-left 0 of 28, no-mask 12 px ring 0 of 5,907.
+  - The ring on body has 10 lane hits at [343,432,346,438). They are on unchanged body px, and the parent has the same 10.
+- c. not judged (no proved test).
+  - Laid vs no-mask: 0.71, against yardsticks −2.23 and 0.52.
+  - m7/call join: 0.21, against −3.44 and 2.58.
+  - Laid vs left: −9.29, against −0.38 and −3.33.
+  - Texture ratio, m7 part: 0.850, against 0.930 and 1.104. Call part: 0.557, against 0.890 and 1.035.
+- d. passed for novel colour and dark patch (readers proved; 0 and 0).
+- d. body edge not judged. The body locator is NOT proved (61 of 503).
+  - Outline locator, MEASURED: the parent's dark outline lies under 12 K7 px ([350,448,353,452) 6, [352,442,353,446) 4, [352,439,353,441) 2) and 23 KC px ([343,477,351,479) 10, [355,478,360,479) 5, [345,465,347,469) 5, plus 3 single px). Parent L* 18.7, third file 21–22. It also lies under 4 KL px, which are unchanged.
+  - STATED at 400%: the parent shows the toad's outline on those 35 laid px, and they keep a slightly lighter dark edge. The left block [342,451,348,464) sits in a pocket of the matte where the parent shows the body's brown edge, and it is left exactly as the parent has it.
+
+Definition 03, MEASURED:
+- m7 at 0,0: 14 anchors, residual 0, MAD 6.70/8.06/6.79 (weaker than rows 33 and 34).
+- Raw call at 0,0: 32 anchors, residual 0, MAD 2.04/2.84/1.70.
+
+UNKNOWN: why the m7 px carry banded offsets, and whether the bands can be seen.
+
+Files (bytes, SHA-256):
+- PAB82-ROW32.md: 7,110 B, 8e2261f108d683d2fb50a4108a07997e9d2e2930e964f4f72cbfaf4622d42029
+- PAB82-ROW32.tsv: 18,382 B, 0c739ce70660ff41770c63f49a446d92f5a7be264b9ea47e6ead42628fe2c0db
+- PAB82-ROW32-OUTLINE.tsv: 2,951 B, 84132c19368639edee4712fbf436b34a20cc7db3eaedeb6a3a2d8c1e46d3d47f
+- PAB82-ROW32-K7BANDS.tsv: 1,146 B, 0cbb5790ddafb987fef1d3be39edb6711a6a4074bd581663dccc7ec32103401c
+- job82c.py: 20,390 B, fbd94c602322c28ae4c7602b88e5840986635c6ee2df36f8064171341788e564
+- load82r32.py: 1,827 B, 6c8e2a45bf19730d16c2aa54104a66e9f375ceb266744140bd5f87002b67bd2b
+- k7bands82c.py: 2,423 B, d572f0b2dfa7e5f7edc73841103dd6f9663cf2e5cba9331a4b9fc780135b59d9
+- outline82c.py: 2,465 B, a66c62ea2e0e186769762fc7b5425c993913005a528690d710ce91f512f091a9
+- view82c.py: 1,302 B, 56a2c316f92fe1c5e8f035a0aed3159477d87642c1d40c9b5b115aacb045a4ec
+- SHA256SUMS-ROW32: 1,616 B, 8c1eed6534bc0aa68d75048e98e205c5d2cc49f317992592b89f75d519987d0a. It has 16 lines, including 4 crops and the log.
+
+Folder total 413,522 B. Nothing was written outside pab82/; no Git. Free disk on /: 1,462,685,696 B at 12:09:55 PM MT.
+[no attachments]

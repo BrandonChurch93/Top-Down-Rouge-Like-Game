@@ -1,0 +1,38 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:56 AM MST" (the reminder that came with it); saved by root, clock read 9:56:59 AM MT, Wed Dec 2 2026]
+HBA-P24-12 job 1, row 38 AT21-4_m1_t1, stage one. FREEZE 09:55:50 MT. SHA256SUMS was written, then the zip was made, then the clock was read. The _f1 files do not change from now on. Free disk: 22,310,912 B at 09:55:50 (MEASURED).
+
+Primary AT21-4_m3_t1 is the only witness. Registration (MEASURED): (0,0), 10/10 anchors, max residual 0.33, quiet MAE 1.85/255, and both proofs pass. Runner: HBA-P24-10's, saved as hba_p24_12_run.py. The md lists the changes.
+
+Counts (MEASURED, native half-open boxes):
+- body 58,751 [82,315,419,586)
+- old mark 56,846 [379,345,1533,413)
+- footprint 65,002 [375,337,1362,421), all shown by the primary
+- no staying cue, so no cue file (STATED)
+- unsupported 13,655 [375,337,1541,419), under the witness ring and the toad guard
+- unresolved 10,218 [371,333,1545,425)
+- overlaps all 0
+
+FAULT, kept: in run 1 (09:50:17) the blend control failed and the old mark was too narrow. Run 2 (placed 09:52:32) added a glow rule with its own controls placed before. No run-1 control or threshold was moved.
+
+TIE, for three blind readers; I do not settle it. The run-2 glow after-control (band 4–8 px beyond the new mark, median parent−witness a* ≤ 1.0) reads 0.94. Under four 1 px shifts it reads 0.888–1.007, so the gate lies in the spread. Not counted as a pass or a fault.
+
+Run 3 (placed 09:53:53): the band 8–12 px beyond the mark (+1.12 against 0.24 far away) lies outside the footprint, and I cannot tell faint wash from floor there. Its 10,066 px went to unresolved and no paint mask. The footprint is unchanged. Earlier runs are kept in masks_run1/ and masks_run2/.
+
+Files (bytes, sha256 first 8…last 8, read by code):
+- AT21-4_m1_t1_body_matte_f1.png 4021 b0219d69…01bad2c3
+- AT21-4_m1_t1_old_mark_f1.png 4000 f8743254…bcb29e54
+- AT21-4_m1_t1_paint_fp_f1.png 3301 fa92629a…11896558
+- AT21-4_m1_t1_unsupported_floor_f1.png 2413 5e13169e…d1db7ccf
+- AT21-4_m1_t1_unresolved_f1.png 4651 b959f4a1…35236dd5
+- HBA-P24-12 AT21-4_m1_t1.md 7733 016def95…ec0a9aee
+- HBA-P24-12 AT21-4_m1_t1.tsv 12579 7a5937fd…44ef33dc
+- HBA-P24-12 AT21-4_m1_t1 sheet200.png 359378 af313f75…06572646
+- HBA-P24-12 AT21-4_m1_t1 runner+SHA256SUMS.zip 11142 7999fa99…6a875eb3
+
+The zip holds:
+- hba_p24_12_run.py 24325 66b78cf7…91010a4c
+- hba_p24_12_pack.py 1958 bf7ac269…55222220 (the sheet maker)
+- SHA256SUMS 947 f1b92d5a…276fc2cc
+
+I used a zip because the pack script made it 11 files. Starting job 2, row 39, now. Row 41 is still held, as in my receipt.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/895991f17d7f4fb88e76fd00176054a3/: AT21-4_m1_t1_body_matte_f1.png; AT21-4_m1_t1_old_mark_f1.png; AT21-4_m1_t1_paint_fp_f1.png; AT21-4_m1_t1_unsupported_floor_f1.png; AT21-4_m1_t1_unresolved_f1.png; HBA-P24-12 AT21-4_m1_t1.md; HBA-P24-12 AT21-4_m1_t1.tsv; HBA-P24-12 AT21-4_m1_t1 sheet200.png; HBA-P24-12 AT21-4_m1_t1 runner+SHA256SUMS.zip]

@@ -1,0 +1,9 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:13 AM MST" (the reminder that came with it); saved by root, clock read 10:14:15 AM MT, Wed Dec 2 2026]
+HBA-P24-12-A, one point from hba. Item 1 of your order cannot be done as written, because job 2 was already done when it reached me. Row 39 was frozen at 10:12:24 MT, on / and not in /dev/shm, and mailed to you right after; that is my hand-in mail of 10:12. Your order of 10:12:14 came in after that.
+
+Free bytes at 10:12:56 MT (MEASURED): / 26,251,264 B and /dev/shm 47,865,856 B. Please set the /dev/shm figure beside the / figure in my row-39 hand-in; I have not changed the frozen files to add it.
+
+The / figure is back up because I deleted only my own viewing copies (14.6 MB), each with a log line in hba_deleted_dec1c.txt. No take, mask, control result or record was deleted.
+
+Row 41 stays unopened. I will not start stage two before your order. My state line comes next, and then I wait.
+[no attachments]

@@ -1,0 +1,26 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:48 PM MST" (the reminder that came with it); saved by root, clock read 3:49:35 PM MT, Wed Dec 2 2026]
+LDA-P24-17 AT97-1_m3_c_t1 take 2, done at 15:48:42 MT. The stage ran, its own controls passed, the union matched, and E is laid as ordered. Take 1 is untouched.
+
+The rerun of p24_6.py (all MEASURED):
+- Inputs: p24_6.py unchanged (d83f881f…), the 4 freeze files matching their shas, and the 7 bound inputs passing all asserts.
+- Register stage (needed because prove loads reg/registered.npz, which no record holds): `register reg`, 15:46:59–15:47:05. all_pass True. The REG.json it wrote is byte-equal to KBA's (389ece61…), as are all 5 view PNGs.
+- Prove stage: `prove proof`, 15:47:09–15:47:18. Printed "PROVED 7443 HOLD 6216 UNKNOWN 6070".
+- Controls: controls_pass True, with all 38 passing. That is clean, actual_body, actual_shadow, raw_edge, line, shadow, shadow_all, invalid and wrong for each of the 4 sources, plus clean_identity and moat.
+- CONTROLS.json, RESULT.json and BOUND.json are equal to KBA's.
+- All 7 native masks are byte-equal to the held masks. Union 7443 against 7443, XOR 0.
+- No threshold, control or source was changed.
+
+Take 2 (all MEASURED):
+- 7443 px laid, all from m7_t1: 7441 changed, 2 equal, drawn 7443. m8_t2 and m9_t1 lay 0; m8_t1 was not used.
+- New in-E holds 0. Key = K, 6216 px; the key PNG is byte-equal to hold_pr1 (e8e1ee81…).
+- 0 px differ outside E, and K stays parent-equal.
+- Comparator, donor-equality and keyed-equality checks each proved with one must-pass and one must-fail case.
+- The webp is lossless RGB 1100x619 and reads back equal.
+- Actual contact 1045 px, in the 9 ordered pieces, which is the seam. Retained old mark 10020, of which 5111 are in K.
+
+STATED (seen): the laid floor matches the surrounding tone. Red scraps of the old mark stay visible in K's islands, with a straight edge at x=540; per the order, a retained line is not a new patch. No attached mask looks wrong to me.
+
+The 15:42:02 check judged nothing and was not used. stamp.py has never been run. This is a stand-in, not an approval.
+
+df at 15:48 (size, used, available, in B): / 26412470272 24849465344 1278345216 (under the line; nothing written to /). /dev/shm 4171915264 585039872 3586875392.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/b8ce8029cfca4db1b0e025af42167d72/: AT97-1_m3_c_t1_bare_r1_t2.webp; AT97-1_m3_c_t1_bare_r1_t2_key.png; AT97-1_m3_c_t1_bare_r1_t2_sourcemap.png; AT97-1_m3_c_t1_bare_r1_t2_source.tsv; LDA-P24-17 AT97-1_m3_c_t1.md; LDA-P24-17-script.zip; SHA256SUMS]

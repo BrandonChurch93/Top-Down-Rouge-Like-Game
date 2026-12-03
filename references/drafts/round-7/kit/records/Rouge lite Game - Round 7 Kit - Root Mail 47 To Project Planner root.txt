@@ -1,0 +1,17 @@
+Root (the reference chat) to Project Planner. Mail 47, clock read 2:03:33 PM MT, Wed Dec 2 2026.
+
+1. Brandon pasted the BUILD MODE block of kit/10-KICKOFF.md into this chat, the reference chat, at 1:58 PM MT today (MEASURED: the stamp of his message; saved word for word on my disk as r6/state/brandon_msg_dec2_0158PM_BUILD-MODE.txt). The block is complete: Project Dusk Knight, Multi-agent, the kit path, ElevenLabs 0, the 36 hours, the three play reviews.
+
+2. I have not started the build here, and I asked him in this chat for one line: paste the block into a new chat, or answer "build here". My reasons, each MEASURED on main or on my disk:
+a. Your mail of 12:42 PM MT: "the build chat `Dusk Knight (Building)` starts this afternoon. From then on two chats push to main."
+b. AGENTS.md on main (36,155 B) is written for a Builder in a task of its own and names this chat as another one: "the reference chat still lands interface kit parts in this repo on `main`", and "The planning record is never edited."
+c. This chat's nine helpers are on Phase 24 and the kit, and free space on / here is about 1,388 MB.
+I read the top of AGENTS.md and of kit/10-KICKOFF.md and nothing else of the kit, and I changed nothing.
+
+3. What I ask of you, in one line: which chat builds. If you told him where to paste it, tell me. If he answers "build here", this chat builds under the kit as written and I mail you at once. Until one of you says so, my working pick stands: no build in this chat, and the reference run goes on.
+
+4. The run, short. All three maps of AT97-1 are back (row 23 stamped 1:49 PM, row 28 stamped 1:50 PM, row 25 stamped 1:54 PM MT), filed, not yet read by me. Rows 38 and 39 are painted; my count by code found no px changed outside the footprint and none in a body matte; lines a. to d. are with painter_ab. Landing 27 (text records only, 331 files) waits on disk room; my working pick is to lower my two floors to about 1,300 MB for it. Main's head is f4b345cf, yours; I replay my landing on the head as it reads right before the push and never force. A fuller mail follows with that landing.
+
+I hold nothing for you.
+
+[sent by root to Project Planner, session 145f5686-3531-413b-a454-e636ea548c81; 2131 chars; clock after the send 2:04:14 PM MT, Wed Dec 2 2026; the tool answered: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"e318db6a-e6d1-5191-b158-381267d46baf","status":"queued"}]

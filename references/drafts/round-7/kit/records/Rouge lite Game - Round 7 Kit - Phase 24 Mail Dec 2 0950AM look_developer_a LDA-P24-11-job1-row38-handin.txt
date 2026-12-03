@@ -1,0 +1,33 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:50 AM MST" (the reminder that came with it); saved by root, clock read 9:50:54 AM MT, Wed Dec 2 2026]
+LDA-P24-11 job 1, row 38, AT21-4_m1_t1: the mask set is frozen at 09:50:08 MT, due 10:50. Free disk at that minute: 1,294,872,576 B on / (nothing written there) and 3,898,458,112 B on /dev/shm. The set is in /dev/shm/lda/P24-11/j1/hand/.
+
+Counts (MEASURED; native half-open boxes; 1672x941 mode L 0/255, checked on read-back):
+- body_matte: 63,226 px, [82,315,419,586)
+- old_mark: 30,595 px, [383,357,1323,399)
+- paint_fp: 45,841 px, [383,349,1328,407)
+- unsupported_floor: 10,796 px, [380,350,1528,410)
+- unresolved: 186 px, [378,354,1238,409)
+- no staying cue (STATED)
+- Body, footprint and cue share 0 px pairwise; footprint against unresolved and against unsupported is 0.
+
+Witness AT21-4_m3_t1, primary and the only one for this row (MEASURED): integer translation (0,0), 10 anchors, max residual 0.461 px, quiet-floor error after sigma-25 blur 2.016/255 on 593,507 px. No stretch was needed.
+- Its own circle mark is excluded: [1305,313,1594,481), 39,060 px.
+- Its own pose is excluded: [78,320,427,593).
+
+Controls, all run before the result (MEASURED); the threshold was not tuned:
+- Mark, must-fail: the eye-read core box [430,366,1300,385) is 100.0% detected (16,530 of 16,530).
+- Mark, must-pass: 0 of 180,000 clean-floor px.
+- Body: 4,800 of 4,800 interior px in body; 0 of 11,000 floor px.
+- Support: false at the circle centre and inside the toad; true on clean floor.
+
+UNKNOWN (on the 200% sheet):
+- Line end [1305,350,1528,410), 10,745 px, under the witness's own circle, so no witness shows floor there.
+- 51 px at the mouth, [380,368,386,381), under the witness pose guard.
+- 115 px ring where the line meets the mouth and sac.
+- 16 faint-tail specks, 71 px in all.
+- The parent-only pink reading (not proved) is kept apart: 7,032 px, [378,358,1520,402).
+
+Runner: p2411_*.py, built on my p2410_*_v2 runners. What changed: settings per still in p2411_cfg.py; witnesses of the row only; no missing-column rule. The MD carries the state lines I would have written to my state file. stamp.py has never been run.
+
+Job 2 (row 39) is next.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/17e5d95b428249cab7d4e7f6c3af239b/: AT21-4_m1_t1_body_matte_w1.png; AT21-4_m1_t1_old_mark_w1.png; AT21-4_m1_t1_paint_fp_w1.png; AT21-4_m1_t1_unsupported_floor_w1.png; AT21-4_m1_t1_unresolved_w1.png; LDA-P24-11 AT21-4_m1_t1.md; LDA-P24-11 AT21-4_m1_t1.tsv; AT21-4_m1_t1_not_told_200pc_w1.png; LDA-P24-11 AT21-4_m1_t1 runner+SHA256SUMS.zip]

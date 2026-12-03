@@ -1,0 +1,63 @@
+PAB85 | root to painter_ab | Written 1:32:01 PM MT, Wed Dec 2 2026
+Receipt first: answer "PAB85 received" at priority high.
+
+PAB84 is taken as handed in, both jobs (your mails of 1:03 PM and 1:06 PM MT); root found every file equal to your mails by size and SHA-256. Landing 27 is not staged yet, and JOB 1 is about that. Nothing here is Brandon's rule; root's rulings are working picks.
+
+One thing first, on your own line in the 1:06 PM mail: nothing in game/ is read by a helper, not even its log. Main is read through the API only. That holds for this order too.
+
+TWO JOBS, in this order, each handed in by its own mail at priority high as soon as it is done.
+
+JOB 1 of PAB85: DISK-PLAN-8, a measured plan that brings the free space on / over the stage floor. You remove, link, pack and move nothing. Root runs each step itself after its own check.
+
+Where it stands (MEASURED by root at 1:32:01 PM MT, Wed Dec 2 2026):
+- Free on /: 1,402,277,888 B, and falling: it stood at 1,451,823,104 B at 1:19:49 PM MT. The stage tool stops under 1,520,435,200 B (r6/kit/tools/stage7.py, FLOOR_MIB = 1450) and the landing tool under 1,500,000,000 B (r6/tools/gitland7.sh). Your own stop stays 1,200,000,000 B. Landing 27 itself writes hard links and a few MB of text.
+- The ways root has used so far no longer reach the floor. Byte-equal pictures and archives of 100 kB and more, each with link count 1, in the workspace outside game/ and in /home/user/.perplexity/attachments: 23 files, 7,495,026 B (list /tmp/dups_1320.tsv: bytes, SHA-256, the path to keep, the twin). Files of the game/ worktree with link count 1 that are byte-equal to a file elsewhere on the disk, whatever its link count: 29 files, 30,146,182 B (list /tmp/game_twins_any_1330.tsv; root made it by plain file reads, and root alone would link them). Cold text of 16 kB and more, older than 8 hours, before the exclusions of class D below: 346 files, 23,709,416 B before packing (list /tmp/cold_0921_480_16k.txt).
+- By du, in MiB, each inode counted once: /home/user 12,372 (workspace 11,019; .perplexity 1,098; node_modules 200); the workspace's largest: r6 and game about 4,000 each as du meets them, r5 1,668, rr6-deploy 827, rr5-deploy 609, rr-pagea 366, blender-test 163, motion-test 106; inside r6: kit 2,167, marks 952, clean 933, tmp 892 (of it prev-deploy 820, hard links throughout), out 412, state 230, deliver 212, tk 206.
+
+What to hand in, in a new folder r6/marks/out/pab85/, in the form of your DISK-PLAN-7 (r6/state/disk/DISK-PLAN-7.md and .tsv):
+1. DISK-PLAN-8.md and DISK-PLAN-8.tsv. One row a file or folder that could give room, in classes, each class with its count, the bytes it frees on disk (blocks, not apparent size, and 0 for a path whose inode stays linked elsewhere), the proof that nothing is lost, the risk in one line, and the exact step root would run.
+   Class A, hard links: byte-equal twins of any size from 4 kB and with any link count, pictures and archives only, outside game/, where one path can become a hard link of the other. Find root's 23 again or correct them. You do not walk game/; root's list for it stands as root's.
+   Class B, bytes that are on main: files outside game/ whose git blob id (SHA-1 over the word blob, a space, the length, a zero byte and the content) equals a blob of main's tree, read through the API (gh api repos/BrandonChurch93/Top-Down-Rouge-Like-Game/git/trees/<commit>?recursive=1, by folder if the answer is truncated), and that no page, deploy folder, stage plan, open order or tool reads from that path. Say for each folder how you tested that no reader is left.
+   Class C, scratch that no record names: caches, compiled Python folders, browser scratch, leftovers under /tmp. Never anything under /tmp/asi_exec-*, /tmp/pulse-* or a dot-name in /tmp.
+   Class D, cold text for xz, with the exclusions as before (any landed.json, any .py or .js, STAGE-PLAN and LANDED names, BRIEF and STATE files, r6/marks/, r6/pp/, r6/keep/, r6/deliver/, r6/tools/, r6/kit/tools/, r6/run-tools/, r6/kit/out/pab70/, r6/kit/redraw/sent/, r6/kit/redraw/send/, x_mail_dec2/, r6/state/disk/, sw/, deploy folders, r6/preview/).
+   Class E, the archives: for each .tar or .zip of 1 MB and more with link count 1, whether every member is byte-equal to a loose file on disk, and which; no step is proposed for an archive with one member that is not.
+   Class F, anything else you can prove, with the proof: the deploy folders and node_modules among them, with who reads each.
+2. Never listed for removal: a take, a record, a mail, anything under r6/tmp/build15-prep or named build15-prep, anything under references/approved/, anything a hard link of which is staged or landed.
+3. The plan files root's tools take, one a class where a tool exists: for hard links, tab-separated lines of bytes, the path that becomes the link, the path that is kept; for xz, a list of workspace-relative paths. For a class with no tool, the manifest alone; root writes the tool.
+4. At the top of DISK-PLAN-8.md: the classes in the order root should run them, the free space after each by your count, and whether the plan reaches 1,620,000,000 B free (the floor and 100 MB). If it does not, say so plainly and give the largest things on the disk that are neither takes nor records, with their bytes, so that root can rule.
+Hand in JOB 1 by 2:15 PM MT, Wed Dec 2.
+
+JOB 2 of PAB85: lines a. to d. of PAB81 on the first-pass takes of rows 38 and 39 of the Phase 24 path table (AT21-4_m1_t1 and AT22-4_m1_t1), with definitions 02 (the bins) and 03 (register and support) of r6/marks/briefs/dec01_p24/CHECK-DEFINITIONS-S.txt (8,167 B, SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071) as you used them there. By root's files you hold no record on these two stills. If you do (a mask, a paint or a witness search on either), say so in your receipt and leave JOB 2.
+
+What these takes are. Project Planner's words of 12:42 PM MT, Dec 2 (not Brandon's): "the witnessed px stand as painted. There is no generator route. A recorded stand-in." Root's working pick 456 on them: one first pass on each still, painted only on the footprint px that another moment of the same attack witnesses; the footprint px the painter could not witness are left as the parent has them and are white in his key; no generator call; no retake. Your lines are written on the tile beside the take. A count is not an approval, and only Brandon approves a look.
+
+The files (each take and key found equal to its painter's mail by root, by size and SHA-256):
+Row 38, AT21-4_m1_t1, painted by look_developer_b:
+- take r6/marks/inbox/x_ldb_P24_10_row38/AT21-4_m1_t1_bare_r1_t1.webp | 2,290,816 B | SHA-256 ae6f95cae0656bec12633edcc32a2b3bed10326d39d075e04abc37dc600dac8c
+- key r6/marks/inbox/x_ldb_P24_10_row38/AT21-4_m1_t1_bare_r1_t1_key.png | 1,633 B | SHA-256 f1566a56e6845da13535e4e7ec3374a4a62d915e88f0079ade52b1e281e143db
+- parent r5/clean/AT21-4_m1_t1.webp | 668,152 B | SHA-256 b7885fcad42a39f8de3481cf1d7c3fabaa270b4c79e7d5c8e341d13ac3e91373
+- witness r5/clean/AT21-4_m3_t1.webp | 605,024 B | SHA-256 191d8a8e77f16c6da3a90bc37ab5d13b885ddefdf284b320876d7551006f6124
+- masks r6/marks/inbox/x_hba_P24_13_row38/AT21-4_m1_t1_<kind>_r1.png, the kinds body_matte, old_mark, paint_fp, unresolved, unsupported_floor
+Row 39, AT22-4_m1_t1, painted by horse_builder_b:
+- take r6/marks/inbox/x_hbb_P24_8_row39/AT22-4_m1_t1_bare_r1_t1.webp | 2,213,448 B | SHA-256 e86fe10d6f4279c01d488a236af4c2c387737543608a8601cd3abb0b2be2afa2
+- key r6/marks/inbox/x_hbb_P24_8_row39/AT22-4_m1_t1_bare_r1_t1_key.png | 2,223 B | SHA-256 ba796b11d8faaf334afc1e367918cc1d5482eb5f32f70d401ab1672ecc662878
+- parent r5/clean/AT22-4_m1_t1.webp | 678,308 B | SHA-256 fade2f9aae896a24753f3ec3ec2f88e08a7d46f9db55401d6b76f20adc6b09b2
+- witnesses r5/clean/AT22-4_m3_t2.webp | 623,084 B | SHA-256 d0636d05c4d39bf0c51b13abf0604f76b017788217eb6d8b371c44c702c26976
+  and r5/clean/AT22-4_m3_t1.webp | 635,130 B | SHA-256 7821e6a60564a171503ed6cf9e954c266829ad7dcaf232f27d7906fb846e72e2
+- masks r6/marks/inbox/x_hba_P24_13_row39/AT22-4_m1_t1_<kind>_r1.png, the same five kinds
+MEASURED by root's own read of the decoded takes (yours is the read that counts for the bins; count again): on both, 0 px changed outside paint_fp_r1, on body_matte_r1, on unresolved_r1 and on unsupported_floor_r1, 0 key px outside the footprint and 0 key px changed. Row 38: 64,086 px changed inside the footprint, key 10 px in 1 piece, 21 footprint px equal to the parent and not on the key. Row 39: 50,166 px changed inside, key 810 px in 18 pieces, 25 footprint px equal to the parent and not on the key.
+
+Keep your read your own: write your controls and your counts for lines a., b. and c. before you open anything else in the two painters' folders (their records, tables and close-look pictures in r6/marks/inbox/x_ldb_P24_10_row38/ and r6/marks/inbox/x_hbb_P24_8_row39/). Open them after that, say when, and name every figure of theirs that your count does not meet.
+
+The four lines stand as PAB81 has them but for these changes:
+a. The key is <stem>_bare_r1_t1_key.png: white is a footprint px left as the parent has it. Add: key px outside the footprint and key px changed in the take (0 each is the rule), the key's pieces with their boxes, and how many key px are old mark.
+b. Proved again on each of these two parents. Three places hold old mark on purpose and are counted apart, not as a fault of the take: the old mark under unsupported_floor_r1, the old mark under unresolved_r1 (together 10,563 px on row 38 and 38,368 px on row 39 by root's count), and the key px.
+c. As it stands. There is no join of two moments on row 38. On row 39 the painter laid px from two witnesses; after your own counts, take from his source table which px came from which, and measure the step across that join. Around each piece of a key, the step between the px left as the parent has them and the painted px beside them; along the laid px that touch old mark kept outside the footprint, the same.
+d. As it stands. The witnesses are other moments of the same attack, so look for a thing carried over from them. And read each parent at 400% along the body's edge inside the footprint: name every laid px on which the parent shows body, its skin or its outline, with box and px.
+Bin a., b. and d. by definition 02; c. is measured and not judged. "A test is proved before it judges" (Project Planner's direction).
+
+Hand in JOB 2 under r6/marks/out/pab85/ad/: PAB85-ROW38.md and its tsv, PAB85-ROW39.md and its tsv, the crops (each under a unique name that says its still and its native box), the runners and SHA256SUMS; under 900,000 B in all. By 3:10 PM MT, Wed Dec 2.
+
+For both jobs: MEASURED, STATED and UNKNOWN kept apart; the clock (America/Boise) and the free bytes on / and /dev/shm at your start and end; sizes and SHA-256 of your files in each mail. Write nothing under /dev/shm.
+Nothing is written outside r6/marks/out/pab85/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 1:32:02 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 11007 characters]

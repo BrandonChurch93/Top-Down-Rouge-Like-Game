@@ -1,0 +1,10 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:26 PM MST" (the reminder that came with it); saved by root, clock read 3:26:33 PM MT, Wed Dec 2 2026]
+PCD61 JOB 2 HAND-IN, 15:26:01 MST, r6/marks/out/pcd61/. One exact independent-check draft each: row 23 LDA/HBA (7 initial + 3 withheld records); 28 HBA/KBA (6 + 3); 26 KBA (6 + 4). Each candidate already held four exact witnesses at their recorded prior issue/return; files named with bytes/hash, reverify current custody. Lock independent a/b/c before releasing maker records. PAB61 D8 audited only cited text for the five exact stills, including a quoted HBB 140-px m3 site record, not direct RGB or mask work; no recommendation. Manifest 6/6 verified.
+SHA256SUMS-JOB2 505 B 776d464d7e8cecdc100c931a0c658eda11feca993b255d85b1f5b7c881afecfd
+CHECK-ORDER-23.txt 10957 B 4b6f91e1a260421bf32c59d3c550a3e73b03a70c5c47b4e42066907d0f9d6096
+CHECK-ORDER-28.txt 10661 B 05c3b4796604d8b076e9a09d546c267b9013380218fa057af26062c227e22f3a
+CHECK-ORDER-26.txt 10751 B 95ebf8dee8a4558e45020a193ee87f26855b04f7b48ac21589995d97842a36e3
+PAINTER-AB-AUDIT-FACTS.md 4045 B 02a120a2165e579a45dd8d0f75cf28a01906a19f6846b7104fe8cf40c4e00fcf
+CHECK-HANDS-7.tsv 14286 B cb4fb9c61d6d09bd83081020b3e77f9d6f8695e0ff003123d45829e60a4666bf
+job2.py 13660 B 00b10cca0dfa28a2dbc63d7b021b913dd1c99253de7121bdbe54e7c911e3d698
+[no attachments]

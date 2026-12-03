@@ -1,0 +1,124 @@
+inputs	P AT4-3_m1_t1.webp	648052 B sha256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9 (VP8 )	MEASURED
+inputs	T1 AT4-3_m1_t1_bare_r1_t1.webp	2238200 B sha256 208dbeedede8088ac000a6341e93ca00465d49b1e52e1086c81bff5038445819 (VP8L)	MEASURED
+inputs	T2 AT4-3_m1_t1_bare_r2_t2.webp	2238172 B sha256 26de1a5bffe7d9064a1c1b9d42e64d1e9662aea30eb5548cf5aa5e4f3155240c (VP8L)	MEASURED
+inputs	T3 AT4-3_m1_t1_bare_r3_t1.webp	2237452 B sha256 8545c2f888fbcbccd7b4d08e8847ec888fbfdfa858445b71bc4f42371cf1a281 (VP8L)	MEASURED
+inputs	R AT4-3_m1_t1_gen_t1.png	3217450 B sha256 1c8cc4cbf05d7da1a1c6d2d7ca20e9f7a5da07b81490ee31bbca7901becea4fb (IHDR)	MEASURED
+inputs	M7 AT96-3_m7_t1.webp	539526 B sha256 14785da26b527f8703e1a38585e41f870ae5a643086e2cdedfaa487ed3c765fb (VP8 )	MEASURED
+inputs	K7 AT4-3_m1_t1_from_m7_key_r2_t2.png	2037 B sha256 5d92aa7e9254c02e14b42e6120b8a06c492b8bbf8d46449d0e752de492f7851e (IHDR)	MEASURED
+inputs	KC AT4-3_m1_t1_from_call_key_r3.png	1738 B sha256 bc3ec16bb63effd6e07990413827711411c7f323760ba45e48f9e4af6789d076 (IHDR)	MEASURED
+inputs	KL AT4-3_m1_t1_left_key_r3.png	1680 B sha256 82cb4f93c09635cad25ada38d699564eaf515271553227e8a6c0912aa874d411 (IHDR)	MEASURED
+inputs	FAR AT4-3_m1_t1_paint_fp_far_r2.png	1931 B sha256 8a8f893cdf25ad12c692188fe88a2724eb956c2456282b00a153f4225bd2e1fd (IHDR)	MEASURED
+inputs	REST AT4-3_m1_t1_paint_fp_rest_r2.png	1728 B sha256 b5dc4cdcf62c93daa1fe7cef05b0635695e85e7498420623a70b837a9a853f6e (IHDR)	MEASURED
+inputs	body_matte AT4-3_m1_t1_body_matte_r1.png	3055 B sha256 db1c2763943d82f4153749b0880897129a92975362c999481465b85942a8eecf (PNG)	MEASURED
+inputs	old_mark AT4-3_m1_t1_old_mark_r1.png	2185 B sha256 00235712811051f30f07834a3c04085ad73ddec0266c9c44e5115ddd463172ce (PNG)	MEASURED
+inputs	paint_fp AT4-3_m1_t1_paint_fp_r1.png	2157 B sha256 97c7fb3f4971d085614eeb537bb763a0c9a6fd09b3709e3443f1aaf453e48188 (PNG)	MEASURED
+inputs	unresolved AT4-3_m1_t1_unresolved_r1.png	1795 B sha256 0f7b9ebc4e0dcedc59d2e835f452512e0c85747713340b69dd666e4893b5b0b8 (PNG)	MEASURED
+inputs	unsupported_floor AT4-3_m1_t1_unsupported_floor_r1.png	1957 B sha256 faa2c5142ac2e1f8dc21ea99439312b97c2cd626e620414689c825ace2a2e3f8 (PNG)	MEASURED
+inputs	grid and modes	all 1672x941; masks and keys binary 0/255; modes {'K7': 'L', 'KC': 'L', 'KL': 'L', 'FAR': 'L', 'REST': 'L', 'body_matte': 'L', 'old_mark': 'L', 'paint_fp': 'L', 'unresolved': 'L', 'unsupported_floor': 'L'}	MEASURED
+masks	FAR	7493 px, box [342,437,1382,480)	MEASURED
+masks	REST	368 px, box [340,456,370,480)	MEASURED
+masks	K7	7464 px, box [349,437,1382,480)	MEASURED
+masks	KC	340 px, box [340,458,370,480)	MEASURED
+masks	KL	57 px, box [342,439,361,480)	MEASURED
+masks	body_matte	36882 px, box [80,344,362,557)	MEASURED
+masks	old_mark	25692 px, box [340,439,1374,478)	MEASURED
+masks	paint_fp	34492 px, box [355,431,1202,486)	MEASURED
+masks	unresolved	182 px, box [322,439,361,506)	MEASURED
+masks	unsupported_floor	7881 px, box [340,437,1382,480)	MEASURED
+masks	FAR&REST, FAR&body, REST&body, FAR&unresolved, REST&unresolved, FAR&fp_r1, REST&fp_r1, FAR&UF, REST&UF	0, 0, 0, 0, 0, 0, 0, 7493, 368	MEASURED
+masks	old mark in FAR / in REST	4290 / 182	MEASURED
+keys	shared px between keys (K7&KC, K7&KL, KC&KL)	{'K7_KC': 0, 'K7_KL': 0, 'KC_KL': 0}	MEASURED
+keys	union of keys vs FAR|REST: in union not in masks / in masks not in union	0 / 0	MEASURED
+keys	K7 in FAR / in REST; KC in FAR / in REST; KL in FAR / in REST	7464 / 0; 0 / 340; 29 / 28	MEASURED
+keys	K7 equals FAR px for px / KC|KL equals REST px for px	False / False	MEASURED
+keys	the three keys split the two masks with nothing shared and nothing missing	yes	MEASURED
+keys	K7: third file = m7 + one offset per channel	offset R,G,B [-3, -6, -4] found as the mode of third file - source on the key px; 827 of 7464 px equal source + offset at shift (0,0); off: 6637 px in 5 places; [1185,437,1263,479) 2785; [1308,437,1382,479) 2703; [1275,437,1299,478) 914; [349,438,361,458) 169; [370,476,394,480) 66	MEASURED
+keys	K7: third file = m7 + one offset per channel: off px values (x, y, third file, source, source clipped + offset)	[(1228, 437, [109, 90, 67], [112, 96, 72], [109, 90, 68]), (1229, 437, [110, 90, 70], [113, 96, 75], [110, 90, 71]), (1230, 437, [111, 92, 71], [114, 98, 76], [111, 92, 72]), (1231, 437, [113, 93, 72], [116, 99, 77], [113, 93, 73]), (1232, 437, [109, 89, 71], [112, 95, 76], [109, 89, 72]), (1233, 437, [108, 89, 73], [111, 95, 78], [108, 89, 74])]	MEASURED
+keys	KC: third file = raw call take + one offset per channel (nearest px: the call is on the same grid, shift (0,0))	offset R,G,B [-1, -4, -3] found as the mode of third file - source on the key px; 338 of 340 px equal source + offset at shift (0,0); off: 2 px in 2 places; [346,463,347,464) 1; [345,465,346,466) 1	MEASURED
+keys	KC: third file = raw call take + one offset per channel (nearest px: the call is on the same grid, shift (0,0)): off px values (x, y, third file, source, source clipped + offset)	[(346, 463, [3, 0, 0], [4, 3, 3], [3, 0, 0]), (345, 465, [2, 0, 0], [3, 2, 2], [2, 0, 0])]	MEASURED
+keys	KL: px equal to the first-pass take	57 of 57	MEASURED
+register m7	anchors (96 px patch x,y: best dx, dy, mean |gray diff|, next best), floor 40+ px from masks, marks and poses	[((320, 20), 0, 0, 13.07, 13.89), ((470, 20), 0, 0, 10.46, 10.78), ((320, 170), 0, 0, 12.93, 13.97), ((470, 170), 0, 0, 11.61, 11.79), ((770, 170), 0, 0, 11.7, 12.35), ((1370, 170), 0, 0, 11.21, 12.31), ((1520, 320), 0, 0, 12.08, 13.23), ((1520, 470), 0, 0, 12.29, 14.12), ((770, 620), 0, 0, 11.07, 11.31), ((920, 620), 0, 0, 11.02, 11.35), ((1370, 620), 0, 0, 10.42, 11.07), ((770, 770), 0, 0, 11.59, 12.19), ((920, 770), 0, 0, 12.6, 13.33), ((1070, 770), 0, 0, 11.6, 12.35)]	MEASURED
+register m7	translation / anchors / largest residual px / quiet-floor mean |RGB diff| after sigma-25 blur (0-255) on px	0,0 / 14 / 0 / [6.7, 8.06, 6.79] on 1240395 -> registered (definition 03)	MEASURED
+register m7	pose locator (sigma-3 dE76 to parent > 15) px / box; px of it inside FAR|REST	73274 [20,0,1634,941); 4048	MEASURED
+register m7	exactly equal to the parent: share of quiet floor	0.0016	MEASURED
+register raw call take	anchors (96 px patch x,y: best dx, dy, mean |gray diff|, next best), floor 40+ px from masks, marks and poses	[((20, 20), 0, 0, 7.65, 10.67), ((320, 20), 0, 0, 8.26, 9.78), ((470, 20), 0, 0, 6.1, 6.84), ((620, 20), 0, 0, 8.03, 9.29), ((920, 20), 0, 0, 9.35, 12.4), ((1370, 20), 0, 0, 9.35, 14.59), ((20, 170), 0, 0, 7.53, 10.31), ((320, 170), 0, 0, 9.07, 10.43), ((470, 170), 0, 0, 7.84, 8.53), ((770, 170), 0, 0, 8.31, 9.47), ((920, 170), 0, 0, 8.75, 9.57), ((1070, 170), 0, 0, 9.01, 10.67), ((1220, 170), 0, 0, 7.42, 8.28), ((1370, 170), 0, 0, 8.17, 10.64), ((1520, 170), 0, 0, 7.27, 9.88), ((1520, 320), 0, 0, 8.94, 10.95), ((1520, 470), 0, 0, 9.27, 11.64), ((20, 620), 0, 0, 10.89, 15.73), ((170, 620), 0, 0, 8.52, 9.66), ((320, 620), 0, 0, 8.53, 9.66), ((770, 620), 0, 0, 8.2, 8.64), ((920, 620), 0, 0, 8.38, 9.19), ((1070, 620), 0, 0, 8.29, 9.5), ((1220, 620), 0, 0, 9.91, 12.19), ((1370, 620), 0, 0, 6.54, 7.81), ((20, 770), 0, 0, 7.98, 10.46), ((470, 770), 0, 0, 8.62, 10.09), ((620, 770), 0, 0, 8.92, 9.35), ((770, 770), 0, 0, 8.3, 9.31), ((920, 770), 0, 0, 9.84, 10.64), ((1070, 770), 0, 0, 8.34, 10.34), ((1220, 770), 0, 0, 7.91, 10.61)]	MEASURED
+register raw call take	translation / anchors / largest residual px / quiet-floor mean |RGB diff| after sigma-25 blur (0-255) on px	0,0 / 32 / 0 / [2.04, 2.84, 1.7] on 1369923 -> registered (definition 03)	MEASURED
+register raw call take	pose locator (sigma-3 dE76 to parent > 15) px / box; px of it inside FAR|REST	29078 [106,0,1615,895); 4165	MEASURED
+register raw call take	exactly equal to the parent: share of quiet floor	0.0007	MEASURED
+a proof	one px planted on a first-pass copy at {'no mask': (1394, 297), 'body': (338, 424), 'unresolved, not in masks': (347, 456), 'fp_r1 outside REST': (827, 451), 'FAR': (1208, 452), 'REST': (353, 467)}; must read outside 4, body 1, unresolved 1, fp_r1 outside REST 1, FAR 1, REST 1	{'outside': 4, 'body': 1, 'unres': 1, 'f1_not_rest': 1, 'far': 1, 'rest': 1} proved	MEASURED
+a	third file vs first-pass take: changed px outside FAR|REST (rule 0)	0	MEASURED
+a	changed px on body_matte_r1 / on unresolved_r1 / on paint_fp_r1 outside REST (rule 0 each)	0 / 0 / 0	MEASURED
+a	FAR: changed / equal	7464 / 29 of 7493	MEASURED
+a	REST: changed / equal	340 / 28 of 368	MEASURED
+a	equal px places: FAR / REST	29 px in 2 places; [342,451,348,458) 28; [350,439,351,440) 1 / 28 px in 3 places; [342,456,346,464) 26; [360,479,361,480) 1; [353,479,354,480) 1	MEASURED
+a	third file vs second file: changed px outside REST (rule 0) / inside REST	0 / 340	MEASURED
+a	second file vs first-pass take: changed outside FAR / inside FAR (for the record)	0 / 7464	MEASURED
+a bin	definition 02	passed	MEASURED
+b proof	lane colour (a* >= 22, b* < a* - 2, runs of 4+ px): must-fail on old_mark of this parent; must-pass on clean floor near the window (134072 px)	old mark 16839 of 25692; clean 0; frame clean 0 of 1423719: proved	MEASURED
+b proof	white stroke (L* >= 70, a* >= 6, |b*| <= 8, runs of 4+): must-fail on old_mark of this parent; must-pass on clean floor near the window (134072 px)	old mark 1166 of 25692; clean 0; frame clean 149 of 1423719: proved	MEASURED
+b proof	white tint (62 <= L* < 70, a* >= 6, |b*| <= 8, runs of 4+): must-fail on old_mark of this parent; must-pass on clean floor near the window (134072 px)	old mark 1140 of 25692; clean 0; frame clean 79 of 1423719: proved	MEASURED
+b	lane colour, FAR: third-file hits / first-pass hits / parent hits / of px	0 / 2287 / 2288 / 7493	MEASURED
+b	lane colour, REST, laid from the call: third-file hits / first-pass hits / parent hits / of px	0 / 120 / 120 / 340	MEASURED
+b	lane colour, REST, left: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 28	MEASURED
+b	lane colour, 12 px ring, no mask: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 5907	MEASURED
+b	lane colour, 12 px ring, fp_r1 (first-pass paint): third-file hits / first-pass hits / parent hits / of px	0 / 0 / 579 / 1370	MEASURED
+b	lane colour, 12 px ring, body: third-file hits / first-pass hits / parent hits / of px	10 / 10 / 10 / 798	MEASURED
+b places	lane colour, 12 px ring, body	10 px in 1 places; [343,432,346,438) 10	MEASURED
+b	lane colour, 12 px ring, unresolved: third-file hits / first-pass hits / parent hits / of px	0 / 2 / 2 / 147	MEASURED
+b	lane colour, 12 px ring, UF not in masks: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 0	MEASURED
+b	white stroke, FAR: third-file hits / first-pass hits / parent hits / of px	0 / 11 / 11 / 7493	MEASURED
+b	white stroke, REST, laid from the call: third-file hits / first-pass hits / parent hits / of px	0 / 18 / 18 / 340	MEASURED
+b	white stroke, REST, left: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 28	MEASURED
+b	white stroke, 12 px ring, no mask: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 5907	MEASURED
+b	white stroke, 12 px ring, fp_r1 (first-pass paint): third-file hits / first-pass hits / parent hits / of px	0 / 0 / 31 / 1370	MEASURED
+b	white stroke, 12 px ring, body: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 798	MEASURED
+b	white stroke, 12 px ring, unresolved: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 147	MEASURED
+b	white stroke, 12 px ring, UF not in masks: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 0	MEASURED
+b	white tint, FAR: third-file hits / first-pass hits / parent hits / of px	0 / 259 / 259 / 7493	MEASURED
+b	white tint, REST, laid from the call: third-file hits / first-pass hits / parent hits / of px	0 / 6 / 6 / 340	MEASURED
+b	white tint, REST, left: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 28	MEASURED
+b	white tint, 12 px ring, no mask: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 5907	MEASURED
+b	white tint, 12 px ring, fp_r1 (first-pass paint): third-file hits / first-pass hits / parent hits / of px	0 / 0 / 53 / 1370	MEASURED
+b	white tint, 12 px ring, body: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 798	MEASURED
+b	white tint, 12 px ring, unresolved: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 147	MEASURED
+b	white tint, 12 px ring, UF not in masks: third-file hits / first-pass hits / parent hits / of px	0 / 0 / 0 / 0	MEASURED
+b bin	lane colour (definition 02; REST left px counted apart)	passed	MEASURED
+b bin	white stroke (definition 02; REST left px counted apart)	passed	MEASURED
+b bin	white tint (definition 02; REST left px counted apart)	passed	MEASURED
+c	yardsticks: laid shape moved onto parent floor clean of body, unresolved, fp_r1, UF, old mark and masks (16 px ring too)	25237 clean offsets; used [(16, 75), (4, -89)]	MEASURED
+c	L* step (sigma-1, 4 px bands, laid side minus other side; body and unresolved left out), laid vs no-mask floor, third file: (step, in px, out px); mean RGB in / out	(0.71, 1737, 1807); ([86.3, 73.1, 53.9], [84.7, 70.0, 53.5])	MEASURED
+c	yardstick 1 (dx +16 dy +75), same shape on untouched parent floor, laid vs no-mask floor	(-2.23, 2149, 2475)	MEASURED
+c	yardstick 2 (dx +4 dy -89), same shape on untouched parent floor, laid vs no-mask floor	(0.52, 2149, 2475)	MEASURED
+c	L* step (sigma-1, 4 px bands, laid side minus other side; body and unresolved left out), laid vs first-pass paint (fp_r1 outside REST), third file: (step, in px, out px); mean RGB in / out	(-1.35, 405, 436); ([83.6, 68.6, 48.0], [87.4, 71.8, 48.6])	MEASURED
+c	yardstick 1 (dx +16 dy +75), same shape on untouched parent floor, laid vs first-pass paint (fp_r1 outside REST)	(-2.23, 2149, 2475)	MEASURED
+c	yardstick 2 (dx +4 dy -89), same shape on untouched parent floor, laid vs first-pass paint (fp_r1 outside REST)	(0.52, 2149, 2475)	MEASURED
+c	L* step (sigma-1, 4 px bands, laid side minus other side; body and unresolved left out), laid vs unresolved-adjacent floor (UF in unresolved), third file: (step, in px, out px); mean RGB in / out	(None, 63, 0); ([60.0, 48.0, 36.2], None)	MEASURED
+c	yardstick 1 (dx +16 dy +75), same shape on untouched parent floor, laid vs unresolved-adjacent floor (UF in unresolved)	(-2.23, 2149, 2475)	MEASURED
+c	yardstick 2 (dx +4 dy -89), same shape on untouched parent floor, laid vs unresolved-adjacent floor (UF in unresolved)	(0.52, 2149, 2475)	MEASURED
+c	L* step (sigma-1, 4 px bands, laid side minus other side; body and unresolved left out), m7 px vs call px (join), third file: (step, in px, out px); mean RGB in / out	(0.21, 42, 40); ([76.8, 62.1, 44.0], [74.8, 61.3, 39.6])	MEASURED
+c	yardstick 1 (dx +16 dy +75), same shape on untouched parent floor, m7 px vs call px (join)	(-3.44, 42, 40)	MEASURED
+c	yardstick 2 (dx +4 dy -89), same shape on untouched parent floor, m7 px vs call px (join)	(2.58, 42, 40)	MEASURED
+c	L* step (sigma-1, 4 px bands, laid side minus other side; body and unresolved left out), laid vs left px, third file: (step, in px, out px); mean RGB in / out	(-9.29, 83, 26); ([68.4, 56.5, 39.4], [115.8, 81.5, 69.2])	MEASURED
+c	yardstick 1 (dx +16 dy +75), same shape on untouched parent floor, laid vs left px	(-0.38, 83, 26)	MEASURED
+c	yardstick 2 (dx +4 dy -89), same shape on untouched parent floor, laid vs left px	(-3.33, 83, 26)	MEASURED
+c	texture high-pass L* std, laid from m7 / its 12 px ring / ratio / px, third file	(4.476, 5.264, 0.85, 7464)	MEASURED
+c	yardstick 1 texture, laid from m7 shape moved	(5.7, 6.128, 0.93, 7464)	MEASURED
+c	yardstick 2 texture, laid from m7 shape moved	(7.824, 7.085, 1.104, 7464)	MEASURED
+c	texture high-pass L* std, laid from the call / its 12 px ring / ratio / px, third file	(3.886, 6.971, 0.557, 340)	MEASURED
+c	yardstick 1 texture, laid from the call shape moved	(6.241, 7.009, 0.89, 340)	MEASURED
+c	yardstick 2 texture, laid from the call shape moved	(5.02, 4.852, 1.035, 340)	MEASURED
+c bin	no step or texture test here has a proved must-fail and must-pass: measured, not judged; the look goes to blind seats	not judged	MEASURED
+d proof	plants in the laid px (copy of the third file): (novel px, dark px, planted px)	{'yellow': (36, 0, 36), 'blue': (25, 0, 25), 'body patch': (27, 0, 64), 'cast shadow': (0, 191, 360)}	MEASURED
+d proof	must-pass on the two yardstick places: (novel, dark, px)	[(0, 0, 7804), (0, 0, 7804)]	MEASURED
+d proof	novel-colour reader (dE76 > 15 from every parent ring-floor colour, runs of 4+)	proved	MEASURED
+d proof	dark-patch reader (sigma-4 L* < ring floor 0.5 percentile - 3 = 21.11, runs of 25+)	proved	MEASURED
+d	laid px with a colour the parent ring floor does not show: m7 part / call part	0 px in 0 places; - / 0 px in 0 places; -	MEASURED
+d	laid dark patches	0 px in 0 places; -	MEASURED
+d proof	body locator (parent colour 5+ dE76 nearer a body colour than any ring-floor colour): must-fail on body px 1-3 px inside the matte edge within 30 px of the masks / must-pass on the yardsticks	61 of 503 / [8, 0]: NOT proved	MEASURED
+d	mask px within 8 px of body_matte_r1: FAR / REST-call / REST-left	141 px in 3 places; [349,438,358,458) 112; [342,451,348,458) 28; [350,439,351,440) 1 / 196 px in 2 places; [340,460,368,480) 195; [348,458,349,459) 1 / 57 px in 4 places; [342,451,348,464) 54; [360,479,361,480) 1; [353,479,354,480) 1; [350,439,351,440) 1	MEASURED
+d	laid or left px where the parent reads body-like (locator): FAR / REST-call / REST-left	1606 px in 42 places; [1186,449,1371,468) 1163; [1193,452,1260,457) 145; [1230,456,1254,461) 69; [349,448,360,458) 63; [1249,466,1265,468) 20; [1232,448,1248,451) 19; [1264,449,1273,451) 15; [1210,466,1220,468) 12 / 96 px in 1 places; [346,458,359,468) 96 / 1 px in 1 places; [344,458,345,459) 1	MEASURED
+d	of the body-like px: old mark px (the mark colour, not body) / not old mark	1702 / 1	MEASURED
+d bin	definition 02	passed	MEASURED
+crops	files	['PAB82-ROW32-AT4-3_m1_t1_bare_r3_t1-body-edge-parent-third-400pct-native-334-432-374-486.png', 'PAB82-ROW32-AT4-3_m1_t1_bare_r3_t1-far-end-parent-first-third-200pct-native-1167-429-1390-488.png', 'PAB82-ROW32-AT4-3_m1_t1_bare_r3_t1-call-px-1-parent-first-third-400pct-native-330-448-380-490.png']	MEASURED
+disk	free bytes on / at end of run	1462784000	MEASURED
+clock	start / end	Wed Dec  2 12:07:51 MST 2026 / Wed Dec  2 12:08:04 MST 2026	MEASURED

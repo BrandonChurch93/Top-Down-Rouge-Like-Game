@@ -1,0 +1,46 @@
+PAB82 | root to painter_ab | Written 12:00:42 PM MT, Wed Dec 2 2026
+Receipt first: answer "PAB82 received" at priority high.
+
+Round 6 (Phase 24, the removal of the old ground marks), not kit work. Root's working picks, not approvals; nothing here is Brandon's rule. Project Planner's words (his, not Brandon's): "A test is proved before it judges". Three bins: passed, fault, not judged.
+
+PAB81 is in and filed: the files your three mails name match by bytes and SHA-256 (MEASURED by root).
+
+The work now: the later pass of the same stills. Since your read, each first-pass painter has added two files. The second file lays the far end of the old lane from a Round 6 moment of the same strip, AT96-3_m7_t1, on the px of a new mask, paint_fp_far_r2. The third file lays, on top of it, the px that no picture witnesses (mask paint_fp_rest_r2) from one generator call that was given the parent alone. How root made the two masks is in r6/marks/out/root_masks/farend_r2/RULE.txt, which you may read. By root's pick 448 the hand that took a. to d. on the first pass may take them on the later pass.
+
+Take lines a. to d. of PAB81 on the third file of rows 33 and 34, with definitions 02 (the bins) and 03 (register and support) of r6/marks/briefs/dec01_p24/CHECK-DEFINITIONS-S.txt (8,167 B, SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071) as you used them there. The four lines stand as PAB81 has them but for these changes:
+a. The picture compared against is the first-pass take. Allowed px: the two new masks. Count px changed outside them (0 is the rule), on body_matte_r1, on unresolved_r1, and on paint_fp_r1 outside the rest mask; px changed and px equal inside each mask. The third file against the second file: changes only inside the rest mask. The three keys (laid from m7, laid from the call, left as it was) must split the two masks with nothing shared and nothing missing; say what you measure. Check each key against the px: px keyed from m7 equal m7 at shift (0,0) plus one offset for each channel (find it); px keyed from the call equal the raw call take at the nearest px plus one offset for each channel (find it); px keyed as left equal the first-pass take.
+b. Your lane, stroke and tint detectors, proved again on each parent: hits on the third file inside the far mask, inside the rest mask (px laid from the call and px left counted apart), and on px in no mask within 12 px outside the two masks.
+c. As before, at the edges of the laid px, with your yardsticks; binned only if the test is proved.
+d. As before on the laid px, and one thing more: m7 and the call take are generator pictures, so read the laid px for anything that is not floor (a toe, a shadow, a cue, a mark), and read the parent at 400% along the body's edge inside both masks: name every laid px on which the parent shows body, its skin or its outline (box and px).
+Definition 03: m7 and the raw call take, each registered to the parent on unchanged floor, with its proof.
+
+Files, each bound by root just now:
+Row 33, AT4-3_m2_t1:
+- first-pass take: r6/marks/inbox/x_hbb_P24_6_row33/AT4-3_m2_t1_bare_r1_t1.webp | 2,132,902 B | SHA-256 8ae7c34e4e1e15edca334caabcacd383fc12ac346227d1a3630a11c240b250cf
+- second file (far end laid from m7): r6/marks/inbox/x_hbb_P24_7_row33_partA/AT4-3_m2_t1_bare_r2_t1.webp | 2,132,862 B | SHA-256 3b32162d59bac847d23e3db75a96dbb60e18feedb5e932c461cf117e554e4f20
+- third file (the rest laid from one generator call): r6/marks/inbox/x_hbb_P24_7_row33_partB/AT4-3_m2_t1_bare_r3_t1.webp | 2,132,618 B | SHA-256 ec128bdba045dba0538db3381aae03c652295565e6f062da73a0af7fb9310e32
+- the raw call take, as it came: r6/marks/inbox/x_hbb_P24_7_row33_partB/AT4-3_m2_t1_call1_raw.png | 3,038,726 B | SHA-256 867ebe9d7a3a819ef3eddf51019e7747fe430c567551d64b2c66ce54587ce5ec
+- keys: r6/marks/inbox/x_hbb_P24_7_row33_partA/AT4-3_m2_t1_from_m7_key_r2.png | 1,929 B | SHA-256 5d075d9832b304f8adcd6a8f3416428d4b5c3eea5006a20fa3dbff129eee5571
+  r6/marks/inbox/x_hbb_P24_7_row33_partB/AT4-3_m2_t1_from_call_key_r3.png | 1,815 B | SHA-256 431ecd280b66a83ef3480abf9c87c1a2c39faeb7deda7bd147abe0c14bcfe367
+  r6/marks/inbox/x_hbb_P24_7_row33_partB/AT4-3_m2_t1_left_key_r3.png | 1,707 B | SHA-256 e4d5fa10ac603f306601820b9be20d96202578135884d002b93c686dcf247e51
+- masks: r6/marks/out/root_masks/farend_r2/AT4-3_m2_t1_paint_fp_far_r2.png | 1,929 B | SHA-256 5d075d9832b304f8adcd6a8f3416428d4b5c3eea5006a20fa3dbff129eee5571
+  r6/marks/out/root_masks/farend_r2/AT4-3_m2_t1_paint_fp_rest_r2.png | 1,829 B | SHA-256 f6a4f529655fe88a403f7428ba514879b6e75cc17aa892bcc797671f298ff72e
+Row 34, AT4-3_m3_t1:
+- first-pass take: r6/marks/inbox/x_kbb_P24_12_row34/AT4-3_m3_t1_bare_r1_t1.webp | 2,056,046 B | SHA-256 9e3f89d879456f371bfa95893dec27551a4d531eeb9dc41ab4f7d9630afd0172
+- second file (far end laid from m7): r6/marks/inbox/x_kbb_P24_13_row34_partA/AT4-3_m3_t1_bare_r2_t1.webp | 2,056,522 B | SHA-256 31b30ca30260ef68628813cee6d888ffb874486af088f31b6e370264ba567d3a
+- third file (the rest laid from one generator call): r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_bare_r3_t1.webp | 2,056,714 B | SHA-256 5a15d7d918a4d66db71f8a220a2499eb37cc7e2974ad0d470db20fbcd47aa18d
+- the raw call take, as it came: r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_call_r3_take1_raw.png | 2,924,725 B | SHA-256 c57611ecd179e61ea91998379b64e9310c4b0e87c5f378c7a97818d6be858d94
+- keys: r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_from_m7_key_r2.png | 2,052 B | SHA-256 5f65f9a9005e65923cbedc052b8f629e599c9b6f80d48c38bde806304bcc70cd
+  r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_from_call_key_r3.png | 1,764 B | SHA-256 82dcd74d6c9ae9a259092413a53f7221473c467f8e4e5ffcc9545a9af0484829
+  r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_left_key_r3.png | 1,604 B | SHA-256 7fd4659591b3510db3f32431d5f8a8f5bbabff5eaeb39a01eb3f2ae5b5ef4f25
+- masks: r6/marks/out/root_masks/farend_r2/AT4-3_m3_t1_paint_fp_far_r2.png | 1,903 B | SHA-256 249e2fe8ae664f2eb5ff2fb7b6083e7cdaf7f380dd06516b753feda76bbcc0e1
+  r6/marks/out/root_masks/farend_r2/AT4-3_m3_t1_paint_fp_rest_r2.png | 1,732 B | SHA-256 a72bb8d77e8104f86e2fc820d29d3d07a520cee935dd3b1a1d7caa6c95d63649
+- m7: /dev/shm/attach_hbap2414/AT96-3_m7_t1.webp | 539,526 B | SHA-256 14785da26b527f8703e1a38585e41f870ae5a643086e2cdedfaa487ed3c765fb
+The parents and the _r1 masks are those of PAB81.
+
+In the four hand-in folders open the stills, the keys and the raw call takes only: not the painters' notes, sheets or scripts. As in PAB81, open no ROOT-ONLY file, not r6/STATE.md, r6/state/, pcd55/, pcd56/, the two far-end folders of the readers, the painters' mails or root's orders to them, until your hand-in is mailed. Row 32 follows by a later order; its second file is being mended.
+
+Write under r6/marks/out/pab82/: PAB82-ROW33.md and .tsv, PAB82-ROW34.md and .tsv, your crops, the runner and a SHA256SUMS for each row. One mail to root at priority high for each still, with the bins, the counts and the files by bytes and SHA-256. MEASURED, STATED and UNKNOWN kept apart; times in Mountain Time from the clock; free disk on / at the end. Nothing written outside r6/marks/out/pab82/; no Git; nothing addressed to Brandon or to another helper.
+
+Due: row 33 by 12:25 PM MT, Wed Dec 2, row 34 by 12:45 PM MT, Wed Dec 2.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 12:00:42 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 7289 characters]
