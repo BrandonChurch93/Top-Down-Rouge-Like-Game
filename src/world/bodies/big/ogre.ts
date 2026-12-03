@@ -9,7 +9,7 @@ import { even } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
-import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, kitOfLand, landOf, partKeys } from './plan';
+import { bigTimes, bossChargePoseRate, bossMovePoseRate, bossShadowShare, codeMotionOfBig, kitOfLand, landOf, partKeys } from './plan';
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const OGRE_PART: PartName = 'body-la1-siege-breaker-ogre';
@@ -21,17 +21,37 @@ const QUAKE = 'quake';
 const WALL_STUN = 'wallStun';
 const WRONG_FOOT = 'wrongFoot';
 
+/** The Charge's strike: the clip, and the key each of its starts shows where the run's steps repeat. */
+interface ChargeStrike {
+  readonly clip: Clip;
+  readonly keys?: readonly number[];
+}
+
 /**
  * The Charge's strike: its length follows the lane, so the clip is the longest run (the card's length at its
  * pace) and ends where the run ends; a shorter run begins further into it.
- * PICK (the card, l.30: "2: travel pose, a charging run ...; impact pose, the leading club end at the lane's
- * front 1 L as the damage starts"; no line times the two): the impact pose shows while the run covers its last
- * leading edge (`boss_leading_edge_L` at the Charge's pace), the travel pose before it. To undo: `even(2, run)`.
+ * PICK (the card, l.31: "2: travel pose, a charging run ...; impact pose, the leading club end at the lane's
+ * front 1 L as the damage starts"; no line times the two): the impact pose, the part's last strike key, shows
+ * while the run covers its last leading edge (`boss_leading_edge_L` at the Charge's pace), the travel before it.
+ * PICK (the same line names one travel pose; held for the whole lane the Ogre slides, the fault the lead named on
+ * Dec 3, 2026, 4:34 AM MT): where the part holds more than two strike keys, the keys before the last are the steps
+ * of the run (the clip table's row Move: near step, rise, far step, drop) and loop at `poseRate` poses a second
+ * until the impact. To undo: a part with two strike keys shows the one travel pose again.
  */
-function chargeStrike(keys: number, lengthL: number, paceLs: number, edgeL: number): Clip {
+function chargeStrike(keys: number, lengthL: number, paceLs: number, edgeL: number, poseRate: number): ChargeStrike {
   const run = Math.max(1, ticksOf(lengthL / paceLs));
-  if (keys !== 2) return even(keys, run);
-  return { name: 'strike', starts: [0, Math.max(0, run - ticksOf(edgeL / paceLs))], ticks: run, loop: false };
+  if (keys < 2) return { clip: even(keys, run) };
+  const impact = Math.max(0, run - ticksOf(edgeL / paceLs));
+  if (keys === 2) return { clip: { name: 'strike', starts: [0, impact], ticks: run, loop: false } };
+  const step = stepHz() / poseRate, steps = keys - 1;
+  const starts: number[] = [], shown: number[] = [];
+  for (let k = 0; k * step < impact; k++) {
+    starts.push(k * step);
+    shown.push(k % steps);
+  }
+  starts.push(impact);
+  shown.push(keys - 1);
+  return { clip: { name: 'strike', starts, ticks: run, loop: false }, keys: shown };
 }
 
 /**
@@ -54,9 +74,11 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
   const keys = partKeys(part), id = keys.look;
   const kit = kitOfLand(landOf(id)), times = bigTimes(landOf(id)), b = kit.breaker;
   const n = (clip: string) => need(keys.clips, clip, part);
+  const run = chargeStrike(n('charge-strike'), b.charge.lengthL, b.charge.paceLs, kit.leadingEdgeL, bossChargePoseRate());
   const charge: BigAttack = {
     ...cardAttack(CHARGE, 'charge', b.charge, n, times),
-    strike: chargeStrike(n('charge-strike'), b.charge.lengthL, b.charge.paceLs, kit.leadingEdgeL),
+    strike: run.clip,
+    strikeKeys: run.keys,
   };
   const clips: BigClips = {
     entry: even(n('entry'), n('entry') * times.entryKey),

@@ -246,6 +246,86 @@ P["t3_wallstun"] = make3(2,
     "figure 1, the same length and thickness. The whole long club stands on its fat head on the ground beside his leading foot, "
     "reaching as high as his chest, held up by one limp hand resting on the top of its haft; the other arm hangs slack.")
 
+# Round 4, the Charge's run (the lead's word of Dec 3, 2026, 4:34 AM MT: the Charge's slide first). Take 1 gave one travel
+# pose, held for as long as the lane: he slides. What it lacked: the steps of a run. The travel pose itself is passed in
+# as image 3 for everything above the belt, and the legs are asked boot by boot, as the walk's were; the four keys are
+# the Move row's own (game-plan/ENEMIES-behaviours.md l.624: "near step, rise, far step, drop"). A wider sheet, so that
+# five wide figures are not small.
+WHO_RUN = WHO + (" Image 3 is this same character already painted in his charging run, the club levelled like a ram in both hands "
+                 "with its fat head leading: it shows his carriage in the charge and how long and thick the club is when it is "
+                 "levelled.")
+
+
+def make_run(n, poses, extra=""):
+    wide = sheet(n).replace("(3:2)", "(16:9)")
+    assert wide != sheet(n)
+    return "\n\n".join([WHO_RUN, wide + (" " + extra if extra else ""), "The figures, left to right:\n" + FIRST + "\n" + poses, GEAR])
+
+
+P["t2_chargestrike"] = make_run(5,
+    "Figures 2 to 5 are the four keys of one stride of his charging run toward the right, in order, a loop. From the belt up all "
+    "four are exactly image 3, unchanged from figure to figure: the body pitched far forward, the head low behind the club, the "
+    "club levelled like a ram at belly height in both hands with its fat iron-capped head leading at the very front of the "
+    "figure, the chains flying back behind his shoulders, the loincloth streaming back to the left. The club is level and at the "
+    "same height and the same length in all four. Only the legs differ.\n"
+    "2. Near step: the leg on the viewer's side lands in front: its big boot planted far out to the right, heel first, the knee "
+    "bent to take the weight; the far-side leg is stretched far back to the left, its boot just leaving the ground, toe down.\n"
+    "3. Rise: he drives up off the leg of the viewer's side, which is now straight under the body and pushing off on its toe; "
+    "the far-side knee swings through and is raised high in front of him, bent, its smaller, darker boot clear off the ground "
+    "below the club.\n"
+    "4. Far step, the opposite of figure 2: the far-side leg lands in front, to the RIGHT, and of it only the shin and a smaller, "
+    "darker boot show past the near thigh, planted heel first; the leg of the viewer's side has stayed behind and is stretched "
+    "far back to the LEFT, its big boot at the far left of the figure with the heel up and the toe just leaving the ground.\n"
+    "5. Drop: he drives off the straight far-side leg under the body; the leg of the viewer's side swings through in front, its "
+    "knee raised high and bent, its big boot clear off the ground below the club.\n"
+    "The stride of figures 2 and 4 is equally wide and very long; in figures 3 and 5 the feet are close together under the body "
+    "and the whole body is a little higher than in figures 2 and 4.",
+    "Figures 2 to 5 are all the same size as each other and as figure 1.")
+
+# Take 3 of the Charge's strike. What take 2 lacked, looked at whole: one club. Its four run figures each carry TWO
+# clubs: the levelled one of image 3 in the hands and a second one lying over the shoulder, copied from figure 1's
+# pose; the chest grate is gone behind the arms. (Its legs do step: two long contacts and two passes.) The words
+# changed: the club is said to leave the shoulder between figure 1 and figure 2, what stands above the arms in the run
+# is named piece by piece (shoulder, helm, horns, chains; nothing of wood), the clubs are counted figure by figure, and
+# "the head low behind the club" is gone, since it may have asked for a club above the head.
+ONE_CLUB = ("He owns one club and only one. In figure 1 it lies over his shoulder. Before figure 2 he has swung that same club "
+            "down off his shoulder into both hands, so in figures 2, 3, 4 and 5 his shoulder and his back are bare of it: above "
+            "his arms there are only his round bare shoulder, the horned helm and the chains, and no wood, no log, no iron "
+            "bands and no spikes. Count the clubs in every figure: exactly one. In figures 2 to 5 it is the one levelled in "
+            "his hands, and it is the very club of figure 1, as long and as thick.")
+P["t3_chargestrike"] = make_run(5,
+    "Figures 2 to 5 are the four keys of one stride of his charging run toward the right, in order, a loop. " + ONE_CLUB + " "
+    "From the belt up all four are exactly image 3, unchanged from figure to figure: the body pitched far forward, the helm "
+    "low and thrust forward above his fists, the one club levelled like a ram at belly height in both hands with its fat "
+    "iron-capped head leading at the very front of the figure, the square iron grate on his chest showing between his arms, "
+    "the chains flying back behind his bare shoulders, the loincloth streaming back to the left. The club is level and at the "
+    "same height and the same length in all four. Only the legs differ.\n"
+    "2. Near step: the leg on the viewer's side lands in front: its big boot planted far out to the right, heel first, the knee "
+    "bent to take the weight; the far-side leg is stretched far back to the left, its boot just leaving the ground, toe down.\n"
+    "3. Rise: he drives up off the leg of the viewer's side, which is now straight under the body and pushing off on its toe; "
+    "the far-side knee swings through and is raised high in front of him, bent, its smaller, darker boot clear off the ground "
+    "below the club.\n"
+    "4. Far step, the opposite of figure 2: the far-side leg lands in front, to the RIGHT, and of it only the shin and a smaller, "
+    "darker boot show past the near thigh, planted heel first; the leg of the viewer's side has stayed behind and is stretched "
+    "far back to the LEFT, its big boot at the far left of the figure with the heel up and the toe just leaving the ground.\n"
+    "5. Drop: he drives off the straight far-side leg under the body; the leg of the viewer's side swings through in front, its "
+    "knee raised high and bent, its big boot clear off the ground below the club.\n"
+    "The stride of figures 2 and 4 is equally wide and very long; in figures 3 and 5 the feet are close together under the body "
+    "and the whole body is a little higher than in figures 2 and 4.",
+    "Figures 2 to 5 are all the same size as each other and as figure 1.")
+
+# Take 4 of the Charge's strike. What take 3 lacked, looked at whole and at 400 percent: one haft. Take 3 holds one club
+# in every figure (take 2's second club is gone), but behind his fists the club ends in TWO hafts side by side, each
+# with its own iron pommel cap, in all four run figures. The words changed: the club is said as one straight pole with
+# two ends (the fat head in front, one pommel behind), and what shows behind the rear fist is named: a short stub of
+# the one haft and its one cap. The words on the shoulder stay, since they held.
+ONE_HAFT = ("The club is one single straight pole with exactly two ends: the fat spiked head in front of his fists and one thin "
+            "haft behind them. Behind his rear fist only a short stub of that one haft sticks out, ending in one iron pommel "
+            "cap: one stub, one cap, never two side by side, and no second handle, rod or pole anywhere near his hands or "
+            "his hip.")
+P["t4_chargestrike"] = P["t3_chargestrike"].replace(ONE_CLUB, ONE_CLUB + " " + ONE_HAFT)
+assert P["t4_chargestrike"] != P["t3_chargestrike"]
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}

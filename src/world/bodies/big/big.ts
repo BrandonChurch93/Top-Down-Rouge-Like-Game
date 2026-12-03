@@ -25,6 +25,11 @@ export interface BigAttack {
   readonly prefix: string;
   readonly tell: Clip;
   readonly strike: Clip;
+  /**
+   * The key shown from each start of the strike, where a strike plays a key more than once (the Ogre's Charge:
+   * the steps of its run, again and again, then the impact). Without it the strike's starts are its keys in order.
+   */
+  readonly strikeKeys?: readonly number[] | undefined;
   readonly recovery: Clip;
 }
 
@@ -191,7 +196,7 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     return { frame: `${a.prefix}-tell-${key + 1}`, clip: `${a.prefix}-tell`, key, t, squash: -sq * (LOAD_SHARE * load + tremble), tilt: -tilt * load, alpha: 1 };
   }
   if (state === 'strike') {
-    const c = a.strike, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t);
+    const c = a.strike, t = clamp(c.ticks - left, 0, c.ticks), at = keyAt(c, t), key = a.strikeKeys?.[at] ?? at;
     // the snap: full back on the tell's last tick, full forward on the strike's first; a strike of one long
     // key (a bellow) shakes on, so that it never stands still
     const shake = c.ticks / c.starts.length > hold ? TREMBLE_SHARE * Math.sin((TURN * t * TREMBLES_A_HOLD) / hold) : 0;
