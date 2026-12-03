@@ -1,0 +1,30 @@
+{
+  "part": "fx-fireball",
+  "pack": "common",
+  "size": {
+    "px": 200,
+    "setting": "w_fireball_radius_L_evolved"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "ball",
+      "file": "pieces/ball.png",
+      "from": "original/t1_fireball.png"
+    },
+    {
+      "name": "blast",
+      "file": "pieces/blast.png",
+      "from": "original/t1_fireball.png"
+    },
+    {
+      "name": "embers",
+      "file": "pieces/embers.png",
+      "from": "original/t1_fireball.png"
+    }
+  ]
+}
