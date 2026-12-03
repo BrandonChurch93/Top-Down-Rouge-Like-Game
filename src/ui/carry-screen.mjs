@@ -43,7 +43,36 @@ const LINE_FEED = '\n'.charCodeAt(0);
  * src/ui/layouts/ is in every build, so a moment of this head is no file of it.
  */
 export const PACKS_HEAD = 'packs_';
-const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: BATCH_BYTES });
+const git = (args, more = {}) => execFileSync('git', args, { cwd: root, maxBuffer: BATCH_BYTES, ...more });
+
+/**
+ * In a partial clone the files of a source that is not checked out are not in the clone: asked one by one,
+ * each is a request of its own to the server (a whole carry of 3,914 files ran 413.7 s so, the trial t30's one
+ * red: the lead's mail of Dec 3, 2026, 9:13 AM MT). So before a source is read from the commit, ONE request
+ * brings every file of it the clone lacks. `run` is git (a test gives its own and counts the requests).
+ * Returns how many files the clone lacked. Where git cannot say or cannot fetch, nothing is asked here and
+ * the reading goes on as before.
+ * @param {string} from
+ * @param {(args: string[], more?: { input?: string; env?: Record<string, string>; stdio?: unknown }) => { toString(): string }} [run]
+ * @returns {number}
+ */
+export function gather(from, run = git) {
+  let lacking = [];
+  try {
+    // "<mode> blob <id>\t<path>" a line; a file the clone lacks is answered "<id> missing" when git may not fetch it.
+    const ids = [...new Set(run(['ls-tree', '-r', 'HEAD', `${from}/`]).toString().split('\n').filter((line) => line !== '').map((line) => line.split('\t')[0].split(' ')[2]))];
+    if (ids.length === 0) return 0;
+    const told = run(['cat-file', '--batch-check'], { input: ids.join('\n') + '\n', env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } }).toString().split('\n');
+    lacking = told.filter((line) => line.endsWith(' missing')).map((line) => line.split(' ')[0]);
+    if (lacking.length === 0) return 0;
+    const remote = run(['config', '--get-regexp', '^remote\\..*\\.promisor$']).toString().split('\n')[0].split('.')[1];
+    // What git itself asks when it lacks a file, for all of them at once.
+    run(['-c', 'fetch.negotiationAlgorithm=noop', 'fetch', remote, '--no-tags', '--no-write-fetch-head', '--recurse-submodules=no', '--filter=blob:none', '--stdin'], { input: lacking.join('\n') + '\n', stdio: ['pipe', 'ignore', 'ignore'] });
+  } catch { /* no git, no commit, no server: the batch below asks as it did */ }
+  return lacking.length;
+}
+/** The sources already gathered in this run. */
+const gathered = new Set();
 
 /** The tails a layout's name may end on: a family, then a text size past the first. */
 const TAILS = shared.families.flatMap((family) => shared.textSizes.map((size) => ({ family, size, tail: `_${family}${size === shared.textSizes[0] ? '' : `_t${size}`}.json` })));
@@ -82,6 +111,7 @@ export function sourceOf(screen, from = SOURCE) {
   const all = () => {
     if (held !== null) return held;
     held = new Map();
+    if (!gathered.has(from)) { gathered.add(from); gather(from); }
     const out = execFileSync('git', ['cat-file', '--batch'], { cwd: root, maxBuffer: BATCH_BYTES, input: names.map((name) => `HEAD:${folder}/${name}\n`).join('') });
     let at = 0;
     for (const name of names) {
