@@ -47,7 +47,8 @@ the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agen
 ### MEASURED
 
 - `npx vitest run tests/sim/boss/lords/sovereign`: 2 files, 29 passed, 0 failed (after the merge of the frame at fed6072).
-- The whole `npm test` at 2:04 AM MT, on the frame at fed6072: 182 files passed, 2,413 tests passed, 0 failed, 33 skipped, exit 0 (tsc --noEmit is its second step); `npm run build` exit 0. `late.ts` was split out of `sovereign.ts` after that run, with no change of what the code does; the run was made again on the commit before the mail.
+- ON T21 (main d3960359 merged at dffc23c, no conflict; the first agent's 8bffc41 merged at 1ae8474, index.ts mended: the Pharaoh's two lines, then the Sovereign's). The whole `npm test` on 1ae8474, ended 2:25 AM MT: 208 files passed, 2,852 tests passed, 0 failed, 35 skipped, exit 0 (`tsc --noEmit` is its second step); `npm run build` exit 0. The rev that is mailed differs from 1ae8474 by this report alone.
+- Before T21: the whole `npm test` on c57f16d (the frame at fed6072), ended 2:07 AM MT: 182 files, 2,413 passed, 0 failed, 33 skipped; build exit 0. On dffc23c alone (T21 without 8bffc41) the first agent's ride of LA1.10 failed one test (his strikes no longer landed on the circling rider); 8bffc41 mends it in ride-suite.ts.
 - From the data, by a probe: `lordKit(5)` ring 8 L, stand 4 L, rest 0.507 s; the three loops run 9.37, 10.07
   and 13.74 s, the table's (lord-suite, green); with the frame's reading the section gives entry F3 for
   Phase II, the War Bear (MO5-3) and land 6.
