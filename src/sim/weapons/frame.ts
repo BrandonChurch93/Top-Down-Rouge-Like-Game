@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
+import { EVENT_TYPES, firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, State, Tick, Vec, WeaponBeat,
   WeaponShape,
@@ -203,12 +203,25 @@ function formOf(f: Pick<Fire, 'id' | 'slot'>): Slot['form'] {
 }
 
 /**
+ * Whether the weapons send their two events of contract 3, weaponFired and statusLaid.
+ * A stand-in on my side, not a rule: on main 4d7e88cd the two names stand in CONTRACT_3_EVENTS and not in
+ * EVENT_TYPES (src/sim/contract/events.ts l.207 to l.226, the contract's pick 14), and the integration bed
+ * faults every event whose name is not in EVENT_TYPES (tests/sim/integration/bed.ts l.326, l.331), so the first
+ * weapon that sends one turns the bed's rides red. Until the names are in EVENT_TYPES the weapons work the two
+ * events out and send neither; the day the contract moves the names, this reads true with no edit here. The
+ * weapons' own tests set `on` and so prove the events as they will be sent. To undo: `on: true`.
+ */
+export const contract3Events = {
+  on: (EVENT_TYPES as readonly string[]).includes('weaponFired') && (EVENT_TYPES as readonly string[]).includes('statusLaid'),
+};
+
+/**
  * A named moment of a weapon (the event weaponFired): `pos` is where it happens. `last` is given only with
  * the beat `end`: true when none of that weapon's things is open on the field after it (V8).
  */
 export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void {
   const event = { type: 'weaponFired' as const, slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y } };
-  f.ctx.emit(last === undefined ? event : { ...event, last });
+  if (contract3Events.on) f.ctx.emit(last === undefined ? event : { ...event, last });
 }
 
 /** What a weapon says of one of its shapes on a tick it stands. */
@@ -1172,7 +1185,7 @@ export function showStatuses(state: State, ctx: Ctx): void {
     for (const status of LAID_STATUSES) {
       const name = status === 'freeze' ? 'frozen' : status;
       const weapon = noted?.get(`${e.id}|${status}`);
-      if (weapon !== undefined && holds[name] && !before.includes(name)) ctx.emit({ type: 'statusLaid', id: e.id, status, weapon });
+      if (contract3Events.on && weapon !== undefined && holds[name] && !before.includes(name)) ctx.emit({ type: 'statusLaid', id: e.id, status, weapon });
     }
   }
   layers.delete(state);

@@ -3,12 +3,12 @@
 // shapes for the scene (state.shapes). No rule reads any of them: these tests read what the weapons say
 // against what the weapons did (the slot's own counts, the hits sent, the status a body shows). Every
 // expected number is read from the data, from the slot or from the hits.
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
 import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
-import { LAID_STATUSES, SHOWN_STATUSES, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
+import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { contract3Events, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
@@ -16,6 +16,44 @@ import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { checkRows, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
+
+// The weapons send weaponFired and statusLaid only when the contract's EVENT_TYPES names them (frame.ts,
+// contract3Events: the integration bed faults an event of any other name). This file proves the events as
+// they will be sent, so it sets the switch for itself (before its cases are laid out: some ride as they are
+// listed) and puts it back.
+const AS_SHIPPED = contract3Events.on;
+contract3Events.on = true;
+afterAll(() => { contract3Events.on = AS_SHIPPED; });
+
+describe('the switch of the two events', () => {
+  const names: readonly string[] = EVENT_TYPES;
+  const mine = ['weaponFired', 'statusLaid'] as const;
+
+  it('as shipped, it is on exactly when EVENT_TYPES names both events', () => {
+    for (const name of mine) expect((CONTRACT_3_EVENTS as readonly string[]).includes(name) || names.includes(name)).toBe(true);
+    expect(AS_SHIPPED).toBe(mine.every((name) => names.includes(name)));
+  });
+
+  it('as shipped, every weapon at its first rank and its evolved row and every fusion sends only events that EVENT_TYPES names', () => {
+    contract3Events.on = AS_SHIPPED;
+    try {
+      for (const c of CARRIED) {
+        const id = `${c.id}, ${c.row.label}`;
+        const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+        still(fx, 1, 0);
+        const sent = new Set<string>();
+        for (let i = 0; i < fx.ctx.ticks(settingNumber('status_shock_s')); i++) {
+          weapons.fire(fx.state, fx.ctx);
+          for (const e of fx.ctx.takeEvents()) sent.add(e.type);
+          fx.state.clock.tick += 1;
+        }
+        expect([...sent].filter((type) => !names.includes(type)), id).toEqual([]);
+      }
+    } finally {
+      contract3Events.on = true;
+    }
+  });
+});
 
 type Fired = Extract<SimEvent, { type: 'weaponFired' }> & { tick: number };
 type Laid = Extract<SimEvent, { type: 'statusLaid' }> & { tick: number };
