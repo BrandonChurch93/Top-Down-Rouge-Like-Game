@@ -5,6 +5,7 @@
 // No number of the game is typed here: the caps, the patience and the bounds are computed from settings and
 // from the level's row. The seeds and the legs of the scripted steering are the script's own, no numbers of
 // the game.
+import { cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, killKind, resumeSim, stubModules,
@@ -563,8 +564,8 @@ export class EveryTickRider implements BedRider {
     // A turn of at most a twentieth of a round a tick, and a tilt anywhere from none to full.
     this.heading += this.stream.range(-Math.PI / 10, Math.PI / 10);
     let tilt = this.stream.next();
-    let x = Math.cos(this.heading);
-    let y = Math.sin(this.heading);
+    let x = cos(this.heading);
+    let y = sin(this.heading);
     // Away from every body within a quarter of the view's width, the nearer the stronger.
     const near = state.view.w / 4;
     let awayX = 0;
@@ -572,16 +573,16 @@ export class EveryTickRider implements BedRider {
     for (const enemy of state.enemies) {
       const dx = state.rider.pos.x - enemy.pos.x;
       const dy = state.rider.pos.y - enemy.pos.y;
-      const d = Math.hypot(dx, dy);
+      const d = hypot(dx, dy);
       if (d <= 0 || d > near + enemy.radius) continue;
       awayX += dx / (d * d * d);
       awayY += dy / (d * d * d);
     }
-    const away = Math.hypot(awayX, awayY);
+    const away = hypot(awayX, awayY);
     if (away > 0) {
       x = awayX / away + x / 4;
       y = awayY / away + y / 4;
-      const n = Math.hypot(x, y);
+      const n = hypot(x, y);
       x /= n;
       y /= n;
       tilt = 1;
@@ -687,7 +688,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(stateFaults(state, report.worldTick, watch, zeros));
     countEvents(facts, report.events);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
-    facts.rider.ridden += Math.hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
+    facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
     if (state.enemies.length > facts.director.mostBodies) facts.director.mostBodies = state.enemies.length;
     if (report.checkpoints.length > 0) {
