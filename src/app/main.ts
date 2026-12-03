@@ -45,7 +45,8 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
     refuseReplay(file);
     // The autopilot: the file's inputs are the only ones the rules get.
     game.playback(true);
-    game.startRun(file.start, file.seed, file.capRow);
+    // The file's own commit (contract 3, P2): the state carries it and its hash holds it, so the page meets the file's checkpoints.
+    game.startRun(file.start, file.seed, file.capRow, file.buildCommit);
     game.queueInputs(file.inputs);
   }
 }

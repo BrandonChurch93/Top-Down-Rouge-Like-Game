@@ -17,11 +17,38 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 294,
-    "pool": 294,
-    "dynamicShapes": 1,
+    "parts": 292,
+    "pool": 292,
+    "dynamicShapes": 0,
     "pictures": 0,
     "standIns": 25,
+    "standInIds": [
+      "level.ground",
+      "level.rider",
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.hazard",
+      "level.warning",
+      "level.arena",
+      "level.shot",
+      "level.gem",
+      "level.coin",
+      "level.pickup",
+      "level.chest",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
+      "level.prop",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.burst",
+      "level.ring",
+      "level.number"
+    ],
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 27,
@@ -30,11 +57,33 @@
     }
   },
   "after": {
-    "parts": 164,
-    "pool": 294,
-    "dynamicShapes": 1,
+    "parts": 162,
+    "pool": 292,
+    "dynamicShapes": 0,
     "pictures": 78,
     "standIns": 20,
+    "standInIds": [
+      "level.ground",
+      "level.rider",
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.hazard",
+      "level.warning",
+      "level.arena",
+      "level.shot",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.burst",
+      "level.ring",
+      "level.number"
+    ],
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 27,
@@ -45,13 +94,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 99516,
-      "sha256": "a9646edca82029bd34c3417fdd6ec8e47cb8a360892dd53dfee0ea0770ed99e5"
+      "bytes": 99103,
+      "sha256": "a6eefd35cb5c7dde5bfb2be19a9d664ad8dd40890e039a3f68464bcfea645ac1"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 209525,
-      "sha256": "d8c6822fbfdc0b48f3bab956882efbc0fda03ed70db231d0e6e8629f0cce66ae"
+      "bytes": 209193,
+      "sha256": "90f5310198eebc8d69f9a214ab6e544e35fcc73f4a1e2f0a0302911f97de5c1c"
     }
   },
   "outside": 0,

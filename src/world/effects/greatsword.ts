@@ -1,0 +1,112 @@
+// The Greatsword's cut (P11 of work/SAMPLE-MAP.md, section 3.2): one painted crescent, bent by script onto the
+// arcs the data names (assets-src/fx-greatsword/cut.py), laid on the sector that hurts. The shape comes from the
+// rules and the picture is sized to it, never the other way (kit/03-METHOD.md l.109): the piece's rim lies on
+// the sector's radius, its two ends on the sector's two edges.
+//
+// The painter is a function of its item and of nothing else: the share of the cut's life says which key of the
+// sweep stands and how bright, the item's sense says which way the blade goes. No clock of the wall, no random
+// number, no memory.
+//
+// What it reads of an item is the sector of CONTRACT 3's ask W1 (work/CONTRACT-3-ASKS.md: `sector {x, y, r,
+// angle, halfAngle}`), carried by the seam's own fields: x, y, size (the radius), angle (the sector's middle),
+// arc (its half angle, src/contracts/world.ts l.63), t (the share of the shape's life) and facing (the sense of
+// the sweep: W1's sector names none; see `senseOf`). The scene lists no such item yet: until it does the
+// painter is proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { EffectSettings, FrameBook } from './steel';
+
+/** The part of assets-src/ and of the pack (part.json). */
+export const PART = 'fx-greatsword';
+
+const WHITE = 0xffffff;
+const TURN = Math.PI * 2;
+const DEG = Math.PI / 180;
+
+// PICKS of the look, every one a share (of the cut's life, of a turn) or a count of the painted keys: no
+// length, angle or time of the game stands here. The radius and the arc come from the item; the arcs the pieces
+// were bent for come from the data (`arcsOfTheData` of index.ts).
+export const SWING = {
+  /** The keys of one cut as cut.py made them (SWEEP): the blade a part of the way, further, the whole arc. */
+  keys: 3,
+  /** The last key, the whole crescent, stands from this share of the cut's life on (FX4-1: the whole trail hangs behind the blade). */
+  wholeFrom: 0.5,
+  /** From this share on the crescent thins: the afterimage is the cut itself, faded (kit/03-METHOD.md l.107). */
+  fadeFrom: 0.7,
+  /** What is left of its light on the cut's last tick: the hit is live to the end, so it is never nothing while it hurts. */
+  fadeTo: 0.45,
+  /** The piece is laid twice: as paint at this share of its alpha (the silver body of FX4-1's slash, which keeps its own colour over any ground), then as light, added, at `glow`. Together they leave a body under the band to be seen (FX4-1: the slash is see-through but for its rim). */
+  body: 0.75,
+  glow: 0.3,
+  /** A sector wider than this share of a turn is a cut all the way round (the evolved third cut): the widest piece is carried round with the blade. */
+  roundFrom: 0.75,
+} as const;
+
+/** The sense of the sweep on the screen (y down): 1 = clockwise, the tail at the sector's anticlockwise edge. */
+export type Sense = 1 | -1;
+
+/**
+ * The sense of an item's sweep. PICK (game-plan/BALANCE-weapons.md l.124: "Cut 1 (left side) sweeps from (arc
+ * minus 10) deg left of facing to 10 deg right ... cut 2 (right side) mirrors it"; W1's sector carries no
+ * sense): the item's `facing` says it, 1 = from the knight's left to his right, which on the screen is
+ * clockwise. Asked of the lead for kit/REQUESTS.md.
+ */
+export function senseOf(item: WorldItem): Sense {
+  return item.facing === -1 ? -1 : 1;
+}
+
+/** The arc among those the pieces were bent for that is nearest to the sector's (in degrees). */
+export function pieceArc(arcsDeg: readonly number[], halfAngle: number): number {
+  const want = (halfAngle * 2) / DEG;
+  let best = arcsDeg[0] ?? 0;
+  for (const a of arcsDeg) if (Math.abs(a - want) < Math.abs(best - want)) best = a;
+  return best;
+}
+
+/** The key of the sweep at a share of the cut's life: 1 to `SWING.keys`. */
+export function keyAt(t: number): number {
+  if (t >= SWING.wholeFrom) return SWING.keys;
+  const early = SWING.keys - 1;
+  const k = Math.floor((t / SWING.wholeFrom) * early) + 1;
+  return k < 1 ? 1 : k > early ? early : k;
+}
+
+/** How bright the cut is at a share of its life: whole, then down to `fadeTo` at its end. */
+export function lightAt(t: number): number {
+  if (t <= SWING.fadeFrom) return 1;
+  const s = (t - SWING.fadeFrom) / (1 - SWING.fadeFrom);
+  return s >= 1 ? SWING.fadeTo : 1 - (1 - SWING.fadeTo) * s;
+}
+
+/**
+ * The painter of a Greatsword's cut. `arcsDeg`: the arcs the pieces were bent for (the data's values of
+ * `w_greatsword_arc_deg` and its evolved form). `paintedRadiusL`: the radius the pieces' rim stands for (the
+ * pack's part: part.json's setting). A piece is laid twice, as paint and then as light, added (`SWING.body`, `SWING.glow`); `vfx_brightness_pct` dims both
+ * (game-plan/GAME-PLAN-settings.md l.34).
+ */
+export function greatswordCut(book: FrameBook, settings: () => EffectSettings, arcsDeg: readonly number[], paintedRadiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(item.arc > 0) || !(paintedRadiusL > 0) || arcsDeg.length === 0) return;
+    const t = item.t < 0 ? 0 : item.t > 1 ? 1 : item.t;
+    const sense = senseOf(item);
+    const round = item.arc * 2 >= TURN * SWING.roundFrom;
+    const arc = round ? Math.max(...arcsDeg) : pieceArc(arcsDeg, item.arc);
+    // A cut all the way round starts on the item's direction and turns with the sense. Until the blade has
+    // gone the piece's own arc the keys of the sweep stand with their tail on the start; after, the whole
+    // crescent is carried round, its flare where the blade is.
+    const swept = round ? (t * TURN) / (arc * DEG) : 0;
+    const key = round ? (swept >= 1 ? SWING.keys : keyAt(swept * SWING.wholeFrom)) : keyAt(t);
+    const name = `${PART}/cut-${arc}-${key}`;
+    const f = book(name);
+    if (!f) return;
+    const scale = item.size / paintedRadiusL;
+    const alpha = (round ? 1 : lightAt(t)) * settings().brightness;
+    if (alpha <= 0) return;
+    // A piece lies about the direction 0 with its tail anticlockwise and its flare clockwise (y down). The other
+    // sense is the piece mirrored top to bottom about its middle line, which is the sector's middle line.
+    const half = (arc * DEG) / 2;
+    const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
+    const light = alpha > 1 ? 1 : alpha;
+    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, WHITE, light * SWING.body, f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, WHITE, light * SWING.glow, f.ax, f.ay, true);
+  };
+}

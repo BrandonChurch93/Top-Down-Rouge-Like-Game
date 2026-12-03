@@ -422,7 +422,7 @@ The names of the new events stand in `CONTRACT_3_EVENTS`; `EVENT_TYPES` stays th
 | B3, B4, B5 | `lordPhase { fight, card, phase }`, `lordKilled { fight, card, land, mount, opensLand }`, `bossEscaped { fight, card, pos }` | boss |
 | B13, V9 | `ringChanged { fight, r }`, `ringFell { fight }` | boss |
 | W3, V8 | `weaponFired { slot, weapon, form, beat, pos, last? }` (`WEAPON_BEATS`, a closed list) | weapons |
-| W4 | `statusLaid { id, status, weapon }` (`LAID_STATUSES`); `enemyHit.shockSpent?` | weapons |
+| W4 | `statusLaid { id, status, weapon }` (`LAID_STATUSES`); `enemyHit.shockSpent?`, and with 3A2 `EnemyHit.shockSpent?` on the request, which `enemies.damage` and `boss.damage` copy to the event as they copy `smite` | weapons; enemies and boss copy |
 | R6, R10 | `riderMoved { moving }`, `riderTurned { facing }`, `riderBumped { into, id? }`, `auraEnded` | rider |
 | R7 | `propBroken { pos }`, `itemDropped { kind, pos }`, `freezeEnded` | field |
 | G1 | `landRuleMet { land }` | director |
@@ -500,3 +500,8 @@ Beside 3B, and no line of the contract: the readers of a fight's stage. `BossSta
 ### A lord's shield (words only; L1's pick, the lead's mail of Dec 3, 2026, 5:07 AM MT)
 
 No field of the contract says "shielded". The reader's rule, which G's bar reads for the shield hatch and its text cue (ENEMIES-lords.md l.42): a lord is shielded when the fight's ring is locked, his body (`BossFight.enemyId`) is not `targetable`, and `BossFight.pose` is not 'dying'. STATED by L1: the rule held on every tick of all eight lords' fights by his measure. To undo: a field `BossFight.shielded?: true` in a later rev.
+
+### The Shock a hit spent (CONTRACT 3A2; C's ask of Dec 3, 2026, 4:23 AM MT, the lead's order of 5:17 AM MT)
+
+Contract 3 put `shockSpent?: true` on the event `enemyHit` and not on the request, so no sender could say it. 3A2 adds `EnemyHit.shockSpent?: true` (`modules.ts`): the weapons set it on a hit that spent a Shock, as they set `smite`; `enemies.damage` (D) and `boss.damage` (J, and the lords' wrapper) copy it to the event. Absent = no Shock spent; it is never false. Additive: nothing reads it until its owners write it.
+

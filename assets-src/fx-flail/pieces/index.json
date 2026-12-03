@@ -1,0 +1,26 @@
+{
+  "sheet": "original/t1_flail.png",
+  "sha256": "3fe80334bc17991abdea3c0896b10c2ef904d1e5c76dc5a61385ebeed5fc02c9",
+  "canvas": 1024,
+  "ballBox": [
+    246,
+    117,
+    717,
+    612
+  ],
+  "ballReachPx": 247.5,
+  "ballRoundPx": 181.0,
+  "chainBox": [
+    900,
+    289,
+    2025,
+    460
+  ],
+  "chainPainted": [
+    1125,
+    171
+  ],
+  "chainShare": 0.5,
+  "chainLenPx": 562,
+  "chainHeightPx": 86
+}

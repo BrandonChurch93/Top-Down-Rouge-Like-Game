@@ -167,7 +167,7 @@ describe('Pause: the three devices give the same input events', () => {
   it('a stick held from the ride into a hand moves no focus; after it has been at rest a new lean moves it one place (neutral-reset)', () => {
     const reader = new PadReader();
     const lean: [number, number] = [1, 0];
-    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1, across: true }];
     // The ride: the stick steers and is no intent.
     expect(reader.read(pad([], lean), true, false).intents).toEqual([]);
     // A hand opens under the leaning stick: step after step, no focus.
@@ -181,7 +181,7 @@ describe('Pause: the three devices give the same input events', () => {
     expect(reader.read(pad([], lean), false, false).intents).toEqual([]);
     // A lean that came to rest on the ride is at rest when the screen opens: the next lean is a new one.
     expect(reader.read(pad(), true, false).intents).toEqual([]);
-    expect(reader.read(pad([], [-1, 0]), false, false).intents).toEqual([{ kind: 'focus', step: -1 }]);
+    expect(reader.read(pad([], [-1, 0]), false, false).intents).toEqual([{ kind: 'focus', step: -1, across: true }]);
     // Under the dead zone the stick is at rest.
     const under = settingNumber('gamepad_deadzone') / 2;
     expect(reader.read(pad([], [under, 0]), false, false).intents).toEqual([]);
@@ -189,7 +189,7 @@ describe('Pause: the three devices give the same input events', () => {
   });
   it('the D-pad and the buttons as before: held from the ride they are no press on the screen that opens; a fresh press is one', () => {
     const reader = new PadReader();
-    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1, across: true }];
     // The D-pad steers the ride; held into a hand it moves no focus; let go and pressed, it moves one place.
     expect(reader.read(pad([PAD.right]), true, false).intents).toEqual([]);
     expect(reader.read(pad([PAD.right]), false, false).intents).toEqual([]);
@@ -205,7 +205,7 @@ describe('Pause: the three devices give the same input events', () => {
   });
   it('a controller that comes back: a button or a lean held at that moment is held, not fresh, until it has been at rest', () => {
     const reader = new PadReader();
-    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1, across: true }];
     const held = [PAD.a, PAD.b, PAD.menu, PAD.x, PAD.y, PAD.lb, PAD.rb];
     // A controller seen for the first time: its press is a press (the page sees a controller only when it is pressed).
     expect(reader.read(pad([PAD.a]), false, false).intents).toEqual([{ kind: 'confirm' }]);

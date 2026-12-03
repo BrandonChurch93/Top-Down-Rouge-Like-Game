@@ -15,7 +15,7 @@ import { classOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
-import { QUARTER, base, firstLegal, steerOf } from './late';
+import { QUARTER, base, firstLegal, say, steerOf } from './late';
 import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -127,6 +127,20 @@ function needles(code: string, heading: string): LordCard {
  * inward, not outward. No following tell until the rider stands inside". It lays no danger mark and hurts
  * nobody; the future rim stands in the bag's props through the tell and the strike (seam.ts).
  */
+/**
+ * Contract 3, B13 (src/sim/contract/types.ts, `ring.next`; the event ringChanged): the tick the wall stands
+ * on the warned rim is written once and told once.
+ * PICK (the contract: "`at` is the tick ring.r reaches it, absent while a rider still outside delays it"): it
+ * is written on the tick it is reached and not ahead, since the wall follows the rider in.
+ */
+function arrive(c: CardCtx): void {
+  const ring = c.fight.ring!;
+  const next = ring.next;
+  if (!next || next.at !== undefined || ring.r > next.r) return;
+  next.at = c.state.clock.tick;
+  c.ctx.emit({ type: 'ringChanged', fight: c.fight.fight, r: ring.r });
+}
+
 function glacier(code: string, heading: string): LordCard {
   const rim = measure(heading, 'Tell', 'L', PLACE.FIRST);
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
@@ -141,15 +155,24 @@ function glacier(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const of = c.ctx.ticks(strikeS);
       // "One shrink only" (l.413): a ring already drawn in is left as it is.
-      if (c.fight.ring!.r > rim) c.own.props.push({ card: code, kind: 'rim', shape: band(c), from: c.state.clock.tick, until: strikeAt + of, solid: false });
+      const ring = c.fight.ring!;
+      if (ring.r > rim) {
+        c.own.props.push({ card: code, kind: 'rim', shape: band(c), from: c.state.clock.tick, until: strikeAt + of, solid: false });
+        // The warned rim, for the scene (contract 3, B13), and the card's own moment (V3).
+        ring.next = { r: rim, from: strikeAt };
+        say(c, 'rimWarned');
+      }
       return of;
     },
-    strike(c) {
+    strike(c, t) {
       const ring = c.fight.ring!;
+      // "Slabs rise behind the rider after the warning" (l.409): the moment the wall begins to come in.
+      if (t === 0 && ring.next && ring.next.at === undefined) say(c, 'rimRises');
       // PICK (l.411 "passable inward, not outward" gives the wall no pace): from the strike's first tick the
       // wall stands at the rider's outer edge or at the new rim, whichever is farther out, and only ever
       // comes in. It follows him inward and never moves him.
       ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+      arrive(c);
       // "No following tell until the rider stands inside" (l.411): the wait after the strike's own time is the
       // lord's (sovereign, tend), where the frame reads it before it ends a step. The sign of the rim that does
       // not hurt stands for as long as he waits (the ruling: "the open sector keeps the sign", l.31).
@@ -163,6 +186,9 @@ function glacier(code: string, heading: string): LordCard {
       // "Only the new non-damaging rim remains" (l.412).
       c.fight.ring!.r = Math.min(c.fight.ring!.r, rim);
       c.own.props = c.own.props.filter((p) => p.card !== code);
+      // The change is done and its sign goes: no rim is warned any more.
+      arrive(c);
+      delete c.fight.ring!.next;
       holdInRing(c.fight, c.body);
     },
   };
@@ -444,11 +470,16 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       // PICK (the ruling: "What inside means (his whole circle or his pivot) is your pick, logged"): his whole
       // circle. The wall stands at his outer edge while he is outside (F3's strike), so he stands inside on
       // the tick the wall has come in to the new rim.
+      const under = own.card === 'F3' && (own.step === 'tell' || own.step === 'strike');
       const past = own.card === 'F3' && own.step === 'strike' && tick >= own.from + own.strikeTicks;
       if (past) {
         ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+        // (The tick the wall stands on the rim is written by the card's end, on this very tick.)
         own.until = ring.r > rim ? tick + 1 : tick;
       }
+      // A warned rim the wall has stood on is no rim to come: it is taken off once F3 is not under way (a
+      // card cut short whose wall came in with no card, below).
+      if (ring.next && ring.next.at !== undefined && !under) delete ring.next;
       // As in a phase break: the frame's shield for a card (frame.ts, shield; LordOwn.shielded) turns every hit
       // away, takes him off the weapons' targets and shows the shield hatch (seam.ts, lordView). The frame
       // drops it at a Rise again and at the next tell; here it falls on the tick the rider stands inside.
@@ -456,8 +487,15 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       if (waits !== own.shielded) shield(c, waits);
       if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
       // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
-      if (c.own.phase === rimPhase && (c.own.step === 'break' || (c.own.card === 'F3' && (c.own.step === 'tell' || c.own.step === 'strike')))) return;
+      if (c.own.phase === rimPhase && (c.own.step === 'break' || under)) return;
+      // The wall comes in from this tick, whatever tick the cut card had warned: slabs that had not risen
+      // yet (a card cut in its tell, or one that never had its turn) rise now, and it is said (V3).
+      if (!ring.next || ring.next.from > tick) {
+        ring.next = { r: rim, from: tick };
+        say(c, 'rimRises');
+      }
       ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+      arrive(c);
       holdInRing(c.fight, c.body);
     },
     cards: {

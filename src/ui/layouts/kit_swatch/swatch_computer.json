@@ -1,0 +1,1233 @@
+{
+ "screen": "Kit swatch, swatch",
+ "screen_id": "kit_swatch",
+ "shape": "computer",
+ "proposals": [
+  "The sheet is laid once, on the computer's canvas, with no board of four. Why: a swatch is not a device screen (SCREENS-menus.md line 592), and the widest canvas shows every piece at one size.",
+  "Numbers are Save A's: level 14, health 74 of 110, the ranked build, wallet 1,997, Borderland Keep Level 4. The experience bar's share (52%) is the HUD's fixture A. Why: the list names Save A; the plan states no share of the experience bar for it.",
+  "The run level's plate is laid by the module from `pill.dark` with `w.plate_pad` at each end, not by `w.pill`. Why: `w.pill` starts the word S.pad in from the plate's end, and the landed `pill.dark` has a rivet in that room, so the word lay on both rivets (G2R-5 (2): a rivet and a word stand evenly)."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop (a proof sheet's plain ground)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "#150f0f",
+   "bleed": true
+  },
+  {
+   "name": "swatch panel",
+   "box": [
+    20.0,
+    65.0,
+    940.0,
+    464.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "swatch panel head crest",
+     "box": [
+      257.5,
+      -45.0,
+      425.0,
+      112.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "swatch panel head crest sprig left",
+       "box": [
+        0.0,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "swatch panel head crest sprig right",
+       "box": [
+        249.5,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "swatch panel head crest seal",
+       "box": [
+        156.5,
+        0.0,
+        112.0,
+        112.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "swatch panel head crest seal star",
+         "box": [
+          29.0,
+          28.0,
+          53.5,
+          56.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "swatch panel head word",
+     "box": [
+      183.0,
+      69.0,
+      574.0,
+      82.0
+     ],
+     "style": "title",
+     "size": 82.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.title.logo"
+    },
+    {
+     "name": "swatch panel head rule",
+     "box": [
+      272.5,
+      141.5,
+      395.0,
+      12.0
+     ],
+     "children": [
+      {
+       "name": "swatch panel head rule left",
+       "box": [
+        0.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "swatch panel head rule right",
+       "box": [
+        209.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "swatch panel head rule diamond",
+       "box": [
+        191.5,
+        0.0,
+        12.0,
+        12.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RIDE",
+   "box": [
+    263.0,
+    229.5,
+    453.5,
+    162.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 80.0,
+   "scales": false,
+   "kind": "hero_title",
+   "text_key": "menu.title.ride"
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    263.0,
+    411.5,
+    453.5,
+    90.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 45.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "land plate",
+   "box": [
+    20.0,
+    549.5,
+    940.0,
+    178.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "land",
+   "box": [
+    48.0,
+    577.5,
+    884.0,
+    66.0
+   ],
+   "style": "item_name",
+   "size": 55,
+   "scales": false,
+   "text_key": "menu.resume.land",
+   "vars": {
+    "land": "Borderland Keep"
+   }
+  },
+  {
+   "name": "level",
+   "box": [
+    402.0,
+    649.0,
+    176.5,
+    50.5
+   ],
+   "style": "heading",
+   "size": 42,
+   "scales": true,
+   "text_key": "menu.resume.level",
+   "vars": {
+    "level": 4
+   }
+  },
+  {
+   "name": "plate rule, left",
+   "box": [
+    204.0,
+    674.0,
+    197.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "plate rule, right",
+   "box": [
+    578.0,
+    674.0,
+    197.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "LEVEL SELECT, in focus",
+   "box": [
+    20.0,
+    747.5,
+    377.5,
+    90.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "focus": true,
+   "style": "button_on_iron",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "menu.main.level_select"
+  },
+  {
+   "name": "CONFIRM, disabled",
+   "box": [
+    408.5,
+    747.5,
+    269.5,
+    90.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "menu.common.confirm"
+  },
+  {
+   "name": "CODEX, locked",
+   "box": [
+    689.5,
+    747.5,
+    270.5,
+    90.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "state": "locked",
+   "style": "button_on_iron",
+   "size": 32.0,
+   "scales": false,
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "lock reason",
+   "box": [
+    20.0,
+    848.5,
+    940.0,
+    31.5
+   ],
+   "style": "small",
+   "size": 26,
+   "scales": true,
+   "align": "right",
+   "text_key": "menu.main.codex_lock"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    1020.0,
+    65.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    1039.0,
+    83.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale"
+  },
+  {
+   "name": "run level",
+   "box": [
+    1103.0,
+    75.0,
+    195.0,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": true,
+   "role": "read",
+   "pad": [
+    32.5,
+    32.5
+   ],
+   "part": "pill.dark",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 14
+   }
+  },
+  {
+   "name": "health bar",
+   "box": [
+    1318.0,
+    75.0,
+    582.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      582.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.6727272727272727
+    }
+   ]
+  },
+  {
+   "name": "health",
+   "box": [
+    1318.0,
+    75.0,
+    582.0,
+    52.0
+   ],
+   "style": "number",
+   "size": 26,
+   "scales": false,
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "74",
+    "max_hp": "110"
+   }
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    1020.0,
+    157.0,
+    880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "box": [
+      0.0,
+      0.0,
+      880.0,
+      27.0
+     ],
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 1, greatsword",
+   "box": [
+    1020.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 1, greatsword art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "greatsword rank 3",
+   "box": [
+    1035.0,
+    301.5,
+    42.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 2",
+     "box": [
+      15.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 3",
+     "box": [
+      30.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 2, spiked_flail",
+   "box": [
+    1103.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 2, spiked_flail art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/spiked_flail.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "spiked_flail rank 2",
+   "box": [
+    1125.5,
+    301.5,
+    27.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 2",
+     "box": [
+      15.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 3, fireball",
+   "box": [
+    1186.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 3, fireball art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/fireball.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "fireball rank 3",
+   "box": [
+    1201.0,
+    301.5,
+    42.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 2",
+     "box": [
+      15.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 3",
+     "box": [
+      30.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 4, longbow",
+   "box": [
+    1269.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 4, longbow art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/longbow.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "longbow rank 1",
+   "box": [
+    1299.0,
+    301.5,
+    12.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 5, frost_horn",
+   "box": [
+    1352.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 5, frost_horn art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/frost_horn.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "frost_horn rank 1",
+   "box": [
+    1382.0,
+    301.5,
+    12.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "weapon slot 6, thunder_bell",
+   "box": [
+    1435.0,
+    224.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "weapon slot 6, thunder_bell art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/thunder_bell.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "thunder_bell rank 1",
+   "box": [
+    1465.0,
+    301.5,
+    12.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "relic slot 1, relic_fletching",
+   "box": [
+    1020.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "relic slot 1, relic_fletching art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_fletching.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "relic_fletching rank 2",
+   "box": [
+    1042.5,
+    411.0,
+    27.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 2",
+     "box": [
+      15.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "relic slot 2, relic_barding",
+   "box": [
+    1103.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "relic slot 2, relic_barding art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_barding.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "relic_barding rank 1",
+   "box": [
+    1133.0,
+    411.0,
+    12.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "relic slot 3, relic_grimoire",
+   "box": [
+    1186.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "relic slot 3, relic_grimoire art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_grimoire.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "relic_grimoire rank 2",
+   "box": [
+    1208.5,
+    411.0,
+    27.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "pip 2",
+     "box": [
+      15.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "relic slot 4, relic_whetstone",
+   "box": [
+    1269.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot",
+   "children": [
+    {
+     "name": "relic slot 4, relic_whetstone art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "relic_whetstone rank 1",
+   "box": [
+    1299.0,
+    411.0,
+    12.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "pip 1",
+     "box": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "relic slot 5, empty",
+   "box": [
+    1352.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot"
+  },
+  {
+   "name": "relic slot 6, empty",
+   "box": [
+    1435.0,
+    333.5,
+    72.0,
+    72.0
+   ],
+   "part": "slot"
+  },
+  {
+   "name": "card Greatsword",
+   "box": [
+    1020.0,
+    481.0,
+    361.0,
+    349.5
+   ],
+   "part": "card.frame.default",
+   "slice_pt": 25.588,
+   "children": [
+    {
+     "name": "Greatsword foot rule",
+     "box": [
+      17.5,
+      271.0,
+      326.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "Greatsword foot 1 picture 1",
+     "box": [
+      17.5,
+      291.0,
+      29.0,
+      29.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "Greatsword foot 1",
+     "box": [
+      52.0,
+      277.0,
+      291.5,
+      57.5
+     ],
+     "style": "ink_text",
+     "size": 26,
+     "scales": true,
+     "lines": 2,
+     "line_height": 1.1,
+     "text_key": "run.card.partner_evolve",
+     "vars": {
+      "relic": "Whetstone"
+     }
+    },
+    {
+     "name": "Greatsword well",
+     "box": [
+      126.0,
+      18.0,
+      108.5,
+      104.0
+     ],
+     "part": "well.art"
+    },
+    {
+     "name": "Greatsword art",
+     "box": [
+      128.0,
+      20.0,
+      104.5,
+      100.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "Greatsword name",
+     "box": [
+      17.5,
+      127.5,
+      326.0,
+      42.0
+     ],
+     "style": "ink_name",
+     "size": 42,
+     "scales": true,
+     "lines": 2,
+     "line_height": 1.0,
+     "name_id": "greatsword"
+    },
+    {
+     "name": "Greatsword rank words",
+     "box": [
+      17.5,
+      169.5,
+      326.0,
+      29.0
+     ],
+     "style": "ink_text",
+     "size": 26,
+     "scales": true,
+     "line_height": 1.1,
+     "text_key": "run.card.rank_change",
+     "vars": {
+      "from": 3,
+      "to": 4
+     }
+    },
+    {
+     "name": "Greatsword rule",
+     "box": [
+      17.5,
+      204.0,
+      326.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "Greatsword stat 1",
+     "box": [
+      17.5,
+      210.5,
+      326.0,
+      29.0
+     ],
+     "style": "ink_text",
+     "size": 26,
+     "scales": true,
+     "lines": 2,
+     "line_height": 1.1,
+     "text_key": "card.stat.damage",
+     "vars": {
+      "pct": "14"
+     }
+    },
+    {
+     "name": "Greatsword stat 2",
+     "box": [
+      17.5,
+      239.5,
+      326.0,
+      29.0
+     ],
+     "style": "ink_text",
+     "size": 26,
+     "scales": true,
+     "lines": 2,
+     "line_height": 1.1,
+     "text_key": "card.stat.attack_speed_up",
+     "vars": {
+      "pct": "17"
+     }
+    },
+    {
+     "name": "badge Weapon",
+     "box": [
+      119.5,
+      -18.0,
+      122.0,
+      36.0
+     ],
+     "part": "pill.dark.plain",
+     "style": "small_bold",
+     "size": 26,
+     "scales": true,
+     "text_key": "run.card.badge_weapon"
+    }
+   ]
+  },
+  {
+   "name": "card Whetstone",
+   "box": [
+    1421.0,
+    481.0,
+    479.0,
+    151.5
+   ],
+   "part": "card.frame.dark",
+   "children": [
+    {
+     "name": "Whetstone art",
+     "box": [
+      14.0,
+      24.0,
+      104.0,
+      104.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "Whetstone badges",
+     "box": [
+      129.0,
+      14.0,
+      336.0,
+      36.0
+     ],
+     "children": [
+      {
+       "name": "badge Relic",
+       "box": [
+        0.0,
+        0.0,
+        83.0,
+        36.0
+       ],
+       "part": "pill.dark.plain",
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "text_key": "run.card.badge_relic"
+      }
+     ]
+    },
+    {
+     "name": "Whetstone name",
+     "box": [
+      129.0,
+      55.5,
+      336.0,
+      50.5
+     ],
+     "style": "item_name",
+     "size": 42,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "name_id": "relic_whetstone"
+    },
+    {
+     "name": "Whetstone line 1",
+     "box": [
+      129.0,
+      106.0,
+      336.0,
+      31.5
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "card.relic.whetstone.damage",
+     "vars": {
+      "pct": 8
+     }
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1539.0,
+    672.5,
+    243.5,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 46.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  }
+ ]
+}

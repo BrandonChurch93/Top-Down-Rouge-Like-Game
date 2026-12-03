@@ -4,7 +4,7 @@
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, enemyById, solidsReach } from '../contract/index';
-import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelData, State, Vec } from '../contract/index';
+import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
@@ -361,12 +361,13 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
   const data = ctx.data;
   const r = bodyRadius(data, p.hpClass, 'event');
   const reach = reachOf(state, ctx, r);
-  const mark = (attack: string, shape: Parameters<typeof addHazard>[1]['shape'], more: JsonObject): void => {
+  const mark = (attack: string, shape: Parameters<typeof addHazard>[1]['shape'], more: JsonObject): Hazard => {
     const h = addHazard(state, {
       ownerId: -1, owner: 'enemies', attack, class: 'Graze', phase: 'tell', shape, liveAt: p.at, endAt: p.at, once: false,
       raw: 0, own: { event: p.kind, ...more },
     });
     p.marks.push(h.id);
+    return h;
   };
   if (p.kind === 'stampede') {
     const cx = cos(p.angle);
@@ -377,7 +378,10 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
   } else if (p.kind === 'ring') {
     const landR = ringReach(state, ctx, r);
-    mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
+    const ring = mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
+    // Contract 3 (H10; BALANCE.md l.325): the gap of the ring on the hazard itself, as the scene reads it.
+    ring.gapDir = p.angle;
+    ring.gapL = data.number('ev_ring_gap_L');
   } else {
     for (let i = 0; i < p.size; i++) {
       const at = ambushPlace(state, ctx, p, i, r);
@@ -386,9 +390,11 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
   }
 }
 
-function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec, slot: number, hp: number | null = null, hpMult: number | null = null): Enemy {
+function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec, slot: number, hp: number | null = null, hpMult: number | null = null, heading: Vec | null = null): Enemy {
   const mult = hpMult ?? hpGrowth(ctx.data, levelOf(state, ctx), waveS(state, ctx));
-  return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot });
+  // The way a body rides in from its edge (contract 3, E1, SpawnRequest.heading): a stampede's, a sweep's.
+  const way = heading ? { heading: { x: heading.x, y: heading.y } } : {};
+  return ctx.modules.enemies.spawn(state, ctx, { body, form, pos, hpMult: mult, hp, slot, ...way });
 }
 
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
@@ -476,8 +482,8 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
  * Form the flock of a Crow Sweep now, if it may start (ENEMIES-behaviours.md l.114: "One sweep per wave block
  * (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the
  * middle of a crowd"); true when it formed. The size is the stampede's (BALANCE.md l.325, one clock), never
- * past the event's cap. Each body is given its heading as its velocity on the tick it spawns (the stand-in of
- * the stampede's bodies: SpawnRequest holds no heading).
+ * past the event's cap. Each body is given its heading in its spawn request (contract 3, E1), as a
+ * stampede's bodies are.
  * PICK (l.114, "one event in play", names no end of an event): an event is in play while its warning runs or
  * a body it landed lives.
  */
@@ -499,7 +505,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   const r = bodyRadius(data, body.hpClass, 'event');
   const plan = pickSweep(state.view, state.rider.pos, own.sweepDue.edge, size, r, data.number('spawn_ring_margin_L'), sweepLaneWidthL(data), all);
   if (plan === null) return false;
-  for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1).vel = { x: plan.dir.x, y: plan.dir.y };
+  for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1, null, null, plan.dir);
   // The event-only lesson (l.648): the first sweep of the level that first meets the flock reserves the
   // lesson's beat.
   if (body.first && book.block < 0) own.lessonUntil = state.clock.tick + ctx.ticks(lessonBeatS());
@@ -554,10 +560,8 @@ function land(state: State, ctx: Ctx, p: Pending): void {
       // Where its landing rings showed: the places of the whole group, though the cap may land fewer.
       pos = ambushPlace(state, ctx, p, i, r);
     }
-    const e = request(state, ctx, p.body, 'event', pos, -1);
-    // A stand-in: SpawnRequest holds no heading. The director gives a stampede body its heading as its
-    // velocity on the tick it spawns; the enemies keep it.
-    if (p.kind === 'stampede') e.vel = { x: cx, y: cy };
+    // A stampede body is given its heading (contract 3, E1); the enemies keep it.
+    request(state, ctx, p.body, 'event', pos, -1, null, null, p.kind === 'stampede' ? { x: cx, y: cy } : null);
   }
 }
 
@@ -701,7 +705,7 @@ export const director: DirectorModule = {
       // In step with heldElites: a list another module emptied (the level's end) leaves nothing kept.
       if (state.director.heldElites.length === 0) own.kept = [];
       state.director.heldElites.push({ body: e.body, hp: e.hp, maxHp: e.maxHp, slot: x.slot });
-      ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp });
+      ctx.emit({ type: 'eliteWithdrawn', id: e.id, body: e.body, hp: e.hp, pos: { x: e.pos.x, y: e.pos.y } });
       const rx = e.pos.x - state.view.x;
       const ry = e.pos.y - state.view.y;
       ctx.modules.enemies.remove(state, ctx, e.id, 'withdrawn');

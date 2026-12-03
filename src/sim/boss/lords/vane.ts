@@ -6,9 +6,9 @@
 import type { Ctx } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
 import { laid, lay, moment, sinkProps, spend, standProp } from './frame';
-import type { Lord, LordCard, LordHelpers } from './frame';
+import type { Lord, LordCard } from './frame';
 import { TURN, along, gateAngle, lane } from './geometry';
-import { PLACE, countWord, measure, measureCount, named, words } from './numbers';
+import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const VANE_LAND = 1;
@@ -75,25 +75,12 @@ function pikeWall(code: string, heading: string): LordCard {
   };
 }
 
-/** "Two base Battering Rammers, cap two ... Post-call rest: 2.25 s" (l.57). */
-function vaneHelpers(section: LordSection): LordHelpers {
-  const line = words(section.heading, 'Helpers');
-  const found = /^\w+ base (.+?)s, cap (\w+);/.exec(line);
-  if (!found) throw new Error(`${section.name}'s Helpers line names no base regular and no cap`);
-  return {
-    name: found[1]!,
-    cap: countWord(found[2]!),
-    // The post-call rest is the last time of the line (THE SEAM OF THE DATA: it has no name; the times before
-    // it are the regular Ram's own).
-    postCallRestS: measure(section.heading, 'Helpers', 's', measureCount(section.heading, 'Helpers', 's') - 1),
-  };
-}
-
-export function vane(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
+export function vane(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   return {
     section,
-    helpers: vaneHelpers(section),
+    // "Two base Battering Rammers, cap two ... Post-call rest" (l.57), from the data's view of his fight.
+    helpers: lordHelpers(ctx.data, section.land),
     cards: {
       // PICK (V1 l.65 "A bright edge sweeps through the fill in the blade's direction" names no direction;
       // V5 l.110 "sweeps in the opposite direction to V1"): V1's blade crosses with the state's growing
