@@ -3,7 +3,6 @@
 
     python3 -B pipeline/compose/lay.py <module>                 the build's own moments (moments/<module>.py), three Text sizes
     python3 -B pipeline/compose/lay.py <module> --prove         the planning's moments, each compared byte for byte with main's
-    python3 -B pipeline/compose/lay.py <module> --standin       with the stand-in art library (standin/), no picture read
     python3 -B pipeline/compose/lay.py <module> --tool <copy> --render <folder>     both outside the repo: the pictures
 
 The composer (research/round7/compose/) is read and never written: no bytecode, no picture cache, no layout file
@@ -13,7 +12,7 @@ is laid under research/ (the manager's BUILD-27). Layout files go to pipeline/co
 outside the repo (the layout names each picture `art/cache/<id>.webp` all the same). Pictures of a screen are
 written only with --render, by a copy of the composer outside the repo.
 The painted art: the planning's art/artlib.py (on main since 5e88c7a7) cuts each piece out of the repo's git
-objects. --standin puts standin/artlib.py in its place (what stood before the art folder landed).
+objects at the revision its index names (a partial clone fetches each picture as it is asked for).
 --prove counts apart the files that are equal but for the root a path is named from (ROOTS below).
 Exit code: 0 all laid (or all equal, the root of a path aside); 1 a file differs, a lint MISS or a library MISS;
 2 a layout not built.
@@ -43,16 +42,13 @@ def _load(name, path):
     sys.modules[name] = m; spec.loader.exec_module(m); return m
 
 
-def _stage(tool, cache, standin):
+def _stage(tool, cache):
     """Put the composer on the path and keep it from writing where it stands: the picture cache goes to `cache`.
-    The art library is the planning's (<tool>/art/artlib.py, read from the repo's git objects), or with standin
-    the stand-in of standin/."""
+    The art library is the planning's (<tool>/art/artlib.py), its pictures read from the repo's git objects."""
     sys.path.insert(0, tool)
     from PIL import Image
-    if standin: artlib = _load('artlib', os.path.join(HERE, 'standin', 'artlib.py'))
-    else:
-        sys.path.insert(0, os.path.join(tool, 'art')); import artlib
-        if not os.path.exists(os.path.join(artlib.REPO, '.git')): artlib.REPO = REPO       # the planning machine's root: the pictures are read from this repo's objects
+    sys.path.insert(0, os.path.join(tool, 'art')); import artlib
+    if not os.path.exists(os.path.join(artlib.REPO, '.git')): artlib.REPO = REPO       # the planning machine's root: the pictures are read from this repo's objects
     real_open = Image.open
     from dk import shapes, el, art
     at = os.path.join(os.path.abspath(shapes.ROOT), 'art', 'cache') + os.sep
@@ -104,16 +100,15 @@ def main(argv=None):
     ap.add_argument('--moment', action='append'); ap.add_argument('--out', default=os.path.join(HERE, 'layouts'))
     ap.add_argument('--render', default=None, help='a folder outside the repo for the pictures; needs --tool outside the repo')
     ap.add_argument('--no-lint', action='store_true')
-    ap.add_argument('--standin', action='store_true', help='the stand-in art library of standin/ (no picture read)')
-    ap.add_argument('--cache', default=None, help='the folder of the picture cache, outside the repo (default: /tmp/dk-compose-cache/real or /standin)')
+    ap.add_argument('--cache', default=None, help='the folder of the picture cache, outside the repo (default: /tmp/dk-compose-cache/real)')
     a = ap.parse_args(argv)
     tool = os.path.abspath(a.tool); inside = _inside(tool, REPO); name = a.module
     if a.render and (inside or _inside(a.render, REPO)): print('ERROR --render writes pictures: give --tool and --render outside the repo'); return 2
     if inside and not _inside(a.out, os.path.join(REPO, 'pipeline', 'compose')) and _inside(a.out, REPO): print('ERROR --out is pipeline/compose/ or outside the repo'); return 2
-    cache = os.path.abspath(a.cache or os.path.join('/tmp', 'dk-compose-cache', 'standin' if a.standin else 'real'))
+    cache = os.path.abspath(a.cache or os.path.join('/tmp', 'dk-compose-cache', 'real'))
     if _inside(cache, REPO): print('ERROR --cache is a folder outside the repo'); return 2
-    if not a.standin and not os.path.exists(os.path.join(tool, 'art', 'artlib.py')): print('ERROR the composer has no art/artlib.py: merge main 5e88c7a7 or later, or give --standin'); return 2
-    _stage(tool, cache, a.standin)
+    if not os.path.exists(os.path.join(tool, 'art', 'artlib.py')): print('ERROR the composer has no art/artlib.py: merge main 5e88c7a7 or later'); return 2
+    _stage(tool, cache)
     from dk import shapes, chrome
     mod = importlib.import_module(f'screens.{name}')
     planning = mod.moments(); ids = {m['id'] for m in planning}
