@@ -1,0 +1,7 @@
+Image 1 is a hand-painted ground texture for a top-down fantasy game, seen from straight above. Repaint image 1 as the same picture with these things taken out: every paving slab and every group of paving slabs, every loose stone block and pebble cube, and every flower. Where they were, paint the same short meadow grass and faint worn earth as the ground around them, so that no trace, outline or darker patch of a removed thing is left.
+
+Keep everything else exactly as in image 1: the view from directly overhead, flat to the screen, with no perspective; the same fine scale of the grass blades; the same green and yellow-green short meadow grass in gentle low-contrast mottling; the same soft, pale worn-earth patches in about the same places and of the same size; the same crisp hand-painted finish; the same even, shadowless, neutral light with no sun direction. Square picture, filled edge to edge, the outer margin plain grass and faint earth.
+
+Image 2 is the approved land painting, passed in only so the colours stay true to it: its grass greens and its brown worn earth. Take nothing else from image 2: not its tilt, its raised camera, its ruins, walls, tower, bridge, stream, stones or flowers.
+
+The result is calm, quiet ground and nothing else: grass and faint worn earth. No paving, no stones, no pebbles, no flowers, no large shapes, no strong darks, no bright highlights, no cast shadows, no glow, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.

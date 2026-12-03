@@ -1,0 +1,7 @@
+{
+  "made": "npm run art",
+  "packs": [
+    "common",
+    "la1"
+  ]
+}

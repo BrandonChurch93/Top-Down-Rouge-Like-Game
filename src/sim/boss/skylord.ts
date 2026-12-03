@@ -429,13 +429,22 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       skylordOwn(fight).air = 'ground';
       body.targetable = true;
     },
-    helpers(state, ctx, fight, _body, behaviour, count) {
+    lifted(_state, _ctx, fight) {
+      // "Pushes off into a low beat ... Climbs to flight rest" (LA5-frostpeak-pass.md l.102): it takes off.
+      skylordOwn(fight).air = 'air';
+    },
+    plain(state, ctx, fight, body, next) {
+      if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening') return false;
+      startDrop(state, ctx, fight, body);
+      return true;
+    },
+    helpers(state, ctx, fight, _body, behaviour, count, at) {
       const own = skylordOwn(fight);
       let live = 0;
       for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
       let room = Math.min(count, kitFor(state, ctx).helperCap - live);
       // The role's own marks: those of its last Rookery Call, or, before the first, as that card lays them.
-      const marks = own.marks.length > 0 ? own.marks : entryMarks(fight, own.aim, count);
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(fight, own.aim, count));
       for (const mark of marks) {
         if (room <= 0) break;
         if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;

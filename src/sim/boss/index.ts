@@ -676,8 +676,9 @@ interface Kept {
  * way out over the no-upgrades stride of a tick, rounded up to whole ticks; that many strides are taken from
  * the reach. To undo: take the bare length.
  * OWED (CONTRACT 3, RiderModule.shoveWay, asked of the mapper on Dec 3, 2026): until the contract carries it
- * the method is read guarded; with a rider's module that has none the check runs from his own place as
- * before, which is rule 1 of addendum 007 to the letter.
+ * the method is read guarded; with a rider's module that has none, a knight over the body has no way out of
+ * it that the check may count, and the check fails (rule 4). The lords' finding of Dec 3, 2026, 2:41 AM MT:
+ * the check run from a place over the body counted him clear in one step in the open.
  */
 function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
   const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark);
@@ -704,8 +705,11 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   let reach = reachOf(kit, tellS);
   let clear: WayOut['clear'] = null;
   const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
-  if (shoveWay && boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
-    const way = shoveWay(state, ctx, boss, knight);
+  if (boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
+    // No way out of the body is known without the rider's function: the check fails. Run from his own place
+    // it would count him clear of the body in one step of the slide (moveRound sets a circle that lies over a
+    // round solid on its edge at once), sooner than the game moves him, which rule 3 forbids.
+    const way = shoveWay ? shoveWay(state, ctx, boss, knight) : null;
     if (way === null) return null;
     const stride = kit.rideLs / ctx.data.stepHz;
     const ticks = Math.ceil(way.far / stride);

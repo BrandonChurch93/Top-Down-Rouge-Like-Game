@@ -1,0 +1,60 @@
+// The floor's own picks: how thick the land's decals lie on the field of LA1. No size or time of the rules
+// is typed here: the tile's and the decals' sizes come from frames.json (made by assets-src/floor-la1/make.py
+// from the pictures and from src/data by name), the player's word from `graphics_quality` of src/data.
+//
+// Every value below is a PICK of the floors' builder, by eye against the approved land painting
+// references/approved/ LA1 (its meadow holds about 5 groups of paving, 8 worn patches and 4 clumps of
+// flowers in 29 L2) and thinner than it, since the field must stay calm under a crowd
+// (kit/03-ART-PIPELINE.md, the floors' block; LR330 point 1). No row of src/data holds them; they are asked
+// of the lead as rows (work/reports/floors_builder.md, QUESTIONS).
+
+/** One kind of decal: the frames it draws from and how it lies. */
+export interface DecalKind {
+  readonly name: string;
+  /** The names of its frames in frames.json. */
+  readonly frames: readonly string[];
+  /** The side of a square cell of the ground, in L: one decal of this kind at most in a cell. */
+  readonly cellL: number;
+  /** The share of the cells that hold one, at `graphics_quality` high. */
+  readonly share: number;
+  /**
+   * How it may be turned: 'any' angle (a patch with no side to it: earth), by 'quarter' turns
+   * (paving: its slabs keep LA1's set on a corner), or 'none' (painted with a side to it: only mirrored).
+   */
+  readonly turns: 'any' | 'quarter' | 'none';
+  /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through. */
+  readonly alpha: number;
+  /** Frames of which one lies under it at its own place, turned any way (the worn earth under a group of paving). */
+  readonly under?: readonly string[];
+  /** The share of this kind's decals that have one under them. */
+  readonly underShare?: number;
+}
+
+/**
+ * From the ground up: worn earth, then paving (each group over a stretch of worn earth of its own, so that the
+ * wear joins the paving as in LA1), then loose stones, then flowers. PICK (see the head of the file).
+ * A kind's cells are its own (a salt of the hash), so the kinds do not line up with each other.
+ */
+export const DECALS: readonly DecalKind[] = [
+  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d', 'earth_e', 'earth_e'], cellL: 4.6, share: 0.45, turns: 'any', alpha: 1 },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e'], cellL: 5.2, share: 0.42, turns: 'quarter', alpha: 1, under: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], underShare: 0.8 },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
+];
+
+/**
+ * The share of the decals kept at each word of `graphics_quality` (GAME-PLAN-settings.md, line 41: it "scales
+ * cosmetic dust, ambient particles and ground decals"; the plan names no share). PICK: all, half, a quarter;
+ * the decals are the first thing the word thins (the lead's order of Q2), the base is never thinned.
+ */
+export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, low: 0.25 };
+
+/**
+ * The base is laid twice: once whole, and once more over it at this share of alpha, moved by these shares of a
+ * tile. Each layer is the base mirrored and repeated, never stretched; the two together have no mirror line,
+ * since no edge of one layer lies on an edge of the other. PICK of the floors' builder: one layer alone showed
+ * its mirror lines as a four-fold figure where four tiles meet (MEASURED: tests/world/floors/readings.json,
+ * "one layer alone"); the shares 0.382 and 0.618 are the two parts of the golden cut, as far from a half and
+ * from each other's lines as a shift can be. The cost is one more layer the size of the view.
+ */
+export const SECOND_LAYER = { shiftX: 0.382, shiftY: 0.618, alpha: 0.5 } as const;

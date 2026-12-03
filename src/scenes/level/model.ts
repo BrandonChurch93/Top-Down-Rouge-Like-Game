@@ -15,6 +15,8 @@ import {
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, facingAtFirst } from './bodies';
+import { PropSounds } from './prop-sounds';
+import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
 import { CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
@@ -107,6 +109,15 @@ export class SceneModel {
   /** The ticks from one flash of a body to its next, at the least (kinds.ts, hitFlashMostPerS). */
   private readonly flashEvery = ticksOf(1 / hitFlashMostPerS());
   private riderFlashUntil = 0;
+  /**
+   * The rider's moments, for a painter that keeps no memory (the lead's R9): the tick of his last hit (-1:
+   * none), the way that hit threw him, the side he faced at the last tick (0: not yet seen) and the tick his
+   * facing last changed (-1: it has not).
+   */
+  private riderHitAt = -1;
+  private riderHitAngle = 0;
+  private riderFaced: 1 | -1 | 0 = 0;
+  private riderTurnedAt = -1;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /** The hazards seen live: one that turns live is new to it. */
@@ -155,6 +166,7 @@ export class SceneModel {
   private readonly bodies: Enemy[] = [];
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
   private readonly moments = new BodyMoments();
+  private readonly props = new PropSounds();
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -169,13 +181,26 @@ export class SceneModel {
   private readonly loose = pickupSize();
   private readonly riderR = riderRadius();
 
+  /**
+   * The signals for the sound since the last taking: the drawn props that came into view and the looping ones
+   * that left it (prop-sounds.ts). The caller hands each to the sound; the scene keeps none.
+   */
+  takeSignals(): PropSignal[] {
+    return this.props.take();
+  }
+
   /** Forget everything of a run. */
   reset(): void {
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
     this.moments.reset();
+    this.props.reset();
     this.riderFlashUntil = 0;
+    this.riderHitAt = -1;
+    this.riderHitAngle = 0;
+    this.riderFaced = 0;
+    this.riderTurnedAt = -1;
     this.viewNow = null;
     this.viewBefore = null;
     this.cutAt = -1;
@@ -238,6 +263,11 @@ export class SceneModel {
     }
     for (const e of events) this.onEvent(state, e);
     this.moments.tick(state);
+    // The rider's turn: the tick his facing is another than at the tick before.
+    const faces = state.rider.facing;
+    if (this.riderFaced !== 0 && faces !== this.riderFaced) this.riderTurnedAt = now;
+    this.riderFaced = faces;
+    this.props.tick(state);
     if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
       this.ringSeen = null;
       this.ringDiedAt = -1;
@@ -327,20 +357,35 @@ export class SceneModel {
         break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
-        // A dead body is kept only where a painter answers for it: with none the burst alone is its death.
+        // A painter that answers for the body plays its death: the dead body is kept for it (bodies.ts). With
+        // none the burst is the death, as the stand-in has it.
         // PICK (game-plan/ENEMIES-behaviours.md l.629, the death a body's painter plays, names no burst of the
-        // scene's beside it): the burst is laid over a painted death too, as an item of its own kind, which
-        // a painter of src/world/ may answer for or leave to the stand-in.
-        if (lookFor('enemy', bodyLook(e.body).id, e.form)) this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
-        this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        // scene's beside it; the bodies painter's pick of Dec 3, 2026, 2:20 AM MT): the scene's own burst, the
+        // stand-in, is not laid over a painted death. A burst a painter of src/world/ answers for is no
+        // stand-in: it is listed at every death, beside a painted body too (the effects painter's reading of
+        // 2:38 AM), so the two painters settle between them what is seen.
+        const painted = lookFor('enemy', bodyLook(e.body).id, e.form) !== null;
+        if (painted) this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
+        if (!painted || lookFor('burst', e.form, '')) this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         break;
       }
-      case 'riderHit':
+      case 'riderHit': {
         this.riderFlashUntil = e.tick + this.life.riderFlash;
+        // The way the hit throws him: away from the body that struck, where the event names one that stands
+        // on the field at another place than his.
+        // PICK (src/sim/contract/events.ts, riderHit: `from` is -1 for a hit no body dealt, a mark on the
+        // ground or a shot, and the event holds no place of the hit): such a hit is taken as met head on,
+        // and throws him against his facing. A need of the contract: the hit's place.
+        const by = e.from >= 0 ? enemyById(state, e.from) : undefined;
+        const ax = by ? r.x - by.pos.x : 0;
+        const ay = by ? r.y - by.pos.y : 0;
+        this.riderHitAt = e.tick;
+        this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : state.rider.facing > 0 ? Math.PI : 0;
         // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
         this.jolt(riderHitShakeL(this.shakeBy, e.class));
         this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
         break;
+      }
       case 'riderHealed':
         this.ring('heal', e.tick, r.x, r.y, this.riderR, true);
         break;
@@ -377,11 +422,14 @@ export class SceneModel {
     const right = v.x + v.w / 2 - place.x;
     const up = place.y - (v.y - v.h / 2);
     const down = v.y + v.h / 2 - place.y;
-    // The least of the four; of two equal the first in this order stands: left, right, up, down.
+    // The least of the four; of two equal the first in this order stands: left, right, up, down; but for left
+    // and right equal, below.
     let least = left;
     let dx = -1;
     let dy = 0;
-    if (right < least) { least = right; dx = 1; dy = 0; }
+    // Straight above or below the view's middle he goes to the side the rider faces, as the app's cue stands
+    // on that side (src/ui/edge-marker.ts, leavingOf): the body and its cue leave by one border.
+    if (right < least || (right === least && state.rider.facing > 0)) { least = right; dx = 1; dy = 0; }
     if (up < least) { least = up; dx = 0; dy = -1; }
     if (down < least) { dx = 0; dy = 1; }
     // The tick his going is done at: the end of the warning as the rules hold it (BossFight.warningUntil),
@@ -744,6 +792,13 @@ export class SceneModel {
     r.size2 = MOUNT_HALF_LENGTH_L;
     r.facing = rider.facing;
     r.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
+    // His moments (R9): how fast the rules move him, his last hit and the way it threw him, his last turn.
+    r.speed = Math.hypot(rider.vel.x, rider.vel.y);
+    if (this.riderHitAt >= 0) {
+      r.hitAt = this.riderHitAt;
+      r.angle = this.riderHitAngle;
+    }
+    if (this.riderTurnedAt >= 0) r.since = this.riderTurnedAt;
     if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
     if (rider.hp <= 0) r.flags |= FLAG.down;
 
