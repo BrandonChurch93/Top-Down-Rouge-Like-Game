@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import type { MarkKind } from './seam';
@@ -705,8 +705,8 @@ export const COMING_LOOK = 'coming';
 /**
  * The row `ring`, the look `coming`: the gold edge cue of an elite that comes back after a middle boss
  * (game-plan/ENEMIES-bosses.md l.71). The going's heads, pointing the way he comes (`angle`); `size` is his
- * radius; `x2`, `y2` his drawn place held to the view. While he is outside the view the heads lie just
- * inside the edge he comes through; once he is in, ahead of his painted body and clear of it, and beyond
+ * radius; `x2`, `y2` his drawn place held to the view, under the top strip. While he is outside it the heads
+ * lie just inside the edge he comes through; once he is in, ahead of his painted body and clear of it, and beyond
  * the top of his health mark where the list hands it (`size2`). Steady: nothing changes with `t` or with
  * the moment.
  */
@@ -750,7 +750,8 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
     const ex = it.x2 - it.x;
     const ey = it.y2 - it.y;
     const far = Math.hypot(ex, ey);
-    if (far > 0 && far <= (spawnMarginL() + r) * COMING.edgeReach) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+    // A list that hands no second place leaves it at the ground's own zero (numbers.ts, COMING).
+    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
   }
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the

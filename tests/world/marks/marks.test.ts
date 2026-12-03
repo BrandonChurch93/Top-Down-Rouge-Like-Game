@@ -927,17 +927,38 @@ describe('the gold edge cue of an elite coming back', () => {
     expect(laid(cue(9, 6, 0, { size: 0 }))).toEqual([]);
   });
 
-  it('takes a second place that is no edge of his for none: the heads then lie ahead of his body', () => {
-    const far = (spawnMarginL() + r) * COMING.edgeReach;
-    // A list that hands no second place (0, 0) of an elite far from the ground's corner.
-    const none = item('ring', { look: COMING_LOOK, form: 'elite', x: 9, y: 6, size: r, angle: Math.PI, facing: 1, t: 0 });
-    expect(Math.hypot(none.x - none.x2, none.y - none.y2)).toBeGreaterThan(far);
-    expect(laid(none)).toEqual(laid(none, going));
-    // One step beyond the reach is none; one step inside it is his edge.
-    const beyond = cue(-far - 0.01, 6, 0);
-    expect(laid(beyond)).toEqual(laid(beyond, going));
-    const within = cue(-far + 0.01, 6, 0);
-    expect(laid(within)).not.toEqual(laid(within, going));
+  it('takes a list that hands no second place for none: the heads then lie ahead of his body', () => {
+    // A blank item's second place (0, 0), of an elite anywhere.
+    for (const [x, y] of [[9, 6], [0.3, 0.2], [-40, 55]] as const) {
+      const none = item('ring', { look: COMING_LOOK, form: 'elite', x, y, size: r, angle: Math.PI, facing: 1, t: 0 });
+      expect([none.x2, none.y2]).toEqual([0, 0]);
+      expect(laid(none)).toEqual(laid(none, going));
+    }
+  });
+
+  it('lies under the top strip of the app while he is behind it, however tall the strip: the second place is the scene\'s', () => {
+    // The scene holds his place under the strip (its rev 8: never above the view's top and hudTop x zoom).
+    // RED CONTROL: until MARKS 16 a second place farther than twice the margin and his radius was taken
+    // for none, and under a strip the cue lay behind the app's bar: each strip here is past that reach.
+    const down = Math.PI / 2;
+    for (const strip of [out * 1.5, 2.59375, out * 4, 9]) {
+      expect(out + strip).toBeGreaterThan(out * 2);
+      let last: Part[] | null = null;
+      const step = out / 64;
+      for (let d = 0; d <= out + strip + half * 4; d += step) {
+        const y = -out + d;
+        const parts = laid(cue(9, y, down, { y2: Math.max(y, strip) }));
+        const least = Math.min(...parts.flatMap((p) => corners(p).map(([, cy]) => cy)));
+        // No paint behind the strip, and while his body is behind it the first head's hindmost paint is on its lower edge.
+        expect(least, `${strip} ${d}`).toBeGreaterThan(strip - 1e-9);
+        if (y + half < strip) expect(least, `${strip} ${d}`).toBeCloseTo(strip, 9);
+        if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y), `${strip}`).toBeLessThan(step + 1e-9));
+        last = parts;
+      }
+      // Once he is under the strip the heads are the going's, ahead of his body.
+      const inside = cue(9, strip + half * 4, down, { y2: strip + half * 4 });
+      expect(laid(inside)).toEqual(laid(inside, going));
+    }
   });
 
   // The heads clear of his health mark (numbers.ts, COMING.clearInLines; the scene's rev 8: `size2` of the
