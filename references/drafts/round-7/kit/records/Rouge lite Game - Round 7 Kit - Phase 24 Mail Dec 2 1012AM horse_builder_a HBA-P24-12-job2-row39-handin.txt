@@ -1,0 +1,46 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:12 AM MST" (the reminder that came with it); saved by root, clock read 10:13:46 AM MT, Wed Dec 2 2026]
+HBA-P24-12 job 2, row 39 AT22-4_m1_t1, stage one. FREEZE 10:12:24 MT. The _f1 files do not change from now on. Free disk: 26,251,264 B at 10:12:24 on the shared root (MEASURED).
+
+Disk note: the root was at 12,496,896 B at 10:11:11. I deleted only my own viewing copies (14.6 MB), each logged in hba_deleted_dec1c.txt.
+
+Witnesses (MEASURED):
+- Primary AT22-4_m3_t2: (0,0), 10/10 anchors, residual 0.22, MAE 1.13/255.
+- Supplemental AT22-4_m3_t1: (0,0), 10/10, residual 0.23, MAE 1.37/255.
+- Runner: HBA-P24-10's as changed in job 1. The job-1 copy is kept read-only as hba_p24_12_run_job1.py (66b78cf7…91010a4c). The md lists the changes for this row.
+- The main change is that witness lines are guarded by their parts plus their own glow, with no hull, so floor between fanned lines stays shown. Its proofs and after-control pass.
+
+Counts (MEASURED):
+- body 55,422 [170,353,627,573)
+- old mark 78,185 [542,482,1457,575)
+- footprint 51,155 [535,474,1465,583): 23,155 shown by the primary, 28,000 only by the supplemental (recorded apart)
+- no cue file (STATED)
+- unsupported 41,471 [770,474,1461,582): the middle-line band and x 770–860
+- unresolved 4,248 [395,480,629,574)
+- overlaps all 0
+- blend gate 0.0003; glow after −0.35; cue-guard after −0.02 / 0.44; no tie
+
+FAULTS, all kept, on the light cast shadow under the wolf:
+- Run 1: known not-body 7/8.
+- Run 2: the new witness-NCC rule's planted proof failed, so its real reads do not count.
+- Run 3: code fix only, no threshold moved. Planted proof passes but real controls fail (shadow out 1/3). That rule is stopped after two tries.
+- Run 4: a different way, eye-set GrabCut background seeds. Not-body 8/8, but shadow out 2/3.
+- Run 5: I did not aim seeds at the failing control. Trace px in the doubt box [395,528,505,573), 3,672 px, went out of the body into unresolved. Known shadow now reads 3/3, but (450,545) is out by routing, not by the trace. No paint px changed.
+
+Files (bytes, sha256 first 8…last 8, read by code):
+- AT22-4_m1_t1_body_matte_f1.png 3829 0d16103b…b38ac9c8
+- AT22-4_m1_t1_old_mark_f1.png 2367 2d82a81a…7189239d
+- AT22-4_m1_t1_paint_fp_f1.png 2885 0dddad6d…26c8f1ca
+- AT22-4_m1_t1_unsupported_floor_f1.png 2406 aa9cad8b…710696c6
+- AT22-4_m1_t1_unresolved_f1.png 2337 6778771e…246e61d0
+- HBA-P24-12 AT22-4_m1_t1.md 8539 eea1f23c…3652abc1
+- HBA-P24-12 AT22-4_m1_t1.tsv 17691 968507fa…649f9516
+- HBA-P24-12 AT22-4_m1_t1 sheet200.png 767926 2305e2b1…25d12e63
+- HBA-P24-12 AT22-4_m1_t1 runner+SHA256SUMS.zip 13977 26a7dd2b…b13dee53
+
+The zip holds:
+- hba_p24_12_run.py 35753 b31b9df0…5a29d45a
+- hba_p24_12_pack.py 2351 39c4c6ac…92ae1ddc
+- SHA256SUMS 947 ff85000c…ac25f290
+
+Row 41 is still held, as in my receipt. I won't start it unless you say so.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/2d6f514c2eb049d9ab3f9c969ee4e3ea/: AT22-4_m1_t1_body_matte_f1.png; AT22-4_m1_t1_old_mark_f1.png; AT22-4_m1_t1_paint_fp_f1.png; AT22-4_m1_t1_unsupported_floor_f1.png; AT22-4_m1_t1_unresolved_f1.png; HBA-P24-12 AT22-4_m1_t1.md; HBA-P24-12 AT22-4_m1_t1.tsv; HBA-P24-12 AT22-4_m1_t1 sheet200.png; HBA-P24-12 AT22-4_m1_t1 runner+SHA256SUMS.zip]

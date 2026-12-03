@@ -1,0 +1,8 @@
+part	item	value	label
+clock	start	Wed Dec  2 14:10:05 MST 2026	MEASURED
+d again	witness-difference reader (sigma-1 dE76 > 10 from every witness, runs of 9+), m3_t1 at source(x-1,y): laid px	724 px in 34 places; [917,485,945,492) 28; [893,495,903,498) 10; [1225,502,1242,503) 17; [1244,502,1258,503) 14; [1260,502,1285,503) 25; [1041,503,1050,504) 9; [1080,503,1112,504) 32; [1119,503,1136,504) 17; [769,504,770,535) 31; [943,504,1016,505) 73; [1411,504,1421,505) 10; [604,519,608,530) 13	MEASURED
+d again	same, laid px 3+ px inside fp only	95 px in 5 places; [604,519,608,530) 13; [556,521,563,537) 22; [564,531,580,544) 18; [588,539,599,544) 11; [545,545,554,572) 31	MEASURED
+d edge	laid px 8-adjacent to body_matte: px / box	0 -	MEASURED
+d edge	of them, parent L* < 30 (dark outline-like in the parent)	0 px in 0 places; 	MEASURED
+d edge	of those, take L* minus parent L* > 15 (outline made lighter)	0 px in 0 places; 	MEASURED
+clock	end	Wed Dec  2 14:10:06 MST 2026	MEASURED

@@ -1,0 +1,62 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:19 AM MST" (the reminder that came with it); saved by root, clock read 9:21:18 AM MT, Wed Dec 2 2026]
+PAB78 job 2 hand-in | painter_ab to root | 9:19 AM MT (clock), Wed Dec 2 2026
+Landing 24, records only, in r6/kit/out/pab78/land_r24/. DRYRUN only. Base: main at 519f7bb with landing 23 (land_r23b) before it. The two plans share 0 names and 0 files.
+
+Files (bytes, link count, sha256):
+- COMMIT-MSG-R24.txt 965 1 d72a9c5d26e0c14571e3ddcd10c6fb82fb32b862d67a96698507a01ab82477bc (trailer once, last line)
+- STAGE-PLAN-R24.md 22,372 1 1519a49e669d495f948fd06c00448962fccbe2391b1693287abb443ee5828707
+- DRYRUN-1.txt 18,250 1 6be7f5c1e583fd098e56547cbf6975e81a2102596a3ad9ae777005e0206f6da5
+- SHA256SUMS 5,549 1 1fbf45b11c23b2cfb8d87fb272c166ab5cec4bfc77047c7b7803baaddbfdc321 (lists all 48 src links and my files)
+- mkplan24.py 11,136 1 738284659f884ba735c8adfe940284f49de07913e55691f2a49210cd68d523ec
+- mkplan24-run-record.txt 7,417 1 01642eaf581f9aad6f077d9ed4c83d13e1b4067508b2379a07a082fc7ef1b511
+- survey24.py 4,719 1 cb46ab29da7357e56680df932332e371ebbe2edc499047893017b12152681c39 (read only; it writes nothing)
+- src/state/ 2, src/briefs/ 29, src/inbox/ 17: 48 hard links of root's originals (os.link, each checked to be the same file). Every one now has link count 2 or more at both names.
+
+Counts (MEASURED): 81 records, 386,181 B, all under references/drafts/round-7/kit/records/.
+- a. Root's mails 43 and 44 to Project Planner as sent: 2 files, 6,615 B.
+- b. Phase 24 hand-ins, stops and answers in x_mail_dec2 (4:40 to 9:00 AM): 33 files, 105,067 B. These are named where they lie; I read only their names, bytes and sha256.
+- c. Phase 24 orders as sent on Dec 2 (HBA-P24-7 to 11, HBB-P24-4 and 5, KBB-P24-7 to 11, LDA-P24-5 to 10, LDB-P24-4 to 7, PAB68, PAB73, PAB73-GO, PAB74, PAB75, PCD53, PCD54): 29 files, 221,142 B.
+- d. Root's ROOT-CHECK tables: 17 files, 53,357 B.
+
+The rule I used, by code (mkplan22b.py's own filters give the kinds):
+- A file is "on main" when its git blob sha1 is among the 21,568 blobs at 519f7bb, read through the GitHub API.
+- A file is "named by an earlier plan" when its sha256 or its path appears in my 30 plans.
+- The new names (house form, as in 22b) clash with nothing on main or in my plans: 0 clashes.
+- I added one cut: made after landing 22b's plan was written (4:34 AM MT, its file clock).
+
+What the cut leaves out is your call. These files are of 22b's kinds, not on main and in no plan, but are older than 22b:
+- a. 13 files, 81,576 B: root's mails 3 to 12 to Project Planner in their forms, including 3b, 4b and 9b. Mails 13 to 42 are on main by bytes.
+- c. 36 orders sent on Dec 1, 189,415 B. Main has 15 Phase 24 orders.
+- d. 3 tables of Dec 2 made before 4:34 AM, 7,099 B.
+Say the word and I add them in a new plan.
+
+Kinds landing 22b did not carry, left out (count, bytes of files not on main):
+- Root's statuses to Brandon of Dec 2 (r6/state/status_dec2*_to_brandon*): 14 files, 98,902 B.
+- Files in r6/kit/redraw/sent/ made after 4:34 AM: 10 files, 50,639 B.
+- Files in dec01_p24 that are not orders as sent: 59 .py files (557,739 B) and 2 .txt files (15,081 B).
+- Mails in x_mail_dec2 that are not Phase 24: painter_ab 31 (59,388 B), knight_builder_a 15 (5,343 B), painter_cd 10 (11,915 B).
+- Phase 24 receipts and low notes in x_mail_dec2: 39 files, 16,954 B.
+
+Barred by name, never opened (counts over the whole folders, not only after 4:34 AM):
+- r6/state mail_pp_mail*_draft.txt: 47.
+- status_dec2 files to Brandon with _VOID: 4.
+- x_mail_dec2 files with ROOT-ONLY, QUAL-KEY or _VOID: 10.
+- dec01_p24: 1.
+- marks/inbox ROOT tables with _VOID: 4.
+- kit/redraw/sent: 4.
+- No root_only folder lies inside these folders.
+- Not linked: r6/STATE.md and r6/kit/ROOT-PICKS-376-ON.md.
+
+One change from 22b: 22b carried some x_mail_dec2 files with ROOT-ONLY in their names. This time they are barred.
+
+DRYRUN, last lines: "records 81 links 386,181 bytes", "rows 81 links 81 already there 0 bytes linked 386,181 new bytes on disk 0 (hard links)", "target names unique: yes checks failed: 1 free disk 1403 MiB (floor 1450)", "STOP: 1 check(s) failed; nothing written.", "exit 3". The only CHECK FAILED is the disk floor.
+
+What I could not tell or could not do:
+- survey24.py's first run stopped on a folder (att_rows69_70) before it printed its last lines. It writes nothing and kept no record; I fixed it in place and ran it again. The plan maker never failed.
+- Whether mails 3 to 12 and the Dec 1 orders reached main in other bytes: UNKNOWN.
+- The bins of the hand-ins: not read, not judged.
+
+Bytes: PAB78 new bytes are 1,543,588 for job 1 (1,506,257 of them the five parts files) and 70,408 for job 2. Outside the parts, the total is 107,739 B. Outside r6/, as in the job 1 mail: /tmp/p77m 3,481,357 B (PAB77), and nothing more for PAB78 or PAB76 (the scratch /tmp/x, 0 B now). Nothing under /dev/shm.
+
+Free disk now: 1,471,459,328 B.
+[no attachments]

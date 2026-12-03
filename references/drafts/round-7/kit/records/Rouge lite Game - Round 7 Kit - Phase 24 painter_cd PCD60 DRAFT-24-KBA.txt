@@ -1,0 +1,49 @@
+ROOT COPY ONLY | appointable draft, never sent by painter_cd
+Root gate: r6/kit/ROOT-PICKS-376-ON.md:137; r6/marks/out/pcd60/PAINT-HANDS-6.tsv:18. Confirm workload, exact-still no-record and custody; for 26 keep the unused HBA/KBA candidate independent for later checking. Re-read current sent files immediately before dispatch. Fill written clock, due, and ID if blank. The downstream hand receives only the body and its listed exact files, not these assembly notes or adjudication.
+
+RECIPIENT BODY BEGINS
+[ROOT ASSIGNS ORDER ID] | root to knight_builder_a | [ROOT: WRITTEN CLOCK]
+Reply “[ORDER ID] received”. Due: [ROOT: DUE].
+
+Dusk Knight | row 24 | AT97-1_m2_c_t1 | one changed-method proof (no paint)
+Verify exact bytes and SHA-256 before opening for work. If the binding fails, or if you have drawn, masked, read, or painted this exact still already, stop and tell root. No generator. No retake, independent approval or page edit is assigned here. One exact still only; do not open neighbouring moments.
+
+do not paint. Freeze and prove one newly named, changed bare-floor method on row 24 before applying it to any target px. The preceding run does not authorize paint. Separate pure planted-mark from plain floor in the controls, use separately frozen source-specific body/shadow and invalid-support exclusion and an independently planted all-witness shadow challenge, enforce valid calibrated support on known floor in each used source, and show each clean must-pass and all body, mark, separate shadow, shared shadow and invalid must-fail pass their intended gate before judging. Use an independently verified geometry transform; no proof by borrowed row 25, retuning B3, eye-map reuse as ground truth, or assuming a common darkness is bare floor. Declare limits, boxes, validity, thresholds and stop before the target run. Keep the old result separate from the new proof. Return exact proved support and separate holds, count, component boxes, failed/not-run controls and file bindings. If zero px proved, record stand-in with no paint and no further test under root pick 467. If nonzero, stop and give root the proved coverage; a later paint order would be separate. No image alteration or fresh look request.
+
+Use the attached native d2 footprint only as the candidate window, not as evidence. d1/d2 masks preserve selection history. The old eye map and old controls are not supplied as training input.
+
+Exact attachments in first transport mail (5):
+- AT97-1_m2_before_overlay.png | 1459338 B | SHA-256 526e4332bc76f18f16f99289a4d39c44069a23cace73f87fc8b0807333a69c5c
+- AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+- AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+- AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+- AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+Second transport mail only, same job, do not start before both arrivals:
+- AT97-1_m2_body_matte_d1.png | 3328 B | SHA-256 6728b80acff5dc737a4c67a6701b5c5c7520fcff7d8d247c0a02c4eafcfcf89f
+- AT97-1_m2_staying_cue_d1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+- AT97-1_m2_paint_fp_d1.png | 1830 B | SHA-256 810e1f8a98d7ef1d6566b19539aeb1c5edcef9b3b492ff8ada86c6eeda0947e6
+- AT97-1_m2_paint_fp_d2.png | 1814 B | SHA-256 68e52f3eb02e53d9a9446ccfe72a4cc8752c39515786bab1df6ba78af60aea98
+- AT97-1_m2_unwitnessed_d1.png | 1542 B | SHA-256 78d8d8bd53fcc65c0cfe7a8e0a6d9d2783692ebf5e4cfacb7709fa928ddc7bf3
+- AT97-1_m2_unwitnessed_d2.png | 1526 B | SHA-256 3eee5a69b7090778b1fc70e8acab245086cd3c8334b2be6423713d656e672133
+- AT97-1_m2_cannot_tell_dec.png | 1262 B | SHA-256 86c13786d94855655ae8c70b15de6392b3c5f3acac137535b67c8a735d18d548
+- AT97-1_m2_old_mark_dec.png | 1481 B | SHA-256 b5cecd5455c91c1ae365cba0fefba63439f3df9b0d8c4c07f5e9d92657b4c03b
+
+
+RECIPIENT BODY ENDS
+
+ROOT ASSEMBLY ONLY: source bindings, do not forward. Where :: is present, extract only the exact named member for your mail, not its oversized carrier. “!” bindings in the role template refer to members inside their listed exact, size-checked zip; do not send duplicates. Verify your attachment list after removing held files.
+- r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_01.tar::AT97-1_m2_before_overlay.png | 1459338 B | SHA-256 526e4332bc76f18f16f99289a4d39c44069a23cace73f87fc8b0807333a69c5c
+- r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+- r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+- r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+- r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_body_matte_d1.png | 3328 B | SHA-256 6728b80acff5dc737a4c67a6701b5c5c7520fcff7d8d247c0a02c4eafcfcf89f
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_staying_cue_d1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_paint_fp_d1.png | 1830 B | SHA-256 810e1f8a98d7ef1d6566b19539aeb1c5edcef9b3b492ff8ada86c6eeda0947e6
+- r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m2_paint_fp_d2.png | 1814 B | SHA-256 68e52f3eb02e53d9a9446ccfe72a4cc8752c39515786bab1df6ba78af60aea98
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_unwitnessed_d1.png | 1542 B | SHA-256 78d8d8bd53fcc65c0cfe7a8e0a6d9d2783692ebf5e4cfacb7709fa928ddc7bf3
+- r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m2_unwitnessed_d2.png | 1526 B | SHA-256 3eee5a69b7090778b1fc70e8acab245086cd3c8334b2be6423713d656e672133
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_cannot_tell_dec.png | 1262 B | SHA-256 86c13786d94855655ae8c70b15de6392b3c5f3acac137535b67c8a735d18d548
+- r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_old_mark_dec.png | 1481 B | SHA-256 b5cecd5455c91c1ae365cba0fefba63439f3df9b0d8c4c07f5e9d92657b4c03b
+Template: r6/marks/out/pcd60/PROOF-ORDER-24-AT97-1_m2_c_t1.txt | 6477 B | SHA-256 06c98f98ce2d6c5ebff22771bc16996ecee1a78b626e990e15609acd6b00dd56
+Do not disclose any blind evidence, card identities, answers, controls, or marks of any reader. Do not send both alternatives on the same row.

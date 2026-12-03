@@ -1,0 +1,12 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:27 PM MST" (the reminder that came with it); saved by root, clock read 3:28:48 PM MT, Wed Dec 2 2026]
+PCD61 JOB 3 HAND-IN, PATH-13 freeze 15:27:50 MST, r6/marks/out/pcd61/. 82 physical records / 70 owners / 12 aliases / 56 unfinished retained. Six updated rows: 23/26/28 exact returned first passes and independent-check drafts, 24 no-paint root page record with bin unchanged, 25 RAC-1 first-pass scope, 37 Mail 48 queued 3:26:18 PM MT (line 22), no reply identified. Binds only 2:50 transmitted texts, preserves correction to PATH-12’s 2:47 interpretation and pick 473a. 24 scoped new records, no new exact check/25 paint send at freeze; 45 dispatch lines across 9 hands. Manifest 8/8 verified.
+SHA256SUMS-JOB3 700 B 5f3b02c8a6b8b6ad3657f0c59c13d469fefbe2b53ad94f3c3ede51d5ee72f458
+PHASE24-PATH-13.tsv 188445 B f3cbccde87b331bc2a7d10d93d297eeb696f1bca73ad3c5bfeda1bd09371b3ae
+PHASE24-PATH-TO-DONE-AT-PATH-13.tsv 71595 B d40e13e79baab47b2b4c01598a6b007699d05952f2602e4726bd42a88f88ec9b
+PHASE24-PATH-TO-DONE-AT-PATH-13.md 76180 B 647b87f5654f4d0d0b58288da03da256376ed67f760f30ee09a24f986941b35b
+PATH-13-CHANGES.md 7475 B cd4c24f3092da634ae81448a2b9e569d4ca65e7c81dc07458f28341dc7799b77
+DISPATCH-3.tsv 16367 B 5b72285bca89f7d9166744853404fa832a30c58d5581847e31616a965e65b7e4
+DISPATCH-3-NOTES.md 1551 B d4a0231edd9424cbf2516e340c5070d0f45b9b409bc98c781184f5712e1502c7
+PATH-13-FREEZE.tsv 8133 B b42c8c7bd514bb446b3506d2a1f2fadf0117026163448396af1b74f967ac4659
+job3.py 17732 B cf07f05b076f023ab4e581a85341dc4bb1c4f1b505bd429ca5c84829ff78a01b
+[no attachments]

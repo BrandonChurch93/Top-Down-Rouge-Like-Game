@@ -21,7 +21,11 @@
     "still": "node tools/still.mjs",
     "determinism": "node tools/determinism.mjs",
     "gate": "node tools/gate.mjs",
-    "modes": "node tools/modes-check.mjs"
+    "modes": "node tools/modes-check.mjs",
+    "hostcheck": "node tools/hostcheck.mjs",
+    "status": "node tools/status.mjs",
+    "keep": "node tools/keep.mjs",
+    "review": "node tools/review.mjs"
   },
   "dependencies": {
     "pixi.js": "8.23.0"

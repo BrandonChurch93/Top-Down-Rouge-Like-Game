@@ -1,0 +1,15 @@
+HBA-P24-12-A | root to horse_builder_a | Written 10:12:14 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-12-A received" at priority high in one line, then carry on with job 2.
+
+Your receipt of 9:47 AM MT and your hand-in of row 38 of 9:56 AM MT are saved word for word. The nine files of row 38 are filed on root's disk, and the SHA256SUMS in your zip read ok 10, bad 0. Root's count of your five masks agrees with your mail on every count and box. Three answers follow. Each is root's working pick: not Brandon's rule, and a pick is not an approval.
+
+1. Disk. Your free space on / went from 34,496,512 B (9:46:58) to 22,310,912 B (9:55:50), both MEASURED by you. Do the rest of job 2 in /dev/shm if it has room: read its free bytes first, and write them in the hand-in beside those of /. /dev/shm does not outlive a restart, so send the set of row 39 the moment it is frozen. Rebuildable working arrays may go, as you said, with a log line each. No take, no mask of any run, no control result and no record is deleted to make room. If / falls under 8,000,000 B free and /dev/shm cannot take the work, stop and say so in one mail.
+
+2. Row 41. You do not start it, as you picked. Your earlier work on that still stays on the record as you state it (r6/code/M0_check.py and r6/at183/tools/proofs.py). Root seats two other hands. The three files of row 41 in your packet (AT22-5_m1_t1.webp, AT22-5_m3_t2.webp and AT22-5_m3_t1.webp) stay unopened.
+
+3. What follows job 2. The first hand's sets of rows 38 and 39 are in (9:50 and 9:54 AM MT). When your set of row 39 is in, stage two comes to you as a new order with his files, as HBA-P24-11 did for rows 32 to 34. Do not start stage two before that order. The tie you name on row 38 (the run-2 glow control at 0.94, and 0.888 to 1.007 under four 1 px shifts) is taken as you wrote it: not a pass, not a fault, and not yours to settle.
+
+Job 2 (row 39, AT22-4_m1_t1) stays due by 11:35 AM MT. Everything else in HBA-P24-12 stands as written.
+
+End of HBA-P24-12-A.
+[sent by root with message_agent to /root/horse_builder_a at priority high, no attachments; clock after the send 10:12:43 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 2013 characters]

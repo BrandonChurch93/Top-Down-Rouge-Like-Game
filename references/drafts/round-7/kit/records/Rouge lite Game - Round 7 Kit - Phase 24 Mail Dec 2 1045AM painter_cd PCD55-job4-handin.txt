@@ -1,0 +1,9 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:45 AM MST" (the reminder that came with it); saved by root, clock read 10:46:13 AM MT, Wed Dec 2 2026]
+PCD55 JOB 4 hand-in, verified at 10:45:34 MT. New files under r6/marks/out/pcd55/, bytes / SHA-256:
+WITNESS-RANK-RULE.md 2389 49101b8075546ad195c521c495832f5fc25432e57e9cc5b3f19dc29d0fa18d24
+WITNESS-REGISTRATION-METHOD-B.md 979 5981aaaca0d78b3ef63176079e2f065c9ba419298e8180258f619e887d8d586d
+WITNESS-SEARCH.tsv 92485 1cc7648ac7f060b0e001eb28cab4445b4f0daf177255d1ec8111aaeb1aa8fe60
+WITNESS-SEARCH-NOTES.md 4757 7259d3decb7ac89a9a604d569bca29bc05ba19208bb6f54778985a45361039a8
+witness_scan.py 12910 27a6e328e27df51c872e9859ec1980a27a2ab177a8852b1d3f85372298a18e93
+156 row/path examinations, exact file bytes/hashes, two measured registration methods with points and residuals. After fine-patch qualification failed for the promising follow-ups, documented and changed method to wider low-pass patches without relaxing gates. Propose r6/clean/AT96-3_m7_t1.webp for all far-end held pixels on rows 32/33/34 (4172/4174/4897; step-04 selectors 4658/4660/5479 separately); AT96-3_m8_t2 is a second proposal on 33/34 only, not qualified for 32. Existing row 38 m3_t1 provides conservative proposed 307 of 10490 held px; 10183 lack a qualified witness. Row 39 m3_t1 proposed 2875 of 37994; 35119 lack a qualified witness. Row 38 original failed clearance preserved; row 39 previous supported footprint not credited to the held target. No new same-moment native older generation found; display copies not independent. No mask, still, or order changed; keep every held pixel as shown pending two-hand review. PCD55 total 388978 B, / free 1521561600 B, /dev/shm free 7901184 B.
+[no attachments]

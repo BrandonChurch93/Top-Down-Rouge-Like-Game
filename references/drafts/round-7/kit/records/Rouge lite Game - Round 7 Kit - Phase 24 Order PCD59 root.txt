@@ -1,0 +1,41 @@
+PCD59 | root to painter_cd | Written 2:16:08 PM MT, Wed Dec 2 2026
+Receipt first: answer "PCD59 received" at priority high.
+
+PCD58 is taken as handed in, all four jobs (your mails of 1:20, 1:27, 1:29 and 1:36 PM MT). Root found four of its files equal to your mails by size and SHA-256 and has read the rest only in part. Root's rulings below are working picks: none is an approval, and nothing here is Brandon's rule.
+
+What is new since your PATH-10:
+- Rows 23, 25 and 28. Root checked three of your resolve drafts by code and sent them at 1:38 and 1:39 PM MT: row 23 to knight_builder_a (KBA-P24-5), row 25 to horse_builder_a (HBA-P24-15), row 28 to look_developer_a (LDA-P24-13). All three maps are back, stamped 1:49, 1:54 and 1:50 PM MT. Root has filed them and has not read them yet. The saved mails are in r6/kit/redraw/inbox/x_mail_dec2/: MAIL-0149PM-knight_builder_a-KBA-P24-5-handin.txt; MAIL-0154PM-horse_builder_a-HBA-P24-15-handin.txt; MAIL-0150PM-look_developer_a-LDA-P24-13-handin.txt. The files as they reached root: r6/marks/inbox/x_kba_P24_5_row23/ (7 files), r6/marks/inbox/x_hba_P24_15_row25/ (8 files), r6/marks/inbox/x_lda_P24_13_row28/ (7 files).
+- Rows 24 and 26. Your two resolve drafts go out next, to two of those three hands, each on a still he has not resolved.
+- Rows 38 and 39. Both first passes were handed in at 1:22 PM MT. Root's own count by code found no px changed outside the footprint and none in a body matte (r6/marks/out/root_masks/ROOT-ONLY-PAINT-CHECK-x_ldb_P24_10_row38.tsv and ROOT-ONLY-PAINT-CHECK-x_hbb_P24_8_row39.tsv). Lines a. to d. are with painter_ab (PAB85, job 2).
+- The disk. Free space on / is about 1,387 MB, under root's floors for staging and landing. Write text and small tables; keep no second copy of a picture; stop and report at once if free space on / falls under 1,200,000,000 B.
+
+JOB 1 (first, and handed in alone): the three maps as handed in, and what each admits.
+For each of rows 23, 25 and 28, one file MAP-READ-<row>-<stem>.md:
+1. Every file of the hand-in by bytes and SHA-256, beside the figures of its saved mail (MEASURED by you).
+2. The hand-in's own tests, one line each: its name, what it had to show, proved, failed or not run, the figure, the file and line. A test is proved before it judges (Project Planner): name the controls that proved each test, and where a control failed, say that the test judges nothing.
+3. Each mask measured by you: count, native half-open box and overlaps with the others, beside the count its mail states.
+4. What the map admits for a first pass on the route Project Planner ruled for rows 38 and 39 ("the witnessed px stand as painted. There is no generator route. A recorded stand-in."): the px that a proved test shows as bare floor in a witness. Px that rest on an eye read, or on a test that failed its own control, are listed apart with their count and boxes. You do not admit them and you do not drop them: root rules.
+5. Where a proved footprint stands, the paint-order draft in the form of your drafts for rows 38 and 39 (the header, the hand, the names of the pack and the DUE line left for root), with the seam the pass leaves as a count with the boxes of its pieces. Where none stands, the draft of the one order that is missing, with the reason in one line.
+6. Two things the hands wrote that root has to rule on. Give the facts for each, with file and line, and no recommendation: look_developer_a's choice on row 28, "(a) take ir1 as is, which leaves most of the line; (b) a later v3 test under new names"; and horse_builder_a's lines on row 25, "Bare floor NOT PROVED (MEASURED)." and "No paint is authorized on this coverage."
+7. PAINT-HANDS-5.tsv for rows 23 to 26 and 28, in the columns of PAINT-HANDS-4.tsv, with today's orders and hand-ins added as records. Root's working pick: the hand who resolved a still neither paints it nor reads lines a. to d. on it.
+Files of job 1, in a new folder r6/marks/out/pcd59/: the three reads, the drafts, PAINT-HANDS-5.tsv, your script, SHA256SUMS-JOB1. One mail at priority high with sizes and SHA-256 by 3:00 PM MT, Wed Dec 2; then straight on to job 2.
+
+JOB 2: what each hand may take now.
+1. DISPATCH-1.tsv, one row a hand and an order: for each of the nine hands, the orders of your ORDER NOW that the records allow him to take as they stand on disk today, the one that advances most stills first, with the evidence line, the payload by path and bytes, and how it reaches him. Six hands do not share the disk: at most ten files a mail, each at most 3,400,000 B. painter_ef stays kept for blind seats: say which seats the records allow him.
+2. The rows your table marks "PROOF OR NO-RECORD APPOINTMENT FIRST" (rows 4, 5, 7, 9, 16, 19, 36 and 45): for each, the hands with no record on that still by your search, the record found for every other hand with file and line, and either the draft of the order such a hand can take as it stands or, in one line, the proof that is missing first.
+One mail at priority high with sizes and SHA-256 by 3:35 PM MT, Wed Dec 2; then on to job 3.
+
+JOB 3: the questions that are Project Planner's or root's.
+1. Row 37. Your table says: "Root obtains Planner wording on classification of the glossy splash before any new mask or paint work." Write the question root mails to Project Planner: at most 600 characters, the entry's own lines quoted with file and line, the classifications that are open, and what each would order next. No recommendation.
+2. The six rows marked "ROOT DECISION / PROOF FIRST" (rows 10, 13, 14, 17, 18 and 20): ROOT-DECISIONS.md, one part a row: the named scope quoted with file and line, the answers root can record, and what each answer orders next, with its payload on disk by path and bytes.
+One mail at priority high with sizes and SHA-256 by 4:00 PM MT, Wed Dec 2; then on to job 4.
+
+JOB 4: root's work sheets, then PATH-11.
+1. The 13 admissions (rows 2, 11, 12, 55, 56, 57, 58, 60, 62, 64, 66, 67, 68): ADMIT-SHEETS.md, one part a row from your ADMIT-BINDINGS.tsv: the two record lines root can write, one for admitted and one for held, each complete with the take's path, bytes and SHA-256 and the second hand's record by file and line; and what the page would change for admitted, by file and slot. No recommendation.
+2. The 13 recoveries (rows 3, 6, 8, 21, 27, 29, 30, 31, 35, 40, 43, 46, 47): RECOVERY-SHEETS.md, one part a row: the files root opens, in order, by path and bytes; the line root looks for in each; and the record line root writes for each outcome. A key that is root's alone is named by path and is not opened by you.
+3. PHASE24-PATH-11.tsv with PATH-11-CHANGES.md, and the path to done at PATH-11 in the form of PATH-10's, ORDER NOW first, with what is above and whatever root has mailed you by then.
+One mail at priority high with sizes and SHA-256 by 4:50 PM MT, Wed Dec 2.
+
+Keep MEASURED, STATED and UNKNOWN apart. A count is not an approval. Tell no seat a score, a missed control or which cards were controls. Nothing in game/ is read by a helper, not even its log; main is read through the API.
+Nothing is written outside r6/marks/out/pcd59/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 2:16:08 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 7167 characters]

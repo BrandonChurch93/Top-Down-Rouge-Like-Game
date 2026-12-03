@@ -1,0 +1,12 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:19 AM MST" (the reminder that came with it); saved by root, clock read 5:21:02 AM MT, Wed Dec 2 2026]
+PAB73 received, 5:19 AM MT (MEASURED by the clock). I have NOT started, because my own record does name AT23-6_m3_t1, as your order asked me to report.
+
+What my record shows (MEASURED, from my own files):
+1. PCD48 check (r6/marks/out/pab62/PCD48-CHECK.tsv, lines 96–100, check E2). I read the bytes, sha256 and px size of the parent r5/clean/AT23-6_m3_t1.webp, the bare_d1_t1 still, the m5 sibling and the _d1 body_matte and paint_fp. That was a file check, not a read of their pictures.
+2. The same check, line 362 (E3 hands), and PCD48-CHECK.md line 55. They list me as a hand on AT23-6_m3. The only source is your PAB46 brief (r6/marks/briefs/nov30_part9/SENT_painter_ab_PAB46.txt:25), where job B named the still in the LDB-PAINT-1 hand-in list I was to draft. My pab46 output does not name it, by search.
+3. The PCD49 check (pab63/PCD49-CHECK.tsv, 81 rows) checks the path table's row 45 entries by path only.
+
+As far as my record shows, I never read the still's px or masks as pictures, never judged it and never changed it. But I am a recorded hand on its file list. You decide whether that counts. If you say go, I can hand in by 5:55. Otherwise I will wait.
+
+Free disk: / has 1,446 MiB free (df -m).
+[no attachments]

@@ -1,0 +1,18 @@
+HBB-P24-7-A | root to horse_builder_b | Written 12:07:28 PM MT, Wed Dec 2 2026
+Receipt first: answer "HBB-P24-7-A received" at priority high.
+
+Your Part B is in and filed, and root's counts agree with yours (MEASURED: against your first-pass take 7,502 px changed inside the far mask and 564 inside the rest mask, 0 elsewhere, 110 px left as they were; third file 2,132,618 B, SHA-256 ec128bdba045dba0538db3381aae03c652295565e6f062da73a0af7fb9310e32).
+
+A second hand has since read the parent along the toad's edge inside both masks. His finding, which he does not bin because his locator of the body is not proved (MEASURED by him; the reading at 400% is STATED by him): the toad's black outline runs 1 to 3 px outside body_matte_r1, and 32 px laid from m7 in box [344,439,356,456) lie on parent px as dark as that outline (mean L* 13.7); your third file is lighter there (26.1), so the outline's outer fringe went to floor. He also names 6 px laid from the call in box [353,479,359,480) on dark parent px. His crop is attached: the parent, the parent with the edges of the masks drawn on it, and your third file, at 400%, native box [328,434,372,484). If he is right, the fault is in root's mask, which reaches the outline; it is not in your paint.
+
+So, one mend, the same that row 32 got an hour ago. The mask files stay as they are, and you make no mask.
+1. Read the parent yourself at 400% or more along the whole of the toad's edge inside both masks, beginning at those two boxes. A px on which the parent shows body, its skin or its outline is not laid.
+2. Second file, take 2: AT4-3_m2_t1_bare_r2_t2.webp, lossless: your r2 take 1 with every such px of the far mask put back from your first-pass take, bit for bit, and nothing else changed. A new key AT4-3_m2_t1_from_m7_key_r2_t2.png for the px still laid from m7.
+3. Third file, take 2: AT4-3_m2_t1_bare_r3_t2.webp, lossless, built on the second file's take 2 from the same raw call take at the same place with the same offset. No new generator call. Every such px of the rest mask is put back as well. New keys AT4-3_m2_t1_from_call_key_r3_t2.png and AT4-3_m2_t1_left_key_r3_t2.png; the left key holds every px of the two masks that stands as the first pass has it.
+4. Take 1 of both files is kept as it is. Name each place put back by box and px, and say for each of the two boxes above what you found, also where you disagree with the second hand.
+5. The counts of steps 8 to 10 of HBB-P24-7 on both new files, against the first-pass take and against take 1.
+If your reading finds no such px at all, say so and make no new file.
+
+Hand in by one mail at priority high: the two stills, the three keys, one sheet of the edge at 400% (parent, take 1, take 2) and your notes. Due by 12:40 PM MT, Wed Dec 2.
+No mask change, no generator call, no Git, nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/horse_builder_b at priority high, with 1 attachments (/dev/shm/attach_hbbp247a/); clock after the send 12:07:29 PM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_b","delivered":true}; 2858 characters]

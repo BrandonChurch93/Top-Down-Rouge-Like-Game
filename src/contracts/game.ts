@@ -7,6 +7,7 @@
 // on these calls and on no inner part of the app.
 import type { CapRowName, InputEvent, ReplayFile, RunStart, State } from '../sim/contract/index';
 import type { Insets } from '../core/window';
+import type { SceneStandIn } from './level-scene';
 
 /** A window to lay the game out in: a name of `windows` in config/showcase.json, or a size in device pixels. */
 export type GameWindowAsk =
@@ -79,6 +80,10 @@ export interface Game {
   replay(): ReplayFile | null;
   /** How often each sound event fired since the page loaded, by its id in the plan's sound list. */
   soundCounts(): Record<string, number>;
+  /** Every stand-in showing or loaded: the level scene's own list (LevelScene.standIns()) and the screens' parts. info() of the frame interface lists them. */
+  standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
+  /** `driven` only: the next run started from a screen (Ride pressed on the real Title) takes this seed, once. */
+  seedNextRun(seed: number): void;
   destroy(): void;
 }
 

@@ -1,0 +1,51 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:44 AM MST" (the reminder that came with it); saved by root, clock read 9:45:30 AM MT, Wed Dec 2 2026]
+PAB79 job 1 done (landing 25, Edge Mend 1). DRYRUN only. Nothing written under game/, nothing pushed. Folder: r6/kit/out/pab79/land_r25/ (46 files).
+
+01 My own read (read79.py, zips read in memory, each member read once) -&gt; PAB79-TAKES-READ.tsv. MEASURED: 20 takes, 80 rows, 0 rows where I disagree with ROOT-EDGE63-TAKES-CHECK.tsv. Mode and size equal main's for all 20. The 18 landing takes differ on exactly root's 22 sides, and each of those lines is wholly (0,0,0,0). 0 px differ anywhere off those sides. The 20 main files in kit_on_main equal game/ at e6d2e408.
+
+02 Join read (join79.py) -&gt; PAB79-JOIN-READ.tsv, from data only; file:line for each side is in the table. 0 join, 17 free, 5 UNKNOWN, so 0 held and all 18 land. The UNKNOWN sides:
+- badge.iron top and left: a tab laid on a card, place not given (KIT-PARTS.md:99, kit_parts.json:2505)
+- bar.groove.track.track top: the slider knob is laid with it, place not given (KIT-PARTS.md:79, :192)
+- redraw/bar.boss.track.track bottom: the dread band window, place not given (status.json:4443, KIT-PARTS.md:76)
+- redraw/plinth.turning_t2 top: a figure stands on it (status.json:4575, :4557)
+Nothing is judged by this read; the README names these five.
+
+03 The landing:
+- Parts revision 20 on 19: 18 rows changed (sha256, bytes, one line of words; filed_sha256 and note). Take, bin, size and measured_on_sha256 are unchanged. Counts are unchanged. MEASURED: parts has 41 passed, 31 fault, 14 not judged; redraw has 17 fault, 154 not judged.
+- The name Edge Mend 1 is not on main (MEASURED: not in the tree at e6d2e408, not in game/ text).
+- Drafts: 6 records, 4 readings, 2 proofs. The proofs are the two stopped takes under new names. Names checked against main at e6d2e408 and my earlier plans: 0 clashes.
+- STATED: kba_redraw62.py is already on main with the same bytes, as landing 23's record. It is staged again under the REDRAW-63 name, as you asked.
+
+04 Tool: stage7_edge.py (8,573 B, sha256 441853078cd4395ce442e638ce850b6a77cdac7f239ed8afbe85deb7753edc31). It is new and in my folder; please read it before it runs. It uses hard links via os.replace only, has DRYRUN, and the floor is 1450 MiB. It accepts exactly the 18 named paths and needs REPLACE_EDGE=all18. It also checks the old bytes. Its section heading ends in "(Edge Mend 1)", so stage7_parts.py does not read it. Proved before use (TOOL-CONTROLS-R25-3.txt): missing env, a wrong name and a ../ path all stop with exit 3; the real plan gives exit 0. Two earlier control runs are kept, renamed _NOT-PROVED.
+
+05 DRYRUN-1.txt: all three tools exit 0 with 0 checks failed. stage7.py links 12; stage7_parts.py replaces 5; stage7_edge.py replaces 18 (5,026,608 B linked).
+
+The exact commands, in order, from /home/user/workspace:
+1. DRYRUN=1 PLAN=r6/kit/out/pab79/land_r25/STAGE-PLAN-R25.md python3 -B r6/kit/tools/stage7.py
+2. DRYRUN=1 PLAN=r6/kit/out/pab79/land_r25/STAGE-PLAN-R25.md REPLACE=README.md,kit_parts_status.json,kit_parts_status.tsv,kit_parts_measured.json,kit_parts_measured.tsv python3 -B r6/kit/tools/stage7_parts.py
+3. DRYRUN=1 PLAN=r6/kit/out/pab79/land_r25/STAGE-PLAN-R25.md REPLACE_EDGE=all18 python3 -B r6/kit/out/pab79/land_r25/stage7_edge.py
+4. The same three without DRYRUN.
+5. git add references/kit/parts/ references/drafts/round-7/kit/
+6. git commit -F r6/kit/out/pab79/land_r25/COMMIT-MSG-R25.txt
+
+Files:
+- STAGE-PLAN-R25.md 11,454 B fed263cf36937090fc2e17332c3b656cc4802f209ed8f531010e82add47e0117
+- COMMIT-MSG-R25.txt 1,454 B 1163f3b68dd2dc3a50ec8a797fb12e43d51be67eb9124af7f28b2b06b106e651 (trailer once, last line)
+- DRYRUN-1.txt 11,163 B e79cb511cc12dd3635740dad030e16f0f02c12eb3e2891bd49edc8fa3810f9ec
+- SHA256SUMS 5,149 B 5d078b5efe9931bf8efef703a315583d29e0df9c1c3a0f5b7624f362292add2a (45 files)
+- README.md 66,271 B 493fbfe417cb5fcce2e61f2faa42c8c05f41bb4f514d81ea080d833741cb7d33
+- status.json 425,559 B 24d69ee77d504e5ee6fc2144e39092608eef1ec35922951564c121f447efbeef
+- status.tsv 330,925 B cd7ca016d1752f85acfbb0dc45f2acbd5e95756ffe7dcb8394876a74e5ce2c3b
+- measured.json 421,809 B ad64efeddc1fc985f817b35149be8e45658d9516bd7c4917378102e70eea396a
+- measured.tsv 327,650 B 1709c2109c708bfa20e1489ca7705cef143e151df0b1b997b06a581b4eee45b6
+
+New bytes:
+- MEASURED: 6,945,811 B under r6/kit/out/pab79/, including the 20 takes unpacked once (about 5.2 MB).
+- Outside r6/: /tmp/.x79, 6,525 B, a control's temp file. Left as it is.
+
+Two faults of mine:
+- PAB78 point 4 is broken again. I removed one empty file, land_r25/build25-run-record.txt (0 B). It was made seconds before by a build run that failed before writing anything.
+- A disk warning: free on / is 1,527,861,248 B, only 7.4 MB above the 1,520,435,200 B floor. The links add 0 B, but git's new blobs (about 7 MB) may take / under the floor and under gitland7's 1,500,000,000 B.
+
+Clock: 09:44 AM MT (TZ=America/Boise). Job 2 is next, in a mail of its own.
+[no attachments; the two "-&gt;" are as the mail reached root]

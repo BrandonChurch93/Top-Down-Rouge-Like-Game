@@ -1,0 +1,7 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:35 AM MST" (the reminder that came with it); saved by root, clock read 10:36:15 AM MT, Wed Dec 2 2026]
+PCD55 JOB 2 hand-in, verified 10:35:44 MT. New files under r6/marks/out/pcd55/, bytes / SHA-256:
+PHASE24-PATH-7.tsv 135572 fb901c66e9a170d13a8fdbf5f5c4f54510aa971948e96bd8c93732986897f2e4
+PATH-7-CHANGES.md 17341 342563c2f9dbdfa4f15a2b9c7e5cab82cb19525becae599e3b903e2d78378e2b
+build_path7.py 11650 4eaf728c84d5cbf511cb8a9f8e2d7e265bcd43661770694f84ac4cc0321a2bb3
+82 records; state/blocker evidence changed on 16, 32, 33, 34, 38, 39, 41, 69, 70, 83 only; page and historical binding columns unchanged. Rows 38 and 39 both advanced since the 10:27 snapshot: their HBA-P24-13 _r1 hand-ins are on disk (10:27 and 10:32); row 38 failed witness-clear control with 10490 old-mark px held, row 39 passed those controls but holds 37994 old-mark px. Row 69 order vs painted held-box difference preserved; a/b pass, c measured not judged and d not judged. Row 70 a/b/d pass, c measured not judged; full generator raw shared presence UNKNOWN, lossless used-crop filed. No replacement dispatch for linked 41/83 or paint dispatch for fresh resolved sets found at cutoff; no approvals inferred or orders sent. PATH-6 not edited (SHA 54ffd9ed37cc190f2eb8709def23cebc7b03c5b180ac2c19bf50862f27e2ef34). Total PCD55 files 226181 B, / free 1521893376 B, /dev/shm free 7901184 B.
+[no attachments]

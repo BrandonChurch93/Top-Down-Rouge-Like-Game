@@ -1,0 +1,12 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:04 PM MST" (the reminder that came with it); saved by root, clock read 3:05:11 PM MT, Wed Dec 2 2026]
+NOT PROVED. LDA-P24-15 AT97-1_m2_c_t1: PR1 admits 0 px. The target run was not run, and nothing was painted. Written 15:04:29 MT. df /: 1284321280 B free (under the line, as at receipt; nothing written to /). /dev/shm: 3650793472 B free. stamp.py has never been run.
+- MEASURED: all 13 bindings match. The effective fp d2 (18,066 px [400,333,673,418)) equals the Euclidean ≤8 rule exactly. Comparator 0/1/1; all pair overlaps 0.
+- MEASURED, geometry (frozen 15:01:22): all four witnesses pass by uniform scale. Max residual ≤0.157 px, MAE ≤1.36. The planted (5,-3) shift is recovered within 0.0027 px, and the old coordinates fail at 3.89-3.94. Parent-self passes; the wrong-floor negative gets 0 anchors.
+- PR1 was declared at 15:01:22, with the exclusion and invalid masks frozen at 15:02:07. Gates: validity/exclusion, pair agreement, redness, darkness. Controls C1-C8 plus valid support; each must meet its bound with all gates and with its intended gate alone.
+- MEASURED, results: every control passes except C5, plain floor beside the planted mark (must pass ≥0.95). C5 FAILS for all four: m7 0.8747, m8_t1 0.9272, m8_t2 0.8957, m9 0.8907.
+- MEASURED, the passing controls: clean 0.9735-0.9907; body ≤0.06; own shadow ≤0.1225; pure mark ≤0.001; shared shadow (factor 0.5776, planted in all four) 0.1477-0.2128; invalid 0.0.
+- So no source is proved: proved union 0 px, hold = the whole window 18,066 px. Under pick 467 the still is a stand-in with no paint, and no further test follows. Nothing was tuned.
+- DIAGNOSTIC only, releases nothing: the same C5 floor reads 0.879-0.929 bare with no plant, so the plant is not the cause. The ring-calibrated darkness gate (alone 0.909-0.957) and redness gate (0.953-0.970) reject 3-9% of true floor in the strip below the lane.
+- No mask zip: nothing was proved, so no proved, hold or unresolved PNG was made. I hold a record on this still now.
+Files: MD, TSV, the controls and script zip (frozen configs, 8 exclusion/invalid PNGs, frozen_MT.txt, scripts, reg/controls/diag json), SHA256SUMS.
+[attachments (4), as they reached root under /home/user/.perplexity/attachments/2cefa7d8a2f54c7e9d905d39c625bab4/: LDA-P24-15 AT97-1_m2_c_t1.md; LDA-P24-15 AT97-1_m2_c_t1.tsv; LDA-P24-15 controls_and_script.zip; SHA256SUMS]

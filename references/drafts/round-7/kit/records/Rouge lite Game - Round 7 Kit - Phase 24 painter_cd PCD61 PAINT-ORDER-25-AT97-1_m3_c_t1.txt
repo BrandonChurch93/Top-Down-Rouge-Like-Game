@@ -1,0 +1,45 @@
+[ROOT: ORDER HEADER, HAND, WRITTEN CLOCK AND RECEIPT LINE]
+PCD61 | Dusk Knight | Row 25 | AT97-1_m3_c_t1 | DRAFT, NOT SENT
+HAND: [ROOT APPOINTS; neither horse_builder_a (historical resolver) nor knight_builder_a (RAC-1 proof) may paint or independently read a.–d. for this still]
+DUE: [ROOT]
+ATTACH: [ROOT FILLS PACK NAME(S), BYTES AND SHA-256]
+
+Working pick, not approval. No generator. Use only native 1100×619 before-overlay parent; no display JPEG. Limit 10 attachments per mail, each ≤3400000 B; attach the named native member, not the whole tar. Verify all inputs before work; if you already drew, masked, read or painted this exact moment, stop and tell root.
+
+ONE JOB: witness-only first pass on E=7443 px [540,333,673,418), as exact proved_union_pr1, and nowhere else. C is historical HBA paint_fp_ir1, not a proved map. K is hold_pr1. Use exact native uniform s,t_x,t_y from KBA-P24-6-evidence.zip!reg/REG.json, one full-valid bilinear interpolation, as p24_6.py:108–122 samples by inverse center mapping. No independent scale fit, no many resamplings, no synthetic rim, feather or widening. Use the fixed first eligible m7_t1, m8_t2, m9_t1; the three masks each equal E, so m7_t1 is first throughout if reproduced. m8_t1 is corroboration only, not a replacement. Reproduce geometry, tap support, E and core support from the exact records, and keep unchanged/key inside C any px where they cannot be reproduced. Do not recover a failed m7/core site by switching to another donor. Record actual changed/equal and drawn px, realized source selector, binary key and new holds separately. Output lossless native RGB <stem>_bare_r1_t1.webp; zero difference outside E, no other pass.
+
+FIXED SEAM: 1045 px [540,341,659,411); 9 eight-connected pieces: 652 px [586,342,659,411); 141 px [540,341,580,411); 108 px [557,343,585,365); 59 px [587,341,604,355); 34 px [617,348,624,359); 20 px [544,353,550,359); 14 px [550,347,555,351); 9 px [540,408,546,411); 8 px [570,376,573,379). Geometric locator only. If any in-E hold is added, remeasure actual contact.
+HELD: K=6216 px [414,333,658,418), exactly U=6070 px [414,333,658,418) plus G=146 px [540,367,546,394). Identical parent RGB throughout K, body, cue, all outside C and no western release. Total old mark kept by the planned selector 10020 px [402,338,658,410), including 5111 px within K. Key exactly K plus any in-E hold and nothing outside C. A visible retained line is not a new patch.
+
+a. Prove comparator (equal, one-px deliberate change inside and outside, and keyed/guard plants). Require zero differences outside E, in key/body/cue/unsupported/unresolved, and verify exact registered donor for all actually laid px. Adjacency alone is not a fault.
+b. Test leftover old mark/tint with proved same-parent clean, mark-positive and hold-exclusion controls; report changed px apart from held mark, fixed seam and outer ring. Keep a2 not judged.
+c. Measure line contrast at the retained terminal/seam and joins against declared contiguous native floor and retained mark yardsticks; c is measured, not judged.
+d. Separate unchanged terminal/panel/shadow from proved newly attributable difference or body-colour intrusion. Location alone is not proof; a test without proved controls stays not judged.
+Return the take, exact realized source selector and key, bindings and individual a.–d. records to root. This is a recorded-stand-in route after the distinct a.–d. check and root record, not look approval.
+
+MEASURED input bindings (nine attachments at most as listed; archive members below ride within their exact archives):
+r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_01.tar::AT97-1_m3_before_overlay.png | 1493989 B | SHA-256 ae2f292c9b7ffa80c7e6c7bd6c7fac5aa40c513753eeea0387e9a8e5c0fd0f50
+r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip | 17249 B | SHA-256 da41e19c62bf7431d36dbeb6a9a6afc6f47b4f2c4963607f1febb36018013359
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip | 12063 B | SHA-256 c1a178ffee3b647a166eac10054f335908920b0b6a5fd6f9a338ba854deeab8c
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-evidence.zip | 1991344 B | SHA-256 0fbde4758c7fb148c6709ea3db2ad260d4300a56f6bdc6b3fa8c6960d3ba9e90
+r6/marks/inbox/x_kba_P24_6_row25/p24_6.py | 25392 B | SHA-256 d83f881f9fa575827636f13cda67ba417271995ab0419f3c3fa515805ab758e9
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_hold_pr1.png | 1658 B | SHA-256 e8e1ee81cbdbba3127872ef4762d46b6841264fbbc7c65264b626b03c981415a
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_proved_m7_t1_pr1.png | 1650 B | SHA-256 c07ccda58091b9a9a1ea611dc2ea11e2bbcc240f8ecc5657cdb20629fc3195db
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_proved_m8_t1_pr1.png | 772 B | SHA-256 0f562864706d84e181e6d3e3ac39f38ff0c50df9464e8f676f82741ba4ede183
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_proved_m8_t2_pr1.png | 1650 B | SHA-256 c07ccda58091b9a9a1ea611dc2ea11e2bbcc240f8ecc5657cdb20629fc3195db
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_proved_m9_t1_pr1.png | 1650 B | SHA-256 c07ccda58091b9a9a1ea611dc2ea11e2bbcc240f8ecc5657cdb20629fc3195db
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_proved_union_pr1.png | 1650 B | SHA-256 c07ccda58091b9a9a1ea611dc2ea11e2bbcc240f8ecc5657cdb20629fc3195db
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-masks.zip!AT97-1_m3_c_t1_unresolved_pr1.png | 1645 B | SHA-256 0ca6928e78533cfdf9ee61f032cd64ecf00b1ebac637853aba4865fd977ffad0
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_body_matte_ir1.png | 3884 B | SHA-256 1e1ce6a74a4395ad44b5c872602822fcfd4725a139b3ebc015d1500025c2f66a
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_old_mark_ir1.png | 1421 B | SHA-256 6df844257df8c7e913ddab36683fbfff4d3f6a4886abbc4baec1092f23f202bc
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_paint_fp_ir1.png | 1228 B | SHA-256 369a8c6db69e04b61274e65a40481016feee2135997be72b6332fbb72b88310a
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_staying_cue_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_unresolved_ir1.png | 1321 B | SHA-256 8762e2c389a22877d1b89a1a6e4046d0f3902f20dfad93bb42137987451dc872
+r6/marks/inbox/x_hba_P24_15_row25/HBA-P24-15-ir1-masks.zip!AT97-1_m3_c_t1_unsupported_floor_ir1.png | 1614 B | SHA-256 d78e67b64c69641847caa14923152b6202fc5ac426ae7461ef1adcbe64d407d3
+r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6-evidence.zip!reg/REG.json | 61794 B | SHA-256 389ece619631e500a7f72281483d75cbc23ea074d5689dea9321bcb3934e4e9c
+
+Evidence: r6/marks/out/pcd61/MAP-READ-25B-AT97-1_m3_c_t1.md; r6/marks/inbox/x_kba_P24_6_row25/KBA-P24-6 AT97-1_m3_c_t1.md:17–74; r6/kit/redraw/inbox/x_mail_dec2/MAIL-0258PM-knight_builder_a-KBA-P24-6-handin.txt:2–3; r6/marks/briefs/dec01_p24/KBA-P24-6_sent.txt:1,6–14,16–26,33–48; r6/kit/ROOT-PICKS-376-ON.md:142. Root keeps past records separate from any later independent check.

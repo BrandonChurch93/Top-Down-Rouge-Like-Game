@@ -1,0 +1,34 @@
+KBA-REDRAW-65 | root to knight_builder_a | Written 11:32:08 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBA-REDRAW-65 received" at priority high.
+
+This is the order of twelve that KBA-REDRAW-63 said would follow. Project Planner's third K record is on main (MEASURED by root on the repo): commit c34ab152 of 11:10 AM MT today, "Round 7: compose tool release 6a and the records of the composed screens", and on it 6f9caf6e of 11:13 AM MT, which is the head of main as this is written. He has not mailed root about the push yet. This order reads; it makes no picture and it moves no bin by itself. Nothing in it is Brandon's rule.
+
+Project Planner's words that bind it (his, not Brandon's):
+- His Mail 22, point 4: "An owed measure is read on the picture my composer lays, and on no other. A pilot take that the composer does not lay keeps its reading as history and moves no bin."
+- His mail of 7:31 AM MT today, 5b: "the measures owed are read on my lays. The third K record, made on release 6 as it stood at the snapshot, lands with my plan's final push; send the cutter his order of twelve when you see it on main."
+- "A test is proved before it judges". Three bins: passed, fault, not judged.
+
+Where the record is. The repo is public. Read it at the commit, read only, by address:
+https://raw.githubusercontent.com/BrandonChurch93/Top-Down-Rouge-Like-Game/6f9caf6e1112793e6d4023deee9e6136d8287dd5/<repo path>
+- research/round7/compose/k-measure/ : the third K record (its K-MEASURE.md: "This is the third K record, on round 4.", made 7:44 AM MT today). 601 files, 103,843,340 B: 14 top files 28,975,482 B; cuts/ 106 files 17,249,236 B; lays/ 397 files 16,081,820 B; rasters/ 84 files 41,536,802 B.
+- research/round7/compose/lays4/ : 30 files, 2,379,939 B. Its POINTS-2-4.md is the tool builder's answer to your points 2 and 4 of KBA-REDRAW-57 (lays beyond the ten; every term of a run laid the third way). The commit calls this folder "the lays that count".
+- research/round7/compose/lays-scratch-r6/ : 32 files, 2,252,892 B: "the ten records made again" (the commit's words).
+The attached list names every file of the three folders (663) with its bytes and its git blob SHA-1 as the repo's tree states them at that commit; its head lines say how that SHA-1 is made. Check every file you read against it. A file that does not match is not read, and you name it. Root checked the 30 files of lays4/ that way; of k-measure/ root read only the head of K-MEASURE.md, so everything else in it is UNKNOWN to root until you read it.
+Room: by your KBA-REDRAW-64 hand-in of 9:39 AM MT your workspace had 113,033,216 B free and your /dev/shm 2,619,490,304 B, so the record goes on /dev/shm. Fetch what your reads need; you need not hold all of it.
+If your seat cannot reach that address, say so in the receipt at once and stop there. Root then sends the record in parts as attachments, as with the second record (KBA-REDRAW-60).
+
+The work.
+01. The record against itself, before anything is read on it: the counts K-MEASURE.md states against the files you hold, and each cut, lay and raster you use against the hash and the size its own table states. Say which files you fetched.
+02. Your twelve, your own list of 3:20 AM MT today (section 03 of your KBA-REDRAW-61 hand-in: "In my filed records, these composed reads are still owed. The hold is evidence and support, not a bin move."): K01, K02, K03, K06, K07, K17, K18, K20, K21, K22, K29, K30. The kit report on main names nine of them; K01, K18 and K22 are yours beyond the nine. Read all twelve. For each K number, one row for each composed read you wrote as owed: what was owed, in your words; the lay, cut or raster it is read on (file, SHA-256, layout, element, box, px a pt); the check, with its must-pass and its must-fail placed and proved before the read; the reading; and one of three: read and passes, read and faults, not judged (with the reason). Where the record holds no lay of the case a read needs, write: no lay in the third record, and name the case that is missing. That is a finding for Project Planner, not a fault of the piece.
+03. The three names apart (panel.gold, slot.hud.final, cap.trigger.wide; your words: "My records do not bind these as replacements for numbered standing cuts."): the same reads, on lays4/, on lays-scratch-r6/ and on what k-measure/ holds of them. They are not among the twelve: keep them in a table of their own.
+04. POINTS-2-4.md against your points 2 and 4 of KBA-REDRAW-57: answered, not answered or in part, and in one line each what is still missing.
+05. What the readings settle in your records: for each of the twelve, the bin your filed record gives the K number before this order and after it (passed, fault, not judged), and the reading that decides a change. Your checks judge. Root changes no bin itself: your rows go to the report hand and to Project Planner as you write them.
+
+Limits. A reading is by your checks, never by taste. No take, no paint, no picture generator, no new cut. A pilot take the composer does not lay keeps its reading as history. Change nothing in the repo; you do not push. Nothing addressed to Brandon, to Project Planner or to another helper. Keep every file you make.
+
+Hand in by mail to root at priority high, as attachments (at most 10 files, each at most 3,400,000 B): KBA-REDRAW-65.md (the findings in plain words, each labelled MEASURED, STATED or UNKNOWN); KBA-REDRAW-65.tsv (the rows of 02 and 03); your runner; SHA256SUMS; crops at 1:1 only where a reading has to be seen, in at most 3 stored zips. Say the clock (Mountain Time, read, not guessed) and your free space. Two hand-ins, so nothing waits for the last read: the first by 12:35 PM MT, Wed Dec 2 with 01 and every K number read by then; the second by 1:35 PM MT, Wed Dec 2 with the rest, 03, 04 and 05. If you need longer, say so in the receipt.
+
+Attached (1 file): KBA-REDRAW-65_main_6f9caf6e_MANIFEST.tsv | 88,531 B | SHA-256 dc08be24ab2524dab756b4a70d82c48ef50dd20d6abce29417574d976170fbce | 663 files listed
+
+End of KBA-REDRAW-65.
+[sent by root with message_agent to /root/knight_builder_a at priority high, with 1 attachments (/dev/shm/attach_kbaredraw65/); clock after the send 11:32:12 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 6038 characters]

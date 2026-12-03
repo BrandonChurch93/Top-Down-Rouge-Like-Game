@@ -1,2 +1,17 @@
-view	plan_file	line_holds
-frameStallPause	BALANCE-feel.md	Any single frame stall longer than
+view	plan_file	pattern
+frameStallPause	BALANCE-feel.md	Any single frame stall longer than `<n> s`
+boss_warning_field_clears_at_s	ENEMIES-bosses.md	At <n> s: the field clears
+travelling_band_thick_L	ENEMIES-bosses.md	Travelling bands are <n> L thick unless the card says otherwise
+flank_near_L	ENEMIES-behaviours.md	Run until `flank_near_L` <n> L
+flanker_lead_time_s	ENEMIES-behaviours.md	`flanker_lead_time_s` <n> s
+flanker_lead_cap_L	ENEMIES-behaviours.md	`flanker_lead_cap_L` <n> L
+flanker_side_offset_L	ENEMIES-behaviours.md	`flanker_side_offset_L` <n> L
+cut_in_range_L	ENEMIES-behaviours.md	- **When**: From <n> to <n> L, after approaching the assigned half
+cut_ins_active_max	ENEMIES-behaviours.md	<w> active Cut-ins, <w> if this is the first lesson beat
+swarmer_hooks_in_progress_max	ENEMIES-behaviours.md	At most <w> Swarmer Hooks in progress
+swarmer_hooks_in_progress_max_from_land	ENEMIES-behaviours.md	Swarmer Hooks in progress; at most <w> from LA<n> onward
+lesson_beat_s	ENEMIES-behaviours.md	The <n> s `lesson_beat_s` reserves
+GuardMultiplier	ENEMIES-behaviours.md	reduces eligible direct frontal damage to <w> (`GuardMultiplier`)
+WarningBudget	BALANCE.md	`WarningBudget` (<list> by land)
+stampede_lane_wide_L	BALANCE.md	Fodder or Light, lane <n> L wide
+CaptainRallyTargets	ENEMIES-elites.md	Selects up to `CaptainRallyTargets` <n> nearest walking regulars

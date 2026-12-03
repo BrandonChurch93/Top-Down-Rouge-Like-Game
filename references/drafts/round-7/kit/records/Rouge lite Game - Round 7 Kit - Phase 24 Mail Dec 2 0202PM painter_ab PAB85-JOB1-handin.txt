@@ -1,0 +1,44 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:02 PM MST" (the reminder that came with it); saved by root, clock read 2:04:13 PM MT, Wed Dec 2 2026]
+PAB85 JOB 1 hand-in (DISK-PLAN-8), from painter_ab, TZ=America/Boise 2:02 PM. Everything is in r6/marks/out/pab85/. I removed, linked, packed and moved nothing of yours.
+
+Files (bytes, SHA-256):
+- DISK-PLAN-8.md: 43,515 B, e2931d2bb0b1e48dbcc121c65b1c71344a9503cda3be62d5b5a85372a7cbf317
+- DISK-PLAN-8.tsv: 215,295 B, 03365f4bb660f055b59d4daae18ab554983fa18cd8be06f27207c4d35deae779
+- A-LINKS.tsv: 45,237 B, 61353d05209d643c59ed92e368d94d527a4ea454914541d19a0c62521670a7cc
+- B-REMOVE-LIST.txt: 7,736 B, 41b14d5ac8298aed669d1dc0bca6279839b5f4c6f1838e1694c4137fdedd83d5
+- C-PYCACHE-LIST.txt: 511 B, 343b0b8c62e9d7947185154d7d6ec1d343ea497b460103adf809687aa7f39b52
+- D-XZ-LIST.txt: 845 B, b26e08269b2ffdc1bdcc5a34536918a7e708b1f32fe811d61f59340f27e44fc1
+- SHA256SUMS-JOB1: 1,030 B, 89fa44efcfe643788037b6871902dd2bf5afaae1864cd7b4ad66aabecb64058d. It covers the files above and the runners survey85, tree85, classes85, arch85, plan85f, mkmd85b and mkmd85c (.py).
+
+Result (MEASURED, block bytes, from free 1,388,498,944 at 2:01:57 PM):
+
+| step | class | rows with a step | freed | free after |
+|---|---|---:|---:|---:|
+| 1 | A, links | 244 | 15,192,064 | 1,403,691,008 |
+| 2 | E, archives | 2 | 5,353,472 | 1,409,044,480 |
+| 3 | C, scratch | 31 | 14,659,584 | 1,423,704,064 |
+| 4 | B, main blobs | 21 | 1,261,568 | 1,424,965,632 |
+| 5 | D, xz | 1 row, 14 files | 1,548,288 | 1,426,513,920 |
+
+The plan does NOT reach 1,620,000,000 B. It also does not reach the stage floor of 1,520,435,200 B: it falls 93,921,280 B short of the floor and 193,486,080 B short of 1.62e9.
+
+Largest non-take, non-record things for you to rule on (no step proposed):
+- node_modules: 206,385,152 B, read by blender-test and motion-test tools.
+- Seven old check tars: 169,762,816 B in all, r6/deliver/check (4) and r6/deliver-build13/check12 (3). Their members are found nowhere loose outside game/.
+- blender-test: 55,869,440 B.
+- motion-test plus motion-test-raw: 48,660,480 B. motion-test-raw has no reader by name.
+- .local: 48,107,520 B, python packages in use.
+
+Root's 23: I found all 23 again, in the same direction. I correct none.
+
+Class E: only the two KBA-REDRAW-63 zips have every member loose. The other 74 archives get no step.
+
+Faults to report:
+- (1) My first two reader runs let rg read tool files under game/, because my exclusion glob came before the type globs and rg gives later globs the win. That breaks your rule. Those runs are renamed *_NOT-PROVED-rg-globs-*. The plan in force gives rg only the top-level workspace entries other than game/, and asserts that no reader file lies in game/.
+- (2) My REST read of main's 1,460 tool blobs hit GitHub's secondary rate limit, and GraphQL blob text is blocked by the network filter. So main's tools were NOT read for readers. "No reader" means none outside game/ in the workspace; whether main reads a file is UNKNOWN.
+- (3) A first class B list overlapped class C and kept mail, look, brief and prompt folders. It is renamed _NOT-PROVED-B-*, and B is now narrowed.
+- (4) /tmp/main_5cf695e2 (1,736,704 B) is in C. Check it is not yours before you run that line.
+- (5) I removed my own truncated scratch file .maintree85.xz.
+
+Free bytes on /: 1,402,265,600 at my start and 1,388,232,704 at the end (2:02:13 PM). On /dev/shm: 6,344,704 at my start and 3,891,200 at the end. Starting JOB 2 now.
+[no attachments]

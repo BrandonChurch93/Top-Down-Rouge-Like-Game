@@ -1,0 +1,26 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 1:36 PM MST" (the reminder that came with it); saved by root, clock read 1:37:45 PM MT, Wed Dec 2 2026]
+PCD58 JOB 4 HAND-IN, 13:36:30 MST Wed Dec 2. Under r6/marks/out/pcd58/. All 13 recoveries FOUND IN PART, not whole. One draft per row, no orders sent. N10/S12/S13 exact scoped dispositions or binding to be recovered by you, no helper reissue. Row 27 historical TIE-1 hold stands; 30 public S13 has no m2 selector despite old route. 35 exact floor tangent unbound; 40 two cores passed but off-core/edge not judged; 3/6 independent unwitnessed floor still open. PATH-10 has 82 physical records, 41 row updates, ORDER NOW counts 56 distinct unfinished owners. It binds first takes 38/39, and records PAB85 JOB 2 as sent/receipted, no independent read filed at freeze. Five whole-lane resolve drafts, eight look takes with zero positive cleared hands, and 13 unadjudicated admission bindings incorporated. 41/83 one owner, a2 not judged, only Brandon approves looks. No Git, generator, page edits or game/ access. MEASURED free before manifest 1398538240 B. sha256sum -c verified all 22 entries. bytes / SHA-256:
+SHA256SUMS-JOB4 2087 eecf24fffbc37c34814e010eafc93bf55ae0cff78f7b3cc3e04fc68020206360
+PATH-10-CHANGES.md 18059 a133c75c73a453afdd1c2cf0bd0e481d34defbda5800adec43ba252ea6326671
+PHASE24-PATH-10.tsv 158936 a2cf1006bbb31a3ed569dfef80169a4b41125bb69c0421f17ed6d7eee8b07283
+PHASE24-PATH-TO-DONE-AT-PATH-10.md 71398 0a303229d462cc7a384be398aa7e29a667aeb9c1f87d93e75c851cfe8a17a7cb
+PHASE24-PATH-TO-DONE-AT-PATH-10.tsv 67019 e352132fe7fd1be48dcaa4fa4b985b4580c176748c5a615d34d72c046fa55c44
+RECOVERIES.md 53323 8ef2625d1f1012702c83558a47c4d6d947f440de5595f8926f5f452a2a911471
+RECOVERY-ORDER-21-AT3-1_m6_t1.txt 2804 e39f571ddb9a4b746c3c7d942e6db161a0aea7bbaaccecd1421125c59e46a5a1
+RECOVERY-ORDER-27-AT97-1_m5_c_t1.txt 2309 f089db8e258d18a51e444eaf1cda165e66c15f2fb9bbf3dff597468754450eda
+RECOVERY-ORDER-29-AT4-1_m1_t1.txt 2274 265499fd3601f85991b86ebc55035fa5aec08eab7647476ad62b3cc9759a8b6d
+RECOVERY-ORDER-3-AT1-1_m2_t1.txt 1998 bc93a8948f3e97fb1592abb1671bce0fe37e88ba096585974bc5ee7ebeb9c4bb
+RECOVERY-ORDER-30-AT4-1_m2_t1.txt 2339 621e0ab3d9ee29a761347b4ac3175faf0fd2db922f70645e0430897510953fc4
+RECOVERY-ORDER-31-AT4-1_m3_t1.txt 2224 d19a4f85ba7f0fe57444a668960b63fe9dcac42e5fb062c2b142c0f944413a18
+RECOVERY-ORDER-35-AT21-1_m1_t1.txt 2578 bbc2de51cd860959e999891d090fc56c881b2ec32f7ae3c1590fc03dacf9162c
+RECOVERY-ORDER-40-AT22-4_m2_t1.txt 2053 3fc2e57b5ca8aa855b1e2a45e224b88b14c371b83b8adae1e75bc7a4d4c4af70
+RECOVERY-ORDER-43-AT23-5_m3_t1.txt 2941 422f8b1682288c14e5e70757fef4e9c4bfcb8904da3e3193afe10ba9935b72ee
+RECOVERY-ORDER-46-AT23-6_m4_t1.txt 2894 027d0ad8d4b8e57e5c2d043f8bb0e62ba1d9c8e8950ecc0bff4327a15c3c1b32
+RECOVERY-ORDER-47-AT1-3_m2_t1.txt 2003 55edd541cf13c295e406acaf524c8cfe1f1e43e8399209eefe3295443ddd83db
+RECOVERY-ORDER-6-AT1-1_m5_t1.txt 1900 fb93ea4f24fb89f2a07778b248cd74a3d66c3eb349df0c3ed5cfe5ab77be50dc
+RECOVERY-ORDER-8-AT1-3_m1_t1.txt 2118 04cd3009745c0d2250974f16a222a48e29e65953bf4855408c309bcbebe34e44
+RECOVERY-SEARCH.tsv 49361 5195b84ada2ae406559f93cf41f974e3f12caa3bc4536dac417ac6ba940990b7
+build_job4.py 13806 06e4f8b6f2a0a9051ee2f9e9ee4aaea18272381f254f98597000ab54d017afda
+recover_job4.py 15326 9012630098b70baa8515ad746d2ead067874ed91e692741d38683194eecbe1aa
+verify_job4.py 2023 f7e49704766518af6e4537f80b982a3f49eb3ef0415e43f68237705eec3d5504
+[no attachments]

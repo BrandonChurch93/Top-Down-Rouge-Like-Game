@@ -1,0 +1,36 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:26 AM MST" (the reminder that came with it); saved by root, clock read 5:28:01 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+PAB73 hand-in, row 45 AT23-6_m3_t1 _d3 (5:27 AM MT). Bin: FAULT, on proved evidence (MEASURED).
+
+The fault: body or gear in no mask, not in body_matte_d3. 269 px in [683,300,731,346) after ties. The lit core is 103 px in [683,310,731,344), chiefly the boot's heel at [686,333,693,343) 36 and [683,325,691,332) 34, plus 15 px under the toe curl at [722,327,729,334).
+
+Two smaller faults:
+- 1 px gear still in fp_d3 at [721,315,722,316). It is dark and has no lit core.
+- 1 px of old mark that fp_d1 held, now in no mask, at [730,317,731,318).
+
+Ties are named, not binned.
+
+The mend's own changes keep every hard rule:
+- 289 changed px in [687,310,733,352), with 0 outside the box in any channel.
+- body +176/−0 against d2; fp +18/−129 against d2 and +0/−435 against d1.
+- 0 px in fp_d3 not held by fp_d1; 0 px left body_d2; fp&amp;body 0; fp&amp;cue 0; body&amp;cue 856, the same as in d1 and d2.
+- Bites 0, and 0 plainly floor or old-mark px put into body.
+
+Proofs passed after stated rule changes:
+- The cue is excluded from no mask.
+- Body_d1 more than 3 px inside its edge is a wall for the flood.
+- The heel zone [663,300,700,354) gives no seeds or samples: the heel lies there in no d1 mask.
+
+UNKNOWN: no dark-floor sample is in reach, so ink vs contact shadow is unproved, and the dark px are set aside in the core.
+
+The three record facts are in the md under their own heading, STATED.
+
+Files in r6/marks/out/pab73/ (sha256):
+- load73.py 04d311dc76a8f25e672292a5015819517d317a5c49ea90c097e11aab79469508
+- pab73_row45.py 71b6ec84bcc4e6271f7edcf5c715ad80bec62f4124302d0c10e2c28eca1251eb
+- PAB73-ROW45.md ee85e8aec8069653600adf47cd6e4b1deb26e38439537df82a9cfe8135c2033c
+- PAB73-ROW45.tsv 0e5f8ab7568cca420197d3f6824ebcc4bd858e9ffd1cfe4593a64720d96378e2
+- PAB73-ROW45-AT23-6_m3_t1-d3-changed-px-200pct-native-663-280-759-374.png ff285143f13e42e4c8f39365b2e9d97ebe061d675bf062c1112e67dab2995c56
+- SHA256SUMS 64a00ec81526b92627aa8e76ec2ee58f8546fa3cc13806304029a95b5e50c6a6
+
+63,839 B in all, before SHA256SUMS. Free disk: 1,514,508,288 B (statvfs).
+[no attachments; the files lie in r6/marks/out/pab73/ on the shared disk]

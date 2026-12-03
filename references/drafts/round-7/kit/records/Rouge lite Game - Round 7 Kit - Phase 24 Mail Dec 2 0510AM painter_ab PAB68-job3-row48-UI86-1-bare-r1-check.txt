@@ -1,0 +1,36 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:10 AM MST" (the reminder that came with it); saved by root, clock read 5:11:14 AM MT, Wed Dec 2 2026]
+PAB68 job 3 hand-in, 5:10 AM MT (MEASURED by the clock), Wed Dec 2. This is row 48, UI86-1_m6_t2_bare_r1_t1.webp. Files are in r6/marks/out/pab68/. Your counts for the inputs all match mine.
+
+Bins (definition 02; a count is not an approval):
+- a, changed px: passed. 0 outside paint_fp, 0 in body, 0 in unresolved; 12,300 of 12,301 changed inside fp. Proof: px planted on a parent copy read 3, 1, 1 and 1 as expected.
+- b, lane colour (a* ≥ 10): passed. Take hits: 0 inside fp, 0 in the 12 px ring, 0 on unresolved px in the window. Body px in the window read 113 in the take and the same 113 in the parent; they are unchanged. Proof: must-fail 7181 of 8288 old-mark px hit; must-pass 0 of 46,443 clean floor px hit.
+- b, white chevron cores (own measure: L* ≥ 70, a* ≥ 3, b* ≤ 6): passed, 0 inside fp and 0 in the ring. Proof: must-fail 1226 hit; must-pass 0 hit.
+- d, anything the parent does not show: passed, with no place of 9+ px. Proof: plants read yellow 36/36, blue 25/25 and a body patch 9/36; untouched floor read 9 and 0 of 12,301 px.
+- Tie in d, named and not binned: 3 dark px (L* 12–18) in [1146,319,1150,322), beside the paw at the left tip. They are within the detector's clean-floor false read of 9 px.
+
+c is measured, not judged:
+- L* step by side, in the order top / bottom / left tip / right tip: take +0.13 / +2.62 / −3.12 / +3.90. Yardsticks on untouched floor: +1.30 / −2.98 / −1.08 / +1.15 and −2.02 / +1.50 / +0.57 / +1.35.
+- Texture ratio, inside against the ring: take 0.781; yardsticks 1.083 and 0.932.
+- STATED, by eye at 200%: no lane or chevron is left, and the painted floor looks smoother than the grass around it. That is a look question for blind seats.
+
+Rules changed after failed proofs, all stated in the md:
+- a: the planted px moved onto a parent copy.
+- b cores: the rule was narrowed after it hit 34 clean-floor px.
+- d: a grey plant, which is a floor colour, was swapped for yellow.
+
+I did not open the painter's record or qa jpg.
+
+Whole hand-in: 20 files, 254,964 B (under 600,000). SHA256SUMS lists 19 files and all of them check. The /tmp look files are deleted. Disk is still at 1446 MiB free, under the floor.
+
+New files and sha256:
+- PAB68-ROW48.md 3b191062c1e5930f6793187a24915478755544fe9a802723a7c524a5172047df
+- PAB68-ROW48.tsv 9d599207a705b1d1ee498a210f73012d37bac5aa28078134e2a16f8de722bbaf
+- PAB68-ROW48-window-parent-take-200pct-native-1112-279-1402-376.png e65031ea5a1681e237049929464ac478b4c89e23775a3b0ef26990586056f43e
+- PAB68-ROW48-d-place1-parent-take-200pct-native-1140-312-1158-330.png 0927360d547f7b15bab8db1e16b0c7b05fe4f36aaea7bb202f21fd18b8c596cf
+- PAB68-ROW48-d-place2-parent-take-200pct-native-1138-311-1155-328.png 0189804836c8813a3841b5280104573f140932f851bf5fb69c9ac78fd869c909
+- job3.py dc7d2fdd96dbbdc4defa3bf1d35b0f3205dd03ad33daa12bcd7b6d5a25a97b2f
+- load3.py dcf2061c1bcb66226f0b7a275138829a9c26e2ac7df4d2530173478b5dbc6391
+- SHA256SUMS 8eeb88014cdfa039b36a1a516e1943e33dea1093f5c331761621a4c94961ec5d
+
+PAB68 is done on my side.
+[no attachments; the files lie in r6/marks/out/pab68/ on the shared disk]

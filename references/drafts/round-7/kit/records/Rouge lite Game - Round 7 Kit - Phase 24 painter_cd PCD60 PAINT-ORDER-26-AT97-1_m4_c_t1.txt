@@ -1,0 +1,35 @@
+[ROOT: ORDER HEADER, HAND, WRITTEN CLOCK AND RECEIPT LINE]
+PCD60 | Dusk Knight | Row 26 | AT97-1_m4_c_t1 | DRAFT, NOT SENT
+HAND: [ROOT APPOINTS; look_developer_a resolved this still and cannot paint or independently read a.–d.]
+DUE: [ROOT]
+ATTACH: [ROOT FILLS PACK NAME(S), BYTES AND SHA-256]
+
+Working pick, not approval. No generator. Use only native before-overlay input, not display JPEG. Limit each mail to ten files and each file to 3400000 B; attach the named native member, never its entire oversize container. For horse_builder_a do not resend held files; identify each by name, bytes and SHA-256, with fresh recipient verification instead.
+
+ONE JOB: witness-only first paint on E=12330 px [501,332,673,418) and nowhere else. Use the corrected measured isotropic s, tx, ty from runner.zip!reg.json and the very same antialias/cubic map and valid domain as code/c14_reg.py:8–15, no stretch of m8_t2, synthesized rim, series of resamplings, filter crossing a guard or retouch. Choose the first eligible source in m7_t1, m8_t1, m8_t2, m9_t1 and record the realized source selector; no source not proved by v3, no transfer from v1. Preserve exact parent RGB outside E, including key, body, cue, unsupported, unresolved and outer halo. Revalidate each source’s exact bytes, fit, eligibility and valid tap support; if any binding or support cannot be reproduced, keep the parent at those px, key them inside C and disclose them, do not widen E. Output a lossless native RGB <stem>_bare_r1_t1.webp and native binary key plus source accounting and own contact measurements; report actual written/equal/keyed counts and uncertainty.
+
+FIXED SEAM: 236 px [506,340,624,411); 9 pieces: 72 px [513,340,516,410); 30 px [544,367,553,375); 28 px [589,375,597,383); 26 px [601,371,609,378); 24 px [617,343,624,350); 18 px [589,369,595,374); 17 px [527,406,537,411); 14 px [574,373,578,378); 7 px [506,409,512,411). Contact is a measured geometric count, not a quality pass. If any additional hold, measure actual laid contact separately.
+HELD: 6682 px [403,333,623,418) in C stay as parent and are exactly the filed will_be_keyed_ir1 mask before any additional held E px. Retained old mark 5130 px [405,341,623,410), including 5017 px [405,341,515,410); unsupported 6076 px [403,333,621,418), unresolved 606 px [404,337,623,418). Keep parent shadow; the 20-px outer halo is outside E.
+a. Prove comparator (equal, one-px deliberate change inside and outside, and keyed/guard plants). Require zero differences outside E, in key/body/cue/unsupported/unresolved, and verify exact registered donor for all actually laid px. Adjacency alone is not a fault.
+b. Test leftover old mark/tint on proved controls, separating held panel and held seam from changed px and external ring. a2 not judged. c. Measure contrast at x≈514, the boundary and any join against yardsticks; c is not judged. d. Separate unchanged panel/shadow from proved newly attributable difference or body-colour intrusion; location alone is not proof; state failed controls as not judged. No look approval. Return full figures and source binding for a distinct no-record checker.
+
+MEASURED input bindings (listed archive members stay members until authorized packaging):
+r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_02.tar::AT97-1_m4_before_overlay.png | 1469181 B | SHA-256 6a5ed4e953edf748cb56074849e5fbf1e7fa0654bfd3193b74265f17afa62505
+r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip | 20340 B | SHA-256 8a5c0c2fa3a7f455cc91f1415c2dc3ab222247670d4bddcaab8e12c726e0692c
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 runner.zip | 116468 B | SHA-256 ce2e25e2cf39eb23ae2966c80d08d137bcbf324a2a5535588450178fd25e8251
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_body_matte_ir1.png | 3912 B | SHA-256 5ada972a96cbf9786136017533b94787acbb27111b933c084eb3235b59aa8049
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_eligible_m7_t1_ir1.png | 1326 B | SHA-256 40ee4c93580bbb3d720cb489348bb42c9c08eb70dc948233ae59918346aa4018
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_eligible_m8_t1_ir1.png | 895 B | SHA-256 3e8f544d2173d719acdff3da98855cafba33dec456a86b931dc81993c3aa2de1
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_eligible_m8_t2_ir1.png | 1499 B | SHA-256 8236561ab2e3224620ef50c506ffb318b311cdebe72910fae9dbf2abef3bba69
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_eligible_m9_t1_ir1.png | 2152 B | SHA-256 eb3a48f2777fb04d0b69bafdd9f45c13f06286a4c7d3186ccdeef1ccaed38131
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_old_mark_ir1.png | 1404 B | SHA-256 84d12f1f2bbdbc40dde08811065147a12392ec3ad0947d09dcea84941255255f
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_paint_fp_ir1.png | 1275 B | SHA-256 4bea3bcc1907a03cce24deefbab6c82f2c83df91dd6c7a57c7caa7ef455e2cc2
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_staying_cue_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_unresolved_ir1.png | 1584 B | SHA-256 765c07efe6b419efea2dde3728476999ef6d98b09facace6036e350c56c57f9d
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_unsupported_floor_ir1.png | 1726 B | SHA-256 194246608950c0b8197ad5ed6a97098b63b42715de034aa229055c5a090019df
+r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip!AT97-1_m4_c_t1_will_be_keyed_ir1.png | 1625 B | SHA-256 f7f48b34f80bdc7d3463eeaf27df51187187b3e9744c7d686f9fb5723bcb4bb8
+Evidence: r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1.md; r6/marks/inbox/x_lda_P24_14_row26/LDA-P24-14 AT97-1_m4_c_t1.tsv; r6/kit/redraw/inbox/x_mail_dec2/MAIL-0233PM-look_developer_a-LDA-P24-14-handin.txt; r6/marks/briefs/dec01_p24/LDA-P24-14_sent.txt; r6/kit/ROOT-PICKS-376-ON.md:138.
