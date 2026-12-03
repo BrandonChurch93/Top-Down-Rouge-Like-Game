@@ -255,6 +255,36 @@ describe('Keep the Head, Happens (LA8 l.142)', () => {
     expect(keep(f).reached).toBe(head.id);
   });
 
+  // Found by the roles' M9 (tests/sim/boss/m9-roles.test.ts) on Dec 3, 2026: the head falls where the knight
+  // stood, and he stands nearer the ring wall than the Seraph's body can. Told to come to the head's own
+  // place, the role never arrived there (the ring holds its body) and the fight hung in the reach.
+  it('a head that fell by the ring wall, nearer it than the Seraph\'s body can stand: it comes down at the nearest place the ring lets it stand, hovers open seraph.reach_open_s and fights on', () => {
+    const f = seraph();
+    const ring = f.fight.ring!;
+    const m = mid(f);
+    // The knight against the wall, off every diameter: his own body's radius inside it.
+    const w = onWall(f, 1 / 2);
+    const share = (ring.r - n(f, 'rider_body_radius_L')) / ring.r;
+    const head = dropped(f, { x: m.x + (w.x - m.x) * share, y: m.y + (w.y - m.y) * share });
+    const most = ring.r - f.body.radius;
+    // The premise: the head lies where the Seraph's body cannot stand.
+    expect(far(head, m)).toBeGreaterThan(most);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    until(f, () => own(f).phase !== 'flight', 'the rest after the Head Drop ends');
+    expect(own(f).phase).toBe('beat');
+    until(f, () => f.fight.open, 'it has come down to the head');
+    // Its place: its own radius inside the wall, on the line from the ring's middle to the head.
+    expect(far(f.body.pos, m)).toBeCloseTo(most, 9);
+    expect(far(f.body.pos, head)).toBeCloseTo(far(head, m) - most, 9);
+    expect(own(f).air).toBe('ground');
+    const open = until(f, () => !f.fight.open, 'the reach is over');
+    expect(open).toBe(f.ctx.ticks(n(f, 'seraph.reach_open_s')));
+    expect(keep(f).reached).toBe(head.id);
+    // It fights on: the Swoop is told, and the head lies where it fell.
+    untilPhase(f, 'tell', 'swoop');
+    expect(own(f).blocks.map((b) => ({ id: b.id, x: b.x, y: b.y }))).toEqual([{ id: head.id, x: head.x, y: head.y }]);
+  });
+
   it('after the reach it fights on: the Swoop is told with its full tell, on its diameter, and the head lies on', () => {
     const p = plain();
     rideTo(p, offLanes(p));
