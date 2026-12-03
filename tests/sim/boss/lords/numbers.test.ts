@@ -2,11 +2,12 @@
 // name or by its place in a field (THE SEAM OF THE DATA, numbers.ts), is read again here off its line of
 // game-plan/ENEMIES-lords.md by its own words. No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
+import { attackCard, attackCardsOf } from '../../../../src/data/index';
 import { lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
 import { classOf, timesOf } from '../../../../src/sim/boss/lords/cards';
 import { measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
 import { lordFixture } from './helpers';
-import { SHARED_PHASES, SHARED_SPACE, loopSeconds, take, takeWords, tempoRow } from './plan-lords';
+import { SHARED_PHASES, SHARED_SPACE, loopSeconds, planCard, take, takeWords, tempoRow } from './plan-lords';
 
 const f = lordFixture();
 const kit = lordKit(f.data, 1);
@@ -44,6 +45,29 @@ describe('what every lord shares, against the plan', () => {
   it("the rest after a recovery is the land's cell of the table of the fight tempo", () => {
     expect(kit.restS).toBe(Number(tempoRow(1)['Base rest, s']));
     expect(kit.restS).toBeGreaterThan(0);
+  });
+});
+
+describe("the data's attack cards (DV15) and the lords' reads, for the lords of lands 1 to 4", () => {
+  const CLASS = /\b(Graze|Hit|Heavy|Crushing)\b/;
+  it("a card's class is the first class word of its Strike on the plan's own line; its tell and its plain recovery are the attack card's", () => {
+    const all = new Set<string>();
+    for (const land of [1, 2, 3, 4]) {
+      const headings = lordSection(f.data, land).cardHeading;
+      for (const heading of Object.values(headings)) {
+        all.add(heading);
+        const card = attackCard('lords', heading);
+        // The plan's line, read here by its words: the class the Strike names first, or none.
+        const strike = planCard(heading)['Strike']?.text ?? '';
+        expect(classOf(heading), heading).toBe(CLASS.exec(strike)?.[1] ?? null);
+        expect(classOf(heading), heading).toBe(card.strikeClass);
+        expect(timesOf(heading).tellS, heading).toBe(card.tell_s);
+        expect(timesOf(heading).recoveryS, heading).toBe(card.recovery_s);
+      }
+    }
+    // Every card of the four is a card of the data's set, once.
+    expect(all.size).toBeGreaterThan(0);
+    expect(attackCardsOf('lords').filter((c) => all.has(c.card))).toHaveLength(all.size);
   });
 });
 
