@@ -42,7 +42,7 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
   const sibling = (moment: string): LayoutFile | null => { try { return layoutFile(screen.id, moment, lay.family, scale); } catch { return null; } };
   const laid = bound(screen.id, file, state, core.ui(), !core.fixed(), sibling, core.view());
-  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, ...(scroll === undefined ? {} : { scroll }) });
+  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 
 const SECONDS_PER_MINUTE = 60; // a unit of time

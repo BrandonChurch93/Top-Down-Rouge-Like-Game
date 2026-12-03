@@ -287,10 +287,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     }
     const stands = `${screen.id}/${moment}`;
     if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
-    const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
+    // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
+    const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, shut: core.shut });
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
