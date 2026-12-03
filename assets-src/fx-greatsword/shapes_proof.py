@@ -5,9 +5,11 @@ the approved FX4-1 and FX7-1 beside them at the game's size, and the Greatsword'
 FX4-1's.
 
 Run from the repository's root, after
-    node src/world/effects/dev/still.mjs --tick 14929 --more 14946,14960 --windows wide --out out/work/fx7
+    node src/world/effects/dev/still.mjs --tick 14929 --more 14946,14960 --windows wide --out out/work/fx13
     node src/world/effects/dev/still.mjs --tick 14878 --more 14929,14938,14960 --windows wide \
         --want fireball,frost_horn,thunder_bell,spiked_flail,longbow,iron_bulwark --out out/work/fx7w
+    node src/world/effects/dev/still.mjs --tick 13096 --more 13100,13118,13126,13134,13142,13150,13158 --windows wide \
+        --want fireball,thunder_bell,iron_bulwark --out out/work/fx13s
     python3 assets-src/fx-greatsword/shapes_proof.py "<what the tree is, for the sheet's first line>"
 The stills are the real rules ridden by the dev page's own rider (seed of the facts; NOT a committed replay).
 The approved pictures are read out of git (origin/main, never checked out). One JPEG of quality 92 into
@@ -55,16 +57,20 @@ def main():
     blocks = [
         labelled(f'The real level LA1.1, wide window, 100 percent, a square of eight L about the knight. {tree} The rules ridden by the dev page\'s own rider, seed 20261202 (NOT a committed replay); '
                  'he takes the first card of every hand and carries the Greatsword, the Knight\'s Lance and the Censer. Left to right: tick 14929, the Greatsword\'s cut 1 (on his left; he faces left); '
-                 'tick 14946, its cut 2; tick 14960, the Lance\'s thrust; the Censer\'s circle of smoke in all three, at the plan\'s most for a ground effect (setting weapon_ground_alpha_max) and at rest between two ticks of its damage: a faint haze about him.',
-                 [cut('fx7', 14929), cut('fx7', 14946), cut('fx7', 14960)]),
+                 'tick 14946, its cut 2; tick 14960, the Lance\'s thrust; the Censer\'s circle of smoke in all three, at the plan\'s most for a ground effect always (setting weapon_ground_alpha_max; FX 13): a thin golden rim and a faint haze about him.',
+                 [cut('fx13', 14929), cut('fx13', 14946), cut('fx13', 14960)]),
         labelled('The same seed, the rider taking a weapon where a hand offers one (Frost Horn, Spiked Flail, Longbow): another ride. Left to right: tick 14878, the Frost Horn\'s gust on its cone; '
                  'tick 14938, the Flail\'s ball on its chain from the knight (the scene\'s item names his place, kit/REQUESTS.md R48); tick 14960, the Lance\'s thrust.',
                  [cut('fx7w', 14878), cut('fx7w', 14938), cut('fx7w', 14960)]),
+        labelled('The same seed, the rider taking the Fireball, the Thunder Bell or the Iron Bulwark where a hand offers one: a third ride (he carries the Greatsword, the Lance, the Iron Bulwark and the Fireball). '
+                 'Left to right: tick 13100, the Iron Bulwark\'s wave about him after a block; tick 13126 and tick 13134, the Fireball in flight. The pale green band is a stand-in of the scene, not a painter\'s: most likely the capsules of the '
+                 'mutation mutation_fire (MEASURED: the rules lay them on these ticks, and no painter is named for them). The brown discs with a dark rim are the danger marks.',
+                 [cut('fx13s', 13100), cut('fx13s', 13126), cut('fx13s', 13134)]),
         labelled(f'Approved FX7-1 (the wide window\'s picture, scaled {WIDE[0]}/{fx71.width} to the window: its knight is drawn several times the plan\'s size, LR230) and approved FX4-1 scaled so that its '
                  f'Boar Raider ({BODY_PX} px, by eye) is as tall as the game\'s ({GAME_BODY_L} L, {GAME_BODY_L * PX_L:g} px).',
                  [part(fx71, PART_FX71, WIDE[0] / fx71.width), part(fx41, PART_FX41, game)]),
     ]
-    near = cut('fx7', 14929, 240, -100, 60)
+    near = cut('fx13', 14929, 240, -100, 60)
     ref = part(fx41, PART_FX41, game)
     blocks.append(labelled(f'The Greatsword\'s cut 1 in the level at {ZOOM * 100} percent, pixel by pixel (tick 14929), and FX4-1 at the game\'s size enlarged the same.',
                            [near.resize((near.width * ZOOM, near.height * ZOOM), Image.NEAREST), ref.resize((ref.width * ZOOM, ref.height * ZOOM), Image.NEAREST)]))
