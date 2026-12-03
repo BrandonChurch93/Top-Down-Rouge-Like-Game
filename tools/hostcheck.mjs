@@ -67,8 +67,12 @@ export function anchorTargets(html) {
 /**
  * The paths a built file loads. HTML: src, href (but for <a>), poster, data, srcset. CSS: url() and
  * @import. JS: import "x", from "x", import("x"), and a quoted path from the root that names a file.
+ * @param {string} text
+ * @param {'html' | 'css' | 'js'} kind
+ * @returns {{ path: string, how: string, line: number, column: number }[]}
  */
 export function loadedPaths(text, kind) {
+  /** @type {{ path: string, how: string, line: number, column: number }[]} */
   const out = [];
   const add = (path, how, index) => { if (path !== '') out.push({ path, how, ...place(text, index) }); };
   if (kind === 'html') {
@@ -115,14 +119,23 @@ export function pathFault(path, fileRel, has) {
   return null;
 }
 
-/** The size verdict of a plan line: measured against the plan's number in the same unit. */
+/**
+ * The size verdict of a plan line: measured against the plan's number in the same unit.
+ * @param {number | null | undefined} measured
+ * @param {number | null | undefined} limit
+ * @param {{ inclusive?: boolean }} [options]
+ */
 export function sizeVerdict(measured, limit, { inclusive = false } = {}) {
   if (limit === null || limit === undefined || !Number.isFinite(limit)) return 'no number in the data';
   if (measured === null || measured === undefined) return 'not measured';
   return (inclusive ? measured <= limit : measured < limit) ? 'passed' : 'not passed';
 }
 
-/** Width and height of a PNG, JPEG, WebP or GIF from its bytes; null when the bytes are none of them. */
+/**
+ * Width and height of a PNG, JPEG, WebP or GIF from its bytes; null when the bytes are none of them.
+ * @param {Buffer} b
+ * @returns {{ width: number, height: number, type: string } | null}
+ */
 export function imageSize(b) {
   if (b.length >= 24 && b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20), type: 'png' };
   if (b.length >= 10 && b.toString('latin1', 0, 3) === 'GIF') return { width: b.readUInt16LE(6), height: b.readUInt16LE(8), type: 'gif' };
@@ -152,6 +165,11 @@ export function imageSize(b) {
  * data by their place. `planText` is the text of game-plan/STORES.md; `settings` is
  * src/data/settings.json and `provenance` is src/data/provenance/settings.json.
  * Returns one entry a line: { id, what, file, line, words, setting, limit, unit }.
+ * @param {string} planText
+ * @param {Record<string, any>} settings
+ * @param {Record<string, any>} provenance
+ * @param {string} [file]
+ * @returns {{ id: string, what: string, measure: string | null, file: string, line: number | null, words: string | null, setting: string | null, limit: number | null, unit: string | null }[]}
  */
 export function planSizeLines(planText, settings, provenance, file = 'game-plan/STORES.md') {
   const lines = planText.split('\n');
@@ -164,6 +182,7 @@ export function planSizeLines(planText, settings, provenance, file = 'game-plan/
     { id: 'sheet-side', what: 'the longest side of a picture in the built site (a sprite sheet)', find: /\bSprite sheets? (?:are|is)\b[^.]*\./i, measure: 'largestPictureSide' },
     { id: 'picture-memory', what: 'the picture memory at its peak (the ledger)', find: /\bledger of picture memory\b[^.]*\./i, measure: null },
   ];
+  /** @type {ReturnType<typeof planSizeLines>} */
   const out = [];
   for (const w of wanted) {
     let at0 = -1;
@@ -214,7 +233,11 @@ export function walk(dir) {
   return out;
 }
 
-/** Every check of a built site that needs no plan: sizes, the address search, the relative paths. */
+/**
+ * Every check of a built site that needs no plan: sizes, the address search, the relative paths.
+ * @param {string} dir
+ * @param {{ links?: (string | null | undefined)[] }} [options]
+ */
 export function checkSite(dir, { links = [] } = {}) {
   const root = resolve(dir);
   const files = walk(root);
@@ -222,12 +245,16 @@ export function checkSite(dir, { links = [] } = {}) {
   const has = (rel) => rels.has(rel) || rels.has(`${rel.replace(/\/$/, '')}/index.html`) || (rel === '.' && rels.has('index.html'));
   const allowed = new Set(links.filter(Boolean));
   let totalBytes = 0;
+  /** @type {{ file: string, bytes: number } | null} */
   let largest = null;
+  /** @type {{ file: string, width: number, height: number, side: number } | null} */
   let largestPicture = null;
-  const addressFaults = [];
-  const namespaceNames = [];
-  const inBinary = [];
-  const linksUsed = [];
+  /** @typedef {{ file: string, line: number, column: number, kind: string, address: string }} Hit */
+  /** @type {Hit[]} */ const addressFaults = [];
+  /** @type {Hit[]} */ const namespaceNames = [];
+  /** @type {Hit[]} */ const inBinary = [];
+  /** @type {Hit[]} */ const linksUsed = [];
+  /** @type {{ file: string, line: number, column: number, how: string, path: string, why: string }[]} */
   const pathFaults = [];
   let pathsChecked = 0;
   for (const file of files) {
