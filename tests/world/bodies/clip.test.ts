@@ -1,4 +1,4 @@
-// The clips of the painted Boar Raider against the plan: the card's times in src/data against the ticks of
+// The clips of the painted bodies (the Boar Raider, the Gargoyle Hound) against the plan: the card's times in src/data against the ticks of
 // the clip's keys (ENEMIES-animation.md, section 4), the hold rule (section 5), and that a pose is arithmetic
 // on the tick and nothing else.
 import { readFileSync } from 'node:fs';
@@ -10,12 +10,13 @@ import { attackAt, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../sr
 import type { Moment, Pose } from '../../../src/world/bodies/clip';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
 
-const BOAR = 'enemy_la1_boar_raider';
-const body = bodyOfPlan(BOAR);
-const clips = clipsOf(body);
+/** The painted bodies as the data says them: the role, the class, the gait and the card of each (game-plan/ENEMIES-rosters.md). */
+const BODIES = [
+  { id: 'enemy_la1_boar_raider', part: 'body-la1-boar-raider', name: 'Boar Raider', role: 'Swarmer', className: 'Fodder', gait: 'Walk', card: 'Hook, Swarmer' },
+  { id: 'enemy_la1_gargoyle_hound', part: 'body-la1-gargoyle-hound', name: 'Gargoyle Hound', role: 'Pack Flanker', className: 'Light', gait: 'Run', card: 'Cut-in, Pack Flanker' },
+] as const;
 const m = codeMotionOfRegular();
 const table = regularClipTable();
-const hook = clips.attacks.get('Hook, Swarmer')!;
 
 /** The pixels a L of the upright phone, by the window rule and the judged window of config/showcase.json. */
 function uprightPhonePxPerL(): number {
@@ -23,9 +24,26 @@ function uprightPhonePxPerL(): number {
   return visibleArea(win.width, win.height, { areaL2: settingNumber('view_area_L2'), minAspect: settingNumber('view_min_aspect'), maxAspect: settingNumber('view_max_aspect') }).pxPerL;
 }
 
+for (const B of BODIES) {
+const body = bodyOfPlan(B.id);
+const clips = clipsOf(body);
+const hook = clips.attacks.get(B.card)!;
+
+/**
+ * How tall the body stands in L: the paint of its first idle key (keys/index.json) at the part's scale (part.json).
+ * A hound's drawn length lies along the ground, so its class's length would overstate what its top moves.
+ */
+const standL = ((): number => {
+  const read = <T>(file: string): T => JSON.parse(readFileSync(`assets-src/${B.part}/${file}`, 'utf8')) as T;
+  const size = read<{ size: { px: number; L: number } }>('part.json').size;
+  const tall = (read<{ keys: Record<string, { box: number[] }> }>('keys/index.json').keys['idle-1']!.box[3]! / size.px) * size.L;
+  expect(tall).toBeLessThanOrEqual(drawnLengthL(body.className));
+  return tall;
+})();
+
 /** Where the top of the body stands, in device pixels of the upright phone: what a frame difference would see move. */
 function topPx(p: Pose, pxPerL: number): { up: number; side: number } {
-  const h = drawnLengthL(body.className) * (1 + p.squash);
+  const h = standL * (1 + p.squash);
   return { up: h * Math.cos(p.tilt) * pxPerL, side: h * Math.sin(p.tilt) * pxPerL };
 }
 
@@ -36,16 +54,16 @@ function attackMoment(t: number): { at: Moment; now: number } {
   return a.state === 'move' ? { at: { id: 0 }, now: start + t } : { at: { id: 0, state: a.state, until: start + t + a.left, card: hook.card }, now: start + t };
 }
 
-describe('the Boar Raider\'s clips', () => {
-  it('is the Swarmer of the data, walks, and plays the Hook', () => {
-    expect(body).toMatchObject({ role: 'Swarmer', className: 'Fodder', gait: 'Walk' });
-    expect([...clips.attacks.keys()]).toEqual(['Hook, Swarmer']);
+describe(`the ${B.name}'s clips`, () => {
+  it('is the body of the data: its role, its class, its gait and its card', () => {
+    expect(body).toMatchObject({ role: B.role, className: B.className, gait: B.gait });
+    expect([...clips.attacks.keys()]).toEqual([B.card]);
   });
 
-  it('times the Hook by the card of src/data, in ticks as the rules count them', () => {
-    expect(hook.times.tell).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'tell_s')));
-    expect(hook.times.strike).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'strike_s')));
-    expect(hook.times.recovery).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'recovery_s')));
+  it('times the attack by the card of src/data, in ticks as the rules count them', () => {
+    expect(hook.times.tell).toBe(ticksOf(enemyAttackNumber(B.card, 'tell_s')));
+    expect(hook.times.strike).toBe(ticksOf(enemyAttackNumber(B.card, 'strike_s')));
+    expect(hook.times.recovery).toBe(ticksOf(enemyAttackNumber(B.card, 'recovery_s')));
     expect(hook.windup.ticks).toBe(hook.times.tell);
     expect(hook.strike.ticks).toBe(hook.times.strike);
     expect(hook.recovery.ticks).toBe(hook.times.recovery);
@@ -157,8 +175,17 @@ describe('the Boar Raider\'s clips', () => {
     const a = poseAt(clips, { id: 7 }, 123.4);
     for (let t = 0; t < 50; t++) poseAt(clips, { id: t, speed: t % 2 }, t * 3.3);
     expect(poseAt(clips, { id: 7 }, 123.4)).toEqual(a);
-    // two bodies walk a step apart by their ids
-    expect(poseAt(clips, { id: 1 }, 0).t).not.toBe(poseAt(clips, { id: 2 }, 0).t);
+    // a crowd is out of step: no two bodies of neighbouring ids show one key of the walk on one tick, and of any
+    // run of ids every key of the walk is shown at once (the lead's fresh eye of Dec 3, 2:08 AM MT)
+    for (const now of [0, 17, 5400.5]) {
+      const keys = Array.from({ length: 24 }, (_, id) => poseAt(clips, { id: 100 + id }, now).key);
+      for (let i = 1; i < keys.length; i++) expect(keys[i], `ids ${99 + i} and ${100 + i} at tick ${now}`).not.toBe(keys[i - 1]);
+      expect(new Set(keys).size).toBe(clips.move.starts.length);
+      const count = clips.move.starts.map((_, k) => keys.filter((x) => x === k).length);
+      expect(Math.min(...count)).toBeGreaterThanOrEqual(Math.floor(keys.length / clips.move.starts.length) - 2);
+    }
+    // and the same body is on the same key at the same tick, every time
+    expect(poseAt(clips, { id: 101 }, 17)).toEqual(poseAt(clips, { id: 101 }, 17));
   });
 
   it('walks at the pose rate of its gait and stands at the idle rate', () => {
@@ -172,3 +199,4 @@ describe('the Boar Raider\'s clips', () => {
     expect(poseAt(clips, { id: 0, state: 'tell', until: 135 }, 105)).toEqual(p);
   });
 });
+}

@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Makes the proof pictures of the Gargoyle Hound in the level (proof/), from the stills and strips that
+src/world/bodies/dev/still.mjs wrote under out/work/bodies/ and the two approved pictures.
+
+Run: node src/world/bodies/dev/still.mjs --seed <seed> --at <second> --clip 5
+     python3 assets-src/body-la1-gargoyle-hound/level-proof.py <approved EN1 sheet> <approved FX7-1>
+
+  a still a window (PNG, the game's own window, painter `on`: the painted bodies, this hound and the Boar Raider,
+     as the rules say them today);
+  a sheet a window (JPEG, quality 92): the still, FX7-1 beside it at the still's own height (under it at the
+     still's own width where the window stands upright), and EN1 scaled so that EN1-2 is as long as the
+     painted hound is drawn in that window (the body's drawn length times the window's pixels a L), on the
+     still's own ground;
+  the close look of two windows (JPEG): the pack where the hounds stand densest (the grey of their stone among
+     what the painters changed) at 100 percent and at 400 percent (nearest pixel), beside EN1-2 at the game's
+     size at 100 and 400 percent; under it the same place with the page's attacks on (the Cut-in on the hounds);
+     under that the strips of the hound alone (Cut-in key by key; the snap tick by tick; the run; idle, arrival,
+     hit with its flash, death);
+  the pair: the wide still with no painter named (the scene's stand-ins) beside the same tick painted;
+  the clip: the frames of out/work/bodies/clip/ as an mp4 at the rules' step.
+
+No size is typed: the stills' pixels a L are read from out/work/bodies/FACTS.json and the drawn length from
+the plan's table by proof.py. The pictures hold no word: the file names say what each holds.
+"""
+import json, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageChops
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+from proof import en1_2, plan_sizes  # noqa: E402
+
+OUT = os.path.join(ROOT, 'out/work/bodies')
+PROOF = os.path.join(HERE, 'proof')
+PAD = 16
+
+
+def save(im, what, kind='jpg'):
+    name = f'Dusk Knight - {what} - {im.width}x{im.height}.{kind}'
+    for old in os.listdir(PROOF):
+        if old.startswith(f'Dusk Knight - {what} - '):
+            os.remove(os.path.join(PROOF, old))
+    path = os.path.join(PROOF, name)
+    if kind == 'jpg':
+        im.convert('RGB').save(path, quality=92)  # a side by side sheet (the lead's rule of Dec 3, 1:03 AM MT)
+    else:
+        im.save(path, optimize=True)
+    print(f'{name}  {os.path.getsize(path)} bytes')
+    return path
+
+
+def still(window, mode):
+    return Image.open(os.path.join(OUT, f'level-{window}-{mode}.png')).convert('RGB')
+
+
+def ground_of(im):
+    px = np.array(im).reshape(-1, 3)
+    vals, counts = np.unique(px, axis=0, return_counts=True)
+    return tuple(int(v) for v in vals[counts.argmax()])
+
+
+def densest(on, off, bw, bh):
+    px = np.array(on).astype(int)
+    grey = (np.abs(px[..., 0] - px[..., 1]) < 14) & (np.abs(px[..., 1] - px[..., 2]) < 14) & (px[..., 0] > 90) & (px[..., 0] < 200)
+    d = ((np.array(ImageChops.difference(on, off)).sum(2) > 30) & grey).astype(np.int32)
+    ii = np.pad(d.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    s = ii[bh:, bw:] - ii[:-bh, bw:] - ii[bh:, :-bw] + ii[:-bh, :-bw]
+    y, x = np.unravel_index(s.argmax(), s.shape)
+    return int(x), int(y)
+
+
+def main():
+    en1_path, fx7_path = sys.argv[1], sys.argv[2]
+    facts = json.load(open(os.path.join(OUT, 'FACTS.json')))
+    drawn_l, _ = plan_sizes()
+    en1 = Image.open(en1_path).convert('RGBA')
+    fx7 = Image.open(fx7_path).convert('RGB')
+    ref = en1_2(en1_path)
+    names = {}
+    for f in facts['stills']:
+        if f.get('painter') == 'on':
+            names[f['window']] = f
+    for window, f in names.items():
+        on = still(window, 'on')
+        g = ground_of(on)
+        px = f['pxPerL']
+        label = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}[window]
+        save(on, f'Gargoyle Hound painted in the level {label} second {round(f["clockS"])} seed {f["seed"]}', 'png')
+        # EN1 at the game's size: EN1-2 as long as the painted hound is drawn in this window
+        k = drawn_l * px / ref.width
+        e = en1.resize((round(en1.width * k), round(en1.height * k)), Image.LANCZOS)
+        upright = on.height > on.width
+        if upright:
+            fx = fx7.resize((on.width, round(fx7.height * on.width / fx7.width)), Image.LANCZOS)
+            W = PAD * 3 + on.width + max(fx.width, e.width)
+            H = PAD * 2 + on.height
+            sheet = Image.new('RGBA', (W, H), g + (255,))
+            sheet.paste(on, (PAD, PAD))
+            sheet.paste(fx, (PAD * 2 + on.width, PAD))
+            sheet.alpha_composite(e, (PAD * 2 + on.width, PAD * 2 + fx.height))
+        else:
+            fx = fx7.resize((round(fx7.width * on.height / fx7.height), on.height), Image.LANCZOS)
+            W = PAD * 3 + on.width + fx.width
+            H = PAD * 3 + on.height + e.height
+            sheet = Image.new('RGBA', (W, H), g + (255,))
+            sheet.paste(on, (PAD, PAD))
+            sheet.paste(fx, (PAD * 2 + on.width, PAD))
+            sheet.alpha_composite(e, (PAD, PAD * 2 + on.height))
+        save(sheet, f'Gargoyle Hound in the level {label} beside FX7-1 and EN1 at the game size')
+
+    for window in ('wide', 'phoneUpright'):
+        if window not in names:
+            continue
+        f = names[window]
+        label = {'wide': 'wide', 'phoneUpright': 'upright phone'}[window]
+        px = f['pxPerL']
+        on, off, hook = still(window, 'on'), still(window, 'off'), still(window, 'hook')
+        g = ground_of(on)
+        bw, bh = 320, 240
+        # the 400 percent crop is where the painted bodies stand densest; the 100 percent crop lies around it
+        qx, qy = densest(on, off, bw // 2, bh // 2)
+        x = min(max(qx - bw // 4, 0), on.width - bw)
+        y = min(max(qy - bh // 4, 0), on.height - bh)
+        k = drawn_l * px / ref.width
+        small = ref.resize((round(ref.width * k), round(ref.height * k)), Image.LANCZOS)
+        cell = Image.new('RGBA', (small.width + PAD * 2, bh), g + (255,))
+        cell.alpha_composite(small, (PAD, (bh - small.height) // 2))
+        rows = []
+        for im in (on, hook):
+            c1 = im.crop((x, y, x + bw, y + bh))
+            c4 = im.crop((qx, qy, qx + bw // 2, qy + bh // 2)).resize((bw * 2, bh * 2), Image.NEAREST)
+            e4 = cell.crop((0, bh // 4, cell.width, bh // 4 + bh // 2)).resize((cell.width * 4, bh * 2), Image.NEAREST)
+            row = Image.new('RGBA', (PAD * 5 + bw + cell.width + bw * 2 + e4.width, PAD + bh * 2), g + (255,))
+            row.paste(c1, (PAD, PAD))
+            row.alpha_composite(cell, (PAD * 2 + bw, PAD))
+            row.paste(c4, (PAD * 3 + bw + cell.width, PAD))
+            row.alpha_composite(e4, (PAD * 4 + bw + cell.width + bw * 2, PAD))
+            rows.append(row)
+        strips = []
+        for s in ('hook', 'snap', 'walk', 'rest'):
+            a = Image.open(os.path.join(OUT, f'strip-{window}-gargoyle-hound-{s}-1x.png')).convert('RGBA')
+            b = Image.open(os.path.join(OUT, f'strip-{window}-gargoyle-hound-{s}-4x.png')).convert('RGBA')
+            strips += [a, b]
+        W = max([r.width for r in rows] + [s.width + PAD * 2 for s in strips])
+        H = sum(r.height for r in rows) + sum(s.height + PAD for s in strips) + PAD
+        sheet = Image.new('RGBA', (W, H), g + (255,))
+        yy = 0
+        for r in rows:
+            sheet.alpha_composite(r, (0, yy)); yy += r.height
+        for s in strips:
+            yy += PAD
+            sheet.alpha_composite(s, (PAD, yy)); yy += s.height
+        save(sheet, f'Gargoyle Hound in the level {label} at 100 and 400 percent beside EN1-2, with the Cut-in and the strips')
+
+    # the same tick with the scene's stand-ins (no painter named) and with the painted body, wide
+    if 'wide' in names:
+        on, off = still('wide', 'on'), still('wide', 'off')
+        pair = Image.new('RGB', (PAD * 3 + off.width + on.width, PAD * 2 + on.height), ground_of(on))
+        pair.paste(off, (PAD, PAD))
+        pair.paste(on, (PAD * 2 + off.width, PAD))
+        save(pair, 'Gargoyle Hound stand-in and painted at the same tick in the level wide')
+
+    clip = os.path.join(OUT, 'clip')
+    if os.path.isdir(clip) and os.listdir(clip):
+        c = [f for f in facts['stills'] if 'clip' in f][0]
+        what = f'Gargoyle Hound and Boar Raider in the level wide with their attacks {round(c["frames"] / c["perSecond"])} seconds'
+        for old in os.listdir(PROOF):
+            if old.startswith(f'Dusk Knight - {what} - '):
+                os.remove(os.path.join(PROOF, old))
+        path = os.path.join(PROOF, f'Dusk Knight - {what} - {c["width"]}x{c["height"]}.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(c['perSecond']), '-i', os.path.join(clip, '%04d.png'),
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-movflags', '+faststart', path], check=True)
+        print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes')
+
+
+if __name__ == '__main__':
+    main()
