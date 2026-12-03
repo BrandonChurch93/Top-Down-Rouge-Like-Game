@@ -47,6 +47,8 @@ Every branch was trial-merged into a local scratch branch made from `origin/main
 | B, C, D, J, E, each with its MATH SWAP | eb9b801, 41c9c43, df07eca, 3ab1a53 (addendum 005 at a23caf7; fault 3 mended), d9fec88 | the owed list alone conflicted; made anew | green | in `agent/integration` 57a39ca; on main since 2b40ca19 |
 | weapons (C) | `agent/weapons` da7cbab (WEAPONS READY, holds weapons-3) | clean | the bed green; `npm test` 1 FAILED beside main 2b40ca19 (fault 4) | not taken |
 | B, D, E, data views 5 | 30eca45 (B PUSH 9fba761), 752d32a (D HELPER 734fcc6, 771995d, D PUSH SHARES), cd3049e (E STRICT), main 0d2aa0e2 (data views 10b1218c) | clean | green | in `agent/integration`, the green of 8:01 PM (the commit that first holds `tests/sim/integration/fight.ts`) |
+| boss (J) | `agent/boss` d96dc48 (J READY 2: a056405 the cap and the Quake step from data views 5, `kit-from-plan.json` gone; d96dc48 a helper whose mark is too near the rider enters through the ring wall) | clean | green; the readings of the fight move (below) | in `agent/integration`, the green of 8:08 PM |
+| weapons (C and the second hand) | `agent/weapons-3` f4a33b9 (da7cbab + the mend 774fd55 of fault 4) | clean | green | in `agent/integration`, the green of 8:08 PM |
 
 The only conflict of any merge was in `tests/engine-math-owed.json` (two owners lowering their own lines); each time the list was made anew and no count rose. The order B, E, D, J, C merges clean; so does D, C, J, the order they went into `agent/integration`.
 
@@ -65,6 +67,8 @@ MEASURED on 5fd992f (7:38 PM; + main 5d4a8c2, B 6c6737f, E 34ec9d8, C 44d2713, t
 MEASURED on 57a39ca (7:43 PM; every owner's MATH SWAP, addendum 005): `npm test` exit 0, 88 files, 1303 passed, 9 skipped; `npm run build` exit 0, 0 outside addresses; the owed list of the engine-math ban empty (0 faults in 0 files). The lead measured the same tree in a fresh clone and merged it as main 2b40ca19.
 
 MEASURED on the green of 8:01 PM (main 0d2aa0e2, B 30eca45, D 752d32a, E cd3049e, J 3ab1a53, the bed's riders who keep away and `fight.ts`; C held at 41c9c43): `npm test` exit 0, 89 files, 1342 passed, 18 skipped (90 s); `npm run build` exit 0, 515,441 bytes, 0 outside addresses; the owed list empty; bed 0 faults in the five runs; the readings of the runs as at 57a39ca.
+
+MEASURED on the green of 8:08 PM (the commit that first holds `pushShare` in `src/sim/contract/modules.ts`: main d602c760 with the scene, J d96dc48, weapons-3 f4a33b9, B 30eca45, D 752d32a, E cd3049e): `npm test` exit 0, 96 files, 1390 passed, 19 skipped (130 s); `npm run build` exit 0, 515,441 bytes, 0 outside addresses; the owed list empty; bed 0 faults in the five runs; C's mended test passes on this tree.
 
 ## The mathematics (the lead's ruling of 7:12 PM)
 
@@ -92,6 +96,21 @@ LA1.1, the first fight, the Giant Boar Raider; the riders carry the starter grea
 | The giant | alive | alive | alive |
 
 Before addendum 005 (5fd992f, J 758c33f) the kiter killed the giant in 57.1 s (tick 18180 to 21605).
+
+After J READY 2 (d96dc48, the green of 8:08 PM: a helper whose entry mark is within `boss_helper_clearance_L` of the rider enters through the ring wall, so six can enter), MEASURED the same way:
+
+| | The kiter, seed 20261202 | `far`, seed 20261203 | `straight`, seed 20261203 |
+|---|---|---|---|
+| Fight | tick 18180 to his death at 24356 (102.9 s) | tick 18180 to his death at 22736 (75.9 s) | unchanged: death at 19984 (30.1 s) |
+| Openings | 11, the first 8.98 s in | 8, the first 7.55 s in | 3 |
+| Loops between openings | 10 of 8.6 to 10.05 s (mean 9.07 s) | 7, each 8.6 s | 2, each 8.1 s |
+| Ticks at which helpers were called | 11 | 8 | none |
+| Helpers standing at each opening; most at once (cap 6) | 6 6 6 6 6 6 6 5 6 5 6; 6 | 6 at each; 6 | 0; 0 |
+| Helpers killed | 63 | 25 | 0 |
+| What kills him | Giant Hook (Hit) 3 x 10, helpers' Hook (Graze) 5 x 5, a helper's contact (Graze) 1 x 5 (he enters the fight at 40 of 100) | helpers' contact (Graze) 17 x 5, helpers' Hook (Graze) 3 x 5 | Giant Hook (Hit) 10 x 10 |
+| The giant | alive | alive | alive |
+
+Run 2 (scripted + purchases) at that green: 305 kills, 5 of them helpers; else as before. Run 1 does not reach the fight and is unchanged.
 
 Rule 7 of the addendum ("meets the Warcry Rally and an opening in every loop") holds for the kiter and for `far`, and the bed now tests it (`fight.ts`). It does NOT hold for `straight`: pressed on the wall he meets no Rally and no helper in the whole fight; at the added attack's place the giant plays the Hook in the cry's stead every loop (STATED, read in `src/sim/boss/index.ts` about l.510: the way-out check swaps a cry with no clear place in the rider's reach for the plain attack). J and the lead were told at 7:48 PM; whether the plan means it so is theirs and the manager's to say. The kiter meets 5 helpers and never 6: STATED, a mark nearer to the rider than `boss_helper_clearance_L` is not used (`src/sim/boss/index.ts` about l.636).
 
@@ -152,7 +171,7 @@ The ring changed the runs: before it (b3611d8) run 2 killed the giant in 433 s a
 | 1 | 6:57 PM | `run-purchases` > "holds at every tick", seed 20261203, gate tick 21292, world tick 21173 | `step()` threw in `boss.move` > `callHelpers` > `enemies.spawn`: "The data holds no roster body for the id "Boar Raider"". The boss gave the roster's shown name as `SpawnRequest.body`; the contract and the enemies want the catalogue's id | J | CLOSED at `agent/boss` 8752c71 (the bed is green on it) |
 | 2 | 7:14 PM | `tests/sim/chests/real.test.ts` (2 tests) and `tests/sim/cards/real.test.ts` > "the field gives raw XP and gainXp alone multiplies it", seed 1, ticks 1 to 2, at `agent/cards-chests` 0eaf91a beside the real weapons | `gold.lines.chest_gold` 60 where 180 was looked for; "expected 2 to be 1". The tests wrote `build.derived.goldMult` and `xpMult` by hand; the real weapons' `rebuild` derives them again from the permanent ranks (`src/sim/weapons/stats.ts` l.65-66, l.80). A fault of the tests, not of the rules | E | CLOSED: mended at 5e609eb (the gains come from the start's permanent ranks), green |
 | 3 | 7:38 PM | `tests/sim/boss/death.test.ts` (2 tests), at `agent/boss` 4b3990a beside revision 1's credit (de406a1) | l.154-160 and l.231 looked for a `Departure` without `helper`; the contract's departure holds it since de406a1. A fault of the tests | J | CLOSED at 3ab1a53 (`objectContaining`), green |
-| 4 | 7:56 PM | `tests/sim/weapons/blight_curse.real.test.ts` > "Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not", seed 20261202, the field clearing of the first warning; at `agent/weapons` da7cbab beside main 2b40ca19 | l.74 `clearedCursed` 0 where more than 0 was looked for (da7cbab alone: passes). C's branch held main 07158abb; with the mathematics swapped the ride moves and no marked body is among those cleared. The test hangs on one ride's fact, not on a rule | C | OPEN at 8:01 PM: C mends in `tests/sim/weapons/` on main 0d2aa0e2 and mails WEAPONS MENDED; da7cbab is held out and C stands at 41c9c43 in the green |
+| 4 | 7:56 PM | `tests/sim/weapons/blight_curse.real.test.ts` > "Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not", seed 20261202, the field clearing of the first warning; at `agent/weapons` da7cbab beside main 2b40ca19 | l.74 `clearedCursed` 0 where more than 0 was looked for (da7cbab alone: passes). C's branch held main 07158abb; with the mathematics swapped the ride moves and no marked body is among those cleared. The test hangs on one ride's fact, not on a rule | C | CLOSED: mended by the weapons' second hand at `agent/weapons-3` 774fd55 (in f4a33b9), green in the green of 8:08 PM |
 
 Also seen and closed without a fault's number: at D's 0f93619 the director's owed count rose from 11 to 12 (D told at 7:34 PM); D's MATH SWAP df07eca brought it to 0.
 
@@ -207,6 +226,10 @@ Not in it, still open: a setting for the stall's length (it is an argument of th
 ## Revision 1, the credit (de406a1)
 
 The manager's ruling of 7:08 PM: the kill's credit has three kinds. `Departure.helper`, `enemyKilled.helper?`, `KillKind` and `killKind(event or departure)`; the README's paragraph; step 5 says `rider.move` holds the rider inside a locked ring. PICKS: the event's `helper` is optional and `killKind` reads the form when it is absent; the mark of a helper is the body's form (`helper`), not its owner, because a boss's helper is owned by the enemies and the boss's own body is a true kill.
+
+## After revision 1: `enemies.pushShare` (the lead's word of 8:01 PM)
+
+`EnemiesModule.pushShare?(state, ctx, enemy): number`: the share of a push a body takes for its class and its pose on this tick (`BALANCE-build.md` l.102 to l.112). Written into `src/sim/contract/modules.ts` and the README at the green of 8:08 PM; D fills it, C's frame asks it in place of `elite_push_root_share` (today a moving named elite takes 0.50 from a weapon where the table says 0.25: STATED by D, not measured by A). PICKS: optional; with `ctx` as every call of a module; the stub holds none. D and C were mailed the line at 8:03 PM. Neither side was filled when A's time ended unless a line below says so.
 
 ## For a later revision (not in revision 1; gathered by the lead, 7:14 PM)
 
