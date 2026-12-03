@@ -63,7 +63,7 @@ Revs: cd68579d, a0503367, 66288fa0 and this section's commit. They hold main 1f6
 ### PICKS (each marked in the code with its line)
 
 1. `runner.ts`: on a ringed charge the lane is spent by its first hit too, and a lane spent before the
-   arrival spends the ring (LA3 l.170 names one hit of the leap and its landing).
+   arrival spends the ring (LA3 l.169 "cannot catch the rider a second time after a lane hit").
 2. `runner.ts`: a ring whose charge arrives after the escape began is spent (LA3 l.171).
 3. `warlord.ts`: the clapper's bar is the Warlord's `maxHp`, filled again after each hit (LA3 l.142 names
    no health of the clapper; a hit rings it).

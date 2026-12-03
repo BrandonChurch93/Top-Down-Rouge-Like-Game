@@ -1036,7 +1036,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * What a stagger takes from the guards (Stagger; LA4-scorched-wastes.md l.158 "collapses the opposite
    * flank's banner guard buff, pauses that opposite flank's guards ..., cancels the upcoming W2 haste if
    * queued next"). It stands in the bag; nothing is written on a guard yet (the file's head, WAITS).
-   * PICK (l.158 names no time the collapsed glow stays down): while the stagger's stand lasts.
+   * PICK (LA4-scorched-wastes.md l.158 names no time the collapsed glow stays down): while the stagger's
+   * stand lasts.
    */
   function takeFromGuards(ctx: Ctx, own: WarlordOwn, stagger: Stagger, tick: Tick): void {
     const mine = (id: number): boolean => own.guards.some((g) => g.id === id);
