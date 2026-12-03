@@ -15,6 +15,10 @@
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
+//   --elite enemy_la1_ironclad_captain   in place of a fight: the named elite of that id, from the step the
+//                                      first one stands in the level; the moment is its state of the rules, its
+//                                      card's name and the share (`--moment tell:Heavy Cleave:0.9`; `move::0` the
+//                                      step it is first there, its arrival)
 //   --out out/work/x                another folder under out/ for what it writes
 // The page is served by the pinned Vite from the source, with the repo's own config and no build: nothing here
 // is in dist/. The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs
@@ -40,6 +44,11 @@ const [M_PHASE, M_ATTACK, M_SHARE] = (typeof a.moment === 'string' ? a.moment : 
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
+const ELITE = typeof a.elite === 'string' ? a.elite : '';
+/** The page's call that says the body's moment: the fight's, or the picked elite's in the same words. */
+const SAYS = ELITE ? 'elite' : 'fight';
+/** The name of what this run writes: the fight's number, or the elite's moment. */
+const TAG = ELITE ? `elite-${M_PHASE}` : `fight${FIGHT}`;
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as /root/bodies_builder's strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /** The page's own: figures in one row of a strip. */
@@ -68,15 +77,15 @@ const save = (name, url) => { const bytes = pngBytes(url); writeFileSync(at(name
 
 /** Step the replay until the test holds, at most `most` steps; answers what the rules say of the fight then. */
 async function until(page, most, test) {
-  return page.evaluate(([n, src]) => {
+  return page.evaluate(([n, src, says]) => {
     const ok = new Function('f', `return (${src})(f)`);
     for (let i = 0; i < n; i++) {
-      const f = window.bigDev.fight();
+      const f = window.bigDev[says]();
       if (ok(f)) return { ...f, step: window.showcase.run().step };
       window.showcase.advance(1);
     }
     return null;
-  }, [most, test.toString()]);
+  }, [most, test.toString(), SAYS]);
 }
 
 try {
@@ -102,26 +111,27 @@ try {
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
     let warning = null;
-    for (let k = 0; k <= FIGHT; k++) {
+    if (ELITE) await page.evaluate(([id]) => window.bigDev.pick(id), [ELITE]);
+    for (let k = 0; k <= (ELITE ? 0 : FIGHT); k++) {
       if (k > 0) await until(page, info.steps, (f) => f === null);
       warning = await until(page, info.steps, (f) => f !== null);
       if (warning === null) break;
       seen = k;
     }
-    if (warning === null || seen !== FIGHT) { failed = true; console.error(`big still: ${name}: the replay ${REPLAY} holds no fight ${FIGHT}`); await context.close(); continue; }
+    if (warning === null || seen !== (ELITE ? 0 : FIGHT)) { failed = true; console.error(`big still: ${name}: the replay ${REPLAY} holds no fight ${FIGHT}`); await context.close(); continue; }
     const hz = Math.round((await page.evaluate(() => window.showcase.run())).tick / ((await page.evaluate(() => window.showcase.clock())).tick / 60) / 60) || 60;
-    console.log(`big still: ${name}: fight ${FIGHT}: the warning stands at step ${warning.step}, tick ${warning.tick}, to tick ${warning.warningUntil}`);
+    console.log(ELITE ? `big still: ${name}: the first ${ELITE} stands in the level at step ${warning.step}, tick ${warning.tick} (on screen from tick ${warning.onScreenTick})` : `big still: ${name}: fight ${FIGHT}: the warning stands at step ${warning.step}, tick ${warning.tick}, to tick ${warning.warningUntil}`);
     if (probeS > 0) {
-      const lines = await page.evaluate(([n]) => {
+      const lines = await page.evaluate(([n, says]) => {
         const out = []; let last = '';
         for (let i = 0; i < n; i++) {
-          const f = window.bigDev.fight();
+          const f = window.bigDev[says]();
           const now = f === null ? 'no fight' : `${f.stage} ${f.phase} ${f.attack} loop ${f.loop} step ${f.step}${f.open ? ' open' : ''}`;
-          if (now !== last) { out.push(`step ${window.showcase.run().step} tick ${f ? f.tick : '-'}: ${now}${f && f.body ? ` (until ${f.until}; body ${f.body.id} ${f.body.form} at ${f.body.x.toFixed(2)}, ${f.body.y.toFixed(2)}, radius ${f.body.radius}, health ${f.body.health})` : ''}`); last = now; }
+          if (now !== last) { out.push(`step ${window.showcase.run().step} tick ${f ? f.tick : '-'}: ${now}${f && f.body ? ` (until ${f.until}; body ${f.body.id} ${f.body.form} at ${f.body.x.toFixed(2)}, ${f.body.y.toFixed(2)}, radius ${f.body.radius}, health ${f.body.health}; the window's middle at ${f.view.x.toFixed(2)}, ${f.view.y.toFixed(2)}, ${f.view.w.toFixed(2)} by ${f.view.h.toFixed(2)})` : ''}`); last = now; }
           window.showcase.advance(1);
         }
         return out;
-      }, [Math.round(probeS * 60)]);
+      }, [Math.round(probeS * 60), SAYS]);
       for (const l of lines) console.log(`  ${l}`);
       await context.close();
       continue;
@@ -139,13 +149,18 @@ try {
     // the page shows the body of this fight from here on (the giant's fight, the boss's)
     const giant = await page.evaluate(([id]) => window.bigDev.pick(id), [begun.body.id]);
     // on by the share asked, counted in ticks of the rules: a step in which the rules stand still (a panel is open) is no tick
-    const on = begun.tick + Math.floor((begun.until - begun.tick) * Number(M_SHARE ?? 0.5));
+    // (an elite that walks has no tick its state ends: the share is then of the arrival's grace, from the tick it came on screen)
+    const span = ELITE && M_PHASE === 'move' ? giant.clips.arrival.ticks : begun.until - begun.tick;
+    // (it is first in the level off screen: the arrival is counted from the tick the rules say it came on screen)
+    if (ELITE && M_PHASE === 'move' && begun.onScreenTick < 0) begun = (await until(page, info.steps, (f) => f === null || f.onScreenTick >= 0)) ?? begun;
+    const from0 = ELITE && M_PHASE === 'move' && begun.onScreenTick >= 0 ? Math.max(begun.tick, begun.onScreenTick) : begun.tick;
+    const on = from0 + Math.floor(span * Number(M_SHARE ?? 0.5));
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
-    const got = await page.evaluate(() => ({ ...window.bigDev.fight(), run: window.showcase.run() }));
+    const got = await page.evaluate(([says]) => ({ ...window.bigDev[says](), run: window.showcase.run() }), [SAYS]);
     const pxPerL = Math.max(width / got.view.w, height / got.view.h);
     for (const mode of ['off', 'item', 'rules']) {
       const url = await page.evaluate(async ([m]) => { window.bigDev.says(m); return window.showcase.gamePng({ alpha: 1 }); }, [mode]);
-      const out = `${OUT}/fight${FIGHT}-${name}-${mode}.png`;
+      const out = `${OUT}/${TAG}-${name}-${mode}.png`;
       const sha256 = save(out, url);
       facts.push({ file: out, window: name, width, height, replay: REPLAY, step: got.run.step, tick: got.tick, waveS: got.run.wave / 60, fight: FIGHT, phase: got.phase, attack: got.attack, until: got.until, loop: got.loop, body: got.body, view: got.view, pxPerL, painter: mode, sha256 });
       console.log(`big still: ${out}  ${width}x${height}  step ${got.run.step}, tick ${got.tick}: ${got.phase} ${got.attack}, ${got.until - got.tick} ticks left; body at ${got.body ? `${got.body.x.toFixed(2)}, ${got.body.y.toFixed(2)}` : 'none'}; ${pxPerL.toFixed(2)} px a L; painter ${mode}`);
@@ -168,14 +183,17 @@ try {
       const said = [];
       // steps in which the rules stood still (a panel open): a clip of an attack should hold none
       let stood = 0, lastTick = -2;
+      const track = [];
       for (let i = 0; i < clipS * 60; i++) {
-        const shot = await page.evaluate(async () => { window.showcase.advance(1); const f = window.bigDev.fight(); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1 }; });
+        const shot = await page.evaluate(async ([says]) => { window.showcase.advance(1); const f = window.bigDev[says](); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1, at: f && f.body ? { body: { x: f.body.x, y: f.body.y }, view: { x: f.view.x, y: f.view.y } } : null }; }, [SAYS]);
+        // where the body stands in each frame (the window follows the knight): the proof's strip is cut about it
+        track.push(shot.at);
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
         if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
         if (shot.tick === lastTick) stood++;
         lastTick = shot.tick;
       }
-      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood });
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood, track });
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -186,7 +204,7 @@ try {
   }
   if (probeS <= 0) {
     const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-    writeFileSync(at(`${OUT}/FACTS-fight${FIGHT}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, fight: FIGHT, moment: [M_PHASE, M_ATTACK, M_SHARE], packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
   console.log(`big still: ${version}, ${drawing}`);
 } finally {

@@ -1,4 +1,5 @@
-// The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/): what the pack is handed is whole,
+// The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/,
+// assets-src/body-la1-ironclad-captain/): what the pack is handed is whole,
 // comes from the tool's untouched files, and is sized by the plan and not by a typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -11,10 +12,12 @@ import keptKeys from '../../../../src/world/bodies/big/keys.json';
 import { read as readLines } from '../../../../src/world/bodies/big/plan-lines.mjs';
 import keptLines from '../../../../src/world/bodies/big/plan-lines.json';
 
-/** Each body: its part, its look, its form, its class in the plan's table of drawn lengths. */
+/** Each body: its part, its look, its form, its class in the plan's table of drawn lengths, and what is derived of each key beside the key. */
 const BODIES = [
-  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant' },
-  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss' },
+  { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss', over: ['edge-', 'flash-'] },
+  // a named elite wears the elite rim outside its outline pair (LR70, LR175)
+  { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'flash-', 'rim-'] },
 ] as const;
 
 interface Part {
@@ -39,17 +42,16 @@ for (const B of BODIES) {
   const spec = read<Spec>('keys.json');
 
   describe(`the ${B.name}'s keys`, () => {
-    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair and its flash', () => {
+    it('names a file that exists for every frame, and every key of the index is a frame with its outline pair, its flash and, for an elite, its rim', () => {
       const names = part.frames.map((f) => f.name);
       expect(new Set(names).size).toBe(names.length);
       for (const f of part.frames) expect(existsSync(join(PART, f.file)), f.file).toBe(true);
-      const keys = names.filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
+      const keys = names.filter((n) => !['edge-', 'flash-', 'rim-'].some((p) => n.startsWith(p)));
       expect(keys.slice().sort()).toEqual(Object.keys(index.keys).sort());
       for (const k of keys) {
-        expect(names, k).toContain(`edge-${k}`);
-        expect(names, k).toContain(`flash-${k}`);
+        for (const p of B.over) expect(names, k).toContain(`${p}${k}`);
       }
-      expect(names).toHaveLength(keys.length * 3);
+      expect(names).toHaveLength(keys.length * (1 + B.over.length));
     });
 
     it('cuts every key from a sheet of the tool that stands untouched beside it', () => {

@@ -11,6 +11,8 @@
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
 //                 (the line is taken out: the scene's stand-in shows);
 //   fight()       what the rules say of the fight now;
+//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
+//   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Sprite } from 'pixi.js';
@@ -21,8 +23,8 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, GIANT_BOAR_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, deathTicks, giantBody, installBig, ogreBody } from '../index';
-import type { BigBody, BigMoment } from '../index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, deathTicks, eliteMomentOf, elitePainter, giantBody, installBig, ogreBody } from '../index';
+import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
 
@@ -34,9 +36,20 @@ const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: gam
 const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)];
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
+/** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
+const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART)];
+let ELITE: EliteBody | null = null;
 
 /** What the page says of the body it shows. */
 function info(): Record<string, unknown> {
+  if (ELITE) {
+    const c = ELITE.clips;
+    return {
+      id: ELITE.id, part: ELITE.part, radiusL: ELITE.radiusL, shadowShare: ELITE.shadowShare, deathTicks: c.death.ticks,
+      attacks: c.attacks.map((a) => ({ names: a.names, tell: a.tell.ticks, tellKeys: [...a.tell.starts], strike: a.strike.ticks, strikeKeys: [...a.strike.starts], recovery: a.recovery.ticks })),
+      clips: Object.fromEntries((['move', 'idle', 'arrival', 'hit', 'death'] as const).map((k) => [k, { ticks: c[k].ticks, keys: [...c[k].starts] }])),
+    };
+  }
   return {
     id: GIANT.id, part: GIANT.part, radiusL: GIANT.radiusL, shadowShare: GIANT.shadowShare, deathTicks: deathTicks(GIANT.clips),
     attacks: GIANT.clips.attacks.map((a) => ({ names: a.names, tell: a.tell.ticks, tellKeys: [...a.tell.starts], strike: a.strike.ticks, strikeKeys: [...a.strike.starts], recovery: a.recovery.ticks })),
@@ -48,11 +61,12 @@ function info(): Record<string, unknown> {
 
 /** Show the body of this id from now on (the id of the data, the item's `look`). Every other keeps the scene's own painter. */
 function pick(look: string): Record<string, unknown> {
-  const body = ALL.find((b) => b.id === look);
-  if (!body) throw new Error(`The page holds no big body "${look}"`);
+  const body = ALL.find((b) => b.id === look), elite = ELITES.find((b) => b.id === look);
+  if (!body && !elite) throw new Error(`The page holds no big body "${look}"`);
   says('item');
-  GIANT = body;
-  LINE = BODIES.find((b) => b.look === body.id)!;
+  if (body) GIANT = body;
+  ELITE = elite ?? null;
+  LINE = BODIES.find((b) => b.look === look)!;
   return info();
 }
 
@@ -80,10 +94,52 @@ function fromRules(item: WorldItem): BigMoment {
   return { ...at, state: f.phase, until: f.until, card: f.attack === '' ? undefined : f.attack, first: f.loop === 0 && !f.rose };
 }
 
+/**
+ * The rules' own word of an elite's attack (src/sim/enemies/elites/play.ts, the hand's bag `ai.elite`): its
+ * state, the tick it ends, its card's place. The bag's pause after a strike (`pivot`, `chain`) is a recovery to
+ * the eye, as the hand itself says it to the module; `idle` is the walk.
+ */
+function aiOf(id: number): { st: string; until: number; card: number } | null {
+  const e = calls.gameState()?.enemies.find((x) => x.id === id);
+  const bag = (e as { ai?: { elite?: { st?: unknown; until?: unknown; card?: unknown } } } | undefined)?.ai?.elite;
+  if (!bag || typeof bag.st !== 'string' || typeof bag.until !== 'number' || typeof bag.card !== 'number') return null;
+  const st = bag.st === 'idle' ? 'move' : bag.st === 'pivot' || bag.st === 'chain' ? 'recover' : bag.st;
+  return { st, until: bag.until, card: bag.card };
+}
+
+/** The moment of an elite as the rules say it: what the scene's item is asked to carry (R19). */
+function eliteFromRules(item: WorldItem): EliteMoment {
+  const at = eliteMomentOf(item), ai = aiOf(item.id);
+  if (ai === null || item.deadAt !== undefined) return at;
+  return { ...at, state: ai.st, until: ai.until, card: ai.card < 0 ? undefined : ai.card };
+}
+
+/**
+ * What the rules say of the picked elite now, in the words `fight()` uses of a fight, so one script reads both:
+ * the one of the lowest id that lives, its state as the phase, its card's name as the attack. Null while none is in the level.
+ */
+function elite(): Record<string, unknown> | null {
+  const state = calls.gameState();
+  if (!state || !ELITE) return null;
+  const id = ELITE.id;
+  const e = state.enemies.filter((x) => x.body === id && x.hp > 0).sort((a, b) => a.id - b.id)[0];
+  // an elite that has played no card yet has no bag: it walks
+  const ai = e ? aiOf(e.id) ?? { st: 'move', until: 0, card: -1 } : null;
+  if (!e || !ai) return null;
+  const v = state.view;
+  return {
+    enemyId: e.id, stage: 'fight', phase: ai.st, until: ai.until, attack: ELITE.clips.attacks[ai.card]?.names[0] ?? '', loop: 0, step: 0, rose: false,
+    tick: state.clock.tick, warningUntil: 0, open: false, onScreenTick: (e as { onScreenTick?: number }).onScreenTick ?? -1,
+    count: state.enemies.filter((x) => x.body === id && x.hp > 0).length,
+    body: { id: e.body, form: e.form, x: e.pos.x, y: e.pos.y, radius: e.radius, health: e.hp },
+    view: { x: v.x, y: v.y, w: v.w, h: v.h }, asked,
+  };
+}
+
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
-  const painter = mode === 'rules' ? bigPainter(GIANT, frameInfo, fromRules) : LINE.painter(frameInfo);
+  const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : bigPainter(GIANT, frameInfo, fromRules);
   paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => { asked += 1; painter(item, sink); });
 }
 
@@ -106,10 +162,31 @@ let app: Application | null = null;
 const row = new Container();
 
 /** One figure of a strip: the moment handed to the painter, the tick it is drawn at, and whether the flash is on. */
-export interface StripMoment { at: Partial<BigMoment>; now: number; flash?: boolean; label: string }
+export interface StripMoment { at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; label: string }
+
+/** Every key of a named elite at the middle of its time, clip by clip. */
+function eliteMoments(body: EliteBody): StripMoment[] {
+  const c = body.clips, out: StripMoment[] = [];
+  const base = 100000;
+  const mids = (starts: readonly number[], total: number) => starts.map((s, k) => (s + (k + 1 < starts.length ? starts[k + 1]! : total)) / 2);
+  mids(c.arrival.starts, c.arrival.ticks).forEach((t, k) => out.push({ at: { since: base }, now: base + t, label: `arrival ${k + 1}` }));
+  mids(c.move.starts, c.move.ticks).forEach((t, k) => out.push({ at: {}, now: t, label: `walk ${k + 1}` }));
+  mids(c.idle.starts, c.idle.ticks).forEach((t, k) => out.push({ at: { speed: 0 }, now: t, label: `idle ${k + 1}` }));
+  mids(c.hit.starts, c.hit.ticks).forEach((t, k) => out.push({ at: { hitAt: base }, now: base + t, flash: k === 0, label: `hit ${k + 1}` }));
+  c.attacks.forEach((a) => {
+    const name = a.names[0]!, card = name;
+    mids(a.tell.starts, a.tell.ticks).forEach((t, k) => out.push({ at: { state: 'tell', until: base + a.tell.ticks, card }, now: base + t, label: `${name}, tell ${k + 1}` }));
+    mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card }, now: base + t, label: `${name}, strike ${k + 1}` }));
+    mids(a.recovery.starts, a.recovery.ticks).forEach((t, k) => out.push({ at: { state: 'recover', until: base + a.recovery.ticks, card }, now: base + t, label: `${name}, recovery ${k + 1}` }));
+  });
+  mids(c.death.starts, c.death.ticks).forEach((t, k) => out.push({ at: { deadAt: base }, now: base + (k + 1 < c.death.starts.length ? t : c.death.starts[k]!), label: `death ${k + 1}` }));
+  out.push({ at: { deadAt: base }, now: base + (c.death.starts[c.death.starts.length - 1]! + c.death.ticks) / 2, label: 'death, the rim going dark' });
+  return out;
+}
 
 /** Every key of the body at the middle of its time, clip by clip: the page's own list for the proof. */
 function moments(): StripMoment[] {
+  if (ELITE) return eliteMoments(ELITE);
   const c = GIANT.clips, out: StripMoment[] = [];
   /** A tick far from 0, so that no time before it is under 0; the page's own. */
   const base = 100000;
@@ -143,9 +220,10 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   // foot point, as the pack holds them, with a margin of the page's own.
   const MARGIN = 0.15;
   let up = 0, down = 0, side = 0;
-  for (const [clip, count] of Object.entries(partKeys(GIANT.part as PartName).clips)) {
+  const shown = ELITE ?? GIANT;
+  for (const [clip, count] of Object.entries(partKeys(shown.part as PartName).clips)) {
     for (let k = 1; k <= count; k++) {
-      const f = frameInfo(`${GIANT.part}/${clip}-${k}`);
+      const f = frameInfo(`${shown.part}/${clip}-${k}`);
       if (!f) continue;
       up = Math.max(up, f.hL * f.ay); down = Math.max(down, f.hL * (1 - f.ay));
       side = Math.max(side, f.wL * f.ax, f.wL * (1 - f.ax));
@@ -175,11 +253,12 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         s.tint = tint;
         s.alpha = alpha;
         row.addChild(s);
-        if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
+        if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: GIANT.id, form: LINE.form, t: 0, value: 1, flags: m.flash ? FLAG.flash : 0 } as WorldItem;
-    bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
+    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: m.flash ? FLAG.flash : 0 } as WorldItem;
+    if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
+    else bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
   });
   app.renderer.render(app.stage);
   const cell = { cellW: CELL_W * px * zoom, cellH: CELL_H * px * zoom };
@@ -193,7 +272,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, strip, moments, pick, info,
+  load, says, fight, elite, strip, moments, pick, info,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

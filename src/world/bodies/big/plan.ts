@@ -1,13 +1,13 @@
 // What the big bodies (a giant, a boss, a named elite) read of the plan, every number by its name in src/data/
-// or, for the three that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
+// or, for the few that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
 // plan-lines.mjs). The fight's own times are the rules' own reading (src/sim/boss/kit.ts), so the picture and
 // the rules cannot part. Nothing is typed.
-import { catalogue, settingNumber } from '../../../data/index';
+import { catalogue, planTable, settingNumber, settings } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { kitOf } from '../../../sim/boss/kit';
 import type { Kit } from '../../../sim/boss/kit';
-import type { BodyOfPlan, CodeMotion } from '../plan';
+import type { BodyOfPlan, CodeMotion, Gait } from '../plan';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber, regularClipTable } from '../plan';
 import planLinesJson from './plan-lines.json';
 import keysJson from './keys.json';
@@ -15,7 +15,23 @@ import keysJson from './keys.json';
 type LineName = keyof typeof planLinesJson.values;
 /** A number the plan gives on a line of prose (plan-lines.json: its file and line stand beside it). */
 export function bigLineNumber(name: LineName): number {
-  return planLinesJson.values[name].value;
+  const v: unknown = planLinesJson.values[name].value;
+  if (typeof v !== 'number') throw new Error(`plan-lines.json: ${name} is no number`);
+  return v;
+}
+
+/**
+ * A number the data names from DV17 on (kit/REQUESTS.md R21: the three times of a boss's death) and the plan's
+ * own line names until then: the data's where src/data/settings.json holds the name, else the line's. One
+ * reading for both trees, so the landing of DV17 changes no line here.
+ */
+export function dataOrLineNumber(name: LineName): number {
+  const s = (settings as Record<string, { kind?: unknown; value?: unknown } | undefined>)[name];
+  if (s !== undefined) {
+    if (s.kind !== 'number' || typeof s.value !== 'number') throw new Error(`setting ${name} is not a number in src/data/settings.json`);
+    return s.value;
+  }
+  return bigLineNumber(name);
 }
 
 export type PartName = keyof typeof keysJson.parts;
@@ -104,9 +120,9 @@ export function bigTimes(land: number): BigTimes {
     tellKeyEveryS: settingNumber('boss_tell_pose_every_s'),
     tellKeysMin: settingNumber('boss_tell_pose_min'),
     tellLastKeyShare: lineNumber('tell_last_key_share'),
-    deathHitstop: ticksOf(bigLineNumber('boss_death_hitstop_s')),
-    deathKey: ticksOf(bigLineNumber('boss_death_key_s')),
-    deathFall: ticksOf(bigLineNumber('boss_death_fall_s')),
+    deathHitstop: ticksOf(dataOrLineNumber('boss_death_hitstop_s')),
+    deathKey: ticksOf(dataOrLineNumber('boss_death_key_s')),
+    deathFall: ticksOf(dataOrLineNumber('boss_death_fall_s')),
   };
 }
 
@@ -151,4 +167,70 @@ export function bossMovePoseRate(): number {
  */
 export function bossShadowShare(): number {
   return Math.max(1, drawnLengthL('Boss') / edgeAndShadow().shadowWL);
+}
+
+// ---- a named elite ----
+
+/** A colour the plan gives on a line of prose (plan-lines.json), as 0xRRGGBB. */
+export function bigLineColour(name: LineName): number {
+  const v: unknown = planLinesJson.values[name].value;
+  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`plan-lines.json: ${name} is no colour`);
+  return parseInt(v.slice(1), 16);
+}
+
+/** The clip table of an elite (game-plan/ENEMIES-behaviours.md, The animation set, the column Elite). */
+export interface EliteClipTable {
+  moveKeys: number;
+  /** Poses a second of the walk by the body's gait. */
+  movePoseRate: Record<Gait, number>;
+  idleKeys: number;
+  idlePoseRate: number;
+  arrivalKeys: number;
+  /** arrival_grace_s. */
+  arrivalS: number;
+  tellKeys: number;
+  strikeKeys: number;
+  recoveryKeys: number;
+  hitKeys: number;
+  hitS: number;
+  deathKeys: number;
+  deathS: number;
+}
+
+const ELITE = 'Elite';
+let eliteClips: EliteClipTable | null = null;
+export function eliteClipTable(): EliteClipTable {
+  if (eliteClips) return eliteClips;
+  const found = planTable('ENEMIES-behaviours').tables.filter((t) => ['Clip', 'Regular', ELITE, 'Flier'].every((h) => t.header.includes(h)));
+  if (found.length !== 1) throw new Error(`The plan's file ENEMIES-behaviours holds ${found.length} clip tables; one is read`);
+  const t = found[0]!, at = t.header.indexOf(ELITE);
+  const read = (row: string, re: RegExp, what: string): number[] => {
+    const rows = t.rows.filter((r) => r[0]?.startsWith(row));
+    const m = rows.length === 1 ? re.exec(rows[0]![at] ?? '') : null;
+    if (!m) throw new Error(`The plan's clip table does not give ${what} of an elite`);
+    return m.slice(1).map(Number);
+  };
+  const [moveKeys, walk, run, sprint, slow] = read('Move', /^(\d+) frames, (\d+) frames\/s at Walk, (\d+) Run, (\d+) Sprint, (\d+) Slow\./, 'the walk keys and their rates');
+  const [idleKeys, idlePoseRate] = read('Idle', /^(\d+) at (\d+) frames\/s/, 'the idle poses and their rate');
+  const [arrivalKeys] = read('Arrival', /^(\d+) over `arrival_grace_s`/, 'the count of arrival keys');
+  const [tellKeys, strikeKeys, recoveryKeys] = read('Wind-up', /^(\d+) \/ (\d+) \/ (\d+),/, 'the keys of wind-up, strike and recovery');
+  const [hitKeys, hitS] = read('Hit', /^(\d+) over ([\d.]+) s/, 'the hit keys and their time');
+  const [deathKeys, deathS] = read('Death', /^(\d+) over ([\d.]+) s/, 'the death keys and their time');
+  eliteClips = {
+    moveKeys: moveKeys!, movePoseRate: { Slow: slow!, Walk: walk!, Run: run!, Sprint: sprint! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
+  return eliteClips;
+}
+
+/**
+ * The share of the shared shadow's frame a named elite wears. PICK (game-plan/ENEMIES-animation.md l.31, the
+ * row Elite: code-driven "As regular"; game-plan/BALANCE-feel.md l.222 gives the one shadow of every enemy): as
+ * wide as the body is drawn, as a boss's (above); never smaller than the frame.
+ */
+export function eliteShadowShare(): number {
+  return Math.max(1, drawnLengthL(ELITE) / edgeAndShadow().shadowWL);
 }

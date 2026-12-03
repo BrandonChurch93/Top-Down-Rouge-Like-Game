@@ -43,6 +43,24 @@
     "wallstun": 4,
     "death": 3
    }
+  },
+  "body-la1-ironclad-captain": {
+   "pack": "la1",
+   "look": "enemy_la1_ironclad_captain",
+   "form": "namedElite",
+   "clips": {
+    "move": 6,
+    "idle": 3,
+    "arrival": 4,
+    "rally-tell": 4,
+    "rally-strike": 4,
+    "rally-recovery": 3,
+    "cleave-tell": 4,
+    "cleave-strike": 4,
+    "cleave-recovery": 3,
+    "hit": 3,
+    "death": 4
+   }
   }
  }
 }
