@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 29 rev 5, a report-only rev: the page ride's end, the event Gargoyle Hound's Cut-in (written Dec 3, 12:01 PM MT)
+## SCENE 29 rev 5, a report-only rev: the page ride's end, the event Gargoyle Hound's Cut-in (written Dec 3, 12:00 PM MT)
 
 No code moved since a261e413. This closes the "NOT DONE at this writing" of the section below.
 
