@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, inheritedAttackNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
+import { kitOf } from '../../../src/sim/boss/kit';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
@@ -212,6 +213,36 @@ describe('the Giant Ram', () => {
       expect(own(f).attack).toBe('ram');
       expect(f.state.hazards.length).toBe(tells ? 1 : 0);
     }
+  });
+
+  it('reads its range by the data\'s own names of it at giant size (DV21): the row\'s far end and no near end; the near end the kit holds is the one the rule reads', () => {
+    const f0 = rammer();
+    const n = f0.data.number;
+    const touch = n('enemy_giant_body_radius_L') + n('rider_body_radius_L');
+    const range = kitOf(f0.data, f0.state.meta.level.land).giant.ram;
+    expect(range.fromL).toBe(proseNumber('giant_ram_from_L'));
+    expect(range.toL).toBe(proseNumber('giant_ram_to_L'));
+    // The far end is the row's. The near end is the manager's override of the row's (addendum 010, rules 1
+    // and 3): under the regular's, and no distance between two middles is under it.
+    expect(proseNumber('giant_ram_to_L')).toBe(ram('When', 'to_L'));
+    expect(proseNumber('giant_ram_from_L')).toBeLessThan(ram('When', 'from_L'));
+    expect(proseNumber('giant_ram_from_L')).toBeLessThanOrEqual(0);
+    // The control: a near end handed to the kit of a fixture of its own (the touch) is held by the rule, so
+    // the read is no dead line: a hair beyond it the Ram is tried, a hair nearer and nearer still it is not.
+    for (const [away, tells] of [[touch + NEAR, true], [touch - NEAR, false], [touch / 2, false]] as const) {
+      const f = rammer();
+      const handed = kitOf(f.data, f.state.meta.level.land).giant.ram;
+      expect(handed).not.toBe(range);
+      handed.fromL = touch;
+      until(f, () => {
+        keep(f, away);
+        return own(f).phase !== 'entry';
+      }, 'the first place');
+      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'approach');
+      expect(f.state.hazards.length).toBe(tells ? 1 : 0);
+    }
+    // The kit of another fixture is not moved by it.
+    expect(range.fromL).toBe(proseNumber('giant_ram_from_L'));
   });
 
   it('tells a lane from its feet at the rider, as long and as wide as its card, locked at the tell; Heavy, once', () => {
