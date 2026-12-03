@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 12:50 AM MT: the lead's rulings on B1-W0, and the mapper's nine asks
+## Dec 3, 2026, 12:45 AM MT: the lead's rulings on B1-W0, and the mapper's nine asks
 
 The lead, 12:43 AM MT (STATED, his mail): B1-W0 `7aa339c5` is listed for the first trial after T21 LANDED. The three picks stand.
 
@@ -12,7 +12,7 @@ The lead, 12:43 AM MT (STATED, his mail): B1-W0 `7aa339c5` is listed for the fir
 - The red of `tests/sim/boss/ring.test.ts` is the boss builder's and is mended in the stage. I do not touch it.
 - The nine skipped tests stay skipped by name. Each name of `rise.test.ts` now carries its plan line (`STORES.md` l.184); the two of `pickups.test.ts` already did.
 
-The mapper, 12:44 AM MT: nine things other owners asked of my modules. My answers, mailed 12:47 AM MT (all STATED):
+The mapper, 12:44 AM MT: nine things other owners asked of my modules. My answers, mailed about 12:45 AM MT by this machine's clock (the mail's own head says 12:47 AM, which I wrote without reading the clock; all STATED):
 
 | Ask | Answer | My line |
 |---|---|---|
