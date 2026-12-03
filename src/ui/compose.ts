@@ -6,13 +6,16 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
-import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize } from './window-rule';
+import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
 import type { Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
 
+/** The kit part an item stands for, where its element names one: the part, its state, and how many screen pixels one pt of the kit is at the element. The painter draws the part's picture where it has one; the item's own fill is the stand-in. */
+export interface Piece { part: string; state?: string; pt: number }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
 
 /**
@@ -309,6 +312,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
       let plain = false;
+      const piece: Piece | null = el.part === undefined ? null : { part: el.part, ...(el.state !== undefined ? { state: el.state } : {}), pt: scale * unitsPerPt(lay.family) };
       if (el.part !== undefined) {
         fill = faceOf(el.part, el.role, el.state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !el.part.startsWith('bar') && !el.part.startsWith('pips'));
@@ -323,7 +327,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a, ...(piece !== null ? { piece } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       if (el.icon !== undefined) {

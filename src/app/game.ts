@@ -35,6 +35,7 @@ import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
+import { choicesOf } from './store';
 import { WorldBoot } from './world';
 import type { TakesQuality, WorldReport } from './world';
 
@@ -49,6 +50,9 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
+  graphicsQualities(): string[];
+  setGraphicsQuality(word: string): void;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -464,6 +468,8 @@ export const createGame: CreateGame = (options): AppGame => {
     },
     setWindow(ask) { followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
     setTextSize(pct) { core.setTextSize(pct); },
+    graphicsQualities: () => choicesOf('graphics_quality'),
+    setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     state: () => core.state(),
     stateHash: () => core.stateHash(),
     replay: () => core.replay(),

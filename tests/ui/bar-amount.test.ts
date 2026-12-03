@@ -8,7 +8,7 @@ import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { each, named } from '../../src/ui/bind';
-import { FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
+import { FAMILIES, layoutWindow, referenceInsets, referenceSize, unitsPerPt } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { layoutFile } from '../app/helpers';
@@ -75,4 +75,22 @@ describe('a bar\'s fill shows its share of the width', () => {
       expect(track.length, 'the track is drawn where the whole fill lies').toBeGreaterThan(0);
     });
   }
+});
+
+describe('an item of a kit part names its part to the painter', () => {
+  it.each(FAMILIES)('%s: every drawn element with a `part` carries the part, its state and the pixels of one pt; no other item does', (family) => {
+    const file = layoutFile('hud', 'hud_wave', family);
+    const parts: LayoutElement[] = [...each(file.elements)].filter((el) => el.part !== undefined);
+    const drawn = items(file, family).filter((item) => item.kind !== 'text' && item.piece !== undefined);
+    expect(parts.length).toBeGreaterThan(0);
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(drawn.length).toBeLessThanOrEqual(parts.length);
+    const ref = referenceSize(family);
+    for (const item of drawn) {
+      if (item.kind === 'text') continue;
+      expect(parts.some((el) => el.part === item.piece!.part && el.state === item.piece!.state)).toBe(true);
+      // One pt of the kit at the family's reference window: its device pixels a pt times the family's units a pt.
+      expect(item.piece!.pt).toBeCloseTo(ref.pxPerPt * unitsPerPt(family), 6);
+    }
+  });
 });

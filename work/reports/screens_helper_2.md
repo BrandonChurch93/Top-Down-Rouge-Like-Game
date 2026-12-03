@@ -6,6 +6,106 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### aec25dbc (2:06 AM MT): a10c6589 with main d3960359 merged (T21 LANDED), no conflict
+
+- MEASURED in a fresh worktree of aec25dbc (`/tmp/trial`), 2:06 to 2:14 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 215 files passed, 2967 tests passed, 0 failed, 34 skipped. `npm run build`
+  exit 0. Nothing of mine changed by the merge; the stills were not drawn again on this rev.
+
+### a10c6589 (committed 1:55 AM MT): the reducers of the eight (press, viewOf), G's cut of 1:39 AM MT
+
+- Holds origin/agent/screens e7b19fda (road.ts, openLive, `stills bound`) and origin/main 3da29541, both merged.
+- MEASURED in a fresh worktree of a10c6589 (`/tmp/trial`): `npm test` exit 0 (plan-values --check,
+  tsc --noEmit, vitest): 195 files passed, 2613 tests passed, 0 failed, 32 skipped. `npm run build` exit 0.
+  `node tests/app/page-check.mjs stills bound only=<screen>`, each of the eight: "all passed", exit 0; 243 stills
+  named `--bound.png` (world_map 26, mount_won 16, upgrades 36, refund_confirm 8, store 60, buy_confirm 28,
+  outfitter 33, stable 36). `npx vitest run tests/ui/binders/`: 33 files, 316 passed.
+- LOOKED AT (2:08 AM MT), the bound stills (the moment's file with the new save laid over it), one moment a
+  screen in the four windows, 8 sheets: world_map `fully_open` (every count 0/10, wallet the mark of no value,
+  ENTER live on the first land), mount_won `longest_name`, upgrades `maxed_and_owned` (rank 0 of 5, BUY and
+  REFUND dead, "Need – more gold."), refund_confirm `refund_with_saved_run` (0 gold back; the saved run's line
+  is hidden and its cream plate stays empty: that file is not the new save's moment, `momentOf` names
+  `refund`), store `focus_tab_stock_buy` (the first armour OWNED, no BUY), buy_confirm `found_weapon_over_store`
+  (the first weapon for sale, its price, no found-weapon line), outfitter `owned_equip` (the start's armour
+  EQUIPPED, EQUIP hidden, its cream foot bar empty as found before), stable `mutation_preview` (the start's
+  mount Equipped, no pip filled). Every picture is a stand-in box or ring. The other bound stills are drawn and
+  NOT looked at. A still of a view after a press (openLive with a view of mine) is NOT DONE: the road is G's.
+- New files: `src/ui/binders/g2/account.ts` (`Kept`: the part of the save's account the eight read, by the
+  save's own names, so the real account is handed in as it is; a binder imports nothing of src/app),
+  `src/ui/binders/g2/deeds.ts` (`DEED`, `INTO`, `OPENS`). Neither is a binder (bound.ts globs `./binders/*.ts`).
+- Every binder of the eight now also exports `viewOf(account: Kept, was?: View): View` and
+  `press(view, control): Step<View> | null` (src/ui/road.ts). Pure: no account is written.
+- `with` of an `open` step is the opened screen's own view (its `was`): the road calls the opened screen's
+  `viewOf(account, step.with)`. For the Land view (G3's) it is `{ land: <land code> }`.
+
+| Screen | Control | Step |
+|---|---|---|
+| world_map | `menu.map.land.<code>` | stay: the land picked (open or locked), the fog's lifting over |
+| world_map | `menu.map.enter` | open `land_view` with `{ land }`; null on a land not open |
+| mount_won | `menu.mount_won.continue` | back |
+| upgrades | `menu.upgrades.<kind or single>` | stay: the row picked |
+| upgrades | `menu.upgrades.buy` | open `buy_confirm` with `{ over: 'upgrades', forge }`; null short of gold, maxed, owned |
+| upgrades | `menu.upgrades.refund` | open `refund_confirm` with `{ forge, savedRun: false }`; null with nothing bought |
+| refund_confirm | `menu.upgrades.refund.confirm` | deed `refund`, then back |
+| refund_confirm | `menu.common.cancel` | back |
+| store | `menu.store.tab_<tab>` | stay: the tab open on its first thing (the tab already open: unchanged) |
+| store | `menu.store.item.<id>` | stay: the thing picked; null for a thing not of the stock shown |
+| store | `menu.store.buy` | open `buy_confirm` with `{ over: 'store', store }`; null unless for sale and paid by the wallet |
+| buy_confirm | `menu.store.buy.confirm` | deed `buy`, then back; null where the wallet does not pay or there is no price |
+| buy_confirm | `menu.common.cancel` | back |
+| outfitter | `menu.store.tab_<tab>` (the five of looks) | stay: the tab open on its first look |
+| outfitter | `menu.outfitter.look.<id>` | stay: the look picked |
+| outfitter | `menu.outfitter.equip` | deed `equip_look`, then stay; null unless the look is owned and not worn |
+| stable | `menu.stable.mount.<id>` | stay: the mount in the stall |
+| stable | `menu.stable.line.<line>` | stay: the next stage previewed (none, 1, 2, 3, none), the legend on that line |
+| stable | `menu.stable.equip` | deed `equip_mount`, then stay; null unless the mount is won and not ridden |
+| stable | `menu.stable.cloth:less`, `:more` | deed `equip_look` (the cloth before or after, round the ends), then stay; one cloth alone: stay |
+
+DEEDS (for the save: `saves.changeAccount`), each with its fields:
+
+- `buy`: `thing` (id), `price` (gold), `into` (`unlocks.weapons` | `unlocks.cosmetics` | `ranks` | `purchases`:
+  where the account keeps it), and for a rank `rank` (the rank it is then at). The change: gold less the price;
+  the thing pushed onto the list `into` names, or `ranks[thing] = rank`.
+- `refund`: `gold` (all that was spent at the forge). The change: gold more by it; `ranks` and the three single
+  purchases of `purchases` emptied (exact-rules l.199 I8, l.232 J26).
+- `equip_look`: `kind` (the account's key of `look`: the catalogue heading's last words), `look` (id). The
+  change: `look[kind] = look`. Asked by the Outfitter's EQUIP and by the Stable's cloth arrows.
+- `equip_mount`: `mount` (id). The change: `loadout.mount = mount` (a new account's `loadout` is null: the app
+  makes it with the first ride's starter).
+
+DEAD (live on a composed moment, not taken, named in the test with its reason):
+
+- `back` (world_map, upgrades, store, outfitter, stable): the road's own.
+- `turn_left`, `turn_right` (store, outfitter, stable): the arrows that turn the figure; the art carried is one
+  still (SCREENS-menus.md l.369 "does not show how the arrows move through angles"), so no turn can be shown.
+  NOT DONE.
+
+HOLES of the save's account (agent/saves b8e2ce34, `Account`), each read where the app gives it, else kept from
+the view before:
+
+- No saved ride (the run save is its own record): refund_confirm reads `account.run` (the app adds it), else
+  `was.savedRun`, else none.
+- No reveal flag of a found weapon (exact-rules l.71 E3: revealed is not bought; `unlocks.weapons` is what
+  is bought): the Store reads `account.revealed`, else `was.revealed`, else none. Without it a found weapon
+  never comes to the Store's stock.
+- No list of the things not yet seen (the NEW badge): `account.fresh`, else `was.fresh`, else none.
+- No land last ridden (the knight of the World Map): PICK 15.
+- `pending` is `Json[]` with no shape: the land whose fog lifts and the mount won are the opener's to name
+  (`was.lifting`, `was.mount`).
+
+`keptOf(fixture)` turns G3's fixed account (`src/ui/binders/fixtures/account.ts`) into the save's shape
+(wallet, every level before the open one cleared, the saved run), so both stand-ins read as one.
+
+Changed of the earlier binders: `StableView` gained three optional keys (`owned`: the mounts the account holds,
+a mount held is won; `looks`, `deeds`: by them the cloths the stepper walks); `store.ts` exports `kindOf(tab)`.
+No `show` changed what it says: the earlier tests pass unchanged.
+
+Tests (one describe a screen, "the road of ..."): every control a composed moment leaves live, on every carried
+file of the three Text sizes shown with the view read off the file, is taken by `press` or is in DEAD
+(`pressable`, `unanswered` of `tests/ui/binders/g2-kit.ts`: the file composed in its family's window, the
+controls `enabled`); each step by its case; `viewOf` of an empty account is the new save with a wallet, and of
+an account with things; the view made again after a deed no longer offers the deed.
+
 ### b4cc9af8 (committed 1:30 AM MT, measured by 1:36 AM MT): store, buy_confirm, outfitter, stable (all eight bound)
 
 - Holds origin/agent/screens 8f9e07fb and origin/main f878077c (both merged, no conflict). The commit after it
@@ -256,6 +356,14 @@ opens `momentOf(view)` and calls `show`.
     to l.163), a stand-in until DATA1's `dataTable('mutations')` (DV14) is on main.
 14. `src/ui/binders/stable.ts` newSaveView: the start's mount ridden and in the stall, every other under its
     lord, the start's horse cloth, no line previewed, no wallet (exact-rules l.119 H1).
+15. `src/ui/binders/g2/account.ts` lastLand: the knight stands on the land of the newest receipt's level, the
+    receipts in the order kept (SCREENS-menus.md l.499; the account names no land last ridden).
+16. `src/ui/binders/world_map.ts` press: the fog's lifting is over at the first land picked (exact-rules l.89
+    F6 names no end of it).
+17. `src/ui/binders/mount_won.ts` viewOf: where the opener names no mount, the mount of the newest receipt's
+    `mount_awarded_id` (exact-rules l.127 H5).
+18. `src/ui/binders/stable.ts` press: a line's row steps none, 1, 2, 3, none; a cloth arrow walks the cloths
+    the view may wear, round their ends (SCREENS-menus.md l.584, LR441, names no order).
 
 ## Asks to G (compose.ts, paint.ts, the app), none worked around
 
@@ -283,3 +391,9 @@ opens `momentOf(view)` and calls `show`.
 
 - 12:35 AM MT to /root/phase1_mapper: CONTRACT 3 lines.
 - 12:47 AM MT to /root/pipeline_builder: the tables G2 needs; answered 12:52 AM MT (DV14 on agent/data-views).
+- 1:03 AM MT to G and the lead: the first rev 1f39813f. 1:36 AM MT to G and the lead: b4cc9af8 (all eight bound).
+- 1:40 AM MT to /root/tools_builder and /root/sandbox_prober: the three STORES.md lines behind M12.10, M12.11, M12.16.
+- 1:40 AM MT to G: the ask for a live open and the offer of the reducers; answered 1:39 and 1:48 AM MT (the cut;
+  road.ts and openLive on agent/screens e7b19fda).
+- 2:07 AM MT to G and the lead: the reducers' rev a10c6589.
+- 2:15 AM MT to the lead: ON T21 agent/screens-2 aec25dbc; to G: the rev that holds main d3960359.
