@@ -64,8 +64,12 @@ async function start(): Promise<void> {
     painter.show(composed, null, null);
     stage.renderer.render(root);
   }
-  /** Draw now, and again when what was asked of the store has answered. */
-  const redraw = (): void => { void draw().catch(fault); };
+  /** Draw now, and again when what was asked of the store has answered (the pages' model says when: src/packs/pages.ts). */
+  const settled = (pages as typeof pages & { settled?: () => Promise<void> }).settled;
+  const redraw = (): void => {
+    void draw().catch(fault);
+    if (settled !== undefined) void settled().then(draw).catch(fault);
+  };
 
   canvas.addEventListener('pointerup', (e) => {
     const x = e.clientX * w.deviceScale;
@@ -79,13 +83,13 @@ async function start(): Promise<void> {
   window.addEventListener('resize', redraw);
   phone.onBack(() => { pages.back(); redraw(); });
   phone.onResume(() => { void pages.returned().then(redraw); });
-  setInterval(redraw, 1000 / 4); // the store's answers arrive on their own time; the painter draws only what changed
 
   await pages.launch();
   pages.open();
   const pack = ask.get('pack');
   if (pack !== null) pages.act(`packs.card.${pack}`);
-  Object.assign(window, { __packs: { store: testStore, pages } });
+  // The proof run scripts the store (approve, decline, refund) and asks for the picture again.
+  Object.assign(window, { __packs: { store: testStore, pages, redraw } });
   await draw();
 }
 

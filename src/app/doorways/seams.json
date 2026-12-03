@@ -1,0 +1,155 @@
+{
+ "_note": "The 17 lines of game-plan/STORES.md section 4, each with the path of its proof (M12 of kit/07-QUALITY-BAR.md). The plan's line is named by its number in the file and its opening words, read from the plan and never retyped whole. `proof` null: no proof was found by this package on main at the rev below; the owner brings it. The gate's own ledger is tools/store-seams.tsv (the tools agent's); owners are as that ledger names them. A seam proved by a test carries `M12.<n>:` in the test's title.",
+ "read_at": "main 5ab2c5e (STORES.md), agent/gate 09c263a (the ledger)",
+ "seams": [
+  {
+   "n": 1,
+   "plan_line": 168,
+   "opens": "Every file ships with the game and is loaded by a relative path",
+   "owner": "the tools (T1)",
+   "state": "STATED by the ledger",
+   "proof": [
+    "tools/store-seams.tsv row 1 on agent/gate: the command hostcheck"
+   ]
+  },
+  {
+   "n": 2,
+   "plan_line": 169,
+   "opens": "The total size is tracked and stays under 200 MB",
+   "owner": "the tools (T1)",
+   "state": "STATED by the ledger",
+   "proof": [
+    "tools/store-seams.tsv row 2 on agent/gate: the command hostcheck"
+   ]
+  },
+  {
+   "n": 3,
+   "plan_line": 170,
+   "opens": "One doorway for saving, and it waits for an answer",
+   "owner": "the saves and the export code (V1)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 4,
+   "plan_line": 171,
+   "opens": "One doorway for the phone",
+   "owner": "K1 (this folder)",
+   "state": "MEASURED green",
+   "proof": [
+    "src/app/doorways/phone.ts (PHONE_CALLS: the list of the doorway's calls)",
+    "src/app/doorways/purchases.ts (PURCHASE_CALLS)",
+    "tests/doorways/phone.test.ts (M12.4)"
+   ]
+  },
+  {
+   "n": 5,
+   "plan_line": 172,
+   "opens": "The build setting `packs` is off in the showcase build",
+   "owner": "K1 (this folder)",
+   "state": "MEASURED red: the test stands and finds the plan table of PACKS.md and one placeholder of the text file in the build (work/reports/sandbox_prober.md, QUESTION 3); every other part of it holds",
+   "proof": [
+    "tests/packs/off-build.test.ts (M12.5, packs_off_build_holds_no_purchase_code)",
+    "src/packs/build/build.mjs (the build with the setting named, and its module list)"
+   ]
+  },
+  {
+   "n": 6,
+   "plan_line": 173,
+   "opens": "The simulation is apart from the drawing and plays right at 30, 60 and 120 pictures a second",
+   "owner": "the capture and the replays (I), the riders (H1)",
+   "state": "STATED by the ledger",
+   "proof": [
+    "tools/store-seams.tsv row 6 on agent/gate: the gate's line M4 (npm run replay)"
+   ]
+  },
+  {
+   "n": 7,
+   "plan_line": 174,
+   "opens": "WebGL 2 is the base",
+   "owner": "the scaffold agent in src/core/, with K1",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 8,
+   "plan_line": 175,
+   "opens": "Sprite sheets are 4096 px a side at most, loaded per land and released",
+   "owner": "K1 with the measurement page (tools, npm run probe)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 9,
+   "plan_line": 176,
+   "opens": "Sound",
+   "owner": "the sound events (S1)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 10,
+   "plan_line": 177,
+   "opens": "Layout",
+   "owner": "the screens (G1)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 11,
+   "plan_line": 178,
+   "opens": "Input",
+   "owner": "the screens (G1), with the rider (B)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 12,
+   "plan_line": 179,
+   "opens": "When the page is hidden the game pauses and saves",
+   "owner": "the saves and the export code (V1)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 13,
+   "plan_line": 180,
+   "opens": "Rights",
+   "owner": "the lead (Phase 4, with the art)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 14,
+   "plan_line": 181,
+   "opens": "The icon exists at 1024 px square with no transparency",
+   "owner": "the lead (Phase 4, a picture)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 15,
+   "plan_line": 182,
+   "opens": "When the film is recorded, captures of real play are also taken at the stores' sizes",
+   "owner": "the film (Phase 6, the lead's ruling of Dec 3, 2026, 12:27 AM MT as tools/store-seams.tsv states it)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 16,
+   "plan_line": 183,
+   "opens": "Words",
+   "owner": "the screens (G1), with the text file",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  },
+  {
+   "n": 17,
+   "plan_line": 184,
+   "opens": "The run save carries `extra_try_used` from day one, false when the Ride starts",
+   "owner": "the rider (B1) and the saves (V1)",
+   "state": "UNKNOWN: no proof named",
+   "proof": null
+  }
+ ]
+}
