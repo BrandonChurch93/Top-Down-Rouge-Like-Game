@@ -15,6 +15,10 @@ import { knightLance } from './knight_lance';
 import { longbow } from './longbow';
 import { plagueMire } from './plague_mire';
 import { pyreNova } from './pyre_nova';
+import { rimeGlaive } from './rime_glaive';
+import { runeStones } from './rune_stones';
+import { saintsRay } from './saints_ray';
+import { stormFalcons } from './storm_falcons';
 import { spikedFlail } from './spiked_flail';
 import { thunderBell } from './thunder_bell';
 import { unbrokenCharge } from './unbroken_charge';
@@ -26,6 +30,11 @@ const LIST: WeaponDef[] = [
   ironSnares,
   plagueMire,
   pyreNova,
+  // Phase 2 (work/PHASE-2-MAP.md, C2), one line a weapon.
+  saintsRay,
+  rimeGlaive,
+  runeStones,
+  stormFalcons,
   // The two fusions whose parents are both in the pool (BALANCE-weapons.md l.1097, l.1134).
   unbrokenCharge, cometFlail,
 ];
