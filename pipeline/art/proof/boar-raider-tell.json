@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "39c2ee4833a78d8fa548b762a1079bac2fb21da3",
-  "head": "39c2ee4833a78d8fa548b762a1079bac2fb21da3",
+  "tree": "fa3ff7603ffb4b0595cdfb0ab638d0dcfba6e76d",
+  "head": "fa3ff7603ffb4b0595cdfb0ab638d0dcfba6e76d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -29,7 +29,7 @@
   },
   "counts": {
     "parts": 294,
-    "pool": 353,
+    "pool": 306,
     "dynamicShapes": 0,
     "pictures": 293,
     "standIns": 16,
