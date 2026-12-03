@@ -1,5 +1,65 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 12 (on CONTRACT 3B; W076 on the Wild Hunt's volley, and the ride's proof of its two beats), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`. It holds main 34a176cf (T31's 2b954df4 and the kit landing 32; merge 887008da) and A's
+CONTRACT 3B 3619d19e, merged by the lead's order of 11:02 AM MT ("YOURS for t33 on A's 3B sha"; merge 74352e7c,
+with the trailer). It does not hold C's senders nor F's scene: no other agent's branch is merged. Changed since
+SOUND 11 (7e31f200): `tests/sound/gen/pairing-gen.ts`, `tests/sound/pairing.test.ts`, the remade
+`src/sound/pairing-ahead.json`, new `tests/sound/hunt.ts` and `tests/sound/hunt.test.ts`. src/data/MANIFEST.json
+not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed
+
+- HIS RULING (the manager's mail BUILD-30, Dec 3, 2026, 10:34 AM MT, point 1 (b)): the Wild Hunt's two attacks each
+  tell their own start. The maker's row of W076 is on `volley` (the name by the lead's mail of 10:41 AM MT and
+  CONTRACT 3B); W044 stays on `fire` for its three weapons, W077 on `land`. The maker's table of weapons' beats
+  is typed by the contract's closed list (`WeaponBeat`), so tsc holds each name. The ahead file is remade: W076
+  `the_wild_hunt|volley` is ahead of the data's view (31 ahead; the data is told the row).
+- New proof in tests/sound/pairing.test.ts: every line of `weaponFired` names a beat of the contract's list.
+- The manager's test of 1 (d), tests/sound/hunt.test.ts, on a ride of the first level with the Hunt carried from the
+  start (tests/sound/hunt.ts: the bed's every-tick rider, the bed's first seed, the real modules, the level's own
+  length). What a dive's start and a volley are is read from the weapon's shapes in State.shapes (a circle of the
+  Hunt stands from the tick its dive begins, a capsule from the tick its arrow leaves), not from its events. Asked
+  at every tick: W044 once for each falcon that begins a dive, W076 once if arrows leave, neither at any other
+  tick; and W044 only by a `fire`, W076 only by a `volley`. Two red controls: the pairing as it stood (W076 on the
+  Hunt's `fire`), and the ride's two beats swapped.
+- The test waits on C's senders, as A's mail of 11:12 AM MT says ("once C's senders are in"). On this branch
+  alone it is red, and that is a third control: the senders of before do not hold the ruling.
+
+### MEASURED, focused, niced (11:20 to 11:23 AM MT)
+
+On 8995eccd (the code of this head; the head adds this report only):
+- `npx tsc --noEmit`: exit 2, 1 error, src/scenes/level/model.ts l.1232 (`keptLane` takes a `Shape`, the contract's
+  `Hazard.shape` is an `AnyShape` by 3B). Not mine: 887008da measured exit 0 at 11:05 AM, and the merge of 3B
+  brings 13 files of A's, none of the scene. F's SCENE 29 (f484d3a5) takes `AnyShape` there.
+- `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 9 files; 84 passed, 2 failed, both
+  in tests/sound/hunt.test.ts. Printed: 889 dives begin on 889 ticks, 1,690 arrows leave on 845 ticks; W044 asked
+  846 times, W076 0 times; 2,490 faults (the Hunt sends `fire` at the arrows' cycle start and no `volley`).
+- `npm run build`: NOT run here (it runs tsc: STATED red by the line above).
+
+On a scratch tree, never pushed: 8995eccd with C's 81dcd209 (agent/weapons: "fire at a dive's start, volley when
+the arrows leave"; it holds 3B and main 34a176cf) and F's f484d3a5 (agent/scene-29) merged, no conflict:
+- `npx tsc --noEmit`: exit 0, no line.
+- the same focused set: 9 files, 86 passed, 0 failed. Printed: the Hunt's ride 19,852 events; 889 dives on 889
+  ticks, 1,690 arrows on 845 ticks; ticks of a dive alone 889, of arrows alone 845, of both 0; W044 asked 889
+  times, W076 845 times; 0 faults. Control, the pairing of before: 2,623 faults (W076 asked 889 times, at the
+  dives). Control, the beats swapped: 3,468 faults. Pairing: 1,356 cues, 31 ahead; 115 lines of weaponFired in 81
+  cues name 20 of the contract's 20 beats, 0 strange; 1,275 cues of the rules, 81 waiting.
+- `npm run build`: exit 0; dist 2,782 files, 73,306,294 bytes.
+- The whole `npm test`: NOT run, on either tree.
+
+### PICKS: 27 marked, none new (the row of W076 is HIS RULING).
+
+### NOT DONE, UNKNOWN
+
+- A volley whose foes are gone at the tick it would leave looses no arrow; the test asks no W076 there (the
+  ruling: "the tick the two arrows leave"). In the ride no such tick occurs: UNKNOWN beyond it.
+- W045 (the Falcons' landing) is still asked for at `the_wild_hunt|land` beside W077, as the data's view pairs it:
+  not in the ruling, not touched.
+- As in SOUND 11: ends.ts and triggers.ts do not read the data's views; pairing-ahead.json stays until the view
+  holds its rows.
+
 ## SOUND 11 (on T30; the attacks the rules now send are held to the pairing's names), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main d2f4fe5b (T30, which holds SOUND 10 and DV20), merged 9:13 AM MT (3375d7e3, with
