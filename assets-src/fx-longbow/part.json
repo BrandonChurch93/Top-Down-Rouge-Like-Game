@@ -1,0 +1,20 @@
+{
+  "part": "fx-longbow",
+  "pack": "common",
+  "size": {
+    "px": 60,
+    "setting": "w_longbow_arrow_radius_L"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "arrow",
+      "file": "pieces/arrow.png",
+      "from": "original/t1_arrow.png"
+    }
+  ]
+}

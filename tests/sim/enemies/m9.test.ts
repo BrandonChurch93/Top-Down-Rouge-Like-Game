@@ -6,16 +6,13 @@
 // rally's outline, a dead fuse's spark, a pool's reservation) carries `own.effect: 'none'` and is no mark
 // (the plan's "No danger mark", "Neutral broken spawn circles", "Both are harmless").
 // THE PLAN'S SIDE is the data's list card by card (pipeline/GROUND-MARKS.tsv, read as the attack cards of
-// src/data/index: attackCardLaysMark) as soon as this tree holds it. Until then it is a STAND-IN: a card has
-// a mark when its Tell names one of the plan's mark terms; for a regular whose Tell opens "No ground mark"
-// only the terms outside the sentence of the stronger forms count (the Toad's pool keeps its Landing ring).
+// src/data/index: attackCardLaysMark, for a regular or not).
 import { describe, expect, it } from 'vitest';
 import type { Enemy, EnemyForm, Vec } from '../../../src/sim/contract/index';
-import * as dataIndex from '../../../src/data/index';
-import { enemyCards } from '../../../src/data/index';
+import { attackCardLaysMark, enemyCards } from '../../../src/data/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
-import { cardOf, num } from '../../../src/sim/enemies/reads';
+import { num } from '../../../src/sim/enemies/reads';
 import { hazardsOf, makeBed } from './driver';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
@@ -107,19 +104,9 @@ const PLAYS: readonly Play[] = [
 /** The cards of the nine behaviours and the event that no hand plays yet. */
 const NOT_BUILT: readonly string[] = [];
 
-/** The data's own answer, once the attack cards are on this tree (DV15). */
-const fromData = (dataIndex as unknown as Record<string, unknown>)['attackCardLaysMark'] as ((set: string, card: string, forRegular?: boolean) => boolean) | undefined;
-
-/** The plan's terms for a danger mark on the ground and the code of their family of looks (ENEMIES-behaviours.md l.40, l.217; the stand-in's alone). */
-const TERMS = ['Bolt line', 'Charge lane', 'Clamp box', 'Cone', 'Fissure strip', 'Landing ring', 'Shockwave ring', 'Stampede lane', 'FX6-'];
-
-/** The plan's side: the data's, else the stand-in of this file's head. */
+/** The plan's side: the data's attack cards (DV15). */
 function planHasMark(heading: string, form: EnemyForm): boolean {
-  if (fromData) return fromData('behaviours', heading, form === 'regular');
-  const tell = cardOf(heading).fields['Tell']?.raw ?? '';
-  const names = (text: string): boolean => TERMS.some((t) => text.includes(t));
-  if (!(form === 'regular' && tell.startsWith('No ground mark'))) return names(tell);
-  return tell.split('. ').slice(1).some((sentence) => !sentence.startsWith('Mark when an elite') && names(sentence));
+  return attackCardLaysMark('behaviours', heading, form === 'regular');
 }
 
 interface Laid { marks: number; before: boolean; hits: number; neutral: number }
@@ -189,7 +176,7 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
     const without = PLAYS.filter((p) => laid.get(p.heading)?.marks === 0).length;
     const planWith = PLAYS.filter((p) => planHasMark(p.heading, p.form)).length;
     const planWithout = PLAYS.length - planWith;
-    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played (${PLAYS.filter((p) => p.own).length} of them the module's own, in the real module), ${NOT_BUILT.length} not built; the plan's side is ${fromData ? 'the data\'s attack cards' : 'a stand-in until the attack cards of pipeline/GROUND-MARKS'}.tsv`);
+    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played (${PLAYS.filter((p) => p.own).length} of them the module's own, in the real module), ${NOT_BUILT.length} not built; the plan's side is the data's attack cards (pipeline/GROUND-MARKS.tsv)`);
     expect([withMark, without]).toEqual([planWith, planWithout]);
   });
 });

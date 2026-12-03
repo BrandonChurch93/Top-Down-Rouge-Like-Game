@@ -1,0 +1,223 @@
+{
+ "screen": "Storage and tab notices, cannot_save_first_launch",
+ "screen_id": "save_notices",
+ "shape": "ipad",
+ "proposals": [
+  "The moment is the parent view built whole with the banner of rule BN on it, and nothing drawn over it. Why: the banner moves the view down by its height, so only the parent can lay it truly."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+     "box": [
+      494.0,
+      702.0,
+      506.0,
+      27.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 16,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    531.0,
+    365.0,
+    456.0,
+    312.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    360.0,
+    118.0,
+    304.0,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      178.5,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      112.0,
+      0.0,
+      80.0,
+      80.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        21.0,
+        20.0,
+        38.5,
+        40.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    198.0,
+    976.0,
+    108.0
+   ],
+   "style": "title",
+   "size": 90.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    198.0,
+    314.0,
+    628.0,
+    20.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "Settings",
+   "box": [
+    936.0,
+    118.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 32.0
+  },
+  {
+   "name": "RIDE",
+   "box": [
+    24.0,
+    348.0,
+    456.0,
+    100.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 64.0,
+   "scales": false,
+   "kind": "hero_title",
+   "text_key": "menu.title.ride"
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    64.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      14.0,
+      13.0,
+      609.0,
+      37.5
+     ],
+     "style": "label",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 29.5,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      637.0,
+      8.0,
+      149.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      794.0,
+      8.0,
+      168.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}

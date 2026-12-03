@@ -15,9 +15,9 @@
 //   tests/sim/boss/lords/numbers.test.ts reads each of these again off its own line of game-plan/, so a read
 //   that lands on another number of the same field fails there;
 // - the lords' rest by land: the table "Fight tempo" of ENEMIES-lords.md (planTable, column "Base rest, s");
-// - a lord's fight order, helpers, mount and land: the words of his section card (Fight order, Helpers, Death
-//   and reward), read by their pattern.
-import { enemyCardNumber, enemyCards, levels, planTable, proseNumber } from '../../../data/index';
+// - a lord's fight order, helpers, mount and land: the data's view of the lords' fights (DV16,
+//   lordFightOfLand), where the pipeline has read his section card's words.
+import { enemyCardNumber, enemyCards, levels, lordFightOfLand, planTable, proseNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
@@ -253,58 +253,64 @@ export interface LordSection {
   opensLand: number | null;
 }
 
-const ORDER = /^I: ([^.]+)\. II: ([^.]+)\. III: ([^.]+)\. Plain fallback: (\w+)\. Signature: (\w+)\./;
-/**
- * "First clear: Giant Boar (MO7-1) and Blackwood Weald." The plan writes a coat after some names ("War Bear,
- * ivory white (MO5-3)", "Wingless Drake in ember red (MO14-2)"), a note after a picture ("(MO15-1, the working picture, LR233; ...)") and, for the last
- * lord, no land ("(MO12-3), and game completion."): the mount is found by its picture's first word and the
- * name it begins with, the land by its name among the levels.
- */
-const REWARD = /First clear: ([^(]+?) \((MO\d+-\d+)[^)]*\),? and ([^.]+)\./;
-/** "F3 once to set the rim, then F4, F2, F6": a phase's one-time entry card, then its loop. */
-const ENTRY = /^(\w+) once\b.*?, then (.+)$/;
+/** "Reset in the gate-side half" (Vane's Fight order, l.54): the one word of a section the view does not carry. */
+const RESETS = /\bReset in the gate-side half\b/;
 
-function mountOf(data: SimData, name: string, picture: string): DataId {
-  const stable = data.tables.catalogue['Stable'];
-  const found = stable ? stable.order.filter((id) => {
-    const shown = stable.items[id]!['Shown name']?.raw;
-    const drawn = stable.items[id]!['Picture']?.raw;
-    return shown !== undefined && drawn !== undefined && (name === shown || name.startsWith(`${shown},`) || name.startsWith(`${shown} `)) && drawn.split(' ')[0] === picture;
-  }) : [];
-  if (found.length !== 1) throw new Error(`the Stable holds ${found.length} mounts named ${name} (${picture})`);
-  return found[0]!;
+/**
+ * A lord's section: his fight's order, entry cards, plain fallback, signature, mount and land from the data's
+ * view of the lords' fights (DV16, views.lordFights by the land's code), where the pipeline reads the plan's
+ * words once; the headings from the levels' rows. No pattern over the plan's words stands here but RESETS.
+ */
+/** The levels' row of a land that has a lord, and the land's code (LA1 to LA8), by which the views name it. */
+function lordRow(land: number): { row: (typeof levels)[number] & { lord: NonNullable<(typeof levels)[number]['lord']> }; code: string } {
+  const row = levels.find((l) => l.number === land);
+  if (!row || !row.lord || row.code === undefined) throw new Error(`the data names no lord of land ${land}`);
+  return { row: row as (typeof levels)[number] & { lord: NonNullable<(typeof levels)[number]['lord']> }, code: row.code };
 }
 
-export function lordSection(data: SimData, land: number): LordSection {
-  const row = levels.find((l) => l.number === land);
-  if (!row || !row.lord) throw new Error(`the data names no lord of land ${land}`);
+export function lordSection(_data: SimData, land: number): LordSection {
+  const { row, code: landCode } = lordRow(land);
+  const fight = lordFightOfLand(landCode);
+  if (fight.name !== row.lord.name) throw new Error(`the lord of ${landCode} is ${row.lord.name} by the levels and ${fight.name} by the lords' fights`);
   const heading = `${row.name}: ${row.lord.name}`;
-  const order = ORDER.exec(words(heading, 'Fight order'));
-  if (!order) throw new Error(`the fight order of ${row.lord.name} is not three phases, a plain fallback and a signature`);
-  const codes = (list: string) => list.split(',').map((c) => c.trim());
   const cardHeading: Record<string, string> = {};
   for (const a of row.lord.attacks) cardHeading[a.code] = `${a.code}. ${a.heading}`;
-  const lists = [order[1]!, order[2]!, order[3]!].map((list) => ENTRY.exec(list));
-  const entry = lists.map((m) => (m ? m[1]! : null));
-  const phases = [order[1]!, order[2]!, order[3]!].map((list, i) => codes(lists[i] ? lists[i]![2]! : list));
-  for (const code of [...phases.flat(), ...entry.filter((e): e is string => e !== null), order[4]!, order[5]!]) {
+  for (const code of [...fight.phases.flat(), ...fight.phaseEntry.filter((e): e is string => e !== null), fight.fallback, fight.signature]) {
     if (!cardHeading[code]) throw new Error(`${row.lord.name}'s fight order names ${code}, which is no card of his`);
   }
-  const reward = REWARD.exec(words(heading, 'Death and reward'));
-  const next = reward ? levels.find((l) => l.name === reward[3]) : undefined;
+  const opens = fight.firstClear.opensLand;
+  const next = opens === null ? undefined : levels.find((l) => l.code === opens);
+  if (opens !== null && !next) throw new Error(`${row.lord.name}'s first clear opens ${opens}, which is no land of the levels`);
   return {
     land,
     name: row.lord.name,
     heading,
-    order: phases,
-    entry,
-    fallback: order[4]!,
-    signature: order[5]!,
-    resets: /\bReset in the gate-side half\b/.test(words(heading, 'Fight order')),
+    order: fight.phases.map((loop) => [...loop]),
+    entry: [...fight.phaseEntry],
+    fallback: fight.fallback,
+    signature: fight.signature,
+    resets: RESETS.test(words(heading, 'Fight order')),
     cardHeading,
-    mount: reward ? mountOf(data, reward[1]!, reward[2]!) : null,
+    mount: fight.firstClear.mount,
     opensLand: next ? next.number : null,
   };
+}
+
+/**
+ * A lord's helpers from the same view: the body by its id, the most alive at once and the rest after a call;
+ * null for a lord who calls none. `name` is the body's shown name in the catalogue, read by the id.
+ */
+export function lordHelpers(data: SimData, land: number): { name: string; body: DataId; cap: number; postCallRestS: number } | null {
+  const { row, code: landCode } = lordRow(land);
+  const helpers = lordFightOfLand(landCode).helpers;
+  if (helpers === null) return null;
+  let name: string | undefined;
+  for (const group of Object.values(data.tables.catalogue)) {
+    const shown = group.items[helpers.body]?.['Shown name']?.raw;
+    if (shown !== undefined) name = shown;
+  }
+  if (name === undefined) throw new Error(`the catalogue shows no name for ${helpers.body}, the helpers of ${row.lord.name}`);
+  return { name, body: helpers.body, cap: helpers.cap, postCallRestS: helpers.postCallRest_s };
 }
 
 /** The damage of a class of a lord's strike on this level before armour (Hazard.raw). */

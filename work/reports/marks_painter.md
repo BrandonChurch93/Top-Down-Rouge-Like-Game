@@ -1,7 +1,217 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+
+## MARKS 4 (Dec 3, 2026, 5:10 to 5:26 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
+
+- MEASURED on 1cbd5b9e (main 4d7e88cd merged), the one whole run: `npm test` exit 0: plan-values --check
+  passed, tsc --noEmit clean, vitest 349 files, 349 passed, 0 failed, 0 skipped; 4,856 tests, 4,751
+  passed, 94 skipped, 11 todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 18,557,122 bytes.
+  The marks' own: `npx vitest run tests/world/marks tests/doorways/rights.test.ts` 4 files, 115 passed,
+  3 skipped (the 3 read Q8's ui-kit files, not on main: R40). The commit after 1cbd5b9e holds only this
+  report.
+- THE PROOF FOLDER IS `assets-src/marks/proof/` (the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does
+  not live under src/; Q1's mail of 5:08 AM MT: tests/doorways/rights.test.ts was red on main 4d7e88cd by
+  my pictures under `src/world/marks/proof/`, "a picture that ships with no pack.json that names it").
+  MARKS PROOFS 05460e32 (branch `agent/world-marks-proofs`, parent 9417f6d8, the last commit of mine that
+  WORLD 3 e5031175 holds: MEASURED an ancestor): the move of the 21 files then there and this report's
+  path, nothing else. MEASURED in a scratch never pushed (05460e32 + e5031175 + main 4d7e88cd, the last
+  for the test itself, which e5031175 does not hold): `npx vitest run tests/doorways/rights.test.ts
+  tests/world/marks` 2 files, 103 passed, 0 failed.
+- Merged into this branch (6964575a): all 24 proof files of the tip (23 PNG, 1 mp4; each blob the same
+  as before the move, checked by its hash) stand under `assets-src/marks/proof/`; none under src/.
+- Main 4d7e88cd (T26) merged (71c528b8). The data set is another (DV16): my ride
+  `la1-1-none-seed-0-on-1f6cef3.json` is refused on it, so every still of the proof is of main 1f6cef35
+  and is made again when the riders' ride on the new data is committed (STATED by the lead, 4:49 AM MT).
+- THE CONTRAST SCREEN'S LIST (R37; the tools agent's mail of 4:45 AM MT): `src/world/marks/dev/screens.json`,
+  `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
+  half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
+  same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
+  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
+  of the repo, a land once, the two of a pair of one size, none under src/ or public/.
+  MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two
+  files laid into tools/ for the run and taken out again; not on main yet):
+  `PASS LA1: outer edge #240812; dark edge 5658 px, pale edge 2829 px; 10th percentile 4.25:1 in colour,
+  4.24:1 in grey (at least 3); 99.9% of the dark edge has its pale edge within 12 px (at least 95%)`;
+  `PASS LA8: dark edge 8632 px, pale edge 2913 px; 6.27:1 in colour, 6.25:1 in grey; 100.0% within 12 px`;
+  `PASS 2 pairs, 2 measured, 2 passed; of the plan's lands not in the list: LA2; 0 faults`.
+  The same figures as my `dev/screen.py` (4.25/4.24, 6.27/6.25). LA2 has no painted floor in the game.
+- `npm run marks` on this tree (it reads where each picture comes from, not a mark against its floor:
+  that is `mark-floor`): `PASS 35 pictures read of this tree (28 named by a row of ASSETS.md, 7 with no
+  row); 35 with a block, 0 with none, 0 not read; 3 files under public/assets/, 3 traced; 0 faults`.
+- The scene's mail of 4:53 AM MT (agent/scene-18 aef850f9, not on main): the kind `health` (R38) is laid
+  by the scene for ANY look and form; R39 is measured by the scene in a sink off my painter, `healthTopL`
+  is not imported; R27's entry mark is the kind `warning`, look `entry`; R29 gives `liveAt` and `endAt`;
+  R28 lists the marks latest strike first; R30 gives `sink.highlightAttacks` and `sink.markPalette`.
+  NOT DONE until SCENE 18 is on main: the `health` painter's registration, the entry mark by its look,
+  the release flash and the lane cleared behind by `liveAt`/`endAt`, the two settings. My `health`
+  painter lays nothing turned (rot 0: track, fill, rim).
+
+## After MARKS 3 (Dec 3, 2026, 4:34 to 4:42 AM MT; on the branch, mailed with the next rev)
+
+- The lead's mail of 4:31 AM MT: QUESTION 1 (the health row) and QUESTION 2 (a digit 0.69 em tall) stand
+  as picked; my 14 requests are R27 to R40 of kit/REQUESTS.md (12 is R38, 13 is R39, 14 is R40).
+- For R39 (a number clear of the painted health mark): `healthTopL(radius)` in `field.ts`, exported by
+  `src/world/marks/index.ts`: how far over the bar's middle the painted track's top stands for a body of
+  that radius, in L; 0 where the pack held has no such picture. The scene's `size2` of a number over a
+  painted health mark is then the bar's lift and this. Mailed to the scene agent in one line.
+- MEASURED: `npx vitest run tests/world/marks/field.test.ts`: 11 passed, 0 failed, 3 skipped (the same three
+  that read Q8's files); `tsc --noEmit` clean. The whole `npm test` is not run again for it: it runs with
+  the next rev.
+- To the tools agent (R37): the method of `dev/screen.py`, in one mail.
+- THE ROUND FRONTS' BRIGHTENING IS MEASURED (it was a pick of MARKS, "not measured off FX6-7 and FX6-9"):
+  `dev/measure-round.py <moment 2> <moment 3>` (4:37 AM MT). Its lines:
+  - FX6-7 (the Disk): the head's ring 514 x 257 px, 0.72 of the outer edge's half width; 242 of 360 rays
+    kept; `Bright interior motion` over the fill of moment 3 (#D15859), by the distance behind the head as
+    a share of the head's radius: -0.06 at 0.30, -0.05 at 0.22, -0.05 at 0.14, -0.02 at 0.10, +0.00 at 0.08,
+    +0.08 at 0.06, +0.23 at 0.04, +0.34 at 0.03, +0.46 at 0.02.
+  - FX6-9 (the shockwave): the head's ring 889 x 448 px, 0.75 of the outer edge's half width; 119 of 360
+    rays kept; +0.03 from 0.30 to 0.08, +0.05 at 0.06, +0.10 at 0.04, +0.15 at 0.03, +0.29 at 0.02.
+  So a round front brightens over about 0.06 to 0.08 of its head's radius, where the lane does over 0.22
+  of its length. In `numbers.ts`: `GLOW_ROUND_SHARE = 0.07` (PICK 11 changed: the middle of the two measured
+  reaches, kit/00-README.md l.46), rising to the lane's 0.5 at the head (the Disk's measure; the
+  shockwave's is weaker: a fault a fresh eye may see on a shockwave). Before it was the lane's 0.22.
+- Made again with it (4:40 AM MT; 13 stills, each state hash equal to headless): the pairs of the circle,
+  the sector, the ring and the stand-in ground; the stills of steps 14655 and 21664. The screen again on
+  the three round shapes: PASS, 4.19:1 / 4.18:1 (39155), 4.23:1 / 4.24:1 (39356), 4.14:1 / 4.12:1 (14655):
+  the same as before, as the edge did not change.
+- MEASURED after it: `npx vitest run tests/world/marks`: 2 files, 109 passed, 0 failed, 3 skipped; tsc clean.
+
+## MARKS 3 (Dec 3, 2026, about 4:30 AM MT; holds main 1f6cef35; the code and the proof are rev de0ef4ad, the commit after it adds this report)
+
+Two things: the lead's ruling on the edge (mail of Dec 3, 2026, 4:01 AM MT) is built, and the field's
+numbers and an enemy's health mark are painted with Q8's pieces (the lead's mail of 3:45 AM MT; Q8's mail of
+4:00 AM MT, agent/world-kit 5d5b8ad3).
+
+### What it holds
+
+- THE EDGE. `numbers.ts`, `EDGE_IN_USE: EdgeLook = 'plan'`: the outer edge and a front's surround are the
+  plan's `Dark outer rim` (#240812 on the palette `default`) on every palette. The approved crimson edge
+  (#CE1441) is kept by its name and is one line away: `EDGE_IN_USE = 'approved'`, or `edgeLook('approved')`
+  at run time (`dev/install-crimson.ts`, `still.mjs --crimson-edge`, `MARKS_EDGE=approved` for on-floor).
+  The fill measured off FX6-3, the brightening and the square lanes stay as in MARKS.
+- THE FIELD'S NUMBERS. `field.ts`, painter `number`, for the row `number` (CONTRACT 3; a number has no look:
+  it is registered for ANY look and ANY form). Each digit is Q8's frame `ui-kit/digit_<d>` laid at
+  `scaleFor(the part ui-kit, the em)`, anchor the cell's middle, a step of 0.549996 of the em from the next
+  (field.json `number.step_of_em`); white face tinted with the face of the style `number_gold` (a big hit)
+  or `small` (the others) of src/data/ui/styles.json; no sign, no comma. The em is the size the app hands
+  for the window (`sink.numbersPt` times `sink.pointL`), never under `status_icon_min_pt`. The path (start,
+  rise, thinning) is the stand-in's, so that the painted digits change a number's look and not its place.
+- THE HEALTH MARK. `field.ts`, `paintHealth(sink, x, y, radius, share, alpha)` and the painter `health`:
+  `ui-kit/health_track` at `scaleFor(the part, the body's radius)`, `ui-kit/health_fill` on the groove's left
+  end with its width times the share left (laid by `sink.picture` with the frame's own `wL` and `hL`),
+  `ui-kit/health_rim` over both. NOT REGISTERED: the contract has no row for it (on t24's tree the scene lays
+  its stand-in bar over a painted body in `enemyOver`). The game shows the stand-in bar until a row exists.
+- `index.ts`, `installField(register?)`: registers the number only where the pack held has the pictures
+  (`fieldPictures()`), so that a tree whose pack `common` has no part `ui-kit` keeps the stand-in digits.
+  It must run after the shared pack stands: `void ready.then(() => installField())` in Q1's door.
+- Dev: `dev/install-field.ts` and `still.mjs --field` (the door on a pack made outside the tree),
+  `dev/field-parts.ts` with its config and `dev/field-parts.py` (the health mark as the painter lays it, put
+  on a still at the stand-in bar's place).
+
+### MEASURED
+
+- `npx vitest run tests/world/marks`: 2 files, 108 passed, 0 failed, 3 skipped. The 3 skipped read Q8's
+  files (assets-src/ui-kit/field.json, part.json) and a pack `common` with the part `ui-kit`, which this
+  branch does not hold. Run once with Q8's two files and the trial pack put on disk and taken off again:
+  `tests/world/marks/field.test.ts` 13 passed, 0 skipped (the names, the unit and the two shares are equal
+  to Q8's).
+- Whole `npm test` on de0ef4ad (4:21 to 4:28 AM MT, on my own machine of 4 cores, not the trial's): exit 0;
+  239 test files, 238 passed, 0 failed, 1 skipped; 3,349 tests, 3,304 passed, 0 failed, 45 skipped;
+  `tsc --noEmit` clean (a step of `npm test`).
+- `npm run build` on de0ef4ad: exit 0; dist/ holds 703 files, 18,233,357 bytes.
+- The plan's contrast screen (`dev/screen.py`, as in MARKS) at the wide window on the painted floor of LA1.1,
+  10th percentile in colour / in grey:
+  - the dark rim in use (#240812): PASS at all five: 4.25:1 / 4.24:1 (38916 lane), 4.19:1 / 4.18:1 (39155
+    circle), 4.23:1 / 4.24:1 (39356 sector), 4.15:1 / 4.12:1 (7372 Stampede lane), 4.14:1 / 4.12:1 (14655
+    ring).
+  - the approved crimson edge (#CE1441): FAIL at all five: 1.74:1 / 1.73:1.
+  - on the palest floor, land 8 (the painter's parts laid on the clean floor picture, no still of the
+    game): the dark rim PASS 6.27:1 / 6.25:1; the crimson edge FAIL 1.87:1 / 1.86:1.
+  The two ratios for the manager: LA1 4.25:1 against 1.74:1; land 8 6.27:1 against 1.87:1 (the screen asks
+  3.0:1).
+- Every still's state hash is equal to the rules played headless at its step (the lines of `still.mjs`).
+- The trial pack of the numbers' stills: `node pipeline/art/pack.mjs --src /tmp/trial-src --out
+  out/work/marks-paint/assets` (the parts of this tree and Q8's ui-kit files read one by one from
+  origin/agent/world-kit 5d5b8ad3; git-ignored, nothing of it under public/assets/): pack `common`, 14
+  frames, part `ui-kit` with the unit 0.6 L.
+- The boss ring's picture (steps 18300 and 18450) is not made again: the two halves of the old file are
+  found in the new stills of those steps with 0 pixels that differ.
+- NOT MEASURED: no approved picture of a field number or of a health mark over an enemy is in
+  references/approved/ under a name I found (Q8 measured its pieces on UI2-1); the field pair below is
+  stand-in beside painted, not painted beside approved.
+
+### Proof (`assets-src/marks/proof/`, moved from `src/world/marks/proof/` by the lead's ruling of Dec 3, 2026, 5:10 AM MT; all of my own ride on 1f6cef3, rider none, seed 0)
+
+- New: `… pair Breaker Charge lane dark rim in use above and approved crimson edge under beside FX6-3
+  moment 2 on the painted floor - 1332x2388.png` and `… on the land 8 floor dark rim in use above and
+  approved crimson edge under beside FX6-3 moment 2 - 1746x1596.png`: the pair for Brandon of the ruling.
+- New: `… pair field number and health mark stand-in left and painted right LA1.1 step 19300 same size
+  above and 300 percent under - 800x600.png`. Left: the game with the stand-in digits and bar. Right: the
+  number is the game's own picture on the trial pack; THE HEALTH MARK IS NOT THE GAME'S: it is the painter's
+  three pictures (as `paintHealth` lays them for the bar found on the still: radius 40.88 px, 0.734 left)
+  drawn by Lanczos over the still, and the stand-in bar's corners show behind it.
+- New: `… four windows at half size LA1.1 step 38985 painted gold number over the Ogre - 1614x1898.png`
+  and `… still LA1.1 step 38985 painted gold number 197 over the Ogre wide window - 1920x1080.png`.
+- Made again with the dark rim, same names: the pairs of the lane, the two fills, the circle, the sector,
+  the ring, the Stampede lane, the stand-in ground; the stills of steps 14655, 21664, 38916 (four windows),
+  38980, 39420; the clip. The four-windows sheet is now 1614x1898 (the old 1613x1897 is removed).
+- Removed: the two files of MARKS 1 (the pair 1614x798 and the still of step 39800): the old ride and the
+  old look; they stay in the history at b49ab56.
+
+### What a fresh eye would fault (kit/FAULTS.md kinds; no number: rule 6)
+
+- With the dark rim the mark no longer matches the approved FX6-3 in its edge: the approved edge is a
+  bright crimson line, mine reads near black. It is the ruling; the pair shows both.
+- On land 8 the crimson edge is lost in the pale floor along the whole lane; the dark rim holds.
+- The painted number reads smaller than the stand-in number at the same size: Q8's digit is 0.69 of its em
+  tall, the stand-in's stroke filled its whole size. The gold "19" over a small enemy at the wide window is
+  slight.
+- The painted health mark is longer and taller than the stand-in bar (its track with its pointed ends:
+  111.8 x 20.2 px against 104 x 17 px at step 19300), so the number's clearance over it, which the scene
+  gives as the stand-in bar's top, is about 1.6 px short there.
+- The health mark's gold rim and the gold number are the same family of colour: over one body they read as
+  one thing at a glance.
+- The faults of MARKS that are not the edge's stand (the brown wash on grass, the thin head line, the
+  Stampede lane without its point, lanes that leave the window, a mark over the boss's ring).
+
+### NOT DONE
+
+- The health mark in the game: no row. Asked below; the painter is written and tested.
+- A number's clearance over the painted track (`size2` is the stand-in bar's top today).
+- The field's stills on the upright phone show the boss's number only (the same camera fault as MARKS).
+- No clip of a number's rise. No still of a plain (not big) hit's number at 300%.
+- Everything NOT DONE of MARKS but the digits and the health bar stands: the overlap order and the wash's
+  cap, the release flash, the live settings, Way A, the gold cue of an elite that leaves (the scene's row
+  `enemy`), the bolt, the arrow's point (ruled: none), the round fronts' brightening not measured.
+- The stills are of my own ride on 1f6cef3; after RIDE T26 they are to be made again on the committed
+  replay.
+
+### Requests for kit/REQUESTS.md (one line each; added to the 11 of MARKS)
+
+12. A row for an enemy's health mark. My pick: WorldKind `health`; item `x`, `y` = the bar's middle as the
+    scene lifts it (R12), `size` = the body's radius, `value` = the share left, `look` and `form` the
+    body's, laid over the bodies; the scene lays its stand-in where no painter is registered. Q6 then
+    registers `health` for ANY look and form in `installField()`.
+13. With it: a number's `size2` is the painted track's top where a painter of `health` is registered.
+14. Q1: `void ready.then(() => installField())` in the door, and the part `ui-kit` in the pack `common`.
+
+### PICKS added (3, in `src/world/marks/field.ts`; 17 by this report's numbering)
+
+MEASURED: the code marks 19 places with the word PICK and its line (numbers.ts 14, paint.ts 2, field.ts 3);
+a numbered pick of this report may stand at more than one of them.
+
+15. A number's floor `status_icon_min_pt` is held on its em (src/scenes/level/kinds.ts, numberFloorPt;
+    BALANCE-feel.md l.153 to l.161 name no floor for a damage number).
+16. A number's path is the stand-in's: start two sizes over the body or three quarters of a digit clear of
+    the health mark's top, rise as far again, thin by the square of the share spent
+    (src/scenes/level/standin-style.ts l.174 and l.178; table.ts, `number`).
+17. With no size handed for a window the em is the item's `size` (src/contracts/world.ts, `numbersPt`).
+- Not a pick: the unit's setting `enemy_giant_body_radius_L`, the step 0.549996 and the digit's height
+  0.687647 are Q8's (assets-src/ui-kit/part.json and field.json), held equal by the test.
+- Pick 12 of MARKS (the outer edge #CE1441 on the palette `default`) is no longer in use: kept by name.
 
 ## MARKS (Dec 3, 2026, about 4:00 AM MT; holds main 1f6cef35; the code and the proof are rev 69dc22f, the commit after it adds this report and one still)
 
