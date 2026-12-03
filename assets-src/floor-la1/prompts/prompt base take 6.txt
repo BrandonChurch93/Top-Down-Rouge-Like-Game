@@ -1,0 +1,11 @@
+Image 1 is a part of the approved land painting of a fantasy game: an open meadow seen from a raised, tilted camera. Paint the bare ground of that meadow again as a ground texture seen from straight above: flat to the screen, no perspective, the grass the same size everywhere.
+
+Paint only the ground itself, as it is between the things in image 1: short, sun-dried meadow grass in image 1's own light olive and khaki, with warm brown earth showing faintly through thin grass over much of it, and some soft areas of fuller, deeper green grass. Use image 1's hand-painted finish and its colours exactly, as light and as warm as image 1.
+
+Image 2 shows how even and calm the result must be, and the fine scale of the grass: like image 2, the result has only broad, soft, low-contrast drifts, no spot or patch that stands out, no large shapes, and a plain margin all the way round so that it can be mirrored and repeated without a visible join. Image 2's colour is wrong (too dark, too pure a green): take the colour from image 1 only.
+
+Square picture, filled edge to edge.
+
+Leave out everything else of image 1: its paving slabs, loose stones, ruins, flowers, drifting seeds, its evening sunlight and its shadows. The light here is even, shadowless and neutral.
+
+No paving, no stones, no pebbles, no flowers, no large shapes, no strong darks, no bright highlights, no cast shadows, no glow, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.
