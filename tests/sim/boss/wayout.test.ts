@@ -6,7 +6,7 @@
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts). The distance to
 // the gap is found here by a search over a grid of places, not by the module's own arithmetic.
 import { describe, expect, it } from 'vitest';
-import { at, bossBody, bossFixture, enter, hazard, own, planNumber, radians, rideTo, until, untilPhase } from './helpers';
+import { at, bossBody, bossFixture, enter, hazard, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
 
@@ -75,15 +75,17 @@ function ogre(loop = 1): BossFixture {
   return f;
 }
 
-/** Place the Ogre and the rider, then run to the tick the next tell locks. */
+/** Run to the last tick of the rest under way, place the Ogre and the rider, and take the tick the next tell locks on. */
 function lockWith(f: BossFixture, ogreAt: Vec, riderAt: Vec): void {
+  until(f, () => own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
   const b = bossBody(f);
   b.pos = { ...ogreAt };
   b.prev = { ...ogreAt };
-  // The Ogre stands still through the rest, so the two are where the test put them when the tell locks.
-  b.stunUntil = f.state.clock.tick + f.ctx.ticks(f.data.number('level_length_s'));
   rideTo(f, riderAt);
-  untilPhase(f, 'tell');
+  // The tell locks at the top of the tick, before any walk: the two are where the test put them.
+  tick(f);
+  expect(own(f).phase).toBe('tell');
+  expect(b.pos).toEqual(ogreAt);
 }
 
 describe("the way-out check on the Quake Stomp's gap", () => {

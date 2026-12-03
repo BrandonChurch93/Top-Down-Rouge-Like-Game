@@ -8,7 +8,7 @@ import { checkReplay, createSim, enemyById, firstRideStart, stubModules } from '
 import type { InputBody, Modules, Sim, SimEvent } from '../../../src/sim/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
-import { bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, own, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
+import { NEAR, bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, own, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** The rest the rider asks for at a Rise again. */
@@ -95,10 +95,13 @@ describe('boss.rest, the rest after a Rise again', () => {
     const at = { ...bossBody(run).pos };
     const n = rest(run);
     expect(standing(run)).toBe(0);
-    // The Ogre stands (a freeze of the test holds its walk) for the whole rest: the Charge does not go on.
-    bossBody(run).stunUntil = run.state.clock.tick + n;
+    // The Charge does not go on: through the rest the Ogre moves no faster than its walk.
     ticks(run, n - 1);
-    expect(bossBody(run).pos).toEqual(at);
+    expect(own(run).phase).toBe('rest');
+    const walked = Math.hypot(bossBody(run).pos.x - at.x, bossBody(run).pos.y - at.y);
+    const walk = run.data.number('speed_walk') * run.data.number('knight_ride_speed_L_s');
+    expect(walked).toBeLessThanOrEqual((walk * (n - 1)) / run.data.stepHz + NEAR);
+    expect(walk).toBeLessThan(run.data.number('breaker.charge.pace_L_per_s'));
   });
 
   it('an opening closes, and bossOpen says so once', () => {

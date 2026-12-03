@@ -68,6 +68,8 @@ export type BossOwn = {
   tripped: boolean;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
+  /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
+  unheld: Tick;
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -633,12 +635,31 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
 }
 
 /**
- * Walk straight at the rider (Walk), held inside the ring; no step while a weapon's stun holds the body.
- * PICK (game-plan/LEAD-RULINGS.md l.93, LR67 "the attack's timing does not change"): `stunUntil` holds the walk
- * and nothing else; a tell, a strike, a rest and a recovery run on. The hold of a rest or a recovery is not built.
+ * A Freeze on a giant or a boss (lead ruling LR67, game-plan/LEAD-RULINGS.md l.93; BALANCE-build.md l.96): it
+ * holds the body "only while it walks, rests or recovers": the body stands and the clock of that rest, recovery
+ * or opening stops, so the opening is longer by the hold. "During a tell or a strike ... the attack's timing
+ * does not change": a freeze that falls in one holds nothing, then or after it (the slow that stands in for
+ * it is the weapons', in slowMult). The weapons write the freeze in Enemy.stunUntil, already at half its time.
+ * Gives true when this tick is held.
+ * PICK (LR67 names "walks, rests or recovers"): the entry walk of LR108 is not held; its keys keep their time.
  */
+function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  if (own.phase === 'tell' || own.phase === 'strike') {
+    own.unheld = Math.max(own.unheld, boss.stunUntil);
+    return false;
+  }
+  if (own.phase === 'entry' || tick >= boss.stunUntil || boss.stunUntil <= own.unheld) return false;
+  // The clock of the rest, the recovery or the opening stands for this tick.
+  own.until += 1;
+  own.from += 1;
+  if (fight.open) fight.openUntil += 1;
+  return true;
+}
+
+/** Walk straight at the rider (Walk), held inside the ring. */
 function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
-  if (state.clock.tick < boss.stunUntil) return;
   const kit = kitFor(state, ctx);
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
@@ -796,6 +817,13 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const tick = state.clock.tick;
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
+
+  // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
+  if (frozen(state, fight, boss)) {
+    boss.vel.x = 0;
+    boss.vel.y = 0;
+    return;
+  }
 
   if (own.phase !== 'approach' && tick >= own.until) nextPhase(state, ctx, fight, boss);
 
@@ -955,6 +983,7 @@ export const boss: BossModule = {
       turns: [],
       tripped: false,
       rose: false,
+      unheld: 0,
     };
     state.boss = {
       fight: index,
