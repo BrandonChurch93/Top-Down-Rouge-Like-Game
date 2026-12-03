@@ -4,7 +4,7 @@
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded
 base	assets/common/common-0.webp	2048	780	6389760
-LA1	assets/la1/la1-0.webp	4096	3060	50135040
+LA1	assets/la1/la1-0.webp	4096	3708	60751872
 LA1	assets/la1/la1-1.webp	1094	1094	4787344
 base	assets/ui/kit/bar.boss.notch.webp	192	1054	809472
 base	assets/ui/kit/bar.boss.track.png	2074	94	779824
@@ -57,7 +57,7 @@ base	assets/ui/kit/strip.parchment.png	771	93	286812
 base	assets/ui/kit/timer.flourish.png	200	99	79200
 base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	base	51 files	47.6 MB
-# sum	LA1	2 files	54.9 MB
+# sum	LA1	2 files	65.5 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -65,4 +65,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	102.5 MB	of 300 MB
+# peak	the base and LA1	113.2 MB	of 300 MB
