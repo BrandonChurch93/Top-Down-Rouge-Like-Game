@@ -1,5 +1,71 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 16 (e246d5f5 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+By the lead's order of 3:07 PM MT. agent/sound now holds agent/boss d1bb9a35 (merge b4ec024f, by that order: "Hand in
+a rev on top of 4eaa7c81 + d1bb9a35"). src/data/MANIFEST.json is not moved by me.
+
+### (a) Which rides asked the Rookery Call of the Crag Wyvern Matriarch, before and now (MEASURED, ~3:09 PM)
+
+The rides are those of tests/sound/bosses.ts (`bossRide`), counted by a scratch test that is not in the repo.
+
+- BEFORE, scratch 160d9688 (trial/t33d 50d5c2e4 + bc031a8c + agent/boss 2cbabb62, no table of roles):
+  `Rookery Call` tell, strike and recovery were said in four long rides. LA5.4 standing: tell at ticks 639, 1651,
+  2639; strike at 705, 1705, 2693. LA5.4 sweeping: tell at 639, 1651, 3602. LA5.8 standing: tell at 639, 2053, 3419;
+  strike at 705, 2107, 3473. LA5.8 sweeping: said too. The chasing long rides and the kill rides: never.
+- NOW, scratch 3a035c00 (trial/t33d 50d5c2e4 + 4eaa7c81 + d1bb9a35): `Rookery Call` in none of the 8 rides.
+  `Interruptible Frost Breath` tell and strike in all 8. LA5.4 long rides: tell at 639, 1645, 2627; strike at 711,
+  1705, 2687. LA5.8 long rides: first tell at 639, first strike at 711. Kill rides: one tell, at 639.
+- The first tell is on the same tick, 639, before and now: the same landing, told under another name. No ride ends
+  early and none steers past it. No recovery under the signature's name was among the beats I counted.
+- Cause, STATED (read, src/sim/boss/skylord-la5.ts on d1bb9a35): the signature gives a beat in place of S3
+  (`instead: true`) and says it as `Interruptible Frost Breath`. No sender of beats.ts was dropped.
+
+### (b) and (c) What the rev holds
+
+- tests/sound/gen/pairing-gen.ts: table `IN_PLACE_OF` (the Matriarch's S3) and `signatureOf`. A kit card a body plays
+  only as its signature is keyed by the signature's name. src/sound/pairing-ahead.json, made by the maker: B571 is
+  now `enemy_la5_crag_wyvern_matriarch|Interruptible Frost Breath|strike`, B686 is `...|Interruptible Frost Breath|tell`.
+- tests/sound/owed.json, made by `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 654 lines to 140
+  lines in 127 cues (134 of 53 bosses and the 6 keyed to every body; bossBeat 127, attackBeat 13). The five that
+  sounded (B100, B098, B139, B151, B230) are off it. The two silent lines are NOT listed: the list did not move up.
+- Told to the lead for his ruling: with this pick B230 (her inhale, must) and B686 (the family's shriek, must) both
+  sound on the signature's tell, and B571 sounds on every strike of the breath. The plan's "only when the breath is
+  not interrupted" (SOUND.md l.1144) is held only as far as a breath cut before its strike says no strike: UNKNOWN,
+  not measured by a ride that interrupts her.
+
+### PICKS: 31 marked, 1 new
+
+- tests/sound/gen/pairing-gen.ts, `IN_PLACE_OF` (game-plan/SOUND.md l.1144 B571, l.1259 B686;
+  game-plan/boss-cards/LA5-frostpeak-pass.md l.103, l.105 to l.107). To undo: empty the table, make the pairing
+  anew, and the signature's sender says the kit's name too (the other cure, the boss side's).
+
+### MEASURED
+
+- Main clone, e246d5f5 (main 3717e06c + agent/sound + d1bb9a35), 3:10 PM to 3:13 PM:
+  - `SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts`: 1 file, 9 passed; 3 cues ahead of the view.
+  - `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 4 passed; then the plain test: 6 passed, 140 lines.
+  - RED CONTROL: table emptied and the pairing made anew: plain owed test 1 failed, 5 passed, on exactly B571 and
+    B686 `Rookery Call` ("no line outside the owed list is silent"); the write refused ("the owed list may only
+    fall"), owed.json byte-equal after. Table restored.
+  - `npx tsc --noEmit`: exit 1, 3 errors, none in my folders (src/scenes/level/model.ts l.1266;
+    tests/sim/boss/warlord-ride.ts l.182, l.187).
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 10 files, 91 passed, 2 failed
+    (tests/sound/hunt.test.ts, which waits on WEAPONS 10; it is in trial/t33d, not yet in main 3717e06c).
+- Scratch 411ca092 (trial/t33d 50d5c2e4 + e246d5f5, never pushed), 3:14 PM to 3:16 PM:
+  - plain `npx vitest run tests/sound/owed.test.ts`: 6 passed, 140 lines, the list as committed, no lowering needed.
+  - `npx tsc --noEmit`: exit 0.
+  - the same focused run: 10 files, 93 passed, 0 failed, 0 skipped.
+  - `npm run build`: exit 0, 3,302 files, 93,232,831 bytes in dist.
+- No whole `npm test` on this rev: UNKNOWN. The last whole run of mine is SOUND 14's on t33d (below).
+
+### NOT DONE
+
+- The data's view still keys B571 and B686 by `Rookery Call` (src/data/sound-triggers.json): they ride in
+  pairing-ahead.json until the view has them; mailed to the data's owner.
+- The ends still unmet (13 lines, SOUND 15 below), the `cloudGone` row's sha on main for the first boss agent, and
+  the read of the landed owed.json after t34.
+
 ## SOUND 15 (60e80504 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 Found on putting my count beside the first boss agent's (the lead's mail of 1:52 PM MT: "One line to me if the two
