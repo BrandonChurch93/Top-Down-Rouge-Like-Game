@@ -12,7 +12,7 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { bindHud, each, kids } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { plainHud } from '../run-moments';
+import { fadeShare, fadeTo, plainHud } from '../run-moments';
 import type { RunUiFacts } from '../run-moments';
 import { hasWords } from '../words';
 
@@ -20,6 +20,10 @@ export const screens = ['land_rules'] as const;
 
 /** The setting of the seconds the notice stands, its fade within them (l.1026, LR497). */
 export const STAYS = 'land_rule_caption_s';
+/** The setting of the seconds of its fade, the last of its stay (l.1026, "it fades over its last 0.4 s"; DV17, the data agent, Dec 3, 2026). */
+export const FADES = 'land_rule_caption_fade_s';
+/** How much of the notice shows at a tick, met at `met`: whole, then less over the last of its stay (`fadeShare`). */
+export const shareAt = (tick: number, met: number): number => fadeShare(tick, met + ticksOf(settingNumber(STAYS)), ticksOf(settingNumber(FADES)));
 const KEYS = 'run.hud.land_rule_la';
 const MOMENTS = 'land_rule_la';
 
@@ -54,11 +58,15 @@ function notices(elements: LayoutElement[]): { plate: LayoutElement; words: Layo
   return out;
 }
 
-export const bind: Binder = (elements, { state }) => {
+export const bind: Binder = (elements, { state, ui }) => {
   if (state === null) return;
   bindHud(elements, state);
+  const met = (ui as RunUiFacts).landRuleMetAt ?? null;
   // A file holds the notice of one land, composed for that land's words: it is shown on that land's runs and
   // taken off on any other (the moment of the run's land is the file to open, ruleMoment).
   const own = ruleKey(state.meta.level.land);
-  for (const { plate, words } of notices(elements)) if (words.text_key !== own) plate.hidden = true;
+  for (const { plate, words } of notices(elements)) {
+    if (words.text_key !== own) plate.hidden = true;
+    else if (met !== null) fadeTo(plate, shareAt(state.clock.tick, met));
+  }
 };

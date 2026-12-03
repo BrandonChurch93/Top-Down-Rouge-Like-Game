@@ -198,7 +198,14 @@ function textPaint(style: string | undefined): { color: Paint; weight: number } 
   return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0 };
 }
 
-const OFF_STATES = ['disabled', 'dimmed', 'locked'];
+/** The states that take no press. */
+const OFF_STATES = ['disabled', 'dimmed'];
+/**
+ * The states drawn dim. A locked control is drawn dim and takes a press: a locked door of Main shows its lock
+ * tip (game-plan/SCREENS-menus.md l.576, LR243) and a locked level of the Land view its lock line where START
+ * stood (l.581). What the press does is its binder's to say (the lead's mail of Dec 3, 2026, 6:11 AM MT).
+ */
+const DIM_STATES = [...OFF_STATES, 'locked'];
 /**
  * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
  * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
@@ -352,7 +359,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
-      const off = el.state !== undefined && OFF_STATES.includes(el.state);
+      const off = el.state !== undefined && DIM_STATES.includes(el.state);
       let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;

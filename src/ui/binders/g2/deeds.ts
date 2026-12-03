@@ -21,4 +21,4 @@ export const DEED = {
 export const INTO = { weapon: 'unlocks.weapons', look: 'unlocks.cosmetics', rank: 'ranks', single: 'purchases' } as const;
 
 /** The screens a press of the eight opens, by their folders. */
-export const OPENS = { buy: 'buy_confirm', refund: 'refund_confirm', land: 'land_view', store: 'store', main: 'main_menu', map: 'world_map', upgrades: 'upgrades', stable: 'stable', resume: 'resume_panel', loadout: 'loadout', outfitter: 'outfitter' } as const;
+export const OPENS = { buy: 'buy_confirm', refund: 'refund_confirm', land: 'land_view', store: 'store', main: 'main_menu', map: 'world_map', upgrades: 'upgrades', stable: 'stable', resume: 'resume_panel', loadout: 'loadout', outfitter: 'outfitter', victory: 'victory' } as const;

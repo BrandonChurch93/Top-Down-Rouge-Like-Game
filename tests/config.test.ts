@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { approvedNotChecked, assertConfig, m1State, requireApproved, runtimeView, validateConfig } from '../src/core/config.mjs';
+import { levelsOfData } from '../tools/lib/gate2.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const real = () => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8'));
@@ -18,6 +19,7 @@ function env(over: Record<string, unknown> = {}) {
     sha256: (_f: string) => null as string | null,
     data: { exists: true, commit: real().plan.commit as string | null },
     planSettingNames: ['cap_phone', 'sim_step_hz'],
+    levelIds: levelsOfData(JSON.parse(readFileSync(join(ROOT, 'src/data/levels.json'), 'utf8'))).levels,
     ...over,
   };
 }
