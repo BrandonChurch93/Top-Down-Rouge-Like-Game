@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
 import { carriedNames } from '../../src/ui/carry-layouts.mjs';
-import { screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
+import { partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 import { hasLayout, layoutMoments } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';
 
@@ -20,7 +20,7 @@ const SOURCE = 'research/round7/compose/layouts';
 const COPIES = 'src/ui/layouts';
 const sha = (path: string): string => createHash('sha256').update(readFileSync(here(path))).digest('hex');
 type Sums = Record<string, { sha256: string; bytes: number }>;
-const lists: { screen: string; moments: string[] }[] = screenLists();
+const lists: { screen: string; moments: string[]; files: Sums }[] = screenLists();
 const names: string[] = [...carriedNames(), ...screenNames()];
 const sums: Sums = { ...(manifest as unknown as { files: Sums }).files, ...(screenSums() as Sums) };
 
@@ -47,13 +47,19 @@ describe('the carried layouts', () => {
       expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${SOURCE}/${name}`));
     }
   });
-  it('every screen and moment of the list has a layout for each family and each text size', () => {
+  it('every screen and moment of CARRY.json has a layout for each family and each text size; a moment of src/ui/carry/ has one for each text size in every family that holds it', () => {
     const list = carry as unknown as { families: Family[]; textSizes: number[]; screens: Record<string, string[]> };
-    const screens: Record<string, string[]> = { ...list.screens, ...Object.fromEntries(lists.map((l) => [l.screen, l.moments])) };
-    const named = Object.entries(screens).flatMap(([id, moments]) => moments.map((m) => `${id}/${m}`)).sort();
-    for (const family of list.families) expect(layoutMoments(family)).toEqual(named);
-    for (const [id, moments] of Object.entries(screens)) {
+    const named = Object.entries(list.screens).flatMap(([id, moments]) => moments.map((m) => `${id}/${m}`));
+    // A carried screen's moment is held where its source holds it (a panel of one family only): its files tell.
+    const held = lists.flatMap((l) => Object.keys(l.files).map((f) => ({ screen: l.screen, ...partsOf(f)! as { moment: string; family: Family; size: number } })));
+    for (const family of list.families) {
+      const own = [...new Set(held.filter((h) => h.family === family).map((h) => `${h.screen}/${h.moment}`))];
+      expect(layoutMoments(family)).toEqual([...named, ...own].sort());
+    }
+    for (const [id, moments] of Object.entries(list.screens)) {
       for (const moment of moments) for (const family of list.families) for (const pct of list.textSizes) expect(hasLayout(id, moment, family, pct), `${id}/${moment} ${family} ${pct}`).toBe(true);
     }
+    for (const h of held) for (const pct of list.textSizes) expect(hasLayout(h.screen, h.moment, h.family, pct), `${h.screen}/${h.moment} ${h.family} ${pct}`).toBe(true);
+    for (const l of lists) expect([...new Set(Object.keys(l.files).map((f) => partsOf(f)?.moment))].sort(), l.screen).toEqual([...l.moments].sort());
   });
 });

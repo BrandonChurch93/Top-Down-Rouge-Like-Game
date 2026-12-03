@@ -26,12 +26,12 @@ describe('a screen carried by its folder alone', () => {
     expect(momentOf('RULES.md')).toBeNull();
     expect(momentOf('m1.json')).toBeNull();
   });
-  it('a list names every file of each of its moments, and no other', () => {
+  it('a list\'s files are the truth: each tells a moment of the list, each moment has a file, and the names are the files', () => {
     for (const l of lists) {
-      const told = Object.keys(l.files).map((f) => `${l.screen}/${f}`).sort();
-      const owed = screenNames().filter((n: string) => n.startsWith(`${l.screen}/`)).sort();
-      expect(told, l.screen).toEqual(owed);
-      expect(l.moments.length, l.screen).toBeGreaterThan(0);
+      const told = Object.keys(l.files);
+      expect(told.length, l.screen).toBeGreaterThan(0);
+      expect([...new Set(told.map((f) => momentOf(f)))].sort(), l.screen).toEqual([...l.moments].sort());
+      expect(screenNames().filter((n: string) => n.startsWith(`${l.screen}/`)).sort(), l.screen).toEqual(told.map((f) => `${l.screen}/${f}`).sort());
     }
     expect(Object.keys(screenSums()).sort()).toEqual([...screenNames()].sort());
   });
@@ -39,6 +39,6 @@ describe('a screen carried by its folder alone', () => {
   (source && lists.length > 0 ? it : it.skip)('every copy equals its source (skipped where neither research/ nor the commit is on hand)', () => {
     const out = execFileSync('node', ['src/ui/carry-screen.mjs', ...lists.map((l) => l.screen), '--check'], { cwd: root }).toString();
     for (const l of lists) expect(out).toContain(`carry-screen: ${l.screen}: `);
-    expect(out.split('\n').filter((line) => line !== '').every((line) => line.endsWith('; 0 copies differ'))).toBe(true);
+    for (const line of out.split('\n').filter((l) => l !== '')) expect(line).toMatch(/; 0 copies differ$/);
   });
 });
