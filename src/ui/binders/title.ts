@@ -29,14 +29,24 @@ export const MAIN_MENU = 'menu.title.main_menu';
 /** The trouble whose banner the Title is composed with (exact rules H7: the browser refuses storage at the first launch). */
 export const STORAGE: Banner = 'storage';
 
+/** The trouble under which nothing is started (exact rules H6: another tab holds the game; "starting ... is disabled there"). */
+export const HELD: Banner = 'other_tab';
+
+/** The moments of the Title: of a fresh profile and of a returning one, with no trouble and under each banner. */
+export type TitleMoment =
+  | 'first_ride' | 'first_ride_cannot_save' | 'first_ride_other_tab_not_approved'
+  | 'returning_main' | 'returning_cannot_save_not_approved' | 'returning_other_tab_not_approved';
+
 /**
- * The composed moment of a view: the first ride's Title, with the storage banner where storage is refused,
- * or the returning profile's. NOT SHOWN, for no file of the Title is composed with them: the storage
- * banner on a returning profile, the other tab's banner.
+ * The composed moment of a view: the first ride's Title or the returning profile's, each with the banner
+ * of the trouble the app lays. The planning composed the storage banner on the first launch alone; the
+ * other three are the build's own composed files (pipeline/compose/layouts/title/, exact rules H6 and H7),
+ * carried as NOT APPROVED: Brandon has not seen them, and their names say so.
  */
-export function momentOf(view: TitleView): 'first_ride' | 'first_ride_cannot_save' | 'returning_main' {
-  if (!view.fresh) return 'returning_main';
-  return view.trouble === STORAGE ? 'first_ride_cannot_save' : 'first_ride';
+export function momentOf(view: TitleView): TitleMoment {
+  if (view.trouble === STORAGE) return view.fresh ? 'first_ride_cannot_save' : 'returning_cannot_save_not_approved';
+  if (view.trouble === HELD) return view.fresh ? 'first_ride_other_tab_not_approved' : 'returning_other_tab_not_approved';
+  return view.fresh ? 'first_ride' : 'returning_main';
 }
 
 /** Nothing of the account is shown on the Title: the file stands as composed. */
@@ -56,10 +66,12 @@ export function viewOf(account: Kept, was?: TitleView): TitleView {
  * "`RIDE` goes straight to Keep Level 1 on first launch"). MAIN MENU, on a returning profile only, opens
  * Main. Back stays on the Title (l.575: "No parent. In-game Back stays here"): a stay. The gear is the
  * app's (it opens the Settings); a banner's offers are the notices' reducer's. RIDE under the storage banner
- * rides as without it (the composed moment: "RIDE keeps the focus").
+ * rides as without it (the composed moment: "RIDE keeps the focus"). Under the other tab's banner RIDE takes
+ * no press (H6: starting is disabled there; the build's composed moment lays it disabled); MAIN MENU opens
+ * Main there as without it, for Main is read-only under that banner and starts nothing.
  */
 export function press(view: TitleView, control: string): Step<TitleView> | null {
-  if (control === RIDE) return view.fresh ? rideStep(view, firstRide(), view.run) : null;
+  if (control === RIDE) return view.fresh && view.trouble !== HELD ? rideStep(view, firstRide(), view.run) : null;
   if (control === MAIN_MENU) return view.fresh ? null : { kind: 'open', view, screen: OPENS.main };
   if (control === 'back') return { kind: 'stay', view };
   return null;

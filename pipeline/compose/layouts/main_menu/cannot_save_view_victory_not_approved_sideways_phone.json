@@ -1,0 +1,393 @@
+{
+ "screen": "Main menu, cannot_save_view_victory_not_approved",
+ "screen_id": "main_menu",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "P2C-81 (a), as ruled: the three doors are one row at the right foot, 418 pt from the rider's region's left to the page's right, each 134 pt; the rider stands whole over them at 0.59 of his size on the shape. "
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2556 x 1179 px",
+     "box": [
+      375.0,
+      76.0,
+      249.0,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    492.0,
+    132.0,
+    243.5,
+    167.0
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    130.5,
+    76.0,
+    163.0,
+    43.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      95.5,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      60.0,
+      0.0,
+      43.0,
+      43.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        11.5,
+        11.0,
+        20.5,
+        21.5
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    59.0,
+    116.5,
+    306.0,
+    44.0
+   ],
+   "style": "title",
+   "size": 36.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    84.5,
+    152.0,
+    255.0,
+    18.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    634.0,
+    83.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "6,533",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    745.0,
+    76.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "VIEW VICTORY",
+   "box": [
+    59.0,
+    178.0,
+    306.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 30.0,
+   "scales": false,
+   "icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/seal.seal.png",
+   "icon_h": 26.0,
+   "text_key": "menu.main.view_victory",
+   "note": "STAND-IN: the seal worn as this button's icon is the kit's `seal` without the star `seal.star.wax` that the library lays on every seal it draws: a button's icon is one picture."
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    59.0,
+    238.0,
+    306.0,
+    60.0
+   ],
+   "role": "secondary",
+   "part": "button.second2",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      6.0,
+      306.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 26.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      9.5,
+      40.0,
+      287.0,
+      14.5
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 10
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.second2`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    59.0,
+    306.0,
+    306.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 26.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    375.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      134.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 18.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      68.0,
+      -10.0,
+      58.0,
+      20.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    517.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    659.0,
+    317.0,
+    134.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 16.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    59.0,
+    12.0,
+    734.0,
+    56.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      10.0,
+      16.0,
+      460.0,
+      24.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 19.0,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      480.0,
+      8.0,
+      111.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      599.0,
+      8.0,
+      125.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}

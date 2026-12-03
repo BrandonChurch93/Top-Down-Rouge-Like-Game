@@ -1,0 +1,126 @@
+# pipeline/compose/: the build's own composed files (every one NOT APPROVED)
+
+Lent to screens_helper_2 (G2) by the lead (mail of Dec 3, 2026, 6:11 AM MT). The manager's BUILD-27 rules the
+place: nothing is laid, changed, moved or removed under `research/`. The planning's composer
+(`research/round7/compose/`) is run where it stands and writes nothing there; what the build lays goes here.
+
+The word: a composed file of `research/round7/compose/layouts/` is "the planning's one". A file here is the
+build's own: Brandon has not seen it, and it carries `not_approved` in its name.
+
+| Here | Holds |
+| --- | --- |
+| `lay.py` | The one command. It puts the composer on the path (no bytecode written), lays the moments of `moments/<screen>.py` over the planning's module by import, and writes `layouts/<screen>/`. The painted art is the planning's own library, `research/round7/compose/art/artlib.py` (on main since 5e88c7a7): each piece is cut out of the repo's git objects at the revision the index names. The picture cache `dk/art.py` would write beside the composer goes to `--cache`, a folder outside the repo (default `/tmp/dk-compose-cache/real`); the layout names each picture `art/cache/<id>.webp` all the same. `--prove` rebuilds the planning's moments and compares each file with `origin/main`'s, byte for byte. `--tool <copy> --render <folder>`, both outside the repo, draws the pictures (the copy holds `art/`). |
+| `moments/<screen>.py` | The build's moments of a screen: `more(mod)` gives the list; `build(mod, S, m)`, where it stands, lays a moment the planning's module has no state for, by the library's own parts. The planning's `screens/<screen>.py` stays byte-equal to main. |
+| `layouts/<screen>/` | Every new composed file, `<moment>_<shape>[_t125 or _t150].json`, the moment's id holding `not_approved`. No file here stands over one of the planning's. |
+
+    python3 -B pipeline/compose/lay.py title --prove      # the gate: the planning's files rebuild equal
+    python3 -B pipeline/compose/lay.py title              # lay the build's moments, lint them
+
+Needs Python 3 with Pillow, numpy and scipy (the art library's), `references/kit/` and
+`research/round7/compose/art/` checked out, and `origin/main` fetched for `--prove`. In a partial clone git
+fetches each source picture as the library asks for it, by its path. A screen is laid here only after `--prove`
+says 0 differ for it. After a run `git status` shows nothing of `research/`.
+
+The stand-in art library (`standin/`, COMPOSER 1 to 3) is gone: it stood until the planning's `art/` landed, and
+every screen it carried rebuilds equal with the real one (the table below).
+
+## The gate with the real art (MEASURED Dec 3, 2026, main 5e88c7a7)
+
+`python3 -B pipeline/compose/lay.py <screen> --prove`, three Text sizes, four shapes: the planning's moments
+rebuilt here and each file compared with `origin/main:research/round7/compose/layouts/<screen>/`.
+
+| screen (module) | the planning's files | byte-equal | equal but for the root of a path | differ |
+| --- | --- | --- | --- | --- |
+| title | 84 | 84 | 0 | 0 |
+| main_menu | 219 | 207 | 12 | 0 |
+| loadout | 57 | 21 | 36 | 0 |
+| stable | 108 | 84 | 24 | 0 |
+| outfitter | 99 | 75 | 24 | 0 |
+| store | 182 | 182 | 0 | 0 |
+| codex_armoury | 66 | 66 | 0 | 0 |
+| codex_bestiary | 108 | 108 | 0 | 0 |
+| settings | 302 | 302 | 0 | 0 |
+| packs | 84 | 84 | 0 | 0 |
+| pack_page | 168 | 168 | 0 | 0 |
+| save_notices | 84 | 60 | 24 | 0 |
+| import_save | 72 | 48 | 24 | 0 |
+| delete_save | 24 | 0 | 24 | 0 |
+| all 14 | 1657 | 1489 | 168 | 0 |
+
+"Equal but for the root of a path": the module names a picture from the planning machine's root
+(`/home/user/workspace/tdr_r6/`, `/home/user/workspace/r6_drafts/` or `/home/user/workspace/tdr/`) and main's file names the same picture
+from the repo root; nothing else differs (main_menu: the seal's `icon` of the 12 `view_victory_*`; loadout,
+stable, outfitter, save_notices, import_save, delete_save: the `ref` line). UNKNOWN: by what step the planning's files took the repo-root form.
+
+The cache: the 14 runs wrote 328 pictures to `/tmp/dk-compose-cache/real`; by sha256 328 are equal to
+`research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there. The other 479
+listed pictures are of screens not run here.
+
+## The gate over the other 35 modules (MEASURED Dec 3, 2026; counts only, no screen of these is laid here)
+
+The same command, one module at a time, on main 5e88c7a7's composer (`research/round7/compose` is the same
+tree on main 7fcf9876 but for the 36 record paths of `art/`, STATED by the lead's T29 mail). `boss_warning`
+and `land_rules` were run again after two cures of `lay.py` (a third root of the planning machine,
+`/home/user/workspace/tdr/`; a cache picture opened by the name `dk.art.path` returns).
+
+| module | the planning's files | byte-equal | equal but for the root of a path | differ |
+| --- | --- | --- | --- | --- |
+| abandon_confirm | 36 | 36 | 0 | 0 |
+| app_icon | 3 | 3 | 0 | 0 |
+| banish_confirm | 24 | 12 | 12 | 0 |
+| boss_bar | 168 | 48 | 120 | 0 |
+| boss_warning | 72 | 60 | 12 | 0 |
+| buy_confirm | 84 | 84 | 0 | 0 |
+| campaign_ending | 12 | 12 | 0 | 0 |
+| chest | 180 | 168 | 12 | 0 |
+| codex_achievements | 42 | 42 | 0 | 0 |
+| controller_lost | 24 | 24 | 0 | 0 |
+| credits | 48 | 48 | 0 | 0 |
+| defeat | 69 | 69 | 0 | 0 |
+| end_run_confirm | 12 | 12 | 0 | 0 |
+| evolution | 60 | 0 | 60 | 0 |
+| evolve_fuse_choice | 60 | 24 | 36 | 0 |
+| found_banner | 12 | 12 | 0 | 0 |
+| fusion | 48 | 0 | 48 | 0 |
+| hud | 174 | 150 | 24 | 0 |
+| kit_swatch | 3 | 3 | 0 | 0 |
+| land_rules | 84 | 84 | 0 | 0 |
+| land_view | 142 | 82 | 0 | 60 |
+| leave_prompt | 24 | 24 | 0 | 0 |
+| level_up | 228 | 168 | 60 | 0 |
+| mount_won | 48 | 24 | 24 | 0 |
+| pause | 53 | 53 | 0 | 0 |
+| post_revive | 12 | 12 | 0 | 0 |
+| refund_confirm | 24 | 24 | 0 | 0 |
+| remap_keys | 54 | 54 | 0 | 0 |
+| restart_confirm | 24 | 24 | 0 | 0 |
+| resume_panel | 66 | 66 | 0 | 0 |
+| revive_prompt | 12 | 12 | 0 | 0 |
+| teach_captions | 96 | 96 | 0 | 0 |
+| upgrades | 108 | 108 | 0 | 0 |
+| victory | 72 | 72 | 0 | 0 |
+| world_map | 78 | 54 | 24 | 0 |
+| all 35 | 2256 | 1764 | 432 | 60 |
+
+`land_view`, 60 differ: in each, the `ref` line alone (MEASURED line by line). The module names its reference
+`/tmp/land_view_ref/UI71-3_m1_c.webp` (screens/land_view.py l.36) and main's files name
+`references/drafts/round-6/clean/...`: the planning's module and the planning's files disagree on main, and no
+root maps one to the other, so the gate says differ and exits 1 for this module. UNKNOWN: by what step the
+planning's files took that form. Nothing of `research/` is changed for it.
+
+Both gates together: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
+root of a path, 60 differ (the `ref` line of `land_view`), 0 not on origin/main.
+
+The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 368 are equal to
+`research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there.
+
+## What the build has laid (every file NOT APPROVED)
+
+| screen | moment | files | for |
+| --- | --- | --- | --- |
+| main_menu | `cannot_save_not_approved`, `cannot_save_saved_not_approved`, `other_tab_not_approved` | 36 | O88: the storage banner; the other tab's banner over the early menu, read-only, LEVEL SELECT in its iron face |
+| main_menu | `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`, `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved` | 48 | A lock tooltip beside a banner (the lead's mail of Dec 3, 7:50 AM MT). MEASURED on all 48: the tooltip (the notice of P2C-147 (g) on the upright phone) covers no control and not the banner. On the upright phone, in 10 of 12 files, the notice laps the foot of the rider's box by 6.5 to 31 pt of 204.5 (the banner takes the page's top, the rider stands lower); the planning's two tooltips do not on that shape and do on the sideways phone |
+| main_menu | `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved` | 24 | View victory beside a banner. Under the other tab's banner it is laid in rule DR's state by the library's own button (PICK, H6 and F6: seeing the reveal through changes the profile, which a read-only tab cannot write) |
+| title | `returning_other_tab_not_approved`, `returning_cannot_save_not_approved`, `first_ride_other_tab_not_approved` | 36 | O88: the other-tab notice, the storage notice; the other tab's banner on a first launch, RIDE disabled (H6) |
+| stable | `stall_turned_not_approved` | 12 | O76: the placeholder `TURNED` in the mount's own box |
+| outfitter | `look_turned_not_approved` | 12 | O76: the library's `on_plinth(owed='TURNED')`, the form of the Store's `preview_turned` |

@@ -2,6 +2,140 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## DOORWAYS 1 (holds CARRY 2): the doorways made once at boot; a word past its window carries its part in sight. Dec 3, 2026, 8:17 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on G2's MAIN MOMENTS 1 10f6a020, which is CHEVRONS 1 6cbad24e + my carry 2602db37 + G2's binder of Main. It holds main 7fcf9876 (t30 runs; main is merged again after T30 LANDED).
+
+### CARRY 2 (10f6a020)
+
+- Mine in it (2602db37): six more moments of Main carried from the build's composed files (`pipeline/compose/layouts/main_menu/`, G2's f17594e7), named not approved: `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`, `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved`, `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved`. 72 files; `src/ui/layouts/CARRY.json` `build`, `src/ui/layouts/MANIFEST.json`.
+- G2's in it: `src/ui/binders/main_menu.ts` and its test (`momentOf` answers fifteen moments; VIEW VICTORY shut under the other tab's banner).
+- MEASURED: `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,725,278 bytes; 144 the build's own; 0 missing; 0 differ.
+
+### DOORWAYS 1
+
+- `src/app/doors.ts` (new) `wireDoorways(host, doors)`: K1's `createDoorways()` (src/app/doorways/index.ts) is called once in `createAppGame` (`src/app/game.ts`) and handed here. The phone's Back takes Escape's route (exact-rules l.147, I4) and on the Title hands to the system (l.151; the browser's doorway answers no, the Title stays). The phone's pause does what the hidden page does (STORES.md l.939). The phone's resume, and the launch, tell the pack pages to read what the account owns (PACKS.md l.169). The listening ends with the game.
+- `src/app/core.ts`: option `packs` (the pages' `runStarts`, `runEnds`; null with `packs` off): a ride begun from a screen is told once at its start, and once when the run is left (the results left, Retry, a screen opened from outside). `core.packThings()` gives the things of the owned packs the ride began with.
+- `src/ui/compose.ts`: `Item.clip` (G3's list rule, the lead's mail of 7:55 AM MT): a word or a mark kept in a window that cuts and reaching past it carries the part of its own box inside the window, inside every window that cut it. The painter (`src/ui/paint.ts`, G3's) masks by it; until it does, nothing changes on the screen. Mailed to G3.
+- Tests: `tests/app/doors.test.ts` (6), `tests/ui/compose-clip.test.ts` (5; over the carried files: 1,666 hold a window that cuts, 584 items carry a clip).
+
+### MEASURED (on the rev's tree)
+
+- `npx tsc --noEmit`: clean. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 147 files passed, 0 failed; 1,895 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,780 files, 69,622,322 bytes; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs` (whole, without `bound`): 64 PASS, 0 FAIL, exit 0.
+
+### PICKS
+
+0.
+
+### NOT DONE
+
+- With `packs` on: the door on Main, the pack pages as a screen of the app (`screen`, `layout`, `act`, `focus`, `back`), the notices on the first menu screen after a run (`takeNotices`), the Settings row. None is reachable in the showcase build (`packPages` is null); each needs a place on a screen that G2's binders own or a road of its own.
+- Nothing of a ride reads the pack's things yet (`RunStart` has no place for them: the contract's).
+- F's `LevelView.setFlashing` (SCENE 25) is not on this tree; called in the rev after T30 LANDED.
+- The phone's pause is the hidden page's as it stands today: the rules' `background` under `pause_on_focus_loss`; the checkpoint through the save on a hidden page (`src/app/save/page-hidden.ts`) is still owed (O352).
+
+### Fault
+
+- My mail to G3 about `Item.clip` was headed 8:11 AM MT without a read of the clock; the clock read 8:09 AM MT just after it was sent.
+
+## CHEVRONS 1: a ring's warning carries one chevron a side, none on the side the gap leaves by. Dec 3, 2026, 8:00 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on HUD SLOTS 1 (5786389c) and holds main 7fcf9876.
+
+### Why
+
+The lead's order of 7:50 AM MT: the 43 to 44 chevrons round the whole border at a ring's warning "read as clutter and hide the field's edge"; the count was the build's PICK on the manager's ruling of Dec 2, 8:44 PM MT ("along the bearings the ring comes from", no count). The new PICK, ordered: one chevron at the middle of each side of the border the ring comes over, none on the side the gap's bearing leaves by.
+
+### What the rev holds
+
+- `src/ui/edge-marker.ts`: `ringSides(safe, centre, gapDir, landR)` in place of `ringBearings`: the sides of the HUD-safe border whose line lies nearer the ring's centre than the radius the ring lands at (`own.landR` of the director's mark), less the side the gap's bearing leaves the border by. `entryChevrons` lays one chevron at the middle of each such side, pointing in; a middle that lies in the open lane (gapL wide along the gap's bearing) is still left out. The stampede's one chevron is as it was. No number typed; the form is the same composed marker.
+- `tests/ui/edge-marker.test.ts`: the ring's two tests a window (4 windows): the gap toward each side, straight and leaning both ways, leaves that side bare and the three others with one chevron each, at the middle of the side, its outer side on the border, pointing in, at the composed size; a ring that lands short of a side gives that side none (short of all: none; beyond all: three).
+
+### MEASURED
+
+- `npx tsc --noEmit`: clean. `tests/ui/edge-marker.test.ts`: 28 passed. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 145 files passed, 0 failed; 1,880 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,236,538 bytes; paths not relative 0; outside addresses 0.
+- SEEN, a ride in the built page to the ring's warning (a scratch script, not kept; the knight's health refilled so the plain hand lives): wave tick 14,402 (wide) and 14,405 (upright phone), the ring's mark in its tell, gap bearing 4.14 rad (up and left, so it leaves by the top): three chevrons, left, right and bottom, each at the middle of its side; the top bare. Before this rev the same moment carried 43 to 44. Stills mailed to the lead (`out/` is not kept in the repo).
+
+### PICKS
+
+1, ordered: `src/ui/edge-marker.ts` `ringSides` (the count and the places of a ring's chevrons).
+
+### NOT DONE
+
+- The chevron's glyph is still the ring that stands in for the kit's absent guide arrow.
+- On the upright phone the middle of the left and right sides is the middle of the HUD-safe border, which lies below the knight (the border starts under the HUD's strip).
+
+## HUD SLOTS 1: a held slot the composed file left empty shows its picture and its rank. Dec 3, 2026, 7:55 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on CARRY 1 (d606223f) and holds main 7fcf9876.
+
+### The fault (the lead's sight, 7:45 AM MT: under the Giant Boar Raider's bar only the first slot carried pips)
+
+Mine, in `bindHud` (`src/ui/bind.ts`). It set the pips of the pip children a slot already had and hid the children of an unheld slot, but it gave a held slot no children where the composed file had none. MEASURED over the carried files: of the 24 files of `boss_bar`, 12 fill only `weapon slot 1` (the others fill weapon 1, 2 and relic 1, 2); the 48 of `hud` fill weapon 1, 2 and relic 1, 2. So a third weapon on the HUD, and every slot after the first under the giant's bar, stood as an empty dark box.
+
+### What the rev holds
+
+- `src/ui/bind.ts` `bindHud`: a held slot with no parts takes a copy of the parts of a slot the same file filled (of its own word, weapon or relic, where one is filled, else the file's first filled slot), under its own name, at the file's own places inside the slot (a slot's parts are placed from the slot; MEASURED: one slot size in every file that has slots). Every held slot's picture is named for the thing held (the file's sample picture's name replaced by `slot.item`). Then the pips are set from the rank as before. No form is drawn anew and no number is typed.
+- `tests/app/hud-slots.test.ts`: two tests more, one a screen (`hud`, `boss_bar`): over every file (moment, family, Text size) every slot the file has is held, at ranks that climb and wrap at the file's own pip count; each held slot shows the file's parts at the file's places, a picture named for its thing, and as many filled pips as its rank.
+
+### MEASURED
+
+- The new tests against the old `bindHud` (`git stash push src/ui/bind.ts`): 2 failed, 8 passed; with the change 10 passed.
+- `npx tsc --noEmit`: clean. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 145 files passed, 0 failed; 1,876 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,236,355 bytes; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs stills only=live`: 64 PASS, 0 FAIL.
+- SEEN, a ride in the built page to the giant's bar (a scratch script, not kept; the knight's health refilled each second so the plain hand lives): `boss_bar/bar_giant`, Level 13, weapons greatsword 5, knight_lance 5, censer 5, frost_horn 1: four slots with their pips at the wide window and on the upright phone, the other slots empty boxes.
+
+### PICKS
+
+0.
+
+### NOT DONE
+
+- A slot's picture is still the plain plate (the STAND-IN in `compose.ts`): the picture's name is right now, the art is not drawn.
+- The pieces that tell a ready evolution stay hidden (as before).
+
+## CARRY 1: the carry takes the build's own composed files as a second source, named not approved. Dec 3, 2026, 7:42 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 5 (574f60b7) and holds main 7fcf9876 (T29 LANDED), G2's COMPOSER 4 79201e6b and its two more banner moments 3dac8a21 (the source, `pipeline/compose/layouts/`), and G2's binders of the carry 133d83c9 (merged whole at 5607e5b8; G2's SCREEN ROAD 4 f18e7d11 stands on this rev's code 8d0e77af). `src/data/MANIFEST.json` is not moved.
+
+### What the rev holds
+
+- `src/ui/carry-screen.mjs`, `src/ui/carry-layouts.mjs`: two sources. The planning's (`research/round7/compose/layouts`) as before; the build's (`pipeline/compose/layouts`, G2's) for a moment the planning does not hold. A build file whose moment's name does not hold `not_approved` stops the carry. `--to <folder>` lays the copies and the lists aside (the test's way).
+- The ledgers: `src/ui/layouts/MANIFEST.json` and each list of `src/ui/carry/` name every copy of the build's source `notApproved: true`, by file; `src/ui/layouts/CARRY.json` `build` and a list's `build.moments` name the moments.
+- Carried from the build's source, 96 files: Title `returning_cannot_save_not_approved`, `returning_other_tab_not_approved`, `first_ride_other_tab_not_approved`; Main `cannot_save_not_approved`, `cannot_save_saved_not_approved`, `other_tab_not_approved` (72); Stable `stall_turned_not_approved`, Outfitter `look_turned_not_approved` (24).
+- `tests/ui/carry.test.ts` (9 tests), `tests/ui/carry-screen.test.ts`; `tests/app/trouble.test.ts` (the banner views in the app, the moments read from G2's `momentOf`); `tests/app/page-check.mjs` `only=save`: 2 checks more, in the browser's own tabs and storage.
+
+### The lead's three conditions (7:12 AM MT)
+
+1. The carry only reads the build's folder: `tests/ui/carry.test.ts` runs a whole carry `--to out/work/carry-aside` and holds `git status --porcelain --untracked-files=all` of `pipeline/compose`, `research`, `references`, `game-plan`, `prompts` equal before and after, and the count of the tracked files of the build's folder equal. MEASURED once, after the runs below: `git status --short -- pipeline/compose research references game-plan prompts` 0 lines.
+2. Not approved by file: each copy of the second source has `notApproved: true` in the ledger; the test holds that the set so marked is the set the lists name, that each such moment's name says so, and that no planning copy is marked. `fromOf(name, planned, offered)` gives the planning's where both hold a name (a test): the day a planning file of that name is there it wins, and the build's line goes out of `CARRY.json` `build`.
+3. The banner views say why: with the save `elsewhere` or `cannotSave`, the Title (fresh and returning) and Main (no ride saved) show the composed banner with its offers live. Not reachable yet: Main with a ride saved under either banner (`cannot_save_saved_not_approved`, `second_tab`) waits on Resume.
+
+### MEASURED
+
+- No whole `npm test` (the lead's ruling of 5:40 AM MT). On the rev's tree (code 8d0e77af + the page check; it holds main 7fcf9876, so it is the tree t30 starts from plus this rev): `npx tsc --noEmit` clean; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 145 files passed, 0 failed; 1,874 tests passed, 0 failed, 4 skipped; exit 0 (run alone).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,235,928 bytes in this clone; paths not relative 0; outside addresses 0.
+- `node src/ui/carry-layouts.mjs --check`: 828 layouts, 18,163,426 bytes; 72 the build's own; 0 missing; 0 differ.
+- `node tests/app/page-check.mjs stills only=save`: 12 PASS, 0 FAIL. The two new: a second tab opened beside the live page that writes shows Title `returning_other_tab_not_approved` and Main `other_tab_not_approved`, `menu.save.take_over` live on both, page faults 0; a tab whose `Storage.prototype.setItem` throws shows Title `returning_cannot_save_not_approved` and Main `cannot_save_not_approved`, `menu.save.retry` and `menu.save.export_btn` live on both, page faults 0. Seen by eye at wide: `out/work/screens/wide--save--other_tab_title.png`, `--other_tab_main.png`, `--cannot_save_returning_main.png` (the banner across the top with its words and buttons; under the other tab Main's Level Select, Upgrades and Store are dim).
+- `node tests/app/page-check.mjs` (whole, without `bound`): 64 PASS, 0 FAIL, exit 0.
+- A first run of the same folders on ROAD 5 + main 7fcf9876 alone, beside a tsc and a vitest of another tree: 4 failed, each `Test timed out in 5000ms` (code-marks, piece, held, codex_bestiary); not rerun on that tree, which this rev replaces. The run above, alone, is the one counted.
+
+### PICKS (0 of mine)
+
+G2's three orders of the banner against VIEW VICTORY and a lock tip are in `src/ui/binders/main_menu.ts` `momentOf` (G2's, in its mail).
+
+### NOT DONE
+
+- `cannot_save_saved_not_approved` and `second_tab` of Main are shown by no road until a saved ride shows (Resume, next).
+- `view_victory` under the storage banner has no composed file: VIEW VICTORY wins and the banner stands again on the Main it returns to (G2's PICK). A lock tip pressed under a banner shows nothing (no composed file).
+- The fresh Title under a refused store after a profile was stored: `saves.retry()` rightly does not write over the stored profile (H7); the banner stays and only Export code helps. No screen tells that (H9's views, not built).
+- Take over is proven with fakes of the locks and the channel only; the second real tab is proven to read only, not to take over (owed before Play review 2).
+- The capture's stills of the eight not-approved moments were not made by me (G2's page-check `bound` of the four screens: 32 PASS each, its mail).
+
 ## ROAD 5: the save's banners on the Title and Main, Retry save, Take over, a page that only reads. Dec 3, 2026, 7:11 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 4 (1a272aaf) and holds V1's SAVES 8 3b377183 (`agent/saves`, merged whole at 744ac57e, no line of it changed; SAVES 8 holds SAVES 5 to 7): it must stand after SAVES 8. The code of the rev is 256e268a. The mapper's row O351.
