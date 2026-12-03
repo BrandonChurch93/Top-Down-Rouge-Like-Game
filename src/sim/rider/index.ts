@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State } from '../contract/index';
+import type { Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -55,9 +55,7 @@ interface RiderOwn {
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's centre the rectangle stands on; kept after the fight, for the way back.
- *  - slipX, slipY: what is left to close of a ring that slid at its lock (camera_catchup_rate).
- *  - locked: whether the ring was locked at the last tick.
+ *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back.
  */
 interface CameraOwn {
   fx: number;
@@ -74,9 +72,6 @@ interface CameraOwn {
   easeAt: number;
   ax: number;
   ay: number;
-  slipX: number;
-  slipY: number;
-  locked: boolean;
 }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
@@ -141,8 +136,16 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *  - Where the ring fits (rule 4): the ring's centre is shown at the centre of the HUD-clear rectangle, so
  *    the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the warning the
  *    ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the move up eases
- *    in with the zoom; at the lock the ring is where he stood and nothing jumps. A ring that slid at its
- *    lock is closed on by camera_catchup_rate.
+ *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
+ *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
+ *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
+ *    offset (state.boss.own.ringShownOff: the shown spot's offset for this tick, from the knight's place
+ *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
+ *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
+ *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
+ *    stands on the drawn ring to the bit on every tick. A ring that locks off the spot it was shown at is
+ *    closed on by the boss's glide, a fixed length a tick: the camera takes no slip of its own and has no
+ *    catch-up at a ring. Where no offset is written the offset is none.
  *  - Where the ring does not fit at the cap (rule 5; l.176), in a window taller than wide (the upright
  *    phone): the zoom is the cap (1.00) and the rectangle is the field camera's, with no pull of the ring.
  *  - Where it does not fit at the cap in a window wider than tall (the manager's point 5 of 8:40 PM MT: a
@@ -170,7 +173,7 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    of LR33 and the spawn band read what he sees. A run with motion reads none of this and moves by no bit.
  *    PICK (the ruling names the zoom): the ring's weights on the centre step with the zoom, out and back,
  *    since a zoom stepped under a centre still easing would leave the ring cut by the HUD-clear rectangle
- *    through the ease; and a ring that slid at its lock is stood on at once, with no slide after it.
+ *    through the ease.
  *    PICK (not ruled): an option turned on in the middle of an ease back holds what stands to the ease's
  *    end; turned off in the middle of that hold, the ease is joined where it would stand, by one step.
  *    PICK (the manager's words are "at the first tick of the warning"; src/sim/contract/steps.ts l.23 and
@@ -181,6 +184,13 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
  * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
+/** A place another module wrote into its own part ({ x, y }, plain data), or null where it wrote none. */
+function placeOf(spot: unknown): Vec | null {
+  if (typeof spot !== 'object' || spot === null) return null;
+  const { x, y } = spot as { x?: unknown; y?: unknown };
+  return typeof x === 'number' && typeof y === 'number' ? { x, y } : null;
+}
+
 function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
@@ -202,21 +212,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
     }
-    if (ring.locked) {
-      // The lock: what the ring slid from where the rectangle stood on it is closed by the catch-up rule.
-      if (!cam.locked) {
-        cam.slipX += cam.onX * (cam.ax - ring.x);
-        cam.slipY += cam.onY * (cam.ay - ring.y);
-      }
-      cam.ax = ring.x;
-      cam.ay = ring.y;
-    } else {
-      cam.ax = r.pos.x;
-      cam.ay = r.pos.y;
-    }
-    cam.locked = ring.locked;
-  } else {
-    cam.locked = false;
+    // The shown spot, as the boss's glide has it for this tick.
+    const off = placeOf(fight?.own.ringShownOff);
+    cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
+    cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
     cam.zoomFrom = cam.zoom;
@@ -260,18 +259,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
 
-  if ((onX === 0 && onY === 0) || still) {
-    // Reduce motion: no slide after a ring that slid at its lock; the rectangle stands on it at once.
-    cam.slipX = 0;
-    cam.slipY = 0;
-  } else if (cam.slipX !== 0 || cam.slipY !== 0) {
-    cam.slipX *= left;
-    cam.slipY *= left;
-  }
   const strip = base.hudTop * zoom;
   const standY = cam.ay - strip / 2;
-  let x = cam.fx + onX * (cam.ax - cam.fx) + cam.slipX;
-  let y = cam.fy + onY * (standY - cam.fy) + cam.slipY;
+  let x = cam.fx + onX * (cam.ax - cam.fx);
+  let y = cam.fy + onY * (standY - cam.fy);
   // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).
   // The keeping eases in and out with the blend, so that it starts and ends by no jump.
   const keep = proseNumber('camera_ring_knight_min_edge_L');
@@ -484,11 +475,12 @@ function throughBodies(state: State, ctx: Ctx): void {
  * OWED (ENEMIES-bosses.md l.128, "One case gives no shove: the Herald of LA7 while its stilts are planted
  * wide"): with that boss; the state holds no word for it yet.
  */
-function shoveOff(state: State, ctx: Ctx): void {
+function shoveOff(state: State, ctx: Ctx): Shove[] {
   const r = state.rider;
   const body = ctx.data.number('rider_body_radius_L');
   const soft = ctx.data.number('enemy_sep_push_L_s');
   const dt = stepSeconds();
+  const shoves: Shove[] = [];
   for (const e of state.enemies) {
     if (e.gone || standOf(e.form, e.hpClass) !== 'solid') continue;
     const dx = r.pos.x - e.pos.x;
@@ -503,8 +495,275 @@ function shoveOff(state: State, ctx: Ctx): void {
     const by = Math.min(reach - d, pace * dt);
     r.pos.x += ux * by;
     r.pos.y += uy * by;
+    shoves.push({ body: e, ux, uy, by, pace: pace * dt, reach });
   }
+  return shoves;
 }
+
+/**
+ * A shove of the tick: the body, the way it moved him (a unit), the step it moved him by, the tick's
+ * share of its pace (the step, where the body's rim does not end it sooner), and the distance of the two
+ * centres at which he is clear of the body.
+ */
+interface Shove { body: Enemy; ux: number; uy: number; by: number; pace: number; reach: number }
+
+/**
+ * The switch of the shove's way round a body (roundBodies). On: the part of a shove that a wall or a solid
+ * stops goes sideways along it. Off: the shove is as it was, straight out and no more, and a knight a body
+ * stands over at a wall is held there until he steers along the wall.
+ * PICK (kit/addenda/008-a-boss-over-the-knight.md, rule 1: "It is built behind one switch, and the switch
+ * is on"; game-plan/ENEMIES-bosses.md l.128 gives "a soft shove, no damage" and names no wall): to undo,
+ * false here. It is the manager's ruling where the plan is silent.
+ */
+export const SHOVE_GOES_ROUND = true;
+
+/**
+ * How often at most the step round a body is taken again within a tick. A count of the code, not a number
+ * of the game: a step along a round wall is held back onto it a hair short of the body's rim, and the next
+ * step of the same tick, out of what the first left of the tick's way, ends that hair. Each hair is a small
+ * part of the last, so a few steps reach the rim to the machine's last digit; the count only ends a loop
+ * that a corner of solids could else spin.
+ */
+const ROUND_PASSES = 8;
+
+/** The side of a wall: its push turned a quarter from x toward y (1), the other way (-1), or neither. */
+type Side = 1 | -1 | 0;
+
+/** The rounding of a few sums of places of the size of his own. */
+function roundingAt(p: Vec): number {
+  const far = Math.abs(p.x) + Math.abs(p.y);
+  return Number.EPSILON * (1 + far) * (1 + far);
+}
+
+/**
+ * The shove's way round a body at a wall (kit/addenda/008-a-boss-over-the-knight.md, rules 1 and 2;
+ * ENEMIES-bosses.md l.128: "a soft shove, no damage"; ENEMIES-lords.md l.28: "releases overlaps without
+ * blocking an escape"; BALANCE-feel.md l.250: "zero hard pin"). A body that stands over him at the ring's
+ * wall or at a solid shoves him straight at it, and the wall takes that back: so he stood there for as long
+ * as he did not steer along the wall. Here the part of a shove that the hold of the tick took back is given
+ * to him along the wall instead: he goes round the body and is clear of it whatever he steers.
+ *  - The wall is rigid and the body gives. The wall's push is the step the hold moved him by (from where
+ *    the shoves put him to where the hold left him); along the wall is across that push. With no such step
+ *    nothing was stopped, and nothing is done. Each step along the wall is held again (holdBySolids), so
+ *    none ends in a solid, through the ring's wall or out of the ring.
+ *  - A shove is stopped by the part of its step that lies against the wall's push. Where that is nothing,
+ *    nothing is done for that body.
+ *  - Which way (sideOf): his steer's, where it has a part along the wall; else the side that is clear
+ *    soonest; a tie by the fixed turn; where only one side is free, that one.
+ *  - Soft: his step along the wall is that same part of the tick's share of the shove's pace: the pace's
+ *    and not the step's, for a shove's step ends at the body's rim, and by the step's part he would near
+ *    the rim for ever and not reach it. As the shove, it ends where he is clear of the body (the step is
+ *    taken again, ROUND_PASSES times at most, where the hold after it left him short of the rim).
+ *    PICK (addendum 008, rule 2: "The pace is the Builder's pick"; ENEMIES-bosses.md l.128): the shove's own
+ *    pace (shoveOff: enemy_sep_push_L_s, or the body's own speed toward him where that is more), so the
+ *    way round is no faster than the shove it comes from. No new number.
+ *  - It adds to his riding and takes nothing from it: his step of the tick stands as he rode it and his
+ *    velocity is as the hold of his own step left it. Only the shove's own part along the wall is taken
+ *    back, where it runs against the side: else the shove would work against itself, and on his steer's
+ *    side against the thumb.
+ *  - Where neither side is free (a corner) nothing is moved; and a step along the wall that the hold
+ *    takes back whole is not taken.
+ */
+function roundBodies(state: State, ctx: Ctx, shoves: readonly Shove[], shoved: Vec, forced: Side): void {
+  const r = state.rider;
+  const hx = r.pos.x - shoved.x;
+  const hy = r.pos.y - shoved.y;
+  const hold = Math.sqrt(hx * hx + hy * hy);
+  const rounding = roundingAt(r.pos);
+  if (!(hold > rounding)) return;
+  // Along the wall: across its push, the push turned a quarter from x toward y (side 1); side -1 is the
+  // other way.
+  let tx = -hy / hold;
+  let ty = hx / hold;
+  const vx = r.vel.x;
+  const vy = r.vel.y;
+  const startX = r.prev.x;
+  const startY = r.prev.y;
+  for (const s of shoves) {
+    const against = s.uy * tx - s.ux * ty;
+    if (!(s.by * against > rounding)) continue;
+    const side = forced !== 0 ? forced : sideOf(state, ctx, s, tx, ty);
+    if (side === 0) continue;
+    // The shove's own way along the wall on this tick, where it runs against the side, is taken back.
+    const contrary = Math.max(0, -s.by * (s.ux * tx + s.uy * ty) * side);
+    let left = s.pace * against + contrary;
+    for (let pass = 0; pass < ROUND_PASSES && left > rounding; pass++) {
+      // The step along the wall that ends on the body's rim: |his place from the body + step| = reach.
+      const dx = r.pos.x - s.body.pos.x;
+      const dy = r.pos.y - s.body.pos.y;
+      const along = (dx * tx + dy * ty) * side;
+      const short = s.reach * s.reach - (dx * dx + dy * dy);
+      if (!(short > 0)) break;
+      const step = Math.min(left, Math.sqrt(along * along + short) - along);
+      const fromX = r.pos.x;
+      const fromY = r.pos.y;
+      // The hold's corner (pick 46) stands him where this step began, not where the tick did.
+      r.prev.x = fromX;
+      r.prev.y = fromY;
+      r.pos.x += tx * side * step;
+      r.pos.y += ty * side * step;
+      const sx = r.pos.x;
+      const sy = r.pos.y;
+      holdBySolids(state, ctx);
+      left -= step;
+      // The side is shut: the hold took the step back whole. Nothing is moved.
+      const made = Math.sqrt((r.pos.x - fromX) * (r.pos.x - fromX) + (r.pos.y - fromY) * (r.pos.y - fromY));
+      if (!(made > rounding)) {
+        r.pos.x = fromX;
+        r.pos.y = fromY;
+        break;
+      }
+      // A round wall turns under him: the next step is along the wall where this hold met it, the same
+      // way round.
+      const back = Math.sqrt((r.pos.x - sx) * (r.pos.x - sx) + (r.pos.y - sy) * (r.pos.y - sy));
+      if (back > rounding) {
+        const nx = -(r.pos.y - sy) / back;
+        const ny = (r.pos.x - sx) / back;
+        const turn = nx * tx + ny * ty < 0 ? -1 : 1;
+        tx = nx * turn;
+        ty = ny * turn;
+      }
+    }
+  }
+  r.prev.x = startX;
+  r.prev.y = startY;
+  r.vel.x = vx;
+  r.vel.y = vy;
+}
+
+/**
+ * Which way round a body (addendum 008, rule 2: "The way that brings him clear soonest. Where his own steer
+ * has a part along the wall, the shove goes his way, so that it never works against the thumb. A tie is
+ * broken by a fixed rule, so that a replay stays equal"). Each side is tried to its end first (standingWay:
+ * the way the shove alone takes a standing knight round that side), so a side that a solid shuts farther on
+ * is not taken.
+ *  - Neither side is free: none, and nothing is moved.
+ *  - One side is free: that one; but where his steer has a part along the wall (where he stands) toward
+ *    the shut side, none, and nothing is moved.
+ *    PICK (addendum 008, rule 2: "the shove goes his way, so that it never works against the thumb", and
+ *    rule 5: "Where neither side is free it moves nothing"; neither says what a shove does whose thumb's
+ *    side is shut and whose other side is free): nothing, for as long as he steers so. A step the other
+ *    way would be against the thumb, and his own riding would take it back on the next tick: he would
+ *    rock in the corner. He is out the free side from the tick he lets go or steers any other way.
+ *  - Both are free and they are one way (they end on one spot: from where he stands the wall stops no
+ *    more of the shove): the side that way lies on, whatever he steers; his riding is his own.
+ *  - Both are free and his steer has a part along the wall: his way.
+ *    PICK (addendum 008, rule 2, "a part along the wall", and its leave to build a pick where a measure
+ *    speaks against a bound): the wall's line is taken under the body, from the one way's end to the
+ *    other's, and not where he stands. MEASURED on the trial of Dec 3, 2026: at the ring's round wall a
+ *    steer straight into the wall has no part along it where he stands and gains one, back toward that
+ *    spot, with his first step off it; read where he stands, the shove then turns back with each step and
+ *    rocks him about the spot, never clear. Under the body the line stands while the body stands.
+ *    PICK (addendum 008, rule 2, does not say how much of a steer is "a part"; BALANCE-feel.md l.263): a
+ *    part of his whole tilt beyond facing_flip_deadzone, the plan's own measure of when a sideways input
+ *    is a side. MEASURED on the same trial: with any part at all counted, a steer straight at a wall or
+ *    straight away from it has a part of the last digit's size along a wall it is square to, the side
+ *    changes with that digit from tick to tick, and he is never clear. No new number.
+ *  - Both are free and his steer has no such part (straight at the wall, straight away, or none): the
+ *    shorter way.
+ *  - THE TIE RULE: where the two ways are the same length (he stands dead in line between the body and the
+ *    wall), the wall's push turned a quarter from x toward y, (x, y) to (-y, x): on the screen, where y
+ *    grows down, the side clockwise of the push. The same in every replay.
+ * Two ways nearer in length than WAY_TIE of the body's reach are the same length, and two ends nearer than
+ * that are one spot: the rounding of the two ways' ends, far under any step of his.
+ */
+function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side {
+  const r = state.rider;
+  const { left, right } = bothWays(state, ctx, s.body, r.pos);
+  const part = ctx.data.number('facing_flip_deadzone');
+  if (left === null || right === null) {
+    if (left === null && right === null) return 0;
+    const free: Side = left === null ? -1 : 1;
+    // His thumb is on the shut side: the shove does not go against it, and there is no way with it.
+    return ((r.steer.x * tx + r.steer.y * ty) / STEER_GRID) * free < -part ? 0 : free;
+  }
+  const lx = left.at.x - right.at.x;
+  const ly = left.at.y - right.at.y;
+  const line = Math.sqrt(lx * lx + ly * ly);
+  // The two ways are one: from here on the wall stops nothing of the shove, and what it stopped on this
+  // tick goes the side that way lies on.
+  if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
+  const thumb = (r.steer.x * lx + r.steer.y * ly) / (line * STEER_GRID);
+  if (thumb > part) return 1;
+  if (thumb < -part) return -1;
+  return right.far < left.far - s.reach * WAY_TIE ? -1 : 1;
+}
+
+/** The shove's way for a standing knight at a place round each side of a body (standingWay). */
+function bothWays(state: State, ctx: Ctx, body: Enemy, from: Vec): { left: ShoveWay | null; right: ShoveWay | null } {
+  return { left: standingWay(state, ctx, body, from, 1), right: standingWay(state, ctx, body, from, -1) };
+}
+
+/**
+ * Counts of the code, not numbers of the game: the root of the machine's own step of a number (how near
+ * the rim a step that ends on it lands), and the root of that (how near two ways' lengths are the same).
+ */
+const WAY_HAIR = Math.sqrt(Number.EPSILON);
+const WAY_TIE = Math.sqrt(WAY_HAIR);
+
+/**
+ * The way the shove alone takes a knight who stands at a place and does not steer, out from under a body:
+ * the very steps of the rule above, tick by tick, with the bodies standing as they stand now, by the side
+ * given wherever a wall stops a shove. Null where he is not brought clear: a tick moved him nothing (that
+ * side is shut), or the ticks ran out. The state is left as it was, to the bit.
+ */
+function standingWay(state: State, ctx: Ctx, body: Enemy, from: Vec, forced: 1 | -1): ShoveWay | null {
+  const r = state.rider;
+  const reach = ctx.data.number('rider_body_radius_L') + body.radius;
+  const kept = { px: r.pos.x, py: r.pos.y, qx: r.prev.x, qy: r.prev.y, vx: r.vel.x, vy: r.vel.y, sx: r.steer.x, sy: r.steer.y };
+  r.pos.x = from.x;
+  r.pos.y = from.y;
+  r.vel.x = 0;
+  r.vel.y = 0;
+  r.steer.x = 0;
+  r.steer.y = 0;
+  // The longest way is round the whole body, at the plan's soft pace; twice that ends a loop.
+  const most = (1 + 1) * Math.ceil((reach + reach) / (ctx.data.number('enemy_sep_push_L_s') * stepSeconds()));
+  const way: ShoveWay = { x: 0, y: 0, at: { x: from.x, y: from.y }, far: 0 };
+  let out: ShoveWay | null = null;
+  for (let i = 0; i <= most; i++) {
+    const dx = r.pos.x - body.pos.x;
+    const dy = r.pos.y - body.pos.y;
+    // Clear of it, or on its rim but for the rounding of the step that put him there.
+    if (reach * reach - (dx * dx + dy * dy) <= reach * reach * WAY_HAIR) {
+      way.at.x = r.pos.x;
+      way.at.y = r.pos.y;
+      out = way;
+      break;
+    }
+    const wasX = r.pos.x;
+    const wasY = r.pos.y;
+    r.prev.x = wasX;
+    r.prev.y = wasY;
+    const shoves = shoveOff(state, ctx);
+    const shoved = { x: r.pos.x, y: r.pos.y };
+    holdBySolids(state, ctx);
+    if (shoves.length > 0) roundBodies(state, ctx, shoves, shoved, forced);
+    const made = Math.sqrt((r.pos.x - wasX) * (r.pos.x - wasX) + (r.pos.y - wasY) * (r.pos.y - wasY));
+    if (!(made > roundingAt(r.pos))) break;
+    if (i === 0) {
+      way.x = (r.pos.x - wasX) / made;
+      way.y = (r.pos.y - wasY) / made;
+    }
+    way.far += made;
+  }
+  r.pos.x = kept.px;
+  r.pos.y = kept.py;
+  r.prev.x = kept.qx;
+  r.prev.y = kept.qy;
+  r.vel.x = kept.vx;
+  r.vel.y = kept.vy;
+  r.steer.x = kept.sx;
+  r.steer.y = kept.sy;
+  return out;
+}
+
+/**
+ * The way out from under a body (shoveWay): a unit, the way of the first step; the place his circle is
+ * first clear of the body; the length of the way in L. Asked of the contract as RiderModule.shoveWay and
+ * ShoveWay (the mapper's R12); until it carries them, the type stands here.
+ */
+export interface ShoveWay { x: number; y: number; at: Vec; far: number }
 
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
@@ -680,7 +939,25 @@ function holdBySolids(state: State, ctx: Ctx): void {
   r.vel.y = 0;
 }
 
-export const rider: RiderModule = {
+export const rider: RiderModule & { shoveWay(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null } = {
+  /**
+   * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
+   * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
+   * body: straight out of it on open ground; along the wall or the solid where one stops the shove, on the
+   * side that is clear soonest (sideOf, with its tie rule); null where neither side is free. Not over the
+   * body: no way, the place itself. It reads the state and leaves it as it was, and it does not hang on
+   * SHOVE_GOES_ROUND: with the switch off it is the way he rides out along the wall.
+   */
+  shoveWay(state, ctx, body, from = state.rider.pos) {
+    const reach = ctx.data.number('rider_body_radius_L') + body.radius;
+    const dx = from.x - body.pos.x;
+    const dy = from.y - body.pos.y;
+    if (dx * dx + dy * dy >= reach * reach) return { x: 0, y: 0, at: { x: from.x, y: from.y }, far: 0 };
+    const { left, right } = bothWays(state, ctx, body, from);
+    if (left === null || right === null) return left ?? right;
+    return right.far < left.far - reach * WAY_TIE ? right : left;
+  },
+
   /** At tick 0: the rider's start. A run starts at rest at the field's centre, facing right (SYS l.92). */
   init(state, ctx) {
     const r = state.rider;
@@ -702,7 +979,7 @@ export const rider: RiderModule = {
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
-      cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0, slipX: 0, slipY: 0, locked: false },
+      cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
     r.own = own as unknown as State['rider']['own'];
     // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).
@@ -752,9 +1029,20 @@ export const rider: RiderModule = {
     r.pos.x += r.vel.x * dt;
     r.pos.y += r.vel.y * dt;
     // The soft shove off a solid body; in the post-hit grace no enemy body moves him (BALANCE-feel.md l.251).
-    if (state.enemies.length > 0 && !phasing(state)) shoveOff(state, ctx);
-    // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
-    holdBySolids(state, ctx);
+    if (SHOVE_GOES_ROUND && state.enemies.length > 0 && !phasing(state)) {
+      // His own step is held first, so that a body shoves him from where he really stands: a step through
+      // the wall, taken back onto it after the shove, would else slip him under a body the shove never met.
+      holdBySolids(state, ctx);
+      const shoves = shoveOff(state, ctx);
+      const shoved = { x: r.pos.x, y: r.pos.y };
+      holdBySolids(state, ctx);
+      // The part of a shove that this hold took back goes round the body, along the wall.
+      if (shoves.length > 0) roundBodies(state, ctx, shoves, shoved, 0);
+    } else {
+      if (state.enemies.length > 0 && !phasing(state)) shoveOff(state, ctx);
+      // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
+      holdBySolids(state, ctx);
+    }
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');
