@@ -6,7 +6,7 @@
 // giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
-import { atan2, cos, exp, hypot, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
@@ -293,29 +293,41 @@ function lockSpot(state: State, ctx: Ctx, r: number): Vec {
  * One tick of the shown ring (addendum 007, rule 6: "the faint ring shows where the fight will be, and
  * nothing steps ... Where the would-be spot jumps as the knight passes a prop, the drawn ring glides to it,
  * and the camera's rule at a ring is aimed at the same spot. How it glides is the Builder's pick").
- * PICK (rule 6 leaves the glide to the build; the lead's word of Dec 3, 2026, 1:09 AM MT: counted in ticks of
- * the rules, one number for the scene and the camera, no step at a lock that comes mid-glide): through the
- * warning the shown spot rides with the knight, and its offset from him closes on the would-be spot's offset
- * by the plan's catch-up, 1 - exp(-camera_catchup_rate x dt) of what is left a tick (BALANCE-feel.md l.174).
- * With no prop near, the offset is none and the shown spot is the knight's place itself, as l.78 has it
- * ("centred on him"). From the lock on it no longer rides with him: it closes on the locked centre by the same
- * rule. To undo: write the ring's own place into ringShown.
+ * PICK (rule 6 leaves the glide to the build; the lead's pick of Dec 3, 2026, 1:30 AM MT): the wall locks
+ * whole and at once at the would-be spot of the lock's tick, and no reader of the rules reads a gliding
+ * number. What glides is what is drawn. Through the warning the shown spot rides with the knight and only its
+ * offset from him moves, by a fixed length a tick toward the would-be spot's offset: with no prop in reach
+ * the shown ring is centred on him at every tick, however fast he rides (l.78). From the lock on the shown
+ * spot moves by that length toward the locked centre and rests on it. The length is made of named numbers:
+ * knight_ride_speed_L_s x (the ring's radius less boss_arena_slide_keep_inside_L) /
+ * boss_arena_slide_keep_inside_L, a tick's share of it, so that a shown ring one whole slide behind is on the
+ * wall no later than a knight who stood the keep-inside deep can ride to it. (The contract carries no top
+ * speed of the knight for a tick: the setting stands for it.) To undo: write the ring's own place into
+ * ringShown.
  */
 function glideRing(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
   const ring = fight.ring!;
-  const left = exp((0 - ctx.data.number('camera_catchup_rate')) / ctx.data.stepHz);
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  const step = (kitFor(state, ctx).rideLs * (ring.r - keep)) / keep / ctx.data.stepHz;
   if (ring.locked || own.ringShownOff === null) {
-    own.ringShown = { x: ring.x + (own.ringShown.x - ring.x) * left, y: ring.y + (own.ringShown.y - ring.y) * left };
+    own.ringShown = toward(own.ringShown, ring, step);
     return;
   }
   // The offsets from the knight: the shown spot's as it stood (it rides with him), and the would-be spot's now.
   const knight = state.rider.pos;
-  const toX = ring.x - knight.x;
-  const toY = ring.y - knight.y;
-  const off = { x: toX + (own.ringShownOff.x - toX) * left, y: toY + (own.ringShownOff.y - toY) * left };
+  const off = toward(own.ringShownOff, { x: ring.x - knight.x, y: ring.y - knight.y }, step);
   own.ringShownOff = off;
   own.ringShown = { x: knight.x + off.x, y: knight.y + off.y };
+}
+
+/** A place moved toward another by a length at most: the other place itself where it is that near. */
+function toward(from: Vec, to: Vec, step: number): Vec {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  if (d <= step) return { x: to.x, y: to.y };
+  return { x: from.x + (dx / d) * step, y: from.y + (dy / d) * step };
 }
 
 function startFight(state: State, ctx: Ctx, fight: BossFight): void {

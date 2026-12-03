@@ -21,9 +21,13 @@ function widths(f: BossFixture): { r: number; clear: number; keep: number } {
   return { r: f.data.number('boss_arena_radius_L'), clear: f.data.number('way_out_clear_L'), keep: f.data.number('boss_arena_slide_keep_inside_L') };
 }
 
-/** The share of what is left that the glide closes in a tick: the plan's catch-up (BALANCE-feel.md l.174). */
-function share(f: BossFixture): number {
-  return 1 - Math.exp(-f.data.number('camera_catchup_rate') / f.data.stepHz);
+/**
+ * The length the shown spot moves in a tick at most (the lead's pick of Dec 3, 2026, 1:30 AM MT): the knight's
+ * riding speed times (the ring's radius less the keep-inside) over the keep-inside, a tick's share of it.
+ */
+function glide(f: BossFixture): number {
+  const { r, keep } = widths(f);
+  return (f.data.number('knight_ride_speed_L_s') * (r - keep)) / keep / f.data.stepHz;
 }
 
 /** One tick with the knight ridden a stride along a heading. */
@@ -90,11 +94,11 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
     expect(events(f, 'ringLocked').length).toBe(1);
   });
 
-  slides('the shown spot never steps: through the warning its offset from the knight closes on the would-be spot\'s by the plan\'s catch-up a tick, and from the lock on it closes on the locked centre by the same, a prop passed or a lock mid-glide', () => {
-    const k = share(bossFixture());
+  slides('the shown spot never steps: through the warning only its offset from the knight moves, by the glide\'s length a tick at most toward the would-be spot\'s; from the lock on it moves by that length toward the locked centre and rests on it; a prop passed or a lock mid-glide', () => {
     for (const late of [false, true]) {
       const f = bossFixture();
-      const { r } = widths(f);
+      const { r, keep } = widths(f);
+      const step = glide(f);
       const last = f.ctx.ticks(f.data.number('boss_warning_s'));
       warn(f, 0);
       // The prop comes to stand at the wall partway through the warning, or on its last tick but one (so that
@@ -102,6 +106,7 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
       const jumpAt = late ? last - 1 : Math.floor(last / 3);
       let jumped = 0;
       let glidingAtLock = 0;
+      let lockedFor = 0;
       for (let i = 1; i <= last * 2; i++) {
         if (i === jumpAt) {
           const p = f.state.rider.pos;
@@ -119,19 +124,22 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
           const offBefore = less(shownBefore, knightBefore);
           const off = less(shown, f.state.rider.pos);
           const to = less(ring, f.state.rider.pos);
-          expect(away(off, offBefore)).toBeLessThanOrEqual(k * away(to, offBefore) + NEAR);
-          if (away(less(ring, f.state.rider.pos), less(ringBefore, knightBefore)) > NEAR) jumped += 1;
+          expect(away(off, offBefore)).toBeLessThanOrEqual(step + NEAR);
+          expect(away(off, to)).toBeLessThanOrEqual(Math.max(0, away(offBefore, to) - step) + NEAR);
+          if (away(to, less(ringBefore, knightBefore)) > step) jumped += 1;
           if (ring.locked) glidingAtLock = away(shown, ring);
         } else {
+          lockedFor += 1;
           expect({ x: ring.x, y: ring.y }).toEqual(ringBefore);
-          expect(away(shown, shownBefore)).toBeLessThanOrEqual(k * away(ring, shownBefore) + NEAR);
-          expect(away(shown, ring)).toBeLessThanOrEqual(away(shownBefore, ring));
+          expect(away(shown, shownBefore)).toBeLessThanOrEqual(step + NEAR);
+          expect(away(shown, ring)).toBeLessThanOrEqual(Math.max(0, away(shownBefore, ring) - step) + NEAR);
+          // One whole slide behind at the most, it rests on the locked centre no later than a knight who stood
+          // the keep-inside deep rides to the wall.
+          if (lockedFor >= Math.ceil(keep / (f.data.number('knight_ride_speed_L_s') / f.data.stepHz))) expect(shown).toEqual({ x: ring.x, y: ring.y });
         }
       }
       expect(jumped).toBeGreaterThan(0);
       if (late) expect(glidingAtLock).toBeGreaterThan(NEAR);
-      // It arrives: a warning's length after the lock it stands on the locked wall's centre.
-      expect(away(own(f).ringShown, f.state.boss!.ring!)).toBeLessThanOrEqual(NEAR);
     }
   });
 
