@@ -955,6 +955,19 @@
       "source": "references/kit/parts/redraw/well.art.normal.png",
       "original": "original/redraw/well.art.normal.png",
       "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
+    },
+    "icon.guide_arrow": {
+      "kind": "piece",
+      "status": "kept by the lead",
+      "bound": "The record's icon.guide_arrow is a placeholder the compose tool drew by code; the kit holds no arrow. Take 1 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip and icon.coin passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept by his word of Dec 3, 2026, 5:40 AM MT. The piece is made from the take by pieces/make.py: one quarter turn so it points up as the layout draws it, its inside set whole, cut to its drawn box, reduced once.",
+      "original": "pieces/icon.guide_arrow.png",
+      "take": "original/takes/icon_guide_arrow_t1.png",
+      "take_sha256": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+      "size": [
+        75,
+        75
+      ],
+      "sha256": "aef31ae86ca5413544f25bfe5d2dcb2827852eaf52934a98a18b6cdef474693d"
     }
   }
 }

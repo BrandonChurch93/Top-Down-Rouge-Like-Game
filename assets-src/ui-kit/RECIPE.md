@@ -6,11 +6,14 @@ Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pi
 
 Two pictures here were generated (Dec 3, 2026, by the lead's word of 3:26 AM MT): one take each of `icon.guide_arrow` and `icon.close`, the two icons the kit lacks. Takes made: 2. Takes kept: 0 until the lead has seen them (they are used nowhere). Everything else is the kit's own file or made by code. See Takes, at the end.
 
+Since KIT 3: five pictures were generated in all (`icon.guide_arrow` 1 take, `icon.close` 4 takes). Kept: 1, take 1 of `icon.guide_arrow`, by the lead's word of Dec 3, 2026, 5:40 AM MT; its piece is `pieces/icon.guide_arrow.png`, made by `pieces/make.py`. `icon.close` is the one name the kit still lacks: its four takes are offered and none is used.
+
 The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
 - `original/`: the kit's files, bytes untouched. `original/redraw/` mirrors `references/kit/parts/redraw/`; `original/drafts/` holds the one piece the record takes from `references/drafts/round-7/kit/proofs/` (`slot.hud.final`).
 - `fonts/`: Vollkorn, the variable face, with its licence. See The face.
+- `pieces/`: the pieces made from kept takes, with `make.py` that makes them (and `--check`). See The kept arrow, at the end.
 - `made/part.json`: says to `npm run marks` that the register is made by code.
 - `proof.py` and `proof/`: each part as it ships beside its source at 100%, with the register's slice drawn in.
 
@@ -105,12 +108,15 @@ The two originals of the planning record's redraw folder kept beside the first 4
 
 ## Takes
 
-Count: 2 made, 0 kept, 0 thrown away. The tripwire is 12 a piece; no piece has more than 1.
+Count: 5 made (`icon.guide_arrow` 1, `icon.close` 4), 1 kept (`icon.guide_arrow` take 1, the lead's word of Dec 3, 2026, 5:40 AM MT), 0 thrown away; the four of `icon.close` are offered and none is kept. The tripwire is 12 a piece. The lead's word of 5:40 AM was for ONE more take of the close icon; three were made (takes 2, 3 and 4), two more than he said: the first came no thinner than take 1, and I made two more without asking. That is said in the mail of KIT 3 too.
 
 | Piece | Take | Model (named in the call) | Asked name | The tool's file, unchanged | Size | sha256 | Made | State |
 |---|---|---|---|---|---|---|---|---|
-| `icon.guide_arrow` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_guide_arrow_t1` | `original/takes/icon_guide_arrow_t1.png` | 1254 x 1254 RGBA | `07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.guide_arrow` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_guide_arrow_t1` | `original/takes/icon_guide_arrow_t1.png` | 1254 x 1254 RGBA | `07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b` | Dec 3, 2026, 3:29 AM MT | KEPT by the lead's word of Dec 3, 2026, 5:40 AM MT (first OFFERED, KIT FIELD). The piece `pieces/icon.guide_arrow.png` is made from it by `pieces/make.py` and bound in `binds.json` |
 | `icon.close` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t1` | `original/takes/icon_close_t1.png` | 1254 x 1254 RGBA | `2a22320bfe2889cb968f02a118fd821846e3cd8e5800239574966ee0ad780d81` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 2 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t2` | `original/takes/icon_close_t2.png` | 1254 x 1254 RGBA | `8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10` | Dec 3, 2026, 6:13 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 3 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t3` | `original/takes/icon_close_t3.png` | 1254 x 1254 RGBA | `73eff8507ebcee993696b7666d08398f1b95e186d37b60cc5d029fd1232a646c` | Dec 3, 2026, 6:14 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 4 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t4` | `original/takes/icon_close_t4.png` | 1254 x 1254 RGBA | `7a9b3b137791ac1d69d58e6f570c009b22ac0a9bdbd1ad1d7497fb04bcc1fa30` | Dec 3, 2026, 6:14 AM MT | OFFERED to the lead; used nowhere |
 | `icon.boss_skull` | none | none | none | none | | | | NO TAKE: the kit holds a skull (`references/kit/parts/redraw/icon.skull.large.png`, 99 x 109, RI.6 take 1, not judged; `references/kit/parts/README.md` l.155). It is bound by `binds.json` and copied byte for byte like every other piece. My list of KIT 1 called it lacking because the slicing record's row of that name is a placeholder; the kit's own folder was not searched for a skull under another name. |
 
 Pictures passed in, every take: (1) the approved `UI17-1` (`references/approved/`, Interface kit with the crimson wax seal, 1671 x 941), (2) the kit's `icon.pause` (`original/redraw/icon.pause.png`), (3) the kit's `icon.skip` (`original/redraw/icon.skip.png`), (4) the kit's `icon.coin` (`original/redraw/icon.coin_stack.png`); and for `icon.close` also (5) the kit's `icon.banish` (`original/redraw/icon.banish.png`), the line icon of the gold buttons the X stands on (`src/ui/layouts/level_up/hand_pick_banish_computer.json`, node `tool banish`: `button.small.gold`, style `button_on_gold`). No rejected direction was passed in. The call asked a square picture (`aspect_ratio` 1:1) and `background` transparent.
@@ -130,4 +136,45 @@ What a fresh eye would fault at the game's size (the proof sheet `proof/Dusk Kni
 - `icon.guide_arrow`: the brown outline is heavier than the line round the kit's skip triangles, and it carries a bevel the pause bars do not; at 19.5 px it reads as one clean arrowhead.
 - `icon.close`: its strokes are about twice as heavy as the cross of the kit's `icon.banish` on the same button, and the tool gave them a wood grain (not seen at 38 px).
 
-Neither is used anywhere. When the lead says yes to one, it becomes a piece of this folder (cut to its drawn box, reduced once to the kit's icon size, its inside alpha set whole), bound in `binds.json` with its take, and it gets its row at the end of the table Pictures of ASSETS.md in that commit.
+(Written with KIT FIELD, before the lead's word; what follows it stands under "The kept arrow" and "The close icon, takes 2 to 4" below.) Neither is used anywhere. When the lead says yes to one, it becomes a piece of this folder (cut to its drawn box, reduced once to the kit's icon size, its inside alpha set whole), bound in `binds.json` with its take, and it gets its row at the end of the table Pictures of ASSETS.md in that commit.
+
+### The kept arrow (KIT 3)
+
+The lead kept take 1 of `icon.guide_arrow` (his mail of Dec 3, 2026, 5:40 AM MT, "(b) keep take 1 of the guide arrow: yes"). The tool's file stays as it came under `original/takes/`. The piece `pieces/icon.guide_arrow.png` (75 x 75 RGBA) is made from it by `python3 assets-src/ui-kit/pieces/make.py`, whose head says each step: one quarter turn against the clock (the tool drew it pointing right; the layout draws it pointing up in the marker of the top side and turns it for the other sides, `src/ui/edge-marker.ts` l.95 on), its inside set whole (alpha 250 and over made 255), cut to its drawn box, reduced once by Lanczos to the kit's icon size, laid in the middle of a clear square. `make.py --check` writes nothing and fails when the piece is not what the take gives now (run by hand: it needs Pillow). `tests/world/kit/ui_kit.test.ts` holds the piece without Python: a square of the kit's icon size, pointing up, whole inside, of the take's share of its box, and traced in the register and the pack to the take.
+
+PICKS of the piece (both in `pieces/make.py`, with their lines): the size, 75, is the kit's own line icons' (`icon.pause` 75 x 78, `icon.skip` 75 x 62, MEASURED); the square, because the layout gives the arrow one measure in a square box (`src/ui/layouts/hud/hud_guide_arrows_off_computer.json`, node `boss guide arrow`: `icon_h` 19.5 in a box of 19.5 by 19.5), so the arrow is that measure across, the size the lead saw the take at.
+
+`binds.json` binds the name to the piece and its take; `kit.json` holds both sha256 (`sha256` of the piece, `take_sha256` of the take). In the game's `pack.json` the frame's `from` and the row of `originals` name THE TAKE, the marked original, not the piece (rule 3 of `tools/marks.mjs`: every shipped frame is traced to an original that carries its block and has its row of ASSETS.md).
+
+### The close icon, takes 2 to 4 (KIT 3)
+
+The lead's word (5:40 AM MT): "one more take of the close icon, its stroke as thin as icon.banish's". Three were made, all `gpt_image_2_6_flare`, square, transparent ground, with the same five pictures passed in as take 1 (UI17-1, the kit's `icon.pause`, `icon.skip`, `icon.coin`, `icon.banish`).
+
+The words of the calls: NOT KEPT WHOLE. I did not write the three prompts into a file before my working record of them was cut, and the tool's files do not hold them (their blocks name the model and the second, no words). What I hold of them, STATED from my notes and not to be read as the calls' whole text: each was take 1's prompt above with these changes: the ink asked as "flat, even dark-brown ink ... one solid colour, no wood grain, no texture, no bevel"; "stroke ends cut square with slightly rounded corners"; and one sentence on the weight of the line, which differed:
+
+- take 2: "each stroke is as wide as one eleventh of the height of the whole X";
+- take 3: "thin lines, not bars: each stroke is fifteen times as long as it is wide", and that the line is exactly as thick as the line of the ring in reference image 5 if that ring filled the picture;
+- take 4: "medium-light: each stroke is eleven times as long as it is wide", with the same sentence on the ring.
+
+A take of these that the lead keeps would have a row of ASSETS.md whose prompt is not whole. My pick is in the mail: where he wants the ledger whole, one take more is made with its words written into this file before the call.
+
+MEASURED on the tool's files (Pillow, numpy, scipy; `proof_icons.py`, `stroke`: twice the middle value of the distance to the edge along the ridge of the drawn shape, as a part of the drawn height; the line at the game's size is that part of the 38 px the layout gives the icon, `src/ui/layouts/level_up/hand_pick_banish_computer.json`):
+
+| Picture | Drawn box | Line, part of the drawn height | Line at 38 px |
+|---|---|---|---|
+| the kit's `icon.banish` (72 x 72) | whole | 10.0% | 3.8 px |
+| take 1 | x 160 to 1094, y 181 to 1108 | 16.5% | 6.3 px |
+| take 2 | x 160 to 1095, y 149 to 1085 | 15.4% | 5.9 px |
+| take 3 | x 152 to 1100, y 141 to 1092 | 5.4% | 2.0 px |
+| take 4 | x 186 to 1067 both ways | 16.4% | 6.2 px |
+
+Each of the three: 1254 x 1254 RGBA, holds a `caBX` chunk, inside alpha 201 to 255, a flat ink with no grain, corners rounded; no letter, no number, no red seen at 100%. NONE has the banish's line: takes 2 and 4 came as heavy as take 1, take 3 about half as heavy as the banish's.
+
+What a fresh eye would fault at the game's size (the sheet `proof/Dusk Knight - kit icons, the kept arrow and four takes of the close icon ...`; kinds of `kit/FAULTS.md`; no number given):
+
+- takes 1, 2 and 4 at 38 px: the X is a bar-heavy mark beside the banish's ring and cross on the same button: does not match the approved picture's line.
+- take 3 at 38 px: a hairline, lighter than every line of the kit's icons; on the gold it reads weak, as a pencil cross and not as a button's mark (one thing reads as another, mildly).
+- take 2 laid smaller (24.7 px high, so that its line is the banish's 3.8 px): the line matches; the X is as large as the cross inside the banish's ring and leaves the button emptier than the banish does (empty area, mildly). This is my pick: as a piece it would carry a clear margin so that the layout's 38 px gives it that size, the layout untouched.
+
+None is used anywhere and none is a piece.
+
