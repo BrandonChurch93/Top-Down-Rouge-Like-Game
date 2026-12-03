@@ -50,6 +50,12 @@ describe('the carried layouts', () => {
     expect(Object.keys(sums).sort()).toEqual([...names].sort());
     for (const name of names) expect(sha(`${COPIES}/${name}`), name).toBe(sums[name]!.sha256);
   });
+  it('no copy names a path from the root of a host: the built site loads everything by a relative path (tools/hostcheck.mjs, "js path from the root")', () => {
+    // A string value of a layout that starts with a slash and names a file is a path from a root.
+    const rooted = /"\/[^"\s]*\.[a-z0-9]+"/i;
+    const faults = names.filter((name) => rooted.test(readFileSync(here(`${COPIES}/${name}`), 'utf8')));
+    expect(faults).toEqual([]);
+  });
   const source = existsSync(here(SOURCE));
   (source ? it : it.skip)('every copy equals its source: the planning\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', () => {
     for (const name of names) {
