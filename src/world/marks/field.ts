@@ -152,11 +152,18 @@ export function healthTopL(radius: number): number {
   return (track.hL * track.ay * radius) / fieldNumbers().unitL;
 }
 
+// PICK (src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the scene's stand-in draws a body that
+// cannot be aimed at, and its bar, at this strength; no line of the plan sizes it): the painted mark of
+// such a body is as faint as the stand-in's.
+const UNTARGETABLE_STRENGTH = 0.45;
+
 /**
- * The health mark as a painter, for the row the scene is asked for (kit/REQUESTS.md R38): an item of its own with the bar's middle at `x`, `y` (the lift over a painted body is the
- * scene's: kit/REQUESTS.md R12), the body's radius as `size` and the share of health left as `value`.
- * Not registered: the contract has no such kind yet, and until it has the scene lays its stand-in bar.
+ * The row `health` (kit/REQUESTS.md R38; seam.ts): the health mark of one living body that has one, an item
+ * of its own laid over the bodies: the bar's middle at `x`, `y` (the lift over a painted body is the
+ * scene's: R12), the body's radius as `size`, the share of health left as `value`, and of the flags the
+ * body's `untargetable` alone, which lays it faint. It lays nothing turned (the scene measures its top by
+ * that: R39). Registered by `installField` where the pack held has the pictures.
  */
 export const health: WorldPainter = (it, sink) => {
-  paintHealth(sink, it.x, it.y, it.size, it.value);
+  paintHealth(sink, it.x, it.y, it.size, it.value, (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1);
 };

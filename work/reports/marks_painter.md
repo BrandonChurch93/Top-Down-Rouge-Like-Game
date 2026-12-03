@@ -1,7 +1,99 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+
+## MARKS 5 (Dec 3, 2026, 5:40 to 7:05 AM MT): main b636686e merged, the proof on my own ride, the seam to come
+
+Branch `agent/world-marks`, rev d74dd61e; the commit after it holds only this report's figures.
+
+- MEASURED on d74dd61e, the one whole run: `npm test` exit 0: plan-values --check passed, tsc --noEmit
+  clean, vitest 399 files, 399 passed, 0 failed, 0 skipped; 5,963 tests, 5,845 passed, 96 skipped, 22
+  todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 23,543,125 bytes.
+
+- MAIN MERGED: b636686e (T28; 448f05d5) and 5e88c7a7 (a planning record under research/; 63040bea). Never
+  rebased, never forced.
+- THE PROOF IS OF MY OWN RIDE (the lead's mail of Dec 3, 2026, 6:11 AM MT: a committed replay is refused
+  until RIDE T28): `node bots/run.mjs --level LA1.1 --seeds 1 --rider none` on main b636686, kept as
+  `out/work/marks-paint/la1-1-none-seed-0-on-b636686.json` (git ignores out/). Every file of it carries
+  "own ride on main b636686" in its name. 17 files, listed by `assets-src/marks/proof/MADE.txt`.
+- ONE COMMAND MAKES IT AGAIN: `node src/world/marks/dev/proof.mjs --replay <ride> --ride "<whose ride, on
+  which main>"`: ticks.mjs finds the steps, still.mjs takes the stills, pairs.py and sheet.py lay the pairs
+  and the sheets, the files of the last making are taken away by MADE.txt, and the LA1 pair of the contrast
+  screen is made again with it. MEASURED about 12 minutes on this machine.
+- MEASURED on this tree: `npm run mark-floor -- --check`: `PASS LA1: palette default, outer edge #240812;
+  dark edge 7077 px, pale edge 3479 px; 10th percentile 4.09:1 in colour, 4.07:1 in grey (at least 3);
+  100.0% of the dark edge has its pale edge within 12 px (at least 95%)`; `PASS LA8: 6.27:1 in colour,
+  6.25:1 in grey; 100.0%`; `PASS 2 pairs, 2 measured, 2 passed; of the plan's lands not in the list: LA2;
+  0 faults`. `npm run marks`: `PASS 102 pictures read of this tree (92 named by a row of ASSETS.md, 10
+  with no row); 102 with a block, 0 with none, 0 not read`.
+- THE SEAM TO COME (`src/world/marks/seam.ts`): the words of the scene's SCENE 18 to 22 that the contract of
+  main does not carry yet, read in one place, so the part compiles and paints the same on a main without
+  them and reads them on a main with them. STATED by the scene's mails of 4:53 and 6:27 AM MT; read on
+  origin/agent/scene-22 3d797b09. The file and its casts go when main names them all.
+  - R28, the wash: `paintDanger` lays a danger mark's wash through `(sink.wash ?? sink.add)`; fronts,
+    brightening and both edges stay on `add`. A neutral cue, the boss's ring and the scene's ring lay no
+    wash. It acts only in a trial that holds SCENE 22 3d797b09.
+  - R27, the entry mark: a `warning` of the look `entry` is the neutral cue at any size. The old reading (a
+    circle of `rider_body_radius_L`) stays beside it only until SCENE 21 is on main.
+  - R29, the rim accent (PICK 19; ENEMIES-animation.md l.86 "Strike frame 1 gives one small rim accent or
+    release flash, not a second warning", l.112 "Strike frame 1 shows the rim accent once"; the plan sizes
+    no accent): for the first tick a mark is live (`sink.now - liveAt` from 0 to `ACCENT_TICKS`, both ends)
+    its dark outer edge is laid in the palette's `Bright interior motion`; no shape grows, nothing is
+    added. Both ends count because the capture's still draws a state at the whole share (alpha 1,
+    src/capture/game-interface.ts l.405): MEASURED on the scratch below, with the far end left out the
+    still of the first live step wore no accent. Laid only where `flashing` is `on`
+    (GAME-PLAN-settings.md l.36: `reduced` "drops bright strike flares", `off` "removes all flashes"). The
+    live word of `flashing` reaches no sink: the setting's start is read (REQUEST below).
+  - R30, the two settings: `paintNumbers(sink.highlightAttacks, sink.markPalette)`, each absent word being
+    the setting's own start; the numbers are made once for each pair. The switch widens the dark rim of a
+    danger mark alone (STATED GAME-PLAN-settings.md l.44, "every danger mark dark outer rim"): a neutral
+    cue's and the boss's ring's edges keep their width.
+  - R38, the row `health`: `installField()` registers `health` beside `number`, for any look and form,
+    where the pack held has the field's pictures. A body that cannot be aimed at wears it faint (PICK 20,
+    src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the stand-in's own strength; the plan
+    sizes none). It lays nothing turned.
+- MEASURED on a scratch never pushed (this branch + origin/agent/scene-22 3d797b09, `tsc --noEmit` clean),
+  the same ride: the still of step 39453 (the Breaker Charge's first live state) wears the pale outer
+  edge and the still of step 39454 the dark one: 2,395 places of `#FF9EB5` in the cut of the first, 786
+  in the same cut of the one after. The picture: `Dusk Knight - Marks rim accent Breaker Charge first
+  live step 39453 left and the step after right at 300 per cent LA1.1 own ride on main b636686 on a
+  scratch of MARKS 5 with SCENE 22 3d797b09 - 1812x981.png`. proof.mjs makes this pair itself on a tree
+  whose contract names `liveAt`, and says so where it does not.
+- THE OVERLAP: MEASURED in my ride (the rules played headless, every step, a grid of 0.2 L about each mark):
+  16 steps hold 2 danger marks over one place (the Ring and the Shield-Wall Rally, about step 27635), 0
+  steps hold 3. `mark_overlap_wash_cap` therefore never acts in this ride of LA1.1 and no still of it can
+  show the cap; the order (soonest on top) and the cap are the scene's (R28) and its tests'. Mine holds
+  only that the wash goes through `wash` (tests/world/marks/marks.test.ts, "the seam to come").
+- NOT MINE, STATED from the live stills (steps 39453, 39481): "the lane behind it is cleared"
+  (ENEMIES-animation.md l.113). The rules' live hazard of the Breaker Charge is already only the short
+  capsule about the travelling body (MEASURED: 0.5 L radius from the first live step, against the tell's
+  lane of 0.8 L radius and about 7.7 L long); the part of the lane ahead of the body is on no item, so the lane is cleared
+  whole at the strike, not behind the body. To keep the part ahead the scene would hand the tell's
+  printed footprint with the live item (REQUEST below).
+- MEASURED: `npx vitest run tests/world/marks`: 3 files, 116 passed, 3 skipped (the 3 read Q8's ui-kit
+  files, not on main: R40), 0 failed. New: 5 tests of the seam to come, 1 of the row `health`.
+- STILL OF MY RIDE ON 1f6cef35 (7 files, not made again: they need what is not on main): the two
+  crimson-edge pairs and the two measured-against-plan fill pairs (the edge and the look are ruled; they
+  are a record), the field number and health pair of step 19300 and the four windows and still of step
+  38985 with the gold number (they need the ui-kit part in the pack `common`: R40, WORLD 4).
+- A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md; no number until the comparison sets exist): the lane's
+  wash lies over the ruined wall, a solid thing (the order of the layers is the scene's); the circle is
+  round where the approved moment is an oval seen from above; the fill is browner and fainter on the
+  grass than the approved rose; the dark rim reads black where the approved edge reads crimson (ruled:
+  the lead's mail of Dec 3, 2026, 4:01 AM MT); in the accent's frame the pale outer edge and the pale
+  inner edge read as one thick pale line.
+- REQUESTS (one line each, for kit/REQUESTS.md): (1) `sink.flashing?: string`, the live word of the setting
+  `flashing`, as R30 gave the two of the marks: the rim accent is dropped at `reduced` and `off`. (2) The
+  live hazard of a travelling body carries the tell's printed footprint (the rules' lane) beside its own
+  short shape, so the part ahead of the body can stay drawn until the body passes it.
+- QUESTION: GAME-PLAN-settings.md l.43 says `danger_mark_palette` switches "all enemy danger marks, boss
+  rings, danger edge chevrons"; my boss's ring (the row `arena`) is the neutral material of
+  mark_paint.py's fixture FX9-1 and takes no palette. My pick: it stays neutral (it hurts nobody; "boss
+  rings" read as the ring attacks of a boss, which do switch), until the lead rules otherwise.
+- NOT DONE: PICKS 1 to 7 by their names of the data (DV18 c56a8316 is not on main); the field's stills on
+  my own ride (R40); the accent's pair by proof.mjs on main (SCENE 21 not on main); the old reading of an
+  entry mark and seam.ts taken away (the same).
 
 ## MARKS 4 (Dec 3, 2026, 5:10 to 5:26 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
 
@@ -28,7 +120,7 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
   `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
   half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
   same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
-  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  (PICK 18, by tests/doorways/rights.test.ts and the lead's ruling of 5:10 AM MT: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
   where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
   of the repo, a land once, the two of a pair of one size, none under src/ or public/.
   MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two

@@ -89,6 +89,8 @@ export interface PaintNumbers {
   /** The boss's ring: the band's width outside the wall, and its share of strength in the warning. */
   readonly arenaBandL: number;
   readonly arenaWarningShare: number;
+  /** Whether the strike's first frame wears its rim accent (the setting `flashing` at its start). */
+  readonly accent: boolean;
 }
 
 // PICK (GAME-PLAN-settings.md l.118: "a translucent `MarkFill` (25% climbing to 35% at release)";
@@ -154,7 +156,8 @@ let edge: EdgeLook = EDGE_IN_USE;
 export function edgeLook(next?: EdgeLook): EdgeLook {
   if (next !== undefined && next !== edge) {
     edge = next;
-    made = null;
+    made.clear();
+    atStart = null;
   }
   return edge;
 }
@@ -162,7 +165,8 @@ export function edgeLook(next?: EdgeLook): EdgeLook {
 export function paintLook(next?: PaintLook): PaintLook {
   if (next !== undefined && next !== look) {
     look = next;
-    made = null;
+    made.clear();
+    atStart = null;
   }
   return look;
 }
@@ -178,17 +182,37 @@ const PALE_MIN_PT = 1;
 const SURROUND_MIN_PT = 2 / 3;
 // PICK (GAME-PLAN-settings.md l.135: the Cone's arc spans "the card's angle less 1.5 degrees at each side").
 const CONE_SIDE_DEG = 1.5;
+// THE RIM ACCENT (ENEMIES-animation.md l.86: "Strike frame 1 gives one small rim accent or release flash, not
+// a second warning"; l.112: "Strike frame 1 shows the rim accent once"). PICK (those two lines; the plan
+// sizes no accent): for the first tick of the rules a mark is live, its dark outer edge is laid in the
+// palette's `Bright interior motion`, and nothing else of it changes: no shape grows, nothing is added.
+// GAME-PLAN-settings.md l.36: `flashing` at `reduced` "drops bright strike flares" and at `off` "removes all
+// flashes and uses steady outlines", so the accent is laid at `on` alone. The setting reaches no sink yet:
+// its own start is read (asked: the live word on the sink, as R30 gave the two of the marks).
+export const ACCENT_TICKS = 1;
+const FLASHING_ON = 'on';
 
-let made: PaintNumbers | null = null;
+const made = new Map<string, PaintNumbers>();
+let atStart: PaintNumbers | null = null;
 
-/** The numbers of the paint: read once from src/data. */
-export function paintNumbers(): PaintNumbers {
-  if (made) return made;
-  const highlight = settingFlag('highlight_enemy_attacks');
-  const name = settingWord('danger_mark_palette');
+/**
+ * The numbers of the paint, read once from src/data for each pair of the two settings a player can turn:
+ * `highlight` (`highlight_enemy_attacks`) and `name` (the word of `danger_mark_palette`), as the sink hands
+ * them (seam.ts, R30). Absent, each is the setting's own start.
+ */
+export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): PaintNumbers {
+  if (highlightAttacks === undefined && markPalette === undefined && atStart) return atStart;
+  const highlight = highlightAttacks ?? settingFlag('highlight_enemy_attacks');
+  const name = markPalette ?? settingWord('danger_mark_palette');
+  const key = `${highlight ? 1 : 0}${name}`;
+  const held = made.get(key);
+  if (held) {
+    if (highlightAttacks === undefined && markPalette === undefined) atStart = held;
+    return held;
+  }
   const palette = dangerPalette(name);
   const approved = look === 'approved';
-  made = {
+  const numbers: PaintNumbers = {
     palette,
     outsetL: settingNumber('mark_paint_outset_L'),
     darkL: DARK_L,
@@ -211,8 +235,11 @@ export function paintNumbers(): PaintNumbers {
     squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),
+    accent: settingWord('flashing') === FLASHING_ON,
   };
-  return made;
+  made.set(key, numbers);
+  if (highlightAttacks === undefined && markPalette === undefined) atStart = numbers;
+  return numbers;
 }
 
 // The laws of the fronts: where a front stands at a share p of its tell (0 at the first frame, 1 at release).
