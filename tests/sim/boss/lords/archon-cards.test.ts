@@ -187,6 +187,22 @@ describe('R1 Justiciar Point', () => {
     expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
   });
 
+  // Contract 3 (src/sim/contract/events.ts, V3: bossBeat).
+  it('his own step is said once, on the strike\'s first tick (contract 3, V3: lordSteps)', () => {
+    const f = archon();
+    const body = enter(f);
+    const steps = () => events(f, 'bossBeat').filter((e) => e.moment === 'lordSteps');
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'R1' });
+    until(f, () => { expect(steps()).toHaveLength(0); return own(f).until === f.state.clock.tick + 1; }, 'the tell\'s last tick');
+    const start = { ...body.pos };
+    tick(f);
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R1' });
+    expect(away(body.pos, start)).toBeGreaterThan(0);
+    expect(steps()).toEqual([{ type: 'bossBeat', tick: f.state.clock.tick, id: body.id, body: body.body, moment: 'lordSteps' }]);
+    untilStep(f, 'recovery', 'R1');
+    expect(steps()).toHaveLength(1);
+  });
+
   it('his step stops where his body would meet the locked rider\'s: it never sets him on the knight (PICK l.664, addendum 008)', () => {
     const f = archon();
     const body = enter(f);
@@ -198,6 +214,14 @@ describe('R1 Justiciar Point', () => {
     untilStep(f, 'recovery', 'R1');
     expect(away(body.pos, start)).toBeCloseTo(stepL! / 2);
     expect(away(body.pos, f.state.rider.pos)).toBeGreaterThanOrEqual(body.radius + k.riderBodyR - NEAR);
+    // Contract 3 (V3): with the rider's body against his he has no step, and none is said.
+    const touching = (): Vec => at(lordBody(f).pos, gate(f) + HALF, body.radius + k.riderBodyR);
+    tellWith(f, 'R1', touching);
+    const stood = { ...body.pos };
+    const said = events(f, 'bossBeat').filter((e) => e.moment === 'lordSteps').length;
+    untilStep(f, 'recovery', 'R1');
+    expect(away(body.pos, stood)).toBe(0);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'lordSteps')).toHaveLength(said);
   });
 
   it('hurts the rider once, as a Heavy hit of a lord; the rider who crosses the line is not hurt', () => {
@@ -843,6 +867,27 @@ describe('R6 First Light', () => {
     expect(f.state.boss!.open).toBe(true);
     expect(lasts(f)).toBe(f.ctx.ticks(openS!));
     expect(openS).toBeGreaterThan(plainS!);
+  });
+
+  // Contract 3 (src/sim/contract/events.ts, V3: bossBeat).
+  it('the handover is said once, on the tick the first pair has struck and the later pair is laid (contract 3, V3: handover)', () => {
+    const f = archon();
+    const body = enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER + OFF_AXIS, ringOf(f).r / 2);
+    phaseWith(f, 3, spot);
+    tellWith(f, 'R6', spot);
+    const handovers = () => events(f, 'bossBeat').filter((e) => e.moment === 'handover');
+    untilStep(f, 'strike', 'R6');
+    const from = f.state.clock.tick;
+    const one = f.ctx.ticks(firstOff!);
+    until(f, () => { whole(f); rideTo(f, ringOf(f)); expect(handovers()).toHaveLength(0); return f.state.clock.tick === from + one - 1; }, 'the first beat\'s last tick');
+    expect(previews(f)).toHaveLength(2);
+    tick(f);
+    expect(handovers()).toEqual([{ type: 'bossBeat', tick: f.state.clock.tick, id: body.id, body: body.body, moment: 'handover' }]);
+    expect(previews(f)).toHaveLength(0);
+    expect(hazards(f).filter((h) => h.phase === 'tell')).toHaveLength(2);
+    untilStep(f, 'recovery', 'R6');
+    expect(handovers()).toHaveLength(1);
   });
 
   it('the axis is the fixed one nearest the rider\'s bearing: a diagonal for a rider near it; the gate line for a rider on the arena\'s middle and for one as near two axes', () => {
