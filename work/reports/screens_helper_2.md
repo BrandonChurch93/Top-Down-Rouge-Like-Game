@@ -6,6 +6,12 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### aec25dbc (2:06 AM MT): a10c6589 with main d3960359 merged (T21 LANDED), no conflict
+
+- MEASURED in a fresh worktree of aec25dbc (`/tmp/trial`), 2:06 to 2:14 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 215 files passed, 2967 tests passed, 0 failed, 34 skipped. `npm run build`
+  exit 0. Nothing of mine changed by the merge; the stills were not drawn again on this rev.
+
 ### a10c6589 (committed 1:55 AM MT): the reducers of the eight (press, viewOf), G's cut of 1:39 AM MT
 
 - Holds origin/agent/screens e7b19fda (road.ts, openLive, `stills bound`) and origin/main 3da29541, both merged.
@@ -385,3 +391,9 @@ opens `momentOf(view)` and calls `show`.
 
 - 12:35 AM MT to /root/phase1_mapper: CONTRACT 3 lines.
 - 12:47 AM MT to /root/pipeline_builder: the tables G2 needs; answered 12:52 AM MT (DV14 on agent/data-views).
+- 1:03 AM MT to G and the lead: the first rev 1f39813f. 1:36 AM MT to G and the lead: b4cc9af8 (all eight bound).
+- 1:40 AM MT to /root/tools_builder and /root/sandbox_prober: the three STORES.md lines behind M12.10, M12.11, M12.16.
+- 1:40 AM MT to G: the ask for a live open and the offer of the reducers; answered 1:39 and 1:48 AM MT (the cut;
+  road.ts and openLive on agent/screens e7b19fda).
+- 2:07 AM MT to G and the lead: the reducers' rev a10c6589.
+- 2:15 AM MT to the lead: ON T21 agent/screens-2 aec25dbc; to G: the rev that holds main d3960359.
