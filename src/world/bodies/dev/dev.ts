@@ -182,9 +182,11 @@ function need(): Sim {
 }
 
 /** Start a run of the real rules in this window's view. */
-function startRun(row: string, seed: number): { w: number; h: number } {
+function startRun(row: string, seed: number, keptAlive = false): { w: number; h: number } {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, row as CapRowName, buildModules());
+  // `keptAlive`: the contract's own switch of a test (RunStart.keptAlive, R11): the knight's health never falls
+  // under 1, so the run does not end by his death; nothing else of the rules reads it. Off unless asked.
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
   scene.reset();
   chains.clear();
   return { w: run.state.view.w, h: run.state.view.h };
