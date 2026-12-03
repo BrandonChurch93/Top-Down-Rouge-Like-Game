@@ -5,7 +5,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 ## Status
 
 - Build: in progress (started Dec 2, 2026, 4:48 PM MT, on the opener `BUILD MODE` in the build chat)
-- Phase: 0 (Ground truth)
+- Phase: 1 (The first playable run). Phase 0 is done: its gate passed Dec 2, 2026, 6:15 PM MT, at commit 6a615bb1 on a clean tree (Phases; Push log)
 - Review: play review 1: not reached. Play review 2: not reached. Play review 3: not reached
 - Quality check: not reached
 - Extensions: 0
@@ -60,8 +60,8 @@ Last status: Dec 2, 2026, 5:19 PM MT (0 min ago; due between 20 and 90 min)
 
 | Phase | Plain summary (one line) | Brandon receives | Status |
 | --- | --- | --- | --- |
-| 0 | Ground truth: the approved pictures checked, the sparse clone, the stack pinned and measured, the deploy to his Vercel tested, the plan read into data | The first status with the six contact sheets of the approved pictures, the test scene's still and the live address | in progress |
-| 1 | The first playable run: one level end to end on stand-in art, with the real rules | The live address, screenshots, and play review 1 (the build keeps working) | pending |
+| 0 | Ground truth: the approved pictures checked, the sparse clone, the stack pinned and measured, the deploy to his Vercel tested, the plan read into data | The first status with the six contact sheets of the approved pictures, the test scene's still and the live address | done (gate passed Dec 2, 2026, 6:15 PM MT, at 6a615bb1 on a clean tree: M1, M3 and M15 green, M6 measured on the test scene, 172 of 172 approved pictures equal their hashes; the live address is not opened: the question to Brandon is logged under HOUSE-RULES 22, For Brandon to decide) |
+| 1 | The first playable run: one level end to end on stand-in art, with the real rules | The live address, screenshots, and play review 1 (the build keeps working) | in progress (since Dec 2, 2026, 6:15 PM MT) |
 | 2 | Engine and blockout: the whole game end to end on stand-ins, every part registered as `stand-in` | The live address with stand-ins; the judged list | pending |
 | 3 | The look sample (quality team): the first level of the first land, finished | The sample beside its approved pictures, a short clip, the live address | pending |
 | 4 | The remaining units (build team): the first land whole, then the other lands, the rider, the arsenal and the screens | Each unit's screenshots beside its pictures as it lands; when the first land is whole, play review 2 (the build keeps working) | pending |
@@ -431,6 +431,7 @@ none
 - 7d78749b (the merge of `agent/scaffold` at 7eee7556), 528f3825 (the merge of `agent/pipeline` at 7178ab5a) and 32037b37 (`npm run data`, the gate's M3 line, the config check on setting names): pushed Dec 2, 2026, 5:51 PM MT.
 - a7e8376b (the data step stops when an interface list is not in the clone): pushed Dec 2, 2026, 6:00 PM MT. The gate of Phase 0 ran on it: M1, M3, M6 and M15 pass.
 - 36a9fdcb (the stack pinned in the config, agents at once, render processes a machine, `vercel.json`, `.vercelignore`): pushed Dec 2, 2026, 6:06 PM MT.
+- 6a615bb1 (the Builder's memory after the manager's answers): pushed Dec 2, 2026, 6:11 PM MT. The gate of Phase 0 ran on it with a clean working tree, 6:11 to 6:15 PM MT (MEASURED): M1 pass (build exit 0 in 3.8 s; 48 tests pass; 172 of 172 approved pictures equal their hashes), M3 pass (`npm run data` exit 0 in 33.0 s; 1,103 settings read, 0 differ, 0 override rows; 35 first tests pass; `src/data/` as committed equals what the run made), M6 pass (450 of 450, 300 of 300, 220 of 220, 220 of 220), M15 pass (largest tracked file 17.236 MiB against 50; the sizes of all 53,473 tracked files read from the host's listing). This is the gate commit of Phase 0.
 
 ## Session log
 
