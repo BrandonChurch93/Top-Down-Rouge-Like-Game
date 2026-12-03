@@ -1,0 +1,9 @@
+A sprite sheet of two game objects, cut-outs on a fully transparent background: the two large obstacles of the middle row of picture 1 painted once more, the same shapes, the same colours, the same view from the front and steeply from above, side by side with wide clear empty space between them, not touching, both the same width at the foot.
+
+Left: the low broken ring of a round tower: two to four courses of pale stone blocks, broken unevenly, earth and rubble inside, ivy over one side, fallen blocks close round its foot. Right: the rubble mound: a broad low heap of large fallen stone blocks and one great mossy boulder, grass, ivy and violet flowers growing through it. Both are low: no taller than half their width.
+
+Each object keeps the narrow fringe of grass, leaves and a few small yellow and violet flowers that hugs its foot in picture 1, and nothing more of the ground: no floor, no earth patch outside the tower's ring, no shadow under or beside it; the game lays the ground and the shadows itself. Each has a crisp dark outline all round it, as in picture 1.
+
+Style and finish: the hand-painted game art of picture 2 (the meadow and its ruins; see its round tower ruin at the lower left): chunky pale stone blocks with warm ochre and cool grey faces, dark gaps between the blocks, rich painterly colour, hand-brushed and weathered rather than clean, so that each still reads when it is drawn only 160 pixels wide. Light from the upper left.
+
+No letters, no numbers, no runes, no symbols, no emblems, no red, no crimson, no orange-red, no magenta, no pink, no flame, no glow, no light rays, no shadow, no people, no animals, no frame, no border, no background colour, no text.

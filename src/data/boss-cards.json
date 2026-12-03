@@ -5523,6 +5523,7 @@
         "arbiter.bearing_tolerance_L",
         "arbiter.jam_open_s",
         "arbiter.realign_s",
+        "marksman.fan.angle_deg",
         "open_bonus_boss"
       ],
       "tables": [

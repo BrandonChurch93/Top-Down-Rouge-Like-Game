@@ -283,25 +283,6 @@
     "why": "the row names no setting in code marks"
   },
   {
-    "at": [
-      {
-        "file": "game-plan/ENEMIES-bosses.md",
-        "line": 315,
-        "raw": "40"
-      },
-      {
-        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
-        "line": 78,
-        "raw": "180"
-      }
-    ],
-    "file": "game-plan/ENEMIES-bosses.md",
-    "line": 315,
-    "name": "marksman.fan.angle_deg",
-    "what": "setting in sentences",
-    "why": "its sentences give different values and no setting table holds it"
-  },
-  {
     "file": "game-plan/ENEMIES-rosters.md",
     "line": 127,
     "name": "Ironclad Captain: cards of the behaviour \"Aura\"",
