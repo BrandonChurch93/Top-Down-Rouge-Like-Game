@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- The dev page of a level's scene: the floors of the lands under the demo state. It is no part of the built site
+     (the build's one entry is the index.html at the repo's root). Served by dev/lands-still.mjs, or by
+     `npx vite` at /src/scenes/level/dev/lands.html?land=LA2 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level scene, the lands</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script type="module" src="./lands.ts"></script>
+</body>
+</html>
