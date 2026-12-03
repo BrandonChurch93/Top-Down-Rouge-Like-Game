@@ -2,6 +2,27 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:06 PM MT: B KEG PART 2 227ba179 (the manager's BUILD-33, point 5: the Chime-Staff under the Powder Keg; the field made to agree with contract 3A3); the merge of main 3717e06c
+
+The lead's mail of 1:58 PM MT with BUILD-33 and BUILD-33A; settled with the contract agent by one mail each way (mine; A's of 2:04 PM MT: "I READ IT AS YOU DO ... types.ts stands as it is: your file moves, mine does not").
+
+THE ANSWER: under the Powder Keg the Chime-Staff takes the ELITE's pair of keg_large_hit_by_class, one hit of min(the staff's own max health x the elite's share, the elite's cap), and is not killed. A boss's part (the Warchief's standard) keeps the boss's pair, a part whose hpClass is 'Lord' the lord's, as before.
+
+- fb97c536: the merge of origin/main 3717e06c (trailer; one file of the composer's, none of mine).
+- 2c48a7f6: `src/sim/field/index.ts` (usePickup, the keg): a part is sorted by its owner. Owner 'enemies': the elite's pair, on src/sim/contract/types.ts, EnemyForm 'part', 3A3: "an enemies' part is aimed at and hit like the elite that holds it" and "A reader that sorts by form reads `owner` beside it". Owner 'boss': as it was. The max health of the hit is the part's own in both (the elites' plant writes the staff's health on part.maxHp: STATED, read in ELITES 13 d80f173d, src/sim/enemies/elites/play.ts, plant). It is how src/sim/weapons/frame.ts sorts a part already (hardBody, isBig). The field's PICK there stands for the boss's part alone; the enemies' part is the contract's PICK, cited, not a new one of mine (lines with the word in field/index.ts: 35, as before).
+- `tests/sim/field/ground.test.ts`: the test of the part asks the two pairs side by side with stubbed enemies: a boss's part and an enemies' part of the same max health take different hits (the boss's share, the elite's share), an enemies' part over the elite's cap takes the cap, a lord's part the lord's cap; 227ba179: a named elite's part takes the elite's pair too (A's word).
+- `tests/sim/field/keg-part.test.ts`, new: the real field with the real enemies module: a part planted by enemies.spawn with its holder in `parent` (as tests/sim/enemies/part.test.ts plants one), the holder out of the view: one enemyHit on the part of the elite's pair on its own max health; no enemyKilled of it; the part not gone, its hp as it was; the holder's hp as it was; the ordinary twin on screen killed.
+
+MEASURED (the clock read 2:05:02, 2:05:36, 2:05:55 PM MT):
+- Red control, the field as it was (git stash of the one source file, then back): the two tests red (ground "a part on screen ...", keg-part), the other 35 of the two files green.
+- On a never-pushed merge (local tmp/scratch-t33, 670e82ed: this branch + DV24 f1ed3a93 + the scene's rev 6 08e5cea9 + J2's cure 2a21a346 + ELITES 13 d80f173d): `npx tsc --noEmit` 0 errors; the focused set (rider, field, contract/hazard-effect, engine-math, no-clock, data/addenda-settings, enemies/part, enemies/elites/chime-caller): 46 files, 817 passed, 0 failed; `nice -n 15 npm run build` exit 0.
+- On 227ba179 alone: red as the pair with DV24 must be (tests/sim/field: 7 of 17 files red at the missing setting, MEASURED on 2c48a7f6's tree before the commit; the two keg-part tests green there, they step no rider).
+- NOT RUN: the whole `npm test`.
+
+NOT DONE: the Caller's own staff under a keg in a ridden fight with every real module (ELITES 13 is not in main; the tests here plant a part by the module's spawn). No ride with L1's ridge laid as 'solid' and raised (on the main that holds Sand Ridges 3 64aea08d and the contract's R74 cd5e18b9, the lead's order of 1:58 PM MT).
+
+A FAULT OF MINE: my mail to A on point 5 carried the stamp 2:06 PM MT, typed and not read; A's clock had 2:02. The clock is read before a stamp is written.
+
 ## Dec 3, 2026, 12:53 PM MT: B KEG ON THE STANDARD cd2b6a2a (the repo test owed on T32's main); the merge of main 470a8a74; a red of tsc where 3B meets T32's main
 
 The lead's mail of 12:48 PM MT (T32 LANDED, origin/main 470a8a74; T33 started on it with 0195e23f).
