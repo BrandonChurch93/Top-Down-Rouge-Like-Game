@@ -42,6 +42,17 @@ function line(name: string, stage: number): WeaponFixture {
   return fx;
 }
 
+/**
+ * Every other line of the pool is put at its last stage, so that the shares pass the cap and f falls under 1.
+ * The line under test keeps its stage.
+ */
+function crowded(fx: WeaponFixture): number {
+  for (const id of pool) fx.state.build.mutation[factsOf(id)!.element] ??= shares.length;
+  const f = power(fx.state).f;
+  expect(f).toBeLessThan(1);
+  return f;
+}
+
 /** The hits a line itself sent (its direct hits and the ticks of its Bleed and Burn). */
 const sent = (fx: WeaponFixture, name: string) => fx.hits.filter((h) => h.weapon === mutationId(name));
 
@@ -131,17 +142,17 @@ describe('Steel', () => {
     const far = still(fx, 0, -(radius! * pw.G) * 2);
     run(fx, 1);
     expect(near.status['push']).toBeUndefined();
-    fx.state.rider.hp -= 1;
+    fx.state.stats.hitsTaken += 1;
     run(fx, 1);
     const asked = near.status['push'] as { x: number; y: number };
     expect(Math.hypot(asked.x, asked.y)).toBeCloseTo(pushL! * pw.f);
     expect(far.status['push']).toBeUndefined();
     delete near.status['push'];
-    fx.state.rider.hp -= 1;
+    fx.state.stats.hitsTaken += 1;
     run(fx, 1);
     expect(near.status['push']).toBeUndefined();
     run(fx, fx.ctx.ticks(cooldown!));
-    fx.state.rider.hp -= 1;
+    fx.state.stats.hitsTaken += 1;
     run(fx, 1);
     expect(near.status['push']).toBeDefined();
   });
@@ -212,6 +223,59 @@ describe('Storm', () => {
     run(three, three.ctx.ticks(period!) + 1);
     expect(sent(three, 'storm').map((h) => h.enemyId)).toEqual([first.id, ...chain.slice(0, jumps).map((e) => e.id)]);
     expect(sent(three, 'storm').slice(1).every((h) => Math.abs(h.amount - jumpHp! * p3.P) <= Number.EPSILON * jumpHp! * p3.P)).toBe(true);
+  });
+});
+
+describe('a mutation\'s marks and controls under the shared clip f (BLD l.170, l.171)', () => {
+  it('Storm: the gallop\'s Shock pays the status bonus times f, and a weapon\'s hit on it takes that much more', () => {
+    const [, gallopS, sparkRadius] = tuple('mutation_storm_static_charge');
+    const fx = line('storm', 1);
+    const f = crowded(fx);
+    const foe = still(fx, 0, -(sparkRadius! * power(fx.state).G) / 2);
+    run(fx, fx.ctx.ticks(gallopS!) + 2, rideStraight);
+    expect((foe.status['shock'] as { share?: number }).share).toBeCloseTo(f);
+    // A weapon's hit on a body that holds such a charge, beside the same hit on a body that holds none.
+    const amountOn = (share: number | null) => {
+      const sword = weaponFixture(weaponOfLine('steel'), 1);
+      const body = still(sword, list('w_greatsword_radius_L')[0]! / 2, 0);
+      if (share !== null) body.status['shock'] = { until: Number.MAX_SAFE_INTEGER, from: 0, share };
+      run(sword, sword.ctx.ticks(list('w_greatsword_cooldown_s')[0]!));
+      return sword.hits[0]!.amount;
+    };
+    expect(amountOn(f)).toBeCloseTo(amountOn(null) * (1 + settingNumber('status_shock_bonus') * f));
+  });
+
+  it('Frost: a Chill stack of the breath slows by the stack\'s slow times f', () => {
+    const [period, length, , stacks] = tuple('mutation_frost_frost_breath');
+    const fx = line('frost', 1);
+    const f = crowded(fx);
+    const foe = still(fx, (length! * power(fx.state).G) / 2, 0, 'elite');
+    const lift = () => { delete foe.status['chill']; delete foe.status['chillShare']; delete foe.status['frozenUntil']; delete foe.status['freezeImmuneUntil']; };
+    run(fx, fx.ctx.ticks(period!), lift);
+    lift();
+    // The tick of the breath, then one more for the statuses to be read into the body's slow.
+    run(fx, 2);
+    expect(foe.slowMult).toBeCloseTo(1 - stacks! * settingNumber('status_chill_slow_per_stack') * f);
+  });
+
+  it('Frost: the Winter Crown\'s Freeze lasts the status\'s time times f, never more than mutation_cc_cap\'s Freeze', () => {
+    const [period, length] = tuple('mutation_frost_winter_crown');
+    const freezeS = settingNumber('status_freeze_s');
+    const most = list('mutation_cc_cap')[2]!;
+    for (const crowd of [false, true]) {
+      const fx = line('frost', 3);
+      const f = crowd ? crowded(fx) : power(fx.state).f;
+      const foe = still(fx, 0, 0);
+      foe.pos.x += (length! * power(fx.state).G) / 2;
+      foe.hpClass = 'Fodder';
+      const lift = () => { delete foe.status['chill']; delete foe.status['frozenUntil']; delete foe.status['freezeImmuneUntil']; foe.stunUntil = 0; };
+      run(fx, fx.ctx.ticks(period!), lift);
+      lift();
+      fx.slot.own['nextAt'] = fx.state.clock.tick + fx.ctx.ticks(period!);
+      const at = fx.state.clock.tick;
+      run(fx, 1);
+      expect(foe.stunUntil - at).toBe(fx.ctx.ticks(Math.min(freezeS * f, most)));
+    }
   });
 });
 
@@ -333,7 +397,7 @@ describe('Blight', () => {
     for (let i = 0; i < most! + 1; i++) near.push(still(fx, 0, -(body + ((reach - body) * (i + 1)) / (most! + 2))));
     run(fx, 1);
     expect(near.every((e) => marks(e).length === 0)).toBe(true);
-    fx.state.rider.hp -= 1;
+    fx.state.stats.hitsTaken += 1;
     run(fx, 1);
     expect(near.filter((e) => marks(e).length > 0).map((e) => e.id)).toEqual(near.slice(0, most).map((e) => e.id));
   });
@@ -376,5 +440,29 @@ describe('the ledger of a line', () => {
     for (const h of sent(fx, 'steel')) sum += h.amount;
     expect(sum).toBeLessThanOrEqual(allowance + Number.EPSILON * allowance);
     expect(sum).toBeGreaterThan(allowance / 2);
+  });
+
+  it('the ticks of a line\'s Bleed are written in its ledger too: no window of them passes the allowance', () => {
+    const [, , bleedBasis] = tuple('mutation_steel_forged_plate');
+    const fx = line('steel', 1);
+    const pw = power(fx.state);
+    const window = settingNumber('mutation_damage_window_s');
+    const allowance = pw.D * shares[0]! * pw.f * window;
+    // More bleeding bodies than the allowance pays for: each one's Bleed alone, by its basis and the status's share.
+    const one = bleedBasis! * pw.P * settingNumber('status_bleed_dps_share');
+    const many = Math.ceil(allowance / window / one) * 2;
+    for (let i = 0; i < many; i++) still(fx, 0, -settingNumber('rider_body_radius_L') / 2);
+    const span = fx.ctx.ticks(window);
+    run(fx, span * 2, rideStraight);
+    const ticks = sent(fx, 'steel');
+    expect(ticks.length).toBeGreaterThan(0);
+    let most = 0;
+    for (const from of ticks) {
+      let sum = 0;
+      for (const h of ticks) if (h.tick >= from.tick && h.tick < from.tick + span) sum += h.amount;
+      most = Math.max(most, sum);
+    }
+    expect(most).toBeLessThanOrEqual(allowance * (1 + Number.EPSILON * ticks.length));
+    expect(most).toBeGreaterThan(allowance / 2);
   });
 });
