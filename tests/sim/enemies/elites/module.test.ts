@@ -1,6 +1,6 @@
 // The sixteen named elites in the real enemies module (src/sim/enemies/index.ts, where the enemies agent wired
-// this hand): each, set down at the far edge of its longest card's range from a rider who stands, plays a
-// card of its own and nothing else. The map measured on main 7d93ec3 that 4 of the 32 cards threw and 16 were
+// this hand): each, set down at the far edge of its longest card's range from a rider who stands, plays its
+// cards and nothing else. The map measured on main 7d93ec3 that 4 of the 32 cards threw and 16 were
 // read as a Rally by a guess; here none throws and every hazard of the body is one of its two cards'.
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
 import { describe, expect, it } from 'vitest';
@@ -37,6 +37,8 @@ describe('the named elites in the real module', () => {
       expect(h.elite, `${h.attack} is the elites' hand's`).toBe(true);
       expect(cards.map((c) => c.name)).toContain(h.attack);
     }
+    // Each of its cards that needs no regular beside it is laid in that time (the rallies: the tests below).
+    for (const c of cards.filter((x) => x.rally === null)) expect(laid.map((h) => h.attack), c.heading).toContain(c.name);
   });
 
   const rallies = all.filter((c) => c.rally !== null);
