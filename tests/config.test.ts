@@ -72,6 +72,12 @@ describe('the config validator', () => {
     expect(r.notChecked.join('\n')).toMatch(/the approved pictures: NOT CHECKED\. This is a sparse clone and 3 of the 3 files/);
     expect(r.notes.join('\n')).not.toMatch(/hashes equal/);
   });
+  it('says which files of the approved folder the manifest does not name, and does not fail on them', () => {
+    const r = validateConfig(real(), env({ approved: { ...allChecked, notInManifest: ['README.md', 'contact-sheet-1.jpg'] } }) as never);
+    expect(r.errors).toEqual([]);
+    expect(r.notes.join('\n')).toMatch(/does not name, so no hash of theirs is checked \(2\): README\.md, contact-sheet-1\.jpg/);
+    expect(r.notes.join('\n')).toMatch(/all 3 hashes equal/);
+  });
   // A manifest that git tracks and a sparse clone did not check out is treated as the pictures are.
   const manifestNotCheckedOut = () => env({ approved: { ...allChecked, manifestFound: false, manifestTracked: true, sparse: true, total: 0, checked: 0 } });
   it('says NOT CHECKED, and is no fault, when the manifest is tracked and not checked out in a sparse clone', () => {

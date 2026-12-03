@@ -179,7 +179,12 @@ export function validateConfig(cfg, env) {
     );
   } else {
     for (const f of a.mismatched) errors.push(`approved picture differs from ${cfg.paths.manifest}: ${f}`);
-    for (const f of a.notInManifest) errors.push(`${cfg.paths.approved} holds a file that ${cfg.paths.manifest} does not name: ${f}`);
+    // The manifest names the approved pictures. The folder also holds its own records (tables, a
+    // README, contact sheets, keys.json) that the manifest does not name: they carry no hash to check,
+    // so they are said, not failed.
+    if (a.notInManifest.length) {
+      notes.push(`files of ${cfg.paths.approved} that ${cfg.paths.manifest} does not name, so no hash of theirs is checked (${a.notInManifest.length}): ${a.notInManifest.join(', ')}`);
+    }
     if (a.missing.length && !a.sparse) {
       for (const f of a.missing) errors.push(`missing approved picture: ${f}`);
     } else if (a.missing.length) {
