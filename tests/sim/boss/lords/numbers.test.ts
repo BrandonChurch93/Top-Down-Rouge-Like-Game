@@ -2,7 +2,7 @@
 // name or by its place in a field (THE SEAM OF THE DATA, numbers.ts), is read again here off its line of
 // game-plan/ENEMIES-lords.md by its own words. No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
-import { attackCard, attackCardsOf } from '../../../../src/data/index';
+import { attackCard, attackCardsOf, levels, lordFightOfLand } from '../../../../src/data/index';
 import { gateHealth, lordHealth, lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
 import { classOf, timesOf } from '../../../../src/sim/boss/lords/cards';
 import { countWord, measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
@@ -112,6 +112,22 @@ describe("Castellan Vane's section, against the plan", () => {
     expect(section.fallback).toBe(words[3]);
     expect(section.signature).toBe(words[4]);
     expect(section.order).toHaveLength(kit.phases);
+  });
+
+  it('a lord resets at a gate where his Fight order says "Reset in the ...", and only there; Vane does, in the gate-side half (l.54)', () => {
+    const lords = levels.filter((l) => l.lord);
+    expect(lords.length).toBeGreaterThan(0);
+    let resetting = 0;
+    for (const l of lords) {
+      const s = lordSection(f.data, l.number);
+      const said = /\bReset in the ([\w-]+ half)\b/.exec(planCard(s.heading)['Fight order']!.text);
+      expect(s.resets, s.name).toBe(said !== null);
+      // The view carries the plan's own words of where (DV19).
+      expect(lordFightOfLand(l.code!).reset, s.name).toBe(said ? said[1] : null);
+      if (said) resetting += 1;
+    }
+    expect(resetting).toBeGreaterThan(0);
+    expect(section.resets).toBe(true);
   });
 
   it('his mount and the land he opens are the ones his Death and reward names', () => {
