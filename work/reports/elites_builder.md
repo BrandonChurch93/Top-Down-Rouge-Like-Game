@@ -87,7 +87,7 @@ None of the four lays nothing: each holds at least one hazard in its tell on eve
 | Chain-Collar Lash, Houndmaster (l.83) | 51 | 1 lane (a capsule), Hit | 1 | 1 |
 
 The two that lay no danger mark are the two whose cards say "No red danger mark" (src/data/attack-cards.json:
-`groundMark.lays` false for both; `noDamage` true for the Rally); neither hurts the rider in this hand. Their
+`groundMark.lays` false and `noDamage` true for both); neither hurts the rider in this hand. Their
 neutral mark is, by an old pick of this hand, a hazard that ends on the tick its tell does (class Graze, raw
 0, `own.harm` false), so what the scene draws for it is the scene's reading of that hazard. The Hounds a
 Kennel Call bears are the module's bodies, and their strikes the module's cards. The Rally's row was
