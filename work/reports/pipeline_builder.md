@@ -2,6 +2,46 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV19, written Dec 3, 2026, 6:05 AM MT
+
+Branch agent/data-views, on a tree that holds main 69ba195c (merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `3a6b00a749e2acc7525eba8f87304ef3dadbdc96b7056e9cdab7e7001886b5df` (DV18: `941f3be4...`). Not pushed before 6:30:28 AM MT (one move of the data set an hour; DV18 was pushed at 5:30:28 AM MT).
+
+The rev is cut in two so that the lead can land either:
+
+- **9cd042eb** (the merge of main; the additive part): StartGap, status_icon_L, views.unlocks, LordFight.reset. data set sha256 `1432b0b4f7b297caa6b2f543db147b90266f56eb4caa1153e716b0d699fdb58c`. Green on its own tree (main 69ba195c).
+- **the head** (9cd042eb plus the sound's keys): green over the tree of trial/t28 001e0d06, which holds SOUND 6 cdd9dcfc. On a tree WITHOUT SOUND 6 (main 69ba195c today) tests/sound/pairing.test.ts is red, 2 tests (MEASURED): main's maker of the sound still makes the old keys and its file lacks the 34 cues. The head lands after SOUND 6 or in one trial with it, never before.
+
+### What it holds
+
+1. `StartGap` (D's ask, 5:39 AM MT): `proseNumber('StartGap')` = 0.25, unit s; game-plan/ENEMIES-behaviours.md l.38, "`StartGap` is 0.25 s between starts of different enemies in the same behaviour"; the plan's own name (code marks); pipeline/views.where.tsv row 113.
+2. `status_icon_L` (the effects' painter's ask by the lead, 5:43 AM MT): `proseNumber('status_icon_L')` = 0.4, unit L; game-plan/BALANCE-feel.md l.161, "| Overhead enemy status icon | 0.40 L (min"; pipeline/views.where.tsv row 114. PICK of the name (the plan gives the row no name in code marks): in the manner of `status_icon_min_pt`, the setting of the same row, and `danger_border_L`, the row above.
+3. `views.unlocks` (G2's long-open ask): what opens each of the 81 rows of the store and the 9 mounts, in parts, by the row's id: `{ table, words, kind, land, level, achievement, lord, starter }`. Read from the cell "Opened by" (GAME-PLAN-catalogue.md, the row's own line in the provenance) by the one row of pipeline/unlocks.where.tsv whose pattern the words bear: `ownedFromStart` "Owned from start" (6 of the store, 4 of them with ", starter"), `start` "Start" (50 of the store, 1 mount), `lord` "First clear <land> level <n>" (8 of the store, 8 mounts; a mount's cell also names the lord, which must be the lord of that land in the levels), `found` "Reveal in <land> level <n>" (8), `achievement` "<achievement>" (9; the id must be a row of the achievements). A cell no row reads, or two rows read, stops the build by name. Beside them `views.unlocks.singles`: the three single purchases with the setting of the charge each gives (`single_revive` → `revive_charges`, `single_extra_reroll` → `extra_reroll_charges`, `single_chest_redraw` → `chest_redraw_charges`; BALANCE.md l.1050, l.1047, l.1049), found by the single's own name after its first word, not by a typed list. Accessors `unlockOf(id)`, `singleCharge(id)`; types `Unlock`, `SingleCharge`. PICK: the five kinds' names are mine (pipeline/unlocks.where.tsv), the patterns are the plan's words.
+   Already served before this rev, for G2: the order of the tabs is `dataTable('store').groups`; an upgrade's kind of value is `unitInValue` of its cell "Per rank"; a found weapon's price is the row's "Price (gold)" with the settings `price_found_weapon_base` and `price_found_weapon_step` (BALANCE.md l.1025).
+4. `LordFight.reset: string | null` (L1's ask, 5:52 AM MT): the plan's own words of the place a lord resets to at a gate, the close of his line "Fight order": "gate-side half" for Castellan Vane (ENEMIES-lords.md l.54), null for the seven whose line says no reset. A line that speaks of a reset in other words, or twice, stops the build. One NEW FIELD on an entry that agents read (asked for by its reader); no field already there changes. PICK of the field's name: `reset`.
+5. The sound's keys (the sound owner's ask of 5:00 AM MT; the head only). NOT additive, at its reader's ask: in src/data/sound-triggers.json 34 of 1,356 cues change their key and nothing else (1,322 the same); 26 trigger rows change their source from `contract3` to `rules:<event>`; the five old names runnerBeat, runnerEscaped, lordWarning, lordRingLocked, bossBeatEnded stay `contract3` (the lead's ruling: old names stay; no line uses them); in src/data/sound-ends.json the 8 lands' music gains the end `ringLocked.lord`. A lord's gate is keyed `<lord>|<phase number it opens>` (counted from views.lordRules.gateShares.order and the phases of views.lordFights), a mutation stage's shot by the stage's id of the table of the mutations, a stopped hazard by its body. Against the sound's own files of SOUND 6/7: 78 of 78 lines of pairing-ahead.json the same, 83 of 83 ends the same.
+
+### MEASURED (this clone, node v20)
+
+- No whole npm test was run: the lead's order of 5:40 AM MT (no whole npm test beside a trial; focused folders over the trial's tree; the trial is the judge).
+- The head's tree: `npm run data` exit 0; settings read 1,228, differ 0, differ between two places of the plan 0; `npm run data:check`: src/data/ equals a fresh build, 99 files; `node --test pipeline/tests/`: 135 pass, 0 fail.
+- The head over trial/t28 001e0d06 (a local branch, never pushed): `npm run data` exit 0 and the same data set sha256; data:check 99 files; `npx vitest run tests/data tests/sound tests/sim/boss`: 124 files, 1,794 passed, 0 failed, 10 skipped, 19 todo; the sound's line "1356 cues by the data's view; 0 ahead of it (78 more of the file the view holds by now)"; `npx tsc --noEmit` 0; `npm run build` 703 files; `npm run hostcheck` PASS.
+- 9cd042eb on its own tree (main 69ba195c): `npm run data` exit 0, pipeline 134 pass, 0 fail; data:check 99 files; `npx vitest run tests/data tests/sound tests/sim/boss`: 93 files, 1,033 passed, 0 failed, 10 skipped, 8 todo; tsc 0. Build and hostcheck were not run on this tree (UNKNOWN there; MEASURED on the head over t28).
+- The head on its own tree (main 69ba195c, no SOUND 6): `npx vitest run tests/data tests/sound`: 32 files, 1 failed (tests/sound/pairing.test.ts, 2 tests), 186 passed. This is the order named above.
+- Additive against DV18 c56a8316 (every entry of every JSON of src/data and its provenance, deep): nothing gone or changed outside sound-triggers.json, sound-ends.json, their provenance and the counts of MANIFEST.json. In the typed modules one line changed: the interface LordFight gained `reset`. No export renamed.
+
+### PICKS (3 names; pipeline/views.where.tsv row 114 with tests/data/start-gap.test.ts, pipeline/unlocks.where.tsv, pipeline/lib/lordfights.mjs)
+
+`status_icon_L`; the five kinds of a lock; the field `reset`.
+
+### The lead's question of 5:52 AM MT: the rider's rear hoof's offset
+
+No line of the plan gives it a number (MEASURED by search of game-plan/). BALANCE-build.md l.149 names "the rear hoof point" without a measure; l.165 (the trail's cadence) gives stamp and tick times and no offset; GAME-PLAN-systems.md l.342 gives the picture's rule "a clear ground lane `0.35 B` to the rear along the foot plane" and "the trail anchor", a rule for the painted mount in B, not a distance behind the rider's place. So it is a PICK row for the manager; until then the rider's stand-in (rider_body_radius_L) stays.
+
+### NOT DONE
+
+- The elites' two finds of 5:33 AM MT (L032/L033 keyed by the heading's name, A059 as `recovery`): built and kept on a local branch; with them the sound's test is red until the sound's maker makes the same keys. The sound's maker goes first, the view follows in the next cut.
+- Numbers only in mark_paint.py; the rules of the lesson showing; the 8 word-valued rows of the appendix; a view of the Overrides; a setting of the warchief's radius (no plan line, the lead's ruling).
+
 ## DV18, written Dec 3, 2026, 5:29 AM MT
 
 Branch agent/data-views, on a tree that holds main 4d7e88cd (T26, the lead's mail of 4:49 AM MT; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `941f3be467fffa9ff29a32a19674b9ed57cdc92f6e0510121d56ef31c1e8ba75` (DV17: 63ca7460...). One move, pushed no sooner than 5:28:04 AM MT (DV17 was pushed 4:28:04 AM MT).
