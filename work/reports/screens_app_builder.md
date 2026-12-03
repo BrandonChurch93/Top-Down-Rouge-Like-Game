@@ -2,6 +2,27 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## RESULTS 2 with main and the Bestiary's unmet body: the second sha for t32. Dec 3, 2026, 10:04 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2 007473e9 with two merges and nothing else: main 261d92f5 (addendum 012 and T30's replays; merged as 25363c01) and G3's f0b0d421 (BESTIARY UNMET, which holds a9b5aaba the Bestiary's page plan and 7b2aa78d `tests/ui/kit_lacking.test.ts`; merged as 6c724b6e). No file of mine changed. Nothing of the data: DV22 0012a75e is NOT in it (the lead's 9:44 AM MT).
+
+### MEASURED on 6c724b6e (this commit adds the report alone)
+
+- `npm test` (whole, `nice -n 15`, alone), 9:47 to 10:03 AM MT: 584 files passed, 0 failed; 8,881 passed, 45 skipped, 14 todo; 936.49 s; exit 0.
+- `npx tsc --noEmit`: exit 0.
+- The quick list (the six folders, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`) in one run: 159 files passed, 0 failed; 1,970 passed, 4 skipped; 114.37 s; exit 0.
+- `npm run build`: exit 0; dist/ 2,894 files, 71,073,898 bytes.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,724,606 bytes; 144 the build's own; 0 missing; 0 differ.
+- NOT measured on it: page-check (run on 0aa0b848: 64 PASS, 0 FAIL), the contrast pairs.
+
+### NOT in it, for t33
+
+- G3's ca24f550e (the Bestiary's wide tile on the upright phone; handed 9:54 AM MT while the whole run of this tree stood): a whole run over it ends after 10:15 AM MT.
+- G2's 3dcd06c65 (the seal's row, the Store's forms: 180 files and 24 changed of Main to carry, and the Store's row of `src/app/roads.ts`).
+- R58; addendum 012's rules 9 and 4 (on a local branch over DV22, pushed after T32 lands); `flip` read by no file of src/ui (O539).
+- Q8's find of 10:04 AM MT (a picture in a clipped window squeezed, `cut` of compose.ts): STATED from the code, not seen on a still: DEAD 1 (1b5b0b92, in 007473e9 and here) already has a part of the kit cut by a window keep its box and carry the part in sight as `clip`, which paint.ts masks (G3's 29e285fb); Q8 measured a tree without it. A test that holds the page frame's drawn source rect is owed.
+
 ## RESULTS 2 (holds CARRY 4, DEAD 1, ROOM 1): the screens' whole line for t32, one sha. Dec 3, 2026, 9:43 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its parent 0aa0b848 is the tree every MEASURED line below was run on unless it says another; this commit changes `work/reports/screens_app_builder.md` alone. It holds main d2f4fe5b (T30 LANDED, merged 9:16 AM MT as 9a572acc), G2's 37de6ebdc (HOST ROOT 2 1cbc62c8 and its Upgrades mend) and G3's 29e285fb (862ef708 and its report). G3's later 7b2aa78d (one test, `tests/ui/kit_lacking.test.ts`, and its report) is NOT in it.
