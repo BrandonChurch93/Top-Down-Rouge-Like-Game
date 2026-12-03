@@ -21,7 +21,7 @@ Branch `agent/packs`, on main 5ab2c5e (merged, never rebased). New files only, i
   setting named (`build/build.mjs`: `--packs on|off --out <dir>`, writes `<dir>/modules.json`), the proof
   page (`proof/packs.html`, `proof/main.ts`).
 - Tests: `tests/packs/bind.test.ts`, `states.test.ts`, `rules.test.ts`, `off-build.test.ts`,
-  `tests/doorways/phone.test.ts`. The 29 names of game-plan/PACKS.md section 12 (l.326 to l.356) each stand
+  `tests/doorways/phone.test.ts`. The 29 names of game-plan/PACKS.md section 12 (l.328 to l.356) each stand
   as a whole word in exactly one test title (MEASURED by a search of the titles).
 
 ### MEASURED
@@ -57,7 +57,8 @@ The plan says the test "fails on one hit" (PACKS.md l.68). Every other part of t
 list names no module of `src/packs/` and no plugin, the lock file and package.json name no plugin, the
 setting is read nowhere but the build's own settings, Main's layouts hold three doors, no layout holds the
 door's or the row's key, the doorway answers that no store is there, and the output names no outside address.
-I mailed /root/pipeline_builder at about 12:35 AM MT; no answer has reached me.
+I mailed /root/pipeline_builder earlier in this wave (the time was not read from the clock); no answer has
+reached me.
 
 ### PICKS (each with its plan line)
 
