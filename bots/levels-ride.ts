@@ -51,19 +51,11 @@ export const LEVELS_RIDER: LevelsRider = TEST_RIDER;
 export const planRiderOf = (rider: LevelsRider): RiderName => (rider === TEST_RIDER ? TEST_RIDER_AS : rider);
 
 /**
- * How the ride keeps the test rider alive. His start says `keptAlive` (CONTRACT 3, src/sim/contract/types.ts
- * l.118, RunStart.keptAlive: the rule is the rider module's, the health never falls under 1), and until the
- * rider module reads that field the ride also sets his health to his whole health before every step.
- * PICK (the lead's mail of Dec 3, 2026, 1:28 AM MT, orders the kept-alive rider; src/sim/contract/README.md,
- * "What each owner fills", gives `RunStart.keptAlive` to the rider module, and no file of src/sim/rider/
- * reads it on main 4d7e88cd): the stand-in below writes the knight's health from outside the modules. A hit
- * still lands, is counted and is heard; a single hit of his whole health or more still kills him, and the
- * line then names that end. Such a ride is no run a replay can play again, so the ride of the levels records
- * none. To undo, when the rider module keeps him: this function and its one call.
+ * How the test rider is kept alive: his start says `keptAlive` (CONTRACT 3, R11, src/sim/contract/types.ts,
+ * RunStart.keptAlive), and the rule is the rider module's (src/sim/rider/index.ts, KEPT_ALIVE_HP: a hit lands,
+ * is counted and is sent as it is, and his health does not fall under that floor by it). The ride writes no
+ * health from outside the modules.
  */
-export function keepAlive(state: { rider: { hp: number; maxHp: number } }): void {
-  if (state.rider.hp > 0 && state.rider.hp < state.rider.maxHp) state.rider.hp = state.rider.maxHp;
-}
 
 /** The end of a level that is its own (EndRoute of the contract): every other end is named in the level's line. */
 export const OWN_END: EndRoute = 'clear';
@@ -402,7 +394,6 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
         return made.state;
       },
       step(inputs) {
-        if (kept) keepAlive(made.state);
         const out = made.step(inputs);
         for (const event of out.events) {
           ride.events[event.type] = (ride.events[event.type] ?? 0) + 1;
@@ -658,7 +649,7 @@ export interface LevelsTableInput {
 /** The words of the table's head on its rider. */
 function riderWords(rider: LevelsRider): string {
   if (rider !== TEST_RIDER) return `the rider \`${rider}\` of game-plan/BALANCE.md, section 1`;
-  return `the TEST RIDER \`${TEST_RIDER}\`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider \`${TEST_RIDER_AS}\` of game-plan/BALANCE.md, section 1, and the ride sets his health to his whole health before every step (bots/levels-ride.ts, keepAlive: a stand-in until the contract holds a run option for it), so that a level is ridden to its own end`;
+  return `the TEST RIDER \`${TEST_RIDER}\`: no rider of the plan and never a rider of M5's table (bots/command.ts refuses his name). He starts and thinks as the rider \`${TEST_RIDER_AS}\` of game-plan/BALANCE.md, section 1, and his start says \`keptAlive\` (the contract's RunStart.keptAlive: the rider module lets no hit take his health under its floor), so that a level is ridden to its own end`;
 }
 
 /** The table of the ride of the levels, as text with bars. */

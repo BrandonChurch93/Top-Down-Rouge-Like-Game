@@ -3,6 +3,31 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## ON T29 (Dec 3, 2026, 7:44 AM MT), branch agent/riders: main 7fcf9876 merged, the stand-in gone
+
+The lead's mails of 7:30 and 7:37 AM: T29 landed (main 7fcf9876, data 941f3be4, DV18); merge it; do not ride
+main; ride once on trial/t30 when its sha is mailed, the levels after the gate's ride and BUILD-25's lines.
+
+- The merge is 35eb55b1e (no conflict, the trailer on it). No file of bots/, tests/bots/ or replays/ moved by
+  it. MEASURED on it: `npx tsc --noEmit` exit 0; tests/bots with tests/engine-math.test.ts and
+  tests/no-clock.test.ts: 14 files, 180 passed.
+- The code moved onto it: the rider module reads `RunStart.keptAlive` now (src/sim/rider/index.ts l.1170,
+  KEPT_ALIVE_HP), so the stand-in `keepAlive` of bots/levels-ride.ts, its one call and its test are gone, and
+  one PICK with them (bots/levels-ride.ts holds 6 now); the table's heading and bots/README.md say the rule
+  as it is. The double of tests/bots/levels.test.ts keeps the contract's rule itself, as the rider module
+  does. MEASURED: `node bots/levels.mjs --levels LA1.1,LA1.3,LA3.7 --out ...` on the merge with the stand-in
+  gone: exit 0, 12 of 12 rides clear, 0 throw, 138.0 s (a part's ride: it writes levels-part.json, not the
+  gate's record).
+- The committed tables (bots/out/LA1.1.md, bots/out/levels.md) and the three replays are still those of T28's
+  rules and data 63ca7460: they are made again on trial/t30, as ordered. STATED: `npm run replay` on this tree
+  would refuse them by the data's hash; not run. The heading of the committed levels' table names the
+  stand-in, which is true of the ride it prints.
+- Mailed to J by the lead's order (low; I wrote 7:44 AM on it without reading the clock: the clock read
+  7:42 AM when it went): the fights met and not killed in levels that clear are the level's Runner and no
+  other fight, 24 levels in at least one window, 18 in the wide one (read from the record of the ride,
+  out/work/bots/levels.json, and data 63ca7460's src/data/levels.json). The line "LEVELS T28" below says 7:30
+  AM in its heading; the clock read 7:26 AM when it was committed.
+
 ## LEVELS T28 (Dec 3, 2026, 7:30 AM MT), branch agent/riders
 
 The ride of the 80 levels on T28's rules. MEASURED in the scratch worktree of trial/t28 (detached 7b30eec72,

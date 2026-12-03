@@ -13,7 +13,7 @@ import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
 import {
   CAP_KINDS, EVENT_FORM, FAMILY_COMPUTER, FAMILY_IPAD, FIGHT_KINDS, LEVELS_RECORD, LEVELS_RIDER, LEVELS_RIDERS, LEVELS_TABLE, NOT_BUILT, NO_ELITE_TIMES, OWN_END, TEST_RIDER, TEST_RIDER_AS,
-  capLines, capRowOfFamily, cueReach, everyLevel, fightKind, keepAlive, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
+  capLines, capRowOfFamily, cueReach, everyLevel, fightKind, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
   gatherRides, levelsCommand, levelsPlan, levelsRecordOf, levelsResult, levelRide, levelRides, levelsSetup, rideWindows, thrownAt,
   cueSums, soundRecordFresh, soundRecordOf, soundSaid,
 } from '../../bots/levels-ride';
@@ -65,8 +65,11 @@ const script = (more: Partial<DoubleScript> = {}): DoubleScript => ({
     if (t === 1) send({ type: 'ringLocked', tick: t, fight: 0 });
     if (t === 2) send({ type: 'bossKilled', tick: t, fight: 0, card: 'c', last: false });
     if (t === 1 || t === 2) send({ type: 'eliteArrived', tick: t, id: 3, body: 'b', slot: 0 });
-    // A hit each tick that would kill a rider no one keeps alive within the run.
-    state.rider.hp -= state.rider.maxHp / (TICKS / 2);
+    // A hit each tick that would kill a rider no one keeps alive within the run. The double keeps the
+    // contract's rule of RunStart.keptAlive as the rider module does: such a hit takes no health under the floor.
+    const hit = state.rider.maxHp / (TICKS / 2);
+    const floor = state.meta.start.keptAlive === true ? Math.min(state.rider.hp, hit) : 0;
+    state.rider.hp = Math.max(floor, state.rider.hp - hit);
     if (state.rider.hp <= 0) throw new Error('the made-up knight is dead');
     if (t % hz === 0) send({ type: 'enemyKilled', tick: t, id: 1, body: 'b', form: 'regular', weapon: null, credit: true, pos: { x: 0, y: 0 } });
   },
@@ -118,15 +121,6 @@ describe('the words of the ride of the levels', () => {
     for (const name of RIDER_NAMES) expect(planRiderOf(name)).toBe(name);
     expect(() => parseArgs(['--rider', TEST_RIDER])).toThrow(/--rider takes/);
     expect(parseLevelsArgs(['--rider', TEST_RIDER]).rider).toBe(TEST_RIDER);
-  });
-
-  it('keeps a living knight whole and leaves a dead one dead', () => {
-    const hurt = { rider: { hp: 1, maxHp: 3 } };
-    keepAlive(hurt);
-    expect(hurt.rider.hp).toBe(hurt.rider.maxHp);
-    const dead = { rider: { hp: 0, maxHp: 3 } };
-    keepAlive(dead);
-    expect(dead.rider.hp).toBe(0);
   });
 
   it('reads the levels, a land, the windows, the rider, the seeds and the file, and refuses a word it does not know', () => {

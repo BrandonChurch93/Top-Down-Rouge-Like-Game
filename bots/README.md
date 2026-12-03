@@ -38,7 +38,7 @@ node bots/levels.mjs [--levels A,B | --land N] [--windows a,b] [--rider none|exp
 ```
 
 - With no word it rides every level of the data in every window of `config/showcase.json` on one seed, by the test rider `kept-alive`, as many commands side by side as the machine has cores, and writes the committed table `bots/out/levels.md` and the record the gate reads, `out/work/bots/levels.json`. A ride of a part writes `levels-part.json` and no committed table.
-- The test rider starts and thinks as the all-upgrades rider, and the ride sets his health whole before every step. He is no rider of the plan: the command of M5's table (`run.mjs`, `parseArgs`) refuses his name.
+- The test rider starts and thinks as the all-upgrades rider, and his start says `keptAlive` (the contract's RunStart.keptAlive): the rider module lets no hit take his health under its floor, and the ride writes no health itself. He is no rider of the plan: the command of M5's table (`run.mjs`, `parseArgs`) refuses his name.
 - One line a level: the level, the seed, the end (the level's own, another end by name, or `not built` with what throws, its file and line and whose it is), the ticks, the waves, elites, giants, boss and lord met, the throws, the sound events fired.
 - Under the lines: the throws by their place, the six caps beside the highest count seen (M6), the count of every sound cue with the cues never reached and the cues the list does not name (M10), and the count of every event of the rules.
 - Exit 0 only when every level reached its own end in every ride and no cue fired outside the list.
