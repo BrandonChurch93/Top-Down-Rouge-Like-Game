@@ -51,3 +51,6 @@ export function saveBCode(): CodeFacts {
   const { source: _source, ...facts } = accounts.save_b_code;
   return structuredClone(facts);
 }
+
+/** The lessons a new account has seen (game-plan/SCREENS-run.md, Screen 15: each once): none. */
+export const newAccountLessons = (): string[] => [...accounts.new_account.lessons_seen];
