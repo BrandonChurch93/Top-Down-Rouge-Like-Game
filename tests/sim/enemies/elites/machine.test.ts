@@ -92,6 +92,31 @@ describe('the elites\' hand', () => {
     expect(bed.keys().st).toBe('strike');
   });
 
+  it('no card begins while a thing its last cast laid is in play (l.144, l.287, l.342)', () => {
+    const heading = 'Sunburst Split-Orb, Sun-Priestess';
+    const n = num(heading);
+    const bed = makeEliteBed('Sun-Priestess');
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    // To the end of the card: the split pair is still to fly.
+    // A bound of the test, not of the game: the card and its rays are over well inside its cooldown.
+    const most = bed.cards[at]!.cooldown;
+    let ticks = 0;
+    for (; ticks < most && bed.bag().card >= 0; ticks++) bed.step();
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.hazards().length + bed.bag().later.length).toBeGreaterThan(0);
+    // Were the cooldown over, the card would still wait for its rays, and begin on the tick the last is spent.
+    let waited = 0;
+    for (; ticks < most && bed.bag().card < 0; ticks++) {
+      bed.bag().cds[at] = 0;
+      bed.step();
+      if (bed.bag().card < 0) waited += 1;
+      else expect(bed.hazards().filter((h) => h.own['g'] === bed.cards[at]!.acts[0]!.marks[1]!.group).length).toBe(0);
+    }
+    expect(bed.bag().card).toBe(at);
+    expect(waited).toBeGreaterThan(0);
+  });
+
   it('a body that leaves in its tell spends its marks, drops the attack and keeps what is left of each cooldown', () => {
     const heading = 'Judgement Halberd-Cross, Judicator of the Gate';
     const n = num(heading);
@@ -123,13 +148,20 @@ describe('the elites\' hand', () => {
     expect(bed.bag().left.length).toBe(0);
   });
 
-  it('a solid cuts a rush: the body stops there and the lane past it never hurts', () => {
+  it('a solid: no rush begins into it, and one that rises after the lock stops the body there; the lane past it never hurts', () => {
     const heading = 'Acid Stampede, Bile-Belly Troll';
     const n = num(heading);
     const bed = makeEliteBed('Bile-Belly Troll');
     bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    // No rush begins into a solid ("with clear straight lane", l.174) ...
     bed.wall = half(n('reach_L'));
+    bed.step();
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.hazards().length).toBe(0);
+    // ... and a solid that rises after the lane is locked halts the body there (l.177).
+    bed.wall = null;
     const at = start(bed, heading);
+    bed.wall = half(n('reach_L'));
     const far = { x: n('reach_L'), y: 0 };
     let hurtFar = false;
     let hurtNear = false;
@@ -143,6 +175,45 @@ describe('the elites\' hand', () => {
     // The strike keeps its time and the recovery follows it: a cut rush is no shorter card.
     expect(seen.stages['strike']).toBe(bed.cards[at]!.acts[0]!.strike);
     expect(seen.stages['recover']).toBe(bed.cards[at]!.recovery);
+  });
+
+  it('a root in a rush halts the body where it stands, clears the lane and ends the card into its recovery (l.20)', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const n = num(heading);
+    const bed = makeEliteBed('Alpha Dire Wolf');
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    const card = bed.cards[at]!;
+    // Into the first lunge by half its strike, then the root.
+    const into = Math.floor(card.acts[0]!.strike / 2);
+    bed.step(card.acts[0]!.tell + into);
+    expect(bed.keys().st).toBe('strike');
+    const stood = bed.e.pos.x;
+    expect(stood).toBeGreaterThan(0);
+    expect(stood).toBeLessThan(n('reach_L'));
+    bed.e.status['rootUntil'] = bed.state.clock.tick + card.recovery;
+    const rooted = bed.state.clock.tick + 1;
+    // The lane is cleared on the tick the root is met: no hazard of the body's is in play from then on (a spent
+    // one is dropped by the module at the tick's end).
+    const seen = runOut(bed, at, () => expect(bed.hazards().filter((h) => h.phase !== 'spent').length).toBe(0));
+    expect(bed.e.pos.x).toBe(stood);
+    // One lunge only, and the whole recovery from the tick the root was met.
+    expect(seen.laid.map((l) => l.form)).toEqual(['rush']);
+    expect(seen.end).toBe(rooted + card.recovery);
+  });
+
+  it('a linked lunge whose new lane is not clear is not begun: the chain ends early into the full recovery (l.108)', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const n = num(heading);
+    const bed = makeEliteBed('Alpha Dire Wolf');
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    // A solid stands half a lane past the first lunge's stop: the rider is still in range, the lane is not clear.
+    bed.wall = n('reach_L') + half(n('reach_L'));
+    const seen = runOut(bed, at);
+    expect(seen.laid.map((l) => l.form)).toEqual(['rush']);
+    expect(bed.e.pos.x).toBeCloseTo(n('reach_L'));
+    expect(seen.end - seen.laid[0]!.endAt).toBe(bed.ctx.ticks(n('pivot_s')) + bed.ctx.ticks(n('recovery_s')));
   });
 
   it('a summoner raises no more than its live cap: with the cap full its call does not begin', () => {

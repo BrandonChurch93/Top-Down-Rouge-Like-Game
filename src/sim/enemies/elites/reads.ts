@@ -1,4 +1,4 @@
-// The reads of the sixteen named elites' 32 attack cards (game-plan/ENEMIES-elites.md l.32 to l.560): every
+// The reads of the sixteen named elites' 32 attack cards (game-plan/ENEMIES-elites.md l.32 to l.558): every
 // number a card of this folder plays, one line a read, none typed. A card asks `eliteNumber(heading, key)`.
 //
 // How a key is read, in this order:
