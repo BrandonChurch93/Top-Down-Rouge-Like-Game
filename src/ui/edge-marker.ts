@@ -5,9 +5,10 @@
 // rectangle pins its marker cleanly along that border." The two numbers are the data's views; the strip is
 // the view's own hudTop (src/ui/hud-top.ts sends it). The form is the composed marker's, `boss edge marker,
 // right` of boss_warning (a dark backing with the guide arrow): no new form. Pure: no Pixi, no page.
+import { cos, sin, TAU } from '../core/math';
 import { proseNumber } from '../data/index';
 import { enemyById } from '../sim/contract/index';
-import type { State } from '../sim/contract/index';
+import type { Hazard, State } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { designBox } from './window-rule';
 import type { WindowLayout } from './window-rule';
@@ -28,15 +29,16 @@ export interface SafeRect { left: number; right: number; top: number; bottom: nu
  * The HUD-safe rectangle of the view, in L of the ground.
  * PICK (BALANCE-feel.md l.405 does not say what a zoom does to the insets): the strip is the window's at 1.00x
  * times the zoom that stands, as it covers that much ground; the two insets are L of the ground.
+ * `stripL` is the strip in L at 1.00x: the view's own hudTop (the boss's block), or the row alone, which the app knows of.
  */
-export function hudSafe(view: State['view']): SafeRect {
+export function hudSafe(view: State['view'], stripL: number = view.base.hudTop): SafeRect {
   const side = proseNumber('edge_marker_inset_sides_bottom_L');
   const below = proseNumber('edge_marker_inset_below_top_hud_L');
   const HALF = 2; // the centre of a rectangle: half its side
   return {
     left: view.x - view.w / HALF + side,
     right: view.x + view.w / HALF - side,
-    top: view.y - view.h / HALF + view.base.hudTop * view.zoom + below,
+    top: view.y - view.h / HALF + stripL * view.zoom + below,
     bottom: view.y + view.h / HALF - side,
   };
 }
@@ -49,19 +51,16 @@ export function pinOnBorder(safe: SafeRect, p: { x: number; y: number }): { x: n
   return { x: Math.min(safe.right, Math.max(safe.left, p.x)), y: Math.min(safe.bottom, Math.max(safe.top, p.y)), side: far[0] };
 }
 
+type Pinned = { x: number; y: number; side: Side };
+const SIDES = Object.keys(TURNS).length;
+const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
+
 /**
- * The marker of the boss that stands, as an element to lay over the HUD, or null when its centre is inside the
- * HUD-safe rectangle (or no boss stands). The marker keeps the composed size and stands inside the rectangle
- * with its outer side on the border, as the composed marker of the right side stands at the design box's edge.
+ * The composed marker laid at a pinned place of the border: it keeps the composed size and stands inside the
+ * rectangle with its outer side on the border, as the composed marker of the right side stands at the design
+ * box's edge; its guide arrow is turned to `pointing` by quarter turns. `keep` names the parts that stay.
  */
-export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout): LayoutElement | null {
-  if (state.boss === null || state.boss.stage !== 'fight') return null;
-  const body = enemyById(state, state.boss.enemyId);
-  if (body === undefined || body.gone) return null;
-  const view = state.view;
-  const safe = hudSafe(view);
-  const pin = pinOnBorder(safe, body.pos);
-  if (pin === null) return null;
+function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, view: State['view'], lay: WindowLayout, keep: (child: LayoutElement) => boolean): LayoutElement {
   const HALF = 2;
   const [, , w, h] = (form.box ?? [0, 0, 0, 0]) as [number, number, number, number];
   // Ground to window: the view's rectangle fills the window.
@@ -73,20 +72,143 @@ export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout)
   const top = pin.side === 'top' ? py : pin.side === 'bottom' ? py - h * k : py - (h * k) / HALF;
   const design = designBox(lay.family);
   const marker = structuredClone(form);
-  marker.name = `${FORM}, ${pin.side}`;
+  marker.name = name;
   marker.hidden = false;
   marker.pin = 'top_left';
   marker.box = [design.x + (left - lay.safe.x) / k, design.y + (top - lay.safe.y) / k, w, h];
+  marker.children = (marker.children ?? []).filter(keep);
   // The arrow: the composed one points right and stands toward the right side; each side is a quarter turn on.
-  const turns = (TURNS[pin.side] - TURNS.right + Object.keys(TURNS).length) % Object.keys(TURNS).length;
-  for (const child of marker.children ?? []) {
-    if (child.icon === undefined) continue;
+  const turns = (TURNS[pointing] - TURNS.right + SIDES) % SIDES;
+  for (const child of marker.children) {
     const [cx, cy, cw, ch] = (child.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     let dx = cx + cw / HALF - w / HALF;
     let dy = cy + ch / HALF - h / HALF;
     for (let i = 0; i < turns; i++) [dx, dy] = [-dy, dx];
     child.box = [w / HALF + dx - cw / HALF, h / HALF + dy - ch / HALF, cw, ch];
-    child.rotate = ((child.rotate ?? 0) + turns * QUARTER) % (Object.keys(TURNS).length * QUARTER);
+    // Every part goes round the middle with the side (the composed marker of the top, hud/hud_guide_arrows_off,
+    // stands so); the arrow alone is turned.
+    if (child.icon !== undefined) child.rotate = ((child.rotate ?? 0) + turns * QUARTER) % (SIDES * QUARTER);
   }
   return marker;
+}
+
+/**
+ * The marker of the boss that stands, as an element to lay over the HUD, or null when its centre is inside the
+ * HUD-safe rectangle (or no boss stands). `barShare` is the top row with the boss's bar as a share of the
+ * window's height (src/ui/hud-top.ts): while a bar shows, the marker at the top border stands below the bar
+ * (the lead's ruling of Dec 2, 8:57 PM MT: "the app's own knowledge; the rules read only the row").
+ */
+export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout, barShare?: number): LayoutElement | null {
+  if (state.boss === null || state.boss.stage !== 'fight') return null;
+  const body = enemyById(state, state.boss.enemyId);
+  if (body === undefined || body.gone) return null;
+  const view = state.view;
+  const pin = pinOnBorder(bossSafe(view, barShare), body.pos);
+  if (pin === null) return null;
+  return place(form, `${FORM}, ${pin.side}`, pin, pin.side, view, lay, () => true);
+}
+/** The HUD-safe rectangle the boss's marker is pinned on: the view's own strip (the boss's block), or another share when one is given. */
+export const bossSafe = (view: State['view'], barShare?: number): SafeRect => hudSafe(view, barShare === undefined ? view.base.hudTop : barShare * view.base.h);
+
+// The attack-entry chevrons of an event's warning (game-plan/BALANCE-feel.md l.105, l.127: "attack-entry
+// chevrons at the HUD-safe edge where any off-screen telegraphed lane enters the screen"). The manager's ruling
+// of Dec 2, 8:44 PM MT on the ring: "for the 2.0 s the border carries the same attack-entry chevron the
+// stampede's lane has, along the bearings the ring comes from, and is bare over the gap's bearing; the screen
+// reads it from the mark as it stands in the state (director l.198, its `gapDir` and `gapL`). No new form."
+// The marks are the director's hazards in their tell (src/sim/director/index.ts, markEvent): `own.event` is
+// 'stampede' with `own.dir` (radians, the way the lane runs) on a capsule from its entry end to its far end, or
+// 'ring' with `own.gapDir` (radians, the bearing of the gap from the ring's centre), `own.gapL` (L, the gap's
+// width) and `own.landR` (L, the radius the ring lands at) on a ring round the rider. They stand for the
+// warning and no longer, so nothing here counts time.
+// PICK (BALANCE-feel.md l.127 names the chevron and no form; no composed file holds one): the chevron is the
+// composed marker's guide arrow on its backing, without the boss's mark, pointing the way the attack comes in.
+export const CHEVRON = 'attack-entry chevron';
+/** The composed file whose marker gives the chevron's form when no fight's warning stands. */
+export const CHEVRON_SOURCE = { id: 'boss_warning', moment: 'warning_giant' } as const;
+const EVENTS: readonly unknown[] = ['stampede', 'ring'];
+/** True when an event's mark that carries chevrons stands in the state. */
+export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && EVENTS.includes(h.own['event']));
+const CHEVRON_PARTS = /backing|arrow/;
+const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
+
+/** Where the way from `a` to `b` first comes into the rectangle, and through which side; null when it never does or begins inside. */
+export function entryOf(safe: SafeRect, a: { x: number; y: number }, b: { x: number; y: number }): Pinned | null {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  let t = 0;
+  let side: Side | null = null;
+  const walls: [Side, number, number][] = [['left', dx, safe.left - a.x], ['right', -dx, a.x - safe.right], ['top', dy, safe.top - a.y], ['bottom', -dy, a.y - safe.bottom]];
+  let end = 1;
+  for (const [name, speed, gap] of walls) {
+    // `gap` is how far outside this wall the way begins; `speed` is how fast it closes on it.
+    if (speed === 0) { if (gap > 0) return null; continue; }
+    const at = gap / speed;
+    if (speed > 0) { if (at > t) { t = at; side = name; } } else if (at < end) end = at;
+  }
+  if (side === null || t > end) return null;
+  return { x: Math.min(safe.right, Math.max(safe.left, a.x + dx * t)), y: Math.min(safe.bottom, Math.max(safe.top, a.y + dy * t)), side };
+}
+
+/** Where a ray from a point inside the rectangle, at a bearing, leaves it. */
+function exitOf(safe: SafeRect, from: { x: number; y: number }, bearing: number): Pinned {
+  const ux = cos(bearing);
+  const uy = sin(bearing);
+  const reach = (safe.right - safe.left) + (safe.bottom - safe.top);
+  // Walked backwards, the way in from beyond the border is the way out of the ray.
+  const back = entryOf(safe, { x: from.x + ux * reach, y: from.y + uy * reach }, from);
+  return back ?? { x: from.x, y: from.y, side: 'top' };
+}
+
+/**
+ * The bearings a ring's mark is shown at: the circle is cut in steps as wide as the gap is at the landing
+ * radius, counted from the gap's bearing; the gap's own step is bare.
+ * PICK (the ruling says "along the bearings the ring comes from" and no count): one bearing for each width of
+ * the gap round the ring at the radius it lands at; entryChevrons then leaves out those whose place on the
+ * border lies in the open lane.
+ */
+export function ringBearings(gapDir: number, gapL: number, landR: number): number[] {
+  if (!(gapL > 0) || !(landR > 0)) return [];
+  const steps = Math.floor(TAU / (gapL / landR));
+  const out: number[] = [];
+  for (let k = 1; k < steps; k++) out.push(gapDir + (TAU * k) / steps);
+  return out;
+}
+
+const num = (h: Hazard, key: string): number | null => (typeof h.own[key] === 'number' ? (h.own[key] as number) : null);
+
+/** The chevrons of the event marks that stand in the state, as elements to lay over the HUD. */
+export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
+  const view = state.view;
+  // The border is laid from the HUD as it stands on the screen: the row's share is given in the field, where no
+  // boss's block stands; with none given it is the view's own strip (the boss's block).
+  const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
+  const out: LayoutElement[] = [];
+  const add = (pin: Pinned): void => { out.push(place(form, `${CHEVRON}, ${pin.side}`, pin, OPPOSITE[pin.side], view, lay, isChevronPart)); };
+  for (const h of state.hazards) {
+    if (h.phase !== 'tell') continue;
+    const event = h.own['event'];
+    if (event === 'stampede' && h.shape.kind === 'capsule') {
+      const pin = entryOf(safe, { x: h.shape.x0, y: h.shape.y0 }, { x: h.shape.x1, y: h.shape.y1 });
+      if (pin !== null) add(pin);
+    } else if (event === 'ring' && h.shape.kind === 'ring') {
+      const gapDir = num(h, 'gapDir');
+      const gapL = num(h, 'gapL');
+      const landR = num(h, 'landR');
+      if (gapDir === null || gapL === null || landR === null) continue;
+      const from = { x: Math.min(safe.right, Math.max(safe.left, h.shape.x)), y: Math.min(safe.bottom, Math.max(safe.top, h.shape.y)) };
+      // Bare over the gap: the open lane is the strip gapL wide from the ring's centre along gapDir (D's mail of
+      // Dec 2, 8:58 PM MT: "gapL / 2 to each side of that ray"); no chevron's place on the border lies in it.
+      const ux = cos(gapDir);
+      const uy = sin(gapDir);
+      const HALF = 2;
+      for (const bearing of ringBearings(gapDir, gapL, landR)) {
+        const pin = exitOf(safe, from, bearing);
+        const along = (pin.x - h.shape.x) * ux + (pin.y - h.shape.y) * uy;
+        const across = (pin.y - h.shape.y) * ux - (pin.x - h.shape.x) * uy;
+        if (along > 0 && Math.abs(across) < gapL / HALF) continue;
+        add(pin);
+      }
+    }
+  }
+  return out;
 }

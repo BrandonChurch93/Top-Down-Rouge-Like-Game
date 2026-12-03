@@ -2,13 +2,17 @@
 // at the level's clear the empty bar with the name of the level's last fight. See src/ui/bind.ts for a
 // binder's shape; what the two boss screens share is in ./boss_warning.
 import { enemyById } from '../../sim/contract/index';
-import { bindHud, named, setVars, share } from '../bind';
+import { bindHud, byKey, named, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import { bossName, fightOf, hudKeys } from './boss_warning';
 
 export const screens = ['boss_bar'] as const;
 
 export const bind: Binder = (elements, { state }) => {
+  // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
+  // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
+  // top would sit on the plate's top edge. The fixed moment's sample is set the same.
+  for (const el of byKey(elements, 'run.boss.bar_name')) el.valign = 'middle';
   if (state === null) return;
   hudKeys(elements);
   bindHud(elements, state);

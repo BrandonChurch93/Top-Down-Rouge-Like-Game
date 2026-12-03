@@ -6,14 +6,15 @@
 // The scene's own memory is small and moves only in tick(): marks whose life began at an event (a damage
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
+import { hashUnit } from '../../core/rng';
 import { ZOOM_NONE, enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
-  pickupLook, pickupSize, propLook, riderRadius, warningLook,
+  pickupLook, pickupSize, propLook, riderRadius, ringZoomGoal, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { EFFECT_CAP, LIFE_S, RATIO, healthBarTop } from './standin-style';
+import { EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -62,6 +63,18 @@ export interface Camera {
   h: number;
 }
 
+/** The shake of the last list: what the picture is moved by, in L, and rolled by, in radians, about its centre. */
+export interface Shake {
+  x: number;
+  y: number;
+  roll: number;
+  /** The most it moves at this picture, in L: 0 when nothing shakes. */
+  amplitudeL: number;
+}
+
+/** A number from -1 to 1 that is a pure function of a tick and a stream: the shake's noise. */
+const noise = (tick: number, stream: number): number => hashUnit(tick, stream) * 2 - 1;
+
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
 
@@ -71,6 +84,8 @@ const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 export class SceneModel {
   /** The camera of the last list. */
   readonly camera: Camera = { x: 0, y: 0, w: 0, h: 0 };
+  /** The shake of the last list: apart from the camera, which stays the rules' view. */
+  readonly shake: Shake = { x: 0, y: 0, roll: 0, amplitudeL: 0 };
 
   private effects: Effect[] = [];
   private nextEffectId = 1;
@@ -81,6 +96,20 @@ export class SceneModel {
   private riderFlashUntil = 0;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
+  /** The hazards seen live: one that turns live is new to it. */
+  private readonly hazardLive = new Set<number>();
+
+  /**
+   * The shake (game-plan/BALANCE-feel.md l.177). Its strength is the trauma, a share of the ceiling, at the
+   * last tick and at the one before. PICK (the line says "exponential decay `camera_shake_decay_s = 0.22 s`"
+   * and not what the length measures): each tick the trauma loses one part in the decay's ticks, so over the
+   * decay's length it falls to about 0.36 of itself; under the tolerance of standin-style.ts it has ended.
+   * By plain arithmetic and no exponent of the machine, so every machine gives the same picture.
+   */
+  private readonly shakeBy = shakeNumbers();
+  private readonly shakeKeeps = 1 - 1 / ticksOf(this.shakeBy.decayS);
+  private traumaNow = 0;
+  private traumaBefore = 0;
 
   /** The last locked ring of a boss seen, and the tick its boss died (-1 while it lives): the band's fade. */
   private ringSeen: { id: number; x: number; y: number; r: number } | null = null;
@@ -92,6 +121,8 @@ export class SceneModel {
   private reduceMotion = false;
   private zoomShown = ZOOM_NONE;
   private easing: 'none' | 'out' | 'back' = 'none';
+  /** In the ease out: whether the whole ring fits the window at the zoom the ease goes to. */
+  private goalFits = false;
   private readonly wallRises = ticksOf(arenaWallRisesS());
   private readonly bandFades = ticksOf(arenaBandFadesS());
 
@@ -123,7 +154,11 @@ export class SceneModel {
     this.viewBefore = null;
     this.zoomShown = ZOOM_NONE;
     this.easing = 'none';
+    this.goalFits = false;
     this.hazardSeen.clear();
+    this.hazardLive.clear();
+    this.traumaNow = 0;
+    this.traumaBefore = 0;
     this.ringSeen = null;
     this.ringDiedAt = -1;
   }
@@ -132,9 +167,9 @@ export class SceneModel {
   // The memory: moved here and nowhere else
 
   /**
-   * Reduce motion on or off. PICK (work/CAMERA.md rule 8 leaves the cut to the drawing; the contract carries
-   * no setting of the player yet): the scene's own option, off until it is set, until the rules' state holds
-   * the setting.
+   * Reduce motion on or off: the scene's own side of the player's option (src/contracts/level-scene.ts,
+   * setReduceMotion; work/CAMERA.md rule 8 leaves the cut to the drawing). The app sets it from the one value
+   * of Settings; off until it is called. Under it the zoom's ease is a cut and nothing shakes.
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
@@ -148,22 +183,33 @@ export class SceneModel {
     const before = this.viewNow;
     this.viewBefore = before && before.tick === now - 1 ? before : null;
     this.viewNow = { tick: now, x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom };
-    // The zoom's ease, read from the rules' zoom of two ticks: it stands (no ease, or the ease's end), it grows
-    // (the ease out to a ring), or it falls with the boss dead or gone (the ease back). Reduce motion's cut
-    // shows the rules' zoom when it stands, holds the zoom it showed through the ease out and so cuts at its
-    // end, and cuts back to 1.00x at the first tick of the ease back. PICK (work/CAMERA.md rule 7, a window
-    // that changes in a fight: the plan gives the cut no rule there): a zoom that falls in a live fight is
-    // held and cut at its end, as one that grows.
+    // The zoom's ease, read from the rules' zoom of two ticks: it stands (no ease, or the ease's end), it falls
+    // with the boss dead or gone (the ease back), or it goes to a ring's zoom (the ease out, or a window that
+    // changed in a fight: work/CAMERA.md rule 7). Reduce motion's cut shows the rules' zoom when it stands;
+    // cuts back to 1.00x at the first tick of the ease back; and, by the lead's pick of 9:10 PM MT on Dec 2,
+    // cuts out to the end of the ease at its first tick, the first of the ring's warning, so that the ring is
+    // whole in the window from the tick it is first drawn (kinds.ts, ringZoomGoal).
     const zoomBefore = before ? before.zoom : v.zoom;
+    const ringNow = state.boss && state.boss.stage !== 'dead' ? state.boss.ring : null;
+    this.goalFits = false;
     if (v.zoom === zoomBefore) {
       this.easing = 'none';
       this.zoomShown = v.zoom;
-    } else if (v.zoom < zoomBefore && (!state.boss || state.boss.stage === 'dead')) {
+    } else if (v.zoom < zoomBefore && !ringNow) {
       this.easing = 'back';
       this.zoomShown = ZOOM_NONE;
     } else {
       this.easing = 'out';
+      if (ringNow) {
+        const goal = ringZoomGoal(ringNow.r, v.base, ZOOM_NONE);
+        this.zoomShown = goal.zoom;
+        this.goalFits = goal.fits;
+      }
     }
+    // The shake: what is left of it after this tick, before the tick's own jolts.
+    this.traumaBefore = this.traumaNow;
+    this.traumaNow *= this.shakeKeeps;
+    if (this.traumaNow < SHAKE.endShare) this.traumaNow = 0;
     // The ring of the fight under way, where it locked: remembered for the band's fade after the boss's death.
     const fight = state.boss;
     if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
@@ -186,6 +232,24 @@ export class SceneModel {
     const hazards = state.hazards;
     for (const [id] of this.hazardSeen) if (!hazardPresent(hazards, id)) this.hazardSeen.delete(id);
     for (const h of hazards) if (!this.hazardSeen.has(h.id)) this.hazardSeen.set(h.id, now);
+    // A boss's slam or crush: his hazard that turns live at this tick. A warning hurts nothing and shakes nothing.
+    for (const id of this.hazardLive) if (!hazardPresent(hazards, id)) this.hazardLive.delete(id);
+    for (const h of hazards) {
+      if (h.phase !== 'live' || this.hazardLive.has(h.id)) continue;
+      this.hazardLive.add(h.id);
+      if (h.owner === 'boss' && !isWarning(h)) this.jolt(slamShakeL(this.shakeBy, h.class));
+    }
+  }
+
+  /**
+   * A jolt of so many L. PICK (game-plan/BALANCE-feel.md l.177: "trauma clamped at `1.0` so stacked weapon
+   * procs never blur danger marks" gives the ceiling and not how two jolts meet): the larger of the shake in
+   * flight and the new jolt stands, and they are not summed, so a crowd hit on every tick shakes as one light
+   * hit does and never climbs to the ceiling.
+   */
+  private jolt(amountL: number): void {
+    const trauma = Math.min(this.shakeBy.traumaMax, amountL / this.shakeBy.maxL);
+    if (trauma > this.traumaNow) this.traumaNow = trauma;
   }
 
   private onEvent(state: State, e: SimEvent): void {
@@ -198,6 +262,9 @@ export class SceneModel {
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
+        // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
+        this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         if (this.numbered(state, e.id, slot, e.crit)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit);
         break;
       }
@@ -211,6 +278,7 @@ export class SceneModel {
       }
       case 'riderHit':
         this.riderFlashUntil = e.tick + this.life.riderFlash;
+        this.jolt(this.shakeBy.riderHitL);
         this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'riderHealed':
@@ -341,16 +409,36 @@ export class SceneModel {
       if (this.easing === 'back') {
         cam.x = rx;
         cam.y = ry;
+      } else if (this.easing === 'out' && this.goalFits && state.boss && state.boss.ring) {
+        // The cut out shows the end of the ease at once (work/CAMERA.md rule 4): the ring's centre, which is
+        // the knight until the lock, at the middle of the HUD-clear rectangle, so the picture's centre is
+        // that moved up by half the top strip at the zoom shown. Where the ring does not fit, the rules' centre.
+        const ring = state.boss.ring;
+        cam.x = ring.locked ? ring.x : rx;
+        cam.y = (ring.locked ? ring.y : ry) - (view.base.hudTop * this.zoomShown) / 2;
       }
     }
+    // The shake: the scene's own, laid over the rules' view and never into it. Reduce motion shakes nothing
+    // (game-plan/BALANCE-feel.md l.178, "sets `screen_shake_pct = 0`"). PICK (l.177 gives the roll its ceiling
+    // and the jolts no roll of their own): the roll takes the same share of its ceiling as the move does. The
+    // way it points is a noise of the tick, between two ticks as every body is.
+    const shake = this.shake;
+    const trauma = this.reduceMotion ? 0 : lerp(this.traumaBefore, this.traumaNow, a) * this.shakeBy.share;
+    shake.amplitudeL = trauma * this.shakeBy.maxL;
+    shake.x = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamX), noise(now, SHAKE.streamX), a);
+    shake.y = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamY), noise(now, SHAKE.streamY), a);
+    shake.roll = trauma * this.shakeBy.maxRad * lerp(noise(now - 1, SHAKE.streamRoll), noise(now, SHAKE.streamRoll), a);
     const halfW = cam.w / 2;
     const halfH = cam.h / 2;
+    // What a shake can bring into the picture past the view's edge: its move, and its roll about the centre
+    // (an angle this small sweeps no more than itself times the way to a corner, which is under halfW + halfH).
+    const reach = shake.amplitudeL + trauma * this.shakeBy.maxRad * (halfW + halfH);
     const seen = (x: number, y: number, size: number): boolean =>
-      Math.abs(x - cam.x) <= halfW + size * RATIO.cull && Math.abs(y - cam.y) <= halfH + size * RATIO.cull;
+      Math.abs(x - cam.x) <= halfW + reach + size * RATIO.cull && Math.abs(y - cam.y) <= halfH + reach + size * RATIO.cull;
 
     const ground = this.item('ground', 0, cam.x, cam.y, 0);
-    ground.x2 = cam.w;
-    ground.y2 = cam.h;
+    ground.x2 = cam.w + 2 * reach;
+    ground.y2 = cam.h + 2 * reach;
 
     for (const p of state.field.props) {
       if (!seen(p.pos.x, p.pos.y, p.radius)) continue;

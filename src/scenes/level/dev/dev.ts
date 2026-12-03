@@ -6,6 +6,8 @@ import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
+import { hudTopShareOf } from '../../../ui/hud-top';
+import { referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
@@ -221,6 +223,19 @@ const sceneDev = {
   drawnPxPerL(): number {
     const point = (scene as LevelView).pointL();
     return point > 0 ? pointPx / point : 0;
+  },
+  /** The shake of the last picture (model.ts): its most move in L, and the move and the roll it gave. */
+  shake(): { x: number; y: number; roll: number; amplitudeL: number } {
+    return (scene as LevelView).shake();
+  },
+  /**
+   * The top HUD strip of a ring fight as the screens compose it (src/ui/hud-top.ts: the row with the boss's
+   * block), as a share of this window's height, at the first Text size: what the app sends the rules.
+   */
+  composedHudShare(): number {
+    const PER_CENT = 100;
+    // The window as the reference shape it is, with that shape's insets (it throws by name on a window that is none).
+    return hudTopShareOf(referenceWindow('the dev page', { width, height }), textScales()[0]! * PER_CENT);
   },
   load,
   startRun,
