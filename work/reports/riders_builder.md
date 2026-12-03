@@ -3,6 +3,19 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## LA4.9's 20 SEEDS ON T34'S DATA (Dec 3, 2026, 4:52 PM MT)
+
+MEASURED on a scratch never pushed (7ccfed30 = 10ab6d8a + agent/riders 48280eaf; data 850ac3a4f170), the
+kept-alive rider, `node bots/levels.mjs --levels LA4.9 --windows wide --seeds 20`, 4 side by side:
+- with the rev (4:47 PM): PASS, 20 of 20 clear, 0 threw; steps least 42,108, median 45,672, most 52,078; seed 8
+  clear at step 43,674.
+- the same tree with bots/policy.ts of 5e001e6f put in, so without the rev's two lines (4:52 PM): PASS, 20 of
+  20 clear, 0 threw; steps least 41,806, median 47,633.5, most 53,478; seed 8 clear at step 44,132.
+- 20 of 20 rides differ in their steps between the two.
+So on t34's tree seed 8 throws with neither policy: the throw of 2:09 PM was of the cards agent's scratch (the
+Roc's downdraft wired by hand), where the rev cured it (the section GOAL IN REACH below). The rev's tests hold
+that state. The lead's order (4:42 PM): the 20 seeds again on main after t34 lands. NOT DONE yet.
+
 ## T34: THE STORED RIDES AND THE TABLE BY PATH, LA1.6, THE SNARES, --unlock (Dec 3, 2026, 4:41 PM MT)
 
 THE LEAD'S RULINGS OF THIS HOUR (STATED, its mails of 3:40, 3:52 and 4:12 PM): the stored rides and the table of
