@@ -1,5 +1,6 @@
 // What the director reads of a level from the data: the taught roles and their bodies, the minute plan with
 // its profiles and shares, the budget of a moment, the growth of health, the elite slots.
+import { landMult } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
 import { eliteSlotBodies } from './plan';
@@ -163,6 +164,17 @@ export function countFactor(data: SimData, level: LevelData): number {
   return (1 + data.number('level_count_step') * (level.level - 1)) * (1 + data.number('land_count_step') * (level.land - 1));
 }
 
+/**
+ * The land's own factor on the minimum alive and on the flow (BALANCE.md l.254: "lands 4 to 8 carry one extra
+ * factor each ... Lands 1 to 3 are 1 in every row"; l.259 `crowd_land_mult`, "Director minimum and flow,
+ * levels 1 to 9"; l.262 `lord_crowd_land_mult`, "Director minimum and flow in the lord level (kept as a
+ * lever)"). The lord level is the level a lord fights on, as its length has it.
+ */
+export function crowdLandFactor(level: LevelData): number {
+  const lord = level.fights.some((f) => f.row.lord === true);
+  return landMult(lord ? 'lord_crowd_land_mult' : 'crowd_land_mult', level.land);
+}
+
 /** The health of an enemy is its base times this (BALANCE.md l.238 to l.240): the clock, the level, the land. */
 export function hpGrowth(data: SimData, level: LevelData, waveS: number): number {
   return (1 + data.number('hp_clock_growth') * (waveS / level.lengthS))
@@ -179,13 +191,15 @@ export interface Budget {
 
 /**
  * The budget at a moment of the wave clock (BALANCE.md l.283 to l.293; the model's run_level): the minimum
- * alive and the flow rise evenly from their start to their end with the clock; the flow is raised in the
+ * alive and the flow rise evenly from their start to their end with the clock, each times the count factor
+ * and the land's own factor (l.293, "Both numbers are multiplied by the count factors in section 5"; l.254
+ * to l.262); the flow is raised in the
  * pre_boss_ramp_s before each boss; both are lowered for post_boss_dip_s after each middle boss that is over.
  */
 export function budgetAt(data: SimData, level: LevelData, waveS: number, fightsDone: readonly number[]): Budget {
   const lord = level.fights.some((f) => f.row.lord === true);
   const f = waveS / level.lengthS;
-  const cnt = countFactor(data, level);
+  const cnt = countFactor(data, level) * crowdLandFactor(level);
   const minStart = data.number('alive_min_start');
   const flowStart = data.number('flow_start_per_min');
   let aliveMin = (minStart + (data.number(lord ? 'lord_alive_min_end' : 'alive_min_end') - minStart) * f) * cnt;

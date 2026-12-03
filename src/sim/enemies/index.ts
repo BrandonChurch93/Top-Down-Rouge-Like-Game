@@ -24,7 +24,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
@@ -1842,6 +1842,9 @@ export const enemies: EnemiesModule = {
     if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
     // The word of a shot's end (hazardEnded), before the spent leave.
     shotsOver(state, ctx);
+    // A land rule hears of each hazard of its own that leaves (LandRule.spent; O771), whoever spent it: the
+    // last word before the spent leave, so that what the lines above spent is named too.
+    rulesSpent(state, ctx, () => hostOf(state, ctx));
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
