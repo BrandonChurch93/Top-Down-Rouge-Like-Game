@@ -15,16 +15,17 @@
 // PICK (game-plan/PACKS.md, section 2, "The build setting `packs`"; config/showcase.json, build.packsNote: "The
 // proof build with the pack pages on is made by the command packs and is not the showcase build"; the config
 // check of src/core/config.mjs refuses build.packs other than false, so the committed config cannot be the
-// switch): the proof build learns that the packs are on from the environment, DK_PACKS=on, set by this
-// command alone, and is built by Vite into out/work/packs/dist/. The code that reads the switch is the packs
-// owner's and the scaffold's (vite.config.ts is not this tool's).
+// switch): the proof build is made by the packs owner's own builder, `node src/packs/build/build.mjs --packs
+// on --out out/work/packs/dist` (K1's mail of Dec 3, 2026, 12:53 AM MT: it loads vite.config.ts itself and
+// swaps one file of the page for the proof build's entry; no code of the page reads a switch). This command
+// spawns it and holds it to its exit code. DK_PACKS=on is set beside it for the tests alone.
 //
 // PICK (kit/07-QUALITY-BAR.md l.45, "`npm test`, `npm run packs`": the kit does not say where the tests of the
 // proof build live): they are the test files under tests/packs/, run here by vitest with DK_PACKS=on and
 // DK_PACKS_DIST naming the proof build; in npm test, where the switch is not set, a test that needs the proof
 // build skips itself, and the one test of the showcase build (packs_off_build_holds_no_purchase_code) runs.
 //
-// While src/ holds no pack code and tests/packs/ no test, there is nothing to build on and nothing to run:
+// While src/ holds no pack code, no builder of the proof build, or tests/packs/ no test, there is nothing to build and nothing to run:
 // the command says NOT BUILT, writes the record with `built: false`, and exits 1.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -41,6 +42,7 @@ export const PACKS = {
   report: 'out/work/packs/vitest.json',
   tests: 'tests/packs',
   code: 'src/packs',
+  builder: 'src/packs/build/build.mjs',
 };
 
 /** The test files of a folder, from the repo's root, sorted. Pure over a listing. */
@@ -49,13 +51,13 @@ export function testFiles(names, folder) {
 }
 
 /**
- * What the command says last. NOT BUILT while there is no pack code or no test of the packs; FAIL when the
+ * What the command says last. NOT BUILT while there is no pack code with its builder or no test of the packs; FAIL when the
  * proof build or a test failed, or when no test ran; else PASS.
  * @param {{ code: boolean, files: string[], build: number | null, vitest: number | null, tests: { status: string }[] }} m
  */
 export function verdict(m) {
   if (!m.code || m.files.length === 0) {
-    return { state: 'NOT BUILT', built: false, why: `${m.code ? '' : `there is no pack code (${PACKS.code}/)`}${!m.code && m.files.length === 0 ? ' and ' : ''}${m.files.length === 0 ? `there is no test of the packs (${PACKS.tests}/*.test.ts)` : ''}` };
+    return { state: 'NOT BUILT', built: false, why: `${m.code ? '' : `there is no pack code with its builder of the proof build (${PACKS.builder})`}${!m.code && m.files.length === 0 ? ' and ' : ''}${m.files.length === 0 ? `there is no test of the packs (${PACKS.tests}/*.test.ts)` : ''}` };
   }
   if (m.build !== null && m.build !== 0) return { state: 'FAIL', built: true, why: `the proof build ended with exit code ${m.build}` };
   const passed = m.tests.filter((t) => t.status === 'passed').length;
@@ -70,7 +72,7 @@ export function verdict(m) {
 function main() {
   const a = args();
   const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: 'utf8' });
-  const hasCode = existsSync(at(PACKS.code));
+  const hasCode = existsSync(at(PACKS.code)) && existsSync(at(PACKS.builder));
   const files = existsSync(at(PACKS.tests)) ? testFiles(readdirSync(at(PACKS.tests)), PACKS.tests) : [];
   const env = { ...process.env, [PACKS.env]: PACKS.on, [PACKS.distEnv]: PACKS.dist, NO_COLOR: '1', FORCE_COLOR: '0' };
   let build = null;
@@ -82,8 +84,8 @@ function main() {
   if (hasCode && files.length) {
     if (!a['no-build']) {
       rmSync(at(PACKS.dist), { recursive: true, force: true });
-      console.log(`packs: the proof build, ${PACKS.env}=${PACKS.on}, into ${PACKS.dist}/`);
-      build = spawnSync(process.execPath, [at('node_modules', 'vite', 'bin', 'vite.js'), 'build', '--outDir', PACKS.dist, '--emptyOutDir'], { cwd: at('.'), stdio: 'inherit', env }).status;
+      console.log(`packs: the proof build, node ${PACKS.builder} --packs ${PACKS.on} --out ${PACKS.dist}`);
+      build = spawnSync(process.execPath, [at(PACKS.builder), '--packs', PACKS.on, '--out', PACKS.dist], { cwd: at('.'), stdio: 'inherit', env }).status;
     }
     if (build === null || build === 0) {
       try { dist = distSum(at(PACKS.dist)); } catch { dist = null; }
