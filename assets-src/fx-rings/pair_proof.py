@@ -85,14 +85,16 @@ def revive():
 
 
 def censer():
-    four = json.load(open(os.path.join(OUT, 'four', 'four-wide-t9064.json')))
+    # the ticks of the stills: the measure's four first, then three of the level (CENSER_TICKS=9064,9070,9086,9102 when not given)
+    T4, *TS = [int(v) for v in os.environ.get('CENSER_TICKS', '9064,9070,9086,9102').split(',')]
+    four = json.load(open(os.path.join(OUT, 'four', f'four-wide-t{T4}.json')))
     kx, ky = four['rider']
-    lvl = Image.open(os.path.join(OUT, 'four', 'four-wide-t9064-level.png')).convert('RGB')
-    white = Image.open(os.path.join(OUT, 'four', 'four-wide-t9064-white-with.png')).convert('RGB')
+    lvl = Image.open(os.path.join(OUT, 'four', f'four-wide-t{T4}-level.png')).convert('RGB')
+    white = Image.open(os.path.join(OUT, 'four', f'four-wide-t{T4}-white-with.png')).convert('RGB')
     rows = head('THE CENSER AS SMOKE (the lead\'s order: "paint the Censer as smoke, no closed ring line, no picture that adds light"). A WORKING PICTURE.')
-    rows.append(row('ONE picture (fx-censer/wisps: the smoke of the generated original without its golden rim, parted into five puffs, made to cover and made pale, CUT BY SCRIPT, no new take), laid ONCE, as paint, at weapon_ground_alpha_max; nothing laid as added light. It turns by the tick of the rules. '
+    rows.append(row('ONE picture (fx-censer/wisps: the smoke of the generated original without its golden rim, parted into five puffs, made to cover and made pale, CUT BY SCRIPT, no new take), laid ONCE, as paint, at 0.96 of weapon_ground_alpha_max (open.ts, CENSER.under: a pixel of whole alpha laid at the cap itself read one 8-bit step over it at some places); nothing laid as added light. It turns by the tick of the rules. '
                     f'MEASURED by the dev page (bare floor only, measure.ts), tick {four["tick"]}: the greatest opacity on one place {four["mean"]:.3f} at pixel {four["meanAt"][0]},{four["meanAt"][1]}; {four["over"]} of {four["floor"]} floor pixels over the cap {four["cap"]}.', size=22))
-    rows.append(row(f'100 percent, 420x360 px about the knight, tick {four["tick"]}: the level; the same on a flat white floor (the measure\'s picture); then ticks 9070, 9086, 9102 of the level (the knight moved: each cut about the middle of the window).', [about(lvl, kx, ky - 30, 420, 360), about(white, kx, ky - 30, 420, 360)] + [about(still('censer', t), 960, 590, 420, 360) for t in (9070, 9086, 9102)], size=22))
+    rows.append(row(f'100 percent, 420x360 px about the knight, tick {four["tick"]}: the level; the same on a flat white floor (the measure\'s picture); then ticks {", ".join(str(t) for t in TS)} of the level (the knight moved: each cut about the middle of the window).', [about(lvl, kx, ky - 30, 420, 360), about(white, kx, ky - 30, 420, 360)] + [about(still('censer', t), 960, 590, 420, 360) for t in TS], size=22))
     rows.append(row(f'400 percent, 280x230 px, tick {four["tick"]}: the level, and the flat white floor.', [big(about(lvl, kx, ky - 20, 280, 230), 4), big(about(white, kx, ky - 20, 280, 230), 4)], size=22))
     rows.append(row('WHAT A FRESH EYE WOULD FAULT: faint: at the cap pale smoke on pale ground is hard to find, and the reach of the weapon is not read from it at a glance; five puffs with gaps may read as a broken ring; one picture turning, the same curls all the time; the blight line\'s puff still lays the OLD picture (the rim, added light): not in this order, named.', size=22))
     save('fx-censer', 'The Censer as smoke one picture laid once as paint no ring line no added light wide 100 and 400 percent', rows)
