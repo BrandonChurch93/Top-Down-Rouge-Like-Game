@@ -568,7 +568,7 @@ Not watched (NOT DONE): the pose and role words of a fight (each owner lists his
 
 For the contract's next rev (after 3A and 3B; agreed with J, 4:14 AM MT): `BossFight.grounds?: BossGround[]`, `BossGround { id: number; kind: string; shape: AnyShape; since: Tick; until: Tick; state?: string }`, a signature's neutral ground that hurts and blocks nobody and that the scene alone reads (one seam is one entry, a capsule end to end, kind 'graftSeam', state 'crossed' then 'returned'; LA2-blackwood-weald.md l.31 to l.37). And C's ask of 4:23 AM MT: `shockSpent?: true` on the request `EnemyHit`, copied to the event by `enemies.damage` and `boss.damage` as `smite` is.
 
-## Contract 3A2 (`agent/contract-3a2`, `1191800c` and `8f40cd56` on main `4d7e88cd`; Dec 3, 2026, 5:12 and 5:21 AM MT)
+## Contract 3A2 (`agent/contract-3a2`, `1191800c`, `8f40cd56` and `865bf051` on main `4d7e88cd`; Dec 3, 2026, 5:12 to 5:33 AM MT)
 
 The lead's order of 5:07 AM MT on C's finding of 5:01 AM MT (and J's of 5:15 AM MT, the same): with `weaponFired`, `statusLaid` or `ringFell` sent, the bed's runs failed on "an event of no kind of the contract". It is the fault of the bed named in the section above, cut as a rev of its own from main: `bed.ts` takes a name of `EVENT_TYPES` or of `CONTRACT_3_EVENTS` (the README's pick 15; the names do not move before 3B), and `tests/sim/integration/contract3-events.test.ts` (22 tests) puts one whole event of every one of the 19 names through the bed's check, alone and in a short run of the bed on the real modules in which the enemies send one of each.
 
@@ -578,5 +578,7 @@ The README of the contract holds, with this rev: what 3B waits for (the four lin
 
 Its second commit, `8f40cd56` (the lead's order of 5:17 AM MT, C's ask of 4:23 AM MT): `EnemyHit.shockSpent?: true` on the request (`src/sim/contract/modules.ts`), which the weapons set and `enemies.damage` and `boss.damage` copy to the event as they copy `smite`; one test in `tests/sim/contract/contract3.test.ts`. MEASURED on `8f40cd56`: tsc clean; `npx vitest run tests/sim/contract` 8 files passed, 135 tests passed, 0 failed. The integration folder was not run again on `8f40cd56` itself (the commit adds an optional field of a type, comments and that one test); it was run on the bed's rev that holds it, below.
 
-BED C3 holds 3A2 by two merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
+Its third commit, `865bf051` (C's finding of 5:22 AM MT, MEASURED by C on a merge of `1191800c` with his weapons sending for real: the short run's count of `weaponFired` was over one): the short run is ridden twice, without the table and with it, and each new name is held to one more than the run without the table counted, with the same end hash and the same steps. MEASURED on `865bf051`: tsc clean; the file's 22 tests pass. MEASURED in scratch (never committed), with the real weapons made to send `weaponFired` at every call of `fire`: 472 without the table, 473 with it, the 22 pass.
+
+BED C3 holds 3A2 by three merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
 
