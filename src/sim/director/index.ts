@@ -191,11 +191,12 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   for (let i = 0; i < size; i++) {
     let pos: Vec;
     if (p.kind === 'stampede') {
-      // A file of bodies off screen behind the lane's entry, spread over the lane's width, heading down the
-      // lane through the place the rider stood at the warning.
-      const half = stampedeLaneWidthL() / 2 - r;
-      const side = ctx.stream('spawn.event').range(-half, half);
-      const back = reach + Math.hypot(p.x - state.view.x, p.y - state.view.y) + i * r;
+      // Rows of bodies off screen behind the lane's entry, side by side over the lane's width, heading down
+      // the lane through the place the rider stood at the warning. No draw: the rows are laid in order.
+      const width = stampedeLaneWidthL();
+      const columns = Math.max(1, Math.floor(width / (2 * r)));
+      const side = ((i % columns) + 1 / 2) * (width / columns) - width / 2;
+      const back = reach + Math.hypot(p.x - state.view.x, p.y - state.view.y) + Math.floor(i / columns) * 2 * r;
       pos = { x: p.x - cx * back - cy * side, y: p.y - cy * back + cx * side };
     } else if (p.kind === 'ring') {
       // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.

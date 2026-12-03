@@ -415,7 +415,8 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
     // cap's full rate is held by the crowd and does not close in on the next tick, so a crowd packs at the
     // separation's distance and is not pressed into one spot.
     ai.wait = len > most ? 1 : 0;
-    if (ai.st !== 'move' || len === 0) continue;
+    // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
+    if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
     const k = Math.min(len, most) / len;
     e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
   }

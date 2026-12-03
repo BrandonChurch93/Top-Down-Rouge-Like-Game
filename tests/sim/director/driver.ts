@@ -26,15 +26,18 @@ export interface BedOptions {
   modules?: Partial<Modules>;
 }
 
+/** Called after every step, with the events of that step. */
+export type Each = (state: State, events: SimEvent[]) => void;
+
 export interface Bed {
   sim: Sim;
   state: State;
   /** Every event sent so far. */
   events: SimEvent[];
   /** Run world ticks until the wave clock stands at `seconds`, or the run ends, or the wave clock stops. */
-  toWave(seconds: number, each?: (state: State) => void): void;
+  toWave(seconds: number, each?: Each): void;
   /** Run `n` steps. */
-  steps(n: number, each?: (state: State) => void): void;
+  steps(n: number, each?: Each): void;
 }
 
 export function makeBed(options: BedOptions = {}): Bed {
@@ -42,9 +45,10 @@ export function makeBed(options: BedOptions = {}): Bed {
   const start: RunStart = { ...firstRideStart(), ...options.start };
   const sim = createSim(start, options.seed ?? SEED, options.capRow ?? 'computer', modules);
   const events: SimEvent[] = [];
-  const one = (each?: (state: State) => void): void => {
-    events.push(...sim.step().events);
-    each?.(sim.state);
+  const one = (each?: Each): void => {
+    const sent = sim.step().events;
+    events.push(...sent);
+    each?.(sim.state, sent);
   };
   return {
     sim,
