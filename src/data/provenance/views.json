@@ -63,6 +63,16 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "landRuleDamageShare": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
+    "line": 1040
+  },
+  "pricePerRank": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the weights of the ranks in order, after the word weights",
+    "line": 1018
+  },
   "prose": {
     "file": "pipeline/views.where.tsv",
     "how": "each value by the plan's own words around it; its plan file and line stand under values",
@@ -149,5 +159,39 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
     "line": 1009
+  },
+  "splitterChildren": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the count, and in brackets the count where the roster names it",
+    "line": 1093
+  },
+  "summonerRaiseCount": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the count, and in brackets the count where the roster names it",
+    "line": 1092
+  },
+  "testUpgradeSet": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text, cut at the commas: the word of a choice and the ranks in its brackets",
+    "line": 1019
+  },
+  "warChestOdds": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the items of a chest and the odds of each, a percent as a share of the whole",
+    "line": 1071
+  },
+  "weaponKindBudgets": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the one table whose header names the settings as a pattern in code marks and whose every row is such a setting kept as text; a row's first word is its kind",
+    "line": 127,
+    "rows": {
+      "wk_burst": 132,
+      "wk_chain": 135,
+      "wk_field": 134,
+      "wk_line": 130,
+      "wk_orbit": 133,
+      "wk_single": 129,
+      "wk_sweep": 131
+    }
   }
 }

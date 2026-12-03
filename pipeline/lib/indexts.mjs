@@ -153,6 +153,8 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
 export type ProseValueName =${union(Object.keys(views.prose))};
+export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
+export type WeaponKindName =${union([...views.weaponKindBudgets.order])};
 export type CardWeightWord =${union([...views.cardWeights.order])};
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -162,6 +164,13 @@ export interface Views {
   cardWeights: { setting: SettingName; order: CardWeightWord[]; weights: Record<CardWeightWord, number>; inBrackets: Partial<Record<CardWeightWord, { words: string; weight: number }>> };
   gamblersBonesChestShift: { setting: SettingName; perRank: { points: number; fromItems: number; toItems: number }[]; example: { rank: number; odds: number[] } };
   frameStallPause: { value_s: number; raw: string; readFromProse: boolean };
+  landRuleDamageShare: { setting: SettingName; byLand: number[]; onLevels: { times: number; word: string; from: number; to: number } };
+  pricePerRank: { setting: SettingName; weights: number[]; note: string };
+  warChestOdds: { setting: SettingName; odds: { items: number; percent: number; share: number }[] };
+  splitterChildren: CountByRoster;
+  summonerRaiseCount: CountByRoster;
+  testUpgradeSet: { setting: SettingName; options: { word: string; ranks?: number }[] };
+  weaponKindBudgets: { header: string[]; order: WeaponKindName[]; kinds: Record<WeaponKindName, { setting: WeaponKindName; row: string; cells: Record<string, number> }> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -193,6 +202,24 @@ export const gamblersBonesChestShift = views.gamblersBonesChestShift;
 /** The frame stall after which the page pauses, in seconds. Read from the plan's prose: no setting holds it. */
 export function frameStallPauseS(): number { return views.frameStallPause.value_s; }
 
+/** land_rule_damage_share: the share of a land (1 is the first) on a level; the part the text names on its named levels. */
+export function landRuleDamageShare(land: number, level: number): number {
+  const v = views.landRuleDamageShare, share = v.byLand[land - 1];
+  if (share === undefined) throw new Error('the setting ' + v.setting + ' holds no share for land ' + land);
+  return level >= v.onLevels.from && level <= v.onLevels.to ? share * v.onLevels.times : share;
+}
+/** price_per_rank: the weight of each rank, in the order of the ranks. */
+export function pricePerRankWeights(): number[] { return [...views.pricePerRank.weights]; }
+/** war_chest_odds: the items of a war chest and the odds of each as a share of the whole. */
+export function warChestOdds(): { items: number; share: number }[] { return views.warChestOdds.odds.map((o) => ({ items: o.items, share: o.share })); }
+/** splitter_children: the count, or the count the text gives where the roster names it. */
+export function splitterChildren(rosterNamesIt: boolean): number { return rosterNamesIt ? views.splitterChildren.whereTheRosterNamesIt : views.splitterChildren.count; }
+/** summoner_raise_count: the count, or the count the text gives where the roster names it. */
+export function summonerRaiseCount(rosterNamesIt: boolean): number { return rosterNamesIt ? views.summonerRaiseCount.whereTheRosterNamesIt : views.summonerRaiseCount.count; }
+/** test_upgrade_set: the words of the choice, and the ranks of each where the text names them. */
+export const testUpgradeSet = views.testUpgradeSet.options;
+/** wk_<kind>: the budget of a weapon kind, each cell of its row by the table's header. */
+export function weaponKindBudget(name: WeaponKindName): Record<string, number> { return { ...views.weaponKindBudgets.kinds[name].cells }; }
 /** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
 export function proseNumber(name: ProseValueName): number {
   const v = views.prose[name].value;

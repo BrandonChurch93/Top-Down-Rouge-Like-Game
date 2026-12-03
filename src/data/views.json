@@ -173,6 +173,36 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "landRuleDamageShare": {
+    "byLand": [
+      0,
+      0.03,
+      0.06,
+      0.03,
+      0.06,
+      0.06,
+      0.03,
+      0.04
+    ],
+    "onLevels": {
+      "from": 1,
+      "times": 0.5,
+      "to": 3,
+      "word": "half"
+    },
+    "setting": "land_rule_damage_share"
+  },
+  "pricePerRank": {
+    "note": "they add up to 15, as base x rank did",
+    "setting": "price_per_rank",
+    "weights": [
+      0.2,
+      2,
+      3,
+      4.2,
+      5.6
+    ]
+  },
   "prose": {
     "CaptainRallyTargets": {
       "raw": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars",
@@ -305,5 +335,187 @@
       }
     ],
     "setting": "quarter_bonus_marks"
+  },
+  "splitterChildren": {
+    "count": 2,
+    "setting": "splitter_children",
+    "whereTheRosterNamesIt": 3
+  },
+  "summonerRaiseCount": {
+    "count": 2,
+    "setting": "summoner_raise_count",
+    "whereTheRosterNamesIt": 3
+  },
+  "testUpgradeSet": {
+    "options": [
+      {
+        "word": "off"
+      },
+      {
+        "ranks": 13,
+        "word": "quarter"
+      },
+      {
+        "ranks": 25,
+        "word": "half"
+      },
+      {
+        "ranks": 50,
+        "word": "full"
+      }
+    ],
+    "setting": "test_upgrade_set"
+  },
+  "warChestOdds": {
+    "odds": [
+      {
+        "items": 3,
+        "percent": 85,
+        "share": 0.85
+      },
+      {
+        "items": 5,
+        "percent": 15,
+        "share": 0.15
+      }
+    ],
+    "setting": "war_chest_odds"
+  },
+  "weaponKindBudgets": {
+    "header": [
+      "Per target DPS, rank 1",
+      "Rank 2",
+      "Rank 3",
+      "Rank 4",
+      "Rank 5",
+      "Evolved",
+      "Typical targets",
+      "Crowd DPS r1",
+      "Crowd DPS evolved",
+      "Share on a boss"
+    ],
+    "kinds": {
+      "wk_burst": {
+        "cells": {
+          "Crowd DPS evolved": 158,
+          "Crowd DPS r1": 27,
+          "Evolved": 27,
+          "Per target DPS, rank 1": 6,
+          "Rank 2": 8.1,
+          "Rank 3": 10.5,
+          "Rank 4": 13.2,
+          "Rank 5": 16.2,
+          "Share on a boss": 0.8,
+          "Typical targets": 4.5
+        },
+        "row": "burst",
+        "setting": "wk_burst"
+      },
+      "wk_chain": {
+        "cells": {
+          "Crowd DPS evolved": 140,
+          "Crowd DPS r1": 24,
+          "Evolved": 27,
+          "Per target DPS, rank 1": 6,
+          "Rank 2": 8.1,
+          "Rank 3": 10.5,
+          "Rank 4": 13.2,
+          "Rank 5": 16.2,
+          "Share on a boss": 0.7,
+          "Typical targets": 4
+        },
+        "row": "chain",
+        "setting": "wk_chain"
+      },
+      "wk_field": {
+        "cells": {
+          "Crowd DPS evolved": 123,
+          "Crowd DPS r1": 21,
+          "Evolved": 13.5,
+          "Per target DPS, rank 1": 3,
+          "Rank 2": 4.1,
+          "Rank 3": 5.25,
+          "Rank 4": 6.6,
+          "Rank 5": 8.1,
+          "Share on a boss": 1,
+          "Typical targets": 7
+        },
+        "row": "field (aura, ground)",
+        "setting": "wk_field"
+      },
+      "wk_line": {
+        "cells": {
+          "Crowd DPS evolved": 132,
+          "Crowd DPS r1": 22.5,
+          "Evolved": 40.5,
+          "Per target DPS, rank 1": 9,
+          "Rank 2": 12.2,
+          "Rank 3": 15.8,
+          "Rank 4": 19.8,
+          "Rank 5": 24.3,
+          "Share on a boss": 1,
+          "Typical targets": 2.5
+        },
+        "row": "line (Knight's Lance)",
+        "setting": "wk_line"
+      },
+      "wk_orbit": {
+        "cells": {
+          "Crowd DPS evolved": 117,
+          "Crowd DPS r1": 20,
+          "Evolved": 22.5,
+          "Per target DPS, rank 1": 5,
+          "Rank 2": 6.8,
+          "Rank 3": 8.8,
+          "Rank 4": 11,
+          "Rank 5": 13.5,
+          "Share on a boss": 0.6,
+          "Typical targets": 4
+        },
+        "row": "orbit (Spiked Flail)",
+        "setting": "wk_orbit"
+      },
+      "wk_single": {
+        "cells": {
+          "Crowd DPS evolved": 98,
+          "Crowd DPS r1": 17,
+          "Evolved": 63,
+          "Per target DPS, rank 1": 14,
+          "Rank 2": 18.9,
+          "Rank 3": 24.5,
+          "Rank 4": 30.8,
+          "Rank 5": 37.8,
+          "Share on a boss": 1,
+          "Typical targets": 1.2
+        },
+        "row": "single (Longbow)",
+        "setting": "wk_single"
+      },
+      "wk_sweep": {
+        "cells": {
+          "Crowd DPS evolved": 158,
+          "Crowd DPS r1": 27,
+          "Evolved": 40.5,
+          "Per target DPS, rank 1": 9,
+          "Rank 2": 12.2,
+          "Rank 3": 15.8,
+          "Rank 4": 19.8,
+          "Rank 5": 24.3,
+          "Share on a boss": 0.9,
+          "Typical targets": 3
+        },
+        "row": "sweep (Greatsword)",
+        "setting": "wk_sweep"
+      }
+    },
+    "order": [
+      "wk_single",
+      "wk_line",
+      "wk_sweep",
+      "wk_burst",
+      "wk_orbit",
+      "wk_field",
+      "wk_chain"
+    ]
   }
 }

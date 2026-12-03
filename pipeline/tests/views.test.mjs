@@ -212,3 +212,25 @@ test('plan tables: index.ts imports every file of src/data/plan-tables, so no te
   for (const f of files) assert.ok(index.includes(`from './plan-tables/${f}';`), f);
   assert.equal(index.split("from './plan-tables/").length - 1, files.length);
 });
+
+test('views: the budgets of the weapon kinds are the cells of the plan\'s table, row by row, and every wk setting kept as text has its row', () => {
+  const v = views.weaponKindBudgets, p = prov.weaponKindBudgets;
+  assert.deepEqual([...v.order].sort(), Object.keys(settings).filter((k) => v.order.some((o) => k.startsWith(o.split('_')[0] + '_')) && settings[k].kind === 'text' && settings[k].raw === settings[v.order[0]].raw).sort());
+  for (const id of v.order) {
+    const cells = planLine(p.file, p.rows[id]).split('|').slice(1, -1).map((c) => c.trim());
+    assert.equal(cells[0], v.kinds[id].row);
+    assert.deepEqual(v.header.map((h) => v.kinds[id].cells[h]), cells.slice(1).map(Number), id);
+  }
+});
+
+test('views: the numbers of the other text settings read are the numbers of the setting\'s text, in its order', () => {
+  const flatNumbers = {
+    landRuleDamageShare: (v) => [...v.byLand, v.onLevels.from, v.onLevels.to],
+    pricePerRank: (v) => [...v.weights, ...numbersIn(v.note)],
+    warChestOdds: (v) => v.odds.flatMap((o) => [o.items, o.percent]),
+    splitterChildren: (v) => [v.count, v.whereTheRosterNamesIt],
+    summonerRaiseCount: (v) => [v.count, v.whereTheRosterNamesIt],
+    testUpgradeSet: (v) => v.options.flatMap((o) => (o.ranks === undefined ? [] : [o.ranks])),
+  };
+  for (const [name, f] of Object.entries(flatNumbers)) assert.deepEqual(f(views[name]), numbersIn(settings[views[name].setting].raw), name);
+});

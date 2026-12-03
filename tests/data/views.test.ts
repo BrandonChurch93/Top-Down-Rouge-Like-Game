@@ -6,6 +6,7 @@ import {
   levels, quarterBonusMarksS, settingFlag, settingNumber, settingWord, settings, views,
   proseNumber, proseNumbers, kitCard, kitCards, kitCardDurationS, kitCardNumber, enemyCards, enemyCardMeasures, enemyCardNumber,
   relics, relic, planTable, planTableNames,
+  landRuleDamageShare, pricePerRankWeights, warChestOdds, splitterChildren, summonerRaiseCount, testUpgradeSet, weaponKindBudget,
 } from '../../src/data/index';
 import type { CardWeightWord, SettingName, ProseValueName, KitCardCode, RelicId, PlanTableName } from '../../src/data/index';
 
@@ -139,6 +140,36 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
       expect(t.file.endsWith('.md')).toBe(true);
       expect(t.tables.length).toBeGreaterThan(0);
       for (const table of t.tables) for (const row of table.rows) expect(row.length).toBe(table.header.length);
+    }
+  });
+});
+
+describe('the readers of more settings the plan keeps as text', () => {
+  it('give the land rule\'s share of every land of the data, the named part on the named levels, and throw on a land the text does not name', () => {
+    const v = views.landRuleDamageShare;
+    expect(v.byLand.length).toBe(levels.length);
+    for (const land of levels) for (const l of land.levels) {
+      const whole = v.byLand[land.number - 1]!;
+      const named = l.level >= v.onLevels.from && l.level <= v.onLevels.to;
+      expect(landRuleDamageShare(land.number, l.level)).toBe(named ? whole * v.onLevels.times : whole);
+    }
+    expect(() => landRuleDamageShare(levels.length + 1, v.onLevels.from)).toThrow();
+    expect(settings[v.setting].kind).toBe('text');
+  });
+  it('give the weights of the ranks, the odds of the war chest, the counts by the roster, the test sets and the budgets of the weapon kinds', () => {
+    expect(pricePerRankWeights()).toEqual(views.pricePerRank.weights);
+    expect(pricePerRankWeights().every((w) => w > 0)).toBe(true);
+    expect(warChestOdds().map((o) => o.items)).toEqual(views.warChestOdds.odds.map((o) => o.items));
+    expect(warChestOdds().reduce((a, o) => a + o.share, 0)).toBeCloseTo(views.warChestOdds.odds.reduce((a, o) => a + o.percent, 0) / views.warChestOdds.odds[0]!.percent * views.warChestOdds.odds[0]!.share);
+    expect(splitterChildren(false)).toBe(views.splitterChildren.count);
+    expect(splitterChildren(true)).toBe(views.splitterChildren.whereTheRosterNamesIt);
+    expect(summonerRaiseCount(false)).toBe(views.summonerRaiseCount.count);
+    expect(summonerRaiseCount(true)).toBe(views.summonerRaiseCount.whereTheRosterNamesIt);
+    expect(testUpgradeSet.length).toBeGreaterThan(0);
+    for (const k of views.weaponKindBudgets.order) {
+      expect(settings[k].kind).toBe('text');
+      expect(Object.keys(weaponKindBudget(k)).sort()).toEqual([...views.weaponKindBudgets.header].sort());
+      expect(Object.values(weaponKindBudget(k)).every((n) => typeof n === 'number' && n > 0)).toBe(true);
     }
   });
 });
