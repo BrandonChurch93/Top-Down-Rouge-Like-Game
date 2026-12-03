@@ -40,6 +40,34 @@ describe('the core of the app on the stubs', () => {
     expect(core.screen().id).toBe('hud');
   });
 
+  it('a replay plays to the hash of the run it was kept from, whatever the devices do meanwhile (the autopilot)', () => {
+    const first = make();
+    first.act('menu.title.ride');
+    const second = stepHz();
+    for (let i = 0; i < second * 2; i++) {
+      if (i === second) first.steer(STEER_GRID, 0);
+      if (i === second + second / 2) first.act('pause');
+      first.step();
+    }
+    const file = first.replay()!;
+    expect(file.inputs.length).toBeGreaterThan(0);
+    const again = make();
+    again.setPlayback(true);
+    again.startRun(file.start, file.seed, file.capRow);
+    again.queueInputs(file.inputs);
+    for (let i = 0; i < file.steps; i++) {
+      // The devices of the page, pressed all the while: none of it reaches the rules.
+      again.steer(0, STEER_GRID);
+      again.press({ type: 'pause' });
+      expect(again.act('pause')).toBe('none');
+      again.setControllerLost(true);
+      again.step();
+    }
+    expect(again.stateHash()).toBe(first.stateHash());
+    expect(again.replay()!.inputs).toEqual(file.inputs);
+    expect(again.screen()).toEqual(first.screen());
+  });
+
   it('counts only sound events the plan\'s sound list holds', () => {
     const ids = new Set(Object.keys(soundCues));
     for (const id of everyCue()) expect(ids.has(id), id).toBe(true);

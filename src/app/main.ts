@@ -52,6 +52,8 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
     const file = (await answer.json()) as ReplayFile;
     const { refuseReplay } = await import('./rules');
     refuseReplay(file);
+    // The autopilot: the file's inputs are the only ones the rules get.
+    game.playback(true);
     game.startRun(file.start, file.seed, file.capRow);
     game.queueInputs(file.inputs);
   }

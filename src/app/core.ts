@@ -47,6 +47,8 @@ export interface Core {
   startRun(start: RunStart, seed: number, capRow: CapRowName): void;
   seedNextRun(seed: number): void;
   queueInputs(inputs: readonly InputEvent[]): void;
+  /** A replay is playing: the queued inputs are the only ones the rules get; the devices, the window and a stalled frame give none. */
+  setPlayback(on: boolean): void;
   /** An input of a device, for the next step. */
   press(body: InputBody): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
@@ -90,6 +92,7 @@ export function createCore(options: CoreOptions): Core {
   let fixed: ScreenNow | null = null;
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
+  let playback = false;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
   let carry = 0;
@@ -273,6 +276,8 @@ export function createCore(options: CoreOptions): Core {
       bodies.push(body as InputBody);
     }
     queued = later;
+    // A replay plays its own inputs and no other: what the page gathered is dropped.
+    if (playback) { held = []; steering = { ...steerSent }; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
@@ -336,14 +341,16 @@ export function createCore(options: CoreOptions): Core {
     startRun(start, seed, capRow) { begin(start, seed, capRow); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
+    setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     steer(x, y) { steering = { x, y }; },
     act(control) {
       if (fixed !== null) return 'none';
+      if (playback && sim !== null) return 'none';
       return sim !== null ? actInRun(control, sim.state) : actInMenu(control);
     },
     setControllerLost(lost) {
-      if (sim === null || sim.state.run.end !== null) return;
+      if (sim === null || sim.state.run.end !== null || playback) return;
       ui.controllerLost = lost;
     },
     step,

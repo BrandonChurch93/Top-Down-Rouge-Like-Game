@@ -35,6 +35,8 @@ export interface AppGame extends Game {
   readonly core: Core;
   standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
   seedNextRun(seed: number): void;
+  /** A replay is playing (the autopilot): the devices give the rules nothing until it is turned off. */
+  playback(on: boolean): void;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -316,6 +318,7 @@ export const createGame: CreateGame = (options): AppGame => {
       ],
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
+    playback(on) { core.setPlayback(on); },
     moments: () => layoutMoments(),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
