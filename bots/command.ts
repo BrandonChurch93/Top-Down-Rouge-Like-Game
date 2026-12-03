@@ -22,7 +22,7 @@ export const CAP_ROW: CapRowName = 'computer';
 /** The window's name in `windows` of config/showcase.json. */
 export const WINDOW_NAME = 'wide';
 /** What the lead named as coming and not yet in the rules a table of this build runs on: said in the table's head. */
-export const PENDING_NOTE = "Named by the lead as coming and not in the rules of this table unless the line of the rules below shows it (mail of Dec 2, 2026, 8:51 PM MT): the field camera (B CAMERA 3), and the boss's way-out mend, which moves the check of the giant's Rally at the wall (STATED by the manager, not run here: it passes from 3.18 L where it passes from 2.79 L today), so the giant's and the last boss's rows may move with it.";
+export const PENDING_NOTE = "In the rules of this table when the line of the rules below shows main f4cdce11 or later (the lead's mails of Dec 2, 2026, 8:51 PM and 9:28 PM MT; trial t14): the field camera (B CAMERA 3 d78f899 and 4 fc82daf, B FIELD 2 85a7fec), and the boss's way-out mend (J WAY OUT 2e8c95c), which moves the check of the giant's Rally at the wall (STATED by the manager, not run here: it passes from 3.18 L where it passed from 2.79 L), so the giant's and the last boss's rows may have moved with it. The top HUD strip is the block as composed with the boss's bar (the manager's ruling of Dec 2, 2026, 9:16 PM MT).";
 
 export interface Args {
   level: LevelId;

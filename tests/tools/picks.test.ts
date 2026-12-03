@@ -52,6 +52,70 @@ describe('the comments that are picks', () => {
     ].join('\n');
     expect(findPicks(text)).toEqual([]);
   });
+
+  it('takes a pick written after a sentence of the same comment, from the word on', () => {
+    const text = [
+      '/**',
+      ' * The options as they stand. PICK (BALANCE-feel.md l.467, "Reads OS Reduce',
+      ' * Motion on frame 1"; the contract\'s PICK 3 of CONTRACT OPTIONS): on `auto` the app gives what the device says.',
+      ' */',
+      '// "half damage past 4.5 L" (WPN l.1101), the data\'s view; PICK: scaled by Area.',
+      '// The wallet: PICK (the store keeps no gold): the mark of no value.',
+      '// The reach at which a pickup is taken. PICK',
+      '// (the plan gives no line): twice the radius.',
+    ].join('\n');
+    expect(findPicks(text).map((p) => [p.line, p.words])).toEqual([
+      [2, 'PICK (BALANCE-feel.md l.467, "Reads OS Reduce Motion on frame 1"; the contract\'s PICK 3 of CONTRACT OPTIONS): on `auto` the app gives what the device says.'],
+      [5, 'PICK: scaled by Area.'],
+      [6, 'PICK (the store keeps no gold): the mark of no value.'],
+      [7, 'PICK (the plan gives no line): twice the radius.'],
+    ]);
+  });
+
+  it('ends a pick at the next one, where that one begins in the middle of a line or of the same line', () => {
+    const text = ['// PICK (a): the first. It goes on', '// here and ends. PICK (b): the second. PICK (c): the third.'].join('\n');
+    expect(findPicks(text).map((p) => [p.line, p.words])).toEqual([
+      [1, 'PICK (a): the first. It goes on here and ends.'],
+      [2, 'PICK (b): the second.'],
+      [2, 'PICK (c): the third.'],
+    ]);
+  });
+
+  it('takes a pick in brackets that holds its reading, and leaves a pointer in brackets', () => {
+    const text = [
+      '// the ring is drawn when the warning has',
+      '// ended (PICK, ENEMIES-bosses.md l.83, "rises in 0.5 s": the rise',
+      '// is the last half second).',
+      'if (!(ax < P52)) return NaN; // past the range (PICK 1)',
+      '// At 2^52 and past it: NaN (PICK, see below).',
+      '/** pow hands a whole exponent to powInt (PICK 2). */',
+      '// not on (the PICK of optionOn).',
+    ].join('\n');
+    expect(findPicks(text)).toEqual([{ line: 2, words: 'PICK, ENEMIES-bosses.md l.83, "rises in 0.5 s": the rise is the last half second).' }]);
+  });
+
+  it('takes a comment that lists several under PICKs, and leaves a heading over the marks that follow', () => {
+    const text = [
+      '/**',
+      ' * The key of the event.',
+      ' * PICKs: (1) a row that names no event shows the new foes; (2) a lesson',
+      ' * shows none.',
+      ' */',
+      '// PICKS (the plan does not speak of these; each is the reading easiest to undo):',
+      '//   PICK 1  sin of a far angle gives NaN.',
+      '//   PICK 2  pow uses powInt.',
+    ].join('\n');
+    expect(findPicks(text).map((p) => [p.line, p.words])).toEqual([
+      [3, 'PICKs: (1) a row that names no event shows the new foes; (2) a lesson shows none.'],
+      [7, 'PICK 1 sin of a far angle gives NaN.'],
+      [8, 'PICK 2 pow uses powInt.'],
+    ]);
+  });
+
+  it('leaves a test\'s name and a string of the code alone', () => {
+    const text = ["it('PICK: the safety of the closed rewards is no grace', () => {", "const a = { kind: PICKUP.food, words: 'see. PICK: no' };"].join('\n');
+    expect(findPicks(text)).toEqual([]);
+  });
 });
 
 describe('the file made of the picks', () => {
