@@ -1,5 +1,341 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 8: O161 done: `visibilitychange` in a real browser, the page hidden in a run, ended and opened again, Dec 3, 2026
+
+Written Dec 3, 2026, 6:34 AM MT. Rule: `game-plan/STORES.md` l.177 (M12.12): "When the page is hidden the
+game pauses and saves. ... Proved by: a test that hides the page in a run, ends it and opens it again."
+No file of `src/` is changed: one command more, `tests/app/save/hidden-page-check.mjs`.
+
+### 1. A CORRECTION of what I wrote in SAVES 5 (point 5, below)
+
+I wrote there that this Chromium hides no page on seven roads, and that O161 waited on another browser.
+The measure was right and its reading was too wide. MEASURED now, Chromium 159.0.8154.6:
+
+- The browser started by hand and driven by the bare protocol hides a tab when another tab of its window
+  comes to the front: `document.visibilityState` reads `hidden` and `visibilitychange` comes; back in
+  front it reads `visible` and the event comes again. So in headless, and so headed under Xvfb.
+- With every flag playwright passes (43 of them, read from the running process) it still hides the tab.
+- With the browser's focus emulation switched on for the tab (`Emulation.setFocusEmulationEnabled`) the
+  tab stays `visible` behind the other; switched off again, it is hidden at once.
+- playwright-core switches that emulation on for every page it holds (`node_modules/playwright-core/lib/
+  coreBundle.js` l.39409). Switching it off in a session of my own changed nothing, because playwright's
+  own session still held it: that was the seventh road's failure, and the cause of all seven.
+
+So no page driven by `tools/browser.mjs`'s `launch` (playwright) can be hidden; a page driven without
+playwright can. The owner of tools/browser.mjs is told; I edited nothing of tools/.
+
+### 2. What is built
+
+`node tests/app/save/hidden-page-check.mjs` (a command, not in `npm test`): it builds the save's small page
+(`tests/app/save/page/`, the one page-check.mjs drives) into `out/work/save-page-hidden/`, serves it on
+this machine alone, starts the program `findBrowser()` names (nothing downloaded) with a profile of its
+own in `out/work/` and with every name but this machine's resolving to nothing, and drives it by the
+protocol over the browser's own socket. Node 20 holds `WebSocket` behind a flag: the command starts
+itself again with the flag when the name is not there. Its 11 lines:
+
+1. a first launch; 2. a ride of 900 steps in the tab in front, the page `visible`, the ride live;
+3. another tab of its window in front: the browser tells the page `hidden`, by `visibilitychange`, with no
+   `pagehide`; 4. the hidden page paused its ride (one step, the pause); 5. the hidden page saved it: the
+   browser's storage holds a record saved for `background`;
+6. in front again: the ride waits paused, nothing stepped; 7. hidden a second time: still the one pause,
+   the ride as it stood;
+8. the tab ended while hidden, a new tab of the same profile opened: the ride is taken up paused, saved
+   for `background`, with the hidden page's own hash; 9. resumed and ridden on, it stands where a ride
+   paused and resumed in one page stands; 10. no fault of the page; 11. nothing asked of another site.
+
+### 3. MEASURED
+
+- `node tests/app/save/hidden-page-check.mjs`: 11 lines, ALL PASS; 20 of 20 runs one after the other, and
+  once more with the four processors busy.
+- A FAULT OF THE COMMAND found by repeating it, and mended before this rev: 3 of the first 6 runs ended
+  with an error after all 11 lines had passed, because the profile was removed while the browser was
+  still ending and writing into it. The command now waits for the browser to be gone. 20 of 20 after.
+- A check by changes of `src/app/save/page-hidden.ts`, the command run on each: 5 changes, 4 caught (the
+  document's event not heard; the hidden page pausing without saving; only a page in sight pausing; the
+  event's name wrong). MISSED by the command, and caught by `tests/app/save/saves.test.ts`: a page that
+  comes into sight again pausing too (in the command the ride is already paused then).
+- `npx tsc --noEmit` 0; `npx vitest run tests/app/save/ tests/tools/ tests/no-clock.test.ts`: 19 files, 401
+  passed, 0 failed; `node tests/app/save/page-check.mjs`: 20 lines ALL PASS (its log kept whole).
+- NOT RUN: the whole `npm test` (trial t29 is running), the build and mathcheck (no file of `src/` moved
+  since 393ea730, where they were measured).
+
+### 4. PICKS and what is not covered
+
+- PICK (STORES.md l.177 names no browser and no way of hiding): the hiding is the tab strip's, another
+  tab of the same window brought to the front, which is how a player's tab is hidden on a computer.
+  NOT COVERED: a window minimised, a screen locked, a phone putting the browser away (a phone: UNKNOWN,
+  none here); the tab ended is `Target.closeTarget`, not a process killed by the system.
+- PICK: the check's own waits (10 s at most for an answer, a look every 50 ms) and its seed are the
+  command's, typed there and said so: no number of the game.
+- The gate: M12.12 stays turned by the tests titled `M12.12:` in `npm test`; whether the gate also runs
+  this command is the tools' pick (mailed).
+- UNKNOWN still, and named again as the lead asked: the one `2 FAILED` of page-check.mjs on fb09cdfe has
+  not come again (2 runs more since, both ALL PASS, logs kept).
+
+## SAVES 7: the save's half of M12.17 (`extra_try_used` in the run save), Dec 3, 2026
+
+Written Dec 3, 2026, 6:25 AM MT. Rule: `game-plan/STORES.md` l.184: "The run save carries `extra_try_used`
+from day one, false when the Ride starts. The code that raises the knight is one routine that takes its
+source. ... Proved by: a test that calls the routine with each source and gets the same rise."
+`tools/store-seams.tsv` row 17 names two owners: the rider (B1) for the field and the routine, the saves
+(V1, me) for the save's half. No code of `src/` is changed in this rev: tests only.
+
+- What stood: the rules' state holds `run.extraTryUsed` (`src/sim/contract/types.ts` l.262; set false at the
+  rider's init, set by `rider.rise(state, ctx, 'extraTry')`), and the save writes the state as it stands
+  (`src/app/save/run-save.ts`, `runBody`). So the save carried it already; nothing proved it.
+- Tests, `tests/app/save/saves.test.ts`, describe `M12.17: the run save carries extra_try_used from day
+  one, false when the Ride starts (game-plan/STORES.md l.184)`, three tests titled `M12.17:`:
+  1. a Ride just started: the record as it lies in the store holds the key, false; the page opened again
+     reads it false.
+  2. false through a ridden stretch in every record kept; a try used is still used after the page ended
+     and opened again, and after the rules took the ride up and saved it once more; the next Ride of the
+     profile starts false. STAND-IN, said in the test: the flag is set by hand on the saved state here.
+  3. the rider's own routine (`rider.rise`) on the contract's fixture, by each source: the state it
+     leaves is saved and read again with the same hash; the flag reads false after `revive`, true after
+     `extraTry`.
+- MEASURED: `npx vitest run tests/app/save/`: 4 files, 104 passed. With tests/tools, tests/core, no-clock
+  and the rider's rise test: 22 files, 484 passed, 0 failed. `npx tsc --noEmit` 0.
+- A check by changes, the save's tests run on each: run-save.ts 4 of 4 caught (the flag written false
+  whatever the state says; left out when false; read false whatever was written; written true); the
+  rider's init starting the Ride with the try used, caught; the extra try not setting the flag, caught.
+  MISSED, and why: `extraTryUsed: true` in the contract's first state (`src/sim/contract/state.ts` l.95)
+  changes nothing a save can see, because the rider's init writes false over it.
+- NOT COVERED by my tests: "gets the same rise" is the rider's proof (`tests/sim/rider/rise.test.ts`, "the
+  two sources give the same rise ..."), which is not titled `M12.17:` today. Until it is, the gate's
+  line M12.17 turns on the save's three tests alone. Mailed to /root/riders_builder; his file, his pick.
+- UNKNOWN: a ride saved without the key. No build has ever written one (the key is in the contract's
+  state since CONTRACT 3), and the save does not refuse one: it reads the state as it was written.
+
+## SAVES 6: the account's `pending` is kept oldest first by the save (the lead's ask of 6:11 AM), Dec 3, 2026
+
+Written Dec 3, 2026, 6:20 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.89 (F6): "If several are
+deferred, show the oldest first". It is in one rev with CORE 1 below; both stand on main b636686e (T28)
+and J2's d725f5f7.
+
+- The rule, in one sentence (`src/app/save/account.ts`, the header's SAVES 2 part, and `pendingFault`): the
+  account's `pending` is a list, oldest first, and the save itself keeps it so: an account in which a ride
+  stands after one begun later is no account, so such a change (`changeAccount`, `settle`) is refused with
+  nothing changed, and such an export code is refused as `invalid`. `pending[0]` is the oldest presentation
+  owed: who adds a Victory adds it at the end, who has shown one takes it from the front.
+- PICK (the plan names no measure of "oldest"): the ride begun first. It is read from the run's id, which
+  carries the count of rides the profile had begun (`runIdOf`, exact-rules l.119, H1). New file
+  `src/app/save/run-id.ts`: `runIdOf` (moved from run-save.ts with its PICK, still exported from there) and
+  `rideOf(runId)`, the count or null. So a `pending` entry whose run id is no id of the save's is refused
+  too, and two entries of one ride count.
+- Tests. `tests/app/save/saves.test.ts`, in `SAVES 2: what the menu screens read of the save`: "of several
+  Victories owed the oldest stays first, in the page, in the page opened again and in the export code; a
+  newer one before it is refused (F6, l.89)" (three rides won, four wrong orders refused, the account
+  unchanged after, the front taken, one of the middle taken) and "a ride's id says how many rides the
+  profile had begun before it". `tests/app/save/export-code.test.ts`: four bad accounts more (an id with
+  no receipt, a receipt's run that is no ride id, the newer first, two of one count) and two good ones.
+  They are not titled `M11:`: the rule is F6's, not the resume's.
+- MEASURED: `npx vitest run tests/app/save/`: 4 files, 101 passed (99 before). A check by changes, the
+  save's tests run on each: account.ts 6 changes, 6 caught; run-id.ts 6 changes, 6 caught.
+- MEASURED by `git grep` on main b636686e and on origin/agent/screens-3 b8bf9367: no file outside
+  `src/app/save/` and its tests writes or reads the account's `pending` yet, so the rule breaks no one.
+  UNKNOWN: the other screens branches (the search was not finished on them).
+- The whole rev, MEASURED on the tree of this commit: `npx tsc --noEmit` 0; `npx vitest run tests/sim/boss/
+  tests/core/ tests/capture/ tests/app/save/ tests/tools/ tests/no-clock.test.ts`: 126 files, 2231 passed,
+  11 skipped, 18 todo, 0 failed; `npm run build` 0 (703 files); `node tests/core/context-page-check.mjs`
+  15 lines ALL PASS; `node tests/doorways/lost-context-check.mjs` PASS; `node tests/app/save/page-check.mjs`
+  20 lines ALL PASS; `npm run mathcheck` 0, same bits. NOT RUN: the whole `npm test` (the lead's rule of
+  5:40 AM: focused folders beside a trial).
+
+## CORE 1: the lost graphics context noticed and survived by the stage itself (O160, M12.7), Dec 3, 2026
+
+Written Dec 3, 2026, 5:57 AM MT. Rule: `game-plan/STORES.md` l.174 (seam 7): "A lost graphics context is
+noticed and survived: the pictures load again and the run goes on. ... Proved by: a test that forces the
+loss in the middle of a run."
+
+### 1. What stood before, and what was missing
+
+K1's `node tests/doorways/lost-context-check.mjs` (on main) forces the loss in the middle of a run of the
+game and finds the run and the picture as its twin's. Its own limit, in `src/app/doorways/seams.json` row 7:
+the page's answer to the loss was pixi.js's alone; nothing of `src/` knew whether the context was there;
+and Phase 0's played test scene set a flag at a loss that was never put back, so it stopped drawing for
+good (STATED there from the source, never run).
+
+### 2. A FAULT FOUND, of pixi.js 8.23.0, and mended in `src/core/renderer.ts`
+
+MEASURED in Chromium 159.0.8154.6 (software WebGL 2) on the built site's test scene, which draws 26
+pictures in one batch: after a return of the context the texture units 16 to 25 hold nothing, where ten of
+the scene's pictures were bound before, and the scene's shots are drawn as black blocks in every frame
+from then on. Cause, read in `node_modules/pixi.js/lib/rendering/renderers/gl/texture/GlTextureSystem.mjs`
+(`contextChange`): on a return pixi.js empties the first sixteen units and keeps what it remembers of the
+others, so it never binds those pictures in the new context. K1's check does not meet it: the game's
+stand-in pictures stay under sixteen in a batch today. This is the plan's "black world" in small, and it
+would have come with the first scene of more than sixteen pictures in a batch.
+Mend: the stage's first listener of a return calls pixi.js's own `renderer.resetState()` (a named, public
+call), which forgets every unit. With it each frame after the return is its picture of before the loss,
+byte for byte. UNKNOWN: why, of the ten pictures on those units, only the shots showed the fault.
+Every stage has the mend: the game (`src/app/game.ts`), the packs' proof page and the dev pages all make
+their stage by `createStage`.
+
+### 3. What is built
+
+- `src/core/context.ts` (new; no browser needed to load it): `watchContext(canvas)` gives `lost()`,
+  `losses()`, `onChange(listener)` (`'lost'`, `'restored'`; a listener's fault does not keep the others
+  from hearing and is thrown after) and `stop()`. The watch answers the loss itself (a browser gives the
+  context back only to a page that answered). `waitDrawn(gl, watch)`: the wait for a drawn frame, which
+  asks nothing of a context that is gone.
+- `src/core/renderer.ts`: `Stage.context` is the stage's watch, made after pixi.js took its place on the
+  canvas, so a listener of `'restored'` draws on a context pixi.js has already made anew; the mend of
+  point 2; `finish(stage)` goes through `waitDrawn`.
+- `src/capture/frame-interface.ts` (Phase 0's page, mine): the played test scene stops drawing while the
+  context is gone and goes on when it is back; `info().contextLost` and `probe().contextLost` still say
+  that the context was lost once, which is what `tools/probe.mjs` reads as a fault.
+- `tests/core/context.test.ts`: 10 tests under `M12.7: a lost graphics context is noticed and survived`,
+  on a canvas and a context that are stand-ins. The gate finds them by the title (tools/store-seams.tsv,
+  header).
+- `tests/core/context-page-check.mjs` (a command, real browser, the built site): driven, two frames
+  before the loss and after the return are the same pictures byte for byte, and a frame asked for while
+  the context is gone throws nothing; played, the pictures stop while the context is gone, go on after
+  the return, and a second loss is survived like the first.
+
+### 4. PICKS
+
+- STORES.md l.174 names no way to notice: the canvas's own two events, and no clock (context.ts, header).
+- The gate's line M12.7 is turned by tests of npm test, and npm test starts no browser (no test of it
+  does): so the tests titled `M12.7:` hold the watch on stand-ins, and the loss forced in a run, which is
+  what the plan's "Proved by" names, stays two commands on the built page (K1's and mine). Whether the
+  gate runs them is the tools' pick (mailed to /root/tools_builder).
+- `src/capture/frame-interface.ts` is Phase 0's and no one else has changed it since the lead's wiring
+  (`git log`): I mended its flag there rather than leave K1's STATED fault standing.
+
+### 5. MEASURED
+
+- `npx tsc --noEmit`: 0. `npx vitest run tests/core/ tests/capture/ tests/app/save/ tests/no-clock.test.ts`:
+  19 files, 323 passed, 0 failed. `npm run build`: 0.
+- `node tests/core/context-page-check.mjs`: 15 lines, ALL PASS.
+- `node tests/doorways/lost-context-check.mjs` (K1's, on this tree): 18 lines, PASS.
+- A check by changes. context.ts, the tests run on each: 22 changes, 21 caught; the one missed was a line
+  that cleared the listeners at `stop()`, which nothing could observe: the line is taken out. renderer.ts
+  and frame-interface.ts, the site built and the page check run on each: 5 changes, 4 caught (no
+  `resetState`; the played scene stopping for good; drawing while the context is gone; the page forgetting
+  that its context was lost). MISSED, and left: `resetState` at the loss and not at the return passes too,
+  with a frame drawn while the context is gone; forgetting the units at either moment mends the fault.
+- A FAILURE SEEN ONCE AND NOT FOUND AGAIN (cause UNKNOWN). `node tests/app/save/page-check.mjs` printed
+  `2 FAILED` once on fb09cdfe (CORE 1 merged with main 69ba195c and J2's d725f5f7). Which two lines failed
+  is UNKNOWN: only the last line of that run was read, and the output was not kept. MEASURED after: ALL
+  PASS in about 35 further runs of the same command on the same tree, some under full load of the four
+  processors and some straight after the two context checks; and the roads it walks, each alone: close and
+  open again 150 of 150, reload 150 of 150, away to an empty page and back 120 of 120. Nothing of this rev
+  touches the save's page. From now each run of a page check is written whole to a file.
+- NOT COVERED: `createStage` itself runs only in a browser, so the mend's line is held by the page check
+  alone, not by npm test. A phone: UNKNOWN (headless Chromium on software WebGL 2 is all that ran; the
+  loss is the browser's own `WEBGL_lose_context`, not a graphics process ended by the system).
+
+### 6. NOT DONE
+
+- `src/app/game.ts` (not mine) has no need of the watch to survive, and does not use it: it may read
+  `stage.context.lost()` to skip its drawing while the context is gone, and `onChange('restored')` to
+  draw once at a return when nothing else would (a paused screen).
+- Sheets loaded per land and released (seam 8, K1 and the sheets' owner): a sheet released from memory
+  before a loss is not there to be given back; who releases must load again. No sheet file ships yet.
+
+## SAVES 5: H6 in full (O157): one tab writes, the others read, Take over, Dec 3, 2026
+
+Written Dec 3, 2026, 5:38 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.129 (H6) and its row J20 (l.226).
+
+### 1. What is built
+
+- `src/app/save/claim.ts` (new): the writer's claim (`WriterClaim`: take, wait, stopWaiting, release) and
+  the line between tabs (`TabLine`: say, hear); their forms on the browser (`webClaim` on its locks,
+  `webLine` on its broadcast channel) and `pageTabs(name)`, which gives both for this page, or null where
+  the browser has neither.
+- `src/app/save/saves.ts`: `createSaves({ door, rules, tabs })`. With `tabs`:
+  - the page that gets the claim at `open()` writes its token into the store (key `claim`: the count of
+    the claim's holders) and writes the profile; a page that does not get it has the status `elsewhere`,
+    shows what the store last held (account, settings, the saved ride) and changes nothing;
+  - every write and every removal reads the token first and is refused when it is not this page's;
+  - `takeOver()`: says the word on the line, waits for the claim, then reads the store again and answers
+    as `open()` does; `stopTakeOver()` leaves the wait;
+  - `onClaim(listener)`: the page that writes hears `asked` (it may still write: the app pauses the ride
+    and gives its checkpoint; then everything is committed, the claim let go, and the page reads only),
+    or `lost` (the token was found another's at a write; the app pauses the ride);
+  - in a page that reads only, `changeAccount`, `setSetting`, `beginRun`, `checkpoint`, `discardRun`,
+    `settle`, `confirmImport`, `deleteAll`, `reset` and `retry` change nothing in memory or in the store
+    and answer `saved: false` (`settle`: `paid: false`, the receipt answered is not kept);
+  - with the store not answering at launch no claim is asked for at all; `retry()` takes the claim
+    before it commits, and without it writes nothing and keeps the page's memory.
+  Without `tabs` (a store build: `game-plan/STORES.md` l.934, "an app has no second tab") the save works
+  as it did, and a profile another page wrote is still never overwritten (the count of its writes).
+- What the app (G) does with it: hand `pageTabs(<a name>) ?? undefined` to `createSaves`; show
+  `menu.save.other_tab` with `menu.save.take_over` while `status()` is `elsewhere` and dim what H6 names;
+  on `onClaim` pause the ride and, when `asked`, call `checkpoint`; `Take over` calls `takeOver()`.
+
+### 2. A fault found by its own test and mended before the first push of a whole run
+
+A page whose store took no write at launch holds no claim. Its next change was read as a claim lost and
+the page went to `elsewhere`, where H6's last sentence wants it to ride on in memory under H7's banner.
+Mended in `owns()` (saves.ts): no claim is a write that failed, not a claim lost. Held by the test "a page
+whose store took no write at launch takes the claim before it commits again".
+
+### 3. PICKS (each is a comment in the code with its line)
+
+- H6 names "a shared, exclusive writer claim" and no way: the browser's own locks between the pages of one
+  origin, and its broadcast channel for the asking. Nothing is loaded for them, no clock is read
+  (`tests/no-clock.test.ts`) and no number of the game is needed (claim.ts, header).
+- H6 names no time after which an old tab "cannot reply" (a fault of the plan, mailed to the lead with
+  this pick): there is none. Take over waits for the claim itself: it comes when the old tab has
+  checkpointed and let go, or when the old tab is gone (then the store's last successful save is what is
+  read); while the old tab holds the claim and is silent, the wait goes on and the player may leave it.
+- H6, "atomic ownership token checked on every write": the token is the count of holders, written by each
+  new holder under the browser's claim; check and write are two calls of the doorway with no turn of the
+  page between them where the store answers at once, as the browser's storage does (saves.ts, header).
+- A page asked to let go while its store fails lets go all the same and keeps in memory what the store
+  lacks, for H7's export (saves.ts, `handOver`).
+
+### 4. MEASURED
+
+- `npx vitest run tests/app/save/`: 4 files, 99 passed, 0 failed. `tests/app/save/tabs.test.ts` (new):
+  15 tests; 12 under `M11: one tab writes the profile and the others read it`, 3 of claim.ts.
+- `node tests/app/save/page-check.mjs` in Chromium 159.0.8154.6, on the browser's own storage, locks and
+  channel, 20 lines, ALL PASS; its six new lines on two and three real tabs of one profile: the second
+  reads; its change is refused, the storage letter for letter; Take over (the first asked, paused, its
+  checkpoint given, the second holds that state to the hash and writes); J20 (the first tab's click and
+  purchase write nothing); the tab that wrote closed and a third takes over with the last successful
+  save; the first takes over again and is offered the storage's ride.
+- A check by changes of the new lines, the tests run on each: saves.ts 36 changes, 36 caught at the end
+  (five were missed on the first pass and each got its assertion or its test: a reader hearing the ask,
+  any word asking, Retry save without the claim, a blocked store asking for the claim, a page with no
+  claim writing); claim.ts 8 changes, 8 caught. Five of the changes made a Take over never answer: every
+  Take over of the tests now fails in 5 s (`within`), and the file's long tests in 30 s.
+- NOT COVERED by a test, said plainly: the token check before a removal (every removal of this file
+  follows a write of the account in the same pass, so no test reaches it alone); the read-only page whose
+  store stops answering at a reread (`readStore`'s catch).
+
+### 5. O161 (`visibilitychange` in a real browser): tried, not done
+
+MEASURED Dec 3, 5:36 AM MT, Chromium 159.0.8154.6 driven by playwright-core: `document.visibilityState`
+stayed `visible` and no `visibilitychange` came in headless (new and `--headless=old`) and in a headed
+browser under Xvfb, with a second tab brought to the front, a second tab in one window of a persistent
+profile, the window minimised, focus emulation switched off, the life-cycle state set to frozen, and a
+window opened by the page: seven roads, none hides a page. The road `pagehide` stays proved in the real
+browser and `visibilitychange` in vitest on a stand-in document. It waits on a browser with a real tab
+strip that is not driven this way (the sandbox's desktop browser, or a device).
+
+## SAVES 4: the upgrades' ids by the data's tables (O155), and the signatures' headers on DV16, Dec 3, 2026
+
+Written Dec 3, 2026, 5:08 AM MT, on SAVES 3 81d160c8 (main 4d7e88cd).
+
+- O155 (work/OWED.md: "The upgrades' ids are checked for form only"): the data carries the tables
+  `upgrades` (ten rows) and `upgradeSingles` (three) since DV15. `ranks` of the account now takes only an
+  id of `upgrades`, with a whole rank from nought to as many as that row has prices (the one cell of the
+  row that is a list: no column's name and no number is typed); `purchases` takes only an id of
+  `upgradeSingles`, each once. `src/app/save/account.ts`, `knownIds` and `keyChecks`.
+- The rules read a rank as `up_<kind>` first (`src/sim/weapons/stats.ts` l.37), which is the table's id, so
+  an account's `ranks` can be handed to a ride's start as it stands.
+- MEASURED: `npx vitest run tests/app/save/`: 3 files, 84 passed, 0 failed (the sample account of
+  `export-code.test.ts` holds two upgrades, one at its last rank, and a single purchase; eight refused
+  shapes more; every upgrade at its last rank and every single purchase together is an account). A check
+  by eight changes of the new lines: eight caught.
+- NOT DONE: `first_ride` is still a list of names checked for their form (I2 names no list of its flags).
+- THE SIGNATURES' HEADERS (comments only, six sources and six tests of lands 6 to 8): the numbers the cards
+  write with no name are in the data since DV16 (main 4d7e88cd), so each header's WAITS says they wait no
+  more and what a data set without them does; the tests' headers say when the stand-ins are used.
+- The whole run of the tree is in the mail `SAVES 4 <rev>`.
+
 ## J3, SIGNS B: the change of land 8 that never ended, and the tests' own loops, Dec 3, 2026
 
 Written Dec 3, 2026, 4:56 AM MT, on main 4d7e88cd (T26 LANDED, merged as ae0a3e50). The lead's mail of 4:49 AM

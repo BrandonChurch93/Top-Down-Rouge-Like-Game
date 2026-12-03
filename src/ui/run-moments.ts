@@ -44,3 +44,18 @@ export function ruleMetAt(events: readonly SimEvent[], land: number, known: Tick
   for (const event of events) if (event.type === 'landRuleMet' && event.land === land) return event.tick;
   return null;
 }
+
+/**
+ * How much of a notice shows at a tick, where it fades out over the `fade` ticks before `end`: whole before
+ * the fade, none at its end. PICK (game-plan/SCREENS-run.md l.927, "followed by a `0.4 s` fade-out"; l.1026,
+ * "it fades over its last 0.4 s"; the plan names no curve): the fade is even over its time.
+ */
+export function fadeShare(tick: Tick, end: Tick, fade: number): number {
+  if (tick >= end) return 0;
+  return fade <= 0 ? 1 : Math.min(1, (end - tick) / fade);
+}
+/** Lay a share of showing on an element: it and all it holds show that much of what the file gave them. */
+export function fadeTo(el: { opacity?: number }, share: number): void {
+  if (share < 1) el.opacity = (el.opacity ?? 1) * share;
+}
+

@@ -115,5 +115,16 @@
       "defeat_boss_ring",
       "defeat_weapon_revealed"
     ]
+  },
+  "_build_note": "The moments taken from the build's own composed files, pipeline/compose/layouts/ (G2's; the lead's BUILD-27), by screen. Each is not approved: its name says so and MANIFEST.json names each of its files `notApproved`. The day the planning approves one under its own name it moves by one line, from here to `screens`.",
+  "build": {
+    "title": [
+      "returning_cannot_save_not_approved",
+      "returning_other_tab_not_approved"
+    ],
+    "main_menu": [
+      "cannot_save_not_approved",
+      "cannot_save_saved_not_approved"
+    ]
   }
 }

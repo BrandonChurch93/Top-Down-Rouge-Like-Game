@@ -4,9 +4,9 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { catalogue, planTable, rosters } from '../../data/index';
+import { bestiaryLore, catalogue, lordClassCaps, planTable, rosters } from '../../data/index';
 import type { RosterBody } from '../../data/index';
-import { hasWords, nameOf, words } from '../words';
+import { nameOf } from '../words';
 import { growHead, growOwnWords, ownNeeds } from '../own-words';
 import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
@@ -80,21 +80,20 @@ export function bestiaryMoment(opened: string | null): string | null {
   return teachesRule(opened) ? PAGES.rule : PAGES.body;
 }
 
-const LORE = 'Bestiary entry';
 const STATS = 'Stats';
 const rosterOf = (id: string): RosterBody | null => {
   const land = rosters.find((l) => l.code === landOf(id));
   return land?.bodies.find((b) => b.name === nameOf(id)) ?? null;
 };
-const LORE_KEY = (id: string): string => `bestiary.${id}.lore`;
 /**
- * The two sentences of a body, or null where the data holds none: a regular's and a named elite's are its
- * roster's line "Bestiary entry" (game-plan/ENEMIES-rosters.md); a giant's and a boss's are the text's own
- * key (game-plan/GAME-PLAN-text.md l.1053 to l.1124, `bestiary.(id).lore`; the manager's mail BUILD-22, Dec 3,
- * 2026, 3:39 AM MT, point 4). A lord's wait for the data (GAME-PLAN-text.md l.1047: the first two sentences
- * under its heading of the lords file, read into the data under keys of the data agent's naming).
+ * The two sentences of a body: the data's view of the Bestiary's words, by the catalogue's id, for every body
+ * (DV17, the data agent, Dec 3, 2026: a regular's and a named elite's from its roster's line, a giant's and a
+ * boss's from the text, a lord's from the first two sentences under its heading of the lords file,
+ * game-plan/GAME-PLAN-text.md l.1047). It throws for an id the Bestiary does not hold.
  */
-export const loreOf = (id: string): string | null => rosterOf(id)?.lines[LORE]?.raw ?? (hasWords(LORE_KEY(id)) ? words(LORE_KEY(id)) : null);
+export const loreOf = (id: string): string => bestiaryLore(id);
+/** The three lines of the classes' plate, in the footer's order: the keys of the text. */
+const CLASS_LINES = ['menu.codex.health', 'menu.codex.damage', 'menu.codex.speed'] as const;
 /**
  * The class words of a body, in the footer's order (health, damage, speed), or null where the data holds none.
  * PICK (game-plan/ENEMIES-rosters.md l.91, "Walk gait (Ram uses card travel distance and time)"; SCREENS-menus.md
@@ -102,6 +101,8 @@ export const loreOf = (id: string): string | null => rosterOf(id)?.lines[LORE]?.
  * class word under the footer's speed.
  */
 export function classesOf(id: string): [string, string, string] | null {
+  // A lord's three words are the plan's own for the lords, one a line (DV17: views.bestiaryWords.lordClassCaps).
+  if (kindOf(id) === LORD) return [lordClassCaps(CLASS_LINES[0]), lordClassCaps(CLASS_LINES[1]), lordClassCaps(CLASS_LINES[2])];
   const classes = rosterOf(id)?.fields[STATS]?.classes;
   const [health, damage, speed] = [classes?.['health']?.class, classes?.['damage']?.class, (classes?.['speed'] ?? classes?.['gait'])?.class];
   return health === undefined || damage === undefined || speed === undefined ? null : [health, damage, speed];
@@ -114,14 +115,13 @@ export function attacksOf(id: string): string[] {
   return group.order.filter((a) => group.items[a]!['Body ID']?.raw === id).map((a) => group.items[a]!['Shown name']!.raw);
 }
 /**
- * What a body's page cannot show because src/data does not hold it (each a line of OWED in the report): a
- * giant's, a boss's and a lord's two sentences and class words, and which attack each phase of a lord brings
- * (game-plan/ENEMIES-lords.md and ENEMIES-bosses.md hold them in prose; the catalogue names a lord's attacks
- * with no phase). The page leaves those boxes out rather than show another body's words.
+ * What a body's page cannot show because src/data does not hold it on this rev (each a line of OWED in the
+ * report): a giant's and a boss's class words (DV18's `bestiaryClasses`, not on main yet), and which attack
+ * each phase of a lord brings (game-plan/ENEMIES-lords.md holds them in prose; the catalogue names a lord's
+ * attacks with no phase). The page leaves those boxes out rather than show another body's words.
  */
 export function lacks(id: string): string[] {
   const out: string[] = [];
-  if (loreOf(id) === null) out.push('lore');
   if (classesOf(id) === null) out.push('classes');
   if (kindOf(id) === LORD) out.push('phase attacks');
   return out;
@@ -192,9 +192,7 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
   const where = named(page, 'land');
   if (where !== null) where.vars = { ...where.vars, land_caps: nameOf(land).toUpperCase() };
   const lore = named(page, 'lore');
-  const sentences = loreOf(opened);
-  if (sentences === null) leaveOut(lore);
-  else setText(lore, sentences);
+  setText(lore, loreOf(opened));
   const classes = classesOf(opened);
   const plate = named(page, 'classes');
   if (classes === null) leaveOut(plate);
