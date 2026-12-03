@@ -188,6 +188,8 @@ interface MarkInit {
   unless?: number;
   make(l: Lock): Laid;
 }
+/** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
+const IMPACT = 0;
 function mark(m: MarkInit): Mark {
   return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, make: m.make };
 }
@@ -400,7 +402,10 @@ function build(ticks: Ticks): Card[] {
       heading: b, line: 183, form: 'disk', forms: 'disk at the feet', waits: ['the disk clipped at walls (l.188)', 'the Level 6 bile wedge (l.192)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'disk', cls: cls(b), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // PICK (l.188 "S1 bursts ... on exact impact frame", "No damage after S1 beat"; the plan names no length
+        // of a beat): the S1 beat is the strike's first step, so the disk hurts on that step and on none after.
+        // To undo: `live: ticks(n('strike_s'))`.
+        marks: [mark({ form: 'disk', cls: cls(b), tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       // l.185: within range_L as the Stampede's Recovery ends, or inside near_L while the Stampede cools.
       when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || (look.cool(0) && look.d <= n('near_L')) ? look.lock() : null),
