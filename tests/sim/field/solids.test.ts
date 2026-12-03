@@ -22,6 +22,8 @@ const START_CLEAR = settingNumber('prop_start_clear_L');
 const SMALL_R = settingNumber('prop_small_radius_L');
 const MEDIUM_R = settingNumber('prop_medium_radius_L');
 const BODY = settingNumber('rider_body_radius_L');
+/** The three bodies wider than the knight's way: a giant's, a boss's and a lord's (BALANCE-feel.md l.497 to l.501). */
+const WIDE_BODIES = [settingNumber('enemy_giant_body_radius_L'), settingNumber('enemy_boss_body_radius_L'), settingNumber('enemy_lord_body_radius_L')];
 const FULL = settingNumber('knight_ride_speed_L_s');
 const RING_R = settingNumber('boss_arena_radius_L');
 const FAR = settingNumber('despawn_far_margin_L');
@@ -371,6 +373,16 @@ describe('the places of the things the knight must reach are free of the solids'
     expect(CLEAR).toBe(settingNumber('way_out_clear_L') / (1 + 1));
     expect(CLEAR).toBeGreaterThanOrEqual(BODY);
     expect(GAP).toBeGreaterThan(CLEAR + CLEAR + SMALL_R + SMALL_R);
+    // The widest body there is to place (the manager's B2 of Dec 2, 2026, 10:43 PM MT).
+    for (const wide of WIDE_BODIES) expect(GAP).toBeGreaterThan(CLEAR + CLEAR + wide + wide);
+  });
+
+  it('the clear leaves the plan\'s pad to a body handed as a mark up to the elite\'s, and to none of the three wider ones: those are handed their own radius', () => {
+    // The pad of BALANCE-feel.md l.191 has no setting: it is what the knight's way leaves the elite's body
+    // (the manager's reading, the same number), so the two wider classes are judged against that.
+    const pad = CLEAR - settingNumber('enemy_elite_body_radius_L');
+    expect(pad).toBeGreaterThan(0);
+    for (const wide of WIDE_BODIES) expect(CLEAR - wide).toBeLessThan(pad);
   });
 
   for (const cls of CLASSES) {
@@ -380,10 +392,14 @@ describe('the places of the things the knight must reach are free of the solids'
       for (const [wx, wy] of WAYS) {
         const len = Math.sqrt(wx * wx + wy * wy);
         for (const deep of [s.r / (1 + 1), s.r, s.r + CLEAR / (1 + 1)]) {
-          for (const radius of [0, SMALL_R]) {
+          // A mark, a breakable, and a giant's, a boss's and a lord's body: the clear is added to the radius
+          // handed, whatever it is, and nothing caps the sum.
+          for (const radius of [0, SMALL_R, ...WIDE_BODIES]) {
             const from = { x: s.x + (wx / len) * deep, y: s.y + (wy / len) * deep };
             const to = freePlace(f.state, f.ctx, from, radius);
             expect(solidGap(s, to.x, to.y, radius)).toBeCloseTo(CLEAR, 9);
+            // The body itself is out of the solid by the whole clear: its centre by its radius and the clear.
+            expect(solidGap(s, to.x, to.y, 0)).toBeCloseTo(radius + CLEAR, 9);
             expect(clearAbout(f, to, radius)).toBeGreaterThanOrEqual(CLEAR - SMALL);
             // Straight out: the same as the shape's own way out.
             const t = solidTouch(s, from.x, from.y, radius + CLEAR)!;

@@ -201,9 +201,10 @@ function groundSeed(state: State): number {
 
 /**
  * The solid of one cell, or null where the cell holds none.
- *  - Its class: PICK 44 (the plan gives no mix of the three classes: BALANCE-feel.md l.310 to l.332, l.544
- *    to l.547, l.305; GAME-PLAN-systems.md l.131, l.473): one of the three by the cell's hash, each as
- *    likely as the others.
+ *  - Its class: PICK 44 (the plan gives the three classes and their sizes, BALANCE-feel.md l.316 to l.318,
+ *    and no share of each: l.310 to l.332, l.544 to l.547, l.305; GAME-PLAN-systems.md l.131, l.473): one
+ *    of the three by the cell's hash, each as likely as the others. How often each class is met is a lever
+ *    for Brandon when the props are painted (the manager's word of Dec 2, 2026, 10:43 PM MT).
  *  - Its place: hashed in the cell's middle part, which is the cell less half of prop_min_gap_L and the
  *    solid's own reach on every side. So the edges of two solids are never nearer than prop_min_gap_L
  *    (l.324), whatever their classes and angles: held by where they stand, not by a second pass.
@@ -265,6 +266,16 @@ export function solidsWindow(state: State, ctx: Ctx): void {
  * The knight's way round a thing: PICK 45 (the lead's frame, "free of solids by his radius and pad"; the
  * pad of BALANCE-feel.md l.191, `ClearancePad = 0.15 L`, has no setting): half of way_out_clear_L, "the
  * least width between two solids" he is promised to pass (l.191), which is no less than his radius and pad.
+ * It is added to the radius the caller hands and nothing caps the sum, so a thing's edge stands off every
+ * solid's edge by the whole of it, whatever the thing's size. What is placed by it today: by the field, a
+ * gem, a coin and a pickup (marks, of no radius) and a breakable (its own radius); by another module,
+ * nothing yet. No giant, boss or lord is placed by it today. A caller that places a body hands the body's
+ * own radius (a giant's and a boss's enemy_giant_body_radius_L and enemy_boss_body_radius_L, a lord's
+ * enemy_lord_body_radius_L: BALANCE-feel.md l.497 to l.501), and the place then keeps that radius and
+ * this way, which is more than the pad, from every solid: no body is born in a solid
+ * (ENEMIES-behaviours.md l.29, "Skip blocked or unsafe points"; the manager's word of Dec 2, 2026,
+ * 10:43 PM MT). A body handed as a mark, with no radius, keeps this way only, which leaves the pad to
+ * every body up to the elite's (enemy_elite_body_radius_L) and to none wider.
  */
 export function wayClear(ctx: Ctx): number {
   return ctx.data.number('way_out_clear_L') / 2;
@@ -273,8 +284,9 @@ export function wayClear(ctx: Ctx): number {
 /**
  * The place nearest to `pos` where a thing of that radius is free of every solid: its edge stands off the
  * solid's edge by wayClear, so the knight can ride to it and round it. A place that is free already comes
- * back as it is. Two solids are prop_min_gap_L apart, more than twice the thing's radius and the clear, so
- * the way out of one never ends in another; the loop below holds it all the same.
+ * back as it is. Two solids are prop_min_gap_L apart, more than twice the radius and the clear of the widest
+ * thing there is to place (a lord's body), so the way out of one never ends in another; the loop below holds
+ * it all the same.
  */
 export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec {
   const clear = wayClear(ctx);
