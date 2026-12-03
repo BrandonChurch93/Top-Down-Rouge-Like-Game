@@ -1,5 +1,53 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## BUILD LICENCE (Dec 3, 2026, 5:20 AM MT), on MARKS FLOOR 1 29a78c95, holds origin/main 4d7e88cd
+
+The order (the lead, 5:09 AM MT): "The font: Q1's pick (a) is the ruling, by the plan's own line ('Licence files
+stand beside the fonts', game-plan/STORES.md l.180). The tools agent: tools/build.mjs lets a file whose name is a
+licence's by rights.mjs LICENCE_NAME, standing beside a font, hold outside addresses, with a test for it and for
+a text that is no licence still failing; a rev of its own, mailed as BUILD LICENCE <rev>; proof tests/tools and
+tests/doorways, no whole test."
+
+What it holds:
+
+- `tools/lib/outside.mjs` (new): `walk`, `outsideAddresses` (moved out of tools/build.mjs, which ran a whole
+  build when a test read it) and `licencesBesideFonts`. A licence file is a file whose name passes
+  `LICENCE_NAME` and whose own folder holds a file with an ending of `ENDINGS.font`, both read from
+  src/app/doorways/rights.mjs (K1's; no list of names or endings is typed here, and a test holds that). Its
+  addresses are counted apart (`licences`) and are no fault. Every other text fails as before; so does a
+  licence's name in a folder with no font, and an address that stands in a licence and in a page too is the
+  page's fault. A licence with no ending in its name (LICENSE) is read too, so that it is shown.
+- `tools/build.mjs` (lent by the order): reads the search from the lib and prints one line more, always:
+  `build: addresses in a licence file beside a font (the licence's own text, game-plan/STORES.md l.180; never
+  loaded): <n> in <files>`. Its other lines are as they were.
+- `tools/hostcheck.mjs` (mine; the proof of seams 1 and 2, the gate's M12.1 and M12.2): the same rule by the same
+  function, or M12.1 would fail on the day the licence ships. `checkSite` gives `inLicence`; the command says
+  the count and the files in one line more; the record holds `addressesInLicenceFiles`. This was not in the
+  order: without it the gate would be red on what the build passes.
+- `tests/tools/build-licence.test.ts` (new, 10 tests): the rule under every ending of a font; a licence beside a
+  font passes in the build and in the host check; the same text under a name that is no licence fails, beside a
+  font or not; a licence's name with no font beside it fails; a folder above or under the font is not beside it.
+
+MEASURED, in a second worktree of this clone at 29a78c95 with these four files laid over (the gate on 29a78c95
+was running in the clone itself; node_modules by a link, no copy; the worktree is taken off after):
+
+- `node node_modules/vitest/vitest.mjs run tests/tools tests/doorways`: 19 files, 323 passed, 0 failed,
+  0 skipped. `tsc --noEmit` exit 0. No whole npm test, by the order.
+- `npm run build` and `npm run hostcheck -- --no-build`, four times, with the kit's own files of
+  origin/agent/world-kit (assets-src/ui-kit/fonts/Vollkorn-wght.ttf and Vollkorn-OFL.txt, whose text names two
+  addresses) laid into public/ and taken out again, never committed:
+  1. the tree as committed: both exit 0; 703 files, 18,557,122 bytes; 0 addresses, 0 in a licence.
+  2. public/assets/ui/fonts/Vollkorn-wght.ttf with OFL.txt beside it: both exit 0; 705 files; "2 in
+     assets/ui/fonts/OFL.txt", 0 faults.
+  3. the same text beside the font as notes.txt: both exit 1, 2 faults in assets/ui/fonts/notes.txt.
+  4. the same text as public/OFL.txt, no font beside it: both exit 1, 2 faults in OFL.txt.
+
+For Q8, STATED: the kit's source names its licence `Vollkorn-OFL.txt`. That name does not pass `LICENCE_NAME`
+(the name must open with OFL, LICENCE, LICENSE or COPYING), so it must ship as `OFL.txt`, as the lead's mail
+says; under its source name it would fail the build, and K1's `licenceBeside` would not see it either.
+
+PICKS: none. NOT DONE: nothing of the order.
+
 ## MARKS FLOOR (Dec 3, 2026, 4:46 AM MT), R37, on MARKS KIT c80eb0c4, holds origin/main 2fe41bb9
 
 The order (the lead, 4:31 AM MT; R37 of kit/REQUESTS.md, the marks' painter's request 11): "npm run marks
