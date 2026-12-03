@@ -126,10 +126,11 @@ export function shatterTheHotSlab(): Signature<HotSlabSeams> {
        * PICK (l.107 "3 hits from the rider's weapons" names no least damage): every hit of a weapon that
        * dealt damage is one hit, whatever it dealt.
        * PICK (l.107 "hovering within 4.0 L (including during its 1.2 s wall-tear rest or next tell)" names
-       * no points and no other phase): it hovers while the role holds it in the air over the ring and no
+       * no points and no other phase): it hovers while the role does not hold it on the ground and no
        * strike of its own is under way; the length is from its body's middle to the slab's middle, on the
-       * floor. A strike under way is played out (ENEMIES-bosses.md l.674): the slab breaks and no smoke
-       * reaches a diving Wyrm.
+       * floor. In a Swoop's tell the role holds it out of the view at the wall rim, over its shadow: that is
+       * the card's "next tell", so the smoke reaches it there as well, counted from its shadow. A strike
+       * under way is played out (ENEMIES-bosses.md l.674): the slab breaks and no smoke reaches a diving Wyrm.
        */
       struck(_state, ctx, fight, body, block, dealt) {
         const own = hotSlabOwn(fight);
@@ -141,7 +142,7 @@ export function shatterTheHotSlab(): Signature<HotSlabSeams> {
         own.slabs = own.slabs.filter((s) => s !== slab);
         const range = namedOrNull(ctx.data, 'ember_wyrm.slab_vent_range_L');
         const role = skylordOwn(fight);
-        const hovers = role.air === 'air' && role.phase !== 'strike';
+        const hovers = role.air !== 'ground' && role.phase !== 'strike';
         const vents = range !== null && hovers && dist(body.pos, block) <= range;
         return { breaks: true, openS: vents ? ctx.data.number('ember_wyrm.slab_vent_open_s') : null };
       },
