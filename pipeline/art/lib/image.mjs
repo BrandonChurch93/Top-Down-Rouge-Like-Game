@@ -265,7 +265,7 @@ export function shelves(items, pad, max) {
   for (const it of order) if (it.w + 2 * pad > max || it.h + 2 * pad > max) throw new Error(`the frame ${it.key} is ${it.w} by ${it.h}: with its border it is over ${max} a side`);
   const tryWidth = (list, width) => {
     // lays what fits into one sheet of this width; gives the placed and the rest
-    let x = pad, y = pad, shelf = 0;
+    let x = pad, y = pad, shelf = 0, height = 0;
     const at = new Map();
     const rest = [];
     let full = false;
@@ -276,8 +276,9 @@ export function shelves(items, pad, max) {
       at.set(it.key, [x, y]);
       x += it.w + 2 * pad;
       shelf = Math.max(shelf, it.h);
+      height = Math.max(height, y + it.h + pad);
     }
-    return { at, rest, height: y + shelf + pad };
+    return { at, rest, height };
   };
   const sheets = [];
   let left = order;
@@ -290,7 +291,7 @@ export function shelves(items, pad, max) {
       if (!r.rest.length && r.height <= width) break;
     }
     if (!pick || !pick.at.size) throw new Error('a frame fits no sheet');
-    sheets.push({ width: pick.width, height: Math.ceil(pick.height / 4) * 4, at: pick.at });
+    sheets.push({ width: pick.width, height: Math.min(max, Math.ceil(pick.height / 4) * 4), at: pick.at });
     left = pick.rest;
   }
   return sheets;

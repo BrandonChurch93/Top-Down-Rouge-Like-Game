@@ -13,7 +13,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
-import { encodeWebp, webpEncoder } from './lib/webp.mjs';
+import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** The largest side of a sheet (the order of Q1; a phone's GPU takes 4096 everywhere, kit/06-RISKS.md). */
@@ -101,9 +101,10 @@ export function readPart(dir, root = ROOT) {
       cols = +g[1]; rows = +g[2];
       if (f.alone) say(`the frame ${f.name}: "alone" is for one "file", not for a "sheet"`);
     }
+    if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
     const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
-    frames.push({ name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', points: f.points ?? null });
+    frames.push({ name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0 });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -175,7 +176,7 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ key, img: out, alone: f.alone, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ key, img: out, alone: f.alone, lossy: f.lossy, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
   return { frames, sources, warnings, pxPerL: want };
@@ -209,11 +210,11 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
     }
     const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay) }; };
-    const addSheet = (img) => {
+    const addSheet = (img, lossy = 0) => {
       const file = `${name}-${json.sheets.length}.${format}`;
-      const bytes = encode(img);
+      const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
       files.set(file, bytes);
-      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes) });
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}) });
       return json.sheets.length - 1;
     };
     try {
@@ -227,7 +228,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       }
       for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
         if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
-        info(f, addSheet(f.img), 0, 0);
+        info(f, addSheet(f.img, f.lossy), 0, 0);
       }
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
@@ -254,9 +255,11 @@ export function writeAll(out, packs) {
 
 function dimensions(bytes, file) {
   if (file.endsWith('.png')) return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
-  // lossless WebP: RIFF....WEBPVP8L, then the size, a byte of 0x2f, 14 bits of width - 1 and 14 of height - 1
+  // WebP: RIFF....WEBP, then VP8X (the canvas), VP8 (lossy: a start code, then two sizes of 14 bits) or
+  // VP8L (lossless: a byte of 0x2f, 14 bits of width - 1 and 14 of height - 1)
   if (bytes.toString('latin1', 12, 16) === 'VP8X') return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
-  if (bytes.toString('latin1', 12, 16) !== 'VP8L' || bytes[20] !== 0x2f) throw new Error(`${file} is no lossless WebP`);
+  if (bytes.toString('latin1', 12, 16) === 'VP8 ' && bytes[23] === 0x9d && bytes[24] === 0x01 && bytes[25] === 0x2a) return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  if (bytes.toString('latin1', 12, 16) !== 'VP8L' || bytes[20] !== 0x2f) throw new Error(`${file} is no WebP this check can read`);
   const bits = bytes.readUInt32LE(21);
   return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
 }

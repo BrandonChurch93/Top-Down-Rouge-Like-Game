@@ -11,9 +11,10 @@ w, h = int(sys.argv[1]), int(sys.argv[2])
 raw = sys.stdin.buffer.read()
 im = Image.frombytes('RGBA', (w, h), raw)
 buf = io.BytesIO()
-# method 6: the slowest and smallest search; exact: the colour under a clear pixel is kept as given (the pack
-# has set it to 0), so the file depends on the pixels alone.
-im.save(buf, 'WEBP', lossless=True, quality=100, method=6, exact=True)
+# method 4 at effort 75: MEASURED (PACK.md) 2 percent larger than the slowest search (method 6, effort 100)
+# for a fifteenth of its time. exact: the colour under a clear pixel is kept as given (the pack has set it
+# to 0), so the file depends on the pixels alone.
+im.save(buf, 'WEBP', lossless=True, quality=75, method=4, exact=True)
 back = Image.open(io.BytesIO(buf.getvalue())).convert('RGBA')
 if back.size != im.size or back.tobytes() != raw:
     sys.stderr.write('the WebP read back differs from the pixels given')
@@ -38,6 +39,29 @@ export function encodeWebp(img) {
   const enc = webpEncoder();
   if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
   const r = spawnSync('python3', ['-c', SCRIPT, String(img.width), String(img.height)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
+  return r.stdout;
+}
+
+const LOSSY = `
+import sys, io
+from PIL import Image
+w, h, q = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+im = Image.frombytes('RGBA', (w, h), sys.stdin.buffer.read()).convert('RGB')
+buf = io.BytesIO()
+im.save(buf, 'WEBP', quality=q, method=6)
+sys.stdout.buffer.write(buf.getvalue())
+`;
+
+/**
+ * An opaque picture as a lossy WebP of a quality from 1 to 100: for a floor whose bytes rule (PACK.md, the
+ * measure: a fifth of the lossless bytes at 90, the colour off by 5 of 255 in the mean). Never for a frame
+ * with alpha: the measure shows the colour at an edge washed out.
+ */
+export function encodeWebpLossy(img, quality) {
+  const enc = webpEncoder();
+  if (!enc.ok) throw new Error(`no WebP writer: ${enc.why}`);
+  const r = spawnSync('python3', ['-c', LOSSY, String(img.width), String(img.height), String(quality)], { input: Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(`the WebP writer failed: ${String(r.stderr).trim() || `exit ${r.status}`}`);
   return r.stdout;
 }
