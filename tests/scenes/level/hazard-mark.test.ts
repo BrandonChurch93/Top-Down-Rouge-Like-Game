@@ -163,6 +163,10 @@ describe('a hazard\'s printed footprint in the picture', () => {
     // Past the far end nothing is left to cut: the two ends are one place. Behind the start nothing is cut.
     expect(keptLane(laneOf(told)!, capsule(b, R * 40, R * 41))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
     expect(keptLane(laneOf(told)!, capsule(b, -R * 9, -R * 8))).toEqual(laneOf(told));
+    // What hurts as a disc that travels (a capsule of no length, as the Skylord's herd is kept): the lane's
+    // way is the footprint's, the back is the disc's middle less its radius.
+    h.shape = { kind: 'capsule', x0: b.x + R * 12, y0: b.y, x1: b.x + R * 12, y1: b.y, r: R };
+    expect(itemsOf(b, h)[0]!).toMatchObject({ x: b.x + R * 12, x2: b.x + R * 21, size: R });
     // Every kind of CUT_BEHIND is cut by the one rule; where what hurts is the whole lane nothing is cut;
     // a preview is drawn whole, whatever its phase says; no other kind of footprint is cut while it is live.
     expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
