@@ -1,0 +1,90 @@
+// The way back and the gear (game-plan/SCREENS-menus.md l.569, "Parent and Back": "Escape, controller B, the
+// visible Back arrow ... take the same route"; l.575 "Gear opens Settings"; l.576 "Back returns to Title";
+// l.577 "Back returns to its exact opener"). Every press here is a press of a control the composed screen holds.
+import { describe, expect, it } from 'vitest';
+import { BACK } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
+import { layoutMoments } from '../../src/ui/layouts';
+import showcase from '../../config/showcase.json';
+import { WINDOW_NAMES, composed, makeCore } from './helpers';
+
+/** The windows of the showcase (its `note` is a line of words, no window). */
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+
+/** Press a control the screen shows live; the test fails where the screen holds none of that id. */
+function press(core: Core, id: string): void {
+  const control = composed(core).controls.find((c) => c.id === id);
+  expect(control, `${core.screen().id}/${core.screen().moment}: the control "${id}"`).toBeDefined();
+  expect(control!.enabled, `${core.screen().id}: "${id}" is live`).toBe(true);
+  expect(core.act(id), `${core.screen().id}: "${id}" is taken`).toBe('screen');
+}
+const GEAR = 'settings';
+const toMain = (core: Core): void => { core.openScreen('title', 'returning_main'); press(core, 'menu.title.main_menu'); };
+
+describe('the way back', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: Loadout, Land view and Main each go back to the screen they were opened from; the Title has no way back`, () => {
+      const core = makeCore(window);
+      toMain(core);
+      const main = core.screen();
+      press(core, 'level_select');
+      const land = core.screen();
+      press(core, 'menu.land.start');
+      expect(core.screen().id).toBe('loadout');
+      press(core, BACK);
+      expect(core.screen()).toEqual(land);
+      press(core, BACK);
+      expect(core.screen()).toEqual(main);
+      // Main draws no Back arrow on the touch shapes (LR124): the key takes the same route there.
+      expect(takeIntent(core, new Focus(), composed(core).controls, keyIntent('Escape', 'page')!)).toBe('screen');
+      expect(core.screen().id).toBe('title');
+      expect(core.act(BACK)).toBe('none');
+      expect(core.screen().id).toBe('title');
+    });
+
+    it(`${window}: the focus of a new screen lands on no Back arrow and no gear, so Confirm goes forward`, () => {
+      const core = makeCore(window);
+      toMain(core);
+      for (const id of ['level_select', 'menu.land.start']) {
+        const controls = composed(core).controls;
+        const first = new Focus().on(core.screen(), controls);
+        expect(controls.find((c) => c.id === first)?.aside, `${core.screen().id}: ${first}`).toBe(false);
+        press(core, id);
+      }
+      expect(new Focus().on(core.screen(), composed(core).controls)).not.toBe(BACK);
+    });
+  }
+});
+
+describe('the gear', () => {
+  for (const window of WINDOWS) {
+    for (const from of ['title', 'main_menu']) {
+      it(`${window}: on ${from} it opens the Settings, each tab of the rail opens its group, and Back returns to ${from}`, () => {
+        const core = makeCore(window);
+        if (from === 'title') core.openScreen('title', 'returning_main'); else toMain(core);
+        const opener = core.screen();
+        press(core, GEAR);
+        expect(core.screen().id).toBe('settings');
+        const held = layoutMoments(core.layout().family);
+        const seen = new Set<string>();
+        const tabs = composed(core).controls.filter((c) => c.id.startsWith('menu.settings.group_')).map((c) => c.id);
+        expect(tabs.length).toBeGreaterThan(1);
+        for (const tab of tabs) {
+          press(core, tab);
+          const now = core.screen();
+          expect(now.id).toBe('settings');
+          expect(held, `${tab}: its moment has a layout in this window's family`).toContain(`settings/${now.moment}`);
+          expect(now.moment!.startsWith(tab.slice('menu.settings.'.length)), `${tab} opens ${now.moment}`).toBe(true);
+          // The file of the moment shows its own tab as the one picked.
+          expect(composed(core).controls.map((c) => c.id)).toContain(tab);
+          seen.add(now.moment!);
+        }
+        expect(seen.size).toBe(tabs.length);
+        press(core, BACK);
+        expect(core.screen()).toEqual(opener);
+      });
+    }
+  }
+});

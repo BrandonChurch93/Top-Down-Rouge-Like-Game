@@ -5,7 +5,8 @@
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { blockRect, hitRects, pinnedRect, referenceSize } from './window-rule';
+import { sizeAt } from './text-size';
+import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize } from './window-rule';
 import type { Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
@@ -18,7 +19,11 @@ export type Item =
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
  * above its top): the ring of the focus passes under them, so no word stands on the ring.
  */
-export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean; over: Item[] }
+export interface Control {
+  id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean; over: Item[];
+  /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
+  aside: boolean;
+}
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
 export interface Scroll { name: string; rect: Rect; over: number; at: number }
@@ -170,7 +175,17 @@ function textPaint(style: string | undefined): { color: Paint; weight: number } 
 }
 
 const OFF_STATES = ['disabled', 'dimmed', 'locked'];
-const CONTROL_ROLES = ['primary', 'secondary', 'row', 'pause', 'tab', 'seal'];
+/**
+ * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
+ * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
+ */
+const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes).filter((role) => role !== 'toggle');
+/** The roles of the header's own controls (game-plan/SCREENS-menus.md l.571, LR242: "an arrow in an icon box", "an X icon box"). */
+const ASIDE_ROLES = ['iconbox', 'icon'];
+/** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */
+export const STEPPER_ENDS = ['less', 'more'] as const;
+/** The share of a control that must be in sight inside its list's window for it to take a press: a control more than half cut off is no touch thing (research/round7/compose/proof/touch_p2c141.py, its head). */
+const IN_SIGHT = 1 / 2;
 
 /** The id a control is pressed by: its text key; a card by its place; a tool by its tool; else its name in small letters. */
 export function controlId(el: LayoutElement, cards: number): string {
@@ -188,6 +203,15 @@ export function controlId(el: LayoutElement, cards: number): string {
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
+/** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
+function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
+  const top = y ? Math.max(r.y, box.y) : r.y;
+  const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
+  const left = x ? Math.max(r.x, box.x) : r.x;
+  const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
+  return bottom <= top || right <= left ? null : { x: left, y: top, width: right - left, height: bottom - top };
+}
+
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
@@ -238,7 +262,7 @@ function crosses(part: Rect, box: Rect): boolean {
 
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; over: Item[] }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[] }[] = [];
   const scrolls: Scroll[] = [];
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
@@ -314,7 +338,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
         items.push({
-          kind: 'text', rect, text: words, color: paint.color, sizePx: el.size * scale, weight: paint.weight,
+          kind: 'text', rect, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
           valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
@@ -323,8 +347,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
         if (el.name.startsWith('card ')) cards += 1;
-        found.push({ el, id, drawn: rect, covered: false, over: [] });
-        mine = found[found.length - 1]!;
+        if (el.role === 'stepper') {
+          // LR515 (f): a stepper's touch things are its two arrows, each a cell as wide as the plate is high, at its two ends.
+          const cell = Math.min(rect.height, rect.width / STEPPER_ENDS.length);
+          STEPPER_ENDS.forEach((end, i) => found.push({ el, id: `${id}:${end}`, drawn: { x: i === 0 ? rect.x : rect.x + rect.width - cell, y: rect.y, width: cell, height: rect.height }, covered: false, cut: false, over: [] }));
+        } else {
+          found.push({ el, id, drawn: rect, covered: false, cut: false, over: [] });
+          mine = found[found.length - 1]!;
+        }
       }
     }
     const from = items.length;
@@ -344,14 +374,23 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         scrolls.push({ name: el.name, rect, over, at });
       }
     }
-    if (el.clip !== undefined && el.clip !== false) cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+    if (el.clip !== undefined && el.clip !== false) {
+      cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // A control of the list is the part of it in sight; one more than half out of sight takes no press.
+      for (let i = foundFrom; i < found.length; i++) {
+        const f = found[i]!;
+        const seen = sight(f.drawn, rect, el.clip !== 'x', el.clip !== 'y');
+        if (seen === null || seen.width * seen.height < f.drawn.width * f.drawn.height * IN_SIGHT) f.cut = true;
+        else f.drawn = seen;
+      }
+    }
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   readFaces(items, plainFaces);
-  const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const live = found.map((f) => !f.covered && !f.cut && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
-  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over }));
+  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? '') }));
   return { items, controls, scrolls };
 }
