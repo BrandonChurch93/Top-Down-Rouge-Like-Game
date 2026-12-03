@@ -22,11 +22,12 @@ import { flier, landed } from './flier';
 import type { Gait, Hand, Host, SmallChild } from './frame';
 import { strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { hookCap, planNumber, warningBudget } from './plan';
+import { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
+import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
-export { hookCap, planNumber, warningBudget } from './plan';
+export { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
 
 /** The machine of one body, kept in enemy.ai. Every field is a number or a word: plain data. */
 interface Ai {
@@ -75,6 +76,15 @@ interface Ai {
   parent?: number;
   /** 1 for a Small Child (ENEMIES-behaviours.md l.343): it walks, whatever its body's gait, and pays nothing. */
   small?: number;
+  /** The tick the body took its place of the land's WarningBudget; absent while it holds none. */
+  place?: number;
+  /** 1 while that place stands outside the count (an unmarked strike with the switch off). */
+  off?: number;
+  /** Its claim on the next free place: the tick it was last refused one, and the first tick of that run. */
+  ask?: number;
+  since?: number;
+  /** The tick it last took a place: StartGap is measured from it. */
+  began?: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -160,6 +170,165 @@ function setAct(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | und
   if (h && h.card === undefined) h.card = card;
 }
 
+// ---------------------------------------------------------------------------------------------------
+// The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331; ENEMIES-elites.md l.17): one count
+// of places across every card of the module and of every hand, regulars and elites together. A place is a
+// body's from the first tick of its tell to the last possible damage of its card, linked attacks included;
+// it is kept in the body's own bag, so that it leaves the field with the body.
+
+/** True for a body whose hand is the second hand as it stood before it asked `Host.place` (no `places`). */
+function byStage(e: Enemy): boolean {
+  return handOf(e) === elites && elites.places !== true;
+}
+
+/**
+ * The count as it stands in a tick's thought, kept beside the bodies' own bags so that a crowd of ready
+ * bodies costs no pass over the field for each: the counted places in use, the bodies of the second hand
+ * that are counted by their stage, the bodies whose claims live, and the last start of each behaviour. It is
+ * made from the state when the tick's thought begins and kept in step by every place taken or given back; it
+ * holds nothing the state does not, and it is dropped when the thought ends.
+ */
+interface Book {
+  /** The land's places and StartGap in ticks, as the data gives them. */
+  budget: number;
+  gap: number;
+  used: number;
+  stage: Enemy[];
+  claims: Enemy[];
+  starts: Map<string, { tick: number; id: number }>;
+}
+
+let book: Book | null = null;
+
+function openBook(state: State, ctx: Ctx): Book {
+  const tick = state.clock.tick;
+  const b: Book = { budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map() };
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone) continue;
+    const ai = aiOf(o);
+    if (ai.place !== undefined) {
+      if (ai.off !== 1) b.used += 1;
+    } else if (ai.ask !== undefined && ai.ask >= tick - 1) b.claims.push(o);
+    if (isElite(o) && byStage(o)) b.stage.push(o);
+    if (ai.began !== undefined) {
+      const last = b.starts.get(o.role);
+      if (!last || ai.began > last.tick) b.starts.set(o.role, { tick: ai.began, id: o.id });
+    }
+  }
+  return b;
+}
+
+/** The book of the tick's thought; outside it (no caller of the module asks there) one made for the call. */
+const bookOf = (state: State, ctx: Ctx): Book => book ?? openBook(state, ctx);
+
+/**
+ * The places of the land in use, but for the body's own: the counted places and, of the second hand before
+ * it asks for places, each body with a card under way and no place of its own.
+ */
+function placesUsed(b: Book, but: Enemy): number {
+  let n = b.used;
+  for (const o of b.stage) if (o.id !== but.id && !o.gone && aiOf(o).place === undefined && aiOf(o).st !== 'move') n += 1;
+  return n;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place). `unmarked`: the card lays no
+ * ground mark in its tell (a regular's close strike or shot, ENEMIES-behaviours.md l.36): THE SWITCH says
+ * whether it takes a counted place.
+ *  - StartGap first: no start within the gap of another body's start in the same behaviour, "even when two
+ *    places exist"; such a refusal notes no claim, for the body is not ready before the gap is over.
+ *  - Then the count: the places in use and the better claims that wait must leave one. "prioritize an
+ *    announced elite, then earliest ready ordinary enemy, ties by arrival order. An elite within range claims
+ *    the next free place, never steals an active one": a claim is a refusal of the tick before or of this
+ *    one; an elite's is better than an ordinary body's, then the one whose run of refusals began first, then
+ *    the lower id, which is the earlier arrival.
+ */
+function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
+  const ai = aiOf(e);
+  if (ai.place !== undefined) return true;
+  const tick = state.clock.tick;
+  const b = bookOf(state, ctx);
+  const gap = b.gap;
+  const last = b.starts.get(e.role);
+  if (last && tick < last.tick + gap) {
+    if (last.id !== e.id) return false;
+    // The behaviour's last start is the body's own: only another's start holds it.
+    for (const o of state.enemies) {
+      if (o.owner !== 'enemies' || o.gone || o.id === e.id || o.role !== e.role) continue;
+      const began = aiOf(o).began;
+      if (began !== undefined && tick < began + gap) return false;
+    }
+  }
+  const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
+  const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
+  const since = waiting ? ai.since! : tick;
+  if (counted) {
+    const free = b.budget - placesUsed(b, e);
+    let better = 0;
+    if (free > 0) {
+      const elite = isElite(e);
+      for (const o of b.claims) {
+        const other = aiOf(o);
+        if (o.id === e.id || o.gone || other.place !== undefined) continue;
+        const first = isElite(o);
+        if (first !== elite ? first : other.since! < since || (other.since === since && o.id < e.id)) better += 1;
+      }
+    }
+    if (better >= free) {
+      if (!waiting) b.claims.push(e);
+      ai.ask = tick;
+      ai.since = since;
+      return false;
+    }
+    b.used += 1;
+  }
+  delete ai.ask;
+  delete ai.since;
+  ai.place = tick;
+  ai.began = tick;
+  if (!counted) ai.off = 1;
+  b.starts.set(e.role, { tick, id: e.id });
+  return true;
+}
+
+function freePlace(e: Enemy): void {
+  const ai = aiOf(e);
+  if (book && ai.place !== undefined && ai.off !== 1) book.used -= 1;
+  delete ai.place;
+  delete ai.off;
+}
+
+/**
+ * The module's own rule for giving a place back (every body but one of a hand with `places`), asked once a
+ * tick after every body has thought. The place is kept "from first tell through last possible damage or
+ * active spawn cue, including linked attacks" (l.38): through the tell of any card ("Non-damaging buffs
+ * count while announced, not while their links sit on screen"); through the strike of a card that hurts;
+ * while a hand says the card keeps it (Hand.keeps) or a second cut of the module's own pair may follow the
+ * recovery; and while a hazard of the body that can hurt is in its tell or live (a shot in flight; a pool,
+ * l.268: "Reserve the original Skirmisher and warning place through the last live damage if there is a
+ * pool"; a mark that hurts nothing holds none).
+ * PICK (ENEMIES-behaviours.md l.38 says nothing of a place whose body is gone while its shot still flies or
+ * its pool still stands): the place is the body's and leaves with it. To undo: count the owners of such
+ * hazards that are no longer on the field.
+ */
+function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  const ai = aiOf(e);
+  if (ai.place === undefined || hand?.places === true) return;
+  if (ai.st === 'tell') return;
+  if (hand) {
+    if (ai.st === 'strike' && (!hand.card || classOrNone(hand.card(ctx, e)) !== 'none')) return;
+    if (hand.keeps?.(state, ctx, e) === true) return;
+  } else {
+    if (ai.st === 'strike') return;
+    if (ai.st === 'recover' && def.cards[ai.card]!.pair && ai.cut === 0) return;
+  }
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    if (h.effect === undefined && h.own['effect'] !== 'none') return;
+  }
+  freePlace(e);
+}
+
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
   return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
 }
@@ -201,7 +370,12 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
   return gaitSpeed(ctx.data, gaitOf(state, ctx, e, def.gait)) * e.slowMult;
 }
 
-/** The most attacks of a card in progress at once (ENEMIES-behaviours.md l.80, l.129; BALANCE.md l.331). */
+/**
+ * The most attacks of a card in progress at once, the behaviour's own cap (ENEMIES-behaviours.md l.80, l.129),
+ * which stands beside the land's count of places (takePlace). The plan gives an elite's card no cap of its
+ * own: the land's WarningBudget, which no count of one card can pass, is written here so that the land's
+ * count alone binds it.
+ */
 function capOf(state: State, e: Enemy, card: CardDef): number {
   if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
   if (card.kind === 'lane') {
@@ -635,6 +809,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
       const dir = aim(state, e, next, false);
       if (!dir) continue;
+      // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
+      // to reposition", l.38).
+      if (!takePlace(state, ctx, e, !next.mark)) continue;
       active.set(next.name, (active.get(next.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
@@ -693,13 +870,17 @@ function hostOf(state: State, ctx: Ctx): Host {
   const host: Host = {
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
-      if (!isElite(e)) return true;
-      // PICK (BALANCE.md l.331, the WarningBudget of a land: "elite attacks in progress at once"): an elite
-      // may start a card while fewer elites than the budget have one under way, whatever the cards.
-      let under = 0;
-      for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && o.id !== e.id && isElite(o) && aiOf(o).st !== 'move') under += 1;
-      return under < warningBudget(state.meta.level.land);
+      // The second hand before it asks `place`: its card begins only while a place of the land is free, and
+      // its body holds one by its stage (holdsPlace). Every other hand asks `place` itself.
+      if (!byStage(e)) return true;
+      const b = bookOf(state, ctx);
+      return placesUsed(b, e) < b.budget;
     },
+    place(e: Enemy): boolean {
+      const card = handOf(e)?.card;
+      return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true));
+    },
+    free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
     },
@@ -905,6 +1086,8 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   const hand = handOf(e);
   if (hand) hand.leave(state, ctx, e);
   else spendHazards(state, e.id);
+  // Its place of the land's count leaves with it.
+  freePlace(e);
   e.gone = true;
   e.targetable = false;
   e.contact = false;
@@ -939,48 +1122,55 @@ export const enemies: EnemiesModule = {
   },
 
   move(state: State, ctx: Ctx): void {
-    const tick = state.clock.tick;
-    for (const h of state.hazards) {
-      if (h.owner !== 'enemies') continue;
-      if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
-      if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
-    }
-    // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
-    const host = hostOf(state, ctx);
-    for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
-    // The bodies of this tick, the children of that step among them; a child born while the bodies think
-    // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
-    const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
-    const hands = all.map((e) => handOf(e));
-    const active = new Map<string, number>();
-    all.forEach((e, i) => {
-      const ai = aiOf(e);
-      if (hands[i] === undefined && ai.st !== 'move') {
-        const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
-        active.set(name, (active.get(name) ?? 0) + 1);
+    // The count of the land's places stands open for the tick's thought, and for no longer.
+    book = openBook(state, ctx);
+    try {
+      const tick = state.clock.tick;
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies') continue;
+        if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
+        if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
       }
-    });
-    all.forEach((e, i) => {
-      // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
-      if (e.gone) return;
-      const def = bodyDef(ctx.data, e.body, e.form);
-      const hand = hands[i];
-      if (hand) thinkHand(state, ctx, e, def, hand, host);
-      else think(state, ctx, e, def, active);
-    });
-    const mine = all.filter((e) => !e.gone);
-    separate(ctx, mine);
-    holdGap(state, ctx, mine);
-    // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
-    // is put straight out of any it stands in.
-    for (const e of mine) {
-      const def = bodyDef(ctx.data, e.body, e.form);
-      const solids = solidsFor(state, def);
-      if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
-      plainZeros(e);
-      const hand = handOf(e);
-      setPose(state, e, def, hand);
-      setAct(state, ctx, e, def, hand);
+      // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
+      const host = hostOf(state, ctx);
+      for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
+      // The bodies of this tick, the children of that step among them; a child born while the bodies think
+      // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
+      const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+      const hands = all.map((e) => handOf(e));
+      const active = new Map<string, number>();
+      all.forEach((e, i) => {
+        const ai = aiOf(e);
+        if (hands[i] === undefined && ai.st !== 'move') {
+          const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
+          active.set(name, (active.get(name) ?? 0) + 1);
+        }
+      });
+      all.forEach((e, i) => {
+        // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
+        if (e.gone) return;
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const hand = hands[i];
+        if (hand) thinkHand(state, ctx, e, def, hand, host);
+        else think(state, ctx, e, def, active);
+      });
+      const mine = all.filter((e) => !e.gone);
+      separate(ctx, mine);
+      holdGap(state, ctx, mine);
+      // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
+      // is put straight out of any it stands in.
+      for (const e of mine) {
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const solids = solidsFor(state, def);
+        if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+        plainZeros(e);
+        const hand = handOf(e);
+        setPose(state, e, def, hand);
+        setAct(state, ctx, e, def, hand);
+        settlePlace(state, ctx, e, def, hand);
+      }
+    } finally {
+      book = null;
     }
   },
 

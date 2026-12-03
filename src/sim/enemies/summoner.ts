@@ -9,7 +9,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { bodyDef, bodyId, rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { classOf, COUNT_WORDS, NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'Summoner';
@@ -229,7 +229,8 @@ export const summoner: Hand = {
       if (tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) < castCap(state) && host.mayStart(e)) {
         // "Skip if no valid spot is available" (l.375); "Do not cast if all spots fail" (l.386).
         const spots = castSpots(state, ctx, e, heading, aim);
-        if (spots.length > 0) {
+        // The land's place, asked last (Host.place; l.38, "or active spawn cue").
+        if (spots.length > 0 && takePlace(host, e)) {
           startCast(state, ctx, e, host, heading, aim, spots);
           return 'busy';
         }

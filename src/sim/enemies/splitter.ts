@@ -11,7 +11,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
+import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
 
 const ROLE = 'Splitter';
@@ -194,6 +194,8 @@ export const splitter: Hand = {
     // "Rider at most 0.75 L in front" (l.317): a body that walks faces the rider, so in front is in range.
     if (tick < k.cds[0]! || dist(e.pos, state.rider.pos) > num(heading, 'range_L')) return 'free';
     if (inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return 'free';
     lock(e, bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy }));
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));

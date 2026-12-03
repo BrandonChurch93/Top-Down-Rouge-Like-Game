@@ -8,7 +8,7 @@ import type { Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/inde
 import { cos, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, keysOf, lock, over, shapeTouches, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
@@ -290,10 +290,19 @@ export const burrower: Hand = {
       return 'free';
     }
     if (tick < (k.cds[0] ?? 0) || !inDigBand(state, e) || !host.mayStart(e)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    // PICK (ENEMIES-behaviours.md l.38, "from first tell", and l.477, "Reserve one place across both", do not
+    // say whether the dig before the emergence ring is of the place): the place is taken as the dig begins,
+    // so that a body under the soil never waits there for one. To undo: ask it where the ring is laid.
+    if (!takePlace(host, e)) return 'free';
     // "`burrower_soil_travel_s` is at most 1.20 s at Run underground toward that point" (l.462).
     startDig(state, ctx, e, state.rider.pos, ctx.data.number('burrower_soil_travel_s'));
     return 'busy';
   },
+
+  // The dig and the way under the soil are of the card, and "Reserve one place across both" breaks of the
+  // Double Break (l.477): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => playOf(e).ph !== UP || (tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).nth === 0),
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {
     // The stage's end and the strip are the module's to shift (ai.until, ai.hz); the dig's end, the travel's
