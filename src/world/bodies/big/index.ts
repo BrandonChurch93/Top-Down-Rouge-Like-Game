@@ -16,6 +16,8 @@ import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
 import { partKeys } from './plan';
+import type { PartName } from './plan';
+import { partTopL } from './top';
 
 let giant: BigBody | null = null;
 /** The giant's body, made at the first asking: the data is read then and not when the file is loaded. */
@@ -46,6 +48,38 @@ export const BODIES: readonly BodyLine[] = [
   { pack: CAPTAIN.pack, look: CAPTAIN.look, form: CAPTAIN.form, painter: (frames: FrameBook) => elitePainter(captainOnce(), frames) },
 ];
 
+/** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
+export interface BigTop { readonly look: string; readonly form: string; readonly topL: number }
+
+const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }; radiusL: () => number }[] = [
+  { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL },
+  { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL },
+  { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL },
+];
+
+/**
+ * The highest drawn top of each big body, one line a body as BODIES holds them (src/world/bodies/big/top.ts):
+ * over every frame of its sheet and every pose of its painter, at the size it is drawn where the item's size is
+ * the body's radius of the data. The number is read at the asking, not when the file is loaded.
+ * /root/bodies_builder's `bodyTopL(look, form)` (src/world/bodies/top.ts) reads these lines, so the scene asks
+ * one name for every body.
+ */
+export const TOPS: readonly BigTop[] = TOP_LINES.map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
+
+/**
+ * The highest drawn top of a big body, in L above the item's place (the ground point its keys hang on): the same
+ * for every pose, so a mark lifted above it lies on no raised weapon and does not hop. `size`, where given, is
+ * the item's size: a body the rules made larger than its radius of the data is drawn larger by that share, and
+ * so is its top. Undefined for a look and form no big body has.
+ */
+export function bigTopL(look: string, form: string, size?: number): number | undefined {
+  const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
+  if (!line) return undefined;
+  const radius = line.radiusL();
+  const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
+  return partTopL(line.part) * scale;
+}
+
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
 export function installBig(): number {
   for (const line of BODIES) paint(line.pack, 'enemy', line.look, line.form, line.painter(frameInfo));
@@ -61,3 +95,5 @@ export { bigPainter } from './painter';
 export type { BigBody } from './painter';
 export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
 export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip } from './big';
+export { drawnTopL, partReach, partTopL } from './top';
+export type { PartReach } from './top';
