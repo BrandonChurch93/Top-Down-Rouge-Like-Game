@@ -2,6 +2,34 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:23 PM MT, Dec 3: FLOOR 9: the packet of the blind reading (the lead's order of 4:12 PM MT); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No picture generated, no take, no row of ASSETS.md, no frame and no look changed. The tool's files are unchanged.
+
+- NEW: `tests/world/floors/reading.test.ts` (3 tests), `tests/world/floors/reading_layouts.json`, `assets-src/floor-la1/reading_packet.py`, `assets-src/floor-la1/proof/reading-key.json`, `assets-src/floor-la1/proof/reading-key.md`. The whole of it is in `assets-src/floor-la1/RECIPE.md`, section "The packet of the blind reading".
+- The eight pictures (PNG, 100%, decals on, nothing written in them) are mailed to the lead and not committed; the key holds their sha256; the script makes the same bytes again (MEASURED, three runs).
+- THE KEY (the first pixel after each line; x from the left, y from the top):
+
+| Name | Lay | Window | Lines down, x | Lines across, y |
+|---|---|---|---|---|
+| reading-01.png | plain | upright phone 1179 x 2556 | 667 | 680, 1751 |
+| reading-02.png | mirrored (the lines are folds) | upright phone 1179 x 2556 | 724 | 854, 1924 |
+| reading-03.png | THE DUMMY (the lines are seams) | wide 1920 x 1080 | 296, 1314 | 648 |
+| reading-04.png | plain | phone sideways 2556 x 1179 | 53, 1123, 2194 | 358 |
+| reading-05.png | mirrored (the lines are folds) | wide 1920 x 1080 | 496, 1384 | 548 |
+| reading-06.png | plain | iPad 2048 x 1536 | 235, 1329 | 1015 |
+| reading-07.png | THE DUMMY (the lines are seams) | upright phone 1179 x 2556 | 1052 | 248, 1475 |
+| reading-08.png | plain | wide 1920 x 1080 | 664, 1552 | 772 |
+
+- MEASURED on the pictures (the step of colour across a line, the median step of its picture = 1): the dummy's seams 1.46 to 1.95 (each the 1st or 2nd of its picture); the folds 0.46 to 0.65 (each among the two least); the plain floor's lines 0.92 to 1.27.
+- TO SAY PLAINLY: by that step the plain floor's line DOWN on the phones is among the greatest of its picture (sideways: the 4th, 13th, 19th of 2,555 columns; upright: the 12th of 1,178); on the iPad the 122nd and 300th of 2,047; wide the 453rd and 1,602nd of 1,919. Why: UNKNOWN, not read further. No test is changed or loosened for it. My eye finds no line there at 100%.
+- A fresh eye's fault of the set: the dummy can be told by its look (lighter grass with pale specks: the tool's file before the script's passes) before its seam, which is faint at 100%.
+- `floor_pixels.py` and `reading_packet.py` do not ride in `npm test` (run by hand; MEASURED: no test of mine spawns a process): no limit named.
+- MEASURED, 4:21 to 4:22 PM MT, on this tree: the quick list (`tests/world/floors tests/scenes/level tests/engine-math.test.ts tests/no-clock.test.ts`) 42 files, 298 tests passed, 0 failed, 0 skipped; `npx tsc --noEmit -p .` exit 0. The whole `npm test` and the build were NOT run again (the lead's word of 4:12 PM MT: nothing more to run now; FLOOR 8's whole run stands for 2334e1ec on the scratch, and this rev adds one test file and no code of the game).
+- Takes (made / in use), unchanged: floor reference 2/1; base 10/1; decals 6/3; earth 7/1; drifts 2/0; gems 2/1; keg 2/1; pillar sheet 2/1; the fifteen others 1/1.
+
 ## 3:36 PM MT, Dec 3: FLOOR 8: BUILD-32's three points answered (the gems' edge by pixels; the strips, the hard-seam dummy and the mirrored floor; the owed list); holds main f7c9f80a
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
