@@ -252,6 +252,46 @@ describe('a group of marks lands once (the rider is the rider\'s own module and 
     return { bed, seen };
   };
 
+  it('a rally wants a regular that is not linked: none begins on linked bodies alone, and a linked body is no target (l.42)', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const bed = makeEliteBed('Ironclad Captain');
+    const near = bed.regular(half(n('reach_L')), 0);
+    // The one regular in reach is linked already (the module's own record): the rally does not begin.
+    near.ai['rallyUntil'] = bed.state.clock.tick + bed.ctx.ticks(n('CaptainRallyDuration_s'));
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : Number.MAX_SAFE_INTEGER));
+    bed.step();
+    expect(bag.card).toBe(-1);
+    // A second regular with no link: the rally begins, and links that one only.
+    const far = bed.regular(-half(n('reach_L')), 0);
+    bed.step();
+    expect(bag.card).toBe(at);
+    runOut(bed, at);
+    expect(bed.links.map((l) => l.targets)).toEqual([[far.id]]);
+  });
+
+  it('a rally links no Banner, Sapper, Plunderer, Flier or Burrower, and breaks a tie of distance by arrival (l.42)', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const bed = makeEliteBed('Ironclad Captain');
+    for (const role of ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower']) bed.regular(half(half(n('reach_L'))), 0).role = role;
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : Number.MAX_SAFE_INTEGER));
+    bed.step();
+    expect(bag.card).toBe(-1);
+    // Two regulars as far as each other: the later body of the list arrived first, and is the first target.
+    const late = bed.regular(half(n('reach_L')), 0);
+    const early = bed.regular(-half(n('reach_L')), 0);
+    late.spawnTick = early.spawnTick + 1;
+    bed.step();
+    expect(bag.card).toBe(at);
+    runOut(bed, at);
+    expect(bed.links.map((l) => l.targets)).toEqual([[early.id, late.id]]);
+  });
+
   it('Crossed Hex-Wands: the two shots cross on the rider and deal one Hit between them', () => {
     const { bed, seen } = play('Crossed Hex-Wands, Elder Briar Witch', (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }));
     expect(seen.laid.length).toBe(bed.cards[0]!.acts[0]!.marks.length);

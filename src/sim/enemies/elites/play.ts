@@ -11,6 +11,7 @@ import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, sharedStatus } from '../../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
 import type { CardKeys, GuardPose, Hand, HandSays, Host } from '../frame';
+import { linked } from '../hand';
 import { births, cardsOfElite } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
 
@@ -117,20 +118,29 @@ function lockOn(state: State, e: Enemy): Lock {
   };
 }
 
+/** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers, Burrowers"): the plan's role words. */
+const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower'];
+
 function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
   const tick = state.clock.tick;
   const d = hypot(state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y);
   return {
     state, e, d, fresh,
     cool: (card) => tick < (bag.cds[card] ?? 0),
-    // PICK (the When of the five rallies: l.42 "eligible unlinked walking regular", l.119 "eligible walking or
-    // running Weald regular", l.206 "unlinked mire regular", l.272 "eligible unlinked walking desert regular",
-    // l.551 "eligible unlinked walking LA8 statue regular"): a regular of the waves that the enemies own. Its
-    // gait and whether it is linked already are not read here: the link's record is the module's and the frame
-    // holds no read of it, so a rally can begin with linked bodies alone in reach. It waits for that read.
+    // The When of the five rallies: l.42 "eligible unlinked walking regular", l.119 "eligible walking or running
+    // Weald regular", l.206 "unlinked mire regular", l.272 "eligible unlinked walking desert regular", l.551
+    // "eligible unlinked walking LA8 statue regular"; the pick of l.42: "nearest walking regulars (ties by
+    // arrival; excludes bosses, lords, elites, Banners, Sappers, Plunderers, Fliers, Burrowers underground,
+    // children)". "Unlinked" is the module's read (`linked` of ../hand, D's ruling of Dec 3, 2026).
+    // PICK (ENEMIES-behaviours.md l.414 "One link per ally, no stacking or re-roll during its life"; l.119 and
+    // l.122 of Pack Snarl do not say "unlinked"): a linked body is not a target of any of the five rallies.
+    // PICK (the state holds no gait, no land and no word for "underground"): a body's gait and land are not
+    // read, and a Flier or a Burrower is left out wherever it is, as the War Banner's hand leaves it out.
+    // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
     regulars: (r) => state.enemies
-      .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) <= r)
-      .sort((a, b) => hypot(a.pos.x - e.pos.x, a.pos.y - e.pos.y) - hypot(b.pos.x - e.pos.x, b.pos.y - e.pos.y) || a.id - b.id),
+      .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
+        && hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) <= r)
+      .sort((a, b) => hypot(a.pos.x - e.pos.x, a.pos.y - e.pos.y) - hypot(b.pos.x - e.pos.x, b.pos.y - e.pos.y) || a.spawnTick - b.spawnTick || a.id - b.id),
     adds: bag.adds.length,
     lock: () => lockOn(state, e),
   };

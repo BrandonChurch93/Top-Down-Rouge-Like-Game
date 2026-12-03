@@ -95,7 +95,11 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       hurt: () => { throw new Error('An elite card asked the host to hurt a body'); },
       perish: () => { throw new Error('An elite card asked the host for its own death'); },
       escape: () => { throw new Error('An elite card asked the host to leave'); },
-      link: (by, targets, until, speedOnly) => void links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly }),
+      link: (by, targets, until, speedOnly) => {
+        links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly });
+        // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
+        for (const t of targets) t.ai['rallyUntil'] = until;
+      },
       unlink: (by) => void bed.unlinks.push({ by: by.id, tick: state.clock.tick }),
       spawnChild: (id, pos) => {
         const child = body(id, 'helper', pos.x, pos.y, radius);
