@@ -196,6 +196,23 @@ describe('Shatter the Hot Slab, Sees (LA6 l.106)', () => {
     expect(again).toMatchObject({ name: SLAB_SHARD, class: 'Graze', tellS: n(f, 'ember_wyrm.shard_tell_s'), lifeS: kitCardDurationS('M1', 'Strike'), once: true });
   });
 
+  it('each of the three names is needed: with any one of them not in the data no shard is thrown, and the slab still lies and is counted', () => {
+    for (const lacking of ['ember_wyrm.shard_tell_s', 'ember_wyrm.shard_length_L', 'ember_wyrm.shard_width_L']) {
+      const data: typeof DATA = {
+        ...DATA,
+        number: (name) => {
+          if (name === lacking) throw new Error(`the data holds no ${lacking}`);
+          return DATA.number(name);
+        },
+      };
+      const f = wyrm(false, data);
+      const { block, lines } = drop(f);
+      expect(lines).toHaveLength(0);
+      expect(S.landed!(f.state, f.ctx, f.fight, f.body, block)).toBeNull();
+      expect(slabs(f)).toContainEqual({ block: block.id, hits: 0 });
+    }
+  });
+
   named('ember_wyrm.shard_tell_s', 'the plan\'s own numbers stand by their names: ember_wyrm.shard_tell_s, ember_wyrm.shard_length_L, ember_wyrm.shard_width_L', () => {
     const f = wyrm(false, real);
     const ring = f.fight.ring!;
