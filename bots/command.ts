@@ -1,0 +1,221 @@
+// The command of the riders: `node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way]`.
+// It plays every seed of every rider to an end through the loop of the rules, by logged inputs only, writes
+// each run's replay file and prints the table. All reading and writing of files goes through `io`, which
+// bots/run.mjs gives; nothing here reads the machine.
+import type * as SimModule from '../src/sim/index';
+import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readRecipes, readTargets, readTopHudShare } from './plan';
+import type { LevelFacts, RiderName } from './plan';
+import { playRun } from './play';
+import type { RunRecord, SimLike } from './play';
+import { RIDER_NOTE, makeMind } from './policy';
+import { riderStart } from './riders';
+import { printTable, show } from './table';
+import type { RiderRuns, TableInput } from './table';
+
+/** The folder of the replay files: under out/work/, which git ignores. */
+export const REPLAY_FOLDER = 'out/work/bots';
+
+/** The window the riders play in: the wide screen of config/showcase.json, which takes the Computer cap row (map 5.4, 6.3). */
+export const SHOWCASE_FILE = 'config/showcase.json';
+export const CAP_ROW: CapRowName = 'computer';
+
+export interface Args {
+  level: LevelId;
+  /** Null: the model's own count for a cell. */
+  seeds: number | null;
+  riders: RiderName[];
+  modelWay: boolean;
+  /** A file to write the table to as well, from the repo's root; null for none. */
+  out: string | null;
+}
+
+/** The words after the command, read. Throws with the usage on a word it does not know. */
+export function parseArgs(argv: readonly string[]): Args {
+  const usage = 'Usage: node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way] [--out FILE]';
+  let level: LevelId | null = null;
+  const args: Args = { level: 'LA0.0', seeds: null, riders: [...RIDER_NAMES], modelWay: false, out: null };
+  for (let i = 0; i < argv.length; i++) {
+    const word = argv[i]!;
+    const value = () => {
+      const v = argv[++i];
+      if (v === undefined) throw new Error(`${word} needs a value. ${usage}`);
+      return v;
+    };
+    if (word === '--level') {
+      const v = value();
+      if (!/^LA\d+\.\d+$/.test(v)) throw new Error(`--level takes a level id such as LA1.1, not "${v}". ${usage}`);
+      level = v as LevelId;
+    }
+    else if (word === '--seeds') {
+      const v = value();
+      if (!/^[1-9]\d*$/.test(v)) throw new Error(`--seeds takes a whole number above 0, not "${v}". ${usage}`);
+      args.seeds = Number(v);
+    } else if (word === '--rider') {
+      const v = value();
+      if (!(RIDER_NAMES as readonly string[]).includes(v)) throw new Error(`--rider takes none, expected or all, not "${v}". ${usage}`);
+      args.riders = [v as RiderName];
+    } else if (word === '--model-way') args.modelWay = true;
+    else if (word === '--out') args.out = value();
+    else throw new Error(`"${word}" is no word of this command. ${usage}`);
+  }
+  if (level === null) throw new Error(`--level is needed. ${usage}`);
+  return { ...args, level };
+}
+
+export interface CommandIo {
+  /** The text of a file, by its path from the repo's root. */
+  read(file: string): string;
+  /** Write a file by its path from the repo's root, making its folders. */
+  write(file: string, text: string): void;
+  /** Called after each run, for a line of progress. */
+  progress?(done: number, total: number, record: RunRecord | null): void;
+}
+
+/** What the command needs of src/sim/index.ts. `createSim` is the loop's; it is absent until the loop is merged. */
+export interface SimApi {
+  buildData: typeof SimModule.buildData;
+  buildModules(): Modules;
+  viewOf: typeof SimModule.viewOf;
+  EVENT_TYPES: readonly string[];
+  /** The stand-in modules of the contract and the modules' names, to say which rules under the riders are stand-ins. */
+  stubModules(): Modules;
+  MODULE_NAMES: readonly (keyof Modules)[];
+  /** The loop's replay check: plays a file headless and compares every checkpoint and the end (M4). */
+  checkReplay?: (file: ReplayFile, modules: Modules, options?: { data?: SimData }) => { equal: boolean; checkpoints: number; matched: number };
+  createSim?: (start: RunStart, seed: number, capRow: CapRowName, modules: Modules, options?: { data?: SimData; buildCommit?: string }) => {
+    readonly state: State;
+    step(inputs?: readonly InputBody[]): { worldTick: boolean; events: SimEvent[] };
+    replay(): ReplayFile;
+  };
+}
+
+/** What a script must know of a level, from the data. */
+export function levelFactsOf(levelId: LevelId, data: SimData): LevelFacts {
+  const level = data.level(levelId);
+  const last = level.fights[level.fights.length - 1];
+  const first = level.fights.length > 1 ? level.fights[0] : undefined;
+  // kit/addenda/004-the-model-corrected.md, rule 3: the giant fights are the rows whose role begins with Giant
+  // (the data keeps such a row with the role it is a giant of, `giantOf`, and its words `who`).
+  const giantMiddle = first !== undefined && (first.row.giantOf !== undefined || first.row.who.startsWith('Giant'));
+  return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true, giantMiddle };
+}
+
+/** The weapons' data ids by their shown names, from the catalogue. */
+export function weaponIdsByName(data: SimData): Record<string, string> {
+  const group = data.tables.catalogue['Armoury and build IDs'];
+  if (!group) throw new Error('The catalogue has no group "Armoury and build IDs"');
+  const out: Record<string, string> = {};
+  for (const [id, item] of Object.entries(group.items)) {
+    const shown = (item as Record<string, { raw?: string } | undefined>)['Shown name']?.raw;
+    if (shown !== undefined) out[shown] = id;
+  }
+  return out;
+}
+
+export interface CommandResult {
+  /** The table as text. */
+  text: string;
+  /** One line for each run that did not reach an end without error. Empty when the command passes. */
+  failures: string[];
+  runs: number;
+}
+
+export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, seed: number): string {
+  return `${REPLAY_FOLDER}/${level}/${rider}${modelWay ? '.model-way' : ''}/seed-${seed}.json`;
+}
+
+/**
+ * Play the riders and print the table. `buildCommit` is the commit of the build, '' when not known; `rules`
+ * is a line for the table's head saying which main and which commit of each module it ran on.
+ */
+export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = ''): CommandResult {
+  if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
+  const createSim = sim.createSim;
+  const data = sim.buildData();
+  const level = levelFactsOf(args.level, data);
+  const balanceText = io.read(BALANCE_FILE);
+  const modelText = io.read(MODEL_FILE);
+  const targets = readTargets(balanceText, level);
+  // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
+  const model = readModelOutput(io.read(CORRECTED_OUTPUT_FILE), level);
+  const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
+  const score = readCardScore(modelText).value;
+  const modelSeeds = readModelSeeds(modelText).value;
+  const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
+  const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: { wide: { width: number; height: number } } }).windows.wide;
+  // The window's view with its top HUD strip (work/CAMERA.md): the plan's share of the height for the window's shape.
+  // viewOf(aspect, data, share) of the camera's contract gives hudTop = share x h; the same is laid here by hand so
+  // that the riders start alike on a tree whose viewOf does not take the share yet.
+  const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
+  const window = sim.viewOf(wide.width / wide.height, data);
+  const view: ViewSize & { hudTop?: number } = { w: window.w, h: window.h, hudTop: hud.value * window.h };
+  const seeds = args.seeds ?? modelSeeds.seeds;
+  const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
+  const ways = args.modelWay ? [false, true] : [false];
+  const total = ways.length * args.riders.length * seeds;
+  const failures: string[] = [];
+  const replays: string[] = [];
+  const runs: RiderRuns[] = [];
+  let done = 0;
+  // Two riders whose starts are equal ride the same runs (on a new save the expected rider has banked nothing
+  // and holds no rank, as the model's own cell says): a run is played once and counted for each.
+  const played = new Map<string, RunRecord>();
+  const same: string[] = [];
+  for (const modelWay of ways) {
+    for (const rider of args.riders) {
+      const records: RunRecord[] = [];
+      const start = riderStart(rider, { level: args.level, view, modelWay, data });
+      const startKey = JSON.stringify(start);
+      let reused = 0;
+      for (let seed = modelSeeds.from; seed < modelSeeds.from + seeds; seed++) {
+        let record: RunRecord | null = played.get(`${startKey}|${seed}`) ?? null;
+        if (record) {
+          records.push(record);
+          io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
+          reused++;
+          done++;
+          io.progress?.(done, total, record);
+          continue;
+        }
+        try {
+          const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
+          const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
+          record = playRun(run, mind, { data, aliveAtS });
+          records.push(record);
+          played.set(`${startKey}|${seed}`, record);
+          io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
+          // The first run of each rider is played again from its file (map 5.4: a sample of the replays).
+          if (seed === modelSeeds.from && sim.checkReplay) {
+            const check = sim.checkReplay(record.replay, sim.buildModules(), { data });
+            replays.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${check.equal ? 'equal' : 'NOT EQUAL'} at ${check.matched} of ${check.checkpoints} checkpoints and at the end`);
+            if (!check.equal) failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: the replay of the run is not equal to the run (${check.matched} of ${check.checkpoints} checkpoints)`);
+          }
+        } catch (error) {
+          failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+        done++;
+        io.progress?.(done, total, record);
+      }
+      if (reused > 0) same.push(`${rider}${modelWay ? ", the model's way" : ''}`);
+      runs.push({ rider, modelWay, records });
+    }
+  }
+  const real = sim.buildModules();
+  const stubs = sim.stubModules();
+  const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
+  const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
+  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the wide window of ${SHOWCASE_FILE}), its top HUD strip ${show(hud.value * 100, '%')} of the height (${hud.file} l.${hud.line}), so hudTop ${view.hudTop} L in the start.`;
+  const note = `${RIDER_NOTE}\n\n${viewNote}\n\n` + (standIns.length === 0
+    ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
+    : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
+  const input: TableInput = {
+    levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
+    capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note, gemCap: data.number('gem_merge_over'),
+  };
+  let text = printTable(input, sim.EVENT_TYPES);
+  if (replays.length > 0) text += `\n## Replays played again from their files (the first seed of each rider)\n\n${replays.map((r) => `- ${r}`).join('\n')}\n`;
+  if (failures.length > 0) text += `\n## Runs that did not reach an end without error (${failures.length} of ${total})\n\n${failures.map((f) => `- ${f}`).join('\n')}\n`;
+  if (args.out !== null) io.write(args.out, text);
+  return { text, failures, runs: total };
+}
