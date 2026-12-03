@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor, pullSpeed } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
@@ -15,6 +15,8 @@ import type { FieldFixture } from './helpers';
 
 const CAP = settingNumber('gem_merge_over');
 const TOUCH = settingNumber('pickup_collect_radius_L');
+/** The regulars marked to carry food, of the field's own part. */
+const foodCarriers = (f: FieldFixture): number[] => (f.state.field.own as unknown as { foodCarriers: number[] }).foodCarriers;
 const sumXp = (f: FieldFixture) => f.state.field.gems.reduce((n, g) => n + g.xp, 0);
 /** A place out of the rider's reach and out of the view, the i-th of a row. */
 const farPlace = (f: FieldFixture, i: number) => ({ x: f.state.view.w + i, y: f.state.view.h });
@@ -372,8 +374,12 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
     expect(f.state.field.props).toEqual([]);
     tick(f);
     expect(f.state.field.props).toMatchObject([{ kind: PROP.standard, radius: settingNumber('prop_small_radius_L') }]);
+    // It is laid logically off screen (BALANCE-feel.md l.398, l.404): past the edge of the rectangle shown
+    // by the spawn band's rule, the prop's radius in the sprite's half width's place.
     const p = f.state.field.props[0]!;
-    expect(Math.hypot(p.pos.x, p.pos.y)).toBeCloseTo(settingNumber('prop_start_clear_L'), 9);
+    const v = f.state.view;
+    const past = Math.max(Math.abs(p.pos.x - v.x) - v.w / 2, Math.abs(p.pos.y - v.y) - v.h / 2);
+    expect(past).toBeCloseTo(settingNumber('spawn_ring_margin_L') + p.radius, 9);
     // A fight: the wave clock stands, and time in it makes no prop.
     f.state.clock.held = 'fight';
     for (let i = 0; i < BREAK; i++) {
@@ -383,21 +389,76 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
     expect(f.state.field.props.length).toBe(1);
   });
 
-  it('the first food opportunity, at food_every_s, is a food prop; the second marks a regular, who drops food at his death', () => {
+  it('every breakable, standard or food, is laid with its whole box outside the rectangle shown, on a bearing of its own, while he rides', () => {
+    const f = fieldFixture();
+    rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: -STEER_GRID, tick: f.state.run.gateTick });
+    const seen = new Set<number>();
+    const bearings = new Set<string>();
+    for (let i = 0; i < FOOD + FOOD + FOOD; i++) {
+      tick(f);
+      const v = f.state.view;
+      for (const p of f.state.field.props) {
+        if (seen.has(p.id)) continue;
+        seen.add(p.id);
+        const dx = Math.abs(p.pos.x - v.x) - p.radius;
+        const dy = Math.abs(p.pos.y - v.y) - p.radius;
+        expect(dx > v.w / 2 || dy > v.h / 2).toBe(true);
+        expect(Math.max(dx - v.w / 2, dy - v.h / 2)).toBeCloseTo(settingNumber('spawn_ring_margin_L'), 9);
+        bearings.add(`${Math.sign(p.pos.x - v.x)},${Math.sign(p.pos.y - v.y)}`);
+      }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(Math.floor((FOOD + FOOD + FOOD) / BREAK));
+    expect(f.state.field.props.some((p) => p.kind === PROP.food) || seen.size > Math.floor((FOOD + FOOD + FOOD) / BREAK)).toBe(true);
+    expect(bearings.size).toBeGreaterThan(1);
+  });
+
+  it('the first food opportunity, at food_every_s, is a food prop; the second marks the next eligible regular that comes, at his spawn, who drops food at his death', () => {
     const f = fieldFixture();
     f.state.clock.wave = FOOD - 1;
     tick(f);
     expect(f.state.field.props.filter((p) => p.kind === PROP.food).length).toBe(1);
     const at = farPlace(f, 0);
-    const carrier = body(f, at.x, at.y);
+    // One who is on the field before the opportunity is not the next that comes.
+    const early = body(f, at.x, at.y);
     f.state.clock.wave = FOOD + FOOD - 1;
     tick(f);
+    expect(foodCarriers(f)).toEqual([]);
+    // No helper, elite or boss takes the mark; the first regular that comes does, and only he.
+    body(f, at.x, at.y, { form: 'elite', hpClass: 'Elite' });
+    body(f, at.x, at.y, { form: 'helper' });
+    const carrier = body(f, at.x, at.y);
+    const later = body(f, at.x, at.y);
+    tick(f);
+    expect(foodCarriers(f)).toEqual([carrier.id]);
     expect(f.state.field.props.filter((p) => p.kind === PROP.food).length).toBe(1);
+    field.drop(f.state, f.ctx, early, true);
+    field.drop(f.state, f.ctx, later, true);
+    expect(f.state.field.pickups.filter((p) => p.kind === PICKUP.food)).toEqual([]);
     field.drop(f.state, f.ctx, carrier, true);
-    expect(f.state.field.pickups).toMatchObject([{ kind: PICKUP.food, amount: settingNumber('food_heal'), pos: at }]);
+    expect(f.state.field.pickups.filter((p) => p.kind === PICKUP.food)).toMatchObject([{ kind: PICKUP.food, amount: settingNumber('food_heal'), pos: at }]);
+    expect(foodCarriers(f)).toEqual([]);
     // Only the marked one carries it.
     field.drop(f.state, f.ctx, body(f, at.x, at.y), true);
-    expect(f.state.field.pickups.length).toBe(1);
+    expect(f.state.field.pickups.filter((p) => p.kind === PICKUP.food).length).toBe(1);
+  });
+
+  it('the wait for one to come is food_carrier_fallback_s of the wave clock: one who comes on its last tick takes the mark and no food prop is placed', () => {
+    const f = fieldFixture();
+    const wait = ticksOf(settingNumber('food_carrier_fallback_s'));
+    f.state.clock.wave = FOOD + FOOD - 1;
+    tick(f);
+    const food = () => f.state.field.props.filter((p) => p.kind === PROP.food).length;
+    const first = food();
+    tick(f, wait - 1);
+    const at = farPlace(f, 0);
+    const carrier = body(f, at.x, at.y);
+    tick(f);
+    expect(foodCarriers(f)).toEqual([carrier.id]);
+    expect(food()).toBe(first);
+    // One who leaves without a kill lifts the reservation.
+    carrier.gone = true;
+    tick(f);
+    expect(foodCarriers(f)).toEqual([]);
   });
 
   it('with no regular to mark, the mark falls back to a food prop after food_carrier_fallback_s', () => {
