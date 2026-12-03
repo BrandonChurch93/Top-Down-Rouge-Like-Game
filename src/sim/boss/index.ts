@@ -14,7 +14,9 @@ import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 import { isPart } from './role';
 import type { Frame, Role, RoleName } from './role';
-import { rolesOn } from './roles';
+import { breakerSign } from './breaker';
+import type { BreakerSignature } from './breaker';
+import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
 export type AttackName = 'hook' | 'warcry' | 'charge' | 'smash' | 'quake';
@@ -34,8 +36,8 @@ export type BossPhase =
   | 'opening'
   /** The Ogre's Wall Stun (breaker.wall_stun_s): open. */
   | 'wallStun'
-  /** The Ogre's Wrong Foot (ogre.wrongfoot_open_s): open. */
-  | 'wrongFoot'
+  /** An opening the rider earned by the land's signature (breaker.ts, BreakerSeams.earned): open, in place of the rest. */
+  | 'earned'
   /** A role of the kit plays its own loop (role.ts): its phases are in its own bag, under its key. */
   | 'role';
 
@@ -67,11 +69,10 @@ export type BossOwn = {
   gapMid: number;
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
-  /** Wrong Foot: the facing, whether it is set, the turns of the last ticks, and whether this loop had its trip. */
+  /** Where the body faces, in radians: the locked aim of its last tell; a Breaker turns it to the rider while it rests (l.249). */
   face: number;
-  faceSet: boolean;
-  turns: number[];
-  tripped: boolean;
+  /** The name of the signature whose opening it stands in (phase 'earned'); '' at every other time. */
+  sign: string;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
   /**
@@ -407,8 +408,10 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   own.face = atan2(0, -own.side);
   own.phase = 'entry';
   own.until = state.clock.tick + ctx.ticks(size.entryS);
-  // A role lays its own bag on the tick its body stands in the ring (role.ts, `begin`).
+  // A role lays its own bag on the tick its body stands in the ring (role.ts, `begin`); a Breaker's signature
+  // lays its state (breaker.ts, `begin`).
   if (role) role.begin(state, ctx, fight, body);
+  else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1096,8 +1099,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   const card = attackOf(kit, attack);
   own.aim = aimOf(own, boss, rider);
   own.face = own.aim;
-  own.faceSet = false;
-  own.turns = [];
+  if (own.kind === 'breaker') signOf(state)?.seams.told?.(state, ctx, fight, boss);
   own.attack = attack;
   const tellS = tellOf(kit, own, card);
   let strikeS = card.strikeS ?? 0;
@@ -1442,43 +1444,30 @@ function holdInRing(fight: BossFight, boss: Enemy): void {
   }
 }
 
+/** The signatures of the Breaker that are built (roles.ts), a land each. */
+const BREAKER_SIGNS: readonly BreakerSignature[] = breakerSigns();
+
+/** The signature of the Breaker of the land ridden; null where none is built for it: the plain kit plays. */
+function signOf(state: State): BreakerSignature | null {
+  return breakerSign(BREAKER_SIGNS, state.meta.level.land);
+}
+
 /**
- * Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre's signature): the Ogre turns to face the rider; if
- * it has to turn more than ogre.wrongfoot_turn_deg within ogre.wrongfoot_window_s while it rests or is in a
- * recovery that is not open, it trips and is open for ogre.wrongfoot_open_s. At most once a loop.
- * Gives true when it tripped on this tick.
+ * A Breaker that rests, or stands in a recovery that is not open, turns to face the rider (ENEMIES-bosses.md
+ * l.249 "always facing him") and its land's signature is asked whether the rider earned an opening on this
+ * tick (breaker.ts, BreakerSeams.earned; land 1: Wrong Foot, breaker-la1.ts). An answer opens it for the
+ * seconds given, in place of the rest. Gives true when it opened on this tick.
  */
-function wrongFoot(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
-  const kit = kitFor(state, ctx);
+function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
-  const wf = kit.breaker.wrongFoot;
   const rider = state.rider.pos;
-  if (dist(rider, boss.pos) === 0) return false;
-  const bearing = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
-  if (!own.faceSet) {
-    // PICK (the card's "Happens" line): the turn is counted from where the rider is when the rest or the
-    // recovery begins. The swing from the locked aim of the attack just played is not counted, or every
-    // Charge that ran past the rider would trip the Ogre by itself.
-    own.face = bearing;
-    own.faceSet = true;
-    own.turns = [];
-    return false;
-  }
-  own.turns.push(wrap(bearing - own.face));
-  own.face = bearing;
-  const window = ctx.ticks(wf.windowS);
-  while (own.turns.length > window) own.turns.shift();
-  if (own.tripped) return false;
-  // PICK (the same line, "has to turn more than 90 degrees within 1.0 s"): the turn is the net turn of the
-  // window, one way less the other, not the sum of both ways.
-  let turned = 0;
-  for (const t of own.turns) turned += t;
-  if (Math.abs(turned) <= wf.turn) return false;
-  own.tripped = true;
-  own.phase = 'wrongFoot';
-  own.until = state.clock.tick + ctx.ticks(wf.openS);
-  own.faceSet = false;
-  own.turns = [];
+  if (dist(rider, boss.pos) > 0) own.face = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
+  const sign = signOf(state);
+  const got = sign?.seams.earned?.(state, ctx, fight, boss) ?? null;
+  if (sign === null || got === null) return false;
+  own.sign = sign.name;
+  own.phase = 'earned';
+  own.until = state.clock.tick + ctx.ticks(got.openS);
   setOpen(state, ctx, fight, true, own.until);
   return true;
 }
@@ -1523,8 +1512,9 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     case 'wallStun':
       setOpen(state, ctx, fight, false, tick);
       return afterAttack(state, ctx, fight, boss, true);
-    case 'wrongFoot':
+    case 'earned':
       setOpen(state, ctx, fight, false, tick);
+      own.sign = '';
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
       // opening, as the loop has no rest there to use up.
@@ -1544,7 +1534,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     case 'opening':
       setOpen(state, ctx, fight, false, tick);
       own.loop += 1;
-      own.tripped = false;
+      if (own.kind === 'breaker') signOf(state)?.seams.looped?.(state, ctx, fight, boss);
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'approach':
       // The slot closed with no move started: it is passed, and the loop goes on as after a move (addendum
@@ -1593,11 +1583,11 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       else walk(state, ctx, fight, boss);
       break;
     case 'rest':
-      if (own.kind === 'breaker' && wrongFoot(state, ctx, fight, boss)) break;
+      if (own.kind === 'breaker' && earns(state, ctx, fight, boss)) break;
       walk(state, ctx, fight, boss);
       break;
     case 'recovery':
-      if (own.kind === 'breaker' && !fight.open) wrongFoot(state, ctx, fight, boss);
+      if (own.kind === 'breaker' && !fight.open) earns(state, ctx, fight, boss);
       break;
     case 'strike': {
       const hazard = hazardOf(state, own);
@@ -1864,9 +1854,7 @@ export const boss: BossModule = {
       gapMid: 0,
       marks: [],
       face: 0,
-      faceSet: false,
-      turns: [],
-      tripped: false,
+      sign: '',
       rose: false,
       round: 0,
       roundOf: -1,
@@ -2002,8 +1990,7 @@ export const boss: BossModule = {
     own.step = FIRST_STEP - 1;
     own.attack = '';
     own.rose = true;
-    own.faceSet = false;
-    own.turns = [];
+    if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);
     body.vel.x = 0;
     body.vel.y = 0;
   },

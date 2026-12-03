@@ -6,6 +6,8 @@
 // throws for its fight, as it did for every role before.
 //
 // No number of the game is typed here.
+import type { BreakerSignature } from './breaker';
+import { wrongFoot } from './breaker-la1';
 import { marksman } from './marksman';
 import type { Frame, Role, RoleName } from './role';
 import { runner } from './runner';
@@ -23,4 +25,12 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
     Runner: runner(frame, [headOff()]),
     Marksman: marksman(frame),
   };
+}
+
+/**
+ * The signatures of the Breaker that are built, a land each (breaker.ts): the frame plays the Breaker's kit
+ * itself and asks these at its seams. A land not listed plays the plain kit.
+ */
+export function breakerSigns(): BreakerSignature[] {
+  return [wrongFoot()];
 }

@@ -83,7 +83,6 @@ export interface Kit {
     smash: AttackTimes & { rangeL: number; radiusL: number; offsetL: number };
     quake: AttackTimes & { innerL: number; outerL: number; bandL: number; gap: number; gapOffset: number; gapTurnStep: number };
     wallStunS: number;
-    wrongFoot: { turn: number; windowS: number; openS: number };
   };
 }
 
@@ -205,11 +204,6 @@ export function kitOf(data: SimData, land: number): Kit {
         gapTurnStep: rad(proseNumber('breaker.quake.gap_turn_step_deg')),
       },
       wallStunS: n('breaker.wall_stun_s'),
-      wrongFoot: {
-        turn: rad(n('ogre.wrongfoot_turn_deg')),
-        windowS: n('ogre.wrongfoot_window_s'),
-        openS: n('ogre.wrongfoot_open_s'),
-      },
     },
   };
   byLand.set(land, kit);
