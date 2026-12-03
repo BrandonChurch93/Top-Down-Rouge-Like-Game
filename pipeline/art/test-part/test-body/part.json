@@ -1,0 +1,16 @@
+{
+  "part": "test-body",
+  "pack": "test",
+  "size": { "px": 768, "setting": "enemy_light_body_radius_L", "times": 10 },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    { "name": "disc", "file": "disc.png" },
+    { "name": "post", "file": "post.png", "anchor": "feet" },
+    { "name": "soft", "file": "soft.png" },
+    { "name": "turn", "sheet": "turn.png", "grid": "4x2" }
+  ],
+  "looks": [
+    { "kind": "enemy", "look": "test_body", "form": "*", "sets": { "walk": ["turn_0", "turn_1", "turn_2", "turn_3", "turn_4", "turn_5", "turn_6", "turn_7"], "still": ["disc"] }, "ticksPerFrame": 6 }
+  ]
+}
