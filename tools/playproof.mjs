@@ -43,7 +43,7 @@ import { join, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 
 export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
 export const INPUTS = ['keyboard', 'touch', 'controller'];
@@ -919,7 +919,7 @@ function filesUnder(dir) {
 /** The rider's replay: the one named, else the first whole replay of this data set under out/work/bots/, else under replays/. */
 function findRider(rules, named) {
   const tried = [];
-  const candidates = named ? [named] : [...filesUnder(at('out/work/bots')).map((f) => relative(at('.'), f)), ...committedReplays()];
+  const candidates = named ? [named] : [...filesUnder(at('out/work/bots')).map((f) => relative(at('.'), f)), ...committedReplays([REPLAY_DIR])];
   for (const path of candidates) {
     try {
       const { replay } = readReplay(path);
