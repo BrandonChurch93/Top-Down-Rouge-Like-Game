@@ -3,6 +3,518 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 26: STOPGAP, the entry mark's look back to a circle's (written Dec 3, 7:53 AM MT)
+
+Branch `agent/scene-26`, on SCENE 25 2d82deea (it holds 22 to 25). The lead's order of 7:50 AM MT.
+
+- `src/scenes/level/kinds.ts`: `ENTRY_MARK_LOOK = 'circle'`, with the comment that names the cure (the case
+  for `entry` in `cardOf`, src/world/marks/paint.ts l.53, ordered of Q6) as the line that takes it out:
+  when that case is on main the constant reads `= WARNING_ENTRY` again. `src/scenes/level/model.ts`
+  (wallMarks): the one line, `it.look = ENTRY_MARK_LOOK`. `WARNING_ENTRY` and `WARNING_LOOKS` stand as they
+  were (the row of warnings still names `entry`, so a test of Q6 over every look the scene can lay finds it).
+- `tests/scenes/level/entry-mark.test.ts` (new, 2 tests): the marks' painters registered as the built page
+  registers them (`installMarks`), a War Cry call walked from the first tick of its tell to the tick after
+  it is spent in the three windows of Phase 1, two pictures a tick, every thing laid through `layItem`: no
+  throw; each entry mark laid by the painter with at least one part. PLAINLY: the state is the scene's demo
+  state with the call put on it by hand as the boss's module keeps it (fight.own: attack, hazard, marks),
+  its ring holder given the form `giant`; it is NO ride by the rules to the giant, and the built page was
+  not run again on this rev.
+- `tests/scenes/level/model.test.ts`: the entry marks are found by `ENTRY_MARK_LOOK`.
+- MEASURED control: with `ENTRY_MARK_LOOK = WARNING_ENTRY` the new test fails with "wide, tick 60: ... The
+  marks have no shape "entry" (warning 0, look "entry")"; put back, it passes.
+- MEASURED 7:52 AM MT on the working tree that became this rev: `npx tsc --noEmit` clean; `npx vitest run
+  tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 30 files, 201 passed, 0 failed, 0
+  skipped; `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0, 0 outside addresses.
+- NOT DONE: a ride by the rules through the War Cry in a test (about 18600 ticks with the knight kept alive:
+  too long for my folder's quick list); the built page on this rev; the whole `npm test`.
+- What is seen changes: an entry mark is painted as a round danger mark of the knight's radius (as before
+  R27), not as an entry mark of its own. NOT looked at on a still of this rev.
+
+## The Hound's and the Captain's stills of main's built page, looked at (written Dec 3, 7:55 AM MT)
+
+Stills of main 7fcf9876's built page (wide, LA1.1, seed 20261202, my ride B), taken for the lead's question
+of 7:36 AM and looked at now; copies under out/work/scene/built-main-7fcf9876/ (ignored by git).
+
+- Captain, tick 5752, 46 of 57 ticks into Heavy Cleave (file c5391bfef5b3): painted, gold rim, his curved
+  blade raised high over his head; a crimson wedge with a dark and a pink edge runs from him down and right
+  along his aim, an inner arc showing how far the tell has run; a red health bar over him. The strike is
+  told plainly, by the body and by the ground. Cut at 200 percent: attach copy
+  main-7fcf9876-built-wide-tick5752-captain-heavy-cleave-200.png.
+- Captain, tick 5623 (Shield-Wall Rally, 44 of 54): NOT looked at and cannot be: my script wrote both of the
+  Captain's stills to one file name, so the later one overwrote it.
+- Hound, tick 4073, 36 of 44 ticks into Cut-in (file d57fb2a1f700): five Hounds are in the picture, all
+  painted. Four gallop; one, right of the knight, is drawn low and flat with its legs tucked, facing left
+  as the tell's aim does (-0.98, 0.19). I take it for the winding one; UNKNOWN by place (my mapping of a
+  place of the rules to the app's canvas is wrong, so I did not prove which body it is). No mark on the
+  ground belongs to it. At 100 percent the crouch is a small difference (a body about 60 px long). Cut at
+  400 percent, the five side by side: main-7fcf9876-built-wide-tick4073-five-hounds-400.png.
+
+## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:48 AM MT)
+
+Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code before the
+merge (8b14bd59, ba22a960, 59e3f7b0, 38651a5b, 55648452), the merge of main 7fcf9876 (T29) 6dd91211, one
+commit after it (b55160cd, DV18's two words) and this report. `src/data/MANIFEST.json` not moved (it is
+main's: `git diff origin/main -- src/data/MANIFEST.json` gives no line).
+
+Outside my folders, one file, two fields, each named by a mail of the lead: `src/contracts/world.ts`,
+`WorldSink.flashing?: string` (mail of 7:05 AM) and `WorldSink.inMark?(x, y): boolean` (mails of 7:21 and
+7:22 AM), as R30 lent the file for the palette. Nothing else of the contract is touched. No class and no
+word is added to a list another part's test reads.
+
+What it holds:
+
+- **The wind-up in a run of main, four windows (the lead's (1)).** `node src/scenes/level/dev/wind-still.mjs
+  --windows wide,ipad,phoneSideways,phoneUpright`: a run of the merged tree, the acts by the rules (no dev
+  stand-in), stopped at the first tick a Boar Raider is 34 of the 42 ticks of its Hook's tell (0.8 and a
+  little: 34/42 = 0.81, the first tick at or past 0.8). No code of the scene changed for it.
+  PLAINLY: the page is the scene's dev page, which enters no pack, so every body on these stills is a
+  stand-in and the wind-up seen is the scene's code. It is no proof of the built page: there every body of
+  LA1.1 is painted and the scene lays no wind-up by code (the next section).
+- **The ring-spot still in the other three windows (the lead's (2)).** `ring-spot-still.mjs --hud --windows
+  a,b,c`: the run is started as the app starts it, with the top HUD strip told to the rules
+  (`composedHudShare()`, the device scale of the window from src/scenes/test/plan-values.json);
+  `sceneDev.ringSpot()` gains `stripL` and the facts gain the view's y less the shown ring's y with half
+  the strip added, which is 0 where rule 4 of the camera holds. The HUD itself is the app's and is not on
+  these stills: the strip is only told to the rules. Run again on the merged tree (the rides differ from
+  T28's: the data set moved). STATED (read): `fight.ringShown` is a written field on main
+  (src/sim/boss/index.ts l.2030) and the scene reads it first (model.ts, `shownRing`).
+- **O59, the scene's side (the lead's (3)).** `bodies.ts`: where its owner tells `Enemy.facing` (E4 of the
+  contract), a body turns by the told way, under the same dead zone and hold as before; a told way of no
+  length, and a body not told, face the way it moves (standing: to the rider), as before. `model.ts`: an
+  elite's place takes the side the body is drawn with at that tick, so an elite that goes upward or
+  downward keeps the side it was last seen with. STATED (read on origin/trial/t29b, `git grep facing --
+  src/sim/enemies`; not read again on 7fcf9876): the enemies' fill writes no `Enemy.facing` yet, so nothing
+  of this shows in a ride until it does; O59 can close on the scene's side.
+- **Q2's row (the pillar in the demo state).** `src/scenes/level/dev/demo-state.ts`: the one pillar stands
+  at the right, between the boss and the Medium stone, clear of the food barrel and of the boss's bar. No
+  rule changes.
+- **Q6's row 1, `sink.flashing`.** The word of the player's `flashing` on the sink, handed by
+  `LevelView.setFlashing(word | null)` as the palette is (an empty word throws by the setting's name).
+  NEED of the app (G): to call `setFlashing` with the live word; until then the field is absent and a
+  painter reads the setting's start.
+- **Q7's row R50, `sink.inMark(x, y)`.** `src/scenes/level/in-mark.ts`, pure, over the list that is being
+  laid: true inside any item of the kind `hazard` of this picture (round, lane, sector, ring; the rim
+  counts), from its tell on until it is gone, by the lead's ruling of 7:22 AM (BALANCE-weapons.md l.1208
+  and l.1210 beside it, no PICK); true within `shot_clear_radius_L` of the place an enemy missile (an item
+  of the kind `shot`) is drawn at, between two ticks too. An item of the kind `warning` (an event's mark,
+  an entry mark) is no danger mark (src/sim/contract/types.ts l.761 to l.764). One PICK: the radius is
+  measured from the missile's drawn place, its own size not added (BALANCE-feel.md l.206 does not say from
+  its middle or its rim).
+- **DV18's two words.** `kinds.ts`: `MARK_DRAW_ORDER = settingWord('mark_draw_order')` and
+  `MARK_OVERLAP_PAINT = settingWord('mark_overlap_paint')`; my two PICKs of the words are gone and
+  seam-18.test.ts reads the words from the data.
+
+MEASURED (Dec 3, 7:35 AM MT, on b55160cd, the last commit of code; main 7fcf9876 in the tree):
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 29 files, 199
+  passed, 0 failed, 0 skipped (SCENE 24: 27 files, 179, without engine-math; new here: 5 of
+  in-mark.test.ts, 1 of seam-bodies.test.ts, the R30 test widened). `npx tsc --noEmit`: no line.
+  `node pipeline/parts.mjs --check`: PASS. `npm run build`: exit 0, dist/ 2536 files, 0 paths not relative,
+  0 outside addresses that could be loaded. The whole `npm test` NOT run (the lead's order of 6:55 AM).
+- Controls (run on 55648452, before the merge; not run again after it, the files they break are
+  unchanged by the merge but for kinds.ts): each a one-line break of the source, run and restored (cmp):
+  the tick ignores the told way; the first look ignores it; an elite's place always left; in-mark: a tell
+  not counted (3 fail), a sector read as the whole round, a missile read by its lane, no inner radius, the
+  view hands no list, a warning counted. 9 controls, 9 bite.
+- in-mark against the rules' own test of a shape (`shapeTouchesRider` of src/sim/rider/geometry.ts with a
+  rider of no radius): the same answer at all 841 places of a grid over each of 5 shapes, in the tell and
+  live (8410 answers), each shape with places inside and outside (a test of in-mark.test.ts, in the 199).
+- PICKS: 56 lines of my own files (`node tools/picks.mjs`, lines that open with a path of src/scenes/level
+  or tests/scenes/level). My earlier counts (59 at SCENE 24, 60 before the merge) also took lines of other
+  parts that name my folders; by that looser count it is 62 now (main brought four such lines). Gone: the
+  two words of DV18. New: in-mark.ts l.59, the missile's radius.
+- The wind-up rides (`node src/scenes/level/dev/wind-still.mjs --windows
+  wide,ipad,phoneSideways,phoneUpright`, exit 0, 7:31 AM; my own ride of the merged tree, seed 1, no
+  committed replay read; out/work/scene/wind/FACTS.json):
+
+| window | tick (clock) | acts by | the body's card | tell | enemies on the field | page errors, requests outside |
+| --- | --- | --- | --- | --- | --- | --- |
+| wide | 8165 (136.08 s) | rules | Hook, Swarmer | 34 of 42 | 40 | 0, 0 |
+| ipad | 9227 (153.78 s) | rules | Hook, Swarmer | 34 of 42 | 75 | 0, 0 |
+| phoneSideways | 8645 (144.08 s) | rules | Hook, Swarmer | 34 of 42 | 55 | 0, 0 |
+| phoneUpright | 14901 (248.35 s) | rules | Hook, Swarmer | 34 of 42 | 105 | 0, 0 |
+
+  Before T29 the same script read "acts by dev" and an empty card; now the rules give the tell. In all four
+  the winding body has no hazard of its own in the list (the Hook's tell lays none; the wind-up is the
+  body's own mark).
+- The ring-spot rides (`node src/scenes/level/dev/ring-spot-still.mjs --hud --windows
+  ipad,phoneSideways,phoneUpright --seeds 2,3`, exit 0, 7:32 to 7:34 AM, my own rides of the merged tree; no
+  committed replay read; 179 ticks of the warning read a ride):
+
+| window | seed | top strip (share) | zoom at the end | ring off the knight (ticks, most) | shown behind the would-be spot, most | largest step a tick: shown, would-be spot | view y less shown y, half the strip added, after the ease |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ipad | 2 | 0.2057 | 1.034 | 85, 1.819 L | 3.592 L | 0.194 L, 3.657 L | 9.3e-15 (all 90 ticks) |
+| ipad | 3 | 0.2057 | 1.034 | 121, 0.863 L | 0.067 L | 0.133 L, 0.075 L | 9.3e-15 (all 90 ticks) |
+| phoneSideways | 2 | 0.2405 | 1.25 | 163, 1.129 L | 2.237 L | 0.2 L, 2.261 L | 0.415 to 1.337 L |
+| phoneSideways | 3 | 0.2405 | 1.25 | 151, 1.799 L | 3.537 L | 0.2 L, 3.603 L | -0.141 to 1.274 L |
+| phoneUpright | 2 | 0.2248 | 1 | 25, 0.984 L | 0.061 L | 0.067 L, 0.067 L | 3.61 to 3.97 L |
+| phoneUpright | 3 | 0.2248 | 1 | 117, 1.96 L | 3.718 L | 0.199 L, 3.784 L | 2.18 to 4.60 L |
+
+  In every ride: the shown ring's largest step a tick 0.2 L or less, also where the would-be spot jumps
+  2.26 to 3.78 L in one tick; every tick the ring is off the knight has a pocket round him (off him with no
+  pocket: 0 ticks); the would-be wall at most 2.9e-14 L deep in a prop; the least gap of a prop inside it
+  1.1599999999999868 L (clear 1.16).
+- What the table says, plainly. iPad: the view stands on the shown ring moved up by half the strip to the
+  bit, on every tick after the ease (rule 4), in both seeds: the camera takes no jump. Sideways phone: the
+  ring does not fit under this strip at the cap (zoom 1.25), and the view's y is not rule 4's (up to 1.34 L
+  off). STATED (src/sim/rider/index.ts l.152 to l.157 as read on T28; not read again after the merge): that
+  is the camera's rule 5 for a window wider than tall, the y a weight of the field camera; it is the
+  rules', not the scene's, and I measured only that it is so. Upright phone: the zoom stays 1 and the view
+  follows the knight (at most 0.96 L from him in seed 2, 0.69 L in seed 3), the ring's side walls at or
+  past the edges, as ENEMIES-bosses.md l.81 says.
+
+Stills of the wind-up (out/work/scene/wind/, a whole picture and a cut at 400 percent a window; I looked
+at all eight; no text on any):
+
+- wide, wind-wide-100.png 062f9a6816e8, cut b4be095c77a0: the knight left of the middle, a line of grey
+  swarm bodies and red Boar Raiders running down to the right to a lord with its banner and bar. In the
+  cut: one red body at the lower left carries an amber wedge on its right side, pointing right and a
+  little up (its aim 0.82, -0.57), toward the swarm; the other two red bodies carry none. FAULTS to say:
+  a pale slanted cross (a hit's mark of the same tick) lies over the winding body and dims it; the wedge
+  is small beside the body (about a third of its width).
+- ipad, wind-ipad-100.png 0dabb6ee7462, cut 92a696d75a72: the knight beside a Medium stone, a red body
+  touching him at the right with a large amber wedge pointing left at the knight's blue pointer (aim
+  -0.99, 0.16): the clearest of the four. A second, small amber wedge shows over a grey body below: it
+  is another body's, half hidden under the swarm (FAULT to say: a wind-up can be covered by a body drawn
+  later).
+- phoneSideways, wind-phoneSideways-100.png ca5fe14d42d4, cut d316683ea124: a column of swarm bodies
+  running down to the knight; the lowest red body carries the amber wedge on its left, pointing left and up
+  (aim -0.90, -0.44), toward the knight; two red bodies above it carry none.
+- phoneUpright, wind-phoneUpright-100.png 87c1cd3d67a6, cut b2e82b470925: the thickest: the knight's lance
+  sweep runs through a knot of some hundred bodies and a lord. In the cut the winding body is at the top
+  left, its amber wedge at its lower right. FAULTS to say: the cut is hard to read: the sweep's pale wash
+  and five or more white hit crosses lie over the body and its wedge, a lord's larger wedge and two health
+  bars stand in the same cut, and one cannot tell at a glance which wedge is the Raider's. The wind-up is
+  drawn; in a knot like this it is not plainly seen.
+
+Stills of the ring spot (out/work/scene/ring-spot/, 17; I looked at each; marks as in SCENE 24: black
+slanted cross = the shown ring's middle, white upright cross = the view's middle, white square = the spot
+the wall would lock on, white ring on a prop = it makes a pocket round the knight; no HUD on any):
+
+- ipad seed 2, `rest` aa205560efe2: the ring whole in view, its lower rim on the bottom edge (FAULT to
+  say); the knight above the middle, the cross in the square below him; a Long stone across the lower band,
+  ringed white; a swarm coming in at the lower left. `behind` d0a2fdce56a8 (one tick later): the white
+  square has jumped above the knight, empty, the slanted cross stays below him alone: the shown ring did
+  not jump. `last` 858d3b08a76f: cross in square on the knight, a Long stone inside at the right, not
+  ringed (the ring is on the knight), the upright cross above by half the strip.
+- ipad seed 3, `rest` 0242ede550ef and `behind` 1811faa4b4df: the knight at the ring's middle, cross in
+  square just below him; a Long stone across the upper left band, ringed; in `behind` a Small stone under
+  the lower band too; gems to the upper right. `last` 5d89188a1834: the ring whole, the Long stone outside
+  at the left, cross in square on the knight.
+- phoneSideways seed 2, `rest` 5eafebae7106: the ring from under the top edge to the bottom edge; a Small
+  stone ringed inside at the right; a fan of gems at the left. FAULT to say: the top of the ring lies in
+  the top 0.24 of the height, where the app's strip will stand over it (the strip is not drawn here).
+  `behind` 399801327b9f: the square has jumped up and left of the knight, empty; the crosses stay. `last`
+  765abe719b60: cross in square on the knight, the ring whole.
+- phoneSideways seed 3, `rest` 14b7a58bd7ab: the knight above and left of the ring's middle, a Long stone
+  ringed inside at the lower right. `behind` ffde7cf90a65: the square has jumped up and left past the
+  knight, empty; the slanted cross stays at the lower right. `last` 1d0a3f72c639: a Medium stone ringed
+  inside at the top, cross in square on the knight.
+- phoneUpright seed 2, `rest-last` 1b383467bb00 and `behind` 111f541481bc: the ring wider than the window,
+  both side walls at or past the edges; cross in square on the knight; a Long stone ringed inside at the
+  right; a second Long stone at the left edge in `rest-last`, ringed.
+- phoneUpright seed 3, `rest` cfa77c2912d8: the knight right of the ring's middle, cross in square to his
+  lower left; a Long stone across the upper band and a Medium stone on the lower right band, both ringed.
+  `behind` 976123170aa2: the square has jumped above the knight, empty; the slanted cross stays at the
+  lower left. `last` eddb8513d95d: cross in square on the knight, a Long stone inside, not ringed.
+- The demo stills (`node src/scenes/level/dev/still.mjs`, exit 0 on the merged tree): level-wide.png
+  26e0eed01088, level-ipad.png 5cb594f20730, level-phoneUpright.png 9eca0b43177e, byte-same as before the
+  merge: the pillar, a small grey round stone, whole at the right between the boss and the Medium stone,
+  under no barrel and no bar.
+
+Attached to the mail (copies in out/work/scene/attach/, hashes taken from the copies):
+scene25-wind-wide-400.png b4be095c77a0; scene25-wind-ipad-400.png 92a696d75a72;
+scene25-wind-phoneSideways-400.png d316683ea124; scene25-wind-phoneUpright-400.png b2e82b470925;
+scene25-ring-spot-ipad-seed2-behind.png d0a2fdce56a8; scene25-ring-spot-phoneSideways-seed3-behind.png
+ffde7cf90a65; scene25-ring-spot-phoneUpright-seed3-behind.png 976123170aa2; scene25-demo-wide-pillar.png
+26e0eed01088.
+
+The lead's question of 7:36 AM (BUILD-24: does a strike of LA1.1 come with nothing drawn before it), my
+half, answered by mail at about 7:47 AM (the mail's own head says 7:49: I typed it ahead of the clock). MEASURED on main itself: a worktree at 7fcf9876 (/tmp/main-wt, sparse as
+my clone), `npm run build` exit 0, dist/ served, `?mode=probe&scene=game&window=wide`, LA1.1, seed 20261202,
+by a script of mine under that worktree's out/work (not committed; it reads `window.showcase`):
+
+- FAULT of main: the picture throws in the Giant Boar Raider's War Cry: "The marks have no shape "entry"
+  (warning 0, look "entry")", first at tick 18600 (5:10), again at 18626. The scene lays the entry marks of
+  a boss's call as `warning` items of the look `entry` (model.ts l.1155 on main; kit/REQUESTS.md R27, asked
+  by the marks' painter); the marks' painter is named for every look of `warning` and its `cardOf`
+  (src/world/marks/paint.ts l.53) has no case for it. The cure is the marks' painter's; a stopgap of mine,
+  if ordered, is one line (the look back to `circle`). UNKNOWN: whether a rev of Q6 not on main holds it;
+  what a visitor's page does when a picture throws (not run in `live`).
+- Ride A, a standing knight kept alive: stops at the first level-up hand (tick 603). At tick 432 a Boar
+  Raider regular is 34 of 42 ticks into Hook: painted, its cleaver arm raised behind it, unlike the walking
+  one beside it; no part by code; about 32 px wide at 100 percent (cut at 400 percent: attach copy
+  main-7fcf9876-built-wide-tick432-hook-tell-400.png 2571dfd836b4).
+- Ride B, my own ride of the rider `all`, kept alive (39205 steps, cleared), played by the page from its
+  replay to tick 18626 with a picture every 30 ticks: 619 drawn, 2 threw (above), no other page error.
+  Forms seen: boar_raider regular (tick 60), gargoyle_hound regular (3600), ironclad_captain namedElite
+  (5400), boar_raider event (7290), boar_raider elite (10800), giant_boar_raider giant (18180). Each has a
+  painter (STATED: public/assets/la1/pack.json; src/world/bodies/index.ts l.20, l.21), so no body of LA1.1
+  is a stand-in once the pack stands and nothing winds up by the scene's code on the built page.
+- STATED (read on main): for a painted body the scene lays nothing by code: model.ts l.1064 skips the
+  striking part where `lookFor('enemy', look, form)` answers; table.ts l.928 to l.939 calls the painter and
+  then only `enemyOver` (l.369 to l.375: the slow ring and the marks). The seam tells the scene nothing of a
+  painter's keys, so it cannot fall back card by card.
+- Looked at: the tick 432 cut, and the giant 53 of 66 ticks into Giant Hook at tick 18326 (painted, a
+  crimson cone on the ground before it). NOT looked at: the Hound (Cut-in, tick 4073) and the Captain
+  (Rally 5623, Heavy Cleave 5752): the stills were taken but my cut missed the bodies (I map a place of
+  the rules to the app's canvas wrongly). No tell of an elite Boar Raider reached 0.8 in the ride; no elite
+  Hound came.
+
+The lead's question of 7:43 AM (the dark squares along the edges), answered by mail at 7:45, STATED: not the
+scene's; the app's guide markers (src/app/game.ts l.229 to l.237, src/ui/edge-marker.ts l.240, l.248).
+
+STATED, the lead's question of 7:05 AM, answered by mail at 7:09: the order of the layers is floor, solids,
+the arena ring, marks, pickups, bodies by y, the rider, shots (model.ts l.2 to l.4); a mark lies over a
+solid's picture by BALANCE-feel.md l.326 and a PICK of mine; the mend, if one is ruled, is the scene's.
+
+STATED, `veteran`: on main src/contracts/world.ts still reads `readonly veteran?: 2048` (WORLD 4 keeps its
+own type in src/world/sheets/words.ts); the contract file is not mine and no mail names that line, so I
+changed nothing there.
+
+NOT DONE, each waiting on a thing named:
+
+- R53's half (the live lane drawn from `Hazard.mark`, the part behind the body cleared): when J's LANE
+  MARK 107993b8 is on main (it is not in 7fcf9876). Seen while reading for it, a thing to mend then:
+  model.ts `isShot` reads a live capsule with `once` as a shot, so a `once` lane of the giants would be
+  listed as a missile until `Hazard.mark` tells them apart.
+- The whole `npm test`: not run. The controls: not run again after the merge.
+- UNKNOWN: whether the sideways phone's ring under the strip is as the manager means it (rule 5 lets the
+  far wall out of view; here it is the near top under the strip). It is the camera's, not mine.
+- UNKNOWN: whether a wind-up hidden under a later body or under a hit's cross (the faults above) is to be
+  mended by the order of the layers; no line of the plan I know settles it. My pick if asked: leave the
+  order, since BALANCE-feel.md l.326 and DV18 settle the marks and not a body's own wind-up.
+
+## SCENE 24: the owed picture: the faint ring near a prop, the camera's aim marked (written Dec 3, 6:55 AM MT)
+
+Branch `agent/scene-24`, on SCENE 23 5066cee6: one commit of code (7b0fb920) and this report. Nothing
+outside my folders. `src/data/MANIFEST.json` not moved. Main in the tree: b636686e (not merged since; main
+stood at 5e88c7a7, a planning record, at 6:52 AM, and no mail has said to merge it).
+
+What it holds (the dev page and a script; nothing of the game's picture changed):
+
+- `sceneDev.ringSpot()` (src/scenes/level/dev/dev.ts): a boss's ring of the run shown, read from the state
+  and nothing written: the spot the wall would lock on at this tick (BossRing.x, y), the spot the ring is
+  drawn on (`shownRing` of model.ts, now exported: the field `BossFight.ringShown`, else the same name in
+  the fight's bag, as the lead ordered at 4:38 AM), the knight, the middle of the rules' view, each in L
+  and in pixels of the canvas; and the solid props of addendum 007's rule 2, measured twice: against a
+  ring round the knight (does the prop make a pocket there) and against the ring as it would lock.
+- `src/scenes/level/dev/ring-reach.ts`: that measure, pure (the nearest and farthest point of a round and
+  of a long solid from a spot; the side, the gap, the depth, the pocket). The wall is the ring's radius;
+  the band outside it is not counted, as the rules count none.
+- `src/scenes/level/dev/ring-spot-still.mjs [--seeds 1,2,3] [--windows wide]`: rides of its own (the dev
+  rider, the real rules, the tree it is run from; no committed replay is read) to the first boss's
+  warning. Every tick of the warning is read; then the seed is ridden again and up to three ticks are
+  stilled (`rest`, `behind`, `last`), with the script's own marks laid over the picture. The second ride
+  must hold the first ride's tick to the last bit or the script fails. Stills and FACTS.json go to
+  out/work/scene/ring-spot/ (git ignores it).
+- The marks, which are the script's and in no build: a black slanted cross (white rim) = the middle of the
+  ring as shown, which by the contract is the camera's aim; a white upright cross (black rim) = the middle
+  of the rules' view, where the camera stands; a white square = the spot the wall would lock on, wide
+  enough to frame the crosses where the three are one; a white ring on each prop that makes a pocket round
+  the knight (what the ring slides off). No word is written on a still: the scene's folder may name no
+  typeface (tests/scenes/level/standins.test.ts). That the stills are from my own ride is said here, in
+  the script's head and in FACTS.json's place, not on the picture.
+
+MEASURED (Dec 3, 6:51 to 6:54 AM MT, on 7b0fb920; the tests and tsc run again at 6:54 on this report's commit):
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 27 files, 179 passed, 0 failed, 0 skipped
+  (3 new, tests/scenes/level/ring-reach.test.ts). `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS.
+- Three controls on ring-reach.ts, each red and restored (`cmp`): a prop inside near the wall counted no
+  pocket (2 failed); a long prop read by its middle only (1 failed); the depth the greater reach (1 failed).
+- The new test holds the measure against the rules' own `ringSpot` (src/sim/boss/index.ts) in seven cases
+  made of the data's lengths: a pocket round the knight by my measure where the rules slide the ring, none
+  where they leave it; where the rules put the ring, the wall no deeper in the prop than the arithmetic's
+  slack and a prop inside no nearer the wall than way_out_clear_L.
+- `node src/scenes/level/dev/ring-spot-still.mjs` (seeds 1 to 8, the wide window 1920 x 1080, the row
+  `computer`; exit 0; the run before the commit gave the same 22 hashes). The warning stands from tick 18000 (300 s), 179
+  ticks read a seed after its first, the ring locked at tick 18180; 1432 ticks in all:
+  - the ring would lock off the knight on 825 of the 1432 ticks, by 1.88 L at most; on each of the 825 a
+    prop makes a pocket round the knight by my measure, and on no tick is the ring off him without one;
+  - at the would-be spot the wall is at most 4.1e-14 L deep in a prop (the arithmetic; no crossing), and
+    a prop whole inside is at least 1.1599999999999646 L from the wall (way_out_clear_L is 1.16);
+  - the would-be spot jumps by up to 3.507 L in one tick (seed 2, as the knight passes a long prop); the
+    shown ring then moves 0.2 L a tick at most (the knight's own step is 0.067 L) and is up to 3.445 L
+    behind the spot it glides to;
+  - the camera: on each of the 720 ticks read after `boss_camera_ease_s` the middle of the rules' view is
+    the shown ring's middle to the last bit (0 L); the zoom of this window is 1;
+  - 22 stills; each stilled tick of the second ride is the first ride's (22 of 22).
+- PICKS of my folders (`node tools/picks.mjs`, then the file put back): 59, as before. None new.
+
+The three stills I attach, each looked at (copies in out/work/scene/attach/, hashes from the copies):
+
+- scene24-ring-spot-wide-seed3-rest.png, sha256 5ad7f394fd36 (tick +177, 302.95 s). The faint ring, a grey
+  band, stands whole in the window. The knight is left of its middle and a little above, 1.88 L off. A
+  medium stone, marked with the white ring, stands inside at the right, 1.16 L from the wall: a ring
+  round the knight would have run through it. The two crosses lie on one another in the square at the
+  picture's middle: shown, camera and would-be spot are one within 2 pixels (0.022 L). A small stone lies
+  outside at the left. Pickups lie about. No boss yet. Nothing wrong seen. Stand-ins all.
+- scene24-ring-spot-wide-seed2-rest.png, sha256 621a2931139f (tick +148, 302.467 s). The ring is 1.72 L up
+  and right of the knight. A long stone at the lower left, marked, touches the wall from outside (0 L).
+  FAULT SEEN: the band lies over the stone's right end, tinted. The band is drawn outside the wall, 0.40 L
+  wide, as BALANCE-feel.md l.132 has it, and the rules clear a prop outside by the radius, not by the
+  band's outer edge. A large heap of blue pickups lies left of the knight.
+- scene24-ring-spot-wide-seed2-behind.png, sha256 b333fcf86b8a (tick +149, one tick later). The knight has
+  ridden 0.067 L; the would-be spot (the square) has jumped 3.5 L to the lower left, onto the heap; the
+  faint ring and the camera (the crosses, at the middle) have not followed yet. So for some ticks the
+  faint ring is drawn with the long stone under its band while the rules would now hold that stone whole
+  inside: rule 6's glide, seen.
+- Not attached, looked at: seed1-rest (tick +63, in the camera's ease: the view 0.256 L from the shown
+  ring; the wall touches a long stone above and a medium one below, the band over both; the scene shook
+  that picture by 0.027 L, under 3 pixels, and the marks are laid without the shake).
+
+STATED, not run: the fight's field `ringShown` is not written on this tree (the boss writes its bag;
+J's rev 664d8549, in t29, is said to write the field); the scene reads either. Whole `npm test` and
+`npm run build`: NOT RUN (the lead's word of 5:40 AM: focused folders beside a trial).
+
+NOT DONE: the picture in the other three windows (the script takes `--windows`; not run); the contract's
+sum `(ring.locked ? ring : rider.pos) + ringShownOff` not checked (the field is absent on this tree and I
+do not read the bag for it: the camera's place is read instead, from `state.view`); a ring past its lock;
+DV18's words, `veteran`, O59 (each waits for its rev on main).
+
+QUESTION, with my pick: the band over a prop that touches the wall from outside (seed2-rest). My pick:
+leave it; the stone under the band reads as the wall meeting a stone, and the knight cannot stand there.
+The other reading is the boss's: clear props by the band's outer edge. Nothing of the scene changes
+either way.
+
+## SCENE 23: R36, the going's gold cue as an item of its own; propsInView; the wind-up's share and curve from the data (written Dec 3, 6:34 AM MT)
+
+Branch `agent/scene-23`, on SCENE 22 3d797b09: two commits (8337de93, e68b62a2) and this report. Outside my
+folders: `src/contracts/world.ts`, lent for R36's row (the lead's mail of 4:31 AM): the words of the look
+`going` on the kind `ring`; no type changed. `src/data/MANIFEST.json` not moved. Main in the tree: b636686e.
+
+What it holds:
+
+- R36 (kit/REQUESTS.md; asked by the marks' painter): the gold cue of an elite going off at a boss's warning
+  is an item of its own: kind `ring`, look `going` (kinds.ts, RING_GOING), `id` the elite's, `form` his form
+  (elite, namedElite), `x`, `y` his shown place in the same picture, `size` his radius, `angle` the way he
+  goes, `facing` his, `t` the share of his going spent (between two ticks too), `flags` 0. One for each
+  going elite the picture lists, and none else. The body's row lays no cue any more, over a stand-in or
+  over a painted body; a painter named for (`ring`, `going`) takes the cue whole.
+  - Where it lies (PICK): among the scene's own marks, where its kind lies: over the bodies, the health
+    marks, the knight, the shots and the weapons' shapes, under the marks that began in play and the
+    numbers. Before this rev the two gold points were parts of the body's item, under the living bodies.
+  - The stand-in's id `level.elite.going` is the ring row's now (and the body's row's, for his unpainted
+    body): it leaves the list when (`ring`, `going`) has a painter for both forms and the body's row is
+    painted whole.
+- `propsInView` (WORLD 3, on main): prop-sounds.ts asks src/world/index.ts `propsInView(view)` once a tick
+  of the rules, with the rules' view, where no source of the scene's own is named (`setPropSource`, kept
+  for a proof page and the tests). The feeds answer only while their pack stands, so no prop sounds that is
+  not drawn. The scene says itself which are in view, as before.
+- The wind-up of a stand-in (DV17, on main): the share the wound-up pose is reached at is
+  `settingNumber('tell_last_key_share')`, and the travel to it is the plan's curve of the travel into the
+  last key (`proseNumber('tell_last_key_curve_x1' ... 'y2')`, kinds.ts, lastKeyTravel), in the place of the
+  constant 0.8 and of a plain ease-out. One PICK less (the constant), one re-worded (a stand-in has no
+  keys: its one travel is read as the travel into the last key).
+
+MEASURED:
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 26 files passed, 0 failed; 176 tests passed, 0
+  failed, 0 skipped. `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS. No whole
+  `npm test`, no build: NOT RUN.
+- Controls, red and restored (`cmp`): 7. R36, by going.test.ts and seam.test.ts: `t` by the tick alone; the
+  cue at his place of the tick and not of the picture (not red at first: the test read it in his halt,
+  where he stands; mended, then red); the cue over the body still (2 tests); the going's id never dropped.
+  propsInView, by prop-feed.test.ts: the world's feed not asked (2 tests). The wind-up, by wind-up.test.ts:
+  the plain ease-out in the curve's place; another share (3 tests).
+- Still: `node src/scenes/level/dev/still.mjs --going --windows wide`, going-wide-2-third (sha256 first 12
+  ed12254c3131, the same bytes on a second run after the last commit; the demo state, no ride): three
+  elites going, one to the left, one to the right, one down, each with two gold points ahead of him the
+  way he goes; the one at the bottom edge is half out and his points are past the edge. Faults: stand-in
+  bodies and points; the demo's other marks crowd the picture. Whether a pixel moved against SCENE 22 by
+  the cue's new layer: NOT MEASURED (in this still no body lies over a cue).
+
+PICKS: 59 by `node tools/picks.mjs` (59 before: one new, one gone).
+
+- New: src/scenes/level/model.ts, the layer of the going's cue (ENEMIES-elites.md l.19 names none).
+- Gone: kinds.ts, WIND_REACHED_SHARE (the data holds it).
+
+NOT DONE:
+
+- R36's row in the kit stays open until the marks' painter paints the cue (told it by mail, 6:27 AM).
+- DV18's two words (not on main: origin/main is b636686e); `veteran` without `?` (WORLD 4 not on main);
+  Enemy.facing (O59, after D's fill).
+- The picture of the faint ring near a prop with the camera's aim marked (owed since SCENE 18): not made.
+- propsInView against a real pack in a browser: NOT RUN (the test replaces the loader, as the world's own
+  test does); no pack on main names a feed that I found (STATED, `rg feedProps src/world`: the door alone).
+
+## SCENE 22: main b636686e merged; R28, the cap of the washes of marks that lie over each other (written Dec 3, 6:23 AM MT)
+
+Branch `agent/scene-22`, on SCENE 21 510fd482: the merge of main b636686e (ee0cd4c1) and one commit. Outside
+my folders: `src/contracts/world.ts`, lent (the sink word `wash`, the lead's mail of 5:17 AM; one sentence at
+l.178 on, the lead's mail of 6:11 AM; no type of an item changed). `src/data/MANIFEST.json` not moved.
+
+What it holds:
+
+- The sink word `wash` (src/contracts/world.ts, WorldSink, optional, beside `add`, the same arguments): a
+  shape laid as a part of a danger mark's wash. All the wash parts one thing lays in one picture are one
+  wash. The one who draws lays a wash on no pixel where `mark_overlap_wash_cap` washes of things laid
+  earlier already lie (settingNumber, 2 in this data). Fronts and lines go through `add`, uncounted. A
+  painter writes `(sink.wash ?? sink.add)`: where the word is absent the part is laid as any part.
+- How (src/scenes/level/wash.ts, view.ts): one counter a pixel, the graphics card's stencil; the wash of a
+  mark is laid where the count is under the cap, and adds one. A mark's own parts that lie over each other
+  (a capsule's box and its two ends) lay and count once: each mark has its own depth and a pixel takes a
+  mark's wash only where the depth is not that mark's. The gate is turned by nodes of the scene's own in
+  the layer (label `wash gate`), before a mark's wash and after it, and once at the picture's end, where
+  the count is cleared. A picture with no wash has no such node and touches neither buffer.
+- The table: the faint whole fill of a hazard's tell goes through `wash`. Two PICKs, below.
+- world.ts l.178 on: a circle's `x2`, `y2` are the knight's shown place in the same picture (R48), written.
+- Proof script: `node src/scenes/level/dev/wash-still.mjs --windows wide,ipad,phoneUpright,phoneSideways
+  [--texture]`: n circles of one tell in a row, each over the next; the canvas read at a point of every
+  count (0 to n), against the colour the cap gives and the colour no cap would give; exit 1 on NOT HELD.
+
+MEASURED:
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 25 files passed, 0 failed; 173 tests passed, 0
+  failed, 0 skipped. `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS. No whole
+  `npm test`, no build: NOT RUN (the trial is the judge, the lead's mail of 5:40 AM).
+- Controls, red by tests/scenes/level/wash.test.ts and restored (`cmp`): 4. One wash more than the cap (4
+  tests red); a depth test that does not tell a mark from itself (4 red); the count lost between two marks
+  (1 red); the table lays the tell's fill as any part (2 red).
+- On the graphics card (the machine's own Chromium, headless), 4 marks, cap 2, in four windows (wide
+  1920x1080, ipad 2048x1536, phoneUpright 1179x2556, phoneSideways 2556x1179), the same numbers in each:
+  ground 61,90,52; 1 wash over 119,117,58; 2, 3 and 4 over 160,135,62 (no cap would give 188,148,64 and
+  208,158,66). HELD, exit 0. Run twice: the eight stills are the same bytes.
+- The same with `--texture` (the whole picture drawn into one texture first, with antialias, and that onto
+  the canvas): HELD in the four windows, the same numbers. This is a texture pass like the one of Reduce
+  motion's cross-fade, set by the proof page; the cross-fade's own code in view.ts was NOT run with washes.
+- A control of the script itself: the first build of the gate cleared the count between two marks, and
+  the script read NOT HELD with the uncapped colours.
+- Stills (out/work/scene/wash/, sha256 first 12, from the files in place): wash-wide 9e04e843d94e,
+  wash-ipad 866932230ce5, wash-phoneUpright 0785d1808e05, wash-phoneSideways d1642b627284,
+  wash-wide-texture 018ecdf353a3, wash-ipad-texture 62e7a31e975f, wash-phoneUpright-texture 5b68a94b8c89,
+  wash-phoneSideways-texture 819e84a42214.
+- Looked at: wash-wide and wash-phoneUpright-texture. Four orange circles in a row above the knight, each
+  over the next, inside the purple ring. The two end slivers are one wash (paler), all the middle is one
+  even tone: no darker band where three or four lie. The four edge lines are whole and cross each other
+  (lines are not capped). Faults: the row lies partly over the purple ring's band and under a chest's pale
+  ring in the upright phone (the proof's own framing, not the game's); the marks are the stand-in's.
+
+PICKS: 59 by `node tools/picks.mjs` (57 on the merge alone); 2 new:
+
+- src/scenes/level/kinds.ts, MARK_OVERLAP_PAINT = `stacked` (GAME-PLAN-settings.md l.167), until DV18's word
+  is on main; the view throws by name on any other word.
+- src/scenes/level/table.ts, hazard(): a strike's one fill is its front and is not counted (l.167, l.168).
+
+NOT DONE, and needs:
+
+- The painted marks do not use the word yet: src/world/marks/paint.ts lays its wash through `sink.add`
+  (STATED, read on origin/agent/world-marks). Until the marks' painter writes `(sink.wash ?? sink.add)`
+  for its wash, the cap holds on the stand-in alone. R28's row stays open in the kit (not mine).
+- The stand-in's second fill of a tell (the one that grows) is not counted and stacks where tells lie over
+  each other. The proof reads the marks at the tell's start, where that fill has no size. It ends with the
+  painted marks, whose one wash climbs.
+- A picture (a sheet's cell) cannot be a wash: the word takes a shape only.
+- Where a mask of Pixi's holds the stencil of the target, the washes of that pass are laid uncounted (the
+  gate does not turn). No mask is in src/ today (STATED, by search).
+- Which washes are kept: the count follows the order painted, as the plan says (GAME-PLAN-settings.md
+  l.167, "In painting order, a mark's wash is not laid on a pixel where two washes already lie"). With
+  `mark_draw_order` soonest on top the soonest mark is painted last: where more than the cap lie it is
+  its wash that is held back; its fronts and lines show whole (STATED from the code; the proof's marks
+  land on one tick).
+- Cost, NOT MEASURED in frames: each mark with a wash breaks the batch twice (one node before, one after).
+- Next, in the order the lead holds: DV18's two words once on main, R36, veteran, O59, propsInView.
+
 ## SCENE 21: R48, a circle's second place is the knight's shown place (written Dec 3, 6:01 AM MT)
 
 Branch `agent/scene-21`, on SCENE 20 225fdae8: one commit (c95b3543) and a second that mends this report's words. Outside my folders:

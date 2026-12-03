@@ -3,6 +3,269 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 6, Dec 3, 2026, 7:59 AM MT: the march's step asked of the four lords; R6's preview still waits for the frame
+
+Holds main 7fcf9876 (as rev 5) and the first lords' agent's frame at 95e9b783 (LORD MARCH, the lead's mail of
+7:50 AM MT names it; merged at 63cbe78a). `src/data/MANIFEST.json` not moved by me. The rev is the commit
+that lays this report on the branch; the code under it is 60aadaf1. No file under src/ differs from rev 5
+but by the merge: this rev's own work is two test files.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- The march's four sound rows of lands 5 to 8 are asked (`sound-rows-late.test.ts`, copied again from the
+  first agent's file of 95e9b783, word for word but the lands): D081, D102, D122, D143 wait no more; the
+  list of rows that wait is empty.
+- `march-late.test.ts`, new, 14 tests: the first agent's march.test.ts copied word for word but the lands
+  (the march is the frame's: the walk in, the walk up, a reset through a break; no card of mine marches and
+  none of my four lords floats, game-plan/ENEMIES-lords.md l.376, l.465, l.554, l.654).
+  PICK (the package's list of my test files names no such file; game-plan/ENEMIES-lords.md l.840 is the line
+  it asks): a file of my own beside the first agent's, as m9-late and sound-rows-late are.
+- The merge of 95e9b783 brought the first agent's edits of six of my test files (archon-fight,
+  monarch-cards, monarch-fight, queen-cards, queen-fight, sovereign-fight: the contract's `AnyShape` in a
+  type, 4 to 6 lines each). Taken as they came; no line of mine on top.
+
+### MEASURED (7:52 to 7:58 AM MT by this sandbox's clock)
+
+- NO whole `npm test` (the lead's word of 7:30 AM MT). On the tree of 60aadaf1: `node tools/plan-values.mjs
+  --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run tests/sim/boss tests/engine-math.test.ts
+  tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 125 files passed, 0 failed; 2,204 tests:
+  2,176 passed, 0 failed, 10 skipped, 18 todo; exit 0 (tests/sim/boss/lords is 45 files of them). `npm run
+  build` exit 0: dist/ 2,536 files, 67,974,752 bytes, no file of 50 MB or more.
+- Before the push, the lords' folder whole with engine-math and no-clock, in the copy: 710 tests passed, 0
+  failed (the lesson of be0d700a).
+- The sound rows, lines asked and said: land 5: 29 of 29 (27 rows of his); land 6: 29 of 29 (26 rows); land
+  7: 31 of 31 (27 rows); land 8: 31 of 31 (27 rows); 0 waiting. Still not said and not asked: a gate's line
+  keyed by a word, 2 a lord (D083, D084; D104, D105; D124, D125; D145, D146: the data's to mend); D006 for
+  the three lords who call no helper.
+- The march: every lord says 3 steps on his walk in. The walk up, the rider held across the ring, phase I:
+  land 6: 3 walks up, 9 steps; land 7: 3 walks up, 9 steps; a step every 30 ticks at Walk. Lands 5 and 8: 0
+  walks up, 0 steps: the walk-up half of the test is asked of nothing there. Measured beside it, a whole
+  fight to the death with the rider held so (a throwaway of mine, not on the branch): the Dawn Archon walked
+  up on no tick of any phase; the Ashen Monarch on 648 ticks of phase I and 504 of phase II (27 and 21
+  steps); the Gloaming Queen on 720, 576 and 432 (30, 24, 18 steps). The Winter Sovereign's fight so did not
+  end in 60,000 ticks (not traced; a rider held at the wall and F3's wait is my guess, UNKNOWN); with the
+  rider standing where the fixture puts him he walked up on no tick of his whole fight, and the Archon on none.
+- Faults put in the frame in the copy, each red, then taken out: no step on the walk in (4 tests of
+  march-late and the 4 lands' sound rows red: 14 passed, 6 failed); no step on the walk up (lands 6 and 7
+  red); a step one tick early (lands 6 and 7 red).
+- A CORRECTION of my last entries: the rides' locks I carried from rev 3 are no longer today's. On this tree
+  (seed 20261203): LA5.10 152, LA6.10 138, LA7.10 154, LA8.10 184 locks (rev 3 and 4 wrote 190 and 155 for
+  lands 6 and 7); the knight over the body at a lock 0 in all four; at the ring's wall, clear of the body, at
+  0, 122, 4, 0 locks. The same two counts, 138 and 154, on the tree of ea3aa7e6 (my merge of main 7fcf9876,
+  before any later frame of the first agent's), in a copy: so it was main that moved them, not the march.
+  Which change of main is UNKNOWN (not traced). The rides are green on both trees.
+- Rule 8 (b), M9 (28 with a ground mark, 2 without) and addendum 009's counts: as rev 5, read again on this
+  tree, no number moved.
+
+### PICKS
+
+- 1 new: the file name `march-late.test.ts` (above). The others stand as written in the entries below.
+
+### NOT DONE
+
+1. R6's later pair as the contract's `HazardMark.preview`: still a prop of kind 'preview' on the branch. The
+   first agent's 95e9b783 does not hold the three changes my card needs (asked in my mail to it of 7:45 AM
+   MT, the patch attached; no answer yet). When its rev with them is mailed: merge, lay the card, the lords'
+   folder whole, the faults, a rev.
+2. `Hazard.liveAt` per mark: ruled OFF by the lead (6:26 AM MT). Not built.
+3. The lord's own step onto the knight (land 6: 96, land 8: 1 on the fixture of rule 8 (b)): with the
+   manager through the lead (7:50 AM MT); nothing built on it.
+4. R6's grown footprint of 0.94 L: UNKNOWN by the plan (l.720). The measures by place wait for names. The
+   soft shove is the rider's.
+
+### QUESTIONS
+
+- None.
+
+## LORDS 5 TO 8 rev 5, Dec 3, 2026, 7:48 AM MT: rule 8 (b) copied again, the sound rows of lands 5 to 8; R6's preview and the march's step wait for the frame
+
+Holds main 7fcf9876 (T29 LANDED, merged at ea3aa7e6) and the first lords' agent's frame at 36d8642b (LORD
+SOUND 1, its M9 for lands 1 to 4; merged at 1709cd4d). `src/data/MANIFEST.json` not moved by me. The rev is
+the commit that lays this report on the branch; the code under it is 302b1b65. No file under src/ differs
+from rev 4 but by the two merges: this rev's own work is two test files.
+
+### MANAGER
+
+- Nothing new for him.
+
+### What it holds
+
+- Addendum 008, rule 8 (b), for lands 5 to 8 (`over-ride-late.test.ts`): the first agent's rewrite (its
+  mail of 6:29 AM MT, agent/lords 36d8642b) copied word for word but the lands. The two holes it found in its
+  own were in my copy too: with B INSIDE on main the knight is over the body at no lock, so "ridden and not
+  hit" was asked of nothing, and the knight died early and a dead knight takes no hit. Now his health is made
+  whole by the test's hand after every tick, and how he comes over the body is counted: by his own step, in
+  the grace of a hit, at the ring's wall, by the lord's step. Asked: his own step never takes him into the
+  body, and his step is cut at the rim.
+- The sound rows of lands 5 to 8 (`sound-rows-late.test.ts`, new, 6 tests): the first agent's
+  sound-rows.test.ts copied word for word but the lands (it left them to me, the same mail). Each lord is
+  ridden from his warning to his death, and every line of every row D of his in the data's sound triggers
+  (game-plan/SOUND.md, section 6.7) is asked of the events he sent.
+- R6's later pair as the contract's preview: BUILT, NOT ON THE BRANCH. See NOT DONE, 1.
+
+### MEASURED (7:41 to 7:47 AM MT by this sandbox's clock)
+
+- NO whole `npm test` (the lead's word of 7:30 AM MT: mine to choose; the trial is the judge). On the tree of
+  302b1b65: `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` 0 errors; `npx vitest run
+  tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`:
+  122 files passed, 0 failed; 2,168 tests: 2,140 passed, 0 failed, 10 skipped, 18 todo; exit 0 (tests/sim/boss/lords is 42 files of them). `npm run build` exit 0: dist/ 2,536 files, 67,974,752 bytes, no file of 50 MB or more.
+- Rule 8 (b) on the fixture, a rider who steers at the lord's middle for 54,000 ticks, phase I, B INSIDE on,
+  his health made whole by the test's hand:
+
+  | Land | Locks, all told a card | Over the body at a lock | Hits taken steering so | Felled without the hand at tick | Came over the body: own step, grace, wall, lord's step | Ticks over it, longest run | Step cut at the rim, ticks |
+  |---|---|---|---|---|---|---|---|
+  | 5 | 285 | 0 | 191 | 874 | 0, 191, 0, 0 | 12,415, 65 | 41,349 |
+  | 6 | 287 | 0 | 287 | 488 | 0, 287, 0, 96 | 14,239, 65 | 36,357 |
+  | 7 | 311 | 0 | 208 | 831 | 0, 208, 0, 0 | 13,482, 65 | 40,274 |
+  | 8 | 286 | 0 | 216 | 897 | 0, 215, 0, 1 | 14,028, 66 | 39,713 |
+
+  So with B INSIDE no lock found him over the body, and no lock was ridden by the check's way: the half of
+  rule 8 (b) that asks "ridden and not hit" is still asked of nothing on this fixture (the first agent's
+  finding for lands 1 to 4, the same here). What the lines add: the Ashen Monarch's own step set him on the
+  knight 96 times and the Dawn Archon's once (a run of the body in a strike toward a knight who presses at
+  it); the other two never. No test asks a number of that; it is logged.
+- The sound rows: lines asked and said, land 5: 28 of 28 (27 rows of his); land 6: 28 of 28 (26 rows); land
+  7: 30 of 30 (27 rows; 1 call, 2 helpers removed and said); land 8: 30 of 30 (27 rows). Not said and not
+  asked, the same three kinds as in lands 1 to 4: a gate's line keyed by a word and not a number, 2 a lord
+  (D083, D084; D104, D105; D124, D125; D145, D146: the data's to mend); the march's `step`, 1 a lord (D081,
+  D102, D122, D143: waits for the frame); D006 for the three lords who call no helper. Of the 170 rows D no
+  line asks the beat `preview` (recovery 1, strike 99, tell 55).
+- R6's preview, in a copy outside git (7:43 AM MT): the frame's 36d8642b with the three changes I ask of it
+  and my card on them: tests/sim/boss/lords with engine-math and no-clock 669 passed, 0 failed; LA8.10's
+  ride 184 locks, as rev 4; M9 28 with a ground mark, 2 without, as rev 4. 11 faults by hand on the first
+  form of the card (off the card's list), each red; that form is the one I took back (below).
+- The rides and M9 on the branch are rev 4's, number for number (no file of src/ changed).
+
+### PICKS (1 new)
+
+1. `sound-rows-late.test.ts` is a file name my package does not list (the first agent's mail of 6:29 AM MT:
+   "its list LANDS is yours to widen for 5 to 8 in a file of your own").
+
+### NOT DONE
+
+1. R6's later pair as the contract's `HazardMark.preview` (the lead's mail of 6:26 AM MT; ENEMIES-lords.md
+   l.719). It needs the frame, which is the first agent's: the frame takes a card's way out from every mark
+   on the card's list and says a beat for each, and its beats.test.ts asks a beat of every hazard of the
+   lord in the state. I first kept the preview off the card's list (be0d700a); that left the first agent's
+   beats.test.ts red on land 8 (2 tests), which I saw only after the push, in the folder's run. I took it
+   back at once (52c4801e) and corrected my mail to the first agent. MY MISTAKE: I ran my own two files
+   before the push and not the folder. The ask to it (my mail headed 7:45 AM MT, with a 77-line patch of its three
+   files, tried in a copy, committed nowhere): `answerable` leaves out a laid mark with `mark.preview`;
+   beats.ts says `preview` when such a mark is first shown and `tell` when its key goes; beats.test.ts reads
+   the same. My card for it waits as a patch (all four sectors laid by `lay`, `mark` and `tellAt` on the
+   later pair, the key cleared when the first pair has struck). Until its rev the later pair is a prop of
+   kind `preview`, as in rev 4.
+2. The march's `step` (ENEMIES-lords.md l.840; `settingNumber('lord_march_step_L')`, on main with T29). In
+   lands 5 to 8 the only march is the frame's `walk`: no card of mine marches (R1, G7 and A1 move the body in
+   a strike), and none of my four lords is a floating body by the plan's words (l.376, l.465, l.554, l.654).
+   Asked of the first agent (my mail headed 7:41 AM MT): the `bossBeat` `step` on each weight transfer in `walk`. Nothing
+   of it is mine to build; the four rows above wait for it.
+3. A mark's own live tick: ruled off by the lead (6:26 AM MT). Not built.
+4. R6's 0.94 L grown footprint: UNKNOWN by the plan until it is drawn (l.720).
+
+## LORDS 5 TO 8 rev 4, Dec 3, 2026, 6:25 AM MT: G7's curve by name, M9 for the 30 cards, the Queen's helpers from the data
+
+Holds main b636686e (T28 LANDED, merged at 484b7cc8) and the first lords' agent's frame at ced69a7d (LORD
+BEATS mended 49b3933c, LORD DATA 1; merged at b959ae97). `src/data/MANIFEST.json` not moved by me. The rev
+is the commit that lays this report on the branch; the code under it is 8f158843 and the M9 file's words.
+It also holds what the entry below this one tells (the Queen's figures in `shown`, the number in `keep`).
+
+### MANAGER
+
+- Nothing new for him. G7's curve is now the plan's own (ENEMIES-animation.md l.49, the curve between keys);
+  the reading that it is one ease from the second key to the fourth is the one the lead passed on at 5:40 AM MT.
+
+### What it holds
+
+- G7 Silver Footfall (`queen.ts`): her step goes by the plan's curve between keys, its two handles read by
+  name from the data's view of the plan's words (`proseNumber('tell_key_curve_x1')` and its three fellows,
+  DV17 row R23, on main with T28) through `curveOf` (late.ts). The stand-in cubic of rev 2 is gone; no
+  STAND-IN is left in my files. Her step ends on the fourth key of five, so it is not l.49's other curve
+  ("the travel into the last key").
+- The test of it reads the curve a second way (`queen-cards.test.ts`, G7): the handles from the plan's own
+  line of ENEMIES-animation.md, the curve walked point by point, her place held against it tick by tick.
+- M9 (`tests/sim/boss/lords/m9-late.test.ts`, new, 31 tests): every card of the four lords played in his own
+  fight (one fight a land, the bodiless rider within reach, two loops a phase, through the gates); one test
+  a card titled `M9: <the plan's heading>`; the plan's side is the data's attack cards
+  (`attackCard('lords', heading).groundMark`), held row by row against the gate's list
+  (pipeline/GROUND-MARKS.tsv); one printed line, as the tools agent's mail of 6:19 AM MT asks it:
+  "M9: the lords of lands 5 to 8 (the four names; their cards F1 ... R8): with a ground mark 28 (the plan's
+  28), without 2 (the plan's 2)". It counts my 30 rows and no other.
+- The Queen's helpers (`queen.ts`): from the data's view of her fight (`lordHelpers`, the first agent's LORD
+  DATA 1); her own pattern over the Helpers line and her search of the catalogue by a plural's stem are gone.
+
+### MEASURED (6:13 to 6:22 AM MT by this sandbox's clock)
+
+- NO whole `npm test`, by the lead's word of 5:40 AM MT (none beside a trial; focused folders). On the tree of
+  8f158843 with main b636686e in it: `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` 0 errors;
+  `npx vitest run tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts tests/data/modules.test.ts
+  tests/tools`: 112 files passed, 0 failed; 2,057 tests: 2,028 passed, 0 failed, 10 skipped, 19 todo; exit 0
+  (of them tests/sim/boss/lords: 38 files, 611 tests). `npm run build` exit 0: dist/ 703 files, 23,543,055
+  bytes. After it only words of a comment in m9-late.test.ts changed (that file again: 31 passed; tsc 0).
+- M9: all 30 cards reach a strike with the rider held in reach alone; 28 lay their marks in the tell before
+  they hurt (every mark of a phase's first loop came to hurt), F3 and G4 lay none; where the plan's words
+  count every mark of a card (17 cards), every play laid that many.
+- FAULTS BY HAND, each turned a test red: G7's curve 4 (the plain cubic again; the curve into the last key;
+  the handles swapped; an even pace); M9 7 (F2 a ring fewer; A1 no cone; every mark already hurting; F3 lays
+  a mark; R6 no later pair; G1 no mark; R2 a ray more); the Queen's helpers 2 (another land's; none).
+- The rides, seed 20261203, as rev 3: locks LA5.10 152, LA6.10 190, LA7.10 155, LA8.10 184; the knight's
+  circle over the lord's body at 0 of them; addendum 009 rule 8's lines as in rev 3, number for number.
+- The seam of the data in my files, calls of `measure(card, field, unit, nth)` (a measure read by its place):
+  sovereign.ts 40, monarch.ts 46, queen.ts 24, archon.ts 27. Each waits for its measure's name, as the first
+  agent's (work/reports/lords_builder.md, "The measures asked").
+
+### PICKS (4 new)
+
+1. `queen.ts`, G7: the curve is the plan's between keys, not the one into the last key (ENEMIES-animation.md
+   l.49; ENEMIES-lords.md l.632 "between the second and fourth keys").
+2. `m9-late.test.ts`: a ground mark is a hazard of the lord first seen in its tell that is no neutral cue, as
+   the enemies' M9 reads it (kit/07-QUALITY-BAR.md l.41).
+3. `m9-late.test.ts`: "that mark" is held by its count, not by its form (the same line): the plan's terms are
+   families of looks and the lords lay geometry.
+4. `m9-late.test.ts` is a file name my package does not list (the lead's mail of 6:11 AM MT: "every mark of
+   your set played by a test the gate counts").
+
+### NOT DONE
+
+- A mark's own live tick (`Hazard.liveAt` of a later beat or a far part): waits for the lead's ruling, asked
+  by the first lords' agent at 5:25 AM MT.
+- R6's later pair as the contract's `HazardMark.preview`: the lords' frame lays no `mark` on a hazard; it is
+  shown as a prop of kind `preview`.
+- The march's `step` and DV18's `lord_march_step_L` (not on main): the frame's, the first agent's.
+- M9 of the lords of lands 1 to 4 (25 rows of the list): the first agent's; I mailed it how mine is made.
+- UNKNOWN by the plan, as before: R6's 0.94 L grown footprint.
+
+### QUESTIONS
+
+- None new. Rev 3's two stand as built (the lead, 5:40 AM MT).
+
+## After rev 3, on the branch and not mailed as a rev yet (Dec 3, 2026, 5:28 AM MT): f5f6197c
+
+Holds main 4d7e88cd and the first lords' agent's frame at a5103d90 (LORD BEATS d47708a8: the frame says
+`attackBeat` and `hazardEnded` for all eight lords, no card of mine says them; LORD 009 2: `Lord.shown`,
+`LordOwn.keep`, both asked by me at 5:10 AM MT). `src/data/MANIFEST.json` not moved by me.
+
+- `queen.ts`: `fight.figures` is written in the lord's `shown` alone (where the frame writes what the fight
+  says of itself), so it is true on the tick of a gate, a Rise again and her death: rev 3's PICK 7 (the
+  one-tick lag) is gone. The fight's figure number is kept in the bag's `keep`: rev 3's cast (PICK 6) is
+  gone; a copy of a dropped placement still takes a number.
+- Tests, `queen-cards.test.ts`: the gate's and the death's now ask the figures gone on that very tick; 2
+  new (a Rise again while copies stand; a placement with copies given to the fallback, by a tell cut to a
+  tick by the test's hand: never shown, said or folded, and the numbers three and four do not come again).
+  7 faults made by hand, each turned a test red (no `shown`; the word of the end from the placement on;
+  the number not kept; appear said at the placement; G6 said as a fold; no word of the end; appear unsaid).
+- MEASURED: `tsc --noEmit` 0 errors; tests/sim/boss/lords 36 files, 547 passed, 0 failed (5:27 AM MT). NO
+  whole `npm test` on this tip: the next one is on the rev I mail (G7's curve, when T27 lands).
+- STATED by the first lords' agent (its mail of 5:25 AM MT), not built by me: a mark's `Hazard.liveAt` is
+  the tick its card's strike begins, and of my lords' marks that went live, 35 of 63 (land 5), 17 of 47,
+  7 of 29 and 30 of 67 did so later (a second beat, a far part). The scene fills a tell's mark up to
+  `liveAt` (src/scenes/level/model.ts l.938). It has put the question to the lead; if he rules for it,
+  each card of mine lays each mark with its own live tick.
+
 ## LORDS 5 TO 8 rev 3, Dec 3, 2026: the lords of lands 5 to 8 on CONTRACT 3 (the row "J, boss, and the lords")
 
 Holds main 4d7e88cd (T26 LANDED) and the first lords' agent's frame at 49043003 (LORD 009 1 4972807e, the

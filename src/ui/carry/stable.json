@@ -1,5 +1,11 @@
 {
  "source": "research/round7/compose/layouts",
+ "build": {
+  "source": "pipeline/compose/layouts",
+  "moments": [
+   "stall_turned_not_approved"
+  ]
+ },
  "moments": [
   "earned_mount",
   "focus_tile_row",
@@ -409,6 +415,66 @@
   "stall_save_a_upright_phone_t150.json": {
    "sha256": "174438bc04dc7ece26d825bd1392de784d778a8efe246bca6cecfde25c654a5b",
    "bytes": 28789
+  },
+  "stall_turned_not_approved_computer.json": {
+   "sha256": "0a8064c768435b26dc1f65abe4f5e3701181cb2303827427bd43b340176ca6cd",
+   "bytes": 27303,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_computer_t125.json": {
+   "sha256": "701d8ed91bb14125404acf2d1c5f20fc8e1b2b2051172c019d389f239da073cd",
+   "bytes": 27545,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_computer_t150.json": {
+   "sha256": "38dedd9f3bf5067f62f96bbe72ed9844a013ea639b8b46f58d9105178f2c436f",
+   "bytes": 28240,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_ipad.json": {
+   "sha256": "ebb93f409fb58a4e984725c0709f24b3810ecaf0c3a842eca13239ca3ab6de47",
+   "bytes": 25513,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_ipad_t125.json": {
+   "sha256": "7e4fd6908030421e45ec0674ee460ff6c7825a4f12f9b35c2950b13bd1caeda0",
+   "bytes": 27334,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_ipad_t150.json": {
+   "sha256": "d8285665f4509480d0b4a19f2d7852fe6b31aa3c731ac77fa26befb80b967d1d",
+   "bytes": 27514,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_sideways_phone.json": {
+   "sha256": "c00a2babe15ba451fcfccf7c4055587492f61b5c21a009677be0ef2feb757433",
+   "bytes": 28001,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_sideways_phone_t125.json": {
+   "sha256": "14fa8868c47045206230b5ffe598b5625ec7b9f29b9a41633131a0b7830b6c99",
+   "bytes": 28097,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_sideways_phone_t150.json": {
+   "sha256": "29fd3044870ad86586d16710be10cf6d7c1c330202afcc959278cd1dea21c5ba",
+   "bytes": 28010,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_upright_phone.json": {
+   "sha256": "c5d3aa6d28838185256c3b9bdb378b050469eb69999c8c7e79d3133b3391b27a",
+   "bytes": 29261,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_upright_phone_t125.json": {
+   "sha256": "9806e0a3f8839b3b0724e7482f9d541c8523282b8d443f73a543487c74fa38da",
+   "bytes": 28775,
+   "notApproved": true
+  },
+  "stall_turned_not_approved_upright_phone_t150.json": {
+   "sha256": "4b2caa51583f545136e5ad7b41141e140382c28a248261fbc73e38faa6d7202c",
+   "bytes": 29131,
+   "notApproved": true
   },
   "tiles_scrolled_sideways_phone.json": {
    "sha256": "5358d0f905cd74556bd686771c7b335d1c79092c53d610d591e686b49765bedd",

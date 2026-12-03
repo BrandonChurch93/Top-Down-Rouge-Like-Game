@@ -195,3 +195,32 @@ describe('a stepper at an end', () => {
     expect(seen).toBeGreaterThan(0);
   });
 });
+
+describe('a locked control (game-plan/SCREENS-menus.md l.576, l.581; the lead\'s mail of Dec 3, 2026, 6:11 AM MT)', () => {
+  for (const family of FAMILIES) {
+    it(`${family}: it is drawn as dim as a disabled one and takes a press; a disabled and a dimmed one take none`, () => {
+      const min = family === 'computer' ? touchMin(TOUCH_FAMILIES[0]!) : touchMin(family);
+      const box = designBox(family);
+      const states = [undefined, 'locked', 'disabled', 'dimmed'];
+      const row = (state: string | undefined, n: number) => ({ name: state ?? 'plain', role: 'row', part: 'row', ...(state === undefined ? {} : { state }), box: [box.x, box.y + n * min.height * PARTS, min.width * PARTS, min.height * PARTS] });
+      const { made } = composed(states.map(row), family);
+      const by = Object.fromEntries(made.controls.map((c) => [c.name, c]));
+      expect(Object.keys(by).sort()).toEqual(states.map((s) => s ?? 'plain').sort());
+      expect(by['plain']!.enabled).toBe(true);
+      expect(by['locked']!.enabled, 'a locked control takes a press').toBe(true);
+      expect(by['locked']!.unseen).toBe(false);
+      expect(by['disabled']!.enabled).toBe(false);
+      expect(by['dimmed']!.enabled).toBe(false);
+      // How dim each is drawn: the lightest thing drawn in its box.
+      const alpha = (name: string): number => {
+        const r = by[name]!.drawn;
+        const inside = made.items.filter((i: Item) => 'rect' in i && i.rect.x >= r.x - EPS && i.rect.y >= r.y - EPS && i.rect.x + i.rect.width <= r.x + r.width + EPS && i.rect.y + i.rect.height <= r.y + r.height + EPS);
+        expect(inside.length, name).toBeGreaterThan(0);
+        return Math.max(...inside.map((i) => i.alpha));
+      };
+      expect(alpha('locked')).toBeLessThan(alpha('plain'));
+      expect(alpha('locked')).toBeCloseTo(alpha('disabled'));
+      expect(alpha('locked')).toBeCloseTo(alpha('dimmed'));
+    });
+  }
+});

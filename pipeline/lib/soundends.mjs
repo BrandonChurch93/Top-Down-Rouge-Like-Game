@@ -63,7 +63,7 @@ export function readSoundEnds(cues, triggers, plan, where) {
   const endsOfLine = (cue, start) => {
     const parts = start.key.split(JOIN), first = parts[0];
     switch (start.trigger) {
-      case 'runBegins.land': return music.has(cue) ? ['the land\'s music gives way at ring lock and ends with the run', [pair('ringLocked', ANY), RUN_ENDS]] : ['from the level\'s start to its end', [RUN_ENDS]];
+      case 'runBegins.land': return music.has(cue) ? ['the land\'s music gives way at ring lock, a boss\'s or the lord\'s, and ends with the run', [pair('ringLocked', ANY), pair('ringLocked.lord', ANY), RUN_ENDS]] : ['from the level\'s start to its end', [RUN_ENDS]];
       case 'levelGoesOn.land': return ['a start that brings the land\'s music back: it names no end of its own', []];
       case 'scene.propInView': return ['while the rider is near the drawn prop', [pair('scene.propOutOfView', start.key), RUN_ENDS]];
       case 'ringLocked':

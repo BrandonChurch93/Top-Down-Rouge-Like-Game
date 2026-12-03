@@ -25,7 +25,7 @@
 // PICK (ENEMIES-lords.md l.43 "every tell and strike cancelled" at a Rise again; the event has one `hit`):
 // at a Rise again's rest every mark ends as not hit, the one that felled him too: the rider's own step
 // spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
-import type { Ctx, DamageClass, DataId, Hazard, Shape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../../contract/index';
 import type { AttackBeat } from '../../contract/index';
 import { cos, sin } from '../../../core/math';
 
@@ -53,12 +53,14 @@ export function marksOf(state: State, hazards: readonly number[], card: string, 
  * Where a mark lies, for `attackBeat.pos` ("`pos` at 'strike' is where the strike lands, not where the body
  * stands", events.ts).
  * PICK (the event carries one point and a mark is a shape): a circle's and a ring's middle; the middle of a
- * capsule's two ends; of a sector, the point on its heading halfway between its inner and its outer rim.
+ * capsule's two ends; of a sector, the point on its heading halfway between its inner and its outer rim; a
+ * box's middle (CONTRACT 3, H1: a hazard's shape is any shape of the contract; no lord lays a box).
  */
-export function placeOf(shape: Shape): Vec {
+export function placeOf(shape: AnyShape): Vec {
   switch (shape.kind) {
     case 'circle':
     case 'ring':
+    case 'box':
       return { x: shape.x, y: shape.y };
     case 'capsule':
       return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2 };
