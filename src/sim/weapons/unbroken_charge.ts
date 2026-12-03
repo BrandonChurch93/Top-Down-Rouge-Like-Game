@@ -3,10 +3,11 @@
 // Smite on couched hits, pierce all, f_unbroken_far_share past the Lance's reach) and the Bulwark's wave and
 // block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
+import { proseNumber } from '../../data/index';
 import type { Json } from '../contract/index';
 import { animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, push, row, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import { couchClock } from './knight_lance';
+import { couchClock, lanceTimes } from './knight_lance';
 import { radial, sized } from './shapes';
 
 /**
@@ -41,13 +42,14 @@ function tick(f: Fire): void {
   if (startAt < 0) return;
   // PICK (WPN l.1099, "keeps from the Lance"): what the fusion's row does not set is the Lance's: its three
   // timing settings, its lane width, its jab pierce, and the last rank's jab length and couched reach.
-  const scale = animScale(periodS(f, cooldown), num('w_lance_anim_s'));
-  const windup = num('w_lance_windup_s');
-  if (inWindow(f, startAt, windup * scale, (windup + num('w_lance_hit_s')) * scale)) {
-    const couched = f.own['couched'] === true;
+  const couched = f.own['couched'] === true;
+  const times = lanceTimes(couched);
+  const scale = animScale(periodS(f, cooldown), times.end);
+  if (inWindow(f, startAt, times.from * scale, times.to * scale)) {
     const half = sized(f, num('w_lance_lane_width_L')) / 2;
     const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
-    const near = sized(f, nums('w_lance_couch_length_L').at(-1)!);
+    // "half damage past 4.5 L" (WPN l.1101), the data's view; PICK: scaled by Area with the lane it lies in.
+    const near = sized(f, proseNumber('f_unbroken_far_past_L'));
     const taken = ownList<number>(f.own, 'hitIds');
     const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
     strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
