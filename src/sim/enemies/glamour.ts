@@ -1,9 +1,404 @@
-// Fae Glamour, LA7 Flanker, Skirmisher and Splitter (game-plan/ENEMIES-behaviours.md l.592 to l.601): NOT BUILT. This file is the rule's own, written by its
-// builder (the lords' second builder); the module's list (rules.ts) holds it, and calls what it names of LandRule (frame.ts).
-import type { LandRule } from './frame';
-import { cardOf } from './reads';
+// Fae Glamour, the land rule of LA7 (game-plan/ENEMIES-behaviours.md l.592 to l.601; the table's row l.514;
+// its cap l.532; what the rules share l.517 to l.523): "Hit or ride through the shadowless copy, or keep it
+// and the carrier on the same side. If the carrier steps to it, read the full warning from the new origin."
+// An authored variant of three bodies' own first attack (l.504: "not new enemy classes"): once in its life
+// a Gloam Hound, a Will-o'-Wisp or a Glamour Changeling shows a copy of itself beside it, which hurts
+// nothing; when its card is ready it may step to where the copy stands and attack from there, with the
+// card's whole warning.
+// THE COPY is a hazard that hurts nothing (Hazard.effect 'none'): a circle of the carrier's body radius
+// (l.597, "Its pop-only circle is the carrier's body radius") that the rule moves beside the carrier. The
+// contract holds no copy of a body; what the picture draws on the circle is the picture's.
+// THE PARENT ATTACK is the hand's own from its tell to its recovery (l.596, "immediately run the full parent
+// Wind-up from that actual origin"; l.598, "Parent attack Recovery, health and push use their existing
+// card"): the rule moves the body to the copy's point and gives the tick back to the hand.
+// THE CALLS (frame.ts, LandRule; each placed by the frame's owner in its own files): `tick` once a tick
+// before any body thinks; `step` once a tick for a carrier between its cards; `start` where a carrier's
+// card is ready, before its feet's own tests and before the land's place. The place a step took is the
+// frame's to keep through the step (a stun between included) and to give back on the tick the step ends
+// with no tell begun.
+// NOT BUILT HERE: a weapon's touch on the copy (l.597, "a swept rider weapon hitbox touching that circle
+// ... pops it"): the weapons aim at bodies and the copy is none; it is with the contract's owner. The
+// outline's threads, ribbons and wisps (l.595, l.598), the step's body keys (l.596), the sounds: the
+// picture's and the sound's. The named elites' use of the rule (l.601): their own cards'.
+import { CLOCKWISE, addHazard } from '../contract/index';
+import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { hypot } from '../../core/math';
+import { enemyCardNumber } from '../../data/index';
+import { measure } from './bodies';
+import type { Host, Laid, LandRule } from './frame';
+import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
+import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
+import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
+/** The rule's name, as the plan's table has it (l.514). */
+export const GLAMOUR_RULE = cardOf(CARD).heading.split(',')[0]!.trim();
+/** The copy's hazard, by its `own.hand`. */
+export const COPY = 'landrule.glamour';
 
-/** The rule as the module's list holds it: its name, read off its card's heading, and no call yet. */
-export const glamour: LandRule = { rule: cardOf(CARD).heading.split(',')[0]!.trim() };
+/**
+ * The bodies that carry the rule (l.514, the land rule table: "Gloam Hound | Will-o'-Wisp | Glamour
+ * Changeling"; l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
+ */
+export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp", 'Glamour Changeling'];
+
+/** True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601). */
+export const carriesGlamour = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, GLAMOUR_CARRIERS);
+
+/** A measure of the card by its place among the measures of one unit in one field. */
+function placed(field: string, unit: string, n: number): number {
+  const v = measure(cardOf(CARD), field, unit, n);
+  if (v === null) throw new Error(`The card "${CARD}" holds no ${unit} ${n} in its ${field}`);
+  return v;
+}
+
+/**
+ * The rule's measures. PICK (the data names one measure of this card, its Recovery's `time_s`, which is
+ * `GlamourDissolve`; `GlamourOffset`, `GlamourClearance`, `GlamourAppear` and `GlamourStep` are no settings
+ * and no named measures): the four are read by place, as the frame reads a card outside the views
+ * (bodies.ts, CARD_READS): the When's first length ("`GlamourOffset` 0.75 L") and second ("`GlamourClearance`
+ * 0.10 L", l.594), the Tell's first time ("`GlamourAppear` 0.25 s") and second ("`GlamourStep` 0.22 s",
+ * l.595). To undo: the four places below, when the data names them.
+ */
+export function glamourMeasures(): { offset: number; clearance: number; appear: number; step: number; dissolve: number } {
+  return { offset: placed('When', 'L', 0), clearance: placed('When', 'L', 1), appear: placed('Tell', 's', 0), step: placed('Tell', 's', 1), dissolve: enemyCardNumber(CARD, 'Recovery', 'time_s') };
+}
+
+/**
+ * The cap while a lesson's beat runs (l.594, "cap one in lessons, three at levels 4 to 10"): the count the
+ * card's sentence names, read as the frame reads a count in words.
+ */
+export function lessonCap(): number {
+  const word = /cap (\w+) in lessons/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
+  const n = COUNT_WORDS.findIndex((w) => w === word);
+  if (n < 0) throw new Error(`The card "${CARD}" names no cap in lessons in its When`);
+  return n;
+}
+
+/** "Offset is the greater of `GlamourOffset` 0.75 L or twice the carrier's body radius plus `GlamourClearance` 0.10 L" (l.594). */
+export function copyOffset(e: Enemy): number {
+  const m = glamourMeasures();
+  return Math.max(m.offset, e.radius + e.radius + m.clearance);
+}
+
+/** Where a body's copy stands in its life: none yet, a copy beside it, the step to it, and no copy ever again. */
+export type GlamourStage = 'none' | 'copy' | 'step' | 'over';
+const STAGES: readonly GlamourStage[] = ['none', 'copy', 'step', 'over'];
+
+/**
+ * The rule's note in a body's bag. `st`: the place of its stage in STAGES. `hz`: the copy's hazard. `ox`,
+ * `oy`: the copy's fixed offset from the body. `hp`: the body's health when the rule last looked. `left`:
+ * the ticks of the step still to go. `seen`: the tick the rule last looked.
+ */
+interface Note extends JsonObject { st: number; hz: number; ox: number; oy: number; hp: number; left: number; seen: number }
+
+const KEY = 'glamour';
+const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, ox: 0, oy: 0, hp: e.hp, left: 0, seen: -1 }));
+
+/** The stage of a body's copy. */
+export function glamourStage(e: Enemy): GlamourStage {
+  const note = e.ai[KEY] as Note | undefined;
+  return note ? STAGES[note.st]! : 'none';
+}
+
+/** A body's copy while it stands; undefined when it has none. */
+export function copyOf(state: State, e: Enemy): Hazard | undefined {
+  const note = e.ai[KEY] as Note | undefined;
+  if (!note || note.hz < 0) return undefined;
+  const h = hazardBy(state, note.hz);
+  return h && h.phase !== 'spent' && h.own['hand'] === COPY ? h : undefined;
+}
+
+/** True once the copy's outline has threaded in (l.595, "threads in over `GlamourAppear` 0.25 s"). */
+export function formed(state: State, h: Hazard): boolean {
+  return state.clock.tick >= (h.own['formedAt'] as number);
+}
+
+const centre = (h: Hazard): Vec => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h.shape.y } : { x: 0, y: 0 });
+
+/** True when the whole of a disk lies inside the camera rectangle ("the visible boundary", l.594). */
+function wholeInView(state: State, at: Vec, r: number): boolean {
+  return Math.max(Math.abs(at.x - state.view.x) - state.view.w / 2, Math.abs(at.y - state.view.y) - state.view.h / 2) + r <= 0;
+}
+
+/**
+ * True when a disk stands on a copy of another body or on a danger mark (l.594: "Do not create it on ...
+ * another copy or an existing danger edge"; "crossing ... another copy ... or an active warning edge ends it
+ * harmlessly").
+ * PICK ("edge" names the line round a warning; the frame's test of a shape and a disk reads the shape
+ * whole): a copy that meets a warning's shape anywhere, on its line or within it, is on its edge. To undo:
+ * a test of the shape's outline alone.
+ */
+function crowded(state: State, at: Vec, r: number, but: number): boolean {
+  for (const h of state.hazards) {
+    if (h.id === but || h.phase === 'spent') continue;
+    if (h.own['hand'] === COPY) {
+      if (shapeTouches(h.shape, at, r)) return true;
+    } else if (h.effect === undefined && shapeTouches(h.shape, at, r)) return true;
+  }
+  return false;
+}
+
+/** True when a disk may hold a copy: floor, in view, not on the rider, on no other copy and no danger mark. */
+function clean(state: State, ctx: Ctx, at: Vec, r: number, but: number): boolean {
+  if (!onFloor(state, ctx, at, r) || !wholeInView(state, at, r)) return false;
+  if (hypot(at.x - state.rider.pos.x, at.y - state.rider.pos.y) < r + ctx.data.number('rider_body_radius_L')) return false;
+  return !crowded(state, at, r, but);
+}
+
+/** Turn a body to a point (the module's facing keys). */
+function face(e: Enemy, to: Vec): void {
+  const len = hypot(to.x - e.pos.x, to.y - e.pos.y);
+  if (len === 0) return;
+  const k = keysOf(e);
+  k.fx = (to.x - e.pos.x) / len;
+  k.fy = (to.y - e.pos.y) / len;
+}
+
+/** How near the origin a segment comes. */
+function nearest(ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 > 0 ? Math.min(Math.max(-(ax * dx + ay * dy) / len2, 0), 1) : 0;
+  return hypot(ax + dx * t, ay + dy * t);
+}
+
+/** Drop a body's copy (l.598: "At pop, use, source death or exit, drop the outline and release its cap place immediately") and close its one chance. `how`: what ended it, for whoever counts them (l.532, "Track pop and safe-route failures separately"). */
+function drop(state: State, e: Enemy, how: 'pop' | 'end' | 'used'): void {
+  const note = noteOf(e);
+  const h = copyOf(state, e);
+  if (h) {
+    h.own['out'] = how;
+    h.phase = 'spent';
+  }
+  note.st = STAGES.indexOf('over');
+  note.left = 0;
+}
+
+/**
+ * Where a body's copy would first stand (l.594): "beside the carrier perpendicular to its recent movement,
+ * on the side assigned at spawn ... If moving direction is zero, use the last facing".
+ * PICK (the module gives each body a side at its birth, one of two, and the plan names neither): the side
+ * the module wrote is a quarter turn the way the state's angle grows from the movement, the other side a
+ * quarter turn back. To undo: the sign below.
+ */
+function beside(e: Enemy): Vec {
+  const k = keysOf(e);
+  let dx = e.pos.x - e.prev.x;
+  let dy = e.pos.y - e.prev.y;
+  let len = hypot(dx, dy);
+  if (len === 0) {
+    dx = k.fx;
+    dy = k.fy;
+    len = hypot(dx, dy);
+  }
+  if (len === 0) {
+    dx = 1;
+    dy = 0;
+    len = 1;
+  }
+  const turn = CLOCKWISE * (k.side < 0 ? -1 : 1);
+  const off = copyOffset(e);
+  return { x: (-dy / len) * turn * off, y: (dx / len) * turn * off };
+}
+
+/**
+ * Look at one carrier once on this tick, before it thinks: what became of its copy since the last tick.
+ *  - "If the first parent tell begins without a completed step, this body cannot attempt another copy"
+ *    (l.594): a body seen in a card with no step behind it has had its chance, copy or none.
+ *  - "A landed rider-weapon hit on the real carrier also pops its copy" (l.597).
+ *    PICK (a rule is told of no hit: the event is sent out of the rules, not to them): a body whose health
+ *    is lower than when the rule last looked took a landed hit. A hit that takes no health pops nothing.
+ *    To undo: a call of the frame's where a hit lands.
+ *  - "Until the step, translate the copy by the carrier's actual movement with that same fixed offset.
+ *    Check the swept copy on each update: a rider or weapon touch pops it, and crossing a solid, another
+ *    copy, the visible boundary or an active warning edge ends it harmlessly" (l.594). The rider's body is
+ *    swept against the copy's own movement of the tick; a solid is asked along the copy's way as a body's
+ *    is (Host.way).
+ *    PICK (the other three are read where the copy stands at the tick's end, not along its way: the frame
+ *    has no swept test of a disk and a shape). To undo: `crowded` and `wholeInView` asked along the way.
+ *  - During the step the copy stands locked (l.595, "lock the copy's current ground point"), and is read
+ *    the same way: "If the copy pops ... or a new obstruction or route failure occurs while the step is
+ *    running, end the step at the last legal foot point" (l.597).
+ *  - A place the step reserved and no tell took is given back by the frame on the tick the step ended
+ *    (l.597, "otherwise release the reserved place and reposition once free").
+ */
+function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
+  const note = noteOf(e);
+  const tick = state.clock.tick;
+  if (note.seen === tick) return;
+  note.seen = tick;
+  const hpWas = note.hp;
+  note.hp = e.hp;
+  const k = keysOf(e);
+  const stage = STAGES[note.st]!;
+  if (stage === 'over') return;
+  if (stage === 'none') {
+    if (k.st !== 'move') note.st = STAGES.indexOf('over');
+    return;
+  }
+  const h = copyOf(state, e);
+  if (!h || h.shape.kind !== 'circle') return drop(state, e, 'end');
+  if (stage === 'copy' && k.st !== 'move') return drop(state, e, 'end');
+  if (e.hp < hpWas) return drop(state, e, 'pop');
+  const r = h.shape.r;
+  const from = { x: h.shape.x, y: h.shape.y };
+  const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
+  const rider = state.rider;
+  if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return drop(state, e, 'pop');
+  if (host.way({ ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
+  if (!onFloor(state, ctx, to, r) || !wholeInView(state, to, r) || crowded(state, to, r, h.id)) return drop(state, e, 'end');
+  h.shape = { kind: 'circle', x: to.x, y: to.y, r };
+}
+
+/**
+ * Once a tick, before any body thinks: look at every carrier, then show the copies that may begin.
+ * "Once per life, a Gloam Hound, Will-o'-Wisp or Glamour Changeling can show a copy after arrival grace and
+ * before its first authored attack ... Claim one `LandRule.FaeGlamourCap` place from the first visible
+ * thread until the copy pops or is used; cap one in lessons, three at levels 4 to 10 ... First clean view
+ * wins, ties by arrival" (l.594): the carriers are asked in the order they came on screen, each a body
+ * that may start a tell (Host.mayStart: its grace over, on screen, held back by no lord) and has begun
+ * none, and the first whose copy would stand on clean ground takes the free place. A body with no clean
+ * ground asks again on the next tick.
+ */
+function tick(state: State, ctx: Ctx, host: Host): void {
+  const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
+  if (all.length === 0) return;
+  all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
+  for (const e of all) look(state, ctx, host, e);
+  const own = ruleCap(state, ctx, 'LandRule.FaeGlamourCap');
+  const cap = inLesson(state) ? Math.min(lessonCap(), own) : own;
+  const m = glamourMeasures();
+  for (const e of all) {
+    if (ruleInPlay(state, GLAMOUR_RULE) >= cap) return;
+    const note = noteOf(e);
+    if (STAGES[note.st] !== 'none' || keysOf(e).st !== 'move' || !host.mayStart(e)) continue;
+    const off = beside(e);
+    const at = { x: e.pos.x + off.x, y: e.pos.y + off.y };
+    // "Do not create it on the rider, a solid, another copy or an existing danger edge" (l.594): the solids
+    // are asked along the body's own way to the point, as its step would go.
+    if (!clean(state, ctx, at, e.radius, -1) || host.way(e, off.x, off.y) < 1) continue;
+    const never = Number.MAX_SAFE_INTEGER;
+    // "Copy has no danger mark or ground shadow" (l.595): a mark that hurts nothing, never live.
+    note.hz = addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: GLAMOUR_RULE, class: NEUTRAL_CLASS, phase: 'tell',
+      shape: { kind: 'circle', x: at.x, y: at.y, r: e.radius }, liveAt: never, endAt: never, once: false, raw: 0,
+      effect: 'none', tellAt: state.clock.tick, card: CARD,
+      own: { hand: COPY, rule: GLAMOUR_RULE, effect: 'none', formedAt: state.clock.tick + ctx.ticks(m.appear) },
+    }).id;
+    note.st = STAGES.indexOf('copy');
+    note.ox = off.x;
+    note.oy = off.y;
+  }
+}
+
+/**
+ * A carrier's card is ready to make its attempt but for where its feet are (the hand asks before its own
+ * tests of the feet and before the land's place). True: a step began, and the hand starts nothing on this
+ * tick. False: the hand goes on to its plain tests and its plain start.
+ * `ready`: the hand's own tests of the card where the body stands (its range, its aim, its lane), and the
+ * shapes it would lay from there; null when the card may not begin there. It changes nothing. The rule asks
+ * it with the body's feet on the copy's point (l.595: "test the fully formed copy's position first, rather
+ * than requiring the original feet to be in range. Check that point against parent range, aim, terrain,
+ * visibility and escape, and verify a clear swept approach for the body"): the range and the aim are the
+ * hand's, the terrain and the view are asked of the point, the approach of the body's way to it (Host.way),
+ * the escape with the land's place (Host.place asks Keep a way out of the shapes laid from the point).
+ * "If its position fails against the rest of the tests or the copy is not fully formed, end the copy and
+ * try the plain parent attack independently. Otherwise reserve the ordinary attack place and lock the copy's
+ * current ground point for a separate `GlamourStep` 0.22 s" (l.595).
+ * PICK (l.595, "When the current card is ready to make an attempt", does not say what a card is whose
+ * range holds neither the copy's point nor the feet): no attempt is ready there and the copy stays, "then
+ * matches the carrier's approach gait" (l.595); the copy ends for a point that fails only where the card
+ * may begin from the feet. To undo: drop the copy on every null from the point.
+ * "If a slot or `StartGap` is the only thing missing, keep approaching with the copy and try again
+ * normally" (l.595): a place refused keeps the copy and the hand goes on to its plain start, which asks the
+ * same place for its own shapes. Where a slot or the gap was the cause the plain start is refused as well
+ * and the body walks on with its copy; where the way out from the copy's point was the cause and the feet's
+ * is kept, the plain tell begins and the copy ends at the next look ("If the first parent tell begins
+ * without a completed step, this body cannot attempt another copy", l.594).
+ */
+function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
+  if (!carriesGlamour(ctx, e)) return false;
+  look(state, ctx, host, e);
+  const note = noteOf(e);
+  if (STAGES[note.st] !== 'copy') return false;
+  const h = copyOf(state, e);
+  if (!h) return false;
+  const at = centre(h);
+  let laid: readonly Laid[] | null = null;
+  // The terrain and the view of the point were asked on this tick already, before any body thought (`look`:
+  // a copy off the floor, out of view, on another copy or on a warning has ended).
+  if (formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1) {
+    const feet = e.pos;
+    e.pos = { x: at.x, y: at.y };
+    try {
+      laid = ready();
+    } finally {
+      e.pos = feet;
+    }
+  }
+  if (laid === null) {
+    if (ready() !== null) drop(state, e, 'end');
+    return false;
+  }
+  const shapes = laid;
+  if (!takePlace(host, e, () => shapes)) return false;
+  note.st = STAGES.indexOf('step');
+  note.left = Math.max(1, ctx.ticks(glamourMeasures().step));
+  // P1 (l.596, "plants the real leading foot and turns its full body toward the copy"): the body stands
+  // this tick, turned to the copy; its walk is the next `GlamourStep` of ticks.
+  face(e, at);
+  e.vel = { x: 0, y: 0 };
+  return true;
+}
+
+/**
+ * The top of a carrier's thought. True while the step runs: the rule moved the body and the hand does
+ * nothing on this tick. False: the hand thinks as ever; on the tick the step lands that is the parent's
+ * own start from the new feet (l.596: "If arrival passes the retest, pop the copy at P3 and immediately run
+ * the full parent Wind-up from that actual origin, locking the true shape and aim once. The step adds time;
+ * it never replaces any warning key or time"; l.595: "Retest the real tell at arrival, using current rider
+ * position and aim rules before the true tell locks": the hand's own tests of its card).
+ * The step is a straight walk to the copy's locked point in `GlamourStep`, under the solids' rule
+ * (Host.step; l.596, "Do not teleport, phase through solids, or move the rider"), the body turned to the
+ * copy since the step began (l.596, "turns its full body toward the copy"); the touch is taken away by the frame on every tick
+ * the rule answers true (l.597, "During the step the real carrier stays hittable, but causes no body
+ * touch").
+ * "Freeze pauses a regular or elite's step at its current pose and progress" (l.597): a stunned body does
+ * not think, so nothing moves and nothing is counted. "Root stops the carrier's travel, or a new
+ * obstruction or route failure occurs while the step is running, end the step at the last legal foot point.
+ * Try the plain attack from there with its full warning if legal" (l.597): the copy is dropped and the hand
+ * thinks on this tick, the reserved place still the body's. "On a same-tick pop and arrival, pop wins"
+ * (l.597): the copy is looked at before the body moves.
+ */
+function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
+  if (!carriesGlamour(ctx, e)) return false;
+  look(state, ctx, host, e);
+  const note = noteOf(e);
+  if (STAGES[note.st] !== 'step') return false;
+  const h = copyOf(state, e);
+  if (!h || rooted(state, e)) {
+    drop(state, e, 'end');
+    return false;
+  }
+  const at = centre(h);
+  const dx = (at.x - e.pos.x) / note.left;
+  const dy = (at.y - e.pos.y) / note.left;
+  if (host.step(e, dx, dy) < 1) {
+    e.vel = { x: 0, y: 0 };
+    drop(state, e, 'end');
+    return false;
+  }
+  note.left -= 1;
+  if (note.left > 0) {
+    e.vel = { x: dx * ctx.data.stepHz, y: dy * ctx.data.stepHz };
+    return true;
+  }
+  e.vel = { x: 0, y: 0 };
+  drop(state, e, 'used');
+  return false;
+}
+
+/** The rule as the module's list holds it (rules.ts): its name, and the three calls it answers. */
+export const glamour: LandRule = { rule: GLAMOUR_RULE, tick, step, start };
