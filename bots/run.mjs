@@ -22,6 +22,18 @@ function commit() {
   }
 }
 
+/** Which main this tree holds and the last commit of each module of the rules, read from git: '' when git does not say. */
+function rulesOf(names) {
+  const git = (...words) => execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
+  try {
+    const main = git('merge-base', 'HEAD', 'origin/main').slice(0, 8);
+    const modules = names.map((name) => `${name} ${git('log', '-1', '--format=%h', '--', `src/sim/${name}`)}`).join(', ');
+    return `The tree holds main ${main}; the last commit of each module: ${modules}.`;
+  } catch {
+    return '';
+  }
+}
+
 const ts = await openTs();
 let code = 0;
 try {
@@ -40,7 +52,7 @@ try {
       if (process.stderr.isTTY || done === total || done % 20 === 0) process.stderr.write(`\rruns played: ${done} of ${total}${done === total ? '\n' : ''}`);
     },
   };
-  const result = bots.runCommand(args, sim, io, commit());
+  const result = bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES));
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   process.stdout.write(result.text);
   process.stderr.write(`${result.runs} runs in ${seconds.toFixed(1)} s of wall time: ${(seconds / result.runs).toFixed(2)} s a run. Replay files under ${bots.REPLAY_FOLDER}/${args.level}/.\n`);

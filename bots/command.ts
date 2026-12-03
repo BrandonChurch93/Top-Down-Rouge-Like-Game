@@ -125,8 +125,11 @@ export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, 
   return `${REPLAY_FOLDER}/${level}/${rider}${modelWay ? '.model-way' : ''}/seed-${seed}.json`;
 }
 
-/** Play the riders and print the table. `buildCommit` is the commit of the build, '' when not known. */
-export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = ''): CommandResult {
+/**
+ * Play the riders and print the table. `buildCommit` is the commit of the build, '' when not known; `rules`
+ * is a line for the table's head saying which main and which commit of each module it ran on.
+ */
+export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = ''): CommandResult {
   if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
   const createSim = sim.createSim;
   const data = sim.buildData();
@@ -181,7 +184,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const stubs = sim.stubModules();
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
   const note = standIns.length === 0
-    ? 'The rules under the riders: every module of src/sim/ is the real one.'
+    ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`;
   const input: TableInput = {
     levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
