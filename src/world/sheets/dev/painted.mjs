@@ -65,7 +65,7 @@ try {
     if (none.stood || none.ready || none.ground || none.counts.pictures || !none.faults.length) throw new Error(`with no pack on disk the door did not keep the stand-ins: ${JSON.stringify(none)}`);
     errors.length = 0;
     const got2 = await page.evaluate(([b]) => window.sheetsLevel.world(b), [packBase]);
-    door = { noPack: { stood: none.stood, ready: none.ready, pictures: none.counts.pictures, faults: none.faults }, ...got2 };
+    door = { noPack: { stood: none.stood, ready: none.ready, pictures: none.counts.pictures, parts: none.counts.parts, standIns: none.counts.standIns, faults: none.faults }, ...got2 };
     stood.common = got2.ready; stood[got2.pack] = got2.stood;
     if (!got2.ground) throw new Error('the door stood and no painter answers for the ground');
   } else {
@@ -87,10 +87,11 @@ try {
     door.left = { entered: left.still, pictures: left.counts.pictures, parts: left.counts.parts };
     if (left.still) throw new Error(`after the door's leave the land's pack still stands: ${JSON.stringify(left)}`);
     // The door keeps the shared pack for the page's life (the effects of every land lie in it): what is still a
-    // picture after the leave is of that pack. With it let go too, nothing painted is left.
+    // picture after the leave is of that pack. With it let go too, no picture is left: the level is drawn as
+    // with no pack on disk, on its stand-ins and on what code alone paints with no pack (the marks on the ground).
     const bare = await page.evaluate(() => { const still = window.sheetsLevel.leaveShared(); return { still, counts: window.sheetsLevel.show(0.5) }; });
     door.bare = { entered: bare.still, pictures: bare.counts.pictures, parts: bare.counts.parts };
-    if (bare.still || bare.counts.pictures || bare.counts.parts !== before.counts.parts) throw new Error(`with the land's and the shared pack let go the level is not back on its stand-ins: ${JSON.stringify(bare)}`);
+    if (bare.still || bare.counts.pictures || bare.counts.parts !== door.noPack.parts) throw new Error(`with the land's and the shared pack let go the level is not drawn as with no pack on disk (${door.noPack.parts} parts): ${JSON.stringify(bare)}`);
     console.log(`painted: the door: no pack ${JSON.stringify(door.noPack)}; ${door.level} is pack ${door.pack}; left: ${JSON.stringify(door.left)}; the shared pack let go too: ${JSON.stringify(door.bare)}`);
   }
   const painted = Object.entries(after.bodies.looks).filter(([, l]) => l.painted);
