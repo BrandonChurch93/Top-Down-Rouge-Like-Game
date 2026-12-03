@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, parseBand, readCardScore, readLevers, readModelOutput, readModelSeeds,
-  FEEL_FILE, readRecipes, readTargets, readTopHudShare, rowHolds, tablesOf,
+  FEEL_FILE, readPickupShare, readRecipes, readTargets, readTopHudShare, rowHolds, tablesOf,
 } from '../../bots/plan';
 import type { Measure } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -249,5 +249,15 @@ describe('the window\'s top HUD strip', () => {
       const height = Number(row[size]!.split('x')[1]);
       expect(height * (1 - got.value)).toBeCloseTo(Number(row[clear]), 1);
     }
+  });
+});
+
+describe('the model\'s pickup share', () => {
+  it('reads the share from the model\'s file and finds the same in the row of BALANCE.md', () => {
+    const got = readPickupShare(modelText, balanceText);
+    expect(modelText.split('\n')[got.line - 1]).toContain(`BASE_PICKUP_SHARE=${got.value}`);
+    expect(lines[got.planLine - 1]).toContain(`${got.value * 100}%`);
+    expect(lines[got.planLine - 1]).toContain('Base pickup share');
+    expect(() => readPickupShare(modelText.replace(`BASE_PICKUP_SHARE=${got.value}`, `BASE_PICKUP_SHARE=${got.value / 2}`), balanceText)).toThrow();
   });
 });

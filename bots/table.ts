@@ -34,6 +34,8 @@ export interface TableInput {
   /** The text of BALANCE.md, for the levers. */
   balanceText: string;
   runs: RiderRuns[];
+  /** The model's base pickup share (no upgrades), with its lines in the model's file and in BALANCE.md. */
+  pickupShare?: { value: number; file: string; line: number; planLine: number };
   /** The setting gem_merge_over, when the command read it. */
   gemCap?: number;
   /** A note under the heading: what the rules under the riders were (the real modules or stand-ins). */
@@ -258,6 +260,8 @@ function groundLines(input: TableInput, group: RiderRuns[]): string[] {
     const got = values.filter((v): v is number => v !== null);
     return got.length === 0 ? null : got.reduce((a, b) => a + b, 0) / got.length;
   };
+  const ps = input.pickupShare;
+  if (ps) out.push(bar([`Model, no upgrades: share of the gems collected, at every clock (${ps.file} l.${ps.line}; ${BALANCE_FILE} l.${ps.planLine})`, ...heads.map((_, i) => (i === 0 ? '-' : show(ps.value * 100, '%')))]));
   for (const runs of group) {
     const gems = heads.map((_, i) => runs.records.map((r) => r.gemsLyingByMinute[i] ?? null));
     const shares = heads.map((_, i) => runs.records.map((r) => r.xpGatheredShareByMinute[i] ?? null));
