@@ -6,16 +6,16 @@
 // giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
-import { atan2, cos, hypot, sin } from '../../core/math';
+import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import { isPart } from './role';
 import type { Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
-import type { BreakerNow, BreakerSignature } from './breaker';
+import type { BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
@@ -89,6 +89,13 @@ export type BossOwn = {
   endRing: number;
   /** A Quake Stomp: the middle of its gap, in radians, locked with the tell (the way-out check may turn it). */
   gapMid: number;
+  /**
+   * A Quake Stomp whose band is left unfilled in a strip (breaker.ts, BreakerSeams.shelter): the strip,
+   * locked with the tell, null with none; and the ids of the hazards of the band's further pieces (the
+   * first piece is `hazard`), none where the band is whole.
+   */
+  lee: BreakerLee | null;
+  pieces: number[];
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
   /** Where the body faces, in radians: the locked aim of its last tell; a Breaker turns it to the rider while it rests (l.249). */
@@ -506,11 +513,6 @@ function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
   return { kind: 'capsule', x0: cx - sx, y0: cy - sy, x1: cx + sx, y1: cy + sy, r };
 }
 
-/** The Quake's band at a share of its strike, with its gap (card B3). */
-function quakeShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
-  return bandShape(boss, own, kit.breaker.quake, share);
-}
-
 /**
  * The Bulwark Slam's band at a share of its strike, with its gap behind the giant (card G4, ENEMIES-bosses.md
  * l.659 "1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant"; l.661 "the band
@@ -537,6 +539,133 @@ function bandShape(boss: Enemy, own: BossOwn, q: { innerL: number; outerL: numbe
     dir: wrap(gapMid + Math.PI),
     halfAngle: Math.PI - q.gap / 2,
   };
+}
+
+/**
+ * The arcs of the band's own arc, `half` on each side of its middle, that a wedge `cut` on each side of the
+ * angle `at` (counted from the band's middle) leaves: none, one or two, each as [from, to].
+ */
+function arcsLess(half: number, at: number, cut: number): [number, number][] {
+  let arcs: [number, number][] = [[-half, half]];
+  // The wedge as it stands and a whole turn to each side of it: an angle is the same a turn on.
+  for (const turn of [-TURN, 0, TURN]) {
+    const from = at - cut + turn;
+    const to = at + cut + turn;
+    const left: [number, number][] = [];
+    for (const [a, b] of arcs) {
+      if (to <= a || from >= b) {
+        left.push([a, b]);
+        continue;
+      }
+      if (from > a) left.push([a, from]);
+      if (to < b) left.push([to, b]);
+    }
+    arcs = left;
+  }
+  return arcs;
+}
+
+/**
+ * The Quake's band at a share of its strike, or as its tell shows it (`whole`: its whole path), in the
+ * pieces a strip left unfilled in it leaves (own.lee; breaker.ts, BreakerSeams.shelter; LA7-gloaming-glade.md
+ * l.53 "left unfilled behind it, in a strip ... from the stone's far side to the toadstool ring", l.54 "the
+ * band passes on both sides of the stone and the strip behind it stays safe"). With no strip: the kit's band,
+ * one piece.
+ * The contract's shapes are a circle, a capsule, a ring and a sector of a ring, and a hazard is one of them:
+ * none is a band less a straight strip. The band nearer than the strip's start is one sector; from there on
+ * it is the sectors on the two sides of a wedge whose point is the Breaker's middle.
+ * PICK (LA7-gloaming-glade.md l.53 "in a strip `boggart.lee_width_L` = 2.1 L wide (never narrower than
+ * `boss_safe_gap_L`)"; the lead's word of Dec 3, 2026, 8:30 AM MT, until the contract has a shape with a
+ * hole): over the strike the wedge is as wide as the strip at the inner edge of the band of that tick, so
+ * nothing hurts inside the strip on any tick, and the clear floor is wider than the strip toward the band's
+ * outer edge, by `halfL` times the band's thickness over the radius of its inner edge on each side at the
+ * most. To undo: a shape of the contract that is the band less the strip, in the place of the wedge.
+ * PICK (the same line, "whenever the strip is shown it is drawn from the first frame of the Quake's tell",
+ * l.56): the tell's mark from the strip's start on is laid in rings as thick as the band, each cut by a wedge
+ * as wide as the strip at that ring's OUTER edge: the floor it leaves unfilled lies inside the strip
+ * everywhere, so no floor the tell shows clear is hurt in the strike, and at a ring's inner edge the mark
+ * stands in the strip by the same measure at the most. To undo: with the shape above.
+ * PICK (the same line, "whenever the strip is shown it is drawn from the first frame of the Quake's tell";
+ * the lead's word of Dec 3, 2026, 9:51 AM MT): a sector of the contract holds its edges as `dir` and
+ * `halfAngle`, so a tell's piece and a strike's piece that end at the kit's gap and at two different wedges
+ * make the gap's edge from two sums, a last bit apart, and the strike's piece beside the gap is new on
+ * every tick: no one made value can be its edge. Over the strike a piece that the wedge cut ends a rounding
+ * (EDGE, of a radian) short of the kit's gap, so its edge lies inside the tell's whatever the last bit, and
+ * no floor the tell shows clear at the gap's edge is hurt. A band that no wedge cuts is one piece of the same
+ * numbers in the tell and in the strike, and keeps the kit's edge to the bit. To undo: with the shape above.
+ */
+function quakePieces(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean): Shape[] {
+  const q = kit.breaker.quake;
+  const outer = q.innerL + (q.outerL - q.innerL) * share;
+  const inner = whole ? q.innerL : Math.max(q.innerL, outer - q.bandL);
+  const half = Math.PI - q.gap / 2;
+  const mid = wrap(own.gapMid + Math.PI);
+  const piece = (rInner: number, rOuter: number, a: number, b: number): Shape => ({
+    kind: 'sector', x: boss.pos.x, y: boss.pos.y, rInner, rOuter, dir: wrap(mid + (a + b) / 2), halfAngle: (b - a) / 2,
+  });
+  const lee = own.lee;
+  if (lee === null || outer <= lee.fromL) return [piece(inner, outer, -half, half)];
+  const pieces: Shape[] = [];
+  let from = inner;
+  if (inner < lee.fromL) {
+    pieces.push(piece(inner, lee.fromL, -half, half));
+    from = lee.fromL;
+  }
+  const at = wrap(lee.dir - mid);
+  while (from < outer) {
+    const to = whole ? Math.min(outer, from + q.bandL) : outer;
+    const cut = asin(Math.min(1, lee.halfL / (whole ? to : from)));
+    for (const [a, b] of arcsLess(half, at, cut)) {
+      // A piece of the strike that the wedge cut, where it ends at the kit's gap (the PICK above).
+      const short = !whole && !(a === -half && b === half);
+      const a1 = short && a === -half ? a + EDGE : a;
+      const b1 = short && b === half ? b - EDGE : b;
+      if (b1 > a1) pieces.push(piece(from, to, a1, b1));
+    }
+    from = to;
+  }
+  return pieces;
+}
+
+/**
+ * The Quake's band is laid as its pieces: the first is the attack's own hazard, and each further one a
+ * hazard beside it of the same attack, class, damage and ticks, kept from tick to tick while there is a
+ * piece for it and spent when there is none. All of them are one cast and share one hit (the contract's H2,
+ * Hazard.group).
+ */
+function layPieces(state: State, own: BossOwn, hazard: Hazard, shapes: readonly Shape[]): void {
+  const first = shapes[0];
+  if (first === undefined) return;
+  hazard.shape = first;
+  const kept: number[] = [];
+  for (let i = 1; i < shapes.length; i++) {
+    const id = own.pieces[i - 1];
+    let piece = id === undefined ? undefined : state.hazards.find((h) => h.id === id && h.phase !== 'spent');
+    if (piece === undefined) {
+      hazard.group = hazard.id;
+      piece = addHazard(state, {
+        ownerId: hazard.ownerId, owner: hazard.owner, attack: hazard.attack, ...(hazard.card === undefined ? {} : { card: hazard.card }),
+        class: hazard.class, phase: hazard.phase, shape: shapes[i]!, liveAt: hazard.liveAt, endAt: hazard.endAt, once: hazard.once,
+        ...(hazard.raw === undefined ? {} : { raw: hazard.raw }), own: {}, group: hazard.id,
+      });
+    }
+    piece.shape = shapes[i]!;
+    piece.phase = hazard.phase;
+    kept.push(piece.id);
+  }
+  for (const id of own.pieces) if (!kept.includes(id)) spend(state, id);
+  own.pieces = kept;
+}
+
+/** The band's further pieces are spent with the attack's own hazard. */
+function spendPieces(state: State, own: BossOwn): void {
+  for (const id of own.pieces) spend(state, id);
+  own.pieces = [];
+}
+
+function spend(state: State, id: number): void {
+  const h = state.hazards.find((x) => x.id === id);
+  if (h) h.phase = 'spent';
 }
 
 function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shape {
@@ -1638,12 +1767,38 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const mid = quakeGap(state, ctx, fight, boss, kit, rider, tellS);
       if (mid === null) return startTell(state, ctx, fight, boss, plainOf(own));
       own.gapMid = mid;
-      shape = quakeShape(boss, own, kit, 1);
-      (shape as Shape & { kind: 'sector' }).rInner = kit.breaker.quake.innerL;
-      break;
+      // The land's signature may leave a strip of the band unfilled (breaker.ts, BreakerSeams.shelter): the
+      // gap above is set and checked without it, "LR29 is checked on the kit's gap as the kit sets it" (LA7 l.53).
+      spendPieces(state, own);
+      own.lee = own.kind === 'breaker' ? leeOf(state, ctx, fight, boss, kit, rider, tellS) : null;
+      const pieces = quakePieces(boss, own, kit, 1, true);
+      layTell(state, ctx, fight, boss, card, pieces[0]!, tellS, strikeS);
+      const hazard = hazardOf(state, own);
+      if (hazard) layPieces(state, own, hazard, pieces);
+      return;
     }
   }
   layTell(state, ctx, fight, boss, card, shape, tellS, strikeS, attack === 'charge' || attack === 'twin');
+}
+
+/**
+ * The strip a Quake Stomp's band is left unfilled in, as the land's signature answers (breaker.ts,
+ * BreakerSeams.shelter); null with none. The signature is handed the ride of the way-out check (ridesTo):
+ * the knight steered straight at a place, in the tell less boss_reach_margin_s at his plain riding speed
+ * (reachOf; ENEMIES-bosses.md l.144), the solids and the Breaker's own body sliding him.
+ */
+function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, rider: Vec, tellS: number): BreakerLee | null {
+  const own = bossOwn(fight);
+  const shelter = signOf(state)?.seams.shelter;
+  const ring = fight.ring;
+  if (!shelter || !ring) return null;
+  const body = ctx.data.number('rider_body_radius_L');
+  const stride = kit.rideLs / ctx.data.stepHz;
+  const solids: readonly Solid[] = [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }];
+  const reaches = (to: Vec, near: number): boolean =>
+    ridesTo(solids, ring, rider, to, body, near, stride, Math.floor(reachOf(kit, tellS) / stride));
+  const got = shelter(state, ctx, fight, boss, nowOf(state, ctx, own), reaches);
+  return got === null ? null : { dir: got.dir, halfL: got.halfL, fromL: got.fromL };
 }
 
 /**
@@ -1672,6 +1827,18 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
 }
 
 /**
+ * The solids that stop this body: every solid but a barrier it still passes. The contract's S1 (types.ts,
+ * Barrier): "a body or the knight that overlaps it at the raise passes it until he is once clear of it.
+ * `passing` holds who still passes: enemy ids". The field writes the list; the frame, which moves the boss's
+ * body itself, only reads it, as the rider's module reads RIDER_PASSING.
+ */
+function solidsFor(state: State, boss: Enemy): readonly Solid[] {
+  const all = solidsOf(state);
+  if (!all.some((s) => s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false))) return all;
+  return all.filter((s) => !(s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false)));
+}
+
+/**
  * The lane of a run along the locked aim, from the body's front (cards B1 and B4): as long as the Charge's
  * length or to the ring wall if that is nearer. It writes the lane's length and whether it ends in a wall to
  * the bag. Null where a solid leaves no run to tell.
@@ -1692,10 +1859,12 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape 
   // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
   // which lies on. To undo: the filter.
   const low = signOf(state)?.seams.low?.(fight) ?? [];
-  const solids = low.length === 0 ? solidsOf(state) : solidsOf(state).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
   const met = firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
   const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
-  own.toWall = end <= c.lengthL;
+  // A solid the land's signature names soft ends the run with no Wall Stun (breaker.ts, BreakerSeams.soft).
+  const soft = met !== null && met.solid.class === 'barrier' && met.t * c.lengthL < wall && (signOf(state)?.seams.soft?.(fight) ?? []).includes(met.solid.id);
+  own.toWall = end <= c.lengthL && !soft;
   own.lane = Math.min(c.lengthL, end);
   // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
   // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
@@ -1924,7 +2093,7 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const from = { x: boss.pos.x, y: boss.pos.y };
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.
-  const solids = solidsOf(state);
+  const solids = solidsFor(state, boss);
   const ux = (rider.x - from.x) / away;
   const uy = (rider.y - from.y) / away;
   const way = wayRound(solids, kit, own, boss, ux, uy, room);
@@ -2068,6 +2237,8 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (sign === null || got === null) return false;
   for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
   own.hazard = -1;
+  own.pieces = [];
+  own.lee = null;
   openBy(state, ctx, fight, sign, got.openS);
   return true;
 }
@@ -2085,6 +2256,7 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
 function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
   return {
     attack: own.attack,
+    place: own.step,
     extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0,
     raw: (cls) => rawOf(state, ctx, cls),
   };
@@ -2136,16 +2308,24 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // A crouch of a Pounce Chain ends as the next lane's tell does: its lunge begins.
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'live';
+      // The further pieces of a Quake's band (layPieces) hurt from the same tick.
+      for (const id of own.pieces) {
+        const piece = state.hazards.find((h) => h.id === id && h.phase === 'tell');
+        if (piece) piece.phase = 'live';
+      }
       own.phase = 'strike';
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
       if (own.attack === 'warcry') callHelpers(state, ctx, fight);
+      if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
       return;
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
       if (hazard) hazard.phase = 'spent';
       own.hazard = -1;
+      spendPieces(state, own);
+      own.lee = null;
       if ((own.attack === 'charge' || own.attack === 'twin') && own.toWall) {
         // A Charge that ends in the ring wall: Wall Stun instead of the recovery, and in place of the next rest (l.253, l.263).
         // A run of a Twin Charge that ends in it (l.296): after the first, "the second run is cancelled before
@@ -2207,7 +2387,11 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'recovery':
       if (fight.open) setOpen(state, ctx, fight, false, tick);
-      if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) return;
+      if (own.kind === 'breaker' && signBeat(state, ctx, fight, boss)) {
+        // A beat of no seconds is over on this tick (breaker.ts, BreakerSeams.after): what it resolves to begins now.
+        if (own.until <= tick) return nextPhase(state, ctx, fight, boss);
+        return;
+      }
       return afterAttack(state, ctx, fight, boss, false);
     case 'sign': {
       const sign = signOf(state);
@@ -2330,7 +2514,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
           if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, s0, s1);
         }
       } else if (own.attack === 'quake') {
-        if (hazard) hazard.shape = quakeShape(boss, own, kit, share);
+        if (hazard) layPieces(state, own, hazard, quakePieces(boss, own, kit, share, false));
       } else if (own.attack === 'bulwark') {
         if (hazard) hazard.shape = bulwarkShape(boss, own, kit, share);
       } else if (own.attack === 'warcry') {
@@ -2713,6 +2897,8 @@ export const boss: BossModule = {
       chainOff: false,
       endRing: -1,
       gapMid: 0,
+      lee: null,
+      pieces: [],
       marks: [],
       face: 0,
       sign: '',
@@ -2833,6 +3019,8 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
     own.hazard = -1;
+    own.pieces = [];
+    own.lee = null;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.phase = 'rest';
     own.from = tick;

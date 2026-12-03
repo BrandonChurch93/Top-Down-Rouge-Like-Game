@@ -19,9 +19,12 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import type { Gait, Hand, Host, Laid, SmallChild } from './frame';
+import { shotsEnded } from './skirmisher';
+import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
+import { carriesSnags, cinderFall, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
@@ -57,6 +60,10 @@ interface Ai {
   far: number;
   /** The hazard of the attack in progress; -1 when none. */
   hz: number;
+  /** 1 from a pair's first rush that a solid or a root stopped short until its recovery ends; absent on any other. */
+  cutShort?: number;
+  /** The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own. */
+  ruleStep?: number;
   /** A rally: the tick its link ends, the body that linked it, and whether its next Graze strike is raised. */
   rallyUntil: number;
   rallyBy: number;
@@ -286,6 +293,9 @@ const ofLesson = (b: Book, e: Enemy): boolean => b.beat !== '' && e.role === b.b
 
 let book: Book | null = null;
 
+/** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
+const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
+
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
   // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
@@ -311,6 +321,8 @@ function openBook(state: State, ctx: Ctx): Book {
       if (!last || ai.began > last.tick) b.starts.set(o.role, { tick: ai.began, id: o.id });
     }
   }
+  // A land rule's follow-up holds a place of its own from its tell to its end (l.519; Host.follow).
+  for (const h of state.hazards) if (holdsPlace(h, tick)) b.used += 1;
   return b;
 }
 
@@ -412,6 +424,40 @@ function roomFor(state: State, ctx: Ctx, laid: readonly Laid[]): boolean {
   if (says === 'unasked') return true;
   tellWay(state, ctx, says === 'open' ? 'begun' : 'cancelled');
   return says === 'open';
+}
+
+/**
+ * A land rule's follow-up (Host.follow; Shared placement, ENEMIES-behaviours.md l.519): the place first,
+ * then the way out, then the effect stands.
+ *  - The place: "transferring the parent place when one is still held rather than counting twice": a body
+ *    that holds a counted place gives it up to its effect on this tick; a body that holds none (its card is
+ *    over, or its place is uncounted by THE SWITCH) needs a free one. "An already warned effect keeps its
+ *    place; never evict it for a new one": with none free there is no effect.
+ *  - The way out (l.519, "Test damage, solids and speed changes as applicable through the end of the
+ *    proposed effect; the rider must keep a reachable `EscapeGap`"; l.39, "For the widths a slow patch counts
+ *    as a solid"): the effect is laid and the rider's way out asked with it on the ground and nothing more
+ *    laid, so that a patch is read as the patch it is and a hit as a hit; with none it is taken off again.
+ *    Asked once, told as begun or cancelled, as a later warning of a card is (roomFor).
+ */
+function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
+  const ai = aiOf(e);
+  const b = bookOf(state, ctx);
+  const passes = !e.gone && ai.place !== undefined && ai.off !== 1;
+  if (!passes && placesUsed(b, e) >= b.budget) return null;
+  // A cast of several (Host.cast) is one instance: all of it on the ground, one asking, one place.
+  const laid = inits.map((init) => addHazard(state, init));
+  const rider = ctx.modules.rider as unknown as WayOutSide;
+  if (rider.wayOut !== undefined) {
+    const open = rider.wayOut(state, ctx, []) !== null;
+    tellWay(state, ctx, open ? 'begun' : 'cancelled');
+    if (!open) {
+      state.hazards.length -= laid.length;
+      return null;
+    }
+  }
+  if (passes) freePlace(e);
+  b.used += 1;
+  return laid;
 }
 
 /**
@@ -526,6 +572,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   const ai = aiOf(e);
   if (ai.place === undefined || hand?.places === true) return;
   if (ai.st === 'tell') return;
+  // A land rule's step carries the body on this tick (LandRule.step): the place it took is kept.
+  if (ai.ruleStep === state.clock.tick) return;
   if (hand) {
     if (ai.st === 'strike' && (!hand.card || classOrNone(hand.card(ctx, e)) !== 'none')) return;
     if (hand.keeps?.(state, ctx, e) === true) return;
@@ -546,7 +594,8 @@ function hazardOf(state: State, ai: Ai): Hazard | undefined {
 
 /** Spend every hazard a body made that is not spent yet (its marks go with it). */
 function spendHazards(state: State, id: number): void {
-  for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === id && h.phase !== 'spent') h.phase = 'spent';
+  // But for what outlives its body (own.stays: a land rule's effect, l.517).
+  for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === id && h.phase !== 'spent' && h.own['stays'] !== true) h.phase = 'spent';
 }
 
 /**
@@ -986,6 +1035,9 @@ function standStill(state: State, e: Enemy): void {
   const tick = state.clock.tick;
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
+  // A land rule's step that the hold caught stands with the body (Fae Glamour, l.595, "Freeze pauses a
+  // regular or elite's step at its current pose and progress"): its place is kept through the hold.
+  if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
   const h = hazardOf(state, ai);
   if (h && h.phase !== 'spent') {
     h.liveAt += 1;
@@ -1040,8 +1092,31 @@ function mayTouch(state: State, ctx: Ctx, e: Enemy): boolean {
   return graceOver(state, ctx, e) && !inSummonGrace(state, e);
 }
 
+/**
+ * Briar Snags of the module's own carrier, the Briar Thrall (ENEMIES-behaviours.md l.539): the snag at the
+ * tip of the fan that was just cut, from where the cut was locked along its bearing to its reach.
+ */
+function snagAtTip(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
+  if (!carriesSnags(ctx, e)) return;
+  const ai = aiOf(e);
+  leaveSnag(state, ctx, hostOf(state, ctx), e, { x: ai.ox + ai.dx * card.reachL, y: ai.oy + ai.dy * card.reachL });
+}
+
+/**
+ * The last completed movement of one of the module's own cards is over (LandRule.ended; l.544, l.568: "Only
+ * the last completed movement of a pair"): a cone's end is its fan's tip, from where the cut was locked
+ * along its bearing to its reach (Briar Snags' own anchor, and the land rules' of the list); a lane's is
+ * the stopped feet. `blocked`: a solid or a root stopped the rush short.
+ */
+function cardEnded(state: State, ctx: Ctx, e: Enemy, card: CardDef, blocked: boolean): void {
+  const ai = aiOf(e);
+  if (card.kind === 'cone') snagAtTip(state, ctx, e, card);
+  const at = card.kind === 'cone' ? { x: ai.ox + ai.dx * card.reachL, y: ai.oy + ai.dy * card.reachL } : { x: e.pos.x, y: e.pos.y };
+  rulesEnded(state, ctx, hostOf(state, ctx), e, { at, dir: { x: ai.dx, y: ai.dy }, card: card.heading, blocked });
+}
+
 /** One tick of one body of the module's own cards: its machine and its motion. `active` counts the attacks in progress by card name. */
-function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>): void {
+function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>, host: Host): void {
   const ai = aiOf(e);
   const tick = state.clock.tick;
   const dt = 1 / ctx.data.stepHz;
@@ -1064,14 +1139,21 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.st = 'recover';
     ai.until = tick + ctx.ticks(card.recoveryS);
     ai.hz = -1;
+    // Briar Snags (l.539, "Once per completed Hook ... Anchor at Hook fan tip"; l.544, "in a linked pair
+    // only the last completed cut can leave a snag"): a single cut, or the second of a pair.
+    if (!card.pair || ai.cut === 1) cardEnded(state, ctx, e, card, false);
   } else if (ai.st === 'recover' && tick >= ai.until) {
     const again = card.pair && ai.cut === 0 ? aim(state, e, card, true, solids) : null;
+    const short = ai.cutShort === 1;
+    delete ai.cutShort;
     // "Recheck range, terrain and safe route; skip the follow-up if any fail" (l.141): the second warning
     // asks the way out once, and is given up with none.
     if (again && roomFor(state, ctx, cardLaid(state, ctx, e, card, again))) {
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
     } else {
+      // The first cut of a pair whose second does not follow was its last completed cut (l.544).
+      if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
       ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
@@ -1099,6 +1181,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         ai.until = tick + ctx.ticks(card.recoveryS);
         ai.hz = -1;
         e.vel = { x: 0, y: 0 };
+        // A rush that a solid or a root stopped is over where it stopped: of a pair the last, or the first
+        // when no second follows (told at its recovery's end, with the note kept here).
+        if (!card.pair || ai.cut === 1) cardEnded(state, ctx, e, card, true);
+        else ai.cutShort = 1;
       } else {
         e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
         // "Move the front of a 0.52 L deep hurtbox along the lane, using the full width and clipping its
@@ -1124,12 +1210,36 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     return;
   }
 
+  // A land rule's step carries the body (LandRule.step; Fae Glamour, l.594): no card, no pursuit; "the real
+  // carrier stays hittable, but causes no body touch" (l.595); the place it holds stays its own.
+  if (rulesStep(state, ctx, host, e)) {
+    e.contact = false;
+    ai.ruleStep = tick;
+    return;
+  }
+  // A land rule marches the body (LandRule.march; Geometric Formation, l.606): its touch stands.
+  if (rulesMarch(state, ctx, host, e)) return;
+
   // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
   if (grace && onScreen(state, e) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
+      // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.593, "test
+      // the fully formed copy's position first, rather than requiring the original feet to be in range").
+      if (anyRuleStarts() && rulesStart(state, ctx, host, e, () => {
+        const from = aim(state, e, next, false, solids);
+        return from ? cardLaid(state, ctx, e, next, from) : null;
+      })) {
+        // The rule waits (for a place: "keep approaching with the copy and try again normally"): no card
+        // on this tick, the pursuit goes on.
+        if (ai.place === undefined) break;
+        // The rule took the place and began a step: nothing more on this tick.
+        e.contact = false;
+        ai.ruleStep = tick;
+        return;
+      }
       const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
@@ -1176,7 +1286,19 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   }
   // The touch: the module's rule; a hand only takes it away (a strike, a dive, a body under the ground).
   e.contact = mayTouch(state, ctx, e);
+  // A land rule's step carries the body (LandRule.step; Fae Glamour, l.594): the hand is not asked, the body
+  // gives no touch (l.595) and the place it holds stays its own.
+  if (rulesStep(state, ctx, host, e)) {
+    e.contact = false;
+    ai.ruleStep = tick;
+    return;
+  }
   const says = hand.think(state, ctx, e, host);
+  // A step a rule began on this tick (LandRule.start, through Host.ruleStart): as above.
+  if (ai.ruleStep === tick) {
+    e.contact = false;
+    return;
+  }
   // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
   if (ai.st === 'strike') e.contact = false;
   if (says === 'busy' || e.gone) return;
@@ -1205,6 +1327,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
     },
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
+    follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
+    cast: (e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null => followUp(state, ctx, e, inits),
+    ended: (e: Enemy, end: RuleEnd): void => rulesEnded(state, ctx, host, e, end),
     free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
@@ -1283,6 +1408,16 @@ export function hostOf(state: State, ctx: Ctx): Host {
     perish: (e: Enemy): void => fall(state, ctx, e, false),
     escape: (e: Enemy): void => enemies.remove(state, ctx, e.id, 'silent'),
   };
+  // The land rules' say of a hand's aim and of its start: lent only while a rule of the list has one.
+  if (anyRuleAims()) host.aim = (e: Enemy, heading: string, plain: Vec): Vec | null => rulesAim(state, ctx, host, e, heading, plain);
+  if (anyRuleStarts()) {
+    host.ruleStart = (e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step' => {
+      if (!rulesStart(state, ctx, host, e, ready)) return 'none';
+      if (aiOf(e).place === undefined) return 'wait';
+      aiOf(e).ruleStep = state.clock.tick;
+      return 'step';
+    };
+  }
   return host;
 }
 
@@ -1319,6 +1454,11 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   e.hp = 0;
   if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
   leave(state, ctx, e);
+  // Cinder Fall (l.588): "Death from an ally blast may start one only if it is a real gameplay death".
+  if (died) {
+    cinderFall(state, ctx, hostOf(state, ctx), e);
+    rulesDied(state, ctx, hostOf(state, ctx), e);
+  }
   if (!paysNothing(e)) {
     ctx.modules.field.drop(state, ctx, e, false);
     if (isElite(e)) ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
@@ -1481,6 +1621,8 @@ export const enemies: EnemiesModule = {
       // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
       const host = hostOf(state, ctx);
       for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
+      // The land rules of the list (rules.ts), once a tick.
+      rulesTick(state, ctx, host);
       // The bodies of this tick, the children of that step among them; a child born while the bodies think
       // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
       // A part (contract 3A3) stands where it was planted: it is no body of the tick's thought or crowd.
@@ -1500,7 +1642,7 @@ export const enemies: EnemiesModule = {
         const def = bodyDef(ctx.data, e.body, e.form);
         const hand = hands[i];
         if (hand) thinkHand(state, ctx, e, def, hand, host);
-        else think(state, ctx, e, def, active);
+        else think(state, ctx, e, def, active, host);
       });
       const mine = all.filter((e) => !e.gone);
       separate(ctx, mine);
@@ -1568,6 +1710,10 @@ export const enemies: EnemiesModule = {
         e.contact = false;
       } else enemies.remove(state, ctx, e.id, 'silent');
     }
+    // Briar Snags: a Thorn Archer's bolt that ended on this tick leaves its snag, before the spent leave.
+    if (state.hazards.some((h) => h.own['snag'] === true && h.phase === 'spent')) snagsWhereShotsEnd(state, ctx, hostOf(state, ctx));
+    // The land rules of the list: a Skirmisher's shot that ended on this tick, before the spent leave.
+    if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
@@ -1693,6 +1839,10 @@ export const enemies: EnemiesModule = {
     // The cards a death plays (a Split, a Dead Fuse), before the body's hand lets it go.
     handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
     leave(state, ctx, e);
+    // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
+    // let go of what was its own; a removal never comes this way.
+    cinderFall(state, ctx, hostOf(state, ctx), e);
+    rulesDied(state, ctx, hostOf(state, ctx), e);
     state.stats.kills += 1;
     const minute = state.clock.minute;
     while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);

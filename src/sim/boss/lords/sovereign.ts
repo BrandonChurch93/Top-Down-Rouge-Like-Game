@@ -41,14 +41,14 @@ function borealSweep(code: string, heading: string): LordCard {
     ...base(code, heading),
     ready: () => true,
     tell(c, strikeAt) {
-      // PICK (F1 l.385 "80-degree Cone to 6.5 L" names no point the cone is drawn from; l.391 "Aim the
+      // PICK (F1 l.387 "80-degree Cone to 6.5 L" names no point the cone is drawn from; l.391 "Aim the
       // separate staff head and beam"): his front foot, as V1's fan is (l.66; frame.ts, frontFoot).
       const at = frontFoot(c, c.own.aim);
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
       const of = c.ctx.ticks(strikeS);
       // PICK (l.384 lays the beam's start and end on the cone's two edges, so half the beam's width lies
-      // outside an 80-degree cone drawn from the foot; l.32 "Every card marks its exact reachable danger"):
+      // outside an 80-degree cone drawn from the foot; l.31 "Every card marks its exact reachable danger"):
       // the mark is the cone of the beam's whole sweep, its two straight edges half a beam's width outside
       // the beam's first and last middle lines. That is the same cone drawn from a point behind the foot.
       const half = full / 2;
@@ -91,7 +91,7 @@ function needles(code: string, heading: string): LordCard {
       const rider = c.state.rider.pos;
       const line = steerOf(c) ?? c.own.aim;
       const of = c.ctx.ticks(strikeS);
-      // PICK (l.395 "Drop any illegal point" does not say what makes a point illegal; l.403 "use legal fit
+      // PICK (l.397 "Drop any illegal point" does not say what makes a point illegal; l.404 "use legal fit
       // instead of packing the rings against the smaller wall"): a point outside the ring's wall. The
       // rider's own point never is; a ring that lies partly over the wall is cut by it (l.28 "Clip damage at
       // the actual ring").
@@ -99,8 +99,8 @@ function needles(code: string, heading: string): LordCard {
       const own = disk(rider);
       const sides = [disk(along(rider, line - QUARTER, aside)), disk(along(rider, line + QUARTER, aside))];
       let rings = [...own, ...sides[0]!, ...sides[1]!];
-      // PICK (F5 l.436 "When followed by F2 ... Place the rings so the broad outside remains reachable" names
-      // no way to place them; l.395 "Drop any illegal point"): while F5's ridges are kept, a side ring that
+      // PICK (F5 l.437 "When followed by F2 ... Place the rings so the broad outside remains reachable" names
+      // no way to place them; l.397 "Drop any illegal point"): while F5's ridges are kept, a side ring that
       // shuts the way out with them is illegal and is dropped, one side, then the other, then both.
       if (heldMarks(c).length > 0) {
         const tries = [rings, [...own, ...sides[0]!], [...own, ...sides[1]!], own];
@@ -279,7 +279,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
   const long = measure(heading, 'When', 'L', PLACE.SECOND);
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
   const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
-  /** A ridge from the corner: the joint is whole (l.434 "it never becomes a gap"), its far end inside its length. */
+  /** A ridge from the corner: the joint is whole (l.436 "it never becomes a gap"), its far end inside its length. */
   const arm = (c: CardCtx, corner: Vec, dir: number): Shape => {
     const r = wide / 2;
     const reach = Math.min(long, toWall(c.fight.ring!, corner, dir));
@@ -291,7 +291,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
     ready: () => true,
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
-      // PICK (l.428 "Place the corner on legal snow near the rider's bearing" names no distance): the
+      // PICK (l.430 "Place the corner on legal snow near the rider's bearing" names no distance): the
       // rider's locked point, which is on his bearing and is legal snow.
       const corner = { x: c.state.rider.pos.x, y: c.state.rider.pos.y };
       const gate = gateAngle();
@@ -352,7 +352,7 @@ function avalancheGate(code: string, heading: string): LordCard {
       const ring = c.fight.ring!;
       const rider = c.state.rider.pos;
       const mid = dist(rider, ring) > 0 ? bearing(ring, rider) : c.own.aim + TURN / 2;
-      // PICK (l.439 "a 36-degree opening along a legal exit" names no place in the arc; l.447 "stay clear of
+      // PICK (l.441 "a 36-degree opening along a legal exit" names no place in the arc; l.447 "stay clear of
       // its edges as it narrows": the gate has a bank to either side; l.40 "Place at least one opening each
       // phase within a 2 L ride from a legal safe route", and F6 is the loop's last slot): the gate lies beside
       // the rider's bearing on the side the lord's bearing is, its near edge on the rider's bearing at the
@@ -400,7 +400,7 @@ function crownOfRime(code: string, heading: string): LordCard {
     ready: () => true,
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
-      // PICK (l.450 "on the nearest legal bearing" does not say nearest to what; the card's own source line,
+      // PICK (l.452 "on the nearest legal bearing" does not say nearest to what; the card's own source line,
       // l.960, "Share one wedge ... and use it to return to the planted staff"): nearest to the lord's own
       // bearing from the ring's middle, so that the wedge leads to him; toward the gate if he stands on it.
       const home = dist(c.body.pos, ring) > 0 ? bearing(ring, c.body.pos) : gateAngle();
