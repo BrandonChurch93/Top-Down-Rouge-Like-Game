@@ -74,6 +74,25 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(files.size).toBe(AHEAD.length + 1);
   });
 
+  it('holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code', () => {
+    const asks = asksOf(ROOT);
+    const elsewhere: string[] = [];
+    for (const a of asks.values()) {
+      for (const [state, screens] of Object.entries((a as { states_elsewhere?: Record<string, string[]> }).states_elsewhere ?? {})) {
+        expect(a.states, `${a.name} | ${state}`).toContain(state);
+        for (const screen of screens) expect(SCREENS, `${a.name} | ${state} asked by ${screen}`).not.toContain(screen);
+        const row = register.parts[a.name];
+        if (row?.states?.[state] !== undefined) { expect(register.parts[row.states[state]], `${a.name} | ${state}`).toBeDefined(); elsewhere.push(`${a.name} | ${state}`); }
+        else expect(codeStates, `${a.name} | ${state}`).toContain(state);
+      }
+    }
+    // The pips of the lists' pages: an empty one is a picture of its own, never the filled one.
+    for (const state of ['square empty', 'square filled', 'dot empty', 'dot filled']) expect(elsewhere, state).toContain(`pips | ${state}`);
+    const pips = register.parts.pips.states!;
+    expect(register.parts[pips['square empty']].file).not.toBe(register.parts[pips['square filled']].file);
+    expect(register.parts[pips['dot empty']].file).not.toBe(register.parts[pips['dot filled']].file);
+  });
+
   it('writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names)', () => {
     for (const [name, row] of Object.entries(register.parts)) {
       // The painter's rule of a file (src/ui/kit-register.ts): under assets/ui/, no way out of it.

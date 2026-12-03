@@ -2,6 +2,109 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 1 (the two tiles and the states that told a lie) and the table the lead asked
+
+By the lead's order of Dec 3, 2026, 9:04 AM MT on G3's measure (7b2aa78d, STATED by G3: 46,571 elements name one of 60 parts with no row; 12,525 elements in 15 pairs name a part with a row in a state the row has no part for). Rev 1 is the tiles (KIT WELLS, below) and the states. Pause is not in it.
+
+- THE STATES, the kit's cause: `--take` took of a row of states only the states the kit's own screens ask. THE CURE: `asksOf` asks every state a carried layout of any screen names of a part the kit holds. MEASURED: four states more, all pictures of the record: `pips` `square empty`, `square filled`, `dot empty`, `dot filled`. 74 parts on 67 pictures, 3 by code, 0 lacking, 71 files, 11,555,434 bytes.
+- THE SHEET (`proof/Dusk Knight - kit states, the square pips of the Forge and the dot pips of the Stable, empty and filled, at the game's size - 2688x2316.png`): `upgrades/focus_row_buy` and `stable/mutation_preview` in the wide window through the door on this tree (`node tests/world/kit/stills.mjs upgrades stable`, the kit's 68 files answered in each window), each pip cut from the still 8 times as large. SEEN by me: one filled and four empty squares a row on the Forge; two filled and one empty dot on the Stable's first two rows, three empty rings on the rest. The cream squares with a ring and the purple grounds are the painter's signs of pieces and pictures the register or the scene lacks, none of them the pips.
+
+### The 15 pairs (G3's counts, elements and screens): the references' file, or NONE
+
+MEASURED by `git ls-tree --name-only origin/main` of `references/kit/parts/` and `references/kit/parts/redraw/` (265 names) and by the slicing record's rows. A state with NONE is one the styles make by code on the part's own picture (`src/data/ui/styles.json`, `states`): the painter's to draw, no picture of the kit's.
+
+| Part / state | G3's count | The references' file | What the styles say of the state | In rev 1 |
+|---|---|---|---|---|
+| `pips` / `square empty` | 6,684 (3) | `references/kit/parts/pips.square_empty.webp` (passed) | a picture | yes |
+| `pips` / `dot empty` | 2,100 (1) | `references/kit/parts/redraw/pips.dot.empty.png` (not judged) | a picture | yes |
+| `pips` / `square filled` | 1,116 (3) | `references/kit/parts/pips.square_filled.webp` (passed) | a picture | yes |
+| `slot` / `filled` | 901 (6) | NONE | `filled`: nothing is changed; the part itself is right | by code |
+| `button.disabled` / `disabled` | 651 (12) | NONE | `disabled`: a filter, the label in `disabled` (R55's, with G) | by code |
+| `button.iconbox.pause` / `dimmed` | 371 (15) | NONE | `dimmed`: a filter over the whole | by code |
+| `key.square` / `empty` | 342 (1) | NONE | `empty`: a filter, no glow | by code |
+| `slot` / `ready` | 96 (1) | NONE | `ready`: the effect `glow_gold` | by code |
+| `section.strip` / `gold` | 72 (2) | `references/kit/parts/redraw/section.strip.gold.strip.png` (not judged) | a picture | yes, since KIT 5 |
+| `card.frame.default` / `selected` | 66 (3) | NONE | `selected`: the effect `glow_gold_soft` | by code |
+| `pips` / `dot filled` | 60 (1) | `references/kit/parts/redraw/pips.dot.filled.png` (not judged) | a picture | yes |
+| `button.small.gold` / `armed` | 36 (2) | NONE | `armed`: the effect `glow_red` | by code |
+| `button.small.gold` / `selected` | 12 (1) | NONE | `selected`: the effect `glow_gold_soft` | by code |
+| `card.frame.default` / `held` | 12 (1) | NONE | `held`: the effect `glow_gold_soft` | by code |
+| `key.square` / `listening` | 6 (1) | NONE | `listening`: the effect `glow_cyan` | by code |
+
+Counts: 5 pairs are pictures the references hold (all in rev 1); 10 are NONE, each a state by code of the styles.
+
+### The 60 parts (G3's counts, elements and screens): the references' file, or NONE
+
+MEASURED the same way, and each file's being on origin/main by `git cat-file -e`. The file is the one the slicing record's row names (for a row of states: the file of each state). "Held" is rev 1's register.
+
+| Part | G3's count | The references' file (the record's status) | Held in rev 1 |
+|---|---|---|---|
+| `well.art.locked` | 15,088 (8) | `references/kit/parts/redraw/well.art.locked.png` (not judged) | yes |
+| `tab` | 5,091 (16) | `selected`: `references/kit/parts/redraw/tab.selected.png` (not judged); `unselected`: `references/kit/parts/redraw/tab.unselected.png` (not judged) | no |
+| `plate.row` | 4,530 (20) | `references/kit/parts/redraw/plate.row.normal_t3.webp` (fault) | yes |
+| `button.iconbox` | 2,653 (22) | `references/kit/parts/redraw/button.iconbox.box.png` (not judged) | no |
+| `button.iron` | 1,953 (23) | `references/kit/parts/redraw/button.iron.normal.png` (not judged) | yes |
+| `plate.lesson.stud` | 1,714 (3) | `references/kit/parts/redraw/plate.lesson.stud.png` (not judged) | no |
+| `plate.wallet` | 1,414 (17) | `references/kit/parts/redraw/plate.wallet.plate.png` (not judged) | no |
+| `chip` | 1,290 (2) | `selected`: `references/kit/parts/redraw/chip.selected.png` (not judged); `unselected`: `references/kit/parts/redraw/chip.unselected.png` (not judged) | no |
+| `header.bar` | 815 (10) | `references/kit/parts/redraw/header.bar.bar.png` (fault) | no |
+| `path.dash` | 777 (1) | `travelled`: `references/kit/parts/redraw/path.dash.travelled.png` (not judged) | no |
+| `button.dock` | 765 (4) | `references/kit/parts/redraw/button.dock.normal.png` (not judged) | no |
+| `bar.fill.red` | 734 (24) | NONE: drawn by code (the record's kind `ramp`) (not judged) | yes |
+| `medallion.element` | 720 (1) | `references/kit/parts/redraw/medallion.element.medallion.png` (not judged) | no |
+| `plaque.land` | 702 (1) | `references/kit/parts/redraw/plaque.land.plaque.png` (not judged) | no |
+| `bar.fill.cyan` | 614 (23) | NONE: drawn by code (the record's kind `ramp`) (not judged) | yes |
+| `plate.stat` | 612 (8) | `references/kit/parts/plate.stat.plate.webp` (passed) | yes |
+| `icon.turn_left` | 443 (6) | `references/kit/parts/redraw/icon.turn.png` (not judged) | no |
+| `key.wide` | 440 (19) | `references/kit/parts/key.wide.cap.webp` (passed) | no |
+| `box.block` | 426 (6) | `references/kit/parts/plate.stat.plate.webp` | yes |
+| `bar.fill.gold` | 390 (1) | NONE: drawn by code (the record's kind `ramp`) (not judged) | no |
+| `bar.groove.track` | 390 (1) | `references/kit/parts/redraw/bar.groove.track.track.png` (not judged) | no |
+| `frame.page.rails.t1` | 375 (2) | `references/kit/parts/redraw/frame.page.rails_t1.png` (fault) | no |
+| `node` | 360 (1) | `cleared`: `references/kit/parts/node.cleared.webp` (passed); `current`: `references/kit/parts/redraw/node.current.node.png` (not judged); `open`: `references/kit/parts/node.open.webp` (passed); `locked`: `references/kit/parts/node.locked.webp` (passed) | no |
+| `well.art.chosen` | 331 (7) | `references/kit/parts/redraw/well.art.chosen.png` (not judged) | yes |
+| `plinth` | 329 (5) | `references/kit/parts/redraw/plinth.turning_t1.webp` (not judged) | no |
+| `cap.bumper` | 300 (6) | `references/kit/parts/cap.bumper.cap.webp` (passed) | no |
+| `badge` | 298 (9) | `iron`: `references/kit/parts/redraw/badge.iron.png` (not judged); `gold`: `references/kit/parts/redraw/badge.gold.png` (not judged) | no |
+| `plate.notice.stud` | 252 (4) | `references/kit/parts/redraw/plate.notice.stud.png` (not judged) | no |
+| `banner.save` | 240 (4) | `references/kit/parts/redraw/banner.save.plate.png` (not judged) | no |
+| `panel.parchment.ornament` | 234 (3) | `references/kit/parts/redraw/panel.parchment.ornament.corner.png` (not judged) | no |
+| `cap.round` | 231 (9) | `references/kit/parts/cap.round.cap.webp` (passed) | no |
+| `cap.trigger.wide` | 182 (5) | `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Trigger Cap With A Plain Run Take 1 Cut - 1405x462.png` (not judged) | no |
+| `tag.new` | 159 (4) | `references/kit/parts/redraw/tag.new.tag.png` (not judged) | no |
+| `panel.parchment.frame` | 156 (3) | `references/kit/parts/panel.parchment.frame.frame.webp` (fault) | no |
+| `plate.name.mount` | 144 (2) | `references/kit/parts/redraw/plate.name.mount.png` (not judged) | no |
+| `panel.gold` | 132 (4) | `references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png` (not judged) | no |
+| `plate.notice` | 126 (4) | `references/kit/parts/redraw/plate.notice.frame.png` (not judged) | no |
+| `button.warn` | 120 (7) | `copy of button.iron`: `references/kit/parts/redraw/button.iron.normal.png` (not judged) | no |
+| `frame.page.corners.t2` | 120 (2) | `references/kit/parts/redraw/frame.page.corners_t2.png` (fault) | no |
+| `button.second2` | 111 (3) | `references/kit/parts/redraw/button.second2.plate.png` (fault) | no |
+| `flourish.rule` | 96 (1) | `references/kit/parts/redraw/flourish.rule.png` (not judged) | no |
+| `plate.lesson` | 89 (2) | `references/kit/parts/redraw/plate.lesson.frame.png` (not judged) | no |
+| `tooltip` | 72 (3) | `references/kit/parts/tooltip.plate.webp` (not judged) | no |
+| `tooltip.pointer` | 72 (3) | `references/kit/parts/tooltip.pointer.webp` (fault) | no |
+| `ring.medallion` | 60 (2) | `references/kit/parts/redraw/ring.medallion.ring.png` (not judged) | no |
+| `card.frame.gold` | 51 (1) | `references/kit/parts/redraw/card.frame.gold.frame.png` (not judged) | no |
+| `button.tool.spent` | 48 (2) | NONE: drawn by code (the record's kind `dashed`) (not judged) | yes |
+| `field.text` | 48 (1) | `references/kit/parts/redraw/field.text.field_c2.png` (fault) | no |
+| `banner.danger` | 36 (2) | `references/kit/parts/redraw/banner.danger.plate.png` (not judged) | no |
+| `base.knight` | 36 (1) | `references/kit/parts/redraw/base.knight.base.png` (not judged) | no |
+| `card.frame.evolved` | 36 (2) | `references/kit/parts/redraw/card.frame.evolved.frame_t5.webp` (fault) | no |
+| `seal.collar` | 34 (2) | `references/kit/parts/redraw/seal.collar.collar.png` (not judged) | no |
+| `scroll.thumb` | 27 (1) | `references/kit/parts/redraw/scroll.thumb.png` (not judged) | no |
+| `scroll.track` | 27 (1) | `references/kit/parts/scroll.track.webp` (fault) | no |
+| `button.disabled.run970` | 24 (2) | `references/kit/parts/redraw/button.disabled.run970_t2.webp` (not judged) | no |
+| `pill.dark.plain.h160` | 18 (2) | `references/kit/parts/redraw/pill.dark.plain_h160.png` (not judged) | no |
+| `cap.small` | 12 (1) | `references/kit/parts/cap.small.cap.webp` (passed) | no |
+| `pennant.victory` | 12 (1) | `references/kit/parts/redraw/pennant.victory.pennant.png` (not judged) | yes |
+| `button.danger.c.t1` | 9 (1) | `references/kit/parts/redraw/button.danger.plate_c_t1.webp` (fault) | no |
+| `button.danger` | 3 (1) | `references/kit/parts/redraw/button.danger.plate.png` (fault) | no |
+
+Counts: 56 of the 60 have a painted file on origin/main (54 under `references/kit/parts/`; `cap.trigger.wide` and `panel.gold` under `references/drafts/round-7/kit/proofs/`, the file the record's row names, as `slot.hud.final` has been since KIT 1); 4 are NONE, drawn by code in the record (`bar.fill.red`, `bar.fill.cyan`, `bar.fill.gold`: kind `ramp`; `button.tool.spent`: kind `dashed`). 10 of the 60 are held in rev 1 (the two tiles, the parts of KIT 5, the three by code).
+
+- THE REGISTER'S `by_code`: the painter's code. The register carries the record's numbers of each (a ramp's colours and gloss, the dashed box's stroke, dash and gap) under `by_code`; there is no picture to bind, and no file of `src/` reads those rows yet (STATED by G3).
+- TRIED in a tree apart, not committed (MEASURED): with every carried screen in the kit's list, 178 parts on 164 pictures, 4 by code, 168 files, 22,999,695 bytes; lacking 5: `icon.arrow` and `icon.plus` (no row of the record; asked by `codex_armoury`, `resume_panel`), and Pause's three (takes kept as pieces, to be bound). Two rows are `turned` (`scroll.thumb`, `scroll.track`: an upright strip the record reads lying down): the register must carry `turned`, and the painter must lay it so (the binder's).
+
 ## KIT WELLS (the chosen and the locked tile, taken ahead of their screens; rides WORLD 7)
 
 By the lead's order of Dec 3, 2026, 8:56 AM MT, on G3's finding of 8:55 AM MT. Ahead of KIT 6; Pause is NOT in this rev.
