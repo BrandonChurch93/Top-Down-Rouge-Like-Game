@@ -15,7 +15,7 @@ Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone tol
   MEASURED 4:19 AM MT on this tree (main fa0ae7a1, enemies 5e8c2e2): tsc clean; my folder 21 files, 170
   tests passed, 0 failed. The whole `npm test` was NOT run on it (the lead's word of 4:17 AM MT: the trial
   has the machine); it runs with ELITES 2.
-- On this branch since 4:20 AM MT (4:28 AM MT), two things a card's own lines ask and no new name of the
+- On this branch since 4:20 AM MT (4:23 AM MT by the clock), two things a card's own lines ask and no new name of the
   data: (1) "Clips at solid masonry" (Chain-Collar Lash, l.88): the lane is laid no further than the first
   solid in it, the head goes out at the card's own speed and stops there, a solid that rises after the
   lock stops it too, and the card is no shorter. PICK 24 (the frame gives the way of a body, `host.way`,
@@ -23,7 +23,7 @@ Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone tol
   along it. (2) "With clear line of sight" (the When of Chain-Collar Lash, l.85, and of Sunburst Split-Orb,
   l.283): the card begins only while no solid stands between the body and the rider. PICK 25 (the lines
   name no test of the sight): the body's own way straight to the rider is clear. Tests: machine.test.ts,
-  2 more. MEASURED 4:27 AM MT: tsc clean; my folder 21 files, 172 tests passed, 0 failed; each rule off in
+  2 more. MEASURED 4:22 AM MT: tsc clean; my folder 21 files, 172 tests passed, 0 failed; each rule off in
   turn (the clip at the lock, the clip in the strike, both, the sight) fails 1 test. The whole `npm test`
   was NOT run on it. Card 4 of the list, Chain-Collar Lash, waits for the Level 6 Cross-Snap alone.
 - ELITES 2 stands ready on a local tree that is not pushed, because it reads DV16's views and main does
