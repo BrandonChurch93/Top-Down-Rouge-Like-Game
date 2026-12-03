@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE THREE NOT REACHED OF THE RIDE WALK; THE FADE; MAIN f7c9f80aa (KIT 7) AND G'S 6a2f7ebe4 MERGED (Dec 3, 2026, 3:45 PM MT)
+## THE THREE NOT REACHED OF THE RIDE WALK; THE FADE; MAIN f7c9f80aa (KIT 7) AND G'S 6a2f7ebe4 MERGED (Dec 3, 2026, 3:39 PM MT)
 
 Heads: `agent/screens-3` code on 62eb7eb2e (merge of origin/agent/screens 6a2f7ebe4; this file's commit after it
 changes nothing else) <- 51a3dda9e (merge of origin/main f7c9f80aa, t33d landed) <- 3cd20ce61 <- 1d3e92be2 <-
