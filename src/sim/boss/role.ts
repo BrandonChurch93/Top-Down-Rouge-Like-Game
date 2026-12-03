@@ -358,6 +358,31 @@ export function toRingWall(ring: Ring, from: Vec, aim: number): number {
   return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
 }
 
+/**
+ * How far a shot or a thing that rolls goes along an aim before the first wall: the ring's wall, or a wall
+ * of the map where the field wrote one (contract 3, S3: state.field.bounds). ENEMIES-bosses.md l.154, "a
+ * mark that would pass the ring wall, a map wall or a solid block is drawn only up to it", and l.156, "a
+ * shot ... stops at the first solid thing"; ENEMIES-behaviours.md l.246, a shot is "stopped at first wall".
+ * The solid props stop no shot and no mark (LR71, LEAD-RULINGS.md l.97), so none is asked here. With no
+ * wall of a map it is the length to the ring's wall, bit for bit.
+ */
+export function toFirstWall(bounds: Bounds | null, ring: Ring, from: Vec, aim: number): number {
+  const most = toRingWall(ring, from, aim);
+  if (bounds === null) return most;
+  const u = unitOf(aim);
+  let least = most;
+  // A wall the aim runs toward: `inward` is the way from the wall into the ground.
+  const wall = (edge: number | null, at: number, d: number, inward: number): void => {
+    if (edge === null || d * inward >= 0) return;
+    least = Math.min(least, Math.max(0, (edge - at) / d));
+  };
+  wall(bounds.x1, from.x, u.x, -1);
+  wall(bounds.x0, from.x, u.x, 1);
+  wall(bounds.y1, from.y, u.y, -1);
+  wall(bounds.y0, from.y, u.y, 1);
+  return least;
+}
+
 /** A lane from ring wall to ring wall through a place, along an aim: its two ends on the wall and its length. */
 export function chord(ring: Ring, through: Vec, aim: number): { x0: number; y0: number; x1: number; y1: number; length: number } {
   const u = unitOf(aim);

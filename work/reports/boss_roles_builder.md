@@ -38,6 +38,74 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## WALL SHOTS: a shot ends at a map's wall; three owed tests; one line of mine corrected (Dec 3, 2026, 7:16 AM MT)
+
+A CORRECTION FIRST. ROLES SOLIDS said, and my mail of 6:41 AM MT carried it: "on a Bridge the ring is wider
+than the way, so both gates lie beyond the parapets". WRONG. The Runner's ring is 18.8 L at its outer edge
+and the Bridge is 22 L wide (BALANCE-feel.md l.306; MEASURED today: the Runner's ring of the fixture has
+r 9, `bridge_width_L` reads 22), as RUNNER RING's own arithmetic below has it. What is true:
+
+- A ring that lies whole on a Bridge has both gates INSIDE the parapets, 0.4 to 3.6 L from them (RUNNER
+  RING, arithmetic). No gate lies beyond a wall there.
+- A gate lay beyond a wall in my rides (57 of 70 Bridge fights before ROLES SOLIDS) because the ring was
+  locked across the wall: no slide off a map's wall held the ring on that tree (the frame's, addendum 007
+  rule 5). The walled way of `role-solids.test.ts` is as wide as the ring's radius, narrower than any
+  Bridge: its "gate beyond a wall" is the test's own condition, and its comment now says so.
+- So pick (1) of 6:45 AM MT ("Bridge gates beyond parapets: through at the nearest place inside the wall")
+  is a rule for a ring locked across a wall only, which the frame's slide is to prevent. The question
+  that stands for the manager is RUNNER RING's: may a gate FACE a map's wall (on a Bridge both do, at
+  every lock)? My pick there is unchanged.
+- Changed with it: the comment at the head of `runner.ts` (the WAITS line of the gate) and the comment of
+  `walls` in `role-solids.test.ts`. No behaviour changed by the correction.
+
+WHAT IS BUILT.
+
+- `toFirstWall(bounds, ring, from, aim)` in `role.ts`: how far a line goes along an aim before the first
+  wall, the ring's or a map's where the field wrote one (`state.field.bounds`, contract 3, S3). The plan:
+  ENEMIES-bosses.md l.154 ("a mark that would pass the ring wall, a map wall or a solid block is drawn only
+  up to it"), l.156 ("a shot ... stops at the first solid thing"), ENEMIES-behaviours.md l.246 ("stopped at
+  first wall"). The solid props end no line (LR71: they "stop no shot, mark or weapon"). With no bounds it
+  is `toRingWall`, bit for bit: on main as it stands (the field writes no bounds until B's INSIDE 2 lands)
+  nothing moves.
+- It is asked by the Marksman's bolts (`toWall`: Fan Volley, Tracking Burst, Bolt Wall), the Runner's
+  knives (Knife Flick) and the Bombardier's Fuse Roll (the lane, and so the keg's travel time and the place
+  of its end ring).
+- NOT changed, STATED: a mark that is no line (a ring, a cone, a lane from wall to wall of the Skylord's or
+  the Warlord's) is laid whole; what of it lies beyond a map's wall nobody reaches, and drawing it up to
+  the wall is the picture's. The round end of a bolt's capsule reaches half a line's width past the wall,
+  as it does at the ring's wall. `toRingWall` stays in: the Runner's charge (already cut by `toSolid`,
+  walls and props), the places its Cart's guards enter (runner.ts l.1090), and three signatures of the
+  Skylord (skylord-la2.ts l.115, skylord-la4.ts l.117, skylord-la6.ts l.104: the Skylord flies, LR71).
+
+THE TESTS, all in `tests/sim/boss/role-solids.test.ts` (44 tests, was 34):
+
+- the Warlord's run to its toppled standard with a prop between (plain and stronger form): over the prop
+  on no tick, off the straight way, longer than the straight run, and it raises the standard on its place;
+- a stand's place behind a prop (the Marksman, `before`): the body comes round the prop (`BeatHost.round`)
+  and stands on the place, open;
+- a beat that takes a body under and names a place inside a prop (the Warlord): it comes up against the
+  prop, over it by nothing, a target again;
+- `toFirstWall`: with no bounds equal to `toRingWall` at 24 aims, a prop beside the line; on a walled way
+  every end inside both walls and on the nearer one; along the way the ring's wall; from the wall outward
+  nothing;
+- the Fan Volley, the Knife Flick and the Fuse Roll at a rider who stands before a wall of the map: every
+  line ends on a wall, the map's where it is the first; the roll's travel is the clipped length at Run.
+
+MEASURED (Dec 3, 2026, 7:15 AM MT, over main 5e88c7a7):
+
+- `npx tsc --noEmit`: 0;
+- `tests/sim/boss` with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 98 files, 1,716 passed,
+  0 failed, 10 skipped, 18 todo; the M9 line as before (58 and 2);
+- mutations, each undone (`git checkout` of the file, or the kept copy): the Warlord's run with no solids
+  in its footing: its 2 tests red; a stand's ride with no `round`: its test red; the coming up without
+  `freeSpot`: its test red; `toFirstWall` answering the ring's wall always: 4 tests red (its own and the
+  three cards');
+- the whole `npm test` and `npm run build`: NOT RUN (the rule of 6:45 AM MT; none owed).
+
+NOT DONE: DV18's caltrop clock (c56a8316 not on main at 7:14 AM MT). The Bombardier's way of running (with
+the manager). The Warchief's two sizes. A place a Cart's guards enter that lies beyond a map's wall on a
+ring locked across it (the frame's slide prevents the case).
+
 ## M9: the 60 cards of the five roles, each ground mark played (the lead's word of 6:11 AM MT; Dec 3, 2026, 7:06 AM MT)
 
 One new file, `tests/sim/boss/m9-roles.test.ts`; no file of `src/` moved.
@@ -316,8 +384,12 @@ INSIDE 2 (a153a52c, listed for t29) does. The measure wrote the walls into the s
 walled fights, from the field's own `wallsOf`, so the three lower rows of the walled columns are read as
 they will be when the field writes them. On main as it stands the roles know no wall and the old numbers
 hold. Both rides now assert it: no tick over a prop, and no tick beyond a wall where the state holds walls.
-A GATE BEYOND A WALL (the lead's Q2, with the manager): on a Bridge the ring is wider than the way, so both
-gates lie beyond the parapets. As built the Runner rides to the nearest place inside the wall to its gate
+A GATE BEYOND A WALL (the lead's Q2, with the manager). CORRECTED Dec 3, 2026, 7:16 AM MT (see WALL SHOTS
+above): this line said "on a Bridge the ring is wider than the way, so both gates lie beyond the parapets".
+That was WRONG: the Runner's ring is 18.8 L at its outer edge and the Bridge 22 L (BALANCE-feel.md l.306;
+the fixture's ring has r 9, `bridge_width_L` 22, MEASURED). A gate lay beyond a parapet in these rides only
+because the ring was locked across the wall (no slide off a map's wall held it, and the test's walled way
+is narrower than a Bridge). As built the Runner rides to the nearest place inside the wall to its gate
 and is through there (the same rule as a gate a prop stands on): 70 of 70 got away so. Whether a Bridge's
 gates go left and right changes only where the gate is; the ride is the same.
 

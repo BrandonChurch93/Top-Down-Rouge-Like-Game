@@ -22,8 +22,9 @@
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 // - A solid on a bolt's line (l.154 "a mark that would pass ... a solid block is drawn only up to it"; l.156
-//   "a shot ... stops at the first solid thing"; LR71: the props "stop no shot, mark or weapon"): the bolts
-//   are clipped at the ring wall only, and pass over the props as LR71 has it. The body is stopped by the
+//   "a shot ... stops at the first solid thing"; LR71: the props "stop no shot, mark or weapon"): a bolt's
+//   line ends at the first wall, the ring's or the map's where the field wrote one (ENEMIES-behaviours.md
+//   l.246; role.ts, toFirstWall), and passes over the props as LR71 has it. The body is stopped by the
 //   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
 // - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
 import { asin } from '../../core/math';
@@ -33,7 +34,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -308,10 +309,10 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     return { x: body.pos.x + u.x * body.hurtRadius + 0, y: body.pos.y + u.y * body.hurtRadius + 0 };
   }
 
-  /** A line from a place along an aim to the ring wall (l.154). */
-  function toWall(fight: BossFight, from: Vec, aim: number): Bolt {
+  /** A line from a place along an aim to the first wall, the ring's or the map's (l.154, l.156; role.ts, toFirstWall). */
+  function toWall(state: State, fight: BossFight, from: Vec, aim: number): Bolt {
     const u = unitOf(aim);
-    const length = toRingWall(fight.ring!, from, aim);
+    const length = toFirstWall(state.field.bounds ?? null, fight.ring!, from, aim);
     return { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0 };
   }
 
@@ -429,7 +430,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const aim = angleTo(body.pos, state.rider.pos, own.aim);
     const from = mouth(body, aim);
     const lines: Bolt[] = [];
-    for (let k = 0; k < c.count; k++) lines.push(toWall(fight, from, aim + (c.count > 1 ? k / (c.count - 1) - 1 / 2 : 0) * c.fan));
+    for (let k = 0; k < c.count; k++) lines.push(toWall(state, fight, from, aim + (c.count > 1 ? k / (c.count - 1) - 1 / 2 : 0) * c.fan));
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     // No way out of the fan (l.144): the plain attack is played in its place.
     if (!lock(state, ctx, fight, body, c, 'fan', 0, lines, tellS)) return plainInstead(state, ctx, fight, body);
@@ -448,7 +449,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const c = kit.burst;
     const aim = angleTo(body.pos, state.rider.pos, own.aim);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
-    if (!lock(state, ctx, fight, body, c, 'burst', own.burst.shown, [toWall(fight, mouth(body, aim), aim)], tellS)) return false;
+    if (!lock(state, ctx, fight, body, c, 'burst', own.burst.shown, [toWall(state, fight, mouth(body, aim), aim)], tellS)) return false;
     // "the bow turns to each new aim" (l.326).
     own.aim = aim + 0;
     own.burst.shown += 1;
@@ -496,7 +497,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
    * PICK (the same line names no rule of the swing of the two): the lines beyond the gap swing by one angle
    * and keep their spacing.
    */
-  function wallLines(fight: BossFight, kit: MarksmanKit, from: Vec, aim: number, away: number, side: number, over: number): { lines: Bolt[]; swing: number } {
+  function wallLines(state: State, fight: BossFight, kit: MarksmanKit, from: Vec, aim: number, away: number, side: number, over: number): { lines: Bolt[]; swing: number } {
     const w = kit.wall;
     const spacing = w.slots > 1 ? w.fan / (w.slots - 1) : 0;
     const first = w.riderSlot + over + 1;
@@ -507,7 +508,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const lines: Bolt[] = [];
     for (let slot = 1; slot <= w.slots; slot++) {
       if (slot >= first && slot <= last) continue;
-      lines.push(toWall(fight, from, aim + side * ((slot - w.riderSlot) * spacing + (slot > last ? swing : 0))));
+      lines.push(toWall(state, fight, from, aim + side * ((slot - w.riderSlot) * spacing + (slot > last ? swing : 0))));
     }
     return { lines, swing };
   }
@@ -533,7 +534,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     for (const over of [c.over, c.over - 1]) {
       for (const s of [side, -side]) {
-        const wall = wallLines(fight, kit, from, aim, away, s, over);
+        const wall = wallLines(state, fight, kit, from, aim, away, s, over);
         if (!lock(state, ctx, fight, body, c, 'wall', 0, wall.lines, tellS)) continue;
         own.aim = aim + 0;
         own.gap = { side: s, over, swing: wall.swing + 0 };

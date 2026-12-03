@@ -35,10 +35,12 @@
 //   walled map): the body is held inside them, flees along one as along the ring's wall, and its charge
 //   stops at one (role.ts's footing carries them). Where the field has written none the role knows none.
 // WAITS:
-// - A gate of the ring that lies beyond a map's wall (a Bridge's ring is wider than its way; the ring's
-//   place off the walls is the frame's, kit/addenda/007, rule 5; whether a Bridge's gates go left and right
-//   is asked of the manager): the Runner rides to the nearest place inside the wall to its gate and is
-//   through there, as at a gate a prop stands on (role.ts, freeSpot).
+// - A gate of the ring that lies beyond a map's wall. A ring that lies whole on its map has no such gate
+//   (BALANCE-feel.md l.306: the Bridge is wider than the Runner's ring); one lies beyond a wall only where
+//   the ring was locked across it, and the ring's place off the walls is the frame's (kit/addenda/007, rule
+//   5). There the Runner rides to the nearest place inside the wall to its gate and is through there, as at
+//   a gate a prop stands on (role.ts, freeSpot). Whether a Bridge's gates, which face its walls at every
+//   lock, go left and right is asked of the manager.
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 import { TAU } from '../../core/math';
@@ -49,7 +51,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, freeSpot, held, holdOnGround, layOwn, leadingBand, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -550,7 +552,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
 
   /**
    * Card R2, Knife Flick (l.565 to l.573), the Runner's plain attack: the card's count of Bolt lines in a fan
-   * of the card's angle, backward at the rider, from its body's edge to the ring wall (l.153, l.154, l.156).
+   * of the card's angle, backward at the rider, from its body's edge to the first wall, the ring's or the
+   * map's (l.153, l.154, l.156).
    * `failed` says what follows when the check finds no way out of it: the rest (l.145).
    * PICK (l.568 "a fan of 30 degrees" names no reading of the angle): the angle is the whole fan, from its
    * first line to its last, and the middle of the fan is on the rider.
@@ -570,7 +573,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     for (let k = 0; k < k2.count; k++) {
       const a = aim + (k2.count > 1 ? k / (k2.count - 1) - 1 / 2 : 0) * k2.fan;
       const d = unitOf(a);
-      const length = toRingWall(ring, from, a);
+      // A knife's line ends at the first wall, the ring's or the map's (l.154, l.156; role.ts, toFirstWall).
+      const length = toFirstWall(state.field.bounds ?? null, ring, from, a);
       knives.push({ x0: from.x + 0, y0: from.y + 0, x1: from.x + d.x * length + 0, y1: from.y + d.y * length + 0, length });
     }
     const marks: Shape[] = knives.map((l) => ({ kind: 'capsule', x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, r: k2.wideL / 2 }));

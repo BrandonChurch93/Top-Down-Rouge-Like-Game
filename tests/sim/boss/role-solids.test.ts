@@ -15,14 +15,17 @@
 // props it asks about, of the data's medium size and no nearer each other than the data's least gap.
 import { describe, expect, it } from 'vitest';
 import { moveRound, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Bounds, Solid, Vec } from '../../../src/sim/contract/index';
-import { bombardier } from '../../../src/sim/boss/bombardier';
-import { marksman } from '../../../src/sim/boss/marksman';
-import { fleeStep, footingOf, freeSpot, inBounds, noRound, rideToward, roundSolids, toSolid } from '../../../src/sim/boss/role';
+import type { Bounds, Enemy, Solid, Vec } from '../../../src/sim/contract/index';
+import { kitCard } from '../../../src/data/index';
+import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
+import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
+import type { MarksmanSeams } from '../../../src/sim/boss/marksman';
+import { fleeStep, footingOf, freeSpot, inBounds, noRound, rideToward, roundSolids, toFirstWall, toRingWall, toSolid } from '../../../src/sim/boss/role';
 import type { Flight, Role, RoleKit, Frame } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
-import { at, loopOf, rideTo, roleFixture, tick, untilPhase } from './role-helpers';
+import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
+import { at, fightOf, loopOf, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /** No measure of the game: the rounding two bodies that touch may differ by. */
@@ -89,7 +92,8 @@ const GROUNDS: Ground[] = ['the open field', 'a way walled on two sides', 'a wal
 
 /**
  * The walls of a test's map, written as the field writes them: a way as wide as the ring's radius through
- * the ring's middle (both gates of the ring lie beyond its walls, as a Bridge's do), or a square of that
+ * the ring's middle (so both gates of the ring lie beyond its walls: the case of a ring locked across a
+ * wall, which no map of the plan's makes of a ring that lies whole on it), or a square of that
  * side round the ring's middle (wholly inside the ring: its four corners are the ground's). The body is
  * staged inside them, where the ring's lock would find it.
  */
@@ -453,3 +457,273 @@ describe('the Warlord and a prop behind it (ENEMIES-bosses.md l.477, l.513)', ()
     });
   }
 });
+
+describe('the Warlord\'s run to its standard and a prop on the way (LA1-borderland-keep.md l.149; GAME-PLAN-systems.md l.449)', () => {
+  /** The Warchief: the Warlord with the Keep's signature, whose standard a hit topples. */
+  const chief = (strong: boolean) => roleFixture((frame) => warlord(frame, [strikeTheStandard()]), 'Warlord', strong);
+  /** A hit on the standard that fills its bar, as the frame deals a part's hit (warlord-la1.test.ts). */
+  function topple(f: RoleFixture): void {
+    const part: Enemy | undefined = f.state.enemies.find((e) => e.id === warlordOwn(f.fight).standard);
+    if (!part) throw new Error('the standard has no body');
+    const dealt = Math.min(part.hp, n(f, 'warchief.standard_topple_share') * f.body.maxHp);
+    part.hp -= dealt;
+    f.role.hit!(f.state, f.ctx, f.fight, part, dealt);
+  }
+
+  for (const strong of [false, true]) {
+    it(`${strong ? 'the stronger form' : 'the plain form'}: a prop stands between it and the toppled standard: it runs round the prop, over it on no tick, off the straight way, and raises the standard where it lies`, () => {
+      const f = chief(strong);
+      const own = warlordOwn(f.fight);
+      until(f, () => own.planted && own.standard >= 0, 'the standard is planted');
+      const banner = { ...own.banner };
+      // A stage of the test: the Warlord stands off its standard, toward the ring's middle, with room for a
+      // prop between them; the prop stands on the straight way, its middle a little to one side of it, and
+      // holds neither the standard's place nor the Warlord's.
+      const mid = middle(f);
+      const way = Math.atan2(mid.y - banner.y, mid.x - banner.x);
+      const reach = propR(f) + f.body.radius;
+      const away = 2 * reach + 2 * f.body.radius;
+      const from = at(banner, way, away);
+      f.body.pos = { ...from };
+      f.body.prev = { ...from };
+      const side = at(at(banner, way, away / 2), way + Math.PI / 2, f.body.radius / 4);
+      const solids = lay(f, [side]);
+      expect(gapOf(f, solids)).toBeGreaterThan(0);
+      expect(solidGap(solids[0]!.shape, banner.x, banner.y, f.body.radius)).toBeGreaterThan(0);
+      topple(f);
+      expect(own.phase).toBe('toBanner');
+      let ticks = 0;
+      let off = 0;
+      const cap = f.ctx.ticks(n(f, 'level_length_s'));
+      while (own.phase === 'toBanner') {
+        tick(f);
+        ticks += 1;
+        expect(ticks).toBeLessThan(cap);
+        expect(gapOf(f, solids), `tick ${ticks}`).toBeGreaterThanOrEqual(-TOUCH);
+        // How far it is off the straight way from where it stood to the standard.
+        const d = { x: f.body.pos.x - banner.x, y: f.body.pos.y - banner.y };
+        off = Math.max(off, Math.abs(d.x * -Math.sin(way) + d.y * Math.cos(way)));
+      }
+      // Round the prop: longer than the straight run, and off the straight way by more than the body's quarter.
+      expect(ticks).toBeGreaterThan(Math.ceil(away / run(f)));
+      expect(off).toBeGreaterThan(f.body.radius / 4);
+      // It stands on the standard's place, which did not move, and raises it.
+      expect(far(f.body.pos, banner)).toBeLessThanOrEqual(TOUCH);
+      expect(own.banner).toEqual(banner);
+      expect(own.phase).toBe('raise');
+    });
+  }
+});
+
+describe('a signature\'s stand and beat and a prop (beat.ts, BeatHost.round; GAME-PLAN-systems.md l.449)', () => {
+  /** The test's own seconds: stand-ins, no number of the game. */
+  const T = { tell: 1 / 2, strike: 1 / 4, recovery: 1 / 4, open: 1 };
+  const sign = (seams: MarksmanSeams) => roleFixture((frame) => marksman(frame, [{ land: fightOf('Marksman', false).land, role: 'Marksman', name: 'a test', key: 'test', seams }]), 'Marksman');
+
+  it('a ground body comes to a stand\'s place round a prop that stands on its way: over it on no tick, off the straight way, and it stands on the place', () => {
+    const seams: MarksmanSeams = {};
+    const f = sign(seams);
+    const mid = middle(f);
+    const reach = propR(f) + f.body.radius;
+    let from: Vec | null = null;
+    let place: Vec = mid;
+    let solids: Solid[] = [];
+    seams.before = (_s, _c, _f, body) => {
+      if (from) return null;
+      // A stage of the test, set at the ask: the place lies beyond a prop that stands on the straight way to
+      // it, its middle a little to one side; the way is the body's way to the ring's middle.
+      from = { ...body.pos };
+      const way = Math.atan2(mid.y - body.pos.y, mid.x - body.pos.x);
+      place = at(from, way, 2 * reach + 2 * body.radius);
+      solids = lay(f, [at(at(from, way, reach + body.radius), way + Math.PI / 2, body.radius / 4)]);
+      return { at: place, openS: T.open };
+    };
+    until(f, () => marksmanOwn(f.fight).phase === 'beat', 'the stand');
+    const own = marksmanOwn(f.fight);
+    expect(own.inter).toMatchObject({ part: 'come' });
+    expect(gapOf(f, solids)).toBeGreaterThan(0);
+    const way = Math.atan2(place.y - from!.y, place.x - from!.x);
+    const straight = far(from!, place);
+    let ticks = 0;
+    let off = 0;
+    const cap = f.ctx.ticks(n(f, 'level_length_s'));
+    while (own.inter?.part === 'come') {
+      tick(f);
+      ticks += 1;
+      expect(ticks).toBeLessThan(cap);
+      expect(gapOf(f, solids), `tick ${ticks}`).toBeGreaterThanOrEqual(-TOUCH);
+      const d = { x: f.body.pos.x - from!.x, y: f.body.pos.y - from!.y };
+      off = Math.max(off, Math.abs(d.x * -Math.sin(way) + d.y * Math.cos(way)));
+    }
+    const walk = (n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
+    expect(ticks).toBeGreaterThan(Math.ceil(straight / walk));
+    expect(off).toBeGreaterThan(f.body.radius / 4);
+    expect(own.inter).toMatchObject({ part: 'stand' });
+    expect(far(f.body.pos, place)).toBeLessThanOrEqual(TOUCH);
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('a ground body a beat took under comes up clear of a prop that holds the beat\'s place: against the prop, over it by nothing, a target again', () => {
+    let solids: Solid[] = [];
+    let place: Vec = { x: 0, y: 0 };
+    let asked = false;
+    const f: RoleFixture = roleFixture((frame) => warlord(frame, [{
+      land: fightOf('Warlord', false).land, role: 'Warlord', name: 'a test', key: 'test',
+      seams: {
+        beat: (_s, _c, fight, body, joint) => {
+          if (asked || joint.next !== 'call') return null;
+          asked = true;
+          // A stage of the test, set at the ask: a prop in the ring's middle, and the beat's place inside it,
+          // half the prop's radius from its middle.
+          const mid = { x: fight.ring!.x, y: fight.ring!.y };
+          solids = lay(f, [mid]);
+          place = at(mid, 1, propR(f) / 2);
+          return {
+            name: 'B', marks: [], clearOf: null, tellS: T.tell, strikeS: T.strike, recoveryS: T.recovery, openS: 0, instead: true, by: body.id, face: null, helpers: null,
+            under: { toward: place },
+          };
+        },
+      },
+    }]), 'Warlord');
+    f.answer = () => true;
+    const own = warlordOwn(f.fight);
+    until(f, () => own.phase === 'beat', 'the beat');
+    expect(own.inter).toMatchObject({ part: 'tell' });
+    expect(f.body.targetable).toBe(false);
+    // The place the beat names lies in the prop: a body there would lie over it.
+    expect(solidGap(solids[0]!.shape, place.x, place.y, f.body.radius)).toBeLessThan(0);
+    until(f, () => own.inter?.part !== 'tell', 'the tell\'s end');
+    expect(own.inter).toMatchObject({ part: 'strike' });
+    expect(f.body.targetable).toBe(true);
+    // It came up at the nearest free place to the beat's: against the prop, on the side the place lies.
+    expect(gapOf(f, solids)).toBeGreaterThanOrEqual(-TOUCH);
+    expect(gapOf(f, solids)).toBeLessThan(f.body.radius / 4);
+    expect(far(f.body.pos, place)).toBeLessThan(propR(f) / 2 + f.body.radius + f.body.radius / 4);
+    expect(f.body.prev).toEqual(f.body.pos);
+  });
+});
+
+describe('a shot and the walls of a map (ENEMIES-bosses.md l.154, l.156; ENEMIES-behaviours.md l.246; role.ts, toFirstWall)', () => {
+  /** A turn of the circle in steps, for the aims a test tries: the test's own count. */
+  const AIMS = Array.from({ length: 24 }, (_, k) => (k / 24) * Math.PI * 2);
+
+  it('with no wall of a map a line ends at the ring\'s wall, bit for bit; the solid props end no line (LR71)', () => {
+    const f = fox();
+    const ring = f.fight.ring!;
+    const from = at(middle(f), 1, ring.r / 3);
+    lay(f, [at(from, 0, propR(f) * 2)]);
+    for (const aim of AIMS) expect(toFirstWall(f.state.field.bounds ?? null, ring, from, aim)).toBe(toRingWall(ring, from, aim));
+  });
+
+  it('a line that runs at a wall of the map ends on it; one that runs along it, or from it, ends at the ring\'s wall', () => {
+    const f = fox();
+    const ring = f.fight.ring!;
+    const b = walls(f, 'a way walled on two sides')!;
+    const from = middle(f);
+    let cut = 0;
+    for (const aim of AIMS) {
+      const length = toFirstWall(b, ring, from, aim);
+      const end = at(from, aim, length);
+      // The end lies inside both walls, and on the nearer of the two.
+      expect(end.y).toBeLessThanOrEqual(b.y1! + TOUCH);
+      expect(end.y).toBeGreaterThanOrEqual(b.y0! - TOUCH);
+      expect(length).toBeLessThanOrEqual(toRingWall(ring, from, aim));
+      const onMap = Math.abs(end.y - b.y1!) <= TOUCH || Math.abs(end.y - b.y0!) <= TOUCH;
+      const onRing = Math.abs(far(end, ring) - ring.r) <= TOUCH;
+      expect(onMap || onRing, `aim ${aim}`).toBe(true);
+      if (onMap && !onRing) cut += 1;
+    }
+    // Along the way: the ring's wall. Straight at a wall: the wall.
+    expect(toFirstWall(b, ring, from, 0)).toBe(toRingWall(ring, from, 0));
+    expect(toFirstWall(b, ring, from, Math.PI / 2)).toBeCloseTo(b.y1! - from.y, 9);
+    expect(cut).toBeGreaterThan(0);
+    // From a place on the wall, outward: nothing; inward: on to the far wall.
+    const on = { x: from.x, y: b.y1! };
+    expect(toFirstWall(b, ring, on, Math.PI / 2)).toBe(0);
+    expect(toFirstWall(b, ring, on, -Math.PI / 2)).toBeCloseTo(b.y1! - b.y0!, 9);
+  });
+
+  /**
+   * A stage of these tests, held before every tick until the card is told: the body in the ring's middle and
+   * the rider between it and the upper wall, a share of the way from the body's edge to where he stands
+   * against the wall. On the walled way of these tests the wall is nearer than the ring's wall that way.
+   */
+  function told(f: RoleFixture, code: 'M1' | 'R2' | 'Bo2', share: number): Bounds {
+    const b = walls(f, 'a way walled on two sides')!;
+    const mid = middle(f);
+    const riderR = n(f, 'rider_body_radius_L');
+    until(f, () => {
+      if (loopOf(f).card === code && loopOf(f).phase === 'tell') return true;
+      if ((loopOf(f).card ?? '') === '') {
+        f.body.pos = { ...mid };
+        f.body.prev = { ...mid };
+        const near = mid.y + f.body.radius + riderR;
+        rideTo(f, { x: mid.x, y: near + (b.y1! - riderR - near) * share });
+      }
+      return false;
+    }, `the tell of ${code}`);
+    expect(f.state.rider.pos.y).toBeLessThan(b.y1!);
+    return b;
+  }
+
+  /** Each line of a card ends inside the map's walls and on a wall; how many end on the map's, short of the ring's. */
+  function endsOf(f: RoleFixture, b: Bounds, ends: Vec[]): number {
+    const ring = f.fight.ring!;
+    let cut = 0;
+    expect(ends.length).toBeGreaterThan(0);
+    for (const end of ends) {
+      expect(end.y).toBeLessThanOrEqual(b.y1! + TOUCH);
+      expect(end.y).toBeGreaterThanOrEqual(b.y0! - TOUCH);
+      const onMap = Math.abs(end.y - b.y1!) <= TOUCH || Math.abs(end.y - b.y0!) <= TOUCH;
+      const onRing = Math.abs(far(end, ring) - ring.r) <= TOUCH;
+      if (onMap && !onRing) cut += 1;
+    }
+    return cut;
+  }
+
+  it('the Marksman\'s Fan Volley at a rider before a wall of the map: every bolt\'s line ends on a wall, the map\'s where it is the first', () => {
+    const f = roleFixture(marksman, 'Marksman');
+    const b = told(f, 'M1', 1);
+    const lines = f.state.hazards.filter((h) => h.attack === kitCard('M1').name && h.phase === 'tell' && h.shape.kind === 'capsule');
+    const ends = lines.map((h) => (h.shape.kind === 'capsule' ? { x: h.shape.x1, y: h.shape.y1 } : { x: 0, y: 0 }));
+    const cut = endsOf(f, b, ends);
+    // The line on the rider runs straight at the wall: it ends there, and is shorter than to the ring's wall.
+    expect(cut).toBeGreaterThan(0);
+    for (const end of ends) {
+      const onMap = Math.abs(end.y - b.y1!) <= TOUCH;
+      expect(onMap || Math.abs(far(end, f.fight.ring!) - f.fight.ring!.r) <= TOUCH).toBe(true);
+    }
+  });
+
+  it('the Runner\'s Knife Flick at a rider before a wall of the map: every knife\'s line ends on a wall, the map\'s where it is the first', () => {
+    const f = fox();
+    const b = told(f, 'R2', 1 / 2);
+    const knives = runnerOwn(f.fight).knives;
+    const ends = knives.map((k) => ({ x: k.x1, y: k.y1 }));
+    expect(endsOf(f, b, ends)).toBeGreaterThan(0);
+    for (const k of knives) {
+      expect(far({ x: k.x0, y: k.y0 }, { x: k.x1, y: k.y1 })).toBeCloseTo(k.length, 9);
+      const onMap = Math.abs(k.y1 - b.y1!) <= TOUCH;
+      expect(onMap || Math.abs(far({ x: k.x1, y: k.y1 }, f.fight.ring!) - f.fight.ring!.r) <= TOUCH).toBe(true);
+    }
+  });
+
+  it('the Bombardier\'s Fuse Roll at a rider before a wall of the map: the lane ends on the wall, and the keg\'s travel is the clipped length', () => {
+    const f = roleFixture(bombardier, 'Bombardier');
+    const b = told(f, 'Bo2', 1 / 2);
+    const roll = bombardierOwn(f.fight).roll;
+    const from = { x: roll.x0, y: roll.y0 };
+    const end = { x: roll.x1, y: roll.y1 };
+    // The card's whole lane would pass the wall: this stage's condition.
+    const whole = Math.min(f.kit.roll.longL, toRingWall(f.fight.ring!, from, Math.atan2(end.y - from.y, end.x - from.x)));
+    expect(from.y + whole * ((end.y - from.y) / roll.length)).toBeGreaterThan(b.y1!);
+    expect(endsOf(f, b, [end])).toBe(1);
+    expect(end.y).toBeCloseTo(b.y1!, 9);
+    expect(roll.length).toBeCloseTo(far(from, end), 9);
+    expect(roll.length).toBeLessThan(whole);
+    // "Its travel time is the clipped length divided by the card's pace" (l.154).
+    const run = n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
+    expect(roll.endAt - roll.liveAt).toBe(Math.max(1, f.ctx.ticks(roll.length / run)));
+  });
+});
+

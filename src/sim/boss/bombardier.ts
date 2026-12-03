@@ -25,7 +25,8 @@
 //   signature gives the seconds (the seam `blasted`).
 // - The frame's hand for a blast of its own that would end its health: the death is the frame's and asks a
 //   weapon (boss.damage); a blast of its own takes no health it cannot spare (the pick is below).
-// - A solid on the lane of a Fuse Roll (l.154): the role clips the lane at the ring wall only.
+// - A solid prop on the lane of a Fuse Roll (l.154; LR71, the props stop no mark): the lane ends at the
+//   first wall, the ring's or the map's (role.ts, toFirstWall), and at no prop.
 // - The kegs on its back, the ground keg and the great barrel (LR106, l.370) are a picture of supply, the
 //   art's: the bag holds what the picture needs (the kegs thrown, the roll, the rings that wait).
 import { TAU } from '../../core/math';
@@ -34,7 +35,7 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -606,7 +607,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const aim = angleTo(body.pos, rider, own.aim);
     const u = unitOf(aim);
     const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
-    const length = Math.max(0, Math.min(c.longL, toRingWall(ring, from, aim)));
+    const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     const half = Math.min(c.wideL, length) / 2;
     const mark: Shape = {
