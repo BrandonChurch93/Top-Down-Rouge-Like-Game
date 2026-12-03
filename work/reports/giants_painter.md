@@ -1,5 +1,27 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS CODES 2 (the first loop's longer tell reckoned from the item's own ticks; holds main 7fcf9876; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 7:55 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS CODES 935944a6
+
+- The fault, mine, found while making the lead's stills of 7:42 AM MT (the Ogre in the tell of the Overhead Smash and of the Quake Stomp, as the scene's item says it): MEASURED on a ride of 935944a6 (rider none, seed 0, data set 941f3be4), wide window: at the strike's first tick the still as the item says it and the still as the rules say it are the same bytes; in the first loop's tell they were not. The scene's item says no `first`, so my painter held the tell's first key through the first loop's extra hold and ran the keys late; LR79 spends the extra hold in the last key. The contract says whose it is: "Whether a tell is the card's first is the painter's to reckon (`until` less `stateSince` beside the card's tell)" (src/contracts/world.ts).
+- The cure: `src/world/bodies/big/big.ts` reads the item's `stateSince`; a tell that runs longer than its card's own carries the extra hold, never more than the plan's. PICK (written at `extraTellOf`): a tell the rules shift while the body is held reads as a longer tell. Two tests ask it (tests/world/bodies/big/big.test.ts, painter.test.ts).
+- MEASURED after the cure, the same ride, the first loop's Overhead Smash tell early in it, wide: the still as the item says it and the still as the rules say it are the same bytes. The second loop's Smash tell and strike: the same bytes too.
+- `assets-src/body-la1-siege-breaker-ogre/tell-strike-proof.py`: the lead's picture (the tell's still beside the strike's first tick, as the scene's item says it, each over its Ogre at 400 percent). The pictures themselves wait until WORLD 5 or 6 is green on this machine (the lead's word); none is committed yet.
+- MEASURED: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 96 tests passed, 0 failed. NOT run: the whole `npm test`, the build.
+
+### Seen in the stills, not mine to cure (for the lead)
+
+- In this ride the knight stands over the Ogre through the first Overhead Smash, and the Smash's ground mark tints him: his raised club reads poorly in the real level at the wide window.
+- In the second loop he stands at the ring's top and the boss's name and health bar of the screen cover his head and the raised club.
+
+### Not done
+
+- No picture changed; no take made. The proof of the three bodies from the committed replay waits for RIDE T30.
+- FALLBACK stays an open item (whole painted keys moved by code, no layers). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANTS CODES (an attack answers to its card's code; holds main 7fcf9876; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 7:40 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.

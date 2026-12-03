@@ -93,6 +93,19 @@ describe('an attack, from its tell to its recovery', () => {
     expect(last).toBe(hook.tell.starts.length - 1);
   });
 
+  it('reckons the first loop\'s extra tell from the item\'s own ticks (stateSince, until), as the scene says them: the same poses as a caller that says first', () => {
+    const from = 500, whole = T + times.extraTell;
+    for (let k = 0; k <= whole; k++) {
+      const said = bigPoseAt(clips, at({ state: 'tell', until: from + whole, card: 'hook', first: true }), from + k);
+      expect(bigPoseAt(clips, at({ state: 'tell', stateSince: from, until: from + whole, card: 'hook' }), from + k)).toEqual(said);
+    }
+    // a tell of the card's own length carries none
+    for (let k = 0; k <= T; k++) {
+      const plain = bigPoseAt(clips, at({ state: 'tell', until: from + T, card: 'hook' }), from + k);
+      expect(bigPoseAt(clips, at({ state: 'tell', stateSince: from, until: from + T, card: 'hook' }), from + k)).toEqual(plain);
+    }
+  });
+
   it('spends the first loop\'s extra tell in the last key: the keys run on the card\'s own tell', () => {
     const whole = T + times.extraTell;
     expect(times.extraTell).toBeGreaterThan(0);

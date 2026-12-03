@@ -100,8 +100,14 @@ export interface BigMoment {
   readonly until?: number | undefined;
   /** The attack it plays, by a name of `BigAttack.names`. Absent: the first attack. */
   readonly card?: string | undefined;
-  /** True while a tell carries the first loop's extra hold (LR79). */
+  /** True while a tell carries the first loop's extra hold (LR79): a caller that knows it (the dev page) says it. */
   readonly first?: boolean | undefined;
+  /**
+   * The first tick of the state, as the scene's item says it (WorldItem.stateSince). The scene says no `first`:
+   * "Whether a tell is the card's first is the painter's to reckon (`until` less `stateSince` beside the card's
+   * tell)" (src/contracts/world.ts). A tell that runs longer than its card's own carries the extra hold.
+   */
+  readonly stateSince?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
@@ -111,13 +117,14 @@ export interface BigMoment {
 }
 
 export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
-  const more = item as WorldItem & { state?: unknown; until?: unknown; card?: unknown; first?: unknown };
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' ? more.card : undefined,
     first: more.first === true,
+    stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
   };
@@ -179,11 +186,11 @@ export function attackOf(clips: BigClips, card: string | undefined): BigAttack |
   return (card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined) ?? clips.attacks[0];
 }
 
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, first: boolean): BigPose {
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
-    const whole = a.tell.ticks + (first ? clips.times.extraTell : 0);
+    const whole = a.tell.ticks + extra;
     const t = clamp(whole - left, 0, whole);
     const key = keyAt(a.tell, t), load = tellLoad(a.tell, Math.min(t, a.tell.ticks));
     const holdFrom = a.tell.starts[a.tell.starts.length - 1]!;
@@ -222,6 +229,19 @@ function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): B
   return { ...pose, squash: clamp(pose.squash - m.squashShare * RECOIL_SHARE * back, -m.squashShare, m.squashShare), tilt: clamp(pose.tilt - m.tiltRad * RECOIL_SHARE * back, -m.tiltRad, m.tiltRad) };
 }
 
+/**
+ * The ticks of the first loop's extra hold a tell carries (LR79): the whole of it where the caller says `first`;
+ * else what the tell runs longer than its card's own, by the item's `stateSince` and `until`, never more than
+ * the extra hold. PICK (src/contracts/world.ts: "the painter's to reckon"): a tell the rules shift while the body
+ * is held reads as a longer tell, so the keys do not stand still through that hold. To undo: answer 0 here
+ * where `first` is not true.
+ */
+function extraTellOf(clips: BigClips, a: BigAttack, at: BigMoment): number {
+  if (at.first === true) return clips.times.extraTell;
+  if (at.stateSince === undefined || at.until === undefined) return 0;
+  return clamp(at.until - at.stateSince - a.tell.ticks, 0, clips.times.extraTell);
+}
+
 /** The pose of a living body. */
 function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, times = clips.times;
@@ -229,7 +249,7 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   const left = at.until !== undefined ? at.until - now : undefined;
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card);
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, at.first === true), at, now);
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
