@@ -102,8 +102,16 @@ export interface RunnerKit extends RoleKit {
   burstS: number | null;
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
-  /** The longest it can be out of reach in one go; nothing when it is always hittable (LR63). */
-  unreachableMaxS: number;
+  /**
+   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63). Null where the
+   * land's card names no such setting: there the Runner is always hittable.
+   * PICK (boss-cards/LA2-wild-hunt-forest.md l.172 and boss-cards/LA3-rotwood-marsh.md l.173: "unreachable
+   * time is zero (LR63)", with no setting's name, where the other lands' cards write
+   * `<runner>.unreachable_max_s` = 0): a card with no such name gives no time out of reach, and no number
+   * is typed for it. Asked of the data agent by SIGNS A (`hart.unreachable_max_s`); when the names land they
+   * are read as every other land's.
+   */
+  unreachableMaxS: number | null;
   helperCap: number;
   helper: string;
   /** The live seconds of the fight at which the helpers are let loose; null while the data does not name it. */
@@ -118,12 +126,17 @@ export interface RunnerKit extends RoleKit {
 
 const cache = new WeakMap<SimData, Map<number, RunnerKit>>();
 
-/** One of the land's Runner card's own settings, by the end of its name (`<runner>.spill.coins`, LR91). */
-function ofLandCard(data: SimData, land: number, ending: string): number {
+/** One of the land's Runner card's own settings, by the end of its name (`<runner>.spill.coins`, LR91); null when the card names none. */
+function ofLandCardOrNull(data: SimData, land: number, ending: string): number | null {
   const card = (bossCards[`LA${land}`] ?? []).find((c) => c.role === 'Runner');
   const name = card?.settings.find((s) => s.endsWith(ending));
-  if (name === undefined) throw new Error(`the Runner's card of land ${land} names no setting that ends in ${ending}`);
-  return data.number(name);
+  return name === undefined ? null : data.number(name);
+}
+
+function ofLandCard(data: SimData, land: number, ending: string): number {
+  const value = ofLandCardOrNull(data, land, ending);
+  if (value === null) throw new Error(`the Runner's card of land ${land} names no setting that ends in ${ending}`);
+  return value;
 }
 
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
@@ -152,7 +165,7 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     burstEveryS: data.number('runner.burst_every_s'),
     burstS: namedOrNull(data, 'runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: ofLandCard(data, land, '.unreachable_max_s'),
+    unreachableMaxS: ofLandCardOrNull(data, land, '.unreachable_max_s'),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
     helpersAtS: namedOrNull(data, 'runner.helpers_at_s'),
