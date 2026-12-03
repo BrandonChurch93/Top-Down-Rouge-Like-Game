@@ -36,7 +36,7 @@ tests/ui/binders/codex_owed.json.
   for two (the Warden's third) stands on the boxes of a tile of the page composed for one (the lead's ruling
   of 1:37 AM MT: the composed boxes of its kind). MEASURED: on all twelve lord files and all eight lords no
   phase line fails `judge` (the binder test's fit loop), and of the 288 phase tiles so laid none changed its
-  width or height (a scratch print, 7:49 AM MT, not kept: 93 moved down or up with the words over them, as
+  width or height (a scratch print, 7:48 AM MT, not kept: 93 moved down or up with the words over them, as
   the rule of own words moves them).
 - Tests: the holes list is gone (`lacks` removed, no body's page lacks a thing of the data now);
   `codex_bestiary_phases_picked` holds the seven lords' cards by name (21 lines) until the pick is answered;
@@ -45,6 +45,17 @@ tests/ui/binders/codex_owed.json.
 - MEASURED on this tree, 7:45 to 7:47 AM MT: quick list (tests/ui tests/app tests/packs engine-math no-clock)
   100 files passed; 1,255 tests: 1,254 passed, 0 failed, 1 skipped; tsc --noEmit clean; npm run build exit 0,
   dist 2,612 files, 68,603,548 bytes; npm run hostcheck -- --no-build exit 0 (PASS). Whole npm test not run.
+- STILLS RERUN with the kit's pack in the tree (the d8477104 mail's NOT DONE): `node tests/ui/stills/grown3.mjs`
+  on the build of 360a8300, 7:49 to 7:52 AM MT, exit 0, 36 stills in out/work/stills/screens-3/grown/ (ignored,
+  not committed): the same 36 names as at 6:24 AM MT. I LOOKED AT TWO of the 36 (codex_bestiary entry, Siege
+  Sapper, wide at 1; codex_armoury later_reveal, Thunder Bell, sideways phone at 1.5): the kit's parts are
+  painted (panel frames, the seal, the count's plate, the pills, the chips); the pictures of items and bodies
+  are still empty wells and the icons stand-ins. Two things seen, both the rule of a list that scrolls in
+  src/ui/compose.ts (G's; "a face is cut to the box, a word ... shows when its middle is inside"), neither
+  mine to cure: (1) the Bestiary page's lore, grown past the pane's foot, is drawn whole below the pane and
+  over the frame's cut foot (the many-line word in a pane, already with G); (2) on the sideways phone at 1.5
+  the Armoury's chip "Evolved Forms" is cut by the chips' row at its right and its word is drawn whole past
+  the cut. The other 34 stills I did not open.
 - NOT DONE: no still of a lord's page (the door reaches none; the lead's ruling of 6:34 AM MT: wait for the
   save wiring). QUESTION for the lead, with my pick: one new attack a phase (as the plan's Vane line), or
   every card a phase brings? My pick: one, as built; the composed tile holds one line (two in phase III).
