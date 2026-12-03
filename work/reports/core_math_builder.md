@@ -1,5 +1,251 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 5b (the day the data's view moves is not a red day), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main fa0ae7a1. One change since SOUND 5 on T22 (f4f992d6), in `src/sound/pairing.ts` and
+`tests/sound/pairing.test.ts` alone. src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file.
+
+### Why
+
+SOUND 5's test held `src/sound/pairing-ahead.json` to exactly the cues the data's view does not hold. The data's DV16
+(d79eb59 on agent/data-views, mailed 3:28 AM MT) takes 9 of my 53 cues: on the day it is on main, that test of SOUND 5
+would be red through nobody's fault (STATED: read from the test's first line of d4f7597a, not run against DV16).
+
+### What changed
+
+- `pairing.ts`: a cue of the file whose lines the view holds by now is ahead of nothing. `CUES_AHEAD` is the cues of
+  the file the view does not hold yet; `CUES_CAUGHT_UP` is the rest. `cuesOf()` gives the same either way.
+- `pairing.test.ts`: every cue ahead of the view must be in the file with the maker's lines; every line of the file
+  must be the maker's line for that cue (so a line mended by hand is still red); the file is in the maker's order.
+
+### MEASURED on 4f6c9d4a (Dec 3, 3:29 to 3:36 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 230 files passed, 1 skipped, 0 failed;
+  3,125 tests passed, 0 failed, 43 skipped (as SOUND 5 on T22: no test added, one test rewritten).
+- `npm run build`: exit 0. dist/ holds 702 files, 14,900,163 bytes; 0 paths that are not relative; 0 outside addresses.
+- tests/sound in that run: pairing 6, count 12, engine 20, ends 9, session 4, all passed. Printed: 1,356 cues, 53
+  ahead; 353 of today; the two rides as in SOUND 5 on T22 (2,324 events, 29 cues; 2,786 events, 35 cues).
+- The test's own proof, by hand on the file and then put back (`npx vitest run tests/sound/pairing.test.ts`): with a
+  line added that the view holds (A001), 6 passed and it printed `53 ahead of it (1 more of the file the view holds
+  by now)`; with a line of the file mended by hand (B007's key), 2 failed; with a cue ahead taken out (B007), 2 failed.
+- Against DV16 itself, on a scratch merge of 4f6c9d4a and origin/agent/data-views d79eb59 (thrown away after):
+  `npx vitest run tests/sound/pairing.test.ts tests/sound/ends.test.ts tests/sound/count.test.ts`: 3 files, 27 tests
+  passed; printed `1356 cues by the data's view; 44 ahead of it (9 more of the file the view holds by now)`.
+
+### The sound on CONTRACT 3 (not on this branch): where it stands
+
+Written and pushed as `agent/sound-c3-scratch` 83fcd5ac: this branch with origin/agent/contract-3 83b27c6f merged in.
+It is a scratch branch, not a rev: it holds A's unlanded cut and is never to be merged anywhere. When CONTRACT 3 is on
+main I merge main into `agent/sound`, lay the same change of `src/sound/` and `tests/sound/` on it, run the whole
+`npm test` and the build, and mail SOUND 6.
+
+MEASURED on the scratch (3:27 to 3:31 AM MT): `npx tsc --noEmit` exit 0; `npx vitest run tests/sound`: 6 files, 58
+tests passed; `npx vitest run tests/app tests/sim/contract`: 21 files, 304 tests passed. The whole `npm test` and the
+build: NOT run there.
+
+What it holds:
+
+- `triggers.ts`: every trigger that waited on CONTRACT 3 is a trigger of the rules, named by its event. Printed:
+  `SOUND cues 1356; with a trigger of today's rules 1275; waiting 81: only CONTRACT 3 0, only the app 61, only the
+  scene 20`; `loops: 83; ... with an end that waits on CONTRACT 3: 0`.
+- `signals.ts`: the 19 new events and the new fields. attackBeat `body|attack|beat`; enemyBeat `body|beat`; bossBeat
+  `body|moment`; weaponFired `weapon|beat`, and `weaponFired.last` when `last`; statusLaid; riderMoved (`moving`,
+  `stopped`, and the mount's own while moving); riderTurned; riderBumped by what is hit, the ring's wall by the land;
+  propBroken; itemDropped; freezeEnded; auraEnded; lordPhase `card|phase`; lordKilled; bossEscaped; ringFell;
+  `role === 'lord'` on bossWarning and ringLocked; `dread`; `veteran`. ringChanged and landRuleMet fire no cue.
+- A line of the mount's mutations (`slot` -1, `mutation_<line>`) is keyed by the id of the stage the line has
+  reached, from the data's table of the mutations: X007 to X024 (but X022) re-keyed from the stage's plain name.
+- A lord's gate is keyed by the number of the phase it opens (2, 3), read from the row's own words ("Phase I to
+  II"): 16 cues re-keyed from `first` and `second`.
+- A large gem (`size` at the last tier of `gem_tier_breaks`) sounds as P002 and not as P001 too.
+- `enemyHit` with `source: 'enemy'` credits no weapon and carries none; a null `weapon` is taken.
+- `tests/sound/events.ts`: one made event for every name of `SimEvent['type']`, held whole by tsc, not by
+  `EVENT_TYPES`: A may move the 19 names into `EVENT_TYPES` once this is on main. `tests/sound/contract3.test.ts`: 7
+  tests of what the signals tell beyond the event's name.
+- 33 more cues ahead of the data's view (86 in all there): the rows go to the data with SOUND 6, not before, so
+  that no view moves under SOUND 5.
+
+PICKS that SOUND 6 will add (2): `hazardEnded` sounds E066 only when `hit` is false (game-plan/SOUND.md l.453, "that
+missed"); "large" is the last tier of `gem_tier_breaks`, and a merged gem (P002 "large or merged") is told by no
+field of the contract.
+
+## SOUND 5 on T22 (holds fa0ae7a1), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main fa0ae7a1 (T22) merged in at 96a231b7 (a merge, no rebase, no conflict). No line of the
+sound changed since SOUND 5 d4f7597a: this rev is that one on the newer main. src/data/MANIFEST.json not moved by me.
+ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 96a231b7 (Dec 3, 3:16 to 3:23 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 230 files passed, 1 skipped, 0 failed;
+  3,125 tests passed, 0 failed, 43 skipped. (The lead's trial t22: 3,124 passed, 42 skipped. Here: 2 tests more in
+  tests/sound/pairing.test.ts, both passed; and 1 of tests/tools/review.test.ts is skipped in my sparse clone, which
+  holds no kit pieces: its own `it.skipIf(!hasKit)`, l.47.)
+- `npm run build`: exit 0. dist/ holds 702 files, 14,900,163 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run: tests/sound/count.test.ts 12 passed, tests/sound/pairing.test.ts 6 passed, tests/app/core.test.ts 7
+  passed.
+- Its printed lines: `SOUND pairing: 1356 cues by the data's view; 53 ahead of it`; `SOUND cues 1356; with a trigger
+  of today's rules 353; waiting 1003: only CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; `loops: 83;
+  with an end of today's events: 82; with an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the
+  scene: 4`.
+- `SOUND ride the scripted rider, seed 20261202: 2324 events, 29 cues of 353 fired; 4 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1`
+- `SOUND ride the rider who steers every tick, seed 20261202: 2786 events, 35 cues of 353 fired; 5 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1, S018 1`
+  (On d8ad8b5b this rider's run printed 11,525 events and 51 cues. No file of the sound changed between the two: the
+  run itself is another on T22. Why: UNKNOWN, not looked into; the rider is tests/sound/ride.ts on the bed of the sim.)
+
+### NOT DONE
+
+- The sound on CONTRACT 3's real events (the 922 cues that wait): made and held by tsc on a scratch merge of
+  origin/agent/contract-3, not on this branch, because the new event names do not compile on today's main. It
+  follows as SOUND 6 when CONTRACT 3 is on main.
+- As in SOUND 5: the data's view holds 53 cues and 11 triggers less than the sound (rows mailed to the data).
+
+## SOUND 5 (the pairing reads the data's view), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main d8ad8b5b (BATCH 1) merged in at ce00c8d (a merge, no rebase, no conflict). Files of mine
+only (`src/sound/`, `tests/sound/`) and this report. src/data/MANIFEST.json not moved by me (it moved on main, with
+DV15). ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 93f97f12 (Dec 3, 2:56 to 3:04 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 223 files passed, 0 failed; 3,036 tests
+  passed, 0 failed, 34 skipped. (The lead's trial of d8ad8b5b: 3,035 passed, 33 skipped. Here: 2 tests more in
+  tests/sound/pairing.test.ts, both passed; and 1 of tests/tools/review.test.ts is skipped in my sparse clone, which
+  holds no kit pieces: its own `it.skipIf(!hasKit)`, l.47.)
+- `npm run build`: exit 0. dist/ holds 702 files, 14,894,357 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run, tests/sound: 5 files, 51 tests passed (pairing 6, engine 20, count 12, ends 9, session 4);
+  tests/app/core.test.ts 7 passed.
+- Its printed lines: `SOUND pairing: 1356 cues by the data's view; 53 ahead of it`; `SOUND cues 1356; with a trigger
+  of today's rules 353; waiting 1003: only CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; `loops: 83;
+  with an end of today's events: 82; with an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the
+  scene: 4`. The rides of LA1.1 are in the list below as the run printed them.
+- `SOUND ride the scripted rider, seed 20261202: 2324 events, 29 cues of 353 fired; 4 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1`
+- `SOUND ride the rider who steers every tick, seed 20261202: 11525 events, 51 cues of 353 fired; 5 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 2, S018 2`
+- UNKNOWN: the browser. Nothing of this rev was run in a browser.
+
+### 1. What changed
+
+- `src/sound/pairing.ts` takes its lines from the data's view: `soundTriggers.cues` of src/data/index
+  (src/data/sound-triggers.json, DV15), in the data's cue order. `src/sound/pairing.json` (1,356 lines) is gone.
+- The view was made from SOUND a1c7ecac, before SOUND 2, 3 and 4. Where the sound's maker
+  (`tests/sound/gen/pairing-gen.ts`) gives a cue other lines than the view, the cue is "ahead": its lines stand in
+  `src/sound/pairing-ahead.json` and the pairing lays them over the view. The file is made by the test, never by
+  hand, and holds only the difference: it empties as the data's view takes the rows.
+- MEASURED (the test's printed line): 1,356 cues by the data's view; 53 ahead of it. The 53: the 44 of SOUND 4
+  (its table, below) and 9 of SOUND 2 and 3: S001 to S008 (the land's track comes back when a boss falls and the
+  level goes on: `levelGoesOn.land`) and S027 (the title's music on the main screen too).
+- Triggers the sound names and the view does not (11): levelGoesOn.land, lastGone.body, lastGone.form,
+  weaponLaidDown, bossEscaped, bossWarning.lord, ringLocked.lord, hazardEnded.owner, weaponFired.last, ringFell,
+  scene.propOutOfView. Eight of them only end loops; the view holds no ends (`src/sound/ends.json` stays the
+  sound's, made by its own maker). Triggers of the view the sound no longer names (4): runnerBeat, runnerEscaped,
+  lordWarning, lordRingLocked (SOUND 4 moved them onto the names of the asks).
+- `tests/sound/pairing.test.ts` (6 tests): the file of the cues ahead is what the maker makes; the pairing is the
+  maker's, line for line, and a cue that is not ahead is the view's, line for line; `ANY` and `KEY_JOIN` are the
+  view's `SOUND_KEY_ANY` and `SOUND_KEY_JOIN`.
+- Nothing that calls `cuesOf()`, `CUE_IDS`, `CUES_OF_TODAY` changed: the counts are those of SOUND 4.
+- The scene's test of the 20 cues is laid (F, 2:50 AM MT: tests/scenes/level/prop-sounds.test.ts on agent/scene
+  04e1d05c; STATED by F's mail, not run by me on its branch).
+
+### 2. PICKS
+
+None new (28 in all).
+
+### 3. NOT DONE
+
+- The data's view does not hold the 53 cues' rows nor the 11 triggers: the rows were mailed to the data (2:06 and
+  2:43 AM MT). Until it does, the pairing is the view and the file of the cues ahead.
+- `src/sound/triggers.ts` keeps the sound's own list of triggers (names, sources, the form of the key); it does not
+  read `soundTriggers.triggers` yet, since the view lacks 11 names the ends need.
+- `src/sound/signals.ts` tells none of the CONTRACT 3 triggers: `origin/agent/contract-3` is not on origin
+  (MEASURED: git fetch + branch -r, 2:56 AM MT).
+- The app does not hand the scene's signals to the sound (F asked the lead); nothing of `src/app/` is mine.
+- The browser: UNKNOWN.
+
+## SOUND 4 (the stand-in names onto the names of the asks, rev 18 and 19), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, on main d3960359. Files of mine only (`src/sound/`, `tests/sound/`) and this report.
+src/data/MANIFEST.json not moved. ElevenLabs: 0 calls; no sound file. `origin/agent/contract-3` did not exist when
+this rev was made (MEASURED: `git fetch origin; git branch -r`, 2:34 AM MT: only agent/contract and agent/contract-2),
+so the names are those of work/CONTRACT-3-ASKS.md rev 18 (read whole, STATED) and the mapper's mail of rev 19
+(STATED, 2:41 AM MT), not those of a cut. Nothing of `src/sound/signals.ts` changed: every re-keyed trigger still
+waits (source `contract3`); none is told from an event yet.
+
+### MEASURED on 8fb2b37a (Dec 3, 2:35 to 2:42 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 193 files passed, 0 failed; 2,660 tests
+  passed, 0 failed, 35 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 14,655,330 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run, tests/sound: 5 files, 49 tests passed (pairing 4, engine 20, count 12, ends 9, session 4).
+- Its printed lines, the same as SOUND 3's: `SOUND cues 1356; with a trigger of today's rules 353; waiting 1003: only
+  CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; the scripted rider of LA1.1, seed 20261202: 2,324
+  events, 29 cues of 353, 4 loops started and ended, none left sounding; the rider who steers every tick: 11,525
+  events, 51 cues, 5 loops started and ended, none left sounding; `loops: 83; with an end of today's events: 82; with
+  an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the scene: 4`; `lines of app: 78; cues only app
+  fires: 61`; `lines of scene: 24; cues only scene fires: 20`.
+- `git diff 309e551c 8fb2b37a` over pairing.json and ends.json, counted by a script: 44 cues of the pairing changed, 3
+  ends changed, 1,356 cues in the list.
+- UNKNOWN: the browser. Nothing of this rev was run in a browser.
+
+### 1. What changed: 44 cues of the pairing, 3 ends, the names of 6 triggers
+
+The list stays at 1,356 cues, 353 with a trigger of today's rules, 1,003 waiting (922 CONTRACT 3, 61 app, 20 scene):
+every change is in a key or a name of a trigger that waits on CONTRACT 3.
+
+| Was (SOUND 3) | Is (SOUND 4) | By | Cues |
+| --- | --- | --- | --- |
+| `runnerBeat <moment>` | `bossBeat *\|<moment>` | rev 18, V4 folded into V3 (`coins`, `gate`, `lastSeconds`, `sprint`) | B007, B008, B430, B439, U004 |
+| `runnerEscaped <card>` | `bossEscaped <card>` | rev 18, B5 | B060, B336, B407, U005 |
+| `lordWarning <card>` | `bossWarning.lord <card>` (told from `bossWarning` when the fight's `role` is `lord`) | rev 18, B7 | D008, D025, D042, D060, D080, D101, D121, D142 |
+| `lordRingLocked <card>` | `ringLocked.lord <card>` (the same, from `ringLocked`) | rev 18, B7 | S020, S021 |
+| `enemyBeat <lord's body>\|step` | `bossBeat <lord's body>\|step` | rev 19, ask 5s (L1 and L2 asked; silence by the cut is keep) | D009, D026, D043, D061, D081, D102, D122, D143 |
+| `attackBeat <body>\|<attack>\|other` | `bossBeat <body>\|pivot`, `bossBeat <body>\|rimRises` | rev 18, V3: L1's and L2's own names | D078, D090 |
+| `attackBeat ...\|Geometric Formation\|other` | `...\|tell` | PICK, below | E096 |
+| `enemyBeat <body>\|<the row's words run together>` | `enemyBeat <body>\|copyStep`, `staffBroken` (rev 18, V2); `glyph`, `snag`, `cadence` (rev 19, ask 5t, D2 asked) | V2 | L078, L079; L075, L076, L080 |
+| `weaponFired <weapon>\|loop` | `weaponFired <weapon>\|fire` | rev 19, W3: `loop` is gone from the closed list | W022, W051, W058 |
+| `statusLaid Bleed` (and five more) | `statusLaid bleed` (the contract's lower case) | rev 18, W4 | W065, W066, W067, W068, W069, W071 |
+| end `bossBeatEnded <body>\|<cue>` | end `hazardEnded.owner <body>\|<cue>` (told from `hazardEnded` when it carries `body`) | rev 18, V7 | B314, B358, B368 |
+
+- Triggers gone from `src/sound/triggers.ts`: `runnerBeat`, `runnerEscaped`, `lordWarning`, `lordRingLocked`,
+  `bossBeatEnded`. New: `bossEscaped`, `bossWarning.lord`, `ringLocked.lord`, `hazardEnded.owner`.
+- Kept as they were: `weaponFired.last` (rev 18, V8: `last` on the beat `end`), `ringFell` (V9), `lordKilled` (B4),
+  `lordPhase` with the keys `first` and `second` (B3: the mapper reads `phase` as a number, 2 at the first gate and 3
+  at the second, STATED by two mails and not by a cut; I re-key only when A's cut shows it), `weaponFired`'s `second`
+  (W018) and `burn` (W048; rev 19, ask 5r, C asked).
+- After the change no cue of the list holds the beat `other`: MEASURED by a count over pairing.json and ends.json
+  (attackBeat: tell 446, strike 480, recovery 9, lock 2, end 7; enemyBeat: 11 beats, all of rev 18 V2 or rev 19;
+  weaponFired: 19 beats, all of rev 19 W3).
+- The three ends of B314, B358 and B368 still hold the cue's own id where `hazardEnded.attack` will stand: the plan's
+  rows name the thing ("ground effect that stays", "release or travel of Loose Drum"), not the attack's id. A
+  stand-in until the boss's owner names the attack; it is one table of `tests/sound/gen/ends-gen.ts` (`LASTING`).
+- D061 (the Pharaoh's march, "for as long as the Pharaoh lives", SOUND.md l.1345) now starts by `bossBeat` and keeps
+  its ends: `lordKilled *`, the body's last one gone, the run's end.
+- A thing of the making, not of the game: `src/sound/ends.ts` reads ends.json as the ends test loads, so a renamed
+  trigger cannot be written by `SOUND_ENDS_WRITE=1` alone; the test's head says how (a test of one line).
+
+### 2. PICKS of this rev (2; the 26 before stand: 28 in all)
+
+1. E096, the march of Geometric Formation, starts at the file's beat `tell` (`tests/sound/gen/pairing-gen.ts`,
+   `BEAT_BY_HAND`; game-plan/ENEMIES-behaviours.md l.797, "Neutral file bracket"; SOUND.md's row E096 names no beat).
+   Easiest to undo: one row of one table.
+2. U004 ("When the 30 s clock runs out and the Runner turns for the far gate") sounds at the Runner's moment `gate`,
+   the same moment as B439 ("the escape bar fills and the gate opens") (`tests/sound/gen/pairing-gen.ts`, BY_HAND;
+   game-plan/SOUND.md rows U004 and B439). The Runner's owner (J2) was not asked by the mapper; if it names a
+   moment of its own for the clock's end, it is one key.
+
+### 3. NOT DONE
+
+- `src/sound/signals.ts` tells none of the CONTRACT 3 triggers: the cut is not on origin. When A pushes
+  `agent/contract-3` I read its events.ts and move each trigger it carries from `contract3` to `rules`.
+- `src/sound/pairing.ts` on the data's view (`soundTriggers` of src/data/index, DV15): waits on BATCH 1 LANDED. The
+  data's view was made from a1c7eca and lacks the changes of SOUND 2, 3 and 4; the rows are mailed to the data.
+- The two tests of the 81 cues (`unsent('app', sent)`, `unsent('scene', sent)`) are G's and F's to lay.
+- The browser: UNKNOWN. Nothing played; no engine that plays.
+
+### 4. QUESTIONS
+
+None new. Open with the manager: S020 and S021 both start at the Dawn Archon's ring (pick: count as listed; S021
+alone sounds when the engine plays).
+
 ## SOUND 3 (what ends each of the 83 loops), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, main d3960359 (T21) merged in at 5b4d97f (a merge, no rebase, no conflict). Files of mine
