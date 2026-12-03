@@ -281,6 +281,31 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     expect(snares(fx).length).toBe(count(r) - 1);
   });
 
+  // The two fixed cases of the fight, without a ride (the lead's word of Dec 3, 2026, 3:29 AM MT): the real
+  // ride's knight rides onto the boss, and what his jaws bite there turns with the ride.
+  for (const size of ['enemy_giant_hurt_radius_L', 'enemy_boss_hurt_radius_L'] as const) {
+    it(`a boss that stands on a jaw is bitten by every bite of it, each the row's hit (${size})`, () => {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const at = jaw(fx, 0);
+      const boss = still(fx, at.x, at.y, 'boss');
+      boss.hurtRadius = settingNumber(size);
+      run(fx, fx.ctx.ticks(cooldown(r)));
+      const mine = blows(fx).filter((h) => h.enemyId === boss.id);
+      expect(mine.map((h) => h.amount)).toEqual(Array.from({ length: bites }, () => damage(r)));
+    });
+
+    it(`a boss the knight stands on is struck by no jaw: the ring lies round it (${size})`, () => {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const boss = still(fx, 0, 0, 'boss');
+      boss.hurtRadius = settingNumber(size);
+      // Why: from the knight's place every jaw is the ring's radius away, further than the trigger's reach
+      // and the boss's hurt circle together (BALANCE-weapons.md l.134, l.618).
+      expect(planWord('w_snares_ring_L_evolved')).toBeGreaterThan(trigger + boss.hurtRadius);
+      run(fx, fx.ctx.ticks(cooldown(r)) + fx.ctx.ticks(cooldown(r)));
+      expect(blows(fx)).toEqual([]);
+    });
+  }
+
   /** The body's owner carries a push out in its next move: here the test does, before each tick's fire. */
   const carry = (fx: Fixture) => {
     for (const e of fx.state.enemies) {

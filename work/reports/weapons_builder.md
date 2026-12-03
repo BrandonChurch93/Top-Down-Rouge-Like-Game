@@ -2,6 +2,33 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 2 (Dec 3, 2026, 3:34 AM MT): the loosened test put back, two fixed cases added
+
+The rev is the commit that adds this section. Its code and tests are those of 49bd35d9 (the section below) with two files of tests changed. The whole `npm test` and the build were run on this commit itself after it was made, so their numbers are in the mail WEAPONS 2 and not here (a report cannot hold the measure of its own commit).
+
+What changed since 49bd35d9 (the lead's word of 3:29 AM MT: no test is weakened):
+- tests/sim/weapons/iron_snares.real.test.ts is again the file of 1bee5b9, byte for byte (MEASURED: `git diff 1bee5b9 HEAD -- tests/sim/weapons/iron_snares.real.test.ts` prints nothing): the evolved ride asks damage inside the fight again.
+- tests/sim/weapons/iron_snares.test.ts, four tests added (two cases, each at the giant's and the boss's hurt radius of the data), no ride in them:
+  - a boss that stands on a jaw is bitten by every bite of it, each the row's hit;
+  - a boss the knight stands on is struck by no jaw, and why: the ring's radius is more than the trigger's reach and the boss's hurt circle together.
+- No file of src/ changed.
+
+Why the fight's damage of the evolved ride moved (MEASURED by a trace of the same ride on three trees, a test file of my own that is not committed; `B` lines are the giant's attack, phase and step, `HIT` lines the Snares' hits in the fight):
+- What it is: the Giant Boar Raider's own helpers. The loop of the giant is hook, hook, Warcry Rally; the cry calls the helpers; two of them walk onto a jaw and are bitten once each (10.8 and 10.8).
+- On fa0ae7a1 (49bd35d9): the cry's tell at +370 ticks of the fight, its strike at +436, the two bites at +564 and +578 of the 600 ticks the ride goes on.
+- On d8ad8b5b with the pull over its time (ef2a1630): no `warcry` in the whole trace. The first hook struck at +114; at step 1 the hook went from `approach` (+220) to `rest` (+310) with no tell and no strike; at the loop's last step the attack reads `hook` in the phase `opening` (+406), again with no tell; no helper was called and the Snares dealt 0.0. The knight stood on the giant's body, 0.35 L from its centre, from +240 to the end.
+- On d8ad8b5b with the pull asked whole (1bee5b9): the knight was moved about the giant (0.24 to 0.96 L from its centre), helpers stood on the field by +480, and the bites came at +531 and +580.
+- What in t22 changed it: with the knight standing on the giant's body, the giant of d8ad8b5b played neither its second hook nor its cry; the giant of fa0ae7a1 plays both (tell at +220 and strike at +286 of the second hook, then the cry). src/sim/rider and src/sim/boss are the only folders of src/ that differ between the two mains (MEASURED by `git diff --stat d8ad8b5b fa0ae7a1 -- src`). The cry gives way to the plain attack when the way-out check finds the rider no place clear of it (src/sim/boss/index.ts l.1010, LR29), so my reading is the rider's side of the way-out check over a body (addendum 008, rules 3 and 4): STATED from the two traces, not proved rule by rule; which rule let the second hook strike is UNKNOWN. The rides also part long before the fight (equal at tick 3600, different at 5400).
+- So the test hangs on no random luck (the same tree gives the same ride), and it does hang on the ride: on the cry being played, and on a helper reaching a jaw in the last 36 ticks of the 600. The two fixed cases above ask the same damage of a fixture.
+
+MANAGER (a finding, not tuned): the Maw of the Pit and a boss the knight stands against.
+- The plan: the Maw's four jaws lie "at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing" (game-plan/BALANCE-weapons.md l.134; l.635 "four snares in a ring at 2.2 L"); a foe springs a jaw when its hurt circle touches the trigger circle, `w_snares_trigger_radius_L` = 0.4 (l.618); a giant's and a boss's hurt radius is 0.80 L (game-plan/BALANCE-feel.md l.498, l.500); a boss enters at least 4 L from the knight (game-plan/ENEMIES-bosses.md l.79).
+- What follows (computed from those numbers, and held by the new fixed case): a jaw springs on a boss only when the boss's centre is within 1.2 L of the jaw, so not while the knight is nearer than 1.0 L to the boss's centre, and not on a boss that stands straight ahead of, behind or beside him at any distance (the nearest jaw is then 1.56 L from the boss's centre). It does bite a boss that stands 1.0 to 3.4 L from the knight within about 33 deg of one of the four diagonals.
+- MEASURED in the real loop: to the boss 0.0 in all three evolved rides (the ride's knight rides straight onto the boss). The ranks' line behind the knight does strike it (rank 1 ride: to the boss 62.1 on fa0ae7a1).
+- My pick: leave the rule as the plan has it. The jaws are a ring for what closes on the knight; the pull does not move a boss; a player bites a boss by holding it on a diagonal at the ring's distance. If the manager wants the Maw to strike a boss the knight stands against, that is a change of the plan's line 134 (the ring's radius or its place), not of my code.
+
+Standing from the section below, unchanged: the PICK marks (79 in 24 files), fault 13 (Halo for a line's own kill: the lead's word of 3:29 AM MT, my pick stands), fault 14, and NOT DONE (all of CONTRACT 3: on origin/agent/contract-3 83b27c6f by A's mail of 3:26 AM MT, not on main; H13 there: when burn.test.ts l.47 and mutation.test.ts l.98 take a null weapon, tell A).
+
 ## WEAPONS on T22 (Dec 3, 2026, 3:28 AM MT): holds main fa0ae7a1 and the helper's 035c7207
 
 The rev is the commit that adds this section; the code and the tests are those of 430c8666 (on which all below was run) but for one comment of a test that came with the helper's 035c7207. src/data/MANIFEST.json is not moved by me (it is main's: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json work/PICKS.md src/sim/contract package.json` prints nothing, MEASURED).
