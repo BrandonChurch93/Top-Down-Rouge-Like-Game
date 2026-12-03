@@ -1,0 +1,208 @@
+// The shared code of `replay`, `determinism` and `playproof`: one adapter onto the rules (src/sim/), and the
+// playing and checking of a replay file under Node (machine check M4, kit/07-QUALITY-BAR.md).
+//
+// The adapter. The loop of the rules is src/sim/loop/ (agent A's). While that folder is not on the branch, the
+// stand-in tests/capture/standin-loop.ts is loaded in its place and every result says so (`standIn: true`).
+// Nothing else in the three tools knows which of the two it runs on.
+//
+// No number of the game is typed here: the picture rates are read from game-plan/STORES.md, section 4, the
+// step rate and the clamp from the data through the loop's own frameRules().
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { at } from '../lib.mjs';
+import { openTs } from '../load-ts.mjs';
+
+export const REAL_LOOP = 'src/sim/loop/index.ts';
+export const STAND_IN_LOOP = 'tests/capture/standin-loop.ts';
+export const REPLAY_DIR = 'replays';
+
+/**
+ * Opens the rules. Gives the contract (`sim`: buildModules, buildData, hashState, the refusals), the loop
+ * (`loop`: createSim, frame, frameRules, refuseReplay), whether the loop is the stand-in, and close().
+ */
+export async function openRules() {
+  const ts = await openTs();
+  try {
+    const standIn = !existsSync(at(REAL_LOOP));
+    const sim = await ts.load('src/sim/index.ts');
+    const loop = await ts.load(standIn ? STAND_IN_LOOP : REAL_LOOP);
+    for (const call of ['createSim', 'frame', 'frameRules', 'refuseReplay']) {
+      if (typeof loop[call] !== 'function') throw new Error(`The loop (${standIn ? STAND_IN_LOOP : REAL_LOOP}) has no ${call}().`);
+    }
+    return { sim, loop, standIn, loopFile: standIn ? STAND_IN_LOOP : REAL_LOOP, data: sim.buildData(), close: () => ts.close() };
+  } catch (e) {
+    await ts.close();
+    throw e;
+  }
+}
+
+/**
+ * The picture rates a run must end the same at: game-plan/STORES.md, section 4, the line of the checklist
+ * that says the simulation "plays right at ... pictures a second". Read from the plan as it stands, with the
+ * line it came from. PICK: the plan gives these rates in a sentence and in no table or setting, and the task
+ * of capture (the lead's mail of Dec 2, 2026) says to read them from that section by script.
+ */
+export function pictureRates(file = 'game-plan/STORES.md') {
+  const lines = readFileSync(at(file), 'utf8').split('\n');
+  const start = lines.findIndex((l) => /^## 4\. /.test(l));
+  if (start < 0) throw new Error(`${file} has no section 4.`);
+  let end = lines.findIndex((l, i) => i > start && /^## /.test(l));
+  if (end < 0) end = lines.length;
+  for (let i = start; i < end; i++) {
+    const m = lines[i].match(/plays right at ((?:\d+(?:, | and ))+\d+) pictures a second/);
+    if (!m) continue;
+    const rates = m[1].split(/, | and /).map(Number);
+    if (rates.some((r) => !Number.isInteger(r) || r <= 0)) throw new Error(`${file}:${i + 1} names a picture rate that is no whole number above 0: ${m[1]}`);
+    return { rates, file, line: i + 1, words: m[0] };
+  }
+  throw new Error(`${file}, section 4 (lines ${start + 1} to ${end}), has no line "plays right at ... pictures a second". The picture rates are not guessed.`);
+}
+
+/** A replay file read from disk. A name with no folder is looked for under replays/. */
+export function readReplay(path) {
+  const tried = [path, `${REPLAY_DIR}/${path}`, `${REPLAY_DIR}/${path}.json`].map((p) => at(p));
+  const file = tried.find((p) => existsSync(p));
+  if (!file) throw new Error(`There is no replay file "${path}" (looked for ${tried.join(', ')}).`);
+  let replay;
+  try {
+    replay = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new Error(`${file} is no JSON: ${e.message}`);
+  }
+  if (replay === null || typeof replay !== 'object' || Array.isArray(replay)) throw new Error(`${file} holds no replay: its top is no object.`);
+  return { path: file, replay };
+}
+
+/** The committed replays: replays/*.json, in name order. */
+export function committedReplays() {
+  if (!existsSync(at(REPLAY_DIR))) return [];
+  return readdirSync(at(REPLAY_DIR)).filter((n) => n.endsWith('.json')).sort().map((n) => `${REPLAY_DIR}/${n}`);
+}
+
+/** The shape of a replay file, checked before a step is played. Gives the faults in words; none is an empty list. */
+export function replayFaults(file) {
+  const faults = [];
+  if (!Number.isInteger(file.seed)) faults.push('`seed` is no whole number');
+  if (typeof file.dataHash !== 'string') faults.push('`dataHash` is no text');
+  if (file.start === null || typeof file.start !== 'object') faults.push('`start` is missing');
+  if (typeof file.capRow !== 'string') faults.push('`capRow` is no text');
+  if (!Array.isArray(file.inputs)) faults.push('`inputs` is no list');
+  if (!Number.isInteger(file.steps) || file.steps < 0) faults.push('`steps` is no whole number of zero or more');
+  if (!Array.isArray(file.checkpoints)) faults.push('`checkpoints` is no list');
+  if (faults.length === 0) {
+    let last = 0;
+    for (const input of file.inputs) {
+      if (!Number.isInteger(input.tick) || input.tick < last || input.tick >= file.steps) {
+        faults.push(`an input (${input.type}) at tick ${input.tick} is out of order or beyond the file's ${file.steps} steps`);
+        break;
+      }
+      last = input.tick;
+    }
+  }
+  return faults;
+}
+
+function inputsByTick(file) {
+  const byTick = new Map();
+  for (const input of file.inputs) {
+    const { tick, ...body } = input;
+    const list = byTick.get(tick);
+    if (list) list.push(body);
+    else byTick.set(tick, [body]);
+  }
+  return byTick;
+}
+
+/**
+ * Plays a replay file from its start to its last step. Without `fps`: one step after another. With `fps`:
+ * as a page drawing that many pictures a second would, each picture's length given to the loop's accumulator,
+ * which says how many steps it runs. Refuses by name (ReplayFormatError, ReplayDataSetError) before a step.
+ */
+export function playFile(rules, file, { fps = null } = {}) {
+  const { sim, loop, data } = rules;
+  // The format first: a file of another format may not even hold the other fields.
+  loop.refuseReplay(file, data);
+  const faults = replayFaults(file);
+  if (faults.length) throw new Error(`This replay is not played: ${faults.join('; ')}.`);
+  const inputs = inputsByTick(file);
+  const run = loop.createSim(file.start, file.seed, file.capRow, sim.buildModules(), { data, buildCommit: file.buildCommit ?? '' });
+  let played = 0;
+  let frames = 0;
+  let mostStepsInAFrame = 0;
+  const one = () => {
+    run.step(inputs.get(played) ?? []);
+    played += 1;
+  };
+  if (fps === null) {
+    while (played < file.steps) one();
+  } else {
+    if (!(fps > 0)) throw new Error(`A picture rate is above 0, got ${fps}.`);
+    const frameRules = loop.frameRules(data, null);
+    let carry = 0;
+    while (played < file.steps) {
+      const f = loop.frame(carry, 1 / fps, frameRules);
+      carry = f.carry;
+      frames += 1;
+      mostStepsInAFrame = Math.max(mostStepsInAFrame, f.ticks);
+      for (let i = 0; i < f.ticks && played < file.steps; i++) one();
+    }
+  }
+  const state = run.state;
+  return {
+    fps,
+    frames,
+    mostStepsInAFrame,
+    steps: played,
+    tick: state.clock.tick,
+    hash: run.hash(),
+    checkpoints: state.log.checkpoints.map((c) => ({ ...c })),
+    end: state.run.end === null ? null : { ...state.run.end },
+  };
+}
+
+const sameCheckpoint = (a, b) => a.gateTick === b.gateTick && a.tick === b.tick && a.why === b.why && a.hash === b.hash;
+const END_FIELDS = ['route', 'tick', 'bankedGold', 'runLevel', 'kills'];
+export function sameEnd(a, b) {
+  if (a === null || a === undefined || b === null || b === undefined) return (a ?? null) === (b ?? null);
+  return END_FIELDS.every((k) => a[k] === b[k]);
+}
+
+/** Compares a play with what a file (or another play) recorded: every checkpoint in order, their count, and the end. */
+export function comparePlay(played, recorded) {
+  let matched = 0;
+  const want = recorded.checkpoints;
+  const got = played.checkpoints;
+  while (matched < want.length && matched < got.length && sameCheckpoint(want[matched], got[matched])) matched += 1;
+  const whole = matched === want.length && matched === got.length;
+  const endEqual = sameEnd(played.end, recorded.end);
+  return {
+    equal: whole && endEqual,
+    checkpoints: want.length,
+    matched,
+    difference: whole ? null : { index: matched, recorded: want[matched] ?? null, played: got[matched] ?? null },
+    endEqual,
+  };
+}
+
+/** Plays a file and compares the play with the file. `{ equal, checkpoints, matched, difference, endEqual, play }`. */
+export function checkFile(rules, file, options = {}) {
+  const play = playFile(rules, file, options);
+  return { ...comparePlay(play, file), play };
+}
+
+/** One line of words for a difference. */
+export function differenceWords(check) {
+  if (check.equal) return '';
+  const parts = [];
+  if (check.difference) {
+    const { index, recorded, played } = check.difference;
+    const say = (c) => (c ? `${c.why} at step ${c.gateTick} (world tick ${c.tick}) hash ${c.hash}` : 'none');
+    parts.push(`checkpoint ${index + 1} of ${check.checkpoints}: recorded ${say(recorded)}, played ${say(played)}`);
+  }
+  if (!check.endEqual) parts.push(`the end differs: played ${JSON.stringify(check.play?.end ?? null)}`);
+  return parts.join('; ');
+}
+
+/** The refusals by name: true for an error that is one of the contract's two. */
+export function isRefusal(error) {
+  return error instanceof Error && (error.name === 'ReplayDataSetError' || error.name === 'ReplayFormatError');
+}
