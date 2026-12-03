@@ -4,7 +4,7 @@
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
 import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
-import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
+import { RIDER_PASSING, addEnemy, makeFixture, solidGap, stubModules } from '../../../src/sim/contract/index';
 import type { AnyShape, DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
@@ -96,6 +96,14 @@ export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): B
       },
       drop() {
         calls.fieldDrops += 1;
+      },
+      // The contract's S1 as the field keeps it, where the stub notes nobody: a knight who overlaps a barrier
+      // laid to be passed until clear passes it (Barrier.passing holds RIDER_PASSING). See `fieldStep`.
+      raise(state, ctx, ask) {
+        const id = stubs.field.raise!(state, ctx, ask);
+        const laid = (state.field.barriers ?? []).find((b) => b.id === id);
+        if (laid && ask.passUntilClear && solidGap(laid.shape, state.rider.pos.x, state.rider.pos.y, ctx.data.number('rider_body_radius_L')) < 0) laid.passing = [RIDER_PASSING];
+        return id;
       },
     },
     chests: {
@@ -207,10 +215,27 @@ export function own(f: BossFixture): BossOwn {
   return bossOwn(f.state.boss!);
 }
 
-/** One world tick as the boss sees it: the clock moves on and step 6 calls boss.move. */
+/** One world tick as the boss sees it: the clock moves on, step 6 calls boss.move and the field ends its barriers. */
 export function tick(f: BossFixture): void {
   f.state.clock.tick += 1;
   boss.move(f.state, f.ctx);
+  fieldStep(f);
+}
+
+/**
+ * The field's share of a barrier's life, which the stub leaves out (the contract's S1, types.ts, Barrier):
+ * "the field takes it off in step 15 of the first tick at or past" its `until`, and a knight who passes it
+ * passes it "until he is once clear of it". A stand-in of the fixture for the field's own step.
+ */
+export function fieldStep(f: BossFixture): void {
+  const barriers = f.state.field.barriers;
+  if (!barriers || barriers.length === 0) return;
+  const knight = f.state.rider.pos;
+  const body = f.data.number('rider_body_radius_L');
+  for (const b of barriers) {
+    if (b.passing?.includes(RIDER_PASSING) && solidGap(b.shape, knight.x, knight.y, body) >= 0) b.passing = b.passing.filter((who) => who !== RIDER_PASSING);
+  }
+  f.state.field.barriers = barriers.filter((b) => f.state.clock.tick < b.until);
 }
 
 export function ticks(f: BossFixture, n: number): void {

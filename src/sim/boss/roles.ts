@@ -9,6 +9,7 @@ import { bombardier } from './bombardier';
 import type { BreakerSignature } from './breaker';
 import { wrongFoot } from './breaker-la1';
 import { crossedGraft } from './breaker-la2';
+import { bellsideSinkhole } from './breaker-la3';
 import { marksman } from './marksman';
 import type { Frame, Role, RoleName } from './role';
 import { runner } from './runner';
@@ -34,5 +35,5 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
  * itself and asks these at its seams. A land not listed plays the plain kit.
  */
 export function breakerSigns(): BreakerSignature[] {
-  return [wrongFoot(), crossedGraft()];
+  return [wrongFoot(), crossedGraft(), bellsideSinkhole()];
 }

@@ -7,7 +7,7 @@
 //
 // A signature keeps its state under its own key of fight.own, plain data, and reads its numbers by name.
 // No number of the game is typed here.
-import type { BossFight, Ctx, Enemy, State } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Hazard, State } from '../contract/index';
 import type { Signature } from './role';
 
 /** What the frame tells a signature of the moment it asks at. */
@@ -24,6 +24,21 @@ export interface BreakerSeams {
   begin?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** A tell of the kit starts, its aim locked. */
   told?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /** The mark of a kit attack is laid: its tell begins on this tick (for a Twin Charge: each run's own). */
+  locked?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, mark: Hazard): void;
+  /**
+   * The strike of a kit attack is over and its recovery begins on this tick (not where a Wall Stun takes
+   * the recovery's place, and not between the two runs of a Twin Charge).
+   */
+  struck?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): void;
+  /**
+   * Asked on every tick of an attack's recovery, open or not, before anything else of that tick. An answer
+   * makes that recovery so many seconds long in all, counted from its first tick, and an open one stays
+   * open that long; an answer no longer than the recovery already is changes nothing. Null: nothing happens.
+   */
+  recovering?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): { totalS: number } | null;
+  /** The fight is over, by the boss's death: what the signature laid on the field leaves with it. */
+  over?(state: State, ctx: Ctx, fight: BossFight): void;
   /**
    * Asked on every tick the Breaker rests and on every tick of a recovery that is not open, before it moves
    * on that tick. An answer opens it for so many seconds with the opening bonus, in place of the rest: the

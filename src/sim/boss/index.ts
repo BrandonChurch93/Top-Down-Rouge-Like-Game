@@ -15,7 +15,7 @@ import type { AttackTimes, BossKind, Kit } from './kit';
 import { isPart } from './role';
 import type { Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
-import type { BreakerSignature } from './breaker';
+import type { BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
@@ -96,6 +96,8 @@ export type BossOwn = {
    */
   since: Tick;
   shown: string;
+  /** The ticks a signature added to the recovery of the attack now playing (BreakerSeams.recovering); 0 with none. */
+  longer: number;
   /**
    * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
    * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
@@ -1197,6 +1199,8 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   own.hazard = hazard.id;
   own.phase = 'tell';
   own.until = liveAt;
+  own.longer = 0;
+  if (own.kind === 'breaker') signOf(state)?.seams.locked?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
 }
 
 /**
@@ -1562,6 +1566,28 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
   setOpen(state, ctx, fight, true, own.until);
 }
 
+/** What the frame tells a signature of the moment it asks at (breaker.ts, BreakerNow). */
+function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
+  return { attack: own.attack, extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0 };
+}
+
+/**
+ * An attack's recovery, tick by tick: the land's signature may make it longer (breaker.ts,
+ * BreakerSeams.recovering; land 3: Bellside Sinkhole, breaker-la3.ts). The recovery ends so many seconds
+ * after its first tick, and an open one is open till then.
+ */
+function recovers(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const own = bossOwn(fight);
+  if (own.attack === '') return;
+  const got = signOf(state)?.seams.recovering?.(state, ctx, fight, boss, nowOf(state, ctx, own)) ?? null;
+  if (got === null) return;
+  const more = ctx.ticks(got.totalS) - ctx.ticks(attackOf(kitFor(state, ctx), own.attack).recoveryS) - own.longer;
+  if (more <= 0) return;
+  own.until += more;
+  own.longer += more;
+  if (fight.open) fight.openUntil = own.until;
+}
+
 /**
  * The recovery of an attack is over: the land's signature may hold the loop for a beat of its own
  * (breaker.ts, BreakerSeams.after; land 2: Crossed Graft, breaker-la2.ts). Gives true when it does.
@@ -1569,8 +1595,7 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
 function signBeat(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const sign = signOf(state);
-  const extraTellS = own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0;
-  const got = sign?.seams.after?.(state, ctx, fight, boss, { attack: own.attack, extraTellS }) ?? null;
+  const got = sign?.seams.after?.(state, ctx, fight, boss, nowOf(state, ctx, own)) ?? null;
   if (sign === null || got === null) return false;
   own.sign = sign.name;
   own.phase = 'sign';
@@ -1616,6 +1641,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
       if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
+      if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own));
       return;
     }
     case 'recovery':
@@ -1708,6 +1734,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       walk(state, ctx, fight, boss);
       break;
     case 'recovery':
+      if (own.kind === 'breaker') recovers(state, ctx, fight, boss);
       if (own.kind === 'breaker' && !fight.open) earns(state, ctx, fight, boss);
       break;
     case 'sign':
@@ -1774,6 +1801,7 @@ function clearMade(state: State, ctx: Ctx, fight: BossFight, parts: readonly Ene
   }
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   bossOwn(fight).hazard = -1;
+  if (bossOwn(fight).kind === 'breaker') signOf(state)?.seams.over?.(state, ctx, fight);
   for (const e of [...state.enemies]) {
     if (e.form !== 'helper' || e.gone) continue;
     ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
@@ -2095,6 +2123,7 @@ export const boss: BossModule = {
       unheld: 0,
       since: tick,
       shown: '',
+      longer: 0,
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
