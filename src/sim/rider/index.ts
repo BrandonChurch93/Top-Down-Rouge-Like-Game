@@ -10,6 +10,7 @@ import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
+import type { Walls } from '../field/maps';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
 export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
@@ -270,6 +271,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const keptY = blended(cam.onYTo, cam.onYFrom, onY);
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
+  // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too.
+  const walls = wallsAbout(state, ctx);
+  if (walls !== null) {
+    x = heldAtEdge(ctx, x, w, walls.halfX);
+    y = heldAtEdge(ctx, y, h, walls.halfY);
+  }
   view.x = x;
   view.y = y;
   view.w = w;
@@ -278,6 +285,29 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.zoom = zoom;
   cam.onX = onX;
   cam.onY = onY;
+}
+
+/**
+ * The rectangle's centre on one axis, held at a map's edge (BALANCE-feel.md l.175: "At a map edge (Walled
+ * Courtyard and Bridge): the camera clamps so the outer wall stops at camera_wall_overscan_L = 1.5 L inside
+ * the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond the
+ * wall"). The rectangle's edge goes no farther past the wall's inner face than camera_wall_overscan_L, on
+ * either side. `half` is the clear ground from the start to the wall on this axis; null where the map has
+ * no wall that way, and the centre is as it was.
+ * The field camera's own centre (fx, fy) is not held: it follows him as on open ground, and he is never
+ * past a wall, so the rectangle leaves the edge by no jump when he rides back.
+ * PICK (BALANCE-feel.md l.175 does not say what a window does that is wider than the map and the overscan
+ * on both sides, as a wide window is on a Walled Courtyard at a ring's zoom): the rectangle stands on the
+ * map's middle line on that axis, the same way past both walls.
+ * PICK (l.175 says "the screen edge" and l.176, the ring's camera, names no map edge): the hold is the last
+ * word on the rectangle in a ring fight too, and it is the rectangle's edge, not the HUD-clear one. A ring
+ * whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the
+ * strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes.
+ */
+function heldAtEdge(ctx: Ctx, at: number, span: number, half: number | null): number {
+  if (half === null) return at;
+  const most = half + ctx.data.number('camera_wall_overscan_L') - span / 2;
+  return most <= 0 ? 0 : Math.max(-most, Math.min(most, at));
 }
 
 /**
@@ -905,7 +935,59 @@ function slideOffSolids(state: State, ctx: Ctx): boolean {
 }
 
 /**
- * True when his body's circle at a place is clear of every solid near it and of the ring's wall. A place he
+ * The walls of the map about him (BALANCE-feel.md l.304, l.306: the Walled Courtyard's square, the Bridge's
+ * two walls), by the clear ground inside them; null where the map has none (an Open Field) or the field
+ * has no such call (a stub). The contract carries no wall yet (the ask L1 of CONTRACT 3), so the field's
+ * object carries the call as its own and it is read here as solidsNear is: through ctx.modules.field.
+ */
+function wallsAbout(state: State, ctx: Ctx): Walls | null {
+  return (ctx.modules.field as { walls?: (state: State, ctx: Ctx) => Walls | null }).walls?.(state, ctx) ?? null;
+}
+
+/** How far a circle's centre may be from the start along a way with a wall; no bound along a way with none. */
+function wallMost(half: number | null, body: number): number {
+  return half === null ? Infinity : Math.max(0, half - body);
+}
+
+/**
+ * The map's walls (BALANCE-feel.md l.304: "interior walls ... around player start (0, 0)"; l.307: the gates
+ * are "solid to the knight"; l.330: "Riding diagonally into a pillar or wall preserves the full tangential
+ * velocity component"). A step that ends through a wall is put back on it, square to the wall, and the
+ * part of his velocity into the wall is taken out: the part along it stays whole. In a corner both walls
+ * hold him. It runs on every tick, the hit grace too (l.251: "never terrain walls"). True when a wall moved
+ * him.
+ */
+function holdInWalls(state: State, ctx: Ctx): boolean {
+  const walls = wallsAbout(state, ctx);
+  if (walls === null) return false;
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  const mostX = wallMost(walls.halfX, body);
+  const mostY = wallMost(walls.halfY, body);
+  let moved = false;
+  if (Math.abs(r.pos.x) > mostX) {
+    const side = Math.sign(r.pos.x);
+    r.pos.x = side * mostX;
+    if (r.vel.x * side > 0) r.vel.x = 0;
+    moved = true;
+  }
+  if (Math.abs(r.pos.y) > mostY) {
+    const side = Math.sign(r.pos.y);
+    r.pos.y = side * mostY;
+    if (r.vel.y * side > 0) r.vel.y = 0;
+    moved = true;
+  }
+  return moved;
+}
+
+/** What is solid of the ground: the field's solids, then the map's walls. How many of the two moved him. */
+function holdByGround(state: State, ctx: Ctx): number {
+  return (slideOffSolids(state, ctx) ? 1 : 0) + (holdInWalls(state, ctx) ? 1 : 0);
+}
+
+/**
+ * True when his body's circle at a place is clear of every solid near it, of the map's walls and of the
+ * ring's wall. A place he
  * was put on a solid's edge or on the wall stands on it but for the rounding of the sums that put him there:
  * that much is let through (the machine's own step of a number, on the size of the places summed).
  */
@@ -916,6 +998,11 @@ function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
   for (const s of solidsAbout(state, ctx, x, y)) {
     if (solidGap(s.shape, x, y, body) < -rounding(far + s.shape.r + body)) return false;
   }
+  const walls = wallsAbout(state, ctx);
+  if (walls !== null) {
+    if (Math.abs(x) > wallMost(walls.halfX, body) + rounding(far + body)) return false;
+    if (Math.abs(y) > wallMost(walls.halfY, body) + rounding(far + body)) return false;
+  }
   const fight = state.boss;
   if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return true;
   const dx = x - fight.ring.x;
@@ -924,24 +1011,32 @@ function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
 }
 
 /**
- * The end of his step against what is solid to him: the solids of the field, then the ring's wall. The
- * solids stay when a ring forms (BALANCE-feel.md l.326), so the two can hold him at once, in the corner
- * between a solid and the wall. Where the wall's hold puts him into a solid, and the solid's way out
- * puts him back through the wall, he is in that corner: he stands where he stood at the tick's start, with
- * no speed, which is free of both. He is not pinned: a step away from both is held by neither.
+ * The end of his step against what is solid to him: the solids of the field, the map's walls, then the
+ * ring's wall. The solids stay when a ring forms (BALANCE-feel.md l.326), so the two can hold him at once,
+ * in the corner between a solid and the wall. Where the wall's hold puts him into a solid, and the solid's
+ * way out puts him back through the wall, he is in that corner: he stands where he stood at the tick's
+ * start, with no speed, which is free of both. He is not pinned: a step away from both is held by neither.
  * PICK 46 (the plan does not say which of two solid things gives way: BALANCE-feel.md l.326, l.330;
  * ENEMIES-bosses.md l.84): where he stood at the tick's start is itself not free (a ring that locked or
  * slid over him), the wall's hold stands, as it does over a body's shove (pick 41).
+ * The same corner between a solid and a wall of the map: by the plan none is there, since no solid stands
+ * nearer to a map wall than prop_min_gap_L (l.324), which is wider than he is, and the walls of a corner
+ * of the map hold him together, each square to itself. Where a field breaks that, and a solid's way out
+ * and then a wall's hold leave him in the solid, the corner's rule above holds here too.
  */
 function holdBySolids(state: State, ctx: Ctx): void {
   const r = state.rider;
-  slideOffSolids(state, ctx);
-  // The wall did not move him: he is clear of the solids and inside it.
-  if (!holdInRing(state, ctx)) return;
-  // The wall's hold left him clear of the solids.
-  if (!slideOffSolids(state, ctx)) return;
-  // The solid's way out left him inside the wall.
-  if (!holdInRing(state, ctx)) return;
+  const ground = holdByGround(state, ctx);
+  if (!holdInRing(state, ctx)) {
+    // The ring's wall did not move him: he is inside it, and clear of the solids and the map's walls where
+    // one of the two moved him at the most.
+    if (ground <= 1 || freeAt(state, ctx, r.pos.x, r.pos.y)) return;
+  } else {
+    // The wall's hold left him clear of the solids and the map's walls.
+    if (holdByGround(state, ctx) === 0) return;
+    // Their way out left him inside the wall.
+    if (!holdInRing(state, ctx)) return;
+  }
   if (!freeAt(state, ctx, r.prev.x, r.prev.y)) return;
   r.pos.x = r.prev.x;
   r.pos.y = r.prev.y;
@@ -1019,6 +1114,12 @@ export const rider: RiderModule & {
     own.cam.fy = r.pos.y + rest.y;
     state.view.x = own.cam.fx;
     state.view.y = own.cam.fy;
+    // On a walled map the rectangle is held at the map's edge from the first tick (l.175).
+    const walls = wallsAbout(state, ctx);
+    if (walls !== null) {
+      state.view.x = heldAtEdge(ctx, state.view.x, base.w, walls.halfX);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, walls.halfY);
+    }
   },
 
   /** Step 1: the steering of this tick, on the grid of STEER_GRID. */
