@@ -1,5 +1,39 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE M2, a correction (Dec 3, 2026, 4:32 AM MT), holds origin/main 2fe41bb9
+
+The whole gate on d8ad8b5b (the section below) said FAIL for M2 and named the parts' keeper. That was wrong: the
+red was the gate's own reading of the register, the tools' fault, and the register on main is right.
+
+- What the gate read wrongly, both against the register's own rules (pipeline/parts.mjs, the three rules at its
+  head; kit/05-ARCHITECTURE.md l.106):
+  - "67 ids stand twice": a part is its kind and its id. The 67 are ids that stand once in each of two kinds
+    (18 weapon beside weapon_effect, 18 evolved_form, 6 fusion, 1 field_chest, 24 sound_cue beside the 24
+    music lines); no part stands twice.
+  - "24 removed from the register" and "music_line 24 in the register, 0 in the data": the 24 lines
+    music_line:S001 to S024 carry `gone: true`. The kind music_line is struck in pipeline/parts.mjs (its line
+    of KINDS: "struck by the manager (BUILD-19, Dec 3, 2026, 1:16 AM MT, STATED by the lead): the music is
+    counted once; every music line is a row of the cues"), and by rule 2 a struck part's line is kept and marked,
+    never removed. The gate counted the marked lines as parts of today and read the record's list `gone` as a
+    fault.
+- The mend (tools/lib/gate2.mjs `readM2`, tools/GATE-2.md row M2, 1 test more in tests/tools/gate2.test.ts): a
+  part is counted by kind and id; a line marked gone is counted apart, is no part of the count beside the
+  data's and fails nothing; the record's list `gone` must be as long as the lines so marked. Nothing else of M2
+  is loosened: a part the data names and the live register lacks still fails (tested), and so does a gone line
+  beside a live one of its kind and id.
+- MEASURED on the tree that holds 2fe41bb9, `npm run parts -- --check` exit 0, then `readM2` on parts/PARTS.json
+  and out/work/parts/check.json: PASS, "2310 parts, and 24 lines kept of parts the data no longer names (marked
+  gone, counted apart) beside the data's 2310", 25 kinds equal, states stand-in 2310.
+- So of the whole gate's 25 red lines 24 stand: the fails are M4, M5, M12.6 (the riders) and M15 (mine, mended);
+  M2 would read PASS. The whole gate was not run again (the lead's bound: one run on the rev T26 LANDED names).
+- No line went to the parts' keeper or the data agent: there is nothing for either to answer.
+- MEASURED on bb1f2b2e (holds 2fe41bb9), 4:24 to 4:30 AM MT, under `nice -n 15`: npm test exit 0, 237 files
+  (236 passed, 1 skipped), 3,232 passed, 0 failed, 42 skipped (3,274).
+  tests/tools 13 files, 280 passed. `npx tsc --noEmit` exit 0. `npm run build` exit 0: dist/ 703 files,
+  18,233,357 bytes.
+  On 4c8fa76a, the merge below this mend (4:16 to 4:22 AM MT): npm test exit 0, 237 files (236 passed, 1
+  skipped), 3,231 passed, 0 failed, 42 skipped.
+
 ## GATE BATCH 1, MARKS 2 and MARKS KIT (Dec 3, 2026, 4:16 AM MT), holds origin/main 1f6cef35
 
 Three orders in one section: the whole gate on main d8ad8b5b (the lead's mail of 2:53 AM MT), the mapper's row
