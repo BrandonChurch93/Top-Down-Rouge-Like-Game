@@ -12,7 +12,7 @@ import { BUILT, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '.
 
 type KitRow = { kind?: string; caps?: [number, number]; well?: number[]; original?: string; sha256?: string; turned?: boolean; size?: [number, number]; proposal?: string; status?: string };
 type Part = { file: string; size: [number, number]; kind: string; caps?: [number, number]; turned?: boolean; well?: number[]; well_record?: number[]; well_mask?: string; from: string; asked_by?: string[]; built_into?: string[] };
-type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number };
+type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number; closed_px: number };
 
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const made = build(ROOT);
@@ -44,6 +44,44 @@ function maskOf(name: string) {
  * file's bottom and its bottom the file's left.
  */
 const onFile = (well: number[], turned: boolean) => (turned ? [well[3], well[0], well[1], well[2]] : well);
+
+/**
+ * A mask as the measure reads its picture: lying down (a `turned` picture's top is its left end; Pillow's
+ * ROTATE_90, as assets-src/ui-kit/wells/make.py turns it: the lying row r is the file's column width - 1 - r).
+ */
+function lyingOf(name: string): { rows: boolean[][] } {
+  const m = maskOf(name);
+  const turned = parts[name]!.turned === true;
+  const along = turned ? m.height : m.width, across = turned ? m.width : m.height;
+  const rows: boolean[][] = [];
+  for (let r = 0; r < across; r++) {
+    const row: boolean[] = [];
+    for (let i = 0; i < along; i++) row.push(turned ? m.whole(m.width - 1 - r, i) : m.whole(i, r));
+    rows.push(row);
+  }
+  return { rows };
+}
+
+/** The holes one row deep of a lying mask: [row, first px, last px] of each run of px that are not of the well, between two that are, with the well all along it on the row next toward the middle. */
+function holesOneDeep(m: { rows: boolean[][] }): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  const mid = Math.floor(m.rows.length / 2);
+  for (let r = 0; r < m.rows.length; r++) {
+    if (r === mid) continue;
+    const row = m.rows[r]!, inner = m.rows[r < mid ? r + 1 : r - 1]!;
+    let last = -1;
+    for (let x = 0; x < row.length; x++) {
+      if (!row[x]) continue;
+      if (last >= 0 && x > last + 1) {
+        let lined = true;
+        for (let k = last + 1; k < x; k++) if (!inner[k]) { lined = false; break; }
+        if (lined) out.push([r, last + 1, x - 1]);
+      }
+      last = x;
+    }
+  }
+  return out;
+}
 
 describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
   it('makes a mask for every track of the record that has two ends, a run and a well, and for nothing else', () => {
@@ -142,6 +180,41 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
       }
       expect(reached, name).toBe(m.count);
     }
+  });
+
+  // KIT 11 (the lead's order of Dec 3, 2026, 2:51 PM MT; the third screens agent's measure of 2:45 PM MT: the
+  // topmost row of bar.xp.track's mask was open in two runs, and a fill showed the track through the hole).
+  it('leaves no hole one row deep in a mask: none between two px of the well on a row where the well runs all along it on the row next toward the middle', () => {
+    for (const name of tracks) expect(holesOneDeep(lyingOf(name)), name).toEqual([]);
+    // Red control: one px of the well taken out of an outermost row, between two that stay, is found.
+    const xp = lyingOf('bar.xp.track');
+    let top = 0;
+    while (!xp.rows[top]!.some(Boolean)) top++;
+    const first = xp.rows[top]!.indexOf(true);
+    expect(xp.rows[top]![first + 1], 'the px after the row\'s first').toBe(true);
+    expect(xp.rows[top]![first + 2], 'and the one after it').toBe(true);
+    xp.rows[top]![first + 1] = false;
+    expect(holesOneDeep(xp)).toEqual([[top, first + 1, first + 1]]);
+    // The index says how many px were closed in each; the two the third screens agent saw a nick in had some.
+    for (const name of tracks) expect(index.rows[name]!.closed_px, name).toBeGreaterThanOrEqual(0);
+    expect(index.rows['bar.xp.track']!.closed_px).toBeGreaterThan(0);
+    expect(index.rows['bar.groove.track']!.closed_px).toBeGreaterThan(0);
+  });
+
+  it('keeps a thing of the track that stands in its well out of the mask: a hole deeper than a row is not closed (the stud in bar.health.track\'s well)', () => {
+    const m = lyingOf('bar.health.track');
+    // The rows that are open in more than one run, and the px between their runs.
+    let rowsWithHole = 0, px = 0;
+    for (const row of m.rows) {
+      const firstAt = row.indexOf(true), lastAt = row.lastIndexOf(true);
+      if (firstAt < 0) continue;
+      let holes = 0;
+      for (let x = firstAt; x <= lastAt; x++) if (!row[x]) holes++;
+      if (holes > 0) { rowsWithHole++; px += holes; }
+    }
+    expect(rowsWithHole).toBeGreaterThan(1);
+    expect(px).toBeGreaterThan(rowsWithHole);
+    expect(index.rows['bar.health.track']!.closed_px).toBe(0);
   });
 
   it('holds the run between the two ends even: every line across the run is the same, so a run laid longer shows no step', () => {
