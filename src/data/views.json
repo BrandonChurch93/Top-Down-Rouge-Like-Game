@@ -961,6 +961,24 @@
       "unit": "L",
       "value": 0.5
     },
+    "elite_due_in_fight_arrives_after_s": {
+      "raw": "the elite arrives 0.50 s after the waves resume. All five elites of a level stay scheduled.",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.5
+    },
+    "elite_due_in_fight_arrives_after_s_spine": {
+      "raw": "If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives 0.50 s after the waves resume",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.5
+    },
+    "elite_return_wait_s": {
+      "raw": "and each waits 0.40 s before it may attack",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.4
+    },
     "f_unbroken_couched_lane_L": {
       "raw": "Couched lane 6.0 L, half damage past 4.5 L, pierce all.",
       "readFromProse": true,
@@ -972,6 +990,12 @@
       "readFromProse": true,
       "unit": "L",
       "value": 4.5
+    },
+    "field_clearing_ash_fade_s": {
+      "raw": "each crumples and fades to grey ash in 0.4 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.4
     },
     "flank_near_L": {
       "raw": "Run until `flank_near_L` 1.70 L",
@@ -1020,6 +1044,18 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.75
+    },
+    "ground_enemy_feeler_ahead_L": {
+      "raw": "forward feeler rays at `1.2 L` ahead, steering toward the clearer side",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1.2
+    },
+    "ground_enemy_feeler_rays": {
+      "raw": "tangent slide plus two forward feeler rays at",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
     },
     "heavy_regular_push_share": {
       "raw": "| Heavy regular | Full | None | Full duration and slow; Freeze works | 0.50 x requested distance |",
@@ -1110,6 +1146,24 @@
       "readFromProse": true,
       "unit": "degree/s",
       "value": 90
+    },
+    "prop_density_per_100L2_bridge": {
+      "raw": "`0.40` per `100 L^2` on Bridge",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.4
+    },
+    "prop_long_depth_L": {
+      "raw": "| Long solid | Ruined walls, fallen logs, sandstone arches, slate crags, spiked battlements | Capsule | `2.60 L` long x `1.00 L` deep",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1
+    },
+    "prop_long_length_L": {
+      "raw": "| Long solid | Ruined walls, fallen logs, sandstone arches, slate crags, spiked battlements | Capsule | `2.60 L` long x `1.00 L` deep",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 2.6
     },
     "reduce_motion_HitFlash_tint_s": {
       "raw": "enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse",

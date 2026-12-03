@@ -326,3 +326,36 @@ describe('the plinth of the Store and the Outfitter, from the plan\'s list', () 
     expect(proseNumber('plinth_turn_deg_per_s') % proseNumber('reduce_motion_plinth_snap_deg')).toBe(0);
   });
 });
+
+describe('the props of the field and the elites\' way back, from the plan\'s prose', () => {
+  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+  it('gives the Bridge\'s density under the Open Field\'s setting, and the Long solid by the row of its class', () => {
+    expect(proseNumber('prop_density_per_100L2_bridge')).toBeLessThan(settingNumber('prop_density_per_100L2'));
+    expect(proseNumber('prop_density_per_100L2_bridge')).toBeGreaterThan(0);
+    const table = planTable('BALANCE-feel').tables.find((t) => t.header.includes('Prop class') && t.header.includes('Start size (L)'))!;
+    const size = table.header.indexOf('Start size (L)');
+    const long = table.rows.filter((r) => r[size]!.includes(provenance.prop_long_length_L!.words));
+    expect(long.length).toBe(1);
+    expect(long[0]![0]).toMatch(/^Long/);
+    expect(numbersOf(long[0]![size]!)).toEqual([proseNumber('prop_long_length_L'), proseNumber('prop_long_depth_L')]);
+    // the capsule is as deep as the Medium solid is round, and longer than deep
+    expect(proseNumber('prop_long_depth_L')).toBe(settingNumber('prop_medium_radius_L'));
+    expect(proseNumber('prop_long_length_L')).toBeGreaterThan(proseNumber('prop_long_depth_L'));
+    expect(proseNumber('prop_long_length_L')).toBeLessThan(settingNumber('prop_min_gap_L'));
+  });
+  it('gives the feelers of a ground enemy: how many, and how far ahead, under the least gap of two props', () => {
+    expect(Number.isInteger(proseNumber('ground_enemy_feeler_rays'))).toBe(true);
+    expect(views.prose.ground_enemy_feeler_rays.raw).toMatch(/ [a-z]+ forward feeler rays/);
+    expect(provenance.ground_enemy_feeler_rays!.line).toBe(provenance.ground_enemy_feeler_ahead_L!.line);
+    expect(proseNumber('ground_enemy_feeler_ahead_L')).toBeLessThan(settingNumber('prop_min_gap_L'));
+    expect(views.prose.ground_enemy_feeler_ahead_L.unit).toBe(settings.prop_min_gap_L.unit);
+  });
+  it('gives the wait of a returning elite, the arrival of one that fell due in a fight as both places write it, and the ash\'s fade', () => {
+    expect(proseNumber('elite_return_wait_s')).toBeGreaterThan(0);
+    expect(proseNumber('elite_return_wait_s')).toBeLessThan(settingNumber('elite_return_gap_s'));
+    expect(provenance.elite_return_wait_s!.line).toBe(provenance.elite_due_in_fight_arrives_after_s!.line);
+    expect(proseNumber('elite_due_in_fight_arrives_after_s_spine')).toBe(proseNumber('elite_due_in_fight_arrives_after_s'));
+    expect(provenance.elite_due_in_fight_arrives_after_s_spine!.line).not.toBe(provenance.elite_due_in_fight_arrives_after_s!.line);
+    expect(proseNumber('field_clearing_ash_fade_s')).toBeLessThan(settingNumber('boss_warning_s') - proseNumber('boss_warning_field_clears_at_s'));
+  });
+});

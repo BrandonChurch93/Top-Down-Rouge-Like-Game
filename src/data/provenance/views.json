@@ -717,6 +717,25 @@
         "line": 405,
         "words": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip"
       },
+      "elite_due_in_fight_arrives_after_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"the elite arrives <n> s after the waves resume. All five elites of a level stay scheduled.\" (pipeline/views.where.tsv line 85)",
+        "line": 71,
+        "words": "the elite arrives 0.50 s after the waves resume. All five elites of a level stay scheduled."
+      },
+      "elite_due_in_fight_arrives_after_s_spine": {
+        "agreesWith": "elite_due_in_fight_arrives_after_s",
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives <n> s after the waves resume\" (pipeline/views.where.tsv line 86)",
+        "line": 1172,
+        "words": "If play moves a time so that an elite falls due during a fight, the boss goes first and the elite arrives 0.50 s after the waves resume"
+      },
+      "elite_return_wait_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"and each waits <n> s before it may attack\" (pipeline/views.where.tsv line 84)",
+        "line": 71,
+        "words": "and each waits 0.40 s before it may attack"
+      },
       "f_unbroken_couched_lane_L": {
         "file": "game-plan/BALANCE-weapons.md",
         "how": "number 1 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
@@ -728,6 +747,12 @@
         "how": "number 2 of 2 of the plan's words \"Couched lane <n> L, half damage past <n> L, pierce all.\" (pipeline/views.where.tsv line 47)",
         "line": 1101,
         "words": "Couched lane 6.0 L, half damage past 4.5 L, pierce all."
+      },
+      "field_clearing_ash_fade_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"each crumples and fades to grey ash in <n> s\" (pipeline/views.where.tsv line 87)",
+        "line": 67,
+        "words": "each crumples and fades to grey ash in 0.4 s"
       },
       "flank_near_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -776,6 +801,18 @@
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
         "line": 165,
         "words": "and a giant's three take 0.75 s"
+      },
+      "ground_enemy_feeler_ahead_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"forward feeler rays at `<n> L` ahead, steering toward the clearer side\" (pipeline/views.where.tsv line 83)",
+        "line": 331,
+        "words": "forward feeler rays at `1.2 L` ahead, steering toward the clearer side"
+      },
+      "ground_enemy_feeler_rays": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"tangent slide plus <w> forward feeler rays at\" (pipeline/views.where.tsv line 82)",
+        "line": 331,
+        "words": "tangent slide plus two forward feeler rays at"
       },
       "heavy_regular_push_share": {
         "agreesWith": "setting:elite_push_root_share",
@@ -870,6 +907,24 @@
         "how": "the plan's words \"Smooth <n> deg/s continuous turn on drag or stick hold\" (pipeline/views.where.tsv line 79)",
         "line": 105,
         "words": "Smooth 90 deg/s continuous turn on drag or stick hold"
+      },
+      "prop_density_per_100L2_bridge": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"`<n>` per `100 L^2` on Bridge\" (pipeline/views.where.tsv line 80)",
+        "line": 323,
+        "words": "`0.40` per `100 L^2` on Bridge"
+      },
+      "prop_long_depth_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 81)",
+        "line": 318,
+        "words": "`2.60 L` long x `1.00 L` deep"
+      },
+      "prop_long_length_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 2 of the plan's words \"| Long solid |<cells>`<n> L` long x `<n> L` deep\" (pipeline/views.where.tsv line 81)",
+        "line": 318,
+        "words": "`2.60 L` long x `1.00 L` deep"
       },
       "reduce_motion_HitFlash_tint_s": {
         "agreesWith": "HitFlash_s",
