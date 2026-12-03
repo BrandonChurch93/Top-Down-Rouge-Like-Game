@@ -1,7 +1,10 @@
 // The registry of the rules: every module by its folder's name. It starts with every stub; the lead swaps
 // one line for each merged module (import its object from ./<folder>/index and put it in the stub's place).
+// The boss module is `lords` of ./boss/lords/index: the boss module of ./boss/index with the lords in it (a
+// fight whose row of the level is the lord's is played by the lords' frame, every other fight by ./boss/index,
+// untouched).
 import type { Modules } from './contract/index';
-import { boss } from './boss/index';
+import { lords as boss } from './boss/lords/index';
 import { cards } from './cards/index';
 import { chests } from './chests/index';
 import { director } from './director/index';

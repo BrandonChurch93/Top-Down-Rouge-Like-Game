@@ -4,7 +4,8 @@
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTargets, readTopHudShare } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
+import { readTargetsMore } from './bands';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
@@ -230,7 +231,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const level = levelFactsOf(args.level, data);
   const balanceText = io.read(BALANCE_FILE);
   const modelText = io.read(MODEL_FILE);
-  const targets = readTargets(balanceText, level);
+  // Every band form of the plan's table is read (bots/bands.ts): a level whose rows the first reader refuses is ridden too.
+  const targets = readTargetsMore(balanceText, level);
   // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
   const model = readModelOutput(io.read(CORRECTED_OUTPUT_FILE), level);
   const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);

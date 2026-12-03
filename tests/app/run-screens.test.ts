@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { settingNumber } from '../../src/data/index';
 import { firstRideStart, stepHz } from '../../src/sim/index';
-import { MOMENT as BANNER, STAYS } from '../../src/ui/binders/found_banner';
+import { FADES, MOMENT as BANNER, STAYS } from '../../src/ui/binders/found_banner';
 import { FALL, MOMENT as PROMPT, RISE } from '../../src/ui/binders/revive_prompt';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { layoutMoments } from '../../src/ui/layouts';
@@ -68,7 +68,8 @@ describe('the banner of the weapon found', () => {
       core.step();
       expect(core.screen().id).toBe('pause');
       expect(core.act('run.pause.resume')).toBe('input');
-      const stays = Math.round(settingNumber(STAYS) * stepHz());
+      // The banner stays and then fades (game-plan/SCREENS-run.md l.927): the screen holds it through both.
+      const stays = Math.round(settingNumber(STAYS) * stepHz()) + Math.round(settingNumber(FADES) * stepHz());
       let steps = 0;
       while (core.screen().id !== 'hud' && steps < stays + stays) { core.step(); steps += 1; if (core.screen().id !== 'hud' && core.screen().id !== 'pause') expect(core.screen().id).toBe('found_banner'); }
       expect(core.screen().id).toBe('hud');

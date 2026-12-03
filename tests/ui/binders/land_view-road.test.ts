@@ -45,10 +45,10 @@ describe('the Land view shown from a view of the road', () => {
       expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(of.file.elements));
     }
   });
-  it('a pick moves the ring and the panel and nothing of the lane\'s states; a level won moves the knight\'s level on', () => {
+  it('a pick, of a locked level too, moves the ring and the panel and nothing of the lane\'s states; a level won moves the knight\'s level on', () => {
     for (const of of FILES) {
       const view = viewOn(of.file.elements), frontier = frontierOf(view);
-      for (const level of ALL.filter((n) => isOpenLevel(view, n))) {
+      for (const level of ALL) {
         const made = shown(of.file.elements, { ...view, level });
         expect(ringOn(made), `${of.name} ${level}`).toBe(`selected ring (seal ${level})`);
         expect([...each(made)].find((el) => el.text_key === 'menu.land.level')!.vars, of.name).toEqual({ level });
@@ -68,23 +68,35 @@ describe('the road of the Land view', () => {
       const controls = pressable(of.file, shown(of.file.elements, view));
       expect(controls.length, of.name).toBeGreaterThan(NONE);
       expect(unanswered(controls, (id) => press(view, id), DEAD), of.name).toEqual([]);
-      // The live seals are the open levels: no locked seal is a control.
-      expect(controls.filter((id) => ALL.some((n) => id === sealControl(n))).sort(), of.name).toEqual(ALL.filter((n) => isOpenLevel(view, n)).map(sealControl).sort());
+      // Every seal is live: the frame leaves a locked seal its pointer (src/ui/compose.ts: `locked` is dimmed for the look and is no off state), and its press picks the locked level.
+      expect(controls.filter((id) => ALL.some((n) => id === sealControl(n))).sort(), of.name).toEqual(ALL.map(sealControl).sort());
+      for (const n of ALL.filter((l) => !isOpenLevel(view, l))) expect(press(view, sealControl(n)), of.name).toEqual({ kind: 'stay', view: { ...view, level: n } });
     }
   });
   it('a level is named as the rules name it', () => {
     for (const land of levels) for (const l of land.levels) expect(levelName(land.code!, l.level)).toBe(levelId({ land: land.number, level: l.level }));
   });
-  it('a seal of an open level picks it; a locked seal takes no press', () => {
+  it('a seal picks its level, a locked one too: the moment is then the locked level\'s, with the lock line and no START', () => {
     const [first, second, third] = ALL as [number, number, number];
     expect(press(NEW, sealControl(first))).toEqual({ kind: 'stay', view: NEW });
-    expect(press(NEW, sealControl(second))).toBeNull();
+    expect(press(NEW, sealControl(second))).toEqual({ kind: 'stay', view: { ...NEW, level: second } });
     const won: LandView = { ...NEW, cleared: [first], level: second };
     expect(frontierOf(won)).toBe(second);
     expect(press(won, sealControl(first))).toEqual({ kind: 'stay', view: { ...won, level: first } });
-    expect(press(won, sealControl(third))).toBeNull();
+    const locked = { ...won, level: third };
+    expect(press(won, sealControl(third))).toEqual({ kind: 'stay', view: locked });
     expect(momentOf(won)).toBe('level_open');
     expect(momentOf({ ...won, level: first })).toBe('level_cleared');
+    expect(momentOf(locked)).toBe('level_locked');
+    expect(press(locked, START)).toBeNull();
+    // The composed moment of a locked level holds the lock line and no START; the other two hold START and no lock line.
+    for (const of of FILES) {
+      const keys = [...each(of.file.elements)].map((el) => el.text_key);
+      expect([keys.includes('menu.land.level_lock'), keys.includes(START)], of.name).toEqual([of.moment === momentOf(locked), of.moment !== momentOf(locked)]);
+    }
+    expect(FILES.filter((f) => f.moment === momentOf(locked)).length).toBe(FILES.filter((f) => f.moment === momentOf(won)).length);
+    // No part of a land that is not there is a pick.
+    expect(press(won, sealControl(ALL.length + ONE))).toBeNull();
   });
   it('START opens the Loadout with the level picked, as the rules name it; not on a level that is not open; Back and another screen\'s control are not taken', () => {
     expect(press(NEW, START)).toEqual({ kind: 'open', view: NEW, screen: OPENS.loadout, with: { level: levelName(NEW.land, NEW.level) } });
@@ -96,16 +108,17 @@ describe('the road of the Land view', () => {
     expect(press(again, START)).toEqual({ kind: 'open', view: again, screen: OPENS.loadout, with: { level: levelName(again.land, ALL[NONE]!) } });
     for (const id of [...Object.keys(DEAD), 'menu.common.cancel']) expect(press(NEW, id)).toBeNull();
   });
-  it('the view of an account: its wallet, the land the opener names or the land of the level to win next, its levels won, the pick kept while it is open', () => {
+  it('the view of an account: its wallet, the land the opener names or the land of the level to win next, its levels won, the pick kept while it is a level of the land', () => {
     const empty = emptyKept();
     expect(viewOf(empty)).toEqual(NEW);
     const next = levels[ONE]!, some = ALL.slice(NONE, ALL.length - ONE);
     const account = { ...empty, gold: ALL.length, clears: { [LAND.code!]: some } };
     expect(viewOf(account)).toEqual({ gold: account.gold, land: LAND.code, level: ALL[ALL.length - ONE], cleared: some });
     expect(viewOf(account, { land: LAND.code!, level: ALL[NONE]! }).level).toBe(ALL[NONE]);
-    // A land under its lord: the opener names it, nothing of it is won, and its second level is no pick.
+    // A land under its lord: the opener names it, nothing of it is won; a locked level picked stays the pick, a level the land has not is none.
     expect(viewOf(account, { land: next.code! })).toEqual({ gold: account.gold, land: next.code, level: next.levels[NONE]!.level, cleared: [] });
-    expect(viewOf(account, { land: next.code!, level: next.levels[ONE]!.level }).level).toBe(next.levels[NONE]!.level);
+    expect(viewOf(account, { land: next.code!, level: next.levels[ONE]!.level }).level).toBe(next.levels[ONE]!.level);
+    expect(viewOf(account, { land: next.code!, level: next.levels.length + ONE }).level).toBe(next.levels[NONE]!.level);
     // Every level won: the last stays the pick, and every seal is open.
     const whole = viewOf({ ...empty, clears: { [LAND.code!]: ALL } }, { land: LAND.code! });
     expect(whole.level).toBe(ALL[ALL.length - ONE]);
