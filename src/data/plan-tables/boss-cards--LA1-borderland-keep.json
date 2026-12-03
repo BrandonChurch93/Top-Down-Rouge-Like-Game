@@ -389,7 +389,7 @@
           "K1",
           "Quarrelmaster's Crank Wind: a dash in past the fan earns an opening (LR471 (3) point 5)",
           "UNKNOWN",
-          "The Manager boss leaves a second or two to run in after a throw ([AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); a jam like this UNKNOWN",
+          "The Manager boss leaves a second or two to run in after a throw (AppGamer, Chapter 11); a jam like this UNKNOWN",
           "`quarrel.crank_wind_s` = 1.0, `quarrel.jam_open_s` = 1.5",
           "The rider learns to ride at a shooter past the edge of his fan, not away from it, and is paid for courage with a window he can see coming (LR471 (3) point 5)"
         ],
@@ -404,7 +404,7 @@
         [
           "K3",
           "Warchief's Strike the Standard",
-          "Bosses have health and can resist effects; a breakable standard UNKNOWN ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Bosses have health and can resist effects; a breakable standard UNKNOWN (VS Wiki, Enemies)",
           "UNKNOWN",
           "`warchief.standard_topple_share` (`BALANCE.md`), `warchief.raise_open_s` = 2.0",
           "Gives a reason to choose a target: the banner, not the crowd, and the guards' glow tells him why"
@@ -421,7 +421,7 @@
           "K5",
           "Ogre's Wrong Foot: a close pass that makes it turn too fast trips it; the Wall Stun stays as the kit's counter",
           "UNKNOWN: no boss with a turning limit was found in an opened source",
-          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a trip UNKNOWN",
+          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush (The Clashify); a trip UNKNOWN",
           "`ogre.turn_step_deg` = 30, `ogre.wrongfoot_turn_deg` = 90, `ogre.wrongfoot_window_s` = 1.0, `ogre.wrongfoot_open_s` = 1.8",
           "LR51 takes the wall stun away as a signature. A brute that always faces you is beaten by making it turn, which teaches close riding round a Breaker from the first boss of the game; the shuffle steps show it working"
         ],

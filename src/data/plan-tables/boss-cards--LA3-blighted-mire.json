@@ -428,38 +428,38 @@
       "rows": [
         [
           "Bellside Sinkhole",
-          "Mad Forest has encircling mobs as map events; post-slam sinkholes are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "The Raging Bull can be punished after it stops ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "Mad Forest has encircling mobs as map events; post-slam sinkholes are UNKNOWN (Vampire Survivors Wiki, Enemies).",
+          "The Raging Bull can be punished after it stops (Touch, Tap, Play).",
           "A marked lip lets the rider exploit a bad footing angle during a known recovery rather than hope a sinkhole spawns in a useful place. Not the Baron's expanding attack."
         ],
         [
           "Acid Backwash",
-          "Fixed-direction shots that intentionally foul their shooter are UNKNOWN; enemies can use fixed straight directions ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Toxinator leaves a poison trail players avoid ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
-          "The reserved acid endpoint gives the rider a choice about where to close. A single coil reacts as one body, with two visible M4 beats rather than five new targets. Hades uses variant Bone Hydra heads ([Game Design Lab, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/))."
+          "Fixed-direction shots that intentionally foul their shooter are UNKNOWN; enemies can use fixed straight directions (Vampire Survivors Wiki, Enemies).",
+          "Toxinator leaves a poison trail players avoid (Touch, Tap, Play).",
+          "The reserved acid endpoint gives the rider a choice about where to close. A single coil reacts as one body, with two visible M4 beats rather than five new targets. Hades uses variant Bone Hydra heads (Game Design Lab, Hades reference)."
         ],
         [
           "False Moorings",
-          "Pressure plates in Dairy Plant and Gallo Tower trigger a random event once stepped on ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Sapper Worm uses explosive projectiles; chained environment pockets are UNKNOWN ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "Pressure plates in Dairy Plant and Gallo Tower trigger a random event once stepped on (Vampire Survivors Wiki, Enemies).",
+          "Sapper Worm uses explosive projectiles; chained environment pockets are UNKNOWN (Touch, Tap, Play).",
           "Bait the first blast into either visibly linked pocket and make that vent travel to the other. The vented rack opens regardless of blast overlap, unlike a standard self-blast."
         ],
         [
           "Feeding Reach",
-          "Bosses can have higher stats or resistances than the wave enemies; deprivation of a stored blood meal is UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Queen Papillon rushes, sprays projectiles and spawns flying helpers ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Bosses can have higher stats or resistances than the wave enemies; deprivation of a stored blood meal is UNKNOWN (Vampire Survivors Wiki, Enemies).",
+          "Queen Papillon rushes, sprays projectiles and spawns flying helpers (The Clashify).",
           "A side dodge still escapes the marked cone, but staying beyond the wider feeding rim spends her blood reserve and earns a return opening. LR51 replaces the old prop collision."
         ],
         [
           "Empty-Bank Clapper",
-          "Wave events can encircle players; a breakable switch that cancels enemy guard rotation is UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Purple Engineer stops to spawn, allowing time to reposition ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Wave events can encircle players; a breakable switch that cancels enemy guard rotation is UNKNOWN (Vampire Survivors Wiki, Enemies).",
+          "Purple Engineer stops to spawn, allowing time to reposition (The Clashify).",
           "An alternate bank and exposed clapper turn already-present guards into a route puzzle, not another spawn or the Baron's area toll."
         ],
         [
           "Committed Landing",
-          "Boss hops with punishable mounted gear are UNKNOWN; some enemies move in fixed directions ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Chairman hops and causes a blue explosion, then throws phones between hops ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Boss hops with punishable mounted gear are UNKNOWN; some enemies move in fixed directions (Vampire Survivors Wiki, Enemies).",
+          "Chairman hops and causes a blue explosion, then throws phones between hops (The Clashify).",
           "Only the fully marked large hop hits. The inside route to the chest gives a reason to keep pressing after the dodge, without slowing every small chase hop or changing escape."
         ]
       ],

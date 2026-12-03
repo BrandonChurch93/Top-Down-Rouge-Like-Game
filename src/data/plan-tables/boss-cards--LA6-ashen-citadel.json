@@ -452,7 +452,7 @@
           "STATED: Corpsehound and Mega Devourer charge without terrain-bait armour breaks",
           "B1 leaves a 2.0 s hot magma crack that cools for 2.0 s into a safe grey step plate; baiting B2 onto a cooled plate shatters its glowing shoulder armour for a 2.0 s open stagger",
           "Replaces an unseen floor hazard with a readable two-beat terrain trick that rewards brave positioning with a longer open window",
-          "`research/round5/DECISIONS-bosses-rosters.md` (Weakest five); `game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+          "`research/round5/DECISIONS-bosses-rosters.md` (Weakest five); `game-plan/ENEMIES-bosses.md` (citing The Clashify)"
         ],
         [
           "Ruin Arbalester Slag-Fused Groove (`arbalester.overheat_arc_deg` = 20, `arbalester.slag_jam_open_s` = 1.8)",
@@ -460,7 +460,7 @@
           "STATED: Spread Stinger launches breaking projectiles with no barrel-overheat play",
           "Tight-juking inside a faint 20 deg wedge during M2 so all three tracking shots fire down one bearing fuses slag in his uncooled groove for a 1.8 s open stagger",
           "Rewards disciplined micro-dodges on one bearing instead of wide circling, using M2's three-shot burst with no retreat steering or prop ricochet",
-          "`game-plan/ENEMIES-bosses.md` (citing [Simple Game Guide, Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/))"
+          "`game-plan/ENEMIES-bosses.md` (citing Simple Game Guide, Chapter 2)"
         ],
         [
           "Twin Forge-Wardens shared bar and Crossfire (`warden.crossfire_open_s` = 1.5)",
@@ -468,7 +468,7 @@
           "UNKNOWN",
           "Both wardens share one health bar; leading one warden's blast onto the other deals `bombardier.self_blast_share` damage and stuns the struck warden open for 1.5 s",
           "Chosen over Deep Rock Galactic: Survivor's twin Dreadnoughts, which heal each other if their bars drift apart; one bar keeps state clear and Crossfire rewards clever herding",
-          "`game-plan/ENEMIES-bosses.md` section 6 (D25, citing [DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures))"
+          "`game-plan/ENEMIES-bosses.md` section 6 (D25, citing DRG: Survivor Wiki)"
         ],
         [
           "Ember Wyrm Shatter the Hot Slab (`ember_wyrm.slab_vent_open_s` = 2.0)",
@@ -484,7 +484,7 @@
           "STATED: Devourer and Queen Papillon spawn mobs without aura-isolation counterplay",
           "Keeping at least two guards alive while luring all guards outside his 3.0 L banner aura for 1.0 s snuffs his burning banner for a 1.8 s open rekindle stagger (W1 still opens 0.90 s tell, 3.0 s rifts)",
           "Opposite of kill-guards-fast Warlord plays: rewards pulling quickened guards away from a slow commander to starve his banner",
-          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+          "`game-plan/ENEMIES-bosses.md` (citing The Clashify)"
         ],
         [
           "Ashen Tithe-Rider Molten Trail cool-to-coins and Greed Turn (`tithe_rider.r1_patch_life_s` = 3.0, `tithe_rider.greed_stagger_s` = 1.5)",

@@ -837,44 +837,44 @@
       "rows": [
         [
           "Audio controls",
-          "Separate Sounds and Music sliders, plus Classic Sound Effects toggle ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)). Background mute `UNKNOWN`.",
-          "Sound and music toggles in Settings; separate SFX toggle reported in community threads; exact slider range `UNKNOWN` ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
-          "Separate volume controls or mutes for effects, speech and music ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [GAG Intermediate](https://gameaccessibilityguidelines.com/intermediate/)).",
+          "Separate Sounds and Music sliders, plus Classic Sound Effects toggle (VS Wiki Options). Background mute `UNKNOWN`.",
+          "Sound and music toggles in Settings; separate SFX toggle reported in community threads; exact slider range `UNKNOWN` (Dumb Game Lab).",
+          "Separate volume controls or mutes for effects, speech and music (GAG Basic, GAG Intermediate).",
           "Master, Music (default 80%) and Effects sliders (0 to 100%, step 5) plus Mute in background (`on`). Keeps combat tells clear over music and stops tab audio leaks."
         ],
         [
           "Visual clutter, shake and flashing",
-          "Flashing VFX toggle, Weapons ScreenShake toggle, Disable blood toggle, Damage Numbers toggle, Pixel Font, V-Sync and FPS Cap ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
-          "Reduced VFX toggle (dims player skills), Show Joystick toggle, Vibration toggle and Graphics quality noted in update coverage; exact defaults `UNKNOWN` ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
-          "Avoid flickering and repetitive patterns ([GAG Basic](https://gameaccessibilityguidelines.com/basic/)); avoid >3 flashes/s over 20% screen or saturated red flashes ([XAG 118](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118)); let players scale or disable screen shake and animated backgrounds ([XAG 117](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117)).",
+          "Flashing VFX toggle, Weapons ScreenShake toggle, Disable blood toggle, Damage Numbers toggle, Pixel Font, V-Sync and FPS Cap (VS Wiki Options).",
+          "Reduced VFX toggle (dims player skills), Show Joystick toggle, Vibration toggle and Graphics quality noted in update coverage; exact defaults `UNKNOWN` (Dumb Game Lab).",
+          "Avoid flickering and repetitive patterns (GAG Basic); avoid >3 flashes/s over 20% screen or saturated red flashes (XAG 118); let players scale or disable screen shake and animated backgrounds (XAG 117).",
           "`screen_shake_pct` (0 to 100), `flashing` (`on`/`reduced`/`off`), `vfx_brightness_pct` (25 to 100%), `blood_effects` (`on`/`off`), `damage_numbers` (`off`/`big_hits`/`all`), and frame-1 OS `reduce_motion` (`auto`). Protects photosensitive and motion-sensitive players without hiding enemy tells."
         ],
         [
           "Danger marks and colour blindness",
-          "No dedicated danger-mark colour-blind palette documented on the Options page ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "No dedicated danger-mark colour-blind palette documented on the Options page (VS Wiki Options).",
           "Colour-blind options `UNKNOWN` from opened pages.",
-          "Never convey critical information by colour alone; pair with shape/pattern/icon and let players pick colours ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [XAG 103](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103)); meet 3:1 contrast for large elements and 4.5:1 for standard elements ([XAG 102](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102)).",
+          "Never convey critical information by colour alone; pair with shape/pattern/icon and let players pick colours (GAG Basic, XAG 103); meet 3:1 contrast for large elements and 4.5:1 for standard elements (XAG 102).",
           "Three measured palettes (`default`, `red_green`, `blue_yellow`) plus `highlight_enemy_attacks`, always paired with unbroken FX6 shapes and Way A/B interior motion. All three clear 3:1 against the 8 sampled land medians (`3.15:1` to `7.99:1`) and in opaque arithmetic over any uniform floor (`3.109:1` to `3.733:1`, `MEASURED`); rendered in-engine legibility is `UNKNOWN` until drawn (LR90)."
         ],
         [
           "Touch, keyboard, mouse and controller controls",
-          "Touch screen control stick with `Legacy` and `Default` joystick types; mobile orientation chooser (Portrait default, Landscape available); controller assignment and shoulder-button scrolling ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)). Full key remapping `UNKNOWN`.",
+          "Touch screen control stick with `Legacy` and `Default` joystick types; mobile orientation chooser (Portrait default, Landscape available); controller assignment and shoulder-button scrolling (VS Wiki Options). Full key remapping `UNKNOWN`.",
           "Virtual joystick with Show Joystick toggle; controller support on native mobile `UNKNOWN` from opened pages.",
-          "Allow full control remapping, single-press digital alternatives for analog inputs, both portrait and landscape support, and full menu navigation by keyboard or controller ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [XAG 107](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107), [XAG 112](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112), [XAG 113](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/113)).",
+          "Allow full control remapping, single-press digital alternatives for analog inputs, both portrait and landscape support, and full menu navigation by keyboard or controller (GAG Basic, XAG 107, XAG 112, XAG 113).",
           "Touch stick settings owned by `BALANCE-feel.md`, remappable keyboard keys, mutually exclusive mouse steer/face, optional right-stick facing (off by default), `LT`/`RT` digital 45 deg plinth steps alongside Right Stick, logical focus order and `Controller lost` pause."
         ],
         [
           "Text size and Language",
-          "13 languages listed in Account/Favorites; Pixel Font toggle; numeric text scaling `UNKNOWN` ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "13 languages listed in Account/Favorites; Pixel Font toggle; numeric text scaling `UNKNOWN` (VS Wiki Options).",
           "Language options exist in mobile builds; exact count and text scaling `UNKNOWN` from opened pages.",
-          "Readable default font and resizable UI/text ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [GAG Intermediate](https://gameaccessibilityguidelines.com/intermediate/)).",
+          "Readable default font and resizable UI/text (GAG Basic, GAG Intermediate).",
           "`text_size_pct` (100, 125, 150%) with live reflow; built for localization from day 1, with `language` row hidden in the English-only browser launch (LR36)."
         ],
         [
           "Save transfer and deletion",
-          "Delete Save hidden behind 7 taps on Account plus confirmations; Restore Backup / Data Recovery; cross-platform Poncle Account ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "Delete Save hidden behind 7 taps on Account plus confirmations; Restore Backup / Data Recovery; cross-platform Poncle Account (VS Wiki Options).",
           "Account restore via platform store; local export code `UNKNOWN`.",
-          "Clear confirmation for destructive actions; remember all settings ([GAG Basic](https://gameaccessibilityguidelines.com/basic/)).",
+          "Clear confirmation for destructive actions; remember all settings (GAG Basic).",
           "Visible two-step Delete save (disabled mid-run), plus `DK1.<payload>.<check>` portable export code with CRC32C and replacement preview (Exact Rules H8). No account wall required to play or transfer."
         ]
       ],

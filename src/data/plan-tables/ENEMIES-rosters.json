@@ -105,9 +105,9 @@
         [
           "DR-1",
           "Per-land roster size (10 regulars + 2 named elites = 12 per land)",
-          "Mad Forest's Enemies column lists 19 distinct labels (counting Red-Eyed Pipeestrello 1 and 2 separately plus Flower Wall and Venus Flower Wall), 18 merging those two bat IDs, or 16 excluding both Flower Wall event labels ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)); most walk directly toward the player (`research/systems/enemy_spawn_researcher.md`).",
-          "Chapter 1 (Wild Streets) lists 8 regular enemy labels ([Survivor.io Wiki: Chapter 1](https://survivorio.fandom.com/wiki/Chapter_1_-_Wild_Streets)) alongside 3 separate named bosses: Boucebloom, Devourer, and Steel Ghasher ([AppGamer Ch. 1](https://www.appgamer.com/survivorio/chapter-1-wild-streets)).",
-          "Death Must Die runs 8 minions plus 3 elites per act (`research/systems/enemy_spawn_researcher.md`); Deep Rock Galactic: Survivor pairs distinct creature families with Mini Elites and biome champions ([DRG: Survivor Creatures](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Mad Forest's Enemies column lists 19 distinct labels (counting Red-Eyed Pipeestrello 1 and 2 separately plus Flower Wall and Venus Flower Wall), 18 merging those two bat IDs, or 16 excluding both Flower Wall event labels (Vampire Survivors Wiki: Mad Forest); most walk directly toward the player (`research/systems/enemy_spawn_researcher.md`).",
+          "Chapter 1 (Wild Streets) lists 8 regular enemy labels (Survivor.io Wiki: Chapter 1) alongside 3 separate named bosses: Boucebloom, Devourer, and Steel Ghasher (AppGamer Ch. 1).",
+          "Death Must Die runs 8 minions plus 3 elites per act (`research/systems/enemy_spawn_researcher.md`); Deep Rock Galactic: Survivor pairs distinct creature families with Mini Elites and biome champions (DRG: Survivor Creatures).",
           "10 distinct regulars plus 2 named elites per land (96 total across 8 lands), every one with its own drawn silhouette and animation pose.",
           "Keeps every land visually richer than Survivor.io's 8-label Chapter 1 set without diluting silhouettes into long lists of near-identical walkers."
         ],
@@ -116,14 +116,14 @@
           "12 fixed behaviours shared across lands, led by Swarmer + Pack Flanker + Heavy + Skirmisher + Sapper",
           "Relies mostly on walk-in swarmers and circle formations with narrow role diversity (`research/systems/enemy_spawn_researcher.md`).",
           "Adds ranged shooters and exploders across chapters, keeping base roles narrow (`research/systems/enemy_spawn_researcher.md`).",
-          "Brotato enumerates varied enemy behaviours (shooters, chargers, buffers, splitters, loot carriers) without an official 12-role taxonomy (`research/systems/enemy_spawn_researcher.md`); Deep Rock Galactic: Survivor pairs melee Grunts, retreating Acid Spitters, chain-detonating Exploders, flying Mactera, and mind-linking Wardens ([DRG: Survivor Creatures](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Brotato enumerates varied enemy behaviours (shooters, chargers, buffers, splitters, loot carriers) without an official 12-role taxonomy (`research/systems/enemy_spawn_researcher.md`); Deep Rock Galactic: Survivor pairs melee Grunts, retreating Acid Spitters, chain-detonating Exploders, flying Mactera, and mind-linking Wardens (DRG: Survivor Creatures).",
           "Fixed 12-role grammar: every land starts with Swarmer, Pack Flanker, Heavy Shieldbearer, Skirmisher, and Sapper, then mixes 5 more roles suited to that land's identity.",
           "Players learn readable combat rules once in Borderland Keep and immediately feel smart reading new creatures across all eight lands."
         ],
         [
           "DR-3",
           "Level-by-level introduction (all 10 regulars met by Level 6; Elites on Levels 1 and 2)",
-          "Escalates wave mixes minute by minute across 30-minute stages ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "Escalates wave mixes minute by minute across 30-minute stages (Vampire Survivors Wiki: Mad Forest).",
           "Introduces new mob families across chapter milestones (`research/systems/enemy_spawn_researcher.md`).",
           "Brotato introduces new enemy types progressively across later waves (`research/systems/enemy_spawn_researcher.md`; developer teaching intent is UNKNOWN).",
           "Every land teaches Swarmer, Pack Flanker, and Elite 1 on Level 1; Heavy, Skirmisher, and Elite 2 on Level 2; and adds 1 to 2 new roles per level until all 10 are live by Level 6.",
@@ -132,18 +132,18 @@
         [
           "DR-4",
           "Tougher tier starting at Level 6 of each land",
-          "Uses darker or recoloured stage variants such as Green and Gray Mudmen and Little, Red-Eyed, Glowing, and Silver Bats across later minutes ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest); `research/round3/bosses.md`).",
-          "Chapter 1 lists colour variants (Pink and Green Bugs both Low health; Orange and Blue Spiders both Medium health; whether one colour is a stronger tier than the other is UNKNOWN from [Survivor.io Wiki: Chapter 1](https://survivorio.fandom.com/wiki/Chapter_1_-_Wild_Streets)).",
-          "Deep Rock Galactic: Survivor escalates Tier 1 brown, Tier 2 blue, and Tier 3 reddish Grunts plus purple Mini Elites ([DRG: Survivor Creatures](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)); Brotato adds named silhouette parts on harder variants such as Horned Charger and Horned Bruiser ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)); Xbox Accessibility Guidelines 102 and 103 require value or shape cues rather than colour alone ([XAG 102](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102), [XAG 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103)).",
+          "Uses darker or recoloured stage variants such as Green and Gray Mudmen and Little, Red-Eyed, Glowing, and Silver Bats across later minutes (Vampire Survivors Wiki: Mad Forest; `research/round3/bosses.md`).",
+          "Chapter 1 lists colour variants (Pink and Green Bugs both Low health; Orange and Blue Spiders both Medium health; whether one colour is a stronger tier than the other is UNKNOWN from Survivor.io Wiki: Chapter 1).",
+          "Deep Rock Galactic: Survivor escalates Tier 1 brown, Tier 2 blue, and Tier 3 reddish Grunts plus purple Mini Elites (DRG: Survivor Creatures); Brotato adds named silhouette parts on harder variants such as Horned Charger and Horned Bruiser (Brotato Wiki: Enemies); Xbox Accessibility Guidelines 102 and 103 require value or shape cues rather than colour alone (XAG 102, XAG 103).",
           "Value-adaptive tougher tier from Level 6 onward (10 drawn on `EN7` and `EN8`; 70 across lands 2 to 8): checked at 53 px upright-phone size in CIE L grey via `research/round6/tools/tougher_check.py` (>= 34.6% overlapping pixels changing `|dL| > 12.0` anchored on `EN8-2`; >= 10.0% counter-value floor separation of 18.0 lightness points or more against its own land's floor (`LA1` to `LA8`)), going dark-and-bone on lighter first forms and going pale (with pitch-black outer rims on bright floors `LA4`, `LA5`, `LA8`) or adding one readable outline part when the first form is already dark, plus 16 elite veteran-trim variants.",
           "Tells the rider at a glance on an upright phone in both colour and grey that Level 6 enemies hit harder and take more blows, without dark bodies vanishing into dark floors or relying on hue alone."
         ],
         [
           "DR-5",
           "Three regulars promoted to 2.5x Giant bosses per land (Swarmer, Flanker, Charger or Heavy)",
-          "Uses oversized Giant regular variants (Giant Bat, Giant Werewolf, Giant Mummy, Giant Mantichana, Giant Blue Venus) as stage bosses ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest); `research/round3/bosses.md`).",
-          "Uses separate named bosses such as Boucebloom, Devourer, and Steel Ghasher in Chapter 1 ([AppGamer Ch. 1](https://www.appgamer.com/survivorio/chapter-1-wild-streets); `research/round3/bosses.md`).",
-          "Deep Rock Galactic: Survivor includes larger variants where some differ only in health (Big Praetorians) while specific upgraded variants add attacks (Spitter Mini Elites fire three shots and Elite Acid Spitters fire five) ([DRG: Survivor Creatures](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Uses oversized Giant regular variants (Giant Bat, Giant Werewolf, Giant Mummy, Giant Mantichana, Giant Blue Venus) as stage bosses (Vampire Survivors Wiki: Mad Forest; `research/round3/bosses.md`).",
+          "Uses separate named bosses such as Boucebloom, Devourer, and Steel Ghasher in Chapter 1 (AppGamer Ch. 1; `research/round3/bosses.md`).",
+          "Deep Rock Galactic: Survivor includes larger variants where some differ only in health (Big Praetorians) while specific upgraded variants add attacks (Spitter Mini Elites fire three shots and Elite Acid Spitters fire five) (DRG: Survivor Creatures).",
           "Promotes 3 signature regulars per land to 2.5x Giants for early-level bosses (3 drawn on `EN3` for Borderland Keep; 21 to be drawn across lands 2 to 8; per LR3, Scorched Wastes uses Giant Sandstone Golem because `EN24-3` Giant Dune Scorpion is its Breaker boss) while saving bespoke bosses and lords for later levels.",
           "Gives early bosses instant silhouette recognition and clear weapon upgrades (like the Giant Rammer's strapped log) while focusing custom boss art on landmark fights."
         ],
@@ -152,7 +152,7 @@
           "Few, small land-specific twists (2 to 3 regulars per land) rather than pure reskins or bloated rules",
           "Most stage enemies share walk AI with few biome-only combat twists (`research/systems/enemy_spawn_researcher.md`).",
           "Some chapter enemies add poison pools or splitters, though many chapters recycle behaviour (`research/systems/enemy_spawn_researcher.md`).",
-          "Deep Rock Galactic: Survivor includes named biome-specific examples such as Azure Weald Wardens (damage-reduction mind link), Salt Pits Q'ronar Younglings (wall-bouncing melee), and Mactera in the Hollow Bough that fly passively over walls, vines, and voids ([DRG: Survivor Creatures](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Deep Rock Galactic: Survivor includes named biome-specific examples such as Azure Weald Wardens (damage-reduction mind link), Salt Pits Q'ronar Younglings (wall-bouncing melee), and Mactera in the Hollow Bough that fly passively over walls, vines, and voids (DRG: Survivor Creatures).",
           "Per LR42, Land 1 teaches the plain 12 core roles, and each land from 2 to 8 carries one unique land rule applied to 3 regulars taught one at a time on Levels 1 to 3 (Briar Snags, Lingering Bile, Sand Ridges, Shatter Shards, Cinder Fall, Fae Glamour, Geometric Formation; full cards in `ENEMIES-behaviours.md`), keeping all other regulars pure to their core role.",
           "Makes every land ask a genuinely new riding skill from the player without burying the game under 96 one-off gimmicks nobody remembers."
         ],
@@ -168,9 +168,9 @@
         [
           "DR-8",
           "Bestiary unlocks on first kill with mature, fun two-sentence entries plus kill count and small stats",
-          "Unlocks Bestiary via the Ars Gouda relic in Dairy Plant; lists every defeated enemy with kill count, images against a stage background, a textual entry describing the enemy, and base stats ([Vampire Survivors Wiki: Bestiary](https://vampire.survivors.wiki/w/Bestiary)).",
+          "Unlocks Bestiary via the Ars Gouda relic in Dairy Plant; lists every defeated enemy with kill count, images against a stage background, a textual entry describing the enemy, and base stats (Vampire Survivors Wiki: Bestiary).",
           "UNKNOWN (no verified official Survivor.io in-game Bestiary feature was found in opened sources; no decision leans on it).",
-          "Vampire Survivors' official Bestiary pairs monster portraits and kill tallies with written descriptive entries rather than bare stat tables ([Vampire Survivors Wiki: Bestiary](https://vampire.survivors.wiki/w/Bestiary)).",
+          "Vampire Survivors' official Bestiary pairs monster portraits and kill tallies with written descriptive entries rather than bare stat tables (Vampire Survivors Wiki: Bestiary).",
           "Unlock Bestiary from the start (no hidden relic gate), fill each entry on first kill, and pair the painted portrait with a sharp two-sentence medieval entry, kill tally, and subtle strength tags.",
           "Directly fulfils Brandon's Nov 28, 2026 request for an entertaining Bestiary that players actually want to open between runs, while removing Vampire Survivors' hidden unlock friction."
         ]
