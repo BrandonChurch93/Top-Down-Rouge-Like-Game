@@ -234,14 +234,22 @@ export function padScript(buttons = SEAM.pad.buttons) {
  * for its focus at every picture it draws and at every press of a key or a button, so the proof calls `on`
  * at those same moments with the controls of that moment. Where the page gives its focus
  * (window.showcase.focus()) the proof reads it and `set` brings the follower to it.
+ *
+ * `throughMoments` is the app's rule for a new moment of the same screen: false, the first control anew (the
+ * app as it stands on main f7c9f80a); true, the control kept where it still takes a press (the screens' agent's
+ * change, the lead's yes of Dec 3, 4:12 PM MT; its rule in its own words: "a new screen id takes the first
+ * control that takes a press; a new moment of the same screen keeps the control if it still takes a press,
+ * else the first"). The follower holds both so the app's change can land in any trial: the test asks the app's
+ * Focus which it keeps, and the device under test follows one of each (driver, below).
  */
-export function focusFollower(noFocus = SEAM.noFocus) {
+export function focusFollower(noFocus = SEAM.noFocus, { throughMoments = false } = {}) {
   let key = '';
   let id = null;
   const live = (controls) => controls.filter((c) => c.enabled && !noFocus.includes(c.id));
+  const place = (screen) => (throughMoments ? `${screen.id}` : `${screen.id}/${screen.moment}`);
   const follower = {
     on(screen, controls) {
-      const here = `${screen.id}/${screen.moment}`;
+      const here = place(screen);
       const list = live(controls);
       if (here !== key || id === null || !list.some((c) => c.id === id)) { key = here; id = list[0]?.id ?? null; }
       return id;
@@ -256,7 +264,7 @@ export function focusFollower(noFocus = SEAM.noFocus) {
     /** The focus as the page gave it: taken where it is a control that takes a press on this screen. */
     set(screen, controls, read) {
       if (!live(controls).some((c) => c.id === read)) return false;
-      key = `${screen.id}/${screen.moment}`;
+      key = place(screen);
       id = read;
       return true;
     },
@@ -411,7 +419,14 @@ function driver(input, { page, cdp }, grid, zonePct) {
   // reading, as the app keeps it: it stands in where the page says null (no key and no button used yet: a
   // Confirm then lands on the first control) and it says how often the page moved its focus by itself. The
   // app asks for its focus at a picture only once a key or a button was the last device: `used` says when.
-  const focus = focusFollower();
+  // The app's rule for a new moment of a screen is one of two until the screens' change has landed (focusFollower,
+  // throughMoments): a follower of each, and the page moved its focus by itself only where neither has it there.
+  const followers = [focusFollower(), focusFollower(SEAM.noFocus, { throughMoments: true })];
+  const focus = {
+    on: (screen, controls) => followers.map((f) => f.on(screen, controls)),
+    move: (screen, controls, step) => { for (const f of followers) f.move(screen, controls, step); },
+    set: (screen, controls, read) => { for (const f of followers) f.set(screen, controls, read); },
+  };
   let used = false;
   const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
   const readFocus = () => call(page, 'focus');
@@ -429,8 +444,10 @@ function driver(input, { page, cdp }, grid, zonePct) {
       else sent.focus ??= 'reckoned';
       // Where the page's focus is not where the proof's presses alone would have put it, the page moved it
       // by itself (a stick held into a hand that was not at rest first, for one): counted, and followed.
-      if (read !== null && read !== reckoned) { sent.focusApart = (sent.focusApart ?? 0) + 1; focus.set(now.screen, now.controls, read); }
-      if ((read ?? reckoned) === control.id) { await confirm(); return true; }
+      if (read !== null && !reckoned.includes(read)) sent.focusApart = (sent.focusApart ?? 0) + 1;
+      // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
+      if (read !== null) focus.set(now.screen, now.controls, read);
+      if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
       if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}.`);
       await next();
       focus.move(now.screen, now.controls, 1);

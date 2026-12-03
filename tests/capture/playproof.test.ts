@@ -119,11 +119,23 @@ describe('the focus of the keys and the controller, followed', () => {
   const box = (id: string, enabled = true) => ({ id, enabled });
   const cards = [box(SEAM.controls.card(0)), box(SEAM.controls.card(1)), box(SEAM.controls.card(2))];
 
+  /** The app's rule for a new moment of the same screen, asked of the app's own Focus: kept, or the first anew. */
+  const appKeepsThroughMoments = (): boolean => {
+    const app = new Focus();
+    const before = { id: hand, moment: null };
+    app.on(before, cards);
+    app.move(before, cards, 1);
+    expect(app.on(before, cards)).toBe(cards[1]!.id);
+    const after = app.on({ id: hand, moment: 'again' }, cards);
+    expect([cards[0]!.id, cards[1]!.id]).toContain(after);
+    return after === cards[1]!.id;
+  };
+
   it('stands where the app\'s own focus stands, move by move, while screens and controls change', () => {
     // The app's Focus and the proof's follower side by side over a walk drawn from the build's own random
     // stream: screens that come and go, controls that stop taking a press, moves both ways.
     const app = new Focus();
-    const proof = focusFollower();
+    const proof = focusFollower(undefined, { throughMoments: appKeepsThroughMoments() });
     const draw = new Stream(hashString('capture/focus'), 'capture/focus');
     const kinds = ['screen', 'controls', 'next', 'back'] as const;
     const ids = [...cards.map((c) => c.id), SEAM.controls.pause, 'a', 'b'];
@@ -155,6 +167,29 @@ describe('the focus of the keys and the controller, followed', () => {
     expect(proof.on(first, cards)).toBe(cards[1]!.id);
     expect(proof.on({ id: SEAM.screens.chest, moment: null }, cards)).toBe(cards[0]!.id);
     expect(proof.on(first, [box(SEAM.controls.pause)])).toBe(null);
+  });
+
+  it('holds both rules for a new moment of the same screen: the first control anew, or the control kept', () => {
+    const before = { id: hand, moment: null };
+    const after = { id: hand, moment: 'again' };
+    const anew = focusFollower();
+    const kept = focusFollower(undefined, { throughMoments: true });
+    for (const proof of [anew, kept]) {
+      proof.move(before, cards);
+      expect(proof.on(before, cards)).toBe(cards[1]!.id);
+    }
+    expect(anew.on(after, cards)).toBe(cards[0]!.id);
+    expect(kept.on(after, cards)).toBe(cards[1]!.id);
+    // Kept only while it takes a press, and never across a new screen.
+    expect(kept.on({ id: hand, moment: 'third' }, [cards[0]!, box(cards[1]!.id, false), cards[2]!])).toBe(cards[0]!.id);
+    kept.move(after, cards);
+    expect(kept.on(after, cards)).toBe(cards[1]!.id);
+    expect(kept.on({ id: SEAM.screens.chest, moment: 'again' }, cards)).toBe(cards[0]!.id);
+    // The page's word brings either to it, and the rule goes on from there.
+    expect(kept.set(before, cards, cards[2]!.id)).toBe(true);
+    expect(kept.on(after, cards)).toBe(cards[2]!.id);
+    expect(anew.set(before, cards, cards[2]!.id)).toBe(true);
+    expect(anew.on(after, cards)).toBe(cards[0]!.id);
   });
 
   it('is brought to the focus the page gave, where that is a control that takes a press', () => {
