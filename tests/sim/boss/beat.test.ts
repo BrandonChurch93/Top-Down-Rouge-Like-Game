@@ -341,6 +341,8 @@ describe.each(CASES)('a beat\'s helpers and its fall, on the $name', (c) => {
     expect(fresh).toHaveLength(room);
     const until_ = f.state.clock.tick + f.ctx.ticks(T.open);
     expect(bag(f).graced).toEqual(fresh.map((id) => ({ id, until: until_ })));
+    // Each begins no attack before the grace ends (Enemy.holdAttackUntil).
+    expect(f.state.enemies.filter((e) => fresh.includes(e.id)).every((e) => e.holdAttackUntil === until_)).toBe(true);
     expect(JSON.parse(JSON.stringify(bag(f).graced))).toEqual(bag(f).graced);
     if (room > 0) {
       until(f, () => f.state.clock.tick === until_, 'the grace\'s last tick');
@@ -349,8 +351,6 @@ describe.each(CASES)('a beat\'s helpers and its fall, on the $name', (c) => {
       expect(bag(f).graced).toEqual([]);
     }
   });
-
-  it.todo('helpers with a grace: a helper begins no attack before the grace\'s last tick (LA5-frostpeak-pass.md l.160 "with 0.60 s arrival grace"): waits for Enemy.holdAttackUntil (CONTRACT 3) on main');
 
   it('a beat in an attack\'s place with no way out: the kit\'s attack is played; with elsePlain the role\'s plain attack is', () => {
     const kit = atFirst(() => ({}), true);
@@ -1054,30 +1054,47 @@ describe('the Warlord\'s own seams', () => {
     expect(own(plain).trails).toBeNull();
   });
 
-  it('staggers, what it takes from the guards: the glow of the guards named falls while the stand lasts, the guards named stand paused for the seconds given, and only the Warlord\'s own guards are kept', () => {
+  it('staggers, what it takes from the guards: the glow of the guards named falls while the stand lasts, the guards named begin no attack for the seconds given, and only the Warlord\'s own guards are kept', () => {
     let armed = false;
     let ids: number[] = [];
     const f = make({ staggers: () => (armed ? { openS: T.open, noGlow: [...ids, -7], hold: { ids: [...ids, -7], s: T.short } } : null) });
-    until(f, () => own(f).guards.length > 0, 'the first guards');
+    until(f, () => own(f).guards.length > 1, 'the first guards');
     untilPhase(f, 'rest');
-    ids = own(f).guards.map((g) => g.id).slice(0, 1);
+    const o = own(f);
+    ids = o.guards.map((g) => g.id).slice(0, 1);
+    // Two guards by the planted banner: the one the stagger names, and another.
+    const [named, other] = o.guards.map((g) => f.state.enemies.find((e) => e.id === g.id)!);
+    const share = 1 - f.data.number('warlord.banner_guard_share');
+    const byBanner = () => {
+      named!.pos = { x: o.banner.x, y: o.banner.y };
+      other!.pos = { x: o.banner.x, y: o.banner.y };
+    };
+    byBanner();
     armed = true;
     tick(f);
     armed = false;
-    const o = own(f);
     const at = f.state.clock.tick;
     expect(o.inter).toMatchObject({ part: 'stand' });
     expect(o.noGlow).toEqual(ids);
     expect(o.paused).toEqual(ids.map((id) => ({ id, until: at + f.ctx.ticks(T.short) })));
     expect(o.noHaste).toBe(false);
     expect(JSON.parse(JSON.stringify(o))).toEqual(o);
+    // On the bodies (CONTRACT 3): the named guard takes a hit whole and begins no attack before its pause ends.
+    expect(named!.takenMult).toBeUndefined();
+    expect(other!.takenMult).toBe(share);
+    expect(named!.holdAttackUntil).toBe(at + f.ctx.ticks(T.short));
+    expect(other!.holdAttackUntil).toBeUndefined();
     ticks(f, f.ctx.ticks(T.short) - 1);
     expect(o.paused).toHaveLength(1);
     tick(f);
     expect(o.paused).toEqual([]);
+    expect(named!.holdAttackUntil).toBeUndefined();
     expect(o.noGlow).toEqual(ids);
     until(f, () => o.phase !== 'beat', 'the stand\'s end');
     expect(o.noGlow).toEqual([]);
+    byBanner();
+    tick(f);
+    if (o.planted) expect(named!.takenMult).toBe(share);
   });
 
   it('staggers with noHaste: the gust of the Rallying Roar that follows blows and hastes no guard; the Roar after it hastes them again', () => {
@@ -1119,7 +1136,7 @@ describe('the Warlord\'s own seams', () => {
     expect(o.hasted.length).toBeGreaterThan(0);
   });
 
-  it.todo('staggers, what it takes from the guards: a guard whose glow fell takes the whole damage and a paused guard neither walks nor attacks (LA4-scorched-wastes.md l.158): the glow waits for Enemy.takenMult and the pause\'s attacks for Enemy.holdAttackUntil (CONTRACT 3); a guard that stands still has no word of the contract yet');
+  it.todo('staggers, what it takes from the guards: a paused guard stands still (LA4-scorched-wastes.md l.158): no word of the contract by which a boss stands a helper still (asked for CONTRACT 4)');
 
   it('a beat\'s guardsTo: from the beat\'s first tick the place stands in the bag and the guards\' hold runs tick for tick, through a beat that follows at the same joint, and both end the tick it leaves its beats', () => {
     const to = { x: 1, y: 2 };

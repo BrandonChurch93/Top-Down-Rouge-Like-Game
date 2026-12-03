@@ -303,8 +303,9 @@ export function beats(host: BeatHost) {
   }
 
   /**
-   * A beat's helpers are called. Those that came with a grace of the card's own stand in the bag with its
-   * last tick; nothing is written on a helper (the frame gives each its own grace, `arrival_grace_s`).
+   * A beat's helpers are called. Those that came with a grace of the card's own stand in the bag with the
+   * tick it ends, and begin no attack before it (Enemy.holdAttackUntil, CONTRACT 3 E7 (c)); the frame gives
+   * each its own grace besides (`arrival_grace_s`).
    */
   function call(state: State, ctx: Ctx, fight: BossFight, body: Enemy, h: Called): void {
     const before = h.graceS === null ? null : new Set(state.enemies.filter((e) => e.form === 'helper').map((e) => e.id));
@@ -312,7 +313,11 @@ export function beats(host: BeatHost) {
     if (before === null || h.graceS === null) return;
     const own = host.bag(fight);
     const until = state.clock.tick + ctx.ticks(h.graceS);
-    for (const e of state.enemies) if (e.form === 'helper' && !e.gone && !before.has(e.id)) own.graced.push({ id: e.id, until });
+    for (const e of state.enemies) {
+      if (e.form !== 'helper' || e.gone || before.has(e.id)) continue;
+      own.graced.push({ id: e.id, until });
+      if (until > (e.holdAttackUntil ?? 0)) e.holdAttackUntil = until;
+    }
   }
 
   /** A body a beat took under comes up, where it is: a target again, its touch as it was. */
