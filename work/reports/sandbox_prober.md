@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 4:31 AM MT: the seam's `settingsLayout` (the lead's ruling of 4:25 AM MT on Q1; G2: yes, 4:28 AM MT)
+
+Built: `packPages.settingsLayout(where, family, textPct, reason?)` (src/app/doorways/pack-pages.ts; the model in
+src/packs/pages.ts; the binder src/packs/settings.ts, new). It returns Settings' Save group as it was composed
+with the row RESTORE PURCHASES in it (the 51 carried files of src/packs/layouts/settings/), with the row's state
+laid on it and nothing else touched:
+- the row takes a press: `packs_save`; a restore runs: `packs_restore_running`; an answer: `packs_restore_answer`
+  with the line `line restore_answer` given the answer's own key; from Pause: `packs_from_pause`, or with
+  `reason` on the shape that has it (the sideways phone) `packs_from_pause_reason`;
+- the row's control is its text key `menu.settings.restore` (as Main's door's is); a press is `pressRestoreRow`;
+- PICK (PACKS.md l.186; no `packs_` moment was composed for the read-only second tab): there the plain Save
+  group stands and the row takes the part and state of the composed dimmed row of `packs_from_pause`.
+The Settings binder lays the rest (G2, STATED: its binder leaves a `packs_` file as handed, tested on
+agent/screens-2 6ebb8050). G2's measure (the row not live on three sideways-phone files as composed at rest) is
+the list's place: MEASURED on t25's composer (its in-sight rule) with my files and tests copied in: with the
+list moved to the row, the row takes a press on all 12 windows of each state.
+Tests: tests/packs/settings-row.test.ts, 5 tests on the four shapes at the three Text sizes: the row's place
+(after DELETE SAVE, before CREDITS) and press; running; the three answers over the row, drawn, gone when
+Settings is left; from Pause with the reason line; the second tab. Each holds the returned file equal to the
+carried file but for the row's control, part, state and the answer's key.
+MEASURED on my tree: tests/packs and tests/doorways, 11 files, 67 tests passed; tsc exit 0; on t25's tree
+tests/packs passes but for M12.5 (G's 51 files, G's mend). The whole npm test and `npm run packs`: at the T26
+merge (the lead's word). PICKS now 14 (src/packs/settings.ts 1 more).
+
 ## Dec 3, 2026, 4:25 AM MT: G's answer on the two reds (crossed with my mail)
 
 G (4:22 AM MT, STATED): it takes both reds as its own. Red 1: the composer's `enabled` says live again, in sight
