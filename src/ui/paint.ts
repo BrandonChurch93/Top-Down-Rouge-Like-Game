@@ -120,15 +120,17 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
 }
 
 /** How a word's lines are made and its letters spaced. */
-export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number }
+export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number; /** The string the canvas draws: the word's lines with a line end between them where they are told, else its text. */ drawn: string }
 /**
- * A word whose lines are told (`told`: the line ends in its text are the record's, src/ui/line-break.ts) is not
- * wrapped by the page: the canvas would break it by its own measure, at other places. Its letter spacing is its
+ * A word whose lines are told (`told`: the record's lines of it, src/ui/line-break.ts, as a list; or true, the
+ * line ends in its text being its lines) is not wrapped by the page: the canvas would break it by its own
+ * measure, at other places. Its `text` stays the words as given; the lines are drawn. Its letter spacing is its
  * `tracking`, in em of its size (styles.json `tracking_em`, compose.py l.944 `letter-spacing`).
  */
-export function layingOf(item: { lines: number; sizePx: number; told?: true; tracking?: number }): Laying {
+export function layingOf(item: { text: string; lines: number; sizePx: number; told?: true | readonly string[]; tracking?: number }): Laying {
   const many = item.lines > 1;
-  return { wrap: many && item.told !== true, many, spacing: (item.tracking ?? 0) * item.sizePx };
+  const told = item.told;
+  return { wrap: many && told === undefined, many, spacing: (item.tracking ?? 0) * item.sizePx, drawn: told !== undefined && told !== true ? told.join('\n') : item.text };
 }
 
 /** A shadow of the styles as the canvas casts one: its lengths times `unit` (the word's size for em, the layout's unit for its px), its reach and the way it falls. */
@@ -533,14 +535,14 @@ export class ScreenPainter {
 
   /** A copy of a word's letters in one colour, with a stroke of that colour and a soft shadow where given: a layer of its treatment. From the pool like any word. */
   private copy(item: Item & { kind: 'text' }, layer: string, paint: Paint, stroke: number, shadow: Shadow | null): Text {
-    const { wrap, spacing } = layingOf(item);
+    const { wrap, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const soft = softOf(shadow, item.sizePx);
       text = new Text({
-        text: item.text,
+        text: drawn,
         style: {
           fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: paint.color,
           align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
@@ -561,14 +563,14 @@ export class ScreenPainter {
 
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
-    const { wrap, many, spacing } = layingOf(item);
+    const { wrap, many, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
     const name = treatmentOf(item);
     const dress: Dress | null = treatmentDress(name);
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
@@ -576,12 +578,12 @@ export class ScreenPainter {
         align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
       });
       // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
-      const laid = CanvasTextMetrics.measureText(item.text, style);
+      const laid = CanvasTextMetrics.measureText(drawn, style);
       const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString)), ...(cast !== null ? { spare: cast.distance } : {}) };
       if (cast !== null) { style.dropShadow = cast; style.padding = Math.ceil(cast.blur + cast.distance); }
       // The ramp runs down the word's lines as the page lays them.
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
-      text = new Text({ text: item.text, style });
+      text = new Text({ text: drawn, style });
       this.boxes.set(text, box);
       text.label = label;
     }

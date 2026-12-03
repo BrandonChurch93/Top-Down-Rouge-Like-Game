@@ -2,6 +2,92 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## LINE BREAKS, STEP 2: THE PORT (Dec 3, 2026, 12:48 PM MT)
+
+The lead's ruling of 12:14 PM MT, step 2: "YES, yours, in a new file of your own, src/ui/line-break.ts. The
+proof: the record's lines of every such string as a fixture made once by a command named in the fixture's head
+(the record's tool run on the layouts, its output committed), every row equal on the page, and a red control.
+The call in compose.ts is the screens agent's file: it cuts the call, or gives you the word for that one line
+by mail; name which in your report."
+
+**The call: G cuts it himself** (his mail of 12:24 PM MT): `const told = linesTold(el, file, words)`;
+`text: told !== null ? told.join('\n') : words`, `told: true` where told. I edited nothing of compose.ts.
+
+### A correction to step 1's count
+
+**1,156 of the 56,347 words drawn break otherwise, on 36 screens; not 1,196 on 37** (MEASURED on e1a31b4fe).
+The error was my measure's, not the page's: a word beside an icon I had read at its whole box, while the
+painter wraps it in the room its icon leaves (paint.ts `beside`, beside.ts `wordsRoom`). page-lines now reads
+that room. The icon cases are 3, not 40 (resume_panel 2, teach_captions 1); title leaves the list, main_menu
+holds 12 words, not 22. The same run draws the letter spacing G's 462eab7b1 gives, which moved a few counts:
+`sentence` 1,146 (the same count, other breaks 1,131; the record a line more 11; the page a line more 4: three
+of them the title BUY TOURNEY CHAMPION? of buy_confirm, which the canvas now wrapped at its letter spacing and
+the record holds on one line), `hl` 6, `dot` 1, icon 3. The count below step 1's head is of 8152164a5 and stays
+as it was written; this paragraph is the count that stands.
+
+### What e1a31b4fe holds
+
+- `src/ui/line-break.ts` (new, mine): `linesTold(el, file, said): string[] | null`, a port of
+  research/round7/compose/dk/measure.py l.184 to l.790 (`_wrap_ends`, `_glue` with the lone-word-above ruling,
+  `_lay` with the separator dot of P2C-61 (g), `sentence_break`, `_sentence_lines`, `ends_little`,
+  `_name_cuts`, `_whole_hyphens`, `_trials`, `_turn`, `_even`, `_even_ways`, `by_sentence` with the marked
+  key and the line more, `line_cap`, `broken`, `_broken` for `sentence`, `hl` and `dot`) and of compose.py's
+  path to it (text_html l.936: a word wraps where its `lines` is over one or it grows under a Text size over
+  1; the room l.1374: the box less its pad, a plate's inset on a control, a stepper's arrows; glue_last
+  l.808 to l.846: `pair_last_word`, `sentence_first`, `separator_dot_rule`, the line cap by the box's height,
+  the answer refused where its words are not the text's). Pure: no clock, no window, no pixi. Null at its
+  first line for a word the file sets on one line; null while the widths' table has not come; null beside an
+  icon or a padlock (the record's tool does not know that room, compose.py l.1392, and hands a browser the
+  words as they are; the painter wraps them in the room its icon leaves, as before). Answers are kept in a Map
+  by what the breaker reads, cleared at 4,096 entries. `linesFallen` (the breaker alone) is exported for the
+  proof's control; `catalogueNames()` for the proof of the names.
+- No word and no number of the game typed: the rules are `src/data/ui/rules.json`, the styles
+  `src/data/ui/styles.json`; the names (dk/strings.py `names`) are read from `src/data` as the record reads
+  the plan (every table of the catalogue with an id column and a name column after it, the lands' headings,
+  the relics, the mutation stages' `card.mutation.<id>.name`); the two lists the record's code holds in itself
+  (dk/measure.py `LITTLE`, the thirteen little words a line does not end on; the keys of dk/strings.py
+  `sentence_lines()`, one key) are `src/ui/line-break-rules.json`, MADE by `record-lines.py --fixture` from
+  the record's own module, never typed. The role names of compose.py l.26 (`PAD_ROLES`) are typed: they are
+  names of the layouts' schema, not words of the game.
+- `src/ui/own-words.ts` (mine): exports `lineMeasure(style, weight?, tracking_em?)`, `clean`, `over`,
+  `breaks`, `WJ`, `NBSP`, `LINE_HEIGHT`; `faceOf` takes an element's own weight and tracking.
+- `tests/ui/breaks/record-lines.json` (the fixture, 1,434 rows, 512 kB): made by the command in its head,
+  `node tests/ui/breaks/page-lines.mjs && DK_COMPOSE=/tmp/rec DK_REPO=$PWD python3
+  tests/ui/breaks/record-lines.py --fixture`. A row for every set of what the breaker reads (the element's
+  keys, its box's width and height, the shape, the Text size, the words) that the record or the page sets on
+  two lines or more: 1,434 rows for 3,737 elements; 606 rows carry `differs` (the page broke them otherwise
+  before the port). Its head holds the record's file and that file's last commit on main
+  (c34ab15285159d5930d16f4d644e962367c5043d), and the count of names the record reads (424; 391 of two words
+  or more; 47 with a hyphen between letters).
+- `tests/ui/line-break.test.ts` (9 tests): every row of the fixture equal to the lines told; the lines hold
+  the text's letters in order and nothing else but a separator dot fewer; null until the table has come; null
+  for a word on one line; null beside an icon; the names counted equal to the record's three counts; the two
+  made lists made, not typed; RED CONTROL: a row whose first line gives its last word to the second is told
+  from the lines told, and the breaker alone (`linesFallen`) gives other lines than the record on rows that
+  differ.
+- `src/ui/paint.ts`: `layingOf(item)`: a word with `told` is not wrapped by the canvas (the line ends in its
+  text are its lines); `tracking` is drawn as letter spacing, px = tracking x sizePx, on the word and on the
+  copies of its treatment; the spacing after a line's last letter is counted to the line's width for the fit
+  and the place, as a browser counts it (dk/measure.py `width`) and the canvas does not.
+  `tests/ui/paint-treatment.test.ts` 22 tests (2 new).
+- `tests/ui/breaks/page-lines.entry.ts`, `record-lines.py`: the measure reads the painter's room beside an
+  icon, waits for the widths' table, matches a word to its element by its letters (a told word carries line
+  ends and may lack a dot), counts the told words and those the canvas finds wider than their room.
+
+MEASURED on e1a31b4fe, this machine, ended 12:47 PM MT: the quick list 131 files, 1,483 tests: 1,483 passed,
+0 failed, 2 skipped (1,485 in all); tsc 0; build 0 (3,183 files, 79,233,821 bytes); hostcheck PASS. No whole
+`npm test`. The first run of the port against the fixture had 3 rows of 1,470 other than the record (the
+three names with a hyphen: my reading of the catalogue gave 56 names, the table's own id being the row's key
+and not a cell); cured, then 0.
+
+NOT YET, on e1a31b4fe: no line of the page is told (the call is not cut), so the page still breaks 1,156
+words otherwise. The measure after the call is the next section above this one.
+
+UNKNOWN: the three words beside an icon (resume_panel's unreadable run's reason line on the upright phone,
+twice; teach_captions' pane foot on the sideways phone at 150%): the record's tool gives no lines for them,
+and the proof of resume_panel (gallery/resume_panel/incompatible_upright_phone.webp, SEEN) draws that reason
+on the plate without the icon, in two lines as the record's `sentence` gives them.
+
 ## LINE BREAKS, STEP 1: THE MEASURE (Dec 3, 2026, 12:22 PM MT)
 
 The lead's ruling of 12:14 PM MT, step 1: on every string of the carried layouts, the lines the record's own
