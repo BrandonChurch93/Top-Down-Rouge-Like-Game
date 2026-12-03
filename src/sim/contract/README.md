@@ -292,7 +292,7 @@ Additive, as revision 1 was: each new field is optional and each new call is an 
 - **The state.** x grows to the right of the screen and y grows DOWN the screen. The scene draws the state as it stands, with no flip (`src/scenes/level/view.ts` l.97), and the camera's lines already read it so (`src/sim/rider/index.ts` l.166). An angle is `atan2(y, x)`: 0 along +x, a quarter turn along +y, which is down the screen.
 - **The plan.** y grows north, up the screen (`BALANCE-feel.md` l.307: `G1` North at `(0, +18)`).
 - **How the two map.** By the sign of y alone: `planPoint(x, y)` gives `{ x, y: -y }` and is its own inverse. Every point the plan gives in L (a gate, a pillar of the courtyard, a place of a boss card) goes through it; `G1` North stands at `(0, -18)` in the state, at the top of the screen.
-- **`clockwise`, `left`, `right`.** As the player sees them on the screen. A turn the player sees as clockwise is one in which the state's angle grows: `CLOCKWISE` is `+1`. The left of a facing, as the player sees the body from above (the knight's own left hand, `BALANCE-weapons.md` l.121), is `leftOf(facing)`, a quarter turn against the clock; `rightOf(facing)` a quarter turn with it. Facing north, the left is the west and the left of the screen.
+- **`clockwise`, `left`, `right`.** As the player sees them on the screen. A turn the player sees as clockwise is one in which the state's angle grows: `CLOCKWISE` is `+1`. The left of a facing, as the player sees the body from above (the knight's own left hand, `BALANCE-weapons.md` l.120), is `leftOf(facing)`, a quarter turn against the clock; `rightOf(facing)` a quarter turn with it. Facing north, the left is the west and the left of the screen.
 
 STATED, read and not run, for the owners (nothing is mended here): the boss's Quake reads it so already (`src/sim/boss/index.ts` l.517). The weapons' frame holds `LEFT = 1` with the words "If the scene draws y down the screen, flip this one sign" (`src/sim/weapons/frame.ts` l.22 to l.27): by this page the sign is `-CLOCKWISE`, so the Flail and the Greatsword's first cut turn the other way than the plan says until C flips it. That flip moves ridden runs: it lands after the gate.
 
@@ -326,7 +326,7 @@ Not on the contract. With Reduce motion the zoom's step at a ring is the rules' 
 3. The field writes the window in step 15, in `init` and in `settle`; the loop calls it at an input `view` (`modules.ts`, `solidsWindow`).
 4. The hash, rule 8: an absent or an empty list of solids is not hashed (`hash.ts`).
 5. No flag for a flier on a body: the owner knows its own.
-6. `left` and `right` of a facing are the body's own hands as the player sees it from above, not the sides of the screen (`ground.ts`; `BALANCE-weapons.md` l.121).
+6. `left` and `right` of a facing are the body's own hands as the player sees it from above, not the sides of the screen (`ground.ts`; `BALANCE-weapons.md` l.120).
 7. A Smite hit is one on which Smite acted (`modules.ts`, `EnemyHit.smite`; `BALANCE-build.md` l.89).
 8. `burning` reaches the record through one shared status key that the weapons keep (`types.ts`, `SharedStatus.burning`), and is written only when true.
 9. A spawn is put on free ground in `enemies.spawn`, not by each caller: the director and the boss both spawn through it (this page; no line of code holds it yet).

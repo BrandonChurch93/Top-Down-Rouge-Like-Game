@@ -27,7 +27,7 @@ const QUARTER = PI / 2;
 
 /**
  * The direction to the left of a facing as the player sees it from above: a quarter turn against the clock.
- * PICK (BALANCE-weapons.md l.121, "positive to the knight's left"; the manager's point 8 (a): left and right
+ * PICK (BALANCE-weapons.md l.120, "positive to the knight's left"; the manager's point 8 (a): left and right
  * are as the player sees them): the left of a facing is the body's own left hand as the player sees the
  * body from above, not the left side of the screen. Facing north the two are one.
  */
