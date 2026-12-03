@@ -2,6 +2,76 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 3:56 PM MT: B OWED 15, code 7729f78f (holds main f7c9f80a): the lead's order of 2:51 PM MT, its six points
+
+Four commits over 4b8cbd42: d5c81c99 (B CORNER), 052caf5a (B LANDS RIDE), 791c6fac (the merge of main f7c9f80a, T33D LANDED; no conflict), 7729f78f (B RIDES). This entry is the commit after them and moves no code.
+
+MEASURED on 7729f78f, which holds the landed main f7c9f80a (3:36 to 3:56 PM MT, `nice -n 15 npm test`, alone on the machine): exit 0; 662 files passed, 0 failed; 10,157 tests passed, 0 failed, 1 expected fail, 47 skipped, 14 todo; tsc inside it clean; 1,163 s. `nice -n 15 npm run build`: exit 0 (dist 3,302 files, 88.87 MiB). The research layouts the tests read: 3,914 blobs, 0 missing before the run. The folders with the quick files before it: 48 files, 817 passed, 0 failed. None of the skipped or todo tests is in my two folders (MEASURED by `rg`, point 3).
+
+NOT DONE: a whole run on the trial t34's tip 5e001e6f + this rev (the lead's mail of 3:40 PM MT), started after this entry on a never-pushed scratch; its counts go in an entry above this one. The build of point 4's pick (not ordered). No ride of mine by `npm run bots` (not ordered).
+
+PICKS: 1 new, `src/sim/rider/index.ts` (`holdBySolids`, point 2).
+
+The lead's order of 2:51 PM MT, point by point. What was found built already is said so, with the commit and the measure of today; nothing is called new that is not.
+
+### (1) My NOT DONE of 2:30 and 2:42 PM: two rides, both in the repo now
+
+- `tests/sim/field/keg-staff.test.ts` (new): the Chime Caller's own staff under a keg in a ridden fight, the real loop with every real module (as the entry of 3:08 PM below says it). MEASURED: 2 passed (both bed seeds); the staff's max health 49.38245, the keg's one hit 5.925894 = max health x the elite's share, no kill. Red control (the field's line that picks the pair, `e.owner === 'enemies' ? 'elite' : 'boss'`, put to the boss's): 2 of 2 red, "expected [ 2.4691224999999997 ] to deeply equal [ 5.925893999999999 ]".
+- `tests/sim/rider/ridge-ride.test.ts` (new): the ride with L1's ridge laid as a solid to be and raised (as the entry of 3:08 PM below says it). MEASURED: 2 passed. Red control (`solidToBe` put to false in `src/sim/rider/way-out.ts`): 2 of 2 red, "expected { place ..., at: 189 } to be null".
+- STATED: the order of 1:58 PM MT named "the main that holds both" (Sand Ridges 3 64aea08d and the contract's R74 cd5e18b9). The ride reads Sand Ridges 3 and no line of R74; R74 is in neither main nor the trial t33d (MEASURED by `git merge-base --is-ancestor`, the fetch of 3:25 PM MT); main f7c9f80a is the trial's tree, so it holds Sand Ridges 3 and not R74.
+
+### (2) O8: the corner of two solids that touch: built, d5c81c99
+
+- The fault, MEASURED before the fix by the new `tests/sim/rider/corner.test.ts` (10 tests; five corners, each ridden into from its mouth and then steered every way of the compass, and ridden out of): 3 of 10 red. Two round solids that touch: 0.000104 L inside one at tick 28. A long solid and a round one on its edge: 0.00749 L at tick 56. Two long solids at a sharp corner: 0.002 L at tick 13. The cause: each solid he lies in puts him straight out of itself in its turn (`slideOffSolids`), so the way out of one can leave him in another; `holdBySolids` asked `freeAt` only where a solid AND a wall had moved him.
+- The fix (`src/sim/rider/index.ts`, `holdBySolids`, one line and its comment): where a solid or a wall moved him and he is not free after it, the corner's rule that stood for a solid and the ring's wall holds here too: he stands where he stood at the tick's start, with no speed. The first form I tried (count the solids, ask only where two moved him) left 2 of 10 red: the way out of one solid can put him into one that had not held him at all, so the asking is made whenever any moved him.
+- MEASURED after: 10 of 10 pass, the five "he is not pinned: from the corner he rides back to its mouth at his own speed" among them.
+- 1 new PICK, `src/sim/rider/index.ts` (`holdBySolids`; BALANCE-feel.md l.330 gives the slide off one shape and no rule for the corner of two): the corner's rule, and no search for the corner's own point; he comes to rest within a stride of it. To undo: `ground <= 1` for `ground === 0`.
+- STATED: on the Open Field no two solids touch (`prop_min_gap_L`, l.324), so this meets a timed solid raised against a prop and the walled maps' solids.
+
+### (3) O12: built before this order (B BARRIERS e53c2fbb, on main); the row was read from an old line
+
+- `tests/sim/field/pickups.test.ts`, "a solid laid for a time ...: a gem, a coin and a pickup dropped on one are laid free of it", has run unskipped since e53c2fbb (MEASURED: `git log -S"it.skip("` on the file; e53c2fbb is an ancestor of main 3717e06c). No test of my two folders is skipped or todo (MEASURED: `rg "it\.skip|it\.todo|describe\.skip" tests/sim/rider tests/sim/field` finds nothing).
+- MEASURED today: the test passes (1 passed); red control (the barriers taken out of `solidsNear`, `src/sim/field/solids.ts`): red, "expected 0 to be greater than 0.55"; put back.
+- Changed now: the file's header said its last tests were "skipped by name"; it says what is true (052caf5a).
+- NOT ASKED by the test and not built: a drop that lies on the ground BEFORE a solid is raised over it stays where it lies, under the solid, until the solid is lowered. The plan names no rule for it that I found (UNKNOWN whether one is wanted).
+
+### (4) O447: what the rule should give, with my pick. Nothing built
+
+The row's first limit: "a knight who lies over a body that blocks at the asking gets null".
+
+- MEASURED (a scratch test, not committed; a giant of radius 1 L beside him, a pool of half an EscapeGap about him that hurts sixteen probe steps on): touching the body, or up to 1e-9 L in it: a way out (a place, at tick 25, not still). 1e-6 L in it or deeper: null. The line between is the HAIR of `rides`: his first travel is swept by his bare body less a hair against every solid, the body among them, so a start inside one meets it at once on every bearing.
+- When it happens (STATED from the code, not counted in a ride): his own step ends on a solid body's rim to the machine's last digit (BUILD-22, point 1), so he is deeper only where the body moved onto him after his step: a giant, a boss or a lord that steps into him and a hand that asks in the same tick, before his next step shoves him out. That asking is 'shut' for EVERY hand that asks (the enemies' `askWay` and `followUp`, the ridges' recheck), not for the body's own alone. So a knight a giant presses on can hold every warned attack that asks the way out shut for as long as it presses. UNKNOWN: how often in a ride.
+- MY PICK (a): the probe begins where his own step will put him: straight out of the body to its rim, and its first travel is swept by his bare body, as it is today for a knight who leans on a pillar (`leaning`). Where the rim's place is itself not free (a wall or a second body behind him: BUILD-22's "neither side is free"), null stands. Why: l.39 makes "a body that blocks" a wall of the route, and the game never leaves him in one past the tick; a null there answers for a place he will not be in. To undo: one block at the head of `wayOut`.
+- (b), not my pick: null stands (it errs to "no attack").
+- Not built: the order asks the answer. About twenty lines and three tests, one rev on the lead's word.
+
+The row's other limits, as they stand:
+- "bodies and shots are taken as they stand": two PICKS that stand (`way-out.ts`, `solidsAbout` and `strideAt`); nothing is owed unless ruled.
+- "a door narrower than about a step may be missed (errs to no way out)": stands; it is the plan's own probe (`route_probe_step_s`, `route_probe_directions`). Met again in the ridge's ride of point 1: the door beside the ridge had to be widened by his body's radius on each side before the probe found it. My pick: it stands.
+- "the two probe numbers switch to DV20's settings": built (B WAY OUT 3). "`courtyardSolids` 'small' to 'pillar'": built (B PILLARS 70cd7940, on main; `tests/sim/field/court-ride.test.ts` asks the class 'pillar').
+- "the boss's and the lords' checks are unchanged": theirs (J's, L1's).
+
+### (5) O10: built before this order (B1 07f9217f, on main, and the swap to CONTRACT 3's names after it); the row was read from an old block
+
+- `rider.rise(state, ctx, source)` is the one routine (`src/sim/rider/index.ts`): 'revive' takes one of `rider.reviveLeft`; 'extraTry' sets `state.run.extraTryUsed`; both add one to `state.stats.rises`, write `rider.reviveSafetyUntil` and send `revived` with its `source`. These are the contract's own fields: the stand-in `awaited(state)` is gone (MEASURED: `rg "awaited" src/sim/rider` finds nothing; `rg "extraTryUsed|stats.rises|reviveSafetyUntil" src/sim/rider/index.ts` finds each).
+- The gate M12.17 reads tests titled `M12.17:`: `tests/sim/rider/rise.test.ts` holds two describes so titled, 7 tests. MEASURED today: 7 passed; red control (the line that sets `extraTryUsed` put to false): 2 of 7 red, "expected false to be true"; put back.
+- STATED: who CALLS the rise with 'extraTry' (the offer of version 1.1, STORES.md l.620, l.623) is the app's and the saves' (O159), not mine.
+
+### (6) O255 and O9: B1 of the map, what stands and what is new
+
+| The row's part | State | Where |
+|---|---|---|
+| O255: the field's free places and breakables inside the walls | built before, on main | `placeProp`, `freePlace`, `freePlaceAlong`; `tests/sim/field/walls.test.ts`, `pickups.test.ts` ("on a Walled Courtyard every breakable is laid inside the walls and free of the eight pillars") |
+| O255: the Bridge's solids near the rails | built before, on main | `solidOfBridgeCell`; `tests/sim/field/bridge.test.ts` |
+| O255: the hold in a corner of two solids (O8) | built now | point (2) |
+| O9: the pickups beyond the six | built before, on main | `tests/sim/field/pickups.test.ts`: a test a row of the plan's table (GAME-PLAN-systems.md l.120 to l.129) |
+| O9: the mounts' differences | none to build | STATED: "All mounts are cosmetic with the same stats" (GAME-PLAN-systems.md l.378; the catalogue l.152) |
+| O9: the fields of lands 2 to 8 | built before, on main; a ride of each is new | `tests/sim/field/lands.test.ts`; new: `tests/sim/field/lands-ride.test.ts` |
+
+New, 052caf5a: `tests/sim/field/lands-ride.test.ts` (9 tests), the map's own check of the row ("8 lands ride their level 1 with the field's solids"): the first level of every land of the plan, a minute on the real modules with the bed's every-tick rider. At every tick: no throw; the solids are of the plan's three classes or a solid laid for a time; the knight's body is in no solid of the level; no gem, coin or pickup lies in one. Over the ride: more than one class seen, more solids than at the start (the field goes with him), drops seen. The measure's hand lays one gem a second at the middle of the nearest solid, as a body killed against it would: MEASURED, with the bed's rider and the first weapon alone no body dies within the minute on lands 4 to 8 (kills 2, 3, 5 on lands 1 to 3), so the ride of itself lays no drop there.
+- MEASURED: 9 passed, 20 s for the file. Red control (the gem's free place taken out of `placeGem`): 8 of 8 rides red.
+- What it is not: "drawn" is the scene's; a whole level ridden to its end on each land is the bots' (`npm run bots`), which my order does not ask of me.
+
 ## Dec 3, 2026, 3:08 PM MT: the lead's order of 2:51 PM MT (OWED rev 15, my rows), point 1: two rides built, held off the branch until main holds what they read
 
 Not handed in: no sha. The two files below are built and MEASURED on a never-pushed scratch (the trial t33d's tip 50d5c2e4 + my 4e612fa9, the tree of the whole run of 2:29 PM MT) and are in no commit yet: they import `src/sim/enemies/ridges.ts` (Sand Ridges 3 64aea08d) and ride ELITES 13 d80f173d, which main 3717e06c does not hold (MEASURED at the fetch of 3:08 PM MT by `git merge-base --is-ancestor`: both NOT in origin/main, both in origin/trial/t33d; the contract's R74 cd5e18b9 in neither). They go in with the merge of the landed main.
