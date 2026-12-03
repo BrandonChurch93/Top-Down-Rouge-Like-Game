@@ -8,6 +8,103 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 3, 2026, BODY CLIPS (the elite's own clips at the Elite column's key counts, 31 keys an elite; its own cards timed; take 2 of the elite's death; holds main 5228ca74)
+
+Start: 12:53 AM MT. Written at 5:55 AM MT; working minutes so far: 302. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds, over BODY CREST 11dd6563
+
+- The elite's own keys (the lead's order of 4:32 AM MT, `the elite's other clips at the Elite column's key counts`; `game-plan/ENEMIES-behaviours.md` l.624 to l.629, the column Elite): move 6, idle 3, arrival 4, wind-up 4, strike 4, hit 3, death 4. The recovery's 3 keys are the regular's still (`4 / 4 / 3`: its count is the regular's). 31 keys an elite (24 before), 28 of them its own (4 before).
+- Take 2 of the elite's death for the three keys the lead read at 4:32 AM MT (boar key 2 square, key 4's buckler a dish; hound key 4 rocks with a head): both deaths are cut from take 2; take 1 lies under `original/not-kept/`, bytes untouched.
+- `src/world/bodies/plan.ts`: `eliteClipTable()` reads every cell of the column Elite (the gaits in the cell's own order: Walk, Run, Sprint, Slow); `bodyOfPlan(id, elite)` gives an elite the cards of its role's elite first (`<card>, elite <role>`; l.88 and l.137, `use their own cards`), then the regular's.
+- `src/world/bodies/clip.ts`: `attackOf(clips, card)` finds the attack by the card's heading, by its bare name, and where the rules say no card or one the plan does not hold, the body's first card: a body in the state `tell` always shows a tell.
+- The head's layer for the 31 keys: `crest.json` holds an oval a key (found by matching one marked head on every key, each looked at drawn over its key, 8 set by eye) and the 5 keys the head never travels from (`hit-3`, `arrival-4`, `windup-4`, `strike-4`, `death-4`); 109 frames an elite (81 before).
+- `src/world/bodies/dev/`: the page plays each body's own first card (an elite's: its role's elite card) and its strips show every key of every clip by the clips' own counts. `clips-proof.py` (the same file in both elites' folders) makes the two new sheets an elite.
+- Recipes: a section `The elite's own clips` in each elite's `RECIPE.md` (the takes in a table, what each take before lacked, why each was kept, what a fresh eye would fault, every prompt whole); `original/prompts.json` holds every prompt, the not-kept ones too. `ASSETS.md`: 35 rows added at the end, none rewritten.
+- Every proof sheet remade from ONE run of this tree (`node src/world/bodies/dev/still.mjs --seed 20261202 --at 206`; the page's own ride of the real rules, no committed replay: refused until RIDE lands).
+
+### The elite's own cards in ticks, MEASURED (`BODIES_SAY=1 npx vitest run tests/world/bodies/clip.test.ts`)
+
+| Elite | Card (src/data) | Tell: ticks, a key | Strike: ticks, a key | Recovery: ticks, a key |
+|---|---|---|---|---|
+| Boar Raider | `Raking Pair, elite Swarmer` | 46: 13, 12, 12, 9 | 6: 2, 1, 2, 1 | 20: 7, 7, 6 |
+| Gargoyle Hound | `Crossing Pair, elite Pack Flanker` | 51: 14, 14, 13, 10 | 16: 4, 4, 4, 4 | 27: 9, 9, 9 |
+
+- The tell's first key is on the screen from the tell's first tick: 46 ticks before the strike for the boar's elite, 51 for the hound's.
+- A FAULT OF TIME, said plainly: the boar elite's strike is 6 ticks and the plan asks 4 keys of it, so two of the strike's keys stand for 1 tick each. No eye reads a key of one tick; the four are there and in order, and two of them are not seen.
+- Both cards are pairs (two cuts). The body plays the wind-up, the strike and the recovery each time the rules say the state; how the rules will say the second cut of a pair is UNKNOWN (no rule writes `Enemy.act` yet), so no second cut is proved.
+
+### Takes (the tripwire's count, made / in use)
+
+- Boar Raider 15 / 8; Gargoyle Hound 14 / 7; Boar Raider elite 7 / 6; Gargoyle Hound elite 15 / 7.
+- Every take of this rev names `gpt_image_2_6_flare` in its call; the file's own block reads `gpt-image-2.6-flare` on each (MEASURED, `npm run marks`: 65 pictures read, 65 with a block).
+- The hound elite's 15: 7 in use; 1 death take replaced (take 1); 2 hit takes not kept (take 1 sat up like a hound that begs, take 2 turned round to face left; take 3 kept: 3 tries of the hit, never the same way twice); 5 ASKED IN ERROR at 5:15 AM MT: my first run read the file of prompts through a tool whose answer was cut in its middle and still parsed, so five of the hound's prompts went out with the boar's passed-in figure. They lie untouched under `original/not-kept/asked-in-error/`, are counted as made, and are a try of no clip. Cured: one prompt file a call, its length and the body's name checked before the call.
+- No piece is at 12 takes of one picture (the most: 3, the hound elite's hit).
+
+### The new and remade proof sheets (JPEG, quality 92; strips of the dev page but for the level's)
+
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite own attack of 4 keys of the wind-up, 4 of the strike and 3 of the recovery in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 4568x2287.jpg` (979,356 bytes) NEW
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite own walk of 6 keys, idle of 3, arrival of 4 and hit of 3, then three moments of the death in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 5389x2910.jpg` (1,589,816 bytes) NEW
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite death of its own four keys and the rim gone dark in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 5216x1664.jpg` (592,641 bytes)
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 5106x2910.jpg` (1,569,854 bytes)
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite with the rim in the four windows beside EN27 at the game size, walking at 100 and 300 percent and in the level second 206 seed 20261202 - 4151x2867.jpg` (1,286,265 bytes)
+- `assets-src/body-la1-boar-raider-elite/proof/Dusk Knight - Boar Raider elite veteran ring by code in the four windows beside EN27 at the game size, the elite then the veteran at 100 and 300 percent - 3692x2867.jpg` (903,807 bytes)
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite own attack of 4 keys of the wind-up, 4 of the strike and 3 of the recovery in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 3597x1840.jpg` (654,240 bytes) NEW
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite own walk of 6 keys, idle of 3, arrival of 4 and hit of 3, then three moments of the death in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 4202x2337.jpg` (1,040,453 bytes) NEW
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite death of its own four keys and the rim gone dark in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 4106x1343.jpg` (387,202 bytes)
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed 20261202 - 3976x2337.jpg` (1,053,851 bytes)
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite with the rim in the four windows beside EN27 at the game size, walking at 100 and 300 percent - 2425x2282.jpg` (432,243 bytes)
+- `assets-src/body-la1-gargoyle-hound-elite/proof/Dusk Knight - Gargoyle Hound elite veteran ring by code in the four windows beside EN27 at the game size, the elite then the veteran at 100 and 300 percent - 2876x2282.jpg` (519,422 bytes)
+- The attack's sheet: a row a window at 100 percent beginning with EN27's elite at the Elite's drawn length, then the 11 keys of the elite's own card each at the middle of its time; under them the wide window's at 300 percent, the wind-up's 4 in one row, the strike's 4 and the recovery's 3 in the next. The other sheet: the walk's 6, the idle's 3, the arrival's 4, the hit's 3 (the first on its first tick, in the flash) and three moments of the death.
+- The regulars' sheets and the level's stills are remade from the same run; no key of a regular changed in this rev.
+
+### What a fresh eye would fault in the new keys (kinds of `kit/FAULTS.md`; no number)
+
+- One thing reads as another: the boar elite's walk is the same three poses twice (the far leg and the near leg are drawn alike), so its six keys can read as three. In the boar's `death-4` the buckler stands whole and bright and is the largest shape of the heap. The hound's `death-3` and `death-4` are close, so its fall can read as three keys. The hound's `strike-4` curls the tail round into a ball: it can read as a hound lying down to sleep, not as a landing.
+- Soft against its neighbours: the walk's keys (boar and hound), the boar's idle and hit are cut from sheets of 7 figures and scaled up (1.25 to 1.95) where the other keys are scaled about 1; plain at 300 percent, not seen by me at 100.
+- Wrong pose: the hound's `windup-4` tail is longer than EN1-2's, `hit-2`'s tail stands a body's height above its back, `arrival-3` stands a hand taller than every other key; the boar's buckler jumps from before the belly to behind the back between `strike-2` and `strike-3`; the boar's `hit-2` lifts a whole leg.
+- Carried, not cured: the rim is absent while a body fades; the hound's attack wings larger and paler than EN1-2's; the ivory edge whitens the hound's tail; the head's layer smears (hound: a dark smudge over the skull in the tell; boar: a patch behind the mane in the strike) and only slides.
+
+### The five faults the lead read at 4:32 AM MT
+
+- Boar elite death key 2 square: retaken; key 2 buckles at the knees with the head down. Key 4's buckler a dish: retaken; the buckler leans on the body (and is now the largest shape, above). Hound elite death key 4 rocks with a head: retaken; a whole fallen statue with the eye dark.
+- The darkening about 3 ticks: half of the last key of the plan's 0.44 s over 4 keys, by code; no take. Stands until the plan gives the key a time.
+- The veteran's light line a pale halo: by code from the plan's colour and px (LR202); stands until `sink.widthPx` (R47, SCENE 18) is on main.
+
+### Sizes (the lead's standing order of 2:08 AM MT and the manager's note of 2:30 AM MT)
+
+- Px a L: wide 80.00, iPad 98.53, upright phone 96.44, sideways phone 96.44 (MEASURED, the stills' log).
+- Boar Raider: plan 0.55 L (`game-plan/ENEMIES-rosters.md` l.29, l.43) = 44.0, 54.2, 53.0, 53.0 px; drawn 43.1, 53.0, 51.9, 51.9 px tall.
+- Gargoyle Hound: 0.70 L is its length (`game-plan/BALANCE-feel.md` l.233) = 56.0, 69.0, 67.5, 67.5 px; drawn 53.2x31.2, 65.6x38.4, 64.2x37.6, 64.2x37.6 px.
+- An elite of either: 1.35 L (`game-plan/BALANCE-feel.md` l.239) = 108.0, 133.0, 130.2, 130.2 px, and the rim outside it. The elite's own sheets are scaled by the approved figure that stands first on each: the boar's 426 px tall, the hound's 549 px long at the source.
+- Against the approved HUD picture the boar stands smaller twice: that picture drew its boar larger against the knight than the plan sizes it (`Boar Raider 0.66 x 0.76 L` in the picture, `game-plan/BALANCE-feel.md` l.237; 0.55 L by the plan, LR182, `game-plan/SCREENS-run.md` l.1198), and the approved HUD pictures draw the knight 2.73 times larger than the game's view (`game-plan/BALANCE-feel.md` l.74). The plan's size holds.
+
+### The level at second 206 of this run, MEASURED (painter on)
+
+| Window | Bodies | In the view: boar, hound, elite boar, elite hound | Parts | Pictures | Stand-ins flagged |
+|---|---|---|---|---|---|
+| wide 1920x1080 | 141 | 101, 21, 1, 0 | 608 | 456 | 24 |
+| iPad 2048x1536 | 137 | 106, 28, 1, 0 | 590 | 459 | 24 |
+| upright phone 1179x2556 | 132 | 96, 32, 1, 0 | 604 | 440 | 24 |
+| sideways phone 2556x1179 | 134 | 79, 22, 0, 0 | 508 | 355 | 24 |
+
+### Picture memory, MEASURED by `npm run art` on this tree (nothing of public/assets/ committed)
+
+- Pack `la1`: 561 frames, 2 sheets (4096x1460 and 1254x1254), 6,663,942 bytes in files, 30,210,704 bytes once loaded. Before (BODY CREST): 463 frames, 26,016,400 bytes. The elite's own clips add 98 frames and 4,194,304 bytes.
+- `npm run marks`: PASS; 65 pictures read (55 named by a row of ASSETS.md; the 10 with no row are the regulars' not-kept takes of before 1:30 AM MT), 65 with a block; 3 files under public/assets/, 3 traced to marked originals or to code.
+
+### MEASURED on this rev
+
+- `npm test` on `f111b411` (this rev but for this report): 346 files: 345 passed, 1 FAILED, 0 skipped; 4,776 tests: 4,669 passed, 1 FAILED, 95 skipped, 11 todo; 538.13 s; `plan-values --check` equal; tsc clean. One whole run, on the rev mailed.
+- THE ONE RED, the same as BODY CREST's and allowed by the lead's word of 5:17 AM MT with its measure: `tests/doorways/rights.test.ts` M12.13 reads main's committed `public/assets/la1/pack.json`, packed by Q1 from BODY HOUND, which names six originals of the hound at paths my ledger has marked `dropped:` since BODY WINGS. MEASURED again on this tree at 5:54 AM MT: after `npm run art` (the pack made from this branch, not committed) `npx vitest run tests/doorways/rights.test.ts` is 1 file, 5 passed. `public/assets/` and `src/world/sheets/packs.json` put back as main has them; neither committed.
+- This folder's own tests (`npx vitest run tests/world/bodies`): 4 files, 88 passed, 4 skipped, 0 failed (80 before the elite's block of `clip.test.ts`, 8 new in it).
+- `npx tsc --noEmit`: clean (inside `npm test`, and alone before it).
+- `npm run build`: exit 0; `dist/` holds 703 files, 18,557,214 bytes; 0 paths that are not relative, 0 outside addresses.
+
+### NOT DONE
+
+- The second cut of a pair (above); the smears' cure (the hound's horns into its ovals); a still of an elite's death in the level (no elite dies well inside the view in this seed's run); the replay proof (waits on RIDE); the veteran worn by a body (waits on SCENE 18's bit 2048 and `sink.widthPx` on main); the elite's recovery keys of its own (the plan counts 3, the regular's stand); rows of ASSETS.md for the regulars' 10 not-kept takes; the saving of picture memory (an elite's whole keys stand beside their head and no-head layers); P9.
+
 ## Dec 3, 2026, BODY CREST (an elite's head on a layer of its own, cut by code and eased between keys by the tick; the DV16 lines read from src/data; the veteran test's count cured; holds main 4d7e88cd, T26)
 
 Start: 12:53 AM MT. Written at 5:12 AM MT; working minutes so far: 259. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
