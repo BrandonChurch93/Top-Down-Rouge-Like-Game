@@ -124,6 +124,8 @@ export class SceneModel {
   private riderHitAngle = 0;
   private riderFaced: 1 | -1 | 0 = 0;
   private riderTurnedAt = -1;
+  /** The tick of his turn before that one; -1 while he has turned once or never (kit/REQUESTS.md R22). */
+  private riderTurnedBefore = -1;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /** The hazards seen live: one that turns live is new to it. */
@@ -211,6 +213,7 @@ export class SceneModel {
     this.riderHitAngle = 0;
     this.riderFaced = 0;
     this.riderTurnedAt = -1;
+    this.riderTurnedBefore = -1;
     this.viewNow = null;
     this.viewBefore = null;
     this.cutAt = -1;
@@ -275,7 +278,10 @@ export class SceneModel {
     this.moments.tick(state);
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
-    if (this.riderFaced !== 0 && faces !== this.riderFaced) this.riderTurnedAt = now;
+    if (this.riderFaced !== 0 && faces !== this.riderFaced) {
+      this.riderTurnedBefore = this.riderTurnedAt;
+      this.riderTurnedAt = now;
+    }
     this.riderFaced = faces;
     this.props.tick(state);
     this.brokenProps.tick(state);
@@ -600,7 +606,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -861,7 +867,12 @@ export class SceneModel {
     }
     // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
     // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
-    if (this.riderTurnedAt >= 0 && !this.reduceMotion) r.since = this.riderTurnedAt;
+    if (this.riderTurnedAt >= 0 && !this.reduceMotion) {
+      r.since = this.riderTurnedAt;
+      // The turn before it (R22): a painter takes a turn begun inside an unfinished flip up where that
+      // flip stood. `since - sinceBefore` is how long the facing before this one had lasted.
+      if (this.riderTurnedBefore >= 0) r.sinceBefore = this.riderTurnedBefore;
+    }
     if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
     if (rider.hp <= 0) r.flags |= FLAG.down;
 

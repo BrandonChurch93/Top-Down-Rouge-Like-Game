@@ -56,8 +56,9 @@ the level lies in (`LA1` to `LA8`), '' where no level stands behind it. `src/dat
   1 skipped; 3,222 tests passed, 0 failed, 43 skipped; `tsc --noEmit` clean inside it.
 - `npm run build`: exit 0; dist/ holds 703 files, 18,241,746 bytes; 0 paths that are not relative; 0 outside
   addresses that could be loaded.
-- The scene's own tests (`npx vitest run tests/scenes/level/`): 21 files, 141 tests passed, 0 failed; with
-  `tests/tools/parts.test.ts`: 158 passed. New: `land-ground.test.ts` (7 tests), `gems.test.ts` (2), two in
+- The scene's own tests (`npx vitest run tests/scenes/level/`): 20 files, 141 tests passed, 0 failed; with
+  `tests/tools/parts.test.ts`: 21 files, 158 passed. (Set right at 4:05 AM MT: this line and my mail of
+  4:02 AM said 21 files for the scene's own; 21 is the count with the parts' test.) New: `land-ground.test.ts` (7 tests), `gems.test.ts` (2), two in
   `seam-bodies.test.ts` (R20), one in `seam-marks.test.ts` (R12's number); `standins.test.ts` lets an id end
   in a land's code only where the data holds that code and the line is one of the lands' stand-ins.
 - Six controls, each a line of the source broken, the scene's tests run red, the file put back and compared

@@ -104,10 +104,14 @@ export interface WorldItem {
    * rules' `vel`, 0 at a halt; `hitAt`, the tick of his last hit, absent where he was never hit, and with it
    * `angle`, the direction the hit threw him, in radians: away from the body that struck, or against his
    * facing where no body did (the rules' event names no place of such a hit); `since`, the tick his facing
-   * last changed, absent while it has not.
+   * last changed, absent while it has not; and `sinceBefore` (kit/REQUESTS.md R22), the tick of his facing
+   * change before that one, absent where there was none and wherever `since` is absent: the facing before
+   * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
+   * can start where that flip stood. On every other kind it is absent.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
+  readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**

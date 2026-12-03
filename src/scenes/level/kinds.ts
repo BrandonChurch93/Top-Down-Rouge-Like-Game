@@ -73,6 +73,8 @@ export interface DrawItem {
    */
   speed: number | undefined;
   since: number | undefined;
+  /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
+  sinceBefore: number | undefined;
   hitAt: number | undefined;
   deadAt: number | undefined;
   /**
@@ -87,7 +89,7 @@ export interface DrawItem {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined,
   };
 }
 
