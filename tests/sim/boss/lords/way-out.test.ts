@@ -100,7 +100,7 @@ describe('the way out of a lord\'s card', () => {
   // lead's word of Dec 3, 2026, 2:28 AM MT). Addendum 008's rule 3 (the time to come clear of a body he lies
   // over, read from the shove's own way) is OWED until B SHOVE is on main: the two tests below hold what the
   // check does until then.
-  it('in the open, a knight whose circle lies over the lord\'s body is carried out of it by the ride and has his way out (no time is counted for it yet: OWED)', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): in the open, a knight whose circle lies over the lord\'s body is carried out of it by the ride and has his way out, no time counted for it', () => {
     const { f, c, mid } = bed();
     stand(c, { x: mid.x, y: mid.y });
     rideTo(f, { x: mid.x + c.body.radius / 2, y: mid.y });
@@ -108,7 +108,7 @@ describe('the way out of a lord\'s card', () => {
     expect(wayOut(c, [mark], c.lord.cards[c.lord.section.fallback]!.tellS)).toBe(true);
   });
 
-  it('a knight pinned on the ring\'s wall under the lord\'s body has no way out, at eight places of the wall; a rider\'s width along the wall, clear of the body, he has', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): a knight pinned on the ring\'s wall under the lord\'s body has no way out, at eight places of the wall; a rider\'s width along the wall, clear of the body, he has', () => {
     for (let k = 0; k < 8; k++) {
       const { f, c, mid } = bed();
       const r = c.fight.ring!.r;
@@ -170,7 +170,7 @@ describe('the way out of a lord\'s card', () => {
     expect(wayOut(c, [mark], need * 2, undefined, [hole])).toBe(false);
   });
 
-  it('in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
+  it('with a rider\'s module that has no shoveWay (the stub): in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
     const f = lordFixture();
     const body = enter(f);
     untilStep(f, 'recovery');
@@ -210,7 +210,7 @@ describe('the way out of a lord\'s card', () => {
 // the body is one function of the rider's module, shoveWay, which the check reads and this folder does not
 // build. The bed's rider is the stub, which has none, so each test hands the check a way of its own making (or
 // none): what is proved here is what the lords' check does with a way. The proof on the game's own movement
-// (rule 6 on the real shove) is NOT here: it waits for B's shove (trial t22).
+// (rule 6 on the real shove, B SHOVE on main since t22) is in over-ride.test.ts.
 interface Way { x: number; y: number; at: Vec; far: number }
 
 function shoveWayIs(f: LordFixture, way: ((state: unknown, ctx: unknown, body: Enemy, from?: Vec) => Way | null) | undefined): void {

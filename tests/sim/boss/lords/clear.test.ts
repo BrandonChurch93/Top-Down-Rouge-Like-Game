@@ -26,8 +26,9 @@ interface Call { tick: number; x: number; y: number; r: number; ids: number[] }
 function fieldClears(f: LordFixture): Call[] {
   const calls: Call[] = [];
   (f.ctx.modules.field as { clearSolids?: (state: State, ctx: unknown, x: number, y: number, r: number) => Solid[] }).clearSolids = (state, _ctx, x, y, r) => {
-    const cleared = state.field.solids.filter((s) => solidGap(s.shape, x, y) < r).sort((a, b) => a.id - b.id);
-    state.field.solids = state.field.solids.filter((s) => !cleared.includes(s));
+    const all = state.field.solids ?? [];
+    const cleared = all.filter((s) => solidGap(s.shape, x, y) < r).sort((a, b) => a.id - b.id);
+    state.field.solids = all.filter((s) => !cleared.includes(s));
     calls.push({ tick: state.clock.tick, x, y, r, ids: cleared.map((s) => s.id) });
     return cleared;
   };
@@ -109,7 +110,7 @@ describe('LORD 009: the field is cleared when a lord\'s ring locks (addendum 009
       if (clears) fieldClears(f);
       // A prop of the test's own size: so wide that between it and the wall no clear disk fits.
       const wide = kit(f).ringR - kit(f).wayOutClearL;
-      f.state.field.solids = [{ id: 1, class: 'large', shape: solidCircle(mid.x, mid.y, wide) }];
+      f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(mid.x, mid.y, wide) }];
       rideTo(f, { x: mid.x, y: mid.y });
       toLock(f);
       until(f, () => own(f).step === 'tell' || own(f).step === 'recovery', 'the first card is told or given up');

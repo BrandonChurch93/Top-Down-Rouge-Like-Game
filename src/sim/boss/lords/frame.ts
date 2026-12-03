@@ -785,6 +785,8 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.card = card.code;
   own.fallback = fallback;
   own.mem = {};
+  // A card that lays no mark in its tell asks no way out (answerable): the way of the card before is not its.
+  own.way = null;
   if (card.fits && !card.fits(c)) {
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (card.code !== plain.code) return startTell(c, plain, true);

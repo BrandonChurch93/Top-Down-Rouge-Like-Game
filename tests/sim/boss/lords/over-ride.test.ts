@@ -1,0 +1,172 @@
+// The knight over a lord's body, on the game's own movement (kit/addenda/008-a-boss-over-the-knight.md, rules
+// 3, 4, 6 and 7; after the boss agent's tests/sim/boss/over-ride.test.ts on agent/boss). The rider here is the
+// real one, with its shove and its shoveWay (B SHOVE, on main since trial t22, fa0ae7a1): the lords' way-out
+// check reads that one function and copies nothing. way-out.test.ts proves what the check does with a way
+// handed to it; this file proves the check against the knight as he really moves.
+//
+// Rule 6: "From every lock that passed the check with the knight over the body, a rider who rides the check's
+// way reaches the counted place before the strike, and is not hit."
+// Rule 3: the check "never counts him clear sooner than the game's own movement brings him clear at the
+// no-upgrades riding speed".
+//
+// Every number of the game is read from the data by its name. Places, offsets and the lengths of a test's run
+// are the tests' own.
+import { describe, expect, it } from 'vitest';
+import { STEER_GRID } from '../../../../src/sim/contract/index';
+import type { Enemy, Vec } from '../../../../src/sim/contract/index';
+import { rider } from '../../../../src/sim/rider/index';
+import type { LordWay } from '../../../../src/sim/boss/lords/frame';
+import { NEAR, enter, hazards, inside, kit, lordBody, lordFixture, own, tick, until } from './helpers';
+import type { LordFixture } from './helpers';
+
+const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** The thumb: full tilt at a place, or none. */
+function steerAt(f: LordFixture, to: Vec | null): void {
+  const p = f.state.rider.pos;
+  const d = to === null ? 0 : away(to, p);
+  const x = to === null || d === 0 ? 0 : ((to.x - p.x) / d) * STEER_GRID;
+  const y = to === null || d === 0 ? 0 : ((to.y - p.y) / d) * STEER_GRID;
+  rider.steer(f.state, f.ctx, { type: 'steer', x, y, tick: f.state.run.gateTick });
+}
+
+/** The rider's step 5 (his ride, the shove, the ring's wall), then the lord's tick. */
+function tickRidden(f: LordFixture): void {
+  rider.move(f.state, f.ctx);
+  tick(f);
+}
+
+function reachOf(f: LordFixture, b: Enemy): number {
+  return b.radius + f.data.number('rider_body_radius_L');
+}
+
+function over(f: LordFixture, b: Enemy): boolean {
+  return away(f.state.rider.pos, b.pos) < reachOf(f, b) - NEAR * NEAR;
+}
+
+/** The farthest the game moves him in a tick: his no-upgrades stride and the soft shove's two parts (after the boss agent's mostStep). */
+function mostStep(f: LordFixture): number {
+  return (kit(f).rideLs + Math.SQRT2 * f.data.number('enemy_sep_push_L_s')) / f.data.stepHz;
+}
+
+interface Ridden { clearIn: number; onPlaceIn: number; hits: number; strikes: number; longest: number }
+
+/**
+ * From a lock that passed with the knight over the body: he rides the check's way, out of the body at the place
+ * where his circle is first clear, then at the counted place, and stands on it; to the end of the strike.
+ * A hit is the rider's own (his health; the real takeHits) and the mark's (his place inside a live mark).
+ */
+function rideTheWay(f: LordFixture, way: LordWay): Ridden {
+  const b = lordBody(f);
+  const half = kit(f).wayOutClearL / 2;
+  const stride = kit(f).rideLs / f.data.stepHz;
+  const out: Ridden = { clearIn: -1, onPlaceIn: -1, hits: 0, strikes: 0, longest: 0 };
+  const hp = f.state.rider.hp;
+  const card = own(f).card;
+  for (let i = 1; own(f).card === card && (own(f).step === 'tell' || own(f).step === 'strike'); i++) {
+    const was = { ...f.state.rider.pos };
+    const far = away(was, way.place);
+    steerAt(f, out.clearIn < 0 && over(f, b) ? way.clear!.at : far > stride ? way.place : null);
+    tickRidden(f);
+    const now = f.state.rider.pos;
+    out.longest = Math.max(out.longest, away(now, was));
+    if (out.clearIn < 0 && !over(f, b)) out.clearIn = i;
+    if (own(f).step === 'tell' && out.onPlaceIn < 0 && away(now, way.place) <= half) out.onPlaceIn = i;
+    if (own(f).step === 'strike') {
+      out.strikes += 1;
+      if (hazards(f).some((h) => h.phase === 'live' && inside(h.shape, now))) out.hits += 1;
+    }
+  }
+  if (f.state.rider.hp < hp) out.hits += 1;
+  return out;
+}
+
+/** A lord's fight on the last tick of a rest in a loop with plain tells: the next tick begins the next slot. */
+function lastOfRest(land: number, rests: number): LordFixture {
+  const f = lordFixture({ land, rider: true });
+  enter(f);
+  for (let n = 0; n <= rests; n++) {
+    until(f, () => own(f).loop >= 1 && own(f).step === 'rest' && own(f).until - f.state.clock.tick > 1, 'a rest of a loop with plain tells');
+    until(f, () => own(f).step === 'rest' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the rest');
+  }
+  return f;
+}
+
+function put(f: LordFixture, lordAt: Vec, knightAt: Vec): void {
+  const b = lordBody(f);
+  b.pos = { ...lordAt };
+  b.prev = { ...lordAt };
+  f.state.rider.pos = { ...knightAt };
+  f.state.rider.prev = { ...knightAt };
+  steerAt(f, null);
+}
+
+describe('the knight over a lord\'s body on the real rider (addendum 008, rules 3, 6 and 7)', () => {
+  for (const land of [1, 2, 3, 4]) {
+    it(`land ${land}: the lord over a knight at eight places of the wall, beside his middle and under it, at the wall and off it, before each of three slots: where a card is told, the check started where his circle is first clear, a rider who rides its way is clear of the body no later than counted, is on the counted place before the strike and is not hit`, () => {
+      let locks = 0;
+      let told = 0;
+      let hits = 0;
+      let harmless = 0;
+      let unmarked = 0;
+      let slowest = 0;
+      const cards = new Set<string>();
+      for (const rests of [0, 1, 2]) {
+        for (let k = 0; k < 8; k++) {
+          for (const off of [-3 / 4, 0, 3 / 8]) {
+            for (const inward of [0, 1 / 2]) {
+              const f = lastOfRest(land, rests);
+              const ring = f.state.boss!.ring!;
+              const b = lordBody(f);
+              const body = f.data.number('rider_body_radius_L');
+              const a = (k * Math.PI) / 4;
+              const inL = inward * b.radius;
+              const turn = (off * reachOf(f, b)) / (ring.r - body);
+              put(f,
+                { x: ring.x + Math.cos(a) * (ring.r - b.radius - inL), y: ring.y + Math.sin(a) * (ring.r - b.radius - inL) },
+                { x: ring.x + Math.cos(a + turn) * (ring.r - body - inL), y: ring.y + Math.sin(a + turn) * (ring.r - body - inL) });
+              const what = `land ${land}, slot after ${rests} rests, place ${k}, off ${off}, inward ${inward}`;
+              expect(over(f, b), what).toBe(true);
+              tickRidden(f);
+              locks += 1;
+              if (own(f).step !== 'tell') {
+                // No card and no fallback had a way out: the harmless recovery of l.30. No mark stands.
+                expect(own(f).step, what).toBe('recovery');
+                expect(hazards(f).length, what).toBe(0);
+                harmless += 1;
+                continue;
+              }
+              if (!over(f, b)) continue;
+              if (hazards(f).length === 0) {
+                // A card that lays no mark in its tell: nothing to answer, and no way was asked.
+                expect(own(f).way, what).toBe(null);
+                unmarked += 1;
+                cards.add(own(f).card);
+                continue;
+              }
+              const way = own(f).way!;
+              expect(way, what).not.toBe(null);
+              expect(way.clear, what).not.toBe(null);
+              expect(way.clear!.ticks, what).toBeGreaterThanOrEqual(1);
+              // The counted place is no place inside the body (addendum 007, rule 1).
+              expect(away(way.place, b.pos), what).toBeGreaterThanOrEqual(b.radius + kit(f).wayOutClearL / 2 - NEAR);
+              told += 1;
+              cards.add(own(f).card);
+              const ridden = rideTheWay(f, way);
+              hits += ridden.hits;
+              slowest = Math.max(slowest, ridden.clearIn / way.clear!.ticks);
+              expect(ridden.clearIn, what).toBeGreaterThan(0);
+              expect(ridden.clearIn, what).toBeLessThanOrEqual(way.clear!.ticks);
+              expect(ridden.onPlaceIn, what).toBeGreaterThan(0);
+              expect(ridden.strikes, what).toBeGreaterThan(0);
+              expect(ridden.hits, what).toBe(0);
+              expect(ridden.longest, what).toBeLessThanOrEqual(mostStep(f) + NEAR);
+            }
+          }
+        }
+      }
+      console.log(`LORD OVER, land ${land}: ${locks} locks with the knight over the lord's body; ${told} told a card with a mark and ${unmarked} a card with none in its tell (${[...cards].sort().join(', ')}), ${harmless} took the harmless recovery; ${hits} hits on the rider who rode the check's way; he was clear of the body in at most ${(slowest * 100).toFixed(0)}% of the ticks counted`);
+      expect(told).toBeGreaterThan(0);
+    });
+  }
+});
