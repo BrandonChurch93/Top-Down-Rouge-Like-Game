@@ -24,18 +24,18 @@ const BROOD = 'Backlog Brood, elite Splitter on death';
 standIns({
   // EB l.317 to l.325.
   [SNAP]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
+    range_L: at('When', 'L', 0),
+    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), tougher_cooldown_s: at('Changes', 's', 0),
     cap: words('When', 'at most (\\w+) active'), capLater: words('When', ', (\\w+) from LA\\d onward'), capLaterFromLand: words('When', 'from LA(\\d) onward'),
   },
   // EB l.329 to l.336.
   [ELITE_SNAP]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
+    range_L: at('When', 'L', 0),
+    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1),
   },
   // EB l.340 to l.347.
   [SPLIT]: {
-    childOffset_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), rise_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1),
+    childOffset_L: at('When', 'L', 0), rise_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1),
     broodCap: words('When', 'Up to (\\w+) active broods'),
   },
   // EB l.351 to l.358.

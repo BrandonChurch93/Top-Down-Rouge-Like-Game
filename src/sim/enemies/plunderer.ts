@@ -20,8 +20,8 @@ const KICK = 'Back Kick, Plunderer';
 // the data holds none of them: no stand-in can read them, and the body runs with no burst until it does.
 standIns({
   [KICK]: {
-    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), reach_L: at('Strike', 'L', 0),
-    cone_deg: at('Strike', 'degree', 0), recovery_s: at('Recovery', 's', 0), tougher_burstRest_s: at('Changes', 's', 0),
+    range_L: at('When', 'L', 0), reach_L: at('Strike', 'L', 0),
+    cone_deg: at('Strike', 'degree', 0), tougher_burstRest_s: at('Changes', 's', 0),
   },
 });
 

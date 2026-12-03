@@ -25,31 +25,31 @@ const SPOTS = { sideSpot_L: like(RAISE, 'sideSpot_L'), sideSpotAhead_L: like(RAI
 standIns({
   // EB l.364 to l.371. The band is the role's (l.362), which the data holds on the Rank Raise alone (l.375).
   [RAISE]: {
-    rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'), cooldown_s: at('When', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
+    rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'), tougher_cooldown_s: at('Changes', 's', 0),
     sideSpot_L: at('When', 'L', 0), sideSpotAhead_L: at('When', 'L', 1), thirdSpotAhead_L: at('When', 'L', 2), spotFromRider_L: at('When', 'L', 3),
     fileSpot1_L: words('When', 'use ([\\d.]+), [\\d.]+ and'), fileSpot2_L: words('When', 'use [\\d.]+, ([\\d.]+) and'), fileSpot3_L: words('When', 'and ([\\d.]+) L along'),
-    circleRadius_L: at('Tell', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
+    circleRadius_L: at('Tell', 'L', 0), childGrace_s: at('Strike', 's', 1),
     cap: words('When', '(\\w+) Summoner casting'), capLater: words('When', 'casting, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'casting, \\w+ from LA(\\d)'),
   },
   // EB l.375 to l.382.
   [RANK]: {
-    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), thirdSpotAhead_L: at('When', 'L', 1),
+    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), thirdSpotAhead_L: at('When', 'L', 1),
     spotFromRider_L: like(RAISE, 'spotFromRider_L'), count: words('When', 'Up to (\\w+) Fodder'), liveAdds: words('When', '`LiveAdds` (\\w+)'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
+    childGrace_s: at('Strike', 's', 1),
   },
   // EB l.386 to l.393.
   [FAIRY]: {
-    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tougher_cooldown_s: like(RAISE, 'tougher_cooldown_s'),
+    ...SPOTS, rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), tougher_cooldown_s: like(RAISE, 'tougher_cooldown_s'),
     liveAdds: words('When', 'at most (\\w+) live children'), diskRadius_L: at('When', 'L', 1), diskAhead_L: at('When', 'L', 2), spotFromRider_L: at('When', 'L', 3),
     count: words('When', 'up to (\\w+) of Raise'), thirdSpotAhead_L: like(RAISE, 'thirdSpotAhead_L'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
+    childGrace_s: at('Strike', 's', 1),
   },
   // EB l.397 to l.404.
   [FAIRY_RANK]: {
-    ...SPOTS, rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'), cooldown_s: at('When', 's', 0),
+    ...SPOTS, rangeFrom_L: like(RANK, 'rangeFrom_L'), range_L: like(RANK, 'range_L'),
     liveAdds: words('When', 'up to (\\w+) live'), diskAhead_L: at('When', 'L', 0), spotFromRider_L: at('When', 'L', 1),
     count: words('When', 'and up to (\\w+) Rank Raise spots'), thirdSpotAhead_L: like(RANK, 'thirdSpotAhead_L'),
-    tell_s: at('Tell', 's', 0), diskRadius_L: at('Tell', 'L', 0), strike_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
+    diskRadius_L: at('Tell', 'L', 0), childGrace_s: at('Strike', 's', 1),
   },
 });
 

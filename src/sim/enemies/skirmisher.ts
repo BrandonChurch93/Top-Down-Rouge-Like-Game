@@ -141,7 +141,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   // body lays a Bolt line for each ray, as wide as the bolt's damage, to the bolt's far end (l.244, l.255).
   // PICK (the contract holds no mark apart from a hazard): a line is a hazard that is spent on the tick its
   // tell ends, so it is drawn as a tell and never hurts; the shots are laid at the release.
-  if (!marked(heading, tierOf(e) === 'regular')) return;
+  if (!marked(heading, tierOf(e) === 'regular', 'Bolt line')) return;
   const cls = classOf(heading);
   const reach = num(heading, 'shotReach_L');
   for (const dir of rayBearings(heading, aim)) {

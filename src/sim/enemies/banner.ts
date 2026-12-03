@@ -27,14 +27,14 @@ const NEVER = [ROLE, 'Sapper', 'Plunderer', 'Flier', 'Burrower'] as const;
 standIns({
   // EB l.412 to l.419.
   [RALLY]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), targets: words('When', '`rally_targets` (\\w+)'), tougher_targets: words('Changes', 'target count (\\w+)'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), linkDuration_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
+    range_L: at('When', 'L', 0), targets: words('When', '`rally_targets` (\\w+)'), tougher_targets: words('Changes', 'target count (\\w+)'),
+    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), linkDuration_s: at('Strike', 's', 1),
     cap: words('When', '(\\w+) active cast'), capLater: words('When', 'cast, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'cast, \\w+ from LA(\\d)'),
   },
   // EB l.423 to l.430.
   [MARCH]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), targets: words('When', 'up to (\\w+) targets'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), linkDuration_s: at('Strike', 's', 1), refreshAfter_s: at('Strike', 's', 2), recovery_s: at('Recovery', 's', 0),
+    range_L: at('When', 'L', 0), targets: words('When', 'up to (\\w+) targets'),
+    linkDuration_s: at('Strike', 's', 1), refreshAfter_s: at('Strike', 's', 2),
   },
 });
 

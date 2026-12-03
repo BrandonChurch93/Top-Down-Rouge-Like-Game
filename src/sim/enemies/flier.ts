@@ -17,16 +17,16 @@ const ECHO = 'Echo Dive, elite Flier';
 standIns({
   // EB l.440 to l.447.
   [DIVE]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), lead_s: at('When', 's', 1), leadCap_L: at('When', 'L', 1),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), descent_s: at('Strike', 's', 1), ringRadius_L: at('Strike', 'L', 0), recovery_s: at('Recovery', 's', 0),
+    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), lead_s: at('When', 's', 1), leadCap_L: at('When', 'L', 1),
+    descent_s: at('Strike', 's', 1), ringRadius_L: at('Strike', 'L', 0),
     tougher_ringRadius_L: at('Changes', 'L', 0),
     cap: words('When', '(\\w+) dive through'), capLater: words('When', 'LA\\d, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'LA\\d, \\w+ from LA(\\d)'),
   },
   // EB l.451 to l.458.
   [ECHO]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), lead_s: like(DIVE, 'lead_s'), leadCap_L: like(DIVE, 'leadCap_L'),
-    tell_s: at('Tell', 's', 0), secondTell_s: at('Tell', 's', 1), strike_s: at('Strike', 's', 0), descent_s: at('Strike', 's', 1),
-    ringRadius_L: at('Strike', 'L', 0), secondRingRadius_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
+    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), lead_s: like(DIVE, 'lead_s'), leadCap_L: like(DIVE, 'leadCap_L'),
+    secondTell_s: at('Tell', 's', 1), descent_s: at('Strike', 's', 1),
+    ringRadius_L: at('Strike', 'L', 0), secondRingRadius_L: at('Strike', 'L', 1),
   },
 });
 

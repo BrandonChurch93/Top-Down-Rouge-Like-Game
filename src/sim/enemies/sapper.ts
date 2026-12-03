@@ -17,18 +17,17 @@ const DEAD = 'Dead Fuse, Sapper killed by the player or by another Sapper before
 standIns({
   // EB l.280 to l.287.
   [LIT]: {
-    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
+    range_L: at('When', 'L', 0), radius_L: at('Strike', 'L', 0),
     tougher_radius_L: at('Changes', 'L', 0),
     cap: words('When', '(\\w+) live fuse through'), capLater: words('When', ', (\\w+) from LA\\d only'), capLaterFromLand: words('When', 'from LA(\\d) only'),
   },
   // EB l.291 to l.298.
   [DEEP]: {
-    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), radius_L: at('Tell', 'L', 0), coreRadius_L: at('Tell', 'L', 1),
-    strike_s: at('Strike', 's', 0),
+    range_L: at('When', 'L', 0), radius_L: at('Tell', 'L', 0), coreRadius_L: at('Tell', 'L', 1),
   },
   // EB l.302 to l.309.
   [DEAD]: {
-    chainDelay_s: at('When', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
+    chainDelay_s: at('When', 's', 0), radius_L: at('Strike', 'L', 0),
     tougher_radius_L: at('Changes', 'L', 0), eliteRadius_L: at('Changes', 'L', 1),
   },
 });

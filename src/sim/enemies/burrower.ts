@@ -24,8 +24,8 @@ standIns({
   // EB l.466 to l.473.
   [ERUPT]: {
     digFrom_L: like(DOUBLE, 'digFrom_L'), digTo_L: like(DOUBLE, 'digTo_L'), dig_s: like(DOUBLE, 'dig_s'), digCooldown_s: like(DOUBLE, 'digCooldown_s'),
-    range_L: at('When', 'L', 0), seamBack_L: at('When', 'L', 1), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    stripLength_L: at('Strike', 'L', 0), stripWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
+    range_L: at('When', 'L', 0), seamBack_L: at('When', 'L', 1),
+    stripLength_L: at('Strike', 'L', 0), stripWidth_L: at('Strike', 'L', 1),
     tougher_stripLength_L: at('Changes', 'L', 0), tougher_stripWidth_L: at('Changes', 'L', 1), tougher_digCooldown_s: at('Changes', 's', 0),
     cap: words('When', '(\\w+) active Erupt'), capLater: words('When', ', (\\w+) later'), capThroughLand: words('When', 'through LA(\\d)'),
     windupKeys: words('Frames to draw', '^(\\d)'),
@@ -34,9 +34,9 @@ standIns({
   [DOUBLE]: {
     digFrom_L: words('When', LOW), digTo_L: at('When', 'L', 0), range_L: at('When', 'L', 1), dig_s: at('When', 's', 0), seamBack_L: like(ERUPT, 'seamBack_L'),
     secondSite_L: at('When', 'L', 2), secondTravel_s: at('When', 's', 1), digCooldown_s: at('When', 's', 2),
-    tell_s: at('Tell', 's', 0), secondTell_s: at('Tell', 's', 1), turn_deg: at('Tell', 'degree', 0), strike_s: at('Strike', 's', 0),
+    tell_s: at('Tell', 's', 0), secondTell_s: at('Tell', 's', 1), turn_deg: at('Tell', 'degree', 0),
     stripLength_L: at('Strike', 'L', 0), stripWidth_L: at('Strike', 'L', 1), secondStripLength_L: at('Strike', 'L', 2), secondStripWidth_L: at('Strike', 'L', 3),
-    recovery_s: at('Recovery', 's', 0), windupKeys: words('Frames to draw', '^(\\d)'),
+    windupKeys: words('Frames to draw', '^(\\d)'),
   },
 });
 

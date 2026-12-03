@@ -17,7 +17,7 @@ const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
 standIns({
   [SWEEP]: {
     laneWidth_L: at('Strike', 'L', 0), travelReach_L: at('Strike', 'L', 1), travelTime_s: at('Strike', 's', 0), frontDepth_L: at('Strike', 'L', 2),
-    recovery_s: at('Recovery', 's', 0), limitPerBlock: words('When', '(\\w+) sweep per wave block'),
+    limitPerBlock: words('When', '(\\w+) sweep per wave block'),
   },
 });
 
