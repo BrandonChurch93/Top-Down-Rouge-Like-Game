@@ -1,0 +1,11 @@
+Brandon's message to the planning chat on the evening of Wednesday, December 2, 2026, after the build chat was started.
+Kept by the planning chat, whole and unchanged, as the record of his words. The planning chat is the chat that the kit calls Project Planner; Brandon renamed it Rougelite manager on Dec 2, 2026. The time is Mountain Time, as the chat stamped it.
+
+1. Dec 2, 2026, 4:50 PM MT:
+"All right, chat has been created. Prompt has been sent. I’ve told them that you are in charge and they should treat everything that you say as if it came from me. So from here on out, use your best decision-making you can when things come up and make sure it is never blocked. If something huge comes up that needs my attention, please let me know. But if it’s not big, I trust your judgment. Be sure to continually check on the chat. It should never be blocked, and you should always know what that chat is doing"
+
+Readings of the manager (not his words):
+- The chat is the build chat, Dusk Knight (Building). He created it himself (MEASURED from the chat's own record: created Dec 2, 2026, 4:48 PM MT) and posted the opening prompt into it. MEASURED on the chat's record as read at 5:04 PM MT: the first message of that chat is equal, character for character, to lines 21 to 32 of kit/10-KICKOFF.md at commit 21caaf2b (1,823 characters).
+- Whom he told, and in what words, is UNKNOWN to the manager: those words are in the chats he told and the manager has not read them. What he said in the build chat is his word there and comes first.
+- What follows from these words for the build is kit/addenda/001-the-manager.md.
+- What stays with him is unchanged: AGENTS.md, Who decides and who is asked, 6.
