@@ -2,6 +2,13 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Notes after the rev (Dec 3, 2026, 1:35 AM MT)
+
+- The lead, 1:30 AM MT: 2c7c1f7 is not listed while run-wall.test.ts is red on it. It is green on main b9888f88 (STATED by the lead; not run by me). After T21 LANDED: merge main and agent/weapons-2 97ddf21 (its report file and main alone, STATED by the helper), run the whole, mail one green rev for both branches.
+- A real ride a fusion: yes after T21 LANDED, by the one change of tests/sim/weapons/real_ride.ts, with the stand-ins' end (the lead).
+- S1 of the CONTRACT 3 list, answered to the lead and the mapper (STATED, read in the plan): the weapons' shots end at no solid prop (GAME-PLAN-systems.md l.451; BALANCE-feel.md l.326, `blocks_shots_and_marks = false`). The plan has no line on a ring's wall or a map wall for the player's weapons; my pick is that they end at no wall. A solid clips a push only (BALANCE-build.md l.112).
+- The count of the helper's PICK marks: I count 25 comment lines that open with the word, the helper 26 words (storm_falcons.ts 8, one inside a sentence). `npm run picks` settles it at the merge.
+
 ## WEAPONS P2, C1 + C2 + C3 — rev 679cb94 (Dec 3, 2026, 1:22 AM MT)
 
 ### What the rev holds
