@@ -82,6 +82,11 @@ export function gaitWord(land: string, name: string): string | undefined {
   return (classes?.['speed'] ?? classes?.['gait'])?.class;
 }
 
+/** The roster's word of a body's health class, by its land's code and its shown name. */
+export function healthWord(land: string, name: string): string | undefined {
+  return rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes?.['health']?.class;
+}
+
 /** The first body of a land's roster that walks: its shown name. */
 export function walkerOf(land: string): string {
   const found = rosters.find((l) => l.code === land)?.bodies.find((b) => gaitWord(land, b.name) === 'Walk');
@@ -308,7 +313,12 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       state.rider.prev = { x, y };
     },
     regular: (x, y) => body(idByName(walkerOf(found.land)).id, 'regular', x, y, radius),
-    named: (name, x, y) => body(idByName(name).id, 'regular', x, y, radius),
+    named: (name, x, y) => {
+      const o = body(idByName(name).id, 'regular', x, y, radius);
+      // The health class the roster names the body, as the module's spawn lays it.
+      o.hpClass = healthWord(idByName(name).land, name) ?? o.hpClass;
+      return o;
+    },
     step: (n = 1, each) => {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;

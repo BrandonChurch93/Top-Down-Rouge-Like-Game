@@ -117,7 +117,9 @@ describe('the named elites in the real module', () => {
     const card = all.find((c) => c.heading === heading)!;
     const bed = makeBed();
     const rider = bed.state.rider.pos;
-    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + (eliteNumber(heading, 'rangeFrom_L') + eliteNumber(heading, 'range_L')) / 2, y: rider.y });
+    // Set down beyond the card's range of a rider who stands: his arrival is over before he comes into it
+    // (he begins no attack while he arrives), and he lunges from its far edge.
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L') + eliteNumber(heading, 'range_L'), y: rider.y });
     const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
     let held = false;
     let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);

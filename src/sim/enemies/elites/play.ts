@@ -8,14 +8,14 @@
 // module's keys of ../frame.ts CardKeys are written beside it, so its guard, push share and crowd read the body
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
-import { catalogue } from '../../../data/index';
+import { catalogue, rosters } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
-import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
+import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait, rosterHealth } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -73,7 +73,7 @@ export interface EliteBag {
 interface Site { x: number; y: number; r: number; until: number }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean }
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -168,14 +168,59 @@ function gaitOf(id: DataId): string | null {
   return found;
 }
 
+/** The word of a body's health class: the roster's (./reads.ts, rosterHealth), kept once read. */
+const healths = new Map<DataId, string | null>();
+function healthOf(id: DataId): string | null {
+  let found = healths.get(id);
+  if (found !== undefined) return found;
+  const body = bodyOf(id);
+  found = body ? rosterHealth(body.land, body.name) : null;
+  healths.set(id, found);
+  return found;
+}
+
+/**
+ * True when the roster's own lines of a body name its children by `child` ("spills 3 small Briarling children",
+ * "splits into 3 Briarling children on death", ENEMIES-rosters.md l.198): the words `<child> children`.
+ * A STAND-IN until the data names a body's child on the body (asked of the data agent): the roster's words are
+ * read here, as the module reads the same lines for the count of a brood (../splitter.ts, childCount).
+ */
+function rosterNamesChild(land: string, name: string, child: string): boolean {
+  const lines = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.lines;
+  return lines !== undefined && Object.values(lines).some((l) => l.raw.includes(`${child} children`));
+}
+
+/**
+ * True when a body is one a rally's line lists by name (ENEMIES-elites.md l.119, "(Briar Thrall, Dire Wolf,
+ * Briarling)"): it bears the name itself, or it is the child its body's roster lines name by it.
+ * PICK (ENEMIES-behaviours.md l.343, "Children are Fodder", l.347 "Tougher children are Light"; the module puts a
+ * Splitter's child down with its parent's body, the id of the body it broke from and the child's class,
+ * ../frame.ts `spawnChild`, and marks it in a key of its own that a hand does not read): a child is a body that
+ * came of another (`Enemy.parent`) and whose health class is not its body's own in the roster. Such a body bears
+ * its child's name and not its body's. To undo: a word of the frame for a Small Child, read here.
+ */
+function named(o: Enemy, names: readonly string[]): boolean {
+  const body = bodyOf(o.body);
+  if (!body) return false;
+  const child = o.parent !== undefined && o.hpClass !== healthOf(o.body);
+  return child ? names.some((n) => rosterNamesChild(body.land, body.name, n)) : names.includes(body.name);
+}
+
 /**
  * The bodies a rally of `who` may link inside `r` L of a place: the nearest first, ties by arrival (the rules
  * are at `regulars` below). `land` is the caster's own.
+ * "children" (l.42; ENEMIES-behaviours.md l.414, "pets or children"): a body that came of another
+ * (`Enemy.parent`, CONTRACT 3, E2: a summon, a Splitter's child) is linked by no rally but one whose line names
+ * it, as the module's own Rally leaves it out (../banner.ts).
+ * PICK (l.119 names the Briar Thrall, and a Briar Thrall a Summoner called up looks as any other): the Snarl
+ * links a body its brackets name whether it came of another or not. To undo: `o.parent === undefined` for
+ * every body here but the child `named` finds.
  */
 function eligibleNear(state: State, at: Vec, r: number, who: Whom, land: string | null): Enemy[] {
   return state.enemies
     .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !under(o) && !linked(state, o)
       && (who.gaits === null || who.gaits.includes(gaitOf(o.body) ?? '')) && (!who.ownLand || (land !== null && bodyOf(o.body)?.land === land))
+      && (who.names === null ? o.parent === undefined : named(o, who.names))
       && hypot(o.pos.x - at.x, o.pos.y - at.y) <= r)
     .sort((a, b) => hypot(a.pos.x - at.x, a.pos.y - at.y) - hypot(b.pos.x - at.x, b.pos.y - at.y) || a.spawnTick - b.spawnTick || a.id - b.id);
 }
@@ -194,9 +239,11 @@ function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
     // PICK (ENEMIES-behaviours.md l.414 "One link per ally, no stacking or re-roll during its life"; l.119 and
     // l.122 of Pack Snarl do not say "unlinked"): a linked body is not a target of any of the five rallies.
     // The gait and the land each line names are the card's `who` (./cards.ts, Whom), read of the roster: the
-    // body's gait word by its land and name, and its land of the catalogue (the manager's BUILD-24, point 2).
+    // body's gait word by its land and name, and its land of the catalogue (the manager's BUILD-24, point 2);
+    // the names a line lists in brackets are the card's list and no other body is linked (BUILD-31, item 7a).
     // A Flier is left out wherever it is; a Burrower while it is under the ground (`Enemy.pose` 'under').
-    // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
+    // "children" (l.42): a body that came of another is left out of every rally but the one whose line names
+    // it (`eligibleNear` above: the Snarl's Briarling).
     regulars: (r, who) => eligibleNear(state, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,
     lock: () => lockOn(state, e),
@@ -352,15 +399,15 @@ function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark
 }
 
 /** A mark as it lies on the tick it is laid: its card's shape, no farther than the solids of this tick let it go. */
-function shaped(state: State, e: Enemy, host: Host, m: Mark, lock: Lock): ReturnType<Mark['make']> {
+function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   const laid = m.make(lock);
-  // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
-  // on the ground ends where the strike will. PICK (the frame gives the way of the body, `host.way`, and no
-  // way of a thing as wide as the lane; l.88 names no width for the test): the lane is clear as far as the
-  // caster's own body could go along it. To undo: `clip` on the card's motion in ./cards.ts.
+  // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its first wall, so the mark on
+  // the ground ends where the strike will. The masonry is the walls (l.20, "danger marks ... clip strictly at
+  // solid boundary walls ..., never at field pillars"; LR71; the manager's BUILD-31, item 7c: "a Lash or an orb
+  // is held back behind a pillar it would pass"), met by the lane's centre line (the pick of `openTo`).
   const sweep = laid.motion;
   if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
-    sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
+    sweep.open = openTo(wallsOf(state, false), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
   }
   // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
@@ -388,12 +435,12 @@ function shaped(state: State, e: Enemy, host: Host, m: Mark, lock: Lock): Return
  *  - a mark that asks for itself when it is laid (`asks`: the Jarl's splinters, l.309), unless `late` asks
  *    for those alone.
  */
-function askedOf(state: State, e: Enemy, host: Host, act: Act, lock: Lock, tick: number, late = false): Asked[] {
+function askedOf(state: State, act: Act, lock: Lock, tick: number, late = false): Asked[] {
   const out: Asked[] = [];
   for (const m of act.marks) {
     if (m.cls === null || m.ends > 0 || (m.asks === true) !== late) continue;
     const from = (late ? tick : tick + (m.from === 'strike' ? act.tell : 0) + m.lay) + m.tell;
-    out.push({ shape: shaped(state, e, host, m, lock).shape, from, to: from + Math.max(1, m.live) });
+    out.push({ shape: shaped(state, m, lock).shape, from, to: from + Math.max(1, m.live) });
   }
   return out;
 }
@@ -407,7 +454,7 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
   if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
   const tick = state.clock.tick;
-  const laid = shaped(state, e, host, m, lock);
+  const laid = shaped(state, m, lock);
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
   const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
@@ -475,7 +522,7 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
     // The head goes out at the card's own speed (its whole length over the strike's time) and stops where the
     // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
     let open = m.open ?? m.len;
-    if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
+    if (m.clip === true) open = Math.min(open, openTo(wallsOf(state, false), m.x, m.y, m.ux, m.uy, m.len));
     // A shot ends at a wall, and at a ridge that rose since it was warned.
     if (m.walls === true) open = Math.min(open, shotOpen(state, m));
     const front = Math.min(headAt(m, at + 1, n), open);
@@ -515,7 +562,7 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
     // "Re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly without splinters"
     // (l.309): the marks that ask for themselves are asked together, once, on the tick they would be laid.
     const asks = due.find((l) => cards[l.card]!.acts[l.act]!.marks[l.mark]!.asks === true);
-    const shut = asks !== undefined && !hasRoom(host, e, askedOf(state, e, host, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
+    const shut = asks !== undefined && !hasRoom(host, e, askedOf(state, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
     for (const l of due) {
       const card = cards[l.card]!;
       const m = card.acts[l.act]!.marks[l.mark]!;
@@ -726,7 +773,7 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
     // on the strike's first tick, for the card's duration.
     // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
     const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand } : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand, names: card.rally.who.names ? [...card.rally.who.names] : null } : null;
   }
 }
 
@@ -790,14 +837,24 @@ function forget(bag: EliteBag): void {
  * A solid that comes after the lock still halts the rush (l.111).
  */
 /**
- * "With clear line of sight" (the When of Chain-Collar Lash, l.85, and of Sunburst Split-Orb, l.283).
- * PICK (the two lines name the sight and no test of it; the frame's one question of the solids is the way of
- * a body, `host.way`): the rider is in sight while the body's own way straight to him is clear. To undo:
- * `sight` on the two cards in ./cards.ts.
+ * "With clear line of sight" (the When of Chain-Collar Lash, l.85, and of Sunburst Split-Orb, l.283); "with
+ * unobstructed centre sightline" (Crossed Hex-Wands, l.140); "with clear centre sightline" (Crystal Hail Fan,
+ * l.338; Armillary Ring-Volley, l.483); "with unobstructed sightline" (Tri-Orb Barrage, l.404).
+ * The manager's BUILD-31, item 7c: "An attack's sight is cut only by what would clip that attack, never by a
+ * pillar or a prop" (LR71, "stop no shot, mark or weapon"). What clips an attack is `wallsOf` above (l.20): a
+ * wall, and for a shot a thing laid for a time that stops shots (the Sand Ridge).
+ * PICK (l.140, l.338 and l.483 say "centre sightline"; l.85, l.283 and l.404 name no width): the sight is the
+ * line from the body's middle to the rider's, of no width, for all six. To undo: hand the attack's half width
+ * to openTo here.
  */
-function inSight(state: State, e: Enemy, host: Host, card: Card): boolean {
+function inSight(state: State, e: Enemy, card: Card): boolean {
   if (!card.sight) return true;
-  return host.way(e, state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y) >= 1;
+  const dx = state.rider.pos.x - e.pos.x;
+  const dy = state.rider.pos.y - e.pos.y;
+  const d = hypot(dx, dy);
+  if (!(d > 0)) return true;
+  const shots = card.acts[0]!.marks.some((m) => m.form === 'shot');
+  return openTo(wallsOf(state, shots), e.pos.x, e.pos.y, dx / d, dy / d, d) >= d;
 }
 
 function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
@@ -1139,12 +1196,17 @@ function recover(ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, from
 }
 
 /**
- * THE ONE SWITCH of the rule the plan does not write (the lead's ruling of Dec 3, 2026, 3:32 AM MT; it is the
- * manager's to keep or to strike): an elite whose section names NO band backs off to the least range of
- * the first card of his that is ready and names one (`keepClear` below). On by this hand's pick; off, such a body is the module's
- * between its cards and nothing else moves. A test holds each side (tests/sim/enemies/elites/bands.test.ts).
+ * THE ONE SWITCH of the rule the plan does not write (the lead's ruling of Dec 3, 2026, 3:32 AM MT): an elite
+ * whose section names NO band backs off to the least range of the first card of his that is ready and names
+ * one (`keepClear` below).
+ * OFF, by the manager's ruling (BUILD-31, 7b, Dec 3, 2026, 12:23 PM MT: "off. The code and both tests stay.
+ * Ground: where the plan wants a body to step back it says so (ENEMIES-elites.md l.331 ...;
+ * ENEMIES-behaviours.md l.238 ...), and the sections that name no band have no such word. A rider who stands
+ * against such a body is answered by the plan already (ENEMIES-behaviours.md l.27: `scheduled elites deal Hit
+ * by touch`)"): such a body is the module's between its cards and nothing else moves it. A test holds each
+ * side (tests/sim/enemies/elites/bands.test.ts).
  */
-export const switches = { backOffToLeastRange: true };
+export const switches = { backOffToLeastRange: false };
 
 /** What an elite does between his cards: his band or none, the gait he backs off at, and whether the band is his cooldown's alone. */
 interface Keep { band: EliteBand | null; gait: Gait; idle: boolean }
@@ -1398,7 +1460,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + (next.rest ?? card.rest);
         k.st = 'recover';
         k.until = bag.until;
-      } else if (card.chain && look.d <= card.chain.within && hasRoom(host, e, askedOf(state, e, host, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
+      } else if (card.chain && look.d <= card.chain.within && hasRoom(host, e, askedOf(state, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
         // "0.25 s pivot beat if linking straight into X-Cleave Finish (only if rider is within 2.50 L and
         // safe route holds); otherwise 0.68 s standalone Recovery" (l.376). PICK (the finish locks when its
         // pivot is over, the choice of the pivot is made here): the way out is asked on this tick, of the
@@ -1415,7 +1477,9 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       const look = lookAt(state, e, bag, -1);
       const lock = next.gate ? (bag.lock ? next.gate(look, bag.lock) : null) : card.again(look);
       // "... and `EscapeGap` 2.1 L from real landed feet" (l.108); a trim's "safe route passes" (l.24).
-      if (lock && clearLane(e, host, next, lock) && hasRoom(host, e, askedOf(state, e, host, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      // "before Orb 2 and Orb 3 lock, re-check sightline, range and `EscapeGap` 2.1 L (abort remaining orbs if
+      // blocked ...)" (l.404): the sight of a card that asks one is asked again before each of its later acts.
+      if (lock && clearLane(e, host, next, lock) && inSight(state, e, card) && hasRoom(host, e, askedOf(state, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
       else {
         // What the card leaves once its last strike is done was put off for the act that does not come
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
@@ -1471,10 +1535,10 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     for (let at = 0; at < cards.length; at++) {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
-      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
+      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!)) continue;
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
-      if (!takePlace(e, host, bag, () => askedOf(state, e, host, cards[at]!.acts[0]!, lock, tick))) break;
+      if (!takePlace(e, host, bag, () => askedOf(state, cards[at]!.acts[0]!, lock, tick))) break;
       beginCard(state, ctx, e, host, bag, cards, at, lock);
       break;
     }
