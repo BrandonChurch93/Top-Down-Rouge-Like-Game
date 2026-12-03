@@ -15,12 +15,22 @@
 import { describe, expect, it } from 'vitest';
 import { NEAR, bossBody, bossFixture, enter, hazard, inside, own, tickWithWall, until } from './helpers';
 import { STEER_GRID, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import { rider } from '../../../src/sim/rider/index';
+import * as riderModule from '../../../src/sim/rider/index';
 import type { BossFixture } from './helpers';
 import type { WayOut } from '../../../src/sim/boss/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+
+const rider = riderModule.rider;
+
+/**
+ * The rider's switch of the solid body, inside as at its rim (src/sim/rider/index.ts, SOLID_INSIDE; the
+ * manager's mail BUILD-22 of Dec 3, 2026, point 1: after a grace "a giant's, a boss's or a lord's body is
+ * solid again ... inside as at its rim"). Read off the module whole: a rider with no such switch is a rider
+ * with it off.
+ */
+const SOLID_INSIDE = (riderModule as unknown as { SOLID_INSIDE?: boolean }).SOLID_INSIDE === true;
 
 /** The thumb: full tilt at a place, or none. */
 function steerAt(f: BossFixture, to: Vec | null): void {
@@ -38,6 +48,15 @@ function reachOf(f: BossFixture, b: Enemy): number {
 
 function over(f: BossFixture, b: Enemy): boolean {
   return away(f.state.rider.pos, b.pos) < reachOf(f, b) - NEAR * NEAR;
+}
+
+/**
+ * Inside the body, and not at its rim: his circle lies over it by more than the soft shove takes him out in
+ * one tick (enemy_sep_push_L_s, BALANCE-feel.md l.248; the shove's pace, src/sim/rider/index.ts shoveOff). A
+ * knight a body has just walked onto lies over it by less, and the shove of his next move sets him on the rim.
+ */
+function insideBody(f: BossFixture, b: Enemy): boolean {
+  return reachOf(f, b) - away(f.state.rider.pos, b.pos) > f.data.number('enemy_sep_push_L_s') / f.data.stepHz;
 }
 
 /**
@@ -215,10 +234,10 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
   });
 
   /** A fight with a rider who steers at the boss's middle on every tick; where `rides`, he rides the check's way from each lock that passed with him over the body. */
-  function atTheMiddle(fight: number, rides: boolean): { ticks: number; locks: number; over: number; told: number; rested: number; longestRests: number; ridden: number; hits: number; tells: number } {
+  function atTheMiddle(fight: number, rides: boolean): { ticks: number; locks: number; over: number; inside: number; told: number; rested: number; longestRests: number; ridden: number; hits: number; tells: number } {
     const f = bossFixture({ rider: true });
     const b = enter(f, fight);
-    const out = { ticks: 0, locks: 0, over: 0, told: 0, rested: 0, longestRests: 0, ridden: 0, hits: 0, tells: 0 };
+    const out = { ticks: 0, locks: 0, over: 0, inside: 0, told: 0, rested: 0, longestRests: 0, ridden: 0, hits: 0, tells: 0 };
     let run = 0;
     // A span of the test: as many ticks as the level is long.
     const span = f.ctx.ticks(f.data.number('level_length_s'));
@@ -239,6 +258,7 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
       }
       if (!over(f, b)) continue;
       out.over += 1;
+      if (insideBody(f, b)) out.inside += 1;
       if (told) {
         out.told += 1;
         // The lords' finding: he is never counted clear of the body with no time taken.
@@ -274,16 +294,30 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
     }
   });
 
-  it('rule 6 from the locks of such a fight: at each lock that passed with him over the body he rides the check\'s way, is on the counted place before the strike and is not hit, and steers at the middle again', () => {
+  it('the steerer and the solid body: with the rider\'s switch SOLID_INSIDE on no lock finds him inside the boss\'s body; with it off locks do, and from each he rides the check\'s way, is on the counted place before the strike and is not hit (rule 6), and steers at the middle again', () => {
+    // What a lock over the body does (rule 6) is asked above with the knight put over the body itself, at 160
+    // locks, whatever the rider's switch. Here the steerer's own fights are counted, both arms.
     let ridden = 0;
     let hits = 0;
+    let over = 0;
+    let inside = 0;
     for (const fight of [0, 1]) {
       const m = atTheMiddle(fight, true);
       ridden += m.ridden;
       hits += m.hits;
+      over += m.over;
+      inside += m.inside;
     }
-    console.log(`J OVER: rule 6, from the fights of a rider who steers at the boss's middle: ${ridden} locks ridden, ${hits} hits`);
-    expect(ridden).toBeGreaterThan(0);
+    console.log(`J OVER: the steerer at the boss's middle, the rider's SOLID_INSIDE ${SOLID_INSIDE ? 'on' : 'off'}: ${over} locks with his circle over the body, ${inside} of them inside it by more than a tick of the shove; ${ridden} locks ridden by the check's way, ${hits} hits`);
+    // Every lock that did pass with his circle over the body was ridden by the check's way (atTheMiddle), not hit.
     expect(hits).toBe(0);
+    if (SOLID_INSIDE) {
+      // The ruling's thing: the body is solid inside as at its rim, so steering at its middle never lays him in it.
+      expect(inside).toBe(0);
+    } else {
+      // The rider before the ruling: he lies in the body, locks find him there, and rule 6 is ridden from them.
+      expect(inside).toBeGreaterThan(0);
+      expect(ridden).toBeGreaterThan(0);
+    }
   });
 });

@@ -80,6 +80,11 @@ describe('the bed takes contract 3\'s new events for events of the contract', ()
   });
 
   it('a short run of the bed on the real modules, in which the enemies send one of each on their first move, has no fault', () => {
+    const cap = ticksOf(data.number('run_checkpoint_s'));
+    const still = { inputs: () => [] };
+    // The same short run without the table: what the real modules send of the new names by themselves (an
+    // owner who has filled his events sends them here too; C's finding of Dec 3, 2026, 5:22 AM MT).
+    const bare = bedRun('none of the table', BED_SEEDS[0], still, { modules: buildModules(), capSteps: cap });
     const real = buildModules();
     let sent = false;
     // The real enemies, with one move that first sends the table: the loop stamps and reports the events as any.
@@ -94,10 +99,20 @@ describe('the bed takes contract 3\'s new events for events of the contract', ()
       },
     };
     const modules: Modules = { ...real, enemies };
-    const run = bedRun('one of each', BED_SEEDS[0], { inputs: () => [] }, { modules, capSteps: ticksOf(data.number('run_checkpoint_s')) });
+    const run = bedRun('one of each', BED_SEEDS[0], still, { modules, capSteps: cap });
     expect(sent).toBe(true);
+    expect(bare.faults).toEqual([]);
     expect(run.faults).toEqual([]);
     expect(run.faultCount).toBe(run.faults.length);
-    for (const name of CONTRACT_3_EVENTS) expect(run.facts.events[name], name).toBe(CONTRACT_3_EVENTS.filter((n) => n === name).length);
+    // The table's events change nothing of the run: the two end on the same state.
+    expect(run.hash).toBe(bare.hash);
+    expect(run.steps).toBe(bare.steps);
+    // Each new name is counted once more than the run without the table counted it, and no other count moved.
+    const more: Record<string, number> = {};
+    for (const [name, count] of Object.entries(run.facts.events)) {
+      const by = count - (bare.facts.events[name] ?? 0);
+      if (by !== 0) more[name] = by;
+    }
+    expect(more).toEqual(Object.fromEntries(CONTRACT_3_EVENTS.map((name) => [name, CONTRACT_3_EVENTS.filter((n) => n === name).length])));
   });
 });

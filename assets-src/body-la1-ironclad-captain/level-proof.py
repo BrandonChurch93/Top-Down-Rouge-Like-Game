@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Makes the proof pictures of the Ironclad Captain in the level (proof/), from the stills, the strips and the
+clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two approved pictures.
+
+Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --elite enemy_la1_ironclad_captain --moment "tell:Heavy Cleave:0.9" --clip 5 --lead 1 --out <out>
+     python3 assets-src/body-la1-ironclad-captain/level-proof.py <out> <approved FX7-1> [<out of a run with --moment move::<share>, his arrival> [<out of a run with --nth, whose clip is taken>]]
+
+  a sheet a window (JPEG, quality 92): the still with the painted Captain told by the rules, FX7-1 beside it and
+     the approved Captain of EN3 (passed-in/EN3-1-ironclad-captain-crop.png), each at the still's own height
+     (under one another at the still's own width where the window stands upright);
+  the close look (wide and upright phone): the Captain in the still at 100 percent and at 400 percent (nearest
+     pixel), beside the approved Captain cut from EN3 at the size the game draws it, at 100 and 400 percent, on
+     the still's own ground;
+  the three sayings: the scene's stand-in, the painted Captain as the scene's item says it today, the painted
+     Captain as the rules say it, the same tick, at 400 percent;
+  the strips of the body alone: every key, at the wide window's size and at 400 percent;
+  the clip's frames, every third of the attack, the Captain alone at 200 percent, and the clip itself (MP4);
+  his arrival, where its run is given: the wide still's close look at 100 and 400 percent.
+
+No size is typed: the stills' pixels a L, the body's place and the view are read from FACTS-elite-tell.json and the
+drawn length from the part (part.json, which tests/world/bodies/big/keys.test.ts holds to the plan's table).
+The pictures hold no word: the file names say what each holds.
+"""
+import json, os, subprocess, sys
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+PROOF = os.path.join(HERE, 'proof')
+PAD = 16
+BODY = 'Ironclad Captain'
+ATTACK = 'Heavy Cleave'
+# The page's own: the room about the body in a close look and in the clip's strip, in drawn lengths (the falchion
+# sweeps a body's length to the side).
+CLOSE, STRIP = 2.4, 2.4
+LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
+
+
+def save(im, what, kind='jpg'):
+    name = f'Dusk Knight - {what} - {im.width}x{im.height}.{kind}'
+    for old in os.listdir(PROOF):
+        if old.startswith(f'Dusk Knight - {what} - '):
+            os.remove(os.path.join(PROOF, old))
+    path = os.path.join(PROOF, name)
+    if kind == 'jpg':
+        im.convert('RGB').save(path, quality=92)  # a side by side sheet (the lead's rule of Dec 3, 1:03 AM MT)
+    else:
+        im.save(path, optimize=True)
+    print(f'{name}  {os.path.getsize(path)} bytes')
+    return path
+
+
+def ground_of(im):
+    px = np.array(im.convert('RGB')).reshape(-1, 3)
+    vals, counts = np.unique(px, axis=0, return_counts=True)
+    return tuple(int(v) for v in vals[counts.argmax()])
+
+
+def place(f):
+    """The body's foot point in the still, in pixels (the view is told by its centre)."""
+    v, b, px = f['view'], f['body'], f['pxPerL']
+    return f['width'] / 2 + (b['x'] - v['x']) * px, f['height'] / 2 + (b['y'] - v['y']) * px
+
+
+def box_about(f, part, w, h):
+    """A box of w by h around the drawn body: its feet a quarter of the box above the box's foot."""
+    x, y = place(f)
+    tall = part['size']['L'] * f['pxPerL']
+    left = round(x - w / 2)
+    top = round(y - tall * 0.45 - h / 2)   # the body's middle in the box's middle
+    left = min(max(left, 0), f['width'] - w)
+    top = min(max(top, 0), f['height'] - h)
+    return left, top, left + w, top + h
+
+
+def main():
+    out, fx7_path = sys.argv[1], sys.argv[2]
+    out = out if os.path.isabs(out) else os.path.join(ROOT, out)
+    facts = json.load(open(os.path.join(out, 'FACTS-elite-tell.json')))
+    part = json.load(open(os.path.join(HERE, 'part.json')))
+    fx7 = Image.open(fx7_path).convert('RGB')
+    approved = Image.open(os.path.join(HERE, 'passed-in/EN3-1-ironclad-captain-crop.png')).convert('RGB')
+    cut = Image.open(os.path.join(HERE, 'passed-in/EN3-1-ironclad-captain-cut.png')).convert('RGBA')
+    cut = cut.crop(cut.getbbox())
+    stills = {}
+    for f in facts['stills']:
+        if 'painter' in f and 'file' in f:
+            stills.setdefault(f['window'], {})[f['painter']] = f
+    opened = lambda f: Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
+
+    # ---- a sheet a window ----
+    for window, by in stills.items():
+        f = by['rules']
+        on = opened(f)
+        g = ground_of(on)
+        if on.height > on.width:
+            fx = fx7.resize((on.width, round(fx7.height * on.width / fx7.width)), Image.LANCZOS)
+            ap = approved.resize((on.width, round(approved.height * on.width / approved.width)), Image.LANCZOS)
+            sheet = Image.new('RGB', (PAD * 3 + on.width * 2, PAD * 2 + max(on.height, fx.height + PAD + ap.height)), g)
+            sheet.paste(on, (PAD, PAD))
+            sheet.paste(fx, (PAD * 2 + on.width, PAD))
+            sheet.paste(ap, (PAD * 2 + on.width, PAD * 2 + fx.height))
+        else:
+            fx = fx7.resize((round(fx7.width * on.height / fx7.height), on.height), Image.LANCZOS)
+            ap = approved.resize((round(approved.width * on.height / approved.height), on.height), Image.LANCZOS)
+            sheet = Image.new('RGB', (PAD * 4 + on.width + ap.width + fx.width, PAD * 2 + on.height), g)
+            sheet.paste(on, (PAD, PAD))
+            sheet.paste(ap, (PAD * 2 + on.width, PAD))
+            sheet.paste(fx, (PAD * 3 + on.width + ap.width, PAD))
+        save(sheet, f'{BODY} in the level {LABEL[window]} beside the approved EN3-1 Captain and FX7-1')
+
+    # ---- the close look, and the three sayings ----
+    for window in ('wide', 'phoneUpright'):
+        if window not in stills:
+            continue
+        by = stills[window]
+        f = by['rules']
+        on = opened(f)
+        g = ground_of(on)
+        tall = part['size']['L'] * f['pxPerL']
+        bw = bh = int(round(tall * CLOSE / 4) * 4)
+        b = box_about(f, part, bw, bh)
+        c1 = on.crop(b)
+        c4 = c1.resize((bw * 4, bh * 4), Image.NEAREST)
+        k = tall / cut.height
+        small = cut.resize((max(1, round(cut.width * k)), max(1, round(cut.height * k))), Image.LANCZOS)
+        cell = Image.new('RGBA', (bw, bh), g + (255,))
+        cell.alpha_composite(small, ((bw - small.width) // 2, (bh - small.height) // 2))
+        e4 = cell.resize((bw * 4, bh * 4), Image.NEAREST)
+        sheet = Image.new('RGB', (PAD * 5 + bw * 2 + bw * 8, PAD * 2 + bh * 4), g)
+        sheet.paste(c1, (PAD, PAD))
+        sheet.paste(cell.convert('RGB'), (PAD, PAD * 2 + bh))
+        sheet.paste(c4, (PAD * 2 + bw, PAD))
+        sheet.paste(e4.convert('RGB'), (PAD * 3 + bw * 5, PAD))
+        save(sheet, f'{BODY} {LABEL[window]} at 100 and 400 percent beside the approved Captain at the game size')
+        if window == 'wide':
+            row = Image.new('RGB', (PAD * 4 + bw * 4 * 3, PAD * 2 + bh * 4), g)
+            for i, mode in enumerate(('off', 'item', 'rules')):
+                row.paste(opened(by[mode]).crop(b).resize((bw * 4, bh * 4), Image.NEAREST), (PAD + i * (PAD + bw * 4), PAD))
+            save(row, f'{BODY} wide at 400 percent stand-in then as the item says today then as the rules say')
+
+    # ---- the strips ----
+    for f in facts['stills']:
+        if f.get('window') == 'wide' and 'zoom' in f:
+            im = Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
+            save(im, f'{BODY} every key alone at {f["zoom"] * 100} percent of the wide window')
+
+    # ---- the clip: this folder's, or that of a fourth folder (another time he plays the card, where a panel
+    # of the game opened over the first) ----
+    clip_facts = facts
+    if len(sys.argv) > 4:
+        out3 = sys.argv[4] if os.path.isabs(sys.argv[4]) else os.path.join(ROOT, sys.argv[4])
+        clip_facts = json.load(open(os.path.join(out3, 'FACTS-elite-tell.json')))
+    for f in clip_facts['stills']:
+        if 'clip' not in f:
+            continue
+        frames = sorted(n for n in os.listdir(os.path.join(ROOT, f['clip'])) if n.endswith('.png'))
+        wide = next(x for x in clip_facts['stills'] if x.get('window') == 'wide' and x.get('painter') == 'rules')
+        tall = part['size']['L'] * wide['pxPerL']
+        phases = f['phases']
+        first = next((p['frame'] for p in phases if p['now'].startswith('tell')), 0)
+        after = next((p['frame'] for p in phases if p['frame'] > first and not p['now'].split(' ')[0] in ('tell', 'strike', 'recover')), len(frames))
+        w = h = int(round(tall * STRIP / 2) * 2)
+        every = 3
+        picks = list(range(max(first - every * 2, 0), min(after + every * 2, len(frames)), every))
+        per = 10
+        rows = -(-len(picks) // per)
+        g = ground_of(Image.open(os.path.join(ROOT, f['clip'], frames[0])))
+        sheet = Image.new('RGB', (PAD + per * (w * 2 + PAD), PAD + rows * (h * 2 + PAD)), g)
+        # the window follows the knight: each frame's box is about the body's own place in that frame (the
+        # clip's track), or about its place at the still where the clip gives no track
+        track = f.get('track') or []
+        for i, n in enumerate(picks):
+            at = track[n] if n < len(track) else None
+            b = box_about({**wide, **at} if at else wide, part, w, h)
+            im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
+            sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
+        save(sheet, f'{BODY} {ATTACK} from tell to recovery every third tick at 200 percent')
+        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {ATTACK} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
+                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)
+        print(f'{os.path.basename(mp4)}  {os.path.getsize(mp4)} bytes; attack frames {first} to {after}; phases {phases}')
+
+    # ---- his arrival ----
+    if len(sys.argv) > 3:
+        out2 = sys.argv[3] if os.path.isabs(sys.argv[3]) else os.path.join(ROOT, sys.argv[3])
+        for f in json.load(open(os.path.join(out2, 'FACTS-elite-move.json')))['stills']:
+            if f.get('window') != 'wide' or f.get('painter') != 'rules':
+                continue
+            on = opened(f)
+            g = ground_of(on)
+            tall = part['size']['L'] * f['pxPerL']
+            bw = bh = int(round(tall * CLOSE / 4) * 4)
+            c1 = on.crop(box_about(f, part, bw, bh))
+            sheet = Image.new('RGB', (PAD * 3 + bw * 5, PAD * 2 + bh * 4), g)
+            sheet.paste(c1, (PAD, PAD))
+            sheet.paste(c1.resize((bw * 4, bh * 4), Image.NEAREST), (PAD * 2 + bw, PAD))
+            save(sheet, f'{BODY} arriving wide at 100 and 400 percent')
+
+
+if __name__ == '__main__':
+    main()

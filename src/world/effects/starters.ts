@@ -1,0 +1,163 @@
+// The other three starting weapons (P11 of work/SAMPLE-MAP.md, sections 1.4 and 3.2): the Knight's Lance's
+// thrust, the Spiked Flail's ball on its chain, the Longbow's arrow. Each is a painted piece laid on the shape
+// of the rules; the shape comes from the item and the picture is sized to it, never the other way
+// (kit/03-METHOD.md l.109). Trails, fades and spin are by code (the same line).
+//
+// Every painter is a function of its item and of nothing else: no clock of the wall, no random number, no
+// memory. What each reads of an item is said at the painter. The scene lists no item for a weapon's shape yet
+// (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
+// on the dev page (src/world/effects/dev/) and named for no row of the seam.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { EffectSettings, FrameBook } from './steel';
+
+/** The parts of assets-src/ and of the pack (each part.json). */
+export const LANCE_PART = 'fx-lance';
+export const FLAIL_PART = 'fx-flail';
+export const LONGBOW_PART = 'fx-longbow';
+/** The setting each part.json sizes its pieces by: the painter is given that setting's number (index.ts reads it by name). */
+export const LANCE_PART_SETTING = 'w_lance_lane_width_L';
+export const FLAIL_PART_SETTING = 'w_flail_ball_radius_L';
+export const ARROW_PART_SETTING = 'w_longbow_arrow_radius_L';
+
+const WHITE = 0xffffff;
+const TURN = Math.PI * 2;
+
+function clamp01(v: number): number {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+/** Fast at first, slow at the end: a thing thrown. */
+function thrown(t: number): number {
+  const u = 1 - clamp01(t);
+  return 1 - u * u * u;
+}
+
+// PICKS of the Lance's look, every one a share (of the thrust's life, of the lane): no length or time of the
+// game stands here. The lane's length and width come from the item.
+export const LANCE = {
+  /** The point is at this share of the lane on the first tick and at its end at `outBy` of the life: the thrust goes out fast and stands. */
+  from: 0.35,
+  outBy: 0.3,
+  /** From this share of the life on the thrust thins and its afterimage shows; what is left of the thrust on the last tick. */
+  fadeFrom: 0.55,
+  fadeTo: 0.3,
+  /** The afterimage at its strongest, at the end of the life. */
+  after: 0.7,
+  /** The pieces are laid twice, as the Greatsword's cut is: as paint at `body` of their alpha, then as light, added, at `glow`. */
+  body: 0.75,
+  glow: 0.3,
+  /** The rules' lane is a capsule: its round end reaches the half width past the far end. The point's foremost paint lies this share of the half width past it: on the capsule's foremost point. */
+  cap: 1,
+} as const;
+
+/**
+ * The Knight's Lance's thrust on its lane. It reads: x, y = the lane's near end (at the knight); x2, y2 = its
+ * far end (the middle of the capsule's round end); size = the lane's HALF width; t = the share of the thrust's
+ * life. `laneWidthL`: the lane's whole width the pieces were painted for (the setting part.json names). The
+ * point's foremost paint lies on the capsule's foremost point when the thrust is out: the picture is as long
+ * as the hit and no longer. The light is narrower than the lane (part.json's PICK): a lance is thin.
+ */
+export function lanceThrust(book: FrameBook, settings: () => EffectSettings, laneWidthL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const dx = item.x2 - item.x, dy = item.y2 - item.y;
+    const lane = Math.hypot(dx, dy);
+    if (!(lane > 0) || !(item.size > 0) || !(laneWidthL > 0)) return;
+    const length = lane + item.size * LANCE.cap;
+    const tip = book(`${LANCE_PART}/thrust-tip`), body = book(`${LANCE_PART}/thrust-body`), after = book(`${LANCE_PART}/after`);
+    if (!tip || !body || !after) return;
+    const t = clamp01(item.t);
+    const { brightness } = settings();
+    const k = (item.size * 2) / laneWidthL;
+    const rot = Math.atan2(dy, dx);
+    const ux = dx / lane, uy = dy / lane;
+    // how far the point has gone, and how much of the thrust's light is left
+    const out = length * (LANCE.from + (1 - LANCE.from) * thrown(t / LANCE.outBy));
+    const late = clamp01((t - LANCE.fadeFrom) / (1 - LANCE.fadeFrom));
+    const light = (1 - late * (1 - LANCE.fadeTo)) * brightness;
+    const tipL = Math.min(tip.wL * k, out);
+    const px = item.x + ux * out, py = item.y + uy * out;
+    const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, x: number, y: number, wL: number, alpha: number): void => {
+      if (alpha <= 0 || wL <= 0) return;
+      const a = alpha > 1 ? 1 : alpha;
+      sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.body, f.ax, f.ay, false);
+      sink.picture(name, x, y, wL, f.hL * k, rot, WHITE, a * LANCE.glow, f.ax, f.ay, true);
+    };
+    // the afterimage under the thrust: the whole of the lane the point has passed, stronger as the thrust thins
+    lay(`${LANCE_PART}/after`, after, px, py, out, late * LANCE.after * brightness);
+    // the streak from the knight to where the point begins, stretched along the lane; then the point
+    lay(`${LANCE_PART}/thrust-body`, body, px - ux * tipL, py - uy * tipL, out - tipL, light);
+    lay(`${LANCE_PART}/thrust-tip`, tip, px, py, tipL, light);
+  };
+}
+
+// PICKS of the Flail's look: shares and counts.
+export const FLAIL = {
+  /** The chain begins this share of the way from the knight to the ball (at his hand, not under his horse) and ends at the ball's iron. */
+  chainFrom: 0.18,
+  /** The ball's afterimages behind it on its circle: how many, each this share of a turn behind the one before, the first at `ghost` of the ball's alpha and each next at `ghostFall` of the one before. */
+  ghosts: 3,
+  ghostStep: 1 / 40,
+  ghost: 0.32,
+  ghostFall: 0.55,
+} as const;
+
+/**
+ * The Spiked Flail's ball on its chain. It reads: x, y = the ball's middle; x2, y2 = the chain's root (the
+ * knight); size = the ball's radius. `ballRadiusL`: the radius the ball was painted for (the setting part.json
+ * names). The ball turns clockwise as the player sees it (game-plan/BALANCE-weapons.md l.126), so its
+ * afterimages lie anticlockwise of it on its circle; the ball itself turns with its chain, as a thing hung on
+ * one. It is iron, not light: `vfx_brightness_pct` dims the afterimages only.
+ */
+export function flailBall(book: FrameBook, settings: () => EffectSettings, ballRadiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(ballRadiusL > 0)) return;
+    const ball = book(`${FLAIL_PART}/ball`), chain = book(`${FLAIL_PART}/chain`);
+    if (!ball || !chain) return;
+    const { brightness } = settings();
+    const k = item.size / ballRadiusL;
+    const dx = item.x - item.x2, dy = item.y - item.y2;
+    const reach = Math.hypot(dx, dy);
+    const angle = reach > 0 ? Math.atan2(dy, dx) : item.angle;
+    if (reach > 0) {
+      // the chain: whole lengths of the painted piece, end to end, each a little longer or shorter than
+      // painted so that they end on the ball's iron
+      const ux = dx / reach, uy = dy / reach;
+      const from = reach * FLAIL.chainFrom, to = reach - item.size;
+      const span = to - from;
+      if (span > 0) {
+        const n = Math.max(1, Math.round(span / (chain.wL * k)));
+        const each = span / n;
+        for (let i = 0; i < n; i++) {
+          const at = from + each * (i + 0.5);
+          sink.picture(`${FLAIL_PART}/chain`, item.x2 + ux * at, item.y2 + uy * at, each, chain.hL * k, angle, WHITE, 1, chain.ax, chain.ay, false);
+        }
+      }
+      // the afterimages, the farthest first
+      for (let g = FLAIL.ghosts; g >= 1; g--) {
+        const a = angle - g * FLAIL.ghostStep * TURN;
+        const alpha = FLAIL.ghost * Math.pow(FLAIL.ghostFall, g - 1) * brightness;
+        sink.picture(`${FLAIL_PART}/ball`, item.x2 + Math.cos(a) * reach, item.y2 + Math.sin(a) * reach, ball.wL * k, ball.hL * k, a, WHITE, alpha > 1 ? 1 : alpha, ball.ax, ball.ay, false);
+      }
+    }
+    sink.picture(`${FLAIL_PART}/ball`, item.x, item.y, ball.wL * k, ball.hL * k, angle, WHITE, 1, ball.ax, ball.ay, false);
+  };
+}
+
+/**
+ * The Longbow's arrow in flight. It reads: x, y = where the arrow is (the middle of the rules' disc); x2, y2 =
+ * where it was a tick before (it points from there to here; `angle` where the two are one place); size = the
+ * disc's radius. `arrowRadiusL`: the radius the arrow was painted for (the setting part.json names). The root
+ * of the steel head lies on the disc's middle. It is wood and steel, not light: `vfx_brightness_pct` does not
+ * dim it. It has no trail: a copy of the arrow behind it reads as a second arrow (tried twice on the dev page),
+ * and a trail of its own would be a piece of its own.
+ */
+export function arrowFlight(book: FrameBook, arrowRadiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(arrowRadiusL > 0)) return;
+    const f = book(`${LONGBOW_PART}/arrow`);
+    if (!f) return;
+    const k = item.size / arrowRadiusL;
+    const dx = item.x - item.x2, dy = item.y - item.y2;
+    const rot = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : item.angle;
+    sink.picture(`${LONGBOW_PART}/arrow`, item.x, item.y, f.wL * k, f.hL * k, rot, WHITE, 1, f.ax, f.ay, false);
+  };
+}

@@ -49,9 +49,9 @@
 //   writes nothing on a guard either). Each post here names its guard, its place, its facing and whether it
 //   is clear, for that module to read. Until it does, the guards chase as the kit's.
 // - `hierarch.align_s`, `hierarch.reform_s` (l.170 "over 1.0 s", "in 0.6 s") and `hierarch.post_clear_L`
-//   (l.170 "within 2 L of the knight"): three numbers the card writes with no name, asked of the data agent
-//   (its DV16). While the data holds no `align_s` or no `reform_s` the rings never swing and the square never
-//   turns; while it holds no `post_clear_L` no post waits for the knight to clear it.
+//   (l.170 "within 2 L of the knight"): three numbers the card writes with no name. They wait no more: the
+//   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
+//   never swing and the square never turns; with no `post_clear_L` no post waits for the knight to clear it.
 import { cos, hypot } from '../../core/math';
 import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
 import { leftOf, rightOf } from '../contract/index';

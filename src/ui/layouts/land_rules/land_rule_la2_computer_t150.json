@@ -1,0 +1,4638 @@
+{
+ "screen": "Land-rule lessons, land_rule_la2",
+ "screen_id": "land_rules",
+ "shape": "computer",
+ "proposals": [
+  "P2-57: the rule of Land 2 breaks at its sentence end by the tool's key: \"Root patches slow your horse. / They do not hurt. Ride a clean path.\".",
+  "At a larger Text size the plate grows as wide as its words grew, up to its room, before it takes a line more. Why: the lines then break where they do at 100%.",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "floor of Land 2 (stand-in: the land painting LA2; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "picture": "art/cache/LA2_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1233.5,
+    360.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1220.0,
+    309.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1768.0,
+    366.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1754.5,
+    315.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    273.0,
+    368.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    260.0,
+    317.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    618.5,
+    377.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    605.5,
+    326.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1399.5,
+    378.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1391.0,
+    327.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    406.0,
+    382.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    393.0,
+    331.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    954.5,
+    384.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    941.5,
+    333.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1732.5,
+    392.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1724.0,
+    341.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    1034.0,
+    391.0,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    1021.0,
+    318.5,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1340.5,
+    413.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1332.5,
+    362.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    709.0,
+    413.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    695.5,
+    362.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1498.5,
+    415.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1490.0,
+    365.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1680.0,
+    422.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1671.5,
+    371.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    369.5,
+    427.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    361.5,
+    376.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    80.5,
+    440.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    73.5,
+    389.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    831.5,
+    441.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    824.5,
+    390.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    17.5,
+    448.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    10.0,
+    397.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1021.0,
+    449.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1007.5,
+    398.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1591.0,
+    454.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1582.5,
+    403.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    566.0,
+    457.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    557.5,
+    406.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1306.5,
+    475.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1298.0,
+    425.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    162.0,
+    498.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    155.0,
+    447.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1422.5,
+    504.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1409.5,
+    453.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    355.0,
+    511.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    346.5,
+    460.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    395.5,
+    514.0,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    382.5,
+    441.0,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    115.0,
+    528.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    106.5,
+    477.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    784.5,
+    535.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    776.0,
+    484.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    34.5,
+    542.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    21.5,
+    491.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1505.5,
+    545.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1497.0,
+    494.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1569.0,
+    547.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1562.0,
+    496.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1455.0,
+    551.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1447.5,
+    500.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    302.0,
+    553.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    294.0,
+    502.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    230.0,
+    553.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    221.5,
+    502.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1229.0,
+    553.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1221.5,
+    502.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    140.5,
+    579.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    133.0,
+    528.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1819.5,
+    581.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1811.0,
+    530.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1378.0,
+    598.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1369.5,
+    547.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1544.0,
+    598.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1536.5,
+    547.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1872.5,
+    611.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1859.0,
+    560.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    367.0,
+    613.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    359.0,
+    562.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1204.0,
+    622.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1191.0,
+    571.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1677.5,
+    636.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1669.0,
+    585.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    147.0,
+    665.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    138.5,
+    614.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    82.5,
+    685.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    69.5,
+    634.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1337.0,
+    687.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1328.5,
+    636.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    534.5,
+    704.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    526.0,
+    653.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1111.0,
+    719.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1102.5,
+    668.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1422.5,
+    719.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1414.0,
+    668.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1530.0,
+    728.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1517.0,
+    677.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    122.0,
+    732.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    113.5,
+    681.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    633.5,
+    748.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    626.0,
+    697.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    160.5,
+    762.0,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    147.5,
+    689.5,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1480.5,
+    768.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1472.0,
+    717.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    994.0,
+    772.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    986.5,
+    721.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1068.0,
+    772.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1059.5,
+    721.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    234.0,
+    776.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    220.5,
+    725.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1663.5,
+    776.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1650.5,
+    725.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    82.5,
+    785.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    74.5,
+    734.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1161.5,
+    789.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1148.5,
+    738.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    480.0,
+    790.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    471.5,
+    739.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    862.0,
+    793.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    853.5,
+    742.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    141.0,
+    809.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    132.5,
+    758.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1355.0,
+    820.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1346.5,
+    769.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1742.0,
+    820.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1728.5,
+    769.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    609.5,
+    826.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    596.0,
+    775.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    49.0,
+    830.5,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    36.0,
+    757.5,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    911.0,
+    833.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    904.0,
+    782.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    337.0,
+    833.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    323.5,
+    782.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1025.5,
+    838.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1018.5,
+    787.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1168.0,
+    847.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1159.5,
+    796.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1856.5,
+    856.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1848.5,
+    805.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1795.0,
+    870.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1786.5,
+    819.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    601.0,
+    873.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    592.5,
+    822.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    796.5,
+    877.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    788.0,
+    826.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1713.0,
+    879.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1699.5,
+    828.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1607.5,
+    880.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1599.0,
+    829.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    934.5,
+    901.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    926.5,
+    850.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1318.5,
+    913.5,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1311.5,
+    862.5,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1235.5,
+    914.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1227.0,
+    863.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1018.5,
+    917.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1010.0,
+    866.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1388.0,
+    919.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1379.5,
+    868.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    48.0,
+    922.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    39.5,
+    871.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1131.0,
+    923.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1123.0,
+    872.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    218.5,
+    943.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    205.5,
+    892.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    334.0,
+    953.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    325.5,
+    902.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    1757.0,
+    961.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    1744.0,
+    910.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    1632.0,
+    969.0,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    1619.0,
+    896.5,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    442.5,
+    975.0,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    429.0,
+    924.0,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    603.0,
+    987.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    594.5,
+    936.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    792.5,
+    996.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    785.5,
+    945.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1252.0,
+    1006.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1243.5,
+    955.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1779.0,
+    1013.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1770.5,
+    962.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    168.0,
+    1017.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    160.0,
+    966.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer ground shadow",
+   "box": [
+    1172.5,
+    1031.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Thorn Archer",
+   "box": [
+    1165.0,
+    980.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1443.5,
+    1032.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1435.0,
+    981.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    118.5,
+    1047.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    110.0,
+    996.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    746.0,
+    1046.0,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    733.0,
+    973.0,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1277.5,
+    1055.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1269.0,
+    1004.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1042.0,
+    1055.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1033.5,
+    1004.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    399.5,
+    1058.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    391.0,
+    1007.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1512.0,
+    1060.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1504.0,
+    1009.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf ground shadow",
+   "box": [
+    440.5,
+    1064.5,
+    68.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Dire Wolf",
+   "box": [
+    427.5,
+    1013.5,
+    95.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_dire_wolf.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    513.0,
+    303.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    31.5,
+    1065.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    23.0,
+    1014.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant ground shadow",
+   "box": [
+    516.0,
+    1067.5,
+    67.0,
+    14.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Barkskin Treant",
+   "box": [
+    503.0,
+    995.0,
+    93.0,
+    80.0
+   ],
+   "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    536.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall ground shadow",
+   "box": [
+    1586.5,
+    1072.5,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Briar Thrall",
+   "box": [
+    1578.5,
+    1021.5,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "root patch (stand-in)",
+   "box": [
+    808.0,
+    574.0,
+    72.0,
+    72.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(224,162,58,.20)",
+   "bleed": true
+  },
+  {
+   "name": "root strand",
+   "shape": "line",
+   "points": [
+    844.0,
+    610.0,
+    875.0,
+    621.5
+   ],
+   "stroke": "#8A5A1C",
+   "stroke_w": 2.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root strand",
+   "shape": "line",
+   "points": [
+    844.0,
+    610.0,
+    818.5,
+    631.5
+   ],
+   "stroke": "#8A5A1C",
+   "stroke_w": 2.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root strand",
+   "shape": "line",
+   "points": [
+    844.0,
+    610.0,
+    838.0,
+    577.5
+   ],
+   "stroke": "#8A5A1C",
+   "stroke_w": 2.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 1",
+   "shape": "line",
+   "points": [
+    880.0,
+    610.0,
+    879.0,
+    618.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 1",
+   "shape": "line",
+   "points": [
+    879.0,
+    618.0,
+    876.5,
+    625.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 2",
+   "shape": "line",
+   "points": [
+    871.5,
+    633.5,
+    866.0,
+    639.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 2",
+   "shape": "line",
+   "points": [
+    866.0,
+    639.0,
+    859.5,
+    643.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 3",
+   "shape": "line",
+   "points": [
+    850.5,
+    645.5,
+    842.5,
+    646.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 3",
+   "shape": "line",
+   "points": [
+    842.5,
+    646.0,
+    835.0,
+    645.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 4",
+   "shape": "line",
+   "points": [
+    826.0,
+    641.5,
+    819.5,
+    637.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 4",
+   "shape": "line",
+   "points": [
+    819.5,
+    637.0,
+    814.5,
+    631.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 5",
+   "shape": "line",
+   "points": [
+    810.0,
+    622.5,
+    808.5,
+    615.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 5",
+   "shape": "line",
+   "points": [
+    808.5,
+    615.0,
+    808.0,
+    607.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 6",
+   "shape": "line",
+   "points": [
+    810.0,
+    598.0,
+    813.5,
+    591.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 6",
+   "shape": "line",
+   "points": [
+    813.5,
+    591.0,
+    818.5,
+    585.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 7",
+   "shape": "line",
+   "points": [
+    826.0,
+    579.0,
+    833.0,
+    576.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 7",
+   "shape": "line",
+   "points": [
+    833.0,
+    576.0,
+    840.5,
+    574.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 8",
+   "shape": "line",
+   "points": [
+    850.5,
+    575.0,
+    857.5,
+    577.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 8",
+   "shape": "line",
+   "points": [
+    857.5,
+    577.0,
+    864.5,
+    580.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 9",
+   "shape": "line",
+   "points": [
+    871.5,
+    587.0,
+    876.0,
+    593.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "root circle dark edge 9",
+   "shape": "line",
+   "points": [
+    876.0,
+    593.5,
+    878.5,
+    601.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 7.6,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 1",
+   "shape": "line",
+   "points": [
+    880.0,
+    610.0,
+    879.0,
+    618.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 1",
+   "shape": "line",
+   "points": [
+    879.0,
+    618.0,
+    876.5,
+    625.5
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 2",
+   "shape": "line",
+   "points": [
+    871.5,
+    633.5,
+    866.0,
+    639.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 2",
+   "shape": "line",
+   "points": [
+    866.0,
+    639.0,
+    859.5,
+    643.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 3",
+   "shape": "line",
+   "points": [
+    850.5,
+    645.5,
+    842.5,
+    646.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 3",
+   "shape": "line",
+   "points": [
+    842.5,
+    646.0,
+    835.0,
+    645.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 4",
+   "shape": "line",
+   "points": [
+    826.0,
+    641.5,
+    819.5,
+    637.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 4",
+   "shape": "line",
+   "points": [
+    819.5,
+    637.0,
+    814.5,
+    631.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 5",
+   "shape": "line",
+   "points": [
+    810.0,
+    622.5,
+    808.5,
+    615.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 5",
+   "shape": "line",
+   "points": [
+    808.5,
+    615.0,
+    808.0,
+    607.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 6",
+   "shape": "line",
+   "points": [
+    810.0,
+    598.0,
+    813.5,
+    591.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 6",
+   "shape": "line",
+   "points": [
+    813.5,
+    591.0,
+    818.5,
+    585.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 7",
+   "shape": "line",
+   "points": [
+    826.0,
+    579.0,
+    833.0,
+    576.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 7",
+   "shape": "line",
+   "points": [
+    833.0,
+    576.0,
+    840.5,
+    574.5
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 8",
+   "shape": "line",
+   "points": [
+    850.5,
+    575.0,
+    857.5,
+    577.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 8",
+   "shape": "line",
+   "points": [
+    857.5,
+    577.0,
+    864.5,
+    580.5
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 9",
+   "shape": "line",
+   "points": [
+    871.5,
+    587.0,
+    876.0,
+    593.5
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "broken amber root circle 9",
+   "shape": "line",
+   "points": [
+    876.0,
+    593.5,
+    878.5,
+    601.0
+   ],
+   "stroke": "#E0A23A",
+   "stroke_w": 4.8,
+   "bleed": true,
+   "cap": "round"
+  },
+  {
+   "name": "enemy_la2_briar_thrall ground shadow",
+   "box": [
+    747.0,
+    617.0,
+    43.5,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Briar Thrall",
+   "box": [
+    738.5,
+    566.0,
+    60.0,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_briar_thrall.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    439.0,
+    409.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la2_thorn_archer ground shadow",
+   "box": [
+    1149.5,
+    441.0,
+    37.0,
+    10.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Thorn Archer",
+   "box": [
+    1142.0,
+    390.0,
+    51.5,
+    56.0
+   ],
+   "picture": "art/cache/enemy_la2_thorn_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    407.0,
+    442.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    907.0,
+    562.0,
+    106.5,
+    33.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    890.0,
+    472.5,
+    140.0,
+    109.0
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    918.0,
+    585.5,
+    84.0,
+    7.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    919.0,
+    586.5,
+    65.0,
+    5.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    20.0,
+    12.0,
+    1880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    189.0,
+    53.0,
+    303.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      303.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142021276595746
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    253.0,
+    53.0,
+    218.0,
+    52.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    56.0,
+    53.0,
+    176.0,
+    52.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    20.0,
+    43.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    97.0,
+    53.0,
+    114.0,
+    52.0
+   ],
+   "style": "small",
+   "size": 30,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    39.0,
+    61.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    887.0,
+    44.5,
+    146.5,
+    69.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 55,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    820.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    1044.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    1403.0,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    1424.0,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    1476.0,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    1611.5,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    1632.5,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    1684.5,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    20.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    98.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    95.0,
+    117.0,
+    84.0,
+    83.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    156.0,
+    115.0,
+    27.0,
+    27.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    176.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    254.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    332.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    410.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    20.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    98.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    176.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    254.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    332.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    410.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1825.0,
+    61.0,
+    76.0,
+    76.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 38.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 2",
+   "box": [
+    493.0,
+    126.0,
+    834.0,
+    125.0
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 2 stud 1",
+     "box": [
+      8.0,
+      60.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 2 stud 2",
+     "box": [
+      822.0,
+      60.5,
+      4.0,
+      4.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 2 words",
+     "box": [
+      42.5,
+      0.0,
+      749.0,
+      125.0
+     ],
+     "style": "small_bold",
+     "size": 30,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la2"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

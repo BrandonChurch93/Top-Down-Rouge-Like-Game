@@ -1,5 +1,143 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE T26 (Dec 3, 2026, 5:45 AM MT): the whole gate on 29a78c95, which holds origin/main 4d7e88cd
+
+The order (the lead, 4:49 AM MT): "one whole gate on 4d7e88cd, niced, now; mail GATE T26 with its lines by
+owner." The tree is main 4d7e88cd with the tools' own files of agent/gate laid over (MARKS KIT, the gate's M2
+and M15 mends, MARKS FLOOR and MARKS FLOOR 1); nothing of another owner differs from main.
+
+MEASURED: `nice -n 15 npm run gate -- --phase 2`, started 4:52:10 AM MT, ended 5:45:02 AM MT (52 min 52 s),
+exit 1. It ran whole, with its own npm test, in my own sandbox (`nproc` 4; no trial runs on this machine, so no
+third whole test stood beside a trial's). During it, from 5:16 to 5:18 AM MT, BUILD LICENCE's proof ran beside
+it in a second worktree (two test folders, four builds), so the 52 minutes are a little long. The text is
+/tmp/g/gate-t26.txt on this machine; the log out/work/gate/phase-2.log.
+
+37 lines: 19 PASS, 4 FAIL, 13 NOT BUILT, 1 NOT DUE.
+
+M1's npm test (the one whole run on 29a78c95): 347 files, all passed; 4,694 tests passed, 0 failed, 91 skipped,
+11 todo; 547.6 s. `npm run build` exit 0; the 172 approved pictures equal their manifest.
+
+PASS (19): M1, M2 (2,310 parts beside the data's 2,310; 27 lines marked gone, counted apart), M3 (1,166
+settings, 0 differ), M11, M12.1, M12.2, M12.3, M12.4, M12.5, M12.7, M12.8, M12.9, M12.12, M12.13, M12.16, M13 (29
+tests the plan names: 1 on the showcase build, 28 of 28 on the proof build), M15 (0 keys found), WALK (80 of 80
+screens and windows), MARKS (35 pictures, 35 whole blocks, 3 of 3 shipped files traced).
+
+FAIL (4), by owner:
+
+- the riders (H): M4. The 3 committed replays are refused by the replay command (ReplayDataSetError: they were
+  ridden on an older data set); none was played twice. M12.6 is red only because its proof is M4.
+- the riders (H): M5. `npm run bots -- --check` exit 1 on one thing: the committed table bots/out/LA1.1.md names
+  the data set c6ca5081 and the run made 23fe4078 (DV16). The rides themselves are whole: 60 of 60 reached an
+  end with no error (58 clear, 2 death) and 60 of 60 replays of the run play again exactly. 7 rows read not met
+  (logged with their levers, no failed check).
+- the enemies (D1) with the bosses and lords (J): M9. The 31 tests are green and print 17 cards with a mark, 13
+  without (30 cards played). The list pipeline/GROUND-MARKS.tsv holds 228 cards, 203 with a mark and 25 with
+  none; by set: behaviours 41 (31 and 10), elites 32 (23 and 9), lords 55 (51 and 4), kit 28 (26 and 2), boss 48
+  (48 and 0), giant 24 (24 and 0). So no test is broken: 30 of the 228 cards are played. The line reads FAIL by
+  the row as written (the manager's BUILD-19, E: "equal to the list made card by card"). Not the gate's
+  misreading, by my check of the list; a question of wording stands in the mail.
+
+NOT BUILT (13), by owner:
+
+- the riders (H2): M6 (no record carries `caps`; the test scene holds its caps in the four windows), LEVELS (no
+  ride of every level), and M10 with the sound events (S1) (no count of cues fired).
+- the screens (G1): M7 (no test titled M7:; the plan's check of the text exits 0), M8.
+- the screens in the app (G): M12.10, M12.11.
+- the rider (B1) with the saves (V1): M12.17 (the contract's `rise` and `run.extraTryUsed` are B's to fill).
+- the capture (I): PLAY; with the saves (V1): LANDS.
+- the lead: M12.14 (the icon, Phase 4); JUDGED with the builders of each unit and the riders (0 of 70 views set).
+- the marks' painter (Q6): FLOOR. Main holds no list; Q6's list is on agent/world-marks 1cbd5b9e (see below).
+
+NOT DUE (1): M12.15 (Phase 6).
+
+Against the gate on d8ad8b5b (36 lines: 11 PASS, 4 FAIL, 20 NOT BUILT, 1 NOT DUE, once M2 was mended):
+M12.4, M12.5, M12.7, M12.8, M12.13, M12.16 and M13 went from NOT BUILT to PASS (K1's landing); M15 from FAIL to
+PASS (mine); M9 from NOT BUILT to FAIL (the enemies' tests are in, and play a part of the list); FLOOR is new.
+M4, M5 and M12.6 are red as they were, for the same cause.
+
+### MARKS FLOOR 1 (29a78c95), by the lead's answer of 4:49 AM MT
+
+- The gate's line FLOOR: when every pair of the list passes and a land of the plan's has no pair, the line
+  reads NOT BUILT "for <the lands>" by name, never PASS; PASS only with every land of the plan's in the list.
+- `npm run mark-floor` says in its own output that the nearest pale pixel is found by its true distance, that a
+  script which estimates the distance (OpenCV's distance transform, as Q6's screen.py) can pair a dark pixel at
+  the very limit that this does not, and that this measure is the gate's.
+- Its whole npm test is the gate's M1 above (347 files, 4,694 passed, 0 failed).
+- STATED, Q6's mail of 5:14 AM MT (its run of my command at 29a78c95 on its own two pairs, not run here: the
+  stills are on its branch): LA1 4.25:1 in colour and 4.24:1 in grey, 99.9% within 12 px; LA8 6.27:1 and
+  6.25:1, 100.0%; `--check`: 2 pairs, 2 passed, LA2 not in the list. The same as its screen.py. Its list is at
+  src/world/marks/dev/screens.json on agent/world-marks 1cbd5b9e, the four stills under
+  tests/world/marks/screens/. When that lands, FLOOR reads NOT BUILT for LA2 by name.
+
+### Contract 3, "What each owner fills" (src/sim/contract/README.md l.447 to l.459)
+
+STATED (read): the table has no row of the tools. Nothing of mine to fill. The gate reads none of the new
+fields by name; M12.17's proof stays `none` in tools/store-seams.tsv until B and V1 name a test.
+
+### One mend with this rev
+
+tools/store-seams.tsv, row 16: the note said the owner's search was "red today by his measure (7 of 799
+strings)". MEASURED: `node src/app/doorways/touch-wordings.mjs` exits 0 ("7 of 799 strings ...; 7 have their
+store build's holding read from the plan, 0 are open"). The note now says when it exits 0. No rule moved.
+
+Answers to the mapper (5:25 AM MT): O96, the gate's M6 reads `caps` already and waits on the ride's landing;
+O222, no line of the gate holds that search (it was a search by hand for one table of GATE 19).
+
+MEASURED on this rev's tree (BUILD LICENCE b8208bd2 with this report and the note of row 16), 5:46 to 5:56 AM
+MT: `nice -n 15 npm test` exit 0: 348 files, all passed; 4,704 tests passed, 0 failed, 91 skipped, 11 todo
+(tsc --noEmit is its second step, exit 0); `npm run build` exit 0, 703 files, 18,557,122 bytes;
+`npm run hostcheck -- --no-build` exit 0.
+
+PICKS: none new. NOT DONE: `pictureMemoryPeakBytes` in tools/probe.mjs (carried, not ordered).
+
+## BUILD LICENCE (Dec 3, 2026, 5:20 AM MT), on MARKS FLOOR 1 29a78c95, holds origin/main 4d7e88cd
+
+The order (the lead, 5:09 AM MT): "The font: Q1's pick (a) is the ruling, by the plan's own line ('Licence files
+stand beside the fonts', game-plan/STORES.md l.180). The tools agent: tools/build.mjs lets a file whose name is a
+licence's by rights.mjs LICENCE_NAME, standing beside a font, hold outside addresses, with a test for it and for
+a text that is no licence still failing; a rev of its own, mailed as BUILD LICENCE <rev>; proof tests/tools and
+tests/doorways, no whole test."
+
+What it holds:
+
+- `tools/lib/outside.mjs` (new): `walk`, `outsideAddresses` (moved out of tools/build.mjs, which ran a whole
+  build when a test read it) and `licencesBesideFonts`. A licence file is a file whose name passes
+  `LICENCE_NAME` and whose own folder holds a file with an ending of `ENDINGS.font`, both read from
+  src/app/doorways/rights.mjs (K1's; no list of names or endings is typed here, and a test holds that). Its
+  addresses are counted apart (`licences`) and are no fault. Every other text fails as before; so does a
+  licence's name in a folder with no font, and an address that stands in a licence and in a page too is the
+  page's fault. A licence with no ending in its name (LICENSE) is read too, so that it is shown.
+- `tools/build.mjs` (lent by the order): reads the search from the lib and prints one line more, always:
+  `build: addresses in a licence file beside a font (the licence's own text, game-plan/STORES.md l.180; never
+  loaded): <n> in <files>`. Its other lines are as they were.
+- `tools/hostcheck.mjs` (mine; the proof of seams 1 and 2, the gate's M12.1 and M12.2): the same rule by the same
+  function, or M12.1 would fail on the day the licence ships. `checkSite` gives `inLicence`; the command says
+  the count and the files in one line more; the record holds `addressesInLicenceFiles`. This was not in the
+  order: without it the gate would be red on what the build passes.
+- `tests/tools/build-licence.test.ts` (new, 10 tests): the rule under every ending of a font; a licence beside a
+  font passes in the build and in the host check; the same text under a name that is no licence fails, beside a
+  font or not; a licence's name with no font beside it fails; a folder above or under the font is not beside it.
+
+MEASURED, in a second worktree of this clone at 29a78c95 with these four files laid over (the gate on 29a78c95
+was running in the clone itself; node_modules by a link, no copy; the worktree is taken off after):
+
+- `node node_modules/vitest/vitest.mjs run tests/tools tests/doorways`: 19 files, 323 passed, 0 failed,
+  0 skipped. `tsc --noEmit` exit 0. No whole npm test, by the order.
+- `npm run build` and `npm run hostcheck -- --no-build`, four times, with the kit's own files of
+  origin/agent/world-kit (assets-src/ui-kit/fonts/Vollkorn-wght.ttf and Vollkorn-OFL.txt, whose text names two
+  addresses) laid into public/ and taken out again, never committed:
+  1. the tree as committed: both exit 0; 703 files, 18,557,122 bytes; 0 addresses, 0 in a licence.
+  2. public/assets/ui/fonts/Vollkorn-wght.ttf with OFL.txt beside it: both exit 0; 705 files; "2 in
+     assets/ui/fonts/OFL.txt", 0 faults.
+  3. the same text beside the font as notes.txt: both exit 1, 2 faults in assets/ui/fonts/notes.txt.
+  4. the same text as public/OFL.txt, no font beside it: both exit 1, 2 faults in OFL.txt.
+
+For Q8, STATED: the kit's source names its licence `Vollkorn-OFL.txt`. That name does not pass `LICENCE_NAME`
+(the name must open with OFL, LICENCE, LICENSE or COPYING), so it must ship as `OFL.txt`, as the lead's mail
+says; under its source name it would fail the build, and K1's `licenceBeside` would not see it either.
+
+PICKS: none. NOT DONE: nothing of the order.
+
 ## MARKS FLOOR (Dec 3, 2026, 4:46 AM MT), R37, on MARKS KIT c80eb0c4, holds origin/main 2fe41bb9
 
 The order (the lead, 4:31 AM MT; R37 of kit/REQUESTS.md, the marks' painter's request 11): "npm run marks

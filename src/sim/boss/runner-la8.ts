@@ -32,9 +32,9 @@
 //
 // WAITS:
 // - `chariot.rail_outer_L`, `chariot.rail_inner_L` and `chariot.glint_s` (l.198 "radius 6.5 L", "radius
-//   3.0 L", "One second before each junction"): three numbers the card writes with no name, asked of the
-//   data agent (its DV16). While the data lacks one of them there are no rails: every seam leaves the Runner
-//   to the role's own flight.
+//   3.0 L", "One second before each junction"): three numbers the card writes with no name. They wait
+//   no more: the data names them since its DV16 (main 4d7e88cd). On a data set that lacks one of them there
+//   are no rails: every seam leaves the Runner to the role's own flight.
 // - Nothing of l.199's opening: the role begins no attack while `tips` answers true (runner.ts, J2's rev
 //   a0503367, asked for with the card's line), so the opening is whole for the visit. A tell that was
 //   already running when it came onto the inner rail plays out as it was marked, and it tips after it.

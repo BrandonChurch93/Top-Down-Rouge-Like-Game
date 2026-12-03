@@ -1,0 +1,1514 @@
+{
+ "screen": "Store, layout B, tab_armour",
+ "screen_id": "store",
+ "shape": "sideways_phone",
+ "proposals": [
+  "CURE, sideways_phone at Text size 1.5: the stock is wide tiles (the name at the picture's right) in 1 column (the stock's give-way order).",
+  "CURE, sideways_phone at Text size 1.5: the rows are 63.5 high, not 62.5, so that whole rows fill the stock's window and nothing of the next row shows at rest (P2C-161 (d) (2): it showed 2.5 of 62.5 pt, under a third, and the rows' words ask their height, (d) (3)).",
+  "The pane of the selected thing is one size for every thing of a tab that can be bought: it keeps the room of the tallest name of that tab, the line's room and the plate. Why: nothing in the pane moves from card to card. A locked thing whose reason needs more height than that (a locked achievement at a larger Text size) takes it from the preview or the stock.",
+  "A locked or owned thing: its one line (or its lock lines) stands centred in the room the line and the plate take, with no coin and no price (store 3). Why: one place for the action and for the reason there is none.",
+  "Larger Text size, where two columns of tiles with the name under the picture do not hold a name or leave the picture under half of the tile: the stock keeps two columns as wide tiles (picture left, words right), and at the largest size one column of them. Why: the words keep their size, and more than one whole row stays in view (M55).",
+  "Phones at a larger Text size: the stock takes ONE step of its give-way order for all six tabs, the first at which every tab's cards hold their words and one row of them stands whole in the least window any case of that shape, Text size and device leaves (a NEW badge over the tabs, the key legend, the highest pane); where none does, the last step, the lowest card. Why: a card that never stands whole cannot be read in one look (P2C-70 (b)), and the stock does not change its form from tab to tab. At Text size 100% the cards stand as ruled (110 and 149).",
+  "A thing that cannot be bought, where its reason leaves the figure less than the least picture (the sideways phone at the largest Text size): the figure is not drawn, and the thing's name stands over its reason. Why: the reason is what the player needs there, and the thing's picture stands on its card beside the frame, in focus. It is the last step and changes the frame for that one thing.",
+  "Sideways phone: the preview's frame is 293 pt wide (P2C-102 (a), which amends line 542's 269) for all six tabs, on touch and with a controller; the Weapons preview takes the first step of its give-way order there (the medallion beside its words). At a larger Text size it may widen to half the page. Why: the frame does not jump from tab to tab; larger text takes room from the preview or the stock, never from a touch target (line 541).",
+  "The preview gives way in this order where its room is short: the show beside the name and the words; then the pool note leaves the preview and stands under the Found weapons heading. Why: the words keep their size and the action its place.",
+  "iPad and sideways phone: the two turns are named in the key legend, not under the arrows (P2C-70 (e)). Where the legend's second row leaves the preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not name the turns.",
+  "Computer and upright phone: the key legend carries the tabs' keys and Back; the plinth's turns are not said twice, their caps stand under the turn arrows. Why: the figure keeps its size with them (P2C-70 (e)); on the upright phone the legend with the two turns takes three rows (88 pt against 32) and leaves the stock 148 pt with a controller, under one card of 149.",
+  "Where the selected card is not in view from the top of the list, the stock is drawn scrolled so its row stands whole at the top of the window and the cut row is under it. Why: a cut row at the foot says there is more below (LR304); a cut row at the top shows names or prices without their pictures.",
+  "A thing gold can buy with gold enough: the rule with its diamond stands under the name, in the line's room, as painted; short of gold the line `Need N more gold.` takes that room. Why: the room is kept in every state (N11) and is never a hole. The sideways phone has no rule and keeps no room for it (P2C-74 (b)): the name stands straight over the button, and a thing short of gold takes the line's room from the figure, as a locked thing's lines do.",
+  "Sideways phone with keys or a controller: the two turn arrows are not drawn; the legend names the turns (P2C-74 (c)).",
+  "The low card is 110 pt on the upright phone (`store 1`, P2C-44) and 149 on the sideways phone, on all six tabs (P2C-70 (b)). On the iPad and the computer the tile is as high as lets two rows stand whole in the stock's window, one height in every state of a shape, and on every tab but one whose names take two lines (the computer's Dyes) (the paintings show two whole rows: about 245 by 250 pt and 495 by 388). Why: a second row cut through its pictures reads as broken.",
+  "NEW on a stock tile stands at the tile's upper right corner: on the picture's corner of a tile with its name under the picture, and on a wide row on the row's corner, never on the thing's picture nor on its name; where the name would meet it, the name yields (the lead, 8:21 PM MT Dec 1, point 3; a PROPOSAL of Project Planner). Why: the corner is where the tab carries its own (M53).",
+  "On the sideways phone, the iPad and the computer the stock stands in a frame of its own, as painted (UI75-4, UI75-2, UI75-1); on the upright phone it has none, as painted (UI75-3)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    59.0,
+    12.0,
+    734.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    67.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    650.0,
+    20.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "4,825",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    353.5,
+    17.0,
+    42.0,
+    42.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      11.0,
+      10.5,
+      20.0,
+      21.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    403.5,
+    21.0,
+    95.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.store.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    59.0,
+    72.0,
+    734.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab WEAPONS",
+     "box": [
+      0.0,
+      0.0,
+      116.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_weapons",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (d): one row of 6, equal widths (115.5, 116); every label 15 pt on up to two lines (LR244 (2)); 19.5 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      124.0,
+      0.0,
+      116.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_armour"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      248.0,
+      0.0,
+      115.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      371.5,
+      0.0,
+      115.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      495.0,
+      0.0,
+      115.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      618.5,
+      0.0,
+      115.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    59.0,
+    132.0,
+    293.0,
+    237.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    139.5,
+    240.0,
+    132.0,
+    32.0
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art armour_tourney_champion",
+   "box": [
+    123.0,
+    144.0,
+    165.0,
+    113.0
+   ],
+   "picture": "art/cache/armour_tourney_champion.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    67.0,
+    220.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    292.0,
+    220.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "card stock frame",
+   "box": [
+    368.0,
+    132.0,
+    425.0,
+    237.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "stock",
+   "clip": "y",
+   "box": [
+    376.0,
+    140.0,
+    409.0,
+    221.0
+   ],
+   "content_h": 1364.5,
+   "children": [
+    {
+     "name": "tile Knight's Plate",
+     "box": [
+      7.0,
+      7.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Knight's Plate picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Knight's Plate name",
+       "box": [
+        66.5,
+        4.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_default"
+      },
+      {
+       "name": "Knight's Plate line 1",
+       "box": [
+        66.5,
+        33.5,
+        313.5,
+        25.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "text_key": "menu.store.owned"
+      }
+     ]
+    },
+    {
+     "name": "tile Borderland Keep",
+     "box": [
+      7.0,
+      78.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "Borderland Keep picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_borderland_keep.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Borderland Keep padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Borderland Keep name",
+       "box": [
+        66.5,
+        17.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_borderland_keep"
+      }
+     ]
+    },
+    {
+     "name": "tile Blackwood Weald",
+     "box": [
+      7.0,
+      150.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Blackwood Weald picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_blackwood_weald.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Blackwood Weald padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Blackwood Weald name",
+       "box": [
+        66.5,
+        17.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_blackwood_weald"
+      }
+     ]
+    },
+    {
+     "name": "tile Blighted Mire",
+     "box": [
+      7.0,
+      221.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Blighted Mire picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_blighted_mire.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Blighted Mire padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Blighted Mire name",
+       "box": [
+        66.5,
+        17.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_blighted_mire"
+      }
+     ]
+    },
+    {
+     "name": "tile Scorched Wastes",
+     "box": [
+      7.0,
+      293.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Scorched Wastes picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_scorched_wastes.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Scorched Wastes padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Scorched Wastes name",
+       "box": [
+        66.5,
+        17.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_scorched_wastes"
+      }
+     ]
+    },
+    {
+     "name": "tile Frostpeak Pass",
+     "box": [
+      7.0,
+      364.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Frostpeak Pass picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_frostpeak_pass.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Frostpeak Pass padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Frostpeak Pass name",
+       "box": [
+        66.5,
+        17.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_frostpeak_pass"
+      }
+     ]
+    },
+    {
+     "name": "tile Ashen Citadel",
+     "box": [
+      7.0,
+      436.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Ashen Citadel picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_ashen_citadel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Ashen Citadel padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Ashen Citadel name",
+       "box": [
+        66.5,
+        17.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_ashen_citadel"
+      }
+     ]
+    },
+    {
+     "name": "tile Fae Court",
+     "box": [
+      7.0,
+      507.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Fae Court picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_fae_court.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Fae Court padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Fae Court name",
+       "box": [
+        66.5,
+        17.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_fae_court"
+      }
+     ]
+    },
+    {
+     "name": "tile Winged Lancer",
+     "box": [
+      7.0,
+      579.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Winged Lancer picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_winged_lancer.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Winged Lancer padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Winged Lancer name",
+       "box": [
+        66.5,
+        17.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_winged_lancer"
+      }
+     ]
+    },
+    {
+     "name": "tile Tourney Champion",
+     "box": [
+      7.0,
+      650.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Tourney Champion picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_tourney_champion.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Tourney Champion gold rim",
+       "box": [
+        0.0,
+        0.0,
+        385.0,
+        63.5
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Tourney Champion name",
+       "box": [
+        66.5,
+        1.5,
+        313.5,
+        29.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_tourney_champion"
+      },
+      {
+       "name": "Tourney Champion line 1",
+       "box": [
+        66.5,
+        30.5,
+        313.5,
+        31.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 24.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "700"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Lion Knight",
+     "box": [
+      7.0,
+      722.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Lion Knight picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_lion_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Lion Knight name",
+       "box": [
+        66.5,
+        1.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_lion_knight"
+      },
+      {
+       "name": "Lion Knight line 1",
+       "box": [
+        66.5,
+        30.5,
+        313.5,
+        31.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 24.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "1,300"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Raven Knight",
+     "box": [
+      7.0,
+      793.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Raven Knight picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_raven_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Raven Knight name",
+       "box": [
+        66.5,
+        1.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_raven_knight"
+      },
+      {
+       "name": "Raven Knight line 1",
+       "box": [
+        66.5,
+        30.5,
+        313.5,
+        31.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 24.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "1,500"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Old Legion",
+     "box": [
+      7.0,
+      865.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Old Legion picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_old_legion.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Old Legion name",
+       "box": [
+        66.5,
+        1.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_old_legion"
+      },
+      {
+       "name": "Old Legion line 1",
+       "box": [
+        66.5,
+        30.5,
+        313.5,
+        31.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 24.5,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "800"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Winged Helm",
+     "box": [
+      7.0,
+      936.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Winged Helm picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_winged_helm.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Winged Helm padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Winged Helm name",
+       "box": [
+        66.5,
+        6.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_winged_helm"
+      },
+      {
+       "name": "Winged Helm line 1",
+       "box": [
+        66.5,
+        35.5,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Crown of Swords",
+     "box": [
+      7.0,
+      1008.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Crown of Swords picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_crown_of_swords.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Crown of Swords padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Crown of Swords name",
+       "box": [
+        66.5,
+        6.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_crown_of_swords"
+      },
+      {
+       "name": "Crown of Swords line 1",
+       "box": [
+        66.5,
+        35.0,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Crowned Marshal",
+     "box": [
+      7.0,
+      1079.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Crowned Marshal picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_crowned_marshal.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Crowned Marshal padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Crowned Marshal name",
+       "box": [
+        66.5,
+        6.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_crowned_marshal"
+      },
+      {
+       "name": "Crowned Marshal line 1",
+       "box": [
+        66.5,
+        35.5,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Dragonslayer",
+     "box": [
+      7.0,
+      1151.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Dragonslayer picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_dragonslayer.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Dragonslayer padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Dragonslayer name",
+       "box": [
+        66.5,
+        6.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_dragonslayer"
+      },
+      {
+       "name": "Dragonslayer line 1",
+       "box": [
+        66.5,
+        35.0,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Sunward Paladin",
+     "box": [
+      7.0,
+      1222.5,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Sunward Paladin picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_sunward_paladin.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Sunward Paladin padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Sunward Paladin name",
+       "box": [
+        66.5,
+        6.5,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_sunward_paladin"
+      },
+      {
+       "name": "Sunward Paladin line 1",
+       "box": [
+        66.5,
+        35.5,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    },
+    {
+     "name": "tile Gravewarden",
+     "box": [
+      7.0,
+      1294.0,
+      385.0,
+      63.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Gravewarden picture",
+       "box": [
+        1.0,
+        1.0,
+        61.5,
+        61.5
+       ],
+       "picture": "art/cache/armour_gravewarden.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gravewarden padlock",
+       "box": [
+        26.0,
+        50.5,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      },
+      {
+       "name": "Gravewarden name",
+       "box": [
+        66.5,
+        6.0,
+        313.5,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_gravewarden"
+      },
+      {
+       "name": "Gravewarden line 1",
+       "box": [
+        66.5,
+        35.0,
+        313.5,
+        22.0
+       ],
+       "style": "small_gold",
+       "size": 12,
+       "scales": true,
+       "text_key": "menu.store.achievement"
+      }
+     ]
+    }
+   ],
+   "scroll": 643.5
+  },
+  {
+   "name": "selected thing",
+   "box": [
+    67.0,
+    276.0,
+    277.0,
+    29.0
+   ],
+   "style": "item_name",
+   "size": 24,
+   "scales": false,
+   "lines": 2,
+   "name_id": "armour_tourney_champion"
+  },
+  {
+   "name": "buy",
+   "box": [
+    67.0,
+    309.0,
+    277.0,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "children": [
+    {
+     "name": "buy word",
+     "box": [
+      46.5,
+      0,
+      64,
+      52.0
+     ],
+     "style": "button_on_gold",
+     "size": 30.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.store.buy"
+    },
+    {
+     "name": "buy price",
+     "box": [
+      118.0,
+      0,
+      143,
+      52.0
+     ],
+     "style": "button_on_gold",
+     "size": 30.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "700"
+     },
+     "icon_h": 28.5,
+     "gap": 6.0
+    }
+   ]
+  }
+ ]
+}
