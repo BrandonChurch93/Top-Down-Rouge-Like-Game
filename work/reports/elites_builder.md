@@ -44,8 +44,10 @@ the test's, not the hand's: it counted the body's hazards before the tick's end 
 counts the hazards in play. The test was then checked against the rule turned off (it fails, as it must) and
 on (it passes). Nobody had merged df8b7eb (MEASURED: `git branch -r --contains df8b7eb` named my branch only).
 
-The other checks by a rule turned off: the wait for a card's own shots (the test fails with the guard off).
-The clear-lane, Solar Standard and Heavy Cleave tests were NOT checked that way.
+The other checks by a rule turned off, MEASURED (the rule off in play.ts, the folder run, the file restored):
+the wait for a card's own shots (1 test fails); the clear lane (2 fail: the solid, the linked lunge); Heavy
+Cleave's unlink (1 fails); Solar Standard's cooldown from the zone's end (1 fails). The last three were run
+at 1:35 AM, after the mails of this rev.
 
 ### The 32 cards and their forms (plan lines checked)
 
