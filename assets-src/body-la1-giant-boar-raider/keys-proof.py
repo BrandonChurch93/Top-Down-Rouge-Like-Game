@@ -13,7 +13,7 @@ SPEC = json.load(open(os.path.join(HERE, 'keys.json')))
 PART = json.load(open(os.path.join(HERE, 'part.json')))
 CV = SPEC['canvas']
 GROUND = (58, 60, 58)
-CELL = (CV['footX'] - 300, CV['footY'] - 590, CV['footX'] + 260, CV['footY'] + 20)
+CELL = (CV['footX'] - 300, CV['footY'] - 590, CV['footX'] + 360, CV['footY'] + 40)
 LABEL = 26
 
 
