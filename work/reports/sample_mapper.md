@@ -3,6 +3,29 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## After rev 3, on the branch and not mailed as a rev yet (Dec 3, 2026, 5:28 AM MT): f5f6197c
+
+Holds main 4d7e88cd and the first lords' agent's frame at a5103d90 (LORD BEATS d47708a8: the frame says
+`attackBeat` and `hazardEnded` for all eight lords, no card of mine says them; LORD 009 2: `Lord.shown`,
+`LordOwn.keep`, both asked by me at 5:10 AM MT). `src/data/MANIFEST.json` not moved by me.
+
+- `queen.ts`: `fight.figures` is written in the lord's `shown` alone (where the frame writes what the fight
+  says of itself), so it is true on the tick of a gate, a Rise again and her death: rev 3's PICK 7 (the
+  one-tick lag) is gone. The fight's figure number is kept in the bag's `keep`: rev 3's cast (PICK 6) is
+  gone; a copy of a dropped placement still takes a number.
+- Tests, `queen-cards.test.ts`: the gate's and the death's now ask the figures gone on that very tick; 2
+  new (a Rise again while copies stand; a placement with copies given to the fallback, by a tell cut to a
+  tick by the test's hand: never shown, said or folded, and the numbers three and four do not come again).
+  7 faults made by hand, each turned a test red (no `shown`; the word of the end from the placement on;
+  the number not kept; appear said at the placement; G6 said as a fold; no word of the end; appear unsaid).
+- MEASURED: `tsc --noEmit` 0 errors; tests/sim/boss/lords 36 files, 547 passed, 0 failed (5:27 AM MT). NO
+  whole `npm test` on this tip: the next one is on the rev I mail (G7's curve, when T27 lands).
+- STATED by the first lords' agent (its mail of 5:25 AM MT), not built by me: a mark's `Hazard.liveAt` is
+  the tick its card's strike begins, and of my lords' marks that went live, 35 of 63 (land 5), 17 of 47,
+  7 of 29 and 30 of 67 did so later (a second beat, a far part). The scene fills a tell's mark up to
+  `liveAt` (src/scenes/level/model.ts l.938). It has put the question to the lead; if he rules for it,
+  each card of mine lays each mark with its own live tick.
+
 ## LORDS 5 TO 8 rev 3, Dec 3, 2026: the lords of lands 5 to 8 on CONTRACT 3 (the row "J, boss, and the lords")
 
 Holds main 4d7e88cd (T26 LANDED) and the first lords' agent's frame at 49043003 (LORD 009 1 4972807e, the
