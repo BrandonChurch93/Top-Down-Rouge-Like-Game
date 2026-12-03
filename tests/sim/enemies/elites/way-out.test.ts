@@ -271,32 +271,129 @@ describe('the link of Twin-Blade Rush into X-Cleave Finish, Dread Champion (ENEM
   });
 });
 
-// "Level 6 veteran trim adds Ashen Finality on death ..." (l.390): a ring with no body left to hold a start.
-describe('Ashen Finality, Dread Champion (ENEMIES-elites.md l.390)', () => {
+// "Level 6 veteran trim adds Ashen Finality on death (... using an elite `WarningBudget` place): an actual
+// lethal hit ... warns a 1.10 L radius ... Landing ring (0.90 s tell, verifying `EscapeGap` 2.1 L ...; skipped
+// cleanly on arena clear, withdrawal or blocked exit, leaving ordinary death art harmless)" (l.390).
+// The manager's BUILD-31, item 7d: "Ashen Finality holds an elite place from the lethal hit through its Hit; a
+// place its body's own attack held is free for it on the lethal tick; with none free it is skipped as the card
+// skips it; it never waits and never goes over the ceiling." The place and the way out are the frame's
+// follow-up (Host.follow): the place first, then the way out, then the ring stands.
+describe('Ashen Finality, Dread Champion (ENEMIES-elites.md l.390; BUILD-31, 7d)', () => {
   const h = 'X-Cleave Finish, Dread Champion';
+  const RUSH = 'Twin-Blade Rush, Dread Champion';
+  /** The module's kill (src/sim/enemies/index.ts): the hand's `died`, then its `leave`, and the module frees the body's place. */
   const kill = (bed: EliteBed): void => {
     elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
-    elites.leave(bed.state, bed.ctx, bed.e);
+    bed.leave();
   };
-
-  it('the ring asks with no body, its disk from the tick it bursts to the tick it is over; with no way out no ring is shown', () => {
+  const veteran = (): EliteBed => {
     const bed = makeEliteBed(eliteOf(h), false, true);
     bed.rider(NEVER, NEVER);
+    return bed;
+  };
+  /** A veteran killed in the tell of his rush: he holds his card's place on the lethal tick. */
+  const inTell = (): EliteBed => {
+    const bed = makeEliteBed(eliteOf(h), false, true);
+    const n = num(RUSH);
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    start(bed, RUSH);
+    expect(bed.held).toBe(true);
+    expect(bed.hazards().filter((x) => x.phase !== 'spent').length).toBeGreaterThan(0);
+    return bed;
+  };
+  const rings = (bed: EliteBed) => bed.state.hazards.filter((x) => x.own['stays'] === true && x.phase !== 'spent');
+
+  it('he holds no place and one is free: the ring is shown, asked once as a follow-up of his, and the place is its own from its tell through its Hit', () => {
+    const bed = veteran();
+    const tick = bed.state.clock.tick;
     kill(bed);
-    expect(bed.hazards().length).toBe(1);
-    const ring = bed.hazards()[0]!;
-    expect(bed.asked).toEqual([{ tick: bed.state.clock.tick, how: 'room', body: null, laid: [{ shape: ring.shape, from: ring.liveAt, to: ring.endAt }] }]);
-    const none = makeEliteBed(eliteOf(h), false, true);
-    none.out = () => false;
-    none.rider(NEVER, NEVER);
-    kill(none);
-    expect(none.hazards().length).toBe(0);
-    expect(none.asked.length).toBe(1);
-    // A plain Champion leaves no ring and asks nothing.
+    expect(rings(bed).length).toBe(1);
+    const ring = rings(bed)[0]!;
+    expect(bed.asked).toEqual([{ tick, how: 'follow', body: bed.e.id, laid: [{ shape: ring.shape, from: ring.liveAt, to: ring.endAt }] }]);
+    expect(ring.own['place']).toBe(true);
+    expect(ring.tellAt).toBe(tick);
+    expect(ring.endAt - ring.liveAt).toBe(bed.cards.find((c) => c.death !== null)!.death!.live);
+    expect(bed.places).toEqual({ took: [], gave: [], refused: [], passed: [], stray: [] });
+  });
+
+  it('he holds his card\'s place on the lethal tick: it passes to the ring, with none free beside it; nothing is given back twice', () => {
+    const bed = inTell();
+    bed.room = false;
+    const tick = bed.state.clock.tick;
+    kill(bed);
+    expect(rings(bed).length).toBe(1);
+    expect(rings(bed)[0]!.own['place']).toBe(true);
+    expect(bed.places.passed).toEqual([tick]);
+    expect(bed.places.gave).toEqual([]);
+    expect(bed.places.stray).toEqual([]);
+    expect(bed.places.refused).toEqual([]);
+    expect(bed.held).toBe(false);
+    // What he had warned ends with him; the ring alone is left.
+    expect(bed.state.hazards.filter((x) => x.phase !== 'spent')).toEqual(rings(bed));
+  });
+
+  it('the way out is asked with his own marks ended: the ring is not skipped for a mark that dies with him', () => {
+    const bed = inTell();
+    let live = -1;
+    bed.out = (_laid, how) => {
+      if (how === 'follow') live = bed.state.hazards.filter((x) => x.ownerId === bed.e.id && x.phase !== 'spent').length;
+      return true;
+    };
+    kill(bed);
+    expect(live).toBe(0);
+    expect(rings(bed).length).toBe(1);
+  });
+
+  it('he holds none and none is free: skipped, with no asking; it never waits, no ring is shown on any later tick', () => {
+    const bed = veteran();
+    bed.room = false;
+    const tick = bed.state.clock.tick;
+    kill(bed);
+    expect(rings(bed).length).toBe(0);
+    expect(bed.asked).toEqual([]);
+    expect(bed.places.refused).toEqual([tick]);
+    bed.e.gone = true;
+    bed.room = true;
+    const death = bed.cards.find((c) => c.death !== null)!.death!;
+    bed.step(death.tell + death.live);
+    expect(bed.state.hazards.length).toBe(0);
+    expect(bed.asked).toEqual([]);
+  });
+
+  it.each([['holding no place', veteran], ['holding his card\'s place', inTell]] as const)('a blocked exit, %s: no ring is shown, asked once, and no place passes to it', (_name, lay) => {
+    const bed = lay();
+    bed.out = (_laid, how) => how !== 'follow';
+    const tick = bed.state.clock.tick;
+    kill(bed);
+    expect(rings(bed).length).toBe(0);
+    expect(bed.state.hazards.filter((x) => x.phase !== 'spent').length).toBe(0);
+    expect(bed.asked.filter((a) => a.tick === tick && a.how === 'follow').length).toBe(1);
+    expect(bed.places.passed).toEqual([]);
+    expect(bed.places.stray).toEqual([]);
+  });
+
+  it('a plain Champion leaves no ring and asks nothing', () => {
     const plain = makeEliteBed(eliteOf(h));
     plain.rider(NEVER, NEVER);
     kill(plain);
     expect(plain.asked.length).toBe(0);
+    expect(plain.state.hazards.length).toBe(0);
+  });
+
+  it('a host with no follow-up: the ring asks with no body and holds no place', () => {
+    const bed = veteran();
+    delete bed.host.follow;
+    kill(bed);
+    expect(rings(bed).length).toBe(1);
+    const ring = rings(bed)[0]!;
+    expect(bed.asked).toEqual([{ tick: bed.state.clock.tick, how: 'room', body: null, laid: [{ shape: ring.shape, from: ring.liveAt, to: ring.endAt }] }]);
+    expect(ring.own['place']).toBeUndefined();
+    const none = veteran();
+    delete none.host.follow;
+    none.out = () => false;
+    kill(none);
+    expect(none.state.hazards.length).toBe(0);
+    expect(none.asked.length).toBe(1);
   });
 });
 

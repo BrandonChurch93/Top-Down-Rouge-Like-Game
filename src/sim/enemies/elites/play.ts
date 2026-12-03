@@ -1702,9 +1702,20 @@ export const elites: Hand = {
   /**
    * The ring of a veteran's death (l.390, Ashen Finality): "an actual lethal hit ... warns a 1.10 L radius
    * double-rimmed crimson Landing ring (0.90 s tell ... 1 impact key pulsing Hit once over 0.14 s ...; skipped
-   * cleanly on ... withdrawal ...)". The module calls this for a kill and never for a removal (../frame.ts), so
-   * a withdrawal leaves none. The ring is a hazard of its own that stays after its body (`own.stays`): the
-   * module turns its phases by the clock, and `leave` below does not end it.
+   * cleanly on ... withdrawal or blocked exit ...)", "using an elite `WarningBudget` place". The module calls
+   * this for a kill and never for a removal (../frame.ts), so a withdrawal leaves none. The ring is a hazard of
+   * its own that stays after its body (`own.stays`): the module turns its phases by the clock, and `leave`
+   * below does not end it.
+   * The manager's BUILD-31, item 7d: "Ashen Finality holds an elite place from the lethal hit through its Hit;
+   * a place its body's own attack held is free for it on the lethal tick; with none free it is skipped as the
+   * card skips it; it never waits and never goes over the ceiling." That is the frame's follow-up (Host.follow,
+   * ENEMIES-behaviours.md l.519: the place first, the body's own passing to it; then the way out, asked of the
+   * ring on the ground; `own.place` holds the place from the tell to the ring's end, the last tick of its Hit):
+   * the module calls `died` while the body still stands with its place, before it lets it go. Null: no place,
+   * or no way out; nothing is laid and nothing waits.
+   * What the body had warned ends with it on this tick (`leave` below): it is ended here first, so that the
+   * way out is asked of the ring and not of a mark that dies with the body.
+   * A host with no follow-up (a test's): the ring asks with no body (Host.room) and holds no place.
    * PICK (as the Troll's pool: SOUND.md names no cue of the ring, and under the card's name it would sound
    * the X-Cleave's tell and strike once more): the ring sends no beat. To undo: `told` here.
    */
@@ -1716,14 +1727,24 @@ export const elites: Hand = {
     const tick = state.clock.tick;
     const liveAt = tick + d.tell;
     const shape: Shape = { kind: 'circle', x: e.pos.x, y: e.pos.y, r: d.r };
-    // Keep a way out (l.39; l.390): the ring has no body to hold a start for, so one with no way out is
-    // "cancelled before showing any mark". Asked with no body (../frame.ts Host.room).
-    if (!hasRoom(host, null, [{ shape, from: liveAt, to: liveAt + d.live }])) return;
-    addHazard(state, {
+    const bag = bagOf(e, cards.length);
+    for (const rec of bag.hz) {
+      const h = hazardOf(state, rec.id);
+      if (h) h.phase = 'spent';
+    }
+    const follow = host.follow;
+    const init: Omit<Hazard, 'id'> = {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape,
       liveAt, endAt: liveAt + d.live, once: true, raw: host.raw(d.cls), tellAt: tick,
-      own: { elite: true, form: 'disk', harm: true, g: 0, cast: bagOf(e, cards.length).cast, flock: 0, m: { k: 'stand' }, stays: true },
-    });
+      own: { elite: true, form: 'disk', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, stays: true, ...(follow ? { place: true } : {}) },
+    };
+    if (follow) {
+      // The body's place is the ring's from this tick; the hand gives none back for it.
+      if (follow(e, init) !== null) bag.place = false;
+      return;
+    }
+    if (!hasRoom(host, null, [{ shape, from: liveAt, to: liveAt + d.live }])) return;
+    addHazard(state, init);
   },
 
   leave(state: State, ctx: Ctx, e: Enemy): void {
