@@ -3,6 +3,107 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 6: the ground looks as one layer at the most of a ground effect (R70); a hazard of mark kind none is nothing at all (written Dec 3, 12:25 PM MT)
+
+Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Commits on 42a1bf34: bfdf52e3 (the
+layer, kind none, their tests), bfbeb693 (the dev page's still), e2459aeb (a comment: the pick below), then
+this report. origin/main stands at d6a3d888 (MEASURED, `git fetch origin main` at about 12:22 PM MT): nothing to merge.
+
+### What it holds
+
+1. R70, the lead's yes of 12:03 PM MT ("one layer shown at the cap"). `src/scenes/level/view.ts`: every part
+   of an item of the kind `shape` whose look is a ground look (`GROUND_SHAPE_LOOKS`: mutation_fire, censer,
+   mutation_holy) is laid in ONE layer of the picture's box (`GROUND_LAYER`), a container shown through one
+   `AlphaFilter` at `weapon_ground_alpha_max` (`kinds.ts`, `groundAlphaMax()`, read by `settingNumber`;
+   game-plan/BALANCE-weapons.md l.1211, l.1334). Inside the layer a part is laid at its alpha over that
+   most. So one normal part alone is drawn as strong as it asked, and parts that lie over each other are
+   drawn at the most times what they cover together, never over the most. The layer stands among the box's
+   children at the place of the list where the first ground look comes (after every thing listed before
+   it, before every thing after), is moved only when that place changes, and is hidden in a picture with
+   no ground look. A wash gate that stands open before the layer is shut by a turn right before it, on the
+   picture the wash is counted in. The fade's second picture (the ghost) has a layer of its own by the same code.
+2. Kind none, the lead's ruling of 12:10 PM MT ("a hazard of mark kind none is listed as nothing at all, a
+   missile neither"). `src/scenes/level/footprint.ts`, `isShot`: a live `once` capsule whose mark is of
+   kind none is no shot. With the enemies' ENEMIES 18 (kind none on a body's own blows) the cream dot under
+   a Hound's Cut-in goes; a missile carries no mark and stays seen. NOT MEASURED on a ride: ENEMIES 18 is
+   not on my tree.
+3. The tests named, as ordered ("name the test that holds 'a hazard with mark kind none paints nothing',
+   or add it with its red control"): `tests/scenes/level/hazard-mark.test.ts`, "lists nothing at all for a
+   hazard of the kind `none`, in its tell and live, whatever its shape and whether it is spent by its first
+   hit" (16 cases: capsule, circle, sector, ring; once or staying; tell or live; RED CONTROL in each: the
+   same hazard with its mark taken off is listed), and the older "lays nothing on the ground for the kind
+   `none` ...", whose line on the live capsule now expects nothing.
+
+### MEASURED
+
+- `npx tsc --noEmit -p .`: no output, exit 0 (on e2459aeb).
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts` on e2459aeb: 43 files (41 passed, 2 failed); 409 tests: 405 passed, 4 failed, 0 skipped (/tmp/r6-d.log). The 4
+  failed are the same other parts' tests as in rev 5 (marks.test.ts x3: the looks `neutral`, riderHit, the
+  unknown look, green with MARKS 14 by its painter's own measure; door.test.ts: R46's flags), none of mine.
+  Mine alone (`tests/scenes/level`, no-clock, engine-math): 37 files, 254 passed, 0 failed (/tmp/r6-b.log, on
+  bfdf52e3's tree before the dev page's two files).
+- `npm run build` on e2459aeb: exit 0; dist/ holds 2782 files, 73,312,497 bytes; 0 paths not relative; 0 outside addresses that could be loaded (/tmp/r6-build3.log).
+- New tests: `tests/scenes/level/ground-layer.test.ts` (5 tests) and one in `wash.test.ts`. Red controls
+  RUN: with the division by the most taken out of `view.ts` the two tests of strength fail (2 failed, 3
+  passed); with the `none` line taken out of `isShot` two tests of hazard-mark fail; with the turn before
+  the layer hidden the layer's part is drawn with the gate open (asserted inside the test).
+- The dev page, `node src/scenes/level/dev/ground-still.mjs` (the demo state, the stand-in's flat fill of
+  the first ground look, 0, 1 and 3 circles on one place; software drawing; opacity measured on the canvas
+  in an 8 px square as (with - without) / (the fill's colour - without)):
+  one look 0.2989 (asks 0.3); three looks 0.3505 (the most is 0.35; three laid plainly 0.657). The 0.0005
+  over 0.35 is within one step of an 8-bit channel there (UNKNOWN which rounding; not looked into).
+  CONTROL, the same script with the layer switched off in `view.ts` (then put back): three looks 0.6548.
+  Facts `out/work/scene/rev6/FACTS.json` (67bceb173fbb), control `out/work/scene/rev6/control/FACTS.json`
+  (e1569e8ac4a2), git-ignored.
+- The built page (dist of bfdf52e3, build exit 0), `node out/work/scene/p5/shots.mjs LA1.1 20261202 all
+  3062,4532 wide`, against rev 5's stills of the same states (1136d635; state hashes 9a42d74cd2955aad and
+  7bd921fbf2569723 on both): 0 page errors. Tick 3062 (the Censer alone): 57,162 pixels differ, at most
+  26 of 255 on a channel. Tick 4532 (the Censer and two holy boxes): 58,374 differ, at most 39.
+- PICKS of my folders: 74 (`node tools/picks.mjs`, then `work/PICKS.md` put back), one more than rev 5.
+
+### SEEN (each still looked at by me)
+
+- `out/work/scene/attach/rev6-wide-ground-0-1-3-looks-and-3-with-the-layer-off-300.png` (95db0f955ad2), four
+  cuts at 300 percent side by side, the dev page's stand-ins: the knight is a white oval, an enemy a red
+  disc, the ground flat dark green. First: no look. Second: one pale green disc beside the knight. Third:
+  three on one place, a little paler than one, the ground still plainly seen through it. Fourth (the layer
+  off): the same three as a much whiter disc, the ground nearly lost. No fault seen in the first three.
+- `out/work/scene/attach/la11-seed20261202-all-tick4532-rev5-1136d635-left-rev6-bfdf52e3-right-300pct.png`
+  (b8377db520d1), the built page, rev 5 left, rev 6 right: the knight with lance on the grass, two wolves,
+  two raiders; a tall pale green box (the two holy boxes end to end, the scene's stand-in) and the Censer's
+  round smoke about him. Right: the box is nearly as before; the Censer's warm glow and its pale ring line
+  are FAINTER than left, the grass less yellowed.
+  FAULT TO JUDGE: that is the Censer's additive picture (its glow), which now adds to the layer and not to
+  the ground. So a ground look's ADDITIVE picture is no longer drawn as it was alone; only its normal parts
+  are. It is the pick below.
+
+### PICKS (74 in my folders; new in this rev: 1)
+
+- `src/scenes/level/view.ts`, `picture()`: a ground look's additive picture is laid inside the layer
+  (BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"; the plan says nothing of a picture
+  that adds light). To undo, one line: lay a picture with `add` in the picture's own layer. Told to the
+  effects' painter (about 12:22 PM MT by my clock), whose Censer it changes.
+
+### Told to other parts
+
+- The effects' painter: the Censer's glow under the layer (above), and yes to its R72 seam (kind `swing`).
+- The knight's painter: the bit `hitTint`, 8192, set by the scene for `reduce_motion_rider_hit_tint_s`.
+- The screens agent: the scene reads `state.view.base.hudTop * zoom` for the top strip; `setFlashing(word)`
+  after `setQuality`.
+- No list another part's test reads moved in this rev.
+
+### NOT DONE
+
+- The helpers' own page ride (running since 12:04 PM MT in the worktree of main 34a176cf; its end comes as
+  a report-only rev).
+- The flash rev (off: no flash flag; reduced: `hitTint` on the knight, an enemy's flag stays): after this,
+  by the lead's order of 12:10 PM MT. It needs `hitTint?: 8192` in `src/contracts/world.ts` (WorldFlags),
+  which is not mine.
+- The `coming` cue held clear of the top strip, and `size2` = the top of the health mark: the next rev.
+- The reader of R71's four words; the item `swing` (R72): after the contract's lines are on main.
+- No ride of the rules with ENEMIES 18: the Cut-in's dot going is proved by test alone.
+
 ## SCENE 29 rev 5, a report-only rev: the page ride's end, the event Gargoyle Hound's Cut-in (written Dec 3, 12:00 PM MT)
 
 No code moved since a261e413. This closes the "NOT DONE at this writing" of the section below.
