@@ -72,8 +72,21 @@ export interface PaintNumbers {
   /** The wash at the tell's first frame and what it climbs by to release, as shares. */
   readonly washFrom: number;
   readonly washClimb: number;
-  /** The strength of `Core stroke` in the filled part of a front. */
+  /** The strength of `Core stroke` in the filled part of a front, laid over the wash. */
   readonly coreStrength: number;
+  /** The brightening of a lane's fill toward its head: how far behind the head it starts, in L, and its strength at the head. */
+  readonly glowReachL: number;
+  /**
+   * The same on a round front (a Disk's fill, a shockwave's). PICK (kit/00-README.md l.46; FX6-7 and FX6-9
+   * show the head's ring with a soft brightening behind it, and it is not measured off them): the lane's
+   * measured share, taken of the head's own radius, so that a front that grows makes no shape of its own.
+   */
+  readonly glowShare: number;
+  readonly glowMost: number;
+  /** The colour of the outer edge line and of a front's surround. */
+  readonly edge: number;
+  /** Whether a lane is painted with square ends (the rectangle that holds the grown capsule). */
+  readonly squareLanes: boolean;
   /** The boss's ring: the band's width outside the wall, and its share of strength in the warning. */
   readonly arenaBandL: number;
   readonly arenaWarningShare: number;
@@ -87,8 +100,47 @@ const WASH_CLIMB = 0.1;
 // +1.0 pt" and "raises `MarkFill` opacity by +10 percentage points"): the two things the switch adds.
 const HIGHLIGHT_DARK_PT = 1;
 const HIGHLIGHT_WASH = 0.1;
-// PICK (GAME-PLAN-settings.md l.137 and l.144: "`Core stroke` at 0.82 strength" is the filled part of a front).
-const CORE_STRENGTH = 0.82;
+// THE LOOK OF A FRONT, RULED (the lead's mail of Dec 3, 2026, 3:10 AM MT; kit/00-README.md l.46: "Words and
+// an approved picture disagree: the picture wins"). GAME-PLAN-settings.md l.137 writes the fill of a front as
+// "`Core stroke` at 0.82 strength"; the approved FX6-3 moments show the ground through the fill, a fill that
+// brightens to its head, an outer edge of full crimson and a lane with square ends. The painter is built to
+// the picture; what the plan words stays here by its name, not in use, so that the turn back is one line.
+// MEASURED off references/approved/ FX6-3 moments 1 to 3 by src/world/marks/dev/measure.py (its lines are in
+// work/reports/marks_painter.md), on the part of the lane no body stands on:
+//   - the fill at its tail is `Core stroke` at 0.55 against the floor beside the lane, and at 0.32 against the
+//     wash of moment 1 at the same place. The fill is laid over the wash (l.137's order), so 0.32 is laid.
+const FILL_STRENGTH = 0.32;
+const CORE_STRENGTH_PLAN = 0.82;
+//   - the fill brightens toward the head: `Bright interior motion` over it, nothing 0.22 of the lane's length
+//     behind the head, 0.47 to 0.49 at 0.10 to 0.08 behind, more at the head's own line. The approved lane is
+//     the fixture's 3.20 L (mark_paint.py l.74), so the reach is 0.22 x 3.20 L; it is laid in steps that rise
+//     evenly to 0.5 at the head.
+const GLOW_REACH_SHARE = 0.22;
+const GLOW_REACH_L = GLOW_REACH_SHARE * 3.2;
+const GLOW_MOST = 0.5;
+const GLOW_PLAN = 0;
+/** How many steps the brightening is laid in. */
+export const GLOW_STEPS = 8;
+//   - the outer edge line is #BC1436, #D11E41 and #CE134A in the three moments: the middle one of each
+//     channel is laid for the palette `default`. The other palettes have no approved picture: theirs is the
+//     plan's `Dark outer rim`. (The line inside it measures #FEF4F6 to #FFFFFF; the plan's `Bright interior
+//     motion` is kept: nobody named it.)
+const EDGE_APPROVED: Readonly<Record<string, number>> = { default: 0xce1441 };
+//   - a lane's ends are square: the painted rectangle holds the capsule grown by `mark_paint_outset_L`, so
+//     the area that hurts (the card's capsule) lies inside it as before and no number of a card is changed.
+const SQUARE_LANES = true;
+
+/** `approved`: built to the approved picture (in use). `plan`: as the plan words it (the pair's lower half). */
+export type PaintLook = 'approved' | 'plan';
+let look: PaintLook = 'approved';
+/** The look in use; given a look, sets it (a dev page, a test). */
+export function paintLook(next?: PaintLook): PaintLook {
+  if (next !== undefined && next !== look) {
+    look = next;
+    made = null;
+  }
+  return look;
+}
 // PICK (BALANCE-feel.md l.160, the row `Danger mark dark outer border`: "0.06 L (min `2.0 pt`)"): the dark
 // edge in L; its floor in points is the setting `danger_border_min_pt`.
 const DARK_L = 0.06;
@@ -108,8 +160,11 @@ let made: PaintNumbers | null = null;
 export function paintNumbers(): PaintNumbers {
   if (made) return made;
   const highlight = settingFlag('highlight_enemy_attacks');
+  const name = settingWord('danger_mark_palette');
+  const palette = dangerPalette(name);
+  const approved = look === 'approved';
   made = {
-    palette: dangerPalette(settingWord('danger_mark_palette')),
+    palette,
     outsetL: settingNumber('mark_paint_outset_L'),
     darkL: DARK_L,
     darkPt: settingNumber('danger_border_min_pt'),
@@ -123,7 +178,12 @@ export function paintNumbers(): PaintNumbers {
     highlight,
     washFrom: WASH_FROM + (highlight ? HIGHLIGHT_WASH : 0),
     washClimb: WASH_CLIMB,
-    coreStrength: CORE_STRENGTH,
+    coreStrength: approved ? FILL_STRENGTH : CORE_STRENGTH_PLAN,
+    glowReachL: GLOW_REACH_L,
+    glowShare: GLOW_REACH_SHARE,
+    glowMost: approved ? GLOW_MOST : GLOW_PLAN,
+    edge: approved ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
+    squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),
   };
@@ -141,7 +201,7 @@ const CONE = { from: 0.25, run: 0.46, of: 0.71 } as const;
 // PICK (GAME-PLAN-settings.md l.136: a shockwave's radial fill is the fixture's of mark_paint.py, function
 // `fixture`, "r = 1.18 + 4.64 * f" on a card of 6 L, "the same share of the painted footprint's ... radius
 // as the fixture's is of the card's").
-const SHOCK = { from: 1.18, run: 4.64, of: 6 } as const;
+const SHOCK = { from: 1.18, run: 4.64, of: 6, hole: 1 } as const;
 
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -151,6 +211,14 @@ export function diskShare(p: number): number { return (DISK.from + DISK.run * cl
 export function coneShare(p: number): number { return (CONE.from + CONE.run * clamp01(p)) / CONE.of; }
 /** A shockwave's fill: its radius as a share of the painted radius. */
 export function shockShare(p: number): number { return (SHOCK.from + SHOCK.run * clamp01(p)) / SHOCK.of; }
+/**
+ * A ring's fill: how far its head stands across the band, from the painted hole to the painted rim, as a
+ * share. PICK (GAME-PLAN-settings.md l.136, "the same share of the painted footprint's length or radius as
+ * the fixture's is of the card's"): on a ring that lies far from its centre the share of the radius would
+ * keep the head inside the hole for most of the tell, and the mark would tell no time; the share of the
+ * band's width (the fixture's own: its band runs from 1 L to 6 L) is taken there instead.
+ */
+export function ringShare(p: number): number { return (SHOCK.from - SHOCK.hole + SHOCK.run * clamp01(p)) / (SHOCK.of - SHOCK.hole); }
 
 // The neutral cue (GAME-PLAN-settings.md l.120: "a neutral graphite `#30343C` outer and off-white `#DEDFDD`
 // inner"; mark_paint.py, PALETTES `neutral`): the two colours of a cue that hurts nobody, and the material

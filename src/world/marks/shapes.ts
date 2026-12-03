@@ -11,8 +11,8 @@ import type { WorldShape } from '../../contracts/world';
 
 export type Card =
   | { readonly kind: 'round'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number }
-  | { readonly kind: 'lane'; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly r: number }
-  | { readonly kind: 'wedge'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number; readonly dir: number; readonly half: number };
+  | { readonly kind: 'lane'; readonly x: number; readonly y: number; readonly x2: number; readonly y2: number; readonly r: number; readonly square?: boolean }
+  | { readonly kind: 'wedge'; readonly x: number; readonly y: number; readonly r: number; readonly hole: number; readonly dir: number; readonly half: number; readonly ring?: boolean };
 
 /** One unit shape in a colour and a strength that the caller holds. */
 export type Lay = (shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0?: number, p1?: number) => void;
@@ -69,6 +69,11 @@ export function fill(lay: Lay, card: Card, g: number): void {
     const dy = card.y2 - card.y;
     const len = Math.hypot(dx, dy);
     const turn = Math.atan2(dy, dx);
+    if (card.square) {
+      // Square ends: the rectangle that holds the grown capsule, so the area that hurts stays inside it.
+      lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len + big * 2, big * 2, turn);
+      return;
+    }
     if (len > 0) lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len, big * 2, turn);
     lay('half', card.x2, card.y2, big, big, turn);
     lay('half', card.x, card.y, big, big, turn + Math.PI);
@@ -138,6 +143,19 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
     const len = Math.hypot(dx, dy);
     const turn = Math.atan2(dy, dx);
     const inner = share((big - w) / big);
+    if (card.square) {
+      const ux = Math.cos(turn);
+      const uy = Math.sin(turn);
+      const mx = (card.x + card.x2) / 2;
+      const my = (card.y + card.y2) / 2;
+      const off = big - w / 2;
+      const along = len / 2 + off;
+      for (const side of [-1, 1]) {
+        lay('box', mx - uy * off * side, my + ux * off * side, len + big * 2, w, turn);
+        if (big > w) lay('box', mx + ux * along * side, my + uy * along * side, w, (big - w) * 2, turn);
+      }
+      return;
+    }
     if (len > 0) {
       const nx = -dy / len;
       const ny = dx / len;

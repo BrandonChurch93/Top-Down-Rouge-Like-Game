@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
-import { NEUTRAL } from '../../../src/world/marks/numbers';
+import { GLOW_STEPS, NEUTRAL, paintLook } from '../../../src/world/marks/numbers';
 import { arena, hazard, ring, warning } from '../../../src/world/marks/paint';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
@@ -80,6 +80,86 @@ describe('the grown footprint', () => {
   });
 });
 
+// The look ruled by the approved picture (numbers.ts; kit/00-README.md l.46): a lane with square ends, a
+// fill the ground shows through that brightens to its head, an outer edge of the approved crimson; and the
+// plan's own look, kept beside it.
+describe('a lane as the approved picture shows it', () => {
+  const lanes: Record<string, Extract<Card, { kind: 'lane' }>> = {
+    lane: { kind: 'lane', x: -5, y: 3.9, x2: 2.9, y2: 3, r: 0.8, square: true },
+    shot: { kind: 'lane', x: 6.6, y: -1.8, x2: 5.4, y2: -2.6, r: 0.26, square: true },
+  };
+  // Where a place lies in the lane's own frame: along it from its first end, and across it.
+  const frame = (c: Extract<Card, { kind: 'lane' }>, x: number, y: number): [number, number, number] => {
+    const len = Math.hypot(c.x2 - c.x, c.y2 - c.y);
+    const ux = (c.x2 - c.x) / len;
+    const uy = (c.y2 - c.y) / len;
+    return [(x - c.x) * ux + (y - c.y) * uy, Math.abs(-(x - c.x) * uy + (y - c.y) * ux), len];
+  };
+  for (const [name, card] of Object.entries(lanes)) {
+    for (const t of [0, 0.37, 0.9, 1]) {
+      it(`${name} at ${t}: a rectangle that holds the grown capsule; one wash, one fill, the steps of the brightening behind the head`, () => {
+        const { sink, parts } = recorder(1 / 32);
+        paintDanger(card, t, false, sink);
+        const w = widths(n, 1 / 32);
+        const big = card.r + o;
+        const pal = n.palette;
+        const wash = parts.filter((p) => p.colour === pal.fill);
+        const core = parts.filter((p) => p.colour === pal.core);
+        const glow = parts.filter((p) => p.colour === pal.bright && p.alpha < 1);
+        const dark = parts.filter((p) => p.colour === n.edge);
+        for (const p of core) expect(p.alpha).toBe(n.coreStrength);
+        expect(glow.length).toBeLessThanOrEqual(GLOW_STEPS);
+        for (const p of glow) expect(p.alpha).toBeLessThanOrEqual(n.glowMost);
+        for (let i = 1; i < glow.length; i++) expect(glow[i]!.alpha).toBeGreaterThan(glow[i - 1]!.alpha);
+        const edge = w.dark + w.pale;
+        for (const [x, y] of grid(card, o + 0.3, STEP)) {
+          const [along, across, len] = frame(card, x, y);
+          // How deep inside the rectangle the place lies (negative: outside).
+          const deep = Math.min(big - across, along + big, len + big - along);
+          if (Math.abs(deep) < EPS || Math.abs(deep - edge) < EPS || Math.abs(deep - w.dark) < EPS) continue;
+          if (deep < 0) {
+            expect(count(parts, x, y), `outside at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
+            // Nothing of the area that hurts, grown by the outset, lies outside the painted rectangle.
+            expect(outside(card, x, y)).toBeGreaterThan(o - EPS);
+            continue;
+          }
+          expect(count(wash, x, y)).toBeLessThanOrEqual(1);
+          expect(count(core, x, y)).toBeLessThanOrEqual(1);
+          expect(count(glow, x, y)).toBeLessThanOrEqual(1);
+          if (deep > edge + EPS) expect(count(wash, x, y)).toBe(1);
+          if (deep < w.dark - EPS) expect(count(dark, x, y)).toBeGreaterThan(0);
+          // The fill and its brightening lie behind the head, never ahead of it.
+          // The head runs inside the two edges: from the fill's back end to its far end.
+          const under = card.r + o - w.dark - w.pale / 2;
+          const head = -under + t * (len + under * 2);
+          if (along > head + EPS) expect(count(core, x, y) + count(glow, x, y), `ahead of the head at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
+        }
+      });
+    }
+  }
+
+  it('the look in use is the approved one; the plan\'s stands beside it and is one word away', () => {
+    expect(paintLook()).toBe('approved');
+    const lane = item('hazard', { look: 'capsule.Heavy', size: 0.8, x2: 5, y2: 1 });
+    const now = paintNumbers();
+    expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: true });
+    expect(now.coreStrength).toBeLessThan(0.5);
+    expect(now.glowMost).toBeGreaterThan(0);
+    expect(now.edge).not.toBe(now.palette.rim);
+    try {
+      paintLook('plan');
+      const plan = paintNumbers();
+      expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: false });
+      expect(plan.coreStrength).toBe(0.82);
+      expect(plan.glowMost).toBe(0);
+      expect(plan.edge).toBe(plan.palette.rim);
+    } finally {
+      paintLook('approved');
+    }
+    expect(paintNumbers().coreStrength).toBe(now.coreStrength);
+  });
+});
+
 describe('a danger mark', () => {
   const pal = n.palette;
   for (const [name, card] of Object.entries(CARDS)) {
@@ -89,8 +169,8 @@ describe('a danger mark', () => {
         paintDanger(card, t, false, sink);
         const w = widths(n, 1 / 32);
         // The order of painting (GAME-PLAN-settings.md l.137).
-        const rank = (p: Part): number => (p.colour === pal.fill ? 0 : p.colour === pal.core ? 1 : p.colour === pal.rim && p.alpha === 1 ? 2 : 3);
-        const kinds = parts.map((p) => (p.colour === pal.fill ? 'wash' : p.colour === pal.core ? 'core' : p.colour === pal.rim ? 'dark' : p.colour === pal.bright ? 'pale' : 'other'));
+        const rank = (p: Part): number => (p.colour === pal.fill ? 0 : p.colour === pal.core ? 1 : p.colour === n.edge && p.alpha === 1 ? 2 : 3);
+        const kinds = parts.map((p) => (p.colour === pal.fill ? 'wash' : p.colour === pal.core ? 'core' : p.colour === n.edge ? 'dark' : p.colour === pal.bright ? 'pale' : 'other'));
         expect(kinds).not.toContain('other');
         expect(kinds[0]).toBe('wash');
         expect(kinds[kinds.length - 1]).toBe('pale');
@@ -101,7 +181,11 @@ describe('a danger mark', () => {
         const core = parts.filter((p) => p.colour === pal.core);
         for (const p of wash) expect(p.alpha).toBeCloseTo(n.washFrom + n.washClimb * t, 10);
         for (const p of core) expect(p.alpha).toBe(n.coreStrength);
-        for (const p of parts) if (p.colour === pal.rim || p.colour === pal.bright) expect(p.alpha).toBe(1);
+        // The brightening behind a front's head is the one translucent paint of `Bright interior motion`.
+        const glow = parts.filter((p) => p.colour === pal.bright && p.alpha < 1);
+        for (const p of parts) if (p.colour === n.edge) expect(p.alpha).toBe(1);
+        for (const p of glow) expect(p.alpha).toBeLessThanOrEqual(n.glowMost);
+        expect(glow.length).toBeLessThanOrEqual(GLOW_STEPS);
         const edge = w.dark + w.pale;
         for (const [x, y] of grid(card, o + 0.3, STEP)) {
           const d = outside(SHAPE[name]!, x, y);
@@ -110,10 +194,13 @@ describe('a danger mark', () => {
           else {
             expect(count(wash, x, y), `wash at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
             expect(count(core, x, y), `core at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
+            expect(count(glow, x, y), `glow at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
+            // The brightening lies on the fill alone.
+            if (count(glow, x, y) > 0) expect(count(core, x, y), `glow off the fill at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
             // Inside the two edges every place wears the wash.
             if (d < o - edge - EPS) expect(count(wash, x, y), `wash at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
             // The dark edge is whole all round.
-            if (d > o - w.dark + EPS) expect(count(parts.filter((p) => p.colour === pal.rim), x, y)).toBeGreaterThan(0);
+            if (d > o - w.dark + EPS) expect(count(parts.filter((p) => p.colour === n.edge), x, y)).toBeGreaterThan(0);
           }
         }
       });
@@ -176,7 +263,7 @@ describe('a danger mark', () => {
 
 describe('the rows', () => {
   const pal = n.palette;
-  const danger = new Set([pal.rim, pal.core, pal.fill, pal.bright]);
+  const danger = new Set([n.edge, pal.core, pal.fill, pal.bright]);
 
   it('paints a hazard of each shape as its card grown', () => {
     for (const [look, more] of [
@@ -253,7 +340,7 @@ describe('the rows', () => {
   it('the scene\'s ring is a neutral line that grows and fades', () => {
     const at = (t: number): Part[] => {
       const rec = recorder(1 / 32);
-      ring(item('ring', { look: 'heal', size: 1, t }), rec.sink);
+      ring(item('ring', { look: 'riderHit', size: 1, t }), rec.sink);
       return rec.parts;
     };
     for (const p of at(0.2)) expect(danger.has(p.colour)).toBe(false);
@@ -265,14 +352,15 @@ describe('the rows', () => {
   it('registers its four rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(4);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|*|*']);
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*']);
     try {
       installMarks();
       installMarks();
-      for (const [kind, painter] of MARK_ROWS) expect(lookFor(kind, 'circle.Heavy', 'tell')).toBe(painter);
+      for (const [kind, look, painter] of MARK_ROWS) expect(lookFor(kind, look === ANY ? 'circle.Heavy' : look, 'tell')).toBe(painter);
+      expect(lookFor('ring', 'heal', 'tell')).toBeNull();
       expect(lookFor('enemy', 'x', 'y')).toBeNull();
     } finally {
-      for (const [kind] of MARK_ROWS) unregister(kind, ANY, ANY);
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
     }
     expect(lookFor('hazard', 'circle.Heavy', 'tell')).toBeNull();
   });
