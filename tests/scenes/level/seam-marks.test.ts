@@ -209,6 +209,47 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     }
   });
 
+  it('one step is one picture: a number starts where the painters registered at the picture put it, not those registered at its hit', () => {
+    // The case (the marks' painter's proof of Dec 3, 2026: the built page stepped from a replay's start with
+    // no picture between, the packs not yet in when the hit landed, against the same step after a picture):
+    // the hit lands with no painter registered; the painters come in; the picture must be the one of a page
+    // whose painters stood before the hit. The test painter's own shape, no number of the game.
+    const TRACK = { tall: 1, anchor: 3 / 4 };
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const weapon = state.meta.start.loadout.starter;
+    const lay = (): void => {
+      register('health', ANY, ANY, (item, sink) => { sink.picture('test/track', item.x, item.y, item.size, item.size * TRACK.tall, 0, 0xffffff, 1, 1 / 2, TRACK.anchor); });
+      register('enemy', ANY, ANY, () => {});
+      healthPainted = true;
+      painted = true;
+    };
+    const lift = (): void => {
+      unregister('health', ANY, ANY);
+      unregister('enemy', ANY, ANY);
+      healthPainted = false;
+      painted = false;
+    };
+    for (const body of state.enemies.filter((e) => !e.gone)) {
+      const hit: SimEvent = { type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: body.maxHp, crit: true, pos: { ...body.pos } };
+      const numberOf = (model: SceneModel): number => copy(model.list(state, 0)).find((item) => item.kind === 'number')!.size2;
+      // Late: the hit, then the painters. Early: the painters, then the hit.
+      const late = new SceneModel();
+      late.tick(state, [hit]);
+      const bare = numberOf(late);
+      lay();
+      const lateNow = numberOf(late);
+      const early = new SceneModel();
+      early.tick(state, [hit]);
+      expect(lateNow, `${body.body} ${body.form}`).toBe(numberOf(early));
+      // The painters did move it: the case is a real one for this body.
+      expect(lateNow, `${body.body} ${body.form}`).not.toBe(bare);
+      // And taken away again, the picture is the bare one again.
+      lift();
+      expect(numberOf(early), `${body.body} ${body.form}`).toBe(bare);
+    }
+  });
+
   it('starts a damage number over a painted body clear of the mark\'s top', () => {
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const state = dev.state;
@@ -218,12 +259,14 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     const numberOf = (model: SceneModel): DrawItem => copy(model.list(state, 0)).find((item) => item.kind === 'number')!;
     const plain = new SceneModel();
     plain.tick(state, [hit()]);
+    // Read before the painter is in: the lift is the picture's, by the painters registered at the picture.
+    const bare = numberOf(plain).size2;
     register('enemy', ANY, ANY, () => {});
     painted = true;
     const over = new SceneModel();
     over.tick(state, [hit()]);
     expect(numberOf(over).size2).toBe(paintedHealthBarTop(body.radius));
-    expect(numberOf(over).size2).toBeGreaterThan(numberOf(plain).size2);
+    expect(numberOf(over).size2).toBeGreaterThan(bare);
     expect(numberOf(over).size2).toBeGreaterThan(drawnHeightL(body.radius));
   });
 
