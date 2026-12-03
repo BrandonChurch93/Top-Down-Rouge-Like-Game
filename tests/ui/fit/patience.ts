@@ -91,7 +91,9 @@ export const WALK_TOOK_MS = {
   /** codex_bestiary_pairs: every land of the page's kind with every body of the pane's kind on each laid file. */
   bestiaryPairsEveryLand: 3_938,
   /** own-words: no head the lists composed is changed by the reach, on every file of the Bestiary. */
-  ownWordsReachComposed: 1_000,
+  ownWordsReachComposed: 331,
+  /** paint-filled: every element of every composed file is read for its stepper and its icon's name. */
+  paintFilledNamed: 985,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;

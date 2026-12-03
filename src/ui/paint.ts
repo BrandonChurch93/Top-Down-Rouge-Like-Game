@@ -26,7 +26,7 @@ import { AlphaMask, Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Co
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
-import { glyphStrokes, iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
@@ -441,7 +441,7 @@ export class ScreenPainter {
 
   /**
    * An icon the record draws by strokes (the register's row of kind glyph under `by_code`, else the glyph of
-   * the data), or null: any other part, an icon with no glyph of strokes, or no
+   * the data) or as filled shapes (the data's glyph of an icon of `FILLED_ICONS`), or null: any other part, an icon with no glyph of strokes, or no
    * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
    * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
    * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
@@ -459,9 +459,15 @@ export class ScreenPainter {
     const code = codeOf(this.kit.register, piece);
     const glyph = code !== null && code.row.kind === 'glyph' ? code.row : null;
     const strokes = glyph !== null ? glyphStrokes(glyph, item.rect) : iconStrokes(piece.part, item.rect);
-    if (strokes === null) return null;
+    // An icon the data draws as filled shapes (a stepper's two arrows): its shapes in the same ink, no line.
+    const shapes = strokes === null && glyph === null ? iconShapes(piece.part, item.rect) : null;
+    if (strokes === null && shapes === null) return null;
     const g = new Graphics();
     g.label = piece.part;
+    if (strokes === null) {
+      for (const points of shapes!) g.poly(points.flat(), true).fill({ color: ink.color, alpha: ink.alpha });
+      return { drawn: g, ring: ring !== null };
+    }
     for (const stroke of strokes) {
       stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
       // The register's row names its ends and joins; the data's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
