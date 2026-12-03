@@ -640,6 +640,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bellcaptain.bank.inset_L": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 140,
+    "nameIsThePlans": "The name is the plan's own, in code marks on the same line (game-plan/boss-cards/LA3-blighted-mire.md l.140; mirrored in game-plan/BALANCE.md l.1168): the sentence writes the value before the name, a form the settings' reader does not take, so the row reads it by the plan's words; asked by the owner of the signatures of lands one to five",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 53
+    },
+    "words": "Two neutral bell stands sit 1.5 L inside opposite sides of the ring (`bellcaptain.bank.inset_L`)"
+  },
   "bellcaptain.bank.tell_s": {
     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
     "line": 140,
@@ -1560,6 +1572,18 @@
     },
     "words": "The total size is tracked and stays under 200 MB"
   },
+  "burrower_soil_travel_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 462,
+    "nameIsThePlans": "The name is the plan's own, in code marks in the Burrower's opening words (game-plan/ENEMIES-behaviours.md l.462); the value is the most the travel under the soil may take; it stands in no setting table, so this row reads it (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 25
+    },
+    "words": "`burrower_soil_travel_s` is at most 1.20 s"
+  },
   "camera_catchup_rate": {
     "columns": {
       "Differs by shape?": "No",
@@ -1943,11 +1967,48 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "chariot.glint_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives how long before a junction the glint runs no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 20
+    },
+    "words": "One second before each junction, a single small glint"
+  },
   "chariot.lid_slam.coins": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 203,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "chariot.rail_inner_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives the radius of the inner rail no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 19
+    },
+    "words": "an inner circle of radius 3.0 L"
+  },
+  "chariot.rail_outer_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives the radius of the outer rail no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 18
+    },
+    "words": "an outer circle of radius 6.5 L"
   },
   "chariot.spill.coins": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
@@ -2278,6 +2339,66 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "contact_shadow_alpha_pct": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 216,
+    "nameIsAPick": "PICK: the most opacity of the contact shadow, in percent (game-plan/BALANCE-feel.md l.216); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 42
+    },
+    "words": "opacity up to 35%, feathering"
+  },
+  "contact_shadow_feather_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 216,
+    "nameIsAPick": "PICK: the feather of the contact shadow (game-plan/BALANCE-feel.md l.216); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 43
+    },
+    "words": "feathering to zero over `0.052 L` on the short axis"
+  },
+  "contact_shadow_h_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 216,
+    "nameIsAPick": "PICK: the short axis of the contact shadow (game-plan/BALANCE-feel.md l.216); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 41
+    },
+    "words": "ellipse `0.75 L × 0.24 L`"
+  },
+  "contact_shadow_rgb": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 216,
+    "nameIsAPick": "PICK: the colour of the contact shadow (game-plan/BALANCE-feel.md l.216); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 39
+    },
+    "words": "**Contact shadow:** neutral sRGB `#101112`"
+  },
+  "contact_shadow_w_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 216,
+    "nameIsAPick": "PICK: the long axis of the contact shadow (game-plan/BALANCE-feel.md l.216); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 40
+    },
+    "words": "ellipse `0.75 L × 0.24 L`"
   },
   "control_push_cap_L": {
     "file": "game-plan/BALANCE-build.md",
@@ -2832,6 +2953,90 @@
     "source": "table",
     "tableLine": 922
   },
+  "edge_contour_alpha_pct": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 214,
+    "nameIsAPick": "PICK: the alpha, in percent, that draws the contour the edge is measured from (game-plan/BALANCE-feel.md l.214); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 36
+    },
+    "words": "inside the 50%-alpha contour"
+  },
+  "edge_dark_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 214,
+    "nameIsAPick": "PICK: the width of the dark edge (game-plan/BALANCE-feel.md l.214); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 33
+    },
+    "words": "nominal `0.0207 L` across"
+  },
+  "edge_dark_inside_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 214,
+    "nameIsAPick": "PICK: the strip of the dark edge inside the contour (game-plan/BALANCE-feel.md l.214); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 34
+    },
+    "words": "one strip `0.0104 L` inside the"
+  },
+  "edge_dark_outside_max_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 214,
+    "nameIsAPick": "PICK: the most of the dark edge outside the contour (game-plan/BALANCE-feel.md l.214); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 35
+    },
+    "words": "and no more than `0.0104 L` outside"
+  },
+  "edge_dark_rgb": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 214,
+    "nameIsAPick": "PICK: the colour of the dark edge (game-plan/BALANCE-feel.md l.214); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 32
+    },
+    "words": "**Dark edge:** neutral sRGB `#141516`"
+  },
+  "edge_ivory_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 215,
+    "nameIsAPick": "PICK: the width of the ivory companion (game-plan/BALANCE-feel.md l.215); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 38
+    },
+    "words": "`0.0104 L` (1 px) just inward of the dark edge"
+  },
+  "edge_ivory_rgb": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 215,
+    "nameIsAPick": "PICK: the colour of the ivory companion of the dark edge (game-plan/BALANCE-feel.md l.215); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 37
+    },
+    "words": "neutral ivory companion `#E7E6E1`"
+  },
   "effect_in_mark_alpha": {
     "also": [
       {
@@ -2960,6 +3165,54 @@
     "source": "table",
     "tableLine": 922
   },
+  "ember_wyrm.shard_length_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the length of a shard line no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 9
+    },
+    "words": "glowing slag shards (4.0 L length"
+  },
+  "ember_wyrm.shard_tell_s": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the tell of the slab's four shard lines no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 8
+    },
+    "words": "projects four cardinal 0.9 s Bolt lines of glowing slag shards"
+  },
+  "ember_wyrm.shard_width_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the width of a shard line no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 10
+    },
+    "words": " L length, 0.22 L width, Graze)"
+  },
+  "ember_wyrm.slab_break_hits": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 107,
+    "nameIsAPick": "PICK: the plan gives the hits that break the cracked slab no name (game-plan/boss-cards/, the card's line, l.107); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 11
+    },
+    "words": "The cracked slab breaks after 3 hits from the rider's weapons"
+  },
   "ember_wyrm.slab_vent_open_s": {
     "also": [
       {
@@ -2973,6 +3226,18 @@
     "line": 107,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "ember_wyrm.slab_vent_range_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 107,
+    "nameIsAPick": "PICK: the plan gives how near the Wyrm must hover for the slab to vent no name (game-plan/boss-cards/, the card's line, l.107); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 12
+    },
+    "words": "while the Wyrm is hovering within 4.0 L"
   },
   "enemy_boss_body_radius_L": {
     "columns": {
@@ -3005,6 +3270,18 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "enemy_contact_shadow_w_L": {
+    "file": "game-plan/BALANCE-feel.md",
+    "line": 222,
+    "nameIsAPick": "PICK: the long axis of an enemy's contact shadow, as the plan says it again for the enemies (game-plan/BALANCE-feel.md l.222); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 44
+    },
+    "words": "soft contact shadow (0.75 L × 0.24 L, up to"
   },
   "enemy_elite_body_radius_L": {
     "columns": {
@@ -4997,6 +5274,18 @@
     "source": "table",
     "tableLine": 441
   },
+  "flier_orbit_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 436,
+    "nameIsThePlans": "The name is the plan's own, in code marks in the Flier's opening words (game-plan/ENEMIES-behaviours.md l.436); it stands in no setting table and in no sentence the settings reader takes, so this row reads it (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 24
+    },
+    "words": "at a ground-shadow distance of `flier_orbit_L` 3.00 L"
+  },
   "flow_end_per_min": {
     "also": [
       {
@@ -5921,11 +6210,35 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hart.bramble.clear_L": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 168,
+    "nameIsAPick": "PICK: the plan gives how far from the knight's body a disc of the Bramble Cutoff must lie no name (game-plan/boss-cards/, the Hart's card, l.168; l.170 says the same again); the name is the one the signatures of lands one to five ask for (their owner, agent/signs-a)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 51
+    },
+    "words": "under the knight or within 0.58 L of his body's edge when the tell starts"
+  },
   "hart.bramble.life_s": {
     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
     "line": 168,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "hart.bramble.reach_L": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 168,
+    "nameIsAPick": "PICK: the plan gives the rider's reach in the tell of the Bramble Cutoff no name (game-plan/boss-cards/, the Hart's card, l.168); the name is the one the signatures of lands one to five ask for (their owner, agent/signs-a)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 50
+    },
+    "words": "within the rider's reach in the 0.9 s tell (2.4 L)"
   },
   "hart.cutoff.open_s": {
     "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
@@ -5978,6 +6291,19 @@
     ],
     "source": "table",
     "tableLine": 175
+  },
+  "hart.unreachable_max_s": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 172,
+    "nameIsAPick": "PICK: the plan gives the Hart's unreachable time no name: it writes the word zero where the Runners of other lands name a setting that ends in .unreachable_max_s (game-plan/boss-cards/, the Hart's card, l.172); the name is the one the signatures of lands one to five ask for (their owner, agent/signs-a)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 52
+    },
+    "words": "unreachable time is zero (LR63)"
   },
   "heavy": {
     "columns": {
@@ -6041,6 +6367,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hierarch.align_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives the time the astrolabe's rings take to align no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 21
+    },
+    "words": "swing into one line over 1.0 s with a rising chime"
+  },
   "hierarch.broken_open_s": {
     "also": [
       {
@@ -6069,6 +6407,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hierarch.post_clear_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives how near the knight a post must be for its guard to wait no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 23
+    },
+    "words": "a guard whose post lies within 2 L of the knight waits where it is"
+  },
   "hierarch.post_offset_L": {
     "also": [
       {
@@ -6082,6 +6432,18 @@
     "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "hierarch.reform_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives the time the square takes to form again no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 22
+    },
+    "words": "and the square re-forms in 0.6 s"
   },
   "hierarch.square_L": {
     "also": [
@@ -6131,6 +6493,30 @@
     "source": "table",
     "tableLine": 922
   },
+  "hold_shift_min_px": {
+    "file": "game-plan/ENEMIES-animation.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the least shift of a moving layer in that window, in device px (game-plan/ENEMIES-animation.md l.70); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 31
+    },
+    "words": "layer of the body shifts by 1 device px or more"
+  },
+  "hold_still_max_s": {
+    "file": "game-plan/ENEMIES-animation.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the longest a painted picture stands still (game-plan/ENEMIES-animation.md l.70); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 30
+    },
+    "words": "No painted picture stands still longer than 0.25 s"
+  },
   "horn_field_cap": {
     "file": "game-plan/BALANCE-build.md",
     "line": 123,
@@ -6156,6 +6542,18 @@
     "line": 194,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "horsethief.shadow_head_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 193,
+    "nameIsAPick": "PICK: the plan gives the length of the shadow's head no name (game-plan/boss-cards/, the card's line, l.193); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 17
+    },
+    "words": "its head, the last 1.0 L, is the shadow of the Hob's own head and ears"
   },
   "horsethief.shadow_length_L": {
     "also": [
@@ -7564,6 +7962,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "marshal.isolate_min_guards": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 133,
+    "nameIsAPick": "PICK: the plan gives the least number of living guards for the Marshal to stand alone no name (game-plan/boss-cards/, the card's line, l.133); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 14
+    },
+    "words": "When at least two living guards are on the field"
+  },
   "marshal.isolate_open_s": {
     "also": [
       {
@@ -7597,6 +8008,18 @@
     "line": 132,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "marshal.rift_radius_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the radius of a rift's danger ring no name (game-plan/boss-cards/, the card's line, l.132); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 13
+    },
+    "words": ", 0.9 L radius) and burns as a live striped ember rift"
   },
   "marshal.rift_tell_s": {
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
@@ -9769,6 +10192,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "runner.gates": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 540,
+    "nameIsAPick": "PICK: the plan gives the count of the Runner ring's gates no name (game-plan/ENEMIES-bosses.md l.540); asked by the owner of the bosses' roles, agent/boss-roles, whose name it is",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 49
+    },
+    "words": "with two gates on opposite sides"
+  },
   "runner.gore.tell_s": {
     "file": "game-plan/ENEMIES-bosses.md",
     "line": 578,
@@ -11090,6 +11526,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "summoner_retreat_inside_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the distance inside which the Summoner walks away no name (game-plan/ENEMIES-behaviours.md l.362, beside `RitualBand`); the name says the role, the act and the plan's word inside (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 26
+    },
+    "words": "retreat at Walk inside 2.40 L; targetable throughout"
+  },
   "sunarcher.flank_range_L": {
     "also": [
       {
@@ -11167,6 +11615,42 @@
     "line": 12,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "tell_key_every_s": {
+    "file": "game-plan/ENEMIES-animation.md",
+    "line": 46,
+    "nameIsAPick": "PICK: the seconds of a tell that ask one key more (game-plan/ENEMIES-animation.md l.46); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 28
+    },
+    "words": "Number of keys n = max(3, ceil(T / 0.35))"
+  },
+  "tell_keys_min": {
+    "file": "game-plan/ENEMIES-animation.md",
+    "line": 46,
+    "nameIsAPick": "PICK: the fewest keys of a tell (game-plan/ENEMIES-animation.md l.46); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 27
+    },
+    "words": "Number of keys n = max(3, ceil(T / 0.35))"
+  },
+  "tell_last_key_share": {
+    "file": "game-plan/ENEMIES-animation.md",
+    "line": 47,
+    "nameIsAPick": "PICK: the share of the tell at which its last key is reached (game-plan/ENEMIES-animation.md l.47); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 29
+    },
+    "words": "is reached at 0.8 T and held to T"
   },
   "test_upgrade_set": {
     "columns": {
@@ -11300,6 +11784,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "tithe_rider.greed_coins": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 159,
+    "nameIsAPick": "PICK: the plan gives the coins swept up that turn the Tithe-Rider no name (game-plan/boss-cards/, the card's line, l.159); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 15
+    },
+    "words": "sweeps up at least three freshly cooled coins"
+  },
   "tithe_rider.greed_stagger_s": {
     "also": [
       {
@@ -11313,6 +11810,18 @@
     "line": 159,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "tithe_rider.greed_window_s": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 159,
+    "nameIsAPick": "PICK: the plan gives the time after hardening in which the coins count no name (game-plan/boss-cards/, the card's line, l.159); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 16
+    },
+    "words": "from the same trail within 2.0 s of them hardening"
   },
   "tithe_rider.r1_patch_life_s": {
     "also": [
@@ -16991,6 +17500,55 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "warlord.banner_radius_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 477,
+    "nameIsAPick": "PICK: the plan gives how near the planted banner a guard glows no name (game-plan/ENEMIES-bosses.md l.477); asked by the owner of the bosses' roles, agent/boss-roles, whose name it is",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 46
+    },
+    "words": "Guards inside 3 L of the planted banner glow at the rim"
+  },
+  "warlord.guard_keep_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 485,
+    "nameIsAPick": "PICK: the plan gives the distance the guards keep during the Warlord's own tells no name (game-plan/ENEMIES-bosses.md l.485); asked by the owner of the bosses' roles, agent/boss-roles, whose name it is",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 47
+    },
+    "words": "guards keep their distance (2 L) and do not attack"
+  },
+  "warlord.guards_per_kind": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 477,
+    "nameIsAPick": "PICK: the plan gives the count of guards of a kind no name; it is read at the first of the Keep's three kinds, which the plan writes with the same word (game-plan/ENEMIES-bosses.md l.477); asked by the owner of the bosses' roles, agent/boss-roles, whose name it is",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 48
+    },
+    "words": "as guards (Keep: two Ogre-Knights"
+  },
+  "warlord.keep_L": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 477,
+    "nameIsAPick": "PICK: the plan gives how far the Warlord keeps from the rider no name (game-plan/ENEMIES-bosses.md l.477); asked by the owner of the bosses' roles, agent/boss-roles, whose name it is",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 45
+    },
+    "words": "hangs back at Slow, keeping 5 L away"
   },
   "warlord.muster.gap_offset_L": {
     "also": [

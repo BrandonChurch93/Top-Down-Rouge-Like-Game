@@ -236,6 +236,8 @@ export type EliteAttackMeasure =
   | "arc_deg"
   | "axis_L"
   | "batch"
+  | "boxDeep_L"
+  | "boxWide_L"
   | "brokenRecovery_s"
   | "childGrace_s"
   | "clear_L"
@@ -284,11 +286,187 @@ export type EliteAttackMeasure =
   | "tell2_s"
   | "tell3_s"
   | "tell_s"
+  | "tether_L"
   | "thick_L"
   | "travel_L"
   | "travel_s"
   | "wave_s";
 export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
+/** A behaviour's card whose numbers the view reads by the keys of pipeline/behaviour-numbers.where.tsv. */
+export type BehaviourAttackCard =
+  | "Acid Glob and Puddle, LA3 Venom Toad"
+  | "Back Kick, Plunderer"
+  | "Backlog Brood, elite Splitter on death"
+  | "Crow Sweep, Carrion Crow-Swarm event only"
+  | "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast"
+  | "Deep Fuse, elite Sapper"
+  | "Dive, Flier"
+  | "Double Break, elite Burrower"
+  | "Echo Dive, elite Flier"
+  | "Elite Shell Snap, elite Splitter"
+  | "Erupt, Burrower"
+  | "Fairy-ring Raise, LA7 Ring-Weaver"
+  | "Fairy-ring Rank Raise, LA7 elite Summoner"
+  | "Fan Shot, elite Skirmisher"
+  | "Lit Fuse, Sapper"
+  | "Marching Rally, elite War Banner"
+  | "Raise, Summoner"
+  | "Rally, War Banner"
+  | "Ram, Telegraphed Charger"
+  | "Rank Raise, elite Summoner"
+  | "Shell Snap, Splitter"
+  | "Single Bolt, Skirmisher"
+  | "Split, Splitter on death"
+  | "Turnback Ram, elite Telegraphed Charger";
+/** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type BehaviourAttackMeasure =
+  | "boxLength_L"
+  | "boxWidth_L"
+  | "broodCap"
+  | "cap"
+  | "capInLessons"
+  | "capLater"
+  | "capLaterFromLand"
+  | "capThroughLand"
+  | "chainDelay_s"
+  | "childGrace_s"
+  | "childOffset_L"
+  | "circleRadius_L"
+  | "cone_deg"
+  | "cooldown_s"
+  | "coreRadius_L"
+  | "count"
+  | "descent_s"
+  | "digCooldown_s"
+  | "digFrom_L"
+  | "digTo_L"
+  | "dig_s"
+  | "diskAhead_L"
+  | "diskRadius_L"
+  | "eliteRadius_L"
+  | "fileSpot1_L"
+  | "fileSpot2_L"
+  | "fileSpot3_L"
+  | "frontDepth_L"
+  | "laneLength_L"
+  | "laneWidth_L"
+  | "leadCap_L"
+  | "lead_s"
+  | "limitPerBlock"
+  | "linkDuration_s"
+  | "liveAdds"
+  | "poolDiameter_L"
+  | "poolLive_s"
+  | "poolTell_s"
+  | "radius_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "raySpread_deg"
+  | "rays"
+  | "reach_L"
+  | "recovery_s"
+  | "refreshAfter_s"
+  | "returnLength_L"
+  | "returnStrike_s"
+  | "returnTell_s"
+  | "ringRadius_L"
+  | "rise_s"
+  | "seamBack_L"
+  | "secondChildren"
+  | "secondGap_s"
+  | "secondRingRadius_L"
+  | "secondSite_L"
+  | "secondStripLength_L"
+  | "secondStripWidth_L"
+  | "secondTell_s"
+  | "secondTravel_s"
+  | "shotDiameter_L"
+  | "shotReach_L"
+  | "shotTravel_s"
+  | "sideSpotAhead_L"
+  | "sideSpot_L"
+  | "spotFromRider_L"
+  | "strike_s"
+  | "stripLength_L"
+  | "stripWidth_L"
+  | "targets"
+  | "tell_s"
+  | "thirdSpotAhead_L"
+  | "tougher_burstRest_s"
+  | "tougher_cooldown_s"
+  | "tougher_digCooldown_s"
+  | "tougher_laneLength_L"
+  | "tougher_radius_L"
+  | "tougher_ringRadius_L"
+  | "tougher_strike_s"
+  | "tougher_stripLength_L"
+  | "tougher_stripWidth_L"
+  | "tougher_targets"
+  | "travelReach_L"
+  | "travelTime_s"
+  | "turn_deg"
+  | "windupKeys";
+export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
+/** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
+/** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
+export type EliteBodyName =
+  | "Armillary Countess"
+  | "Blizzard Caller"
+  | "Elder Briar Witch"
+  | "Houndmaster"
+  | "Sun-Priestess";
+/** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
+export type EliteBodyMeasure =
+  | "bandFrom_L"
+  | "bandTo_L"
+  | "retreatInside_L";
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** A lord whose fight the view holds, by the name of its heading in the lords' file. */
+export type LordFightName =
+  | "Castellan Vane"
+  | "Pharaoh of Dust"
+  | "The Ashen Monarch"
+  | "The Dawn Archon"
+  | "The Drowned Baron"
+  | "The Gloaming Queen"
+  | "The Horned Warden"
+  | "The Winter Sovereign";
+/** The helpers a lord calls: the body (a Bestiary id), how many a call brings, the most alive at once and the plan's words for that cap, the card that calls them, the rest after a call, and the helper's own attack where the lord's line gives it. */
+export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
+/** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
+export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
+/** A ring of the Walled Courtyard's pinned pillars, by the plan's word. */
+export type CourtyardPillarRing =
+  | "inner"
+  | "outer";
+/** A point of the Walled Courtyard, in L from its centre, as the plan writes its pairs. */
+export interface CourtyardPoint { x_L: number; y_L: number }
+/** One ring of pillars: how many, how far each stands from the centre along x and along y, and its points in the plan's order. */
+export interface CourtyardRing { count: number; offset_L: number; points: CourtyardPoint[] }
+export type KitNumberCard =
+  | "R1"
+  | "R2"
+  | "R4"
+  | "S1"
+  | "S2"
+  | "S3"
+  | "W1"
+  | "W3"
+  | "W4";
+/** The keys of the kit cards' numbers: the field's label, a point, the name (_L in L, _deg in degrees; a name without a unit is a count). */
+export type KitNumberKey =
+  | "Recovery.back_L"
+  | "Recovery.inside_L"
+  | "Strike.across_L"
+  | "Strike.count"
+  | "Strike.leading_L"
+  | "Tell.clear_L"
+  | "Tell.cone_deg"
+  | "Tell.count"
+  | "Tell.fan_deg"
+  | "Tell.gap_L"
+  | "Tell.step_L";
+export interface KitNumbers { heading: KitNumberCard; file: string; numbers: Partial<Record<KitNumberKey, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =
   | "big"
@@ -325,6 +503,11 @@ export interface Views {
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
+  behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
+  kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
+  courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -393,6 +576,36 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
 /** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
 export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** Whether the view of the named elites' bodies holds this key for this elite. */
+export function eliteBodyHas(elite: string, name: string): boolean {
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure] !== undefined;
+}
+/** A number of a named elite's body (its band, its retreat distance), by the elite's name and the key. Throws for what the view does not hold: no number is fallen back to. */
+export function eliteBodyNumber(elite: string, name: string): number {
+  const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
+  if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
+  return v;
+}
+/** The fight of a lord by its name. Throws for a name the lords' file has no heading for. */
+export function lordFight(lord: string): LordFight {
+  const f = (views.lordFights.lords as Record<string, LordFight | undefined>)[lord];
+  if (f === undefined) throw new Error('the plan holds no fight of a lord called ' + lord);
+  return f;
+}
+/** The fight of the lord of a land, by the land's code (LA1 to LA8). Throws for a land that has no lord. */
+export function lordFightOfLand(land: string): LordFight {
+  const name = views.lordFights.order.find((n) => views.lordFights.lords[n].land === land);
+  if (name === undefined) throw new Error('the plan holds no lord for the land ' + land);
+  return views.lordFights.lords[name];
+}
+/** One ring of the Walled Courtyard's pinned pillars (the plan's words: inner, outer). Throws for a ring the plan's line does not name. */
+export function courtyardPillarRing(ring: string): CourtyardRing {
+  const r = (views.courtyardPillars.rings as Record<string, CourtyardRing | undefined>)[ring];
+  if (r === undefined) throw new Error('the plan names no ring of the Walled Courtyard pillars called ' + ring);
+  return r;
+}
+/** Every pinned pillar of the Walled Courtyard, ring by ring in the plan's order: as many as courtyard_pillar_count. */
+export function courtyardPillars(): CourtyardPoint[] { return views.courtyardPillars.order.flatMap((ring) => views.courtyardPillars.rings[ring].points); }
 /** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
 export function bossHelperCap(role: string): number {
   const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];
@@ -425,6 +638,26 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A behaviour's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function behaviourAttack(card: BehaviourAttackCard): BehaviourAttack { return views.behaviourAttacks.cards[card]; }
+/** True when the behaviour's card holds this key. */
+export function behaviourAttackHas(card: BehaviourAttackCard, name: BehaviourAttackMeasure): boolean { return views.behaviourAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a behaviour's card by its key. Throws when the card holds none. */
+export function behaviourAttackNumber(card: BehaviourAttackCard, name: BehaviourAttackMeasure): number {
+  const v = views.behaviourAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the view of the kit cards' numbers holds this name for this field of this kit card. */
+export function kitNumberHas(code: string, field: string, name: string): boolean {
+  return (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey] !== undefined;
+}
+/** A number a kit card's field holds and names no measure for (what the card names itself, kitCardNumber reads). Throws when the view holds none. */
+export function kitNumber(code: string, field: string, name: string): number {
+  const v = (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey];
+  if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
 }
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */

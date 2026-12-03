@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { COLUMNS, NOT_SET, SETTER, countLine, judgedRows, judgedText, rowCells, viewWord } from '../../tools/lib/judged-list.mjs';
+import { COLUMNS, NOT_SET, SETTER, countLine, endWords, judgedRows, judgedText, rowCells, viewWord } from '../../tools/lib/judged-list.mjs';
 import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -85,6 +85,19 @@ describe('a view of the judged list', () => {
     const cells = rowCells(row);
     expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, `\`${found.path}\``]);
     expect(rowCells(clipRow)[COLUMNS.indexOf('Second')]).toBe(`${clip.second}, for ${clip.lengthSeconds} s`);
+  });
+
+  it('says which end a view of a ride\'s end shows, by the screen\'s name, after the table\'s own words; no other row says an end', () => {
+    const list = judgedRows(oneUnit({ still1: still, still4: { ...still, shows: 'the Results', end: 'Defeat' } }), { windows, find: () => found });
+    const [plain, ended] = list.rows as [typeof list.rows[number], typeof list.rows[number]];
+    expect([plain.end, ended.end]).toEqual([null, 'Defeat']);
+    const at = COLUMNS.indexOf('What it shows');
+    expect(rowCells(plain)[at]).toBe(still.shows);
+    expect(rowCells(ended)[at]).toBe(`the Results. ${endWords('Defeat')}`);
+    expect(endWords('Victory')).toContain('Victory');
+    // A view that is not set says no end, whatever the config holds.
+    const waits = judgedRows(oneUnit({ still4: { ...still, seed: null, end: 'Defeat' } }), { windows, files: [] });
+    expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);
   });
 
   it('waits on the one who sets the views when the config names nobody, and on the config\'s word when it names one', () => {

@@ -1,0 +1,42 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 3:28 AM MST" (the reminder that came with it); saved by root, clock read 3:29:04 AM MT, Thu Dec 3 2026]
+PAB105 hand-in: r6/marks/out/pab105/. Clock 3:23:32 to 3:27:56 AM MT, Thu Dec 3. Free at start: / 1,313,460,224 B, /dev/shm 91,709,440 B. Free at end: / 1,310,715,904 B, /dev/shm 91,709,440 B.
+
+Files (bytes, SHA-256):
+- page_patch6.py 39572 03cb89cf7d86e40bd11d1b6abaa0c576d8d8781858c79ddc866f7b68f56d6213
+- DIFF-105.txt 15670 10f0b6a8e64413e6031005f726f36bc27d679e438fe7dc59688e2ad584a60bd5 (I checked it with cmp against a fresh diff -u ../pab103/page19_patch5.py page_patch6.py; they match)
+- RUN-105.md 15194 c56d6e35a69a755844bf46d4311a4c6ce679a3e0a03afbe2f4aab2e32f9ca474
+- CONTROLS-105.md 36797 2f279ab5262e927a439b9701faebe542d1fa41011ed18a6cdbeff63ac85df732
+- make_fixture105.py 18786 1a2cd2dfdf257910812d5b24224454d6e56430ed9b3e92b451b4ff3baafb66fb
+- run_controls105.py 18912 e21138a1ded4bebbf8e41382257a076801defc71b38018bef3fa47d7cd508b6e (it reads ../pab103/page19_patch5.py for the identity controls)
+- FIXTURE-MANIFEST-105.tsv 25982 ccc3b871d1ec912437a1dbe9d1343f71aa1c28d4f5384cd272aec5b37fb3946a (it covers both fixture folders, 214 files)
+
+Kept, renamed and not handed in as proof, all with the suffix _NOT-PROVED-two-plain-words-controls-wrong:
+- the fixture folder
+- make_fixture105 (18784 a83fb35bd1e0904c9419df5373fa520a9e82dc47f23cc967b2865f46798e12e6)
+- run_controls105 (18791 47c59f06082d000537a4ededfb90b893c033f43f39dcf39f7c7bc7a6ca25a5c4)
+In that first try, two of my controls expected one find where the fixture rightly has two: FX3_m1 is the code on two items lines, and "again" is also in the replacement's new text. The tool did not change.
+
+MEASURED: 129 lines AS EXPECTED, 0 NOT AS EXPECTED, 0 not judged.
+- (a) All 64 controls of CONTROLS-103, run with --build 19: same outcomes and messages. C01's SHA-256 is the same as in pab103, because the fixture page is unchanged.
+- (b) 16 good runs: every output file equals page19_patch5.py's output byte for byte. The one exception is the tool name in CHECK-19.json.
+- (c) --build 20: the records are ADD-20.tsv, CHANGES-20.md (headed "# CHANGES-20") and CHECK-20.json. Each equals the build-19 file with build-18 changed to build-19 and 19 changed to 20 in the record names. The C26 plant under --build 20 stops with "differs from build 19".
+- (d) --build stops: left out, x, 19.5 and 1 all stop with "check build". I added 0 and 019 as extras; both stop too.
+- (e) Plain words, on GOOD with items and a replacement, 30 texts read. The good list finds nothing, and its CHECK has "4 entries, 30 texts read, nothing found" and the list among the inputs with its size and SHA-256. The same run without the list gives the same data6.js, with neither the check nor the input.
+- (e) Planted finds, one in each kind of text: new_name, stamp, line scope, line words, root scope, root words, pick words, the replacement's new text, and the items code, new_dest, new_name, stamp and caption, plus --updated. Each stops, listing the file, row or line, part and entry.
+- (e) Three finds in one run are listed in one stop. "sent" inside "sentence" is not a find. "SENTENCE" is a find. The empty line, the tab and the entry twice (Pipeline/pipeline) each stop with the line named.
+- (f) Real build 18 with my header-only table and --build 19: cmp equal, files key 3127 -&gt; 3127, without a list and with my made-up list (1 text read, nothing found). Without the list, all four outputs also equal page19_patch5.py's, except the tool name.
+
+Readings I made, each said in RUN-105.md:
+- The texts read go beyond point 2's list in two places, because both are written into the data file: the stamp of a lines row, and the --updated text. Items: code, new_dest, new_name, stamp and caption.
+- An entry is taken as written, so leading and trailing spaces count.
+- The build number is in the record names, not in a CHECK field. This keeps identity (b).
+
+Left open:
+- Root's real plain-words list.
+- The plain words of new_form, queue_row, note and sources, which go on no page.
+- List B, per point 4.
+
+/dev/shm/pab105 and the first try's outputs are removed. The hashes of pab98, pab100, pab101, pab102 and pab103 match the earlier ones. No commit, no remote, no real table.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

@@ -1,0 +1,624 @@
+{
+  "cues": {
+    "A001": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1260
+    },
+    "A002": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1261
+    },
+    "A003": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1262
+    },
+    "A004": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1263
+    },
+    "A005": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1264
+    },
+    "A006": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1265
+    },
+    "A007": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1266
+    },
+    "A008": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 1267
+    },
+    "A011": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the rider is near the drawn prop",
+      "line": 1270
+    },
+    "A022": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the rider is near the drawn prop",
+      "line": 1281
+    },
+    "A024": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the rider is near the drawn prop",
+      "line": 1283
+    },
+    "A028": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the rider is near the drawn prop",
+      "line": 1287
+    },
+    "A054": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from ring lock to the boss's death, or the ring's fall without one",
+      "line": 1313
+    },
+    "A063": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a bed of a screen ends when another screen stands",
+      "line": 1322
+    },
+    "A064": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a bed of a screen ends when another screen stands",
+      "line": 1323
+    },
+    "A065": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a bed of a screen ends when another screen stands",
+      "line": 1324
+    },
+    "B038": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone, or the loop that takes its place starts",
+      "line": 350,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 628,
+          "row": "B045"
+        }
+      ],
+      "whereLines": [
+        8
+      ]
+    },
+    "B045": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body of the moment is gone",
+      "line": 357
+    },
+    "B110": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 422
+    },
+    "B137": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the cut at the lock of the attack's tell",
+      "line": 449,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 720,
+          "row": "B137"
+        }
+      ],
+      "whereLines": [
+        13
+      ]
+    },
+    "B180": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 492
+    },
+    "B234": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 546
+    },
+    "B235": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 547
+    },
+    "B238": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 550
+    },
+    "B265": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 577
+    },
+    "B310": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 622
+    },
+    "B314": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "line": 626,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 897,
+          "row": "B314"
+        }
+      ],
+      "whereLines": [
+        10
+      ]
+    },
+    "B331": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 643
+    },
+    "B354": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 666
+    },
+    "B358": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "line": 670,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 941,
+          "row": "B358"
+        }
+      ],
+      "whereLines": [
+        11
+      ]
+    },
+    "B368": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "line": 680,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 951,
+          "row": "B368"
+        }
+      ],
+      "whereLines": [
+        12
+      ]
+    },
+    "B384": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone, or the loop that takes its place starts",
+      "line": 696,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 974,
+          "row": "B391"
+        }
+      ],
+      "whereLines": [
+        9
+      ]
+    },
+    "B391": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body of the moment is gone",
+      "line": 703
+    },
+    "B401": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 713
+    },
+    "B415": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 727
+    },
+    "B443": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the attack's own end",
+      "line": 755
+    },
+    "B455": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 767
+    },
+    "B548": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 854
+    },
+    "B584": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the attack's own end",
+      "line": 886
+    },
+    "B603": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the attack's own end",
+      "line": 905
+    },
+    "B640": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 942
+    },
+    "B670": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the attack's own end",
+      "line": 972
+    },
+    "D061": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: for as long as the lord lives",
+      "line": 1069
+    },
+    "E027": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the form is gone",
+      "line": 153
+    },
+    "E029": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 155
+    },
+    "E030": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 156
+    },
+    "E032": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "line": 158
+    },
+    "E033": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last body of the kind is gone",
+      "line": 159
+    },
+    "E096": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the attack's own end",
+      "line": 222
+    },
+    "E097": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "line": 223
+    },
+    "E098": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "line": 224
+    },
+    "E099": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the body under the ground comes up",
+      "line": 225
+    },
+    "M001": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: it stops when input stops",
+      "line": 2
+    },
+    "M002": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: it stops when input stops",
+      "line": 3
+    },
+    "M003": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: it stops when input stops",
+      "line": 4
+    },
+    "M010": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from the level's start to its end",
+      "line": 11
+    },
+    "R017": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while a gold figure is counting",
+      "line": 1244
+    },
+    "S001": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1325
+    },
+    "S002": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1326
+    },
+    "S003": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1327
+    },
+    "S004": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1328
+    },
+    "S005": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1329
+    },
+    "S006": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1330
+    },
+    "S007": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1331
+    },
+    "S008": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the land's music gives way at ring lock and ends with the run; a start that brings the land's music back: it names no end of its own",
+      "line": 1332
+    },
+    "S018": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from ring lock to the boss's death, or the ring's fall without one",
+      "line": 1342
+    },
+    "S020": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from ring lock to the last hit on the lord",
+      "line": 1344
+    },
+    "S021": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: from ring lock to the last hit on the lord",
+      "line": 1345
+    },
+    "S024": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1348
+    },
+    "S026": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1350
+    },
+    "S027": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1351
+    },
+    "S028": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1352
+    },
+    "S029": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1353
+    },
+    "S033": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: a piece of music ends at every screen where another piece starts",
+      "line": 1357
+    },
+    "W008": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: all the time the weapon is carried",
+      "line": 31
+    },
+    "W022": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the weapon's beat that ends its loop",
+      "line": 45,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 297,
+          "row": "W023"
+        }
+      ],
+      "whereLines": [
+        14
+      ]
+    },
+    "W043": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: all the time the weapon is carried",
+      "line": 66
+    },
+    "W047": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: all the time the weapon is carried",
+      "line": 70
+    },
+    "W051": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the weapon's beat that ends its loop",
+      "line": 74,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 326,
+          "row": "W052"
+        }
+      ],
+      "whereLines": [
+        15
+      ]
+    },
+    "W058": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the last of the weapon's things is gone",
+      "line": 81,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 332,
+          "row": "W058"
+        }
+      ],
+      "whereLines": [
+        16
+      ]
+    },
+    "X007": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the mount travels",
+      "line": 109,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 365,
+          "row": "X007"
+        }
+      ],
+      "whereLines": [
+        17
+      ]
+    },
+    "X008": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the mount travels",
+      "line": 110,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 366,
+          "row": "X008"
+        }
+      ],
+      "whereLines": [
+        18
+      ]
+    },
+    "X009": {
+      "field": "loop",
+      "file": "game-plan/sound/cues.tsv",
+      "how": "the loop's starts (the sound triggers), each answered by its end: while the mount travels",
+      "line": 111,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 367,
+          "row": "X009"
+        }
+      ],
+      "whereLines": [
+        19
+      ]
+    }
+  },
+  "plan": "game-plan/SOUND.md",
+  "where": "pipeline/sound-ends.where.tsv"
+}
