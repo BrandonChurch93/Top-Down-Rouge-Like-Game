@@ -3,6 +3,27 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LAND RULE Shatter Shards 2 (LA5), branch agent/landrule-shards, Dec 3, 2026, 10:21 AM MT
+
+THE CURE (the lead's mail of 10:18 AM MT: the pre-flight of t32's list met one conflict, this file, between
+Shatter Shards 1 e33719ae and my own 77fbac7f). I had said below that the two would merge with no conflict:
+that was UNMEASURED and wrong (both sides lay a block at the same place of the file). Now MEASURED: agent/lords
+77fbac7f is merged into this branch (a merge, no rebase); the one conflict was this file, kept as it stood on
+e33719ae (both sections: Shatter Shards 1 and Rev 17 and all below). The merge brings the lords' own files
+of 77fbac7f (src/sim/boss/lords/beats.ts, frame.ts and three tests of tests/sim/boss/lords) and nothing else.
+
+ALSO (the lead's word on QUESTION 1: the PICK stands, a stop is not a cancel; "One test that a cancelled
+Cut-in (a stun, a kill) lays none"): the test of a Stalker gone in its strike is now four cases, killed or
+removed, in its tell or in its strike: no shards. A stun is no cancel in the module: STATED of the contract
+(types.ts, Enemy.stunUntil: "It neither moves nor attacks before this tick"); the rush goes on at its end,
+and no test of mine holds a stun.
+
+MEASURED on this rev's tree: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/enemies
+tests/sim/boss/lords tests/engine-math.test.ts tests/no-clock.test.ts`: 114 files passed, 1,647 tests
+passed, 0 failed. The whole `npm test` was not run again. The one red of the whole run below
+(tests/ui/carry.test.ts) is the partial clone's, STATED by the lead (the test asks the server for each
+layout file alone; MEASURED by the lead on t30).
+
 ## LAND RULE Shatter Shards 1 (LA5), branch agent/landrule-shards, Dec 3, 2026, 10:03 AM MT
 
 THE ORDER: the lead's mail of 9:26 AM MT (LA5 Shatter Shards and LA4 Sand Ridges are L1's, "a file of your own

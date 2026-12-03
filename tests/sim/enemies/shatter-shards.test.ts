@@ -570,14 +570,20 @@ describe('Shatter Shards in the module: the three carriers\' attacks (l.572)', (
     expect(hypot(e.pos.x - from.x, e.pos.y - from.y)).toBeLessThan(card.reachL);
   });
 
-  it('a Cut-in that does not complete makes none: the Stalker gone in its strike', () => {
-    const bed = makeBed();
-    const e = stalker(bed, 'regular');
-    const card = bodyDef(bed.data, e.body, 'regular').cards[0]!;
-    until(bed, () => e.ai['st'] === 'strike');
-    bed.ctx.modules.enemies.remove(bed.state, bed.ctx, e.id, 'silent');
-    bed.step(bed.ctx.ticks(card.strikeS + card.recoveryS + m.tell));
-    expect(raysOf(bed)).toEqual([]);
+  it('a cancelled Cut-in makes none: the Stalker killed or gone in its tell or in its strike', () => {
+    for (const leave of ['kill', 'remove'] as const) {
+      for (const when of ['tell', 'strike'] as const) {
+        const bed = makeBed();
+        const e = stalker(bed, 'regular');
+        const card = bodyDef(bed.data, e.body, 'regular').cards[0]!;
+        until(bed, () => e.ai['st'] === when);
+        if (when === 'strike') bed.step();
+        if (leave === 'kill') bed.ctx.modules.enemies.kill(bed.state, bed.ctx, e.id, null);
+        else bed.ctx.modules.enemies.remove(bed.state, bed.ctx, e.id, 'silent');
+        bed.step(bed.ctx.ticks(card.tellS + card.strikeS + card.recoveryS + m.tell));
+        expect(raysOf(bed), `${leave} in the ${when}`).toEqual([]);
+      }
+    }
   });
 
   for (const [form, heading] of [['regular', BOLT], ['elite', FAN]] as const) {
