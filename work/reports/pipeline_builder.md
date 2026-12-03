@@ -9,7 +9,7 @@ Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and on
 ### What it holds
 
 1. The ends of a giant's two inherited rushes, by name, and the two near ends changed by addendum 010 (the lead's order of 7:50 AM MT; kit/addenda/010-a-giant-against-its-body.md, rule 3).
-   - MEASURED before building, on DV20 08bb3421: the data held the two near ends only as the cards' words (`enemy-cards.json`, field When of `Giant Cut-in, inherited giant Pack Flanker move` and of `Giant Ram, inherited giant Telegraphed Charger move`); no setting and no view held 1.05 or 1.65 by a name. Said so to J and the lead in one line at 7:55 AM MT.
+   - MEASURED before building, on DV20 08bb3421: the data held the two near ends only as the cards' words (`enemy-cards.json`, field When of `Giant Cut-in, inherited giant Pack Flanker move` and of `Giant Ram, inherited giant Telegraphed Charger move`); no setting and no view held 1.05 or 1.65 by a name. Said so to J and the lead in one line, after the lead's mail of 7:50 and before 7:57 AM MT (the clock was not read at the sending).
    - Now four values of the prose (`views.prose`, read with `proseNumber(name)`), by rows 116 and 117 of pipeline/views.where.tsv, each a pattern of the plan's own words with `<n>` where a number stands:
      - `giant_cut_in_from_L`: plan 1.05, data 0 (overridden); `giant_cut_in_to_L` = 2.4. game-plan/ENEMIES-behaviours.md l.152, words "Try from <n> to <n> L on a clear flank with a safe route".
      - `giant_ram_from_L`: plan 1.65, data 0 (overridden); `giant_ram_to_L` = 4.5. l.227, words "from <n> to <n> L with a passable straight path and safe route".
