@@ -1,0 +1,112 @@
+// The frame of the enemies' second hand (Phase 2, wave 0; work/PHASE-2-MAP.md, 3.1, rows D1 and D2): what a
+// file of cards outside index.ts gives the enemies' module, and what the module gives it back. Types only:
+// no number of the game and no rule stands here. A hand keeps the cards of some bodies (the sixteen named
+// elites in ./elites/, a behaviour's own file beside this one); the module keeps the body: its place, its
+// motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
+// the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
+// rng and math, and nothing else of this folder: never index.ts.
+import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
+
+/** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
+export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
+
+/** What a hand answers for one body on one tick. */
+export type HandSays = 'busy' | 'free';
+
+/**
+ * The words of the module's own machine, kept in `enemy.ai.st`. A hand that plays a card writes them, so
+ * that the guard, the push share and the crowd read the body as they read every other: `tell` from the
+ * tell's first tick, `strike` while the strike lasts, `recover` through the recovery, `move` when it ends.
+ */
+export type CardStage = 'move' | 'tell' | 'strike' | 'recover';
+
+/**
+ * The keys of `enemy.ai` a hand writes beside its own bag: the stage, the tick it ends, the locked bearing
+ * (dx, dy), the facing (fx, fy: a unit vector, still from the tell on unless the card says it turns) and
+ * `hz`, the id of the first hazard of the attack under way or -1. The module shifts `until` and the hazard
+ * of `hz` by a tick on a tick the body is frozen or stunned, and calls `hold` for the rest.
+ */
+export interface CardKeys {
+  st: CardStage;
+  until: Tick;
+  dx: number;
+  dy: number;
+  fx: number;
+  fy: number;
+  hz: number;
+}
+
+/** The pose of a guard a card names for this tick; the module reads it in enemies.damage. */
+export type GuardPose = 'up' | 'down';
+
+/** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
+/** A Small Child of a body (ENEMIES-behaviours.md l.343): its health class and the id of the parent it broke from. */
+export interface SmallChild { hpClass: string; of: number }
+
+export interface Host {
+  /**
+   * The arrival grace is over, the body is on screen and, for an elite, the land's WarningBudget has a place.
+   * A regular's own cap ("at most two ...") is its card's and its hand's to count.
+   */
+  mayStart(e: Enemy): boolean;
+  /** How far the body goes on this tick at a gait, in L: the gait's speed times what slows the body. */
+  stride(e: Enemy, gait: Gait): number;
+  /** The damage of a class on this level, before armour: what every hazard carries in `raw`. */
+  raw(cls: DamageClass): number;
+  /**
+   * Move the body by (dx, dy) L on this tick under the solids' rule (a charge, a march). It gives back the
+   * share of the way it went, 1 when nothing stood in it: a hand never writes `pos` across a solid itself.
+   */
+  step(e: Enemy, dx: number, dy: number): number;
+  /**
+   * The share of the way (dx, dy) the body could go from where it stands before a solid or a ring's wall
+   * stops it, 1 when the way is clear. It moves nothing: a card asks it of a lane before it commits.
+   */
+  way(e: Enemy, dx: number, dy: number): number;
+  /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
+  link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
+  /** End every link `by` holds; with `targets`, its links to those bodies alone (a body that leaves a zone). */
+  unlink(by: Enemy, targets?: readonly Enemy[]): void;
+  /**
+   * Put a child of `parent` on the field; null when the cap is full or the place is not legal. The parent is
+   * null when it is dead and gone by the birth (a Splitter's brood rises after its tell). With `small` the
+   * child is a Small Child of the body (ENEMIES-behaviours.md l.343: the health class given, Walk, Graze on
+   * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
+   */
+  spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
+  /**
+   * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
+   * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
+   * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   */
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
+  perish(e: Enemy): void;
+  /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */
+  escape(e: Enemy): void;
+}
+
+/** A file of cards the module hands some of its bodies to. */
+export interface Hand {
+  /** True for a body whose cards this hand holds. */
+  plays(e: Enemy): boolean;
+  /**
+   * One tick of the body's cards, called in the module's `think` in place of its own choice of a card.
+   * `busy`: an attack is under way and the module does not steer the body. `free`: the module moves it.
+   */
+  think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays;
+  /** A tick the body is frozen or stunned: shift every clock of the hand's own and its other hazards by one. */
+  hold(state: State, ctx: Ctx, e: Enemy): void;
+  /** The body is killed, removed or withdrawn: spend its hazards and links, keep what is left of each cooldown. */
+  leave(state: State, ctx: Ctx, e: Enemy): void;
+  /**
+   * Once a tick, before any body thinks: what lives apart from a body (a shot in flight, a pool, a brood
+   * that rises where its parent fell). A hand that keeps no such thing has none.
+   */
+  tick?(state: State, ctx: Ctx, host: Host): void;
+  /**
+   * The body was killed (a kill, never a removal), called before `leave`: the cards a death plays (a Split,
+   * a Dead Fuse). `weapon` is the kill's, null when no weapon of the rider dealt it.
+   */
+  died?(state: State, ctx: Ctx, e: Enemy, host: Host, weapon: DataId | null): void;
+}
