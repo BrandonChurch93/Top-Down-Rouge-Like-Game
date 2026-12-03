@@ -500,10 +500,13 @@ function throughBodies(state: State, ctx: Ctx): readonly Enemy[] {
     if (dSq > reach * reach) {
       // The rim of a solid body (the manager's mail BUILD-22, point 1: "solid again by l.250, inside as at
       // its rim"): of a step that would end inside it, the part at its middle is taken to the rim and no
-      // farther; the part along the flank is whole. MEASURED before it, Dec 3, 2026: a shove ends him on the
-      // rim to the machine's last digit, to either side of it; from the far side his next step at the body's
-      // middle was taken whole, a step deep into the body, the shove took two ticks to put him out again,
-      // and he rocked at the rim for as long as he steered so.
+      // farther; the part along the flank is whole.
+      // PICK (game-plan/BALANCE-feel.md l.250, "solid-slide (tangent slide at full tangent speed, zero hard
+      // pin)", and the ruling name no step that begins outside the rim and ends inside it): that step ends
+      // on the rim. MEASURED before it, Dec 3, 2026: a shove ends him on the rim to the machine's last
+      // digit, to either side of it; from the far side his next step at the body's middle was taken whole,
+      // a step deep into the body, the shove took two ticks to put him out again, and he rocked at the rim
+      // for as long as he steered so. To undo: `continue` here for every body, as before the ruling.
       if (!SOLID_INSIDE || stand !== 'solid') continue;
       const d = Math.sqrt(dSq);
       const inward = (vx * nx + vy * ny) / d;
@@ -569,10 +572,13 @@ const NO_BODIES: readonly Enemy[] = [];
  * walls or solids that the body stands over. There his own step is taken whole (the manager's mail BUILD-22,
  * Dec 3, 2026, 3:39 AM MT, point 1: "where the shove moves nothing because neither side is free ... his step
  * is taken whole (zero hard pin)"): he rides through the body, and past its middle the shove has a free side
- * again. On that tick the body's shove is not laid on his step (move): it could bring him nowhere but back
- * into the corner, against the step the ruling gives him whole, and at less than the soft pace's speed he
- * would stand. A knight who does not ride at the body's middle is shoved as before, and stands in the corner
- * as before. On the rim the shove has nothing to move and the slide is the plan's (BALANCE-feel.md l.250).
+ * again. A knight who does not ride at the body's middle is shoved as before, and stands in the corner as
+ * before. On the rim the shove has nothing to move and the slide is the plan's (BALANCE-feel.md l.250).
+ * PICK (the ruling gives him his step whole and does not say what the body's shove does on that tick;
+ * game-plan/BALANCE-feel.md l.250, "zero hard pin"): on that tick that body's shove is not laid on his step
+ * (move). It could bring him nowhere but back into the corner, against the step the ruling gives him, and
+ * at a tilt whose speed is under the soft pace he would stand: a hard pin. To undo: no body in the list
+ * that throughBodies returns.
  * Read with his velocity as the steering made it; standingWay leaves the state as it was, to the bit.
  */
 function shutIn(state: State, ctx: Ctx, body: Enemy, reach: number, dSq: number): boolean {
