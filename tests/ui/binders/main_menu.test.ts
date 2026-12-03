@@ -22,8 +22,8 @@ const NONE = [].length;
 const doorOn = (elements: LayoutElement[], door: Door): LayoutElement | undefined => [...each(elements)].find((el) => el.text_key === doorKey(door));
 const lineOn = (elements: LayoutElement[]): LayoutElement => [...each(elements)].find((el) => el.text_key === 'menu.main.land_line')!;
 const holds = (elements: LayoutElement[], key: string): boolean => [...each(elements)].some((el) => el.text_key === key);
-/** Two presentations owed, the older first. */
-const OWED: Pending[] = [{ owed: [].length }, { owed: EARNED.length }];
+/** Two presentations owed, the older first: each points to its settled run and holds nothing else unseen. */
+const OWED: Pending[] = EARNED.map((run_id) => ({ run_id, mount: '', land: '', ending: false }));
 /** The view a composed moment shows, read off its file. */
 function viewOn(elements: LayoutElement[]): MainView {
   const line = lineOn(elements).vars!;
