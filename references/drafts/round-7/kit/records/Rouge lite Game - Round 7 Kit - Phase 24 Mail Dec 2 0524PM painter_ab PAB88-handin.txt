@@ -1,0 +1,47 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:24 PM MST" (the reminder that came with it); saved by root, clock read 5:24:57 PM MT, Wed Dec 2 2026]
+PAB88, a. to d. Mailed 5:24 PM MT, Wed Dec 2. The test ran 5:23:19 to 5:23:29 PM MT on git 2.53.0, on made-up repos under /dev/shm/pab88/d/. No real remote was used and game/ was not entered.
+
+All twelve MEASURED lines in TEST-GITLAND8.md pass, each a RESULT line of the raw log:
+- The fetch brings 0 blobs, and the config file is byte-equal after it and again at the end.
+- The fast-forward writes the plain paths only: 4 files, 25 B.
+- 4 skipped entries carry S (skip-worktree), and git status gives 0 lines.
+- The stale skipped file is removed.
+- An edited skipped file stops the run (exit 5) with the working tree, index and HEAD unchanged.
+- --dry and the floor write nothing.
+- A stop midway is finished by the next run.
+- The commit's ls-tree -r differs from the origin head's by mine1.txt alone.
+- The push is plain and accepted; origin has receive.denyNonFastForwards=true.
+- Origin refused the push when it moved in between ("incorrect old value provided"), and the second run landed.
+- A run with nothing to do is level.
+
+Two changes beyond your wording in a. The test showed both were needed; judge them:
+- MINE in gitff7 names all four of your folders, not two. With two, the run after a refused push ended at exit 7, because your staged file under round-7/kit counted as outside (MEASURED, first-draft log). MINE is also the stop list for incoming paths.
+- When HEAD is ahead only by single-parent commits touching only your four folders, gitff7 moves HEAD back to the merge base, keeping the index and files, and only after every check has passed. Otherwise gitff6's "diverged" STOP blocks the second run (MEASURED, first-draft log).
+
+Also:
+- gitland7's fallback fetch, which read the dead address as GitHub, is gone; a failed blob-free fetch STOPs with exit 8.
+- gitland8 takes GAME= and GITFF=, and gitff7 takes GITFF_GH=. The defaults are game/, r6/tools/gitff7.py and GitHub.
+- gitland8's floors still read df "."; gitff7 reads free space on /.
+- Bytes of blobs the store lacks are UNKNOWN until fetched, so --dry prints the bytes held plus a count of blobs not held.
+
+UNKNOWN: GitHub's own behaviour (its filter and want settings are STATED); the "fetch first" refusal; a real full disk; scale (22,188 entries, about 31,000 paths); exec bits and symlinks; ONLY= and DRYRUN=1 (not run); stage8.py (not run; the diff is the FLOOR_MIB line alone).
+
+Files in r6/marks/out/pab88/ (bytes, SHA-256):
+- gitff7.py: 10,787 B, 1a29fc767da325660c60c08120ea55e83d16b4a2bd14f422d84f1f6699023d4a
+- gitland8.sh: 7,152 B, b54a77a9bb3d70c460fe534b2b2a86f0182624f01f1453a2848422f92f9ba8cd
+- stage8.py: 8,896 B, 842b290973ab7ce6aa39275c9bf79abed71041c64685a0337b9994dbd900df1a
+- TEST-GITLAND8.md: 7,377 B, 9d678cc35eb83ad1f8b84742b0a95b93e3cc42082f8a321a212af937b8566572
+- test88d.sh: 9,163 B, 38ef4bec73c07686f1ffe699eb6d45ba5eb4a7353a66975ad499182bf74463c8
+- TEST-GITLAND8.log: 7,397 B, 975092165698f205dd4b07c63d88423cb20c438c9845ca4fda86e72657767c99
+- SHA256SUMS: 1,373 B, 4832928f2d1d818bb118629096704257495f41c25d1b0f82a3ef4e002f4f7c18
+
+Seven earlier drafts, logs and scripts are kept under _NOT-PROVED names, all listed in SHA256SUMS. The folder holds 120,586 B. The test dirs under /dev/shm/pab88 are kept, 445,120 B.
+
+Free bytes, start / end:
+- /: 1,347,186,688 / 1,347,018,752 B
+- /dev/shm: 159,744,000 / 155,992,064 B
+
+Nothing was copied into r6/tools/.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

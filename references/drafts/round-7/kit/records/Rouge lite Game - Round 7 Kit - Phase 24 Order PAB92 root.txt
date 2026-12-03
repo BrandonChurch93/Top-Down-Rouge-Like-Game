@@ -1,0 +1,20 @@
+PAB92 | root to painter_ab | Written 8:38:43 PM MT, Wed Dec 2 2026
+
+Your PAB91 jobs 1 and 3 are in and read. Job 2 is closed: root settled it itself, and you do not take it up again or write about it. Brandon has picked the PACKS door icon since: his words in the reference chat, stamped 7:00 PM MT, Dec 2, are 'Take B'. Rougelite manager set how it lands, in r6/pp/in/mail_pp_dec2_1935.txt (3,254 B). Read that mail whole; its points 3 and 4 are the test of part B below.
+
+PAB92, one job: plan R28C for landing 28, DRYRUN only, under r6/marks/out/pab92/land_r28c/. One plan with two parts, the way your STAGE-PLAN-R25.md carried parts and records together. R28B stays on disk as it is.
+
+PART A, the records. As R28B, by the same maker, with r6/state/R28-LEAVE-OUT.txt as it reads now (3,798 B, 72 lines, sha256 9eed55aa4ddf94c47935353b2ef3d4579274b29f27457b853c190f78fb1a9f7b; root added lines at 8:34 PM MT) and main read fresh. Say which R28B rows drop and which rows are new.
+
+PART B, one redraw piece. His words: "one redraw landing, as the twenty pieces of part icon were landed."
+- The picture: references/kit/parts/redraw/icon.packs.png, from r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/Rouge lite Game - Round 7 Kit Icon Packs Take B Tied Bundle Cut - 135x132.png (33,688 B, sha256 56e941b9fa4dff2210b2926278dc76916be21ef1563bbb3c67659e940059f1b0), byte for byte.
+- Its rows, in his words: part icon, piece packs, under redraw_parts in kit_parts_measured.json and in kit_parts_status.json, the same rows in the two .tsv files, and a new revision in references/kit/parts/README.md, which is Revision 21. Status: not judged. For the build's review tool "it needs slice_kind fixed and filed_size written as 135x132, as the other icons' rows have them."
+- "It adds the picture and its records." Take as the model the landing that brought the twenty icon pieces, and say which it was. The revision says that Brandon's two words pick the icon and approve no picture, that the piece is not judged, and where the cut comes from.
+- "It changes those five index files of references/kit/parts/ and no other file on main. It deletes nothing." Read the five from main fresh and show, file by file, that nothing but this piece differs: lines added, lines changed, lines removed.
+- Nothing else of main is in the plan: not references/kit/kit_parts.json, not references/kit/KIT-PARTS.md, nothing under kit/, config/, src/, tests/, tools/, pipeline/, work/, game-plan/, research/ or references/approved/.
+- Controls as in R25: plans the tool must refuse, each run by you in DRYRUN with the tool's own exit code shown.
+
+You do not enter game/; main is read through the GitHub API as before. Links under r6/kit/out/ are root's to make, as in R28B: list them. The commit message's base line stays open and the trailer stands once, as its last line.
+
+Mail by 9:10 PM MT, Wed Dec 2: every file's bytes and SHA-256, rows by kind, the three counts for each of the five index files, the new README section's line numbers, the two DRYRUN lines for root, and anything that could not be done as written, with the reason. If part B cannot be done as written, say so at once and hand in part A alone. Keep MEASURED, STATED and UNKNOWN apart. Root's working picks; not Brandon's rule, not an approval.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 8:38:44 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3282 characters]

@@ -1879,7 +1879,7 @@
    }
   }
  },
- "revision": "20 (PAB79, prepared for root, not landed). Revision 19 is kept, except: 18 pictures replaced at their own paths by the cutter's Edge Take A of KBA-REDRAW-63 (landing 25, Edge Mend 1, edge mend only: 22 outside lines cleared to (0, 0, 0, 0); nothing painted; 14 under parts/, 4 under parts/redraw/); each row carries the new sha256, bytes and one line of words; take, bin and measured_on_sha256 unchanged. Two stopped takes (redraw/banner.red.banner.png top, redraw/panel.parchment.ornament.corner.png left) do not land.",
+ "revision": "21 (PAB92, prepared for root, not landed). Revision 20 is kept, except: one redraw piece added beside the others, redraw/icon.packs.png (part icon, piece packs, ASK6A take B, the fitted cut byte for byte, not judged); no other row changes.",
  "redraw_parts": {
   "card.frame.default": {
    "frame": {
@@ -3453,6 +3453,24 @@
     "source": "r6/kit/redraw/inbox/x_kba_RI.23_t1_cut/icon.portcullis.png",
     "landing": 3,
     "ledger": "r6/kit/redraw/LEDGER-P3-ICONS.tsv line 49 (sha256 d5ae61b4cf52e96d24784b68e3474893af374db2dbabdbb144c4c7a2285fe443)",
+    "beside_revision_2_piece": null,
+    "blind_cards": null
+   },
+   "packs": {
+    "file": "redraw/icon.packs.png",
+    "sha256": "56e941b9fa4dff2210b2926278dc76916be21ef1563bbb3c67659e940059f1b0",
+    "bytes": 33688,
+    "width": 135,
+    "height": 132,
+    "take": "ASK6A take B",
+    "cutter": "knight_builder_a",
+    "slices_b1": "none: a fixed piece",
+    "slices_b1_evidence": "r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/Icon Packs cutter readings.tsv line 77 (sha256 d5a91b58fd9f6edecff98762bd4ff88cbfbc2a2fdc4458d577cf5f61f6944fb5)",
+    "status": "not judged",
+    "words": "a fixed piece, no run to read; Take B of ASK6A (the tied bundle), painted by look_developer_a and cut by knight_builder_a; picked as the PACKS door icon by Brandon's two words 'Take B' (7:00 PM MT, Dec 2), which pick the icon and approve no picture; not approved by Brandon.",
+    "source": "r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/Rouge lite Game - Round 7 Kit Icon Packs Take B Tied Bundle Cut - 135x132.png",
+    "landing": 28,
+    "ledger": "Rougelite manager's mail of 7:35 PM MT, Dec 2 (r6/pp/in/mail_pp_dec2_1935.txt, sha256 15d56d13ffd04e1adde04c7fdb5c8957115ca1eb5be17c7c0b309d551833fe6d), point 3",
     "beside_revision_2_piece": null,
     "blind_cards": null
    }

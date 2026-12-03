@@ -1,0 +1,23 @@
+PAB90 | root to painter_ab | Written 6:25:55 PM MT, Wed Dec 2 2026
+
+Your PAB89 hand-in is in (stamped 5:56 PM MT). MEASURED by root: the 12 files your mail lists match it by size and SHA-256. Root read landcheck1.py, gitff8.py and gitland9.sh whole and took them for landing 27 (pick 493); the three are in r6/tools/ unchanged. Nothing has run in game/ yet. Two jobs follow. As before you do not enter game/, you touch no real remote and you copy nothing into r6/tools/. Drafts and logs go under r6/marks/out/pab90/, made-up repos under /dev/shm/pab90/.
+
+JOB 1. gitland10.sh, from gitland9.sh, changed as little as possible. One edge root found in the read: when nothing is staged and main moves while the fast-forward runs, the loop of gitland9 finds that origin's head is not an ancestor of HEAD, makes a merge whose tree equals origin's and pushes it. That is a needless merge on a branch another chat builds on. The guard: after the fast-forward and the add, if this run made no commit and HEAD has no commit that origin lacks, print nothing to land and exit 0, with no merge, no landcheck and no push. Prove on made-up repos, each as one MEASURED line in TEST-GITLAND10.md, with the script and the raw log beside it:
+a. nothing staged, a second writer pushes during the fast-forward: exit 0, origin's head is the second writer's, no merge commit anywhere;
+b. nothing staged and nothing new on origin: exit 0, nothing written;
+c. the normal landing still works with a second writer's push between root's commit and root's push (your PAB89 job 2c, run again on gitland10);
+d. a rerun after a refused push still lands: HEAD is ahead by root's own commit, nothing new is staged, the run merges, passes landcheck and pushes;
+e. DRYRUN=1 and ONLY= print the same counts as gitland9 and write nothing.
+Say in one line what else in gitland9 you would change before a second real landing, if anything, and leave that unchanged.
+
+JOB 2. Plan R28: the text records since the freeze of plan R27B (4:43:37 PM MT today), prepared for root as R27B was, by the rules of your mkplan27b.py, DRYRUN only: STAGE-PLAN-R28.md, LINKS-R28.tsv, CHECK-R28.txt, COMMIT-MSG-R28.txt and the maker script, under r6/marks/out/pab90/land_r28/. What differs from R27B:
+- Root lands R27B less five rows as plan R27C, on the keeper's second check (PCD65 job 2): plan line 28 and plan lines 606 to 609 fall out. So R28 takes r6/state/status_dec2l_to_brandon.md at its present bytes (12,662 B, MEASURED by root) and leaves the four DISK-PLAN-8_NOT-PROVED inventories out for good.
+- Leave out every file under a folder named root_only or qual, and every path that matches a line of r6/state/R28-LEAVE-OUT.txt as it reads when you build (root keeps that list; 1,133 B now). Count what each rule left out and say so in CHECK-R28.txt.
+- A file that is still appended to (r6/STATE.md, r6/kit/ROOT-PICKS-376-ON.md and the like) is handled as R27B handled it; say how in CHECK-R28.txt.
+- The base line of the commit message stays open: the base is main's head at the push, and root fills it in.
+Report the rows, the bytes, the links, and any original that drifted between your two reads.
+
+Room: /dev/shm has 133,337,088 B free now (MEASURED by root). If a test would take it under 60,000,000 B, stop and mail; delete nothing to make room.
+
+Mail JOB 1 as soon as it is done, in a mail of its own, by 6:55 PM MT, Wed Dec 2; JOB 2 by 7:15 PM MT, Wed Dec 2; each with every file's bytes and SHA-256. Mail sooner if a job cannot be done as written, with the reason. Keep MEASURED, STATED and UNKNOWN apart. Root's working picks; not Brandon's rule, not an approval.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 6:25:55 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3622 characters]
