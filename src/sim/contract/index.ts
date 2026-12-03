@@ -13,6 +13,7 @@ export * from './hash';
 export * from './state';
 export * from './solids';
 export * from './ground';
+export * from './hits';
 export * from './ctx';
 export * from './stubs';
 export * from './fixture';

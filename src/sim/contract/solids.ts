@@ -34,8 +34,8 @@ export function solidCircle(x: number, y: number, r: number): SolidShape {
 }
 
 /**
- * A capsule solid's shape from the plan's two sizes (l.321, "2.60 L long x 1.00 L deep").
- * PICK (l.321 gives a capsule by its length and its depth and does not say whether the round ends lie
+ * A capsule solid's shape from the plan's two sizes (l.318, "2.60 L long x 1.00 L deep").
+ * PICK (l.318 gives a capsule by its length and its depth and does not say whether the round ends lie
  * inside the length): `length` is the whole length, the round ends included, so the spine's half-length is
  * (length - depth) / 2 and the radius depth / 2. To undo: change this one function.
  * `angle` is the spine's direction in radians, atan2(y, x) on the state's ground.

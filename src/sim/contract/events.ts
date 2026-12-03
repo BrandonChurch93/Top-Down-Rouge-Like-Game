@@ -14,8 +14,11 @@ export type SimEventBody =
    * boss owns; one for each hit that lands (none for a hit on a gone or untargetable body); the weapons never.
    * Contract 2: `smite` is true when Smite acted on this hit (EnemyHit.smite as the weapons gave it), so the
    * scene can give it a number of its own (GAME-PLAN-settings.md l.38); absent when it did not.
+   * `guarded` is true for a hit a frontal guard halved (hitGuarded, hits.ts): the scene shows a shield spark
+   * and no flinch of the body (ENEMIES-behaviours.md l.163); `amount` is what landed after the guard. Absent
+   * for every other hit.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean }
+  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field

@@ -589,7 +589,7 @@ export interface Prop {
 }
 
 /**
- * Contract 2: the three footprint classes of a solid prop (game-plan/BALANCE-feel.md l.316 to l.321). A
+ * Contract 2: the three footprint classes of a solid prop (game-plan/BALANCE-feel.md l.316 to l.318). A
  * ground decal is no solid and is never in the list.
  */
 export type SolidClass = 'small' | 'medium' | 'long';

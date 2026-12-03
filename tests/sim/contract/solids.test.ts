@@ -20,7 +20,7 @@ const MEDIUM = settingNumber('prop_medium_radius_L');
 const BODY = settingNumber('rider_body_radius_L');
 const GAP = settingNumber('prop_min_gap_L');
 
-/** The Long solid's two sizes, from the plan's table of the footprint classes (BALANCE-feel.md l.321). */
+/** The Long solid's two sizes, from the plan's table of the footprint classes (BALANCE-feel.md l.318). */
 function longSizes(): { length: number; depth: number } {
   const table = planTable('BALANCE-feel').tables.find((t) => t.header.includes('Prop class') && t.header.includes('Collision shape'));
   if (!table) throw new Error('the plan holds no table of the prop classes');

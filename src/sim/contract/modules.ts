@@ -63,6 +63,16 @@ export interface RiderHitResult {
   waived: boolean;
 }
 
+/**
+ * Contract 2: what a hit is to a frontal guard (game-plan/ENEMIES-behaviours.md l.163: "eligible direct
+ * frontal damage"; "area hits ... bypass guard").
+ *  - `direct`: a cut, a thrust, a shot or a body of a weapon that strikes the foe itself.
+ *  - `area`: a hit of the weapon kinds burst and field (BALANCE-weapons.md l.48 to l.58), the burst or field
+ *    part of a weapon of two kinds, a keg's blast.
+ *  - `status`: a tick of a status (Bleed, Burn, Rot and the like).
+ */
+export type HitKind = 'direct' | 'area' | 'status';
+
 /** A hit of a weapon on an enemy. */
 export interface EnemyHit {
   enemyId: number;
@@ -78,6 +88,28 @@ export interface EnemyHit {
    * a hit that the row marks on a body Smite does not act on is no Smite hit and carries no flag.
    */
   smite?: boolean;
+  /**
+   * Contract 2: the place this hit comes from, on the state's ground (l.163: "the attack origin or incoming
+   * projectile"). For a body of a weapon that flies or turns on its own (an arrow, a hatchet, a falcon, the
+   * Flail's ball): that body's place at the hit. For a cut or a thrust made from the knight: the knight's
+   * place. Absent for a strike with no place on the ground (a bolt from the sky, a curse). Whoever lands the
+   * hit reads it only through hitOrigin and hitGuarded (hits.ts). The same place is the one a push of this
+   * hit comes from (enemies.pushShare, its `from`).
+   */
+  from?: Vec;
+  /**
+   * Contract 2: the hit's kind. Absent on a hit made before contract 2: such a hit is read as it was, a
+   * direct hit from where the knight stands (hits.ts), so no run moves until its sender fills it. A sender
+   * that fills `from` or `pierces` fills `kind` too.
+   */
+  kind?: HitKind;
+  /**
+   * Contract 2: true when the weapon's pierce count at this hit is 1 or more, or all (l.163: "weapons
+   * flagged as piercing bypass guard"), whatever gave it. Absent when it does not pierce.
+   * PICK (the lead's, Dec 2, 2026, 10:47 PM MT; the manager's Part 1 point 1 leaves it to the build): a pierce
+   * that a relic adds counts.
+   */
+  pierces?: boolean;
 }
 
 export interface EnemyHitResult {
@@ -220,7 +252,10 @@ export interface FieldModule {
    * Contract 2 (B's frame), for whoever puts a thing on the ground (a chest's drop, an event's place, a
    * spawn, the field's own breakables and pickups): the place nearest to `pos` where a circle of `radius`
    * lies clear of every solid by the field's pad; `pos` itself (a new point, equal) when it is clear. Pure.
-   * The pad is the field's (the plan's l.324 names none).
+   * `radius` is the body's own radius, whatever its size (a giant's and a boss's body is wider than an
+   * elite's, a lord's wider still: BALANCE-feel.md l.495 to l.501), or the thing's own for a chest or a mark;
+   * the caller adds nothing to it. The pad is the field's (the plan's l.324 names none) and is added to the
+   * radius inside, so that no body is born in a solid or against one (ENEMIES-behaviours.md l.29).
    */
   freePlace?(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
 }
@@ -297,8 +332,12 @@ export interface EnemiesModule {
    * PICK (BALANCE-build.md l.102): optional as every call added after the first contract, with ctx as every
    * call of a module has it, and the stub holds none (a share is a number of the game: no stub invents one);
    * a caller that finds none keeps its own reading.
+   * Contract 2: `from` is the place the push comes from (the hit's EnemyHit.from, the knight's place for a
+   * cut), for the cards that split the share by side (ENEMIES-elites.md l.46 and l.244: the guarded push from
+   * the front, the recovery's from the flank or the rear). Optional: a caller that hands none is read as
+   * before, and no card of Phase 1 reads it.
    */
-  pushShare?(state: State, ctx: Ctx, enemy: Enemy): number;
+  pushShare?(state: State, ctx: Ctx, enemy: Enemy, from?: Vec): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
