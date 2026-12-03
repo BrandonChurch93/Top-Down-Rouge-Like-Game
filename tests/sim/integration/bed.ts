@@ -7,6 +7,7 @@
 // the game.
 import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
+import { kitCard } from '../../../src/data';
 import {
   EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, killKind, resumeSim, stubModules,
   ticksOf,
@@ -370,6 +371,15 @@ export interface Facts {
     openTicks: number[]; rallyTicks: number[];
     /** In a fight: the most helpers standing at once, how many stood at each opening's start, and the rider's hits by attack and class. */
     mostHelpers: number; helpersAtOpen: number[]; hitsBy: Record<string, number>; takenBy: Record<string, number>;
+    /**
+     * In a fight: every mark the boss laid, as it first stood in the state: the hazard's id, the tick, the
+     * attack's name on its card, the tick it goes live, and, once that tick has run with the mark still
+     * standing at the call before it, how many helpers stood at that call (null for a mark that never came to
+     * its strike: the fight ended, or the loop began again at a revive).
+     */
+    marks: { id: number; tick: number; attack: string; liveAt: number; helpersBefore: number | null }[];
+    /** The bed's own bookkeeping for `marks`: the highest hazard id seen, and the boss's marks and the helpers at the last call. */
+    lastHazard: number; standing: number[]; helpersLast: number;
   };
   cards: { xp: number; levels: number; runLevel: number; hands: number; picks: number; skips: number; tools: number };
   chests: { dropped: number; opened: number; collected: number };
@@ -389,7 +399,7 @@ function newFacts(): Facts {
     director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
     enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0 },
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
-    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {} },
+    boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
     chests: { dropped: 0, opened: 0, collected: 0 },
     field: { pickups: {}, quarters: 0, gold: 0, banked: 0, lines: {}, gemsLeft: 0, coinsLeft: 0 },
@@ -494,6 +504,27 @@ function fightFacts(facts: Facts, events: readonly SimEvent[], state: State): vo
       bump(facts.boss.takenBy, key, e.taken);
     }
   }
+  // The boss's marks: a hazard of the boss's that the bed has not seen (the ids only rise).
+  let highest = facts.boss.lastHazard;
+  for (const h of state.hazards) {
+    if (h.owner !== 'boss' || h.id <= facts.boss.lastHazard) continue;
+    if (h.id > highest) highest = h.id;
+    facts.boss.marks.push({ id: h.id, tick: state.clock.tick, attack: h.attack, liveAt: h.liveAt, helpersBefore: null });
+  }
+  facts.boss.lastHazard = highest;
+  // A mark comes to its strike when the tick it goes live at has run and it stood at the call before.
+  for (const mark of facts.boss.marks) {
+    if (mark.helpersBefore === null && mark.liveAt === state.clock.tick && facts.boss.standing.includes(mark.id)) mark.helpersBefore = facts.boss.helpersLast;
+  }
+  facts.boss.standing = state.hazards.filter((h) => h.owner === 'boss').map((h) => h.id);
+  facts.boss.helpersLast = helpers;
+}
+
+/** The giant's cry in the first fight (card G1): the marks of that name laid before the fight's end. */
+export function criesOf(f: Facts): Facts['boss']['marks'] {
+  const end = f.boss.killTicks[0] ?? Infinity;
+  const cry = kitCard('G1').name;
+  return f.boss.marks.filter((m) => m.attack === cry && m.tick < end);
 }
 
 /** The lengths between the starts of the openings of the first fight, in seconds: a boss's loop as a rider meets it. */
@@ -516,7 +547,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  ${tag('director')}: spawned ${list(f.director.spawned)}; most bodies at once ${f.director.mostBodies}; elites arrived ${f.director.elitesArrived}; events ${f.director.events}`,
     `  ${tag('enemies')}: hazards made ${f.enemies.hazards}; killed ${f.enemies.killed}, helpers among them ${f.enemies.helpersKilled} (stats.kills ${f.enemies.kills}; enemyKilled without credit ${f.enemies.removed}); bodies left at the end ${f.enemies.leftAtEnd}`,
     `  ${tag('weapons')}: landed hits ${f.landed}, events enemyHit ${f.weapons.hits}, damage ${round(f.weapons.dealt)} by events; by stats: ${list(f.weapons.byWeapon)}; carried ${f.weapons.carried.join(' ') || 'none'}; relics ${f.weapons.relics.join(' ') || 'none'}; evolved ${f.weapons.evolved}, fused ${f.weapons.fused}`,
-    `  ${tag('boss')}: warnings ${f.boss.warnings}, field clearings ${f.boss.fieldCleared}, rings locked ${f.boss.ringsLocked}, openings ${f.boss.openings}, killed ${f.boss.killed}; fights began at ${f.boss.startTicks.join(', ') || 'none'}, ended at ${f.boss.killTicks.join(', ') || 'none'}${loops === null ? '' : `; the first fight: its first opening ${round((f.boss.openTicks[0]! - f.boss.startTicks[0]!) / SECOND)} s in, ${loops.count} loops between openings of ${round(loops.shortestS)} to ${round(loops.longestS)} s (mean ${round(loops.meanS)} s), helpers called at ${f.boss.rallyTicks.length} ticks`}${f.boss.startTicks.length === 0 ? '' : `; in the fights: most helpers at once ${f.boss.mostHelpers}, at each opening ${f.boss.helpersAtOpen.join(' ') || 'none'}; the rider hit by ${list(f.boss.hitsBy)}, health taken by ${list(f.boss.takenBy)}`}`,
+    `  ${tag('boss')}: warnings ${f.boss.warnings}, field clearings ${f.boss.fieldCleared}, rings locked ${f.boss.ringsLocked}, openings ${f.boss.openings}, killed ${f.boss.killed}; fights began at ${f.boss.startTicks.join(', ') || 'none'}, ended at ${f.boss.killTicks.join(', ') || 'none'}${loops === null ? '' : `; the first fight: its first opening ${round((f.boss.openTicks[0]! - f.boss.startTicks[0]!) / SECOND)} s in, ${loops.count} loops between openings of ${round(loops.shortestS)} to ${round(loops.longestS)} s (mean ${round(loops.meanS)} s), helpers called at ${f.boss.rallyTicks.length} ticks, the cry of card G1 laid ${criesOf(f).length} times and struck ${criesOf(f).filter((m) => m.helpersBefore !== null).length}`}${f.boss.startTicks.length === 0 ? '' : `; in the fights: most helpers at once ${f.boss.mostHelpers}, at each opening ${f.boss.helpersAtOpen.join(' ') || 'none'}; the rider hit by ${list(f.boss.hitsBy)}, health taken by ${list(f.boss.takenBy)}`}`,
     `  ${tag('cards')}: experience ${round(f.cards.xp)}, levels earned ${f.cards.levels} (run level ${f.cards.runLevel}), hands ${f.cards.hands}, picks ${f.cards.picks}, skips ${f.cards.skips}, tools ${f.cards.tools}`,
     `  ${tag('chests')}: dropped ${f.chests.dropped}, opened ${f.chests.opened}, collected ${f.chests.collected}`,
     `  ${tag('field')}: pickups ${list(f.field.pickups)}; quarters ${f.field.quarters}; gold collected ${round(f.field.gold)}, banked ${round(f.field.banked)}; lines: ${list(f.field.lines)}; left on the ground: ${f.field.gemsLeft} gems, ${f.field.coinsLeft} coins`,
@@ -641,7 +672,7 @@ export class EveryTickRider implements BedRider {
 // A run of the bed
 
 /** The steers a rider who keeps away weighs: sixteen, even round the compass. */
-const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
+export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
 
 /**
  * The riders of addendum 005: each rides as the kiter does until a boss stands in its ring. From then on
