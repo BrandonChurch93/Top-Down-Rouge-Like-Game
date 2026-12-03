@@ -78,11 +78,10 @@ describe('the parts name the settings the code reads', () => {
     expect(hornPieces.angles).toEqual(hornAnglesOfTheData());
     expect(hornPart.frames.map((f) => f.name).sort()).toEqual(hornAnglesOfTheData().flatMap((d) => [`after-${d}`, `gust-${d}`]).sort());
   });
-  it('five of the six are named for the shapes the rules lay; the Blight Curse lays none and has no line', () => {
+  it('all six are named for the shapes the rules lay, each once', () => {
     const named: string[] = [];
     installEffects({ paint: (_pack, kind, look) => { if (kind === 'shape') named.push(look); }, frameInfo: book, ANY: '*' });
-    for (const w of ['fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer']) expect(named).toContain(w);
-    expect(named).not.toContain('blight_curse');
+    for (const w of ['fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer', 'blight_curse']) expect(named.filter((n) => n === w)).toHaveLength(1);
   });
 });
 
@@ -265,8 +264,8 @@ describe("the Censer's circle of smoke", () => {
 describe("the Blight Curse's vine", () => {
   const paint = curseVine(book, bright, RANGE);
   const vine = (over: Partial<WorldItem>): Laid[] => run(paint, item({ x: 1, y: 1, x2: 1 + RANGE * 0.8, y2: 1, t: CURSE.outBy, ...over }));
-  it('lays nothing where the two bodies are one place, or without its frames', () => {
-    expect(vine({ x2: 1, y2: 1 })).toEqual([]);
+  it('lays no vine where the two bodies are one place (a return: the strike alone, flashes.test.ts), and nothing without its frames', () => {
+    expect(vine({ x2: 1, y2: 1 }).map((p) => p.frame)).toEqual([`${CURSE_PART}/strike`, `${CURSE_PART}/strike`]);
     expect(run(curseVine(() => null, bright, RANGE), item({ x2: 2 }))).toEqual([]);
   });
   it('once out it spans the two bodies end to end, as thick as painted, along their line, the strike on the struck body', () => {

@@ -433,7 +433,7 @@ describe('V3\'s upright pikes are barriers of the field (contract 3, S1: field.r
       expect(b.shape.r).toBe(row.r);
     }
     expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(recoveryS!));
-    // The rows block; "the clean middle" (l.89) and the gate line stay free.
+    // The rows block; "the clean middle" (l.91) and the gate line stay free.
     const solids = solidsOf(f.state);
     expect(solids).toHaveLength(2);
     const rider = f.data.number('rider_body_radius_L');
@@ -444,7 +444,7 @@ describe('V3\'s upright pikes are barriers of the field (contract 3, S1: field.r
     expect(beats(f, 'propsRise')).toBe(1);
     expect(beats(f, 'propsSink')).toBe(0);
 
-    // "the pikes sink before the next tell" (l.90): at the recovery's end, by the frame's own lower.
+    // "the pikes sink before the next tell" (l.89): at the recovery's end, by the frame's own lower.
     until(f, () => own(f).step !== 'recovery', 'the recovery ends');
     expect(own(f).step).toBe('rest');
     expect(barriers(f)).toHaveLength(0);

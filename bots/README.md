@@ -52,10 +52,10 @@ The table reads the corrected copy of the model's output, `research/round8/model
 
 Twenty times a second he chooses among sixteen headings and standing still. Each is the place he would reach after one look ahead (the length of `safety_after_hit_s`), and its cost is:
 
-- the marks and shots he has seen that lie on the way there;
+- the marks and shots he has seen that lie on the way there (a hazard that carries an `effect` never hurts, `src/sim/contract/types.ts`, and is none of them: a mark on the ground, a patch that slows, a wall that stands; he does not flee it and it is no attack met);
 - each body in sight, by the nearest it comes to him on the way if it holds its course (one over the gap squared);
 - the locked ring of a boss, outside which he does not ride;
-- less for each gem, coin or pickup the place would draw in (his pickup radius);
+- less for each gem or coin the place would draw in (his pickup radius), and for each food, horn, keg or phial the place would touch (`pickup_collect_radius_L`: the rules take those at the touch, game-plan/BALANCE-build.md l.118);
 - less for each body that the place would put inside the reach of the weapon he started with, on the side he would face;
 - less for every loose thing farther off, by how near the place lies to it (to nothing at eight pickup radii): a pile outweighs one gem;
 - less the nearer the place lies to his goal. The goal, in order: a chest; the nearest loose thing in sight that no body stands over; with nothing loose in sight, the nearest thing he left, however far; an elite in sight, at a standing place inside his first weapon's reach of it; round the crowd that stands over the gems in sight, always the same way; round the boss; the nearest body.

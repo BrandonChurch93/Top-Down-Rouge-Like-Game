@@ -10,11 +10,11 @@
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
-import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
-import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
-import { bearing, dist, faceRider, inLesson, linked, shapeTouches } from '../hand';
+import type { Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
+import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Ridge, Spill, Whom } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -66,6 +66,8 @@ export interface EliteBag {
   place: boolean;
   /** The cards this body has begun at least once (`unshown`). */
   shown?: number[];
+  /** The thing the card under way planted (./cards.ts `Prop`): the part's id and what is left of its health. */
+  part?: { id: number; hp: number } | null;
 }
 
 interface Site { x: number; y: number; r: number; until: number }
@@ -349,15 +351,8 @@ function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark
   return null;
 }
 
-/** Lay one mark of a card as a hazard in its tell. */
-function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
-  // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
-  // termination with NO Stage 2 split" (l.286).
-  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
-  // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
-  // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
-  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
-  const tick = state.clock.tick;
+/** A mark as it lies on the tick it is laid: its card's shape, no farther than the solids of this tick let it go. */
+function shaped(state: State, e: Enemy, host: Host, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   const laid = m.make(lock);
   // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
   // on the ground ends where the strike will. PICK (the frame gives the way of the body, `host.way`, and no
@@ -378,6 +373,42 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     const c = laid.line;
     laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
   }
+  return laid;
+}
+
+/**
+ * Keep a way out (ENEMIES-behaviours.md l.39: "Check existing and new damage shapes ... through the latest
+ * scheduled hit ... If none exists, delay the later attack, or cancel it before showing any mark or wind-up"):
+ * the damage shapes an act would lay if it began on `tick`, each as it would lie (`shaped`: "a thing that
+ * travels is laid as the whole ground it crosses", ../frame.ts `Laid`) with the tick it first hurts and the
+ * tick it ends, as `lay` gives them. The asking, the telling and the held start are the module's
+ * (Host.place, Host.room). Left out:
+ *  - a mark that never hurts;
+ *  - a mark that follows a shot to its end (`ends`): its place is not known before the shot ends;
+ *  - a mark that asks for itself when it is laid (`asks`: the Jarl's splinters, l.309), unless `late` asks
+ *    for those alone.
+ */
+function askedOf(state: State, e: Enemy, host: Host, act: Act, lock: Lock, tick: number, late = false): Asked[] {
+  const out: Asked[] = [];
+  for (const m of act.marks) {
+    if (m.cls === null || m.ends > 0 || (m.asks === true) !== late) continue;
+    const from = (late ? tick : tick + (m.from === 'strike' ? act.tell : 0) + m.lay) + m.tell;
+    out.push({ shape: shaped(state, e, host, m, lock).shape, from, to: from + Math.max(1, m.live) });
+  }
+  return out;
+}
+
+/** Lay one mark of a card as a hazard in its tell. */
+function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
+  // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
+  // termination with NO Stage 2 split" (l.286).
+  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
+  // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
+  // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
+  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
+  const tick = state.clock.tick;
+  const laid = shaped(state, e, host, m, lock);
+  const sweep = laid.motion;
   const liveAt = tick + m.tell;
   const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
@@ -481,9 +512,15 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
   if (bag.later.length > 0) {
     const due = bag.later.filter((l) => l.at <= tick);
     bag.later = bag.later.filter((l) => l.at > tick);
+    // "Re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly without splinters"
+    // (l.309): the marks that ask for themselves are asked together, once, on the tick they would be laid.
+    const asks = due.find((l) => cards[l.card]!.acts[l.act]!.marks[l.mark]!.asks === true);
+    const shut = asks !== undefined && !hasRoom(host, e, askedOf(state, e, host, cards[asks.card]!.acts[asks.act]!, asks.lock, tick, true));
     for (const l of due) {
       const card = cards[l.card]!;
-      lay(state, ctx, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
+      const m = card.acts[l.act]!.marks[l.mark]!;
+      if (shut && m.asks === true) continue;
+      lay(state, ctx, e, host, bag, card, m, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
   const kept = bag.hz;
@@ -571,7 +608,88 @@ function beginCard(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   bag.card = at;
   if (!(bag.shown ?? []).includes(at)) bag.shown = [...(bag.shown ?? []), at];
   bag.cast += 1;
+  if (cards[at]!.prop) plant(state, ctx, e, bag, cards[at]!.prop!, lock);
   beginAct(state, ctx, e, host, bag, cards, 0, lock);
+}
+
+/**
+ * The card's thing is planted on the tell's first tick ("The instant the staff locks into the floor, it
+ * projects a crimson 240-degree Bell-Arc", ENEMIES-elites.md l.540): a part of the enemies' own (contract 3A3,
+ * EnemyForm 'part'), held by this body (`parent`), planted where the card says and never moved, "zero contact
+ * damage, never blocks riding, zero XP/gold/chest on break" by the module's rule of a part. The hand keeps its
+ * health (`partHit` below) and writes it on the part, where a bar under it is read ("a clean fracture bar").
+ * PICK (l.540: "`Light` health class per `BALANCE.md`"; the line names the class and no level): the health is
+ * a Light body's as grown as its holder's own. The module makes a part of the holder's body with no growth
+ * (`hpMult` of one), so the holder's health over the part's as made is what the level and the land added to
+ * the holder; the Light row's health times that is the staff's. To undo: `grown`.
+ * PICK (the contract's own, types.ts EnemyForm 'part': "an enemies' part names the body that holds it"; the
+ * data holds no body of a staff): the part carries its holder's body id. To undo: `body` here.
+ */
+function plant(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, prop: Prop, lock: Lock): void {
+  const pos = { x: lock.ox + lock.ux * prop.ahead, y: lock.oy + lock.uy * prop.ahead };
+  const part = ctx.modules.enemies.spawn(state, ctx, { body: e.body, form: 'part', pos, hpMult: 1, hp: null, slot: -1, parent: e.id });
+  const grown = part.maxHp > 0 ? e.maxHp / part.maxHp : 1;
+  part.maxHp = prop.hp * grown;
+  part.hp = part.maxHp;
+  part.hurtRadius = prop.hurtR;
+  part.radius = prop.bodyR;
+  bag.part = { id: part.id, hp: part.maxHp };
+}
+
+/** The part this body's card planted, while it stands. */
+function partOf(state: State, bag: EliteBag): Enemy | null {
+  if (!bag.part) return null;
+  const part = enemyById(state, bag.part.id);
+  return part && !part.gone ? part : null;
+}
+
+/**
+ * The thing is a target while a pulse of it is warned and no longer: "Two outcomes decided before 1.40 s
+ * expires" (l.542), "during the first 1.40 s tell (or during the 0.90 s echo tell)" (l.547).
+ * PICK (l.542 and l.547 name the tells as the time it may be broken and say nothing of a hit on it once its
+ * pulse is decided): in the chime itself it is no target and takes no hit. To undo: the line of `targetable`.
+ */
+function aimable(state: State, bag: EliteBag): void {
+  const part = partOf(state, bag);
+  if (part) part.targetable = bag.st === 'tell';
+}
+
+/** The thing leaves the field: recalled to the hand when its card is over, or gone to dust when broken (Host.escape, contract 3A3). */
+function unplant(state: State, host: Host, bag: EliteBag): void {
+  const part = partOf(state, bag);
+  bag.part = null;
+  if (part) host.escape(part);
+}
+
+/**
+ * "Support broken (counterplay): if the rider destroys the planted Chime-Staff (`Light` health) during the
+ * 1.40 s tell, the crimson 240-degree Bell-Arc cancels immediately with zero damage, any active `Harmonic
+ * Cadence` rally links on LA8 statues snap instantly (cancelling its 1.50 s refresh), and Chime Caller enters
+ * a silent 1.10 s staff-reform Recovery (staff shatters into harmless gold dust, no drops)" (l.542); the echo
+ * of a veteran as well (l.547). The card's cooldown counts from that recovery's end, as from any (l.539).
+ * "Silent": the recovery sends no beat of the attack; the moment is the body's own, 'staffBroken' (contract
+ * 3, V2, events.ts ENEMY_BEATS; SOUND.md L079).
+ */
+function shatter(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card): void {
+  const tick = state.clock.tick;
+  const k = keys(e);
+  for (const rec of bag.hz) {
+    const h = hazardOf(state, rec.id);
+    if (h && rec.cast === bag.cast) h.phase = 'spent';
+  }
+  bag.hz = bag.hz.filter((rec) => rec.cast !== bag.cast);
+  // No card that plants a thing lays a mark of its cast late: `bag.later` holds none of it to drop.
+  k.hz = -1;
+  host.unlink(e);
+  forget(bag);
+  unplant(state, host, bag);
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'staffBroken' });
+  bag.st = 'recover';
+  bag.until = tick + card.prop!.recovery;
+  bag.guard = card.open ? 'down' : 'up';
+  k.st = 'recover';
+  k.until = bag.until;
+  e.vel = { x: 0, y: 0 };
 }
 
 /** The strike's first tick: the births and the links. */
@@ -756,9 +874,12 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   for (const p of order) {
     if (poolsInPlay(state, pool) >= cap || laid === most) return;
     if (!siteFree(state, ctx, bag, p, pool.r)) continue;
-    laid += 1;
     const liveAt = tick + pool.tell;
     const endAt = liveAt + pool.live;
+    // "Obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 2.1 L" (l.177): a pool that would
+    // leave the rider no way out is a spot skipped, as one its site or the cap refuses.
+    if (!hasRoom(host, e, [{ shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r }, from: liveAt, to: endAt }])) continue;
+    laid += 1;
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
       liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
@@ -1153,8 +1274,12 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
  */
 
 /** Ask a place for the card the body would begin on this tick. One place a body: a linked or chained attack asks none anew. */
-function takePlace(e: Enemy, host: Host, bag: EliteBag): boolean {
-  if (!bag.place) bag.place = host.place!(e);
+function takePlace(e: Enemy, host: Host, bag: EliteBag, laid: () => readonly Asked[]): boolean {
+  // Keep a way out (l.39): the module asks it of the card's shapes before the place is taken, and holds
+  // the start while there is none. A body that still holds its place (what its last card left is still
+  // warned) asks the way out alone.
+  if (bag.place) return hasRoom(host, e, laid());
+  bag.place = host.place!(e, laid);
   return bag.place;
 }
 
@@ -1234,7 +1359,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + (next.rest ?? card.rest);
         k.st = 'recover';
         k.until = bag.until;
-      } else if (card.chain && look.d <= card.chain.within) {
+      } else if (card.chain && look.d <= card.chain.within && hasRoom(host, e, askedOf(state, e, host, cards[card.chain.to]!.acts[0]!, lockOn(state, e), from + card.chain.rest))) {
+        // "0.25 s pivot beat if linking straight into X-Cleave Finish (only if rider is within 2.50 L and
+        // safe route holds); otherwise 0.68 s standalone Recovery" (l.376). PICK (the finish locks when its
+        // pivot is over, the choice of the pivot is made here): the way out is asked on this tick, of the
+        // finish as it would lie were it locked now. To undo: ask it on the tick the chain begins.
         bag.st = 'chain';
         bag.until = from + card.chain.rest;
         k.st = 'recover';
@@ -1246,7 +1375,8 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       const next = card.acts[bag.act + 1]!;
       const look = lookAt(state, e, bag, -1);
       const lock = next.gate ? (bag.lock ? next.gate(look, bag.lock) : null) : card.again(look);
-      if (lock && clearLane(e, host, next, lock)) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      // "... and `EscapeGap` 2.1 L from real landed feet" (l.108); a trim's "safe route passes" (l.24).
+      if (lock && clearLane(e, host, next, lock) && hasRoom(host, e, askedOf(state, e, host, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
       else {
         // What the card leaves once its last strike is done was put off for the act that does not come
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
@@ -1305,11 +1435,15 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
-      if (!takePlace(e, host, bag)) break;
+      if (!takePlace(e, host, bag, () => askedOf(state, e, host, cards[at]!.acts[0]!, lock, tick))) break;
       beginCard(state, ctx, e, host, bag, cards, at, lock);
       break;
     }
   }
+  // The card's planted thing: recalled when its last pulse is done ("S3 Chime Caller flicks right gauntlet
+  // recalling the intact staff", l.542; a veteran's "then recalls", l.547), a target in a tell alone.
+  if (bag.part && (bag.card < 0 || bag.st === 'recover')) unplant(state, host, bag);
+  aimable(state, bag);
   tend(state, ctx, e, host, bag, cards);
   if (bag.halt === 2) bag.halt = 1;
   givePlace(state, e, host, bag, cards);
@@ -1478,8 +1612,12 @@ export const elites: Hand = {
     const d = card.death;
     const tick = state.clock.tick;
     const liveAt = tick + d.tell;
+    const shape: Shape = { kind: 'circle', x: e.pos.x, y: e.pos.y, r: d.r };
+    // Keep a way out (l.39; l.390): the ring has no body to hold a start for, so one with no way out is
+    // "cancelled before showing any mark". Asked with no body (../frame.ts Host.room).
+    if (!hasRoom(host, null, [{ shape, from: liveAt, to: liveAt + d.live }])) return;
     addHazard(state, {
-      ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: d.r },
+      ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape,
       liveAt, endAt: liveAt + d.live, once: true, raw: host.raw(d.cls), tellAt: tick,
       own: { elite: true, form: 'disk', harm: true, g: 0, cast: bagOf(e, cards.length).cast, flock: 0, m: { k: 'stand' }, stays: true },
     });
@@ -1514,5 +1652,26 @@ export const elites: Hand = {
     delete e.act;
     // The module frees the place of a body that leaves; the bag forgets it.
     bag.place = false;
+    // "Killing Chime Caller before 1.40 s also dissolves the planted staff harmlessly with zero pulse" (l.542):
+    // the module takes a part off the field with the body that holds it (contract 3A3); the bag forgets it.
+    bag.part = null;
+  },
+
+  /**
+   * A hit of the rider's on the thing this body planted (contract 3A3; ../frame.ts, Hand.partHit): the hand
+   * keeps the thing's health and says how much of the hit landed. Nothing lands on a thing that is no target
+   * on this tick (`aimable`). The hit that takes the last of its health breaks it (`shatter`).
+   */
+  partHit(state: State, ctx: Ctx, holder: Enemy, part: Enemy, amount: number, _hit: EnemyHit, host: Host): number {
+    const cards = cardsFor(state, ctx, holder);
+    if (cards.length === 0) return 0;
+    const bag = bagOf(holder, cards.length);
+    const card = cards[bag.card];
+    if (!bag.part || bag.part.id !== part.id || !card || !card.prop || !part.targetable) return 0;
+    const landed = Math.min(amount, bag.part.hp);
+    bag.part.hp -= landed;
+    part.hp = bag.part.hp;
+    if (bag.part.hp <= 0) shatter(state, ctx, holder, host, bag, card);
+    return landed;
   },
 };
