@@ -1,5 +1,30 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 8:01 AM MT. Hostcheck fails on main since T29 (mailed, then my fault put right); my own whole run on 7fcf9876; eleven reports read anew (no rev)
+
+**Hostcheck (one row, gate M12; two mails to the lead, one to G3)**
+
+- MEASURED by me on main 7fcf9876 (this branch at ff0bfa41 = main + my files), 7:55 AM MT: `npm run build` exit 0; `node tools/hostcheck.mjs --no-build` exit 1, 2 faults, "js path from the root /public/assets/ui/kit/register.json", from `src/ui/kit-register.ts` l.62 and l.112 (G3's, on main with ROAD 2). First found by the data (STATED by `pipeline_builder.md`, DV20). The gate runs hostcheck as M12's command (`tools/gate.mjs` l.789 to l.798); `npm test` does not see it.
+- MY FAULT, in the mail of 7:56 AM MT: "No rev mends it". I read heads fetched at 7:34 AM MT as if current. G3 had pushed the cure at 7:39 AM MT (`agent/screens-3` 2b32fe11; G3's mail of 7:57 AM MT). Put right to the lead at 7:58 AM MT. The lesson: fetch in the same minute as a claim about what no branch holds.
+- MEASURED after a fresh fetch, 7:57 AM MT: 2b32fe11's two files laid on main's tree: build exit 0, hostcheck exit 0 (PASS), `tests/ui/paint-kit.test.ts` 54 passed; the tree put back. 2b32fe11 is an ancestor of the head f954bd63 and NOT of 8389bc79, the rev the lead's mail of 7:30 AM MT lists for G3. Which of the two t30 holds: UNKNOWN to me (G3 writes: f954bd63).
+- MEASURED: main moved to 717d0290 at 7:41 AM MT (addendum 010, two files under kit/addenda/, no code). Not merged here yet.
+
+**My own whole `npm test`** (my machine, four cores; 7:36 to 7:51 AM MT; on ff0bfa41's tree = main 7fcf9876 + my files; STATED for anyone else)
+
+- plan-values passed, tsc clean, vitest exit 1: 520 files, 519 passed, 1 failed; 7,970 passed, 1 failed, 46 skipped, 21 todo; 892.91 s.
+- The one red: `tests/world/sheets/held.test.ts`, "is named by the packer with its reason, and its frames are in no pack of the game": the default 5 s timeout. Alone with a longer timeout it passes in 6.1 to 6.7 s (three runs). Already cured by Q1 in WORLD 5 (part) b691ef24 (`CHECK_MS = 30_000`). The lead's fresh clone had it green (520 files passed).
+- Skips against rev 6's run: gone are armoury.real 32, loan.real 8, fusions.real 8, pickups 2, the old two of keys.test.ts; new are 4 in `tests/world/bodies/keys.test.ts` (the elite Boar Raider and Gargoyle Hound). By file now: warlord-ride 8, run-away 9, run-every-tick 4, run-purchases 4, run-wall 4, run-wide-block 4, run-wide 4, keys 4, ringshown 1, ringspot 1, blight_curse.real 1, review 1 and carry 1 (my clone's). The lead counts 45 in a fresh clone; which of my two clone-skips runs there is UNKNOWN to me.
+
+**Read since 7:35 AM MT and laid by as rows for rev 8** (store: open 320 of 433 ids at this minute; not a rev)
+
+- C WEAPONS 6 eab1bca8 (`weaponFired`, `statusLaid` sent; `shockSpent` on the request; the copy onto `enemyHit` is D's and J's: UNKNOWN whether built).
+- H LEVELS T28 899d64e7 (56 of 80 levels clear; 96 rides throw at `src/sim/boss/index.ts` l.2129; 18 levels clear with a fight not won, cause UNKNOWN).
+- Q2 FLOOR 5 rev 2 0a4b3886 (the pillar's switch commit is Q2's own now: main holds the class).
+- DATA DV20 08bb3421 (the probe's two names; J's giants' numbers; three elite sound keys held until SOUND 8 lands).
+- D ENEMIES 5 54cea613 (the lesson tell's place; "debut another unlearned move" is D2's and told to no one yet).
+- J2 WALL SHOTS 1fbb1310 (a shot ends at a map's wall; J2's own correction of the Bridge line).
+- Unread at this minute: tools (GATE T28's lines by owner), J (GIANTS REV and the head over it), F (SCENE 25), D2's head, G's ROAD 5 block.
+
 ## The 21 reports read; T29 merged; rows laid by for rev 8 (Dec 3, 2026, 7:35 AM MT; no rev, no mail)
 
 Ordered by the lead at 7:12 AM MT: "rev 8 after T30 LANDED, not before; until then the 21 reports unread since rev 6, oldest first, and a line to me only for a row that would change a trial's list". `work/OWED.md` is rev 7's text still (`33f8231c`, listed for t30).
