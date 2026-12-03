@@ -38,6 +38,8 @@ export interface LayoutElement {
   line_height?: number;
   icon?: string;
   icon_h?: number;
+  /** The turn of an icon, in degrees clockwise from its own drawing. */
+  rotate?: number;
   amount?: number;
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
