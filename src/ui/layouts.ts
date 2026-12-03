@@ -44,6 +44,13 @@ export interface LayoutElement {
   amount?: number;
   /** A bar's fill cut to its track's well: a child of the track with no box of its own (SCHEMA.md l.544). */
   well?: boolean;
+  /** A toggle's side (research/round7/compose/SCHEMA.md, toggle). */
+  on?: boolean;
+  /** A slider's place, 0 to 1 along its track. */
+  value?: number;
+  /** A stepper at its first choice, at its last: the arrow of that end is dim and takes no press. */
+  at_start?: boolean;
+  at_end?: boolean;
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;

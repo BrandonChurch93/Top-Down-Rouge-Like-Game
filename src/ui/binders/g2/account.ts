@@ -1,35 +1,41 @@
-// The account as the eight screens of G2 read it: the part of the save's account they show, by the save's
-// own names (src/app/save/account.ts on agent/saves, `Account`), so the real account is handed in as it is.
-// A binder imports nothing of src/app; this type holds by its shape. `run` is not of the account save: the
-// app adds it where a ride is saved (the run save is its own record). Not a binder: src/ui/bound.ts finds
-// only the files of src/ui/binders/ itself.
+// The account as the eight screens of G2 read it: the part of the save's account they show, each key's type
+// read off the save's own `Account` (src/app/save/account.ts) by `import type`, the one import of src/app
+// under src/ui/binders (G's ruling, 2:16 AM MT: a type only, no value, in this file alone), so the real
+// account is handed in as it is and a key the save renames fails here at tsc. `run` is not of the account
+// save: the app adds it where a ride is saved (the run save is its own record). Not a binder:
+// src/ui/bound.ts finds only the files of src/ui/binders/ itself.
 import { levels } from '../../../data/index';
 import type { LandLevels } from '../../../data/index';
+import type { Account, Receipt } from '../../../app/save/account';
 import type { Account as Fixture } from '../fixtures/account';
 
 export interface Kept {
-  gold: number;
+  gold: Account['gold'];
   /** The levels cleared of each land, by the land's code. */
-  clears: Readonly<Record<string, readonly number[]>>;
-  unlocks: { weapons: readonly string[]; mounts: readonly string[]; cosmetics: readonly string[] };
+  clears: Readonly<Record<string, Readonly<Account['clears'][string]>>>;
+  unlocks: { readonly [K in 'weapons' | 'mounts' | 'cosmetics']: Readonly<Account['unlocks'][K]> };
   /** The look worn of each kind, by the kind (the catalogue heading's last words). */
-  look: Readonly<Record<string, string>>;
-  loadout: { starter: string; mount: string } | null;
-  records: { achievements: Readonly<Record<string, number>> };
-  ranks: Readonly<Record<string, number>>;
-  purchases: readonly string[];
+  look: Readonly<Account['look']>;
+  loadout: Account['loadout'];
+  records: { achievements: Readonly<Account['records']['achievements']> };
+  ranks: Readonly<Account['ranks']>;
+  purchases: Readonly<Account['purchases']>;
   /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */
-  receipts: Readonly<Record<string, { level: string; mount_awarded_id?: string }>>;
+  receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id'>>>>;
   /** The saved ride, where the app has one; not a key of the account save. */
   run?: unknown;
   /**
-   * HOLES of the account, each given by the app until the save keeps it: the found weapons revealed, by id
-   * (the reveal flag of GAME-PLAN-exact-rules.md l.71, E3: revealed is not bought), and the things not yet
-   * seen, which carry the NEW badge.
+   * HOLES of the account on main (d8ad8b5b), each given by the app until the save keeps it (agent/saves
+   * 0d51742 holds them; they are read off `Account` here when that is on main): the found weapons
+   * revealed, by id (the reveal flag of GAME-PLAN-exact-rules.md l.71, E3: revealed is not bought), and the
+   * things not yet seen, which carry the NEW badge.
    */
   revealed?: readonly string[];
   fresh?: readonly string[];
 }
+
+/** The save's whole account is a Kept: tsc fails here when a key read above leaves the save or changes its type. */
+export const kept = (account: Account): Kept => account;
 
 type Land = LandLevels & { code: string };
 const LANDS: readonly Land[] = levels.filter((l): l is Land => l.code !== undefined);

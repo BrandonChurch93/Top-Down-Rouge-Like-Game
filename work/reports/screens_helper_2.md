@@ -6,6 +6,110 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### 43281f22 (2:30 AM MT): G's cut of 2:16 AM MT: CUT A the Settings' rows, CUT B the view of the road
+
+- Holds origin/agent/screens 9192ba96 and origin/main d3960359, both merged (no conflict).
+- MEASURED in a fresh worktree of 43281f22 (`/tmp/trial`), 2:30 to 2:39 AM MT: `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 219 files passed, 3047 tests passed, 0 failed, 34 skipped. `npm run build`
+  exit 0. `node tests/app/page-check.mjs stills bound only=settings`: "all passed", exit 0; 98 stills named
+  `--settings--<moment>--bound.png`. `npx vitest run tests/ui/binders/`: 36 files, 342 passed.
+- MEASURED, the teeth of the Settings test: eight changes of the binder, one at a time, each turned the test
+  red (the toggle's word not laid; the slider's share not laid; the slider's words not laid; the toggle's side
+  turned; the stepper's `at_end` not laid; the stepper going round its ends; the forced list not taken; the
+  reason line not left out).
+- LOOKED AT (2:39 AM MT), one sheet of four bound stills: wide `slider_forced_zero` as composed and bound (the
+  new values hold no Reduce Motion, so the bound still shows the plain list: Screen shake 100%, Flashing On,
+  Reduce motion Auto), iPad the same, upright phone `stepper_choice` bound. The painter draws no toggle, no
+  slider and no stepper's arrows yet (G wires it): the stills show the words only.
+
+CUT A, new files: `src/ui/settings-rows.ts`, `src/ui/binders/settings.ts`, `tests/ui/binders/settings.test.ts`.
+
+- `settings-rows.ts`: `settingRows()`, the 32 rows of the table L26 of `planTable('GAME-PLAN-settings')`, in the
+  plan's order, each `{ setting, group, unit, default, kind }`. `range` (8 rows: least, most, step, decimals of
+  the step), `choice` (22 rows: the choices in the plan's order; `flag` on the 10 whose Unit is `flag`), `other`
+  (2 rows: `key_bindings`, `language`). The default is `settings[<name>].value`. Helpers: `settingRow`,
+  `choiceAt`, `choiceValue` (a number where the plan writes one), `isChoice`, `flagWords` (on, off), `onStep`,
+  `shareOf`, `atShare`. No number typed: the range is read by the plan's own form `<least> to <most>, step <step>`.
+- `binders/settings.ts`, `screens = ['settings']`:
+  - `SettingsView { values, calm }`; `viewOf(values, was?)` gives every setting of the table, a missing one at
+    its default, `calm` kept from `was` (false with none). `isCalm(view)`: the setting's own on or off wins,
+    else `view.calm` (GAME-PLAN-settings.md l.89). `isDim(view, setting)`.
+  - `bind` finds a row by its label's key and lays: a toggle's `on` and its word; a stepper's `text_key` (and
+    `vars`), `at_start`, `at_end`; a slider's `value` (its share) and its words. `control`: the toggle's row,
+    the stepper, the slider, each `setting:<name>`.
+  - `choiceWords(row, choice)`: `menu.settings.choice.<word>`; else the one key ending `_<word>` (the word as
+    written, then as its number: `delay_0`); else the one key whose words hold `{<unit>}`, filled with the
+    choice as the plan writes it (`{ s: "0.35" }`).
+  - A slider's words: the file's own sample with its number the value's, to the step's decimals; a value the
+    sample already says leaves the element as the file has it (the key `menu.settings.choice.text_100` stays).
+  - `press(view, control, along?)`: a deed `{ type: 'set', setting, value }`, then stay; null where the row is
+    dim or the value would not change. `setting:<name>` turns a toggle, or sets a slider at `along`;
+    `setting:<name>:less|:more` step a stepper and a slider.
+  - Reduce Motion: where `isCalm` and the file's Screen shake row differ, the list (`display rows`) takes the
+    children, the box and the `content_h` of the sibling moment (`slider_forced_zero`, or `group_display` the
+    other way), keeps its own `scroll`, and each row keeps its own `focus` and `part`. FOUND: the one row is
+    not enough. At 125% and 150% the forced row is taller (its words wrap) and every row under it stands lower,
+    and the list's box and height change (computer t125: the row 69 against 95 high).
+  - Hold click to steer (LR399): dim, with the reason line, unless Mouse control is at Steer; then the row and
+    its toggle are live and the reason line is hidden, its place left empty.
+- The proof (`settings.test.ts`, 12 tests over all 302 files of the folder):
+  - every file is the binder's showing of the values read off the file itself (deep equal to the file);
+  - bound with the defaults, every file is the file but for the rows whose sample is not the default, which
+    then say the default. Those rows, by moment: `stepper_choice` damage_numbers, frame_cap;
+    `slider_forced_zero` screen_shake_pct, flashing, reduce_motion; `text_size_125` and `text_size_150`
+    text_size_pct. Every other row of every file shows its default as composed;
+  - each toggle turned and turned back; each stepper walked to its last choice and back, null at both ends;
+    each slider set at none, stepped to all (the count of steps is the plan's), null at both ends; after each
+    press the row reads the new value and every other row what it read (Reduce Motion alone changes another
+    row: Screen shake);
+  - every live control of every composed moment (100%) is a row's and taken, or a stepper's arrow at the end
+    its value stands at, or named DEAD.
+- DEAD (the frame's): `back`, `pause`, the six tabs, the Save group's (`menu.settings.export`, `import`,
+  `delete`, `credits`, `restore`, `menu.save.export_btn`, `retry`, `take_over`), and
+  `menu.settings.key_bindings.label` (REMAP KEYS: no composed screen of the key view).
+- OWED: `focus_group_tab` and `focus_rail_and_row` on iPad and the two phones (the list beside a touch
+  device's key legend) are of another shape than `group_display` and have no composed forced row. There,
+  under Reduce Motion, the plain row is dimmed where it stands, at none, with `menu.settings.shake_reduced` in
+  the plain row's value box. NOT MEASURED: whether those words fit that box.
+- A STEPPER'S ARROW AT ITS END is drawn live by compose (it does not read `at_start` / `at_end`); the reducer
+  gives null there. For G: dim the arrow by those two fields.
+
+CUT B, the eight binders: `bind` shows `ctx.view` where the road gives one (`src/ui/binders/g2/view.ts`,
+`viewIn<V>(ctx)`, a cast until BindContext names the field), else the new save's as before.
+`tests/ui/binders/g2-view.test.ts` (9 tests): on every file of each of the eight screens, `bind` with a view
+of the fixture's account (`keptOf(saveA())`, the screen's own `viewOf`) equals the screen's `show` of that
+view, and differs from the bind with no view.
+
+Also in this rev, new files of mine, asked by no one: `src/ui/binders/g2/change.ts`, `change(account, deed)`,
+the account after each deed of the eight screens as code (pure; null where refused), and
+`tests/ui/binders/g2-road.test.ts` (5 tests), which walks press, deed, change and viewOf across the screens:
+Store to prompt to purchase to Owned; the forge bought to its cap, refunded to the coin; a look bought and worn;
+a mount ridden and the cloths walked round. MEASURED teeth: two changes of `change`, each red.
+
+PICKS of this rev (4), each marked in the code with its plan line:
+19. `settings.ts` press: a stepper and a slider stop at their ends (GAME-PLAN-settings.md l.26 to l.58 names no
+    way round; the files mark `at_start`, `at_end`).
+20. `settings.ts` bind: the reason line of Hold click to steer is left out while the row is live, its place
+    kept (l.50, LR399).
+21. `settings.ts` lay: the forced Screen shake row on a list with no composed forced row (l.93; the lead's
+    ruling of 1:37 AM MT).
+22. `g2/change.ts`: an account with no loadout that equips a mount takes the first ride's starter
+    (GAME-PLAN-exact-rules.md l.143, I2).
+
+NOT DONE:
+- The save's `Account` type in `g2/account.ts`: `src/app/save/` is not on main d3960359 nor on agent/screens
+  9192ba96 (it is on agent/saves). MEASURED on a scratch file (2:14 AM MT, not committed): the Account of
+  agent/saves b8e2ce34 is assignable to `Kept`. The save agent's mail of 2:32 AM MT names the filled holes
+  (agent/saves 0d51742: `revealed`, `fresh`, `last_land`, `pending`, `saves.hasRun()`); I swap when it lands.
+- Flashing under Reduce Motion (l.93, the table L93: "Defaults `flashing` to `reduced`"): the binder shows the
+  value it is given; no press changes two values. See QUESTIONS.
+- The turn arrows (store, outfitter, stable): DEAD still.
+
+QUESTIONS, each with my pick:
+- Q2. Who sets Flashing to Reduced when Reduce Motion goes active: a second value of the save, or the effect
+  alone with the row left at On? The composed `slider_forced_zero` shows Reduced. PICK: the app sets the value
+  when Reduce Motion goes active and the player's is On; the binder stays a showing of the values.
+
 ### aec25dbc (2:06 AM MT): a10c6589 with main d3960359 merged (T21 LANDED), no conflict
 
 - MEASURED in a fresh worktree of aec25dbc (`/tmp/trial`), 2:06 to 2:14 AM MT: `npm test` exit 0 (plan-values
