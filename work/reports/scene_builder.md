@@ -3,6 +3,96 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 10 (written Dec 3, 3:32 PM MT by my clock): on the landed main f7c9f80a
+
+The code is afa4a3b4 (before the merge) and the merge of origin/main f7c9f80a over it, 9517a416; this
+section is the commit after. The merge moved no file of src/scenes/level/ or tests/scenes/level/ (main
+holds none of rev 6 to rev 10 yet), and no line of mine was mended for it: contract 3B's wider types
+(Hazard.shape an AnyShape, EnemyHit.weapon a null, Pickup.kind a PickupKind) compile as they stand.
+src/data/MANIFEST.json is main's own in the merge; I moved nothing in it.
+
+WHAT IT HOLDS (src/scenes/level/model.ts and the tests named):
+
+1. THE GOING'S ITEM CARRIES `size2` (the lead's YES of 2:35 PM MT on the marks' painter's ask): the top of
+   his health mark over his place for a form of FORMS_WITH_HEALTH, 0 for any other, as on the coming's
+   item. tests/scenes/level/going.test.ts.
+
+2. THE COMING CUE'S TIME (the lead's "weigh it"; a PICK, model.ts l.457). WEIGHED: the marks' painter's ask
+   was to count the cue's time from the tick his body is under the top HUD strip. TAKEN, in this reading:
+   the count starts at the first tick the rules have him on screen AND a part of his box (`pos.y + radius`)
+   is under the strip's lower side. WHAT IT CHANGES: (a) only a cue from ABOVE and only in a window with a
+   top strip: it outlasts the rules' `arrival_grace_s` by the ticks he is wholly behind the strip, so the
+   cue is still up when his body first shows; (b) the other three edges and a view with no strip are as
+   they were, to the tick; (c) the rules are not touched: his arrival's grace (no attack) ends when the
+   rules say, so for those ticks the cue stands while he may already strike. That gap is the price; the
+   other reading (the cue ends with the grace) leaves him unseen and uncued at once, which is the fault
+   the painter measured. (d) A body that stays behind the strip keeps no cue for ever: once the rules hold
+   him no more the cue goes. To undo: one line (`shown` is the rules' tick at once).
+   tests/scenes/level/coming.test.ts, "a cue from above lasts its time from the tick his body is under
+   the strip".
+
+3. A MARK OF THE LOOK `neutral` LIES UNDER EVERY OTHER MARK (game-plan/ENEMIES-elites.md l.43, "under all
+   danger marks"; a PICK, model.ts l.1101: the line names the Captain's aura alone and a hazard does not
+   name its footprint's family on this main, R71 not being on it, so every mark with an effect that is no
+   solid's and hurts nobody is laid first). tests/scenes/level/neutral-hazard.test.ts.
+
+4. THE SCENE'S OWN MARKS AGE BY THE GATE'S TICKS (the effects' painter's ask 1 of 2:43 PM MT; a PICK,
+   model.ts l.34, in the place of the old pick "a mark stands still while the rules do"): a trace, a spark,
+   a burst, a ring and a number are born at their event's tick plus the ticks the world had stood before
+   it, and their age is read from the count a hit's flash is read from. So a spark laid on the tick before
+   the revive prompt or the death moment runs out its own length under it and does not hang for the whole
+   hold. It still stands where the gate itself stands (the same picture asked twice).
+   tests/scenes/level/marks-held.test.ts.
+
+5. THE BIT `reduceMotion` ON `ring`, `spark` AND `burst` ITEMS while the option is on (the effects'
+   painter's ask 2), and on no other item. tests/scenes/level/marks-held.test.ts.
+
+MEASURED on 9517a416's tree (the merge; this commit adds this file alone):
+- `npx tsc --noEmit 2>&1 | wc -l`: 0.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider
+  tests/sim/boss/roles-wayout.test.ts`: 105 files, 104 passed, 1 failed; 1296 tests, 1294 passed, 1 failed,
+  1 expected fail, 0 skipped. My folder in it: 43 files, 276 tests, none failed. tests/no-clock.test.ts 2
+  of 2, tests/engine-math.test.ts 14 of 14.
+- THE ONE RED is not mine to mend: tests/world/effects/rings.test.ts, "answers every ring of the scene but
+  the hit on the rider" (the list lacks `reviveFloor`, a ring rev 9 added): green with the effects'
+  painter's pair, which is NOT on origin/agent/world-effects e94bc65e at 3:30 PM MT (`git grep reviveFloor
+  origin/agent/world-effects -- src/world tests/world`: no line). The three reds of tests/world/marks and
+  the one of tests/world/sheets/door.test.ts that rev 9 named are green on this main.
+- `npm run build`: exit 0; paths in dist/index.html that are not relative 0; outside addresses that could
+  be loaded 0.
+- `node src/scenes/level/dev/still.mjs --windows wide`: out/work/scene/level-wide.png, sha256
+  ad592792afabcbc4ae47129d90b6a199a33563620dc568e1c64d95493ee393fd, 35 bodies, 12 hazards, 564 parts,
+  requests to another site 0. LOOKED AT: the stand-ins' page as before; the five large bodies of the upper row with
+  their bars above, the purple ring, the two tan sectors and the two tan capsules of the
+  marks, the numbers 24, 40, 8 and 650; nothing new is wrong in it and nothing of this rev shows in it
+  (no elite is coming from above in that state).
+- MUTATIONS, each run against the tests of its line and each RED but one: the cue's `shown` set to the
+  rules' tick at once (1 failed); `shown` one tick late (4 failed); the going's `size2` line dropped (1);
+  two mutants of the neutral sort (1 each); a burst stamped by the world's tick, a heal's ring
+  stamped by the world's tick (2 each); the return of a spent mark removed (1); a number aged by the
+  world's tick (1); `burst` taken out of the stilled kinds (1); the bit set on every item (1). ONE MUTANT
+  STAYS GREEN: `markTick = now` in tick()'s cull of spent marks. It is housekeeping (when a spent mark
+  leaves the scene's own table); the list itself drops a spent mark at once, so no picture differs. It is
+  not held by a test.
+- PICKS of my folders: 87 (`node tools/picks.mjs`, then `rg -c` on the lines of src/scenes/level and
+  tests/scenes/level; work/PICKS.md put back, none of it committed). Rev 9 had 85: three new (the cue's
+  time, the neutral marks under the others, the marks by the gate's ticks), one gone (the old "stands
+  still").
+
+NOT DONE:
+- The whole `npm test` on a never-pushed scratch of the landed main + this rev + the effects' painter's
+  pair: the pair is not pushed (above). Owed as soon as it is, on trial/t34's tip as the lead's mail of
+  3:30 PM MT orders.
+- The page ride on the landed main and the stills of a Hook's wind-up and a Cut-in at play size.
+- The bar over a painted body by the painters' one number: `bodyTopL(look, form)` is on
+  origin/agent/world-bodies a9c8eeae and the giants' `bigTopL` on agent/world-giants d34a109b, neither on
+  main. Read by name when the sheets' painter's WORLD rev lands them. The bodies' painter's pick that the
+  bar keeps its place when a body freezes is mine too.
+- The ground layer's cap: a rev of its own after this one (the test, the page's script, the times).
+- R71's words by name (then the neutral rule may be narrowed to the aura); O407, O443; BUILD-30 3(b)'s
+  test; RING_LOOKS as a narrow type; the Warlord's pose `toPlace`; a part's health mark: left, as ruled.
+
 ## SCENE 29: the answers owed by the lead's mail of 1:52 PM MT, in full (written Dec 3, 2:30 PM MT by my clock; the code of rev 9 is dc5147cc, this section a commit of the report alone after it)
 
 (1) THE DARK ROUNDED SQUARE UNDER THE CAPTAIN'S FEET. STATED by reading, not run: it is not the scene's.
