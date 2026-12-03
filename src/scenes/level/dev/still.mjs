@@ -139,7 +139,38 @@ try {
     writeFileSync(at(`${OUT}/camera-floors.json`), JSON.stringify(facts, null, 2) + '\n');
   }
 
-  for (const name of a.run || a.camera ? [] : names) {
+  // The zoom of the rules themselves at a ring (work/CAMERA.md), no dev zoom: a wide window and the sideways
+  // phone at the warning's tick WARNING_TICK, at the ease's end and at the locked ring; the upright phone in
+  // a fight (its cap holds it at 1). The plan's windows and pixels of a point.
+  if (a.zoom) {
+    const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8'));
+    const settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
+    const number = (key) => { const v = settings[key]?.value; if (typeof v !== 'number') throw new Error(`src/data/settings.json has no number "${key}"`); return v; };
+    const WARNING_TICK = 60;
+    const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')], ['locked', 'ring', 4]];
+    const facts = [];
+    for (const name of typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneSideways', 'phoneUpright']) {
+      const w = plan.windows[name];
+      const p = await open(w.widthPx, w.heightPx);
+      await p.page.evaluate(([r, s, d]) => { window.sceneDev.startRun(r, s); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale]);
+      for (const [label, stop, seconds] of w.heightPx > w.widthPx ? [['fight', 'ring', 4]] : zoomStops) {
+        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
+        if (got.end !== 'reached') { failed = true; console.error(`scene zoom: ${name}: the stop ${label} was not reached (${got.end})`); break; }
+        const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0.5, 'none')));
+        const floors = await p.page.evaluate(([d, radii]) => window.sceneDev.floors(d, radii), [w.deviceScale, [number('enemy_fodder_body_radius_L'), number('boss_arena_radius_L')]]);
+        const file = `${OUT}/zoom-${name}-${label}.png`;
+        writeFileSync(at(file), bytes);
+        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, stop: label, ...got, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`scene zoom: ${file}  ${w.widthPx}x${w.heightPx}  tick ${got.tick} (${got.clockS.toFixed(2)} s): zoom ${got.zoom}, view ${got.viewW.toFixed(3)} x ${got.viewH.toFixed(3)} L, ${got.pxPerL.toFixed(2)} px a L; boss ${got.boss}, ring locked ${got.ringLocked}, ring r ${got.ringR} at ${got.ringDx.toFixed(2)}, ${got.ringDy.toFixed(2)} L from the view's middle; hp ${got.hp}`);
+      }
+      if (p.errors.length) { failed = true; console.error(`scene zoom: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
+      console.log(`scene zoom: ${name}: requests to another site: ${p.outside.length}`);
+      await p.close();
+    }
+    writeFileSync(at(`${OUT}/zoom-stills.json`), JSON.stringify(facts, null, 2) + '\n');
+  }
+
+  for (const name of a.run || a.camera || a.zoom ? [] : names) {
     const { width, height } = cfg.windows[name];
     const p = await open(width, height);
     const loaded = await p.page.evaluate(() => window.sceneDev.load('demo', 'computer', 8));

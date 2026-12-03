@@ -128,7 +128,16 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
     warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
     helperRadius: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.radius ?? 0, helperBody: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.body ?? '', hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
     ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
+    // The rectangle the rules show, and their zoom where the view carries one (work/CAMERA.md).
+    viewW: st.view.w, viewH: st.view.h, zoom: zoomOf(st), pxPerL: Math.max(width / st.view.w, height / st.view.h),
+    ringR: st.boss?.ring ? st.boss.ring.r : 0, ringDx: st.boss?.ring ? st.boss.ring.x - st.view.x : 0, ringDy: st.boss?.ring ? st.boss.ring.y - st.view.y : 0,
   };
+}
+
+/** The zoom the rules hold in the view, 1 where the view carries none. */
+function zoomOf(state: State): number {
+  const zoom = (state.view as { zoom?: unknown }).zoom;
+  return typeof zoom === 'number' ? zoom : 1;
 }
 
 /** How long the ring's still waits for a hit shape of the boss, in seconds of the clock: the dev page's own patience. */
