@@ -19,7 +19,7 @@ import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
-import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
@@ -110,7 +110,11 @@ export const createGame: CreateGame = (options): AppGame => {
   const world = new WorldBoot();
   const tellQuality = (): void => world.quality(scene as TakesQuality, core.store.graphicsQuality());
   tellQuality();
-  const painter = new ScreenPainter();
+  // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
+  // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
+  const kit = committedKit();
+  const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
+  const painter = new ScreenPainter(kit);
   const root = new Container();
   root.addChild(scene.root, painter.root);
   const focus = new Focus();
@@ -252,7 +256,7 @@ export const createGame: CreateGame = (options): AppGame => {
     const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut });
   }
 
   /** The list that scrolls under a point of the canvas, if one stands there. */
@@ -423,7 +427,7 @@ export const createGame: CreateGame = (options): AppGame => {
     stage = await createStage(canvas, win.width, win.height);
     fit();
     refresh();
-    await Promise.all([...pending]);
+    await Promise.all([...pending, kit.ready]);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -483,6 +487,7 @@ export const createGame: CreateGame = (options): AppGame => {
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
         ...failedPacks(world.report()),
+        ...kit.faults().map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })),
         { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],

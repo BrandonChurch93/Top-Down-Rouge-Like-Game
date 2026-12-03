@@ -36,6 +36,10 @@ export interface LayoutElement {
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
   line_height?: number;
+  /** A frame's band, in units of the layout, where the file gives its own (research/round7/compose, `frame()`). */
+  slice_pt?: number;
+  /** What lies behind a frame: a floor's name, or false for a hollow frame. */
+  floor?: string | false;
   icon?: string;
   icon_h?: number;
   /** The turn of an icon, in degrees clockwise from its own drawing. */
