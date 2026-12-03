@@ -8,7 +8,8 @@
 // 2. still.mjs takes the stills at those steps: the marks on the painted floor, the same floor bare, the
 //    stand-in ground; the four windows; the clip of one tell from its start to its strike.
 // 3. pairs.py lays each mark beside its approved moment at the same size and at 300%; sheet.py lays the four
-//    windows on one sheet and the boss's ring of the warning beside the locked one.
+//    windows on one sheet, the boss's ring of the warning beside the locked one, and the strike's first
+//    step beside the one after it at 300% (the rim accent; only on a tree whose scene hands the tick: R29).
 // 4. Each file goes to --out under the name `Dusk Knight - Marks <what> - <W>x<H>.<ext>`, with the ride's words
 //    in it, and MADE.txt there lists them; the files an earlier MADE.txt lists are taken away first, so the
 //    folder never holds two rides of one picture. A run of still.mjs whose files all stand in --work is not
@@ -158,6 +159,25 @@ keep(still(steps.landing, 'wide', '-painted', false), `still ${of} step ${steps.
 const arena = join(work, 'arena.png');
 process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'beside', '--out', arena, p(steps.arenaWarned), b(steps.arenaWarned), p(steps.arenaLocked), b(steps.arenaLocked)]));
 keep(arena, `boss ring faint in the warning left and locked right ${of} steps ${steps.arenaWarned} and ${steps.arenaLocked}`);
+// The rim accent of the strike's first step (numbers.ts, ACCENT_TICKS), where the scene of this tree hands a
+// mark the tick it goes live (kit/REQUESTS.md R29): the still of the first live state beside the one after
+// it, cut about the pale colour of the palette in use, which is read from the plan's table by its name.
+// A still of step n shows the state after n steps, and ticks.mjs counts a step from 0: hence the one more.
+if (readFileSync(at('src/contracts/world.ts'), 'utf8').includes('liveAt')) {
+  const first = lane.strike + 1;
+  stills([first, first + 1], ['--painted'], '-painted', true);
+  const word = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).danger_mark_palette.value;
+  const table = readFileSync(at('game-plan/GAME-PLAN-settings.md'), 'utf8').split('\n');
+  const head = table.find((l) => l.startsWith('|') && l.includes('`danger_mark_palette`') && l.includes('Bright interior motion'));
+  const line = table.find((l) => l.startsWith(`| \`${word}\``) && /#[0-9A-Fa-f]{6}/.test(l));
+  if (!head || !line) throw new Error(`marks proof: the plan's table of danger palettes has no row "${word}"`);
+  const pale = line.split('|')[head.split('|').findIndex((c) => c.trim() === 'Bright interior motion')].replace(/[^0-9A-Fa-f]/g, '');
+  const accent = join(work, 'accent.png');
+  process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'accent', '--out', accent, '--colour', pale, p(first), p(first + 1)]));
+  keep(accent, `rim accent Breaker Charge first live step ${first} left and the step after right at 300 per cent ${of}`);
+} else {
+  console.log('marks proof: the scene of this tree hands a mark no tick of its going live (kit/REQUESTS.md R29): no picture of the rim accent');
+}
 const shownSize = sizeOf(still(steps.lane[1], 'wide', '-painted', false));
 keep(clip, `clip ${of} Breaker Charge tell from its start at step ${lane.from} to its strike ${CLIP_S} seconds`, shownSize, 'mp4');
 

@@ -2,12 +2,15 @@
 
     python3 src/world/marks/dev/sheet.py windows --out <out.png> <wide.png> <ipad.png> <upright.png> <sideways.png>
     python3 src/world/marks/dev/sheet.py beside --out <out.png> <marked.png> <bare.png> [<marked.png> <bare.png> ...]
+    python3 src/world/marks/dev/sheet.py accent --out <out.png> --colour <RRGGBB> <first.png> <after.png>
 
 `windows`: the four windows of one step at half size on one sheet: the wide window over the iPad's at the
 left, the upright phone at the right, the sideways phone under them. `beside`: each `marked` still cut
 about what the marks changed in it (against `bare`, the same step and window with no mark) and the cuts
-laid side by side, all cut to the size of the largest change and some room. No letter and no number is
-drawn on a picture. Reads PIL and numpy.
+laid side by side, all cut to the size of the largest change and some room. `accent`: the strike's first
+step beside the step after it, both cut about the places of `first` that are of the colour handed whole (the
+palette's pale colour, which the rim accent lays on the outer edge) and laid side by side at 300%, each
+pixel three across. No letter and no number is drawn on a picture. Reads PIL and numpy.
 """
 import sys
 
@@ -63,14 +66,44 @@ def beside(out, paths):
     print(f"sheet: {out}: {sheet.width} x {sheet.height}, {len(cuts)} cut(s) of {w} x {h} side by side")
 
 
+TIMES = 3
+
+
+def accent(out, colour, paths):
+    first, after = (Image.open(p).convert("RGB") for p in paths)
+    want = np.array([int(colour[k:k + 2], 16) for k in (0, 2, 4)], dtype=np.uint8)
+    ys, xs = np.nonzero(np.all(np.array(first) == want, axis=-1))
+    if xs.size == 0:
+        raise SystemExit(f"no place of the colour {colour} was found in {paths[0]}")
+    x0, y0 = max(int(xs.min()) - ROOM, 0), max(int(ys.min()) - ROOM, 0)
+    x1, y1 = min(int(xs.max()) + 1 + ROOM, first.width), min(int(ys.max()) + 1 + ROOM, first.height)
+    w, h = (x1 - x0) * TIMES, (y1 - y0) * TIMES
+    sheet = Image.new("RGB", (w * 2, h), (0, 0, 0))
+    for i, im in enumerate((first, after)):
+        sheet.paste(im.crop((x0, y0, x1, y1)).resize((w, h), Image.Resampling.NEAREST), (i * w, 0))
+    sheet.save(out)
+    in_after = int(np.count_nonzero(np.all(np.array(after.crop((x0, y0, x1, y1))) == want, axis=-1)))
+    print(f"sheet: {out}: {sheet.width} x {sheet.height}, two cuts of {x1 - x0} x {y1 - y0} at {TIMES * 100}%; places of {colour}: {xs.size} in the first, {in_after} in the same cut of the one after")
+
+
 def main():
     argv = sys.argv[1:]
-    if len(argv) < 4 or argv[0] not in ("windows", "beside") or "--out" not in argv:
+    if len(argv) < 4 or argv[0] not in ("windows", "beside", "accent") or "--out" not in argv:
         raise SystemExit(__doc__)
     way = argv.pop(0)
     i = argv.index("--out")
     out = argv[i + 1]
     del argv[i:i + 2]
+    if way == "accent":
+        if "--colour" not in argv:
+            raise SystemExit(__doc__)
+        i = argv.index("--colour")
+        colour = argv[i + 1]
+        del argv[i:i + 2]
+        if len(argv) != 2:
+            raise SystemExit(__doc__)
+        accent(out, colour, argv)
+        return
     if way == "windows":
         if len(argv) != 4:
             raise SystemExit(__doc__)
