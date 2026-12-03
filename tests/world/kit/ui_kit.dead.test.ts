@@ -16,7 +16,7 @@ type Dead = { state: string; treatment: string; ink: string | null; floor: numbe
 
 const made = build(ROOT);
 const files = made.files as Map<string, Uint8Array>;
-const parts = (made.register as { parts: Record<string, { file: string; caps?: [number, number] }> }).parts;
+const parts = (made.register as { parts: Record<string, { file: string; caps?: [number, number]; painted_as?: string }> }).parts;
 const live = deadPlates(ROOT, made) as Dead;
 const record = JSON.parse(readFileSync(join(ROOT, SRC, DEAD), 'utf8')) as Dead;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { painted_as?: string; kind?: string }>;
@@ -36,6 +36,16 @@ describe('the dead label\'s ink on the kit\'s dead plates', () => {
     // A dead plate with no picture is named, not passed over.
     const byCode = Object.entries(kit).filter(([, row]) => row.painted_as === live.state && row.kind !== 'plate').map(([name]) => name).sort();
     expect(record.not_measured.map((n) => n.part).sort()).toEqual(byCode);
+  });
+
+  it('KIT 10: the register\'s row of a picture says `painted_as` where the record does, the same word, and nowhere else', () => {
+    // The lead's yes of Dec 3, 2026, 2:01 PM MT; the screens' painter reads the word of the row (its agent, 2:03 PM MT).
+    const said = Object.keys(parts).filter((name) => parts[name]!.painted_as !== undefined).sort();
+    expect(said).toEqual(Object.keys(parts).filter((name) => kit[name]?.painted_as !== undefined).sort());
+    expect(said).toEqual(Object.keys(live.rows).sort());
+    for (const name of said) expect(parts[name]!.painted_as, name).toBe(kit[name]!.painted_as);
+    // A state of the styles, by name: the one whose label's ink the plates are measured with.
+    for (const name of said) expect(Object.keys(styles.states), name).toContain(parts[name]!.painted_as);
   });
 
   it('holds the record to the files, the ink and the floor as they stand, and every plate at the floor or more', () => {
