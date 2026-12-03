@@ -81,6 +81,12 @@ export type BossOwn = {
    */
   ringShown: { x: number; y: number };
   ringShownOff: { x: number; y: number };
+  /**
+   * What the latest way-out check found, null where it found none: the way out of the body where the knight
+   * lay over it and the place that counted (addendum 008, rule 3). Written for the proof of its rule 6 and
+   * the counts of its rule 8; no rule reads it.
+   */
+  way: WayOut | null;
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -650,20 +656,67 @@ interface Kept {
  * damage; a knight shut in by a solid, the wall and the boss was told at for that ground, which he cannot
  * reach. The body stands in the list as one more round solid, so a ride is slid round it as round a prop.
  * PICK (the same line): no mark of the boss is live while a tell is laid.
+ * THE KNIGHT OVER THE BODY (kit/addenda/008-a-boss-over-the-knight.md, rules 3 and 4, which mend rule 1 of
+ * addendum 007 for this one case): where his circle lies over the body of the boss or the giant as a tell
+ * locks, that body does not shut him in where he can ride out of it. The way out of it is the shove's own way
+ * for a knight who does not steer, the soonest, and it is one function of the rider's module (shoveWay; read
+ * here, never copied). The check starts from the place where his circle is first clear, with the reach less
+ * what that ride takes; from there it is the check as above, no place inside the body and no path across it.
+ * Where neither side is free, or the ride out leaves no reach, the check fails (rule 4): the role's plain
+ * attack, and the rest where that fails too (l.145).
+ * PICK (rule 3, "How the time is reckoned is the Builder's pick, so long as the check never counts him clear
+ * sooner than the game's own movement brings him clear at the no-upgrades riding speed"): the length of the
+ * way out over the no-upgrades stride of a tick, rounded up to whole ticks; that many strides are taken from
+ * the reach. To undo: take the bare length.
+ * OWED (CONTRACT 3, RiderModule.shoveWay, asked of the mapper on Dec 3, 2026): until the contract carries it
+ * the method is read guarded; with a rider's module that has none the check runs from his own place as
+ * before, which is rule 1 of addendum 007 to the letter.
  */
 function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
+  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark);
+  bossOwn(fight).way = way;
+  return way !== null;
+}
+
+/** The way a way-out check found: the way out of the boss's body where he lay over it, and the place that counts. Plain data. */
+export type WayOut = {
+  /** The place his circle is first clear of the body, and the ticks the ride there was counted at; null where he was not over it. */
+  clear: { at: { x: number; y: number }; ticks: number } | null;
+  /** The centre of the clear disk that counts and is in reach. */
+  place: { x: number; y: number };
+};
+
+/** What the rider's module answers for the shove's way (addendum 008, rule 3; B's word of Dec 3, 2026, 1:47 AM MT). */
+interface ShoveWay { x: number; y: number; at: Vec; far: number }
+type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
+
+function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept): WayOut | null {
+  const boss = enemyById(state, fight.enemyId);
+  const body = ctx.data.number('rider_body_radius_L');
+  let rider = knight;
+  let reach = reachOf(kit, tellS);
+  let clear: WayOut['clear'] = null;
+  const shoveWay = (ctx.modules.rider as { shoveWay?: ShoveWayOf }).shoveWay;
+  if (shoveWay && boss && !boss.gone && dist(knight, boss.pos) < boss.radius + body - EDGE) {
+    const way = shoveWay(state, ctx, boss, knight);
+    if (way === null) return null;
+    const stride = kit.rideLs / ctx.data.stepHz;
+    const ticks = Math.ceil(way.far / stride);
+    reach -= ticks * stride;
+    if (reach <= 0) return null;
+    rider = { x: way.at.x, y: way.at.y };
+    clear = { at: { x: way.at.x, y: way.at.y }, ticks };
+  }
   const ring = fight.ring!;
   const fromSolid = kit.wayOutClearL / 2;
   const floor: Circle = { x: ring.x, y: ring.y, r: ring.r - fromSolid };
   const { edges, corners, counts } = mark(kit.safeGapL / 2);
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
-  const boss = enemyById(state, fight.enemyId);
   // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
   const solids: readonly Solid[] = boss && !boss.gone
     ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
     : solidsOf(state);
-  const body = ctx.data.number('rider_body_radius_L');
   // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];
@@ -674,7 +727,6 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
     for (const other of edges) places.push(...edgesCross(edge, other));
     for (let k = i + 1; k < added.length; k++) places.push(...edgesCross(edge, added[k]!));
   }
-  const reach = reachOf(kit, tellS);
   for (const p of places) {
     if (!counts(p) || !within(floor, p)) continue;
     if (!placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)) continue;
@@ -683,10 +735,10 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
     // No path is shorter than the straight line.
     if (Math.sqrt(dx * dx + dy * dy) - fromSolid > reach) continue;
     // The straight way there, for his body less the arithmetic's own width: a line of sight itself is clear.
-    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return true;
-    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return true;
+    if (firstHit(solids, rider.x, rider.y, p.x, p.y, body - EDGE) === null) return { clear, place: { x: p.x, y: p.y } };
+    if (ridesTo(solids, ring, rider, p, body, fromSolid, kit.rideLs / ctx.data.stepHz, Math.floor(reach / (kit.rideLs / ctx.data.stepHz)))) return { clear, place: { x: p.x, y: p.y } };
   }
-  return false;
+  return null;
 }
 
 /**
@@ -1475,6 +1527,7 @@ export const boss: BossModule = {
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
+      way: null,
     };
     state.boss = {
       fight: index,
