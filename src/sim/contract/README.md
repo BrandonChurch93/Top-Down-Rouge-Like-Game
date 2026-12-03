@@ -317,6 +317,7 @@ The plan (`ENEMIES-behaviours.md` l.163, the Heavy Shieldbearer's card; `ENEMIES
 
 - **A hit that fills nothing is read as it was.** No `kind` and no `from`: a direct hit from where the knight stands. So no run moves until a sender fills its hits. A sender that fills `from` or `pierces` fills `kind` too.
 - **The one reading.** `hitGuarded(state, hit, body, fx, fy, half)` is true when a guard that is up takes the hit: the kind is `direct` (or absent), `pierces` is not true, and `hitOrigin(state, hit)` lies in the arc of half-angle `half` (radians) round the unit facing `(fx, fy)` at the body's centre (`inGuardArc`). Whether the guard is up in the body's pose, the arc's angle and the share are the body's owner's, from its card. Whoever lands the hit (`enemies.damage`, `boss.damage`) asks it, halves, and sends the event with `guarded: true`.
+- **The edge at a quarter turn** (CONTRACT 3A4; J's Bulwark Slam, Dec 3, 2026). `inGuardArc` holds the arc's edge in the arc as far as the cosine is exact. With `half` a quarter turn it is not: the core's `cos(PI / 2)` is a hair over zero, so a place exactly abeam of the body reads behind. No card's guard is a half turn wide; a caller that means the whole front half of the ground, its line with it, tests the sign of `dx * fx + dy * fy` itself. `inGuardArc` is not turned (the lead's word of 7:21 AM MT: it would move the enemies' guards); `tests/sim/contract/hits.test.ts` holds the reading.
 - **A strike with no place** (a `kind`, no `from`) has no front to come from and passes the guard (PICK 10).
 - **The event.** `enemyHit.guarded?: true` for a hit the guard halved; `amount` is what landed after the guard. The scene shows the shield spark and no flinch of the body (l.163).
 - **The push of the same hit.** `from` serves it too. `enemies.pushShare?(state, ctx, enemy, from?)` takes the place the push comes from as an optional fourth argument: the hit's `from`, the knight's place for a cut. `enemies.push` already takes its `from`. No card of Phase 1 reads the side; the two later cards that split the share by side (`ENEMIES-elites.md` l.46 and l.244: the guarded push from the front, the recovery's from the flank or the rear) read it then, with `inGuardArc`.
@@ -478,14 +479,24 @@ Not cut, by the asks' own state: H11, E6, E10, B9, C2 and B6 (d) need no cut; E8
 
 ### What CONTRACT 3B waits for (CONTRACT 3A2; the lead's mails of Dec 3, 2026, 4:49 and 5:07 AM MT)
 
-3B is one rev of the contract's own lines, cut when the lines below, each its owner's, are on main. The line numbers are main `4d7e88cd`'s.
+3B is one rev of the contract's own lines, cut when the lines below, each its owner's, are on main. The list is what stands on `fb5d6f71` (main `b636686e` and the contract's revs to 3A3), MEASURED on Dec 3, 2026, 7:24 AM MT: each flip put alone on a detached tree, `npx tsc --noEmit -p .`, the tree put back. It takes the place of the list of 11 lines read on main `4d7e88cd` (CONTRACT 3A2), which the tree outgrew. Every cure is one word of a type (`Shape` to `AnyShape` in a parameter, `string` to `PickupKind`, `| null`); no rule moves.
 
-| 3B's line | The owner's lines that must stand first | Owner |
-|---|---|---|
-| `Hazard.shape` takes `AnyShape` (pick 7) | `src/sim/rider/geometry.ts` l.58; `bots/policy.ts` l.247; `src/scenes/level/dev/ride.ts` l.17; `tests/sim/boss/helpers.ts` l.320 | B; H; F; J |
-| `Pickup.kind` takes `PickupKind` (pick 8) | `src/sim/field/index.ts` l.233; `tests/scenes/level/model.test.ts` l.302 | B; F |
-| `weapon` may be null in `EnemyHit` and in `enemyHit` (pick 10) | `tests/sim/weapons/burn.test.ts` l.47; `tests/sim/weapons/mutation.test.ts` l.98; `src/sound/signals.ts` l.100 | C; C; the sound |
-| The 19 names of `CONTRACT_3_EVENTS` move into `EVENT_TYPES` (pick 14) | `tests/sound/count.test.ts` l.80; `src/sound/triggers.ts` l.5 | the sound |
+| 3B's line | What the flip breaks today | The owner's lines that must stand first | Owner |
+|---|---|---|---|
+| `Hazard.shape` takes `AnyShape` (pick 7) | 379 errors in 40 files | `bots/policy.ts` l.266, `tests/bots/policy.test.ts` l.323, l.324 | H |
+| | | `src/sim/rider/index.ts` l.1330 | B |
+| | | `src/sim/enemies/hand.ts` l.163, `tests/sim/enemies/handbed.ts` l.115 | D |
+| | | `tests/sim/enemies/elites/bed.ts` l.165 | D2 |
+| | | `src/sim/boss/runner-la2.ts` l.121, `skylord.ts` l.1059, `warlord-la8.ts` l.170; 12 test files under `tests/sim/boss/` that hand a hazard's shape to a helper typed `Shape` (`tests/sim/boss/helpers.ts`) | J |
+| | | `src/sim/boss/lords/archon.ts` l.402, `frame.ts` l.845, `late.ts` l.34, `queen.ts` l.466, `vane.ts` l.67; 14 test files under `tests/sim/boss/lords/` | L1 |
+| `Pickup.kind` takes `PickupKind` (pick 8) | 2 errors | `src/sim/field/index.ts` l.249 | B |
+| | | `tests/sim/integration/contract3-fills.test.ts` l.167 (cured in 3B itself) | the contract |
+| `weapon` may be null in `EnemyHit` and in `enemyHit` (pick 10) | 2 errors | `tests/sim/weapons/burn.test.ts` l.47, `tests/sim/weapons/mutation.test.ts` l.98 | C |
+| The 19 names of `CONTRACT_3_EVENTS` move into `EVENT_TYPES` (pick 14) | none: tsc clean; `npx vitest run tests/sound tests/bots` with the flip, 16 files, 184 passed | nothing owed; the switches of C and J that read `CONTRACT_3_EVENTS` turn with 3B, and the bed's `KINDS` drops its second list | |
+
+Cured since the list of 11: B's `src/sim/rider/geometry.ts`, F's `src/scenes/level/dev/ride.ts` and `tests/scenes/level/model.test.ts`, the sound's `src/sound/signals.ts`, `tests/sound/count.test.ts` and `src/sound/triggers.ts`. On J's tip `57fb7bc4` (not on main) the shape flip leaves 123 errors in 30 files: J's helper takes an `AnyShape` there, and J's three source lines, 8 of J's test files and L1's lines with 8 of its test files still stand.
+
+The probe, for an owner who wants to see its own lines: on a clean tree change one line of the contract and run `npx tsc --noEmit -p .`, then `git checkout -- src/sim/contract`. The four lines: in `types.ts`, `shape: Shape;` of `interface Hazard` to `shape: AnyShape;`; in `types.ts`, `kind: string;` of `interface Pickup` to `kind: PickupKind;`; in `modules.ts`, `weapon: DataId;` of `interface EnemyHit` to `weapon: DataId | null;`, with the same word in the `enemyHit` line of `events.ts`; in `events.ts`, the names of `CONTRACT_3_EVENTS` added to `EVENT_TYPES`. 3B is cut when the probe on the landed main names nothing but the contract's own line.
 
 Beside 3B, and no line of the contract: the readers of a fight's stage. `BossStage` has held 'break' and 'dying' since contract 3 (`types.ts`; a lord's phase break and his death, `clock.held` 'fight' through both), and L1 keeps the lords' two stages behind one switch, off, while these read `stage === 'fight'` alone (MEASURED by L1, and read again on main `4d7e88cd`). Each reader says, for what it shows, which of 'break' and 'dying' it holds with 'fight'; the switch turns when the seven stand:
 
@@ -507,5 +518,5 @@ Contract 3 put `shockSpent?: true` on the event `enemyHit` and not on the reques
 
 ### A part of the enemies (CONTRACT 3A3; D2's ask of Dec 3, 2026, 5:36 AM MT, taken by the lead)
 
-Contract 3 worded the form `part` as a boss's alone. 3A3 widens the words and adds no field (`types.ts`, `EnemyForm`): a part may be owner 'enemies', a thing an elite planted that is a target and is neither the elite nor a child (the Chime Caller's planted Chime-Staff, `ENEMIES-elites.md` l.551, l.554). It has no contact, pays no reward and has no place in any cap; `enemies.damage` hands the damage dealt to the body that holds it and never removes the part by its health, as `boss.damage` does for a boss's part. How it is planted is the enemies' frame's own (`host.plant`, D's), no call of the contract. Two picks, each marked in `types.ts`: an enemies' part names its holder in `Enemy.parent`; it is aimed at and hit like the elite that holds it. A reader that sorts by form reads `owner` beside it. Its size is not named in the plan yet (with the lead and the manager). The bed holds an enemies' part to: no contact; a holder in `parent` that is no part; no pickup and no chest where it fell.
+Contract 3 worded the form `part` as a boss's alone. 3A3 widens the words and adds no field (`types.ts`, `EnemyForm`): a part may be owner 'enemies', a thing an elite planted that is a target and is neither the elite nor a child (the Chime Caller's planted Chime-Staff, `ENEMIES-elites.md` l.551, l.554). It has no contact, pays no reward and has no place in any cap; `enemies.damage` hands the damage dealt to the holder's hand (its card's state), which keeps the part's own health, and never removes the part by `hp`; the holder's hp is not touched (D2's reading of 6:19 AM MT, CONTRACT 3A4's wording), as `boss.damage` hands a boss's part's damage to the role. How it is planted is the enemies' frame's own (`host.plant`, D's), no call of the contract. Two picks, each marked in `types.ts`: an enemies' part names its holder in `Enemy.parent`; it is aimed at and hit like the elite that holds it. A reader that sorts by form reads `owner` beside it. Its size is not named in the plan yet (with the lead and the manager). The bed holds an enemies' part to: no contact; a holder in `parent` that is no part; no pickup and no chest where it fell.
 

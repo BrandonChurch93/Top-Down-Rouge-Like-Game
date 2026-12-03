@@ -455,8 +455,9 @@ export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
  *    the Chime Caller's planted Chime-Staff): a part may be the enemies' as well, owner 'enemies': a thing an
  *    elite planted, a target that is neither the elite nor a child. Everything above holds for it with its
  *    owner in the boss's place: targetable while its holder's card says so, contact false, no reward, no
- *    place in any cap; enemies.damage hands the damage dealt to the body that holds it and never removes the
- *    part by its health. A reader that sorts by form reads `owner` beside it.
+ *    place in any cap; enemies.damage hands the damage dealt to the holder's hand (its card's state), which
+ *    keeps the part's own health, and never removes the part by `hp`; the holder's hp is not touched (D2's
+ *    reading of Dec 3, 2026, 6:19 AM MT). A reader that sorts by form reads `owner` beside it.
  *    PICK (D2's ask names no field for the holder; ENEMIES-elites.md l.551, "its Chime-Staff"): an enemies'
  *    part names the body that holds it in `parent`, as a child names its caster. To undo: this sentence and
  *    the bed's line for it (tests/sim/integration/fills.ts).
