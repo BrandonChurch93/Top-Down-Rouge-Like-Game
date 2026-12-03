@@ -22,6 +22,8 @@ import type { CheckRow, Form } from './helper';
 export const ORDER = 10;
 export const RANK_CAP = settingNumber('rank_cap');
 const SEED = BED_SEEDS[0];
+/** The one weapon whose own facts the ride counts (Ride.curse). */
+const CURSE = 'blight_curse';
 
 /**
  * Whether the real enemies note a death in state.departed (the contract's revision 1), which is where the
@@ -133,7 +135,8 @@ export function ride(item: string, rank: number, form: Form): Ride {
   let atFight = 0;
   try {
     for (let steps = 0; steps < cap && state.run.end === null; steps++) {
-      const marksBefore = ((slot()?.own['marks'] ?? []) as unknown as Mark[]).map((m) => m.id);
+      // The Curse's own list: another weapon may keep a `marks` of another shape (The Wild Hunt).
+      const marksBefore = item === CURSE ? ((slot()?.own['marks'] ?? []) as unknown as Mark[]).map((m) => m.id) : [];
       for (const e of state.enemies) if (e.owner === 'boss' && e.form !== 'helper') bosses.add(e.id);
       const report = sim.step(rider.inputs(state));
       let clearing = false;
@@ -158,7 +161,7 @@ export function ride(item: string, rank: number, form: Form): Ride {
         if (clearing) out.curse.clearedCursed += 1;
         else out.curse.removedCursed += 1;
       }
-      for (const t of (slot()?.own['threads'] ?? []) as unknown as Thread[]) {
+      for (const t of (item === CURSE ? slot()?.own['threads'] ?? [] : []) as unknown as Thread[]) {
         if (!t.pest) continue;
         // A burst is known by the body it was born of and the tick of its first strike.
         const from = t.taken[0]!;

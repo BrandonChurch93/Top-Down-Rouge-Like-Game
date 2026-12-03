@@ -7,15 +7,13 @@
 // Where a line's own timers live: the contract gives the weapons no bag of their own but the slots, so a
 // line's state is kept in the `own` of a carried slot (the slot that already holds it, else the first).
 //
-// STAND-INS of the rules here, each named where it stands: the rear hoof point is the rider's place; the
-// further damage a mutation's Shock and Rot marks add to a weapon's hit is not charged to the ledgers (the
-// marks themselves are weakened by f); mutation_cc_cap's push is held for each request, not as a sum over a
-// second for each body; terrain clips nothing; Halo is paid after the weapons' own kill heals of the tick.
+// STAND-INS of the rules here, each named where it stands, both waiting for CONTRACT 3: the rear hoof point
+// is the rider's place; terrain clips nothing.
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State } from '../contract/index';
-import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, guardFacts, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn, mutationId } from './frame';
-import type { Control, DotGate, Fire, HitOptions, Kill } from './frame';
+import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, deal, dist, facingAngle, foes, freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, nearestFirst, num, nums, ownList, ownNumber, push, mutationId } from './frame';
+import type { Books, Control, Fire, HitOptions, Kill } from './frame';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
@@ -105,10 +103,10 @@ function fireOf(m: M, line: string, own: JsonObject): Fire {
 }
 
 /** What the ledgers need of a tick: the clock, the power, the build's ledger. */
-type Books = Pick<M, 'state' | 'ctx' | 'now' | 'pw' | 'all'>;
+type Ledgers = Pick<M, 'state' | 'ctx' | 'now' | 'pw' | 'all'>;
 
-/** What is left of an allowance over the window: the allowance less the recorded health (BLD l.194). */
-function room(m: Books, own: JsonObject, allowance: number): number {
+/** What is left of an allowance over the window: the allowance less the recorded health (BLD l.196). */
+function room(m: Ledgers, own: JsonObject, allowance: number): number {
   const from = m.now - m.ctx.ticks(num('mutation_damage_window_s'));
   const list = ownList<[number, number]>(own, 'ledger').filter((r) => r[0] > from);
   own['ledger'] = list as Json;
@@ -117,15 +115,18 @@ function room(m: Books, own: JsonObject, allowance: number): number {
   return Math.max(0, allowance - spent);
 }
 
-/** The health a line may still deal now: the lesser of what its own ledger and the build's have left. */
-function left(m: Books, line: string, own: JsonObject): number {
+/**
+ * The health a line may still deal now: the lesser of what its own ledger and the build's have left. `held`
+ * is health of the same event that the build's ledger owes already and that is not written yet.
+ */
+function left(m: Ledgers, line: string, own: JsonObject, held = 0): number {
   const window = num('mutation_damage_window_s');
   const share = nums('mutation_stage_share')[stageOf(m.state, line) - 1] ?? 0;
-  return Math.min(room(m, own, m.pw.D * share * m.pw.f * window), room(m, m.all, m.pw.D * num('mutation_damage_cap') * window));
+  return Math.min(room(m, own, m.pw.D * share * m.pw.f * window), Math.max(0, room(m, m.all, m.pw.D * num('mutation_damage_cap') * window) - held));
 }
 
 /** The health a line dealt, written in its ledger and the build's. */
-function record(m: Books, own: JsonObject, dealt: number): void {
+function record(m: Ledgers, own: JsonObject, dealt: number): void {
   if (dealt <= 0) return;
   ownList<[number, number]>(own, 'ledger').push([m.now, dealt]);
   ownList<[number, number]>(m.all, 'ledger').push([m.now, dealt]);
@@ -133,38 +134,38 @@ function record(m: Books, own: JsonObject, dealt: number): void {
 
 /**
  * A direct mutation hit: table health x P, under the line's and the build's ledgers; no crit of its own.
- * `guard` is what a guard reads of it (frame.ts, guardFacts).
+ * `guard` is what a guard reads of it (frame.ts, guardFacts). The event is the frame's one (deal): the
+ * underlying hit is the line's own, a weapon's Rot counts in it, and what another line's Rot adds is that
+ * line's (BLD l.198).
  * PICK (ENEMIES-behaviours.md l.163 names weapons only; the lead's pick of Dec 2, 2026, 10:47 PM MT): a
  * mutation's hit carries the origin and the kind of its own body if it has one, else none.
  */
-function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
+function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
   const smote = smite && isBig(e);
   if (smote) amount *= 1 + num('status_smite_bonus');
-  amount = Math.min(amount * (1 + rotOn(m.state, e)), left(m, line, own));
   if (amount <= 0) return;
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
   if (smote) sent.smite = true;
-  const result = m.ctx.modules.enemies.damage(m.state, m.ctx, sent);
-  credit(m.state, mutationId(line), result.dealt);
-  record(m, own, result.dealt);
+  deal(m.state, m.ctx, e, sent);
 }
 
 /**
- * The gate of the statuses' ticks (BLD l.171, l.196: "a DoT keeps its applied snapshot, subject to the live
- * damage ledger"; "direct mutation and its DoT count as the line's own contribution"): a tick of a Bleed or a
- * Burn that a line laid is held to the room of the line's ledger and the build's, and written in both. A
- * weapon's own marks pass untouched.
+ * The ledgers of the lines as the frame reads them (frame.ts, Books; BLD l.171, l.196, l.198: "a DoT keeps
+ * its applied snapshot, subject to the live damage ledger"; "direct mutation and its DoT count as the line's
+ * own contribution"; a mark's gain on a weapon's hit is charged to the line that laid the mark): an amount
+ * counted under a line's id is held to the room of the line's ledger and the build's, and written in both.
+ * A weapon's own damage passes untouched.
  */
-export function dotGate(state: State, ctx: Ctx): DotGate {
-  let books: Books | undefined;
+export function dotGate(state: State, ctx: Ctx): Books {
+  let ledgers: Ledgers | undefined;
   const lineOfId = (weapon: DataId) => Object.keys(LINES).find((line) => mutationId(line) === weapon);
-  const open = (): Books => (books ??= { state, ctx, now: state.clock.tick, pw: power(state), all: keeper(state, 'mutationAll') });
+  const open = (): Ledgers => (ledgers ??= { state, ctx, now: state.clock.tick, pw: power(state), all: keeper(state, 'mutationAll') });
   return {
-    room(weapon) {
+    room(weapon, held = 0) {
       const line = lineOfId(weapon);
       if (line === undefined || state.build.weapons.length === 0) return Number.POSITIVE_INFINITY;
-      return left(open(), line, keeper(state, `mutation_${line}`));
+      return left(open(), line, keeper(state, `mutation_${line}`), held);
     },
     paid(weapon, dealt) {
       const line = lineOfId(weapon);
@@ -201,9 +202,25 @@ function controlOf(m: M): Control {
   return { share: m.pw.f, slowMax: slowMax!, freezeMaxS: freezeMaxS! };
 }
 
-/** A mutation's push request: times f, and never more than the cap's push. */
-function pushOf(m: M, requested: number): number {
-  return Math.min(requested * m.pw.f, nums('mutation_cc_cap')[1]!);
+/**
+ * A mutation's push request on one body: times f, and held to what mutation_cc_cap's push has left for that
+ * body over a rolling second (BLD l.194, "Per-target sum of push from mutations"; l.198, "chronological push
+ * bookkeeping for each victim in a 1 s rolling window and clamp effect strength once before the ordinary
+ * collision resolver"). What is granted is written on the body; the cap's own unit is the second.
+ * PICK (BLD l.172, "by f before class resistance"; l.194 names the sum and not which side of the class
+ * share it is taken on): the sum is of the requests after f and before the body's class share, as f is.
+ */
+function pushOf(m: M, e: Enemy, requested: number): number {
+  const from = m.now - m.ctx.data.stepHz;
+  const list = (Array.isArray(e.status['mutPush']) ? e.status['mutPush'] : []) as [number, number][];
+  const live = list.filter((r) => r[0] > from);
+  let spent = 0;
+  for (const r of live) spent += r[1];
+  const granted = Math.max(0, Math.min(requested * m.pw.f, nums('mutation_cc_cap')[1]! - spent));
+  if (granted > 0) live.push([m.now, granted]);
+  if (live.length > 0) e.status['mutPush'] = live as Json;
+  else delete e.status['mutPush'];
+  return granted;
 }
 
 const speedOf = (state: State) => dist(state.rider.pos, state.rider.prev) / stepSeconds();
@@ -227,7 +244,7 @@ function steel(m: M, stage: number, own: JsonObject): void {
     for (const e of touching(m)) {
       if (!rearmed(m, e, 'mutSteel', rearm!)) continue;
       // For a guard: the mount's own body touches, a direct hit from the knight's place.
-      if (stage >= 2) strike(m, 'steel', own, e, contactHp, { from: m.state.rider.pos });
+      if (stage >= 2) strike(m, 'steel', e, contactHp, { from: m.state.rider.pos });
       if (riding) addBleed(f, e, bleedBasis! * m.pw.P, num('status_bleed_s'), stacks);
     }
   }
@@ -236,7 +253,7 @@ function steel(m: M, stage: number, own: JsonObject): void {
     if (m.now >= ownNumber(own, 'pulseAt', m.now)) {
       own['pulseAt'] = m.now + m.ctx.ticks(cooldown!);
       const at = m.state.rider.pos;
-      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G)) push(f, e, at, pushOf(m, pushL!));
+      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G)) push(f, e, at, pushOf(m, e, pushL!));
     }
   }
 }
@@ -272,7 +289,7 @@ function fire(m: M, stage: number, own: JsonObject): void {
       continue;
     }
     // For a guard: the trail is a field on the ground, an area hit from the piece's newer end.
-    if (due && m.pw.P > 0) strike(m, 'fire', own, e, inside.hp / m.pw.P, { from: { x: inside.x1, y: inside.y1 }, area: true });
+    if (due && m.pw.P > 0) strike(m, 'fire', e, inside.hp / m.pw.P, { from: { x: inside.x1, y: inside.y1 }, area: true });
     // Burn on the first entry, or on an entry after the rearm; standing on the trail does not renew it.
     if (!was) {
       e.status['mutFireIn'] = true;
@@ -305,7 +322,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT, "its own body if it has one"; BALANCE-build.md l.154,
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
   // each jump from the foe it leaves.
-  strike(m, 'storm', own, first, hp!, { from: at });
+  strike(m, 'storm', first, hp!, { from: at });
   if (stage < 3) return;
   const [jumps, jumpRadius, jumpHp] = tuple('storm', 3);
   const visited = [first.id];
@@ -314,7 +331,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     const next = nearestFirst(foes(m.state).filter((e) => !visited.includes(e.id)), last.pos, jumpRadius! * m.pw.G)[0];
     if (!next) break;
     visited.push(next.id);
-    strike(m, 'storm', own, next, jumpHp!, { from: last.pos });
+    strike(m, 'storm', next, jumpHp!, { from: last.pos });
     last = next;
   }
 }
@@ -338,24 +355,45 @@ function frost(m: M, stage: number, own: JsonObject): void {
   }
 }
 
+/**
+ * Halo (BLD l.160, l.200): a heal for each kill effect of this tick not yet asked for, under
+ * mutation_heal_cap_per_s over a rolling second: min(what Halo asks, the missing health, the cap less what
+ * the ledger holds); only health restored is written; nothing is banked.
+ */
+function halo(state: State, ctx: Ctx, pw: Power, own: JsonObject): void {
+  const kills = killsForHalo();
+  const r = state.rider;
+  if (kills <= 0 || r.hp <= 0) return;
+  const now = state.clock.tick;
+  // The cap is health a second: its rolling window is one second, the unit of the setting.
+  const from = now - Math.round(1 / stepSeconds());
+  const paid = ownList<[number, number]>(own, 'heals').filter((h) => h[0] > from);
+  for (let i = 0; i < kills; i++) {
+    let sum = 0;
+    for (const h of paid) sum += h[1];
+    const ask = Math.min(tuple('holy', 1)[0]! * pw.P, r.maxHp - r.hp, num('mutation_heal_cap_per_s') - sum);
+    if (ask <= 0) break;
+    const healed = ctx.modules.rider.heal(state, ctx, ask, mutationId('holy'));
+    if (healed > 0) paid.push([now, healed]);
+  }
+  own['heals'] = paid as Json;
+}
+
+/**
+ * "Resolve mutation before weapon on a shared kill" (BLD l.200): a weapon that heals on a kill calls this
+ * before its own heal, and Halo is paid for every kill effect noted so far in the tick; the Holy line's own
+ * turn at the tick's end pays the rest. Nothing happens while the Holy line is not shown.
+ */
+export function payHalo(state: State, ctx: Ctx): void {
+  if (state.build.weapons.length === 0 || stageOf(state, 'holy') <= 0) return;
+  const pw = power(state);
+  if (pw.f === 0) return;
+  halo(state, ctx, pw, keeper(state, 'mutation_holy'));
+}
+
 function holy(m: M, stage: number, own: JsonObject): void {
   const f = fireOf(m, 'holy', own);
   const r = m.state.rider;
-  // Halo: a heal for each kill of this tick, under mutation_heal_cap_per_s over a rolling second (BLD l.196).
-  if (m.kills.length > 0 && r.hp > 0) {
-    // The cap is health a second: its rolling window is one second, the unit of the setting.
-    const from = m.now - Math.round(1 / stepSeconds());
-    const paid = ownList<[number, number]>(own, 'heals').filter((h) => h[0] > from);
-    for (let i = 0; i < m.kills.length; i++) {
-      let sum = 0;
-      for (const h of paid) sum += h[1];
-      const ask = Math.min(tuple('holy', 1)[0]! * m.pw.P, r.maxHp - r.hp, num('mutation_heal_cap_per_s') - sum);
-      if (ask <= 0) break;
-      const healed = m.ctx.modules.rider.heal(m.state, m.ctx, ask, mutationId('holy'));
-      if (healed > 0) paid.push([m.now, healed]);
-    }
-    own['heals'] = paid as Json;
-  }
   if (stage >= 2) {
     const [period, reach, width, pushL, most] = tuple('holy', 2);
     if (every(m, own, 'wingsAt', period!)) {
@@ -363,7 +401,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
       for (const side of [1, -1]) {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
         const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
-        for (const e of inBox.sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, pushL!));
+        for (const e of inBox.sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
       }
     }
   }
@@ -374,7 +412,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
       const order = aimable(m.state).sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || a.id - b.id);
       // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
       // direct hit that passes.
-      for (const e of order.slice(0, most)) strike(m, 'holy', own, e, hp!, { from: null }, true);
+      for (const e of order.slice(0, most)) strike(m, 'holy', e, hp!, { from: null }, true);
     }
   }
 }
@@ -405,8 +443,13 @@ function blight(m: M, stage: number, own: JsonObject): void {
 
 const EFFECTS: Record<string, (m: M, stage: number, own: JsonObject) => void> = { steel, fire, storm, frost, holy, blight };
 
-/** Step 7, after the weapons: every shown line's effect, in the order of the lines. `kills` are this tick's. */
-export function tickMutations(state: State, ctx: Ctx, kills: Kill[]): void {
+/**
+ * Step 7, after the weapons: every shown line's effect, in the order of the lines. The kills the lines read
+ * are the weapons' and the statuses' of this tick, as they stand when the lines begin: Halo is paid for those
+ * of them it was not paid for yet, before any line acts (a kill by a line's own strike of this tick is in
+ * neither count, as before).
+ */
+export function tickMutations(state: State, ctx: Ctx): void {
   if (state.build.weapons.length === 0) return;
   const all = keeper(state, 'mutationAll');
   // A hit that removed rider health since the last tick: the rider counts each landed hit in stats.hitsTaken
@@ -414,8 +457,9 @@ export function tickMutations(state: State, ctx: Ctx, kills: Kill[]): void {
   // way to read the event riderHit, so the count is read.
   const lastHits = ownNumber(all, 'riderHits', state.stats.hitsTaken);
   all['riderHits'] = state.stats.hitsTaken;
-  const m: M = { state, ctx, now: state.clock.tick, pw: power(state), all, kills, hurt: state.stats.hitsTaken > lastHits };
+  const m: M = { state, ctx, now: state.clock.tick, pw: power(state), all, kills: killsNoted(), hurt: state.stats.hitsTaken > lastHits };
   if (m.pw.f === 0) return;
+  if (stageOf(state, 'holy') > 0) halo(state, ctx, m.pw, keeper(state, 'mutation_holy'));
   for (const line of Object.keys(LINES)) {
     const stage = stageOf(state, line);
     if (stage > 0) EFFECTS[line]!(m, stage, keeper(state, `mutation_${line}`));

@@ -7,6 +7,7 @@
 import type { Json } from '../contract/index';
 import { cycle, foes, hit, inCircle, killEffects, num, ownList, row, rowFlag, rowHas, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { payHalo } from './mutation';
 import { radial } from './shapes';
 
 /** One paid heal of the rolling second: the tick it was paid and the health restored. */
@@ -54,7 +55,11 @@ function tick(f: Fire): void {
     // (BALANCE-weapons.md l.815; ENEMIES-bosses.md l.175): the one count of frame.ts, killEffects.
     kills += killEffects(e, before, result.killed);
   }
-  if (kills > 0) healFor(f, kills);
+  // "Resolve mutation before weapon on a shared kill" (BALANCE-build.md l.200): Halo first, then the Thurible.
+  if (kills > 0) {
+    payHalo(f.state, f.ctx);
+    healFor(f, kills);
+  }
 }
 
 export const censer: WeaponDef = { id: 'censer', key: 'censer', prefix: 'w', tick };
