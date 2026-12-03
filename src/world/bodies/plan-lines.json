@@ -103,6 +103,42 @@
    "file": "game-plan/BALANCE-feel.md",
    "line": 216
   },
+  "elite_rim_gold_px": {
+   "value": 2,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_gold_rgb": {
+   "value": "#D9A441",
+   "unit": "rgb",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_dark_px": {
+   "value": 1,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_dark_rgb": {
+   "value": "#1A1410",
+   "unit": "rgb",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_proof_desktop_px": {
+   "value": 108,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_proof_phone_px": {
+   "value": 130,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
   "enemy_contact_shadow_w_L": {
    "value": 0.75,
    "unit": "L",

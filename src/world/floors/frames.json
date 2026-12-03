@@ -136,6 +136,106 @@
       "original": "assets-src/floor-la1/original/floor_decals_t4.png",
       "original_sha256": "1f5f107ae473c8cc127834360f37b2b95135240dfc090aee7bc0246ecdbc9978"
     },
+    "solid_long_a": {
+      "px": [
+        297,
+        97
+      ],
+      "wL": 3.014174,
+      "hL": 0.984427,
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    "solid_long_b": {
+      "px": [
+        280,
+        190
+      ],
+      "wL": 2.841646,
+      "hL": 1.92826,
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    "solid_long_c": {
+      "px": [
+        226,
+        232
+      ],
+      "wL": 2.293614,
+      "hL": 2.354507,
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    "solid_long_d": {
+      "px": [
+        220,
+        240
+      ],
+      "wL": 2.232722,
+      "hL": 2.435696,
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    "solid_long_e": {
+      "px": [
+        118,
+        285
+      ],
+      "wL": 1.197551,
+      "hL": 2.89239,
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    "solid_medium_rubble": {
+      "px": [
+        218,
+        117
+      ],
+      "wL": 2.212424,
+      "hL": 1.187402,
+      "original": "assets-src/floor-la1/original/solid_medium_sheet_t1.png",
+      "original_sha256": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0"
+    },
+    "solid_medium_tower": {
+      "px": [
+        229,
+        137
+      ],
+      "wL": 2.32406,
+      "hL": 1.390377,
+      "original": "assets-src/floor-la1/original/solid_medium_sheet_t1.png",
+      "original_sha256": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0"
+    },
+    "solid_small_pillar": {
+      "px": [
+        147,
+        133
+      ],
+      "wL": 1.491864,
+      "hL": 1.349782,
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
+    "solid_small_stone": {
+      "px": [
+        156,
+        163
+      ],
+      "wL": 1.583203,
+      "hL": 1.654244,
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
+    "solid_small_stump": {
+      "px": [
+        139,
+        109
+      ],
+      "wL": 1.410674,
+      "hL": 1.106212,
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
     "stones_a": {
       "px": [
         52,
@@ -191,6 +291,16 @@
     "paving_c.png": "a3110e07cd39513a36796091eb6834e9c8c67a7867b0d3537110bc2fd8c6d5cd",
     "paving_d.png": "61c8cf5834157cfef5fa4b7e7fb905fd715006be84e025509f2d1ec873686ea0",
     "paving_e.png": "574df230ab6ceb82f13f3db4b3c592e22d4412abd2a4820e4e258b427d099282",
+    "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
+    "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
+    "solid_long_c.png": "bb0bc8db9207bbf3e8377ef43d5e3abc5568fe7ca1ee37e40cb6c800af1bd98e",
+    "solid_long_d.png": "837499eca0eb1d646764c422e061a425149376e168784de684dd7f6581cf063c",
+    "solid_long_e.png": "b6385be85c67cbd3c0c98d73fe7ae1973706f711d5adf5a1ac597442c21e2d39",
+    "solid_medium_rubble.png": "a8e14a63744e6e5878919fdc0f6ffe747ca6a6c061fe7c7d058813866028610a",
+    "solid_medium_tower.png": "10d7e233c52cf9ebd81e7c11ce2bfa82c31e385bdeb47e69db7a12a44a39f99a",
+    "solid_small_pillar.png": "afee2ee382ed38f7614a55a585e563a6073f127b928a6bcdcdaee6b3ea1bbc1f",
+    "solid_small_stone.png": "93fe6d9993476d171640cefd49d4acdf864319d79d06dabb1880480719c726c5",
+    "solid_small_stump.png": "e6093b79c391cfa82c8bfc5a2235b7eb347cd2ea48b323c6c096564e6d823bd4",
     "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
     "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
     "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
@@ -201,7 +311,10 @@
     "original/floor_decals_t1.png": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84",
     "original/floor_decals_t2.png": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070",
     "original/floor_decals_t4.png": "1f5f107ae473c8cc127834360f37b2b95135240dfc090aee7bc0246ecdbc9978",
-    "original/floor_earth_t6.png": "8c811c6d185fc9e5552689153721832d87d496b43c85ed918c5e03be9522444b"
+    "original/floor_earth_t6.png": "8c811c6d185fc9e5552689153721832d87d496b43c85ed918c5e03be9522444b",
+    "original/solid_small_sheet_t1.png": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9",
+    "original/solid_medium_sheet_t1.png": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0",
+    "original/solid_long_sheet_t1.png": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
   },
   "source_px_per_L": {
     "flowers": 473.333,

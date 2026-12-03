@@ -1,9 +1,9 @@
 // The app's one door (kit/REQUESTS.md, R8): `install()` of src/world/index.ts. Under Node it loads nothing;
 // on a page with no pack on disk it answers false, names the fault, and leaves the scene its stand-ins.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
+import { ANY, FLAG, SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
 import { PACKS } from '../../../src/world/sheets/load';
 import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
@@ -11,6 +11,17 @@ import { PAINTED } from '../../../src/world/bodies/index';
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('the door of the painted world', () => {
+  it('gives the register\'s words on before it reads the first painter, from a file that reads none', () => {
+    // each painter imports src/world/index.ts and is imported by it: a word a painter uses while its own file
+    // is read (`ANY` in a table of rows) must stand by then, or the page stops at its start
+    const lines = readFileSync(join(ROOT, 'src/world/index.ts'), 'utf8').split('\n').filter((l) => /^(import|export)\b.*\bfrom '/.test(l) && !l.startsWith('import type'));
+    expect(lines[0]).toBe("export { ANY, FLAG } from './sheets/words';");
+    const words = readFileSync(join(ROOT, 'src/world/sheets/words.ts'), 'utf8').split('\n').filter((l) => l.startsWith('import'));
+    for (const l of words) expect(l.startsWith('import type'), l).toBe(true);
+    expect(ANY).toBe('*');
+    expect(Object.keys(FLAG).length).toBeGreaterThan(0);
+  });
+
   it('names the pack of a level by its land', () => {
     expect(packOf('LA1.1')).toBe('la1');
     expect(packOf('LA1')).toBe('la1');
