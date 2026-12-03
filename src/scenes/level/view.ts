@@ -121,7 +121,10 @@ export class LevelView implements LevelScene {
    * Reduce motion's cross-fade (model.ts, cutFade): while it runs, the picture before the cut lies over the
    * picture of the tick as one texture, and fades. It is laid once, at the first picture after the cut, from
    * the state and the model's memory alone (model.ts, list, `beforeCut`), and from no picture drawn before.
-   * One texture, so that it fades as a whole picture and its parts do not show through each other.
+   * One texture, so that it fades as a whole picture and its parts do not show through each other. PICK
+   * (game-plan/GAME-PLAN-settings.md l.101 names the cross-fade and not how the picture before is kept): it
+   * is one texture no larger than the canvas's longer side, dropped at the fade's end, on resize() and on
+   * reset().
    */
   private fade(state: State, alpha: number): void {
     const left = this.model.cutFade(state, alpha);
