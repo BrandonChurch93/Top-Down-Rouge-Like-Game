@@ -435,6 +435,57 @@ them and lays the bracket. I build that side of it after Fae Glamour (rev 2).
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORDS 5 TO 8 rev 11, Dec 3, 2026, 12:34 PM MT: 26 comment lines that cited a wrong plan line set right (comments alone)
+
+On rev 10 (6c0fc5f2) and a merge of origin/main d6a3d888 (merge 8f7432e7). `src/data/MANIFEST.json` not
+moved by me. The first lords' agent's files untouched. The lead's YES: its mail of 12:32 PM MT ("comments
+alone, each line read against the plan before it is written").
+
+WHY: the first lords' agent's note of 11:31 AM MT (the mapper's O527 on the lords' files): many `l.N`
+of my four lords' files stand on a wrong line of `game-plan/ENEMIES-lords.md`. Every `l.N` and every
+quoted word of my lords' files and their tests was read against the plan by a script and then by eye.
+
+### What changed (six files of mine, 26 lines, every one a comment line; no line of code)
+
+- `src/sim/boss/lords/sovereign.ts` (18 lines). The seven cards' ranges now run from the card's When to
+  its What changes: F1 l.386 to l.393, F2 l.397 to l.404, F3 l.408 to l.415, F4 l.419 to l.426, F5 l.430
+  to l.437, F6 l.441 to l.448, F7 l.452 to l.459 (each stood two lines early). With them: F1's two PICK
+  and quote lines (l.386, l.391, l.389); F3 "One shrink only" (l.415) and "Slabs rise behind the rider
+  after the warning" (l.411); F4's PICK line and "mirrored if needed" (l.419), "cut it off on arrival"
+  (l.422); F5's PICK line (l.430), "they remain active through the strike and its named hold" (l.433),
+  "When followed by F2, both arms stay live ..." (l.437); F7 "extending to the 6.25 L rim" (l.452).
+- `src/sim/boss/lords/archon.ts` (3 lines): R6's quote in the head comment gets " ... " at the two
+  places where the plan's line holds words the quote leaves out; "a harmless ... handover" (l.722),
+  words the line does not hold in that order, now reads "handover is fully harmless" (l.722).
+- `src/sim/boss/lords/monarch.ts` (1 line): A1's quote "(0.7 L deep)" now reads "(0.7 L deep, ...)":
+  the plan's bracket holds a name after the comma.
+- `tests/sim/boss/lords/sovereign-cards.test.ts` (2 lines): "No damage for being late" l.414 (was
+  l.413); "no rim adjustment in the reduced ring" l.444 (was l.442).
+- `tests/sim/boss/lords/queen-fight.test.ts` (1 line): the fight tempo's sentence is l.765 (was l.764).
+- `tests/sim/boss/lords/march-late.test.ts` (1 line): "March and stop" is l.838 to l.840 (was l.840).
+- `queen.ts` needs none. "every tell and strike cancelled" is quoted in no file of mine (it stands in
+  `frame.ts`, the first lords' agent's).
+
+### MEASURED (this sandbox, niced, 12:32 to 12:34 PM MT, on this rev's tree)
+
+- The changed lines: 52 of the diff (26 out, 26 in), 0 of them outside a comment (a script over
+  `git diff -U0`).
+- The mended lines against the plan: the 12 quotes with a plan line and the 7 card ranges each found
+  on the line they name (a script; then read by eye); l.28, l.722 and l.765 each hold their words.
+- `tests/sim/boss/lords` (the dev copy): 46 files, 46 passed; tests 704 passed, 0 failed, 0 skipped.
+- tsc: exit 0. `npm run build`: exit 0.
+- The whole `npm test`: NOT run on this rev (comments alone; the lead's standing word: focused folders,
+  the trial is the judge).
+
+### NOT DONE (carried, unchanged)
+
+- `Hazard.liveAt` per mark stays OFF. Nothing is built on the lord's own step onto the knight.
+- R6's 0.94 L footprint: UNKNOWN (l.720). O525 (A2's wedge stays a PICK until the manager answers).
+  O526 waits on CONTRACT 3B. O504 (the Winter Sovereign's fight with the rider held across the ring
+  did not end in 60,000 ticks): UNKNOWN, not traced.
+- What the script still flags and I leave: words of the rulings, `types.ts`, REPORT.md l.58 and SOUND.md
+  quotes; each read by eye and right as it stands.
+
 ## LORDS 5 TO 8 rev 10, Dec 3, 2026, 9:48 AM MT: the mapper's O528: 13 plan lines of my citations set right, one unmarked reading marked a PICK
 
 Holds rev 9 (97bed7b0). `src/data/MANIFEST.json` not moved by me. Comments alone moved: no line of code,
