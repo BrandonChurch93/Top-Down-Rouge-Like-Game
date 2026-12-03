@@ -2,6 +2,23 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 6:14 AM MT: on t28 (main b636686e, which holds PACKS 819553fd); the three browser checks
+
+Main b636686e merged at 4c2686ef: no conflict, and the merged tree equals main's (nothing of mine is outside main).
+MEASURED on 4c2686ef, 6:12 to 6:14 AM MT (before trial t29; no whole npm test, by the lead's word):
+- tests/packs and tests/doorways: 11 files, 67 tests, 67 passed. `npm run packs` PASS, 50 of 50 in 7 files.
+- `picture-memory.mjs --check` PASS: 3 pictures under public/, peak 38.3 MB of 300 MB (WORLD 3's sheets; it was
+  11.9 MB). `touch-wordings.mjs --check`: current.
+- The three browser checks (headless Chromium, software WebGL 2, no phone), each exit 0 with no FAIL line:
+  `node tests/doorways/lost-context-check.mjs` PASS (18 PASS lines: the loss noticed, the run goes on while the
+  context is gone and after, the picture after the return is not one flat colour);
+  `node tests/doorways/picture-memory-check.mjs` PASS (14 PASS lines; on the sideways phone 10 textures held,
+  peak 2.0 MB, widest texture 1024 px of 4096: the page still draws stand-ins, the packed sheets of the ledger
+  are not loaded by a run yet, so seam 8's per-land load and release stays NOT DONE);
+  `node tests/packs/preview-check.mjs` PASS (21 PASS lines, on the proof build).
+Not on main yet (looked): G's `Control.unseen`, src/ui/binders/store.ts with `previewPlaces()`. Their two test
+additions of mine wait for them.
+
 ## Dec 3, 2026, 5:00 AM MT: PACKS on t26, holds 4d7e88cd
 
 Main 4d7e88cd merged at 7e6b04f2 with no conflict. MEASURED on 7e6b04f2, 4:49 to 4:59 AM MT:
