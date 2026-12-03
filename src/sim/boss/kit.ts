@@ -99,6 +99,14 @@ export interface Kit {
      * hurts for ringS when the run is over. No far end of its range: the rider is fromL away or more.
      */
     wallbreaker: AttackTimes & LungeLane & { fromL: number; ringR: number; ringS: number };
+    /** The Giant Heavy's inherited move, the Giant Shield Shove: a fan from the body's front, as the Giant Hook's. */
+    shove: AttackTimes & { reachL: number; halfAngle: number; rangeL: number };
+    /**
+     * Its added attack, the Bulwark Slam (card G4): a band bandL thick that grows from innerL to outerL round
+     * the giant, with a gap `gap` wide behind it; tried with the rider within withinL. Its recovery is open
+     * from the half behind the giant only.
+     */
+    bulwark: AttackTimes & { withinL: number; innerL: number; outerL: number; bandL: number; gap: number };
   };
   breaker: {
     entryS: number;
@@ -228,6 +236,49 @@ function giantRam(): Kit['giant']['ram'] {
   };
 }
 
+/** The heading of the Giant Heavy's inherited move, as the plan writes it (ENEMIES-behaviours.md l.188). */
+const GIANT_SHIELD_SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
+
+/** The Giant Shield Shove (ENEMIES-behaviours.md l.188 to l.197). */
+function giantShove(): Kit['giant']['shove'] {
+  const of = (field: string, name: string) => enemyCardNumber(GIANT_SHIELD_SHOVE, field, name);
+  return {
+    name: 'Giant Shield Shove',
+    code: GIANT_SHIELD_SHOVE,
+    tellS: of('Tell', 'duration_s'),
+    strikeS: of('Strike', 'duration_s'),
+    recoveryS: of('Recovery', 'duration_s'),
+    // ENEMIES-behaviours.md l.193 "Hit once"; l.194 "damage is not multiplied".
+    class: 'Hit',
+    openRecovery: false,
+    reachL: of('Strike', 'long_L'),
+    // The card names the cone by its whole angle (l.193 "70-degree stationary Cone").
+    halfAngle: rad(of('Strike', 'angle_deg')) / 2,
+    rangeL: of('When', 'within_L'),
+  };
+}
+
+/** The Bulwark Slam (card G4, ENEMIES-bosses.md l.655 to l.662). */
+function giantBulwark(): Kit['giant']['bulwark'] {
+  const of = (field: string, name: string) => kitCardNumber('G4', field, name);
+  return {
+    name: 'Bulwark Slam',
+    code: 'G4',
+    // "filling 1.0 s"; "Wind-up, 1.0 s".
+    tellS: of('Tell', 'filling_s'),
+    strikeS: of('Strike', 'duration_s'),
+    recoveryS: kitCardDurationS('G4', 'Recovery'),
+    // Card G4: "the band grows from 1 to 4 L. Heavy."; "Recovery, 1.0 s: ... Open from behind only".
+    class: 'Heavy',
+    openRecovery: true,
+    withinL: of('When', 'within_L'),
+    innerL: of('Strike', 'from_L'),
+    outerL: of('Strike', 'to_L'),
+    bandL: of('Tell', 'thick_L'),
+    gap: rad(of('Tell', 'wide_deg')),
+  };
+}
+
 /**
  * The one measure of a unit a field of card G3 holds beside those it names.
  * PICK (ENEMIES-bosses.md l.647 "the rider is 3 L or more away"; l.650 "the end ring hurts, Heavy, 0.15 s":
@@ -326,6 +377,8 @@ export function kitOf(data: SimData, land: number): Kit {
       pounce: giantPounce(cutin),
       ram,
       wallbreaker: giantWallBreaker(ram),
+      shove: giantShove(),
+      bulwark: giantBulwark(),
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),
@@ -437,7 +490,7 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
  * The giants that are built, by the regular they are made of (ENEMIES-bosses.md l.606, l.610 to l.613): the
  * role's name as the level's row writes it.
  */
-export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger'] as const;
+export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger', 'Heavy'] as const;
 export type GiantOf = (typeof GIANTS)[number];
 
 /** Which giant a row of a level names: the first of its roles that is built; null where none is. */

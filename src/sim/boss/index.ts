@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, inGuardArc, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -19,7 +19,7 @@ import type { BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
-export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'ram' | 'wallbreaker' | 'charge' | 'smash' | 'quake' | 'twin';
+export type AttackName = 'hook' | 'warcry' | 'cutin' | 'pounce' | 'ram' | 'wallbreaker' | 'shove' | 'bulwark' | 'charge' | 'smash' | 'quake' | 'twin';
 
 /** Where the boss stands in its loop. */
 export type BossPhase =
@@ -179,6 +179,8 @@ function attackOf(kit: Kit, attack: AttackName): AttackTimes {
     case 'pounce': return kit.giant.pounce;
     case 'ram': return kit.giant.ram;
     case 'wallbreaker': return kit.giant.wallbreaker;
+    case 'shove': return kit.giant.shove;
+    case 'bulwark': return kit.giant.bulwark;
     case 'charge': return kit.breaker.charge;
     case 'smash': return kit.breaker.smash;
     case 'quake': return kit.breaker.quake;
@@ -506,8 +508,21 @@ function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
 
 /** The Quake's band at a share of its strike, with its gap (card B3). */
 function quakeShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
-  const q = kit.breaker.quake;
-  // The gap's middle was locked with the tell (quakeGap, below).
+  return bandShape(boss, own, kit.breaker.quake, share);
+}
+
+/**
+ * The Bulwark Slam's band at a share of its strike, with its gap behind the giant (card G4, ENEMIES-bosses.md
+ * l.659 "1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant"; l.661 "the band
+ * grows from 1 to 4 L"). It grows as the Quake's does (bandShape).
+ */
+function bulwarkShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
+  return bandShape(boss, own, kit.giant.bulwark, share);
+}
+
+/** A band that grows round a body over its strike, with a gap (cards B3 and G4). */
+function bandShape(boss: Enemy, own: BossOwn, q: { innerL: number; outerL: number; bandL: number; gap: number }, share: number): Shape {
+  // The gap's middle was locked with the tell (quakeGap, below; the Bulwark Slam's in its tell).
   const gapMid = own.gapMid;
   // PICK (l.282): the band's outer edge runs from inner_L to outer_L over the strike and the band is band_L
   // thick behind it, never nearer than inner_L. As a tell (share null) it is the whole path.
@@ -851,9 +866,9 @@ function roundMark(mark: Circle): (fromDamage: number) => Kept {
  * Ogre's centre, where it is 2.1 L wide"; LR471 (1) point 1 "in a wedge ... the largest circle that fits").
  * The ground inside the band's start is no way out (l.280): it is nearer the band than the distance.
  */
-function gapMark(boss: Enemy, kit: Kit, mid: number): (fromDamage: number) => Kept {
+function gapMark(boss: Enemy, gap: number, mid: number): (fromDamage: number) => Kept {
   return (fromDamage) => {
-    const half = kit.breaker.quake.gap / 2;
+    const half = gap / 2;
     const o = boss.pos;
     // The two edges of the gap, each moved into the gap by the distance, and where the two meet.
     const e1 = unitOf(mid - half);
@@ -871,6 +886,24 @@ function gapMark(boss: Enemy, kit: Kit, mid: number): (fromDamage: number) => Ke
         return e1.x * vy - e1.y * vx >= fromDamage - EDGE && vx * e2.y - vy * e2.x >= fromDamage - EDGE;
       },
     };
+  };
+}
+
+/**
+ * The Bulwark Slam's mark with its gap's middle at an angle (card G4, ENEMIES-bosses.md l.659): two grounds
+ * count. The gap behind the giant counts as the Quake's does, from where it is boss_safe_gap_L wide ("the gap
+ * behind the giant counts from 1.49 L from its centre (LR471 (6) point 2)"); and "beyond 4 L counts", the
+ * ground the distance or more outside the band's far edge. "Inside 1 L there is no room against the giant for
+ * a rider to stand clear of the band": that ground does not count.
+ */
+function bulwarkMark(boss: Enemy, kit: Kit, mid: number): (fromDamage: number) => Kept {
+  const b = kit.giant.bulwark;
+  const gap = gapMark(boss, b.gap, mid);
+  return (fromDamage) => {
+    const inGap = gap(fromDamage);
+    const out: Circle = { x: boss.pos.x, y: boss.pos.y, r: b.outerL + fromDamage };
+    // The nearest place of two grounds is the nearest of one of them: no corner of the two is a nearest place.
+    return { edges: [...inGap.edges, out], corners: inGap.corners, counts: (p) => inGap.counts(p) || beyond(out, p) };
   };
 }
 
@@ -1041,7 +1074,7 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
   for (let offset = q.gapOffset; ; offset -= q.gapTurnStep) {
     const off = Math.max(0, offset);
     const mid = own.aim + side * off;
-    if (wayOut(state, ctx, fight, kit, rider, tellS, gapMark(boss, kit, mid))) return wrap(mid);
+    if (wayOut(state, ctx, fight, kit, rider, tellS, gapMark(boss, q.gap, mid))) return wrap(mid);
     if (off <= 0) return null;
   }
 }
@@ -1080,10 +1113,13 @@ function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
   return card.tellS + (own.loop === 0 && !own.rose ? kit.firstLoopExtraTellS : 0);
 }
 
-/** The fan of a Giant Hook aimed along an angle: from the body's front, as long as the card's reach. */
-function hookFan(boss: Enemy, kit: Kit, aim: number): Shape & { kind: 'sector' } {
+/**
+ * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle: from the body's front (l.152 "a lane,
+ * cone or line starts at the front edge of the boss's body"), as long as the card's reach.
+ */
+function fanOf(boss: Enemy, card: { reachL: number; halfAngle: number }, aim: number): Shape & { kind: 'sector' } {
   const f = front(boss, aim);
-  return { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: aim, halfAngle: kit.giant.hook.halfAngle };
+  return { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: card.reachL, dir: aim, halfAngle: card.halfAngle };
 }
 
 /**
@@ -1094,22 +1130,33 @@ function hookFan(boss: Enemy, kit: Kit, aim: number): Shape & { kind: 'sector' }
  * does not hold, so the slot goes on as addendum 005 has it and no rest is laid in its place.
  * PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
  */
-function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 'hook' | 'shove' = 'hook'): boolean {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const rider = state.rider.pos;
-  if (dist(rider, boss.pos) > kit.giant.hook.rangeL) return false;
-  return wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, attackOf(kit, 'hook')), fanMark(hookFan(boss, kit, aimOf(own, boss, rider))));
+  // The Giant Shield Shove's When is the Hook's in its own numbers (ENEMIES-behaviours.md l.190 "rider within
+  // 2.50 L in front and a safe route"), measured the same.
+  const card = move === 'hook' ? kit.giant.hook : kit.giant.shove;
+  if (dist(rider, boss.pos) > card.rangeL) return false;
+  return wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, card), fanMark(fanOf(boss, card, aimOf(own, boss, rider))));
+}
+
+/**
+ * The When of the Bulwark Slam (card G4, ENEMIES-bosses.md l.658 "the rider is within 4 L").
+ * PICK (the card, When): the range is measured from centre to centre.
+ */
+function bulwarkHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
+  return dist(state.rider.pos, boss.pos) <= kitFor(state, ctx).giant.bulwark.withinL;
 }
 
 /** A giant's inherited move (ENEMIES-bosses.md l.610 to l.613, the table's second column). */
 function inheritedOf(own: BossOwn): AttackName {
-  return own.giant === 'Pack Flanker' ? 'cutin' : own.giant === 'Charger' ? 'ram' : 'hook';
+  return own.giant === 'Pack Flanker' ? 'cutin' : own.giant === 'Charger' ? 'ram' : own.giant === 'Heavy' ? 'shove' : 'hook';
 }
 
 /** A giant's added attack (the same table's third column). */
 function addedOf(own: BossOwn): AttackName {
-  return own.giant === 'Pack Flanker' ? 'pounce' : own.giant === 'Charger' ? 'wallbreaker' : 'warcry';
+  return own.giant === 'Pack Flanker' ? 'pounce' : own.giant === 'Charger' ? 'wallbreaker' : own.giant === 'Heavy' ? 'bulwark' : 'warcry';
 }
 
 /** The plain attack of a role, which aims at the knight and whose safe ground is a sideways step (l.145). */
@@ -1340,9 +1387,10 @@ function pounceHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
 function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: AttackName): boolean {
   const holds = move === 'pounce' ? pounceHolds(state, ctx, boss)
     : move === 'wallbreaker' ? wallBreakerHolds(state, ctx, boss)
+    : move === 'bulwark' ? bulwarkHolds(state, ctx, boss)
     : move === 'cutin' || move === 'ram' ? lungeHolds(state, ctx, fight, boss, move)
-    : hookHolds(state, ctx, fight, boss);
-  if (holds) startTell(state, ctx, fight, boss, move, move !== 'pounce' && move !== 'wallbreaker');
+    : hookHolds(state, ctx, fight, boss, move === 'shove' ? 'shove' : 'hook');
+  if (holds) startTell(state, ctx, fight, boss, move, move !== 'pounce' && move !== 'wallbreaker' && move !== 'bulwark');
   return holds;
 }
 
@@ -1416,6 +1464,23 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
   return state.departed.find((d) => d.enemyId === enemy.id && d.tick === tick) ?? noteDeparture(state, enemy, credit, weapon);
 }
 
+/**
+ * True when a hit lands on the planted shield of a Bulwark Slam's recovery (card G4, ENEMIES-bosses.md l.662
+ * "Open from behind only: hits from the half behind the giant take `open_bonus_giant`; hits from the front
+ * land on the planted shield at normal damage"). The front is the half of the ground on the side of the aim
+ * the tell locked, where the shield faced the rider; the hit's place is the contract's (hitOrigin).
+ * PICK (l.662 names a half and no line between the two; a place on the line across the giant's centre is in
+ * neither): that place is in front, as the contract reads a frontal arc (inGuardArc, its edge in front).
+ * PICK (l.662 names hits "from" a half, and no line a strike with no place on the ground, a bolt from the
+ * sky): it does not land on the shield and takes the bonus, as the contract's guard lets it pass (hits.ts,
+ * hitGuarded). To undo: one line here.
+ */
+function onShield(state: State, own: BossOwn, boss: Enemy, hit: EnemyHit): boolean {
+  if (own.kind !== 'giant' || own.attack !== 'bulwark' || own.phase !== 'recovery') return false;
+  const from = hitOrigin(state, hit);
+  return from !== null && inGuardArc(boss.pos, cos(own.aim), sin(own.aim), Math.PI / 2, from);
+}
+
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
 function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false): void {
   const kit = kitFor(state, ctx);
@@ -1460,8 +1525,21 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       startLunges(state, ctx, fight, boss, w, l, tellS);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
-    case 'hook': {
-      const fan = hookFan(boss, kit, own.aim);
+    case 'bulwark': {
+      // The shield faces the rider, so the gap is behind the giant (card G4, l.659): its middle is opposite
+      // the locked aim. The way-out check (LR29): no place that counts in reach, neither in the gap nor
+      // beyond the band, and the giant plays its plain attack, which is checked in its turn.
+      const mid = wrap(own.aim + Math.PI);
+      if (!wayOut(state, ctx, fight, kit, rider, tellS, bulwarkMark(boss, kit, mid))) return startTell(state, ctx, fight, boss, plainOf(own));
+      own.gapMid = mid;
+      shape = bulwarkShape(boss, own, kit, 1);
+      // As a tell it is the whole path of the band ("1 to 4 L, its band 0.6 L thick shown").
+      (shape as Shape & { kind: 'sector' }).rInner = kit.giant.bulwark.innerL;
+      break;
+    }
+    case 'hook':
+    case 'shove': {
+      const fan = fanOf(boss, attack === 'hook' ? kit.giant.hook : kit.giant.shove, own.aim);
       // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant
       // rests. A Hook of an inherited slot comes here checked, on this tick and for this fan (hookHolds).
       if (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
@@ -1622,8 +1700,8 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // at the rider and tries on every tick; a slot that closes with no move started is passed.
     // PICK (addendum 005, rule 6 "Not ruled here: a giant's added attack whose When names a range. G2 has 2
     // to 6 L, G3 has 3 L or more ... Build each as its card writes it"; cards G2 and G3, ENEMIES-bosses.md
-    // l.637 and l.647, write the When and not what the loop does where it fails): the place of the Pounce
-    // Chain and of the Wall Breaker is a slot as rules 1 to 3 make an inherited one. It is open for as long as
+    // l.637 and l.647, write the When and not what the loop does where it fails; card G4, l.658, the same):
+    // the place of the Pounce Chain, of the Wall Breaker and of the Bulwark Slam is a slot as rules 1 to 3 make an inherited one. It is open for as long as
     // the whole attack lasts at its plain values, the giant walks at the rider and tries on every tick, and a
     // place that closes with no attack started is passed: the opening follows, so the loop comes round. To undo: make the place wait (drop the slot's end) or play the plain
     // attack in it (one line here).
@@ -2164,6 +2242,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         }
       } else if (own.attack === 'quake') {
         if (hazard) hazard.shape = quakeShape(boss, own, kit, share);
+      } else if (own.attack === 'bulwark') {
+        if (hazard) hazard.shape = bulwarkShape(boss, own, kit, share);
       } else if (own.attack === 'warcry') {
         if (hazard) hazard.shape = warcryShape(boss, kit, share, false);
       }
@@ -2508,7 +2588,7 @@ export const boss: BossModule = {
     if (!row) return;
     const role = roleOf(row.row);
     const kind = role ? 'role' : kindOf(row.row);
-    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Giant Charger, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
+    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Giant Charger, the Giant Heavy, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
     const kit = kitFor(state, ctx);
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
@@ -2620,7 +2700,7 @@ export const boss: BossModule = {
     // An open boss takes the opening bonus (BALANCE.md l.1029; ENEMIES-bosses.md l.142).
     const role = roleFor(state, ctx, fight);
     const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
-    const bonus = fight.open ? openBonus : 0;
+    const bonus = fight.open && !onShield(state, own, enemy, hit) ? openBonus : 0;
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
     enemy.hp -= dealt;
     emitHit(ctx, enemy, hit, dealt);
