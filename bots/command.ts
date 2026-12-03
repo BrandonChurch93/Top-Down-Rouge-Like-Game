@@ -4,7 +4,7 @@
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readRecipes, readTargets, readTopHudShare } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTargets, readTopHudShare } from './plan';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
@@ -19,6 +19,8 @@ export const REPLAY_FOLDER = 'out/work/bots';
 /** The window the riders play in: the wide screen of config/showcase.json, which takes the Computer cap row (map 5.4, 6.3). */
 export const SHOWCASE_FILE = 'config/showcase.json';
 export const CAP_ROW: CapRowName = 'computer';
+/** What the lead named as coming and not yet in the rules a table of this build runs on: said in the table's head. */
+export const PENDING_NOTE = "Named by the lead as coming and not in the rules of this table unless the line of the rules below shows it (mail of Dec 2, 2026, 8:51 PM MT): the field camera (B CAMERA 3), and the boss's way-out mend, which moves the check of the giant's Rally at the wall (STATED by the manager, not run here: it passes from 3.18 L where it passes from 2.79 L today), so the giant's and the last boss's rows may move with it.";
 
 export interface Args {
   level: LevelId;
@@ -204,12 +206,12 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
   const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
   const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the wide window of ${SHOWCASE_FILE}), its top HUD strip ${show(hud.value * 100, '%')} of the height (${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
-  const note = `${RIDER_NOTE}\n\n${viewNote}\n\n` + (standIns.length === 0
+  const note = `${RIDER_NOTE}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {
     levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
-    capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note, gemCap: data.number('gem_merge_over'),
+    capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note, gemCap: data.number('gem_merge_over'), pickupShare: readPickupShare(modelText, balanceText),
   };
   let text = printTable(input, sim.EVENT_TYPES);
   if (replays.length > 0) text += `\n## Replays played again from their files (the first seed of each rider)\n\n${replays.map((r) => `- ${r}`).join('\n')}\n`;
