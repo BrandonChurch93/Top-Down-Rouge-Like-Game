@@ -1,5 +1,26 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED 3 (a ride's end named by its screen; one seed for every window), written Dec 3, 2026, 2:52 AM MT (sandbox clock, TZ=America/Boise date)
+
+Order: the lead's mail of Dec 3, 2:37 AM MT (still 4 is the ride's end; each row of it says which end its window shows, by the screen's name; no seed is ridden on until a window clears, one seed for every window). Head when written: 9192ee6 plus this work; the rev is in the mail.
+
+### What it holds, a line a thing
+1. A VIEW OF A RIDE'S END SAYS WHICH END. The setter writes `end` on such a view in the config: the name of the screen that stands at the ride's last step ("Victory", "Defeat"). The screen is the one the game's own flow picks (src/ui/flow.ts, runScreen, asked headless on the state after the last step), its name the `title` of the plan's list (src/data/ui/screens_run.json): nothing is mapped by hand (tools/lib/judged-ride.mjs, endScreen).
+2. THE LIST PRINTS IT: in the cell "What it shows", after the table's own words: `iPad: the Results of the first run. This ride ends on the Defeat screen.` (tools/lib/judged-list.mjs, endWords). A view that is not set says no end.
+3. ONE SEED FOR EVERY WINDOW. The setter rides every window of the units asked with one seed. A seed is passed over, in every window at once, only when a ride of it never shows a view asked of its window; how a ride ends is no reason. The README names a seed passed over and why.
+4. Each replay's line of judged/README.md and each ride's line of the command say the end and its screen (`ends in death at tick 42950, on the screen Defeat`). `--check` holds a view's `end` against its replay.
+
+### MEASURED on this machine
+- npm test on this tree: 197 files passed, 2,703 tests passed, 0 failed, 35 skipped; tsc --noEmit clean; npm run build 698 files, 13,693,715 bytes.
+- A TRIAL on the data of T21 (8e7a0a07f93b…), nothing of the repo written, `node tools/judged.mjs --set sample,game --trial out/work/judged-trial-t21b`, 2:45 AM MT: exit 0, one seed (20261202), 3 rides, 5 m 7 s, the same steps and seconds as the trial of JUDGED 2. The ends: phoneUpright a clear at step 45,769, the screen Victory; wide a clear at step 45,723, the screen Victory; ipad a death at step 43,413, the screen Defeat. The game's still 4 in the trial's views: `"end": "Defeat"`.
+- The page named the same screen for that still in the trial of JUDGED 2 (defeat/defeat_boss_ring), drawn there; not drawn again here.
+
+### PICKS
+38 in 12 files, none new.
+
+### NOT DONE
+- Nothing is set: it waits for BATCH 1 LANDED and H's RIDE DV15 (the lead's mail of 2:28 AM MT).
+
 ## JUDGED 2 (M4's proof reads judged/; the trial on the data of T21), written Dec 3, 2026, 2:35 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mails of Dec 3, 2:08 AM MT (Q2: judged/, widen committedReplays; Q3: the clips) and 2:28 AM MT (mail 17ba4c3 as JUDGED 2 with its whole test; set nothing before BATCH 1 LANDED and H's RIDE DV15). The code is 17ba4c3 (holds main d3960359); the rev that holds this report is in the mail.
