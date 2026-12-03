@@ -179,10 +179,9 @@ describe('the Giant Shield Shove', () => {
     }
   });
 
-  it('tells a fan from the body\'s front, as long and as wide as its card, locked at the rider; it strikes for the card\'s time, a Hit, and its recovery is not open', () => {
+  it('tells a fan from the body\'s feet, as long and as wide as its card, locked at the rider; it strikes for the card\'s time, a Hit, and its recovery is not open', () => {
     const f = heavy();
     const T = (s: number) => f.ctx.ticks(s);
-    const hurt = f.data.number('enemy_giant_hurt_radius_L');
     until(f, () => {
       keep(f, bothRange());
       return own(f).phase !== 'entry';
@@ -192,9 +191,8 @@ describe('the Giant Shield Shove', () => {
     const b = bossBody(f);
     const aim = inward(f);
     const fan = sector(h.shape);
-    const front = at(b.pos, aim, hurt);
-    expect(fan.x).toBeCloseTo(front.x);
-    expect(fan.y).toBeCloseTo(front.y);
+    // "70-degree stationary Cone at the body's feet" (ENEMIES-behaviours.md l.193).
+    expect({ x: fan.x, y: fan.y }).toEqual(b.pos);
     expect(fan.rInner).toBe(0);
     expect(fan.rOuter).toBe(shove('Strike', 'long_L'));
     expect(fan.dir).toBeCloseTo(aim);

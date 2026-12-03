@@ -1114,12 +1114,22 @@ function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
 }
 
 /**
- * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle: from the body's front (l.152 "a lane,
- * cone or line starts at the front edge of the boss's body"), as long as the card's reach.
+ * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle, as long as the card's reach. The
+ * Hook's is from the body's front (l.152 "a lane, cone or line starts at the front edge of the boss's body").
+ * PICK (ENEMIES-behaviours.md l.193, the Giant Shield Shove, "2.25 L long, 70-degree stationary Cone at the
+ * body's feet", against ENEMIES-bosses.md l.152, the front edge, of which l.150 says "A card says so when it
+ * differs"): the Shove's fan is from the body's feet, its centre, as its card writes it and as the Giant
+ * Cut-in's lane is. To undo: one word in fanFrom.
  */
-function fanOf(boss: Enemy, card: { reachL: number; halfAngle: number }, aim: number): Shape & { kind: 'sector' } {
-  const f = front(boss, aim);
+function fanOf(boss: Enemy, move: 'hook' | 'shove', kit: Kit, aim: number): Shape & { kind: 'sector' } {
+  const card = move === 'hook' ? kit.giant.hook : kit.giant.shove;
+  const f = fanFrom(boss, move, aim);
   return { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: card.reachL, dir: aim, halfAngle: card.halfAngle };
+}
+
+/** Where a giant's fan starts: the Hook's at the body's front, the Shove's at its feet (fanOf). */
+function fanFrom(boss: Enemy, move: 'hook' | 'shove', aim: number): Vec {
+  return move === 'hook' ? front(boss, aim) : { x: boss.pos.x, y: boss.pos.y };
 }
 
 /**
@@ -1138,7 +1148,7 @@ function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 
   // 2.50 L in front and a safe route"), measured the same.
   const card = move === 'hook' ? kit.giant.hook : kit.giant.shove;
   if (dist(rider, boss.pos) > card.rangeL) return false;
-  return wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, card), fanMark(fanOf(boss, card, aimOf(own, boss, rider))));
+  return wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, card), fanMark(fanOf(boss, move, kit, aimOf(own, boss, rider))));
 }
 
 /**
@@ -1539,7 +1549,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
     }
     case 'hook':
     case 'shove': {
-      const fan = fanOf(boss, attack === 'hook' ? kit.giant.hook : kit.giant.shove, own.aim);
+      const fan = fanOf(boss, attack, kit, own.aim);
       // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant
       // rests. A Hook of an inherited slot comes here checked, on this tick and for this fan (hookHolds).
       if (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
