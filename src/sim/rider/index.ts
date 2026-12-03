@@ -1055,12 +1055,10 @@ function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean,
     state.stats.firstSteerTick = state.clock.tick;
   }
   // W5 (BALANCE-build.md l.149: "Lay a trail under the rear hoof point"): behind him along his heading, which
-  // he keeps while he stands.
-  // PICK (src/sim/contract/types.ts l.310: "The offset behind his place is a named setting of the data,
-  // never typed"; BALANCE-build.md l.149 names the point and no distance, and the data holds no setting of
-  // it): the rear edge of his body's circle, rider_body_radius_L behind his place. To undo: the setting's
-  // name here, once the plan has it.
-  const back = ctx.data.number('rider_body_radius_L');
+  // he keeps while he stands, by the setting of its own (kit/addenda/013-the-rear-hoof-point.md, rule 1: "The
+  // rear hoof point lies `rider_rear_hoof_back_L` behind the knight's place, along his heading"). His body's
+  // circle (rider_body_radius_L) is not read for it: neither moves the other.
+  const back = ctx.data.number('rider_rear_hoof_back_L');
   const hx = r.pos.x - own.dirX * back;
   const hy = r.pos.y - own.dirY * back;
   if (r.rearHoof === undefined) r.rearHoof = { x: hx, y: hy };

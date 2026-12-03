@@ -1,5 +1,5 @@
 {
-  "note": "The pairs of the plan's contrast screen, a land a row (R37 of kit/REQUESTS.md; read by tools/mark-floor.mjs --check). The stills lie under tests/world/marks/screens/ so that the check reads them on a fresh clone; `made` says how each pair is made again when the paint changes. A land with no row has no painted floor in the game yet.",
+  "note": "The pairs of the plan's contrast screen, a land a row (R37 of kit/REQUESTS.md; read by tools/mark-floor.mjs --check). The stills lie under tests/world/marks/screens/ so that the check reads them on a fresh clone; `made` says how each pair is made again when the paint changes. A land with no row has no painted floor in the game yet; lands 2 and 8 have none either and are held on their approved floor pictures. A row with `floor` is no still of the game: its pair is the painter's parts on that picture (the path, and the picture's blob in git as it was when the pair was made). tests/world/marks/screens.test.ts goes red when that picture is another one now, or when the floors' painter answers for that land (src/world/floors/index.ts, LANDS): the pair is then made again, from the new picture or from a still of the game.",
   "screens": [
     {
       "land": "LA1",
@@ -8,10 +8,26 @@
       "made": "node src/world/marks/dev/proof.mjs --replay <a ride of LA1.1> --ride \"<whose ride, on which main>\": the Breaker Charge's lane at half its tell on the painted floor of LA1.1, the interface off, marked (still.mjs --painted) and bare (--bare). These two are of LA1.1 own ride on main 7fcf987."
     },
     {
+      "land": "LA2",
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen land 2 marked - 1047x407.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen land 2 bare - 1047x407.png",
+      "made": "MARKS_OUT=/tmp/la2/rim npx vitest run -c src/world/marks/dev/on-floor.config.ts; python3 src/world/marks/dev/on-floor.py /tmp/la2/rim 'references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png' <marked> <bare>. No still of the game (the game has no painted level of land 2): the painter's own parts for the Breaker Charge's lane of the own ride on main d2f4fe5, at half its tell, laid on the middle of the approved floor picture of land 2, the land of the plan's screen with the lowest central-floor median luminance.",
+      "floor": {
+        "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+        "blob": "74e502561e97cecfd7abc79cf15a3cfe24d364aa",
+        "cut": "x 312 to 1359, y 267 to 674 of the picture, at its own pixels"
+      }
+    },
+    {
       "land": "LA8",
       "marked": "tests/world/marks/screens/Dusk Knight - Marks screen land 8 marked - 996x407.png",
       "bare": "tests/world/marks/screens/Dusk Knight - Marks screen land 8 bare - 996x407.png",
-      "made": "MARKS_OUT=/tmp/la8/rim npx vitest run -c src/world/marks/dev/on-floor.config.ts; python3 src/world/marks/dev/on-floor.py /tmp/la8/rim 'references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png' <marked> <bare>. No still of the game (the game has no painted level of land 8): the painter's own parts for the same lane laid on the clean floor picture of land 8."
+      "made": "MARKS_OUT=/tmp/la8/rim npx vitest run -c src/world/marks/dev/on-floor.config.ts; python3 src/world/marks/dev/on-floor.py /tmp/la8/rim 'references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png' <marked> <bare>. No still of the game (the game has no painted level of land 8): the painter's own parts for the same lane laid on the clean floor picture of land 8.",
+      "floor": {
+        "picture": "references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png",
+        "blob": "d75f62e565af6e4603d04093205f7a06f02a01ba",
+        "cut": "the middle of the picture, at its own pixels"
+      }
     }
   ]
 }

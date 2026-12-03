@@ -138,17 +138,37 @@ const ITEM_MOMENT: Readonly<Record<Exclude<Form, 'buy'>, string>> = { short: 'it
  * The moment whose file shows a view: the tab's own; on the tab of the lands' sets the moment of the picked
  * thing's form (only that tab is composed in the forms without BUY); on the tab of the found weapons the
  * moment with none revealed, or with the NEW badge. A binder says words and states: the foot's lines a file
- * does not hold it cannot add.
+ * does not hold it cannot add, so on the other tabs a form without BUY takes the build's moment of it (`ownOf`)
+ * where `moments`, the moments the screen holds in this window, has it.
  */
-export function momentOf(view: StoreView): string {
+export function momentOf(view: StoreView, moments: readonly string[] = []): string {
   const form = formOf(view);
   if (view.tab === LORD_TAB && form !== 'buy') return ITEM_MOMENT[form];
+  const own = ownOf(view);
+  return own !== null && moments.includes(own) ? own : tabMoment(view);
+}
+/** The planning's moment of a tab: its own, or on the tab of the found weapons the one with none revealed or with the NEW badge. */
+function tabMoment(view: StoreView): string {
   if (view.tab === FOUND_TAB) {
     const stock = stockOf(view);
     if (!stock.some((i) => i.lock.kind === 'reveal')) return 'weapons_found_none';
     if (stock.some((i) => view.fresh.includes(i.id))) return 'new_badge';
   }
-  return `tab_${view.tab}`;
+  return `${TAB_MOMENT}${view.tab}`;
+}
+const TAB_MOMENT = 'tab_';
+/** The end of the name of a moment the build composed (pipeline/compose/moments/store.py): none of the planning's. */
+export const BUILT = '_not_approved';
+/**
+ * The build's moment of a form without BUY on a tab other than the lands' (not approved): the planning's moment
+ * of the tab, its `tab_` dropped, then the form's moment of the lands' tab. Null where BUY is alive, and on the
+ * lands' tab, which the planning composed. `momentOf` names it only where the screen holds it.
+ */
+export function ownOf(view: StoreView): string | null {
+  const form = formOf(view);
+  if (form === 'buy' || view.tab === LORD_TAB) return null;
+  const tab = tabMoment(view);
+  return `${tab.startsWith(TAB_MOMENT) ? tab.slice(TAB_MOMENT.length) : tab}_${ITEM_MOMENT[form]}${BUILT}`;
 }
 
 // ---- the tiles of the stock, by the names the layouts give them -------------------------------------------------

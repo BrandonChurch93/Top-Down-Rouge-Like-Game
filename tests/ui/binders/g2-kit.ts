@@ -25,6 +25,14 @@ export function carried(screen: string): Carried[] {
     return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
   });
 }
+/** Every file the build composed of a screen (pipeline/compose/layouts/<screen>/, not approved), read where it is laid: the carry into src/ui/layouts is not a binder's. */
+export function laid(screen: string): Carried[] {
+  const folder = new URL(`../../../pipeline/compose/layouts/${screen}/`, import.meta.url);
+  return readdirSync(folder).filter((f) => NAME.test(f)).map((name) => {
+    const m = NAME.exec(name)!;
+    return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
+  });
+}
 export const said = (el: LayoutElement | null): string => (el === null ? '' : el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
 export const plain = (text: string): number => Number(text.replace(/,/g, ''));
 /** The elements without the controls a binder names (no composed file names one). */
@@ -46,6 +54,8 @@ export function forgeOn(elements: LayoutElement[]): ForgeView {
   };
 }
 /** The account a composed Store shows, read off the file itself. */
+/** The things gold buys: for sale from the start, or a found weapon once revealed. */
+const BOUGHT_KINDS: readonly string[] = ['none', 'reveal'];
 export function storeOn(elements: LayoutElement[]): StoreView {
   const tiles = tilesOf(elements);
   const ids = tiles.map((t) => idOn(t)!);
@@ -61,7 +71,7 @@ export function storeOn(elements: LayoutElement[]): StoreView {
     gold: plain(named(elements, 'wallet')!.text!),
     tab: tabOn(elements)!,
     picked,
-    owned: tiles.filter((t) => stateOn(t) === 'owned' && itemOf(idOn(t)!)!.lock.kind === 'none').map((t) => idOn(t)!),
+    owned: tiles.filter((t) => stateOn(t) === 'owned' && BOUGHT_KINDS.includes(itemOf(idOn(t)!)!.lock.kind)).map((t) => idOn(t)!),
     cleared,
     revealed: ids.filter((id) => itemOf(id)!.lock.kind === 'reveal'),
     deeds,

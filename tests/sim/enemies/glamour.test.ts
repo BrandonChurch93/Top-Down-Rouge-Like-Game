@@ -5,12 +5,12 @@
 // copy is not built and has no test here.
 import { describe, expect, it } from 'vitest';
 import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, EnemyForm, Hazard, Vec } from '../../../src/sim/contract/index';
 import { enemyCards } from '../../../src/data/index';
 import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
+import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
 import { bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
@@ -135,6 +135,27 @@ describe('Fae Glamour: what the rule reads', () => {
     for (const name of GLAMOUR_CARRIERS) expect(carriesGlamour(bed.ctx, put(bed, name)), name).toBe(true);
     const first = makeBed();
     for (const b of bodiesOf(first)) expect(carriesGlamour(first.ctx, first.put(b.body, b.form, { x: 0, y: 0 })), b.name).toBe(false);
+  });
+
+  it('the answer kept by a body\'s id is landrule.carries\' own for every owner and form, whichever body is asked first (l.517, l.601)', () => {
+    // The name's test is kept by the body's id (glamour.ts, `kept`: the rule is asked of every body on every
+    // tick on every land); the owner and the form are tested on every call, before it. Asked here of every
+    // carrier and of a body of the first Ride under each owner and form, there and back, each answer beside
+    // landrule.carries' own for the same body.
+    const bed = bedAt();
+    const forms: readonly EnemyForm[] = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'];
+    const owners: readonly Enemy['owner'][] = ['boss', 'enemies'];
+    const bodies = [...GLAMOUR_CARRIERS.map((name) => put(bed, name)), bed.put(bodiesOf(makeBed())[0]!.body, 'regular', { x: 0, y: 0 })];
+    const asks: Enemy[] = [];
+    for (const b of bodies) for (const owner of owners) for (const form of forms) asks.push({ ...b, owner, form });
+    let yes = 0;
+    for (const e of [...asks, ...[...asks].reverse()]) {
+      const own = carries(bed.ctx, e, GLAMOUR_CARRIERS);
+      expect(carriesGlamour(bed.ctx, e), `${e.body} ${e.owner} ${e.form}`).toBe(own);
+      if (own) yes++;
+    }
+    // Each carrier as a regular and as an elite of the enemies, there and back; no other.
+    expect(yes).toBe(GLAMOUR_CARRIERS.length * 2 * 2);
   });
 
   it('offsets the copy by the greater of GlamourOffset and twice the body radius plus GlamourClearance (l.594)', () => {

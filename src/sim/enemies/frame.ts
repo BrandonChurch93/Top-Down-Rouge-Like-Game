@@ -111,8 +111,8 @@ export interface Host {
    */
   follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null;
   /**
-   * A follow-up of several hazards that are ONE instance of their rule (l.523: "For casts that create
-   * several marks, the cap counts the cast"; Shatter Shards' three rays, l.572): as `follow`, with one place
+   * A follow-up of several hazards that are ONE instance of their rule (l.523: "A cast with multiple rays or
+   * a file with several bodies counts as one instance"; Shatter Shards' three rays, l.572): as `follow`, with one place
    * of the land, held by the first of them, and the way out asked once with all of them on the ground. The
    * hazards as laid, in the order given; null, and none laid, when the place or the way out says no.
    */

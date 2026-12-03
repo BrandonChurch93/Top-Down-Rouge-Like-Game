@@ -32,7 +32,7 @@ function parts(c: CardCtx, name: string): Hazard[] {
 /**
  * A1 Furnace Lance (l.475 to l.482): "Lock toward the rider and set the end to 5 L or the first rim stop.
  * Mark a 110-degree rear cone at the predicted stop, radius 1.65 L, pointing directly back along the lane ...
- * front knee drives the 1.6 L wide lance front (0.7 L deep) at 5 L per 0.60 s; shorten only its travel at the
+ * front knee drives the 1.6 L wide lance front (0.7 L deep, ...) at 5 L per 0.60 s; shorten only its travel at the
  * rim. At the locked stop ... its rear spark fan goes live within the marked cone for 0.22 s".
  */
 function furnaceLance(code: string, heading: string): LordCard {

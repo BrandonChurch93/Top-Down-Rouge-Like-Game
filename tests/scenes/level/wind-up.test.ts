@@ -12,8 +12,9 @@ import { WIND_UP_FORMS, lastKeyTravel, windReachedShare, windShare } from '../..
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, RATIO } from '../../../src/scenes/level/standin-style';
-import { rowOf } from '../../../src/scenes/level/table';
-import { register, unregister } from '../../../src/world/index';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { layItem, rowOf } from '../../../src/scenes/level/table';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
 
@@ -195,7 +196,10 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     // Two more items, right after the rider; the list is else as it was but for the bodies' own order.
     const rider = now.indexOf('rider');
     expect(now.slice(rider + 1, rider + 3)).toEqual(['windPart', 'windPart']);
-    expect(now.filter((k) => k !== 'windPart')).toEqual(before);
+    // A body's status marks go with it (R62), so they are counted and the others are held to their order.
+    const notStatus = (k: string): boolean => k !== 'status';
+    expect(now.filter((k) => k !== 'windPart' && notStatus(k))).toEqual(before.filter(notStatus));
+    expect(now.length).toBe(before.length + 2);
     expect(now.indexOf('shot')).toBeGreaterThan(rider + 2);
     expect(now.indexOf('shape')).toBeGreaterThan(rider + 2);
     for (const [e, at] of [[b.body, -RATIO.windBack], [b.elite, RATIO.windAhead]] as const) {
@@ -272,17 +276,24 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     b.giant.act = tell;
     expect(itemOf(b, b.giant.id, 0).state).toBe('tell');
     expect(standIn(itemOf(b, b.giant.id, 0))).toEqual(still);
-    // Over a painted body the scene lays its status marks alone, the same at `tell` as at `move`.
-    const over = (it: DrawItem): Part[] => {
+    // Over a painted body the scene lays nothing of its own, at `tell` as at `move` (R62: the status marks are
+    // items of their own, and the wind-up is the painter's from the item's state).
+    const none: WorldPainter = () => {};
+    const painted = (it: DrawItem): Part[] => {
       const rec = recorder();
-      rowOf('enemy').over!.parts(it, rec.sink);
+      register('enemy', it.look, ANY, none);
+      try {
+        expect(layItem(it, rec.sink)).toBe(true);
+      } finally {
+        unregister('enemy', it.look, ANY);
+      }
       return rec.parts.map((p) => ({ ...p }));
     };
-    const walking = over(itemOf(b, b.body.id, 0));
+    expect(painted(itemOf(b, b.body.id, 0))).toEqual([]);
     b.body.act = tell;
     const winding = itemOf(b, b.body.id, 0);
     expect(winding.state).toBe('tell');
-    expect(over(winding)).toEqual(walking);
+    expect(painted(winding)).toEqual([]);
     expect(standIn(winding)).not.toEqual(standIn({ ...winding, wind: 0 }));
   });
 });
