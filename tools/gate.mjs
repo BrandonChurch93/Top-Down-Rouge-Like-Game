@@ -679,6 +679,26 @@ if (riding) {
     say('M4', read.state, read.text);
   }
 
+  // ---- The ride of every level (phase 2) is ridden here, before the lines that read its record (M5, M6, M10); its own line stands with the blockout proof.
+  // PICK (bots/run.mjs, l.104 to l.121: `npm run bots -- --check` rides the levels itself, first, when the
+  // record of the ride is not of this tree's src/; no file orders the gate's commands): the ride stands before
+  // M5, so that M5's command finds the record of this tree and the levels are ridden once in a gate, not
+  // twice. No line reads another thing for it. Easy to undo: this block stood after M5.
+  if (two) {
+    const R = PHASE2.ride;
+    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
+    const built = c !== null;
+    let command = null;
+    if (c) {
+      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
+      const r = runWords(c.shown, c.argv);
+      command = { shown: c.shown, code: r.code };
+    }
+    const rec = built ? readRecord(R.record) : null;
+    p2.ride = { built, command, record: rec };
+    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
+  }
+
   // ---- M5: the riders rode what the phase names to an end, the table equals the committed one, each replay plays again.
   {
     const c = commandFor(scripts, 'bots', RULED.bots, ['--check']);
@@ -721,21 +741,6 @@ if (riding) {
     say('M5', read.state, read.text);
   }
 
-  // ---- The ride of every level (phase 2) is ridden here, before the lines that read its record (M6, M10); its own line stands with the blockout proof.
-  if (two) {
-    const R = PHASE2.ride;
-    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
-    const built = c !== null;
-    let command = null;
-    if (c) {
-      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
-      const r = runWords(c.shown, c.argv);
-      command = { shown: c.shown, code: r.code };
-    }
-    const rec = built ? readRecord(R.record) : null;
-    p2.ride = { built, command, record: rec };
-    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
-  }
 }
 
 // ---- M6: the caps by device hold in the densest scene (here: the test scene).
