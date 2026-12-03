@@ -102,6 +102,81 @@ function kindOf(state: State, hit: RiderHit): HitKind {
   return from && from.owner === 'boss' ? 'boss' : 'tell';
 }
 
+/** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
+type Stand = 'small' | 'heavy' | 'solid' | 'none';
+function standOf(form: string, hpClass: string): Stand {
+  if (form === 'giant' || form === 'boss' || hpClass === 'Boss' || hpClass === 'Lord') return 'solid';
+  if (form === 'elite' || form === 'namedElite' || hpClass === 'Heavy' || hpClass === 'Elite') return 'heavy';
+  if (hpClass === 'Fodder' || hpClass === 'Light' || hpClass === 'Medium') return 'small';
+  return 'none';
+}
+
+/**
+ * The mount among bodies (BALANCE-feel.md l.249, l.250), on rider.vel as the steering made it:
+ *  - each small body (Fodder, Light, Medium) his body circle overlaps multiplies his speed by
+ *    rider_small_crowd_mult, never under rider_small_crowd_floor: friction, never a pin;
+ *  - riding into a Heavy or an Elite he slides round its flank at rider_heavy_block_mult of his speed;
+ *  - riding into a giant, a boss or a lord he keeps the part of his speed along its flank, in full.
+ * PICK (BALANCE-feel.md l.250 gives the speeds, not the geometry): a body is met when the rider's body circle
+ * (rider_body_radius_L) reaches its circle and he rides toward it; the slide is along the tangent of the two
+ * circles on the side he steers to (dead on: a quarter turn from the line to its centre, always the same way). The bodies in id order; the yield of
+ * the small ones sideways is the enemies module's. No body is moved here and no place is corrected.
+ */
+function throughBodies(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  let small = 0;
+  let heavy = false;
+  let vx = r.vel.x;
+  let vy = r.vel.y;
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    const stand = standOf(e.form, e.hpClass);
+    if (stand === 'none') continue;
+    const nx = e.pos.x - r.pos.x;
+    const ny = e.pos.y - r.pos.y;
+    const reach = body + e.radius;
+    const dSq = nx * nx + ny * ny;
+    if (dSq > reach * reach) continue;
+    if (stand === 'small') {
+      small += 1;
+      continue;
+    }
+    const d = Math.sqrt(dSq);
+    // Standing in its very centre there is no flank to slide on: he rides out as he steers.
+    if (d === 0) continue;
+    const ux = nx / d;
+    const uy = ny / d;
+    const inward = vx * ux + vy * uy;
+    if (inward <= 0) continue; // riding away from it, or along it
+    let tx = vx - inward * ux;
+    let ty = vy - inward * uy;
+    if (stand === 'solid') {
+      vx = tx;
+      vy = ty;
+      continue;
+    }
+    // A Heavy or an Elite: the whole of his speed turns along the flank, never to nothing.
+    const speed = Math.hypot(vx, vy);
+    let t = Math.hypot(tx, ty);
+    if (t <= speed * Number.EPSILON) {
+      tx = -uy;
+      ty = ux;
+      t = 1;
+    }
+    vx = (tx / t) * speed;
+    vy = (ty / t) * speed;
+    heavy = true;
+  }
+  // PICK (BALANCE-feel.md l.249, l.250 name each speed a minimum): where both rules bear on him the slower
+  // of the two holds and they are not multiplied, so that he never rides under the Heavy slide's speed.
+  let mult = 1;
+  if (small > 0) mult = Math.max(ctx.data.number('rider_small_crowd_floor'), Math.pow(ctx.data.number('rider_small_crowd_mult'), small));
+  if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
+  r.vel.x = vx * mult;
+  r.vel.y = vy * mult;
+}
+
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
@@ -125,6 +200,11 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
     count.waived += 1;
     return { landed: false, taken: 0, waived: true };
   }
+  // REVISION: weapons.block(state, ctx, hit) here. The contract's one revision adds it (the lead's mail of
+  // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39): a hit it blocks returns
+  // { landed: false, taken: 0, waived: false } from this line. Nothing is spent above it: no health, no
+  // timer, no count of a landed hit, no event; and a hit the timers or the model's way turned away never
+  // reaches it, so a charge is spent only on a hit that would take health.
   // BALANCE-build.md l.41: after_armour = max(raw x armour_floor_share, raw - armour); a Crushing attack
   // gives min(after_armour, max_HP x crushing_cap_share).
   let taken = Math.max(hit.raw * ctx.data.number('armour_floor_share'), hit.raw - state.build.derived.armour);
@@ -207,6 +287,7 @@ export const rider: RiderModule = {
     const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
+    if (speed > 0 && state.enemies.length > 0) throughBodies(state, ctx);
     r.prev.x = r.pos.x;
     r.prev.y = r.pos.y;
     const dt = stepSeconds();
