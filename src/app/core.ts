@@ -4,8 +4,8 @@
 import { frameStallPauseS } from '../data/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, viewOf } from '../sim/contract/index';
-import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, viewOf } from '../sim/contract/index';
+import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { freshRunUi, runScreen } from '../ui/flow';
 import type { RunUi, ScreenNow } from '../ui/flow';
@@ -18,7 +18,7 @@ import type { FrameRules, Sim } from './rules';
 import { SoundCounts } from '../sound/cues';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { createStore } from './store';
-import type { Store } from './store';
+import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
 
 export interface CoreOptions {
@@ -26,6 +26,8 @@ export interface CoreOptions {
   /** The seed of the first run started from a screen (config/showcase.json's seed, given by the page). */
   seed: number;
   buildCommit?: string;
+  /** Whether the device asks for less motion (the page reads it); read where Reduce motion stands on `auto`. Absent: it does not. */
+  deviceReduceMotion?: boolean;
   /** The registry of the rules; by default buildModules() of src/sim/index.ts. A test may lay a module over it. */
   modules?: () => Modules;
 }
@@ -45,6 +47,15 @@ export interface Core {
   capRow(): CapRowName;
   setWindow(spec: WindowSpec): void;
   setTextSize(pct: number): void;
+  /**
+   * The player's options that reach the rules (src/sim/contract: PlayerOptions), as they stand: Reduce motion
+   * by the player's word, and by the device where the word is `auto`; Quick Chests. A run started from a screen
+   * is given them in RunStart.options; a change while a run stands goes to the rules as the input `options`.
+   */
+  options(): Required<PlayerOptions>;
+  setReduceMotion(word: MotionWord): void;
+  setQuickChests(on: boolean): void;
+  setDeviceReduceMotion(on: boolean): void;
   startRun(start: RunStart, seed: number, capRow: CapRowName): void;
   seedNextRun(seed: number): void;
   queueInputs(inputs: readonly InputEvent[]): void;
@@ -101,6 +112,15 @@ export function createCore(options: CoreOptions): Core {
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  let deviceCalm = options.deviceReduceMotion ?? false;
+  /**
+   * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
+   * Motion on frame 1"; the contract's PICK 3 of CONTRACT OPTIONS): on `auto` the app gives what the device says.
+   */
+  function optionsNow(): Required<PlayerOptions> {
+    const word = store.reduceMotionWord();
+    return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests() };
+  }
 
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
   function capRowOfWindow(): CapRowName {
@@ -143,6 +163,8 @@ export function createCore(options: CoreOptions): Core {
     const start = newSaveStart(base.level, base.loadout, viewNow());
     // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
     start.firstRun = first;
+    // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
+    start.options = optionsNow();
     begin(start, seed, capRowOfWindow());
   }
 
@@ -305,6 +327,14 @@ export function createCore(options: CoreOptions): Core {
     }
     bodies.push(...held);
     held = [];
+    // The player's options (the manager's ruling of Dec 2, point 13): a change while the run stands goes to the
+    // rules as logged input, with the keys that changed. What the rules hold is asked of their one reader.
+    if (!playback) {
+      const now = optionsNow();
+      const changed: PlayerOptions = {};
+      for (const name of OPTION_NAMES) if (optionOn(state, data, name) !== now[name]) changed[name] = now[name];
+      if (Object.keys(changed).length > 0) bodies.push({ type: 'options', ...changed });
+    }
     // A Skip pressed on a chest's reveal: sent when the rules' guard is over, and dropped when the reveal is gone.
     if (skipOwed) {
       const open = state.run.overlay;
@@ -370,6 +400,10 @@ export function createCore(options: CoreOptions): Core {
       // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
       if (sim !== null && sim.state.run.end === null) held.push(viewInput());
     },
+    options: () => optionsNow(),
+    setReduceMotion(word) { store.setReduceMotionWord(word); },
+    setQuickChests(on) { store.setQuickChests(on); },
+    setDeviceReduceMotion(on) { deviceCalm = on; },
     startRun(start, seed, capRow) { begin(start, seed, capRow); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },

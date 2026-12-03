@@ -84,7 +84,11 @@ export const createGame: CreateGame = (options): AppGame => {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config });
+  // Reduce motion on `auto` follows the device (game-plan/BALANCE-feel.md l.467). A window asked for by name is a
+  // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
+  const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false });
+  calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   const painter = new ScreenPainter();
   const root = new Container();
