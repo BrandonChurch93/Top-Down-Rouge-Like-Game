@@ -1,19 +1,26 @@
-// The standard struck in a ridden fight (the manager's ruling BUILD-21, Dec 3, 2026, 2:27 AM MT): the
-// Skull-Banner Warchief in the real loop with the real weapons, enemies and rider and the bed's riders, on
-// the test's own host in the frame's place. warlord-ride.ts says what the host is, what it is not, and why
-// no ride of the Warchief's own level exists yet.
+// The standard struck in a ridden fight of the Warchief's own level (the manager's ruling BUILD-21, Dec 3,
+// 2026, 2:27 AM MT; the lead's word of 3:45 AM MT: "the Warchief's two sizes are owed again when a fight of
+// its own level plays"): the Skull-Banner Warchief in the real loop with every real module, the real frame
+// of the boss module too, and the bed's riders. warlord-ride.ts says what the measure's hand does.
 //
-// The first tests are short rides and run with every `npm test`. The measures for the manager (the bed's
-// riders from the level's start to its last fight, in both forms) take about a minute a ride: they run with
-// WARCHIEF_RIDES=1 and print a line each (`RIDE ...`); work/reports/boss_roles_builder.md holds the lines.
+// The first tests are short rides and run with every `npm test`: the wave's clock is put at the Warchief's
+// fight and the knight has what he starts with. The measures for the manager ride the level from its first
+// tick, the fights before the Warchief's held as the game holds them, the knight's health kept by the
+// measure's hand until the Warchief's warning: about a minute a ride. They run with WARCHIEF_RIDES=1 and
+// print a line each (`RIDE ...`); work/reports/boss_roles_builder.md holds the lines. WARCHIEF_UNKEPT=1
+// rides the same with no hand on his health.
 import { describe, expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { AwayRider, BED_SEEDS, EveryTickRider } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
 import { AtTheStandard, rideTheWarchief } from './warlord-ride';
 import type { RideFacts } from './warlord-ride';
+import { fightOf } from './role-helpers';
 
 const SEED = BED_SEEDS[0];
+/** The Warchief's own levels, as the data names them: the first whose fight is the Warlord's in each form. */
+const PLAIN = fightOf('Warlord', false).level;
+const STRONG = fightOf('Warlord', true).level;
 const FORMS = ['plain', 'strong'] as const;
 
 /** The fight of a short ride, in seconds: a length of the test, long enough for the first Call to Arms and a hit. */
@@ -35,20 +42,24 @@ function line(f: RideFacts): string {
     ? `not toppled in ${s(f.fightFrom + f.fightTicks - b.from)} s, ${b.hits} hits, ${pct(b.dealt / b.full)} of the bar`
     : `toppled after ${s(b.toppled - b.from)} s, ${b.hits} hits`)).join('; ');
   const onPoint = f.hits.filter((h) => h.chiefOnPoint);
-  return `${f.form}, ${f.rider}, seed ${f.seed}: ${f.end} after ${s(f.fightTicks)} s of fight; the Warchief at ${pct(f.chiefLeft)} (${f.chiefHits} hits on it, ${f.rises} rises); `
+  if (f.fightFrom < 0) return `${f.form}, ${f.level} fight ${f.fight + 1}, ${f.rider}, seed ${f.seed}: ${f.end} at ${f.endedAtS.toFixed(2)} s of the level's clock`;
+  return `${f.form}, ${f.level} fight ${f.fight + 1}, ${f.rider}, seed ${f.seed}: ${f.end} after ${s(f.fightTicks)} s of fight; the Warchief at ${pct(f.chiefLeft)} (${f.chiefHits} hits on it, ${f.rises} rises); `
     + `carried ${f.carried.join(' + ')}; circles ${f.standardR} L the standard, ${f.chiefR} L the Warchief; bars [${bars}]; `
     + `hits on the standard ${f.hits.length} {${[...by].map(([w, c]) => `${w} ${c.hits}, ${c.alone} of them with no hit of it on the Warchief that tick`).join('; ')}}; `
     + `the standard a target for ${s(f.targetTicks)} s, the Warchief on its point for ${s(f.onPointTicks)} s of them; hits on the standard while the Warchief stood on its point ${onPoint.length}, `
     + `${onPoint.filter((h) => !h.withChief).length} of them with no hit of that weapon on the Warchief that tick`;
 }
 
-describe('the standard in a ridden fight (the real loop, the real weapons; the test\'s host in the frame\'s place)', () => {
+const UNKEPT = process.env['WARCHIEF_UNKEPT'] === '1';
+
+describe('the standard in a ridden fight of the Warchief\'s own level (the real loop, every real module, the real frame)', () => {
   for (const form of FORMS) {
     it(`${form}: a knight who rides at the planted standard with what he starts with strikes it, and the role reads the hit off its body`, () => {
-      const f = rideTheWarchief(form, 'at the standard', SEED, new AtTheStandard(new EveryTickRider(SEED)), { capS: SHORT_S, atOnce: true });
+      const f = rideTheWarchief(form, 'at the standard', SEED, new AtTheStandard(new EveryTickRider(SEED)), { capS: SHORT_S, from: 'fight' });
       console.log(`RIDE (short) ${line(f)}`);
       expect(f.fightFrom).toBeGreaterThan(0);
-      // The standard was planted, a target, and the knight's weapon reached it through enemies.damage.
+      expect(f.level).toBe(form === 'plain' ? PLAIN : STRONG);
+      // The standard was planted, a target, and the knight's weapon reached it through the frame's hand for a part.
       expect(f.bars.length).toBeGreaterThan(0);
       expect(f.hits.length).toBeGreaterThan(0);
       for (const h of f.hits) expect(h.dealt).toBeGreaterThan(0);
@@ -66,9 +77,10 @@ describe('the standard in a ridden fight (the real loop, the real weapons; the t
   for (const form of FORMS) {
     for (const [name, make] of riders) {
       it.skipIf(process.env['WARCHIEF_RIDES'] !== '1')(`the measure: ${form}, ${name}, from the level's start to its last fight`, () => {
-        const f = rideTheWarchief(form, name, SEED, make(SEED), { capS: LONG_S });
-        console.log(`RIDE ${line(f)}`);
-        expect(f.fightFrom).toBeGreaterThan(0);
+        const f = rideTheWarchief(form, name, SEED, make(SEED), { capS: LONG_S, from: 'start', kept: !UNKEPT });
+        console.log(`RIDE ${UNKEPT ? '(his health not kept) ' : ''}${line(f)}`);
+        // Kept, he reaches the fight; not kept, where he fell is the line's fact.
+        if (!UNKEPT) expect(f.fightFrom).toBeGreaterThan(0);
       }, 900_000);
     }
   }

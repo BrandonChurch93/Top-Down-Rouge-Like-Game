@@ -1,42 +1,30 @@
-// A ridden fight of the Skull-Banner Warchief inside the real loop (src/sim/loop/) with every real module of
-// the registry but the boss: the real weapons, enemies, rider, field, director, cards and chests, and the
-// integration bed's riders (tests/sim/integration/bed.ts).
+// A ridden fight of the Skull-Banner Warchief of its own level, inside the real loop (src/sim/loop/) with
+// every real module of the registry, the boss module too: the real frame calls the role and its signature
+// (src/sim/boss/index.ts), the ring locks and slides as the game locks it, a hit on the standard is dealt
+// as the frame deals a part's hit. The level is the Warchief's own: the first of the data whose fight is
+// the Warlord's in the form asked for (tests/sim/boss/role-helpers.ts, fightOf; today LA1.6 plain and LA1.9
+// stronger, each the level's last fight). The riders are the integration bed's (tests/sim/integration/bed.ts).
 //
-// It is no played fight of the Warchief's own level, which cannot be ridden today, for two reasons:
-//   1. The frame of the boss module (src/sim/boss/index.ts) does not call a role yet: it throws for a fight
-//      that is neither the Giant Swarmer's nor the Breaker's. So the boss module of these rides is a host of
-//      the test's own, which stands in for the frame only as far as a role needs it.
-//   2. The real enemies do not hold the bodies of the Warchief's levels yet (a ride of LA1.6 throws at its
-//      first spawn: `The card "Back Kick, Plunderer" holds no s measure 0 in its field When`). So the ride is
-//      the first level of the data, the one the bed rides, and the Warchief stands in the place of that
-//      level's last fight, in the form asked for and with the health of its own level and form: the data
-//      handed to the loop is the real data but for that one row of the level's fights.
-// The host is no part of the game and no forecast of the frame: where it differs from what the frame will
-// do, a ride's facts differ too.
-//   - The fights before the last are not held: their warning is taken and nothing comes.
-//   - The warning: the clock is held, the elites withdraw, the ordinary bodies are cleared at the warning's
-//     end (no gems or coins left), the ring locks on the knight where he is (no slide), the body stands at the wall on his right.
-//   - The loop: the role's own `move`, with the test's frame of role-helpers.ts (the way-out check by trying
-//     places, the ring wall its only solid).
-//   - A hit: on the Warchief, the opening's bonus and the role's `hit`; on a part (the mapper's B15), the
-//     health lowered, the body never removed, the role's `hit`. The death: the role's `died`, and the ride
-//     is over (no payout, no Clear).
+// What the measure's hand does, and nothing else:
+//   - The knight starts as a first ride starts (firstRideStart: no permanent rank, no unlock beyond it) in
+//     that level, with `firstRun` false. What a player carries into LA1.6 is not known to a test.
+//   - `from: 'start'`: the level is ridden from its first tick. `from: 'fight'`: the wave's clock is put
+//     one tick before the Warchief's fight and the fights before it are marked done; the knight has what
+//     he starts with.
+//   - `skip`: the fights before the Warchief's are marked done at the first tick and are not held.
+//   - `kept`: the knight's health is filled before each tick until the Warchief's warning begins, so that
+//     he reaches the fight. From the warning on nothing is filled: his fall in the fight is a fact.
+// What is read: the events of each step (`enemyHit` on the standard's body and on the Warchief's,
+// `bossKilled`, `revived`) and the state after it. Nothing of the game is written during the fight.
 // No number of the game is typed here.
-import { rosters } from '../../../src/data/index';
-import { bossHealth } from '../../../src/sim/boss/kit';
-import { isPart } from '../../../src/sim/boss/role';
-import type { Frame, Role } from '../../../src/sim/boss/role';
-import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
-import type { WarlordKit } from '../../../src/sim/boss/warlord';
-import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
-import { addEnemy, enemyById, ticksOf } from '../../../src/sim/contract/index';
-import type { BossModule, Ctx, DataId, Enemy, EnemyHit, Fixture, SimData, State } from '../../../src/sim/contract/index';
+import { warlordOwn } from '../../../src/sim/boss/warlord';
+import { ticksOf } from '../../../src/sim/contract/index';
+import type { DataId, State } from '../../../src/sim/contract/index';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
 import type { InputBody } from '../../../src/sim/index';
 import { data, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
-import { bodyOfBehaviour, catalogueId } from './helpers';
-import { fightOf, rawOfClass, wayOutByTrying } from './role-helpers';
+import { fightOf } from './role-helpers';
 
 /** One hit that reached the standard's body. */
 export interface StandardHit {
@@ -64,8 +52,13 @@ export interface RideFacts {
   form: 'plain' | 'strong';
   rider: string;
   seed: number;
+  /** The level ridden and the fight's place in it. */
+  level: string;
+  fight: number;
   /** How the ride ended. */
   end: string;
+  /** The seconds of the level's wave clock when the ride ended before the fight (else -1). */
+  endedAtS: number;
   /** The tick the fight began (the ring locked), and the ticks the fight lasted. */
   fightFrom: number;
   fightTicks: number;
@@ -87,182 +80,6 @@ export interface RideFacts {
   onPointTicks: number;
 }
 
-interface Host {
-  module: BossModule;
-  facts: RideFacts;
-  over: () => boolean;
-  /** The ride is over: the facts that are read at its end. */
-  close: () => void;
-}
-
-const hypot = (x: number, y: number) => Math.sqrt(x * x + y * y);
-
-function host(form: 'plain' | 'strong', who: number, health: number, atOnce: boolean): Host {
-  const facts: RideFacts = {
-    form, rider: '', seed: 0, end: 'no fight', fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0, bars: [], hits: [],
-    chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0,
-  };
-  let done = false;
-  let begun = false;
-  /** The Warchief's hits, as `tick:weapon`. */
-  const onChief = new Set<string>();
-  const open = (): Bar | undefined => {
-    const last = facts.bars[facts.bars.length - 1];
-    return last && last.toppled < 0 ? last : undefined;
-  };
-  const frame: Frame = {
-    wayOut: (state, ctx, fight, rider, tellS, marks) => wayOutByTrying({ data: ctx.data, state } as unknown as Fixture, fight, rider, tellS, marks),
-    raw: (state, ctx, cls) => rawOfClass({ data: ctx.data, state } as unknown as Fixture, cls),
-    helper(state, ctx, _fight, behaviour, mark) {
-      const land = state.meta.level.land;
-      if (!rosters.find((l) => l.number === land)!.bodies.some((b) => b.fields['Behaviour']?.raw === behaviour)) return null;
-      return ctx.modules.enemies.spawn(state, ctx, { body: bodyOfBehaviour(land, behaviour), form: 'helper', pos: { ...mark }, hpMult: 1, hp: null, slot: -1 });
-    },
-  };
-  const role: Role<WarlordKit> = warlord(frame, [strikeTheStandard()]);
-  const part = (state: State): Enemy | undefined => {
-    const fight = state.boss;
-    if (!fight || fight.stage !== 'fight') return undefined;
-    const id = warlordOwn(fight).standard;
-    return state.enemies.find((e) => e.id === id && !e.gone);
-  };
-  const emitHit = (ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void => {
-    if (dealt <= 0) return;
-    ctx.emit({ type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y }, ...(hit.smite === true ? { smite: true } : {}) });
-  };
-  /** The standard as a target, read after the role's move. */
-  const watch = (state: State, body: Enemy): void => {
-    const p = part(state);
-    if (p === undefined || !p.targetable) return;
-    if (!open()) facts.bars.push({ from: state.clock.tick, toppled: -1, hits: 0, dealt: 0, full: p.maxHp });
-    facts.standardR = p.hurtRadius;
-    facts.chiefR = body.hurtRadius;
-    facts.targetTicks += 1;
-    if (hypot(body.pos.x - p.pos.x, body.pos.y - p.pos.y) <= body.hurtRadius) facts.onPointTicks += 1;
-  };
-  const warn = (state: State, ctx: Ctx, index: number): void => {
-    const row = ctx.data.level(state.meta.start.level).fights[index]!;
-    const tick = state.clock.tick;
-    begun = true;
-    state.clock.held = 'warning';
-    state.boss = {
-      fight: index, last: row.last, card: row.card, enemyId: -1, stage: 'warning', warningUntil: tick + ctx.ticks(ctx.data.number('boss_warning_s')),
-      ring: { x: state.rider.pos.x, y: state.rider.pos.y, r: role.ringR(ctx.data), locked: false }, open: false, openUntil: 0, own: {},
-    };
-    ctx.emit({ type: 'bossWarning', fight: index, card: row.card });
-    ctx.modules.director.withdrawElites(state, ctx);
-  };
-  const module: BossModule = {
-    init(state) {
-      state.boss = null;
-    },
-    warning(state, ctx) {
-      const index = state.due.bossWarning;
-      if (index === null) return;
-      state.due.bossWarning = null;
-      // The fights before the last are not held.
-      if (index !== who || begun) return;
-      warn(state, ctx, index);
-    },
-    move(state, ctx) {
-      if (atOnce && !begun && state.boss === null) return warn(state, ctx, who);
-      const fight = state.boss;
-      if (!fight || done) return;
-      const tick = state.clock.tick;
-      if (fight.stage === 'warning') {
-        const ring = fight.ring!;
-        ring.x = state.rider.pos.x;
-        ring.y = state.rider.pos.y;
-        if (tick < fight.warningUntil) return;
-        for (const e of [...state.enemies]) {
-          if (e.gone || e.owner !== 'enemies' || e.form === 'elite' || e.form === 'namedElite') continue;
-          ctx.modules.enemies.remove(state, ctx, e.id, 'silent');
-        }
-        ring.locked = true;
-        ctx.emit({ type: 'ringLocked', fight: fight.fight });
-        const land = state.meta.level.land;
-        const row = ctx.data.level(state.meta.start.level).fights[fight.fight]!;
-        const size = role.bodySize(ctx.data, land);
-        const hp = health;
-        const pos = { x: ring.x + (ring.r - size.bodyR), y: ring.y };
-        const body = addEnemy(state, {
-          body: catalogueId(land, row.card), role: row.row.role!, hpClass: 'Boss', form: 'boss', owner: 'boss',
-          pos, prev: { ...pos }, vel: { x: 0, y: 0 }, radius: size.bodyR, hurtRadius: size.hurtR, hp, maxHp: hp,
-          spawnTick: tick, onScreenTick: tick, targetable: true, contact: false, contactClass: 'Hit',
-          slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
-        });
-        ctx.emit({ type: 'enemySpawned', id: body.id, body: body.body, form: 'boss', pos: { ...pos } });
-        fight.enemyId = body.id;
-        fight.stage = 'fight';
-        state.clock.held = 'fight';
-        facts.fightFrom = tick;
-        facts.carried = state.build.weapons.map((w) => `${w.item} ${w.rank}${w.form === 'base' ? '' : ` ${w.form}`}`);
-        role.begin(state, ctx, fight, body);
-        return;
-      }
-      const body = enemyById(state, fight.enemyId);
-      if (!body || body.gone) return;
-      role.move(state, ctx, fight, body);
-      facts.fightTicks += 1;
-      watch(state, body);
-    },
-    damage(state, ctx, enemy, hit) {
-      const fight = state.boss;
-      if (!fight || fight.stage !== 'fight' || done || enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
-      const body = enemyById(state, fight.enemyId)!;
-      if (isPart(fight, enemy)) {
-        // The mapper's B15: the health is lowered, the body is never removed, the role is told.
-        const dealt = Math.min(enemy.hp, hit.amount);
-        enemy.hp -= dealt;
-        emitHit(ctx, enemy, hit, dealt);
-        if (enemy.ai['part'] === STANDARD) {
-          const away = hypot(body.pos.x - enemy.pos.x, body.pos.y - enemy.pos.y);
-          facts.hits.push({ tick: state.clock.tick, weapon: hit.weapon, dealt, chiefOnPoint: away <= body.hurtRadius, withChief: false });
-          const bar = open();
-          if (bar) {
-            bar.hits += 1;
-            bar.dealt += dealt;
-          }
-        }
-        role.hit?.(state, ctx, fight, enemy, dealt);
-        if (enemy.ai['part'] === STANDARD && warlordOwn(fight).toppled) {
-          const bar = open();
-          if (bar) bar.toppled = state.clock.tick;
-        }
-        return { dealt, killed: false };
-      }
-      if (enemy.id !== fight.enemyId) return { dealt: 0, killed: false };
-      const dealt = Math.min(enemy.hp, hit.amount * (1 + (fight.open ? role.kitOf(ctx.data, state.meta.level.land).openBonus : 0)));
-      enemy.hp -= dealt;
-      emitHit(ctx, enemy, hit, dealt);
-      facts.chiefHits += 1;
-      onChief.add(`${state.clock.tick}:${hit.weapon}`);
-      role.hit?.(state, ctx, fight, enemy, dealt);
-      if (enemy.hp > 0) return { dealt, killed: false };
-      // The death: the ride is over (no payout and no Clear are this host's).
-      enemy.hp = 0;
-      role.died?.(state, ctx, fight, enemy);
-      done = true;
-      facts.end = 'the Warchief died';
-      return { dealt, killed: false };
-    },
-    rest(state, ctx, seconds) {
-      const fight = state.boss;
-      if (!fight || fight.stage !== 'fight' || done) return;
-      const body = enemyById(state, fight.enemyId);
-      if (!body || body.gone) return;
-      facts.rises += 1;
-      role.rest(state, ctx, fight, body, seconds);
-    },
-  };
-  return {
-    module, facts, over: () => done,
-    close() {
-      for (const h of facts.hits) h.withChief = onChief.has(`${h.tick}:${h.weapon}`);
-    },
-  };
-}
-
 /** A rider of the bed who, while the standard is a target, rides at the pole's foot. */
 export class AtTheStandard implements BedRider {
   constructor(private readonly bed: BedRider) {}
@@ -281,53 +98,113 @@ export class AtTheStandard implements BedRider {
   }
 }
 
+const hypot = (x: number, y: number) => Math.sqrt(x * x + y * y);
+
 export interface RideOptions {
   /** The seconds of fight after which the ride is stopped. */
   capS: number;
-  /** True: the warning starts on the ride's first tick, the knight with what he starts with. False: at the level's last fight. */
-  atOnce?: boolean;
+  /** Where the ride begins: the level's first tick, or one tick before the Warchief's fight. */
+  from: 'start' | 'fight';
+  /** True: the fights before the Warchief's are marked done and not held. */
+  skip?: boolean;
+  /** True: the knight's health is filled before each tick until the Warchief's warning begins. */
+  kept?: boolean;
 }
 
 /**
- * A ride of the bed's level from its start, with a rider, in which the Warchief of that form stands in the
- * place of the level's last fight with the health of its own level: to the Warchief's death, the knight's
- * fall or `capS` seconds of fight.
+ * A ride of the Warchief's own level with a rider: to the Warchief's death, the knight's fall or `capS`
+ * seconds of fight.
  */
 export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: number, rider: BedRider, options: RideOptions): RideFacts {
-  const { capS } = options;
   const where = fightOf('Warlord', form === 'strong');
-  const chief = data.level(where.level).fights[where.fight]!;
-  const home = data.level(start.level);
-  const who = home.fights.length - 1;
-  const ridden = { ...home, fights: home.fights.map((f, i) => (i === who ? { ...f, card: chief.card, row: { ...chief.row } } : f)) };
-  const handed: SimData = { ...data, level: (id) => (id === start.level ? ridden : data.level(id)) };
-  const h = host(form, who, bossHealth(data, where.level, where.fight), options.atOnce === true);
-  const sim = createSim(start, seed, 'computer', { ...buildModules(), boss: h.module }, { data: handed });
+  const row = data.level(where.level);
+  const who = where.fight;
+  const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
   const state = sim.state;
-  h.facts.rider = name;
-  h.facts.seed = seed;
+  const facts: RideFacts = {
+    form, rider: name, seed, level: where.level, fight: who, end: 'no fight', endedAtS: -1, fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0,
+    bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0,
+  };
+  if (options.from === 'fight' || options.skip === true) state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
+  if (options.from === 'fight') state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
+  const open = (): Bar | undefined => {
+    const last = facts.bars[facts.bars.length - 1];
+    return last && last.toppled < 0 ? last : undefined;
+  };
+  /** The Warchief's fight under way, and its two bodies. */
+  const fightNow = () => {
+    const fight = state.boss;
+    if (fight === null || fight.fight !== who || fight.stage !== 'fight') return null;
+    const body = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+    if (body === undefined) return null;
+    const id = warlordOwn(fight).standard;
+    return { fight, body, part: state.enemies.find((e) => e.id === id && !e.gone) };
+  };
   // The steps of the gate (a reward's pause is a step and no tick): twice the ride's ticks at the most, as the bed.
-  const capSteps = 2 * (ticksOf(home.lengthS) + ticksOf(capS));
-  const capTicks = ticksOf(capS);
+  const capSteps = 2 * (ticksOf(row.lengthS) + ticksOf(options.capS));
+  const capTicks = ticksOf(options.capS);
   let steps = 0;
-  while (state.run.end === null && !h.over() && steps < capSteps) {
-    if (h.facts.fightTicks >= capTicks) break;
+  let died = false;
+  while (state.run.end === null && !died && steps < capSteps && facts.fightTicks < capTicks) {
+    if (options.kept === true && (state.boss === null || state.boss.fight !== who)) state.rider.hp = state.rider.maxHp;
     let inputs: InputBody[];
     try {
       inputs = rider.inputs(state);
     } catch (error) {
-      h.facts.end = `the rider gave up: ${(error as Error).message}`;
+      facts.end = `the rider gave up: ${(error as Error).message}`;
       break;
     }
-    sim.step(inputs);
+    const before = fightNow();
+    const tick = state.clock.tick;
+    const events = sim.step(inputs).events;
     steps += 1;
+    for (const e of events) if (e.type === 'bossKilled' && e.fight === who) died = true;
+    const now = fightNow() ?? before;
+    if (now === null) continue;
+    const { fight, body, part } = now;
+    if (facts.fightFrom < 0) {
+      facts.fightFrom = state.clock.tick;
+      facts.carried = state.build.weapons.map((w) => `${w.item} ${w.rank}${w.form === 'base' ? '' : ` ${w.form}`}`);
+    }
+    if (state.clock.tick !== tick) facts.fightTicks += 1;
+    // The hits of this step, on the standard's body and on the Warchief's.
+    const onChief = new Set<DataId>();
+    for (const e of events) {
+      if (e.type === 'revived') facts.rises += 1;
+      if (e.type !== 'enemyHit' || e.id !== fight.enemyId) continue;
+      facts.chiefHits += 1;
+      onChief.add(e.weapon);
+    }
+    for (const e of events) {
+      if (e.type !== 'enemyHit' || part === undefined || e.id !== part.id) continue;
+      const away = hypot(body.pos.x - part.pos.x, body.pos.y - part.pos.y);
+      facts.hits.push({ tick: state.clock.tick, weapon: e.weapon, dealt: e.amount, chiefOnPoint: away <= body.hurtRadius, withChief: onChief.has(e.weapon) });
+      if (!open()) facts.bars.push({ from: state.clock.tick, toppled: -1, hits: 0, dealt: 0, full: part.maxHp });
+      const bar = open()!;
+      bar.hits += 1;
+      bar.dealt += e.amount;
+    }
+    if (died) break;
+    const bar = open();
+    if (bar && warlordOwn(fight).toppled) bar.toppled = state.clock.tick;
+    // The standard as a target, as the step left it.
+    if (part !== undefined && part.targetable && !warlordOwn(fight).toppled) {
+      if (!open()) facts.bars.push({ from: state.clock.tick, toppled: -1, hits: 0, dealt: 0, full: part.maxHp });
+      facts.standardR = part.hurtRadius;
+      facts.chiefR = body.hurtRadius;
+      facts.targetTicks += 1;
+      if (hypot(body.pos.x - part.pos.x, body.pos.y - part.pos.y) <= body.hurtRadius) facts.onPointTicks += 1;
+    }
   }
-  if (!h.over() && !h.facts.end.startsWith('the rider gave up')) {
-    if (state.run.end !== null) h.facts.end = h.facts.fightFrom >= 0 ? 'the knight fell' : 'the knight fell before the fight';
-    else if (h.facts.fightFrom >= 0) h.facts.end = 'the cap of the ride';
+  if (!facts.end.startsWith('the rider gave up')) {
+    if (died) facts.end = 'the Warchief died';
+    else if (state.run.end !== null) facts.end = facts.fightFrom >= 0 ? `the knight fell (${state.run.end.route})` : `the run ended before the fight (${state.run.end.route})`;
+    else if (facts.fightFrom >= 0) facts.end = 'the cap of the ride';
+    else facts.end = `no fight in ${steps} steps`;
   }
-  const body = state.boss ? enemyById(state, state.boss.enemyId) : undefined;
-  if (body) h.facts.chiefLeft = body.hp / body.maxHp;
-  h.close();
-  return h.facts;
+  if (facts.fightFrom < 0) facts.endedAtS = state.clock.wave / ticksOf(1);
+  const last = fightNow();
+  if (died) facts.chiefLeft = 0;
+  else if (last) facts.chiefLeft = last.body.hp / last.body.maxHp;
+  return facts;
 }
