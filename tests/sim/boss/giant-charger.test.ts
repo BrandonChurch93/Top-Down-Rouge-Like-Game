@@ -613,11 +613,21 @@ const sidesteps: Steer = (f) => {
   return Math.hypot(to.x - r.x, to.y - r.y) > stride ? unit(to.x - r.x, to.y - r.y) : { x: 0, y: 0 };
 };
 
+/** The place of the added attack in a giant's loop, counted from nothing (ENEMIES-bosses.md l.614: the third attack). */
+const ADDED_PLACE = 2;
+
 /** Ride the span; what the giant did in it. */
-function reading(steer: Steer): { loops: number; openings: number; rams: number; breakers: number; passed: number; rests: number; hits: number } {
+function reading(steer: Steer): { loops: number; openings: number; rams: number; breakers: number; passed: number; rests: number; hits: number; byAdded: number; byInherited: number; byRest: number; twice: number } {
   const f = rammer(true);
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-  const got = { loops: 0, openings: 0, rams: 0, breakers: 0, passed: 0, rests: 0, hits: 0 };
+  const got = { loops: 0, openings: 0, rams: 0, breakers: 0, passed: 0, rests: 0, hits: 0, byAdded: 0, byInherited: 0, byRest: 0, twice: 0 };
+  // What stood in the place of the added attack, loop by loop (addendum 010, rule 4): the added attack, the
+  // inherited move told there, or the land's rest. A loop with none of the three did nothing in that place.
+  const ends = new Map<number, 'added' | 'inherited' | 'rest'>();
+  const end = (loop: number, by: 'added' | 'inherited' | 'rest'): void => {
+    if (ends.has(loop)) got.twice += 1;
+    ends.set(loop, by);
+  };
   let before = '';
   for (let i = 0, span = f.ctx.ticks(ADDENDUM_SPAN_S); i < span; i++) {
     const way = steer(f);
@@ -627,6 +637,9 @@ function reading(steer: Steer): { loops: number; openings: number; rams: number;
     const o = own(f);
     const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
     if (now !== before) {
+      if (o.phase === 'tell' && o.attack === 'wallbreaker') end(o.loop, 'added');
+      if (o.phase === 'tell' && o.attack === 'ram' && o.step === ADDED_PLACE) end(o.loop, 'inherited');
+      if (o.phase === 'rest' && o.attack === '' && o.step === ADDED_PLACE) end(o.loop, 'rest');
       if (o.phase === 'tell' && o.attack === 'ram') got.rams += 1;
       if (o.phase === 'tell' && o.attack === 'wallbreaker') got.breakers += 1;
       if (o.phase === 'opening' && before.startsWith('approach/')) got.passed += 1;
@@ -636,6 +649,13 @@ function reading(steer: Steer): { loops: number; openings: number; rams: number;
     before = now;
   }
   got.loops = own(f).loop;
+  // Only the loops that are over are counted: the one under way has not reached its last place yet, or has.
+  for (const [loop, by] of ends) {
+    if (loop >= got.loops) continue;
+    if (by === 'added') got.byAdded += 1;
+    else if (by === 'inherited') got.byInherited += 1;
+    else got.byRest += 1;
+  }
   got.hits = events(f, 'riderHit').length;
   return got;
 }
@@ -652,6 +672,10 @@ describe('addendum 010, rule 8: 300 s against the Giant Charger', () => {
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
     // The place of the Wall Breaker is never passed (rule 4).
     expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
     expect(got.breakers).toBeGreaterThan(0);
     console.log(`READING G3 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
@@ -665,6 +689,10 @@ describe('addendum 010, rule 8: 300 s against the Giant Charger', () => {
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
     expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
     expect(got.rams).toBeGreaterThan(got.loops);
     // He who does not leave the lane is struck: the rush lands.
     expect(got.hits).toBeGreaterThan(got.loops);
@@ -677,6 +705,10 @@ describe('addendum 010, rule 8: 300 s against the Giant Charger', () => {
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
     expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
     // No mark lands on him: the way the check counted is ridden in the tell's time.
     expect(got.hits).toBe(0);
     console.log(`READING G3 sidestepper ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
