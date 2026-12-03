@@ -28,8 +28,8 @@ function windows(): Record<string, FakeWindow> {
   return out;
 }
 
-function fake(window = 'wide') {
-  return createFakeGame({ windows: windows(), window });
+function fake(window = 'wide', endHold?: number) {
+  return createFakeGame({ windows: windows(), window, ...(endHold === undefined ? {} : { endHold }) });
 }
 
 /** A run of the fake's modules with steering, a pick on each hand and a Pause, for `stop` steps or to its end. */
@@ -399,5 +399,51 @@ describe('clock and advanceUntil', () => {
     expect(now.screen.id).toBe(whole.end!.route === 'clear' ? 'victory' : 'defeat');
     expect(calls.checkReplay().equal).toBe(true);
     expect(calls.advanceUntil(0)).toMatchObject({ taken: 0 });
+  });
+
+  // kit/addenda/012, rule 4 (the death moment): the app may hold the field's screen for some calls of the loop
+  // after the ending step. The fake holds it for a second of calls; the capture reads no length.
+  it('takes a run that ended on to the screen of its end where the app holds the field\'s screen for a moment, and counts the rules\' steps alone', async () => {
+    const endScreen = whole.end!.route === 'clear' ? 'victory' : 'defeat';
+    const calls = gameCalls(fake('wide', hz));
+    await calls.loadReplay(whole);
+    let taken = 0;
+    let now = calls.advanceUntil(whole.steps);
+    taken += now.taken;
+    for (let stops = 1; !now.clock!.ended && stops < whole.steps; stops++) {
+      now = calls.advanceUntil(whole.steps - now.clock!.step);
+      taken += now.taken;
+    }
+    expect(taken).toBe(whole.steps);
+    expect(now.clock).toMatchObject({ step: whole.steps, ended: true });
+    expect(now.screen.id).toBe(endScreen);
+    expect(calls.checkReplay().equal).toBe(true);
+    // Asked again after the end, it takes nothing and the screen stays.
+    expect(calls.advanceUntil(0)).toMatchObject({ taken: 0, screen: { id: endScreen } });
+  });
+
+  it('goes to a ride\'s last step and shows the screen of its end there, and the field\'s screen a step before', async () => {
+    const endScreen = whole.end!.route === 'clear' ? 'victory' : 'defeat';
+    for (const hold of [undefined, hz]) {
+      const calls = gameCalls(fake('wide', hold));
+      await calls.loadReplay(whole);
+      expect(calls.toTick(whole.steps - 1)).toMatchObject({ step: whole.steps - 1, end: null });
+      expect(calls.screen().id, `hold ${hold}`).not.toBe(endScreen);
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps, end: whole.end });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreen);
+      expect(calls.checkReplay().equal, `hold ${hold}`).toBe(true);
+      // From the start in one call, and once more where it stands: the same.
+      expect(calls.toTick(0)).toMatchObject({ step: 0 });
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreen);
+      expect(calls.toTick(whole.steps)).toMatchObject({ step: whole.steps });
+      expect(calls.screen().id, `hold ${hold}`).toBe(endScreen);
+    }
+  });
+
+  it('says by name that no screen of the end came, after as many calls as the ride had steps', async () => {
+    const calls = gameCalls(fake('wide', whole.steps + 2));
+    await calls.loadReplay(whole);
+    expect(() => calls.toTick(whole.steps)).toThrow(new RegExp(`ended at step ${whole.steps} .* after ${whole.steps} further calls of the loop: no screen of the end came`));
   });
 });

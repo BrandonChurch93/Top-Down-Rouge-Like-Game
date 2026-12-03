@@ -10,6 +10,7 @@
 //   window.showcase.clock()                      the run's clocks and what stands open, with no hash made
 //   window.showcase.advanceUntil(steps)          steps one at a time, and stops early after the step at which the
 //                                                screen, the open reward or the wave clock's minute changed, or the run ended
+//                                                (a run that ended is taken on to the screen of its end: passEnd)
 //   window.showcase.seedNextRun(seed)            the next run started from a screen takes this seed, once
 //   window.showcase.setWindow(nameOrSpec)        a name of `windows`, or { width, height, insets?, touch?, deviceScale? }
 //   window.showcase.setTextSize(pct)             the setting text_size_pct
@@ -280,6 +281,34 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     };
   }
 
+  const sameScreen = (a: ScreenNow, b: ScreenNow): boolean => a.id === b.id && a.moment === b.moment;
+
+  /**
+   * Passes the moment after a run's end. The app may hold the field's screen for a moment after the step that
+   * ends a run, before the end's screen stands (kit/addenda/012, rule 4: the death moment, counted by the app;
+   * the rules take no step in it, so the state's hash and the replay stay). `before` is the screen that stood
+   * before the ending step: while it still stands, the loop is called again, a step at a time. Where the end's
+   * screen stands at the ending step this calls nothing.
+   * PICK (kit/addenda/012, rule 4, gives the moment a length in the data and no word on how a capture passes it):
+   * the capture reads no length; it waits for the screen to change, for at most as many calls as the ride had
+   * steps, and says so by name where the screen never comes or where such a call takes a step of the rules.
+   */
+  function passEnd(before: ScreenNow): void {
+    const ended = clock();
+    if (ended === null || !ended.ended) return;
+    let calls = 0;
+    while (sameScreen(game.screen(), before)) {
+      if (calls >= ended.step) throw new Error(`The run ended at step ${ended.step} and the screen ${before.id} still stands after ${calls} further calls of the loop: no screen of the end came.`);
+      game.advance(1);
+      calls += 1;
+      const now = clock();
+      if (now === null || now.step !== ended.step) throw new Error(`A call of the loop after the run's end at step ${ended.step} took a step of the rules (the run stands at ${now === null ? 'no run' : `step ${now.step}`}).`);
+    }
+  }
+
+  /** True while a run is on hand and has not ended. */
+  const runLive = (): boolean => clock()?.ended === false;
+
   function wholeNumber(value: number, what: string): void {
     if (!Number.isInteger(value) || value < 0) throw new Error(`${what} is a whole number from 0 up, got ${value}.`);
   }
@@ -316,7 +345,15 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
       }
       if (clock === 'step') {
         if (tick > file.steps) throw new Error(`This replay has ${file.steps} steps; step ${tick} is beyond it.`);
-        if (tick > now.step) game.advance(tick - now.step);
+        if (tick > now.step) {
+          // The last step by itself, so that the screen before it is known: a ride that ends there is taken
+          // to the screen of its end (passEnd), which is what a view of a ride's end shows.
+          if (tick - now.step > 1) game.advance(tick - now.step - 1);
+          const before = game.screen();
+          const live = runLive();
+          game.advance(1);
+          if (live) passEnd(before);
+        }
         return needRun();
       }
       // A world tick or a tick of the wave clock: at most one a step, so the way there is never overshot.
@@ -391,6 +428,8 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
         if (screen.id !== from.id || screen.moment !== from.moment) break;
         if (now === null || before === null || now.ended || now.minute !== before.minute || now.overlay !== before.overlay || now.handNo !== before.handNo) break;
       }
+      // A run that ended in this call is taken to the screen of its end; `taken` and the clock count the rules' steps alone.
+      if (taken > 0 && before !== null && !before.ended) passEnd(from);
       return { taken, screen: game.screen(), clock: clock() };
     },
 
