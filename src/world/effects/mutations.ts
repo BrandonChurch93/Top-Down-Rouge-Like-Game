@@ -9,8 +9,11 @@
 // The breath and the pulse get no painted piece of their own: the look sample holds a gust of frost and a
 // wave of iron already, and one piece on two shapes is one look (a PICK, said in work/reports).
 //
-// Every painter is a function of its item and of the sink's `now` and of nothing else: no clock of the wall,
-// no random number, no memory.
+// Every painter is a function of its item and of the sink's `now`: no clock of the wall, no random number.
+// The trail alone also reads what it has laid before IN THE SAME PICTURE (`passOf`), and nothing older: the
+// plan caps what the ground may carry at every place (game-plan/BALANCE-weapons.md l.1211: ground effects
+// "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
+// lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -29,8 +32,6 @@ function clamp01(v: number): number {
 
 // PICKS of the trail's look, every one a share: no length or time of the game stands here.
 export const TRAIL = {
-  /** The band of fire is this share of the frame's height (assets-src/fx-trail/cut.py, FRAME: the flame tips and sparks lie in the rest). */
-  band: 0.5,
   /** Of the most the ground may carry, the share laid as paint and the share laid as light: together 1, so the two never pass the cap. */
   body: 0.6,
   glow: 0.4,
@@ -39,20 +40,132 @@ export const TRAIL = {
   endTo: 0.3,
 } as const;
 
+/** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */
+const SLACK = 1e-9;
+
+/**
+ * One length of trail laid in a picture, as the rectangle its picture fills (the pack trims a frame to its
+ * paint, so outside it nothing is painted): its middle, the way it runs, its half length, its half height,
+ * and the opacity laid in it (paint and light together).
+ */
+export interface LaidLength { cx: number; cy: number; dx: number; dy: number; halfLong: number; halfHigh: number; alpha: number }
+/** What the trail has laid in the picture being made. */
+interface Pass { now: number; seen: Set<string>; laid: LaidLength[] }
+
+// The picture being made, by the sink it is made into. A picture is over, and its lengths forgotten, when
+// the sink's `now` is another or when a stamp comes that this picture has laid already (the same list drawn
+// again at the same moment, as on a paused field). So what is laid is a function of the picture's own list
+// in its order, and of nothing drawn before it.
+const passes = new WeakMap<object, Pass>();
+function passOf(sink: WorldSink, key: string): Pass {
+  const now = sink.now ?? 0;
+  let pass = passes.get(sink);
+  if (!pass || pass.now !== now || pass.seen.has(key)) {
+    pass = { now, seen: new Set(), laid: [] };
+    passes.set(sink, pass);
+  }
+  pass.seen.add(key);
+  return pass;
+}
+
+/** One side of the box a polygon is cut to: keeps the points whose `axis` (0: along, 1: across) lies on the `keep` side of `at`. */
+function cutTo(poly: number[][], axis: 0 | 1, at: number, keep: 1 | -1): number[][] {
+  const out: number[][] = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i]!, b = poly[(i + 1) % poly.length]!;
+    const ia = (a[axis]! - at) * keep >= 0, ib = (b[axis]! - at) * keep >= 0;
+    if (ia) out.push(a);
+    if (ia !== ib) {
+      const k = (at - a[axis]!) / (b[axis]! - a[axis]!);
+      out.push([a[0]! + (b[0]! - a[0]!) * k, a[1]! + (b[1]! - a[1]!) * k]);
+    }
+  }
+  return out;
+}
+
+/** A stamp as the trail lays it: from its start, along the unit way (dx, dy) for `way`, its picture from `lo` to `hi` across (to the right of the way; `lo` is negative). */
+export interface StampLine { x: number; y: number; dx: number; dy: number; way: number; lo: number; hi: number }
+
+/**
+ * Where along a stamp (from 0 at its start to `way` at its end) a length laid before shares a place with it:
+ * the stretch of the stamp whose lines across meet that length's rectangle, or null where the two share no
+ * place (a shared edge is none). Both are rectangles, so the stretch is one.
+ */
+function sharedStretch(e: LaidLength, s: StampLine): [number, number] | null {
+  let poly: number[][] = [];
+  for (const [sl, sh] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+    const px = e.cx + e.dx * e.halfLong * sl - e.dy * e.halfHigh * sh - s.x;
+    const py = e.cy + e.dy * e.halfLong * sl + e.dx * e.halfHigh * sh - s.y;
+    poly.push([px * s.dx + py * s.dy, -px * s.dy + py * s.dx]);
+  }
+  poly = cutTo(poly, 0, 0, 1);
+  poly = cutTo(poly, 0, s.way, -1);
+  poly = cutTo(poly, 1, s.lo, 1);
+  poly = cutTo(poly, 1, s.hi, -1);
+  if (poly.length < 3) return null;
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (const q of poly) {
+    u0 = Math.min(u0, q[0]!); u1 = Math.max(u1, q[0]!);
+    v0 = Math.min(v0, q[1]!); v1 = Math.max(v1, q[1]!);
+  }
+  return u1 - u0 > SLACK && v1 - v0 > SLACK ? [u0, u1] : null;
+}
+
+/** A stretch of a stamp and the opacity it may still lay there. */
+export interface TrailStretch { from: number; to: number; alpha: number }
+
+/**
+ * A stamp cut into the stretches it is laid in, so that the trail is capped AS ONE: where lengths laid
+ * before in this picture share a place with it, the stamp lays only what its own opacity is over theirs
+ * (nothing where they are as strong as it), so that at every place the trail's lengths together are never
+ * more than the strongest of them alone, and that one is never over the cap. Stretches of the same opacity
+ * that touch are one; a stretch that may lay nothing is left out.
+ */
+export function trailStretches(before: readonly LaidLength[], stamp: StampLine, own: number): TrailStretch[] {
+  const under: TrailStretch[] = [];
+  for (const e of before) {
+    const st = sharedStretch(e, stamp);
+    if (st) under.push({ from: st[0], to: st[1], alpha: e.alpha });
+  }
+  const marks = [0, stamp.way];
+  for (const u of under) marks.push(u.from, u.to);
+  marks.sort((a, b) => a - b);
+  const out: TrailStretch[] = [];
+  for (let i = 0; i + 1 < marks.length; i++) {
+    const from = marks[i]!, to = marks[i + 1]!;
+    if (!(to - from > SLACK)) continue;
+    const mid = (from + to) / 2;
+    let below = 0;
+    for (const u of under) if (u.from < mid && mid < u.to) below += u.alpha;
+    const alpha = Math.max(0, own - below);
+    const last = out[out.length - 1];
+    if (last && from - last.to <= SLACK && Math.abs(last.alpha - alpha) <= SLACK) last.to = to;
+    else out.push({ from, to, alpha });
+  }
+  return out.filter((st) => st.alpha > SLACK);
+}
+
 /**
  * The fire line's trail. It reads: x, y and x2, y2 = the two places of the rear hoof the stamp runs between;
- * size = half the trail's width; t = the share of the stamp's life; until = its last tick.
+ * size = half the trail's width; t = the share of the stamp's life; until = its last tick; id.
  * One length of the painted band is laid from the one place to the other, turned along the way and made as
  * long as the way is, its band of fire as wide as the rules' capsule (the picture is sized to the shape,
- * kit/03-METHOD.md l.109). Every other stamp is laid end for end (`stampTicks`: the ticks between two stamps,
- * by which the stamps are told apart), so that where two meet the same end of the picture meets itself and
- * the fire runs on. A stamp of no length (the first of a run) lays nothing.
- * `mostAlpha`: `weapon_ground_alpha_max`; paint and light together never pass it, at any brightness.
+ * kit/03-METHOD.md l.109): `bandL` is the width of the band in the picture as the pack holds it (the part's
+ * size, assets-src/fx-trail/part.json: the widest trail of the plan, read by name in index.ts), and the
+ * frame is the pack's own, trimmed to its paint, its anchor on the white-hot middle of the band.
+ * Every other stamp is laid end for end (`stampTicks`: the ticks between two stamps, by which the stamps are
+ * told apart), so that where two meet the same end of the picture meets itself and the fire runs on. A
+ * stamp of no length (the first of a run) lays nothing.
+ * `mostAlpha`: `weapon_ground_alpha_max`; paint and light together never pass it, at any brightness, at any
+ * place: the stamps of one picture are capped as one (`trailStretches`). A stamp that shares a place with
+ * what was laid before it is laid in stretches, each the whole length of the picture drawn as short as the
+ * stretch is, end for end again so that the fire runs on, and each at the opacity left to it there.
+ * `asOne`: false lays every stamp whole, as if alone (the test's control; the game never asks it).
  * It is drawn only while the rules list it: fire that hurts no more is not shown.
  */
-export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: number, stampTicks: number): WorldPainter {
+export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: number, stampTicks: number, bandL: number, asOne = true): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    if (item.endAt !== undefined || !(item.size > 0)) return;
+    if (item.endAt !== undefined || !(item.size > 0) || !(bandL > 0)) return;
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const way = Math.hypot(dx, dy);
     if (!(way > 0)) return;
@@ -64,10 +177,28 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
     const alpha = most * (1 - late * (1 - TRAIL.endTo));
     if (alpha <= 0) return;
     const turned = stampTicks > 0 && Math.floor((item.until ?? 0) / stampTicks) % 2 !== 0;
-    const long = turned ? -way : way, high = (2 * item.size) / TRAIL.band;
-    const x = (item.x + item.x2) / 2, y = (item.y + item.y2) / 2, rot = Math.atan2(dy, dx);
-    sink.picture(`${TRAIL_PART}/trail`, x, y, long, high, rot, WHITE, alpha * TRAIL.body, f.ax, f.ay, false);
-    sink.picture(`${TRAIL_PART}/trail`, x, y, long, high, rot, WHITE, alpha * TRAIL.glow, f.ax, f.ay, true);
+    const high = f.hL * ((2 * item.size) / bandL), rot = Math.atan2(dy, dx);
+    const line: StampLine = { x: item.x, y: item.y, dx: dx / way, dy: dy / way, way, lo: -f.ay * high, hi: (1 - f.ay) * high };
+    let stretches: TrailStretch[] = [{ from: 0, to: way, alpha }];
+    let pass: Pass | null = null;
+    if (asOne) {
+      pass = passOf(sink, `${item.id}:${item.x}:${item.y}:${item.x2}:${item.y2}:${item.until ?? ''}`);
+      stretches = trailStretches(pass.laid, line, alpha);
+    }
+    for (let i = 0; i < stretches.length; i++) {
+      const st = stretches[i]!, len = st.to - st.from;
+      // end for end from both ends of the stamp inward: its first and its last stretch meet its neighbours as the whole stamp would
+      const over = turned !== (Math.min(i, stretches.length - 1 - i) % 2 !== 0);
+      // the anchor's place along the way, so that the picture fills the stretch and nothing else
+      const at = st.from + (over ? 1 - f.ax : f.ax) * len;
+      const x = item.x + line.dx * at, y = item.y + line.dy * at;
+      sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.body, f.ax, f.ay, false);
+      sink.picture(`${TRAIL_PART}/trail`, x, y, over ? -len : len, high, rot, WHITE, st.alpha * TRAIL.glow, f.ax, f.ay, true);
+      if (pass) {
+        const along = (st.from + st.to) / 2, across = (line.lo + line.hi) / 2;
+        pass.laid.push({ cx: item.x + line.dx * along - line.dy * across, cy: item.y + line.dy * along + line.dx * across, dx: line.dx, dy: line.dy, halfLong: len / 2, halfHigh: high / 2, alpha: st.alpha });
+      }
+    }
   };
 }
 
@@ -130,8 +261,9 @@ export interface MutationPainters {
 
 /** The lines of the register: the three mutations of the look sample that lay a shape, in every form. */
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
+  const trail = of.trail(settings);
   return [
-    { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') of.trail(settings)(item, sink); } },
+    { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
     { look: MUTATION_STEEL, painter: pulseOf(of.wave(settings), facts) },
   ];

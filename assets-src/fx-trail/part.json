@@ -11,6 +11,7 @@
   "frames": [
     {
       "name": "trail",
+      "anchor": [127.5, 170],
       "file": "pieces/trail.png",
       "from": "original/t1_trail.png"
     }

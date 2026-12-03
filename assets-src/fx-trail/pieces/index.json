@@ -21,6 +21,11 @@
   ],
   "bandOfFrame": 0.5,
   "lengthInBands": 1.5,
+  "paintedRows": [
+    28,
+    295
+  ],
+  "paintedOfFrame": 0.8353,
   "rowsPaintedShare": [
     0.808,
     0.119,

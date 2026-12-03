@@ -224,9 +224,17 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
 export function trailStampTicks(): number {
   return ticksOf(settingNumbers('mutation_fire_trail_cadence')[0] ?? 0);
 }
+/**
+ * The width of the band of fire in the trail's picture as the pack holds it, in L: the part's size
+ * (assets-src/fx-trail/part.json, `size.L`, held to this by tests/world/effects/mutations.test.ts), the
+ * widest trail of the plan, the first number of `mutation_fire_scorched_earth`.
+ */
+export function trailBandL(): number {
+  return settingNumbers('mutation_fire_scorched_earth')[0] ?? 0;
+}
 /** The painter of the fire line's trail over a frame book. */
 export function trailPainter(book: FrameBook): WorldPainter {
-  return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks());
+  return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
 }
 /**
  * The painters of what the knight's mutations lay (mutations.ts): the fire line's trail on its capsules, the
@@ -235,7 +243,7 @@ export function trailPainter(book: FrameBook): WorldPainter {
  */
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
-    trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks()),
+    trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
     gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
     wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
   }, effects, { flashLifeTicks: sunderLifeTicks() });
