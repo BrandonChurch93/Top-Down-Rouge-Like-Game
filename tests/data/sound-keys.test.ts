@@ -1,12 +1,14 @@
 // The keys of the sound's lines that name a thing by its id or its number (DV19): a lord's gate by the phase it
 // opens, a mutation stage by its id, a shot that stopped by its body, the land's music by both ring locks, an
-// elite's attack by the name of its card's heading. Every expected value is read from the made data; none is
+// elite's attack by the name of its card's heading; and (DV22) a boss's attack by the name of its card, only on
+// the bosses that own it. Every expected value is read from the made data; none is
 // typed here.
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_JOIN, SOUND_KEY_ANY, proseNumber, soundCues, soundEndLines, soundTrigger, soundTriggerLines, soundTriggers, views } from '../../src/data/index';
+import { SOUND_KEY_JOIN, SOUND_KEY_ANY, attackCardsOf, bossAttackCards, kitCards, proseNumber, soundCues, soundEndLines, soundTrigger, soundTriggerLines, soundTriggers, views } from '../../src/data/index';
 import tablesJson from '../../src/data/tables.json';
 import catalogueJson from '../../src/data/catalogue.json';
 import viewsProvenance from '../../src/data/provenance/views.json';
+import soundProvenance from '../../src/data/provenance/sound-triggers.json';
 
 const names = soundCues as unknown as Record<string, { name: string; group: string }>;
 const ids = Object.keys(names);
@@ -94,6 +96,82 @@ describe('the keys of the sound lines', () => {
       const whole = mine.filter((c) => c.attack !== said && c.attack.endsWith(` ${said}`));
       if (mine.some((c) => c.attack === said) || whole.length !== 1) continue;
       for (const l of linesOf(id).filter((x) => x.trigger === 'attackBeat')) expect(l.key.split(SOUND_KEY_JOIN)[1], id).toBe(whole[0]!.attack);
+      widened++;
+    }
+    expect(widened).toBeGreaterThan(0);
+  });
+});
+
+describe('the attacks of the bosses in the sound lines (DV22)', () => {
+  // What each boss owns, by its body's id, from the made data: its kit cards by the kit's names, a giant's
+  // inherited move by its card's name, its signature, and the behaviour cards of its land.
+  const kitNameOf = (code: string) => (kitCards as unknown as Record<string, { name: string }>)[code]?.name;
+  const behaviours = attackCardsOf('behaviours').map((c) => { const parts = c.card.split(', '); return { name: parts[0]!, who: parts.slice(1).join(', ') }; });
+  const shown = new Map<string, string>();
+  for (const [g, group] of Object.entries(groups as unknown as Record<string, { order: string[]; items: Record<string, Record<string, { raw: string }>> }>)) {
+    const land = /^Bestiary \/ (LA\d+):/.exec(g)?.[1];
+    if (land) for (const id of group.order) shown.set(`${land} ${group.items[id]!['Shown name']!.raw}`, id);
+  }
+  const signatures = (views as unknown as { bossSignatures: { bosses: Record<string, { name: string }> } }).bossSignatures.bosses;
+  const own = new Map<string, Set<string>>();
+  for (const boss of bossAttackCards()) {
+    const id = shown.get(`${boss.land} ${boss.name}`)!;
+    const attacks = (boss.attacks as unknown as { kind: string; card?: string; kitCard?: string; name?: string }[])
+      .map((a) => (a.kind === 'inherited' ? a.card!.split(', ')[0]! : (a.kitCard !== undefined && kitNameOf(a.kitCard)) || a.name!));
+    own.set(id, new Set([...attacks, ...(signatures[id] ? [signatures[id]!.name] : []), ...behaviours.filter((c) => c.who.startsWith(`${boss.land} `)).map((c) => c.name)]));
+  }
+  const notOwned = (soundProvenance as unknown as { notOwned: { cue: string; key: string }[] }).notOwned;
+
+  it('finds a body of the Bestiary for every boss of the attack cards', () => {
+    expect(own.size).toBe(bossAttackCards().length);
+    expect([...own.keys()].every((id) => typeof id === 'string' && bodyIds.has(id))).toBe(true);
+  });
+
+  it('makes no line of a boss with an attack it does not own, but in a row that names no attack of any of its bosses', () => {
+    let lines = 0, kept = 0;
+    for (const id of ids) {
+      const mine = linesOf(id).filter((l) => l.trigger === 'attackBeat').map((l) => l.key.split(SOUND_KEY_JOIN)).filter(([body, attack]) => own.has(body!) && attack !== SOUND_KEY_ANY);
+      const owned = mine.filter(([body, attack]) => own.get(body!)!.has(attack!));
+      lines += mine.length;
+      // every line owned, or none (a row that would keep no line keeps them all)
+      if (owned.length !== mine.length) { expect(owned.length, id).toBe(0); expect(mine.length, id).toBe(linesOf(id).length); kept++; }
+    }
+    expect(lines).toBeGreaterThan(0);
+    // the lines left out are named in the provenance, each a boss and an attack it does not own, and none is made
+    expect(notOwned.length).toBeGreaterThan(0);
+    for (const { cue, key } of notOwned) {
+      const [body, attack] = key.split(SOUND_KEY_JOIN);
+      expect(own.get(body!)!.has(attack!), `${cue} ${key}`).toBe(false);
+      expect(linesOf(cue).some((l) => l.trigger === 'attackBeat' && l.key === key), `${cue} ${key}`).toBe(false);
+      expect(linesOf(cue).length, cue).toBeGreaterThan(0);
+    }
+  });
+
+  it('keys a move a giant inherits by the name of its card, and only on the giants that inherit it', () => {
+    const giants = bossAttackCards().filter((b) => (b.attacks as unknown as { kind: string }[]).some((a) => a.kind === 'inherited'));
+    expect(giants.length).toBeGreaterThan(0);
+    const moves = new Set(giants.flatMap((b) => (b.attacks as unknown as { kind: string; card?: string }[]).filter((a) => a.kind === 'inherited').map((a) => a.card!.split(', ')[0]!)));
+    const heard = new Set<string>();
+    for (const id of ids) for (const l of linesOf(id)) {
+      if (l.trigger !== 'attackBeat') continue;
+      const [body, attack] = l.key.split(SOUND_KEY_JOIN);
+      if (!moves.has(attack!) || !own.has(body!)) continue;
+      expect(own.get(body!)!.has(attack!), `${id} ${l.key}`).toBe(true);
+      heard.add(attack!);
+    }
+    expect([...heard].sort()).toEqual([...moves].sort());
+  });
+
+  it('keys an attack of a behaviour card by the whole name of its heading where a row says only its first words', () => {
+    let widened = 0;
+    for (const id of ids) {
+      if (names[id]!.group !== 'E') continue;
+      const said = names[id]!.name.split(/[,:]/)[0]!.trim();
+      const begun = behaviours.filter((c) => c.name.startsWith(said));
+      if (behaviours.some((c) => c.name === said) || begun.length !== 1) continue;
+      const beats = linesOf(id).filter((l) => l.trigger === 'attackBeat');
+      if (beats.length === 0) continue;
+      for (const l of beats) expect(l.key.split(SOUND_KEY_JOIN)[1], id).toBe(begun[0]!.name);
       widened++;
     }
     expect(widened).toBeGreaterThan(0);

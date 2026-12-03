@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2190,
+    "lines": 2179,
     "loose": 124,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -1527,7 +1527,7 @@
     ],
     "B114": [
       {
-        "key": "enemy_la2_giant_briar_thrall|Briar Snag|tell",
+        "key": "enemy_la2_giant_briar_thrall|Briar Snags|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -1546,6 +1546,10 @@
     "B117": [
       {
         "key": "enemy_la2_giant_dire_wolf|Pounce Chain|recovery",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la2_giant_dire_wolf|Giant Cut-in|recovery",
         "trigger": "attackBeat"
       }
     ],
@@ -1605,13 +1609,29 @@
     ],
     "B127": [
       {
-        "key": "enemy_la3_fen_hydra_spawn|every spit|tell",
+        "key": "enemy_la3_fen_hydra_spawn|Fan Volley|tell",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_fen_hydra_spawn|Tracking Burst|tell",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_fen_hydra_spawn|Bolt Wall|tell",
         "trigger": "attackBeat"
       }
     ],
     "B128": [
       {
-        "key": "enemy_la3_fen_hydra_spawn|each glob|strike",
+        "key": "enemy_la3_fen_hydra_spawn|Fan Volley|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_fen_hydra_spawn|Tracking Burst|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_fen_hydra_spawn|Bolt Wall|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -1647,7 +1667,7 @@
     ],
     "B134": [
       {
-        "key": "enemy_la3_marsh_gas_ferryman|gas pocket of the signature False Moorings|tell",
+        "key": "enemy_la3_marsh_gas_ferryman|False Moorings|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -2101,6 +2121,10 @@
       {
         "key": "enemy_la4_giant_jackal_raider|Pounce Chain|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la4_giant_jackal_raider|Giant Cut-in|tell",
+        "trigger": "attackBeat"
       }
     ],
     "B209": [
@@ -2112,6 +2136,10 @@
     "B210": [
       {
         "key": "enemy_la4_giant_jackal_raider|Pounce Chain|recovery",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la4_giant_jackal_raider|Giant Cut-in|recovery",
         "trigger": "attackBeat"
       }
     ],
@@ -2331,6 +2359,10 @@
       {
         "key": "enemy_la5_giant_snow_stalker|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_snow_stalker|Giant Cut-in|strike",
+        "trigger": "attackBeat"
       }
     ],
     "B246": [
@@ -2349,11 +2381,19 @@
       {
         "key": "enemy_la5_giant_glacial_ram|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_glacial_ram|Giant Ram|tell",
+        "trigger": "attackBeat"
       }
     ],
     "B249": [
       {
         "key": "enemy_la5_giant_glacial_ram|Wall Breaker|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_glacial_ram|Giant Ram|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -2493,11 +2533,19 @@
       {
         "key": "enemy_la6_giant_hellhound|Pounce Chain|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_hellhound|Giant Cut-in|tell",
+        "trigger": "attackBeat"
       }
     ],
     "B273": [
       {
         "key": "enemy_la6_giant_hellhound|Pounce Chain|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_hellhound|Giant Cut-in|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -2517,11 +2565,19 @@
       {
         "key": "enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_iron_juggernaut|Giant Ram|tell",
+        "trigger": "attackBeat"
       }
     ],
     "B277": [
       {
         "key": "enemy_la6_giant_iron_juggernaut|Wall Breaker|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_iron_juggernaut|Giant Ram|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -3393,7 +3449,7 @@
     ],
     "B421": [
       {
-        "key": "enemy_la8_giant_dawn_lancer|Ram|tell",
+        "key": "enemy_la8_giant_dawn_lancer|Giant Ram|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -3937,15 +3993,7 @@
     ],
     "B451": [
       {
-        "key": "enemy_la1_giant_boar_raider|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la4_sand_khan_of_the_jackals|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la5_giant_frost_draugr|Scimitar Reave|strike",
         "trigger": "attackBeat"
       },
       {
@@ -3953,33 +4001,37 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la6_giant_ash_thrall|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_giant_redcap_cutthroat|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la8_hierarch_of_the_host|Scimitar Reave|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la8_giant_marble_acolyte|Scimitar Reave|strike",
+        "key": "enemy_la1_giant_boar_raider|Giant Hook|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_frost_draugr|Giant Hook|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_ash_thrall|Giant Hook|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_giant_redcap_cutthroat|Giant Hook|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_marble_acolyte|Giant Hook|strike",
         "trigger": "attackBeat"
       }
     ],
     "B452": [
       {
-        "key": "enemy_la2_giant_briar_thrall|Hook or Shield Shove|strike",
+        "key": "enemy_la2_giant_briar_thrall|Giant Hook|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la3_giant_mire_troll|Hook or Shield Shove|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_hollow_herald|Hook or Shield Shove|strike",
+        "key": "enemy_la3_giant_mire_troll|Giant Shield Shove|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -4585,7 +4637,15 @@
     ],
     "B554": [
       {
-        "key": "enemy_la3_marsh_gas_ferryman|every jar|strike",
+        "key": "enemy_la3_marsh_gas_ferryman|Keg Lob|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_marsh_gas_ferryman|Powder Ring|strike",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_marsh_gas_ferryman|Great Barrel|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -4943,7 +5003,7 @@
     ],
     "B610": [
       {
-        "key": "enemy_la7_giant_redcap_cutthroat|Hook|tell",
+        "key": "enemy_la7_giant_redcap_cutthroat|Giant Hook|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5285,7 +5345,7 @@
     ],
     "B663": [
       {
-        "key": "enemy_la4_giant_sandstone_golem|Shield Shove|strike",
+        "key": "enemy_la4_giant_sandstone_golem|Giant Shield Shove|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -5363,7 +5423,7 @@
     ],
     "B676": [
       {
-        "key": "enemy_la8_giant_marble_acolyte|Hook|tell",
+        "key": "enemy_la8_giant_marble_acolyte|Giant Hook|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5561,14 +5621,6 @@
     ],
     "B697": [
       {
-        "key": "enemy_la2_reliquary_hart|Breaker Charge|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la3_toadback_smuggler|Breaker Charge|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la4_giant_dune_scorpion|Breaker Charge|strike",
         "trigger": "attackBeat"
       },
@@ -5577,15 +5629,7 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la5_draugr_sled_robber|Breaker Charge|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la6_basalt_behemoth|Breaker Charge|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la6_ashen_tithe_rider|Breaker Charge|strike",
         "trigger": "attackBeat"
       },
       {
@@ -5605,31 +5649,11 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la4_giant_dune_scorpion|Wheel and Gore|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la5_avalanche_ettin|Wheel and Gore|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la5_draugr_sled_robber|Wheel and Gore|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la6_basalt_behemoth|Wheel and Gore|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la6_ashen_tithe_rider|Wheel and Gore|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_briar_boggart|Wheel and Gore|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la8_gold_seam_titan|Wheel and Gore|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -5691,22 +5715,6 @@
       {
         "key": "enemy_la8_arbiter_of_rays|Bolt Wall|strike",
         "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la4_jackal_sun_archer|Knife Flick|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la5_frostbow_draugr|Knife Flick|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la6_ruin_arbalester|Knife Flick|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la8_arbiter_of_rays|Knife Flick|strike",
-        "trigger": "attackBeat"
       }
     ],
     "B700": [
@@ -5725,23 +5733,11 @@
     ],
     "B701": [
       {
-        "key": "enemy_la2_briar_huntmistress|Caltrop Spill|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la2_reliquary_hart|Caltrop Spill|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la3_fen_hydra_spawn|Caltrop Spill|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la3_toadback_smuggler|Caltrop Spill|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la4_jackal_sun_archer|Caltrop Spill|strike",
         "trigger": "attackBeat"
       },
       {
@@ -5761,31 +5757,11 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la2_reliquary_hart|Fall Back|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la3_fen_hydra_spawn|Fall Back|strike",
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la3_toadback_smuggler|Fall Back|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la4_jackal_sun_archer|Fall Back|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la5_draugr_sled_robber|Fall Back|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_hob_horse_thief|Fall Back|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la8_treasury_chariot|Fall Back|strike",
         "trigger": "attackBeat"
       }
     ],
@@ -5857,23 +5833,7 @@
     ],
     "B703": [
       {
-        "key": "enemy_la3_toadback_smuggler|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la5_draugr_sled_robber|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la6_ashen_tithe_rider|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
         "key": "enemy_la7_hollow_herald|Scimitar Reave|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_hob_horse_thief|Scimitar Reave|strike",
         "trigger": "attackBeat"
       },
       {
@@ -5886,10 +5846,6 @@
       },
       {
         "key": "enemy_la6_ashen_tithe_rider|Cart Fishtail|strike",
-        "trigger": "attackBeat"
-      },
-      {
-        "key": "enemy_la7_hollow_herald|Cart Fishtail|strike",
         "trigger": "attackBeat"
       },
       {
@@ -8659,13 +8615,13 @@
     ],
     "E064": [
       {
-        "key": "enemy_la3_venom_toad|Acid Glob|tell",
+        "key": "enemy_la3_venom_toad|Acid Glob and Puddle|tell",
         "trigger": "attackBeat"
       }
     ],
     "E065": [
       {
-        "key": "enemy_la3_venom_toad|Acid Glob|strike",
+        "key": "enemy_la3_venom_toad|Acid Glob and Puddle|strike",
         "trigger": "attackBeat"
       }
     ],

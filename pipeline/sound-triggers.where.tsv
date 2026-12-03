@@ -108,6 +108,9 @@ trigger		scene.propOutOfView	scene	the prop, as scene.propInView names it
 word		any		*
 word		join		|
 word		mutationPrefix		mutation_
+word		giant		Giant
+word		inheritedBy		inherited giant
+word		proposal		PROPOSAL
 hand	M004	Push off from a standstill	riderMoved	moving
 hand	M005	Stop and settle	riderMoved	stopped
 hand	M006	Sharp turn or facing flip	riderTurned	
