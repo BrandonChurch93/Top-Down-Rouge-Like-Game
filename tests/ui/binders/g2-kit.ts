@@ -1,0 +1,40 @@
+// What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
+import { readFileSync, readdirSync } from 'node:fs';
+import { each, kids, named } from '../../../src/ui/bind';
+import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
+import type { ForgeView } from '../../../src/ui/binders/upgrades';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { words } from '../../../src/ui/words';
+
+export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
+export const TEXT_SIZES = ['', '_t125', '_t150'] as const;
+const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);
+export interface Carried { name: string; moment: string; family: string; size: string; file: LayoutFile }
+/** Every file of a screen's folder, with the moment, family and text size its name tells. */
+export function carried(screen: string): Carried[] {
+  const folder = new URL(`../../../src/ui/layouts/${screen}/`, import.meta.url);
+  return readdirSync(folder).filter((f) => NAME.test(f)).map((name) => {
+    const m = NAME.exec(name)!;
+    return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
+  });
+}
+export const said = (el: LayoutElement | null): string => (el === null ? '' : el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
+export const plain = (text: string): number => Number(text.replace(/,/g, ''));
+/** The elements without the controls a binder names (no composed file names one). */
+export const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); for (const el of each(copy)) delete el.control; return copy; };
+const MEASURES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
+/** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
+export const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (MEASURES.has(k) ? undefined : v)));
+const filled = (row: LayoutElement): number => [...each(kids(row))].filter((p) => p.part === 'pips' && p.state?.includes('filled') === true).length;
+/** The account a composed forge shows, read off the file itself. */
+export function forgeOn(elements: LayoutElement[]): ForgeView {
+  const rows = rowsOf(elements);
+  const ranks: Record<string, number> = {};
+  for (const { row, id } of rows) if (isKind(id)) ranks[id] = filled(row);
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    ranks,
+    singles: rows.filter(({ row, id }) => isSingle(id) && endCell(row)?.text_key === 'menu.upgrades.owned').map((r) => r.id),
+    selected: rows.find((r) => r.row.state === 'selected')!.id,
+  };
+}

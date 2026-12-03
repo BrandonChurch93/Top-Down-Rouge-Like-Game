@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { planTable, pricePerRankWeights, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { KINDS, MOMENT, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
+import { BUY, KINDS, MOMENT, REFUND, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView, Form } from '../../../src/ui/binders/upgrades';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
@@ -39,6 +39,8 @@ function viewOn(elements: LayoutElement[]): ForgeView {
   };
 }
 const shown = (file: LayoutFile, view: ForgeView): LayoutElement[] => { const elements = structuredClone(file.elements); show(elements, view); return elements; };
+/** The elements without the controls the binder names (no composed file names one). */
+const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); for (const el of each(copy)) delete el.control; return copy; };
 /** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
 const BOXES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
 const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (BOXES.has(k) ? undefined : v)));
@@ -79,7 +81,12 @@ describe('the binder of Upgrades', () => {
     for (const { name, moment, file } of every()) {
       const view = viewOn(file.elements);
       const elements = shown(file, view);
-      expect(elements, name).toEqual(file.elements);
+      expect(uncontrolled(elements), name).toEqual(file.elements);
+      expect([...each(file.elements)].some((el) => el.control !== undefined)).toBe(false);
+      // What is pressed: each row picks its kind or single, BUY buys, REFUND asks.
+      expect(rowsOf(elements).map((r) => r.row.control)).toEqual([...KINDS.map((k) => k.id), ...SINGLES].map(rowControl));
+      expect(find(elements, (el) => el.role === 'primary')!.control).toBe(BUY);
+      expect(find(elements, (el) => el.role === 'secondary')!.text_key).toBe(REFUND);
       // The file's own figures are the data's: the price on each row, the detail's values, the price on BUY.
       for (const { row, id } of rowsOf(elements)) {
         const price = priceOf(view, id);
@@ -119,7 +126,7 @@ describe('the binder of Upgrades', () => {
         const names = (els: LayoutElement[]): string[] => [...each(els)].map((el) => el.name.replace(/ (price|count|state)$/, ''));
         // Only where the two files hold the same pieces: the binder says words, it adds no piece.
         if (JSON.stringify(names(from.file.elements)) !== JSON.stringify(names(to.elements))) continue;
-        expect(sayings(shown(from.file, view)), `${from.name} as ${toName}`).toEqual(sayings(to.elements));
+        expect(sayings(uncontrolled(shown(from.file, view))), `${from.name} as ${toName}`).toEqual(sayings(to.elements));
         held++;
       }
     }

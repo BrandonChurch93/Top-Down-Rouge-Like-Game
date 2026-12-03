@@ -116,6 +116,13 @@ const COIN = ['icon', 'icon_h', 'gap', 'lines', 'free'] as const;
 type Cell = LayoutElement & Record<string, unknown>;
 type Focusable = LayoutElement & { focus?: boolean; note?: string };
 
+/** The control a row presses: its kind or single, picked. In the report: the app picks it. */
+export const rowControl = (id: string): string => `${KEY}${id}`;
+/** The control of BUY, in every form of the card (its word is a piece of its own where a price stands beside it). */
+export const BUY = `${KEY}buy`;
+/** The control of REFUND: its own text key (src/ui/compose.ts, controlId). */
+export const REFUND = `${KEY}refund`;
+
 /** The rows of the forge on a file: each with the id its name's text key gives. */
 export function rowsOf(elements: LayoutElement[]): { row: LayoutElement; id: string }[] {
   const out: { row: LayoutElement; id: string }[] = [];
@@ -169,6 +176,7 @@ export function show(elements: LayoutElement[], view: ForgeView): void {
         else { say(cell, `${KEY}owned`); rename(cell, 'state'); }
       }
     }
+    row.control = rowControl(id);
     const on = id === view.selected, r = row as Focusable;
     if (on) { r.state = SELECTED; if (ring) r.focus = true; if (note !== undefined) r.note = note; if (plate !== undefined) r.part = plate; }
     else { delete r.state; delete r.focus; if (note !== undefined) delete r.note; if (bare && isSingle(id)) delete r.part; }
@@ -196,6 +204,7 @@ export function show(elements: LayoutElement[], view: ForgeView): void {
 
   const buy = find(elements, (el) => el.role === 'primary');
   const price = priceOf(view, sel);
+  if (buy !== null) buy.control = BUY;
   setLive(buy, pays(view, price));
   if (buy !== null && price !== null) for (const el of each(kids(buy))) if (el.vars?.['price'] !== undefined) el.vars = { price: count(price) };
   const why = named(elements, 'why BUY is dead');
@@ -206,7 +215,7 @@ export function show(elements: LayoutElement[], view: ForgeView): void {
     if (short || (price === null && !single)) delete why.hidden; else why.hidden = true;
   }
   const none = spent(view) === 0;
-  setLive(find(elements, (el) => el.role === 'secondary' && el.text_key === `${KEY}refund`), !none);
+  setLive(find(elements, (el) => el.role === 'secondary' && el.text_key === REFUND), !none);
   for (const el of keyed(`${KEY}refund_none`)) { if (none) delete el.hidden; else el.hidden = true; }
 }
 const hidden = (el: LayoutElement): boolean | undefined => el.hidden;
