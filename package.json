@@ -41,7 +41,10 @@
     "keep": "node tools/keep.mjs",
     "review": "node tools/review.mjs",
     "mathcheck": "node tools/mathcheck.mjs",
-    "picks": "node tools/picks.mjs"
+    "picks": "node tools/picks.mjs",
+    "parts": "node pipeline/parts.mjs",
+    "walk": "node tools/walk.mjs",
+    "view": "node tools/view.mjs"
   },
   "dependencies": {
     "pixi.js": "8.23.0"

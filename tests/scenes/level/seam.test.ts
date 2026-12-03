@@ -11,7 +11,6 @@ import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { DRAW_TABLE, casesOf, layItem, painterOf, rowOf, standInIdsLeft, wholeKindPainted } from '../../../src/scenes/level/table';
-import type { PictureSink } from '../../../src/scenes/level/table';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 
@@ -260,10 +259,9 @@ describe('the picture seam of a level\'s scene', () => {
     const dev = demoScene(aspectOf(name));
     const texture = new pixi.Texture({ source: pixi.Texture.WHITE.source, defaultAnchor: { x: 0.25, y: 0.75 } });
     const words: (string | undefined)[] = [];
-    // The quality word and the added picture are the scene's sink's own until the contract's file names them
-    // (two lines asked of the lead): a painter reaches them through the scene's PictureSink.
-    paint('rider', ANY, ANY, (it, sink) => {
-      const s = sink as PictureSink;
+    // The quality word and the added picture are the contract's own words (src/contracts/world.ts): a painter
+    // typed by the contract reaches them with no cast.
+    paint('rider', ANY, ANY, (it, s) => {
       words.push(s.quality);
       s.picture('test/rider', it.x, it.y, -2, -3, 0.5, 0x80ff80, 0.5, undefined, undefined, true);
       s.picture('test/rider', it.x, it.y, 2, 3, 0, 0xffffff, 1, -0.5, 1.5);

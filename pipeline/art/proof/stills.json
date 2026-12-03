@@ -1,0 +1,326 @@
+{
+  "made": "node src/world/sheets/dev/still.mjs",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "pack": {
+    "format": "webp",
+    "pxPerL": 98.534446,
+    "sheets": [
+      {
+        "file": "test-0.webp",
+        "width": 256,
+        "height": 172,
+        "bytes": 14812,
+        "sha256": "4bd4044e8c723fd988086d03073a01be7f033bb163c23e0e90d172b6c3a60e77"
+      },
+      {
+        "file": "test-1.webp",
+        "width": 197,
+        "height": 197,
+        "bytes": 1752,
+        "sha256": "d5a3adcfc8c66b5fab0418dec31ec714e1b2c9e3ea44ab7accb9f6bedb3be53d"
+      }
+    ],
+    "frames": 12
+  },
+  "stills": [
+    {
+      "file": "pipeline/art/proof/Dusk Knight - test sheet - 1920x1080.png",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "pxPerL": 80,
+      "viewL": [
+        24,
+        13.5
+      ],
+      "bytes": 178139,
+      "sha256": "32e5f17cf81e288034734fe23c7a31d163e2393839c7ac668df08c84efda1d5a",
+      "before": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "askedBefore": 0,
+      "stood": true,
+      "after": {
+        "pictures": 128,
+        "missing": 0,
+        "standIns": 0
+      },
+      "left": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "asked": [
+        "/out/work/pack-test/test/pack.json",
+        "/out/work/pack-test/test/test-1.webp",
+        "/out/work/pack-test/test/test-0.webp"
+      ],
+      "outside": 0
+    },
+    {
+      "file": "pipeline/art/proof/Dusk Knight - test sheet - 2048x1536.png",
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "pxPerL": 98.53444594169613,
+      "viewL": [
+        20.784609690826528,
+        15.588457268119896
+      ],
+      "bytes": 455781,
+      "sha256": "9c1d129621d57bc31dfb6a6a9fe91cc1de105a6dfa759edff39542a397fa77a5",
+      "before": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "askedBefore": 0,
+      "stood": true,
+      "after": {
+        "pictures": 128,
+        "missing": 0,
+        "standIns": 0
+      },
+      "left": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "asked": [
+        "/out/work/pack-test/test/pack.json",
+        "/out/work/pack-test/test/test-1.webp",
+        "/out/work/pack-test/test/test-0.webp"
+      ],
+      "outside": 0
+    },
+    {
+      "file": "pipeline/art/proof/Dusk Knight - test sheet - 1179x2556.png",
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "pxPerL": 96.44169222903547,
+      "viewL": [
+        12.22500324030027,
+        26.50306045988761
+      ],
+      "bytes": 462954,
+      "sha256": "6e5b6c1046b13100a9e6be8e8c08f7b88cf68657ccd6023ee1488152da108c7a",
+      "before": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "askedBefore": 0,
+      "stood": true,
+      "after": {
+        "pictures": 144,
+        "missing": 0,
+        "standIns": 0
+      },
+      "left": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "asked": [
+        "/out/work/pack-test/test/pack.json",
+        "/out/work/pack-test/test/test-1.webp",
+        "/out/work/pack-test/test/test-0.webp"
+      ],
+      "outside": 0
+    },
+    {
+      "file": "pipeline/art/proof/Dusk Knight - test sheet - 2556x1179.png",
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "pxPerL": 96.44169222903547,
+      "viewL": [
+        26.50306045988761,
+        12.22500324030027
+      ],
+      "bytes": 452911,
+      "sha256": "45184d58edd72ddd75bbb91fd79628c969b1f29fa2c772cc4f24046f2ef48839",
+      "before": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "askedBefore": 0,
+      "stood": true,
+      "after": {
+        "pictures": 144,
+        "missing": 0,
+        "standIns": 0
+      },
+      "left": {
+        "pictures": 0,
+        "missing": 0,
+        "standIns": 27
+      },
+      "asked": [
+        "/out/work/pack-test/test/pack.json",
+        "/out/work/pack-test/test/test-1.webp",
+        "/out/work/pack-test/test/test-0.webp"
+      ],
+      "outside": 0
+    }
+  ],
+  "level": {
+    "seed": 20261202,
+    "second": 30,
+    "stills": [
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 1920x1080.png",
+        "window": "wide",
+        "width": 1920,
+        "height": 1080,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 27,
+        "bytes": 260568,
+        "sha256": "c8a15a92533c4a00397c10dff90aff7ab08a598bd5d37cc7708bae6f96d2a04f",
+        "before": {
+          "parts": 294,
+          "pool": 294,
+          "dynamicShapes": 1,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 219,
+          "pool": 294,
+          "dynamicShapes": 1,
+          "pictures": 129,
+          "standIns": 22,
+          "asked": 26
+        },
+        "left": {
+          "parts": 294,
+          "pool": 294,
+          "dynamicShapes": 1,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 2048x1536.png",
+        "window": "ipad",
+        "width": 2048,
+        "height": 1536,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 27,
+        "bytes": 419375,
+        "sha256": "94a4c9fa96abada62e6db7d532cb9d94c0521f4af0084afd222d021b18bca5b2",
+        "before": {
+          "parts": 288,
+          "pool": 288,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 201,
+          "pool": 288,
+          "dynamicShapes": 0,
+          "pictures": 113,
+          "standIns": 22,
+          "asked": 26
+        },
+        "left": {
+          "parts": 288,
+          "pool": 288,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 1179x2556.png",
+        "window": "phoneUpright",
+        "width": 1179,
+        "height": 2556,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 27,
+        "bytes": 420284,
+        "sha256": "6469c352cd0c6a078771a2f29e0ceb98abddc0a3c09adb4804adb390d29f4715",
+        "before": {
+          "parts": 285,
+          "pool": 285,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 204,
+          "pool": 285,
+          "dynamicShapes": 0,
+          "pictures": 123,
+          "standIns": 22,
+          "asked": 26
+        },
+        "left": {
+          "parts": 285,
+          "pool": 285,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      },
+      {
+        "file": "pipeline/art/proof/Dusk Knight - test sheet in the level - 2556x1179.png",
+        "window": "phoneSideways",
+        "width": 2556,
+        "height": 1179,
+        "clockS": 30,
+        "end": "reached",
+        "bodies": 27,
+        "bytes": 412535,
+        "sha256": "b68b1d058c52783e25955e81d8af346f4d764fae06fdb463b14cb86f196e4dba",
+        "before": {
+          "parts": 295,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "stood": true,
+        "after": {
+          "parts": 217,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 130,
+          "standIns": 22,
+          "asked": 26
+        },
+        "left": {
+          "parts": 295,
+          "pool": 295,
+          "dynamicShapes": 0,
+          "pictures": 0,
+          "standIns": 25,
+          "asked": 0
+        },
+        "outside": 0
+      }
+    ]
+  }
+}
