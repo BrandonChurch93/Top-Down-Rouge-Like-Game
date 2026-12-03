@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
-import { cardsOfElite, eliteClass, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { cardsOfElite, eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { half, makeEliteBed, NEVER, polar, runOut, start } from './bed';
@@ -740,5 +740,79 @@ describe('Flank Bile Spill: the veteran trim of Belly Belch, Bile-Belly Troll (E
     const w = watch(h, false, rider, places());
     expect(pools(w.seen).length).toBe(0);
     expect(w.seen.laid.filter((l) => l.harm).map((l) => l.form)).toEqual(['disk']);
+  });
+});
+
+// "Level 6 veteran trim adds Ashen Finality on death (... an explicit elite-only death detonation ...): an
+// actual lethal hit on a visible Level 6 Dread Champion warns a 1.10 L radius double-rimmed crimson Landing
+// ring (0.90 s tell ...; 3 effect Wind-up keys as magma core swells, 1 impact key pulsing Hit once over 0.14 s
+// clipped at walls, and 3 ash-fade keys over 0.40 s with zero fire pool; skipped cleanly on arena clear,
+// withdrawal or blocked exit, leaving ordinary death art harmless)" (l.390).
+describe('Ashen Finality: the veteran trim of X-Cleave Finish, Dread Champion (ENEMIES-elites.md l.390)', () => {
+  const h = 'X-Cleave Finish, Dread Champion';
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  /** A Dread Champion who stands off the ground's origin, the rider a ring's width away. */
+  const bedOf = (veteran: boolean): EliteBed => {
+    const bed = makeEliteBed(eliteOf(h), false, veteran);
+    bed.e.pos = { x: t('finalityRadius_L'), y: t('finalityRadius_L') + t('finalityRadius_L') };
+    bed.rider(NEVER, NEVER);
+    return bed;
+  };
+  /** The module's kill (src/sim/enemies/index.ts): the hand's `died`, then its `leave`, and the body is gone. */
+  const kill = (bed: EliteBed): void => {
+    elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+    elites.leave(bed.state, bed.ctx, bed.e);
+  };
+
+  it('it reads: the card bears a ring of the trim\'s own radius, times and class for the death', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(plain.death).toBeNull();
+    expect(card.death).toEqual({ cls: eliteTrimClass(eliteOf(h)), r: t('finalityRadius_L'), tell: ticks(t('finalityTell_s')), live: ticks(t('finalityStrike_s')) });
+    expect(card.acts.map((a) => a.marks.length)).toEqual(plain.acts.map((a) => a.marks.length));
+  });
+
+  it('a veteran who is killed leaves a ring where he fell: warned for its tell, one pulse, and it outlives his leaving', () => {
+    const bed = bedOf(true);
+    const fell = { ...bed.e.pos };
+    const at = bed.state.clock.tick;
+    kill(bed);
+    expect(bed.hazards().length).toBe(1);
+    const ring = bed.hazards()[0]!;
+    expect(ring.shape).toEqual({ kind: 'circle', x: fell.x, y: fell.y, r: t('finalityRadius_L') });
+    expect(ring.class).toBe(eliteTrimClass(eliteOf(h)));
+    expect(ring.raw).toBe(bed.host.raw(ring.class));
+    expect(ring.once).toBe(true);
+    expect(ring.phase).toBe('tell');
+    expect(ring.tellAt).toBe(at);
+    expect(ring.liveAt - at).toBe(bed.ctx.ticks(t('finalityTell_s')));
+    expect(ring.endAt - ring.liveAt).toBe(bed.ctx.ticks(t('finalityStrike_s')));
+    expect(ring.own['stays']).toBe(true);
+    expect(ring.card).toBe(h);
+    // Inside the ring is touched while it is live and at no other tick; beside it never.
+    const inside = { x: fell.x + half(t('finalityRadius_L')), y: fell.y };
+    const beside = { x: fell.x + t('finalityRadius_L') + t('finalityRadius_L'), y: fell.y };
+    bed.e.gone = true;
+    const lit: number[] = [];
+    let off = false;
+    while (bed.state.hazards.includes(ring) && ring.phase !== 'spent') {
+      const hurt = bed.data.number('rider_hurt_radius_L');
+      if (ring.phase === 'live' && shapeTouchesRider(ring.shape, inside, inside, hurt)) lit.push(bed.state.clock.tick);
+      if (ring.phase === 'live' && shapeTouchesRider(ring.shape, beside, beside, hurt)) off = true;
+      bed.state.clock.tick += 1;
+      if (ring.phase === 'tell' && bed.state.clock.tick >= ring.liveAt) ring.phase = 'live';
+      if (bed.state.clock.tick >= ring.endAt) ring.phase = 'spent';
+    }
+    expect(lit[0]).toBe(ring.liveAt);
+    expect(lit.length).toBe(bed.ctx.ticks(t('finalityStrike_s')));
+    expect(off).toBe(false);
+  });
+
+  it('a veteran who leaves without a kill (a withdrawal) leaves none; nor does a plain Dread Champion who is killed', () => {
+    const gone = bedOf(true);
+    elites.leave(gone.state, gone.ctx, gone.e);
+    expect(gone.hazards().length).toBe(0);
+    const plain = bedOf(false);
+    kill(plain);
+    expect(plain.hazards().length).toBe(0);
   });
 });

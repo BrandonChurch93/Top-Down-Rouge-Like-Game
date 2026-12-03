@@ -1320,6 +1320,29 @@ export const elites: Hand = {
     }
   },
 
+  /**
+   * The ring of a veteran's death (l.390, Ashen Finality): "an actual lethal hit ... warns a 1.10 L radius
+   * double-rimmed crimson Landing ring (0.90 s tell ... 1 impact key pulsing Hit once over 0.14 s ...; skipped
+   * cleanly on ... withdrawal ...)". The module calls this for a kill and never for a removal (../frame.ts), so
+   * a withdrawal leaves none. The ring is a hazard of its own that stays after its body (`own.stays`): the
+   * module turns its phases by the clock, and `leave` below does not end it.
+   * PICK (as the Troll's pool: SOUND.md names no cue of the ring, and under the card's name it would sound
+   * the X-Cleave's tell and strike once more): the ring sends no beat. To undo: `told` here.
+   */
+  died(state: State, ctx: Ctx, e: Enemy, host: Host): void {
+    const cards = cardsFor(state, ctx, e);
+    const card = cards.find((c) => c.death !== null);
+    if (!card || !card.death) return;
+    const d = card.death;
+    const tick = state.clock.tick;
+    const liveAt = tick + d.tell;
+    addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: d.r },
+      liveAt, endAt: liveAt + d.live, once: true, raw: host.raw(d.cls), tellAt: tick,
+      own: { elite: true, form: 'disk', harm: true, g: 0, cast: bagOf(e, cards.length).cast, flock: 0, m: { k: 'stand' }, stays: true },
+    });
+  },
+
   leave(state: State, ctx: Ctx, e: Enemy): void {
     const cards = cardsFor(state, ctx, e);
     if (cards.length === 0) return;

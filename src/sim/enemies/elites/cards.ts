@@ -190,6 +190,14 @@ export interface Pool {
   laterFrom: number;
 }
 
+/** The ring a veteran leaves where a kill felled him (l.390): warned, then one pulse. */
+export interface Death {
+  cls: DamageClass;
+  r: number;
+  tell: number;
+  live: number;
+}
+
 /** The pools a veteran's card spills on its flanks as its strike begins (l.192). */
 export interface Spill {
   pool: Pool;
@@ -257,6 +265,7 @@ export interface Card {
   rally: Rally | null;
   pool: Pool | null;
   spill: Spill | null;
+  death: Death | null;
   ridge: Ridge | null;
   /** The plan's name of the veteran trim this card plays (l.24), on a veteran's card; null on a plain elite's and on a card that bears none. */
   trim: string | null;
@@ -388,6 +397,7 @@ interface CardInit {
   rally?: Rally;
   pool?: Pool;
   spill?: Spill;
+  death?: Death;
   ridge?: Ridge;
   trim?: string;
 }
@@ -408,7 +418,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
     });
   };
   /** The trim a card bears, on a veteran's card alone. */
@@ -922,8 +932,16 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // Each cone runs from near_deg to far_deg off the centre line (l.384): its middle is half their sum.
       make: (l) => { const u = turn(l.ux, l.uy, sign * radians((m('near_deg') + m('far_deg')) / 2)); return { shape: cone(l.ox, l.oy, u.x, u.y, m('reach_L'), m('cone_deg')), motion: STAND }; },
     });
+    // "Level 6 veteran trim adds Ashen Finality on death (... an explicit elite-only death detonation ...): an
+    // actual lethal hit on a visible Level 6 Dread Champion warns a 1.10 L radius double-rimmed crimson Landing
+    // ring (0.90 s tell ...; 3 effect Wind-up keys as magma core swells, 1 impact key pulsing Hit once over
+    // 0.14 s clipped at walls, and 3 ash-fade keys over 0.40 s with zero fire pool; skipped cleanly on arena
+    // clear, withdrawal or blocked exit, leaving ordinary death art harmless)" (l.390). The fade is the art's.
+    const t = trimOf(x);
+    const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')) } : null;
     add({
-      heading: x, line: 381, form: 'cone', forms: 'cone x2, one to each side', waits: ['the Level 6 Ashen Finality on death (l.390): a hazard that outlives its body, CONTRACT 3'],
+      heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
+      waits: t ? ['the ring\'s own warning place once its body is gone, its way out at finalityEscapeGap_L and its skip on an arena clear (l.390): the module\'s count holds a body\'s place', 'the ring clipped at walls (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
