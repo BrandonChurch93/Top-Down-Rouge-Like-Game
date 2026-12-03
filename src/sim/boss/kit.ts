@@ -63,6 +63,13 @@ export interface AttackTimes {
   openRecovery: boolean;
 }
 
+/** A lane a giant lunges along: its length and its width, and how deep the leading body is that hurts. */
+export interface LungeLane {
+  longL: number;
+  wideL: number;
+  deepL: number;
+}
+
 export interface Kit {
   /** The warning. */
   warningS: number;
@@ -93,6 +100,13 @@ export interface Kit {
     hook: AttackTimes & { reachL: number; halfAngle: number; rangeL: number };
     warcry: AttackTimes & { radiusL: number; bandL: number };
     helperCap: number;
+    /** The Giant Pack Flanker's inherited move, the Giant Cut-in: one lane; strikeS is the time of a whole lane. */
+    cutin: AttackTimes & LungeLane & { fromL: number; toL: number; leadS: number; leadCapL: number };
+    /**
+     * Its added attack, the Pounce Chain (card G2): `lanes` lanes, each told for tellS; strikeS is the time of
+     * one whole lunge and crouchS the time it crouches between two.
+     */
+    pounce: AttackTimes & LungeLane & { fromL: number; toL: number; lanes: number; crouchS: number };
   };
   breaker: {
     entryS: number;
@@ -129,6 +143,69 @@ function giantHook(): Kit['giant']['hook'] {
   };
 }
 
+/** The heading of the Giant Pack Flanker's inherited move, as the plan writes it (ENEMIES-behaviours.md l.150). */
+const GIANT_CUT_IN = 'Giant Cut-in, inherited giant Pack Flanker move';
+
+function giantCutIn(): Kit['giant']['cutin'] {
+  const of = (field: string, name: string) => enemyCardNumber(GIANT_CUT_IN, field, name);
+  return {
+    name: 'Giant Cut-in',
+    code: GIANT_CUT_IN,
+    tellS: of('Tell', 'duration_s'),
+    strikeS: of('Strike', 'for_s'),
+    recoveryS: of('Recovery', 'duration_s'),
+    // ENEMIES-bosses.md, the giants' table: "Cut-in: Charge lane ... Hit".
+    class: 'Hit',
+    openRecovery: false,
+    longL: of('Strike', 'long_L'),
+    wideL: of('Strike', 'wide_L'),
+    deepL: of('Strike', 'deep_L'),
+    fromL: of('When', 'from_L'),
+    toL: of('When', 'to_L'),
+    // "aim at the capped predicted intercept as Cut-in" (l.152): the regular's lead (l.125).
+    leadS: proseNumber('flanker_lead_time_s'),
+    leadCapL: proseNumber('flanker_lead_cap_L'),
+  };
+}
+
+/**
+ * How many lanes a Pounce Chain tells (ENEMIES-bosses.md l.638 "three Charge lanes"; l.641 "lane 1 shows ...
+ * lane 2 shows ... lane 3 shows").
+ * PICK (the card writes the count as a word, and the data's card G2 names no measure of it): the lanes are
+ * counted where the card's Timeline says each one shows, and it throws where the Timeline names none or does
+ * not count them from 1 on. A STAND-IN: asked of the pipeline as a name of the data on Dec 3, 2026; this read
+ * goes when the name lands.
+ */
+function pounceLanes(): number {
+  const shown = [...kitCard('G2').fields['Timeline']!.raw.matchAll(/lane (\d+) shows/g)].map((m) => Number(m[1]));
+  if (shown.length === 0 || shown.some((n, k) => n !== k + 1)) throw new Error('the card G2 does not count its lanes in its Timeline');
+  return shown.length;
+}
+
+function giantPounce(cutin: Kit['giant']['cutin']): Kit['giant']['pounce'] {
+  return {
+    name: 'Pounce Chain',
+    code: 'G2',
+    tellS: kitCardNumber('G2', 'Tell', 'for_s'),
+    // "each 2.25 L in 0.30 s (... `giant.pounce.travel_s` = 0.30)": the card's own time, which is the setting's.
+    strikeS: kitCardNumber('G2', 'Strike', 'in_s'),
+    recoveryS: kitCardDurationS('G2', 'Recovery'),
+    // Card G2: "Hit each"; "Recovery, 1.0 s: ... Open."
+    class: 'Hit',
+    openRecovery: true,
+    longL: kitCardNumber('G2', 'Tell', 'long_L'),
+    wideL: kitCardNumber('G2', 'Tell', 'wide_L'),
+    // PICK (card G2 gives its lanes a width and a length and no depth of the body that hurts; ENEMIES-bosses.md
+    // l.608 "Their inherited moves use the giant-size rows written by the behaviours part"): the leading body
+    // of a lunge is as deep as the Giant Cut-in's, the same body on the same lane.
+    deepL: cutin.deepL,
+    fromL: kitCardNumber('G2', 'When', 'from_L'),
+    toL: kitCardNumber('G2', 'When', 'to_L'),
+    lanes: pounceLanes(),
+    crouchS: kitCardNumber('G2', 'Timeline', 'for_s'),
+  };
+}
+
 const cache = new WeakMap<SimData, Map<number, Kit>>();
 
 /** The kit of the fights of a land (the rest between attacks is the land's: boss_rest_by_land_s). */
@@ -143,6 +220,7 @@ export function kitOf(data: SimData, land: number): Kit {
   const n = (name: SettingName) => data.number(name);
   const rest = data.numbers('boss_rest_by_land_s')[land - 1];
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
+  const cutin = giantCutIn();
   const kit: Kit = {
     warningS: n('boss_warning_s'),
     clearAtS: proseNumber('boss_warning_field_clears_at_s'),
@@ -182,6 +260,8 @@ export function kitOf(data: SimData, land: number): Kit {
       // l.627 "calls up to 6 of its own regular kind (cap 6)"), not boss_helper_cap, which is six numbers by
       // role (l.107).
       helperCap: kitCardNumber('G1', 'When', 'cap'),
+      cutin,
+      pounce: giantPounce(cutin),
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),
@@ -287,9 +367,25 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
   throw new Error(`The catalogue holds no body "${name}" of land ${land}`);
 }
 
-/** Which loop a fight of the level's list plays; null when Phase 1 does not hold it. */
+/**
+ * The giants that are built, by the regular they are made of (ENEMIES-bosses.md l.606, l.610 to l.613): the
+ * role's name as the level's row writes it.
+ */
+export const GIANTS = ['Swarmer', 'Pack Flanker'] as const;
+export type GiantOf = (typeof GIANTS)[number];
+
+/** Which giant a row of a level names: the first of its roles that is built; null where none is. */
+export function giantOf(row: { giantOf?: string[] }): GiantOf | null {
+  for (const name of row.giantOf ?? []) {
+    const built = GIANTS.find((g) => g === name);
+    if (built !== undefined) return built;
+  }
+  return null;
+}
+
+/** Which loop a fight of the level's list plays; null where it is not built. */
 export function kindOf(row: { giantOf?: string[]; role?: string }): BossKind | null {
-  if (row.giantOf && row.giantOf.includes('Swarmer')) return 'giant';
+  if (giantOf(row) !== null) return 'giant';
   if (row.role === 'Breaker') return 'breaker';
   return null;
 }
