@@ -74,3 +74,19 @@ describe('the binder of Pause', () => {
     });
   });
 });
+
+describe('a prompt over Pause', () => {
+  it('shows the run\'s own time and build on the Pause under it, not the sample\'s', () => {
+    const core = paused();
+    const state = core.state()!;
+    for (const id of screens.filter((s) => s !== 'pause')) {
+      const file = layoutFile(id, id, 'computer');
+      const elements = structuredClone(file.elements);
+      bind(elements, { screen: id, state, ui: core.ui(), file });
+      const list = named(elements, 'build list');
+      if (list === null) continue;
+      const rows = (list.children ?? []).filter((r) => r.name.startsWith('row '));
+      expect(rows.map((r) => r.name)).toEqual([...state.build.weapons, ...state.build.relics].map((s) => `row ${s.item}`));
+    }
+  });
+});

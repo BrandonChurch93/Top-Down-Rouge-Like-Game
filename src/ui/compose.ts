@@ -56,6 +56,30 @@ export function parsePaint(css: string): Paint | null {
 }
 
 const must = (css: string): Paint => parsePaint(css)!;
+
+/**
+ * A fill of gradients that each fade from a side of the box to nothing within a few px ("linear-gradient(to
+ * right, C, C0 Npx)") is an edge, not a ground: one band a side, as deep as the fade, at the mean of the fade
+ * (half the colour's strength). Null for every other fill.
+ */
+export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; fill: Paint }[] | null {
+  const found = [...css.matchAll(/linear-gradient\(to (right|left|bottom|top),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})\s+([\d.]+)px\)/g)];
+  if (found.length === 0) return null;
+  const bands: { rect: Rect; fill: Paint }[] = [];
+  for (const [, to, from, until, px] of found) {
+    const start = parsePaint(from!);
+    const end = parsePaint(until!);
+    if (start === null || end === null || end.alpha !== 0) return null;
+    const deep = Number(px) * scale;
+    const fill = { color: start.color, alpha: start.alpha / 2 };
+    // "to right" starts at the left side, and so on.
+    if (to === 'right') bands.push({ rect: { x: box.x, y: box.y, width: deep, height: box.height }, fill });
+    else if (to === 'left') bands.push({ rect: { x: box.x + box.width - deep, y: box.y, width: deep, height: box.height }, fill });
+    else if (to === 'bottom') bands.push({ rect: { x: box.x, y: box.y, width: box.width, height: deep }, fill });
+    else bands.push({ rect: { x: box.x, y: box.y + box.height - deep, width: box.width, height: deep }, fill });
+  }
+  return bands;
+}
 const st = styles as unknown as {
   styles: Record<string, { treatment: string; weight?: number }>;
   treatments: Record<string, { color?: string; fill?: string }>;
@@ -221,7 +245,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         fill = { ...FACE.dark, alpha: 0.5 };
         radius = Math.min(rect.width, rect.height) / 8;
       }
-      if (fill !== null || stroke !== null) {
+      const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
+      if (edges !== null) {
+        for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
+      } else if (fill !== null || stroke !== null) {
         items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }

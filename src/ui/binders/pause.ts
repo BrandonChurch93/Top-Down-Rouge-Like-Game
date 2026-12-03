@@ -112,5 +112,7 @@ function bindPrompt(elements: LayoutElement[], state: State): void {
 export const bind: Binder = (elements, { state, screen }) => {
   if (state === null) return;
   bindHud(elements, state);
-  if (screen === 'pause') bindPause(elements, state); else bindPrompt(elements, state);
+  // Under a prompt the Pause it was opened from still shows, dimmed: it holds the run's content too.
+  bindPause(elements, state);
+  if (screen !== 'pause') bindPrompt(elements, state);
 };
