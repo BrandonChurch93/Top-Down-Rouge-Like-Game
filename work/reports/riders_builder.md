@@ -3,6 +3,40 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE 60 RIDES WITH THE TWO MENDS (Dec 3, 2026, 12:31 PM MT): the after column, not committed as a table
+
+The lead's word of 12:03 PM. MEASURED on 9967ae66c's tree (main 34a176cf, data 9572e632), niced, alone:
+`node bots/run.mjs --level LA1.1 --seeds 20 --out out/work/bots/LA1.1-mends.md`, exit 0, 60 of 60 rides to an
+end, 12:00 to 12:28 PM. Beside trial/t30's table (1827c42b, data d48a39fe). SAID PLAINLY: two things lie
+between the columns, T31's 14 revs with DV21 and my two mends; the columns do not part them.
+
+T30 | the mends on T31's main:
+- tell attacks met: none 692 | 524, hits 20 | 18, really avoided 97.1% | 96.6% (94.6 to 97.8); all 391 | 285,
+  hits 21 | 15, 94.6% | 94.7%.
+- contact: none met 20,764 | 21,295, hits 278 | 305, 98.7% | 98.6%; all hits 69 | 66, 99.4% | 99.4%.
+- boss: none met 330 | 341, hits 71 | 73, 78.5% | 78.6%; all 148 | 137, hits 55 | 46, 62.8% | 66.4%.
+- health lost a minute: none and expected 12.0% | 10.8% (not met; expected at the edge); all 2.8% | 2.4%.
+- worst minute: none and expected 47.5% | 43.5%; all 14.2% | 12.6%.
+- clear: none and expected 90% | 85% (deaths: seeds 1, 3 | 3, 11, 18), so expected moves from met to at the
+  edge; all 100% | 100%.
+- giant (the middle boss): none 18 | 18 of 20 won, 31.5 | 37.2 s; all 11.9 | 11.1 s. The last boss: none 26.0 s
+  (18 won) | 25.0 s (17 won).
+- events, all runs of none: riderHealed 3,760 | 3,850; pickupCollected 73,207 | 75,510; riderHit 369 | 396;
+  toolUsed 0 | 0.
+- 25 of 43 numbers moved, 2 readings (the clear rate and the last boss's kill time of expected, each from met
+  to at the edge). Readings now: 12 met, 6 at the edge, 5 not met.
+
+What it shows of the finding: the tell attacks met fall by a quarter (692 to 524, 391 to 285) with the harmless
+marks no longer counted, and the share really avoided does not move. How much of that is T31's and how much
+the mend's is UNKNOWN: a before column on main 34a176cf without the mends is NOT DONE.
+
+THE 3B WALL (the lead's order of 12:03 PM; the contract agent's answers of 12:08 and 12:25 PM): YES. A live
+wall of effect 'solid' is a barrier laid by field.raise, kept in state.field.barriers, and solidsOf(state)
+gives it; in its tell it stops nobody. STATED by the contract agent from the contract's word; MEASURED by him
+on a scratch merge of his R74 cd5e18b9 and the lords' 5c8630ba: six Sand Ridges, 0 faults of 720 live ticks;
+from R74 the bed counts a live 'solid' hazard with no barrier under it as a fault. So the rider's PICK (the
+wall read from solidsOf(state) alone) reads the standing wall. Not measured by me.
+
 ## RIDERS 2 MENDS (Dec 3, 2026, 12:01 PM MT), branch agent/riders: he takes a pickup at the touch, and flees only what can hurt
 
 The lead's orders of 10:41, 11:02 and 11:34 AM MT. On main 34a176cf (merge 219e26602). Code, tests and
