@@ -141,7 +141,7 @@ describe('the clip of a push at the ring wall', () => {
       bed.put(named.body, 'namedElite', { x: c.x, y: c.y + ringR / 2 }),
     ];
     const shares = [1, proseNumber('other_elite_push_share_most'), proseNumber('named_elite_push_share_moving')];
-    put.forEach((e, i) => expect(enemies.pushShare(bed.state, bed.ctx, e), e.form).toBe(shares[i]));
+    put.forEach((e, i) => expect(enemies.pushShare!(bed.state, bed.ctx, e), e.form).toBe(shares[i]));
     // Asked twice in a tick the longer stands, never more than control_push_cap_L: the ask knows no wall.
     enemies.push!(bed.state, bed.ctx, c, ringR, cap / 2);
     enemies.push!(bed.state, bed.ctx, c, ringR, cap + cap);

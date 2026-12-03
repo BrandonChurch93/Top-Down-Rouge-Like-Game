@@ -5,10 +5,11 @@ import { frameStallPauseS } from '../data/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, viewOf } from '../sim/contract/index';
-import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, SimData, SimEvent, State } from '../sim/contract/index';
+import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { freshRunUi, runScreen } from '../ui/flow';
 import type { RunUi, ScreenNow } from '../ui/flow';
+import { hudTopShare } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
@@ -104,8 +105,14 @@ export function createCore(options: CoreOptions): Core {
     if (lay.family === 'computer') return 'computer';
     return lay.family === 'ipad' ? 'ipad' : 'phone';
   }
-  function viewNow(): { w: number; h: number } {
-    return viewOf(win.width / win.height, data);
+  /** The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and in every input view). */
+  function viewNow(): ViewSize {
+    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct()));
+  }
+  /** The input view: thousandths of L, whole numbers. */
+  function viewInput(): InputBody {
+    const view = viewNow();
+    return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
   }
   function titleMoment(): string { return store.hasSave() ? 'returning_main' : 'first_ride'; }
 
@@ -253,8 +260,7 @@ export function createCore(options: CoreOptions): Core {
     win = spec;
     lay = layoutWindow(win);
     if (sim === null || sim.state.run.end !== null) return;
-    const view = viewNow();
-    held.push({ type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L) });
+    held.push(viewInput());
     held.push({ type: 'thaw' });
     if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
@@ -339,7 +345,11 @@ export function createCore(options: CoreOptions): Core {
       if (relay === null) held.push({ type: 'freeze' });
       relay = { spec, stepsLeft: Math.round(windowRestS() * data.stepHz) };
     },
-    setTextSize(pct) { store.setTextSizePct(pct); },
+    setTextSize(pct) {
+      store.setTextSizePct(pct);
+      // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
+      if (sim !== null && sim.state.run.end === null) held.push(viewInput());
+    },
     startRun(start, seed, capRow) { begin(start, seed, capRow); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
