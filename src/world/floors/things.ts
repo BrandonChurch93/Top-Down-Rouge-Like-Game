@@ -76,8 +76,7 @@ export function breakAt(thing: Thing, spent: number): { frame: string; alpha: nu
 function painterOf(thing: Thing): WorldPainter {
   const wide = SHADOW_WIDE[thing.kind] ?? 1;
   return (item: WorldItem, sink: WorldSink): void => {
-    // `brokenAt` is a field of WorldItem from SCENE 16 (agent/scene 6c866943); until that is on main it is read so.
-    if ((item as WorldItem & { readonly brokenAt?: number | undefined }).brokenAt !== undefined) {
+    if (item.brokenAt !== undefined) {
       const seen = breakAt(thing, item.t);
       if (!seen) return;
       shadowOf(sink, item.x, item.y, thing.wL, wide, 0, seen.alpha);

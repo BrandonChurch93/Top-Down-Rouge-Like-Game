@@ -187,6 +187,9 @@ export function screenOf(marked, bare, how) {
   return { passed: faults.length === 0, ...result, faults };
 }
 
+/** What the command says once, so that nobody chases a difference to a script that estimates the distance (the lead, Dec 3, 2026, 4:49 AM MT). */
+export const noteOf = (law) => `the nearest pale pixel is found by its true distance (the plan's "within ${law.near} px"): a script that estimates the distance (OpenCV's distance transform, as src/world/marks/dev/screen.py) can pair a dark pixel at the very limit that this does not; this measure is the gate's`;
+
 /** One line of a screen, as the command says it. */
 export function lineOf(name, palette, rim, law, r) {
   const num = (v) => (Number.isFinite(v) ? `${v.toFixed(2)}:1` : 'not measured');

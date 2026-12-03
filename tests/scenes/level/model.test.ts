@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -14,8 +14,8 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
-  trace: 11, spark: 11, burst: 11, ring: 11, number: 12,
+  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
 /** The demo state shown to a model with all its events, the late ones too. */
@@ -299,7 +299,7 @@ describe('the model of a level\'s scene', () => {
     placeBody(dev.state, { ...PHASE_1_BODIES[0], body: 'enemy_la1_no_such_body' }, 0, 0);
     expect(() => model.list(dev.state, 0)).toThrow(/enemy_la1_no_such_body/);
     dev = fresh();
-    // A kind the contract does not hold (its next cut types the word as PickupKind): written past the type.
+    // A kind the contract does not hold (CONTRACT 3 types the word as PickupKind): written past the type.
     (dev.state.field.pickups[0]! as { kind: string }).kind = 'no_such_pickup';
     expect(() => model.list(dev.state, 0)).toThrow(/no_such_pickup/);
     dev = fresh();
@@ -362,10 +362,15 @@ describe('the model of a level\'s scene', () => {
     const marks = Array.from({ length: n }, (_, k) => ({ x: ring.x + Math.cos((k * 2 * Math.PI) / n) * ring.r, y: ring.y + Math.sin((k * 2 * Math.PI) / n) * ring.r }));
     fight.own = { attack: 'warcry', hazard: call.id, marks };
     model.tick(dev.state, []);
-    const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === 'circle' && it.size === riderRadius());
+    const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === WARNING_ENTRY && it.size === riderRadius());
     const seen = wall();
     expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
     for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+    // The entry mark has a word of its own (R27): no event's mark wears it, and none of the marks here is
+    // told by its size. Each carries the call's two ticks (R29).
+    expect((HAZARD_SHAPES as readonly string[]).includes(WARNING_ENTRY)).toBe(false);
+    for (const it of seen) expect([it.liveAt, it.endAt]).toEqual([call.liveAt, call.endAt]);
+    expect(copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look !== WARNING_ENTRY).every((it) => (HAZARD_SHAPES as readonly string[]).includes(it.look))).toBe(true);
     // Another attack of the boss, a call that is spent, or a bag of another form: no mark, and nothing thrown.
     fight.own = { attack: 'hook', hazard: call.id, marks };
     expect(wall()).toEqual([]);

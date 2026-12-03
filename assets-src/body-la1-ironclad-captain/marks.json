@@ -1,0 +1,680 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-ironclad-captain/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/arrival-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/arrival-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/arrival-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/arrival-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/arrival-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/arrival-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/arrival-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_arrival.png",
+   "sha256": "6bebba82c21026a498bb415fddb3cf153b48287ff5ba84cc7f8b5234013984f3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
+   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
+   "sha256": "a6ae85853dfec686a2d9897b54f2903cbb6853c67e80925a590bfd52ac3fdde9"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/cleave-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/cleave-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/cleave-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/cleave-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png",
+   "sha256": "e80f8f2145a2701769f5f17fab49dac981fb7078207d146e625a20bc8b109633"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/death-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/death-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/death-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/death-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/death-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/death-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/death-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/death-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/death-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/death-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/death-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/death-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/death-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/death-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/death-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/death-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_death.png",
+   "sha256": "8329edcc3a3da991deb962c1fe5cf3336d55776f60316fa7124e0b7ca37fb8d3"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/hit-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/hit-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/hit-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/hit-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/hit-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/hit-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/hit-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/hit-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/hit-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/hit-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/hit-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/hit-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",
+   "sha256": "2fd3988a6a8b87bffcfaedecc11c1613d1c627a93c1e102a1eb28fa53b61b4bd"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/idle-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/idle-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/idle-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/idle-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/idle-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/idle-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/idle-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/idle-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/idle-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/idle-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/idle-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/idle-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_idle.png",
+   "sha256": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-5.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-5.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-5.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-5.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/move-6.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/move-6.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/move-6.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/move-6.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_move.png",
+   "sha256": "46679669346360591c4e39a76afaa12f8fc51bc08a73f9f5a07e52beddd30c0b"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-recovery-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-recovery-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-recovery-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallyrecovery.png",
+   "sha256": "8000c631a7bacf74d0f48a2769855d19bfed36352cc8de629ea74f1906c8f853"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-strike-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-strike-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-strike-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-strike-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_rallystrike.png",
+   "sha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-tell-1.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-tell-2.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-tell-3.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/keys/rally-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/edge/rally-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/flash/rally-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  },
+  "assets-src/body-la1-ironclad-captain/rim/rally-tell-4.png": {
+   "original": "assets-src/body-la1-ironclad-captain/original/t1_rallytell.png",
+   "sha256": "3ac912d98d0b45a1d4f4ddc43ae0f647d263a0dcfbc1f5033d8e365e3f85a8da"
+  }
+ }
+}

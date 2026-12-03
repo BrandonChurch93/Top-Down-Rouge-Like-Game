@@ -4,13 +4,13 @@
 //
 // The shapes, the list's one reader and the geometry are CONTRACT 2's (src/sim/contract/solids.ts, state.ts,
 // types.ts); the three calls of the field module are its FieldModule's (solidsWindow, solidsNear, freePlace).
-import { pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
+import { planPoint, pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
 import type { Ctx, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
 import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
-import { proseNumber } from '../../data/index';
+import { courtyardPillars, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { BRIDGE, heldIn, mapShape, OPEN_FIELD, wallsOf } from './maps';
+import { BRIDGE, heldIn, mapShape, OPEN_FIELD, WALLED_COURTYARD, wallsOf } from './maps';
 
 export { mapShape, OPEN_FIELD };
 
@@ -152,13 +152,45 @@ function solidOfBridgeCell(ctx: Ctx, seed: number, len: number, i: number): Soli
   return { id: cellId(i, 0), class: cls, shape };
 }
 
+const PILLAR_COUNT: SettingName = 'courtyard_pillar_count';
+
+/**
+ * The pinned pillars of the Walled Courtyard (BALANCE-feel.md l.305, `LR91`: "every Walled Courtyard level
+ * places exactly courtyard_pillar_count = 8 pillars using the named Small solid size class ... arranged
+ * symmetrically in two diagonal rings measured in L from centre (0, 0)"). Their places are the plan's own
+ * pairs, read by the data (courtyardPillars: the inner ring, then the outer, each in the plan's order);
+ * the centre is the start, (0, 0), and each pair goes to the state through planPoint, as the gates do
+ * (maps.ts; src/sim/contract/README.md, "Which way y grows"). No seed moves them: every Courtyard of every
+ * run has the same eight. A pillar's id is its number in that order, from 0. On a Courtyard no solid
+ * stands in a cell, so no id is met twice on a level.
+ * PICK (BALANCE-feel.md l.305, "using the named Small solid size class"; l.326, "Every interior prop
+ * (Small, Medium, and Long) uses the same collider flags"; src/sim/contract/types.ts l.869, which adds a
+ * class 'pillar' for the walled maps): the pillar's class is 'small', the plan's own word for it. The
+ * scene has a row for each of the three classes of a prop and throws on any other
+ * (src/scenes/level/table.ts, SOLID_ROW), so a 'pillar' in the list would stop every Courtyard level
+ * today. To undo: the one word below, once the scene draws a 'pillar'.
+ */
+function courtyardSolids(ctx: Ctx): Solid[] {
+  const points = courtyardPillars();
+  if (points.length !== ctx.data.number(PILLAR_COUNT)) {
+    throw new Error(`the plan places ${points.length} pillars in the Courtyard (BALANCE-feel.md l.305) and ${PILLAR_COUNT} is ${ctx.data.number(PILLAR_COUNT)}`);
+  }
+  const r = reachOf(ctx, 'small');
+  return points.map((p, id) => {
+    const at = planPoint(p.x_L, p.y_L);
+    return { id, class: 'small', shape: solidCircle(at.x, at.y, r) };
+  });
+}
+
 /**
  * Every solid of the cells that the rectangle touches, in id order. A solid never leaves its own cell.
- * OWED: the Walled Courtyard's eight pillars (l.305), whose places are in no setting or view of the data
- * yet; on that shape this gives none.
+ * On a Walled Courtyard: those of its eight pinned pillars that the rectangle touches (courtyardSolids).
  */
 function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
   const map = mapShape(state);
+  if (map === WALLED_COURTYARD) {
+    return courtyardSolids(ctx).filter((s) => s.shape.x + s.shape.r >= x0 && s.shape.x - s.shape.r <= x1 && s.shape.y + s.shape.r >= y0 && s.shape.y - s.shape.r <= y1);
+  }
   if (map === BRIDGE) {
     const len = bridgeCell(ctx);
     const seed = groundSeed(state);
@@ -188,13 +220,6 @@ function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: numbe
 // ---------------------------------------------------------------------------------------------------
 // The solids a lord's ring cleared (kit/addenda/009-a-lords-ring.md)
 
-/**
- * A solid as the list carries it once it is cleared: the world tick of the clearing. A stand-in of the
- * field's until the contract's Solid has the field (asked of the contract on Dec 3, 2026, 3:05 AM MT; the
- * lead's second mail on addendum 009).
- */
-export type ClearedSolid = Solid & { clearedAt?: number };
-
 const NONE_CLEARED: Readonly<Record<string, number>> = Object.freeze({});
 
 /**
@@ -219,10 +244,10 @@ function clearedOf(state: State): Readonly<Record<string, number>> {
  * The solids' places are made from the seed on every tick and are not kept, so a mark on a list entry
  * alone would be gone by the next tick: the clearing is kept here and laid on what is made.
  */
-export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[] {
+export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[] {
   const own = state.field.own as { cleared?: Record<string, number> };
   if (own.cleared === undefined) own.cleared = {};
-  const out: ClearedSolid[] = [];
+  const out: Solid[] = [];
   for (const s of solidsOfCells(state, ctx, x - r, y - r, x + r, y + r)) {
     if (own.cleared[s.id] !== undefined || !(solidGap(s.shape, x, y, 0) < r)) continue;
     own.cleared[s.id] = state.clock.tick;
@@ -237,12 +262,17 @@ export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: num
  * solids stop ground bodies only). A cleared solid blocks nothing and is not given (addendum 009, rule 2:
  * "the way-out check, the placing of a card's shapes and every body's path count such a prop as not
  * there"); who wants it for its picture reads the list. On a Bridge these are its solids near the rails
- * (l.323). OWED: the Walled Courtyard's eight pillars (l.305); on that shape this gives none.
+ * (l.323), on a Walled Courtyard its eight pinned pillars (l.305). A barrier that is passed until clear
+ * (Barrier.passing) is given too: who passes it reads that list himself.
  */
 export function solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[] {
   const cleared = clearedOf(state);
-  return solidsOfCells(state, ctx, pos.x - reach, pos.y - reach, pos.x + reach, pos.y + reach)
+  const near = solidsOfCells(state, ctx, pos.x - reach, pos.y - reach, pos.x + reach, pos.y + reach)
     .filter((s) => cleared[s.id] === undefined && solidGap(s.shape, pos.x, pos.y, 0) <= reach);
+  // Contract 3 (S1): the live barriers with them, after the level's solids and in the order they stand
+  // (as the contract's solidsOf gives them), so no reader reads twice.
+  for (const b of state.field.barriers ?? []) if (solidGap(b.shape, pos.x, pos.y, 0) <= reach) near.push(b);
+  return near;
 }
 
 /**
@@ -256,7 +286,7 @@ export function solidsWindow(state: State, ctx: Ctx): void {
   const v = state.view;
   const far = cellSide(ctx);
   const cleared = clearedOf(state);
-  const list: ClearedSolid[] = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
+  const list: Solid[] = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
   for (const s of list) {
     const at = cleared[s.id];
     if (at !== undefined) s.clearedAt = at;
