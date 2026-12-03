@@ -563,6 +563,21 @@ export function floorTiles(size: readonly [number, number], tile: number, rect: 
   return tiles;
 }
 
+/**
+ * A frame as a layout draws it, in the layout's units: `corner`, the side of its corner slices (the element's own
+ * `slice_pt`, else the part's), and `band`, how far in from its outer edge its floor begins at that band. Null:
+ * no such part, not a frame, or a frame with no floor's inset.
+ * PICK (LEAD-RULINGS.md l.640, LR481: "the frame's band"): the register names no band, so the floor's inset is
+ * read for it. MEASURED on kit/panel.frame.webp, Dec 3, 2026: the straight edge is opaque to 47 px of a slice of
+ * 124, which at 29 pt is 10.99 pt; the floor's inset is 10.5, so the band read here is 0.49 pt short.
+ */
+export function frameIn(register: KitRegister, part: string, slicePt?: number): { band: number; corner: number } | null {
+  const row = register.parts[part];
+  if (row === undefined || row.kind !== 'frame' || row.slice_pt === undefined || !isPlain(row.floor_inset_pt)) return null;
+  const corner = slicePt ?? row.slice_pt;
+  return { corner, band: row.floor_inset_pt * (corner / row.slice_pt) };
+}
+
 /** The floor behind a frame's element, or null: no frame, a hollow frame, a frame that paints its own middle, a box with no room. */
 export function floorOf(register: KitRegister, piece: Piece | undefined, rect: Rect): Floor | null {
   if (piece === undefined || piece.floor === false || rect.width <= 0 || rect.height <= 0) return null;

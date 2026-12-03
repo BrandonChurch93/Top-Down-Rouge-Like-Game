@@ -6,8 +6,9 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { hasWords, nameOf } from '../words';
-import { growHead, growOwnWords, needOf, ownNeeds, panesOf, saidBy, wordWidth } from '../own-words';
-import type { Picked } from '../own-words';
+import { growHead, growOwnWords, needOf, ownNeeds, panesOf, reachHead, saidBy, wordWidth } from '../own-words';
+import type { FrameIn, Picked } from '../own-words';
+import { COMMITTED, frameIn } from '../kit-register';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
@@ -713,6 +714,13 @@ const HEAD_RULE = 'entry panel head rule';
  */
 export const isHead = (el: LayoutElement): boolean => el.name === HEAD_WORD;
 const isHeadRule = (el: LayoutElement): boolean => el.name === HEAD_RULE;
+/** The frame about a head word as the layout draws it, read from the committed register; null where the panel's part is no frame. */
+export const frameOf = (panel: LayoutElement): FrameIn | null => (panel.part === undefined ? null : frameIn(COMMITTED, panel.part, panel.slice_pt));
+/**
+ * `S.pad_s` in a file's units. PICK (LEAD-RULINGS.md l.640, LR481 (1) and (3); src/data/ui/rules.json
+ * `_tab_label_inset_note`: "at least S.pad_s ...: 8 pt"): read as the rules' `label_inset_pt` times the shape's `scale`.
+ */
+export const padOf = (file: Pick<LayoutFile, 'shape'>): number => rules.label_inset_pt * (rules.shapes as unknown as Record<string, { scale: number }>)[file.shape]!.scale;
 
 // ---------------------------------------------------------------------------------------------------------
 // THE LOCK'S DETAIL: the page of a body not met (`pageIn`). The build's own layout, NOT APPROVED.
@@ -861,6 +869,8 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   if (room !== undefined && (reopened || relanded)) {
     if (reopened) settlePhases(elements, room);
     growOwnWords(elements, room, isOwn, composed);
+    // A name with a word wider than its head takes the word's width into the panel's padding (the manager's ruling, `reachHead`), then its lines.
+    if (reopened) reachHead(elements, room, isHead, frameOf, padOf(room));
     if (reopened) picked = growHead(elements, room, isHead, isHeadRule);
   }
   // A land's page whose head took or gave height: the pane's content ends as far under its last tile as composed.
