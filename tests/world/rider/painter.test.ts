@@ -4,8 +4,8 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
-import { lineNumber } from '../../../src/world/bodies/plan';
-import { CAPE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, installRider, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
+import { CAPE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
 
@@ -294,16 +294,126 @@ describe('the painter of the knight on the Destrier', () => {
     const far = settingNumber('rider_hit_recoil_L');
     const ticks = settingNumber('rider_hit_recoil_s') * hz;
     const angle = 2;
+    const horse = (laid: Laid[]): Laid => laid.find((l) => l.frame.startsWith(`${MOUNT}/horse-`))!;
     const first = paint({ hitAt: 300, angle }, 300);
-    expect(first[0]).toMatchObject({ x: 3, y: 4 });
-    expect(first[3]!.x - 3).toBeCloseTo(Math.cos(angle) * far, 9);
-    expect(first[3]!.y - 4).toBeCloseTo(Math.sin(angle) * far, 9);
+    expect(first[0]).toMatchObject({ frame: SHADOW_FRAME, x: 3, y: 4 });
+    expect(horse(first).x - 3).toBeCloseTo(Math.cos(angle) * far, 9);
+    expect(horse(first).y - 4).toBeCloseTo(Math.sin(angle) * far, 9);
     const mid = paint({ hitAt: 300, angle }, 300 + ticks / 2);
-    expect(Math.hypot(mid[3]!.x - 3, mid[3]!.y - 4)).toBeCloseTo(far / 2, 9);
+    expect(Math.hypot(horse(mid).x - 3, horse(mid).y - 4)).toBeCloseTo(far / 2, 9);
     const after = paint({ hitAt: 300, angle }, 300 + ticks);
-    expect([after[3]!.x, after[3]!.y]).toEqual([3, 4]);
+    expect([horse(after).x, horse(after).y]).toEqual([3, 4]);
     // no hit known: the item's angle is not read
-    expect(paint({ angle }, 300)[3]).toMatchObject({ x: 3, y: 4 });
+    expect(horse(paint({ angle }, 300))).toMatchObject({ x: 3, y: 4 });
+  });
+
+  // The hurt's outline: kit/addenda/012-sizes-and-lengths.md, rule 7.
+  const h = plan.hurt;
+  const safety = settingNumber('safety_after_hit_s') * hz;
+  const QUARTER = 0.25;
+
+  it('lays the hurt\'s outline from the tick of the hit to the end of the safety that hit began, never thinner than edge_dark_L, and not a tick more', () => {
+    expect(h.leastL).toBe(lineNumber('edge_dark_L'));
+    expect(h.peakL).toBeGreaterThan(h.leastL);
+    const m = momentOf(item({ hitAt: 300, endAt: 300 + safety }));
+    expect(m.end).toBe(300 + safety);
+    expect(hurtWidth(m, 300 - QUARTER, h)).toBe(0);
+    expect(hurtWidth(m, 300, h)).toBe(h.peakL);
+    let before = Infinity, seen = 0;
+    for (let now = 300; now < 300 + safety; now += QUARTER) {
+      const w = hurtWidth(m, now, h);
+      expect(w).toBeGreaterThanOrEqual(h.leastL);
+      expect(w).toBeLessThanOrEqual(before);
+      before = w;
+      seen++;
+    }
+    expect(seen).toBe(safety / QUARTER);
+    // one pulse: it draws in, and stands at its least as the safety ends
+    expect(before).toBeLessThan(h.leastL + (h.peakL - h.leastL) * QUARTER * QUARTER);
+    expect(hurtWidth(m, 300 + safety, h)).toBe(0);
+    expect(hurtWidth(m, 300 + safety + 1, h)).toBe(0);
+    expect(hurtWidth(momentOf(item()), 300, h)).toBe(0);
+  });
+
+  it('ends the outline where the scene says the safety ends (a lord\'s hit: lord_hit_grace_s), and safety_after_hit_s after the hit where the scene gives no end', () => {
+    const grace = settingNumber('lord_hit_grace_s') * hz;
+    expect(grace).toBeGreaterThan(safety);
+    const lord = momentOf(item({ hitAt: 300, endAt: 300 + grace }));
+    expect(hurtWidth(lord, 300 + safety, h)).toBeGreaterThan(h.leastL);
+    expect(hurtWidth(lord, 300 + grace - QUARTER, h)).toBeGreaterThanOrEqual(h.leastL);
+    expect(hurtWidth(lord, 300 + grace, h)).toBe(0);
+    const bare = momentOf(item({ hitAt: 300 }));
+    expect(bare.end).toBeUndefined();
+    expect(hurtWidth(bare, 300 + safety - QUARTER, h)).toBeGreaterThanOrEqual(h.leastL);
+    expect(hurtWidth(bare, 300 + safety, h)).toBe(0);
+    // the pulse is the same shape over either length: the same width at the same share of the safety
+    expect(hurtWidth(lord, 300 + grace / 2, h)).toBeCloseTo(hurtWidth(bare, 300 + safety / 2, h), 12);
+  });
+
+  it('holds one width from start to end and throws him nowhere where the moment is steady (Reduce Motion); the scene has no word of it yet, so no item of today is steady', () => {
+    const m = { ...momentOf(item({ hitAt: 300, angle: 2 })), steady: true };
+    const widths = new Set<number>();
+    for (let now = 300; now < 300 + safety; now += QUARTER) widths.add(hurtWidth(m, now, h));
+    expect(widths.size).toBe(1);
+    expect([...widths][0]).toBeGreaterThanOrEqual(h.leastL);
+    expect(hurtWidth(m, 300 + safety, h)).toBe(0);
+    const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
+    expect(Math.hypot(thrown.dx, thrown.dy)).toBeCloseTo(settingNumber('rider_hit_recoil_L'), 9);
+    expect([still.dx, still.dy]).toEqual([0, 0]);
+    expect(still.hurt).toBe([...widths][0]);
+    expect(momentOf(item({ hitAt: 300 })).steady).toBe(false);
+  });
+
+  it('draws the outline on his own picture, under his layers and never on the floor: every layer\'s white shape laid round its place, the dark line under the pale one, both whole', () => {
+    const now = 300 + safety / 2;
+    const over = { hitAt: 300, angle: 2 };
+    const pose = poseAt(item(over), now);
+    expect(pose.hurt).toBe(hurtWidth(momentOf(item(over)), now, h));
+    const laid = paint(over, now);   // the sink throws on any stand-in shape: no ring on the floor
+    const plain = paint({}, now);
+    const names = [`${MOUNT}/flash-${pose.tail}`, `${MOUNT}/flash-horse-${pose.state}`, `${MOUNT}/flash-${pose.mane}`, `${KNIGHT}/flash-${pose.cape}`, `${KNIGHT}/flash-knight`];
+    const ring = laid.slice(1, laid.length - (plain.length - 1));
+    // the shadow first, then the outline, then the rig as it is laid without a hit
+    expect(laid[0]).toEqual(plain[0]);
+    expect(laid.slice(1 + ring.length).map((l) => l.frame)).toEqual(plain.slice(1).map((l) => l.frame));
+    expect(ring.length % (names.length * 2)).toBe(0);
+    const lays = ring.length / (names.length * 2);
+    expect(lays).toBeGreaterThanOrEqual(8);
+    const dark = ring.slice(0, ring.length / 2), pale = ring.slice(ring.length / 2);
+    expect(new Set(dark.map((l) => l.tint))).toEqual(new Set([lineColour('edge_dark_rgb')]));
+    expect(new Set(pale.map((l) => l.tint))).toEqual(new Set([lineColour('edge_ivory_rgb')]));
+    for (const l of ring) expect(l.alpha).toBe(1);
+    for (const [half, far] of [[dark, h.fromL + pose.hurt + h.rimL], [pale, h.fromL + pose.hurt]] as [Laid[], number][]) {
+      names.forEach((name, i) => {
+        const mine = half.slice(i * lays, (i + 1) * lays);
+        expect(new Set(mine.map((l) => l.frame))).toEqual(new Set([name]));
+        // round the layer's own place, each as far out as the line ends, evenly about it
+        const own = laid.slice(1 + ring.length).find((l) => l.frame === name.replace('flash-', ''))!;
+        for (const l of mine) {
+          expect(Math.hypot(l.x - own.x, l.y - own.y)).toBeCloseTo(far, 9);
+          expect([l.sx, l.sy, l.rot]).toEqual([own.sx, own.sy, own.rot]);
+        }
+        expect(mine.reduce((a, l) => a + l.x - own.x, 0)).toBeCloseTo(0, 9);
+        expect(mine.reduce((a, l) => a + l.y - own.y, 0)).toBeCloseTo(0, 9);
+      });
+    }
+    // the pale line is never thinner than the rule's least, whatever the facing or the squash of a turn
+    expect(h.fromL + pose.hurt - (lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L'))).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
+    const turning = paint({ ...over, facing: -1, since: 300 + safety / 2 - 1 }, now);
+    expect(turning.filter((l) => l.frame === `${KNIGHT}/flash-knight`)).toHaveLength(lays * 2);
+  });
+
+  it('lays no outline before the hit, after the safety, on a rider at no health, or where the painter is made without it (the proof\'s still of the flash as it was)', () => {
+    const count = (laid: Laid[]): number => laid.filter((l) => part(l.frame).startsWith('flash-')).length;
+    expect(count(paint({ hitAt: 300 }, 300))).toBeGreaterThan(0);
+    expect(count(paint({ hitAt: 300 }, 299))).toBe(0);
+    expect(count(paint({ hitAt: 300 }, 300 + safety))).toBe(0);
+    expect(count(paint({ hitAt: 300, flags: FLAG.down }, 300))).toBe(0);
+    expect(count(paint({}, 300))).toBe(0);
+    const s = sink(300);
+    riderPainter(every, CAPE, false)(item({ hitAt: 300 }), s.sink);
+    expect(count(s.laid)).toBe(0);
+    expect(s.laid).toEqual(paint({ hitAt: 300 }, 300).filter((l) => !part(l.frame).startsWith('flash-')));
   });
 
   it('lays the white shape of every layer over the rig while the flash is set', () => {
