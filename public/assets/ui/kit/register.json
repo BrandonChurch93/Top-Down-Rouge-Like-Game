@@ -124,6 +124,7 @@
     "assets-src/ui-kit/original/redraw/icon.tick.png": "53d433da5dfac19f5913778c877cbcae130736c24e7b43f0da57312ebe2daeca",
     "assets-src/ui-kit/original/redraw/icon.turn.png": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6",
     "assets-src/ui-kit/original/redraw/icon.warning.png": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
+    "assets-src/ui-kit/original/redraw/knob.round.knob.png": "262794c424271aa4a0d549268e95a9bb69149095db8ad79af4aa478a473c6659",
     "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
     "assets-src/ui-kit/original/redraw/medallion.element.medallion.png": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5",
     "assets-src/ui-kit/original/redraw/node.current.node.png": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03",
@@ -397,6 +398,7 @@
         47
       ],
       "status": "not judged",
+      "well_mask": "kit/bar.boss.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.boss.track.track.png",
       "asked_by": [
         "hud",
@@ -433,6 +435,7 @@
         11
       ],
       "status": "not judged",
+      "well_mask": "kit/bar.groove.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.groove.track.track.png",
       "asked_by": [
         "codex_achievements"
@@ -468,6 +471,7 @@
         56
       ],
       "status": "not judged",
+      "well_mask": "kit/bar.health.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.health.track.track.png",
       "asked_by": [
         "hud",
@@ -496,7 +500,7 @@
       "run": 1912,
       "way": 3,
       "well": [
-        9,
+        28,
         9,
         29,
         11
@@ -506,6 +510,13 @@
         30
       ],
       "status": "not judged",
+      "well_record": [
+        9,
+        9,
+        29,
+        11
+      ],
+      "well_mask": "kit/bar.xp.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp",
       "asked_by": [
         "hud",
@@ -3091,6 +3102,27 @@
         "world_map"
       ]
     },
+    "knob.round": {
+      "file": "kit/knob.round.png",
+      "size": [
+        111,
+        111
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 111,
+        "h": 111
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/knob.round.knob.png",
+      "asked_by": [],
+      "built_into": [
+        "Slider",
+        "Toggle"
+      ]
+    },
     "marker.chest": {
       "file": "kit/marker.chest.png",
       "size": [
@@ -4207,6 +4239,7 @@
         21
       ],
       "status": "fault",
+      "well_mask": "kit/scroll.track.well.png",
       "from": "assets-src/ui-kit/original/scroll.track.webp",
       "asked_by": [
         "world_map"
@@ -4815,13 +4848,17 @@
       "flat": true,
       "gloss_h": 0.28,
       "gloss_at": 0.37,
-      "gloss_strength": 1
+      "gloss_strength": 1,
+      "proposal": "by code (G22 way 5), flat with a gloss band (P2C-41 (g), Dec 1, 2026). Colours: the lead's, from the kit comparer's read (THIRD-LIST.md T2): (6, 165, 239) with a gloss band 1.8 pt of (170, 255, 255). Where the band stands: MEASURED by the compose tool builder on UI56-1 take 2 (clean, 852 by 1846), experience bar, x 49 to 149: the fill is rows 17 to 30 (14 px, 6.5 pt), the gloss rows 19 to 24 with its weight 3.9 px (0.28 of the height) about row 21.2 (0.37 of the height from the top). PROPOSAL: a flat band of that height there; the painted one has soft edges. Before: a ramp #0B91D4 to #0B7AB5, gloss #8AE0FE",
+      "status": "not judged"
     },
     "bar.fill.gold": {
       "kind": "ramp",
       "top": "#F6AD35",
       "bottom": "#D18019",
-      "gloss": "#FFDE78"
+      "gloss": "#FFDE78",
+      "proposal": "by code (G22 way 5). Colours: PROPOSAL: UI17-1 shows no gold fill. Top and bottom are the gold button face of that sheet (rows 377 and 449, MEASURED by the compose tool builder); the gloss is a guess",
+      "status": "not judged"
     },
     "bar.fill.red": {
       "kind": "ramp",
@@ -4841,7 +4878,9 @@
       "gap_pt": 4,
       "radius_pt": 5,
       "content": "#A09E9A",
-      "painted_as": "disabled"
+      "painted_as": "disabled",
+      "proposal": "by code (RULINGS-G2 P2C-131 (c), Dec 1, 2026): a dashed outline with rounded corners and a see-through dark face. Colours MEASURED by the compose tool builder on lead/kit-redraw/order_crops/button.tool.spent.webp: the dashes (213, 211, 206); the face (33, 31, 27) over a ground of (11, 10, 2), which \"face\" at \"face_alpha\" gives back over that ground (the pair is a PROPOSAL: one crop cannot say how see-through the face is); \"content\": the words and the picture on it as the crop has them, (160, 158, 154), for the library. Sizes: the line 1 pt (the lead: about 1 px at the painting's size); on the crop the line is about 2.5 px, a dash 14, a gap 10 to 11, the corner about 12, so the dash, the gap and the radius are 5.5, 4 and 5 times the line (PROPOSAL). Changed on Dec 2, 2026, 4:49 AM MT: \"face\" #211F1B (the face MEASURED on the crop, (33, 31, 27)) and \"face_alpha\" 1, so the plate lets nothing through (PROPOSAL of Project Planner, round 3 read, chest, 1, 2:57 AM MT, Dec 2, 2026). Before: \"face\" #282622, \"face_alpha\" 0.75",
+      "status": "not judged"
     },
     "icon.arrow": {
       "kind": "glyph",
