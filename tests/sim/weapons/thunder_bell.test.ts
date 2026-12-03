@@ -4,7 +4,7 @@
 // Doom Bell's chain and its return on a lone target (LR78), Quiver. Every expected number is read from the
 // data.
 import { describe, expect, it } from 'vitest';
-import { settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
+import { proseNumber, settingNumber, settingNumbers, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
 import { checkRows, checkTolerance, crowdReads, rowSetting, run, still, weaponFixture } from './helper';
@@ -68,7 +68,7 @@ function measure(r: CheckRow, n: number, keep: (kind: string) => boolean = () =>
 /** The ticks from a peal's start to its bolts' landing, and one whole peal. */
 const toll = (fx: WeaponFixture) => fx.ctx.ticks(settingNumber('w_bell_windup_s'));
 const peal = (fx: WeaponFixture, r: CheckRow) => run(fx, fx.ctx.ticks(cooldown(r)));
-const gap = (fx: WeaponFixture) => fx.ctx.ticks(settingNumber('w_curse_jump_gap_s'));
+const gap = (fx: WeaponFixture) => fx.ctx.ticks(proseNumber('bell_chain_jump_gap_s'));
 
 describe('the Thunder Bell against the plan\'s check (check_weapons.py)', () => {
   it('the check holds its five ranks and its evolved row', () => {
