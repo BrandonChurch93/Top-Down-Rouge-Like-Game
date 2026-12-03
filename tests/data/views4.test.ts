@@ -153,7 +153,7 @@ describe('the step by which the Quake\'s gap turns toward the rider', () => {
 });
 
 describe('the numbers the plan writes only in its prose, by name', () => {
-  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string; overridden?: { plan_value: string; new_value: string; reason: string; date: string; who_asked: string } }>;
   const all = Object.keys(views.prose) as ProseValueName[];
   it('gives every one with its plan file, its line and the plan\'s words, and the value is a number of those words', () => {
     for (const n of all) {
@@ -161,7 +161,9 @@ describe('the numbers the plan writes only in its prose, by name', () => {
       expect(p.file.startsWith('game-plan/'), n).toBe(true);
       expect(p.line, n).toBeGreaterThan(0);
       expect(views.prose[n].raw.includes(p.words), n).toBe(true);
-      if (views.prose[n].value !== undefined && numbersOf(p.words).length > 0 && !/\b(half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(p.words)) expect(numbersOf(p.words), n).toContain(proseNumber(n));
+      // a number changed by a line of pipeline/OVERRIDES.tsv: its words hold the plan's number, which its record keeps
+      const inPlan = (): number => (p.overridden ? Number(p.overridden.plan_value) : proseNumber(n));
+      if (views.prose[n].value !== undefined && numbersOf(p.words).length > 0 && !/\b(half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/.test(p.words)) expect(numbersOf(p.words), n).toContain(inPlan());
     }
   });
   it('gives the windows of the weapons\' attacks in the order the plan writes them: a hit opens before it closes, and ends no later than its attack', () => {
@@ -255,9 +257,29 @@ describe('the ring and the camera at it, from the plan\'s prose and its two tabl
 });
 
 describe('the shake and the flashes, from the plan\'s prose', () => {
+  it('gives the changed numbers of the prose as the lines of pipeline/OVERRIDES.tsv say, each with the plan\'s number in its record', () => {
+    const record = viewsProvenance.prose.values as Record<string, { words: string; overridden?: { plan_value: string; new_value: string; reason: string; who_asked: string } }>;
+    const changed = (Object.keys(views.prose) as ProseValueName[]).filter((n) => views.prose[n].overridden);
+    expect(changed.sort()).toEqual(Object.keys(record).filter((n) => record[n]!.overridden).sort());
+    for (const n of changed) {
+      const o = record[n]!.overridden!;
+      expect(proseNumber(n), n).toBe(Number(o.new_value));
+      expect(numbersOf(record[n]!.words), n).toContain(Number(o.plan_value));
+      expect(o.reason.length * o.who_asked.length, n).toBeGreaterThan(0);
+    }
+    // A hit of the knight's weapons on an enemy, plain or critical, shakes nothing; the rider's hit and the boss's slam shake as the plan says.
+    for (const n of ['camera_shake_light_hit_min_L', 'camera_shake_light_hit_max_L'] as const) {
+      expect(changed).toContain(n);
+      expect(proseNumber(n)).toBe(Number(record[n]!.overridden!.new_value));
+      expect(proseNumber(n)).toBeLessThan(proseNumber('camera_shake_rider_hit_L'));
+    }
+    for (const n of ['camera_shake_rider_hit_L', 'camera_shake_boss_slam_min_L', 'camera_shake_boss_slam_max_L', 'camera_shake_trauma_max'] as const) expect(changed).not.toContain(n);
+  });
   it('gives each end of the shake\'s amounts in rising order, the hardest at the ceiling the setting gives', () => {
     const amounts = (['camera_shake_light_hit_min_L', 'camera_shake_light_hit_max_L', 'camera_shake_rider_hit_L', 'camera_shake_boss_slam_min_L', 'camera_shake_boss_slam_max_L'] as const).map((n) => proseNumber(n));
-    amounts.forEach((a, i) => { if (i > 0) expect(a).toBeGreaterThan(amounts[i - 1]!); });
+    // The two ends of a light weapon hit may be the same (a line of pipeline/OVERRIDES.tsv puts both to nothing); the rest rise.
+    amounts.forEach((a, i) => { if (i > 1) expect(a).toBeGreaterThan(amounts[i - 1]!); });
+    expect(amounts[1]!).toBeGreaterThanOrEqual(amounts[0]!);
     expect(proseNumber('camera_shake_boss_slam_max_L')).toBe(settingNumber('camera_shake_max_L'));
     expect(views.prose.camera_shake_light_hit_min_L.unit).toBe(settings.camera_shake_max_L.unit);
     expect(views.prose.camera_shake_rider_hit_L.unit).toBe(settings.camera_shake_max_L.unit);
@@ -274,7 +296,7 @@ describe('the shake and the flashes, from the plan\'s prose', () => {
 });
 
 describe('what Reduce Motion changes, from the third column of the plan\'s list', () => {
-  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+  const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string; overridden?: { plan_value: string; new_value: string; reason: string; date: string; who_asked: string } }>;
   const names = (Object.keys(views.prose) as ProseValueName[]).filter((n) => n.startsWith('reduce_motion_'));
   it('reads every number from the row of its effect, in the column of Reduce Motion', () => {
     const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.some((h) => h.startsWith('With Reduce Motion')))!;
@@ -312,7 +334,7 @@ describe('what Reduce Motion changes, from the third column of the plan\'s list'
 
 describe('the plinth of the Store and the Outfitter, from the plan\'s list', () => {
   it('gives the smooth turn in degrees a second from the Normal column, in the row of the snap', () => {
-    const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+    const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string; overridden?: { plan_value: string; new_value: string; reason: string; date: string; who_asked: string } }>;
     const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.some((h) => h.startsWith('With Reduce Motion')))!;
     const normal = table.header.findIndex((h) => h.startsWith('Normal'));
     const reduced = table.header.findIndex((h) => h.startsWith('With Reduce Motion'));
