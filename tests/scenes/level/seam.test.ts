@@ -110,7 +110,7 @@ describe('the picture seam of a level\'s scene', () => {
     }
   });
 
-  it('keeps over a painted body the health mark, the status marks and the going\'s cue, and nothing else', () => {
+  it('keeps over a painted body the status marks and the going\'s cue, and nothing else: the health mark is a row of its own', () => {
     paint('enemy', ANY, ANY, () => {});
     const lay = (over: Partial<DrawItem>): ReturnType<typeof recorder> => {
       const rec = recorder();
@@ -118,8 +118,11 @@ describe('the picture seam of a level\'s scene', () => {
       return rec;
     };
     expect(lay({}).parts).toEqual([]);
-    // An elite's health mark: the bar and the share left.
-    expect(lay({ form: 'elite', value: 0.5 }).parts.map((p) => p.shape)).toEqual(['box', 'box']);
+    // An elite's health mark is no part of the body's row (R38): its own row lays the bar and the share left.
+    expect(lay({ form: 'elite', value: 0.5 }).parts).toEqual([]);
+    const bar = recorder();
+    layItem(item('health', { look: BOAR, form: 'elite', value: 0.5 }), bar.sink);
+    expect(bar.parts.map((p) => p.shape)).toEqual(['box', 'box']);
     // The status marks, one each.
     expect(lay({ flags: FLAG.slowed }).parts.map((p) => p.shape)).toEqual(['edgeThin']);
     expect(lay({ flags: FLAG.stunned }).parts.map((p) => p.shape)).toEqual(['dash']);

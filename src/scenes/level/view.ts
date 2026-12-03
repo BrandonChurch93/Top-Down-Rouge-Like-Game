@@ -87,7 +87,7 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number } = {
+  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
     pointL: 0,
@@ -178,6 +178,23 @@ export class LevelView implements LevelScene {
     if (pct === null) delete this.sink.brightnessPct;
     else if (!(pct >= 0)) throw new Error(`The brightness of the effects is 0 or more hundredths, got ${pct}`);
     else this.sink.brightnessPct = pct;
+  }
+
+  /**
+   * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, for the
+   * painters of the danger marks (`sink.highlightAttacks`, `sink.markPalette`; kit/REQUESTS.md R30); null
+   * takes one back. Handed by the one who shows the scene, as the blood and the brightness are. Not in the
+   * contract of the scene yet.
+   */
+  setHighlightAttacks(on: boolean | null): void {
+    if (on === null) delete this.sink.highlightAttacks;
+    else this.sink.highlightAttacks = on;
+  }
+
+  setMarkPalette(word: string | null): void {
+    if (word === null) delete this.sink.markPalette;
+    else if (word === '') throw new Error('The palette of the danger marks is a word of the setting danger_mark_palette, got an empty one');
+    else this.sink.markPalette = word;
   }
 
   tick(state: State, events: readonly SimEvent[]): void {

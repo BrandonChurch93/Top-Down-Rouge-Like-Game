@@ -13,7 +13,7 @@ import type { Texture } from 'pixi.js';
 
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
-  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'rider'
+  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'health' | 'rider'
   | 'shot' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
 /**
@@ -71,21 +71,30 @@ export interface WorldItem {
   readonly facing: 1 | -1;
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
-   * `<shape>.<class>` (`circle.Heavy`). warning: the shape. gem: its tier. coin: coin, pouch, purse. pickup:
+   * `<shape>.<class>` (`circle.Heavy`). warning: the shape of an event's mark (circle, capsule, sector, ring),
+   * or `entry` for an entry mark of a boss's call, where one of the called comes in (kit/REQUESTS.md R27). gem: its tier. coin: coin, pouch, purse. pickup:
    * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
-   * to `LA8`), '' where no level stands behind it. rider, arena, chest, shot, trace, number: ''.
+   * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
+   * (as enemy). rider, arena, chest, shot, trace, number: ''.
    */
   readonly look: string;
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
    * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
-   * (elite, boss, war). Else '' or a damage class.
+   * (elite, boss, war). health: the form of the body it is the mark of. Else '' or a damage class.
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
   readonly t: number;
-  /** A damage number's value; a body's share of health left. */
+  /**
+   * A damage number's value; a body's share of health left. health (kit/REQUESTS.md R38): the mark of the
+   * health of one living body that has one (an elite, a named elite, a giant, a boss), an item of its own
+   * laid over every living body and under the rider: `x`, `y` the middle of the bar as the scene lifts it
+   * over the body (R12), `size` the body's radius, `value` the share of its health left (0 to 1), `id`,
+   * `look` and `form` the body's, and of `flags` the body's `untargetable` alone. None is listed for a dead
+   * body nor for an elite going off.
+   */
   readonly value: number;
   /** Bits of `WorldFlags`. */
   readonly flags: number;
@@ -129,6 +138,15 @@ export interface WorldItem {
    * towards 1), for a painter alone: the scene lays nothing of its own for it.
    */
   readonly brokenAt?: number | undefined;
+  /**
+   * kinds hazard, warning and shot (kit/REQUESTS.md R29): the rules' two ticks of the mark, `liveAt` the tick
+   * its tell ends and it is live from (Hazard.liveAt), `endAt` the tick it ends (Hazard.endAt). A live
+   * mark's age at a picture is `sink.now - liveAt`, and the share of its live time that is spent is that over
+   * `endAt - liveAt`; in the tell, `liveAt - sink.now` is the time left to the strike. An entry mark of a
+   * boss's call carries those of the call. Absent on every other kind.
+   */
+  readonly liveAt?: number | undefined;
+  readonly endAt?: number | undefined;
 }
 
 /**
@@ -187,6 +205,13 @@ export interface WorldSink {
    */
   readonly blood?: boolean;
   readonly brightnessPct?: number;
+  /**
+   * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, as the one
+   * who shows the scene handed them, each for itself (kit/REQUESTS.md R30). Absent: nobody handed it, and a
+   * painter lays what it lays at the setting's own start.
+   */
+  readonly highlightAttacks?: boolean;
+  readonly markPalette?: string;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */

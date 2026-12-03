@@ -8,19 +8,20 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { enemyById, parseLevelId, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { BossFight, Enemy, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
+import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook, MARK_DRAW_ORDER, WARNING_ENTRY,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
+import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { landCodeOf } from './lands';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
-import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
+import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -145,6 +146,11 @@ export class SceneModel {
 
   /** The last locked ring of a boss seen, and the tick its boss died (-1 while it lives): the band's fade. */
   private ringSeen: { id: number; x: number; y: number; r: number } | null = null;
+  /**
+   * The spot the ring is drawn on (shownRing) at the last tick the scene was ticked with and at the tick
+   * before it, so that the ring lies between two ticks as every body does. `fight` -1: none is kept.
+   */
+  private readonly ringAt = { fight: -1, tick: -1, x: 0, y: 0, px: 0, py: 0 };
   private ringDiedAt = -1;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
@@ -172,6 +178,8 @@ export class SceneModel {
   private used = 0;
   private readonly out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The danger marks of a picture, in the order they are laid. */
+  private readonly marks: Hazard[] = [];
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
   private readonly moments = new BodyMoments();
   private readonly props = new PropSounds();
@@ -223,6 +231,8 @@ export class SceneModel {
     this.traumaNow = 0;
     this.traumaBefore = 0;
     this.ringSeen = null;
+    this.ringAt.fight = -1;
+    this.ringAt.tick = -1;
     this.ringDiedAt = -1;
     this.elitePlace.clear();
     this.goings = [];
@@ -270,8 +280,35 @@ export class SceneModel {
     if (this.traumaNow < SHAKE.endShare) this.traumaNow = 0;
     // The ring of the fight under way, where it locked: remembered for the band's fade after the boss's death.
     const fight = state.boss;
+    // The spot the ring is drawn on, of this tick and of the tick before (shownRing).
+    const at = this.ringAt;
+    if (fight && fight.ring && fight.stage !== 'dead') {
+      const spot = shownRing(fight);
+      // A tick that follows the one kept: that one is the tick before. The same tick again: the tick before
+      // stands. Else (a new fight, a state the scene was not ticked with): nothing to lie between.
+      const follows = at.fight === fight.fight && at.tick === now - 1;
+      const again = at.fight === fight.fight && at.tick === now;
+      if (follows) {
+        at.px = at.x;
+        at.py = at.y;
+      } else if (!again) {
+        at.px = spot.x;
+        at.py = spot.y;
+      }
+      at.x = spot.x;
+      at.y = spot.y;
+      at.fight = fight.fight;
+      at.tick = now;
+    } else {
+      at.fight = -1;
+      at.tick = -1;
+    }
+    // The ring of the fight under way, where it was drawn last while locked: remembered for the band's fade
+    // after the boss's death. That is the locked centre once the shown spot has closed on it; a boss that
+    // dies before it has (the glide ends with the fight) leaves the band where the ring was last drawn, so
+    // that nothing steps at the death.
     if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
-      this.ringSeen = { id: fight.fight, x: fight.ring.x, y: fight.ring.y, r: fight.ring.r };
+      this.ringSeen = { id: fight.fight, x: at.x, y: at.y, r: fight.ring.r };
       this.ringDiedAt = -1;
     }
     for (const e of events) this.onEvent(state, e);
@@ -547,12 +584,16 @@ export class SceneModel {
     const body = enemyById(state, enemyId);
     // Over a painted body the health mark lies clear of the body as drawn, measured from its feet
     // (bodies.ts, paintedHealthBarLift), and the figure starts clear of that.
-    const painted = body !== undefined && lookFor('enemy', bodyLook(body.body).id, body.form) !== null;
+    const look = body ? bodyLook(body.body).id : '';
+    const painted = body !== undefined && lookFor('enemy', look, body.form) !== null;
     const barred = body !== undefined && FORMS_WITH_HEALTH.includes(body.form);
+    // Over a body with a health mark: the mark's top. Where a painter of `health` is registered for the body
+    // it is the painted track's top (kit/REQUESTS.md R39), measured off what the painter lays; else the
+    // stand-in bar's.
     // A painted body with no health mark: the figure starts clear of the body as drawn, over its drawn
     // top (kit/REQUESTS.md R12; the lead's mail of Dec 3, 2026, 3:45 AM MT), where over a stand-in's disk
     // it starts at the blow's place.
-    const lift = !body ? 0 : barred ? (painted ? paintedHealthBarTop(body.radius) : healthBarTop(body.form === 'namedElite', body.radius)) : painted ? drawnHeightL(body.radius) : 0;
+    const lift = !body ? 0 : barred ? healthTop(look, body.form, body.radius) : painted ? drawnHeightL(body.radius) : 0;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
       fx.value += amount;
@@ -606,7 +647,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.endAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -746,17 +787,22 @@ export class SceneModel {
       this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
     }
 
-    // A boss's ring. In the warning: faint, with the knight. Locked: the wall rises from the tick the warning
-    // ended (PICK, game-plan/ENEMIES-bosses.md l.83, "rises in 0.5 s at the end of the warning": the rise
-    // begins at the lock, when the ring has its place, and not before it). The boss dead: the band alone,
-    // fading, at the place the scene last saw the ring locked.
+    // A boss's ring, faint and locked alike on the shown spot (shownRing; kit/addenda/007-a-ring-and-the-solids.md
+    // rule 6; Decision 137, kit/PROGRESS.md l.478), between two ticks as every body is. In the warning:
+    // faint, where the ring would lock, gliding there where that spot jumps at a prop. Locked: the wall rises
+    // from the tick the warning ended (PICK, game-plan/ENEMIES-bosses.md l.83, "rises in 0.5 s at the end of
+    // the warning": the rise begins at the lock, when the ring has its place, and not before it). The boss
+    // dead: the band alone, fading, at the place the scene last drew the ring locked.
     const fight = state.boss;
     if (this.ringSeen && this.ringDiedAt >= 0) {
       const it = this.item('arena', this.ringSeen.id, this.ringSeen.x, this.ringSeen.y, this.ringSeen.r);
       it.form = 'dead';
       it.t = this.bandFades > 0 ? clamp01((now + a - this.ringDiedAt) / this.bandFades) : 1;
     } else if (fight && fight.ring && fight.stage !== 'dead') {
-      const it = this.item('arena', fight.fight, fight.ring.x, fight.ring.y, fight.ring.r);
+      const at = this.ringAt;
+      const kept = at.fight === fight.fight && at.tick === now;
+      const spot = kept ? at : shownRing(fight);
+      const it = this.item('arena', fight.fight, kept ? lerp(at.px, at.x, a) : spot.x, kept ? lerp(at.py, at.y, a) : spot.y, fight.ring.r);
       it.form = fight.stage;
       if (fight.ring.locked) {
         it.flags |= FLAG.set;
@@ -765,7 +811,15 @@ export class SceneModel {
     }
 
     // Hazards under the bodies: every tell, and every strike that is no shot.
-    for (const h of state.hazards) if (h.phase !== 'spent' && !isShot(h)) this.hazard(h, now, a, false);
+    // In the order of `mark_draw_order` (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md l.166): the mark
+    // that lands last is laid first, the one that lands soonest last, on top; a mark that is live has landed.
+    // Two that land on one tick keep the order the rules made them in (the sort is a stable one).
+    if (MARK_DRAW_ORDER !== 'soonest_on_top') throw new Error(`The scene has no rule for mark_draw_order "${MARK_DRAW_ORDER}"`);
+    const marks = this.marks;
+    marks.length = 0;
+    for (const h of state.hazards) if (h.phase !== 'spent' && !isShot(h)) marks.push(h);
+    marks.sort((p, q) => q.liveAt - p.liveAt);
+    for (const h of marks) this.hazard(h, now, a, false);
     if (fight) this.wallMarks(state, fight, now, a);
 
     for (const g of state.field.gems) {
@@ -855,6 +909,24 @@ export class SceneModel {
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
     }
 
+    // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
+    // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a
+    // painter lays the body (R12), and where the stand-in's own top is where none does.
+    // PICK (no line of the plan orders a body's health mark among the bodies; game-plan/BALANCE-feel.md l.19
+    // on makes the knight the first thing read): the marks lie under the knight, so that none hides him.
+    for (const e of bodies) {
+      if (!FORMS_WITH_HEALTH.includes(e.form)) continue;
+      const x = lerp(e.prev.x, e.pos.x, a);
+      const y = lerp(e.prev.y, e.pos.y, a);
+      if (!seen(x, y, e.radius)) continue;
+      const look = bodyLook(e.body).id;
+      const it = this.item('health', e.id, x, y - healthLift(look, e.form, e.radius), e.radius);
+      it.look = look;
+      it.form = e.form;
+      it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+      if (!e.targetable) it.flags |= FLAG.untargetable;
+    }
+
     const r = this.item('rider', 0, rx, ry, this.riderR);
     r.size2 = MOUNT_HALF_LENGTH_L;
     r.facing = rider.facing;
@@ -914,9 +986,11 @@ export class SceneModel {
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
       const it = this.item('warning', k, x, y, this.riderR);
-      it.look = warningLook('circle');
+      it.look = WARNING_ENTRY;
       it.form = call.phase;
       it.t = t;
+      it.liveAt = call.liveAt;
+      it.endAt = call.endAt;
     }
   }
 
@@ -948,6 +1022,9 @@ export class SceneModel {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
     it.form = h.phase;
+    // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
+    it.liveAt = h.liveAt;
+    it.endAt = h.endAt;
     if (!shot && isWarning(h)) {
       // The warning of an event (the director's ground mark): it deals nothing and is drawn as a notice.
       it.kind = 'warning';
@@ -1019,6 +1096,56 @@ export function clearedAtOf(solid: Solid): number | undefined {
 }
 
 /** A shot: a live capsule that is spent by its first landed hit. It flies over the bodies. */
+/** A place of two numbers in a thing of unknown shape, or null. */
+function placeIn(v: unknown): { x: number; y: number } | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const { x, y } = v as { x?: unknown; y?: unknown };
+  return typeof x === 'number' && typeof y === 'number' ? { x, y } : null;
+}
+
+/**
+ * The one spot the ring is drawn on, faint and locked, which is the camera's aim as well (addendum 007, rule
+ * 6: "neither the faint ring nor the picture moves by a step in one frame"; Decision 137: "the scene's ring,
+ * faint and locked, and the camera's aim read it and nothing else"). The lead's order of Dec 3, 2026, 4:38 AM
+ * MT: the fight's own field `ringShown` where it stands (CONTRACT 3), else the same name in the fight's bag
+ * (where the boss module writes it until then: src/sim/boss/index.ts l.84 to l.90, "ringShown is the spot of
+ * this tick, for the scene"), else the rules' ring itself. Call it only for a fight with a ring.
+ */
+function shownRing(fight: BossFight): { x: number; y: number } {
+  return placeIn((fight as { ringShown?: unknown }).ringShown) ?? placeIn(fight.own['ringShown']) ?? fight.ring!;
+}
+
+/**
+ * How far over a body's middle (over its feet, where a painter lays the body) the middle of its health mark
+ * lies, in L: clear of the body as drawn over a painted body (bodies.ts, paintedHealthBarLift; R12), and where
+ * the stand-in's own top is over a stand-in.
+ */
+function healthLift(look: string, form: EnemyForm, r: number): number {
+  return lookFor('enemy', look, form) !== null ? paintedHealthBarLift(r) : healthBarLift(form === 'namedElite', r);
+}
+
+const measured = blankItem();
+
+/**
+ * How far over the same place the top of the health mark is, in L (a number starts clear of it). Where a
+ * painter of `health` answers for the body, the top is the painted mark's (kit/REQUESTS.md R39): the painter
+ * is asked to lay a full mark of this radius and the highest of its parts is taken (measure.ts, topOver); a
+ * painter that lays nothing leaves the stand-in's top.
+ */
+function healthTop(look: string, form: EnemyForm, r: number): number {
+  const painter = lookFor('health', look, form);
+  if (painter) {
+    measured.kind = 'health';
+    measured.look = look;
+    measured.form = form;
+    measured.size = r;
+    measured.value = 1;
+    const top = topOver(painter, measured);
+    if (top > 0) return healthLift(look, form, r) + top;
+  }
+  return lookFor('enemy', look, form) !== null ? paintedHealthBarTop(r) : healthBarTop(form === 'namedElite', r);
+}
+
 function isShot(h: Hazard): boolean {
   return h.phase === 'live' && h.once && h.shape.kind === 'capsule';
 }

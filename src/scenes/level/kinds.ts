@@ -8,7 +8,7 @@ import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider',
   'shot', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -84,12 +84,15 @@ export interface DrawItem {
   clearedAt: number | undefined;
   /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
   brokenAt: number | undefined;
+  /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
+  liveAt: number | undefined;
+  endAt: number | undefined;
 }
 
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
   };
 }
 
@@ -245,6 +248,25 @@ for (const shape of HAZARD_SHAPES) {
   HAZARD_LOOKS[shape] = {};
   for (const cls of DAMAGE_CLASSES) HAZARD_LOOKS[shape]![cls] = `${shape}.${cls}`;
 }
+
+/**
+ * The look of an entry mark of a boss's call: where one of the called comes in (kit/REQUESTS.md R27). A word
+ * of its own, so that a painter tells it from an event's mark, whose look is its shape.
+ */
+export const WARNING_ENTRY = 'entry';
+
+/** Every look of the row `warning`: the four shapes of an event's mark, and the entry mark. */
+export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY];
+
+/**
+ * The order the danger marks are painted in: `mark_draw_order = soonest_on_top`
+ * (game-plan/GAME-PLAN-settings.md l.166: "the one that lands last is painted first, the one that lands
+ * soonest is painted last, on top. Ties keep the order the attacks began in").
+ * PICK (GAME-PLAN-settings.md l.113 names `mark_draw_order` a paint setting whose value stands once, at
+ * l.166, and src/data/ holds no row of that name): the word is written here, by its name, until the data
+ * carries it; the model throws by name on a word it has no rule for.
+ */
+export const MARK_DRAW_ORDER: string = 'soonest_on_top';
 
 /** The look of an event's warning mark: its shape. Throws by name on a shape the contract does not have. */
 export function warningLook(shape: string): HazardShape {
