@@ -11,6 +11,7 @@ import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world'
 import { lookFor } from '../../world/index';
 import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO, healthBarLift } from './standin-style';
 import { paintedHealthBarLift } from './bodies';
+import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -119,7 +120,19 @@ function cellHash(ix: number, iy: number): number {
   return mix32(mix32(ix) ^ Math.imul(mix32(iy), 31));
 }
 
+/** The looks of the ground, one a land in the plan's order: the codes of the data. The row's stand-ins lie in the same order. */
+export const GROUND_LOOKS: readonly string[] = /* @__PURE__ */ (() => [FIRST_LAND, ...LAND_FLOORS.map((f) => f.land)])();
+
+/**
+ * The ground of a level, by its land (`it.look`, the land's code of the data): the first land's is the ground
+ * of Phase 1 below, every other land's its own floor of lands.ts. An item with no land ('': a test's, a dev
+ * page's) takes the first land's. A code the data lacks is said aloud by lands.ts.
+ */
 function ground(it: DrawItem, s: PartSink): void {
+  if (it.look !== '' && it.look !== FIRST_LAND) {
+    landFloorParts(it, s);
+    return;
+  }
   const w = it.x2;
   const h = it.y2;
   const p = GROUND_TILE_L;
@@ -767,7 +780,7 @@ function number(it: DrawItem, s: PartSink): void {
 // The table
 
 export const DRAW_TABLE: Record<ItemKind, Row> = {
-  ground: { standIns: ['level.ground'], parts: ground },
+  ground: { standIns: ['level.ground', ...LAND_FLOORS.map((f) => f.standIn)], parts: ground },
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
@@ -861,7 +874,8 @@ function pairs(looks: readonly string[], forms: readonly string[]): [string, str
  */
 export function casesOf(kind: ItemKind): [string, string][] {
   switch (kind) {
-    case 'ground': case 'rider': return [['', '']];
+    case 'ground': return pairs(GROUND_LOOKS, ['']);
+    case 'rider': return [['', '']];
     case 'solid': return pairs(SOLID_CLASSES, ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
@@ -891,6 +905,14 @@ export function standInIdsLeft(): Set<string> {
   const left = new Set<string>();
   for (const kind of ITEM_KINDS) {
     const row = DRAW_TABLE[kind];
+    if (kind === 'ground') {
+      // The ground has one stand-in a land, so each is true to its own land: a land whose floor has a painter
+      // drops its own id and no other land's.
+      GROUND_LOOKS.forEach((look, i) => {
+        if (!lookFor(kind, look, '')) left.add(row.standIns[i]!);
+      });
+      continue;
+    }
     const ids = wholeKindPainted(kind) ? (row.over ? row.over.standIns : []) : row.standIns;
     for (const id of ids) left.add(id);
   }
