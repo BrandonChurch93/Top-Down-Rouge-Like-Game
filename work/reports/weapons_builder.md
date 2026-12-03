@@ -2,6 +2,40 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 12 (Dec 3, 2026, 2:19 PM MT): the Lance's and the Bulwark's tells, the Storm line's arc, the Holy line's glory strikes, as shapes for the scene
+
+By the lead's mail of 1:58 PM MT ("NEXT, in your order, your NOT DONE list: the tells' shapes (Lance, Bulwark), the Storm line's arc, the Holy line's glory strikes"). The rev is the commit that adds this section, on WEAPONS 11 0f7b644a (main 470a8a74 in it). The whole run's numbers are in the mail.
+
+What it holds (files: src/sim/weapons/knight_lance.ts, iron_bulwark.ts, mutation.ts; tests/sim/weapons/contract3.test.ts, mutation.test.ts):
+- knight_lance.ts: from the tick an attack starts to the tick before its hit window opens, the thrust's lane is shown in the phase `tell` (name `tell@<start>`, from the start, until the window's first tick less one): the capsule the lane will be, from the knight as he is on that tick, the jab's or the couched thrust's length and the lane's width. The wind-up's time is the row's `w_lance_windup_s` for a jab and the plan's word `w_lance_couched_hit_from_s` for a couched thrust, scaled as the attack's timings are. The lane that hits (`lane@<start>`) is untouched: its id, its start (the window's first tick) and its geometry are what they were.
+- iron_bulwark.ts: from the tick a wave is called (a pulse, or a block) to the tick before it starts to grow, the whole circle the wave will reach is shown in the phase `tell` (name `tell@<called>`), round the knight as he is on that tick. The wave that hits (`wave@<called>`) is untouched.
+- mutation.ts, Storm: each leap of the arc is a capsule of no radius on the tick of its strike alone (`bolt`): `arc@<tick>` from the knight's place to the first body, `jump<i>@<tick>` from the body the arc leaves to the body it strikes.
+- mutation.ts, Holy: each body Radiant Glory strikes is shown on the tick of the strike alone as a circle at the body's place, as wide as the body is to a hit (`glory<i>@<tick>`).
+- No rule moved: no hit, no status, no beat, no clock is changed. What changes is `state.shapes`, which is in the state's hash: a ride that carries the Lance, the Bulwark, the Storm line at its second stage or the Holy line at its third has another hash than before from the first tick such a shape stands.
+
+PICKS, four, each marked at its line:
+1. knight_lance.ts, `tell@` (BALANCE-weapons.md l.125): the plan names the wind-up's time and no place for it; the tell is the lane the thrust will be. A shape of its own beside the lane, so the lane keeps its start. To undo: the one `show`.
+2. iron_bulwark.ts, `tell@` (BALANCE-weapons.md l.133): the tell is the whole circle the wave will reach (the row's radius), not the 0.3 L it starts from. A shape of its own beside the wave. To undo: the one `show`.
+3. mutation.ts, `bolt` (BALANCE-build.md l.153, l.154; GAME-PLAN-systems.md l.330): a leap has no width in the plan; it is a capsule of no radius, as the Blight Curse's thread. To undo: a width of the data in `r`.
+4. mutation.ts, the glory's circle (BALANCE-build.md l.160; GAME-PLAN-systems.md l.334): the flash has no size in the plan; it is shown as the body it falls on (`hurtRadius`). To undo: a size of the data in `r`.
+
+Why a tell of its own and not one shape with two phases (as the Fireball's blast is): STATED, read in src/scenes/level/model.ts l.1183 and src/world/effects/weapons.ts l.166, l.175: the scene gives a painter `t` as the share of the shape's life from `from` to `until`, and the Lance's and the Bulwark's painters play the thrust and the wave over that share. One shape from the attack's start would stretch both over the wind-up; a second shape leaves the painted thrust and wave as they are.
+
+FOR THE PAINTER (STATED, not run in a picture): weapons.ts l.166 gives every capsule of `knight_lance` to the thrust's painter and l.175 every circle of `iron_bulwark` to the wave's, whatever the phase. Until those two lines pass by an item whose `state` is `tell` (or paint a tell for it), the wind-up's ticks draw the thrust and the wave's whole circle early, and let them go out, before the hit. One line to the effects' painter is sent with this rev.
+
+MEASURED (2:17 PM MT, on the tree of this commit):
+- `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 42 files, 1307 passed, 0 failed (1291 before, 16 new: 12 of the Lance, a jab and a couched thrust at each of its six rows; 2 of the Bulwark, its first rank and its evolved row, a block's wave among them; 1 of the arc at the two stages that have it; 1 of the flash).
+- Red control: with src/sim/weapons of 0f7b644a under the new tests (`git stash push -- src/sim/weapons`, then the sixteen by name), 16 failed of 16; with the change, 16 passed.
+- `npx vitest run tests/scenes/level/weapon-shapes.test.ts tests/sim/integration/contract3-fills.test.ts tests/world/effects tests/sim/contract/contract3.test.ts`: 11 files, 212 passed, 1 expected fail, 0 failed.
+- `npx tsc --noEmit`: the three errors of 0f7b644a that are not the weapons' (src/scenes/level/model.ts l.1266, tests/sim/boss/warlord-ride.ts l.182 and l.187: cured by SCENE 29 rev 6 08e5cea9 and by 2a21a346 of agent/boss-2), none in src/sim/weapons or tests/sim/weapons.
+- PICK marks: 99 in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), 95 before.
+
+No test weakened: no line of an existing test is changed; the two test files gain tests and three imports (`animScale`, `proseNumber`, `LINE_SLOT`).
+
+NOT DONE:
+- The Unbroken Charge's tells (the fusion keeps the Lance's thrust and the Bulwark's wave). Built and taken out again: the test "unbroken_charge: each jab shows its lane" (contract3.test.ts l.505) asks every capsule of the fusion to be in the phase `live` and counts the capsules' ids against the attacks; a tell of the fusion's lane fails it (MEASURED: 1 failed of 1291 with it in), and that test is not mine to change without the manager's word. My pick: leave the fusion without tells until that word.
+- The per-body read left in `showStatuses` (WEAPONS 11). The ridge question (ENEMIES-behaviours.md l.564) is with the manager; nothing more is built on it.
+
 ## WEAPONS 11 (Dec 3, 2026, 12:43 PM MT): a body no weapon has marked is passed by (the weapons' own share of the ride's time)
 
 By the lead's mail of 12:14 PM MT, point 4 ("Your own 1.3 s (showStatuses at frame.ts l.1097, fire) in your next rev"). The rev is the commit that adds this section, on WEAPONS 10 81dcd209. The whole run's numbers are in the mail. Under it in this section: the measure of 12:12 PM MT, the crowd's count of 12:28 PM MT and the correction of 12:30 PM MT, which were mailed short.
