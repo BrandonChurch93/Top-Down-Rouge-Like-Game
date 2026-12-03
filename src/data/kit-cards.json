@@ -1528,6 +1528,7 @@
           },
           "raw": "five Bolt lines (FX8-5 before release, FX6-1 in flight, LR214) in a fan of 40 degrees aimed at the rider, each 0.25 L wide, reaching the ring wall; each fills from the crossbow outward in 0.9 s. `marksman.fan.tell_s` = 0.9; `marksman.fan.angle_deg` = 40. Sound: the crank's ratchet, five sharp clicks, and a long creak of the bow.",
           "settings": [
+            "marksman.fan.angle_deg",
             "marksman.fan.tell_s"
           ],
           "unclear": []

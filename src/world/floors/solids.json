@@ -1,0 +1,142 @@
+{
+  "made_by": "assets-src/floor-la1/make.py (solids.py); do not edit by hand",
+  "pack": "la1",
+  "pxPerL": 98.534446,
+  "solids": [
+    {
+      "frame": "floor-la1/solid_small_pillar",
+      "class": "small",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 369.091,
+      "px": [
+        147,
+        133
+      ],
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
+    {
+      "frame": "floor-la1/solid_small_stone",
+      "class": "small",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 293.636,
+      "px": [
+        156,
+        163
+      ],
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
+    {
+      "frame": "floor-la1/solid_small_stump",
+      "class": "small",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 421.818,
+      "px": [
+        139,
+        109
+      ],
+      "original": "assets-src/floor-la1/original/solid_small_sheet_t1.png",
+      "original_sha256": "af7dbfc42ad52b65131f5ba48fbd7e75112bb15b2ee049057d6d747de0bc9ea9"
+    },
+    {
+      "frame": "floor-la1/solid_medium_tower",
+      "class": "medium",
+      "setting": "prop_medium_radius_L",
+      "bodyL": 2,
+      "source_px_per_L": 413.5,
+      "px": [
+        229,
+        137
+      ],
+      "original": "assets-src/floor-la1/original/solid_medium_sheet_t1.png",
+      "original_sha256": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0"
+    },
+    {
+      "frame": "floor-la1/solid_medium_rubble",
+      "class": "medium",
+      "setting": "prop_medium_radius_L",
+      "bodyL": 2,
+      "source_px_per_L": 436.5,
+      "px": [
+        218,
+        117
+      ],
+      "original": "assets-src/floor-la1/original/solid_medium_sheet_t1.png",
+      "original_sha256": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0"
+    },
+    {
+      "frame": "floor-la1/solid_long_a",
+      "class": "long",
+      "setting": "prop_long_length_L",
+      "bodyL": 2.6,
+      "angleDeg": 178.2,
+      "source_px_per_L": 184.307,
+      "px": [
+        297,
+        97
+      ],
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    {
+      "frame": "floor-la1/solid_long_b",
+      "class": "long",
+      "setting": "prop_long_length_L",
+      "bodyL": 2.6,
+      "angleDeg": 153.35,
+      "source_px_per_L": 151.218,
+      "px": [
+        280,
+        190
+      ],
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    {
+      "frame": "floor-la1/solid_long_c",
+      "class": "long",
+      "setting": "prop_long_length_L",
+      "bodyL": 2.6,
+      "angleDeg": 130.52,
+      "source_px_per_L": 158.389,
+      "px": [
+        226,
+        232
+      ],
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    {
+      "frame": "floor-la1/solid_long_d",
+      "class": "long",
+      "setting": "prop_long_length_L",
+      "bodyL": 2.6,
+      "angleDeg": 124.85,
+      "source_px_per_L": 193.05,
+      "px": [
+        220,
+        240
+      ],
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    },
+    {
+      "frame": "floor-la1/solid_long_e",
+      "class": "long",
+      "setting": "prop_long_length_L",
+      "bodyL": 2.6,
+      "angleDeg": 89.54,
+      "source_px_per_L": 167.455,
+      "px": [
+        118,
+        285
+      ],
+      "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
+      "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
+    }
+  ]
+}

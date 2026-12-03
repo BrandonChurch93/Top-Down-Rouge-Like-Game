@@ -1,0 +1,44 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 4:46 AM MST" (the reminder that came with it); saved by root, clock read 4:47:30 AM MT, Thu Dec 3 2026]
+PAB109 hand-in, 4:46 AM MT, Thu Dec 3. Start 4:41:29 (/ 1,283,317,760 B free, /dev/shm 91,701,248 B); end 4:45:36 (/ 1,281,003,520 B, /dev/shm 91,701,248 B). Folder r6/marks/out/pab109/. Nothing on the real disk linked, removed or marked; game/ not entered (the survey used your list and one stat of the folder game itself, for its device); made-up trees in /dev/shm/pab109 removed; pab92, pab98–pab108 have no newer file.
+
+FILES (bytes, sha256)
+- DISK-PLAN-10.md 4,557 eb9976c7fd16d08e7614fd47362c90bcde1240e675146bede5950df29969eee3 (the goal table, by folder, commands, risks)
+- TWIN-PLAN-10.tsv 1,296,136 77bca2300955905de7b9f408b1175b1b7b40ef42faf0f556432abdd076d06e92 (7,653 rows + header)
+- TWIN-SURVEY-10.txt 1,808 f28b91d16dc9c0a52aeeb7526872d58f05fc35505a728a030c4b550eb545f411
+- survey109.py 5,248 7bb579a41eeff2ac33ccc4cf15c7a0d1ffb270a9b261345ae9896e92ac256348
+- twin_link2.py 5,707 a4ffa8cc9089045e5bc251271d1c1eb98e5303ed31b269fd56da78ec0015974c
+- clone_skip1.py 6,864 096caa0ec4d372087dfaf3c48a8ece50141d49d7a89056c1d085049cdfb7399c
+- test109b.sh 9,354 54b3094ed12e8e1a7dd6dbf457690dfa7d7a8e694040bdede2cf534449a57d4e and TEST-109.log 8,252 724ccd1826d4d51423c953bc3b8719cc466d183a05f6c65d40f609c95242fbf0 (the proof, 4:44:38–4:44:46)
+- SHA256SUMS-2 1,135 0cb7f49cc527bb09af14e4e93b69ff95e70b5544dc08edc051dbe881c328fe8e (12 lines, every other file)
+NOT PROVED, kept: test109_NOT-PROVED-job1-snapshot-took-the-tools-output-file.sh 9,291 9bab2c8e…364be and its log 8,232 8acbaf02…59e (job 1's "nothing changed" snapshot included the tool's own output file, so every job-1 control read "no"; job 2 the same as in the proved run); o_NOT-PROVED-trial-output-job2-tests-wrote-here 667 6a087a98…8d11 (the job-2 harness wrote its output into my folder again); SHA256SUMS_NOT-PROVED-names-o-before-its-rename 975 6caeae9c…ee98.
+
+JOB 1 (MEASURED)
+- Your list f33445dc…a23cab, 10,674 rows. Walked every folder under /home/user/workspace/ except game/, r6/state/, rr6-deploy/ and closed/never-open names: 78,855 regular files seen; 16,578 of a row's size hashed (42,322,472 B); 3,217 with more than one link not taken; left out by name: closed files 166, closed folders 51, never-open files 105, never-open folders 27. Same device as game.
+- Plan: 7,653 twins, 47,157,248 B freed (twin blocks), for 6,219 clone files (1,276 with more than one twin, all taken). 678 twins match more than one clone file (the clone holds duplicates): one clone file taken each.
+- Columns: on_disk, bytes, sha256, clone, twin (bytes and sha256 added to your three so the tool can check plan against disk).
+- By twin top folder (rows / B): r5/ 2,774 / 11,988,992; r6/run-tools/ 1,221 / 7,880,704; r6/prompts/ 1,562 / 6,733,824; r6/marks/ 15 / 3,866,624; r6/pp/ 232 / 3,338,240; r6/kit/ 114 / 2,539,520; r6/code/ 244 / 2,260,992; r6/review/ 488 / 2,101,248; r3/ 189 / 1,003,520; r6/sweep/ 186 / 933,888; r4/ 202 / 888,832; r6/inbox/ 56 / 815,104; blender-test/ 86 / 778,240; motion-test/ 52 / 331,776; r6/tmp/ 26 / 315,392; r6/blind/ 52 / 212,992; r6/tools/ 27 / 204,800; bt-deploy/ 15 / 188,416; mt-deploy/ 11 / 114,688; 15 smaller folders 409,600 in all (full list in TWIN-SURVEY-10.txt).
+- To weigh (STATED): 3,931 rows (23,597,056 B) have their clone file under root's own four folders (research/round6/run-tools 2,256 / 13,860,864; references/drafts/round-6 1,663 / 9,449,472): a later in-place write there would show in the twin. r6/tools/ 27 rows are root's tools; r6/marks/out/pcd67 2 rows (2,625,536 B) are painter_cd's; r6/kit/redraw/ 101 rows. None in pab90–pab109. Kept in the plan, as I bar nothing by judgement.
+- twin_link2.py: checks every row first (clone under game/ and regular; twin not under game/, r6/state/, rr6-deploy/, not closed; one file system; twin regular with one link; both read whole: plan bytes and sha256, equal bytes); one disagreement: STOP exit 3, all listed, nothing changed. A row already the clone's inode is passed over. Then link beside the twin (.&lt;name&gt;.twinlink2.tmp) and rename over it; re-stats the twin first (exit 4 if it changed). Prints blocks freed and statvfs before/after.
+- Controls (made-up tree, each with the tool's exit): a good plan of 4 rows (one clone file with two twins): DRYRUN 0, nothing changed; real 0, all 4 twins now the clone's inode, clone inode/size/mtime/mode the same, link counts 3 2 2, 57,344 B freed and statvfs rose by 57,344 B, no temp names left; second run 0, nothing changed. Each one-bad-row plan stopped, exit 3, nothing changed: twin bytes differ (same size); twin with two links; twin on a closed path (seat_box/); clone file changed since the list; twin gone; twin under game/.
+
+JOB 2 (clone_skip1.py)
+- Refuses prefixes exactly as gitff9.py does (exit 2, before git is called). Takes stage-0 entries without the S tag (ls-files -s -t); other modes or stages: STOP exit 3. Blob id from the raw bytes = git hash-object --no-filters (verified against git in case 2c), so a file is removed only when the stored blob is its very bytes, with no eol or filter rule in between; for a differing file it also shows hash-object --path (with .gitattributes) as a reading only. Pass 1 changes nothing; any difference: STOP exit 4, all listed. Pass 2 re-hashes each file, removes it, removes folders left empty, then sets the bit (update-index -z --skip-worktree --stdin). Every git call has GIT_NO_LAZY_FETCH=1; no commit, no pack, no cat-file.
+- Proof (made-up blobless clone of the test89 kind, eol=crlf on tests/eol.txt): 2a DRYRUN exit 0, index and working files the same, blobs 8 -&gt; 8. 2b edited file: exit 4, nothing written. 2c the eol file as checkout writes it (CRLF): exit 4, listed, its hash-object --path equals the entry, nothing written. 2d refused, each exit 2, index the same: '', 'src', 'src//', '/src/', 'src/../tests/', 'references/', 'references/drafts/round-6/', 'references/kit/parts/x/', 'research/'. 2e real run with clean files, one already gone, an untracked file beside them, and the eol file with the blob's LF bytes: exit 0; left only src/untracked.tmp (and its folder); 7 S marks; status --porcelain -uno empty; only "?? src/untracked.tmp" untracked; diff --cached empty; blobs 8 -&gt; 8, object files 40 -&gt; 40; HEAD = origin. 2f second run: exit 0, nothing changed. 2g gitff9.py GITFF_SKIP=src/:tests/ over a change (src/a.js), adds (src/new.js, tests/t3.txt), a delete (src/sub/d.js) and plain/x.txt: exit 0; nothing written under src/ tests/; index follows; plain/x.txt written; status -uno and diff --cached empty; 8 S.
+- Not proved: a file whose working copy git itself wrote through eol=crlf on root's real clone (UNKNOWN how many of the 1,259; the tool stops on each, safely); filters such as lfs on the real .gitattributes (the tool never runs them except in the reading for a differing file).
+
+GOAL LINE (MEASURED unless marked)
+| step | files | B freed | free on / after |
+| now, 4:45:04 AM MT | - | - | 1,281,015,808 |
+| 1 twin_link2.py | 7,653 | 47,157,248 | 1,328,173,056 |
+| 2 clone_skip1.py src/ tests/ | at most 1,259 | at most 34,004,992 (your list; STATED) | at most 1,362,178,048 |
+No: at least 37,821,952 B short of 1,400,000,000. No plan row's clone file is under src/ or tests/, so the steps do not overlap. Leaving out rows whose clone file is under root's four folders lowers step 1 to about 23,560,192 B. STATED: references/drafts/round-5 (266,620,928 B on disk) has no large twin; clone_skip1.py would accept references/drafts/round-5/ as a prefix, but whether the clone keeps it is root's pick, not offered.
+
+DRYRUN LINES FOR ROOT (from /home/user/workspace)
+1. DRYRUN=1 PLAN=r6/marks/out/pab109/TWIN-PLAN-10.tsv python3 -B r6/marks/out/pab109/twin_link2.py, then without DRYRUN=1 (to leave a folder out: a copy of the plan without its rows, header kept).
+2. DRYRUN=1 python3 -B r6/marks/out/pab109/clone_skip1.py --repo /home/user/workspace/game src/ tests/, then without DRYRUN=1.
+3. Next landing: GITFF_SKIP=assets-src/:pipeline/:references/working/:public/:src/:tests/.
+
+UNKNOWN: how far / falls meanwhile from other work (2,301,952 B between 4:41:29 and 4:45:04); the clone's ctime change makes git re-read the linked files once at the next refresh (content the same). Older trial folders of mine from earlier jobs still sit in /dev/shm (pab11 to pab96 and others); I removed none of them now, as no order named them.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

@@ -474,3 +474,29 @@ Not cut, by the asks' own state: H11, E6, E10, B9, C2 and B6 (d) need no cut; E8
 12. `ringChanged` is sent on the tick `ring.r` stands on `ring.next.r` (`events.ts`).
 13. The hash, rule 9: a field of the cut at rest is not hashed (`hash.ts`).
 14. The new events' names stand in `CONTRACT_3_EVENTS` and not in `EVENT_TYPES`: the sound's count holds one made event for each name of `EVENT_TYPES` (`tests/sound/count.test.ts` l.80), and a longer list breaks it. When the sound makes one of each, the names move into `EVENT_TYPES` (`events.ts`).
+15. The bed takes a name of either list, `EVENT_TYPES` or `CONTRACT_3_EVENTS`, as a kind of the contract; the names do not move for it (`tests/sim/integration/bed.ts`, `KINDS`; the lead's order of Dec 3, 2026, 5:07 AM MT, on C's finding). `tests/sim/integration/contract3-events.test.ts` puts one event of every new name through the bed's check. An owner who sends a new event before 3B keys his sending on `CONTRACT_3_EVENTS`; a switch that reads `EVENT_TYPES` turns with 3B.
+
+### What CONTRACT 3B waits for (CONTRACT 3A2; the lead's mails of Dec 3, 2026, 4:49 and 5:07 AM MT)
+
+3B is one rev of the contract's own lines, cut when the lines below, each its owner's, are on main. The line numbers are main `4d7e88cd`'s.
+
+| 3B's line | The owner's lines that must stand first | Owner |
+|---|---|---|
+| `Hazard.shape` takes `AnyShape` (pick 7) | `src/sim/rider/geometry.ts` l.58; `bots/policy.ts` l.247; `src/scenes/level/dev/ride.ts` l.17; `tests/sim/boss/helpers.ts` l.320 | B; H; F; J |
+| `Pickup.kind` takes `PickupKind` (pick 8) | `src/sim/field/index.ts` l.233; `tests/scenes/level/model.test.ts` l.302 | B; F |
+| `weapon` may be null in `EnemyHit` and in `enemyHit` (pick 10) | `tests/sim/weapons/burn.test.ts` l.47; `tests/sim/weapons/mutation.test.ts` l.98; `src/sound/signals.ts` l.100 | C; C; the sound |
+| The 19 names of `CONTRACT_3_EVENTS` move into `EVENT_TYPES` (pick 14) | `tests/sound/count.test.ts` l.80; `src/sound/triggers.ts` l.5 | the sound |
+
+Beside 3B, and no line of the contract: the readers of a fight's stage. `BossStage` has held 'break' and 'dying' since contract 3 (`types.ts`; a lord's phase break and his death, `clock.held` 'fight' through both), and L1 keeps the lords' two stages behind one switch, off, while these read `stage === 'fight'` alone (MEASURED by L1, and read again on main `4d7e88cd`). Each reader says, for what it shows, which of 'break' and 'dying' it holds with 'fight'; the switch turns when the seven stand:
+
+| The reader's line | What it reads the stage for | Owner |
+|---|---|---|
+| `src/ui/binders/boss_bar.ts` l.24 | the bar's body | G |
+| `src/ui/flow.ts` l.27, l.74 | the ring's flag; the boss bar's place | G |
+| `src/ui/edge-marker.ts` l.19, l.109 | the boss's warning mark; the marker of a fight | G |
+| `src/scenes/level/model.ts` l.267 | the locked ring's item | F |
+| `src/sim/field/index.ts` l.597 | the ring in the field's route | B |
+
+### A lord's shield (words only; L1's pick, the lead's mail of Dec 3, 2026, 5:07 AM MT)
+
+No field of the contract says "shielded". The reader's rule, which G's bar reads for the shield hatch and its text cue (ENEMIES-lords.md l.42): a lord is shielded when the fight's ring is locked, his body (`BossFight.enemyId`) is not `targetable`, and `BossFight.pose` is not 'dying'. STATED by L1: the rule held on every tick of all eight lords' fights by his measure. To undo: a field `BossFight.shielded?: true` in a later rev.

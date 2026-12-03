@@ -18,6 +18,9 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
+SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
+sys.path.insert(0, HERE)
+from solids import build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
 
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
 # (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
@@ -167,6 +170,10 @@ def build():
     trace = lambda n: {'original': 'assets-src/floor-la1/' + came[n], 'original_sha256': originals[came[n]]}
     # `from`: the pack's word for the tool's untouched file a frame was made from (it hashes the file itself).
     for f in frames: f['from'] = came[f['name']]
+    # The three solid props (solids.py): their frames carry their own ground pivot and `from`.
+    solid_files, solid_frames, solid_rows, solid_originals = build_solids(px_per_l, png_bytes)
+    files.update(solid_files); frames.extend(solid_frames); originals.update(solid_originals)
+    for f, row in zip(solid_frames, solid_rows): sizes[f['name']] = row['px']; came[f['name']] = f['from']
     part = {
         'part': 'floor-la1', 'pack': 'la1',
         'size': {'px': base.width, 'L': round(tile_l, 6),
@@ -185,6 +192,7 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
+    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': solid_rows}, indent=2) + '\n').encode()
     return out, meta
 
 def main():

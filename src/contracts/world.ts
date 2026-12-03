@@ -73,7 +73,8 @@ export interface WorldItem {
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
    * `<shape>.<class>` (`circle.Heavy`). warning: the shape. gem: its tier. coin: coin, pouch, purse. pickup:
    * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
-   * id of the data of the body that died (as enemy). ground, rider, arena, chest, shot, trace, number: ''.
+   * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
+   * to `LA8`), '' where no level stands behind it. rider, arena, chest, shot, trace, number: ''.
    */
   readonly look: string;
   /**
