@@ -2,6 +2,25 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## OWED O26: the hand-in, the whole runs on the landed main and on the trial's tip (Dec 3, 2026, 4:12 PM MT)
+
+It lands through the first weapons agent's sha: WEAPONS 13, code 504a0670 (C's word, 4:05 PM MT: my file
+tests/sim/weapons/fire_beat.test.ts taken unchanged in its f71c3732). The section below says what the file is.
+MEASURED: `git diff --stat origin/agent/weapons HEAD -- src tests` on my 5d5b670a against C's b015c8b6: empty.
+
+Whole runs, MEASURED by me, niced (nice -n 15), one at a time:
+- On 5d5b670a (my branch: main f7c9f80a, T33D landed, + C's f71c3732 + my file), 3:31 to 3:50 PM MT:
+  `npm test` exit 0, 657 files passed, 0 failed; 10,163 passed, 1 expected fail, 47 skipped, 14 todo.
+  `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist/ holds 3302 files).
+- On a scratch never pushed, 309aa87f, parents trial/t34 5e001e6f and my 5d5b670a (the lead's mail of 3:40 PM
+  MT), 3:51 to 4:10 PM MT: `npm test` exit 0, 708 files passed, 0 failed; 10,864 passed, 1 expected fail,
+  47 skipped, 13 todo. `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist/ holds 3338 files).
+  C's own whole run on trial/t34 5e001e6f + 504a0670 gave the same files and passed counts (STATED, its mail).
+
+The tsc errors named below (C's head on main 3717e06c) are gone on the landed main: tsc exits 0 on both trees.
+
+PICKS: none new. NOT DONE: nothing of this order. QUESTIONS: none.
+
 ## OWED O26 and O27: `weaponFired` and my six files; one test file (Dec 3, 2026, 3:11 PM MT)
 
 The lead's order of 2:51 PM MT (work/OWED.md rev 15, origin/agent/phase2-map 71372bdb, my section).
