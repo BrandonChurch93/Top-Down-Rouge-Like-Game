@@ -11,7 +11,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `struck`, `raised`, `staggers`, `called` |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers`, `called` |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
@@ -19,6 +19,107 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
 `caltrop|flick|cart|gore`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## STANDARD r1: the Warchief's standard is a body of the fight (Dec 3, 2026, 3:05 AM MT)
+
+Code rev cd02eaf (holds main d8ad8b5b); this file is the one thing the next commit adds. By the manager's
+ruling BUILD-21 (Dec 3, 2026, 2:27 AM MT), in the lead's mail of 2:30 AM MT.
+
+### What it holds
+
+- `src/sim/boss/role.ts`, "A boss's part": `addPart`, `isPart`, `partName`, `fadePart`, `PART_FORM`. A part is
+  a body of the boss's (owner 'boss', `ai.part` its name, `body` the boss's own catalogue id so the scene
+  finds a look, hpClass '', no contact, no reward), a target only while its role says so.
+- `src/sim/boss/warlord.ts`: the seam `standard(state, ctx, fight, body) -> { radiusL, full, takes } | null`
+  (asked every tick); `struck` now gets `(dealt, left)`. The role keeps the body (`tend`): made at the first
+  planting, at the pole's foot while planted (the bag's `banner`), in the Warlord's hands while held up, a
+  target while planted, standing, and `takes`. It reads the hits off the body's health (so it needs no call
+  of the frame to see one), restores a loss taken while it was no target, fills the bar when the standard
+  stands again after a topple, and fades the body at the Warlord's death (`died`).
+- `src/sim/boss/warlord-la1.ts`: the two sizes of the ruling (0.50 L, the three-tier standard 0.60 L), read
+  by name when the data holds `warchief.standard_radius_L` / `warchief.standard_radius_strong_L`; the bar is
+  `warchief.standard_topple_share` of the Warchief's health; once a loop.
+- `tests/sim/boss/warlord-la1.test.ts` (18 tests): the card's lines struck through the body, in both forms.
+- `tests/sim/boss/warlord-ride.ts` + `warlord-ride.test.ts`: the standard struck in a ridden fight (below).
+- `src/sim/boss/runner.ts`: (a) DV15 names `runner.burst_s` and `runner.helpers_at_s`: the burst and the
+  helpers play, their two todos are tests; (b) `unreachableMaxS` is null where a land's card names no such
+  setting (SIGNS A's finding: `runnerKit` threw for lands 2 and 3).
+
+### The ridden fight: what it is and what it is not
+
+No played fight of the Warchief's own level exists today, for two reasons, both MEASURED here:
+1. The frame (`src/sim/boss/index.ts`, main d8ad8b5b and origin/agent/boss 851aa70) calls no role: its
+   `warning` throws for a fight that is neither the Giant Swarmer's nor the Breaker's.
+2. The real enemies do not hold the bodies of LA1.6 or LA1.9: a ride of LA1.6 throws at its first spawn
+   (`The card "Back Kick, Plunderer" holds no s measure 0 in its field When`, src/sim/enemies/bodies.ts).
+
+So `warlord-ride.ts` rides LA1.1 (the bed's level) in the real loop with the real weapons, enemies, rider,
+field, director, cards and chests, and a boss module of the test's own in the frame's place: the earlier
+fight is not held; at the last fight's time the Warchief stands in the Breaker's place, in the form asked
+for, with the health of its own level (LA1.6 plain, LA1.9 stronger); the role's `move`; the way-out check
+by trying places; a hit on a part as the mapper's B15 words it. The knight's build is what the bed's rider
+gathered in LA1.1 from a first ride's start (no permanent rank). Where the frame will differ, the facts will.
+
+Two short rides (the knight rides at the standard from the level's first tick, 40 s of fight at the most)
+run with every `npm test`. The measures run with `WARCHIEF_RIDES=1 npx vitest run
+tests/sim/boss/warlord-ride.test.ts` (about a minute a ride, 180 s of fight at the most, seed 20261202).
+
+### OWED for the manager (MEASURED, 2:56 to 3:04 AM MT, the rides above; every line of the run is below)
+
+- Time from the planting to the topple, and the hits that reached the standard. Plain form: no rider toppled
+  it. The kiter: 31 hits in 180 s of fight (the cap), 69.1% of the bar gone. The two away riders: 1 hit,
+  3.4%, the knight fell after 167 s. The kiter who rides at the standard: 77 hits, 65.1%, the knight fell
+  after 10.7 s. Stronger form: the kiter 12 hits, 20.6%, fell after 58 s; the away riders 1 hit, 2.4%, fell
+  after 43 s; the kiter who rides at the standard toppled it once, 30.18 s after it first was a target,
+  with 149 hits, then fell 13 s later with 34 hits (36.4%) on the second bar.
+- Whether any weapon reaches the standard apart from the Warchief while the Warchief stands on the
+  standard's own point: yes. On every tick the standard was a target the Warchief's circle (0.8 L) covered
+  the pole's foot (the Warchief plants where it stands and stays there: `warlord.keep_L` has no name yet,
+  so it does not hang back). Every hit on the standard was dealt in that state. Of the kiter's 31 hits in
+  the plain form (longbow 15, greatsword 12, blight_curse 4) none came with a hit of the same weapon on the
+  Warchief that tick: an aimed weapon takes the one or the other. The swing of the greatsword of the rider
+  at the standard mostly took both (47 hits on the standard, 11 of them alone).
+- The two away riders give the same ride: the Warchief does not move, so "straight" and "far" steer alike.
+
+```
+RIDE (short) plain, at the standard, seed 20261202: the knight fell after 19.08 s of fight; the Warchief at 97.7% (186 hits on it, 0 rises); carried greatsword 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 19.07 s, 115 hits, 31.5% of the bar]; hits on the standard 115 {greatsword 81, 8 of them with no hit of it on the Warchief that tick; mutation_steel 34, 34 of them with no hit of it on the Warchief that tick}; the standard a target for 15.08 s, the Warchief on its point for 15.08 s of them; hits on the standard while the Warchief stood on its point 115, 42 of them with no hit of that weapon on the Warchief that tick
+RIDE (short) strong, at the standard, seed 20261202: the knight fell after 37.25 s of fight; the Warchief at 97.8% (276 hits on it, 0 rises); carried greatsword 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 37.23 s, 130 hits, 25.2% of the bar]; hits on the standard 130 {greatsword 88, 13 of them with no hit of it on the Warchief that tick; mutation_steel 42, 25 of them with no hit of it on the Warchief that tick}; the standard a target for 21.25 s, the Warchief on its point for 21.25 s of them; hits on the standard while the Warchief stood on its point 130, 38 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, the kiter (EveryTickRider), seed 20261202: the cap of the ride after 180.00 s of fight; the Warchief at 92.1% (46 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 179.98 s, 31 hits, 69.1% of the bar]; hits on the standard 31 {longbow 15, 15 of them with no hit of it on the Warchief that tick; blight_curse 4, 4 of them with no hit of it on the Warchief that tick; greatsword 12, 12 of them with no hit of it on the Warchief that tick}; the standard a target for 143.40 s, the Warchief on its point for 143.40 s of them; hits on the standard while the Warchief stood on its point 31, 31 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, away, far (AwayRider), seed 20261202: the knight fell after 167.05 s of fight; the Warchief at 99.8% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 167.03 s, 1 hits, 3.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 132.65 s, the Warchief on its point for 132.65 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, away, straight (AwayRider), seed 20261202: the knight fell after 167.05 s of fight; the Warchief at 99.8% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 167.03 s, 1 hits, 3.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 132.65 s, the Warchief on its point for 132.65 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE plain, the kiter, at the standard while it is a target, seed 20261202: the knight fell after 10.72 s of fight; the Warchief at 94.4% (116 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.5 L the standard, 0.8 L the Warchief; bars [not toppled in 10.70 s, 77 hits, 65.1% of the bar]; hits on the standard 77 {longbow 8, 6 of them with no hit of it on the Warchief that tick; greatsword 47, 11 of them with no hit of it on the Warchief that tick; blight_curse 8, 8 of them with no hit of it on the Warchief that tick; mutation_steel 14, 14 of them with no hit of it on the Warchief that tick}; the standard a target for 8.62 s, the Warchief on its point for 8.62 s of them; hits on the standard while the Warchief stood on its point 77, 39 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, the kiter (EveryTickRider), seed 20261202: the knight fell after 58.27 s of fight; the Warchief at 95.1% (49 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 58.25 s, 12 hits, 20.6% of the bar]; hits on the standard 12 {longbow 6, 5 of them with no hit of it on the Warchief that tick; blight_curse 6, 6 of them with no hit of it on the Warchief that tick}; the standard a target for 31.20 s, the Warchief on its point for 31.20 s of them; hits on the standard while the Warchief stood on its point 12, 11 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, away, far (AwayRider), seed 20261202: the knight fell after 42.95 s of fight; the Warchief at 99.9% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 42.93 s, 1 hits, 2.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 22.20 s, the Warchief on its point for 22.20 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, away, straight (AwayRider), seed 20261202: the knight fell after 42.95 s of fight; the Warchief at 99.9% (1 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [not toppled in 42.93 s, 1 hits, 2.4% of the bar]; hits on the standard 1 {longbow 1, 1 of them with no hit of it on the Warchief that tick}; the standard a target for 22.20 s, the Warchief on its point for 22.20 s of them; hits on the standard while the Warchief stood on its point 1, 1 of them with no hit of that weapon on the Warchief that tick
+RIDE strong, the kiter, at the standard while it is a target, seed 20261202: the knight fell after 47.37 s of fight; the Warchief at 88.0% (375 hits on it, 0 rises); carried greatsword 1 + blight_curse 2 + longbow 1; circles 0.6 L the standard, 0.8 L the Warchief; bars [toppled after 30.18 s, 149 hits; not toppled in 13.15 s, 34 hits, 36.4% of the bar]; hits on the standard 183 {longbow 23, 16 of them with no hit of it on the Warchief that tick; greatsword 104, 9 of them with no hit of it on the Warchief that tick; blight_curse 35, 35 of them with no hit of it on the Warchief that tick; mutation_steel 21, 11 of them with no hit of it on the Warchief that tick}; the standard a target for 22.42 s, the Warchief on its point for 22.42 s of them; hits on the standard while the Warchief stood on its point 183, 71 of them with no hit of that weapon on the Warchief that tick
+```
+
+### PICKS (4 new; each marked in the code)
+
+1. `warlord-la1.ts`, `STANDARD_RADIUS_L` 0.50 L (the manager's ruling BUILD-21; LA1 l.148).
+2. `warlord-la1.ts`, `STANDARD_RADIUS_STRONG_L` 0.60 L (the manager's ruling BUILD-21; LA1 l.153).
+3. `role.ts`, `PART_FORM` = 'event' until CONTRACT 3's 'part' (the mapper's B15): 'boss' and 'giant' are
+   solid to the mount and counted by health steps, 'helper' counts in the caps, 'elite' takes the elite's
+   push. As 'event' with hpClass '' the aim counts it an ordinary foe (Nearest, Strongest and Densest take
+   it; Smite does not act on it) and the mount rides through it.
+4. `runner.ts`, `unreachableMaxS` null where a land's card names no setting (LA2 l.172, LA3 l.173).
+Standing from before: `warlord-la1.ts`, once a loop: the standard that fell in this loop is no target until
+the next (LA1 l.149).
+
+### WAITS
+
+- The frame (J, t22): to call a role at all; for a part, `damage` lowers its health, emits enemyHit, never
+  calls enemies.kill, and calls `role.hit`; `role.died` at the death. Today's frame, were a part hit through
+  it, would kill the body at health 0 (one kill counted, one kill effect); the role survives that (the
+  standard has toppled all the same and a new body is made when it stands again; tested).
+- CONTRACT 3: the form 'part' (the scene draws no bar for the form 'event').
+- The data: the two names of the sizes; `warlord.keep_L`.
+
+### MEASURED (cd02eaf, 2:56 to 3:05 AM MT)
+
+`npm test`: 231 files passed, 3,214 passed, 0 failed, 41 skipped, 7 todo, exit 0 (the 8 measures of
+warlord-ride.test.ts are among the skipped). `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+`npm run mathcheck`: same bits. `npx vitest run tests/sim/boss`: 23 files, 335 passed, 10 skipped, 7 todo.
 
 ## BEATS r1: the seams SIGNS A and SIGNS B asked, on main d3960359 (Dec 3, 2026, 2:21 AM MT)
 
