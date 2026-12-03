@@ -2,6 +2,15 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## The kit through the door on WORLD 7 c53cf967
+
+Written Dec 3, 2026, 10:22 AM MT. The lead's standing order: when Q1 mails its WORLD rev, one still wide and one upright phone at the game's size on its tree. No take, nothing generated.
+
+- HOW: a thrown-away worktree of `agent/world-sheets` c53cf967 with Q1's committed `public/assets/ui/` (MEASURED: its register holds 74 parts and 1 font; 68 files under `public/assets/ui/kit/`), this branch's `tests/world/kit/stills.mjs` copied over it for `<screen>/<moment>`, `node tests/world/kit/stills.mjs level_up/hand_standard hud/hud_wave`. MEASURED: build exit 0; the kit's 68 files answered in each of the four windows; 8 stills.
+- THE TWO KEPT: `assets-src/ui-kit/proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967 - 1920x1080.png`, `assets-src/ui-kit/proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967, upright phone - 1179x2556.png` (Level up, `hand_standard`).
+- SEEN, the kit's: every part the screen asks is drawn from its picture, no plate of a missing piece in either window: the banner with its seal and laurel, the count's pill, the slot rail and its pips, the three cards with their tags and element chips, the four buttons and their key caps, the HUD's level plate, health bar, coin and skull plates, the timer's stars, the Pause button under the dim.
+- SEEN, not the kit's: the item wells of the cards and the evolve chips are empty brown squares (no item picture is asked of the kit; the items' package); wide, two of the world's damage numbers (\"164\", \"96\") show dim through the screen's shade above and under the slot rail; upright phone, the health bar's \"79 / 100\" runs to the plate's end chevron, and the last row of the second card (\"Evolves with Gilded Spurs\") sits on the card's lower border. These are of the layouts and the painter (G, G3), named here, not touched.
+
 ## KIT 6 rev 3: the thirty parts left of the sixty
 
 Written Dec 3, 2026, 10:01 AM MT. No take, nothing generated. One sha for the thirty, where the lead's yes of 9:15 AM MT was to batches: MY PICK, since a whole run of this hour takes more than half an hour beside the others' runs and one fits before the list of t32 closes, two do not. Two sheets, one for the twenty and one for the ten.

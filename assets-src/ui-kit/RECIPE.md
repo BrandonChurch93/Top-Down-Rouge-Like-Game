@@ -490,3 +490,7 @@ THE SHEETS, made by `python3 assets-src/ui-kit/proof_cuts.py "<what>" 1c ...` (t
 THE CONTRAST SCRIPT (`pipeline/art/ui_kit.contrast.mjs`): the faces of a build are read once (rev 2a, Q1's finding); a plate marked `turned` is read between its top and bottom caps.
 
 MEASURED after (`node pipeline/art/ui_kit.mjs --take`, then `--check`): 181 parts on 167 pictures, 6 by code, 1 lacking, 171 files, 23,012,752 bytes (rev 2: 151 on 138, 6 by code, 1 lacking, 142 files, 16,924,779).
+
+## The kit through the door on WORLD 7 (the lead's standing order)
+
+Written Dec 3, 2026, 10:22 AM MT. No take, nothing generated. A thrown-away worktree of `agent/world-sheets` c53cf967 (Q1's WORLD 7, which holds KIT 5, KIT WELLS and KIT 6 rev 1 87d038f1) with Q1's own committed `public/assets/ui/`, nothing of this branch written into it but `tests/world/kit/stills.mjs` of this branch (for `<screen>/<moment>`): `rm -rf dist; node tests/world/kit/stills.mjs level_up/hand_standard hud/hud_wave`. MEASURED: the build exit 0; in each of the four windows \"the kit's 68 files answered\"; 8 stills made. Kept, the page's own canvas at the game's size, byte copies of the stills, no content credentials (MEASURED: a PNG with no `caBX` chunk; drawn by the page): `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967 - 1920x1080.png` and `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967, upright phone - 1179x2556.png`.
