@@ -21,6 +21,15 @@ export type Intent =
 
 export interface ControlLike { id: string; enabled: boolean; aside?: boolean }
 
+/**
+ * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
+ * and `reach`, src/ui/compose.ts), or null where nothing moves: the control stands whole, or is in no list.
+ * LEAD-RULINGS.md LR363: a list longer than its box scrolls; the keys and the pad have no wheel, so the focus moves it.
+ */
+export function listsFor(on: { list?: string; reach?: number } | undefined, at: Readonly<Record<string, number>>): Record<string, number> | null {
+  return on?.list === undefined || on.reach === undefined ? null : { ...at, [on.list]: on.reach };
+}
+
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
   private id: string | null = null;

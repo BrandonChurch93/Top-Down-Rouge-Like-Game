@@ -3,7 +3,7 @@
 // of a control the composed screen holds; every value is one of the plan's table (src/ui/settings-rows.ts).
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
-import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { Focus, listsFor, takeIntent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
 import { createStore } from '../../src/app/store';
 import { lessControl, moreControl, settingControl, SHAKE } from '../../src/ui/binders/settings';
@@ -146,8 +146,11 @@ describe('a press on a row of the Settings sets its value', () => {
     for (const scale of textScales().slice(1)) {
       expect(core.act(moreControl('text_size_pct'))).toBe('screen');
       expect(core.store.textSizePct()).toBe(pctOf(scale));
-      // The row is laid from the file of that size (a larger size may scroll it out of the list's sight, where it takes no press).
-      expect(composed(core).controls.map((c) => c.id)).toContain(lessControl('text_size_pct'));
+      // The row is laid from the file of that size and is live there: a larger size may put it under the list's
+      // window, where it waits for the list to be moved to it (`unseen`, with the `reach` the page moves the list to).
+      const less = composed(core).controls.find((c) => c.id === lessControl('text_size_pct'))!;
+      expect(less.enabled, `${pctOf(scale)}%: the row is live`).toBe(true);
+      if (less.unseen) expect(composed(core).scrolls.find((sc) => sc.name === less.list)!.over, `${pctOf(scale)}%: its list can move so far`).toBeGreaterThanOrEqual(less.reach!);
     }
   });
 
@@ -176,6 +179,36 @@ describe('a press on a row of the Settings sets its value', () => {
 });
 
 describe('the keys on the Settings (GAME-PLAN-settings.md l.297)', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: Down comes to every live row of the group that holds the Text size, at each size, and the list moved for the focus shows the row whole`, () => {
+      const core = toSettings(window);
+      let waited = 0;
+      for (const scale of textScales()) {
+        core.store.setSetting('text_size_pct', pctOf(scale));
+        expect(show(core, moreControl('text_size_pct')) || show(core, lessControl('text_size_pct'))).toBe(true);
+        const focus = new Focus();
+        let lists: Record<string, number> = {};
+        const live = composed(core).controls.filter((c) => c.enabled && c.id !== 'pause');
+        const seen = new Set<string>();
+        for (const _ of live) {
+          const on = focus.on(core.screen(), composed(core, lists).controls)!;
+          const before = composed(core, lists).controls.find((c) => c.id === on)!;
+          if (before.unseen) waited += 1;
+          lists = listsFor(before, lists) ?? lists;
+          const shown = composed(core, lists).controls.find((c) => c.id === on)!;
+          expect(shown.enabled && !shown.unseen, `${pctOf(scale)}%: ${on} is in sight once the list is moved for it`).toBe(true);
+          expect(shown.reach, `${pctOf(scale)}%: ${on} stands whole`).toBeUndefined();
+          seen.add(on);
+          expect(focus.move(core.screen(), composed(core, lists).controls, 1)).toBe(true);
+        }
+        // The focus went round every live control, those under the window too.
+        expect([...seen].sort()).toEqual(live.map((c) => c.id).sort());
+      }
+      core.store.setSetting('text_size_pct', pctOf(textScales()[0]!));
+      // The count is printed, not asserted: which windows' lists are longer than their boxes is the layouts' matter.
+      console.log(`settings-rows: ${window}: ${waited} rows waited out of sight and were brought in by the focus`);
+    });
+  }
   it('Left and Right step a slider in focus by one step of its row; Up and Down move the focus', () => {
     const core = toSettings(WINDOWS[0]!);
     const music = range('audio_music_pct'), id = settingControl('audio_music_pct');
