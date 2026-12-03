@@ -136,6 +136,9 @@ export const sapper: Hand = {
       k.st = 'strike';
       k.hz = -1;
       blastBodies(state, host, e.pos, e, e.id, zones);
+      // The land rules of the list: a live blast's centre and the bearing the fuse was lit on (never a Dead
+      // Fuse: that is `died` below), before the body leaves, so that the place it holds may pass on.
+      host.ended?.(e, { at: { x: e.pos.x, y: e.pos.y }, dir: { x: k.fx, y: k.fy }, card: heading, blocked: false });
       host.perish(e);
       return 'busy';
     }

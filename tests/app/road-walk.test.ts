@@ -1,7 +1,8 @@
 // The whole road of the menus, walked (game-plan/SCREENS-menus.md l.569, "Parent and Back"): from the Title of a
 // returning player, every live control of every screen the road reaches is pressed, each from the screen as
 // it first stood. A press must lead to a screen that composes in this window (its moment has a layout), and
-// Back from a screen newly opened returns to its opener. What the walk reached is printed, not typed.
+// Back from a screen newly opened returns to its opener; a prompt answered returns to its own opener and is no
+// screen's opener. What the walk reached is printed, not typed.
 import { describe, expect, it } from 'vitest';
 import { BACK } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -44,6 +45,8 @@ describe('the road of the menus, walked whole', () => {
       const queue = [...paths.keys()];
       /** The screen each place was opened from. */
       const openers = new Map<string, string>();
+      /** The place each place was opened from. */
+      const parents = new Map<string, string>();
       const faults: string[] = [];
       const rides: string[] = [];
       let presses = 0;
@@ -63,12 +66,21 @@ describe('the road of the menus, walked whole', () => {
           if (paths.has(now)) continue;
           paths.set(now, [...path, id]);
           queue.push(now);
-          // A screen newly opened (another screen than its opener, and no step back) returns to its opener by Back.
-          // The tabs of the Codex are siblings (l.586): Back from a tab returns where the tab before it would.
+          // Where the press led, by the road: the same screen or a sibling tab of the Codex (l.586) keeps the
+          // opener of the place pressed; a return to that opener (a prompt answered, a step back) takes the
+          // opener's own opener, so a prompt is no screen's opener; any other screen is newly opened from here.
           const [from] = place.split('/');
-          const opener = TABS.includes(from!) && TABS.includes(core.screen().id) ? openers.get(place)! : from!;
-          openers.set(now, opener);
-          if (id !== BACK && core.screen().id !== from && core.screen().id in ROADS && core.screen().id !== 'title') {
+          const to = core.screen().id;
+          const above = parents.get(place);
+          const [opener, parent] = to === from || (TABS.includes(from!) && TABS.includes(to))
+            ? [openers.get(place), above]
+            : to === openers.get(place)
+              ? [above === undefined ? undefined : openers.get(above), above === undefined ? undefined : parents.get(above)]
+              : [from!, place];
+          if (opener !== undefined) openers.set(now, opener);
+          if (parent !== undefined) parents.set(now, parent);
+          // A screen reached by a press other than Back, and not the one pressed from, returns to its opener by Back.
+          if (id !== BACK && to !== from && to in ROADS && to !== 'title' && opener !== undefined) {
             const back = reach([...path, id]);
             if (back.act(BACK) === 'none' || back.screen().id !== opener) faults.push(`${now}: Back gives ${at(back)}, not its opener ${opener}`);
           }

@@ -888,14 +888,14 @@ export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from 
  * `owner: 'boss'`, `targetable` while its role says so, never hurts by touch, never blocks riding, pays no
  * reward and has no place in any cap. Its bar is its `hp` over its `maxHp`, which its role writes. The
  * frame's `boss.damage` lowers its health by the hit and never removes it; its role reads what it lost.
- * PICK (the contract of today names no form of a part: `EnemyForm` gains the word `'part'` with CONTRACT 3,
- * B15, "Until the cut J2's role knows its part as a boss-owned body whose id is not `fight.enemyId`"): until
- * the cut a part carries the form `'event'` and no health class. Of the forms of today it is the one no rule
- * reads for a body of the boss's: `'boss'` and `'giant'` stand solid against the mount (the rider's standOf)
- * and count kill effects by steps of their health (the weapons' `stepped`), `'helper'` is counted in every
- * helper cap, `'elite'` takes an elite's push share. With no health class the mount rides through it.
+ * Its form is the contract's word `'part'` (CONTRACT 3, B15; src/sim/contract/types.ts, EnemyForm: "a boss's
+ * part that is a target and is neither the boss nor a helper ... A reader that sorts by form treats a part as
+ * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body
+ * and a big one, as they read its boss (src/sim/weapons/frame.ts: no push moves it, Smite and the steps of
+ * its health are the boss's). It carries no health class and no form the mount stands against (the rider's
+ * standOf): the mount rides through it. It is no `'helper'`: it is counted in no helper cap.
  */
-export const PART_FORM: EnemyForm = 'event';
+export const PART_FORM: EnemyForm = 'part';
 
 /** The word a part carries in its `ai` bag under `part`: which part of its boss it is ("standard"). */
 export function partName(e: Enemy): string | null {
