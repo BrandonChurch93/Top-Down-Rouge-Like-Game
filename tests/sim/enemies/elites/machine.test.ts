@@ -177,6 +177,29 @@ describe('the elites\' hand', () => {
     expect(seen.stages['recover']).toBe(bed.cards[at]!.recovery);
   });
 
+  it('a root in a rush halts the body where it stands, clears the lane and ends the card into its recovery (l.20)', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const n = num(heading);
+    const bed = makeEliteBed('Alpha Dire Wolf');
+    bed.rider(n('range_L'), 0);
+    const at = start(bed, heading);
+    const card = bed.cards[at]!;
+    // Into the first lunge by half its strike, then the root.
+    const into = Math.floor(card.acts[0]!.strike / 2);
+    bed.step(card.acts[0]!.tell + into);
+    expect(bed.keys().st).toBe('strike');
+    const stood = bed.e.pos.x;
+    expect(stood).toBeGreaterThan(0);
+    expect(stood).toBeLessThan(n('reach_L'));
+    bed.e.status['rootUntil'] = bed.state.clock.tick + card.recovery;
+    const rooted = bed.state.clock.tick + 1;
+    const seen = runOut(bed, at, () => expect(bed.hazards().length).toBe(0));
+    expect(bed.e.pos.x).toBe(stood);
+    // One lunge only, and the whole recovery from the tick the root was met.
+    expect(seen.laid.map((l) => l.form)).toEqual(['rush']);
+    expect(seen.end).toBe(rooted + card.recovery);
+  });
+
   it('a linked lunge whose new lane is not clear is not begun: the chain ends early into the full recovery (l.108)', () => {
     const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
     const n = num(heading);

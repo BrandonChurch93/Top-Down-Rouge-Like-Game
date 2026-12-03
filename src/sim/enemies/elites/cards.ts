@@ -344,7 +344,7 @@ function build(ticks: Ticks): Card[] {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line: 106, form: 'rush', forms: 'rush x3, linked', rest: ticks(n('pivot_s')),
-      waits: ['the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3', 'the EscapeGap and clear-lane checks before each lunge (l.108)', 'the Level 6 fourth lunge (l.115)'],
+      waits: ['the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3', 'the EscapeGap check before each lunge (l.108)', 'the Level 6 fourth lunge (l.115)'],
       acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s')],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),

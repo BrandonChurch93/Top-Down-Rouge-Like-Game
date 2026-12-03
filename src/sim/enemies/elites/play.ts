@@ -8,7 +8,7 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { hypot } from '../../../core/math';
 import { catalogue } from '../../../data/index';
-import { addHazard, enemyById } from '../../contract/index';
+import { addHazard, enemyById, sharedStatus } from '../../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
 import type { CardKeys, GuardPose, Hand, HandSays, Host } from '../frame';
 import { births, cardsOfElite } from './cards';
@@ -417,7 +417,16 @@ export const elites: Hand = {
       }
       if (bag.st === 'strike') {
         const now = cards[bag.card]!.acts[bag.act]!;
-        if (now.rush > 0 && bag.halt === 0 && bag.lock) {
+        if (now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)) {
+          // "Rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends
+          // into Recovery" (l.20): the card's whole recovery from this tick, and no linked act after it.
+          for (const rec of bag.hz) {
+            const h = hazardOf(state, rec.id);
+            if (h && h.own['form'] === 'rush') h.phase = 'spent';
+          }
+          k.hz = -1;
+          recover(e, host, bag, cards[bag.card]!, tick);
+        } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
           // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
           const step = now.rush / now.strike;
           const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
