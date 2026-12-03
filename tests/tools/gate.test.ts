@@ -404,6 +404,84 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     expect(read.text).toContain('not asked by this gate: another-pair');
   });
 
+  describe('the page\'s answers that the rider never gave (answers.never of each route)', () => {
+    const answersOf = (never: number, kinds: Record<string, number> = {}) => ({ given: 4, asGiven: 4, neverGiven: kinds, never, chestSkips: 0, notTaken: [], notGiven: [], focus: 'read', focusApart: 0 });
+    const measured = () => {
+      const m: ReturnType<typeof good> & { neverFails?: boolean } = good();
+      for (const p of m.record!.pairs) for (const r of p.routes) r.answers = answersOf(0);
+      return m;
+    };
+
+    it('reads the count of a route, and null where the record does not measure it', () => {
+      expect(gate.neverOf({ answers: answersOf(0) })).toBe(0);
+      expect(gate.neverOf({ answers: answersOf(3) })).toBe(3);
+      expect(gate.neverOf({ answers: null })).toBeNull();
+      expect(gate.neverOf({})).toBeNull();
+      expect(gate.neverOf({ answers: { never: 'none' } })).toBeNull();
+    });
+
+    it('fails nothing before the phase the lead named, and fails from it on', () => {
+      expect(gate.neverFailsIn('0')).toBe(false);
+      expect(gate.neverFailsIn('1')).toBe(false);
+      expect(gate.neverFailsIn(String(gate.NEVER_FAILS_FROM_PHASE))).toBe(true);
+      expect(gate.neverFailsIn(String(gate.NEVER_FAILS_FROM_PHASE + 1))).toBe(true);
+    });
+
+    it('says the count in the line of a phase where it fails nothing: 0, above 0, and not measured', () => {
+      const zero = gate.readPlay(measured());
+      expect(zero.state).toBe('PASS');
+      expect(zero.text).toContain(`(answers.never): 0 on ${expected.length} routes; the count fails the play proof from Phase ${gate.NEVER_FAILS_FROM_PHASE}`);
+
+      const above = measured();
+      above.record!.pairs[2].routes[0].answers = answersOf(3, { pick: 2, confirm: 1, cancel: 0 });
+      const said = gate.readPlay(above);
+      expect(said.state).toBe('PASS');
+      expect(said.text).toContain(`(answers.never): 3 on ${expected.length} routes: ${expected[2]} first-time 3 (pick 2, confirm 1) (no failed check in this phase)`);
+
+      // A record of the tool before the field: not measured, and never read as 0.
+      const old = gate.readPlay(good());
+      expect(old.state).toBe('PASS');
+      expect(old.text).toContain('(answers.never): not measured (no route of the record holds the count) (no failed check in this phase)');
+      expect(old.text).not.toContain('(answers.never): 0');
+    });
+
+    it('from that phase: passes on 0 everywhere, fails on a count above 0 by pair, route and kind', () => {
+      const zero = measured();
+      zero.neverFails = true;
+      const pass = gate.readPlay(zero);
+      expect(pass.state).toBe('PASS');
+      expect(pass.text).toContain(`(answers.never): 0 on ${expected.length} routes`);
+      expect(pass.text).not.toContain('from Phase');
+
+      const above = measured();
+      above.neverFails = true;
+      above.record!.pairs[2].routes[0].answers = answersOf(1, { hold: 1 });
+      const fail = gate.readPlay(above);
+      expect(fail.state).toBe('FAIL');
+      expect(fail.text).toContain(`${expected.length - 1} of ${expected.length} pairs passed`);
+      expect(fail.text).toContain(`the pair ${expected[2]}: on first-time the page took 1 answer of an open reward that the rider never gave (hold 1)`);
+    });
+
+    it('from that phase: a count that is not measured reads NOT GREEN with the command, never 0', () => {
+      const old: ReturnType<typeof good> & { neverFails?: boolean } = good();
+      old.neverFails = true;
+      const read = gate.readPlay(old);
+      expect(read.state).toBe('NOT GREEN');
+      expect(read.text).toContain(`not measured on ${expected.length} routes, so it is not proven to be 0. Run: ${gate.PLAY_COMMAND}`);
+
+      const one = measured();
+      one.neverFails = true;
+      one.record!.pairs[0].routes[0].answers = null;
+      const part = gate.readPlay(one);
+      expect(part.state).toBe('NOT GREEN');
+      expect(part.text).toContain(`0 on ${expected.length - 1} routes; not measured on 1: ${expected[0]} first-time`);
+
+      // A fault outweighs it: a count above 0 beside a route not measured reads FAIL.
+      one.record!.pairs[1].routes[0].answers = answersOf(2);
+      expect(gate.readPlay(one).state).toBe('FAIL');
+    });
+  });
+
   it('finds the folder a list of stills lies in', () => {
     expect(gate.commonFolder(['a/b/c.png', 'a/b/d/e.png', 'a/b/f.png'])).toBe('a/b/');
     expect(gate.commonFolder(['a/b/c.png'])).toBe('a/b/');

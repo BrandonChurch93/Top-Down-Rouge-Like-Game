@@ -316,8 +316,7 @@ class Loop implements Sim {
     // reward that opens on that tick does not move the fight's time.
     clock.tick += 1;
     clock.sinceCheckpoint += 1;
-    // Revision 1 of the contract: state.departed holds the bodies that left on the last tick and on this one.
-    if (state.departed.length > 0 && state.departed[0]!.tick < clock.tick - 1) state.departed = state.departed.filter((d) => d.tick >= clock.tick - 1);
+    this.pruneDeparted();
     const waveRuns = clock.held === 'none' && due.bossWarning === null;
     if (waveRuns) clock.wave += 1;
 
@@ -374,6 +373,13 @@ class Loop implements Sim {
     if (clock.sinceCheckpoint >= plan.checkpoint) ctx.checkpoint('livePlay');
   }
 
+  /** Revision 1 of the contract: state.departed holds the bodies that left on the last tick and on this one. */
+  private pruneDeparted(): void {
+    const state = this.state;
+    const from = state.clock.tick - 1;
+    if (state.departed.length > 0 && state.departed[0]!.tick < from) state.departed = state.departed.filter((d) => d.tick >= from);
+  }
+
   /**
    * A tick of the fly-in after Clear (exact-rules F4): the clock, the rider's camera and the settlement,
    * nothing else. The camera's step (RiderModule.settleCamera, the lead's ruling of Dec 2, 2026, 9:11 PM MT)
@@ -384,6 +390,10 @@ class Loop implements Sim {
    */
   private settleTick(): void {
     this.state.clock.tick += 1;
+    // The clock moves here as in a world tick, so the list of the departed is kept to its two ticks here too
+    // (found by the bed's first ride that cleared, Dec 3, 2026: the bodies that left on the tick of Clear
+    // stood in the list through the whole fly-in).
+    this.pruneDeparted();
     this.modules.rider.settleCamera?.(this.state, this.ctx);
     this.modules.field.settle(this.state, this.ctx);
   }

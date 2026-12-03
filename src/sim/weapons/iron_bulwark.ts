@@ -62,7 +62,8 @@ function tick(f: Fire): void {
     for (const e of foes(f.state)) {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;
       w.hit.push(e.id);
-      const result = hit(f, e, damage);
+      // For a guard: a burst, an area hit; the wave's centre is the knight's place.
+      const result = hit(f, e, damage, { from: at, area: true });
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.575, "Evolved Bleed: 1 stack per wave hit"): the row names no Bleed time
       // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262).
