@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE CURE MERGED, AND THE STILLS OF THE FIVE PAIRS (Dec 3, 2026, 8:54 AM MT)
+
+Merge 27342707 of origin/agent/screens 83242668 (G's RESULTS 1: the seal's 24 files carried again from G2's
+mended source). MANIFEST.json moved by the merge only (G's). No file of mine changed by it.
+
+- MEASURED (8:46-8:48 AM MT, this machine, on 27342707; STATED to the lead's log): quick list 108 files
+  passed, 0 failed; 1,322 tests: 1,320 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build`
+  exit 0, dist 2,810 files, 70,178,926 bytes. hostcheck PASS.
+- STILLS (MEASURED 8:48-8:50 AM MT): `CLIP_OUT=out/work/stills/screens-3/pairs node tests/ui/stills/clip3.mjs
+  codex_bestiary/<moment> ...` for the five moments: 10 made (computer 1920x1080, iPad 2048x1536), 10 "not
+  opened" on the two phones (no file there, as meant). out/work/ is not committed. For a fresh eye's
+  comparison the lists' own land_page, land_filter_selected, entry and elite_entry were drawn the same way
+  (out/work/stills/screens-3/pairs_own/, 16 stills).
+- LOOKED AT by me: land_page_entry_not_approved at the computer (Blackwood Weald, Dire Wolf beside) and
+  land_filter_selected_elite_entry_not_approved at the iPad (Borderland Keep, Ironclad Captain beside). The
+  pair holds together: the land's chip lit, the land's head and rule on the left, the body's page on the
+  right, the count telling the page's met. The faults a fresh eye would name, each ALSO on the lists' own
+  page of that kind drawn beside (none is the pair's own):
+  1. Every well is empty: the land's painting, the body's picture, the tiles (no art file in this build).
+  2. The row of tiles cut by the panel's foot: a met tile is drawn small and whole inside the cut strip, not
+     cut. src/ui/compose.ts `cut` shrinks the rect of a face to the part in sight, and a kit piece scaled
+     whole is then drawn into that strip (G's file; one line mailed: keep the rect, hand `clip`; paint.ts's
+     `Cut` already masks a piece that carries one).
+  3. The chosen tile (well.art.chosen) is a dark plate like a locked one, with no gold rim. Cause UNKNOWN,
+     not looked into.
+  4. The last chip of the lands' row is an empty plate at the window's edge (the row's reveal: carried).
+  5. iPad: the second line of IRONCLAD CAPTAIN sits on the rule with the diamond. Computer: DIRE WOLF, one
+     line, leaves a line's room empty over that rule.
+  6. The body's lore is cut in the middle of a line at the pane's foot (computer).
+  7. "SLAIN -": no number (the file as composed, opened with no save).
+
 ## BESTIARY: A LAND'S PAGE WITH ANY BODY OF IT BESIDE (five pairs, not approved) (Dec 3, 2026, 8:43 AM MT)
 
 The lead's ruling of 8:22 and 8:30 AM MT (HIS RULING, not a pick): for a land's page and a kind of body's page
