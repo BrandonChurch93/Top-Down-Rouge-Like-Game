@@ -28,8 +28,11 @@ export interface LevelScene {
    * `pxPerPt` is the device pixels of one point of the screen (the window's device pixel ratio: 1 on the plan's computer,
    * 2 on its iPad, 3 on its phones), so a floor the plan gives in points (`danger_border_min_pt`) holds on every device.
    * Absent is 1.
+   * `fieldNumbersPt` is the height of a number in the field in points of the screen, for a big hit and for the others;
+   * the app reads the two from the data for the window's family and hands them here (the lead's ruling of
+   * Dec 2, 2026, 11:04 PM MT: no new word in the rules' contract). Absent: the scene's own two sizes.
    */
-  resize(widthPx: number, heightPx: number, pxPerPt?: number): void;
+  resize(widthPx: number, heightPx: number, pxPerPt?: number, fieldNumbersPt?: { big: number; plain: number }): void;
   /** After each tick of the rules, with the events of that tick. Draws nothing. */
   tick(state: State, events: readonly SimEvent[]): void;
   /**
