@@ -1,0 +1,128 @@
+// The spray at the end of a big body's death: several spurts of the regular size, one after another, mirrored
+// with the body's facing, grit with blood off, and nothing read but the item.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { bigDeathSpray as joined, packedUpToL, paintedForL } from '../../../src/world/effects/index';
+import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
+import { BIG, LOOK, PART, bigDeathSpray } from '../../../src/world/effects/steel';
+
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean };
+function sink(): { laid: Laid[]; sink: WorldSink } {
+  const laid: Laid[] = [];
+  return {
+    laid,
+    sink: {
+      now: 0,
+      add: () => { throw new Error('an effect lays no stand-in shape'); },
+      picture: (frame, x, y, sx, sy, rot, _tint, alpha, _ax, _ay, add) => { laid.push({ frame: frame.slice(PART.length + 1), x, y, sx, sy, rot, alpha, add: add === true }); },
+    },
+  };
+}
+const every: FrameBook = () => ({ wL: 1, hL: 1, ax: 0.5, ay: 0.5 });
+const unit = paintedForL();
+const on = (): EffectSettings => ({ blood: true, brightness: 1 });
+const off = (): EffectSettings => ({ blood: false, brightness: 1 });
+const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'enemy', id: 31, x: 10, y: 20, x2: 0, y2: 0, size: unit * 3, size2: 0, angle: 0, arc: 0, facing: 1, look: 'enemy_la1_giant_boar_raider', form: 'giant', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+const lay = (over: Partial<WorldItem>, s = on, book = every): Laid[] => {
+  const k = sink();
+  bigDeathSpray(book, s, unit, packedUpToL())(item(over), k.sink);
+  return k.laid;
+};
+const spurts = (l: Laid[]): Laid[] => l.filter((x) => x.frame !== 'dust-2');
+
+describe('the spray at the end of a big body\'s death', () => {
+  it('throws a spurt for each painted radius of the body\'s, within its bounds, none drawn larger than painted', () => {
+    for (const [k, n] of [[0.5, BIG.fewest], [1, BIG.fewest], [3, Math.round(3 * BIG.each)], [40, BIG.most]] as const) {
+      const places = new Set(spurts(lay({ size: unit * k, t: 0.99 })).map((s) => s.x));
+      expect(places.size, `a body of ${k} radii`).toBe(n);
+    }
+    for (let i = 0; i <= 20; i++) for (const s of spurts(lay({ t: i / 20 }))) {
+      expect(Math.abs(s.sx)).toBeLessThanOrEqual(1);
+      expect(Math.abs(s.sy)).toBeLessThanOrEqual(1);
+    }
+  });
+  it('begins with one spurt and brings the others one after another; all are gone at the end', () => {
+    let last = 0;
+    for (let i = 0; i < 100; i++) {
+      const t = i / 100;
+      const n = new Set(spurts(lay({ t })).map((s) => s.x)).size;
+      expect(n).toBeGreaterThanOrEqual(last);
+      last = n;
+      if (t < BIG.stagger / 3) expect(n).toBeLessThan(3);
+    }
+    expect(new Set(spurts(lay({ t: 0 })).map((s) => s.x)).size).toBe(1);
+    expect(last).toBe(Math.round(3 * BIG.each));
+    expect(lay({ t: 1 }).length).toBe(0);
+  });
+  it('rises about the place given, within the body', () => {
+    const size = unit * 3;
+    for (const id of [1, 2, 3, 500, 99999]) for (const s of spurts(lay({ id, t: 0.6 }))) {
+      expect(Math.abs(s.x - 10)).toBeLessThanOrEqual(size * BIG.spread);
+      expect(20 - s.y).toBeGreaterThanOrEqual(size * BIG.lift[0]);
+      expect(20 - s.y).toBeLessThanOrEqual(size * BIG.lift[1]);
+    }
+  });
+  it('is the same picture mirrored about the place for a body that faces the other way', () => {
+    for (const t of [0, 0.3, 0.6, 0.9]) {
+      const a = lay({ t, facing: 1 }), b = lay({ t, facing: -1 });
+      expect(b.length).toBe(a.length);
+      a.forEach((p, i) => {
+        const q = b[i]!;
+        expect(q.frame).toBe(p.frame);
+        expect(q.x - 10).toBeCloseTo(-(p.x - 10), 12);
+        expect(q.y).toBe(p.y);
+        expect(q.sx).toBeCloseTo(-p.sx, 12);
+        expect(q.sy).toBe(p.sy);
+        expect(q.rot).toBeCloseTo(-p.rot, 12);
+        expect(q.alpha).toBe(p.alpha);
+      });
+    }
+  });
+  it('lays blood with blood on and dark grit in its place with blood off: no light, nothing added', () => {
+    for (let i = 0; i < 20; i++) {
+      const t = i / 20;
+      const a = lay({ t }), b = lay({ t }, off);
+      expect(spurts(a).every((s) => s.frame === 'blood-1' || s.frame === 'blood-2')).toBe(true);
+      expect(spurts(b).every((s) => s.frame === 'grit')).toBe(true);
+      expect(spurts(b).length).toBeGreaterThan(0);
+      expect([...a, ...b].every((s) => !s.add)).toBe(true);
+      // the same places either way
+      expect([...new Set(spurts(b).map((s) => s.x))]).toEqual([...new Set(spurts(a).map((s) => s.x))]);
+    }
+  });
+  it('has a puff of dust under every spurt, none stretched past what the pack holds, thinning to nothing', () => {
+    const cap = packedUpToL() / unit;
+    for (const t of [0, 0.3, 0.6, 0.9]) {
+      const l = lay({ t });
+      const puffs = l.filter((x) => x.frame === 'dust-2');
+      // the puffs lie first, under the spurts, one at each spurt's place
+      expect(l.slice(0, puffs.length)).toEqual(puffs);
+      expect(puffs.map((p) => p.x)).toEqual([...new Set(spurts(l).map((s) => s.x))]);
+      for (const p of puffs) {
+        expect(Math.abs(p.sx)).toBeLessThanOrEqual(cap * BIG.puff * LOOK.dustGrow[1] + 1e-12);
+        expect(p.y - 20).toBeCloseTo(unit * 3 * BIG.puffDrop, 12);
+      }
+    }
+    const first = lay({ t: 0 })[0]!, late = lay({ t: 0.9 })[0]!;
+    expect(first.sx).toBeCloseTo(Math.min(3, cap) * BIG.puff * LOOK.dustGrow[0], 12);
+    expect(late.alpha).toBeLessThan(first.alpha);
+    // a small body's puff is the body's own size, not the cap's
+    expect(lay({ t: 0, size: unit })[0]!.sx).toBeCloseTo(BIG.puff * LOOK.dustGrow[0], 12);
+  });
+  it('reads nothing but its item, and lays nothing without the pack or without a size', () => {
+    const p = bigDeathSpray(every, on, unit, packedUpToL());
+    const a = sink(), b = sink();
+    p(item({ t: 0.5 }), a.sink);
+    p(item({ t: 0.8, id: 2 }), b.sink);
+    p(item({ t: 0.5 }), b.sink);
+    expect(b.laid.slice(b.laid.length - a.laid.length)).toEqual(a.laid);
+    expect(lay({ t: 0.5 }, on, () => null).length).toBe(0);
+    expect(lay({ t: 0.5, size: 0 }).length).toBe(0);
+    // the join of index.ts: a painter whatever the register holds; nothing laid while no pack is entered
+    const k = sink();
+    joined()(item({ t: 0.5 }), k.sink);
+    expect(k.laid.length).toBe(0);
+    joined(every)(item({ t: 0.5 }), k.sink);
+    expect(k.laid.length).toBeGreaterThan(0);
+  });
+});

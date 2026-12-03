@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
-import { GLOW_STEPS, NEUTRAL, paintLook } from '../../../src/world/marks/numbers';
+import { GLOW_STEPS, NEUTRAL, edgeLook, paintLook } from '../../../src/world/marks/numbers';
 import { arena, hazard, ring, warning } from '../../../src/world/marks/paint';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
@@ -81,8 +81,8 @@ describe('the grown footprint', () => {
 });
 
 // The look ruled by the approved picture (numbers.ts; kit/00-README.md l.46): a lane with square ends, a
-// fill the ground shows through that brightens to its head, an outer edge of the approved crimson; and the
-// plan's own look, kept beside it.
+// fill the ground shows through that brightens to its head; the outer edge is the plan's dark rim (ruled
+// back: numbers.ts, EDGE_IN_USE), the approved crimson and the plan's whole look kept beside it.
 describe('a lane as the approved picture shows it', () => {
   const lanes: Record<string, Extract<Card, { kind: 'lane' }>> = {
     lane: { kind: 'lane', x: -5, y: 3.9, x2: 2.9, y2: 3, r: 0.8, square: true },
@@ -145,7 +145,21 @@ describe('a lane as the approved picture shows it', () => {
     expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: true });
     expect(now.coreStrength).toBeLessThan(0.5);
     expect(now.glowMost).toBeGreaterThan(0);
-    expect(now.edge).not.toBe(now.palette.rim);
+    // The edge in use is the plan's dark rim (ruled Dec 3, 4:01 AM MT); the approved crimson is one word away.
+    expect(edgeLook()).toBe('plan');
+    expect(now.edge).toBe(now.palette.rim);
+    try {
+      edgeLook('approved');
+      const crimson = paintNumbers();
+      expect(crimson.edge).not.toBe(crimson.palette.rim);
+      expect(crimson.coreStrength).toBe(now.coreStrength);
+      expect(crimson.squareLanes).toBe(true);
+      paintLook('plan');
+      expect(paintNumbers().edge).toBe(crimson.palette.rim);
+      paintLook('approved');
+    } finally {
+      edgeLook('plan');
+    }
     try {
       paintLook('plan');
       const plan = paintNumbers();

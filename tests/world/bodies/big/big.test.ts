@@ -2,13 +2,13 @@
 // which key shows is read from the body's state and its card's times, by the tick of the rules. Every number
 // here is read by name from the data, from the plan's lines or from the clips themselves.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../../src/data';
+import { settingNumber, settings } from '../../../../src/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { keyAt } from '../../../../src/world/bodies/clip';
 import { attackOf, bigPoseAt, deathTicks } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { giantBody } from '../../../../src/world/bodies/big/giant';
-import { bigTimes, codeMotionOfBig, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
+import { bigLineNumber, bigTimes, codeMotionOfBig, dataOrLineNumber, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 
 const body = giantBody();
 const clips = body.clips;
@@ -20,6 +20,16 @@ const at = (over: Partial<BigMoment> = {}): BigMoment => ({ id: 0, open: false, 
 const EPS = 1e-9;
 
 describe('the giant\'s clips are timed by the rules\' kit', () => {
+  it('reads the death\'s three times of the data where the data names them (R21, DV17), of the plan\'s line until then, and the two agree', () => {
+    const named = settings as Record<string, { value?: unknown } | undefined>;
+    for (const [name, got] of [['boss_death_hitstop_s', times.deathHitstop], ['boss_death_key_s', times.deathKey], ['boss_death_fall_s', times.deathFall]] as const) {
+      const ofData = named[name]?.value;
+      expect(got).toBe(ticksOf(dataOrLineNumber(name)));
+      expect(dataOrLineNumber(name)).toBe(ofData === undefined ? bigLineNumber(name) : ofData);
+      // the plan's line stays the check of the data: the day they part, this says so
+      expect(dataOrLineNumber(name)).toBe(bigLineNumber(name));
+    }
+  });
   it('reads the land, the radius and the times of the data', () => {
     expect(body.id).toBe('enemy_la1_giant_boar_raider');
     expect(body.radiusL).toBe(kit.giant.bodyR);
