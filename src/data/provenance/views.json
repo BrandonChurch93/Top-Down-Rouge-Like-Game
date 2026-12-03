@@ -1,4 +1,27 @@
 {
+  "attackSpeeds": {
+    "file": "game-plan/BALANCE-feel.md",
+    "how": "the table whose header opens with the words pipeline/views.where.tsv names; a row's name stands before its colon or its brackets",
+    "line": 109,
+    "rows": {
+      "Breaker Charge": 117,
+      "Crow Sweep": 115,
+      "Event Stampede": 114,
+      "Gait": 111,
+      "Giant Ram": 113,
+      "Lord Vane Last Gate": 119,
+      "Marksman Bolt Wall": 121,
+      "Marksman Fan Volley": 120,
+      "Regular Ram": 112,
+      "Skirmisher Single Bolt": 116,
+      "Skylord Swoop": 118
+    }
+  },
+  "bossChestOddsFromLevel": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the number the setting's name ends with, the same as the level its row names in words",
+    "line": 1002
+  },
   "bossTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
@@ -25,6 +48,16 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
     "line": 999
+  },
+  "dropChances": {
+    "file": "game-plan/BALANCE-build.md",
+    "how": "the sentence of the roll (pipeline/views.where.tsv); each item again in its row of the table of the pickups, where its share of the marked carriers stands",
+    "line": 130,
+    "rows": {
+      "Horn": 123,
+      "Keg": 124,
+      "Phial": 125
+    }
   },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
@@ -93,6 +126,21 @@
         "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 15)",
         "line": 331
       },
+      "bell_chain_jump_gap_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"<n> s for the Bell chain and Stormward bolts\" (pipeline/views.where.tsv line 25)",
+        "line": 102
+      },
+      "boss_entry_keys": {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "how": "the plan's words \"so a boss's <w> keys take\" (pipeline/views.where.tsv line 28)",
+        "line": 165
+      },
+      "boss_entry_s": {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "how": "the plan's words \"keys take <n> s and a giant's\" (pipeline/views.where.tsv line 29)",
+        "line": 165
+      },
       "boss_warning_field_clears_at_s": {
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"At <n> s: the field clears\" (pipeline/views.where.tsv line 3)",
@@ -128,10 +176,46 @@
         "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 8)",
         "line": 125
       },
+      "giant_entry_keys": {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
+        "line": 165
+      },
+      "giant_entry_s": {
+        "file": "game-plan/LEAD-RULINGS.md",
+        "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
+        "line": 165
+      },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
         "line": 646
+      },
+      "pickup_pull_ramp_after_s": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"L/s` after `<n> s` of flight\" (pipeline/views.where.tsv line 20)",
+        "line": 194
+      },
+      "pickup_pull_ramp_speed_L_s": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"accelerating to `<n> L/s` after\" (pipeline/views.where.tsv line 19)",
+        "line": 194
+      },
+      "pickup_pull_ramps_to_L_s": {
+        "agreesWith": "pickup_pull_ramp_speed_L_s",
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"(ramps to <n> L/s)\" (pipeline/views.where.tsv line 21)",
+        "line": 486
+      },
+      "rune_stone_jump_gap_s": {
+        "file": "game-plan/BALANCE-weapons.md",
+        "how": "the plan's words \"a Rune Stone uses <n> s too\" (pipeline/views.where.tsv line 26)",
+        "line": 102
+      },
+      "skip_credit_least_xp": {
+        "file": "game-plan/GAME-PLAN-exact-rules.md",
+        "how": "the plan's words \"rounded down in the smallest XP unit and never less than <n> (LR\" (pipeline/views.where.tsv line 24)",
+        "line": 41
       },
       "stampede_lane_wide_L": {
         "file": "game-plan/BALANCE.md",
@@ -152,6 +236,16 @@
         "file": "game-plan/ENEMIES-bosses.md",
         "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",
         "line": 157
+      },
+      "window_rest_ms": {
+        "file": "game-plan/rulings/LR515.md",
+        "how": "the plan's words \"When the size has rested for <n> ms\" (pipeline/views.where.tsv line 22)",
+        "line": 21
+      },
+      "window_side_change_pct": {
+        "file": "game-plan/rulings/LR515.md",
+        "how": "the plan's words \"either side of the window changed by more than <n>% since the last layout\" (pipeline/views.where.tsv line 23)",
+        "line": 21
       }
     }
   },
@@ -174,6 +268,11 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, cut at the commas: the word of a choice and the ranks in its brackets",
     "line": 1019
+  },
+  "touchStickSize": {
+    "file": "game-plan/BALANCE-feel.md",
+    "how": "the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names",
+    "line": 271
   },
   "warChestOdds": {
     "file": "game-plan/BALANCE.md",
