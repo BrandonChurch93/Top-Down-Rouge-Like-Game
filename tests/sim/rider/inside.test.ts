@@ -463,3 +463,151 @@ describe('BUILD-22, point 1: the Herald of LA7 on its wide stilts (ENEMIES-bosse
     expect(sc.f.state.rider.pos.x).toBeLessThanOrEqual(giant.pos.x - reachOf(giant) + FULL * DT);
   });
 });
+
+// The manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2: "outside the grace no steer keeps him over
+// a solid body"; "a thumb that points back under the body does not turn the shove"; "his own step as the
+// hold leaves it may not bring him nearer the middle". His bed: a straight wall, the body's middle two of
+// the knight's radii from it, the knight on the wall under the body. Here: a giant at a wall of the
+// Courtyard. His four cases, each asked of every tick.
+describe('BUILD-23: at a straight wall no steer keeps him over a solid body', () => {
+  const GIANT = SOLID_BODIES[0]!.over;
+  /** The giant with its middle two of his radii from the wall; he on the wall, `off` down it from the middle. */
+  function bed(off: number): Scene {
+    const sc = scene(WALLS[1], GIANT);
+    sc.e.pos.x = sc.wall.x + BODY;
+    stand(sc.f, sc.wall.x, sc.wall.y + off);
+    return sc;
+  }
+  /** Along the wall from the body's middle to the place on the wall where his circle leaves the body. */
+  const rimOnWall = (e: Enemy): number => Math.sqrt(reachOf(e) * reachOf(e) - BODY * BODY);
+  /** Places on the wall under the body: dead in line, a hair, a hand and three hands to each side. */
+  const UNDER: readonly number[] = [0, HAIR, -HAIR, HAND, -HAND, HAND + HAND + HAND, -(HAND + HAND + HAND)];
+  /**
+   * He steers so on every tick, the longest way round and as long again and again: the ticks on which his
+   * circle lay over the body, the last of them, and whether he was ever through the wall.
+   */
+  function rideSo(sc: Scene, so: (sc: Scene) => void): { over: number; last: number } {
+    let over = 0;
+    let last = 0;
+    const most = chordOf(sc.e);
+    for (let i = 1; i <= most + most + most; i++) {
+      so(sc);
+      tick(sc.f);
+      expect(sc.room()).toBeGreaterThanOrEqual(-SMALL);
+      expect(phasing(sc.f.state)).toBe(false);
+      if (!clear(sc.f, sc.e)) {
+        over += 1;
+        last = i;
+      }
+    }
+    return { over, last };
+  }
+  const atMiddle = (sc: Scene): void => steerAtMiddle(sc.f, sc.e);
+  /** Along the wall toward the body's middle, as on this tick he sees it. */
+  const alongToward = (sc: Scene): void => steer(sc.f, 0, Math.sign(sc.e.pos.y - sc.f.state.rider.pos.y) * STEER_GRID);
+
+  it('the bed is his: under the body there is no room for the knight between it and the wall, and every start of UNDER lies over the body', () => {
+    const sc = bed(0);
+    expect(sc.e.pos.x - (sc.wall.x - BODY)).toBeCloseTo(BODY + BODY, 9);
+    // The body reaches to within less than his width of the wall.
+    expect(BODY + BODY - sc.e.radius).toBeLessThan(BODY + BODY);
+    expect(BODY + BODY - sc.e.radius).toBeGreaterThan(0);
+    for (const off of UNDER) expect(Math.abs(off)).toBeLessThan(rimOnWall(sc.e) - HAND);
+    expect(SOFT).toBeLessThan(FULL);
+  });
+
+  it('1. he steers at the body\'s middle: clear within the longest way round, and not over it again while he steers so', () => {
+    if (!SOLID_INSIDE || !SHOVE_GOES_ROUND) return;
+    for (const off of UNDER) {
+      const sc = bed(off);
+      const ride = rideSo(sc, atMiddle);
+      expect(ride.last, `off ${off}`).toBeLessThanOrEqual(chordOf(sc.e));
+      expect(ride.over, `off ${off}`).toBe(ride.last);
+      // He rests on its rim, a hand from the wall at the most.
+      expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+      expect(sc.f.state.rider.pos.x - sc.wall.x).toBeLessThan(HAND);
+    }
+  });
+
+  it('2. he steers along the wall toward the body, turning as he passes its middle: clear within the longest way round and not over it again; from outside he is never over it, and rests on its rim', () => {
+    if (!SOLID_INSIDE || !SHOVE_GOES_ROUND) return;
+    for (const off of UNDER) {
+      const sc = bed(off);
+      const ride = rideSo(sc, alongToward);
+      expect(ride.last, `off ${off}`).toBeLessThanOrEqual(chordOf(sc.e));
+      expect(ride.over, `off ${off}`).toBe(ride.last);
+      expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+    }
+    for (const way of [1, -1]) {
+      const far = bed(0);
+      const sc = bed(way * (rimOnWall(far.e) + reachOf(far.e)));
+      expect(clear(sc.f, sc.e)).toBe(true);
+      expect(rideSo(sc, alongToward).over).toBe(0);
+      expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+      expect(Math.sign(sc.f.state.rider.pos.y - sc.e.pos.y)).toBe(way);
+    }
+  });
+
+  it('3. the plain steers from under the middle (none, along the wall, into the wall): clear within the longest way round and not over it again; along the wall he rides on', () => {
+    if (!SHOVE_GOES_ROUND) return;
+    const PLAIN: readonly { name: string; x: number; y: number }[] = [
+      { name: 'none', x: 0, y: 0 },
+      { name: 'along the wall, down it', x: 0, y: STEER_GRID },
+      { name: 'along the wall, up it', x: 0, y: -STEER_GRID },
+      { name: 'into the wall', x: -STEER_GRID, y: 0 },
+    ];
+    for (const s of PLAIN) {
+      for (const off of [0, HAIR, -HAIR]) {
+        const sc = bed(off);
+        const ride = rideSo(sc, () => steer(sc.f, s.x, s.y));
+        expect(ride.last, `${s.name}, off ${off}`).toBeLessThanOrEqual(chordOf(sc.e));
+        expect(ride.over, `${s.name}, off ${off}`).toBe(ride.last);
+        if (s.y !== 0) expect((sc.f.state.rider.pos.y - sc.e.pos.y) * Math.sign(s.y), s.name).toBeGreaterThan(reachOf(sc.e));
+      }
+    }
+  });
+
+  it('4. the cost: a steer along the wall from one side that points under the body is not carried through: he is out the side he came from, and stands on the rim for as long as he steers so; a steer away rides free (with the switch off he is carried through)', () => {
+    if (!SHOVE_GOES_ROUND) return;
+    for (const way of [1, -1]) {
+      for (const off of [HAND, HAND + HAND + HAND]) {
+        const sc = bed(-way * off);
+        const ride = rideSo(sc, () => steer(sc.f, 0, way * STEER_GRID));
+        expect(ride.last).toBeLessThanOrEqual(chordOf(sc.e));
+        expect(ride.over).toBe(ride.last);
+        const side = Math.sign(sc.f.state.rider.pos.y - sc.e.pos.y);
+        if (!SOLID_INSIDE) {
+          expect(side).toBe(way);
+          continue;
+        }
+        expect(side).toBe(-way);
+        expect(apart(sc.f, sc.e)).toBeGreaterThanOrEqual(reachOf(sc.e) - nearOf(sc.e));
+        expect(apart(sc.f, sc.e)).toBeLessThanOrEqual(reachOf(sc.e) + nearOf(sc.e));
+        // He is not over it and not held: any steer away is his whole riding on the first tick.
+        const was = { ...sc.f.state.rider.pos };
+        steer(sc.f, 0, -way * STEER_GRID);
+        tick(sc.f, ACCEL + 1);
+        const before = (sc.f.state.rider.pos.y - was.y) * -way;
+        tick(sc.f);
+        expect((sc.f.state.rider.pos.y - was.y) * -way - before).toBeCloseTo(FULL * DT, 9);
+      }
+    }
+  });
+
+  it('the grace is not touched: while it runs he rides through the body at the wall by any of these steers, and no body moves him', () => {
+    for (const so of [atMiddle, alongToward]) {
+      const free = bed(-(HAND + HAND + HAND));
+      free.e.gone = true;
+      const sc = bed(-(HAND + HAND + HAND));
+      strike(sc.f);
+      strike(free.f);
+      for (let i = 0; i < ACCEL && phasing(sc.f.state); i++) {
+        so(sc);
+        so(free);
+        tick(sc.f);
+        tick(free.f);
+        expect(sc.f.state.rider.pos).toEqual(free.f.state.rider.pos);
+      }
+    }
+  });
+});

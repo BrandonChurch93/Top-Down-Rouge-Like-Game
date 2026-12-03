@@ -563,6 +563,63 @@ function throughBodies(state: State, ctx: Ctx): readonly Enemy[] {
   return whole ?? NO_BODIES;
 }
 
+/**
+ * His own step as the hold left it, against the solid bodies (the manager's mail BUILD-23, Dec 3, 2026,
+ * 4:34 AM MT, point 2: "`the part of his own step that points at the body's middle` is taken from the step
+ * as the hold leaves it, not from his speed alone"). throughBodies takes that part from his speed; what is
+ * left runs along the flank, and a wall or a solid that holds it can turn it into a step along the wall,
+ * toward the place under the body's middle. So, after the hold: his own step ends no nearer a solid body's
+ * middle than it began where it began over the body, and no nearer than the body's rim where it began
+ * outside it. A step that does is taken along its own line as far as it does not: from over the body not
+ * at all (along a straight step the way to the middle falls from the first or never), and he stands where
+ * the tick began, with no speed, for the shove to move him; from outside, to the rim, and he stands on it.
+ * Not for a body through which his step is whole (throughBodies, shutIn), not on wide stilts (standOf), and
+ * not in the grace (move calls it outside the grace alone). The bodies in id order.
+ * PICK (the manager's sentence says the part is taken from the held step and not how): the held step is
+ * cut short on its own line, so that what a wall or a solid made of it is not turned a second time.
+ * MEASURED, Dec 3, 2026 (the same giant at the same wall): a knight who rides along the wall at the body
+ * from outside stands on its rim, 0.9600 L from its middle, for as long as he steers so. To undo: no call
+ * of it in move.
+ */
+function offTheMiddles(state: State, ctx: Ctx, whole: readonly Enemy[]): void {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  for (const e of state.enemies) {
+    if (e.gone || standOf(state, e) !== 'solid' || whole.includes(e)) continue;
+    const reach = body + e.radius;
+    const mx = e.pos.x - r.prev.x;
+    const my = e.pos.y - r.prev.y;
+    const wasSq = mx * mx + my * my;
+    const least = Math.min(Math.sqrt(wasSq), reach);
+    const nearer = (): boolean => {
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      return Math.sqrt(dx * dx + dy * dy) < least - roundingAt(r.pos);
+    };
+    if (!nearer()) continue;
+    const sx = r.pos.x - r.prev.x;
+    const sy = r.pos.y - r.prev.y;
+    // The share of the step at which it first reaches the rim: |m - t s| = reach, the lesser root. From
+    // over the body there is none to take.
+    const toRim = wasSq - least * least;
+    const along = sx * mx + sy * my;
+    const lenSq = sx * sx + sy * sy;
+    const under = along * along - lenSq * toRim;
+    const share = toRim > 0 && lenSq > 0 && under >= 0 ? Math.max(0, Math.min(1, (along - Math.sqrt(under)) / lenSq)) : 0;
+    r.pos.x = r.prev.x + sx * share;
+    r.pos.y = r.prev.y + sy * share;
+    r.vel.x *= share;
+    r.vel.y *= share;
+    if (share === 0) continue;
+    holdBySolids(state, ctx);
+    if (!nearer()) continue;
+    r.pos.x = r.prev.x;
+    r.pos.y = r.prev.y;
+    r.vel.x = 0;
+    r.vel.y = 0;
+  }
+}
+
 /** No body: the list of the bodies through which his step of the tick is taken whole, where there is none. */
 const NO_BODIES: readonly Enemy[] = [];
 
@@ -838,9 +895,33 @@ function sideOf(state: State, ctx: Ctx, s: Shove, tx: number, ty: number): Side 
   // tick goes the side that way lies on.
   if (!(line > s.reach * WAY_TIE)) return (left.at.x - r.pos.x) * tx + (left.at.y - r.pos.y) * ty < 0 ? -1 : 1;
   const thumb = (steer.x * lx + steer.y * ly) / line;
-  if (thumb > part) return 1;
-  if (thumb < -part) return -1;
+  // How far the body's middle lies toward the left way's end along that line, from where he stands: a
+  // thumb that points back under the body turns no shove (backUnder).
+  const under = ((s.body.pos.x - r.pos.x) * lx + (s.body.pos.y - r.pos.y) * ly) / line;
+  if (thumb > part && !backUnder(under, s.reach)) return 1;
+  if (thumb < -part && !backUnder(-under, s.reach)) return -1;
   return right.far < left.far - s.reach * WAY_TIE ? -1 : 1;
+}
+
+/**
+ * True where a thumb's side lies back under the body: along the wall that way he first comes nearer the
+ * body's middle (`toward`: how far the middle lies that way along the wall, from where he stands). Such a
+ * thumb turns no shove (SOLID_INSIDE): the shove goes the shorter way, as for a knight who does not steer
+ * along the wall. Dead in line with the middle neither side lies under it, and the thumb is whole.
+ * The manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2: "the thumb's sentence of addendum 008,
+ * rule 2, gives way by that rule's own last line ...: a thumb that points back under the body does not
+ * turn the shove." MEASURED before it, Dec 3, 2026 (a giant two of his radii from a Courtyard wall, the
+ * knight under it, steering along the wall toward the body's middle and turning his steer as he passes
+ * it): over the body on 1,200 ticks of 1,200, between 0.360 and 0.381 L from its middle; the shove
+ * went his way, back under the body, from either side.
+ * PICK (the manager's sentence does not say how near the line a middle is "under" his thumb): a middle
+ * that lies his thumb's way along the wall's line by more than WAY_TIE of the body's reach, the same hair
+ * by which sideOf tells two ways of one length. No new number. To undo: `return false`.
+ * Where one side is shut nothing is changed: a thumb toward the shut side stops the shove while he steers
+ * so (the lead's word of Dec 3, 2026, 4:29 AM MT on my question 1).
+ */
+function backUnder(toward: number, reach: number): boolean {
+  return SOLID_INSIDE && toward > reach * WAY_TIE;
 }
 
 /** The shove's way for a standing knight at a place round each side of a body (standingWay). */
@@ -1289,6 +1370,7 @@ export const rider: RiderModule & {
       // His own step is held first, so that a body shoves him from where he really stands: a step through
       // the wall, taken back onto it after the shove, would else slip him under a body the shove never met.
       holdBySolids(state, ctx);
+      if (SOLID_INSIDE) offTheMiddles(state, ctx, whole);
       const shoves = shoveOff(state, ctx, whole);
       const shoved = { x: r.pos.x, y: r.pos.y };
       holdBySolids(state, ctx);

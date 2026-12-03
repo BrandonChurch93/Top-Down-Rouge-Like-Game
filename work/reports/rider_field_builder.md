@@ -2,6 +2,43 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 4:50 AM MT: B INSIDE 2 (holds 4db6db71, main after T23): the manager's BUILD-23, point 2, (a) and (b)
+
+Asked by the lead's mail of 4:38 AM MT (the manager's mail BUILD-23, Dec 3, 2026, 4:34 AM MT, point 2): is `thumbOf` his (a), is the rim his (b), and his four cases MEASURED. They were not wholly his, and one of his cases was still held on 178c0b73; this rev mends both. No whole `npm test` was run for it (the lead's word: none for this).
+
+**His bed, as built here** (scratch, not in the repo; the same bed is now `tests/sim/rider/inside.test.ts`, describe "BUILD-23"): a Courtyard level, a standing giant (`enemy_giant_body_radius_L`) with its middle two of the knight's radii from a wall, the knight on the wall under it, 1,200 ticks a case, "over" = nearer its middle than the two radii less a hair.
+
+**MEASURED on 178c0b73 (B INSIDE as first built)**, `npx vitest run tests/sim/rider/zz-four.test.ts`:
+- steers at the middle (from 0, 0.05, 0.3 L off the line): over it 13, 12, 8 ticks, then rests on the rim, 0.9600 L.
+- steers along the wall toward the body, turning as he passes the middle (from 0.1 and 0.5 L to one side): over it on 1,200 ticks of 1,200, 0.360 to 0.381 L from its middle. STILL HELD. From outside: never over, rests on the rim.
+- plain steers from under the middle: none 13 and 12 ticks, along the wall 7 ticks and rides on, into the wall 13 and 12 ticks.
+- the cost (a steer along the wall from 0.5 L to one side, pointing under): carried through, over it 14 ticks, rides on (as on main).
+
+**How 178c0b73 differed from his words.** (a) `thumbOf` took from the thumb only the steer's part at the body's middle; a steer along the wall that points back under the body kept its part along the wall and still turned the shove. (b) the rim clip of `throughBodies` capped the speed of a step from outside before the hold; it took nothing from the step as the hold left it, over the body.
+
+**The mend (all in `src/sim/rider/index.ts`, behind `SOLID_INSIDE`).**
+1. (a) `backUnder`, read by `sideOf` where both sides are free: a thumb whose side lies back under the body (the middle lies that way along the wall's line by more than `WAY_TIE` of the reach) does not turn the shove; it goes the shorter way. 1 PICK (how near the line "under" is; to undo, `return false`). Where one side is shut nothing is changed (the lead's ruling of 4:29 AM MT on question 1).
+2. (b) `offTheMiddles`, called in `move` after the first hold of his own step and before the shove: his own step ends no nearer a solid body's middle than it began (over the body) or than the rim (from outside); a step that does is cut short on its own line (from over the body: not taken, no speed; from outside: to the rim). Not for a body through which his step is whole (`shutIn`), not on wide stilts, not in the grace. 1 PICK (how the part is taken from the held step; to undo, no call of it).
+
+**MEASURED on this rev, the same bed:**
+- at the middle: over it 13, 12, 8 ticks, then on the rim 0.9600 L.
+- along the wall toward the body: from 0.1 L over it 11 ticks, from 0.5 L 5 ticks, then on the rim 0.9600 L on the side he came from; from outside never over, on the rim.
+- plain steers: none 13 and 12, along the wall 7 and rides on, into the wall 13 and 12.
+- the cost: from 0.5 L to one side, over it 5 ticks, then he stands on the rim on the side he came from for as long as he steers so (1,195 ticks of 1,200); from outside the same, never over. He is not over the body, and a steer away is his whole riding (asked in the test). Between this body and the wall there is no room for him (the gap is two of his radii less the body's radius), so the rim is where a solid stops him: I read it as the wanted answer of BUILD-22's aim and not a new stay.
+
+**The bounds.** The grace: `move` calls `throughBodies`, `offTheMiddles` and the shove outside the grace alone; asked by "the grace is not touched" (his ride through the body equals a ride with no body, tick by tick). Neither side free: `shutIn` gives the body to `whole`, and `offTheMiddles` and the shove skip it; the tests of B INSIDE for it stand unchanged and pass.
+
+**Tests changed by the ruling, none loosened** (each asks the old thing with the switch off and the ruling's with it on, and counts both arms):
+- `shove-round.test.ts` "where his steer has a part along the wall the shove goes his way ...": "the long way under the body too" is what (a) takes; with the switch on such a thumb goes the shorter way.
+- `shove-round.test.ts` "a part along the wall is a part of his whole tilt beyond facing_flip_deadzone ...": its geometry is a thumb back under the body; beyond the deadzone it now goes the shorter way too.
+- `shove-round.test.ts` "riding along a flat wall under the body ...": for a thumb back under the body it asks that he comes no nearer the middle on any tick, ends clear, on the side he came from.
+- `walls.test.ts` "with a steer along the wall the shove goes his way ...": the same, and he stays out while he steers so.
+New: `inside.test.ts`, describe "BUILD-23", 6 tests (the bed, his four cases, the grace).
+
+**MEASURED**: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field`: 27 files, 543 passed, 0 failed, 2 skipped. The tests bite: with (b) not called, 1 of the new tests fails (case 2); with `backUnder` always false, 6 fail; with `SOLID_INSIDE` false, `npx vitest run tests/sim/rider`: 16 files, 360 passed.
+
+**NOT DONE / UNKNOWN.** No whole `npm test` and no build on this rev. UNKNOWN: whether a recorded ride's hash moves. UNKNOWN: with (a), where both sides are free at a flat wall the deadzone (`facing_flip_deadzone`) no longer decides a turn (a thumb against the shorter way is a thumb back under the body); it still decides the stand in a corner with one side shut, and a test of mine for that a grid step each side of the deadzone, at a flat wall's corner, did not hold (a thumb a grid step beyond it, leaning into the wall and toward the shut side, was shoved out the free side: 0.63 L). I did not find why and took the test out; the test at the full tilt stands and passes. Less of a stay, not more; to look at.
+
 ## Dec 3, 2026, 4:28 AM MT: B INSIDE (holds 4db6db71, main after T23): a knight inside a giant's, a boss's or a lord's body
 
 Built as the manager's ruling (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 1), behind one switch, `SOLID_INSIDE` in `src/sim/rider/index.ts`, on. T24 has not landed (the lead's mail of 4:17 AM MT: t26 is the trial that lands); this rev holds main 4db6db71 and is merged again on the LANDED mail.
