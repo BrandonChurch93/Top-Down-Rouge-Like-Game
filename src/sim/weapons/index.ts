@@ -1,7 +1,7 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { freezeFrom, takeKills, tickStatuses } from './frame';
+import { freezeFrom, openBooks, takeKills, tickStatuses } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
@@ -47,9 +47,16 @@ export const weapons: WeaponsModule = {
   /** Step 7: the statuses' ticks, then every carried weapon in slot order, then the mount's mutations. */
   fire(state, ctx) {
     takeKills();
-    tickStatuses(state, ctx, dotGate(state, ctx));
-    for (const slot of state.build.weapons) weaponOf(slot.item).tick(fireOf(state, ctx, slot));
-    tickMutations(state, ctx, takeKills());
+    // The ledgers of the mount's lines stand open for the whole call: every damage event reads them.
+    openBooks(dotGate(state, ctx));
+    try {
+      tickStatuses(state, ctx);
+      for (const slot of state.build.weapons) weaponOf(slot.item).tick(fireOf(state, ctx, slot));
+      tickMutations(state, ctx);
+    } finally {
+      takeKills();
+      openBooks(undefined);
+    }
   },
 
   rebuild,

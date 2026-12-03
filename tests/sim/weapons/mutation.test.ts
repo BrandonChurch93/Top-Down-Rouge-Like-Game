@@ -467,3 +467,163 @@ describe('the ledger of a line', () => {
     expect(most).toBeGreaterThan(allowance / 2);
   });
 });
+
+describe('the rules that were stand-ins until T21 (BLD l.194, l.198, l.200)', () => {
+  const elementOf = (name: string) => factsOf(weaponOfLine(name))!.element;
+  /** The health written in a line's ledger (the bag is kept in a carried slot's own). */
+  const written = (fx: WeaponFixture, name: string): number => {
+    let sum = 0;
+    for (const slot of fx.state.build.weapons) {
+      const bag = slot.own[`mutation_${name}`] as { ledger?: [number, number][] } | undefined;
+      for (const r of bag?.ledger ?? []) sum += r[1];
+    }
+    return sum;
+  };
+  /** The Greatsword's first hit on a still body in its reach, in a run that shows Steel and one line more at a stage. */
+  const firstHit = (other: string, stage: number, mark: (body: Enemy, fx: WeaponFixture) => void) => {
+    const fx = line('steel', 1);
+    fx.state.build.mutation[elementOf(other)] = stage;
+    const body = still(fx, list('w_greatsword_radius_L')[0]! / 2, 0);
+    mark(body, fx);
+    run(fx, fx.ctx.ticks(list('w_greatsword_cooldown_s')[0]!));
+    const own = fx.hits.filter((h) => h.weapon === weaponOfLine('steel'));
+    let sum = 0;
+    for (const h of own) sum += h.amount;
+    // `amount` is the first hit; `sum` is every event of the weapon in the run (the hit and its Bleed's ticks).
+    return { fx, body, amount: own[0]!.amount, sum };
+  };
+
+  it('the test stands on the Greatsword as Steel\'s weapon', () => {
+    expect(weaponOfLine('steel')).toBe('greatsword');
+  });
+
+  it('a line\'s Shock on a weapon\'s hit: the gain is the line\'s, written in its ledger; the charge is spent', () => {
+    const bonus = settingNumber('status_shock_bonus');
+    const plain = firstHit('storm', 1, () => undefined);
+    const share = power(plain.fx.state).f;
+    const charged = firstHit('storm', 1, (body) => {
+      body.status['shock'] = { until: Number.MAX_SAFE_INTEGER, from: 0, share, weapon: mutationId('storm') };
+    });
+    expect(charged.amount).toBeCloseTo(plain.amount * (1 + bonus * share));
+    expect(written(charged.fx, 'storm')).toBeCloseTo(plain.amount * bonus * share);
+    expect(written(plain.fx, 'storm')).toBe(0);
+    // A weapon's own charge of the same strength is written in no ledger.
+    const weapons = firstHit('storm', 1, (body) => {
+      body.status['shock'] = { until: Number.MAX_SAFE_INTEGER, from: 0, share };
+    });
+    expect(weapons.amount).toBeCloseTo(charged.amount);
+    expect(written(weapons.fx, 'storm')).toBe(0);
+  });
+
+  it('no room in the line\'s ledger: the bonus alone is clipped, the underlying hit lands, the Shock is spent', () => {
+    const plain = firstHit('storm', 1, () => undefined);
+    const window = settingNumber('mutation_damage_window_s');
+    const full = firstHit('storm', 1, (body, fx) => {
+      const pw = power(fx.state);
+      body.status['shock'] = { until: Number.MAX_SAFE_INTEGER, from: 0, share: pw.f, weapon: mutationId('storm') };
+      // The line's whole allowance of the window is written as dealt on this tick.
+      fx.slot.own['mutation_storm'] = { ledger: [[fx.state.clock.tick, pw.D * shares[0]! * pw.f * window]] };
+    });
+    expect(full.amount).toBeCloseTo(plain.amount);
+    expect(full.body.status['shock']).toBeUndefined();
+  });
+
+  it('a line\'s Rot over a weapon\'s Rot: the line is charged only what it adds above the weapon\'s mark', () => {
+    const rot = settingNumber('status_rot_damage_taken');
+    const until = Number.MAX_SAFE_INTEGER;
+    const plain = firstHit('blight', shares.length, () => undefined);
+    const raised = rot * power(plain.fx.state).f * tuple('mutation_blight_blightborn').at(-1)!;
+    expect(raised).toBeGreaterThan(rot);
+    const weaponsMark = firstHit('blight', shares.length, (body) => {
+      body.status['rot'] = [{ until, bonus: rot, weapon: 'spiked_flail' }];
+    });
+    expect(weaponsMark.amount).toBeCloseTo(plain.amount * (1 + rot));
+    expect(written(weaponsMark.fx, 'blight')).toBe(0);
+    const both = firstHit('blight', shares.length, (body) => {
+      body.status['rot'] = [{ until, bonus: rot, weapon: 'spiked_flail' }, { until, bonus: raised, weapon: mutationId('blight') }];
+    });
+    expect(both.amount).toBeCloseTo(plain.amount * (1 + raised));
+    // Rot raises the Bleed's ticks as it raises the hit: the line is charged its part of every event.
+    expect(both.sum).toBeCloseTo(plain.sum * (1 + raised));
+    expect(written(both.fx, 'blight')).toBeCloseTo(plain.sum * (raised - rot));
+    const alone = firstHit('blight', shares.length, (body) => {
+      body.status['rot'] = [{ until, bonus: raised, weapon: mutationId('blight') }];
+    });
+    expect(alone.amount).toBeCloseTo(plain.amount * (1 + raised));
+    expect(written(alone.fx, 'blight')).toBeCloseTo(plain.sum * raised);
+  });
+
+  it('the push of the lines on one body is a sum over a rolling second, held to mutation_cc_cap\'s push', () => {
+    const [period, reach, , wingsL] = tuple('mutation_holy_wings_of_light');
+    const [, , pulseL] = tuple('mutation_steel_ironclad');
+    const capL = tuple('mutation_cc_cap')[1]!;
+    const fx = line('holy', 2);
+    fx.state.build.mutation[elementOf('steel')] = shares.length;
+    const pw = power(fx.state);
+    const body = settingNumber('rider_body_radius_L');
+    const foe = still(fx, 0, body + (reach! * pw.G) / 2);
+    foe.hpClass = 'Light';
+    const length = () => {
+      const asked = foe.status['push'] as { x: number; y: number } | undefined;
+      return asked ? Math.hypot(asked.x, asked.y) : 0;
+    };
+    // The wings sweep the body on the period's tick.
+    run(fx, fx.ctx.ticks(period!) + 1);
+    expect(length()).toBeCloseTo(wingsL! * pw.f);
+    delete foe.status['push'];
+    // Inside the same second a hit on the knight lets out Ironclad's pulse: the body takes what the cap has left.
+    fx.state.stats.hitsTaken += 1;
+    run(fx, 1);
+    expect(pulseL! * pw.f + wingsL! * pw.f).toBeGreaterThan(capL);
+    expect(length()).toBeCloseTo(capL - wingsL! * pw.f);
+    // A body the wings did not sweep takes the pulse whole.
+    const other = line('holy', 2);
+    other.state.build.mutation[elementOf('steel')] = shares.length;
+    const big = still(other, 0, body + (reach! * pw.G) / 2);
+    run(other, other.ctx.ticks(period!) + 1);
+    expect(big.status['push']).toBeUndefined();
+    other.state.stats.hitsTaken += 1;
+    run(other, 1);
+    const asked = big.status['push'] as { x: number; y: number };
+    expect(Math.hypot(asked.x, asked.y)).toBeCloseTo(Math.min(pulseL! * pw.f, capL));
+  });
+
+  it('Halo is paid before the Thurible on a shared kill: with less health missing than Halo asks, the Thurible heals nothing', () => {
+    const paid: [string, number][] = [];
+    const noting: RiderModule = {
+      ...healing,
+      heal(state, ctx, amount, source) {
+        const healed = healing.heal(state, ctx, amount, source);
+        paid.push([String(source), healed]);
+        return healed;
+      },
+    };
+    const make = () => {
+      const fx = weaponFixture('censer', cap, 'evolved', { modules: { rider: noting } });
+      weapons.rebuild(fx.state, fx.ctx);
+      fx.state.build.derived.critChancePct = 0;
+      expect(Object.entries(fx.state.build.mutation).map(([k, v]) => [k.toLowerCase(), v])).toEqual([['holy', shares.length]]);
+      return fx;
+    };
+    const kill = (fx: WeaponFixture) => {
+      still(fx, 0, 0).hp = Number.MIN_VALUE;
+      run(fx, fx.ctx.ticks(settingNumber('w_censer_tick_s_evolved')) + 1);
+      expect(fx.state.enemies.every((e) => e.gone)).toBe(true);
+    };
+    // Health missing for both: Halo's heal comes first, the Thurible's after it.
+    const wide = make();
+    wide.state.rider.hp = wide.state.rider.maxHp / 2;
+    kill(wide);
+    expect(paid.map((p) => p[0])).toEqual([mutationId('holy'), 'censer']);
+    expect(paid.every((p) => p[1] > 0)).toBe(true);
+    // Less missing than Halo alone gives: Halo takes it all.
+    paid.length = 0;
+    const narrow = make();
+    const ask = Math.min(tuple('mutation_holy_halo')[0]! * power(narrow.state).P, settingNumber('mutation_heal_cap_per_s'));
+    narrow.state.rider.hp = narrow.state.rider.maxHp - ask / 2;
+    kill(narrow);
+    expect(paid.map((p) => p[0])).toEqual([mutationId('holy')]);
+    expect(paid[0]![1]).toBeCloseTo(ask / 2);
+    expect(narrow.state.rider.hp).toBeCloseTo(narrow.state.rider.maxHp);
+  });
+});

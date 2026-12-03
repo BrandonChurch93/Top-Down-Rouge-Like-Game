@@ -6,24 +6,14 @@
 // Aim: around the knight. It takes the stats as the Pyre Nova (l.1239): Area scales the rings' last radius
 // up to the Pyre's cap; attack speed shortens the cooldown; Projectile count, Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each ring.
-import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addBurn, animScale, cycle, foes, freeze, hit, inRing, num, ownList, periodS, push, row, strikeProps } from './frame';
+import type { Json, JsonObject, Tick } from '../contract/index';
+import { addBurn, animScale, cycle, foes, freeze, frozen, hit, inRing, num, ownList, periodS, push, row, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { bandAt } from './pyre_nova';
 import { radial } from './shapes';
 
 /** A ring: the tick it starts to grow, ice or fire, the bodies it has hit. */
 interface Ring extends JsonObject { at: Tick; fire: boolean; hit: number[] }
-
-/**
- * True while the body is Frozen: the frame's own mark on it (frame.ts, `freeze`: status.frozenUntil).
- * STAND-IN (frame.ts exports no reader of a Freeze, and the frame is not edited before T21 LANDED): the
- * mark is read here by its name; it moves into the frame as one function when the frame may be edited.
- */
-function frozen(f: Fire, e: Enemy): boolean {
-  const until = e.status['frozenUntil'];
-  return typeof until === 'number' && until > f.now;
-}
 
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
