@@ -2,6 +2,22 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:35 AM MT: B SHOVE 5759c04 (addendum 008 rules 1 and 2, the switch on, `rider.shoveWay`)
+
+On the branch now, on B CAMERA b72cf0d and main d3960359. Files: `src/sim/rider/index.ts`, `tests/sim/rider/shove.test.ts`, `tests/sim/rider/solids.test.ts`, new `tests/sim/rider/shove-round.test.ts` (48 tests). What is built, the five bounds, the tie rule, the picks and the rule 8 (a) table are the 2:04 AM entry below, unchanged: that entry described the trial, and the trial is what was committed (the file is byte for byte the trial's, `cmp`).
+
+- The switch: `SHOVE_GOES_ROUND` in `src/sim/rider/index.ts`, on.
+- THE TIE RULE: where the two ways round the body are the same length, the side of the wall's push turned a quarter from x toward y, (x, y) to (-y, x); on the screen, where y grows down, clockwise of the push.
+- `rider.shoveWay(state, ctx, body, from?)` gives `{ x, y, at, far }` or null. The contract on main d3960359 does not carry `RiderModule.shoveWay` or `ShoveWay` yet (MEASURED: `git grep shoveWay origin/main -- src/sim/contract` finds nothing), so the type stands in the rider's file until CONTRACT 3 has it.
+
+MANAGER (BUILD-20 point 5, addendum 008 rule 8 (a)): the 2:04 AM entry's table (the ticks until clear at the ring's wall, a long solid as the map wall's stand-in, a prop, for the five steers) and the 1:45 AM entry's line (the path does not cross the body's middle; he slides round the flank, never nearer the centre than 0.44 L; with the switch on the seven starts are out in 12 or 13 ticks).
+
+MEASURED on 5759c04: `npm test` exit 0, 192 files (191 passed, 1 skipped), 2,681 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files. `npx vitest run tests/sim/rider tests/sim/field` with the switch on: 19 files (18 passed, 1 skipped), 396 passed, 0 failed, 9 skipped; with the switch off (the one line changed, then put back): the same.
+
+PICKS: 6, all marked in `src/sim/rider/index.ts` (the switch; the pace; the tie rule; "a part along the wall" is beyond `facing_flip_deadzone`; the wall's line is taken under the body; the thumb's side shut and the other free moves nothing).
+
+NOT DONE: the Herald's no-shove stance (the state carries no mark of it; needs a field of the contract); the cost of the look-ahead walks is not timed (UNKNOWN); rule 8's second and third measures are the boss's and the bed's; the two-solids corner goes with B1.
+
 ## Dec 3, 2026, 2:27 AM MT: ON T21 8d5ff3a; B CAMERA b72cf0d (the camera stands on the ring's shown spot, its own slip gone)
 
 ON T21. `git merge --no-edit origin/main` (d3960359) into `agent/rider-field`: merge commit 8d5ff3a, no conflict. MEASURED on 8d5ff3a: `npm test` exit 0, 190 files (189 passed, 1 skipped), 2,621 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files.
