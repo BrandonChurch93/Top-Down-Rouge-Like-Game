@@ -34,7 +34,7 @@
     {
       "name": "entry-1",
       "file": "keys/entry-1.png",
-      "from": "original/t1_entry.png"
+      "from": "original/t2_entry.png"
     },
     {
       "name": "entry-2",
@@ -299,7 +299,7 @@
     {
       "name": "edge-entry-1",
       "file": "edge/entry-1.png",
-      "from": "original/t1_entry.png"
+      "from": "original/t2_entry.png"
     },
     {
       "name": "edge-entry-2",
@@ -564,7 +564,7 @@
     {
       "name": "flash-entry-1",
       "file": "flash/entry-1.png",
-      "from": "original/t1_entry.png"
+      "from": "original/t2_entry.png"
     },
     {
       "name": "flash-entry-2",

@@ -90,7 +90,7 @@ export function ogreBody(part: PartName = OGRE_PART): BigBody {
     own: {
       // PICK (the card, l.39, orders the Wall Stun's four keys and times none): they split the stun evenly.
       [WALL_STUN]: { prefix: 'wallstun', clip: even(n('wallstun'), ticksOf(b.wallStunS)) },
-      [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(b.wrongFoot.openS), ticksOf(settingNumber('boss_flinch_s'))) },
+      [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(settingNumber('ogre.wrongfoot_open_s')), ticksOf(settingNumber('boss_flinch_s'))) },
     },
     times,
     motion: codeMotionOfBig(),
