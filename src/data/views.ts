@@ -646,6 +646,11 @@ export type FieldNumberFamily =
   | "sideways_phone"
   | "upright_phone";
 export interface FieldNumberSize { role: string; growsWithTextSize: boolean; sizes: Record<FieldNumberFamily, number>; raw: string }
+/** A key of a composed element that the schema of the composed lists gives a default for (pipeline/compose-defaults.where.tsv names its row). */
+export type ComposeDefaultKey =
+  | "line_height";
+/** What the key stands at when an element does not give it: the number, the cell of the schema's row and the other line that says it. */
+export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 export interface Views {
@@ -690,6 +695,7 @@ export interface Views {
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
+  composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -984,6 +990,12 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
   const v = f.sizes[family];
   if (v === undefined) throw new Error('the number size ' + face + ' holds no size for the window family ' + family);
   return v;
+}
+/** What a key of a composed element stands at when the element does not give it (the schema's own default; line_height: a word's line height as a multiple of its size). */
+export function composeDefault(key: ComposeDefaultKey): number {
+  const d = views.composeDefaults.defaults[key];
+  if (!d) throw new Error('the schema of the composed lists gives no default for the key ' + key);
+  return d.value;
 }
 /** The unit of the field's number sizes for a window family, as the type table gives it. */
 export function fieldNumberUnit(family: FieldNumberFamily): string {

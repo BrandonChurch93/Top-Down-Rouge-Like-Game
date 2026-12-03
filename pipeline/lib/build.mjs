@@ -32,6 +32,7 @@ import { readPicks, PickError } from './picks.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
+import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
@@ -288,6 +289,15 @@ export function buildData(root, opt = {}) {
     views.values.fieldNumberSizes = sizes.value;
     views.provenance.fieldNumberSizes = { ...sizes.provenance, sha256: sources[sizes.file].sha256 };
     views.counts.views++;
+    // What a key of a composed element stands at when the element does not give it: the schema's own row.
+    const defaultsWhere = 'pipeline/compose-defaults.where.tsv';
+    try {
+      const d = readComposeDefaults((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { path: defaultsWhere, text: fs.readFileSync(path.join(root, defaultsWhere), 'utf8') });
+      views.values.composeDefaults = d.value;
+      views.provenance.composeDefaults = { ...d.provenance, sha256: Object.fromEntries(d.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof ComposeDefaultError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 

@@ -7227,6 +7227,23 @@
     "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
     "line": 999
   },
+  "composeDefaults": {
+    "file": "research/round7/compose/SCHEMA.md",
+    "how": "each key by its row of pipeline/compose-defaults.where.tsv: the row of the key in the schema's table of keys, and the one other line of the file that says the same; the line of each key stands under keys",
+    "keys": {
+      "line_height": {
+        "alsoLine": 270,
+        "file": "research/round7/compose/SCHEMA.md",
+        "how": "the cell under \"meaning\" of the row of `line_height` in the table of research/round7/compose/SCHEMA.md:119, read as \"default <n>\"; held against the one other line of the file that reads \"`line-height` <n> unless given\" (pipeline/compose-defaults.where.tsv line 2)",
+        "line": 134
+      }
+    },
+    "line": 134,
+    "sha256": {
+      "research/round7/compose/SCHEMA.md": "fcd71a4f59442bf94b65a3aa9064fdc16f4acff0423c9a39904ed40fd1e5369e"
+    },
+    "where": "pipeline/compose-defaults.where.tsv"
+  },
   "courtyardPillars": {
     "agreesWith": {
       "file": "game-plan/BALANCE-feel.md",

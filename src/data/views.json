@@ -4204,6 +4204,18 @@
       "recipe relic": 2
     }
   },
+  "composeDefaults": {
+    "defaults": {
+      "line_height": {
+        "alsoRaw": "wrapping inside the box (less `pad`) for more, `line-height` 1.2 unless given. This will not change.",
+        "raw": "default 1.2",
+        "value": 1.2
+      }
+    },
+    "order": [
+      "line_height"
+    ]
+  },
   "courtyardPillars": {
     "centre": {
       "x_L": 0,
