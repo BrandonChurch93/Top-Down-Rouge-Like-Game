@@ -270,12 +270,21 @@ export function listText(names) {
   return JSON.stringify({ made: 'npm run art', packs: [...names].sort() }, null, 2) + '\n';
 }
 
-/** A folder of `out` that holds files and no pack.json is another script's (public/assets/ui/): no pack may take its name. */
+/**
+ * Whether a folder of `out` is a pack of this script: its pack.json names a packer by number (PACKER). A
+ * folder with no pack.json, or with one that names its packer by a word (the interface kit's
+ * public/assets/ui/, `"packer": "ui_kit"`), is another script's: the pack and its check leave it alone.
+ */
+export function mine(dir) {
+  try { return typeof JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8')).packer === 'number'; } catch { return false; }
+}
+
+/** No pack may take the name of another script's folder. */
 export function foreign(out, names) {
   const faults = [];
   for (const name of names) {
     const dir = join(out, name);
-    if (existsSync(dir) && statSync(dir).isDirectory() && !existsSync(join(dir, 'pack.json')) && readdirSync(dir).length) faults.push(`${posix(relative(ROOT, dir))} holds files and no pack.json: it is another script's folder, and no part may name the pack "${name}"`);
+    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(ROOT, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
   }
   return faults;
 }
@@ -291,7 +300,7 @@ export function writeAll(out, packs) {
     for (const [file, bytes] of files) writeFileSync(join(dir, file), bytes);
   }
   // a pack no part goes to any more is taken away
-  for (const n of readdirSync(out)) if (!packs.has(n) && existsSync(join(out, n, 'pack.json'))) rmSync(join(out, n), { recursive: true, force: true });
+  for (const n of readdirSync(out)) if (!packs.has(n) && mine(join(out, n))) rmSync(join(out, n), { recursive: true, force: true });
 }
 
 function dimensions(bytes, file) {
@@ -329,15 +338,15 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   const rel = (p) => posix(relative(root, p));
   for (const name of have) {
     if (want.has(name)) continue;
-    if (existsSync(join(out, name, 'pack.json'))) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
-    else notes.push(`${rel(join(out, name))}: it holds no pack.json, so it is not the pack's and the check leaves it alone`);
+    if (mine(join(out, name))) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
+    else notes.push(`${rel(join(out, name))}: it holds no pack.json of this packer, so it is another script's and the check leaves it alone`);
   }
   faults.push(...foreign(out, want.keys()));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
-    if (!existsSync(join(dir, 'pack.json'))) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
+    if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
     const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
     if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run art`);
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other

@@ -1,5 +1,27 @@
 # sheets_builder: report (newest on top)
 
+## FOR A PAINTER: what your folder holds and how you register (the lead's order of 2:33 AM MT)
+
+1. The contract of a part's folder is `pipeline/art/PACK.md`, "A part's folder", on agent/world-sheets (WORLD 8d9775c3 or later): `assets-src/<part>/part.json` with `part`, `pack`, `size`, `anchor`, `frames`, and THE MARK: `from` (the tool's untouched file under `original/`, on the part or on a frame) or `"made": "code"`. A frame with neither is refused.
+2. `pack`: the land in small letters (`la1`) for what one land shows; `common` for what every land shows (the rider, the effects, the shared shadow). `common` is loaded at boot and never released.
+3. `size`: `{ px, setting, times }` by name from `src/data/settings.json`, or `{ px, L, pick }` where the data holds no such length (`pick` with the plan's file and line). `upTo` keeps pixels for a larger form of the same picture. `anchor`: `"feet"`, `"centre"` or `[x, y]` in the source's pixels, on the part or on a frame. `alpha`: `"clean"` or `"asis"`.
+4. Limits: the pack scales every frame down to the sharpest window (98.53 px a L), never up; a frame may be at most 4096 a side after that; frames go onto as many sheets as it takes, so no part needs a sheet of its own. `alone` and `opaque` are for a tile that repeats.
+5. `looks[]` only if my plain painter is to draw the thing (one frame at the item's place). A painter of your own names no look in the manifest.
+6. Registering: your `src/world/<group>/index.ts` exports ONE function `install<Group>()` with no argument, safe twice, that loads and draws nothing. In it: `paint(pack, kind, look, form, painter)` for a painter whose frames lie in a pack (the line stands only while the pack does) or `register(kind, look, form, painter)` for code alone. Import `paint`, `register`, `lay`, `frameInfo`, `ANY`, `FLAG` from `'../index'`.
+7. The door: you never edit `src/world/index.ts`. Mail me `<branch> <rev>` when it is green on main; I merge it, run `npm run art`, add your one call to `install()` and mail the lead the next WORLD rev: your part reaches main through it.
+8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
+9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
+
+## WORLD 2 (the lead's order of 2:40 AM MT), branch agent/world-sheets
+
+- Holds main d8ad8b5b (the first batch: SEAM 2, PACK 4244efc0, the gate's tools with `npm run marks`, the capture's tools, the parts register, the data set eaac330b), the floors' 73d7ef7d (FLOOR 2 d69d1144, the props, the ground's painter on the contract's `sink.quality`) and the bodies' ebae86da (Boar Raider and Gargoyle Hound). The bodies' be9d32d2 is newer and was not mailed to me: not merged. No conflict in any merge.
+- `npm run art`: 5 parts, 2 packs, 3 sheets, 158 frames, 3,502,406 bytes; `la1` 3,501,774 bytes in two sheets, 11,926,160 bytes of picture memory. `npm run marks`: PASS, 0 faults.
+- What the page asks for: at its first load the shared pack, 1,427 bytes, and 22,343 bytes of `src/world/` in the script (esbuild, minified, PixiJS and src/data left out); nothing of `la1`. At the level's start `la1`: 3,568,667 bytes (pack.json 66,893, la1-0.webp 1,297,186, la1-1.webp 2,204,588, the floor's base tile kept lossless).
+- The pack leaves another script's folder of `public/assets/` alone: one with no `pack.json`, or with one whose `packer` is a word (efb9453e; agreed with Q8 and G3). By the lead's word of 2:40 AM no `pack.json` is owed in `public/assets/ui/` unless the tools builder says the marks need one.
+- The stills were taken again on this tree; the data's move changed none of them (the same bytes as on the tree before main was merged). Numbers: PACK.md, PAINTED 1 and WORLD.
+- Answered once each, in at most 10 lines: the giants', the marks', the knight's, the effects' and the kit's painters, the screens' helper (R5), the mapper. The lines for a painter are on top of this file.
+- NOT DONE: as WORLD; the mipmap measure was not taken again on this packing.
+
 ## WORLD and R8 (the lead's order of 2:08 AM MT), branch agent/world-sheets
 
 - R8: `install(base?)` in `src/world/index.ts`, the app's one door. It calls the floors' `paintFloors()` and the bodies' `installBodies()`, starts the load of the shared pack `common`, and gives `{ ready, enter(level), leave(level), faults() }`. `enter` takes the level's id (`LA1.1`) or the land's code, never rejects, and answers false where there is no pack: the scene keeps its stand-ins. Its shape was mailed to /root/screens_app_builder at 2:27 AM MT. Tests: `tests/world/sheets/door.test.ts` (6).

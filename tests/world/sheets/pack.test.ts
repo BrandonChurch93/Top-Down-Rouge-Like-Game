@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
-import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
+import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, mine, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { alphaBox, cleanAlpha, cutByAlpha, resize, shelves } from '../../../pipeline/art/lib/image.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
@@ -135,11 +135,18 @@ describe('npm run art -- --check', () => {
     writeFileSync(join(out, 'ui', 'kit', 'register.json'), '{}');
     const r = checkAll({ src, out });
     expect(r.faults).toEqual([]);
-    expect(r.notes.join('\n')).toMatch(/ui: it holds no pack\.json/);
+    expect(r.notes.join('\n')).toMatch(/ui: it holds no pack\.json of this packer/);
     pack();
     expect(readFileSync(join(out, 'ui', 'kit', 'register.json'), 'utf8')).toBe('{}');
+    // with a pack.json of its own maker (the interface kit's, for the marks' check): the same
+    writeFileSync(join(out, 'ui', 'pack.json'), JSON.stringify({ packer: 'ui_kit', sheets: [], frames: {}, originals: {} }));
+    expect(checkAll({ src, out }).faults).toEqual([]);
+    pack();
+    expect(JSON.parse(readFileSync(join(out, 'ui', 'pack.json'), 'utf8')).packer).toBe('ui_kit');
     expect(foreign(out, ['ui', 'test'])).toHaveLength(1);
     expect(foreign(out, ['ui'])[0]).toMatch(/no part may name the pack "ui"/);
+    expect(mine(join(out, 'ui'))).toBe(false);
+    expect(mine(join(out, 'test'))).toBe(true);
     rmSync(join(out, 'ui'), { recursive: true });
   });
 
