@@ -10,8 +10,9 @@ import { proseNumber } from '../data/index';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { designBox } from './window-rule';
-import type { WindowLayout } from './window-rule';
+import { TOP_PINS } from './hud-top';
+import { designBox, pinnedRect } from './window-rule';
+import type { Pin, WindowLayout } from './window-rule';
 
 /** The composed files that hold the boss's marker: the warning of the fight that stands. */
 export const markerSource = (state: State): { id: string; moment: string } | null =>
@@ -63,31 +64,37 @@ const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'botto
 function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, view: State['view'], lay: WindowLayout, keep: (child: LayoutElement) => boolean): LayoutElement {
   const HALF = 2;
   const [, , w, h] = (form.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+  // The arrow: the composed one points right and stands toward the right side; each side is a quarter turn on.
+  const turns = (TURNS[pointing] - TURNS.right + SIDES) % SIDES;
+  // A marker that is not square (the chest's plate) lies along the way it points: its box turns with it.
+  const lying = turns % HALF === 1;
+  const [mw, mh] = lying ? [h, w] : [w, h];
   // Ground to window: the view's rectangle fills the window.
   const k = lay.pxPerUnit;
   const px = ((pin.x - (view.x - view.w / HALF)) / view.w) * lay.widthPx;
   const py = ((pin.y - (view.y - view.h / HALF)) / view.h) * lay.heightPx;
   // The marker's box in the window: centred on the pinned point along the border, its outer side on it.
-  const left = pin.side === 'left' ? px : pin.side === 'right' ? px - w * k : px - (w * k) / HALF;
-  const top = pin.side === 'top' ? py : pin.side === 'bottom' ? py - h * k : py - (h * k) / HALF;
+  const left = pin.side === 'left' ? px : pin.side === 'right' ? px - mw * k : px - (mw * k) / HALF;
+  const top = pin.side === 'top' ? py : pin.side === 'bottom' ? py - mh * k : py - (mh * k) / HALF;
   const design = designBox(lay.family);
   const marker = structuredClone(form);
   marker.name = name;
   marker.hidden = false;
   marker.pin = 'top_left';
-  marker.box = [design.x + (left - lay.safe.x) / k, design.y + (top - lay.safe.y) / k, w, h];
+  marker.box = [design.x + (left - lay.safe.x) / k, design.y + (top - lay.safe.y) / k, mw, mh];
   marker.children = (marker.children ?? []).filter(keep);
-  // The arrow: the composed one points right and stands toward the right side; each side is a quarter turn on.
-  const turns = (TURNS[pointing] - TURNS.right + SIDES) % SIDES;
   for (const child of marker.children) {
     const [cx, cy, cw, ch] = (child.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     let dx = cx + cw / HALF - w / HALF;
     let dy = cy + ch / HALF - h / HALF;
     for (let i = 0; i < turns; i++) [dx, dy] = [-dy, dx];
-    child.box = [w / HALF + dx - cw / HALF, h / HALF + dy - ch / HALF, cw, ch];
+    // The part that fills the marker (its backing, its plate) turns with the box; the others keep their shape.
+    const whole = cw === w && ch === h;
+    const [kw, kh] = whole && lying ? [ch, cw] : [cw, ch];
+    child.box = [mw / HALF + dx - kw / HALF, mh / HALF + dy - kh / HALF, kw, kh];
     // Every part goes round the middle with the side (the composed marker of the top, hud/hud_guide_arrows_off,
-    // stands so); the arrow alone is turned.
-    if (child.icon !== undefined) child.rotate = ((child.rotate ?? 0) + turns * QUARTER) % (SIDES * QUARTER);
+    // stands so); the arrow, and a plate cut to point, alone are turned: a mark (the skull, the chest) stays upright.
+    if (child.icon !== undefined || (whole && child.part !== undefined)) child.rotate = ((child.rotate ?? 0) + turns * QUARTER) % (SIDES * QUARTER);
   }
   return marker;
 }
@@ -211,4 +218,81 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
     }
   }
   return out;
+}
+
+// The optional arrows to chests and elites (game-plan/BALANCE-feel.md l.128: "low-priority gold/white edge arrows
+// for dropped chests and off-screen Elites only (dimmer than threat chevrons so threats always win visual
+// hierarchy)"; l.405: a chest or an elite "whose centre lies outside this HUD-safe rectangle pins its marker
+// cleanly along that border"). They show only while `offscreen_arrows` is on (game-plan/GAME-PLAN-settings.md
+// l.39); the caller asks for them or not. The chest's form is the composed `chest edge marker, right` of
+// hud/hud_chest_arrow; the elite's is "a dark rounded square by code with the tool's icon.guide_arrow"
+// (research/round7/compose/look/hud/RULES.md l.160): the composed boss's marker without the boss's mark.
+// PICK (BALANCE-feel.md l.128 says "dimmer" and no measure): they are drawn at the composer's own dim, the half
+// strength it gives a piece that is `off` (src/ui/compose.ts).
+export const CHEST_MARKER = 'chest edge marker';
+export const ELITE_MARKER = 'elite edge marker';
+/** The composed file that holds the chest's marker. */
+export const CHEST_SOURCE = { id: 'hud', moment: 'hud_chest_arrow' } as const;
+export const chestMarkerForm = (file: LayoutFile): LayoutElement | null => file.elements.find((el) => el.name.startsWith(CHEST_MARKER)) ?? null;
+const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
+/** The chests on the ground that are not opened, and the elites that stand. */
+export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] => state.field.chests.filter((c) => !c.opened);
+export const elitesToFind = (state: State): { pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
+
+/**
+ * The arrows to the chests and the elites out of view, as elements to lay over the HUD: one for each whose
+ * centre lies outside the HUD-safe rectangle, pointing off the side it is pinned on. `stripShare` is the top
+ * strip as it stands on the screen (the row alone in the field); with none given, the view's own.
+ */
+export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
+  const view = state.view;
+  const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
+  const out: LayoutElement[] = [];
+  const add = (form: LayoutElement | null, name: string, things: { pos: { x: number; y: number } }[], keep: (child: LayoutElement) => boolean): void => {
+    if (form === null) return;
+    for (const thing of things) {
+      const pin = pinOnBorder(safe, thing.pos);
+      if (pin === null) continue;
+      const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep);
+      marker.off = true;
+      out.push(marker);
+    }
+  };
+  add(forms.elite, ELITE_MARKER, elitesToFind(state), isChevronPart);
+  add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true);
+  return out;
+}
+
+/**
+ * A marker stands on no part of the HUD: one whose box would lie over a piece pinned to the window's top (the
+ * build's slots, the boss's block, the row) goes under that piece instead, by the inset the plan keeps under
+ * the strip (BALANCE-feel.md l.405). The manager's reading, as the lead mailed it on Dec 2, 9:45 PM MT: "a
+ * marker stands on no HUD part and goes under the part instead (beside the boss's block on the three wide
+ * shapes, under it on the upright phone)"; game-plan/SCREENS-run.md l.277 and l.1296 keep the chest's arrow
+ * under the boss's bar and clear of Pause. `hud` is the screen's own elements as they are shown.
+ */
+export function clearOfHud(markers: LayoutElement[], hud: readonly LayoutElement[], lay: WindowLayout, view: State['view']): LayoutElement[] {
+  type Box = [number, number, number, number];
+  const rectOf = (el: LayoutElement): { x: number; y: number; width: number; height: number } => {
+    const [x, y, width, height] = (el.box ?? [0, 0, 0, 0]) as Box;
+    return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+  };
+  const parts = hud.filter((el) => el.hidden !== true && el.box !== undefined && el.pin !== undefined && TOP_PINS.includes(el.pin as Pin)).map(rectOf);
+  // The inset under a part, in the window: the plan's L on the ground as the view shows it.
+  const under = (proseNumber('edge_marker_inset_below_top_hud_L') / view.h) * lay.heightPx;
+  return markers.map((marker) => {
+    let rect = rectOf(marker);
+    let moved = 0;
+    // Each pass goes under every part the box lies over; a part can be met once, so the passes end.
+    for (let pass = 0; pass <= parts.length; pass++) {
+      const over = parts.filter((p) => rect.x < p.x + p.width && p.x < rect.x + rect.width && rect.y < p.y + p.height && p.y < rect.y + rect.height);
+      if (over.length === 0) break;
+      const top = Math.max(...over.map((p) => p.y + p.height)) + under;
+      moved += top - rect.y;
+      rect = { ...rect, y: top };
+    }
+    if (moved === 0) return marker;
+    const [x, y, w, h] = marker.box as Box;
+    return { ...marker, box: [x, y + moved / lay.pxPerUnit, w, h] };
+  });
 }

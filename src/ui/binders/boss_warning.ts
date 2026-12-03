@@ -79,6 +79,9 @@ export function kindKey(fight: LevelFight): string {
   return 'run.boss.kind_boss';
 }
 
+/** How the composed warning names its sample of the arena ring (and the shade under it). */
+const ARENA_RING = 'faint arena ring';
+
 export const bind: Binder = (elements, { state }) => {
   if (state === null) return;
   hudKeys(elements);
@@ -92,4 +95,7 @@ export const bind: Binder = (elements, { state }) => {
   // during the warning enemyId is -1 and no side is told): the sample's marker would name a side the rules
   // did not choose, so it is left out until the contract tells the side.
   for (const el of elements) if (el.name.startsWith('boss edge marker')) el.hidden = true;
+  // The sample's faint arena ring (the preview of where the ring will stand, round the knight, LR29) is the
+  // field's to draw, on the ground in L: laid here it would be an oval at the window's middle in window units.
+  for (const el of elements) if (el.name.startsWith(ARENA_RING)) el.hidden = true;
 };

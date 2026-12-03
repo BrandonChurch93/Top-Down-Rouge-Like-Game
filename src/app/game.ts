@@ -12,10 +12,11 @@ import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
-import { bossMarker, bossMarkerForm, CHEVRON_SOURCE, entryChevrons, eventMarks, markerSource } from '../ui/edge-marker';
+import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, markerSource } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
+import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
@@ -167,22 +168,37 @@ export const createGame: CreateGame = (options): AppGame => {
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
-      const source = markerSource(state) ?? (eventMarks(state) ? CHEVRON_SOURCE : null);
-      const from = source === null ? null : loadedLayout(source.id, source.moment, lay.family, pct);
-      if (source !== null && from === null) {
-        const load = loadLayout(source.id, source.moment, lay.family, pct);
-        pending.add(load);
-        void load.finally(() => pending.delete(load));
-      }
+      // A composed file a marker's form is taken from: asked for when it is first needed, used when it has come.
+      const formFile = (source: { id: string; moment: string }): LayoutFile | null => {
+        const from = loadedLayout(source.id, source.moment, lay.family, pct);
+        if (from === null) {
+          const load = loadLayout(source.id, source.moment, lay.family, pct);
+          pending.add(load);
+          void load.finally(() => pending.delete(load));
+        }
+        return from;
+      };
+      // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
+      const arrows = core.store.guideArrows();
+      const elites = arrows && elitesToFind(state).length > 0;
+      const chests = arrows && chestsToFind(state).length > 0;
+      const source = markerSource(state) ?? (eventMarks(state) || elites ? CHEVRON_SOURCE : null);
+      const from = source === null ? null : formFile(source);
       const form = from === null ? null : bossMarkerForm(from);
+      const chestFile = chests ? formFile(CHEST_SOURCE) : null;
+      const more: LayoutElement[] = [];
+      // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
+      // field no boss's block stands on the screen, and the border is laid from the row alone.
+      const barShown = screen.id === 'boss_bar';
+      const row = hudRowShare(lay, pct);
       if (form !== null) {
-        // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
-        // field no boss's block stands on the screen, and the chevrons' border is laid from the row alone.
-        const barShown = screen.id === 'boss_bar';
         const marker = barShown ? bossMarker(form, state, lay) : null;
-        const more = [...entryChevrons(form, state, lay, barShown ? undefined : hudRowShare(lay, pct)), ...(marker === null ? [] : [marker])];
-        if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...more] };
+        more.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
       }
+      // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
+      // border, and one that would lie over the block goes under it (clearOfHud).
+      if (arrows) more.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
+      if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
     if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
