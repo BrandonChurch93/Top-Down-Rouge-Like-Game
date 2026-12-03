@@ -20,8 +20,8 @@ const A_WHILE_S = settingNumber('victory_settle_s');
 /** A stub body's health, as revision 1's tests give one. */
 const FULL = settingNumber('revive_health');
 
-/** Every event is a name of EVENT_TYPES or of CONTRACT_3_EVENTS (pick 14): tsc holds this line. */
-const EVERY_EVENT_NAMED: [Exclude<SimEvent['type'], (typeof EVENT_TYPES)[number] | (typeof CONTRACT_3_EVENTS)[number]>] extends [never] ? true : false = true;
+/** Every event is a name of EVENT_TYPES (contract 3B: contract 3's names stand in it too): tsc holds this line. */
+const EVERY_EVENT_NAMED: [Exclude<SimEvent['type'], (typeof EVENT_TYPES)[number]>] extends [never] ? true : false = true;
 
 /** The names contract 3 gave the state at rest, each with the part that holds it. */
 const AT_REST: [keyof State, string][] = [
@@ -260,7 +260,7 @@ describe('contract 3: the box, the forms and the closed lists', () => {
 
   it('no name stands twice in a list, and the lists hold the names the asks cut', () => {
     expect(EVERY_EVENT_NAMED).toBe(true);
-    for (const list of [[...EVENT_TYPES, ...CONTRACT_3_EVENTS], ATTACK_BEATS, ENEMY_BEATS, WEAPON_BEATS, LAID_STATUSES, SHOWN_STATUSES, PICKUP_KINDS]) expect(unique(list)).toBe(true);
+    for (const list of [EVENT_TYPES, CONTRACT_3_EVENTS, ATTACK_BEATS, ENEMY_BEATS, WEAPON_BEATS, LAID_STATUSES, SHOWN_STATUSES, PICKUP_KINDS]) expect(unique(list)).toBe(true);
     expect(ATTACK_BEATS).toEqual(expect.arrayContaining(['tell', 'preview', 'lock', 'strike', 'recovery', 'end']));
     expect(WEAPON_BEATS).toEqual(expect.arrayContaining(['fire', 'end', 'second', 'burn']));
     expect(ENEMY_BEATS).toEqual(expect.arrayContaining(['surface', 'glyph', 'snag', 'cadence']));
@@ -283,7 +283,7 @@ describe('contract 3: the box, the forms and the closed lists', () => {
     const events = ctx.takeEvents();
     expect(events.map((x) => x.type)).toEqual(['enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
     expect(events.every((x) => x.tick === state.clock.tick)).toBe(true);
-    for (const x of events) expect([...EVENT_TYPES, ...CONTRACT_3_EVENTS]).toContain(x.type);
+    for (const x of events) expect(EVENT_TYPES).toContain(x.type);
   });
 });
 

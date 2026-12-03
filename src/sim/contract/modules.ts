@@ -82,12 +82,10 @@ export interface EnemyHit {
    * The weapon that dealt it. Contract 3 (H13; ENEMIES-behaviours.md l.283, l.305): a hit no weapon of the
    * rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'` and is credited to no weapon; the
    * event enemyHit then carries `source: 'enemy'` too.
-   * PICK (work/CONTRACT-3-ASKS.md, H13; the kit's rule 4): this field stays a DataId in this cut and the
-   * hit's sender writes the body's own data id in it: a null here breaks two tests of the weapons
-   * (tests/sim/weapons/burn.test.ts l.47, tests/sim/weapons/mutation.test.ts l.98), and a null in the event
-   * breaks the sound's reader (src/sound/signals.ts l.100). When the three take a null, one line here makes it `DataId | null`. To undo: nothing.
+   * Contract 3B: it may be null for such a hit, as `kill` takes a null: no weapon dealt it. A sender that
+   * still writes the dealing body's own data id (contract 3's way) stays right; `source` is what says it.
    */
-  weapon: DataId;
+  weapon: DataId | null;
   source?: 'enemy';
   crit: boolean;
   /**
@@ -382,6 +380,17 @@ export interface FieldModule {
    * radius inside, so that no body is born in a solid or against one (ENEMIES-behaviours.md l.29).
    */
   freePlace?(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
+  /**
+   * Contract 3B (J's ask for addendum 012, rule 10, "moved straight toward the ring's middle to the first
+   * place where one may"; the lead's order of Dec 3, 2026, 10:12 AM MT; B's words of 10:16 AM MT): the first
+   * place from `pos` along the way (wx, wy), never back, where a circle of `radius` lies clear of every
+   * solid; `pos` itself (a new point, equal) when it is clear already. (wx, wy) is a UNIT way; a way of
+   * zero gives `pos` back unmoved. The clear is freePlace's own (the field's pad, added to the radius
+   * inside), so a place it gives is one freePlace leaves as it is. It reads the laid solids and the live
+   * barriers within one cell's side of `pos`, and NO wall, a map's or a ring's: its caller holds the place
+   * to those. Pure: it writes nothing and draws nothing.
+   */
+  freePlaceAlong?(state: State, ctx: Ctx, pos: Vec, radius: number, wx: number, wy: number): Vec;
   /**
    * Contract 3 (S1; ENEMIES-behaviours.md l.510, l.562, l.564; ENEMIES-elites.md l.242, l.253;
    * ENEMIES-bosses.md l.444; ENEMIES-lords.md l.87), for the enemies, the boss and the director: lay a solid

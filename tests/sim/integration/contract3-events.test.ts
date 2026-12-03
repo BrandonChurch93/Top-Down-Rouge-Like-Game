@@ -1,8 +1,8 @@
 // The bed and contract 3's new events (the lead's order of Dec 3, 2026, 5:07 AM MT, on C's finding of
 // 5:01 AM MT): the bed's check took an event for "an event of no kind of the contract" unless its name stood
-// in EVENT_TYPES, and contract 3's 19 new names stand in CONTRACT_3_EVENTS (events.ts l.222; the README's
-// pick 14). Here one event of every name of CONTRACT_3_EVENTS goes through the bed's check, alone and
-// through a short run of the bed on the real modules.
+// in EVENT_TYPES, and contract 3's new names stood in CONTRACT_3_EVENTS alone until CONTRACT 3B laid them
+// in EVENT_TYPES too. Here one event of every name of CONTRACT_3_EVENTS goes through the bed's check, alone
+// and through a short run of the bed on the real modules.
 // No expected number is typed: each is read from the data, from the state or from the lists.
 import { describe, expect, it } from 'vitest';
 import {
@@ -55,10 +55,10 @@ function at(state: State, body: SimEventBody): SimEvent {
 }
 
 describe('the bed takes contract 3\'s new events for events of the contract', () => {
-  it('the table holds one event of every name of CONTRACT_3_EVENTS, and no name stands in both lists', () => {
+  it('the table holds one event of every name of CONTRACT_3_EVENTS, and each stands in EVENT_TYPES once (contract 3B)', () => {
     expect(Object.keys(ONE_OF_EACH).sort()).toEqual([...CONTRACT_3_EVENTS].sort());
     const old: readonly string[] = EVENT_TYPES;
-    expect(CONTRACT_3_EVENTS.filter((name) => old.includes(name))).toEqual([]);
+    expect(CONTRACT_3_EVENTS.map((name) => old.filter((n) => n === name).length)).toEqual(CONTRACT_3_EVENTS.map((name) => CONTRACT_3_EVENTS.filter((n) => n === name).length));
     const { state } = makeFixture({});
     for (const name of CONTRACT_3_EVENTS) expect(ONE_OF_EACH[name](state).type).toBe(name);
   });
