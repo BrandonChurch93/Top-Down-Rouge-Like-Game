@@ -2,7 +2,9 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
-## SIGNS A, BUILD-31 item 4 (e): the Walled Courtyard's counts on rev 2. Dec 3, 2026, 2:42 PM MT
+## SIGNS A, BUILD-31 item 4 (e): the Walled Courtyard's counts on rev 2. Dec 3, 2026, 2:41 PM MT
+(b11fa5dd stamped this section 2:42 PM MT while the clock read 2:41:15: the stamp was typed before the clock
+was read, a fault of mine; mended here.)
 A report alone: the code is c2e9dee2 as handed in (4278b784); nothing of src/ or tests/ changed, no run owed.
 
 MEASURED 2:30 to 2:40 PM MT (the riders' own ride, bots/levels-ride.ts, the kept-alive rider, window wide,
