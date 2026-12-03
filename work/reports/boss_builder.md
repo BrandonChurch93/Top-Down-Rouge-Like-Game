@@ -1,5 +1,91 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J G2 3c8afec7: the Giant Pack Flanker (Dec 3, 2026, 6:16 AM MT)
+
+Branch agent/boss, tip 3c8afec7 = 5cf74e5e (the giant) + one commit of tests (the 300 s reading), on 7221d71d
+(J ELITES POS 664d8549, J POSE ae17e97c). It holds main 4d7e88cd; origin/main is 69ba195c now (the status and
+kit landing 31, two commits, not merged in: no word of the lead that main moved). A rule mover: src/sim/boss/
+index.ts and kit.ts. src/data/MANIFEST.json is not moved.
+
+### What it holds
+
+- The giant made of the Pack Flanker (`giantOf[0]` "Pack Flanker": LA1.2, 2.1, 3.2, 4.1, 5.2, 6.1, 7.2, 8.1)
+  enters and plays the loop of ENEMIES-bosses.md l.614: Giant Cut-in, rest, Giant Cut-in, rest, Pounce Chain
+  (card G2), opening. Before this rev the warning of such a fight threw.
+- Giant Cut-in (ENEMIES-behaviours.md l.150 to l.159): tried from its near range to its far range with a run
+  and a way out; aimed at the place the rider reaches in the Cut-in's lead time, the lead capped; a lane told
+  from the body's feet, locked at the tell, as long and wide as the card; the body lunges the lane's length in
+  the strike's ticks and stops at the ring wall or a solid; Hit once, by the body as it passes; recovery not
+  open. Its slot is addendum 005's (open for the move's length, tried every tick, passed).
+- Pounce Chain (card G2, ENEMIES-bosses.md l.635 on): the lanes show one after another, a lunge and a crouch
+  apart; the first at the rider, each next from the end of the last toward the rider at the moment it shows;
+  each tells for the card's tell and is lunged on its own tick; between two lunges the giant crouches (the pose
+  word `crouch`, act.state `tell`, card `G2`); a later lane with no way out or no run is cancelled with the
+  ones after it; the recovery is open, then the opening. A Rise again spends every lane; a freeze holds none.
+- Every number is read by name: the card "Giant Cut-in, inherited giant Pack Flanker move" (enemyCardNumber),
+  card G2 (kitCardNumber, kitCardDurationS), the prose numbers flanker_lead_time_s and flanker_lead_cap_L.
+- tests/sim/boss/giant-flanker.test.ts, 18 tests: the loop in ticks, the open recoveries, the When of both,
+  the lane's place, length, width, mark and once, the lunge and what hurts, the lead aim, the wall-cut lane,
+  the chain's timeline against a moving rider, the pose words, the cancelled lane, the first lane with no way
+  out, Rise again, the freeze, the passed place, the eight levels, the two readings below.
+
+### MEASURED
+
+- On agent/boss 3c8afec7 alone: `npx vitest run tests/sim/boss` 69 files: 68 passed, 1 failed; 965 passed,
+  2 failed, 10 skipped, 11 todo. The 2 are tests/sim/boss/elites-t0.test.ts (they ask the event's `pos`, which
+  D's 7adb2899 sends: one list with it, the lead's word of 5:17 and 5:40 AM MT). `npx tsc --noEmit -p .` exit 0.
+- Over the trial's tree, a scratch never pushed (origin/trial/t28 001e0d06 + 3c8afec7 + D's 7adb2899, both
+  merges clean): `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director` 117 files passed,
+  0 failed; 2,015 passed, 0 failed, 39 skipped, 19 todo. `npx tsc --noEmit -p .` exit 0.
+- The same without D's 7adb2899 (t28 + 5cf74e5e, the first commit): `npx vitest run tests/sim/boss
+  tests/sim/integration` 107 files: 106 passed, 1 failed; 1,797 passed, 2 failed (the same two), 39 skipped,
+  19 todo; tsc exit 0.
+- No whole npm test and no npm run build of mine on this rev (the lead's word of 5:40 AM MT: focused folders
+  over the trial's tree, the trial is the judge).
+
+### The reading of addendum 005, rule 6 (for the manager, one line each)
+
+`PACE_READING=1 npx vitest run tests/sim/boss/giant-flanker.test.ts`, the Giant Gargoyle Hound of LA1.2, the
+boss's fixture with the real rider's wall, 300 s:
+
+- MEASURED, the rider who only rides away (out to the wall, then round it, 4.0 L/s): 28 loops, 28 openings,
+  29 chains started, 87 lanes lunged (none cancelled), 2 Cut-ins told, 0 places passed. The ring is 6 L in
+  radius, so he who flees is inside 2 to 6 L when the place comes: the chain meets him every loop.
+- MEASURED, the rider who stays against the giant's body: 29 loops, 29 openings, 0 chains, 0 lanes, 1 Cut-in
+  told (as he rode up), 29 places passed. FINDING: the two bodies touch at 0.60 + 0.36 = 0.96 L between
+  centres, the Cut-in is tried from 1.05 L and the Pounce Chain from 2 L, so a rider against the body is
+  nearer than both ranges and the giant starts nothing in 300 s while its opening comes every loop. A boss's
+  body hurts only in a strike (ENEMIES-bosses.md l.128). The Giant Hook has no near end and does not read so.
+  The lever, if the manager wants one: measure the Cut-in's near end from the body's edge, or play the plain
+  attack in a passed Pounce place. Neither is built; the cards stand as written.
+
+### PICKS (12 comments, all in src/sim/boss/)
+
+- index.ts l.1145: the lane starts at the body's feet (its centre), as the regular's clips at the locked origin.
+- index.ts l.1148: the lunge ends where the body's front meets the ring wall, or its body a solid; no Wall
+  Stun for a giant (the card names none).
+- index.ts l.1150: "a clear flank" is a run of at least one tick of the lunge; less is no lane.
+- index.ts l.1167: the told shape that the way-out check reads is a capsule kept inside the lane's ends (the
+  contract's Hazard.shape holds no box); the box as drawn is in Hazard.mark (kind `lane`).
+- index.ts l.1180: what hurts is a round body, half the card's depth its radius, clamped inside the lane.
+- index.ts l.1251 and l.1266: both ranges are measured centre to centre, as the Giant Hook's is.
+- index.ts l.1306: a later lane with no run is cancelled as one with no way out is.
+- index.ts l.1381: a first lane with no run or no way out is not told: the plain attack, checked in its turn.
+- index.ts l.1546: the Pounce Chain's place is a slot as addendum 005 rules 1 to 3 make an inherited one: open
+  for the whole chain's length, tried every tick, passed, and the opening follows.
+- kit.ts l.174 (also a STAND-IN): the count of lanes is counted from card G2's Timeline ("lane N shows"); a
+  name of the data is asked of the pipeline.
+- kit.ts l.198: the Pounce's hurting body is as deep as the Cut-in's (card G2 names no depth).
+
+### NOT DONE
+
+- The land rules on a giant's lunge (ENEMIES-behaviours.md l.159: LR74, and Fae Glamour LR55 for the Giant
+  Gloam Hound): not built.
+- The flanker's own approach from the side: the giant walks straight at the rider, as the Giant Swarmer does.
+- attackBeat, bossBeat, hazardEnded for the giant's lanes (J BEATS, a later rev; TELLS_NEW_EVENTS is off).
+- I's `node tools/playproof.mjs --lands` (agent/capture; not in t28's tree): not run by me.
+- G3 (Giant Charger: LA1.4, 5.4, 6.4, 8.2) and G4 (Giant Heavy: LA2.4, 3.4, 4.4, 7.4): next, in that order.
+
 ## J ELITES POS 664d8549, the t28 line, the bed on B INSIDE 2 (Dec 3, 2026, 5:38 AM MT)
 
 Branch agent/boss, tip 664d8549 = J POSE ae17e97c + one commit of tests. main was 4d7e88cd when it was made
