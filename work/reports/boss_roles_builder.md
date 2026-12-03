@@ -18,7 +18,9 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 
 Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, graceS? }`, `guardsTo`
 (the Warlord's guards), `under { toward }` (the body under through the tell), `ground` (the Skylord lands),
-`elsePlain` (no way out: the role's plain attack, l.144).
+`elsePlain` (no way out: the role's plain attack, l.144), `again` (its own end asks its joint once more;
+what is laid there stands in the same place). Of a `BeatMark`: `afterS` (the mark locks that long after the
+beat's first tick and fills to the tell's end).
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
@@ -26,6 +28,34 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## SEAMS r3: `Beat.again`, `BeatMark.afterS` (SIGNS A's ask of 4:36 AM MT; Dec 3, 2026, 4:32 AM MT)
+
+Files: `src/sim/boss/beat.ts`, `tests/sim/boss/beat.test.ts`. Holds main 1f6cef35 (T23).
+
+- `Beat.again` (LA4-scorched-wastes.md l.186, l.187, l.192): on a beat played `instead`, at its own end
+  (its recovery's last tick; not where a BeatEnd or a hit ended it) the same joint is asked once more, the
+  beat the joint's `last`. What is laid there is laid `instead`, whatever it says of itself. With no beat
+  there (or one with no way out and no `elsePlain`) the loop is taken up as after any beat played `instead`.
+  On a beat played before an attack the word does nothing (its joint is asked again anyway). Bag:
+  `inter.again`.
+- `BeatMark.afterS` (l.187 "1.0 s fill before breach"): the danger mark is a hazard from that long after
+  the beat's first tick, in its tell to the beat's tell's end, live and spent with the others. Its shape is
+  the one given on the first tick. Until it locks it stands in the bag (`inter.later`); a beat ended before
+  that lays none of it. It locks no later than the tick before the tell's end.
+- PICK 1 (LR29; LA4-scorched-wastes.md l.187 shows the ring for its fill only): the way-out check of a beat
+  with a mark that locks later runs on the first tick, on every danger mark, with the time of the SHORTEST
+  fill among them (in whole ticks), not the whole tell. A beat whose late ring cannot be left in its fill
+  is not played.
+- PICK 2 (ENEMIES-bosses.md l.146 lengthens every tell of a first loop): `afterS` counts from the beat's
+  first tick, so a first loop's extra lengthens the fill, not the time before it. For a beat `under`, the
+  body is under for the whole tell, the extra with it: said to SIGNS A (`goldthief.unreachable_max_s`).
+
+MEASURED (Dec 3, 2026, 4:32 AM MT): `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`: 29 files passed; 495
+tests: 469 passed, 10 skipped, 16 todo, 0 failed. With SIGNS A's added boss files (origin/agent/signs-a, 24
+files) copied in and removed: tsc 0; 12 files, 249 passed, 17 todo. With SIGNS B's (19 files): tsc 0; 9
+files, 261 passed, 18 todo. Whole `npm test` and `npm run build`: NOT RUN on this rev (the lead's word of
+4:17 AM MT: none while the trial runs).
 
 ## SEAMS r2: the asks of SIGNS A (LA3, LA4, LA5), SIGNS B (land 8) and J (Dec 3, 2026, 4:19 AM MT)
 

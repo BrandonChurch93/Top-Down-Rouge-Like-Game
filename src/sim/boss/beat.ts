@@ -25,12 +25,22 @@ export interface BeatMark {
   class: DamageClass | null;
   /** True when the mark is spent by its first landed hit (a bolt); left out, it stays for the strike. */
   once?: boolean;
+  /**
+   * The mark locks this long after the beat's first tick, and fills for the rest of the tell
+   * (LA4-scorched-wastes.md l.187 "erupts inside a locked 1.4 L Landing ring (1.0 s fill before breach":
+   * the fill is the last part of the time under the ground). Its shape is the one given at the beat's first
+   * tick. It locks no later than the tick before the tell's end. Left out: it locks on the first tick.
+   */
+  afterS?: number;
 }
 
 export interface Beat {
   /** The hazards' `attack`. */
   name: string;
-  /** All lock on the beat's first tick; the danger marks are one way-out check (LR29). */
+  /**
+   * All lock on the beat's first tick but those with a time of their own (BeatMark.afterS); the danger marks
+   * are one way-out check (LR29) on that first tick, with the time of the shortest fill among them.
+   */
   marks: BeatMark[];
   /** The way-out check runs on these instead (a rim he must be able to leave); null: on the danger marks. */
   clearOf: Shape[] | null;
@@ -82,6 +92,14 @@ export interface Beat {
    * out: the body stays above.
    */
   under?: { toward: Vec } | null;
+  /**
+   * True, on a beat played `instead`: at its own end (its recovery's last tick; not where a BeatEnd or a hit
+   * ended it) the same joint is asked once more, and a beat laid there is laid `instead` too: two beats in
+   * the place of one rest (LA4-scorched-wastes.md l.186 "in place of the rest between R2 and R3", l.192
+   * "replaces rest; if collapsed, goes to opening and restarts loop; if it ... breaches, proceeds to" R3).
+   * With no beat there the loop is taken up as after any beat played `instead`.
+   */
+  again?: boolean;
 }
 
 export interface Joint {
@@ -156,6 +174,10 @@ export type Interlude = {
   /** The ids of the beat's hazards, and its neutral marks. */
   hazards: number[];
   neutral: Shape[];
+  /** The danger marks that lock later in the tell (BeatMark.afterS), each with the tick it locks. */
+  later: { shape: Shape; class: DamageClass; once: boolean; by: number; raw: number; at: Tick }[];
+  /** True while the beat's own end asks its joint once more (Beat.again). */
+  again: boolean;
   strikeS: number;
   recoveryS: number;
   /** A stand's opening, in seconds. */
@@ -244,13 +266,30 @@ export function beats(host: BeatHost) {
     if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'spent';
     it.hazards = [];
     it.neutral = [];
+    it.later = [];
   }
 
-  /** The way-out check of a beat (LR29), with the tell it would have now. */
+  /** The ticks after a beat's first at which a mark locks: none for a mark with no time of its own, and never the tell's last. */
+  function lockAfter(ctx: Ctx, mark: BeatMark, tellTicks: number): number {
+    if (mark.afterS === undefined) return 0;
+    return Math.max(0, Math.min(ctx.ticks(mark.afterS), tellTicks - 1));
+  }
+
+  /**
+   * The way-out check of a beat (LR29), with the tell it would have now.
+   * PICK (LR29 gives the rider the tell to leave a mark; LA4-scorched-wastes.md l.187 shows the ring for its
+   * fill only): a danger mark that locks later is seen for its fill alone, so the check's time is the
+   * shortest fill among the beat's danger marks, in whole ticks.
+   */
   function fits(state: State, ctx: Ctx, fight: BossFight, beat: Beat): boolean {
     const own = host.bag(fight);
-    const checked = beat.clearOf ?? beat.marks.filter((m) => m.class !== null).map((m) => m.shape);
-    return checked.length === 0 || host.frame.wayOut(state, ctx, fight, state.rider.pos, tellSeconds(ctx.data, own, beat.tellS), checked);
+    const danger = beat.marks.filter((m) => m.class !== null);
+    const checked = beat.clearOf ?? danger.map((m) => m.shape);
+    if (checked.length === 0) return true;
+    const tellS = tellSeconds(ctx.data, own, beat.tellS);
+    const tellTicks = ctx.ticks(tellS);
+    const late = danger.reduce((most, m) => Math.max(most, lockAfter(ctx, m, tellTicks)), 0);
+    return host.frame.wayOut(state, ctx, fight, state.rider.pos, late > 0 ? (tellTicks - late) / ctx.data.stepHz : tellS, checked);
   }
 
   type Called = NonNullable<Interlude['helpers']>;
@@ -309,9 +348,15 @@ export function beats(host: BeatHost) {
     const endAt = liveAt + Math.max(1, ctx.ticks(beat.strikeS));
     const hazards: number[] = [];
     const neutral: Shape[] = [];
+    const later: Interlude['later'] = [];
     for (const m of beat.marks) {
       if (m.class === null) {
         neutral.push(m.shape);
+        continue;
+      }
+      const after = lockAfter(ctx, m, liveAt - tick);
+      if (after > 0) {
+        later.push({ shape: m.shape, class: m.class, once: m.once === true, by: beat.by, raw: host.frame.raw(state, ctx, m.class), at: tick + after });
         continue;
       }
       hazards.push(addHazard(state, {
@@ -320,7 +365,8 @@ export function beats(host: BeatHost) {
       }).id);
     }
     own.inter = {
-      part: 'tell', name: beat.name, began: tick, hazards, neutral, strikeS: beat.strikeS, recoveryS: beat.recoveryS,
+      part: 'tell', name: beat.name, began: tick, hazards, neutral, later, again: instead && beat.again === true,
+      strikeS: beat.strikeS, recoveryS: beat.recoveryS,
       openS: 0, to: null, helpers: beat.helpers ? helpersOf(beat.helpers) : null,
       next, instead, guardsTo: beat.guardsTo ? { x: beat.guardsTo.x + 0, y: beat.guardsTo.y + 0 } : null, ground, under,
     };
@@ -361,7 +407,7 @@ export function beats(host: BeatHost) {
       surface(state, fight, own.inter);
     }
     const it: Interlude = {
-      part: 'come', name: '', began: tick, hazards: [], neutral: [], strikeS: 0, recoveryS: 0, openS,
+      part: 'come', name: '', began: tick, hazards: [], neutral: [], later: [], again: false, strikeS: 0, recoveryS: 0, openS,
       to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
     };
     own.inter = it;
@@ -387,6 +433,7 @@ export function beats(host: BeatHost) {
     spendMarks(state, it);
     surface(state, fight, it);
     it.helpers = null;
+    it.again = false;
     it.openS = end.openS;
     own.attack = '';
     settle(state, ctx, fight, body, it);
@@ -402,7 +449,40 @@ export function beats(host: BeatHost) {
     own.inter = null;
     own.attack = '';
     if (it.ground) host.lifted?.(state, ctx, fight, body);
+    // The beat's own end asks its joint once more (Beat.again): what is laid there stands in the same place.
+    if (it.again && it.instead && ask(state, ctx, fight, body, it.next, true)) return;
     host.go(state, ctx, fight, body, it.next, it.instead);
+  }
+
+  /**
+   * A joint is asked: `next` is about to begin. True when a beat or a stand took its place for now. `must`:
+   * what is laid is laid `instead`, whatever it says of itself (the joint of a beat that asks again).
+   */
+  function ask(state: State, ctx: Ctx, fight: BossFight, body: Enemy, next: string, must: boolean): boolean {
+    const own = host.bag(fight);
+    const queued = own.queued;
+    if (queued) {
+      own.queued = null;
+      if (!isBeat(queued)) {
+        stand(state, ctx, fight, body, queued.openS, null, next, must);
+        dues(state, ctx, fight, body, queued);
+        return true;
+      }
+      if (fits(state, ctx, fight, queued)) {
+        lay(state, ctx, fight, queued, next, must || queued.instead);
+        return true;
+      }
+    }
+    const seam = host.seams(state)?.beat;
+    if (!seam) return false;
+    const beat = seam(state, ctx, fight, body, { next, last: own.last, nth: own.played[own.last] ?? 0, step: own.step, loop: own.loop });
+    if (!beat) return false;
+    if (!fits(state, ctx, fight, beat)) {
+      // No way out of the beat (LR29): the plain attack where the beat asks it (l.144), else the kit's own.
+      return (must || beat.instead) && beat.elsePlain === true && (host.plain?.(state, ctx, fight, body, next) ?? false);
+    }
+    lay(state, ctx, fight, beat, next, must || beat.instead);
+    return true;
   }
 
   return {
@@ -430,30 +510,7 @@ export function beats(host: BeatHost) {
      * role begins nothing.
      */
     joint(state: State, ctx: Ctx, fight: BossFight, body: Enemy, next: string): boolean {
-      const own = host.bag(fight);
-      const queued = own.queued;
-      if (queued) {
-        own.queued = null;
-        if (!isBeat(queued)) {
-          stand(state, ctx, fight, body, queued.openS, null, next, false);
-          dues(state, ctx, fight, body, queued);
-          return true;
-        }
-        if (fits(state, ctx, fight, queued)) {
-          lay(state, ctx, fight, queued, next, queued.instead);
-          return true;
-        }
-      }
-      const ask = host.seams(state)?.beat;
-      if (!ask) return false;
-      const beat = ask(state, ctx, fight, body, { next, last: own.last, nth: own.played[own.last] ?? 0, step: own.step, loop: own.loop });
-      if (!beat) return false;
-      if (!fits(state, ctx, fight, beat)) {
-        // No way out of the beat (LR29): the plain attack where the beat asks it (l.144), else the kit's own.
-        return beat.instead && beat.elsePlain === true && (host.plain?.(state, ctx, fight, body, next) ?? false);
-      }
-      lay(state, ctx, fight, beat, next, beat.instead);
-      return true;
+      return ask(state, ctx, fight, body, next, false);
     },
 
     /** One tick of the beat or the stand under way (the role's phase is 'beat'). */
@@ -466,6 +523,18 @@ export function beats(host: BeatHost) {
         if (it.to && !stepToward(body, it.to, host.stride(state, ctx, fight, body))) return;
         settle(state, ctx, fight, body, it);
         return;
+      }
+      // A mark with a time of its own locks (BeatMark.afterS): it fills to the tell's end.
+      if (it.part === 'tell' && it.later.length > 0 && it.later.some((m) => tick >= m.at || tick >= own.until)) {
+        const strike = Math.max(1, ctx.ticks(it.strikeS));
+        for (const m of it.later) {
+          if (tick < m.at && tick < own.until) continue;
+          it.hazards.push(addHazard(state, {
+            ownerId: m.by, owner: 'boss', attack: it.name, class: m.class, phase: 'tell', shape: m.shape,
+            liveAt: own.until, endAt: own.until + strike, once: m.once, raw: m.raw, own: {},
+          }).id);
+        }
+        it.later = it.later.filter((m) => tick < m.at && tick < own.until);
       }
       while (tick >= own.until) {
         if (it.part === 'tell') {
@@ -505,10 +574,10 @@ export function beats(host: BeatHost) {
 
     /** A hit on the role's own body that left it alive. */
     hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void {
-      const ask = host.seams(state)?.hit;
-      if (!ask) return;
+      const seam = host.seams(state)?.hit;
+      if (!seam) return;
       const own = host.bag(fight);
-      const answer = ask(state, ctx, fight, body, dealt, nowOf(own));
+      const answer = seam(state, ctx, fight, body, dealt, nowOf(own));
       if (!answer) return;
       const it = own.inter;
       if (it && it.part !== 'come' && it.part !== 'stand') {
