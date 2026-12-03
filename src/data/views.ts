@@ -1,0 +1,174 @@
+// MADE BY pipeline/data.mjs from the plan. Never edit by hand: run "node pipeline/data.mjs".
+import viewsJson from './views.json';
+import type { SettingName } from './settings';
+
+// The views: values the settings hold only as text, or that stand in the plan's prose, each in a typed shape.
+// The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
+export interface TimesByLevels { label: string; levels: number[]; times_s: number[]; marked: Record<string, number> }
+export interface TimesByLength { label: string; levelLength_s: number; times_s: number[] }
+/** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
+export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
+export type ProseValueName =
+  | "CaptainRallyTargets"
+  | "GuardMultiplier"
+  | "WarningBudget"
+  | "bell_chain_jump_gap_s"
+  | "boss_entry_keys"
+  | "boss_entry_s"
+  | "boss_warning_field_clears_at_s"
+  | "cut_in_range_L"
+  | "cut_ins_active_max"
+  | "flank_near_L"
+  | "flanker_lead_cap_L"
+  | "flanker_lead_time_s"
+  | "flanker_side_offset_L"
+  | "giant_entry_keys"
+  | "giant_entry_s"
+  | "lesson_beat_s"
+  | "pickup_pull_ramp_after_s"
+  | "pickup_pull_ramp_speed_L_s"
+  | "pickup_pull_ramps_to_L_s"
+  | "rune_stone_jump_gap_s"
+  | "skip_credit_least_xp"
+  | "stampede_lane_wide_L"
+  | "swarmer_hooks_in_progress_max"
+  | "swarmer_hooks_in_progress_max_from_land"
+  | "travelling_band_thick_L"
+  | "window_rest_ms"
+  | "window_side_change_pct";
+export type TouchStickSizeWord =
+  | "large"
+  | "medium"
+  | "small";
+export type AttackSpeedClass =
+  | "Breaker Charge"
+  | "Crow Sweep"
+  | "Event Stampede"
+  | "Gait"
+  | "Giant Ram"
+  | "Lord Vane Last Gate"
+  | "Marksman Bolt Wall"
+  | "Marksman Fan Volley"
+  | "Regular Ram"
+  | "Skirmisher Single Bolt"
+  | "Skylord Swoop";
+/** A row of the feel file's table of attacks and speed classes. labels: the words of its speeds where it holds several. */
+export interface AttackSpeed { name: AttackSpeedClass; row: string; speeds_L_s: number[]; tell_s: number; needFromRest_s: number | null; labels?: string[]; inBrackets?: { raw: string; value: number; unit: string; word: string; note?: string }; cells: Record<string, string> }
+export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
+export type WeaponKindName =
+  | "wk_burst"
+  | "wk_chain"
+  | "wk_field"
+  | "wk_line"
+  | "wk_orbit"
+  | "wk_single"
+  | "wk_sweep";
+export type CardWeightWord =
+  | "new weapon"
+  | "other relic"
+  | "owned weapon rank"
+  | "recipe relic";
+export interface Views {
+  bossTimes: { setting: SettingName; rows: TimesByLevels[] };
+  eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
+  quarterBonusMarks: { setting: SettingName; rows: TimesByLength[] };
+  goldRunnerTimes: { setting: SettingName; rows: TimesByLength[] };
+  cardWeights: { setting: SettingName; order: CardWeightWord[]; weights: Record<CardWeightWord, number>; inBrackets: Partial<Record<CardWeightWord, { words: string; weight: number }>> };
+  gamblersBonesChestShift: { setting: SettingName; perRank: { points: number; fromItems: number; toItems: number }[]; example: { rank: number; odds: number[] } };
+  frameStallPause: { value_s: number; raw: string; readFromProse: boolean };
+  landRuleDamageShare: { setting: SettingName; byLand: number[]; onLevels: { times: number; word: string; from: number; to: number } };
+  pricePerRank: { setting: SettingName; weights: number[]; note: string };
+  warChestOdds: { setting: SettingName; odds: { items: number; percent: number; share: number }[] };
+  splitterChildren: CountByRoster;
+  summonerRaiseCount: CountByRoster;
+  testUpgradeSet: { setting: SettingName; options: { word: string; ranks?: number }[] };
+  weaponKindBudgets: { header: string[]; order: WeaponKindName[]; kinds: Record<WeaponKindName, { setting: WeaponKindName; row: string; cells: Record<string, number> }> };
+  dropChances: { name: string; raw: string; readFromProse: boolean; items: { word: string; pickup: string; percent: number; share: number; carrierFraction: number[]; carrierShare: number }[]; none: { words: string; percent: number; share: number } };
+  touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
+  bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
+  attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
+  prose: Record<ProseValueName, ProseValue>;
+}
+export const views = viewsJson as unknown as Views;
+
+function rowOfLevel(view: 'bossTimes' | 'eliteTimes', level: number): TimesByLevels {
+  const row = views[view].rows.find((r) => r.levels.includes(level));
+  if (!row) throw new Error('the setting ' + views[view].setting + ' holds no times for level ' + level);
+  return row;
+}
+function rowOfLength(view: 'quarterBonusMarks' | 'goldRunnerTimes', levelLengthS: number): TimesByLength {
+  const row = views[view].rows.find((r) => r.levelLength_s === levelLengthS);
+  if (!row) throw new Error('the setting ' + views[view].setting + ' holds no times for a level of ' + levelLengthS + ' s');
+  return row;
+}
+/** boss_times_s: when the bosses of a level come, in whole seconds, by the level's number (1 to 10). */
+export function bossTimesS(level: number): number[] { return [...rowOfLevel('bossTimes', level).times_s]; }
+/** boss_times_s: the times of that level the plan marks with a word (the lord's), by that word. */
+export function bossTimeMarks(level: number): Record<string, number> { return { ...rowOfLevel('bossTimes', level).marked }; }
+/** elite_times_s: when the elites of a level come, in whole seconds, by the level's number (1 to 10). */
+export function eliteTimesS(level: number): number[] { return [...rowOfLevel('eliteTimes', level).times_s]; }
+/** quarter_bonus_marks: the three marks on the wave clock of a level of that length, in whole seconds. */
+export function quarterBonusMarksS(levelLengthS: number): number[] { return [...rowOfLength('quarterBonusMarks', levelLengthS).times_s]; }
+/** ev_gold_runner_times_s: when the gold runners of a level of that length come, in whole seconds. */
+export function goldRunnerTimesS(levelLengthS: number): number[] { return [...rowOfLength('goldRunnerTimes', levelLengthS).times_s]; }
+/** card_weights: the weight of each kind of card by the plan's own words; a weight in brackets stands with its words. */
+export const cardWeights = /* @__PURE__ */ (() => views.cardWeights)();
+/** gamblers_bones_chest_shift: the points moved per rank, and the odds the plan names for one rank. */
+export const gamblersBonesChestShift = /* @__PURE__ */ (() => views.gamblersBonesChestShift)();
+/** The frame stall after which the page pauses, in seconds. Read from the plan's prose: no setting holds it. */
+export function frameStallPauseS(): number { return views.frameStallPause.value_s; }
+
+/** land_rule_damage_share: the share of a land (1 is the first) on a level; the part the text names on its named levels. */
+export function landRuleDamageShare(land: number, level: number): number {
+  const v = views.landRuleDamageShare, share = v.byLand[land - 1];
+  if (share === undefined) throw new Error('the setting ' + v.setting + ' holds no share for land ' + land);
+  return level >= v.onLevels.from && level <= v.onLevels.to ? share * v.onLevels.times : share;
+}
+/** price_per_rank: the weight of each rank, in the order of the ranks. */
+export function pricePerRankWeights(): number[] { return [...views.pricePerRank.weights]; }
+/** war_chest_odds: the items of a war chest and the odds of each as a share of the whole. */
+export function warChestOdds(): { items: number; share: number }[] { return views.warChestOdds.odds.map((o) => ({ items: o.items, share: o.share })); }
+/** splitter_children: the count, or the count the text gives where the roster names it. */
+export function splitterChildren(rosterNamesIt: boolean): number { return rosterNamesIt ? views.splitterChildren.whereTheRosterNamesIt : views.splitterChildren.count; }
+/** summoner_raise_count: the count, or the count the text gives where the roster names it. */
+export function summonerRaiseCount(rosterNamesIt: boolean): number { return rosterNamesIt ? views.summonerRaiseCount.whereTheRosterNamesIt : views.summonerRaiseCount.count; }
+/** test_upgrade_set: the words of the choice, and the ranks of each where the text names them. */
+export const testUpgradeSet = /* @__PURE__ */ (() => views.testUpgradeSet.options)();
+/** wk_<kind>: the budget of a weapon kind, each cell of its row by the table's header. */
+export function weaponKindBudget(name: WeaponKindName): Record<string, number> { return { ...views.weaponKindBudgets.kinds[name].cells }; }
+/** The plan's drop_chances (no setting): the one tactical roll of a standard prop, in the plan's order; the last is no item (pickup null). */
+export function tacticalItemChances(): { word: string; pickup: string | null; share: number }[] {
+  const d = views.dropChances;
+  return [...d.items.map((i) => ({ word: i.word, pickup: i.pickup as string | null, share: i.share })), { word: d.none.words, pickup: null, share: d.none.share }];
+}
+/** The plan's drop_chances: the share of the marked carriers that carries each tactical item. */
+export function tacticalCarrierShares(): { word: string; pickup: string; share: number }[] { return views.dropChances.items.map((i) => ({ word: i.word, pickup: i.pickup, share: i.carrierShare })); }
+/** The radius of the touch stick in pt for a word of touch_stick_size, on the device views.touchStickSize.on names. */
+export function touchStickRadiusPt(size: TouchStickSizeWord): number {
+  const s = views.touchStickSize.sizes[size];
+  if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
+  return s.radius_pt;
+}
+/** The level from which boss_chest_odds_from_level<n> holds: the number its name ends with. */
+export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
+export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
+/** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */
+export function attackSpeedLS(name: AttackSpeedClass, label?: string): number {
+  const a = views.attackSpeeds.classes[name];
+  if (!a.labels) { if (label !== undefined) throw new Error('the row ' + name + ' holds one speed and no word ' + label); return a.speeds_L_s[0] as number; }
+  const i = label === undefined ? -1 : a.labels.indexOf(label);
+  if (i < 0) throw new Error('the row ' + name + ' holds several speeds: name one of ' + a.labels.join(', '));
+  return a.speeds_L_s[i] as number;
+}
+/** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
+export function proseNumber(name: ProseValueName): number {
+  const v = views.prose[name].value;
+  if (v === undefined) throw new Error('the words of ' + name + ' hold several numbers: use proseNumbers');
+  return v;
+}
+/** The numbers of a value of the plan's prose, in the order of the plan's words (one number gives a list of one). */
+export function proseNumbers(name: ProseValueName): number[] {
+  const p = views.prose[name];
+  return p.values ? [...p.values] : [p.value as number];
+}
