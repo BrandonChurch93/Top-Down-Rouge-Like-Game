@@ -70,6 +70,39 @@ describe('the count of a sitting of the app', () => {
   });
 });
 
+describe('the scene\'s signals reach the count', () => {
+  const props = linesFrom('scene').filter((line) => line.trigger === 'scene.propInView');
+  const loop = props.find((line) => line.fires.some(isLoop))!;
+  const once = props.find((line) => !line.fires.some(isLoop))!;
+
+  it('a drawn prop in view fires its cue; a looping prop sounds until it is out of view; the order of a tick is kept', () => {
+    const session = new SoundSession();
+    session.runBegins(start);
+    const before = session.loops();
+    expect(session.scene([])).toEqual({ end: [], fire: [] });
+    expect(session.scene([{ trigger: once.trigger, key: once.key }]).fire).toEqual(once.fires);
+    expect(session.loops()).toEqual(before);
+    const cue = loop.fires.find(isLoop)!;
+    expect(session.scene([{ trigger: loop.trigger, key: loop.key }]).fire).toContain(cue);
+    expect(session.loops()).toContain(cue);
+    expect(session.scene([{ trigger: 'scene.propOutOfView', key: loop.key }]).end).toContain(cue);
+    expect(session.loops()).toEqual(before);
+    // In and out in one tick: started and ended, and counted.
+    const both = session.scene([{ trigger: loop.trigger, key: loop.key }, { trigger: 'scene.propOutOfView', key: loop.key }]);
+    expect(both.fire).toContain(cue);
+    expect(both.end).toContain(cue);
+    expect(session.loops()).toEqual(before);
+    expect(session.counts()[cue]).toBe(session.counts()[once.fires[0]!]! + 1);
+  });
+
+  it('a word that is no trigger of the scene is thrown, and nothing of that signal is counted', () => {
+    const session = new SoundSession();
+    expect(() => session.scene([{ trigger: 'scene.noSuchThing', key: '' }])).toThrow(/no trigger of the scene/);
+    expect(() => session.scene([{ trigger: 'app.pause', key: '' }])).toThrow(/no trigger of the scene/);
+    expect(session.counts()).toEqual({});
+  });
+});
+
 describe('the app\'s core counts with the sound\'s session', () => {
   it('a run begun, paused and resumed in the core counts the run\'s beginning, the pause and the resume', () => {
     const core = createCore({ window: wide, seed: SEED });

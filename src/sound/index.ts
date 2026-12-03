@@ -5,6 +5,7 @@ export * from './pairing';
 export * from './ends';
 export * from './lines';
 export * from './signals';
+export * from './tracks';
 export * from './count';
 export * from './session';
 export * from './loops';
