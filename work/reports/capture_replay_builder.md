@@ -1,5 +1,29 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## WALK MARK (a composed moment the plan's lists do not name is a marked row of the walk), written Dec 3, 2026, 3:31 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: screens_helper_2's ask of Dec 3, 3:06 AM MT and the lead's ruling of 3:12 AM MT ("a composed moment neither list names becomes a row of the walk of its own, marked `composed, not in the plan's list` and printed; the test holds that every moment a folder holds is a row of the walk (listed or marked); a listed moment with no folder stays as today; nothing is dropped"). The change is f6d1cb6b; 47ac0ba7 is it merged with main fa0ae7a1 (T22 LANDED). The line was lent to G for WORLD BOOT 2; G wrote nothing and takes these files byte for byte (its mail of 3:16 AM MT).
+
+### What it holds, a line a thing
+1. `againstPlan` (tools/lib/walk-list.mjs) gives `unplannedMoments`: every `<screen>/<moment>` a folder of a planned screen holds and neither list of the plan (src/data/ui/screens_run.json, screens_menus.json) names for that screen. Said, never failed.
+2. `NOT_IN_PLAN` is the mark's words, once: "composed, not in the plan's list". `walkSteps(composed, family, textPcts, only, notInPlan)` puts `mark` on each row of such a moment (a step and an absent step alike); with no list given no row is marked and the walk is as before.
+3. `tools/walk.mjs`: the first line of the walk counts and names the marked moments; `--list` prints the mark after the moment's name; walk.json keeps `plan.unplannedMoments` and the mark on each still of `stills` (flatStills) and of each window's record; the sheet prints it under the still.
+4. The tests (tests/capture/walk.test.ts, walk-record.test.ts): every moment a folder holds is a row of the walk in some family, marked exactly when the plan's lists do not name it; a made-up source proves the mark with nothing of the repo; a still's mark is carried to its line of the record. The test no longer fails on such a moment. A screen the plan lists with no folder stays `waiting`; a folder that is no screen of the plan stays `unplanned`.
+5. The judged list (tools/view.mjs --list) reads config/showcase.json, not the walk: it takes no row from this.
+
+### MEASURED on this machine
+- On 47ac0ba7: npm test exit 0, 230 files passed, 1 skipped; 3,131 tests passed, 0 failed, 43 skipped; tsc --noEmit clean; npm run build 702 files, 14,877,482 bytes.
+- On this branch's own folders: `node tools/walk.mjs --list`: 20 screens, 57 moments, 684 layout files, 20 composed, 27 waiting; 11 marks printed in the list.
+- On G's agent/screens 41445866 folders with the four files laid over (a scratch tree, nothing pushed): walk.test.ts and walk-record.test.ts 20 of 20 passed; 47 screens, 227 moments, 2,503 layout files, 47 composed, 0 waiting, 30 moments marked (G counted 29; the walk prints the 30 by name).
+- A TRIAL of the setter on main fa0ae7a1's tree (data eaac330b8a2d), nothing of the repo written, `node tools/judged.mjs --set sample,game --trial out/work/judged-trial-t22`, 3:24 to 3:29 AM MT: exit 0, seed 20261202, 3 rides of rider none on LA1.1: phoneUpright a death at step 44,107 (735.1 s), the screen Defeat; wide a clear at step 46,463 (774.4 s), Victory; ipad a clear at step 45,166 (752.8 s), Victory. Every view asked was found in the first seed.
+
+### PICKS
+38 in 12 files (STATED: the count of JUDGED 3, none added here).
+
+### NOT DONE
+- `sample` and `game` are not set: the set waits for H's RIDE T22 on main (the lead's mails of 3:06 and 3:15 AM MT).
+- The walk does not hold a marked moment's folder to its carry list (src/ui/carry/<screen>.json): that is the screens' carry test.
+
 ## JUDGED 3 (a ride's end named by its screen; one seed for every window), written Dec 3, 2026, 2:52 AM MT (sandbox clock, TZ=America/Boise date)
 
 Order: the lead's mail of Dec 3, 2:37 AM MT (still 4 is the ride's end; each row of it says which end its window shows, by the screen's name; no seed is ridden on until a window clears, one seed for every window). Head when written: 9192ee6 plus this work; the rev is in the mail.
