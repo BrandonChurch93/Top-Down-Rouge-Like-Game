@@ -195,6 +195,21 @@ describe('the Captain\'s painter', () => {
     expect(gone.laid).toEqual([]);
   });
 
+  it('shows a hit by the word of `flashing`: white with none or on, the dark tint at the shadow\'s opacity under reduced, nothing under off', () => {
+    const look = edgeAndShadow();
+    const hitOf = (flashing: string | undefined, flags: number) => {
+      const s = sink(0);
+      elitePainter(body, every)(item({ flags }), { ...s.sink, flashing } as WorldSink);
+      return s.laid.find((l) => l.frame === `${P}/flash-move-1`);
+    };
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: look.darkRgb, alpha: look.shadowAlpha });
+    expect(hitOf('reduced', FLAG.flash | FLAG.untargetable)!.alpha).toBeCloseTo(look.shadowAlpha * look.contourAlpha, 12);
+    expect(hitOf('off', FLAG.flash)).toBeUndefined();
+    for (const word of [undefined, 'on', 'reduced', 'off']) expect(hitOf(word, 0)).toBeUndefined();
+  });
+
   it('mirrors by the facing, scales with a body the rules made larger, and lays nothing without the key\'s frame', () => {
     const r = sink(7), l = sink(7), big = sink(7), none = sink(7);
     elitePainter(body, every)(item({ size: body.radiusL }), r.sink);

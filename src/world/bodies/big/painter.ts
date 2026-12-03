@@ -9,6 +9,7 @@ import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigClips, BigMoment } from './big';
 import { bigMomentOf, bigPoseAt } from './big';
+import { hitLookOf, reducedHitTint } from './hit';
 
 export interface BigBody {
   /** The body's id in the data, the item's `look`. */
@@ -47,9 +48,12 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
     if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
-    if ((item.flags & FLAG.flash) !== 0) {
+    // the hit: the white shape, or under `flashing` reduced the gentle dark tint, or under off nothing (hit.ts)
+    const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : 'none';
+    if (hit !== 'none') {
       const flash = frames(`${body.part}/flash-${pose.frame}`);
-      if (flash) sink.picture(`${body.part}/flash-${pose.frame}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * tall, rot, WHITE, alpha, flash.ax, flash.ay);
+      const tint = hit === 'tint' ? reducedHitTint(look) : { rgb: WHITE, alpha: 1 };
+      if (flash) sink.picture(`${body.part}/flash-${pose.frame}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * tall, rot, tint.rgb, alpha * tint.alpha, flash.ax, flash.ay);
     }
   };
 }

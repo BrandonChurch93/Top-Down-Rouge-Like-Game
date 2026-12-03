@@ -19,6 +19,7 @@ import type { CodeMotion } from '../plan';
 import { edgeAndShadow } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
+import { hitLookOf, reducedHitTint } from './hit';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -255,6 +256,9 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
-    if ((item.flags & FLAG.flash) !== 0) lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
+    // the hit: the white shape, or under `flashing` reduced the gentle dark tint, or under off nothing (hit.ts)
+    const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : 'none';
+    if (hit === 'white') lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
+    else if (hit === 'tint') { const tint = reducedHitTint(look); lay(`${body.part}/flash-${pose.frame}`, tint.rgb, alpha * tint.alpha); }
   };
 }

@@ -90,6 +90,25 @@ describe('the painter of a big painted body', () => {
     expect(s.laid[1]!.alpha).toBe(edgeAndShadow().contourAlpha);
   });
 
+  it('shows a hit by the word of `flashing`: white with none or on, the dark tint at the shadow\'s opacity under reduced, nothing under off', () => {
+    const look = edgeAndShadow();
+    const hitOf = (flashing: string | undefined, flags: number) => {
+      const s = sink(0);
+      bigPainter(body, every)(item({ flags }), { ...s.sink, flashing } as WorldSink);
+      return s.laid.find((l) => l.frame === `${P}/flash-move-1`);
+    };
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: look.darkRgb, alpha: look.shadowAlpha });
+    expect(look.darkRgb).not.toBe(0xffffff);
+    expect(look.shadowAlpha).toBeGreaterThan(0);
+    expect(look.shadowAlpha).toBeLessThan(1);
+    // a body that cannot be aimed at: the tint takes the body's own opacity with it
+    expect(hitOf('reduced', FLAG.flash | FLAG.untargetable)!.alpha).toBeCloseTo(look.shadowAlpha * look.contourAlpha, 12);
+    expect(hitOf('off', FLAG.flash)).toBeUndefined();
+    for (const word of [undefined, 'on', 'reduced', 'off']) expect(hitOf(word, 0)).toBeUndefined();
+  });
+
   it('lays nothing where the sheets hold no frame of the key', () => {
     const s = sink(0);
     bigPainter(body, () => null)(item(), s.sink);
