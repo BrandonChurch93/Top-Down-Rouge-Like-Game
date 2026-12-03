@@ -4,16 +4,20 @@
 import { describe, expect, it } from 'vitest';
 import { count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
-import { fusions, levels, relics, weapons } from '../../../src/data/index';
+import { fusions, levels, weapons } from '../../../src/data/index';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
-import { DETAILS, armouryMoment, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
+import { SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
 import type { ArmouryView } from '../../../src/ui/binders/codex_armoury';
-import type { LayoutElement } from '../../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { freshRunUi } from '../../../src/ui/flow';
-import { nameOf, words } from '../../../src/ui/words';
+import { hasWords, nameOf, words } from '../../../src/ui/words';
+import { judge } from '../fit/measure';
+import owed from './codex_owed.json';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
 
 const SCREEN = 'codex_armoury';
+/** The entries the lists composed a detail for, each with its moment: read from the files. */
+const DETAILS: Record<string, string> = Object.fromEntries(Object.values(SHAPES).map((moment) => [chosenIn(fileOf(SCREEN, moment).elements)!, moment]));
 const files = everyFile(SCREEN);
 const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.tab_achievements'];
 const a = shownView();
@@ -31,7 +35,6 @@ const viewIn = (elements: LayoutElement[]): ArmouryView => {
   expect(said(named(elements, 'wallet')!)).toBe(count(base.wallet));
   return { ...base, made: openIn(elements).filter((id) => id in fusions || Object.keys(weapons).some((w) => evolvedOf(w) === id)) };
 };
-const entries = (): string[] => [...Object.keys(weapons), ...Object.keys(weapons).map(evolvedOf), ...relics.order, ...Object.keys(fusions)];
 
 describe('the binder of the Armoury', () => {
   it('is found by its file; every file lists every weapon, evolved form, relic and fusion of the data, each once', () => {
@@ -66,7 +69,8 @@ describe('the binder of the Armoury', () => {
       for (const c of files.filter((f) => f.moment === moment)) expect(chosenIn(c.file.elements)).toBe(chosen);
       expect(armouryMoment(chosen)).toBe(moment);
     }
-    expect(armouryMoment(foundWeapons().find((id) => !(id in DETAILS))!)).toBeNull();
+    for (const id of entries()) expect(Object.values(SHAPES), id).toContain(armouryMoment(id));
+    expect(armouryMoment(SCREEN)).toBeNull();
   });
 
   it('the detail names its recipes from the data: the weapon, its relic and its evolved form; a fusion\'s two parents', () => {
@@ -165,5 +169,95 @@ describe('the binder of the Armoury', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('every entry of the Armoury on the composed detail of its shape (the lead\'s ruling of Dec 3, 1:37 AM MT)', () => {
+  /** An account that has met every entry and bought nothing. */
+  const whole = (chosen: string): ArmouryView => ({ wallet: shownView().wallet, revealed: foundWeapons(), made: entries().filter((id) => sectionOf(id) === 'evolved' || sectionOf(id) === 'fusion'), bought: [], chosen });
+  const detailOf = (elements: LayoutElement[]): LayoutElement[] => [...each([named(elements, 'detail')!])].filter((el) => el.hidden !== true);
+  const filesOf = (moment: string): LayoutFile[] => files.filter((f) => f.moment === moment).map((f) => f.file);
+
+  it('names every entry of the four sections, each with a recipe and words of its own', () => {
+    const all = entries();
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.sort()).toEqual(tilesOf(fileOf(SCREEN, SHAPES.evolve).elements).map((t) => t.id).sort());
+    for (const id of all) {
+      expect(recipesOf(id).length, id).toBeGreaterThan(0);
+      expect(hasWords(wordsKey(id)), id).toBe(true);
+      const material = materialKey(id);
+      expect(material !== null, id).toBe(sectionOf(id) === 'weapon');
+      if (material !== null) expect(hasWords(material), material).toBe(true);
+    }
+  });
+
+  it('shows each entry on every file of its moment: chosen, named, its own words, its recipes from the data', () => {
+    for (const id of entries()) {
+      const moment = armouryMoment(id)!;
+      for (const file of filesOf(moment)) {
+        const elements = structuredClone(file.elements);
+        show(elements, whole(id));
+        const at = `${id} on ${moment} ${file.shape} ${file.text_scale}`;
+        expect(chosenIn(elements), at).toBe(id);
+        expect(wordFaults(elements), at).toEqual([]);
+        const detail = detailOf(elements);
+        const by = (name: string): LayoutElement | undefined => detail.find((el) => el.name === name);
+        expect(said(by('entry name')!), at).toBe(words('menu.codex.entry_name', { item_caps: nameOf(id).toUpperCase() }));
+        expect(by('entry words')!.text_key, at).toBe(wordsKey(id));
+        expect(by('entry material')?.text_key ?? null, at).toBe(materialKey(id));
+        for (const recipe of recipesOf(id)) {
+          const line = by(`${recipe.kind} ${recipe.id} line 2`)!;
+          if (recipe.kind === 'evolve') {
+            expect(by(`evolve ${recipe.id} line 1`)!.name_id, at).toBe(evolvedOf(recipe.id));
+            expect(said(line), at).toBe(words('menu.codex.recipe_evolve', { weapon: nameOf(recipe.id), relic: nameOf(relicOf(recipe.id)) }));
+          } else {
+            const [a, b] = fusions[recipe.id]!.parents;
+            expect(by(`fuse ${recipe.id} line 1`)!.name_id, at).toBe(recipe.id);
+            expect(said(line), at).toBe(words('menu.codex.recipe_fuse', { weapon_a: nameOf(a!), weapon_b: nameOf(b!) }));
+          }
+        }
+        // No word of the entry the file was composed for is left in the detail.
+        const sample = chosenIn(file.elements)!;
+        if (sample !== id && !recipesOf(id).some((r) => r.id === sample)) expect(detail.filter((el) => el.name.includes(` ${sample} `)).map((el) => el.name), at).toEqual([]);
+      }
+    }
+  });
+
+  it('a fusion not made stands dark in a weapon\'s detail, and a weapon revealed and not bought wears the notice', () => {
+    for (const id of entries().filter((e) => recipesOf(e).some((r) => r.kind === 'fuse') && sectionOf(e) === 'weapon')) {
+      const fusion = recipesOf(id).find((r) => r.kind === 'fuse')!.id;
+      for (const file of filesOf(armouryMoment(id)!)) {
+        const elements = structuredClone(file.elements);
+        show(elements, { ...whole(id), made: [] });
+        const detail = detailOf(elements);
+        expect(detail.find((el) => el.name === `fuse ${fusion} line 1`)!.text_key, id).toBe('menu.codex.unmet');
+        expect(isDark(detail.find((el) => el.name === `tile fuse ${fusion} link 3`)!), id).toBe(true);
+        expect(detail.some((el) => el.name === 'revealed'), id).toBe(foundAt(id) !== null);
+      }
+    }
+  });
+
+  it('refuses an entry on a file of another moment, and an entry the account has not met', () => {
+    const file = fileOf(SCREEN, SHAPES.evolve);
+    const other = entries().find((id) => armouryMoment(id) === SHAPES.fuse)!;
+    expect(() => show(structuredClone(file.elements), whole(other))).toThrow();
+    const dark = entries().find((id) => armouryMoment(id) === SHAPES.evolve && sectionOf(id) === 'evolved')!;
+    expect(() => show(structuredClone(file.elements), { ...whole(dark), made: [] })).toThrow();
+  });
+
+  it('OWED: the entries whose words do not fit the composed boxes, by name, at each Text size', () => {
+    const misses = new Set<string>();
+    for (const id of entries()) {
+      for (const file of filesOf(armouryMoment(id)!)) {
+        const elements = structuredClone(file.elements);
+        show(elements, whole(id));
+        for (const el of detailOf(elements)) {
+          if (el.text_key === undefined && el.name_id === undefined) continue;
+          if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.replace(/ [a-z_]+ (line|head)/, ' $1')} | ${file.shape} | ${file.text_scale}`);
+        }
+      }
+    }
+    console.log(['armoury OWED: entries shown on a composed detail of their shape whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
+    expect([...misses].sort()).toEqual([...(owed.codex_armoury as string[])].sort());
   });
 });
