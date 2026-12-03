@@ -272,7 +272,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
   // the plan's own words around it, with <n> where a number stands, <w> where a number is written as a word and
   // <list> where numbers stand apart by commas (<_> stands for one word that is not read, <cells> for any words of
   // the same line between, so that a value of a table is bound to its row). The words must stand once in the file. The unit is the one
-  // the words give right after the first number (s or L), or none.
+  // the words give right after the first number (s, L, "degrees" or "-degree" among them), or none.
   const rows = parseTsv(where.text);
   if (rows.header.join('\t') !== 'view\tplan_file\tpattern\tagrees_with') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern, agrees_with`);
   const prose = {}, proseProv = {}, agrees = [], tablesAt = {};
@@ -310,7 +310,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     const group = (i) => hit[i + 1 + (cut < 0 ? 0 : 1)]; // the tail of the words is the first group where <cells> stands
     // the unit of a place: the one the words give right after it, or after the next place where only "to" or "and" stands between
     const tails = pattern.split(PLACE).slice(1);
-    const unitAt = (i) => /^\)? ?(L\/s|deg\/s|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(tails[i])?.[1]?.replace(/^deg(?=$|\/)/, 'degree') ?? (i + 1 < tails.length && /^ (to|and) $/.test(tails[i]) ? unitAt(i + 1) : '');
+    const unitAt = (i) => /^\)?(?: |-(?=degree))?(L\/s|deg\/s|degrees|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(tails[i])?.[1]?.replace(/^deg(?=$|\/)/, 'degree').replace(/^degrees$/, 'degree') ?? (i + 1 < tails.length && /^ (to|and) $/.test(tails[i]) ? unitAt(i + 1) : '');
     const names = view.split(', ');
     if (names.length > 1) {
       // several names for the numbers of one sentence, in the order of the words
@@ -325,7 +325,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
       continue;
     }
     if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
-    const unit = /<(?:n|list)> ?(L\/s|deg\/s|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1]?.replace(/^deg(?=$|\/)/, 'degree') ?? '';
+    const unit = /<(?:n|list)>(?: |-(?=degree))?(L\/s|deg\/s|degrees|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1]?.replace(/^deg(?=$|\/)/, 'degree').replace(/^degrees$/, 'degree') ?? '';
     const rec = { unit, raw: hit[0], readFromProse: true };
     if (kinds.includes('<items%>')) {
       if (kinds.length !== 1) throw new ViewError(`${at}: <items%> stands alone in its words`);

@@ -7,15 +7,16 @@
 // that would touch, inside a locked ring; among safe headings, the one nearest the goal (a chest, then a gem,
 // a coin or a pickup in sight, then a path round the boss).
 //
-// Skill by ruling O10: for each attack that would land, one draw on the rider's own stream (never a stream of
+// Skill by ruling O10. PICK (ruling O10 gives the shares by kind and not when a draw is made): for each attack that would land, one draw on the rider's own stream (never a stream of
 // the rules) against the model's share (dodge_contact, dodge_tell, dodge_boss, dodge_lord) decides whether the
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
-import { STEER_GRID } from '../src/sim/contract/index';
+import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
 import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Shape, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
+import { slideTo, solidsWithin, wayRound } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
@@ -72,6 +73,10 @@ export const OWN = {
   bodyWeight: 1,
   /** Whether he uses the grace after a hit (1) or rides as if he had none (0): the switch of the trial that measured what the use gains. */
   graceUse: 1,
+  /** 1: he reckons with the solids of the field (he slides along them, and rides round one that lies before his goal); 0: he does not see them. */
+  roundSolids: 1,
+  /** How far off a solid's edge the place lies that he rides round it over, beyond his own body, as a multiple of his body's radius. */
+  solidClear: 0.5,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -118,7 +123,7 @@ export interface Mind {
   /** The recipe relic of each weapon, by data ids. */
   recipes: Record<string, string>;
   stream: Stream;
-  /** False in the rows of the model's way: the rules waive the hit by their own draw, so the rider draws nothing and reacts to all he sees. */
+  /** PICK (ruling O10, modelWay a named switch, does not say what the rider's own draws do under it): false in the rows of the model's way: the rules waive the hit by their own draw, so the rider draws nothing and reacts to all he sees. */
   ownDraws: boolean;
   /** Whether the level's last fight is a lord (dodge_lord). */
   lord: boolean;
@@ -276,7 +281,7 @@ function draw(mind: Mind, kind: AttackKind | 'lord'): boolean {
 
 /**
  * The seconds of free riding left to him: after a hit that landed, for as long as that hit's safety runs, no
- * body slows or turns him (BALANCE-feel.md l.251). The rider module keeps the tick it ends at in its own bag
+ * body slows or turns him (BALANCE-feel.md l.251). PICK (the contract names no field for it): the rider module keeps the tick it ends at in its own bag
  * as `graceUntil` and names it for the riders (agent B's mail of Dec 2, 2026, 8:22 PM MT: "the same fact
  * without my function: state.clock.tick < state.rider.own.graceUntil"). On rules that keep no such tick he
  * has no grace and rides as before.
@@ -316,7 +321,8 @@ export function see(state: State, mind: Mind): Seen {
     const shape = threatShape(h, senses);
     let reacted = mind.marks.get(h.id);
     if (reacted === undefined) {
-      // The attack would land: the rider stands in it, or within his own width of it.
+      // PICK (ruling O10, "an attack that would land", gives no test): the attack would land when the rider
+      // stands in it, or within his own width of it.
       if (shapeDistance(shape, rider.x, rider.y) >= margin) continue;
       reacted = draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell');
       mind.marks.set(h.id, reacted);
@@ -386,7 +392,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && reachable(c.pos)));
   if (chest) return chest.pos;
   const sight = Math.max(state.view.w, state.view.h) / 2;
-  // An elite in sight is fought when nothing free is there to gather: its fall drops the chest (the first comes at 1:30).
+  // PICK (the plan gives the rider no order of goals): an elite in sight is fought when nothing free is there to gather: its fall drops the chest (the first comes at 1:30).
   // He stands off its body by a share of his weapon's reach, on the side he is on.
   const elite = OWN.eliteWeight > 0 && strike > 0
     ? nearest(state.enemies.filter((e) => !e.gone && e.hpClass === ELITE_CLASS && dist(p.x, p.y, e.pos.x, e.pos.y) < sight && reachable(e.pos)))
@@ -405,7 +411,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     .filter((t) => t.d > reach && reachable(t.pos))
     .sort((a, b) => a.d - b.d);
   const loose = lying.filter((t) => t.d < sight);
-  // Nothing in sight, and things lie where he left them: he rides back to the nearest. (The ground holds no
+  // PICK (no order of goals in the plan): nothing in sight, and things lie where he left them: he rides back to the nearest. (The ground holds no
   // more than gem_merge_over gems; past it a kill's XP joins a gem already lying, however far: a rider who
   // rides on from what he left is given nothing near him any more.)
   if (loose.length === 0 && lying.length > 0 && OWN.rideBack > 0) return lying[0]!.pos;
@@ -419,7 +425,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     const fight = fightElite();
     if (fight) return fight;
     if (OWN.roundTheCrowd <= 0 || near.length === 0) return loose[0]!.pos;
-    // Every thing in sight lies under the crowd: he rides round the crowd, always the same way, a part of a
+    // PICK (no order of goals in the plan): every thing in sight lies under the crowd: he rides round the crowd, always the same way, a part of a
     // turn on at the distance he is at, so that the crowd follows him off what it stands over.
     let cx = 0;
     let cy = 0;
@@ -444,7 +450,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     const on = away + Math.PI / 4;
     return { x: boss.pos.x + cos(on) * stand, y: boss.pos.y + sin(on) * stand };
   }
-  // Nothing to gather: he rides to the fight, at the nearest body in sight.
+  // PICK (no order of goals in the plan; the goal of last resort): nothing to gather: he rides to the fight, at the nearest body in sight.
   const near = Math.min(state.view.w, state.view.h) / 2;
   const foe = nearest(state.enemies.filter((e) => !e.gone && dist(p.x, p.y, e.pos.x, e.pos.y) < near && reachable(e.pos)));
   return foe ? foe.pos : null;
@@ -495,10 +501,26 @@ export function steerOf(state: State, mind: Mind): Vec {
   const seen = see(state, mind);
   const p = state.rider.pos;
   const reach = state.build.derived.mountSpeed * senses.lookS;
-  // The reach of the weapon he started with, at its rank: he fights where bodies are inside it on the side he faces.
+  // PICK (the plan gives the rider no fight rule): the reach of the weapon he started with, at its rank (w_<weapon>_radius_L): he fights where bodies are inside it on the side he faces.
   const first = state.build.weapons[0];
   const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
-  const goal = goalOf(state, mind, strike);
+  // PICK (game-plan/BALANCE-feel.md l.316 to l.332 says what a solid stops and gives a rider no way round one).
+  // The solids of the field (bots/solids.ts): a goal behind one is ridden for by a place beside it, and a
+  // heading into one takes him where the slide along it leaves him. With no solid in the state's list both
+  // are what they were: the goal itself and the straight place.
+  const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
+  const about = solids.length > 0 ? solidsWithin(solids, p.x, p.y, reach + senses.bodyR) : [];
+  const wanted = goalOf(state, mind, strike);
+  let goal = wanted;
+  if (wanted && solids.length > 0) {
+    const beside = wayRound(solids, p, wanted, senses.bodyR, senses.bodyR * OWN.solidClear);
+    if (beside !== wanted) {
+      // A place beside a solid is ridden over and not stood on: nearer than one look ahead, he aims one look
+      // ahead off on the same line (a goal nearer than half a look ahead holds him where he is).
+      const d = dist(p.x, p.y, beside.x, beside.y);
+      goal = d >= reach || d === 0 ? beside : { x: p.x + ((beside.x - p.x) / d) * reach, y: p.y + ((beside.y - p.y) / d) * reach };
+    }
+  }
   const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
   // What lies loose near enough to matter to a place he can reach in the look ahead.
   const draw = state.build.derived.pickupRadius;
@@ -517,8 +539,13 @@ export function steerOf(state: State, mind: Mind): Vec {
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
-    const x = p.x + (sx / STEER_GRID) * reach;
-    const y = p.y + (sy / STEER_GRID) * reach;
+    let x = p.x + (sx / STEER_GRID) * reach;
+    let y = p.y + (sy / STEER_GRID) * reach;
+    if (about.length > 0) {
+      const at = slideTo(about, p.x, p.y, senses.bodyR, x - p.x, y - p.y);
+      x = at.x;
+      y = at.y;
+    }
     let cost = placeCost(x, y, seen, state, senses);
     for (const t of loose) if (dist(x, y, t.x, t.y) < draw) cost -= OWN.gatherPull;
     for (const t of far) {
