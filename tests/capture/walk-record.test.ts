@@ -2,7 +2,7 @@
 // with its screen, its window and its file. The sum of the built site beside it is tools/lib/dist-sum.mjs's.
 import { describe, expect, it } from 'vitest';
 import { flatStills } from '../../tools/walk.mjs';
-import { layoutNames } from '../../tools/lib/walk-list.mjs';
+import { NOT_IN_PLAN, layoutNames } from '../../tools/lib/walk-list.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';
 
 const [firstPct] = layoutNames().textPcts;
@@ -19,6 +19,13 @@ describe('the walk\'s record for the gate', () => {
       ['title', windowA, `${windowA}/title--first.png`], ['pause', windowA, `${windowA}/pause--open.png`], ['title', windowB, `${windowB}/title--first.png`],
     ]);
     expect(flat[0]).toEqual({ screen: 'title', window: windowA, still: `${windowA}/title--first.png`, moment: 'first', textPct: firstPct, sha256: `${windowA}titlefirst` });
+  });
+
+  it('carries a still\'s mark onto its line, and gives a still with no mark none', () => {
+    const plain = { screen: 'pause', moment: 'open', textPct: firstPct!, file: 'f.png', sha256: 'h' };
+    const flat = flatStills([{ window: windowA, stills: [{ ...plain, moment: 'extra', mark: NOT_IN_PLAN }, plain] }]);
+    expect(flat[0]!.mark).toBe(NOT_IN_PLAN);
+    expect(Object.hasOwn(flat[1]!, 'mark')).toBe(false);
   });
 
   it('is empty for a walk that kept nothing', () => {

@@ -1,0 +1,41 @@
+// Alpha Dire Wolf (game-plan/ENEMIES-elites.md l.98): one test a card. It reads, it lays its tell, it hurts where
+// the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
+// numbers, read by their keys.
+import { describe, expect, it } from 'vitest';
+import { half, prove } from './bed';
+
+describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
+  it('Triple Briar Lunge: a lane, then the body travels it', () => {
+    prove({
+      heading: 'Triple Briar Lunge, Alpha Dire Wolf',
+      rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
+      marks: () => 1,
+      hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
+      misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
+      after: (bed, seen, n) => {
+        expect(seen.laid[0]!.form).toBe('rush');
+        // Three lunges, each with its own lane and its own tell, the rider still in range before each.
+        expect(seen.laid.map((l) => l.form)).toEqual(['rush', 'rush', 'rush']);
+        expect(seen.laid.map((l) => l.liveAt - l.at)).toEqual([bed.ctx.ticks(n('tell_s')), bed.ctx.ticks(n('tell2_s')), bed.ctx.ticks(n('tell3_s'))]);
+        // A pivot between two lunges, the full recovery after the last.
+        expect(seen.laid[1]!.at - seen.laid[0]!.endAt).toBe(bed.ctx.ticks(n('pivot_s')));
+        expect(seen.end - seen.laid[2]!.endAt).toBe(bed.ctx.ticks(n('recovery_s')));
+      },
+    });
+  });
+  it('Pack Snarl: a neutral ring, then the link on the regulars it reaches', () => {
+    prove({
+      heading: 'Pack Snarl, Alpha Dire Wolf',
+      rider: (n) => ({ x: n('reach_L'), y: 0 }),
+      setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
+      marks: () => 1,
+      after: (bed, seen) => {
+        expect(bed.links.length).toBe(1);
+        expect(bed.links[0]!.targets.length).toBe(1);
+        expect(bed.links[0]!.speedOnly).toBe(true);
+        // The link lasts the card's duration from the strike's first tick.
+        expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.cards.find((c) => c.heading === 'Pack Snarl, Alpha Dire Wolf')!.rally!.ticks);
+      },
+    });
+  });
+});
