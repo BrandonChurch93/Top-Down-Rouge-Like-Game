@@ -3,6 +3,112 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 11 (written Dec 3, 4:02 PM MT by my clock): the ground effects' cap, held by a test and a measure
+
+The lead's question of 2:48 PM MT and its order of 2:51 PM MT (BUILD-33 11(b); game-plan/BALANCE-weapons.md
+l.1211, `weapon_ground_alpha_max`: ground effects "never draw above this opacity anywhere"). NOTHING OF THE
+GAME'S DRAWING IS CHANGED: the ground looks have lain in one drawn layer, shown once at the cap, since rev 6
+bfdf52e3. This rev adds what holds it. It stands on rev 10 8ba8045e (main f7c9f80a).
+
+WHAT IT HOLDS:
+(a) tests/scenes/level/ground-cap.test.ts (6 tests, vitest, no canvas: the view's own bookkeeping). A test's
+    painter answers for every ground kind (kinds.ts, GROUND_SHAPE_LOOKS) with two shapes, a picture and a
+    picture that adds light, at strengths under the cap, at it and whole; two stamps of each kind lie on one
+    place. Held: every part lies in the one layer; the layer's one filter stands at the cap, read from the
+    data; no part inside is over the whole; none of a ground look lies outside it; a kind with a painter
+    and one with none (the stand-in) lie in the same layer. RED CONTROLS: with the cap switched off the
+    same parts lie at the strengths asked with no filter and pass the cap; the same painter on a shape that
+    is no ground look lies outside the layer at its own strengths. And: no file of src/ but view.ts and the
+    dev page's folder names the switch.
+(b) src/scenes/level/dev/ground-cap.mjs, the measure on the pixels, on the dev page with the game's packs
+    entered. THE COMMAND, as named to the tools' agent:
+      node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000        (add --time for the times)
+    It rides the real rules in node (LA1.1, the bots' rider "all", kept alive), finds the tick where the
+    most ground kinds stand at once and lie over each other, lays those shapes about the knight on the dev
+    page in each window of config/showcase.json, and reads every pixel: the ground looks' box alone drawn
+    over black and over white, opacity = 1 - (white - black) / a channel's whole. The greatest is to be at
+    or under the cap within one step of an 8-bit channel. RED CONTROL: the same with the cap off is to read
+    over the cap. Exit 1 where the cap is passed, where the control is not over it, where a ground look's
+    part lies outside the layer, where a pack did not stand, where the ride holds no such tick, or on an
+    error of the page. Stills and FACTS.json go to out/work/scene/ground-cap/ (git ignores it). It does not
+    stand in npm test (the lead's word: no file of the repo runs a browser there).
+(c) src/scenes/level/view.ts: `setGroundCapped(on)`, the switch of the red control, for a test and the dev
+    page alone; with it off the ground looks stay in their box, laid plainly. Nothing of the game calls it
+    (held by (a)'s last test). src/scenes/level/dev/dev.ts: `enterWorld`, `loadGroundCap`, `groundOpacity`
+    on the page's `window.sceneDev`.
+
+MEASURED, the pixels (`nice -n 5 node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000 --time`,
+on this rev's tree, exit 0, "passed"; Chromium 159.0.8154.6, drawn in software (SwiftShader); the cap 0.35
+from the data; one 8-bit step is 0.0039):
+- The ride: LA1.1, seed 1, rider "all", to tick 20000; a ground look stood on 111,020 shape-ticks of
+  mutation_fire and 8,280 of censer. The tick taken: 19294, 13 ground shapes of 2 kinds (the Censer's
+  circle and 12 capsules of the fire trail), 69 pairs over each other. Painted on the page:
+  mutation_fire, censer, mutation_holy (the painters' own work, not the stand-in's).
+- In each window: parts in the layer 68 = parts the ground looks laid 68 (none outside).
+
+  | window | CAPPED greatest | pixels over cap + a step | pixels covered | CONTROL (cap off) greatest | control's pixels over |
+  |---|---|---|---|---|---|
+  | wide 1920x1080 | 0.3529 | 0 | 108,709 | 0.5647 | 3,869 |
+  | ipad 2048x1536 | 0.3529 | 0 | 164,790 | 0.5647 | 5,856 |
+  | phoneUpright 1179x2556 | 0.3529 | 0 | 157,899 | 0.5647 | 5,639 |
+  | phoneSideways 2556x1179 | 0.3529 | 0 | 157,966 | 0.5647 | 5,666 |
+
+  0.3529 is 90 of 255, the 8-bit step next above 0.35 (89.25 of 255): the layer's alpha rounded by the
+  canvas. The measure allows that one step and no more.
+- An earlier run on the tree before the merge (seed 20261202, 6000 ticks, wide alone) held the Censer over
+  two boxes of mutation_holy: capped 0.3529, 0 over; control 0.5412, 13,256 over. So all three ground
+  kinds have been measured against another, in two rides.
+- NOT MEASURED: three kinds on one pixel in a ride (none of the six rides searched held the three at once over each other: seed
+  20261202 to tick 6000, seeds 1, 2, 3, 5, 7 to tick 20000 on the tree before the merge, seed 1 again on
+  this one); the vitest (a) holds every kind in the one layer, and
+  the layer is shown once, so the count of kinds does not enter. UNKNOWN on a real graphics card: every
+  number here is from software drawing.
+
+MEASURED, the times (the same run, `--time`): the dev page's crowd of the cap row `computer` with the
+ride's 13 ground shapes laid in it; medians of 5 runs, each 400 calls of draw() and 60 pictures drawn and
+rendered; the cost of the calls themselves taken off.
+
+  | window | parts | draw() alone, cap ON | draw() alone, cap OFF | draw + render, ON | draw + render, OFF |
+  |---|---|---|---|---|---|
+  | wide | 3813 | 1.928 ms | 1.928 ms | 402.4 ms | 389.6 ms |
+  | ipad | 3801 | 1.930 ms | 2.014 ms | 594.6 ms | 591.3 ms |
+  | phoneUpright | 3792 | 1.987 ms | 2.066 ms | 556.0 ms | 551.4 ms |
+  | phoneSideways | 3794 | 1.959 ms | 2.155 ms | 570.7 ms | 562.9 ms |
+
+  READ PLAINLY: draw() alone (the scene's own work, no pixel) is the same with the layer and without it,
+  within the run's noise (the differences go both ways). "Draw + render" is SOFTWARE rendering of a whole
+  window on this machine's two cores and says nothing of a real card's frame time; the layer costs 0.6 to
+  3.3 percent of it here. What the layer costs on a card (one filter pass over the layer's box) is
+  UNKNOWN on this machine. It is "the crowd's ride" only in this sense: the page's crowd of the cap row
+  stands still at one state; it is not a ride through time.
+
+LOOKED AT (out/work/scene/ground-cap/, the eight stills; wide's two side by side at 100 percent, the three
+other windows' capped ones): capped, the Censer's circle is a faint gold haze with a thin lighter rim
+round the knight and the fire trail a faint orange streak up and to the left; where they cross nothing
+grows brighter. Control: the same two, clearly brighter, and brightest where the circle and the trail
+cross. Bodies, marks and floor are the same in both. FAULTS SEEN, none of this rev: a pale square stands
+by one body left of the knight, there in both stills (what lays it I have not traced; it is no ground
+look: the layer's parts are all counted above); two bodies are flat grey ovals with a dark rim (stand-ins
+of the demo state); the Censer
+still shows a closed rim line (the effects' painter's sheet, ruled at 2:35 PM MT, his pair fca860fd is
+not in this tree).
+
+MEASURED on this rev's tree:
+- `npx tsc --noEmit 2>&1 | wc -l`: 0.
+- The same list of tests as rev 10's: 106 files, 105 passed, 1 failed; 1302 tests, 1300 passed, 1 failed,
+  1 expected fail, 0 skipped. My folder: 44 files, 282 tests, none failed. The one red is rev 10's
+  (tests/world/effects/rings.test.ts l.55, the effects' pair's).
+- `npm run build`: exit 0; not relative 0; outside addresses that could be loaded 0.
+- MUTATIONS of view.ts against ground-cap.test.ts and ground-layer.test.ts, each RED: the clamp of a
+  picture's alpha in the layer removed (3 failed); the clamp of a part's removed (3); the filter's alpha
+  set whole (3); the switch made dead, the filter always on (1); and on the earlier cut of the file the
+  ground's routing into the layer removed (2). The switch named in a file of the game (1 failed).
+- PICKS: 87, none new.
+
+NOT DONE: as rev 10's list, less the ground cap. The narrow type of RING_LOOKS stays a stopgap until the
+effects' pair fca860fd is on main (main's rings.test.ts still compares with `riderHit`; narrowed before it,
+tsc is red).
+
 ## SCENE 29 rev 10 (written Dec 3, 3:32 PM MT by my clock): on the landed main f7c9f80a
 
 The code is afa4a3b4 (before the merge) and the merge of origin/main f7c9f80a over it, 9517a416; this
