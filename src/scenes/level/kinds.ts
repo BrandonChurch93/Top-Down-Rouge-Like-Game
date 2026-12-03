@@ -176,7 +176,9 @@ export const ELITE_FORMS: readonly EnemyForm[] = ['elite', 'namedElite'];
  * line gives no length of the halt, no speed and no end, so each of the three is picked here.
  * PICK (ENEMIES-elites.md l.19, "halts"): he stands for `arrival_grace_s`, the grace his arrival has.
  * PICK (ENEMIES-elites.md l.19, "withdraws"): he goes at the Run class, `speed_run` of the riding speed.
- * PICK (ENEMIES-elites.md l.19, "the instant ... warning begins"): he is off by the end of `boss_warning_s`.
+ * PICK (ENEMIES-elites.md l.19, "the instant ... warning begins"): he is off by the warning's end, the tick
+ * the rules hold for it (BossFight.warningUntil), whichever tick of the warning he is taken at; where the
+ * state shows no warning under way, `boss_warning_s` after he was taken.
  */
 export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } {
   return {
