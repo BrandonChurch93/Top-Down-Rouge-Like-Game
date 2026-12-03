@@ -2,6 +2,133 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A LA4 3: BUILD-31 items 4 and 5 (the Roc's turned cone and whole takeoff; the Thief's one opening). Dec 3, 2026, 1:56 PM MT
+Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 4d8ad3cc, on top of the
+Clapper's rev 0e81266a: holds main 470a8a74 (T32's landing), merged, never rebased.
+
+The rulings, built as HIS RULING and not as picks (the manager's BUILD-31 of 12:23 PM MT, as the lead's mail of
+12:29 PM MT quotes it; I did not read the manager's mail itself, its file is not on my machine):
+- 4 (c): "where the rider's bearing fails LA4 l.131 the Roc turns to the bearing nearest his that has the
+  clear approach, locked and shown as today; the step of the search is yours, logged as a PICK; no cone only
+  where no bearing is clear".
+- 4 (d): "with no cone the takeoff stays whole (two wingbeats over 1.2 s, B183)".
+- 5 (d): "after a collapse ONE opening of goldthief.collapse_open_s, then the loop restarts".
+
+What changed (four files, all mine; no file of the roles touched, no ask of J2):
+- src/sim/boss/skylord-la4.ts. `chestAt`: the clear approach of l.131 at a bearing (the ring wall no nearer
+  than `greatroc.gust_clear_L` along the middle line from the chest, no solid on it that far), as before.
+  `turnOf`: the rider's bearing first, then a step at a time to either side up to half a turn; the first
+  bearing with the clear approach is the cone's, locked and shown as before (one neutral sector, the beat's
+  face). Where none is clear `beat` answers the same beat with no mark: recovery `greatroc.gust_s`, no tell,
+  no strike, not open (before: null, and the wingbeats were not played). `beatTick` answers no Stall while no
+  cone is shown. The bag holds two new words for the counts of 4 (e): `shown`, and `turn` (radians from the
+  rider's bearing, 0 when not turned).
+- src/sim/boss/runner-la4.ts. `restart`: asked at the role's joint `opening` after a collapse of this loop, it
+  answers a beat played instead of the loop's opening, with no mark, no opening and no seconds; the role
+  restarts the loop at its end. The collapse's BeatEnd is as it was (`goldthief.collapse_open_s`,
+  `goldthief.collapse.coins`, R3 passed).
+- tests/sim/boss/skylord-la4.test.ts 12 tests to 18; tests/sim/boss/runner-la4.test.ts 21 to 23.
+
+The red control of each mend is what was built before (MEASURED 12:39 to 12:41 PM MT: the new tests run on
+the old code of the two files, tree cec89881):
+- Item 4: 9 of 17 red. (c): "never aimed into the wall ...: the Roc turns to the bearing nearest his" (the
+  beat was null), "nor into a pillar ...: it turns off it" (null), "of two bearings as near, the other ..."
+  (null), and through the role "a pillar on the rider's bearing at the cry's end: the cone is shown turned
+  off it, and the rider who comes up the turned cone stalls it" (no beat, the rest followed the cry). (d):
+  "no cone only where no bearing is clear, and then the takeoff stays whole" (null), "a downdraft after one
+  with no cone is shown again" (null), and through the role "no bearing clear at the cry's end: no cone, and
+  the takeoff plays whole" (no beat, the rest followed). The other 2 were red for the bag's two new words
+  alone. The 18th test ("it turns as far as half a turn") was written after the code.
+- Item 5: 3 of 23 red. The seam: "after a collapse ONE opening, the collapse's ...: at the loop's opening it
+  answers a beat played instead, of no mark and no seconds, in a first loop too" (null), "the loop's own
+  opening stands where the dig was not collapsed, and in a loop that did not dig" (null where a beat is due).
+  Through the role: "collapsed: ... ONE opening of goldthief.collapse_open_s, no opening of the loop after
+  it, and the loop restarts" (the loop's opening of `runner.opening_s` followed the collapse's).
+
+Every number by its name in the data: `greatroc.gust_clear_L`, `greatroc.gust_s`, `greatroc.gust_len_L`,
+`greatroc.gust_cone_deg`, `greatroc.gust_close_L`, `greatroc.stall_open_s`, `rider_body_radius_L`;
+`goldthief.collapse_open_s`, `goldthief.collapse.coins`, `runner.opening_s` and
+`boss_first_loop_extra_tell_s` (the two last in the tests alone). No number of the game is typed in the two
+files or their tests; the tests' expected turn is worked from the two names of the step.
+
+MEASURED:
+- On 4d8ad3cc (this rev is 4d8ad3cc and this report): `npx tsc --noEmit -p .` exit 0;
+  tests/sim/boss/skylord-la4.test.ts 18 passed, tests/sim/boss/runner-la4.test.ts 23 passed (1:14 PM MT);
+  before the commit, on the same tree, all of tests/sim/boss: 121 files, 2,154 passed, 0 failed, 10 skipped,
+  9 todo (1:11 PM MT).
+- One whole run on 4d8ad3cc, niced, nothing beside it, 1:36 to 1:55 PM MT: npm test exit 0: 620 files, 620
+  passed, 0 failed; 9,511 tests passed, 0 failed, 1 expected fail (not mine), 47 skipped, 13 todo. npm run
+  build exit 0 (2,911 files, 77,475,610 bytes); npm run mathcheck exit 0. (The run before it was red: FAULTS.)
+- Mutation (1:11 to 1:14 PM MT, on the two files as committed in 4d8ad3cc): the script, 35 mutants, 33 caught;
+  the 2 that live are swaps of two names of one value (`greatroc.stall_open_s` for `greatroc.gust_clear_L`;
+  `goldthief.collapse.coins` for `goldthief.wake_L`), each doubled by hand at 12:45 PM MT: caught. By hand,
+  the Roc 18, caught 17: the one that lives is the same code written another way (`chestAt(his) ??
+  aim.chest`). By hand, the Thief 8 of 8 (the joint's answer gone; the first loop's tell left in; each half
+  of `restart`'s condition; `instead` false; an opening given to the beat; a recovery given to it; the coins
+  doubled).
+
+PICKS: 18 in the two files (11 the Roc, 7 the Thief). New in this rev, 4:
+1. src/sim/boss/skylord-la4.ts `turnOf` (BUILD-31 item 4 (c) "the step of the search is yours"; LA4 l.131):
+   the step is the angle the rider's half width fills at the clear approach's end,
+   `rider_body_radius_L` / `greatroc.gust_clear_L` radians, so that no approach he could ride up lies between
+   two bearings tried; the search goes to half a turn either side. To undo: one line, the step's two names.
+2. `turnOf` (item 4 (c) "the bearing nearest his"; l.131): of two bearings as near, one to each side, the one
+   counted first, toward the greater angle. To undo: the order of two words in one line.
+3. `beat` (LA4 l.128; item 4 (d) names no facing): with no cone the Roc faces as it stands. To undo: one word.
+4. src/sim/boss/runner-la4.ts `restart` (ENEMIES-bosses.md l.146): the beat in the opening's place warns of
+   nothing, so the first loop's longer tell is taken out of it; its name is '', the role's word of a stand.
+Gone, 2, each replaced by HIS RULING: "with no clear approach there is no downdraft" (LA4 l.131); "after the
+collapse's own opening the loop's opening follows" (LA4 l.187, l.192).
+Standing, 14, as mailed before: the Roc 8 (the joint after S3, the cry's own recovery not cut: the lead put
+LA4 l.124 to the manager at 12:37 PM MT; the wingbeats as the beat's recovery; the direction and the chest;
+the middle line as the measure of l.131; every solid of solidsOf; "from outside the 3 L ring"; "straight
+up"), the Thief 6 (the wake's line; the fill as the dive's last part; the first loop's time to the fill; the
+dig as the beat's tell; the rest right before R3; the rider's middle in the swirl).
+
+KNOWN, said to the lead:
+- The Thief's loop restarts one sim tick after the collapse's opening ends: the role steps a beat on the
+  tick after it is laid (beat.ts, `step`). The opening itself is `goldthief.collapse_open_s` whole, from the
+  tick of the collapse. A word of the role's on the collapse's end (BeatEnd) would take the tick away: J2's.
+- In a first loop the role adds `boss_first_loop_extra_tell_s` to every beat, so the takeoff with no cone
+  lasts that much longer there, as the downdraft with a cone does (standing, said to the roles' owner).
+- STATED (main 470a8a74, src/sim/boss/roles.ts l.30 to l.32): the game builds the Skylord with land 1's signature
+  alone, and the Runner and the Warlord likewise. A ride of the game plays the Roc and the Thief by the
+  plain kit: nothing of this rev is played there until the roles' table names the signatures (not my file).
+- STATED: no middle-boss role sends an attackBeat; B183's trigger (`enemy_la4_great_roc|Rookery Call|recovery`)
+  is sent by nothing in src/sim for the Roc. The lead asked the sound agent (12:37 PM MT).
+
+- J's seam for the beats' events (mail of 12:56 PM MT): src/sim/boss/beats.ts is the one sender; a
+  signature's hazard is to carry `attack` = the signature's name, and a beat with no hazard is said through
+  `sayBeat`. Nothing of it is built here: nobody calls it before beats.ts is on main (J's word, the lead's
+  word). So B183 does not sound for the Roc in this rev, cone or no cone (the sound agent's measure in the
+  lead's mail of 12:48 PM MT). OWED by me after beats.ts lands: the cone's `attack`, the takeoff's beat.
+
+4 (e), THE COUNTS SO FAR (MEASURED 1:16 to 1:35 PM MT; 15 rides of the 60, the other 45 are riding now and
+their counts go to the lead by mail and into this report's next section):
+- The tree: a scratch tree, never committed: 4d8ad3cc's two files, the riders' rev 9967ae66 merged (their
+  word: before it the rider gives way to harmless marks), and src/sim/boss/roles.ts wired by hand to
+  `skylord(frame, [stoneOnStone(), buckTheDowndraft()])`, the two seams told to a counting command of mine
+  (out/work/, ignored). The rides are the riders' own (bots/levels-ride.ts, the rider kept alive, window
+  wide), seeds 0, 4, 8, 12 and 16 of each level. The map of each ride is read from src/sim/field/maps.ts.
+- Open Field, LA4.7: 5 rides, 5 cleared; 14 downdrafts: 14 at the rider's bearing, 0 turned, 0 not shown;
+  0 Stalls.
+- Walled Courtyard, LA4.3: 5 rides, 5 cleared; 5 downdrafts: 5 at the rider's bearing, 0 turned, 0 not
+  shown; 0 Stalls.
+- Walled Courtyard, LA4.9: 5 rides, 4 cleared, 1 threw (seed 8: "the run reached no end in 288000 calls of
+  step() (wave clock 600 s, phase live)"); 14 downdrafts: 14 at the rider's bearing, 0 turned, 0 not
+  shown; 1 Stall, in 1 ride.
+- UNKNOWN: whether the throw of LA4.9 seed 8 is the signature's doing or happens with the plain kit too; I
+  ride that seed with the stock roles.ts after the 45.
+- UNKNOWN (the riders agent's word): whether today's rules build the courtyard's walls at LA4.3 and LA4.9.
+
+FAULTS, mine:
+- A first whole run on 4d8ad3cc (1:14 to 1:35 PM MT) was red: 1 failed of 9,572, tests/world/kit/
+  ui_kit.contrast.test.ts, "Test timed out in 5000ms", a test not mine. I had a ride of 4 (e) going beside
+  it on the same machine, which I should not have. Alone the file passes (6 of 6, 1:35 PM MT); the whole run
+  was run again with nothing beside it, and that one is the measure above.
+- My mail to /root/riders_builder was stamped 12:47 PM MT when the clock read 12:45:58: the stamp was not
+  read from the clock.
+
 ## SIGNS A, the Clapper's size: addendum 012, rule 2. Dec 3, 2026, 1:09 PM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 8139fea9. Built and
 measured on a local branch over DV22 0012a75e (which held main 261d92f5), as the lead's mail of 9:45 AM MT
