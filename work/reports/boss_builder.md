@@ -1,5 +1,161 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LOOSE DRUM: the stagger on the hit's tick, an open Titan open to the later end (Dec 3, 2026, 12:55 PM MT)
+
+Branch agent/boss, 700fbfc9 (the mend), 2a32314c (the merge of main), 7d4ecd27 (rule 10) and this report's commit on it. Holds main 470a8a74. A rule mover:
+src/sim/boss/index.ts (stunOf, stuns, nextPhase, frozen, runLoop, BossOwn.under), src/sim/boss/breaker.ts
+(the word of the seam `stunned`), src/sim/boss/breaker-la8.ts (its seam `earned` out, the old PICK out), with
+tests/sim/boss/breaker-la8.test.ts. src/data/MANIFEST.json is not moved. The order: the manager's BUILD-31,
+item 6 (THE LOOSE DRUM), the lead's mails of 12:29 and 12:37 PM MT.
+
+### The ruling, and what the loop does after a stagger (item 6 d)
+
+"The stagger begins on the hit's tick, or on the tick after a live strike's last. If the Titan is open then,
+or an opening would begin then, it is open until the later of the two ends; the times are not added. It
+clears the marks not yet live on that tick (l.57) and no tell that begins later."
+
+| The drum breaks on the Titan in | Before (the old PICK) | Now |
+| --- | --- | --- |
+| a tell | stagger on that tick, the tell's marks spent; then the next place's tell, no rest (after the loop's last place: the loop's opening) | the same |
+| a rest, a closed recovery | stagger on that tick in place of the rest; then the next place's tell (after the last place: the opening) | the same |
+| a strike | waits; on the tick after the strike's last where the recovery is closed | the same; where that tick opens a Wall Stun or an open recovery, laid over it (below) |
+| the loop's opening | waited the opening out, then cleared the next loop's Charge on its tell's first tick: 1.8 s more and an attack struck from the loop | stagger on that tick; open to the later of the two ends; then the next loop's Charge is told and played |
+| the Smash's open recovery | waited, taken on the rest's first tick, the rest used up | stagger on that tick; open to the later end; then the rest, whole, and the Quake's tell (PICK 1) |
+| a Wall Stun | waited, then cleared the next place's tell | stagger on that tick; open to the later end; then what follows a Wall Stun |
+| the first run of a Twin Charge | the second run's lane told and spent on the same tick | the run is played out; stagger on the tick after its last; no second lane is laid; then the loop's opening (PICK 2) |
+| a tick held by a Freeze | waited for the first tick not held | stagger on that tick; the Freeze holds it, and the opening under it, from the next tick (LR67, as every opening) |
+
+### What is built
+
+- breaker.ts, `stunned`: asked on every tick of the kit's loop that is not a strike's, after the tick's own
+  turn of the loop (so a mark that goes live on the hit's tick is live and is played out), a held tick
+  included; the signature answers once for each stun.
+- index.ts, stuns(): in a tell the tell's marks are spent and the Titan stands open in the attack's place;
+  in a rest and a closed recovery it stands open in place of the rest (both as built). Where the fight is
+  open the stun is laid over that opening: the phase is the stun's ('earned', the pose `drumStagger`) for
+  its own seconds, BossFight.openUntil is the later of the two ends, no bossOpen event is sent (it never
+  closed), and the phase it was laid over is kept in BossOwn.under. As the stun ends, that phase goes on to
+  its own end, or, its end passed, ends on that tick as itself (nextPhase): the opening adds the loop and
+  tells its first attack, the Wall Stun goes on with the rest used up, the open recovery goes to its rest.
+  A stun on a stun runs to the later end.
+- index.ts, nextPhase 'strike', the first run of a Twin Charge that stopped short of the wall: a stun that
+  waited is taken there and the second run is not told.
+- index.ts, runLoop and frozen(): the stun is asked on a held tick too; a Freeze moves the end kept in
+  BossOwn.under with the phase's own.
+- breaker-la8.ts: one seam (`stunned`) in place of two; the PICK above it ("the first tick of a tell, a rest
+  or a closed recovery at or after the hit") is out, the ruling quoted in its place. No number is typed: the
+  seconds are `titan.drum_stagger_open_s`, `boss_opening_s`, `breaker.wall_stun_s`, the kit's B2 Recovery
+  and `boss_rest_by_land_s`, each read by its name in the code and in the tests.
+
+### MEASURED
+
+- At 7d4ecd27 (the tree this report's commit adds no code to), in a second worktree, niced: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: 211 files, 3,197 passed, 0 failed, 39 skipped, 10 todo; `npx tsc --noEmit -p .` clean (exit 0); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (dist/ holds 2,911 files). The whole `npm test` is not run by me: the trial judges.
+- tests/sim/boss/breaker-la8.test.ts: 31 tests (24 before; 7 new, 1 sharpened: "marks already striking
+  finish" now holds the stagger to the very tick after the strike's last and the loop's opening after it).
+- The old PICK as the red control: the new test file on the old src/sim/boss (index.ts, breaker.ts,
+  breaker-la8.ts of cf753754): 6 failed, 25 passed. The six: the opening early, the opening late, the
+  Smash's open recovery, the Wall Stun, the first run of a Twin Charge, the Freeze.
+- Mutants, one for each mend and more (`python3 /tmp/mutants_drum.py`, the test file): 14 of 14 red, run again on the merged tree 7d4ecd27. The
+  times added; open to the stagger's end and not the later; an open Titan not asked; the opening under it
+  forgotten; the opening under it ended with the stagger; the stagger ended with the opening under it; asked
+  in a strike; asked before the tick's turn of the loop; the second run told; the tell's marks not cleared;
+  a held tick takes no stagger; a Freeze does not hold the opening under it; the rest after the Smash used
+  up; the opening's pose kept through the stagger.
+- The times, read from the data in a throwaway test at 60 steps a second: the stagger 1.8 s (108 ticks), the
+  loop's opening 2 s (120), the Wall Stun 1.8 s (108), the Smash's recovery 1.2 s (72). So in play: a hit in
+  the opening's first 12 ticks leaves the opening's end the later; any later hit, the stagger's. A hit in
+  the Smash's recovery or in a Wall Stun after its first tick: the stagger's end is the later.
+
+### PICKS
+
+3 new, 1 gone; all in src/sim/boss/.
+- NEW 1 (index.ts, nextPhase 'earned'; the lead's 12:37 PM MT: stands as a pick): after the Smash's open
+  recovery the rest is still taken.
+- NEW 2 (index.ts, nextPhase 'strike'; the lead's 12:37 PM MT: stands as a pick): a drum that strikes in the
+  first run of a Twin Charge: the second run is not told, the loop's opening follows the stagger.
+- NEW 3 (index.ts, stuns): the pose. A stun laid over an opening shows `drumStagger` for the stun's own
+  seconds; the rest of a longer opening shows that opening's pose again (the ruling names how long it is
+  open and no pose; LA8 l.60 "the stagger ends").
+- GONE (breaker-la8.ts, above `stunned`): the stagger on the first tick of a tell, a rest or a closed
+  recovery at or after the hit.
+
+### NOT DONE, NOT TESTED
+
+- A stun in a signature's own beat (phase 'sign', land 2 alone): not asked there; land 8 has no beat.
+- A second drum that breaks on a Titan already staggered: built (the stagger runs to the later end), not
+  tested: by the data's times a second drum never lies while the first's stagger runs.
+- A hit pending through the Smash's own strike into its open recovery: built by the same lines as the Wall
+  Stun's, not tested: no drum lies while a Smash strikes by the data's times.
+- A Wall Stun of the plain Titan's Charge with a drum still lying: tested on the stronger Titan's Twin
+  Charge alone; by the READING the plain Charge goes live 471 ticks after the Smash ends and the drum lies
+  480.
+- STATED, the picture: when a longer opening goes on after the stagger, Enemy.act.since is that tick, so the
+  opening's pose is drawn by its share from there, not from the opening's first tick.
+
+## J RULE 10: a Runner's ring breaks into 24 gems on its circle (Dec 3, 2026, 12:55 PM MT)
+
+Branch agent/boss, 7d4ecd27 (cherry-picked from the local e9e8af7d) and this report's commit on it. Holds main 470a8a74 (T32, with DV22 0012a75e). A rule
+mover: src/sim/boss/index.ts (leave, ringGems, gemPlace), with tests/sim/boss/escape-gems.test.ts (new) and
+two lines of tests/sim/boss/roles.test.ts. src/data/MANIFEST.json is not moved. The order: the manager's
+addendum 012, rule 10 (kit/addenda/012-sizes-and-lengths.md), the lead's mails of 9:30 and 9:45 AM MT. Built
+and measured on a local branch over DV22 before T32; brought over after it landed, as ordered.
+
+### What is built
+
+- leave(): a Runner that got away lays `runner.escape_gem_count` gems through field.place, each with the same
+  share of the worth (`runner.escape_payout_levels` of the rider's level-ups as they stand on that tick,
+  divided by the count). The one gem at the ring's middle, a PICK of mine, is gone.
+- ringGems(): the places lie on the circle of `boss_arena_radius_runner_L` about the ring's middle, evenly
+  spaced, the first at the top. The top is up the screen (least y; the contract's y grows down), and the
+  gems are laid clockwise as the player sees it; the set of places is the same the other way round.
+- gemPlace(): "A place where no gem may lie is moved straight toward the ring's middle to the first place
+  where one may." Where one may lie is the field's to say: its `freePlace(state, ctx, p, 0)` (the
+  contract's optional call). A field with no such call (a stub's) leaves every gem on the circle.
+  PICK, a stand-in: the contract has no call for the first free place along a way, so the place walks
+  toward the middle by as far as the field would move it, a step at a time (at most GEM_STEPS, 4,096, no
+  measure of the game), and takes the field's place where it moves it by no more than a rounding or the walk
+  comes to the middle. The lead's ruling of 10:12 AM MT: the stand-in stays, marked PICK, until CONTRACT 3B
+  (the optional `field.freePlaceAlong?.()`) is on main; the rev on 3B calls it and the stand-in goes out.
+- tests/sim/boss/roles.test.ts (J2's file; J2 told by mail, no NO came), two lines: the import gains NEAR,
+  and l.280 `toBeLessThanOrEqual(ring.r)` is `toBeLessThan(ring.r + NEAR)`. NEAR is 1/1000 L
+  (tests/sim/boss/helpers.ts l.401, the tests' own rounding). Why: the gems now lie on the circle itself, so
+  a gem's distance from the middle is ring.r give or take the last bit of sin and cos, and `<= ring.r` fails
+  by that bit; the line's sense ("on the circle where the ring's wall stood or inside it") stands, and
+  escape-gems.test.ts holds the places themselves (on the circle within NEAR, or moved toward the middle).
+
+### MEASURED
+
+- At 7d4ecd27 (the tree this report's commit adds no code to), in a second worktree, niced: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts`: 211 files, 3,197 passed, 0 failed, 39 skipped, 10 todo; `npx tsc --noEmit -p .` clean (exit 0); `node tools/plan-values.mjs --check` exit 0; `npm run build` exit 0 (dist/ holds 2,911 files). The whole `npm test` is not run by me: the trial judges.
+- escape-gems.test.ts, 5 tests, the Runner and the stronger Runner: the count, the radius, the first at the
+  top, the even spacing and the even shares, read from the data by name; with two test solids raised on the
+  circle one tick before the escape (the field's real freePlace, src/sim/field/solids), every gem lies on
+  its own way to the middle where the field lets one lie, and no place before it on that way, walked at
+  1/64 L, would do; a stub field leaves all on the circle. The reading: 24 gems, 3 moved toward the middle,
+  the farthest by 2.841 L; 477 places before them walked, none free.
+- roles.test.ts: 32 passed.
+- Mutants (`python3 /tmp/mutants_r10.py`, escape-gems.test.ts and roles.test.ts): 13 of 13 red, run again on the merged tree 7d4ecd27.
+
+### PICKS
+
+1 new (index.ts, gemPlace: the stand-in walk). 1 gone (index.ts, leave: one gem at the ring's middle).
+
+### NOT DONE, NOT TESTED
+
+- The call of `field.freePlaceAlong?.()`: waits for CONTRACT 3B on main.
+- Two solids or a solid and a wall reaching one place at once: the walk may step over a free place narrower
+  than its step (the PICK says so; the field's own note calls it no ground of the game by prop_min_gap_L).
+- The gems on the real field of a level (the level's own solids, the bridge's walls) in a played escape: the
+  test raises its own solids on the stub's ground with the field's real freePlace.
+- The scene's drawing of the 24 gems, and the pickup of them by the real rider.
+
+## J O423: the boss's enemyHit carries shockSpent (Dec 3, 2026, 12:55 PM MT)
+
+Branch agent/boss, cf753754, under the two revs above. src/sim/boss/index.ts (3 lines) and
+tests/sim/boss/solids.test.ts (1 test). The mapper's O423 (12:25 PM MT): the boss's `enemyHit` copies
+`shockSpent` from the hit's request as it copies `smite` (contract 3A2), and never sends it where the request
+has none. MEASURED: solids.test.ts 20 passed, in the run above; mutants (`python3 /tmp/mutants_o423.py`: no
+copy, on every hit, copied from smite) 3 of 3 red on 7d4ecd27. PICKS: none. NOT DONE: nothing known.
+
 ## J DV21: the giants' range and the Breakers' names by the data's names; LA7's strip named a stand-in (Dec 3, 2026, 11:10 AM MT)
 
 Branch agent/boss, 954f7e11, 1eb0d897, 21d439d7 and this report's commit on it. Holds main 2b954df4 (T31, with DV21 abb56015). A rule
