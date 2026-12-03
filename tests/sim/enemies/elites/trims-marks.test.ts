@@ -1,0 +1,499 @@
+// The veteran trims that change the marks of a card rather than add an act of the body's after it
+// (game-plan/ENEMIES-elites.md l.24; the lines of the Changes: l.147, l.224, l.290, l.313, l.345, l.479). The
+// trims that add one act are in ./trims.test.ts. One block a trim: it reads (the data names the trim on this
+// card, and a veteran's card holds it), a veteran lays it with the trim's own times and it hurts where the
+// line says and not beside, and below the level the data names the same ride lays the card's own marks alone.
+// Every place and time below is made of the card's and the trim's own numbers, read by their keys.
+import { describe, expect, it } from 'vitest';
+import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
+import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
+import { cardsOfElite, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import type { Card } from '../../../../src/sim/enemies/elites/index';
+import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
+import { half, makeEliteBed, polar, runOut, start } from './bed';
+import type { EliteBed, Seen } from './bed';
+
+type N = (key: string) => number;
+type Mark = Seen['laid'][number];
+
+const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
+const add = (a: Vec, b: Vec): Vec => ({ x: a.x + b.x, y: a.y + b.y });
+
+interface Watch {
+  bed: EliteBed;
+  seen: Seen;
+  /** The marks, in the order laid, that were live over the `i`-th place at some tick. */
+  over(i: number): Mark[];
+  /** A mark's shape as it was first seen on the ground: what its warning drew. */
+  shape(l: Mark): AnyShape;
+}
+
+/** A shot's warned line: where it leaves, how long it is, how wide (the hand sets a line's capsule in by half its width at both ends). */
+function line(s: AnyShape): { from: Vec; len: number; wide: number } {
+  if (s.kind !== 'capsule') throw new Error(`A ${s.kind} is no line`);
+  const d = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+  return { from: { x: s.x0 - ((s.x1 - s.x0) / d) * s.r, y: s.y0 - ((s.y1 - s.y0) / d) * s.r }, len: d + s.r + s.r, wide: s.r + s.r };
+}
+
+/**
+ * One run of a card: the elite at the ground's origin, the rider at `rider`. `each` runs after every tick.
+ * A place is under a mark when the rider's own circle there would touch the mark's live shape.
+ */
+function watch(heading: string, veteran: boolean, rider: Vec, places: Vec[], each?: (bed: EliteBed) => void): Watch {
+  const bed = makeEliteBed(eliteOf(heading), false, veteran);
+  const hurt = bed.data.number('rider_hurt_radius_L');
+  bed.rider(rider.x, rider.y);
+  const touched = new Map<number, boolean[]>();
+  const first = new Map<number, AnyShape>();
+  const seen = runOut(bed, start(bed, heading), () => {
+    for (const h of bed.hazards()) {
+      if (!first.has(h.id)) first.set(h.id, { ...h.shape });
+      if (h.phase !== 'live') continue;
+      const row = touched.get(h.id) ?? places.map(() => false);
+      places.forEach((p, i) => { if (shapeTouchesRider(h.shape, p, p, hurt)) row[i] = true; });
+      touched.set(h.id, row);
+    }
+    each?.(bed);
+  });
+  return { bed, seen, over: (i) => seen.laid.filter((l) => touched.get(l.id)?.[i] === true), shape: (l) => first.get(l.id)! };
+}
+
+/** The data names the trim on this card; a veteran's hand holds it there and a plain hand does not. */
+function reads(heading: string): { plain: Card; card: Card; ticks: (s: number) => number } {
+  const elite = eliteOf(heading);
+  const named = eliteTrimOfCard(heading);
+  expect(named, 'the data names a trim on this card').not.toBeNull();
+  const bed = makeEliteBed(elite, false, true);
+  const plains = cardsOfElite((s) => bed.ctx.ticks(s), bed.data.stepHz, elite);
+  const at = plains.findIndex((k) => k.heading === heading);
+  // The same headings at the same places: the module reads a card's heading by its place.
+  expect(bed.cards.map((k) => k.heading)).toEqual(plains.map((k) => k.heading));
+  expect(plains[at]!.trim).toBeNull();
+  expect(bed.cards[at]!.trim).toBe(named!.trim);
+  // The other card of the elite bears no trim (l.24: "never a second behaviour on the elite's other move card").
+  for (const other of bed.cards) if (other !== bed.cards[at]) expect(other.trim).toBeNull();
+  // The card's own times stand.
+  expect(bed.cards[at]!.recovery).toBe(plains[at]!.recovery);
+  expect(bed.cards[at]!.cooldown).toBe(plains[at]!.cooldown);
+  return { plain: plains[at]!, card: bed.cards[at]!, ticks: (s) => bed.ctx.ticks(s) };
+}
+
+// "after R1, if rider stays in 4.80 L and safe route passes, she spreads her wand tips further apart (determinate
+// twin origins 0.95 L left and 0.95 L right of her torso perpendicular to her facing ...) and locks both fresh
+// straight Bolt lines through the rider's ground centre at Wave 2 onset (fresh 0.82 s tell, 4 Wind-up keys, 4
+// Strike keys, Hit once, no second Hex-Cross Root Glyph), then plays her 0.56 s Recovery" (l.147).
+describe('Double-X Volley: the veteran trim of Crossed Hex-Wands, Elder Briar Witch (ENEMIES-elites.md l.147)', () => {
+  const h = 'Crossed Hex-Wands, Elder Briar Witch';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const d = half(n('rangeFrom_L') + Math.min(n('range_L'), t('trimWithin_L')));
+  // He rides a quarter turn round her while the first volley flies: the second X is locked anew, on him there.
+  const first: Vec = { x: d, y: 0 };
+  const second: Vec = { x: 0, y: d };
+  const out: Vec = { x: 0, y: t('trimWithin_L') + d };
+  // The crossing; the twin origins, left and right of her torso across her new facing; behind her.
+  const places = (): Vec[] => [second, { x: t('trimOriginSide_L'), y: 0 }, { x: -t('trimOriginSide_L'), y: 0 }, { x: 0, y: -d }];
+  const moveTo = (to: Vec) => (bed: EliteBed): void => { if (bed.bag().st === 'strike' && bed.bag().act === 0) bed.rider(to.x, to.y); };
+
+  it('it reads: one more act of two shots, the trim\'s tell and recovery, the card\'s own release and flight', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(card.acts.length).toBe(plain.acts.length + 1);
+    const act = card.acts[card.acts.length - 1]!;
+    expect(act.tell).toBe(ticks(t('trimTell_s')));
+    expect(act.strike).toBe(ticks(n('strike_s')));
+    expect(act.recovery).toBe(ticks(t('trimRecovery_s')));
+    expect(act.marks.length).toBe(plain.acts[0]!.marks.length);
+    for (const m of act.marks) {
+      expect(m.form).toBe('shot');
+      expect(m.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(m.live).toBe(ticks(n('travel_s')));
+    }
+  });
+
+  it('a veteran plays it: two fresh bolts from the wider origins cross on the rider where he is now, one hit between them, then the trim\'s recovery', () => {
+    const { bed, seen, over, shape } = watch(h, true, first, places(), moveTo(second));
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'shot', 'shot']);
+    const own = seen.laid.slice(0, 2);
+    const trim = seen.laid.slice(2);
+    const release = own[0]!.liveAt + ticks(n('strike_s'));
+    for (const l of trim) {
+      expect(l.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(l.at, 'asked as the release pose ends').toBe(release);
+      expect(l.liveAt - l.at, 'the trim\'s tell').toBe(ticks(t('trimTell_s')));
+      expect(l.endAt - l.liveAt, 'the card\'s own flight').toBe(ticks(n('travel_s')));
+    }
+    // One hit between the two, and not the first volley's.
+    expect(trim[0]!.group).toBe(trim[1]!.group);
+    expect(trim[0]!.group).toBeGreaterThan(0);
+    expect(trim[0]!.group).not.toBe(own[0]!.group);
+    // Both cross on him; each leaves its own origin; none goes behind her.
+    expect(over(0).filter((l) => trim.includes(l)).length).toBe(2);
+    expect(over(1).filter((l) => trim.includes(l)).length).toBe(1);
+    expect(over(2).filter((l) => trim.includes(l)).length).toBe(1);
+    expect(over(1).filter((l) => trim.includes(l))[0]).not.toBe(over(2).filter((l) => trim.includes(l))[0]);
+    expect(over(3).length).toBe(0);
+    // The first X leaves the card's own origins across her first facing; the second the trim's wider ones across her new one.
+    const ys = own.map((l) => line(shape(l)).from).sort((a, b) => a.y - b.y);
+    expect(ys[0]!.y).toBeCloseTo(-n('side_L'));
+    expect(ys[1]!.y).toBeCloseTo(n('side_L'));
+    for (const o of ys) expect(o.x).toBeCloseTo(0);
+    const xs = trim.map((l) => line(shape(l)).from).sort((a, b) => a.x - b.x);
+    expect(xs[0]!.x).toBeCloseTo(-t('trimOriginSide_L'));
+    expect(xs[1]!.x).toBeCloseTo(t('trimOriginSide_L'));
+    for (const o of xs) expect(o.y).toBeCloseTo(0);
+    expect(t('trimOriginSide_L')).toBeGreaterThan(n('side_L'));
+    expect(seen.end - (trim[0]!.liveAt + ticks(n('strike_s'))), 'the trim\'s recovery').toBe(ticks(t('trimRecovery_s')));
+    expect(bed.places.took.length).toBe(1);
+    expect(bed.places.gave.length).toBe(1);
+  });
+
+  it('a veteran does not play it when the rider is gone past the line\'s reach: the card\'s own recovery', () => {
+    const { bed, seen } = watch(h, true, first, places(), moveTo(out));
+    expect(seen.laid.length).toBe(2);
+    expect(seen.end - (seen.laid[0]!.liveAt + bed.ctx.ticks(n('strike_s')))).toBe(bed.ctx.ticks(n('recovery_s')));
+  });
+
+  it('below the level the data names, the same ride lays the card\'s own two bolts and no more', () => {
+    const { bed, seen } = watch(h, false, first, places(), moveTo(second));
+    expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
+    expect(seen.laid.length).toBe(2);
+    expect(seen.end - (seen.laid[0]!.liveAt + bed.ctx.ticks(n('strike_s')))).toBe(bed.ctx.ticks(n('recovery_s')));
+  });
+});
+
+// "locks a third staggered 1.35 L Landing ring at W1 onset 2.80 L along the same bearing with a 1.55 s tell ...
+// and a dedicated third 0.14 s Strike impact beat S3b at 1.55 s (extending total Strike phase by 0.30 s, with
+// Recovery starting only after Ring 3 clears)" (l.224).
+describe('Three-Ring Snare: the veteran trim of Mire Grasp, Coven Mire-Witch (ENEMIES-elites.md l.224)', () => {
+  const h = 'Mire Grasp, Coven Mire-Witch';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  // The rider of the bed looks along +x and stands: the rings lie along that bearing from him.
+  const centre = (): Vec => ({ x: rider.x + t('trimAlong_L'), y: 0 });
+  const places = (): Vec[] => [
+    // The third ring's centre, and half its radius farther along the bearing, past the second ring's reach.
+    centre(), add(centre(), { x: half(t('trimRing_L')), y: 0 }),
+    // Past the third ring along the bearing, and the sideways way out of it.
+    add(centre(), { x: t('trimRing_L') + t('trimRing_L'), y: 0 }), add(centre(), { x: 0, y: t('trimRing_L') + t('trimRing_L') }),
+  ];
+
+  it('it reads: a third ring in the same act, and the strike as much longer as the data says', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(card.acts.length).toBe(plain.acts.length);
+    expect(card.acts[0]!.marks.length).toBe(plain.acts[0]!.marks.length + 1);
+    expect(card.acts[0]!.tell).toBe(plain.acts[0]!.tell);
+    expect(card.acts[0]!.strike - plain.acts[0]!.strike).toBe(ticks(t('trimStrikeLonger_s')));
+    const third = card.acts[0]!.marks[card.acts[0]!.marks.length - 1]!;
+    expect(third.form).toBe('disk');
+    expect(third.tell).toBe(ticks(t('trimTell_s')));
+    expect(third.live).toBe(ticks(t('trimStrike_s')));
+    // The line names no class for the third ring and the data's is null: the card's own.
+    expect(eliteTrimClass(eliteOf(h))).toBeNull();
+    expect(third.cls).toBe(plain.acts[0]!.marks[0]!.cls);
+  });
+
+  it('a veteran lays three rings at once: the third beats at its own tell, hurts round its own centre, and the recovery begins as it clears', () => {
+    const { bed, seen, over, shape } = watch(h, true, rider, places());
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(seen.laid.map((l) => l.form)).toEqual(['disk', 'disk', 'disk']);
+    const third = seen.laid[2]!;
+    // Locked at W1 onset with the other two.
+    expect(seen.laid.map((l) => l.at)).toEqual([third.at, third.at, third.at]);
+    expect(third.liveAt - third.at).toBe(ticks(t('trimTell_s')));
+    expect(third.endAt - third.liveAt).toBe(ticks(t('trimStrike_s')));
+    expect(third.cls).toBe(seen.laid[0]!.cls);
+    expect(third.liveAt).toBeGreaterThan(seen.laid[1]!.liveAt);
+    expect(over(0)).toContain(third);
+    expect(over(1)).toEqual([third]);
+    expect(shape(third)).toEqual({ kind: 'circle', x: centre().x, y: centre().y, r: t('trimRing_L') });
+    expect(over(2).length).toBe(0);
+    expect(over(3).length).toBe(0);
+    expect(seen.end - third.endAt, 'the recovery starts only after Ring 3 clears').toBe(ticks(n('recovery_s')));
+  });
+
+  it('below the level the data names, two rings, and the recovery begins as the second clears', () => {
+    const { bed, seen, over } = watch(h, false, rider, places());
+    expect(seen.laid.map((l) => l.form)).toEqual(['disk', 'disk']);
+    expect(seen.end - seen.laid[1]!.endAt).toBe(bed.ctx.ticks(n('recovery_s')));
+    // The place a ring's half past the third ring's centre is under neither of the two.
+    expect(over(2).length).toBe(0);
+  });
+});
+
+// "upgrades a legal Stage 2 stop into a Four-Way Solar Cross (adds 1.80 L forward and backward rays (0.20 L
+// disks, as the side pair) alongside the two 2.20 L side rays, 0.76 s cross tell, ... Hit once for the cross,
+// leaving all four diagonal corners wide open)" (l.290).
+describe('Four-Way Solar Cross: the veteran trim of Sunburst Split-Orb, Sun-Priestess (ENEMIES-elites.md l.290)', () => {
+  const h = 'Sunburst Split-Orb, Sun-Priestess';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const rider: Vec = { x: n('range_L'), y: 0 };
+  const stop = (): Vec => ({ x: n('travel_L'), y: 0 });
+  const places = (): Vec[] => [
+    // Forward, backward, and the side pair, each half its ray's length from the stop.
+    add(stop(), { x: half(t('trimRay_L')), y: 0 }), add(stop(), { x: -half(t('trimRay_L')), y: 0 }),
+    add(stop(), { x: 0, y: half(n('split_L')) }), add(stop(), { x: 0, y: -half(n('split_L')) }),
+    // The four diagonal corners.
+    add(stop(), { x: half(t('trimRay_L')), y: half(t('trimRay_L')) }), add(stop(), { x: -half(t('trimRay_L')), y: half(t('trimRay_L')) }),
+    // Far past the forward ray's length.
+    add(stop(), { x: t('trimRay_L') + n('split_L'), y: 0 }),
+  ];
+
+  it('it reads: two more rays in the same act, of the trim\'s class and tell', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(card.acts.length).toBe(plain.acts.length);
+    expect(card.acts[0]!.marks.length).toBe(plain.acts[0]!.marks.length + 2);
+    const rays = card.acts[0]!.marks.slice(1);
+    for (const m of rays) {
+      expect(m.form).toBe('shot');
+      expect(m.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(m.tell).toBe(ticks(t('trimTell_s')));
+      expect(m.from).toBe('strike');
+    }
+    // The orb itself is the card's own.
+    expect(card.acts[0]!.marks[0]!.cls).toBe(plain.acts[0]!.marks[0]!.cls);
+    expect(card.acts[0]!.marks[0]!.tell).toBe(plain.acts[0]!.marks[0]!.tell);
+  });
+
+  it('a veteran\'s orb splits four ways where it stops: forward, backward and the side pair, one hit for the cross, the diagonals open', () => {
+    const { bed, seen, over, shape } = watch(h, true, rider, places());
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'shot', 'shot', 'shot']);
+    const cross = seen.laid.slice(1);
+    for (const l of cross) {
+      expect(l.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(l.at, 'laid as the orb stops').toBe(seen.laid[0]!.endAt);
+      expect(l.liveAt - l.at, 'the cross tell').toBe(ticks(t('trimTell_s')));
+      expect(l.endAt - l.liveAt).toBe(ticks(n('split_s')));
+      expect(l.group).toBe(cross[0]!.group);
+    }
+    expect(cross[0]!.group).toBeGreaterThan(0);
+    expect(cross[0]!.group).not.toBe(seen.laid[0]!.group);
+    // Each of the four places is under one ray of the cross, and each under another.
+    const by = [0, 1, 2, 3].map((i) => over(i).filter((l) => cross.includes(l)));
+    expect(by.map((r) => r.length)).toEqual([1, 1, 1, 1]);
+    expect(new Set(by.map((r) => r[0]!.id)).size).toBe(by.length);
+    // Every ray leaves the stop; the forward and backward rays are the trim's length and disk, the side pair the card's.
+    for (const r of by) {
+      expect(line(shape(r[0]!)).from.x).toBeCloseTo(stop().x);
+      expect(line(shape(r[0]!)).from.y).toBeCloseTo(stop().y);
+    }
+    for (const r of by.slice(0, 2)) {
+      expect(line(shape(r[0]!)).len).toBeCloseTo(t('trimRay_L'));
+      expect(line(shape(r[0]!)).wide).toBeCloseTo(t('trimDisk_L'));
+    }
+    for (const r of by.slice(2)) {
+      expect(line(shape(r[0]!)).len).toBeCloseTo(n('split_L'));
+      expect(line(shape(r[0]!)).wide).toBeCloseTo(n('splitShot_L'));
+    }
+    expect(over(4).filter((l) => cross.includes(l)).length).toBe(0);
+    expect(over(5).filter((l) => cross.includes(l)).length).toBe(0);
+    expect(over(6).length).toBe(0);
+  });
+
+  it('below the level the data names, the pair alone: nothing flies forward of the stop', () => {
+    const { seen, over } = watch(h, false, rider, places());
+    expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'shot']);
+    expect(over(0).length).toBe(0);
+    expect(over(1).filter((l) => l !== seen.laid[0]).length).toBe(0);
+    expect(over(2).length).toBe(1);
+    expect(over(3).length).toBe(1);
+  });
+});
+
+// "widens Jarl Frost-Splinters to five elite-only rays (centre, 35 degrees left/right and 70 degrees left/right,
+// 0.78 s tell, 3 / 1 / 3 effect keys, Graze once for the group ...)" (l.313).
+describe('Jarl Frost-Splinters: the veteran trim of Glacial Cleave, Frost Giant Jarl (ENEMIES-elites.md l.313)', () => {
+  const h = 'Glacial Cleave, Frost Giant Jarl';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const rider: Vec = { x: half(n('range_L')), y: 0 };
+  const spot = (): Vec => ({ x: n('ahead_L'), y: 0 });
+  const degs = (): number[] => [0, t('trimSpread_deg'), -t('trimSpread_deg'), t('trimSpreadFar_deg'), -t('trimSpreadFar_deg')];
+  const places = (): Vec[] => [
+    ...degs().map((deg) => add(spot(), polar(half(n('splinter_L')), deg))),
+    // Between a near ray and a far one, at the rays' far end, where the gap is widest.
+    add(spot(), polar(n('splinter_L'), half(t('trimSpread_deg') + t('trimSpreadFar_deg')))),
+  ];
+  const splinters = (seen: Seen): Mark[] => seen.laid.filter((l) => l.form === 'shot');
+
+  it('it reads: as many splinters as the data counts, of the trim\'s class and tell', () => {
+    const { plain, card, ticks } = reads(h);
+    const rays = card.acts[0]!.marks.filter((m) => m.form === 'shot');
+    expect(rays.length).toBe(t('trimRays'));
+    expect(rays.length).toBeGreaterThan(plain.acts[0]!.marks.filter((m) => m.form === 'shot').length);
+    for (const m of rays) {
+      expect(m.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(m.tell).toBe(ticks(t('trimTell_s')));
+    }
+    // The shockwave is the card's own.
+    expect(card.acts[0]!.marks.filter((m) => m.form !== 'shot').map((m) => [m.form, m.cls, m.tell, m.live])).toEqual(plain.acts[0]!.marks.filter((m) => m.form !== 'shot').map((m) => [m.form, m.cls, m.tell, m.live]));
+  });
+
+  it('a veteran\'s splinters: the centre and two to each side at the trim\'s angles, one hit for the group, the gaps open', () => {
+    const { bed, seen, over } = watch(h, true, rider, places());
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    const rays = splinters(seen);
+    expect(rays.length).toBe(t('trimRays'));
+    for (const l of rays) {
+      expect(l.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(l.at).toBe(rays[0]!.at);
+      expect(l.liveAt - l.at).toBe(ticks(t('trimTell_s')));
+      expect(l.group).toBe(rays[0]!.group);
+    }
+    expect(rays[0]!.group).toBeGreaterThan(0);
+    const by = degs().map((_, i) => over(i).filter((l) => rays.includes(l)));
+    expect(by.map((r) => r.length)).toEqual(degs().map(() => 1));
+    expect(new Set(by.map((r) => r[0]!.id)).size).toBe(t('trimRays'));
+    expect(over(degs().length).filter((l) => rays.includes(l)).length).toBe(0);
+  });
+
+  it('below the level the data names, three splinters on the card\'s own tell: nothing on the far bearings', () => {
+    const { bed, seen, over } = watch(h, false, rider, places());
+    const rays = splinters(seen);
+    expect(rays.length).toBeLessThan(t('trimRays'));
+    for (const l of rays) expect(l.liveAt - l.at).toBe(bed.ctx.ticks(n('splinterTell_s')));
+    expect(over(3).filter((l) => rays.includes(l)).length).toBe(0);
+    expect(over(4).filter((l) => rays.includes(l)).length).toBe(0);
+  });
+});
+
+// "Wave 1 locks and fires the 3 alternating rays (-90, 0 and +90 degrees) on a 1.00 s tell (Hit once); 0.20 s
+// after Wave 1 release ..., Wave 2 starts its fresh 0.90 s tell (4 Wind-up keys) on the 2 exact complementary
+// gap rays (-45 and +45 degrees) ..., releasing 1.10 s post-Wave-1-release (4 Strike keys, Hit once ...)" (l.345).
+describe('Staggered Twin-Wave: the veteran trim of Crystal Hail Fan, Blizzard Caller (ENEMIES-elites.md l.345)', () => {
+  const h = 'Crystal Hail Fan, Blizzard Caller';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const turned: Vec = { x: 0, y: half(n('rangeFrom_L') + n('range_L')) };
+  const one = (): number[] => [0, t('trimWave1Step_deg'), -t('trimWave1Step_deg')];
+  const two = (): number[] => [t('trimWave2Step_deg'), -t('trimWave2Step_deg')];
+  const places = (): Vec[] => [...one(), ...two()].map((deg) => polar(half(n('travel_L')), deg));
+  // He rides a quarter turn round her once the first wave is away: the second keeps the first's aim.
+  const ride = (bed: EliteBed): void => { if (bed.bag().st !== 'tell' || bed.bag().act > 0) bed.rider(turned.x, turned.y); };
+
+  it('it reads: the card\'s own rays in two acts, by the data\'s counts and tells', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(plain.acts.length).toBe(1);
+    expect(card.acts.map((a) => a.marks.length)).toEqual([t('trimWave1Rays'), t('trimWave2Rays')]);
+    expect(t('trimWave1Rays') + t('trimWave2Rays')).toBe(plain.acts[0]!.marks.length);
+    expect(card.acts.map((a) => a.tell)).toEqual([ticks(t('trimWave1Tell_s')), ticks(t('trimWave2Tell_s'))]);
+    expect(card.acts.map((a) => a.strike)).toEqual([plain.acts[0]!.strike, plain.acts[0]!.strike]);
+    for (const m of card.acts.flatMap((a) => a.marks)) expect(m.cls).toBe(eliteTrimClass(eliteOf(h)));
+  });
+
+  it('a veteran fires the alternating rays, then the gap rays on the same aim at the data\'s times, a hit a wave', () => {
+    const { bed, seen, over } = watch(h, true, rider, places(), ride);
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(seen.laid.length).toBe(t('trimWave1Rays') + t('trimWave2Rays'));
+    const w1 = seen.laid.slice(0, t('trimWave1Rays'));
+    const w2 = seen.laid.slice(t('trimWave1Rays'));
+    const release = w1[0]!.liveAt;
+    for (const l of w1) {
+      expect(l.liveAt - l.at).toBe(ticks(t('trimWave1Tell_s')));
+      expect(l.group).toBe(w1[0]!.group);
+    }
+    for (const l of w2) {
+      expect(l.at - release, 'the second wave\'s tell begins').toBe(ticks(t('trimWave2After_s')));
+      expect(l.liveAt - l.at).toBe(ticks(t('trimWave2Tell_s')));
+      expect(l.liveAt - release, 'the second wave\'s release').toBe(ticks(t('trimWave2Release_s')));
+      expect(l.endAt - l.liveAt).toBe(ticks(n('travel_s')));
+      expect(l.group).toBe(w2[0]!.group);
+    }
+    expect(w1[0]!.group).toBeGreaterThan(0);
+    expect(w2[0]!.group).toBeGreaterThan(0);
+    expect(w2[0]!.group).not.toBe(w1[0]!.group);
+    // The first wave's three bearings are under the first wave alone, each under its own ray; the gaps under the second.
+    one().forEach((_, i) => {
+      expect(over(i).length).toBe(1);
+      expect(w1).toContain(over(i)[0]);
+    });
+    two().forEach((_, j) => {
+      const i = one().length + j;
+      expect(over(i).length).toBe(1);
+      expect(w2).toContain(over(i)[0]);
+    });
+    expect(new Set(places().map((_, i) => over(i)[0]!.id)).size).toBe(places().length);
+    expect(seen.end - (w2[0]!.liveAt + ticks(n('strike_s')))).toBe(ticks(n('recovery_s')));
+    expect(bed.places.took.length).toBe(1);
+    expect(bed.places.gave.length).toBe(1);
+  });
+
+  it('below the level the data names, the whole fan at once on the card\'s own tell', () => {
+    const { bed, seen, over } = watch(h, false, rider, places(), ride);
+    expect(seen.laid.length).toBe(t('trimWave1Rays') + t('trimWave2Rays'));
+    for (const l of seen.laid) {
+      expect(l.at).toBe(seen.laid[0]!.at);
+      expect(l.liveAt - l.at).toBe(bed.ctx.ticks(n('tell_s')));
+      expect(l.group).toBe(seen.laid[0]!.group);
+    }
+    places().forEach((_, i) => expect(over(i).length).toBe(1));
+  });
+});
+
+// "0.20 s after S1, locks a separately warned hollow outer crimson ring from 1.40 L to 2.10 L radius with a
+// 0.85 s tell, 3 effect Wind-up keys ..., 1 impact key (0.14 s active Graze pulse clipped at walls, safe inside
+// 1.40 L or outside 2.10 L ...), and 3 fade keys" (l.479).
+describe('Closing Rim Echo: the veteran trim of Fairy Ring Snare, Armillary Countess (ENEMIES-elites.md l.479)', () => {
+  const h = 'Fairy Ring Snare, Armillary Countess';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const rider: Vec = { x: half(n('rangeFrom_L') + n('range_L')), y: 0 };
+  const centre = (): Vec => ({ x: n('ahead_L'), y: 0 });
+  const places = (): Vec[] => [
+    centre(),
+    // In the band, to one side of the disk and behind it.
+    add(centre(), { x: 0, y: half(t('trimInner_L') + t('trimOuter_L')) }), add(centre(), { x: -half(t('trimInner_L') + t('trimOuter_L')), y: 0 }),
+    // Outside the band.
+    add(centre(), { x: 0, y: t('trimOuter_L') + t('trimOuter_L') }),
+  ];
+  const harms = (seen: Seen): Mark[] => seen.laid.filter((l) => l.harm);
+
+  it('it reads: one more mark in the same act, a ring laid after the pulse with the trim\'s own times and class', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(card.acts.length).toBe(plain.acts.length);
+    expect(card.acts[0]!.marks.length).toBe(plain.acts[0]!.marks.length + 1);
+    expect([card.acts[0]!.tell, card.acts[0]!.strike]).toEqual([plain.acts[0]!.tell, plain.acts[0]!.strike]);
+    const echo = card.acts[0]!.marks[card.acts[0]!.marks.length - 1]!;
+    expect(echo.form).toBe('donut');
+    expect(echo.cls).toBe(eliteTrimClass(eliteOf(h)));
+    expect(echo.from).toBe('strike');
+    expect(echo.lay).toBe(ticks(t('trimAfter_s')));
+    expect(echo.tell).toBe(ticks(t('trimTell_s')));
+    expect(echo.live).toBe(ticks(t('trimStrike_s')));
+  });
+
+  it('a veteran\'s ring pulses, then a hollow ring round it is warned and pulses: the band hurts, inside and outside are safe, and she recovers meanwhile', () => {
+    const { bed, seen, over, shape } = watch(h, true, rider, places());
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(harms(seen).map((l) => l.form)).toEqual(['disk', 'donut']);
+    const [disk, echo] = harms(seen) as [Mark, Mark];
+    expect(echo.cls).toBe(eliteTrimClass(eliteOf(h)));
+    expect(echo.at - disk.liveAt, 'after the pulse').toBe(ticks(t('trimAfter_s')));
+    expect(echo.liveAt - echo.at).toBe(ticks(t('trimTell_s')));
+    expect(echo.endAt - echo.liveAt).toBe(ticks(t('trimStrike_s')));
+    expect(over(0)).toEqual([disk]);
+    expect(shape(echo)).toEqual({ kind: 'ring', x: centre().x, y: centre().y, rInner: t('trimInner_L'), rOuter: t('trimOuter_L') });
+    expect(over(1)).toContain(echo);
+    expect(over(2)).toContain(echo);
+    expect(over(3).length).toBe(0);
+    // Her own strike and recovery are the card's: the echo's keys are the effect's.
+    expect(seen.end - (disk.liveAt + ticks(n('strike_s')))).toBe(ticks(n('recovery_s')));
+    // The children are the card's batch, once.
+    expect(bed.children.length).toBe(n('batch'));
+    // "on Countess's existing warning place": one place, held until the echo has pulsed.
+    expect(bed.places.took.length).toBe(1);
+    expect(bed.places.gave.length).toBe(1);
+    expect(bed.places.gave[0]!).toBeGreaterThanOrEqual(echo.liveAt);
+  });
+
+  it('below the level the data names, the disk alone', () => {
+    const { seen, over } = watch(h, false, rider, places());
+    expect(harms(seen).map((l) => l.form)).toEqual(['disk']);
+    expect(over(1).length).toBe(0);
+    expect(over(2).length).toBe(0);
+  });
+});
