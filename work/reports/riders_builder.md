@@ -3,6 +3,61 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDE T24, the scratch ride of trial/t24 (Dec 3, 2026, 4:12 AM MT), branch agent/riders
+
+The lead's order of 3:45 AM: in a scratch clone check out origin/trial/t24 (2a4755c10: main 1f6cef35 and the 16
+revs of trial t24), merge agent/riders there, ride LA1.1, and commit the table, the three replays and
+replays/README.md onto agent/riders. The scratch tree is a worktree beside my clone, its head the merge
+7d06e98e7 (trial/t24 2a4755c10 with agent/riders 9aaa4ecba, no conflict), never pushed and never merged into
+agent/riders: only the four made things are copied over. So the build stamp of the table and of the replays,
+7d06e98e7, names a commit no remote holds. The table's line `The tree holds main fa0ae7a1` was read from my
+clone's origin/main before I fetched it; MEASURED after the fetch: `git merge-base 7d06e98e7 origin/main` gives
+1f6cef350 (T23). The check of the table sets the commits apart, so neither line turns it red.
+
+The data set moved: eaac330b... to 23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759. The last
+commit of each module on the scratch tree: rider c7c22e853, field 287e55f06, weapons ade637fe8, enemies
+ef46f0288, director 2bc7639af, boss 7d1464003, cards d9fec88e8, chests 2dfc96edf.
+
+MEASURED, all on the scratch tree 7d06e98e7:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides reached an end without error (the last line of
+  the command, with M10, is under "LEVELS on t24" below).
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 recorded in 128.6 s. none seed 0: clear at tick 40583
+  (41,354 steps, 120 checkpoints); none seed 1: death at tick 11172 (11,433 steps, 37 checkpoints); all seed 0:
+  clear at tick 38089 (39,019 steps, 129 checkpoints). The largest file is 298,636 characters.
+- `npm run replay`: exit 0, `PASS 3 of 3 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second`.
+- `node tools/determinism.mjs --replays-only`: exit 0, `PASS 3 of 3 committed replays equal over two plays`.
+- NOT run on the scratch tree: npm test, tsc, the build (the trial's own gate runs them; mine run on main after
+  T24 lands).
+
+The table against RIDE T22's (the rows of the plan, the python row-diff): 28 of 43 numbers moved, 7 readings
+moved. Of the 23 judged readings: 14 met, 3 at the edge, 6 not met (T22: 13, 6, 4).
+
+| Row | Rider | T22 | t24 |
+| --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 (l.45) | none | 70%, at the edge | 95%, met |
+| Clear rate, first attempt, level 1 (l.45) | expected | 70%, not met | 95%, met |
+| Health lost per minute (l.51) | none | 16.8%, at the edge | 9.2%, not met |
+| Health lost per minute (l.51) | expected | 16.8%, met | 9.2%, not met |
+| Worst single minute (l.52) | none | 52.5%, at the edge | 43.4%, not met |
+| Worst single minute (l.52) | expected | 52.5%, met | 43.4%, at the edge |
+| Cards per 10 minute clear (l.54) | expected | 23 (14 clears), at the edge | 25 (19 clears), met |
+
+The giant (ruling O8: listed, not tuned): none and expected won it in 19 of 20 seeds, median 33.8 s (95% 24.1
+to 42.9), met for expected (30 to 70 s); all won it in 20 of 20, median 12.2 s (95% 9.1 to 14.7), not met (20
+to 60 s). T22: 15 of 20 at 35.5 s, 20 of 20 at 13.0 s.
+
+BUILD-22, C.7 (the gate's riders on LA1.1 with the slide on): `RING_SLIDES_OFF_PROPS = true` on both trees
+(src/sim/boss/index.ts l.222 on main fa0ae7a1, l.227 on trial/t24; STATED, read). MEASURED with it on: T22,
+60 of 60 rides to an end, clear rate 70% none, 100% all, the giant won in 15 of 20 (none); t24, 60 of 60 rides
+to an end, clear rate 95% none, 100% all, the giant won in 19 of 20 (none). No ride with the slide off was
+run here.
+
+`node bots/run.mjs --check` on agent/riders 9aaa4ecba (main fa0ae7a1), the NOT DONE of RIDE T22: MEASURED exit
+0, `bots: PASS 60 of 60 rides reached an end without error; the table equals bots/out/LA1.1.md, commits apart;
+M10: 160 cues fired in 320 rides of the levels, 193 not reached, 0 outside the list`.
+
 ## RIDE T22 (Dec 3, 2026, 3:37 AM MT), branch agent/riders
 
 The lead's order of 3:15 AM: T22 landed on main fa0ae7a11; ride main's tree. The merge is bd6b5034d (clean, no
