@@ -168,7 +168,7 @@ describe('the rider\'s answers against what the page took', () => {
     const asked = [pick(at(1), 1, 0), pick(at(1) + 1, 1, 0), pick(at(3), 2, 0)];
     const stood = [{ id: ride, step: 0 }, { id: hand, step: at(1) }, { id: ride, step: at(2) }, { id: hand, step: at(3) }];
     const got = answersTaken([input(at(1) + 1, { type: 'pick', position: 0 }), input(at(3), { type: 'pick', position: 0 }), input(at(3) + 1, { type: 'steer', x: 0, y: 0 })], asked, stood);
-    expect(got).toEqual({ given: 2, asGiven: 2, neverGiven: {}, never: 0, chestSkips: 0 });
+    expect(got).toEqual({ given: 2, asGiven: 2, neverGiven: {}, never: 0, chestSkips: 0, notTaken: [], notGiven: [] });
   });
 
   it('names by kind what the page took and the rider never gave: another card, a tool of the hand, a cancel', () => {
@@ -187,6 +187,8 @@ describe('the rider\'s answers against what the page took', () => {
     expect(got.neverGiven).toEqual({ skip: 1, pick: 1, banish: 1, reroll: 1 });
     expect(got.never).toBe(4);
     expect(got.chestSkips).toBe(0);
+    expect(got.notTaken).toEqual([pick(at(1), 1, 0), pick(at(3), 2, 1), pick(at(5), 3, 0)].map(({ stood: _place, ...answer }) => answer));
+    expect(got.notGiven.map((i: { tick: number }) => i.tick)).toEqual([at(1), at(3), at(5), at(7) + 1]);
   });
 
   it('keeps the Skip of a chest\'s reveal aside, and tells one chest choice from another', () => {
@@ -200,12 +202,13 @@ describe('the rider\'s answers against what the page took', () => {
       input(at(4), { type: 'prompt', prompt: 'chestCollect' }),
     ], [choice(at(1), 'a'), collect(at(3))], stood);
     // Two Collects taken on one answer: two chests that stood back to back.
-    expect(got).toEqual({ given: 3, asGiven: 2, neverGiven: { chestChoice: 1 }, never: 1, chestSkips: 1 });
+    expect(got).toMatchObject({ given: 3, asGiven: 2, neverGiven: { chestChoice: 1 }, never: 1, chestSkips: 1 });
+    expect(got.notTaken).toEqual([{ step: at(1), hand: null, type: 'prompt', prompt: 'chestChoice', choice: JSON.stringify('a') }]);
   });
 
   it('counts only the inputs of an open reward', () => {
     for (const kind of ['steer', 'view', 'options', 'pause', 'resume', 'thaw', 'freeze']) expect(ANSWER_KINDS).not.toContain(kind);
     const got = answersTaken([input(at(1), { type: 'pause' }), input(at(2), { type: 'view' })], [], [{ id: ride, step: 0 }]);
-    expect(got).toEqual({ given: 0, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0 });
+    expect(got).toEqual({ given: 0, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0, notTaken: [], notGiven: [] });
   });
 });

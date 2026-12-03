@@ -18,7 +18,7 @@
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
 //                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
 //                         seed, end, steps, hash, checkpoints, equal, stills, steers, answers }] }] }; `answers` is
-//                         { given, asGiven, neverGiven: { kind: count }, never, chestSkips, focus, focusApart }: the
+//                         { given, asGiven, neverGiven: { kind: count }, never, chestSkips, notTaken, notGiven, focus, focusApart }: the
 //                         rider's answers, how many the page took as given, and the page's inputs he never gave
 //                         (`never` is their sum: 0 when the device presses what he says). With --pairs the pairs played are
 //                         laid into the record of the same commit, tree and site (so the windows can run side by side).
@@ -237,7 +237,8 @@ export const ANSWER_KINDS = ['pick', 'reroll', 'banish', 'hold', 'skip', 'confir
  * Gives: `given`, the answers he gave; `asGiven`, how many of them the page took as he gave them; `neverGiven`,
  * the page's inputs of an open reward that are no answer of his, by kind (a pick of another card is a
  * `pick`); `never`, their sum; `chestSkips`, the Skip of a chest's reveal, which the proof presses itself
- * where he asked for Collect and which is no fault.
+ * where he asked for Collect and which is no fault; `notTaken`, his answers the page did not take, and
+ * `notGiven`, the page's inputs he never gave, each as it stands.
  * PICK (the lead's ruling of Dec 2, 11:06 PM MT, point 3, names the counts and no rule for an answer given
  * again): the same answer on the same hand or chest, while the same screen stands, is one answer.
  * PICK (the same ruling, "so the gate can fail PLAY on a count above 0 from Phase 2"): the counts are said in
@@ -252,7 +253,7 @@ export function answersTaken(inputs, asked, stood, chestScreen = SEAM.screens.ch
     groups.push({ ...e, taken: 0 });
   }
   const lastAt = (list, tick) => { let found = null; for (const e of list) { if (e.step > tick) break; found = e; } return found; };
-  const out = { given: groups.length, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0 };
+  const out = { given: groups.length, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0, notTaken: [], notGiven: [] };
   for (const input of inputs) {
     if (!ANSWER_KINDS.includes(input.type)) continue;
     const g = lastAt(groups, input.tick);
@@ -268,7 +269,9 @@ export function answersTaken(inputs, asked, stood, chestScreen = SEAM.screens.ch
     const kind = input.type === 'prompt' ? String(input.prompt) : input.type;
     out.neverGiven[kind] = (out.neverGiven[kind] ?? 0) + 1;
     out.never += 1;
+    out.notGiven.push(input);
   }
+  out.notTaken = groups.filter((g) => g.taken === 0).map(({ taken, stood: place, ...answer }) => answer);
   return out;
 }
 
@@ -636,10 +639,11 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
       for (const input of r.inputs) {
         if (input.type === 'steer') { aim = { x: input.x, y: input.y }; asked.push({ step: clock.step, x: aim.x, y: aim.y }); await device.steer(aim.x, aim.y); continue; }
         const controls = await controlsNow(screen);
-        if (ANSWER_KINDS.includes(input.type)) answers.push({ step: clock.step, hand: clock.handNo, stood: stood.length, type: input.type, position: input.type === 'pick' ? input.position : undefined, prompt: input.prompt, choice: input.prompt === 'chestChoice' ? JSON.stringify(input.choice ?? null) : undefined, rise: input.prompt === 'revive' ? input.rise : undefined });
+        const answer = !ANSWER_KINDS.includes(input.type) ? null : { step: clock.step, hand: clock.handNo, stood: stood.length, type: input.type, position: input.type === 'pick' ? input.position : undefined, prompt: input.prompt, choice: input.prompt === 'chestChoice' ? JSON.stringify(input.choice ?? null) : undefined, rise: input.prompt === 'revive' ? input.rise : undefined };
         if (input.type === 'resume') await device.resume(controls);
         else {
           let id = null;
+          let own = true;
           if (input.type === 'pick') { id = SEAM.controls.card(input.position); picked += 1; }
           else if (input.type === 'prompt' && input.prompt === 'chestCollect') { id = SEAM.controls.collect; collected += 1; }
           else if (input.type === 'prompt' && input.prompt === 'chestChoice') id = input.position >= 0 ? SEAM.controls.card(input.position) : SEAM.controls.notNow;
@@ -647,11 +651,14 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
           let control = controls.find((c) => c.id === id && c.enabled) ?? null;
           if (control === null && input.type === 'prompt' && input.prompt.startsWith('chest')) {
             // A chest that is still being revealed has no Collect yet: its Skip when it shows one, or the rider waits a step.
+            // That Skip is the proof's own press and no answer of the rider's: he gives his answer again after it.
             control = controls.find((c) => c.id === SEAM.controls.chestSkip && c.enabled) ?? null;
+            own = false;
             if (control === null) { if (input.prompt === 'chestCollect') collected -= 1; continue; }
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
+          if (own && answer !== null) answers.push(answer);
           await device.press(control, controls, screen, look);
         }
         // A finger that pressed left the stick: the heading he holds is given again once the ride shows
