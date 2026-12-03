@@ -1,6 +1,6 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J LA7 EDGE: a strike's piece ends a rounding short of the kit's gap (Dec 3, 2026, 10:14 AM MT)
+## J LA7 EDGE: a strike's piece ends a rounding short of the kit's gap (Dec 3, 2026, 10:10 AM MT)
 
 Branch agent/boss, 154a53aa and this report's commit on it. Holds main 261d92f5. A rule mover:
 src/sim/boss/index.ts (quakePieces), with tests/sim/boss/breaker-la7.test.ts. src/data/MANIFEST.json is not
