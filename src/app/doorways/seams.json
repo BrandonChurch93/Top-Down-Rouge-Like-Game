@@ -68,8 +68,10 @@
    "plan_line": 174,
    "opens": "WebGL 2 is the base",
    "owner": "the scaffold agent in src/core/, with K1",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "state": "MEASURED green on the showcase build in headless Chromium (software WebGL 2), driven and played: the loss is forced in the middle of a run, the run goes on at its twin's state, the picture after the return is the twin's byte for byte. Limits: the pictures are the stand-ins (no sheet file ships yet); the page's answer to the loss is pixi.js's own, src/app/game.ts holds no listener of its own; UNKNOWN on a phone",
+   "proof": [
+    "node tests/doorways/lost-context-check.mjs (a command on the built page; last line `lost-context: PASS`)"
+   ]
   },
   {
    "n": 8,
@@ -139,9 +141,11 @@
    "n": 16,
    "plan_line": 183,
    "opens": "Words",
-   "owner": "the screens (G1), with the text file",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "owner": "K1 with the screens (G) after T21 LANDED (the lead's mail of Dec 3, 1:30 AM MT; game-plan/STORES.md l.935)",
+   "state": "MEASURED red: 7 of the text file's 799 strings name a key, a mouse, a tab or a browser, and 0 have a touch or app wording beside them; the text file is closed to this package until T21 LANDED",
+   "proof": [
+    "node src/app/doorways/touch-wordings.mjs (the list, by script; no test stands yet)"
+   ]
   },
   {
    "n": 17,

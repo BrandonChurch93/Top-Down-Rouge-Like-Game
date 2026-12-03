@@ -2,6 +2,59 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 1:41 AM MT: after the lead's mail of 1:30 AM MT (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, on main c3d63e1 (merged, never rebased). New files only; `src/data/MANIFEST.json` was not moved.
+
+### MEASURED
+
+- The sparse list of the lead's mail is set. `npm test`: 170 files, 169 passed, 1 failed; 2280 tests, 2247
+  passed, 1 failed, 32 skipped. The one is `M12.5: packs_off_build_holds_no_purchase_code` (the plan table of
+  PACKS.md and one placeholder of the text file in the build; DV15 moves them). The five files of
+  `tests/bots/` that failed in the first rev pass now. `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- `npm run packs`: `tools/packs.mjs` of agent/gate fb7040c, copied beside for the run and removed (not
+  committed), ran on head 3082286: the proof build is made, 32 tests in 4 files, 31 passed, 1 failed (M12.5),
+  0 did not run. `tests/doorways/phone.test.ts` (M12.4) stands outside `tests/packs/` and runs in plain `npm test`.
+- Seam 7 (game-plan/STORES.md l.174), `node tests/doorways/lost-context-check.mjs`: PASS, 18 lines. Driven:
+  two pages of the built site ride the same run; on one the context is taken by `WEBGL_lose_context` in the
+  middle of the run, the run is stepped while it is gone and the context is given back; the state hashes are
+  the twin's at each of the three stops and the picture after the return is the twin's byte for byte. Played
+  (the clock's drive, the address a player opens): the run and the pictures go on through the loss and after
+  it. Limits, each one a fact of the run: headless Chromium with software WebGL 2, no phone (UNKNOWN there);
+  the pictures are the stand-ins, drawn by the page, for no sheet file ships yet; the page's answer to the
+  loss is pixi.js's own, `src/app/game.ts` holds no listener of its own (MEASURED by a search of `src/`: only
+  `src/capture/frame-interface.ts` listens, and it sets a flag that is never put back, so Phase 0's played
+  test scene would stop drawing after a loss; STATED from the source, not run).
+
+### Q1, the fact the lead asked for
+
+MEASURED on the twelve composed `long_pack` files: each holds 11 tiles in all inside `contents`, which is the
+whole scrolling content (`content_h` is taller than the box and the box clips). One weapon (Longbow) and two
+of each of the other five kinds. So the composed eleven is NOT the scrolled view of twelve: the composed file
+lacks the second weapon. My twelfth, `pyre_nova`, stands second, which moves the composed places of tiles 2 to 12.
+
+### The strings that name a key, a mouse, a tab or a browser (game-plan/STORES.md l.183, l.932 to l.935)
+
+By script, `node src/app/doorways/touch-wordings.mjs` (`--json` for the list as data): 7 of 799 strings; 0 have
+a touch or app wording kept beside them.
+
+- `menu.remap.capture`: names a key; found by the search; "Press any key, or Esc to cancel"
+- `menu.remap.next_tab`: names a tab; found by the search; "Next Tab"
+- `menu.remap.previous_tab`: names a tab; found by the search; "Previous Tab"
+- `menu.save.other_tab`: names a tab; named by the plan; "Dusk Knight is open in another tab"
+- `menu.settings.mouse_steer_hold_required.label`: names a mouse; found by the search; "Hold click to steer"
+- `menu.settings.save_browser`: names a browser; named by the plan; "Saved in this browser"
+- `run.ctrl.lost_body`: names a key, a mouse; named by the plan; "Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button."
+
+Not in this list: key glyphs drawn inside layouts (for one, "Esc BACK"), which are no string of the text file.
+The wordings are written with G after T21 LANDED.
+
+### Seams file
+
+`src/app/doorways/seams.json`: row 7 green by the command above; row 16 red with its owner and the script;
+row 5 red until DV15. Rows 10 and 11 (l.177, l.178) name the screens as owner and hold no proof: G2 mailed at
+1:38 AM MT that no G2 test proves them and that they need an owner; that is the lead's to say.
+
 ## Dec 3, 2026, 1:16 AM MT: PACKS, the first finished rev
 
 Branch `agent/packs`, on main 5ab2c5e (merged, never rebased). New files only, in `src/app/doorways/`,

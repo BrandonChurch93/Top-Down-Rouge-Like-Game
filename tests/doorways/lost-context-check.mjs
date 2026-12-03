@@ -59,6 +59,21 @@ const after = (page, steps) => page.evaluate(async (n) => {
   return { fault, hash: g.stateHash(), screen: g.screen().id, picture: canvas.toDataURL('image/png'), lost: canvas.getContext('webgl2')?.isContextLost() ?? null };
 }, steps);
 
+/** How many colours a picture holds (counted in the page, which can read a PNG). */
+const colours = (page, dataUrl) => page.evaluate(async (url) => {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    const seen = new Set();
+    for (let i = 0; i < d.length; i += 4) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+    return seen.size;
+}, dataUrl);
+
 const png = (dataUrl) => Buffer.from(dataUrl.split(',')[1], 'base64');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
@@ -119,23 +134,61 @@ try {
     writeFileSync(at('out', 'work', 'lost-context', 'after-the-loss.png'), a);
     writeFileSync(at('out', 'work', 'lost-context', 'twin.png'), b);
   }
-  const flat = await lost.page.evaluate(async (url) => {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    const c = document.createElement('canvas');
-    c.width = img.width; c.height = img.height;
-    const x = c.getContext('2d');
-    x.drawImage(img, 0, 0);
-    const d = x.getImageData(0, 0, c.width, c.height).data;
-    const seen = new Set();
-    for (let i = 0; i < d.length; i += 4) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
-    return seen.size;
-  }, end.picture);
+  const flat = await colours(lost.page, end.picture);
   say(flat > 1, `${name}: the picture after the return is not one flat colour (${flat} colours)`);
   say(sha(a) === sha(b), `${name}: the pictures load again: the picture after the return is the twin's, byte for byte (sha256 ${sha(a).slice(0, 12)} and ${sha(b).slice(0, 12)})`);
   await twin.context.close();
   await lost.context.close();
+
+  // The played game (the clock's drive, the address a player opens): no twin can stand beside it, so the proof
+  // is that the run and the pictures go on. The waits are pictures of the browser, no time of the game.
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message)));
+  await page.goto(site.url);
+  const pictures = (n) => page.evaluate((count) => new Promise((done) => {
+    let left = count;
+    const next = () => { left -= 1; if (left <= 0) done(); else requestAnimationFrame(next); };
+    requestAnimationFrame(next);
+  }).then(() => ({ hash: window.game.stateHash(), screen: window.game.screen().id, drawn: window.showcase.info().drawn, drive: window.showcase.info().drive })), n);
+  const begun = await page.evaluate(async () => {
+    try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+    const g = window.game;
+    g.openScreen('title', 'first_ride');
+    g.pressControl('menu.title.ride');
+    return { run: g.state() !== null };
+  });
+  const p0 = begun.fault ? null : await pictures(STEPS);
+  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? p0)})`);
+  const goneLive = await page.evaluate(async () => {
+    const canvas = document.getElementById('stage');
+    const gl = canvas.getContext('webgl2');
+    const ext = gl?.getExtension('WEBGL_lose_context');
+    if (!ext) return { fault: 'The browser gives no WEBGL_lose_context.' };
+    window.__lostProof = { ext, answered: null };
+    const told = new Promise((done) => canvas.addEventListener('webglcontextlost', (e) => setTimeout(() => { window.__lostProof.answered = e.defaultPrevented; done(); }, 0), { once: true }));
+    ext.loseContext();
+    await told;
+    return { lost: gl.isContextLost(), answered: window.__lostProof.answered };
+  });
+  say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify(goneLive)})`);
+  const p1 = await pictures(STEPS);
+  say(faults.length === 0 && p1.hash !== p0.hash && p1.drawn > p0.drawn, `played: the run goes on while the context is gone (${p0.hash} to ${p1.hash}, ${p1.drawn - p0.drawn} pictures asked)${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  const backLive = await page.evaluate(async () => {
+    const canvas = document.getElementById('stage');
+    const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), 5000); });
+    try { window.__lostProof.ext.restoreContext(); } catch (e) { return { fault: String(e.message ?? e) }; }
+    return { restored: await told, lost: canvas.getContext('webgl2')?.isContextLost() ?? null };
+  });
+  say(!backLive.fault && backLive.restored === true && backLive.lost === false, `played: the context comes back (${JSON.stringify(backLive)})`);
+  const p2 = await pictures(STEPS);
+  say(faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && p2.screen === p1.screen, `played: the run goes on after the return (${p1.hash} to ${p2.hash}, screen ${p2.screen})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  const shot = await page.screenshot({ type: 'png' });
+  if (stills) writeFileSync(at('out', 'work', 'lost-context', 'played-after-the-loss.png'), shot);
+  const seen = await colours(page, `data:image/png;base64,${shot.toString('base64')}`);
+  say(seen > 1, `played: the picture the player sees after the return is not one flat colour (${seen} colours)`);
+  await context.close();
 } finally {
   await browser.close();
   await site.close();
