@@ -97,6 +97,8 @@ export interface LevelFacts {
   lord: boolean;
   /** Whether the level's first fight, when it has more than one, is a giant (a role that begins with Giant). */
   giantMiddle: boolean;
+  /** The wave clock of the level's first fight, in seconds (the data's at_s); absent for a level with no fight. */
+  firstFightS?: number;
 }
 
 /** The count words the plan writes in "two-boss level". Words of English, not numbers of the game. */

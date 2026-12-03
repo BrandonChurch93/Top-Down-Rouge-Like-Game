@@ -55,7 +55,7 @@ Every one of these is a PICK of this folder, written beside its line in `policy.
 
 ## The sections under the table
 
-Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level and kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6), the events fired (the sound cue table is not on main yet; the events are counted), what takes the riders' health by minute, and how the runs ended. The head names the main the tree holds and the last commit of each module of the rules. Each median is printed with its 95% interval and the least and the most of its runs.
+Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level and kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6), the events fired (the sound cue table is not on main yet; the events are counted), what takes the riders' health by minute, how the runs ended, and the elites killed and when (the manager's mail of Dec 2, 2026, 10:43 PM MT, part 3): for each rider the elites that came and fell a run, the wave clock of the first one killed, and the runs that killed it, and the defeats, before the clock of the level's first fight. That last section reads only the two lists `eliteCameS` and `eliteKilledS` of a run's record, which no other line reads, and it is printed last, so no line over it moves; `--check` against a committed table made before it leaves it out of the comparison and says so. The head names the main the tree holds and the last commit of each module of the rules. Each median is printed with its 95% interval and the least and the most of its runs.
 
 ## The committed replays
 

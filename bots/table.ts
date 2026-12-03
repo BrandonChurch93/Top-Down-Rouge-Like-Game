@@ -370,6 +370,76 @@ function endLines(group: RiderRuns[]): string[] {
   return out;
 }
 
+/** The head of the section of the elites: the last section of a way's rows, so that no line over it moves. */
+export const ELITES_HEAD = '### Elites killed, and when';
+
+/**
+ * The elites of the runs (the manager's mail of Dec 2, 2026, 10:43 PM MT, part 3: "a row of elites killed and
+ * when"; the lead's of 10:47 PM MT: the first elite killed before 5:00, deaths before 5:00). It reads the two
+ * lists of the run's record and nothing else, and no other line of the table reads them.
+ * PICK (the lead's mail of Dec 2, 2026, 10:47 PM MT, says "before 5:00" and no rule for another level: the
+ * clock the two counts are taken before is the wave clock of the level's first fight, from the data (its
+ * at_s), which is 5:00 on LA1.1. A run counts as a kill before it when its first elite killed fell at a wave
+ * clock under it, and as a defeat before it when it ended by death at a wave clock under it; the wave clock
+ * holds through a boss warning and fight, so what falls in the first fight is not before it.
+ */
+function eliteLines(input: TableInput, group: RiderRuns[]): string[] {
+  const edge = input.level.firstFightS;
+  const before = edge === undefined ? [] : [`Runs with the first elite killed before ${clockText(edge)}`, `Defeats before ${clockText(edge)}`];
+  const heads = ['Rider', 'Runs', 'Elites that came, a run (median; least to most)', 'The first came at (median)', 'Elites killed, a run (median; least to most)', 'Runs that killed one', 'The first was killed at (median of those runs; least to most)', ...before];
+  const out = [bar(heads), bar(heads.map(() => '---'))];
+  const spread = (values: number[], text: (v: number) => string): string => (values.length === 0 ? '-' : `${text(median(values)!)} (${text(Math.min(...values))} to ${text(Math.max(...values))})`);
+  const count = (v: number) => show(v);
+  for (const g of group) {
+    const came = g.records.map((r) => r.eliteCameS.length);
+    const firstCame = present(g.records.map((r) => r.eliteCameS[0] ?? null));
+    const killed = g.records.map((r) => r.eliteKilledS.length);
+    const firstKilled = present(g.records.map((r) => r.eliteKilledS[0] ?? null));
+    const cells: (string | number)[] = [
+      g.rider, g.records.length, spread(came, count), firstCame.length === 0 ? '-' : clockText(median(firstCame)!),
+      spread(killed, count), firstKilled.length, spread(firstKilled, clockText),
+    ];
+    if (edge !== undefined) cells.push(firstKilled.filter((s) => s < edge).length, g.records.filter((r) => !r.cleared && r.waveS < edge).length);
+    out.push(bar(cells));
+  }
+  return out;
+}
+
+/** What the section says of its own words, under its head. */
+const ELITES_WORD = 'An elite killed is a kill with credit of a body of the form elite or named elite; one that withdraws at a boss warning is none. The times are of the wave clock, which holds through a boss warning and fight: a kill or a defeat in the first fight is not before its clock.';
+
+/** The section whole: a blank line, the head, a blank line, its word, a blank line, its rows. */
+function eliteBlock(input: TableInput, group: RiderRuns[]): string[] {
+  return ['', ELITES_HEAD, '', ELITES_WORD, '', ...eliteLines(input, group)];
+}
+
+/** True when a table's text holds the section of the elites. */
+export function holdsElites(text: string): boolean {
+  return text.split('\n').some((line) => line.trimEnd() === ELITES_HEAD);
+}
+
+/**
+ * A table's lines with every section of the elites taken out, as `eliteBlock` lays it: the blank line over the
+ * head, the head, and all under it to the last of its rows. What is left is the table as it was printed before
+ * the section was written, line for line.
+ */
+export function withoutElites(lines: readonly string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i] !== ELITES_HEAD) {
+      out.push(lines[i]!);
+      continue;
+    }
+    if (out[out.length - 1] === '') out.pop();
+    i++;
+    // Under the head: its word between two blank lines, then the rows, which are the lines with bars.
+    while (i < lines.length && !lines[i]!.startsWith('|') && !lines[i]!.startsWith('#')) i++;
+    while (i < lines.length && lines[i]!.startsWith('|')) i++;
+    i--;
+  }
+  return out;
+}
+
 /** The whole print of the command, as text with bars. */
 export function printTable(input: TableInput, eventTypes: readonly string[] = []): string {
   const out: string[] = [];
@@ -397,6 +467,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', '### Events fired (the sound cues are mapped from these outside the rules)', '', ...eventLines(group, eventTypes));
     out.push('', '### What the riders lose health to, minute by minute', '', 'Every hit that took health, by the minute of the wave clock it landed in; the clock holds in a boss warning and a boss fight, which have a line of their own. A defeat is counted in the line it came in.', '', ...harmLines(group));
     out.push('', '### How the runs ended', '', ...endLines(group));
+    out.push(...eliteBlock(input, group));
   }
   return `${out.join('\n')}\n`;
 }

@@ -119,7 +119,7 @@ try {
       } else if (diff) {
         pass = false;
         said += `; the table differs from ${table} at line ${diff.line}, commits apart: made "${diff.made.slice(0, 200)}" against committed "${diff.committed.slice(0, 200)}"`;
-      } else said += `; the table equals ${table}, commits apart`;
+      } else said += `; the table equals ${table}, commits apart${bots.elitesApart(result.text, committed) ? ' and the section of the elites apart, which the committed table was made before' : ''}`;
     } else said += `; the table was not compared (no --check)`;
     last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; record: ${recordFile}\n`;
     if (!pass) code = 1;

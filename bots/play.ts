@@ -73,11 +73,28 @@ export interface RunRecord {
   maxOnScreen: number;
   events: Record<string, number>;
   attacks: Record<AttackKind, AttackCount>;
+  /** The wave clock, in seconds, at which each elite came (the event eliteArrived), in the order they came. */
+  eliteCameS: number[];
+  /** The wave clock, in seconds, at which each elite was killed, in the order they fell: `eliteKilled` of this file. */
+  eliteKilledS: number[];
   /** Every hit that took health: the slot it landed in (a minute of the wave clock, or a fight), what gave it, how many and the health taken. */
   harm: { slot: string; what: string; hits: number; taken: number }[];
   /** The slot the run ended in. */
   endSlot: string;
   replay: ReplayFile;
+}
+
+/** The forms of a body that is an elite (EnemyForm of the contract). */
+const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
+
+/**
+ * True for the event of an elite killed.
+ * PICK (the manager's mail of Dec 2, 2026, 10:43 PM MT, part 3, asks for "elites killed and when" and names no
+ * event): a kill with credit (enemyKilled.credit) of a body of the form elite or namedElite. An elite that
+ * withdraws at a boss warning or is taken off the field is no kill.
+ */
+export function eliteKilled(event: SimEvent): boolean {
+  return event.type === 'enemyKilled' && event.credit && ELITE_FORMS.includes(event.form);
 }
 
 /** The source word the field gives the cards when a gem is gathered (src/sim/field/index.ts, the calls of cards.gainXp). */
@@ -109,6 +126,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     return state.clock.held === 'none' ? `${m}:00 to ${m + 1}:00` : `${m}:00, the boss warning and fight`;
   };
   const bossAttacks = new Set<string>();
+  const eliteCameS: number[] = [];
+  const eliteKilledS: number[] = [];
   let maxAlive = 0;
   let maxOnScreen = 0;
   let steps = 0;
@@ -138,6 +157,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     steps++;
     for (const event of report.events) {
       events[event.type] = (events[event.type] ?? 0) + 1;
+      if (event.type === 'eliteArrived') eliteCameS.push(state.clock.wave / hz);
+      if (eliteKilled(event)) eliteKilledS.push(state.clock.wave / hz);
       if (event.type === 'xpGained' && event.source === GEM_SOURCE) gathered += event.amount / state.build.derived.xpMult;
       if (event.type === 'riderHit' && event.taken > 0) {
         // PICK (ruling O10 names the three kinds and not how a landed hit is told apart): a touch is contact; a
@@ -233,6 +254,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     maxOnScreen,
     events,
     attacks,
+    eliteCameS,
+    eliteKilledS,
     harm: [...harm.values()],
     endSlot: slotNow(),
     replay: sim.replay(),

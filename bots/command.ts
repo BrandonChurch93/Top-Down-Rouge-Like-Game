@@ -10,7 +10,7 @@ import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
 import { RIDER_NOTE, makeMind } from './policy';
 import { riderStart } from './riders';
-import { printTable, show } from './table';
+import { holdsElites, printTable, show, withoutElites } from './table';
 import type { RiderRuns, TableInput } from './table';
 
 /** The folder of the replay files: under out/work/, which git ignores. */
@@ -118,7 +118,8 @@ export function levelFactsOf(levelId: LevelId, data: SimData): LevelFacts {
   // PICK (the data gives a fight no flag for "giant"). kit/addenda/004-the-model-corrected.md, rule 3: the giant fights are the rows whose role begins with Giant
   // (the data keeps such a row with the role it is a giant of, `giantOf`, and its words `who`).
   const giantMiddle = first !== undefined && (first.row.giantOf !== undefined || first.row.who.startsWith('Giant'));
-  return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true, giantMiddle };
+  const firstFightS = level.fights[0]?.atS;
+  return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true, giantMiddle, ...(firstFightS === undefined ? {} : { firstFightS }) };
 }
 
 /** The weapons' data ids by their shown names, from the catalogue. */
@@ -170,9 +171,21 @@ export function comparable(text: string): string[] {
   return text.split('\n').map((line) => line.replace(/\b([A-Za-z]+) [0-9a-f]{7,40}\b/g, '$1 <commit>').trimEnd());
 }
 
-/** The first line at which two tables differ, commits apart; null when they are equal. */
+/**
+ * True when the committed table was made before the section of the elites was written (the manager's mail of
+ * Dec 2, 2026, 10:43 PM MT, part 3) and the made one holds it: the two are then compared with the section left
+ * out of the made one, and the command says so. A committed table that holds the section is compared whole.
+ */
+export function elitesApart(made: string, committed: string): boolean {
+  return holdsElites(made) && !holdsElites(committed);
+}
+
+/**
+ * The first line at which two tables differ, commits apart; null when they are equal. The line is counted in
+ * the made table as it is compared (without the section of the elites, when `elitesApart`).
+ */
 export function tableDifference(made: string, committed: string): { line: number; made: string; committed: string } | null {
-  const a = comparable(made);
+  const a = elitesApart(made, committed) ? withoutElites(comparable(made)) : comparable(made);
   const b = comparable(committed);
   for (let i = 0; i < Math.max(a.length, b.length); i++) {
     if (a[i] !== b[i]) return { line: i + 1, made: a[i] ?? '(no line)', committed: b[i] ?? '(no line)' };
