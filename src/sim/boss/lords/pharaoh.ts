@@ -1,15 +1,15 @@
-// Pharaoh of Dust, the lord of the Scorched Wastes (game-plan/ENEMIES-lords.md l.283 to l.371): D1 to D7. He
+// Pharaoh of Dust, the lord of the Scorched Wastes (game-plan/ENEMIES-lords.md l.283 to l.370): D1 to D7. He
 // calls no helpers ("None. D4 is the pillars' sand jaw, not a scarab call", l.291). His two stones aim beams
 // down lanes (D1, D5, D7), a sand bank crosses the court (D2), he goes under the sand and comes up beneath
-// his crown (D3), and sand falls in disks (D4, D6), one of which D6 leaves live for D4 (l.33, l.349).
+// his crown (D3), and sand falls in disks (D4, D6), one of which D6 leaves live for D4 (l.33, l.356).
 // No number of the game is typed here: every time, length and angle is a measure of his cards in the data,
 // by its name where the data names it and by its place in the card's field where it does not (numbers.ts,
 // THE SEAM OF THE DATA).
-import { atan2, hypot, sin } from '../../../core/math';
+import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, blocks, followedBy, hold, laid, lay, moment, spend } from './frame';
+import { answerable, blocks, followedBy, hold, laid, lay, moment, ridesOn, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
@@ -21,6 +21,8 @@ export const PHARAOH_LAND = 4;
 const EDGE = 1e-9;
 /** The tries of D7's search for its point, and the steps of each to a corner. A fineness of the search, no measure of the game. */
 const POINT_TRIES = 8;
+/** The places D7's route tries on its first corridor's middle line. A fineness of the search, no measure of the game. */
+const ROUTE_TRIES = 8;
 
 function base(code: string, heading: string): Pick<LordCard, 'code' | 'name' | 'cls' | 'tellS' | 'recoveryS' | 'openS' | 'call'> {
   return { code, name: nameOf(heading), cls: classOf(heading), ...timesOf(heading), call: false };
@@ -283,9 +285,9 @@ function crossedHorizons(code: string, heading: string): LordCard {
       const at = crossing(c);
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
-      // PICK ("at a different diagonal" names no line the diagonals are diagonal to): his locked aim, half the
+      // PICK (l.341 "at a different diagonal" names no line the diagonals are diagonal to): his locked aim, half the
       // stated angle to each side of it. "left stone aims along the first diagonal ... right stone aims along
-      // the other" (l.342): the first is the one to his left.
+      // the other" (l.343): the first is the one to his left.
       const first = chord(c, at, c.own.aim - apart / 2, wide);
       const second = chord(c, at, c.own.aim + apart / 2, wide);
       if (first) lay(c, this, first, strikeAt, of).own['part'] = 'first';
@@ -335,16 +337,16 @@ function twoSandGlasses(code: string, heading: string): LordCard {
       // to the gate-to-back axis through him, one to each side of that axis.
       const across = (travel(c) ?? gateAngle()) + TURN / 4;
       const sides = [along(at, across, away), along(at, across, -away)];
-      // PICK ("the nearer disk" names nothing it is nearer to): nearer to the Pharaoh, whose near stone lets
+      // PICK (l.352 "the nearer disk" names nothing it is nearer to): nearer to the Pharaoh, whose near stone lets
       // its grit fall first; when both are as near, the one to his left ("Left palm opens; grit falls; right
-      // palm turns; right grit sustains", l.354).
+      // palm turns; right grit sustains", l.355).
       const off = (p: Vec): number => dist(p, c.body.pos);
       const left = (p: Vec): boolean => sin(atan2(p.y - c.body.pos.y, p.x - c.body.pos.x) - c.own.aim) < 0;
       const nearFirst = off(sides[0]!) < off(sides[1]!) - EDGE || (Math.abs(off(sides[0]!) - off(sides[1]!)) <= EDGE && left(sides[0]!));
       const near = nearFirst ? sides[0]! : sides[1]!;
       const far = nearFirst ? sides[1]! : sides[0]!;
       lay(c, this, { kind: 'circle', x: near.x, y: near.y, r }, strikeAt, of).own['part'] = 'near';
-      // "Keep only the nearer disk if a second legal disk and forward gap cannot fit."
+      // "Keep only the nearer disk if a second legal disk and forward gap cannot fit." (l.352)
       // PICK ("legal" and "forward gap" name no test): the far disk is legal when it lies whole inside the
       // wall and the two leave the rider a way out (l.30), as the Baron's far geyser (baron.ts, B3).
       if (dist(far, ring) <= ring.r - r) {
@@ -396,7 +398,7 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
     }
   };
   /**
-   * "Through a legal interior point".
+   * "Through a legal interior point" (l.363).
    * PICK (the card names no point, and l.30 names what is legal: "A place counts when a clear disk 1.16 L across
    * fits there"): the place nearest the locked rider where that disk fits, way_out_clear_L / 2 from the ring's
    * wall, from every solid prop and from his own body (the solids of the way-out check). In the open it is the
@@ -456,6 +458,7 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
       const at = pointOf(c)!;
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
+      c.own.mem['way'] = c.own.aim;
       // "Rotate the entire set together": both corridors turn as one about the point.
       // PICK (the card names no heading of the set): the first corridor along his locked aim, as D1's two
       // lines. No second heading is tried: the set turns about the point, so no turn of it moves the shared
@@ -463,15 +466,39 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
       set(c, this, at, c.own.aim, strikeAt, of);
       return of;
     },
-    // "choose only a layout with a reachable shared intersection or a validated route during the harmless
-    // pivot": the way out of this card is its intersection and nothing else, so the check is told where it is
-    // and counts no other place. The corridor is exactly boss_safe_gap_L wide "with no margin": the clear disk
+    // l.363: "choose only a layout with a reachable shared intersection or a validated route during the
+    // harmless pivot". The first: the frame's check over all four lines counts the intersection and nothing else, so
+    // it is told where it is. The corridor is exactly boss_safe_gap_L wide "with no margin": the clear disk
     // of l.30 fits at the point alone.
-    // NOT BUILT (the same line's "or a validated route during the harmless pivot"): a rider who waits in the
-    // first corridor and crosses in the pause. With the point at the rider's nearest legal place the
-    // intersection is the nearer of the two wherever it can be reached at all.
     places: (c) => (c.own.mem['x'] === undefined ? [] : [{ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }]),
     refuge: (c, p) => c.own.mem['x'] !== undefined && dist(p, { x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }) <= EDGE,
+    // The second, asked where the intersection is out of his reach: "cross into the second corridor during
+    // the pause" (l.369).
+    // PICK (l.363 names the route and not what validates it): a place clear of the first pair that he reaches
+    // in the tell (the frame's check, the first pair's lines its only marks), from which he reaches the middle
+    // line of the second corridor in the pause, from the first pair's end to the second's start, at his plain
+    // riding speed (the frame's ridesOn, with its own PICK of the pause's time). The second corridor is as wide
+    // as the clear gap "with no margin", so a clear disk fits on its middle line alone: the place he must
+    // reach is the foot of his own place on that line. A place outside all four lines counts by the same
+    // measure and no other: only where he crosses from it into the second corridor in the pause. To undo:
+    // drop `orElse`.
+    orElse(c, tellS, held) {
+      if (c.own.mem['x'] === undefined) return false;
+      const at = { x: c.own.mem['x'] as number, y: c.own.mem['y'] as number };
+      const way = c.own.mem['way'] as number;
+      const first = [...part(c, 'first').map((h) => h.shape), ...held];
+      const second = [...part(c, 'second').map((h) => h.shape), ...held];
+      const pause = secondAtS - firstEndS;
+      // How far a place lies along the first corridor's middle line and along the second's, from the point.
+      const on = (p: Vec, dir: number): number => (p.x - at.x) * cos(dir) + (p.y - at.y) * sin(dir);
+      const crosses = (p: Vec): boolean => ridesOn(c, p, along(at, way + turn, on(p, way + turn)), second, pause);
+      // The first corridor's clear disk fits on its middle line alone, where the check's grid does not look:
+      // the foot of the rider's own place on that line, and the places from there to the point.
+      const foot = on(c.state.rider.pos, way);
+      const tries: Vec[] = [];
+      for (let i = ROUTE_TRIES; i >= 1; i--) tries.push(along(at, way, (foot * i) / ROUTE_TRIES));
+      return wayOut(c, first, tellS, crosses, tries);
+    },
     strike(c, t) {
       // "S1, 0.00 to 0.45 s: ... both first lines ignite together. S2 at 0.45 s: ... first beams extinguish.
       // S3, 0.45 to 1.10 s: ... no damage. S4 at 1.10 s: ... ignite the second pair; ... beams cut out at
