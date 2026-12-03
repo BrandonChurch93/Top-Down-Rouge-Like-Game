@@ -231,7 +231,8 @@ export function show(elements: LayoutElement[], view: StoreView): void {
 
   // The tabs: the view's is the one picked, in the look the file gives the two.
   const tabs = [...each(elements)].filter((el) => el.role === 'tab');
-  const on = tabs.find((t) => t.state === 'selected'), off = tabs.find((t) => t.state !== 'selected');
+  const look = (t: LayoutElement | undefined): { state?: string; style?: string } | undefined => (t === undefined ? undefined : { state: t.state, style: t.style });
+  const [on, off] = [look(tabs.find((t) => t.state === 'selected')), look(tabs.find((t) => t.state !== 'selected'))];
   for (const t of tabs) {
     const model = t.text_key === tabControl(view.tab) ? on : off;
     if (model !== undefined) { if (model.state === undefined) delete t.state; else t.state = model.state; if (model.style !== undefined) t.style = model.style; }

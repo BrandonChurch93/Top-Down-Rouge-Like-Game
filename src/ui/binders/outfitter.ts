@@ -1,0 +1,252 @@
+// The binder of the Outfitter: the five tabs of looks, every look of the tab in the state the account has it
+// in (worn, owned, to buy in the Store, under a lord, under an achievement), the look picked on its plinth and
+// EQUIP or why there is none. A menu: no run is on hand (state is null). The looks, their prices and what
+// opens them are the Store's rows (./store, from the catalogue). See src/ui/bind.ts for a binder's shape.
+import { NO_VALUE, count, each, kids, named, setText } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { nameOf, words } from '../words';
+import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, stateOf as stockState, tabControl, tabOn } from './store';
+import type { Item } from './store';
+
+export const screens = ['outfitter'] as const;
+
+/** What the Outfitter shows of the account. */
+export interface OutfitView {
+  /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
+  gold: number | null;
+  /** The tab open, by its id (armour, dyes ...: the end of its text key menu.store.tab_<id>). */
+  tab: string;
+  /** The look picked, by its id; null or a look not of the tab picks the tab's first. */
+  picked: string | null;
+  /** The looks bought, by id (what is owned from the start need not be named). */
+  owned: readonly string[];
+  /** The levels cleared in a land, by the land's number: a land's set is sold once its lord falls. */
+  cleared: Readonly<Record<number, number>>;
+  /** The count done of an achievement, by its id; one not named has none. */
+  deeds: Readonly<Record<string, number>>;
+  /** The look worn of a tab, by the tab's id; a tab not named, or naming a look not owned, wears the look owned from the start. */
+  worn: Readonly<Record<string, string>>;
+}
+
+const KEY = 'menu.outfitter.';
+/** The control of EQUIP: its own text key (src/ui/compose.ts, controlId). */
+export const EQUIP = `${KEY}equip`;
+const EQUIPPED = `${KEY}equipped`;
+const GET_IN_STORE = `${KEY}get_in_store`;
+const ACHIEVEMENT = 'menu.store.achievement';
+/** The control of a look's tile. A tab's control is its text key, as in the Store (./store, tabControl). */
+export const lookControl = (id: string): string => `${KEY}look.${id}`;
+
+/** The tabs of looks: the Store's without the weapons. */
+export const LOOK_TABS: readonly string[] = [...new Set(ITEMS.filter((i) => i.tab !== FOUND_TAB).map((i) => i.tab))];
+/** The looks of a tab, in the catalogue's order. */
+export const looksOf = (tab: string): Item[] => ITEMS.filter((i) => i.tab === tab && i.tab !== FOUND_TAB);
+
+/** A look's state: worn, owned and not worn, to buy in the Store, under a lord not yet beaten, under an achievement not yet done. */
+export type LookState = 'worn' | 'owned' | 'store' | 'lord' | 'deed';
+const stock = (view: OutfitView, item: Item): ReturnType<typeof stockState> => stockState({ ...view, revealed: [], fresh: [] }, item);
+/** The look a tab wears: the view's where it is owned, else the look owned from the start. */
+export function wornOf(view: OutfitView, tab: string): Item | undefined {
+  const looks = looksOf(tab);
+  const named = looks.find((i) => i.id === view.worn[tab] && stock(view, i) === 'owned');
+  return named ?? looks.find((i) => i.lock.kind === 'start') ?? looks[0];
+}
+export function stateOf(view: OutfitView, item: Item): LookState {
+  const state = stock(view, item);
+  if (state === 'owned') return wornOf(view, item.tab)?.id === item.id ? 'worn' : 'owned';
+  return state === 'priced' ? 'store' : state;
+}
+/** The look picked: the view's, or the first of the tab. */
+export function pickedOf(view: OutfitView): Item | undefined {
+  const looks = looksOf(view.tab);
+  return looks.find((i) => i.id === view.picked) ?? looks[0];
+}
+/** What the preview's foot shows: the state of the look picked (EQUIP for one owned, nothing for the one worn, else why it is locked). */
+export function formOf(view: OutfitView): LookState {
+  const item = pickedOf(view);
+  return item === undefined ? 'worn' : stateOf(view, item);
+}
+
+const BARE_FOOT = 'tab_horse_cloth';
+/**
+ * The composed moments that can show a view, the best first (research/round7/compose/list/SCREENS-menus.md,
+ * outfitter). EQUIP is composed on the armour tab only, the achievement's task on the dyes' only, the lord's
+ * lock for the upright phone only, and the horse cloth's tab only with its worn look picked: on a file of
+ * another tab the binder lays the view's tab on the file's grid, and where a family has no file of the first
+ * moment the next one says as much as it has room for.
+ */
+export function momentsOf(view: OutfitView): string[] {
+  const form = formOf(view);
+  const tab = view.tab === LORD_TAB ? 'locked_look' : `tab_${view.tab}`;
+  if (form === 'owned') return ['owned_equip'];
+  if (form === 'deed') return ['grid_scrolled'];
+  if (form === 'lord') return ['locked_look_lord', 'locked_look'];
+  // The file of the tab whose own look worn is the one picked has no line to say where a look is sold.
+  return form === 'store' && tab === BARE_FOOT ? ['locked_look'] : [tab];
+}
+export const momentOf = (view: OutfitView): string => momentsOf(view)[0]!;
+
+type Loose = LayoutElement & Record<string, unknown>;
+const TILE = 'tile ';
+const LOOK = 'look ';
+const tail = (k: LayoutElement, word: string): boolean => k.name.endsWith(` ${word}`);
+const isTile = (el: LayoutElement): boolean => el.name.startsWith(TILE) && el.role === 'row';
+export const tilesOf = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isTile);
+const shownOn = (tile: LayoutElement): string => tile.name.slice(TILE.length);
+const nameCell = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
+/** The look a tile shows: its name cell's, or where a tile is a picture alone, the look of its shown name. */
+export function idOn(tile: LayoutElement): string | undefined {
+  const shown = shownOn(tile).slice(LOOK.length);
+  return nameCell(tile)?.name_id ?? ITEMS.find((i) => i.tab !== FOUND_TAB && nameOf(i.id) === shown)?.id;
+}
+export const isLocked = (tile: LayoutElement): boolean => kids(tile).some((k) => tail(k, 'padlock'));
+export const lineOn = (tile: LayoutElement): string | undefined => kids(tile).find((k) => tail(k, 'line 1'))?.text_key;
+/** The picked tile carries the file's glow. */
+export const isPicked = (tile: LayoutElement): boolean => (tile as Loose).effect !== undefined;
+
+const say = (el: LayoutElement, key: string, vars?: Record<string, string | number>): void => {
+  delete el.text; delete el.name_id;
+  el.text_key = key;
+  if (vars === undefined) delete el.vars; else el.vars = vars;
+};
+const hide = (el: LayoutElement | null | undefined, hidden: boolean): void => { if (el !== null && el !== undefined) { if (hidden) el.hidden = true; else delete el.hidden; } };
+const renamed = (k: LayoutElement, name: string): LayoutElement => ({ ...structuredClone(k), name });
+
+/** Lay the looks of a tab on the grid of a file composed on another: the file's own columns, rows and tile. */
+function lay(elements: LayoutElement[], looks: Item[]): void {
+  const grid = named(elements, 'looks') as Loose | null;
+  if (grid === null) return;
+  const tiles = kids(grid).filter(isTile);
+  const first = tiles[0];
+  if (first === undefined || first.box === undefined) return;
+  const [, , width, height] = first.box;
+  const columns = [...new Set(tiles.map((t) => t.box?.[0] ?? 0))].sort((a, b) => a - b);
+  const rows = [...new Set(tiles.map((t) => t.box?.[1] ?? 0))].sort((a, b) => a - b);
+  const pitch = rows.length > 1 ? rows[1]! - rows[0]! : height!;
+  const rowsFor = (n: number): number => Math.ceil(n / columns.length);
+  const was = shownOn(first);
+  const laid = looks.map((item, i) => {
+    const tile = structuredClone(first), shown = `${LOOK}${nameOf(item.id)}`;
+    tile.name = `${TILE}${shown}`;
+    tile.box = [columns[i % columns.length]!, rows[0]! + Math.floor(i / columns.length) * pitch, width!, height!];
+    for (const k of each(kids(tile))) {
+      if (k.name.startsWith(was)) k.name = `${shown}${k.name.slice(was.length)}`;
+      if (k.picture !== undefined) k.picture = k.picture.replace(/[^/]+(?=\.[a-z0-9]+$)/, item.id);
+      if (k.name_id !== undefined) k.name_id = item.id;
+    }
+    return tile;
+  });
+  // What lies under the last row goes down or up with it, and the grid's height with that.
+  const moved = (rowsFor(looks.length) - rowsFor(tiles.length)) * pitch;
+  const rest = kids(grid).filter((k) => !isTile(k));
+  let foot = 0;
+  for (const k of rest) if (k.box !== undefined) { k.box = [k.box[0]!, k.box[1]! + moved, k.box[2]!, k.box[3]!]; foot = Math.max(foot, k.box[1]! + k.box[3]!); }
+  grid.children = [...laid, ...rest];
+  if (typeof grid.content_h === 'number' && grid.box !== undefined) grid.content_h = Math.max(grid.box[3]!, foot);
+}
+
+/** Show a view on a file's elements, in place. */
+export function show(elements: LayoutElement[], view: OutfitView): void {
+  for (const el of elements) if (el.name === 'wallet') setText(el, view.gold === null ? NO_VALUE : count(view.gold));
+
+  // The tabs: the view's is the one picked, in the look the file gives the two.
+  const fileTab = tabOn(elements);
+  const tabs = [...each(elements)].filter((el) => el.role === 'tab');
+  const look = (t: LayoutElement | undefined): { state?: string; style?: string } | undefined => (t === undefined ? undefined : { state: t.state, style: t.style });
+  const [on, off] = [look(tabs.find((t) => t.state === 'selected')), look(tabs.find((t) => t.state !== 'selected'))];
+  for (const t of tabs) {
+    const model = t.text_key === tabControl(view.tab) ? on : off;
+    if (model !== undefined) { if (model.state === undefined) delete t.state; else t.state = model.state; if (model.style !== undefined) t.style = model.style; }
+  }
+
+  // The looks of the file's own tiles: the name with and without a line under it, the line, the padlock, and
+  // of the picked tile the rim, the glow, the ring and the name's style; where a tile is a picture alone, its wells.
+  const composed = tilesOf(elements);
+  const wasPicked = composed.find(isPicked), plainTiles = composed.filter((t) => !isPicked(t));
+  const cellOf = (lined: boolean): LayoutElement | undefined => { const t = composed.find((c) => nameCell(c) !== undefined && (lineOn(c) !== undefined) === lined); return t === undefined ? undefined : structuredClone(nameCell(t)); };
+  const [aloneCell, linedCell] = [cellOf(false), cellOf(true)];
+  const line = structuredClone(composed.flatMap(kids).find((k) => tail(k, 'line 1')));
+  const padlock = structuredClone(composed.flatMap(kids).find((k) => tail(k, 'padlock')));
+  const rim = wasPicked === undefined ? undefined : structuredClone(kids(wasPicked).find((k) => tail(k, 'gold rim')));
+  const glow = (wasPicked as Loose | undefined)?.effect, ring = (wasPicked as Loose | undefined)?.focus;
+  const pickedStyle = wasPicked === undefined ? undefined : nameCell(wasPicked)?.style;
+  const plainStyle = plainTiles.map((t) => nameCell(t)?.style).find((s) => s !== undefined);
+  const well = { picked: wasPicked?.part, locked: plainTiles.find(isLocked)?.part, open: plainTiles.find((t) => !isLocked(t))?.part };
+
+  if (fileTab !== view.tab) lay(elements, looksOf(view.tab));
+  const picked = pickedOf(view);
+  for (const tile of tilesOf(elements)) {
+    const id = idOn(tile), item = ITEMS.find((i) => i.id === id);
+    if (item === undefined) continue;
+    const state = stateOf(view, item), shown = shownOn(tile), isOn = item.id === picked?.id;
+    const locked = state !== 'worn' && state !== 'owned';
+    const words1 = state === 'worn' ? EQUIPPED : state === 'deed' ? ACHIEVEMENT : undefined;
+    const own = kids(tile);
+    // A tile's own name cell stands where it is laid for what the tile says now; else a cell of the file laid for it.
+    const lined = words1 !== undefined && line !== undefined;
+    const cell = nameCell(tile), cellModel = cell !== undefined && (lineOn(tile) !== undefined) === lined ? cell : (lined ? linedCell : aloneCell) ?? cell;
+    const style = isOn ? pickedStyle : plainStyle;
+    const dressed = [
+      ...own.filter((k) => k.picture !== undefined),
+      ...(isOn && rim !== undefined ? [renamed(rim, `${shown} gold rim`)] : []),
+      ...(locked && padlock !== undefined ? [renamed(own.find((k) => tail(k, 'padlock')) ?? padlock, `${shown} padlock`)] : []),
+      ...(cell !== undefined && cellModel !== undefined ? [{ ...renamed(cellModel, cell.name), name_id: item.id, ...(style === undefined ? {} : { style }) }] : []),
+      ...(lined ? [{ ...renamed(own.find((k) => tail(k, 'line 1')) ?? line, `${shown} line 1`), text_key: words1 }] : []),
+    ];
+    if (tile.children !== undefined || dressed.length > 0) tile.children = dressed;
+    const loose = tile as Loose;
+    if (isOn && glow !== undefined) loose.effect = glow; else delete loose.effect;
+    if (isOn && ring !== undefined) loose.focus = ring; else delete loose.focus;
+    const part = isOn ? well.picked : locked ? well.locked : well.open;
+    if (tile.part !== undefined && part !== undefined) tile.part = part;
+    tile.control = lookControl(item.id);
+  }
+
+  // The preview: the look picked and its picture.
+  const name = named(elements, 'look name');
+  const art = elements.find((el) => el.name.startsWith('preview art '));
+  if (picked !== undefined) {
+    const was = name?.name_id;
+    if (name !== null) name.name_id = picked.id;
+    if (art !== undefined && was !== undefined && art.picture !== undefined) { art.picture = art.picture.replace(was, picked.id); art.name = art.name.replace(was, picked.id); }
+  }
+
+  // The foot: EQUIP for a look owned and not worn; nothing for the one worn; else why it is locked.
+  const form = formOf(view);
+  const equip = elements.find((el) => el.role === 'primary');
+  if (equip !== undefined) { equip.control = EQUIP; hide(equip, form !== 'owned'); }
+  const [why, more] = [named(elements, 'foot bar line 1') as Loose | null, named(elements, 'foot bar line 2')];
+  const told = form === 'store' || form === 'lord' || form === 'deed';
+  hide(why, !told);
+  hide(more, form !== 'lord' && form !== 'deed');
+  if (why !== null && picked !== undefined && told) {
+    const lock = picked.lock;
+    if (form === 'lord' && padlock?.icon !== undefined) why.icon = padlock.icon; else delete why.icon;
+    if (form === 'store') say(why, GET_IN_STORE);
+    if (form === 'lord' && lock.kind === 'lord') {
+      say(why, 'menu.store.lock_lord', { lord: lock.land.lord?.name ?? NO_VALUE });
+      if (more !== null) say(more, 'menu.map.lock_place', { land: lock.land.name });
+    }
+    if (form === 'deed' && lock.kind === 'deed') {
+      delete why.text_key; delete why.vars; delete why.text;
+      why.name_id = lock.deed;
+      const need = deedTarget(lock.deed), amount = need === null ? NO_VALUE : count(need);
+      const done = Math.max(0, Math.min(view.deeds[lock.deed] ?? 0, need ?? 0));
+      if (more !== null) say(more, 'menu.store.achievement_task', { goal: words(`achievement.${lock.deed}.task`, { count: amount }), done: count(done), count: amount });
+    }
+  }
+}
+
+/**
+ * The view of a new save. PICK (game-plan/GAME-PLAN-exact-rules.md l.119, H1: a new profile; no save is on
+ * hand until T21): nothing bought, nothing cleared, no achievement begun, every tab wearing the look owned
+ * from the start, the tab named open on its first look, no wallet kept (the mark of no value, as
+ * src/ui/binders/loadout.ts shows it).
+ */
+export function newSaveView(tab: string): OutfitView {
+  return { gold: null, tab, picked: null, owned: [], cleared: {}, deeds: {}, worn: {} };
+}
+
+// A file is composed on one tab, so the new save is shown on the tab the file is composed on.
+export const bind: Binder = (elements) => { const tab = tabOn(elements); if (tab !== undefined) show(elements, newSaveView(tab)); };
