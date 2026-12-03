@@ -1,6 +1,6 @@
 {
-  "note": "OWED: the entries of the Codex with no composed detail of their own that, shown on the boxes of the composed detail of their kind (the lead's ruling of Dec 3, 2026, 1:37 AM MT), do not fit them after each box of the entry's own words has taken the height those words need (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4): what is left is what that rule cannot grow, a pill of one line and a head word of two: entry | element | window family | Text size. Measured by tests/ui/fit/measure.ts judge(); the binder tests fail when the measure and this list part.",
-  "codex_armoury": [
+  "note": "PICKED, held by name until the manager answers (the lead's mail of Dec 3, 2026, 5:07 AM MT, point 4): the entries of the Codex with no composed detail of their own that, shown on the boxes of the composed detail of their kind (the lead's ruling of Dec 3, 2026, 1:37 AM MT), held a word the rule of own words could not grow (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4), and are built as picked: a pill of one line took its word's width and its padding as composed (codex_armoury/RULES.md l.119), and a head word of two lines took a third, the rule under it moving down: entry | element | window family | Text size. Each is a place where the composed box did not hold the word (tests/ui/fit/measure.ts judge() on the box as it stood); the binder tests fail when the build and this list part, and when any word of any entry does not fit. OWED: codex_bestiary_owed, the places that still do not fit, by name: one word of a body's name is wider than the head of its panel (QUARRELMASTER on the iPad), which a third line does not cure and no pick covers; and codex_bestiary_holes, the bodies whose page the data cannot fill.",
+  "codex_armoury_picked": [
     "blight_curse | entry material | computer | 1.5",
     "plague_mire | entry material | computer | 1.5",
     "relic_fletching | evolve head | computer | 1",
@@ -101,10 +101,7 @@
     "thunder_bell | entry material | sideways_phone | 1.5",
     "thunder_bell | entry material | upright_phone | 1.5"
   ],
-  "codex_bestiary": [
-    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1",
-    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.25",
-    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.5",
+  "codex_bestiary_picked": [
     "enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1",
     "enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1.25",
     "enemy_la1_giant_battering_rammer | entry panel head word | ipad | 1.5",
@@ -126,6 +123,11 @@
     "enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1",
     "enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.25",
     "enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.5"
+  ],
+  "codex_bestiary_owed": [
+    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1",
+    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.25",
+    "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.5"
   ],
   "codex_bestiary_holes": [
     "enemy_la1_giant_boar_raider | no classes in src/data",

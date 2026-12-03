@@ -7,7 +7,8 @@ import type { LayoutElement } from '../layouts';
 import { catalogue, planTable, rosters } from '../../data/index';
 import type { RosterBody } from '../../data/index';
 import { hasWords, nameOf, words } from '../words';
-import { growOwnWords, ownNeeds } from '../own-words';
+import { growHead, growOwnWords, ownNeeds } from '../own-words';
+import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
@@ -216,15 +217,27 @@ const OWN = ['lore', 'land rule name', 'land rule words'];
  */
 export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS));
 
+const HEAD_WORD = 'entry panel head word';
+const HEAD_RULE = 'entry panel head rule';
+/**
+ * The body's name in the head of its panel, and the rule composed under it. PICK (the lead's mail of Dec 3,
+ * 2026, 5:07 AM MT, point 4; game-plan/GAME-PLAN-text.md l.34, "never smaller type"; with the manager): a name
+ * of more lines than the file composed takes them, and the rule under it moves down with all under it.
+ */
+export const isHead = (el: LayoutElement): boolean => el.name === HEAD_WORD;
+const isHeadRule = (el: LayoutElement): boolean => el.name === HEAD_RULE;
+
 /** The Text size and the window a file was composed for: what the measure of a body's own words needs. */
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 
 /**
  * Lay a view over a copy of a file of the tab. With the file's `room`, a body shown on the page composed for
  * another of its kind has boxes of the height its own words need, and the pane scrolls (src/ui/own-words.ts;
- * the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4); without it the boxes stay as composed.
+ * the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4), and its name the lines it needs (`isHead`);
+ * without it the boxes stay as composed. Returns the head words that changed, for the test that holds them by name.
  */
-export function show(elements: LayoutElement[], view: BestiaryView, room?: Room): void {
+export function show(elements: LayoutElement[], view: BestiaryView, room?: Room): Picked[] {
+  let picked: Picked[] = [];
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
@@ -260,12 +273,16 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
   }
   if (entry !== null && sample !== null && entry !== sample) {
     retarget(elements, sample, entry);
-    if (room !== undefined) growOwnWords(elements, room, isOwn, composed);
+    if (room !== undefined) {
+      growOwnWords(elements, room, isOwn, composed);
+      picked = growHead(elements, room, isHead, isHeadRule);
+    }
   }
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
   const slain = named(elements, 'slain');
   if (slain !== null && entry !== null) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
+  return picked;
 }
 
 /**
@@ -278,7 +295,7 @@ export const bind: Binder = (elements, ctx) => {
   const entry = entryIn(elements);
   const given = viewIn<BestiaryView>(ctx);
   const opened = given?.opened ?? entry;
-  if (given !== undefined && (opened === null || (given.met.includes(opened) && entry !== null && bestiaryMoment(opened) === bestiaryMoment(entry)))) return show(elements, given, ctx.file);
+  if (given !== undefined && (opened === null || (given.met.includes(opened) && entry !== null && bestiaryMoment(opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file); return; }
   const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file);
 };

@@ -5,7 +5,8 @@
 import { count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
-import { growOwnWords, ownNeeds } from '../own-words';
+import { fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
+import type { Hold, Picked } from '../own-words';
 import { fusions, levels, planTable, relics, weapons } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
@@ -187,16 +188,28 @@ const OWN = /^(?:entry words|(?:evolve|fuse) \w+ line [12]|next to find words \d
  */
 export const isOwn = (el: LayoutElement): boolean => OWN.test(el.name);
 
+const MATERIAL = 'entry material';
+const HEAD = /^(?:evolve|fuse) \w+ head$/;
+/**
+ * The pills of a detail that show one entry's own word, each with the point it keeps: the material at the left
+ * of its column, under the name; a recipe's head over the middle of its box. PICK (the lead's mail of Dec 3,
+ * 2026, 5:07 AM MT, point 4; research/round7/compose/look/codex_armoury/RULES.md l.119, "the words ... and the
+ * pill's padding"; with the manager): such a pill takes its word's width and its padding as composed.
+ */
+export const pillHold = (el: LayoutElement): Hold | null => (el.name === MATERIAL ? 'left' : HEAD.test(el.name) ? 'middle' : null);
+
 /** The Text size and the window a file was composed for: what the measure of an entry's own words needs. */
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 
 /**
  * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
  * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
- * 2026, 3:39 AM MT, point 4); without it the boxes stay as composed.
+ * 2026, 3:39 AM MT, point 4), and a pill takes its word's width (`pillHold`); without it the boxes stay as
+ * composed. Returns the pills that changed, for the test that holds them by name.
  */
-export function show(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
+export function show(elements: LayoutElement[], view: ArmouryView, room?: Room): Picked[] {
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
+  const pads = room === undefined ? undefined : pillPads(elements, room, pillHold);
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
   const sample = chosenIn(elements);
@@ -230,7 +243,9 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
   }
   if (chosen !== null && sample !== null && chosen !== sample) retarget(elements, sample, chosen);
   showDetail(elements, view, chosen);
-  if (room !== undefined) growOwnWords(elements, room, isOwn, composed);
+  if (room === undefined) return [];
+  growOwnWords(elements, room, isOwn, composed);
+  return fitPills(elements, room, pillHold, pads!);
 }
 
 const HEAD_KEY = { evolve: 'menu.codex.section_evolved', fuse: 'menu.codex.section_fusions' } as const;
@@ -362,7 +377,7 @@ export const bind: Binder = (elements, ctx) => {
   const sample = chosenIn(elements);
   const given = viewIn<ArmouryView>(ctx);
   const chosen = given?.chosen ?? sample;
-  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) return show(elements, given, ctx.file);
+  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) { show(elements, given, ctx.file); return; }
   const view = shownView();
   if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
 };

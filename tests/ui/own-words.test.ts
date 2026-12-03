@@ -1,9 +1,9 @@
 // The height a box of an entry's own words needs, and the room a pane opens for it (src/ui/own-words.ts).
 // Every expectation is read from the carried files, the data, or the fit test's own measure.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { each, named } from '../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, saidBy } from '../../src/ui/own-words';
+import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, saidBy, widths, widthsOwed } from '../../src/ui/own-words';
 import { sizeAt } from '../../src/ui/text-size';
 import * as armoury from '../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../src/ui/binders/codex_bestiary';
@@ -11,10 +11,32 @@ import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
 import { FAMILIES, WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
 
+// The table of widths is its own chunk of the game: it is here before anything is measured.
+await widths();
+
 const CODEX = ['codex_armoury', 'codex_bestiary', 'codex_achievements'];
 const [Y, W, H] = [1, 2, 3] as const;
 const texts = (file: LayoutFile): LayoutElement[] => [...each(file.elements)].filter((el) => el.box !== undefined && el.size !== undefined && saidBy(el) !== '');
 const bottom = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;
+
+describe('the table of widths, its own chunk of the game', () => {
+  it('is asked for at the first measure: until it has come nothing is measured and the table is owed; then it measures and nothing is owed', async () => {
+    vi.resetModules();
+    const fresh = await import('../../src/ui/own-words');
+    const { file } = everyFile(CODEX[0]!)[0]!;
+    const el = texts(file).find((t) => needOf(t, file) !== null)!;
+    expect(fresh.widthsOwed()).toBeNull();
+    expect(fresh.needOf(el, file)).toBeNull();
+    expect(fresh.wordWidth(el, file)).toBeNull();
+    expect(fresh.pillPads(file.elements, file, () => 'left').size).toBe(0);
+    const owed = fresh.widthsOwed();
+    expect(owed).not.toBeNull();
+    await owed;
+    expect(fresh.widthsOwed()).toBeNull();
+    expect(fresh.needOf(el, file)).toEqual(needOf(el, file));
+    expect(widthsOwed()).toBeNull();
+  });
+});
 
 describe('the measure of own words', () => {
   it('counts the lines of every word of the Codex as the fit test wraps them', () => {

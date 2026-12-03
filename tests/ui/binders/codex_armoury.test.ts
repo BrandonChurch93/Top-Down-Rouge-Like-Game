@@ -6,7 +6,8 @@ import { count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { fusions, levels, weapons } from '../../../src/data/index';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
-import { SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
+import { SHAPES, armouryMoment, entries, materialKey, recipesOf, sectionOf, wordsKey, bind, chosenIn, evolvedOf, foundAt, foundWeapons, isDark, isMet, nextToFind, pillHold, relicOf, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_armoury';
+import { widths, wordWidth } from '../../../src/ui/own-words';
 import type { ArmouryView } from '../../../src/ui/binders/codex_armoury';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -17,6 +18,9 @@ import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFau
 import { BACK, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+
+// The table of widths is its own chunk of the game: it is here before anything is measured.
+await widths();
 
 const SCREEN = 'codex_armoury';
 /** The entries the lists composed a detail for, each with its moment: read from the files. */
@@ -176,6 +180,12 @@ describe('the binder of the Armoury', () => {
 });
 
 describe('every entry of the Armoury on the composed detail of its shape (the lead\'s ruling of Dec 3, 1:37 AM MT)', () => {
+  /** The padding of every pill as composed: by its moment, its window, its Text size and its place. */
+  const PADS = new Map<string, number>();
+  for (const { moment, file } of files) for (const el of each(file.elements)) {
+    if (pillHold(el) === null || el.box === undefined) continue;
+    PADS.set([moment, file.shape, file.text_scale, el.box[0]!, el.box[2]!].join(' | '), el.box[2]! - wordWidth(el, file)!);
+  }
   /** An account that has met every entry and bought nothing. */
   const whole = (chosen: string): ArmouryView => ({ wallet: shownView().wallet, revealed: foundWeapons(), made: entries().filter((id) => sectionOf(id) === 'evolved' || sectionOf(id) === 'fusion'), bought: [], chosen });
   const detailOf = (elements: LayoutElement[]): LayoutElement[] => [...each([named(elements, 'detail')!])].filter((el) => el.hidden !== true);
@@ -248,20 +258,53 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
     expect(() => show(structuredClone(file.elements), { ...whole(dark), made: [] })).toThrow();
   });
 
-  it('OWED: the entries whose words do not fit the composed boxes, by name, at each Text size', () => {
+  it('PICKED: every word of every entry fits its detail; the pills whose word the composed pill did not hold, by name, at each Text size', () => {
     const misses = new Set<string>();
+    const picked = new Set<string>();
+    const faults: string[] = [];
+    const [X, Y, W, H] = [0, 1, 2, 3] as const;
+    const meet = (p: number[], q: number[]): boolean => p[X]! < q[X]! + q[W]! && q[X]! < p[X]! + p[W]! && p[Y]! < q[Y]! + q[H]! && q[Y]! < p[Y]! + p[H]!;
     for (const id of entries()) {
       for (const file of filesOf(armouryMoment(id)!)) {
         const elements = structuredClone(file.elements);
-        show(elements, whole(id), file);
+        const changed = show(elements, whole(id), file);
+        const place = (el: LayoutElement): string => `${id} | ${el.name.replace(/ [a-z_]+ (line|head)/, ' $1')} | ${file.shape} | ${file.text_scale}`;
         for (const el of detailOf(elements)) {
           if (el.text_key === undefined && el.name_id === undefined) continue;
-          if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.replace(/ [a-z_]+ (line|head)/, ' $1')} | ${file.shape} | ${file.text_scale}`);
+          if (!judge(el, file, said(el)).fits) misses.add(place(el));
+        }
+        const pane = named(elements, 'detail')!;
+        const beside = (pane.children ?? []).filter((k) => k.hidden !== true && k.box !== undefined);
+        for (const { el, was } of changed) {
+          expect(pillHold(el), place(el)).not.toBeNull();
+          // The pill keeps the padding it was composed with: its width less its word's is what the file's own pill had, up to the half or the unit it stands on.
+          const [now, before] = [el.box![W]! - wordWidth(el, file)!, PADS.get([armouryMoment(id), file.shape, file.text_scale, was.box![X]!, was.box![W]!].join(' | '))];
+          expect(before, place(el)).toBeDefined();
+          if (now < before! - 1e-6 || now >= before! + 1) faults.push(`${place(el)}: the pill's padding is ${now}, composed ${before}`);
+          // It keeps its point, stays in the pane, and comes upon nothing it did not stand on as composed.
+          const kept = pillHold(el) === 'left' ? [el.box![X]!, was.box![X]!] : [el.box![X]! + el.box![W]! / 2, was.box![X]! + was.box![W]! / 2];
+          if (Math.abs(kept[0]! - kept[1]!) > 1e-6 || el.box![Y] !== was.box![Y] || el.box![H] !== was.box![H]) faults.push(`${place(el)}: the pill left its point`);
+          if (el.box![X]! < 0 || el.box![X]! + el.box![W]! > pane.box![W]!) faults.push(`${place(el)}: the pill leaves the pane`);
+          for (const k of beside) if (k !== el && meet(k.box!, el.box!) && !meet(k.box!, was.box!)) faults.push(`${place(el)}: the pill comes upon ${k.name}`);
+          if (!judge(was, file, said(el)).fits) picked.add(place(el));
         }
       }
     }
-    console.log(['armoury OWED: entries shown on a composed detail of their shape whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
-    expect([...misses].sort()).toEqual([...(owed.codex_armoury as string[])].sort());
+    console.log(['armoury PICKED: pills that took their word\'s width where the composed pill did not hold it: ' + picked.size, ...[...picked].sort()].join('\n'));
+    expect(faults).toEqual([]);
+    expect([...misses].sort()).toEqual([]);
+    expect([...picked].sort()).toEqual([...(owed.codex_armoury_picked as string[])].sort());
+  });
+
+  it('a pill that shows the word it was composed with stays as composed', () => {
+    for (const { file } of files) {
+      const sample = chosenIn(file.elements);
+      if (sample === null) continue;
+      const elements = structuredClone(file.elements);
+      let changed: unknown[] = [];
+      try { changed = show(elements, viewIn(file.elements), file); } catch { continue; }
+      expect(changed, `${sample} ${file.shape} ${file.text_scale}`).toEqual([]);
+    }
   });
 });
 
