@@ -101,7 +101,7 @@ describe('the Breaker Charge\'s run', () => {
 });
 
 describe('the states of its own', () => {
-  const stun = ticksOf(b.wallStunS), open = ticksOf(b.wrongFoot.openS), quick = ticksOf(settingNumber('boss_flinch_s'));
+  const stun = ticksOf(b.wallStunS), open = ticksOf(settingNumber('ogre.wrongfoot_open_s')), quick = ticksOf(settingNumber('boss_flinch_s'));
 
   it('plays the Wall Stun\'s keys evenly over the stun, to the tick it ends', () => {
     const c = clips.own!.wallStun!;
