@@ -1,0 +1,115 @@
+start 05:23:19 PM MT, Wed Dec 02 2026; git 2.53.0
+RESULT setup: clone config:
+  | [core]
+  | 	repositoryformatversion = 1
+  | 	filemode = true
+  | 	bare = false
+  | 	logallrefupdates = true
+  | [remote "origin"]
+  | 	url = file:///dev/shm/pab88/d/origin.git
+  | 	fetch = +refs/heads/*:refs/remotes/origin/*
+  | [branch "main"]
+  | 	remote = origin
+  | 	merge = refs/heads/main
+  | [remote "nolazy"]
+  | 	url = /dev/null/no-lazy-fetch
+  | 	fetch = +refs/heads/*:refs/remotes/nolazy/*
+  | 	promisor = true
+  | 	partialclonefilter = blob:none
+  | [extensions]
+  | 	partialclone = nolazy
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+RESULT setup: blobs held by the clone: 0; index entries 9; status lines 0
+STOP: 1 working files differ from HEAD and would be overwritten, e.g. ['research/round7/a.txt']
+STOP: origin/main has 1 commits we do not and the plumbing fast-forward stopped
+RESULT edited: gitland8 exit 5; working tree same yes; index same yes; HEAD same yes
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+RESULT fetch: origin/main now dedd66d (second writer dedd66d); blobs held after the fetch 0; config byte-equal yes (2b53e0fcbc33237f7c800dafb5f3ab8a9e840a35ce68ed3b4939e260be3ed9e8)
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+incoming: 1 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 100000000 B, free on / 1345130496 B
+   M  plain/x.txt
+   D  plain/y.txt
+   A  plain/z.txt
+   A SKIP references/approved/q.png
+   M SKIP research/round7/a.txt
+   D  research/round7/b.txt
+   A SKIP research/round7/new.txt
+   M SKIP research/round7/stale.txt
+   M  top.md
+   A  top2.md
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+RESULT dry: exit 0; working tree same yes; index same yes; blobs held before 0 after 0; HEAD ccb5677
+incoming: 1 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 1000000000000000 B, free on / 1345097728 B
+STOP (working tree partly written: 0 file(s), 0 B; index and HEAD untouched; a rerun finishes): free on / 1345093632 B less 5 B is under the floor 1000000000000000 B, at plain/x.txt
+RESULT floor: exit 1; working tree same yes; HEAD ccb5677
+incoming: 1 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 5 B held in the store, 3 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 100000000 B, free on / 1345056768 B
+STOP (working tree partly written, index and HEAD untouched): blob 4911b0cace4bde2bcfe6f16b815eeedfec4c4e04 of plain/z.txt cannot be read: fatal: '/dev/shm/pab88/d/nowhere.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fatal: could not fetch 4911b0cace4bde2bcfe6f16b815eeedfec4c4e04 from promisor remote
+
+RESULT midway: exit 1; plain/x.txt now 'x v2'; plain/z.txt exists no; stale.txt exists yes; HEAD ccb5677
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+incoming: 1 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 5 B held in the store, 3 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 1 working file(s) (5 B); floor 100000000 B, free on / 1344995328 B
+written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded ccb5677 -> dedd66d; blobs fetched one by one: 3; index differs from HEAD outside root's folders on 0 path(s)
+NOTE: origin moved. Run mkspec6.py and assign6.py if references/ROUND6-ENTRIES.json changed.
+committed 5369588 Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: test
+changes:       1 A 
+To file:///dev/shm/pab88/d/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab88/d/origin.git'
+RESULT run1: gitland8 exit 1; HEAD 5369588 parent dedd66d (second writer 1 was dedd66d); origin main now 2ebcdc5
+warning: This repository uses promisor remotes. Some objects may not be loaded.
+RESULT ff: blobs held before 1 after 5; working files: plain/x.txt 'x v2', plain/z.txt 'z v1', plain/y.txt exists no, top.md 'top v2', top2.md 'top2 v1'
+RESULT skip: research/round7 files on disk: keep.txt ; references/approved on disk: p.png 
+RESULT skip marks (ls-files -v, S = skip-worktree):
+  | H references/approved/p.png
+  | S references/approved/q.png
+  | S research/round7/a.txt
+  | H research/round7/keep.txt
+  | S research/round7/new.txt
+  | S research/round7/stale.txt
+RESULT status: 0 lines: 
+RESULT tree: commit HEAD vs second writer 1 (the origin head it was built on), ls-tree -r diff:
+  | 4a5
+  | > 100644 blob 0b577e689f8730d920d3df0d51bcc87dd7f17c46	references/drafts/round-7/kit/records/mine1.txt
+HEAD is ahead by 1 commit(s) that touch only root's folders (1 path(s)), behind by 1: moving HEAD back to the merge base dedd66d, index and working files kept
+incoming: 1 commit(s), 1 path(s): A 1
+to write: 1 file(s), 0 B held in the store, 1 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 0 file(s), 0 B held, 0 not held; skipped working files to remove: 0 (0 B)
+to delete: 0 path(s), 0 working file(s) (0 B); floor 100000000 B, free on / 1344811008 B
+written 1 file(s) 11 B; skipped 0 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 0
+fast-forwarded dedd66d -> 2ebcdc5; blobs fetched one by one: 1; index differs from HEAD outside root's folders on 0 path(s)
+NOTE: origin moved. Run mkspec6.py and assign6.py if references/ROUND6-ENTRIES.json changed.
+committed 496871f Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: test
+changes:       1 A 
+pushed: 496871f; behind 0 ahead 0; free 156000256 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/496871f
+RESULT run2: gitland8 exit 0; HEAD 496871f; origin main 496871f
+RESULT tree2: landed HEAD 496871f (parent 2ebcdc5) vs origin head before run2 2ebcdc5, ls-tree -r diff:
+  | 5a6
+  | > 100644 blob 0b577e689f8730d920d3df0d51bcc87dd7f17c46	references/drafts/round-7/kit/records/mine1.txt
+RESULT forced: origin has receive.denyNonFastForwards=true; main history: 496871f Land: test;2ebcdc5 second writer 2;dedd66d second writer 1;ccb5677 base;
+nothing new to commit (ahead of origin by 0)
+pushed: 496871f; behind 0 ahead 0; free 155992064 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/496871f
+RESULT level: gitland8 exit 0; HEAD 496871f; origin main 496871f; status lines 0
+level with origin/main
+RESULT level-ff: gitff7 exit 0
+RESULT config at end byte-equal to start: yes
+end 05:23:29 PM MT

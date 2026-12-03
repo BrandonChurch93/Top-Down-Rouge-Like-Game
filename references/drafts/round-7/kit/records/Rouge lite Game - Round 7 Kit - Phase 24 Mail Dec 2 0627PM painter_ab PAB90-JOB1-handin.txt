@@ -1,0 +1,32 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:27 PM MST" (the reminder that came with it); saved by root, clock read 6:28:14 PM MT, Wed Dec 2 2026]
+PAB90 JOB 1, gitland10.sh. Mailed 6:28 PM MT, Wed Dec 2. The test ran 6:26:52 to 6:27:21 PM MT on made-up repos under /dev/shm/pab90/. No real remote was used and game/ was not entered.
+
+The change from gitland9, all of it:
+- The header and usage lines.
+- made=0 before the commit, and made=1 after its update-ref.
+- After the add block, this guard: if [ "$made" = 0 ] &amp;&amp; [ "$(git rev-list --count origin/main..HEAD)" = 0 ], print "nothing to land …" and exit 0. That means no merge, no landcheck, no push.
+
+MEASURED (TEST-GITLAND10.md):
+- a. Nothing staged, and a writer pushed during the fast-forward. gitland10 exited 0, "nothing to land". Origin's head is the writer's, merge commits are 0 in the clone and 0 in origin, and no landcheck ran. gitland9 on the same case pushed a merge whose tree equals origin's, the edge you found.
+- b. Nothing staged and nothing new. Exit 0. The working tree, index, HEAD and origin are unchanged, object files went 4 to 4, and no merge message file was written.
+- c. The normal landing, origin moving twice: exit 0 after 2 merges. Your first commit is HEAD^1^1, root is the first parent, landcheck passed 3 times, and origin equals HEAD. Origin's tree is the writer's tree plus mine1.txt alone. Status gives 0 lines.
+- d. Run 1 was refused at every push (exit 12). The writer then moved origin. Run 2 reported "ahead by 1 and behind by 1" and nothing new staged, made 1 merge with HEAD^1 = your commit, landcheck passed, origin equals HEAD, exit 0. My slip: the log line "ahead by 0 before run 2" was computed after run 2. The NOTE line gives the true figure, ahead by 1.
+- e. DRYRUN=1 output equals gitland9's, tool name aside, both plain and with ONLY= (counts 2 ?? and 1 ??). Nothing was written and blobs went 0 to 0. A real ONLY= run landed its file alone with 0 merges.
+
+What else I would change, left unchanged: gitland9's two floors read df "." while gitff8 reads free space on /. I would make both read /.
+
+Files in r6/marks/out/pab90/ (bytes, SHA-256):
+- gitland10.sh: 11,196 B, c86edf07f2249fd5d7f329c5c3e709d26523aec4a05ea3bd6d18f996a433b439
+- test90.sh: 6,828 B, 64f063a4aac401f85e05cb109d04958420467fa77f920eff00ea1164637b2db1
+- TEST-GITLAND10.log: 6,606 B, 241438ae502df8507a0817925820214d25460f6cda140fdba055116b8da19822
+- TEST-GITLAND10.md: 3,112 B, d60f9e4170d95fa510f626a90c04e97086636271f066c73771dcb7c2343e8167
+- SHA256SUMS-J1: 324 B, fec61b2a942b82ab412b09b59e093057a173f60da651f7bf28696ed3f0356de3
+
+Free bytes, start / end:
+- /: 1,317,421,056 / 1,315,188,736 B
+- /dev/shm: 133,337,088 / 128,290,816 B
+
+JOB 2 follows.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments; the characters &amp;&amp; in the guard line are as the mail reached root]

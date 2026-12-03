@@ -3,7 +3,7 @@
 // a boss's ring reads in its warning (the band alone, at a third of its strength, no wall) and locked (the
 // band whole, with the wall). Every expected number is read from the data or from the plan's own values.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import planValues from '../../../src/scenes/test/plan-values.json';
 import { FLAG, blankItem, hazardLook, lineFloorPt, numberFloorPt, pickupSize } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
@@ -78,7 +78,7 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
           const marks: [string, DrawItem, (p: Part) => boolean][] = [
             ['a hit circle', item('hazard', { look: hazardLook('circle', 'Hit'), form: 'tell', t: 0.5, size: r }), (p) => p.sx === r && p.shape !== 'discBig' && p.shape !== 'disc'],
             ['a warning circle', item('warning', { look: 'circle', form: 'tell', t: 0.5, size: r }), (p) => p.sx === r && p.shape !== 'discBig' && p.shape !== 'disc'],
-            ['a locked wall', item('arena', { flags: FLAG.set, size: r }), (p) => p.sx === r],
+            ['a locked wall', item('arena', { flags: FLAG.set, form: 'fight', t: 1, size: r }), (p) => p.sx === r],
           ];
           for (const [what, it0, isLine] of marks) {
             const lines = partsOf(it0, point).filter(isLine);
@@ -116,27 +116,36 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
     }
   });
 
-  it('draws a boss\'s ring in its warning as the band alone at a third of its strength, and locked as the band whole with the wall', () => {
+  it('draws a boss\'s ring in its warning as the band alone at the plan\'s share of its strength, locked as the band whole with the wall rising, and dead as the band fading', () => {
     const r = settingNumber('boss_arena_radius_L');
+    const band = proseNumber('boss_arena_band_L');
+    const share = proseNumber('boss_arena_warning_band_strength_share');
     for (const n of NAMES) {
       const w = WINDOWS[n]!;
       const point = pointL(w, largestZoom(w));
       const warning = partsOf(item('arena', { size: r, form: 'warning' }), point);
-      const locked = partsOf(item('arena', { size: r, form: 'fight', flags: FLAG.set }), point);
       expect(warning.length, 'the warning draws the band and nothing else').toBe(1);
-      const band = warning[0]!;
-      expect(band.shape).toBe('annulus');
-      expect(band.sx).toBeGreaterThan(r);
-      expect(band.sx * band.p0, 'the band lies outside the ring: no wall inside it').toBeLessThanOrEqual(r);
-      expect(band.sx * band.p0).toBeGreaterThan(r - lineFloorPt() * point);
-      const whole = locked.find((p) => p.shape === 'annulus' && p.sx === band.sx)!;
-      expect(whole, 'the locked ring has the same band').toBeDefined();
-      expect(band.alpha).toBeCloseTo(whole.alpha / 3, 12);
-      expect(whole.alpha).toBe(ALPHA.arenaBand);
-      expect(locked.filter((p) => p.sx === r).length, 'the locked ring has its wall').toBe(1);
-      expect(warning.filter((p) => p.sx === r).length, 'the warning has no wall').toBe(0);
-      // The band is wide enough to read: several times the least border.
-      expect(band.sx - r).toBeGreaterThanOrEqual(lineFloorPt() * point * RATIO.arenaBand - 1e-9);
+      const faint = warning[0]!;
+      expect(faint.shape).toBe('annulus');
+      expect(faint.sx).toBeCloseTo(r + band, 12);
+      expect(faint.sx * faint.p0, 'the band lies outside the ring').toBeLessThanOrEqual(r);
+      expect(faint.sx * faint.p0).toBeGreaterThan(r - lineFloorPt() * point);
+      expect(faint.alpha).toBeCloseTo(ALPHA.arenaBand * share, 12);
+      // Locked: the band whole; the wall's line from nothing to its whole strength as it rises.
+      for (const t of [0, 0.5, 1]) {
+        const locked = partsOf(item('arena', { size: r, form: 'fight', flags: FLAG.set, t }), point);
+        expect(locked.find((p) => p.shape === 'annulus' && p.sx === faint.sx)!.alpha).toBe(ALPHA.arenaBand);
+        const wall = locked.filter((p) => p.sx === r);
+        expect(wall.length, 'the locked ring has its wall').toBe(1);
+        expect(wall[0]!.alpha).toBeCloseTo(ALPHA.arena * t, 12);
+      }
+      // Dead: no wall, the band from whole to nothing.
+      for (const t of [0, 0.5, 1]) {
+        const dead = partsOf(item('arena', { size: r, form: 'dead', flags: FLAG.set, t }), point);
+        expect(dead.length).toBe(1);
+        expect(dead[0]!.sx).toBe(faint.sx);
+        expect(dead[0]!.alpha).toBeCloseTo(ALPHA.arenaBand * (1 - t), 12);
+      }
     }
   });
 
@@ -148,8 +157,7 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
       dev.state.view.w = w.visibleWidthL * zoom;
       dev.state.view.h = w.visibleHeightL * zoom;
       const view = new viewModule.LevelView();
-      view.resize(w.widthPx, w.heightPx);
-      view.setPointScale(w.deviceScale);
+      view.resize(w.widthPx, w.heightPx, w.deviceScale);
       view.tick(dev.state, dev.events);
       view.draw(dev.state, 1);
       const k = Math.max(w.widthPx / dev.state.view.w, w.heightPx / dev.state.view.h);
@@ -158,6 +166,16 @@ describe('the floors of the screen at the camera\'s largest zoom', () => {
       expect(Math.abs(k * zoom - w.pxPerL)).toBeLessThan(0.1);
       view.destroy();
     }
-    expect(() => new viewModule.LevelView().setPointScale(0)).toThrow(/point/);
+    // Absent, a point is one pixel (src/contracts/level-scene.ts, resize); a point of no pixels is refused.
+    const w = WINDOWS[NAMES[0]!]!;
+    const dev = demoScene(w.widthPx / w.heightPx);
+    const view = new viewModule.LevelView();
+    view.resize(w.widthPx, w.heightPx, w.deviceScale + 1);
+    view.resize(w.widthPx, w.heightPx);
+    view.tick(dev.state, dev.events);
+    view.draw(dev.state, 1);
+    expect(view.pointL() * Math.max(w.widthPx / dev.state.view.w, w.heightPx / dev.state.view.h)).toBeCloseTo(1, 12);
+    expect(() => view.resize(w.widthPx, w.heightPx, 0)).toThrow(/point/);
+    view.destroy();
   });
 });

@@ -9,11 +9,11 @@
 import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
   pickupLook, pickupSize, propLook, riderRadius, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
+import { EFFECT_CAP, LIFE_S, RATIO, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -49,6 +49,9 @@ interface Effect {
   flags: number;
   /** True when it rides with the rider (a ring round him) and not at a place on the ground. */
   follow: boolean;
+  /** A number's body: the enemy's id (-1 for a mark of no body), and how far over it the number starts, in L. */
+  owner: number;
+  lift: number;
 }
 
 /** The centre of the picture, in L. */
@@ -73,6 +76,12 @@ export class SceneModel {
   private riderFlashUntil = 0;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
+
+  /** The last locked ring of a boss seen, and the tick its boss died (-1 while it lives): the band's fade. */
+  private ringSeen: { id: number; x: number; y: number; r: number } | null = null;
+  private ringDiedAt = -1;
+  private readonly wallRises = ticksOf(arenaWallRisesS());
+  private readonly bandFades = ticksOf(arenaBandFadesS());
 
   private readonly pool: DrawItem[] = [];
   private used = 0;
@@ -99,6 +108,8 @@ export class SceneModel {
     this.flashUntil.clear();
     this.riderFlashUntil = 0;
     this.hazardSeen.clear();
+    this.ringSeen = null;
+    this.ringDiedAt = -1;
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -107,7 +118,17 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    // The ring of the fight under way, where it locked: remembered for the band's fade after the boss's death.
+    const fight = state.boss;
+    if (fight && fight.ring && fight.ring.locked && fight.stage === 'fight') {
+      this.ringSeen = { id: fight.fight, x: fight.ring.x, y: fight.ring.y, r: fight.ring.r };
+      this.ringDiedAt = -1;
+    }
     for (const e of events) this.onEvent(state, e);
+    if (this.ringSeen && this.ringDiedAt >= 0 && now - this.ringDiedAt >= this.bandFades) {
+      this.ringSeen = null;
+      this.ringDiedAt = -1;
+    }
 
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
@@ -129,11 +150,12 @@ export class SceneModel {
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-        if (this.numbered(state, e.id, slot, e.crit)) {
-          this.add('number', '', e.tick, this.life.number, e.pos.x, e.pos.y, 0, 0, this.loose, Math.max(1, Math.round(e.amount)), e.crit ? FLAG.crit : 0, false);
-        }
+        if (this.numbered(state, e.id, slot, e.crit)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit);
         break;
       }
+      case 'bossKilled':
+        if (this.ringSeen && this.ringSeen.id === e.fight) this.ringDiedAt = e.tick;
+        break;
       case 'enemyKilled': {
         const body = enemyById(state, e.id);
         this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
@@ -178,6 +200,32 @@ export class SceneModel {
     return body !== undefined && (body.form === 'boss' || body.form === 'giant');
   }
 
+  /**
+   * A hit's number. One body wears one figure at a time. PICK (game-plan/BALANCE-feel.md l.153 to l.161 gives
+   * the floors of the screen and says nothing of several numbers on one body; game-plan/GAME-PLAN-settings.md
+   * l.38 says which hits get a number and not where they stand): a hit on a body whose figure still shows is
+   * added to that figure, which starts its rise over again at the new hit's place; a crit among them keeps
+   * the figure a crit's. So the figure over a body is the damage of the blows since it last stood bare. Over a
+   * body with a health bar the figure starts clear of the bar's top.
+   */
+  private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean): void {
+    const body = enemyById(state, enemyId);
+    const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? healthBarTop(body.form === 'namedElite', body.radius) : 0;
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
+      fx.value += amount;
+      fx.born = tick;
+      fx.x = x;
+      fx.y = y;
+      fx.lift = lift;
+      if (crit) fx.flags |= FLAG.crit;
+      return;
+    }
+    const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, crit ? FLAG.crit : 0, false);
+    fx.owner = enemyId;
+    fx.lift = lift;
+  }
+
   private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean): void {
     this.add('ring', look, tick, this.life.ring, x, y, 0, 0, size, 0, 0, follow);
   }
@@ -185,10 +233,12 @@ export class SceneModel {
   private add(
     kind: EffectKind, look: string, born: number, life: number, x: number, y: number, x2: number, y2: number,
     size: number, value: number, flags: number, follow: boolean,
-  ): void {
-    // At the cap the oldest gives way: the list is in the order the marks began.
+  ): Effect {
+    // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    this.effects.push({ kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow });
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, lift: 0 };
+    this.effects.push(fx);
+    return fx;
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -240,11 +290,22 @@ export class SceneModel {
       this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
     }
 
+    // A boss's ring. In the warning: faint, with the knight. Locked: the wall rises from the tick the warning
+    // ended (PICK, game-plan/ENEMIES-bosses.md l.83, "rises in 0.5 s at the end of the warning": the rise
+    // begins at the lock, when the ring has its place, and not before it). The boss dead: the band alone,
+    // fading, at the place the scene last saw the ring locked.
     const fight = state.boss;
-    if (fight && fight.ring) {
+    if (this.ringSeen && this.ringDiedAt >= 0) {
+      const it = this.item('arena', this.ringSeen.id, this.ringSeen.x, this.ringSeen.y, this.ringSeen.r);
+      it.form = 'dead';
+      it.t = this.bandFades > 0 ? clamp01((now + a - this.ringDiedAt) / this.bandFades) : 1;
+    } else if (fight && fight.ring && fight.stage !== 'dead') {
       const it = this.item('arena', fight.fight, fight.ring.x, fight.ring.y, fight.ring.r);
       it.form = fight.stage;
-      if (fight.ring.locked) it.flags |= FLAG.set;
+      if (fight.ring.locked) {
+        it.flags |= FLAG.set;
+        it.t = this.wallRises > 0 ? clamp01((now + a - fight.warningUntil) / this.wallRises) : 1;
+      }
     }
 
     // Hazards under the bodies: every tell, and every strike that is no shot.
@@ -409,6 +470,7 @@ export class SceneModel {
     it.t = t;
     it.value = fx.value;
     it.flags = fx.flags;
+    it.size2 = fx.lift;
   }
 }
 
