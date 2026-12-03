@@ -6,6 +6,7 @@
 // later, to the nearest foe the bolt has not struck within the chain's range, for the chain's share of the
 // bolt's damage; with nowhere to go the jump returns to the bolt's target (LR78). Area scales the strike
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
+import { proseNumber } from '../../data/index';
 import type { Json, JsonObject, Tick } from '../contract/index';
 import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, send, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -35,9 +36,8 @@ function land(f: Fire, bolts: Bolt[], liveS: number): void {
   // PICK (BALANCE-build.md l.24, "they do not duplicate a ... child effect"): a bolt that Quiver added does
   // not chain.
   const chains = rowHas(f, 'chain_share');
-  // PICK (BALANCE-weapons.md l.102, l.135): the Bell's jump gap is written as 0.08 s in prose beside the
-  // one setting that holds that value, w_curse_jump_gap_s; that setting is read, no number is typed.
-  const gap = f.ctx.ticks(num('w_curse_jump_gap_s'));
+  // The Bell's jump gap (BALANCE-weapons.md l.102, l.135): the plan's own number, read by the data's view.
+  const gap = f.ctx.ticks(proseNumber('bell_chain_jump_gap_s'));
   for (let i = 0; i < count; i++) {
     const t = targets[i] ?? targets[0]!;
     const extra = i >= own;

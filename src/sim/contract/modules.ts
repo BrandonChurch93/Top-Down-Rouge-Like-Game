@@ -246,6 +246,16 @@ export interface EnemiesModule {
    * move, limited to legal space.
    */
   push?(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void;
+  /**
+   * After revision 1 (the lead's word of Dec 2, 2026, 8:01 PM MT): the share of a push this body takes on this
+   * tick for its class and its pose, by the push rules of BALANCE-build.md l.102 to l.112 (the whole push on an
+   * ordinary body, none on a giant or a boss). Reads only; moves nothing. The weapons' frame asks it for a
+   * weapon's own push in place of elite_push_root_share, so that the table is read in one place, the enemies'.
+   * PICK (BALANCE-build.md l.102): optional as every call added after the first contract, with ctx as every
+   * call of a module has it, and the stub holds none (a share is a number of the game: no stub invents one);
+   * a caller that finds none keeps its own reading.
+   */
+  pushShare?(state: State, ctx: Ctx, enemy: Enemy): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
