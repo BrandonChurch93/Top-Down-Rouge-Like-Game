@@ -1,7 +1,7 @@
 // The Achievements' binder: the nine tasks with their targets of the data, how far each has got, the done
 // mark and the count of the granted. Every expectation is read from the data, the fixture or the layout as carried.
 import { describe, expect, it } from 'vitest';
-import { NO_VALUE, count, named, share } from '../../../src/ui/bind';
+import { NO_VALUE, count, each, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
 import { achievementIds, achievementsMoment, bind, chosenIn, isDone, rewardOf, rowsOf, screens, show, shownView, targetOf } from '../../../src/ui/binders/codex_achievements';
@@ -147,6 +147,44 @@ describe('the binder of the Achievements', () => {
       }
       // A file composed with the panel locked holds no done badge: a chosen task done is refused there.
       if (granted.length === 0) expect(() => laid(c.file, { ...viewOfB, granted: [achievementIds()[0]!], chosen: achievementIds()[0]! })).toThrow();
+    }
+  });
+
+  it('with a sibling to hand the panel wears the other look whole: a chosen task done on a locked file takes the done moment\'s panel, a task not done on a done file the locked one\'s', () => {
+    const panelled = files.filter((f) => chosenIn(f.file.elements) !== null);
+    const [locked, done] = [panelled.filter((f) => doneIn(f.file.elements).length === 0), panelled.filter((f) => doneIn(f.file.elements).length > 0)];
+    expect(locked.length).toBeGreaterThan(0);
+    expect(done.length).toBeGreaterThan(0);
+    const boxes = (elements: Parameters<typeof show>[0], name: string): unknown => [...each([named(elements, name)!])].map((el) => [el.name.startsWith('chosen prize ') ? 'chosen prize' : el.name, el.box]);
+    const first = achievementIds()[0]!;
+    for (const c of locked) {
+      const twinOf = (moment: string): Parameters<typeof show>[0] => fileOf(SCREEN, moment, c.family, c.size).elements;
+      const twin = done.find((d) => d.family === c.family && d.size === c.size)!;
+      const elements = structuredClone(c.file.elements);
+      show(elements, { ...viewOfB, granted: [first], chosen: first }, twinOf);
+      expect(named(elements, 'chosen done')!.hidden).toBeUndefined();
+      expect(named(elements, 'chosen prize locked')).toBeNull();
+      for (const name of ['chosen task', 'chosen task words']) expect(boxes(elements, name)).toEqual(boxes(twin.file.elements, name));
+      expect(said(named(elements, 'chosen name')!)).toBe(nameOf(first));
+      expect(chosenIn(elements)).toBe(first);
+      // The sibling is never changed by the binder.
+      expect(twinOf(twin.moment)).toEqual(twin.file.elements);
+      // A sibling that has not come yet: no throw, the padlock hidden, and no badge until the screen is laid again.
+      const early = structuredClone(c.file.elements);
+      show(early, { ...viewOfB, granted: [first], chosen: first }, () => null);
+      expect(named(early, 'chosen prize locked')!.hidden).toBe(true);
+      expect(named(early, 'chosen done')).toBeNull();
+    }
+    for (const c of done) {
+      const twinOf = (moment: string): Parameters<typeof show>[0] => fileOf(SCREEN, moment, c.family, c.size).elements;
+      const twin = locked.find((d) => d.family === c.family && d.size === c.size && d.moment === plain)!;
+      const open = achievementIds().find((id) => !doneIn(c.file.elements).includes(id))!;
+      const elements = structuredClone(c.file.elements);
+      show(elements, { ...viewOfB, granted: doneIn(c.file.elements), chosen: open }, twinOf);
+      expect(named(elements, 'chosen done')).toBeNull();
+      expect(named(elements, 'chosen prize locked')!.hidden).toBeUndefined();
+      for (const name of ['chosen task', 'chosen task words']) expect(boxes(elements, name)).toEqual(boxes(twin.file.elements, name));
+      expect(said(named(elements, 'chosen reward')!)).toBe(nameOf(rewardOf(open)));
     }
   });
 

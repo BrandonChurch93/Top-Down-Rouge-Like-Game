@@ -87,6 +87,15 @@ try {
       return { screen: g.screen(), steps, cards: g.controls().filter((c) => c.id.startsWith('card:')).length, hash: g.stateHash(), standIns: g.standIns().screens.map((s) => s.id), world: g.world(), level: g.state().meta.start.level };
     });
     say(!hand.fault && hand.screen.id === 'level_up' && hand.cards > 0, `${name}: Title, Ride, a hand: ${JSON.stringify(hand).slice(0, 300)}`);
+    // The option Graphics quality changed in the live page: the scene is told each new word at the next drawing, and the first one again.
+    const told = await page.evaluate(async () => {
+      const g = window.game;
+      const first = g.world().quality;
+      const seen = [];
+      for (const word of [...g.graphicsQualities().filter((w) => w !== first), first]) { g.setGraphicsQuality(word); await g.draw(); seen.push([word, g.world().quality]); }
+      return { first, seen };
+    });
+    say(told.seen.length > 1 && told.seen.every(([asked, got]) => asked === got) && told.seen.at(-1)[1] === told.first, `${name}: the scene is told each change of the graphics quality: ${JSON.stringify(told)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0, `${name}: the painted world in the run: ${JSON.stringify(hand.world)}`);
     await still(page, `${name}--live--hand`);

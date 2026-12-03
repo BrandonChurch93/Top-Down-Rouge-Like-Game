@@ -20,6 +20,8 @@ export interface BindContext {
    * Absent where a test binds a file by hand and gives none.
    */
   sibling?(moment: string): LayoutFile | null;
+  /** The screen's own view, as its reducer left it (src/ui/road.ts): the tab, the pick, the page. Absent on a screen of the run, and where the road holds no view of the screen yet (the binder then shows the view of a fresh account). */
+  view?: unknown;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
