@@ -88,8 +88,10 @@ measured on two local scratches, never pushed:
   (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), not by hand: 16 lines fewer on scratch 1
   (B263 B264 B267 B268 B260 B316 B317 B333 B325 B326 B393 B394 B386 B388 B389 B404), one more on scratch 2
   (B314). The list then holds 124 lines (scratch 1).
-- NOT RUN: the whole `npm test`, the build, the page-checks. The whole run is owed on the trial tip + the
-  rev once t34 has landed (the lead's 3:40 PM order).
+- The whole `npm test` on scratch 1 (a3c27e1a, its one parent trial/t34 5e001e6f), niced (nice -n 15),
+  alone: exit 0; 707 files passed; 10,891 tests passed, 1 expected fail, 47 skipped, 13 todo, 0 failed
+  (plan-values check and `tsc --noEmit` are the first two steps of that command and passed).
+- NOT RUN: the whole run on scratch 2, the build, the page-checks (the rev touches no page).
 
 ### WAITS and not mine
 
