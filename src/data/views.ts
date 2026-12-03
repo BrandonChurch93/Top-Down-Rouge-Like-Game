@@ -536,7 +536,7 @@ export type LordFightName =
 /** The helpers a lord calls: the body (a Bestiary id), how many a call brings, the most alive at once and the plan's words for that cap, the card that calls them, the rest after a call, and the helper's own attack where the lord's line gives it. */
 export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
 /** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
-export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
+export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; reset: string | null; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
 /** A per-land factor of the plan's table (BALANCE.md), by the setting's own name. */
 export type LandMultName =
   | "boss_hit_land_mult"

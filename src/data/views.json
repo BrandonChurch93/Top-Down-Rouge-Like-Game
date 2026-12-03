@@ -5860,6 +5860,7 @@
             "V4"
           ]
         ],
+        "reset": "gate-side half",
         "signature": "V4"
       },
       "Pharaoh of Dust": {
@@ -5897,6 +5898,7 @@
             "D7"
           ]
         ],
+        "reset": null,
         "signature": "D7"
       },
       "The Ashen Monarch": {
@@ -5934,6 +5936,7 @@
             "A7"
           ]
         ],
+        "reset": null,
         "signature": "A7"
       },
       "The Dawn Archon": {
@@ -5972,6 +5975,7 @@
             "R6"
           ]
         ],
+        "reset": null,
         "signature": "R6"
       },
       "The Drowned Baron": {
@@ -6007,6 +6011,7 @@
             "B5"
           ]
         ],
+        "reset": null,
         "signature": "B5"
       },
       "The Gloaming Queen": {
@@ -6051,6 +6056,7 @@
             "G8"
           ]
         ],
+        "reset": null,
         "signature": "G8"
       },
       "The Horned Warden": {
@@ -6094,6 +6100,7 @@
             "W6"
           ]
         ],
+        "reset": null,
         "signature": "W6"
       },
       "The Winter Sovereign": {
@@ -6130,6 +6137,7 @@
             "F7"
           ]
         ],
+        "reset": null,
         "signature": "F7"
       }
     },

@@ -13841,6 +13841,7 @@
       "lords": 8,
       "mounts": 8,
       "phases": 24,
+      "resets": 1,
       "slots": 81,
       "withHelpers": 3,
       "withoutHelpers": 5
