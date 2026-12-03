@@ -23,7 +23,7 @@ import { firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeco
 import type { AnyShape, Bounds, Ctx, Solid, State, Tick, Vec } from '../contract/index';
 import { enemyCards } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
-import { shapeAway, shapeDepth, shapeTouchesRider } from './geometry';
+import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
@@ -100,8 +100,19 @@ const HAIR = Math.sqrt(Number.EPSILON);
  */
 const FIT_PASSES = 8;
 
-/** The cells of the probe are numbered from his own, this many to a side at most: a count of the code, far past any reach. */
-const SPAN = 1 << 20;
+/**
+ * The squares of the probe are numbered from his own, this many to a side at most: a count of the code, far
+ * past any reach (a square is one step of his mount; the probe ends at the latest hit). A ride past them is
+ * not followed. The count keeps a square's number a small whole number, which the lookup is quick with.
+ */
+const SPAN = 1 << 15;
+const HALF_SPAN = SPAN >> 1;
+
+/**
+ * The most squares the probe keeps in one table laid out for its whole reach (a count of the code: where
+ * the latest hit is so far off that its reach has more squares, they are kept by their numbers instead).
+ */
+const TABLE = 1 << 14;
 
 interface Patch extends Laid {
   share: number;
@@ -134,6 +145,12 @@ interface Ground {
   /** His speed with no body and no patch on him, in L a tick. */
   pace: number;
   at: Vec;
+  /** What lies near one pivot, of each kind: lists of the disk's fitting alone, filled anew at each pivot. */
+  /** For each damage shape, the ticks he rides from its deepest place to be clear of it, at his whole speed. */
+  lead: number[];
+  nearDamage: Laid[];
+  nearPatches: Patch[];
+  nearSolids: Solid[];
 }
 
 /**
@@ -154,8 +171,8 @@ export function diskDistances(ctx: Ctx): { fromDamage: number; fromSolid: number
  * so a boss's check and a lord's can ask it with their own lists and their own named distance.
  */
 export function diskCounts(at: Vec, damage: readonly AnyShape[], fromDamage: number, solids: readonly Solid[], patches: readonly AnyShape[], fromSolid: number): boolean {
-  for (const s of damage) if (shapeAway(s, at.x, at.y).d < fromDamage - HAIR) return false;
-  for (const s of patches) if (shapeAway(s, at.x, at.y).d < fromSolid - HAIR) return false;
+  for (const s of damage) if (shapeGap(s, at.x, at.y) < fromDamage - HAIR) return false;
+  for (const s of patches) if (shapeGap(s, at.x, at.y) < fromSolid - HAIR) return false;
   return placeFree(solids, at.x, at.y, 0, fromSolid - HAIR);
 }
 
@@ -204,6 +221,7 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   }
   const body = ctx.data.number('rider_body_radius_L');
   const pad = ctx.data.number('ClearancePad');
+  const hurt = ctx.data.number('rider_hurt_radius_L');
   const { fromDamage, fromSolid } = diskDistances(ctx);
   const pace = state.build.derived.mountSpeed * stepSeconds();
   const at = { x: state.rider.pos.x, y: state.rider.pos.y };
@@ -211,10 +229,12 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const known = field ? pace * ctx.ticks(probeStepS()) + body + pad + fromSolid + fromSolid : Infinity;
   return {
     damage, patches, bodies, body, pad, fromDamage, fromSolid, pace, at, known,
+    nearDamage: [], nearPatches: [], nearSolids: [],
+    lead: damage.map((s) => (hurt + pad + shapeDeepest(s.shape)) / pace),
     solids: solidsAbout(state, ctx, at, known),
     bounds: state.field.bounds,
     ring: ringOf(state),
-    hurt: ctx.data.number('rider_hurt_radius_L'),
+    hurt,
   };
 }
 
@@ -248,7 +268,7 @@ function strideAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick): number
   let slow = 1;
   for (const p of g.patches) {
     if (p.share >= slow || p.from > tick || p.to <= tick) continue;
-    if (!(shapeAway(p.shape, x, y).d > HAIR)) slow = p.share;
+    if (!(shapeGap(p.shape, x, y) > HAIR)) slow = p.share;
   }
   share *= slow;
   return g.pace * share;
@@ -276,6 +296,25 @@ function stays(g: Ground, x: number, y: number, a: Tick, b: Tick, spot: Vec): bo
 }
 
 /**
+ * True where some solid lies near enough to a travel to be met by it: a circle about the solid's whole
+ * shape, against a circle about the whole travel of his body with its pad. Where it is false no solid can
+ * be met, and the sweep is not asked; it changes no answer.
+ */
+function solidNear(g: Ground, px: number, py: number, qx: number, qy: number): boolean {
+  const mx = (px + qx) / (1 + 1);
+  const my = (py + qy) / (1 + 1);
+  const about = hypot(qx - px, qy - py) / (1 + 1) + g.body + g.pad;
+  for (const s of g.solids) {
+    const shape = s.shape;
+    const reach = about + shape.r + (shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0);
+    const dx = shape.x - mx;
+    const dy = shape.y - my;
+    if (dx * dx + dy * dy <= reach * reach) return true;
+  }
+  return false;
+}
+
+/**
  * True where the travel from one free point to the next is free ("checking swept travel against solids and
  * hazard start/end times"): his body with its pad, swept the whole way, meets no solid and ends inside the
  * walls; his hurt circle with its pad meets no shape that hurts within the step. The hurt circle is read at
@@ -290,7 +329,7 @@ function stays(g: Ground, x: number, y: number, a: Tick, b: Tick, spot: Vec): bo
  */
 function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tick, b: Tick, leaning: boolean, first: boolean, spot: Vec): boolean {
   if (!inWalls(g, qx, qy)) return false;
-  if (firstHit(g.solids, px, py, qx, qy, leaning ? g.body - HAIR : g.body + g.pad - HAIR) !== null) return false;
+  if (solidNear(g, px, py, qx, qy) && firstHit(g.solids, px, py, qx, qy, leaning ? g.body - HAIR : g.body + g.pad - HAIR) !== null) return false;
   if (leaning && !placeFree(g.solids, qx, qy, g.body, g.pad - HAIR)) return false;
   const reach = g.hurt + g.pad;
   const parts = Math.max(1, Math.ceil(hypot(qx - px, qy - py) / reach));
@@ -310,7 +349,7 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
  * it is clear already. A floor: his way may be longer (a solid in it, a body on him), never shorter.
  */
 function rideClear(s: Laid, x: number, y: number, keep: number): number {
-  const away = shapeAway(s.shape, x, y).d;
+  const away = shapeGap(s.shape, x, y);
   return away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(s.shape, x, y);
 }
 
@@ -322,9 +361,14 @@ function rideClear(s: Laid, x: number, y: number, keep: number): number {
  * under a shape that he can never leave in time.
  */
 function lost(g: Ground, x: number, y: number, tick: Tick): boolean {
-  const keep = g.hurt + g.pad - HAIR;
-  for (const s of g.damage) {
-    if (!(s.from > tick) || !(s.to > s.from + 1)) continue;
+  // The lesser of the two widths that say so: within it of a shape he is hurt when it begins, and no disk
+  // counts at his pivot before.
+  const keep = Math.min(g.hurt + g.pad, g.fromDamage - g.fromSolid) - HAIR;
+  const damage = g.damage;
+  for (let i = 0; i < damage.length; i++) {
+    const s = damage[i]!;
+    // Not begun, and so near its start that a rider at its deepest could not be out of it in time.
+    if (!(s.from > tick) || !(tick + g.lead[i]! > s.from) || !(s.to > s.from + 1)) continue;
     const ride = rideClear(s, x, y, keep);
     if (ride > 0 && tick + ride / g.pace > s.from) return true;
   }
@@ -340,18 +384,30 @@ function lost(g: Ground, x: number, y: number, tick: Tick): boolean {
  * A pivot nearer to such a shape than the disk's two distances differ lies in no disk that counts, and is
  * not tried.
  */
-function diskAt(g: Ground, px: number, py: number, tick: Tick, spot: Vec): Vec | null {
-  spot.x = px;
-  spot.y = py;
+function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
+  // What can bear on a disk about this pivot: the things nearer to the pivot than the disk's half and their
+  // own distance together. A thing farther off is far enough from every middle the pivot can reach.
+  const span = g.fromSolid + HAIR + HAIR;
+  const nearDamage = g.nearDamage;
+  const nearPatches = g.nearPatches;
+  const nearSolids = g.nearSolids;
+  let damageNear = 0;
+  let patchesNear = 0;
+  let solidsNear = 0;
   for (const s of g.damage) {
-    if (s.to > tick && shapeTouchesRider(s.shape, spot, spot, g.fromDamage - g.fromSolid - HAIR)) return null;
+    if (!(s.to > tick)) continue;
+    const gap = shapeGap(s.shape, px, py);
+    if (!(gap > g.fromDamage - g.fromSolid - HAIR)) return null;
+    if (gap < g.fromDamage + span) nearDamage[damageNear++] = s;
   }
+  for (const s of g.patches) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  for (const s of g.solids) if (solidGap(s.shape, px, py) < g.fromSolid + span) nearSolids[solidsNear++] = s;
   let cx = px;
   let cy = py;
   for (let pass = 0; pass <= FIT_PASSES; pass++) {
     let put = false;
-    for (const s of g.damage) {
-      if (!(s.to > tick)) continue;
+    for (let j = 0; j < damageNear; j++) {
+      const s = nearDamage[j]!;
       const away = shapeAway(s.shape, cx, cy);
       const short = g.fromDamage - away.d;
       if (!(short > HAIR)) continue;
@@ -359,8 +415,8 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick, spot: Vec): Vec |
       cy += away.ny * short;
       put = true;
     }
-    for (const s of g.patches) {
-      if (!(s.to > tick)) continue;
+    for (let j = 0; j < patchesNear; j++) {
+      const s = nearPatches[j]!;
       const away = shapeAway(s.shape, cx, cy);
       const short = g.fromSolid - away.d;
       if (!(short > HAIR)) continue;
@@ -368,7 +424,8 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick, spot: Vec): Vec |
       cy += away.ny * short;
       put = true;
     }
-    for (const s of g.solids) {
+    for (let j = 0; j < solidsNear; j++) {
+      const s = nearSolids[j]!;
       if (!(g.fromSolid - solidGap(s.shape, cx, cy) > HAIR)) continue;
       const out = pushOut(s.shape, cx, cy, 0, g.fromSolid);
       cx = out.x;
@@ -438,7 +495,7 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   const spot: Vec = { x: 0, y: 0 };
   // Nothing is laid and nothing hurts: there is nothing to get out of, and he is where he is.
   if (g.damage.length === 0) return { place: g.at, at: now, still: true };
-  const here = diskAt(g, g.at.x, g.at.y, now, spot);
+  const here = diskAt(g, g.at.x, g.at.y, now);
   if (here !== null) return { place: here, at: now, still: true };
 
   let last = now;
@@ -461,9 +518,21 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   // The free points: their places, whether each still stands, and the square each holds.
   const xs: number[] = [g.at.x];
   const ys: number[] = [g.at.y];
-  const keys: number[] = [0];
   const stands: boolean[] = [true];
-  const held = new Map<number, number>([[0, 0]]);
+  // Which point holds a square. He rides no farther than a square a step, so his whole reach to the
+  // latest end is a table of squares about his own; a reach too wide for the table is kept by number.
+  const reach = Math.ceil((last - now) / stepTicks) + 1 + 1;
+  const side = reach + reach + 1;
+  const table = side * side <= TABLE ? new Int32Array(side * side) : null;
+  const byNumber = table === null ? new Map<number, number>() : null;
+  const middle = table === null ? HALF_SPAN : reach;
+  const span = table === null ? SPAN : side;
+  const keys: number[] = [middle * span + middle];
+  if (table !== null) table[keys[0]!] = 1;
+  else byNumber!.set(keys[0]!, 0);
+  const half = 1 / (1 + 1);
+  const ox = g.at.x;
+  const oy = g.at.y;
   let front: number[] = [0];
 
   for (let k = 0; ; k++) {
@@ -481,9 +550,12 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
       for (const way of compass) {
         const qx = px + way.x * stride;
         const qy = py + way.y * stride;
-        const key = Math.round((qx - g.at.x) / cell) * SPAN + Math.round((qy - g.at.y) / cell);
-        const holder = held.get(key);
-        if (holder !== undefined && holder < mine) continue;
+        const ix = Math.floor((qx - ox) / cell + half) + middle;
+        const iy = Math.floor((qy - oy) / cell + half) + middle;
+        if (!(ix >= 0 && ix < span && iy >= 0 && iy < span)) continue;
+        const key = ix * span + iy;
+        const holder = table !== null ? table[key]! - 1 : (byNumber!.get(key) ?? -1);
+        if (holder >= 0 && holder < mine) continue;
         const far = hypot(qx - g.at.x, qy - g.at.y) + g.body + g.pad + g.fromSolid + g.fromSolid;
         if (far > g.known) {
           // The probe has ridden past the solids it asked the field for: ask again, twice as far.
@@ -492,7 +564,8 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
         }
         if (lost(g, qx, qy, b)) continue;
         if (!rides(g, px, py, qx, qy, a, b, leaning && i === 0, k === 0 && i === 0, spot)) continue;
-        held.set(key, xs.length);
+        if (table !== null) table[key] = xs.length + 1;
+        else byNumber!.set(key, xs.length);
         xs.push(qx);
         ys.push(qy);
         keys.push(key);
@@ -501,32 +574,43 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
     }
     // A point he came to earlier and stood on: the shapes that come to hurt in this step end it.
     let fell = false;
-    for (let i = 0; i < born; i++) {
+    let hurting = false;
+    for (const s of g.damage) if (hurtsIn(s, a, b)) hurting = true;
+    for (let i = 0; hurting && i < born; i++) {
       if (!stands[i] || stays(g, xs[i]!, ys[i]!, a, b, spot)) continue;
       stands[i] = false;
-      held.delete(keys[i]!);
+      if (table !== null) table[keys[i]!] = 0;
+      else byNumber!.delete(keys[i]!);
       fell = true;
     }
     // The points he comes to at the step's end: the first with a clear disk in reach is the way out.
     for (let i = born; i < xs.length; i++) {
-      const place = diskAt(g, xs[i]!, ys[i]!, b, spot);
+      const place = diskAt(g, xs[i]!, ys[i]!, b);
       if (place !== null) return { place, at: b, still: false };
     }
-    // What is followed in the next step: the points just come to; every standing point where the ground
-    // changes with it (a shape or a patch starts or ends, or a point fell and its square is free again).
+    // What is followed in the next step: the points just come to; every standing point where ground opens
+    // or his speed changes with it (a shape ends, a patch starts or ends, or a point fell and its square is
+    // free again). A shape that begins opens nothing: every ride of a standing point that it leaves free
+    // was free before it and is ridden already, so the points are not ridden again for it.
     const next = b + stepTicks;
     let changed = fell;
-    for (const s of g.damage) if (hurtsIn(s, a, b) !== hurtsIn(s, b, next)) changed = true;
+    for (const s of g.damage) if (hurtsIn(s, a, b) && !hurtsIn(s, b, next)) changed = true;
     for (const p of g.patches) if ((p.from <= a && p.to > a) !== (p.from <= b && p.to > b)) changed = true;
     front = [];
     for (let i = changed ? 0 : born; i < xs.length; i++) if (stands[i]) front.push(i);
     if (front.length > 0) continue;
     // Nothing is left to follow at this step: go on at the step in which the ground next changes, if any
-    // point still stands and any change is ahead; else there is no way out.
+    // point still stands and any change is ahead; else there is no way out. Every change after this step
+    // counts, the very next step's too: a shape that begins in it fells the points under it, and one that
+    // ends in it frees the step after.
     let soonest = Infinity;
-    for (const s of [...g.damage, ...g.patches]) {
-      if (s.from > next && s.from < soonest) soonest = s.from;
-      if (s.to > next + 1 && s.to < soonest) soonest = s.to;
+    for (const s of g.damage) {
+      if (s.from > b && s.from < soonest) soonest = s.from;
+      if (s.to > b + 1 && s.to < soonest) soonest = s.to;
+    }
+    for (const p of g.patches) {
+      if (p.from > b && p.from < soonest) soonest = p.from;
+      if (p.to > b && p.to < soonest) soonest = p.to;
     }
     if (soonest === Infinity) return null;
     for (let i = 0; i < xs.length; i++) if (stands[i]) front.push(i);

@@ -202,6 +202,46 @@ export function shapeAway(shape: AnyShape, px: number, py: number): Away {
   }
 }
 
+/** The most shapeDepth reads anywhere in a shape: its depth at its thickest, by the same floor. */
+export function shapeDeepest(shape: AnyShape): number {
+  switch (shape.kind) {
+    case 'circle':
+    case 'capsule':
+      return shape.r;
+    case 'box':
+      return Math.min(hypot(shape.hx, shape.hy), shape.w);
+    case 'ring':
+      return Math.max(0, (shape.rOuter - shape.rInner) / (1 + 1));
+    case 'sector':
+      return 0;
+  }
+}
+
+/**
+ * The distance from a point to a shape alone: the number shapeAway gives as `d`, by the same arithmetic,
+ * with nothing made for it (the way-out probe asks it of every shape at every place it rides to).
+ */
+export function shapeGap(shape: AnyShape, px: number, py: number): number {
+  if (shape.kind === 'circle') {
+    const far = hypot(px - shape.x, py - shape.y);
+    return far > 0 ? Math.max(0, far - shape.r) : 0;
+  }
+  if (shape.kind === 'capsule') {
+    const dx = shape.x1 - shape.x0;
+    const dy = shape.y1 - shape.y0;
+    const lenSq = dx * dx + dy * dy;
+    let t = 0;
+    if (lenSq > 0) {
+      t = ((px - shape.x0) * dx + (py - shape.y0) * dy) / lenSq;
+      if (t < 0) t = 0;
+      else if (t > 1) t = 1;
+    }
+    const far = hypot(px - (shape.x0 + dx * t), py - (shape.y0 + dy * t));
+    return far > 0 ? Math.max(0, far - shape.r) : 0;
+  }
+  return shapeAway(shape, px, py).d;
+}
+
 /**
  * How deep a point lies in a shape: no more than its distance to the shape's nearest edge, and 0 outside it.
  * A floor, never more than the truth (the way-out probe's: a rider this deep rides at least this far to be
