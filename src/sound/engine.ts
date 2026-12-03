@@ -193,12 +193,17 @@ export class SoundEngine {
   }
 
   /**
-   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops.
-   * NOT DONE: nothing calls this yet. What ends each loop is in its row's own words (SOUND.md l.248 "it stops
-   * when input stops"); the pairing of today names only what starts a cue.
+   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops. What ends
+   * each loop is src/sound/ends.json.
    */
   stop(cue: string): void {
     this.loops.end(cue);
+  }
+
+  /** The moves of one moment (SoundCounter.eventMoves): the loops that end stop, then the cues fire. */
+  hear(moves: { end: readonly string[]; fire: readonly string[] }): void {
+    for (const cue of moves.end) this.stop(cue);
+    for (const cue of moves.fire) this.fire(cue);
   }
 
   /** True while a loop has its voice. */

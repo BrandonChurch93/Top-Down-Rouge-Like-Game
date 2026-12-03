@@ -20,6 +20,8 @@ export interface SoundMemory {
   cards: Record<number, string>;
   /** The weapons the knight has carried, by id. */
   carried: DataId[];
+  /** How many bodies are alive of each body id and of each form (a form's key has FORM_MARK before it). */
+  alive: Record<string, number>;
   /** True when a level was earned since the last hand opened: the next hand is no link of a chain. */
   earned: boolean;
 }
@@ -28,8 +30,12 @@ export interface SoundMemory {
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], earned: false };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false };
 }
+
+/** A count's step and its floor: the reader's own, no number of the game. */
+const ONE = 1;
+const NONE = 0;
 
 const signal = (trigger: TriggerName, ...parts: string[]): Signal => ({ trigger, key: parts.join(KEY_JOIN) });
 
@@ -38,6 +44,31 @@ function carries(memory: SoundMemory, weapon: DataId | null, out: Signal[]): voi
   if (weapon === null || memory.carried.includes(weapon)) return;
   memory.carried.push(weapon);
   out.push(signal('weaponCarried', weapon));
+}
+
+/** Before a form's name in `alive`, so that no body id is taken for a form. */
+const FORM_MARK = 'form:';
+
+/** A weapon leaves the knight's hand for good (it evolved, it was fused away): its loop ends. */
+function laysDown(weapon: DataId, out: Signal[]): void {
+  out.push(signal('weaponLaidDown', weapon));
+}
+
+/** One more body of its kind and of its form is alive. */
+function comes(memory: SoundMemory, body: DataId, form: EnemyForm): void {
+  for (const key of [body, FORM_MARK + form]) memory.alive[key] = (memory.alive[key] ?? 0) + ONE;
+}
+
+/** A body is gone: when it was the last of its kind, or of its form, the loop of that kind ends. */
+function goes(memory: SoundMemory, body: DataId, form: EnemyForm, out: Signal[]): void {
+  const left = (key: string): number => {
+    const now = (memory.alive[key] ?? ONE) - ONE;
+    if (now > NONE) memory.alive[key] = now;
+    else delete memory.alive[key];
+    return now;
+  };
+  if (left(body) <= NONE) out.push(signal('lastGone.body', body));
+  if (left(FORM_MARK + form) <= NONE) out.push(signal('lastGone.form', form));
 }
 
 /** The signals of the run's beginning: the app's own moment, the land's, and the starter in hand. */
@@ -52,6 +83,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
   const out: Signal[] = [];
   switch (event.type) {
     case 'enemySpawned':
+      // A number spawned twice (it never is) is counted once.
+      if (!memory.bodies[event.id]) comes(memory, event.body, event.form);
       memory.bodies[event.id] = { body: event.body, form: event.form };
       out.push(signal('enemySpawned.body', event.body), signal('enemySpawned.form', event.form));
       break;
@@ -69,14 +102,18 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       if (event.smite) out.push(signal('enemyHit.smite'));
       break;
     }
-    case 'enemyKilled':
+    case 'enemyKilled': {
+      // Gone by a kill or by a removal alike: a body the sound never saw spawn is not counted.
+      const was = memory.bodies[event.id];
       delete memory.bodies[event.id];
+      if (was) goes(memory, was.body, was.form, out);
       // PICK (game-plan/SOUND.md l.1073, B490: "no kills are added"): a removal the rider did not earn (the field's clearing,
       // the level's end) is no fall; `credit` says so.
       if (!event.credit) break;
       out.push(signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form));
       if (event.weapon !== null) out.push(signal('enemyKilled.weapon', event.weapon));
       break;
+    }
     case 'riderHit':
       out.push(signal('riderHit', event.class));
       break;
@@ -119,11 +156,15 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       out.push(signal('chestCollected'));
       break;
     case 'evolved':
+      // game-plan/GAME-PLAN-exact-rules.md l.53 (D4): "An evolution replaces the weapon in its original slot".
       out.push(signal('evolved', event.into));
+      laysDown(event.item, out);
       carries(memory, event.into, out);
       break;
     case 'fused':
+      // The same line: a fusion "replaces the earlier occupied parent slot with the fused item and empties the other slot".
       out.push(signal('fused', event.into));
+      for (const parent of event.parents) laysDown(parent, out);
       carries(memory, event.into, out);
       break;
     case 'mutationStage':
@@ -158,6 +199,7 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
     }
     case 'bossKilled':
       out.push(signal('bossKilled', event.card), signal('bossKilled.land', memory.land));
+      if (!event.last) out.push(signal('levelGoesOn.land', memory.land));
       break;
     case 'revivePrompt':
       out.push(signal('revivePrompt'));

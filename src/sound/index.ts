@@ -3,6 +3,7 @@
 // the pairing here holds all of them (tests/sound/count.test.ts names the one it reads otherwise).
 export * from './triggers';
 export * from './pairing';
+export * from './ends';
 export * from './signals';
 export * from './count';
 export * from './loops';

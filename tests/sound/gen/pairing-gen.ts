@@ -214,7 +214,9 @@ const BY_HAND: Record<string, Pair[]> = {
   // PICK (game-plan/SOUND.md l.1706: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by
   // a clear. Phase 1 (src/sound/cues.ts) paired it with fieldCleared, the field's clearing at a boss warning.
   S023: [pair('runEnded', 'clear')],
-  S024: [pair('app.screen', 'victory')], S025: [pair('runEnded', 'death')], S026: [pair('app.screen', 'defeat')], S027: [pair('app.screen', 'title')],
+  // PICK (game-plan/SOUND.md l.1694, S027: "from the Title on, through Main and every menu that has no track of its own"): it
+  // starts at the Title and at Main, so that it is back at Main after a screen with a track of its own (the map, the Store).
+  S024: [pair('app.screen', 'victory')], S025: [pair('runEnded', 'death')], S026: [pair('app.screen', 'defeat')], S027: [pair('app.screen', 'title'), pair('app.screen', 'main')],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
   S032: [pair('app.screen', 'ending')], S033: [pair('app.screen', 'credits')],
 };
@@ -448,7 +450,9 @@ export function makePairing(): Made {
       }
     } else if (group === 'S' && land) {
       const code = landCode(Number(land[1]));
-      if (/land track/.test(name)) out = [pair('runBegins.land', code)];
+      // PICK (game-plan/SOUND.md l.1681: the land track plays through the level "except in a boss or lord fight"): it is
+      // back when a boss falls and the level goes on (`levelGoesOn.land`: a bossKilled that is not the level's last).
+      if (/land track/.test(name)) out = [pair('runBegins.land', code), pair('levelGoesOn.land', code)];
       else if (/war horn/.test(name)) out = [pair('bossWarning.land', code)];
       else {
         const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));

@@ -8,8 +8,7 @@ import type { SimEvent } from '../../src/sim/index';
 import { appCue, cueOf } from '../../src/sound/cues';
 import type { AppSound } from '../../src/sound/cues';
 import {
-  CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, newMemory, pairing, reachOf, signalsOf,
-  signalsOfStart, sourceOf, sourcesOf,
+  CUES_OF_TODAY, CUE_IDS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts, TriggerName } from '../../src/sound/index';
 import { madeFor, theRest } from './events';
@@ -55,8 +54,8 @@ describe('the cues and their triggers', () => {
     expect(reachOf({ [waiting]: made.events.length, 'no cue of the list': made.events.length }).outside).toEqual([waiting, 'no cue of the list']);
   });
 
-  it('every trigger is used by a cue, and every trigger of the rules names an event of the contract or the start', () => {
-    const used = new Set(CUE_IDS.flatMap((cue) => pairing[cue]!.map((pair) => pair.trigger)));
+  it('every trigger is used by a cue or by the end of a loop, and every trigger of the rules names an event of the contract or the start', () => {
+    const used = new Set([...CUE_IDS.flatMap((cue) => pairing[cue]!), ...Object.values(ends).flat()].map((pair) => pair.trigger));
     expect(TRIGGER_NAMES.filter((name) => !used.has(name))).toEqual([]);
     for (const name of TRIGGER_NAMES) {
       const facts: TriggerFacts = TRIGGERS[name];
@@ -157,7 +156,17 @@ describe('whole runs of the first level', () => {
         signalsOf(event, memory);
       }
       expect(unheard).toBe(0);
-      console.log(`SOUND ride ${r.name}, seed ${r.seed}: ${events.length} events, ${fired.length} cues of ${CUES_OF_TODAY.length} fired`);
+      // The loops: each one the ride started is ended by the ride's own events, and none sounds on after the run's end.
+      const counter = new SoundCounter(start);
+      counter.begin();
+      const begun = new Set(counter.loops());
+      for (const event of events) for (const cue of counter.event(event)) if (isLoop(cue)) begun.add(cue);
+      expect(events.filter((event) => event.type === 'runEnded').length).toBe(1);
+      expect(counter.loops()).toEqual([]);
+      expect(Object.keys(counter.ended()).sort()).toEqual([...begun].sort());
+      expect(counter.counts()).toEqual(counts);
+      console.log(`SOUND ride ${r.name}, seed ${r.seed}: ${events.length} events, ${fired.length} cues of ${CUES_OF_TODAY.length} fired; `
+        + `${begun.size} loops started and ended, none left sounding: ${[...begun].sort().map((cue) => `${cue} ${counter.ended()[cue]}`).join(', ')}`);
     }, RIDE_MS);
   }
 });

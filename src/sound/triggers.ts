@@ -70,10 +70,16 @@ export const TRIGGERS = {
   bossOpen: rules('bossOpen', 'card'),
   bossKilled: rules('bossKilled', 'card'),
   'bossKilled.land': rules('bossKilled', 'land'),
+  // A boss fell and it was not the level's last (`last` of bossKilled): the level goes on.
+  'levelGoesOn.land': rules('bossKilled', 'land'),
   revivePrompt: rules('revivePrompt'),
   revived: rules('revived'),
   runEnded: rules('runEnded', 'route'),
   'runEnded.mount': rules('runEnded', 'route|mount'),
+  // --- the end of a loop, told from today's events (src/sound/signals.ts counts the bodies alive) ----
+  'lastGone.body': rules('enemyKilled', 'body'),
+  'lastGone.form': rules('enemyKilled', 'form'),
+  weaponLaidDown: starts('weapon'),
   // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
   runBegins: starts(),
   'runBegins.land': starts('land'),
@@ -102,6 +108,10 @@ export const TRIGGERS = {
   lordRingLocked: waits('card'),
   lordPhase: waits('card|phase'),
   lordKilled: waits('card'),
+  // The ends of loops asked of CONTRACT 3 (asks 5l to 5q; attackBeat's beats `end` and `lock`, enemyBeat's `up`).
+  bossBeatEnded: waits('body|moment'),
+  'weaponFired.last': waits('weapon'),
+  ringFell: waits(),
   // --- the app's ----------------------------------------------------------------------------------
   'app.pause': app(),
   'app.resume': app(),
@@ -130,6 +140,7 @@ export const TRIGGERS = {
   'app.readyMark': app(),
   // --- the scene's --------------------------------------------------------------------------------
   'scene.propInView': { source: 'scene', key: 'the prop: its cue id until the scene names its props' },
+  'scene.propOutOfView': { source: 'scene', key: 'the prop, as scene.propInView names it' },
 } as const satisfies Record<string, TriggerFacts>;
 
 export type TriggerName = keyof typeof TRIGGERS;
