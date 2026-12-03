@@ -283,6 +283,36 @@ describe('the model of a level\'s scene', () => {
     expect(after.some((it) => it.id === ringOf.id && it.kind === 'warning')).toBe(false);
   });
 
+  it('lists the entry marks of a boss\'s call on the ring wall as warnings, from its tell to its strike\'s end', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const fight = dev.state.boss!;
+    const ring = fight.ring!;
+    const boss = dev.state.enemies.find((e) => e.id === fight.enemyId)!;
+    const tick = dev.state.clock.tick;
+    const call = addHazard(dev.state, {
+      ownerId: boss.id, owner: 'boss', attack: 'a call', class: 'Graze', phase: 'tell',
+      shape: { kind: 'circle', x: boss.pos.x, y: boss.pos.y, r: ring.r / 2 }, liveAt: tick + ticksOf(LIFE_S.number), endAt: tick + ticksOf(LIFE_S.number) + 1, once: false, own: {},
+    });
+    // The marks as the boss module keeps them, evenly round the wall: a count of the test's own.
+    const n = PHASE_1_BODIES.length;
+    const marks = Array.from({ length: n }, (_, k) => ({ x: ring.x + Math.cos((k * 2 * Math.PI) / n) * ring.r, y: ring.y + Math.sin((k * 2 * Math.PI) / n) * ring.r }));
+    fight.own = { attack: 'warcry', hazard: call.id, marks };
+    model.tick(dev.state, []);
+    const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === 'circle' && it.size === riderRadius());
+    const seen = wall();
+    expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
+    for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+    // Another attack of the boss, a call that is spent, or a bag of another form: no mark, and nothing thrown.
+    fight.own = { attack: 'hook', hazard: call.id, marks };
+    expect(wall()).toEqual([]);
+    fight.own = { attack: 'warcry', hazard: call.id, marks: 'none' };
+    expect(wall()).toEqual([]);
+    fight.own = { attack: 'warcry', hazard: call.id, marks };
+    call.phase = 'spent';
+    expect(wall()).toEqual([]);
+  });
+
   it('reads its sizes from the data and the state', () => {
     expect(pickupSize()).toBe(settingNumber('pickup_collect_radius_L'));
     expect(riderRadius()).toBe(settingNumber('rider_body_radius_L'));

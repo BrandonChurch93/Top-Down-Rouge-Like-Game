@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { enemyById, ticksOf } from '../../sim/contract/index';
-import type { Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
+import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
   pickupLook, pickupSize, propLook, riderRadius, warningLook,
@@ -249,6 +249,7 @@ export class SceneModel {
 
     // Hazards under the bodies: every tell, and every strike that is no shot.
     for (const h of state.hazards) if (h.phase !== 'spent' && !isShot(h)) this.hazard(h, now, a, false);
+    if (fight) this.wallMarks(state, fight, now, a);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -309,6 +310,40 @@ export class SceneModel {
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
 
     return this.out;
+  }
+
+  /**
+   * The entry marks of a boss's call on the ring wall (ENEMIES-bosses.md l.628, card G1: "six points of the
+   * ring wall"), shown from the call's tell to the end of its strike, as warnings: helpers enter there, the
+   * marks themselves hurt nobody. PICK (src/sim/contract/types.ts, BossFight.own: the contract gives the scene
+   * no word for the marks): they are read from the boss module's own bag, by the three keys of
+   * src/sim/boss/index.ts l.56 to l.64 (`marks`, `attack` 'warcry', `hazard`), on the lead's word that the
+   * marks are to be seen; a bag of another form shows no mark and stops nothing. A need of the contract.
+   */
+  private wallMarks(state: State, fight: BossFight, now: number, alpha: number): void {
+    const marks = fight.own['marks'];
+    if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
+    const id = fight.own['hazard'];
+    let call: Hazard | null = null;
+    for (const h of state.hazards) if (h.owner === 'boss' && h.id === id && h.phase !== 'spent') call = h;
+    if (!call) return;
+    let t = 1;
+    if (call.phase === 'tell') {
+      const from = this.hazardSeen.get(call.id) ?? now;
+      const span = call.liveAt - from;
+      t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
+    }
+    for (let k = 0; k < marks.length; k++) {
+      const m = marks[k];
+      if (m === null || typeof m !== 'object' || Array.isArray(m)) continue;
+      const x = m['x'];
+      const y = m['y'];
+      if (typeof x !== 'number' || typeof y !== 'number') continue;
+      const it = this.item('warning', k, x, y, this.riderR);
+      it.look = warningLook('circle');
+      it.form = call.phase;
+      it.t = t;
+    }
   }
 
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean): void {
