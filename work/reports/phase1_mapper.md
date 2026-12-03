@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## The landing of T33d: both branches merged with main f7c9f80a; OWED rev 20 in the making (Dec 3, 2026, 3:54 PM MT, read from the clock)
+
+- MEASURED: `agent/parts` 2d2b9bb4 and `agent/phase2-map` 07490d94 are merges of main f7c9f80a (pushed 3:31 PM MT, no rebase, no force); `src/data/MANIFEST.json` moved by the merge alone, nothing by me. `npm run parts -- --check` on 2d2b9bb4: PASS, 2310 parts, 27 lines kept.
+- The whole run owed for the trial after t34 (the lead's mail of 3:40 PM MT): under way since 3:42 PM MT on a scratch never pushed, dd252ac7 = `trial/t34` 5e001e6f + `agent/parts` 2d2b9bb4 + `agent/phase2-map` 07490d94 (a merge of the three; MEASURED by `git diff --name-only 5e001e6f dd252ac7`: `work/OWED.md` and `work/reports/phase1_mapper.md` alone), `nice -n 15 npm test`, alone. No result yet: UNKNOWN until it ends. A first whole run on 2d2b9bb4 alone (3:35 PM MT) was stopped by me at the lead's mail and has no result.
+- OWED rev 20 (the landing rev) is not pushed yet: the rows that named a landed rev are read again against main f7c9f80a, t34's list of 22 and the list named for the trial after; the lead's answers of 3:30 PM MT (O736, O737, O741, O743) and four reports to the fetch of 3:31 PM MT are laid. Its counts come with its commit.
+- NOT DONE: OWED rev 20's commit and mail; the whole run's counts; tsc and build on the scratch.
+
 ## OWED rev 19: eleven reports to the fetch of 3:13 PM MT, the data's mail on E087 (Dec 3, 2026, 3:23 PM MT, read from the clock)
 
 OWED rev 19 is `e13f7c90` on `agent/phase2-map` (`work/OWED.md`, pushed 3:23 PM MT). Main is 3717e06c as at rev 10 (MEASURED by the fetches of 3:13 and 3:23 PM MT: t33d's landing is not pushed); nothing merged, ASKS stays rev 24. `agent/parts` holds nothing new but this report.
