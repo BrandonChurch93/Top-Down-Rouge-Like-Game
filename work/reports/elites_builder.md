@@ -2,6 +2,103 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 17, a site at rest refuses an elite's own glyph, pool and ridge by any intersection (the lead's ruling of 4:12 PM MT) (Dec 3, 2026, 4:37 PM MT), branch agent/elites, code rev f4a34ef6
+
+Holds ELITES 16 whole (code rev 449a52d2) and takes back its last commit's PICK. The same PAIR: the data's
+f8693a64 (in DV26 b2ff0f35) and ENEMIES 21 0a752a7f, both on trial t34. `src/data/MANIFEST.json` is not
+moved by me. One commit of code: f4a34ef6 (play.ts `siteFree`, three test files). No number typed.
+
+### What was wrong, and whose fault
+
+- ELITES 16's 449a52d2 said, as a PICK of mine, that a rule's site at rest is no bar to an elite's own
+  thing. The lead's ruling: the card itself settles it, and I had not read the card's own words against my
+  pick. ENEMIES-elites.md l.143: the glyph is laid "obeying `LandRule.SiteRest` 1.50 s, no overlap and a way
+  round it at `EscapeGap` ...; if cap is full or placement fails, both rays still fire cleanly with no
+  glyph". ENEMIES-behaviours.md l.523: "any intersection of shapes counts as the same site". Before
+  449a52d2 the rest barred at its one centre point only (the module's mark has a shape of no size); that
+  left the line too.
+- Now (play.ts `siteFree`, which the glyph, the pools and the ridge all ask): the module's mark of a site at
+  rest (`own.rest`, ../landrule.ts restSite) is read by the footprint it carries (`own.site`), and refuses
+  wherever that footprint meets the new thing's. The PICK of 449a52d2 is gone; the comment says RULED and
+  names the five lines.
+
+### (a) The glyph, test red first
+
+- tests/sim/enemies/elites/patches.test.ts, "a site at rest refuses the glyph wherever the two footprints
+  meet, and both rays still fire; once the rest is over the same place takes it". The rest is the module's
+  own (`restSite`), of a snag's size: beside the crossing (its centre outside the glyph, the two footprints
+  meeting, both said by an expect): no glyph, no 'glyph' moment, both rays fire; under the crossing: none;
+  clear of the glyph: one. The control: the same place, the rest over on the tick the glyph is laid: the
+  glyph is laid at the crossing; a rest that ends a tick later: none. The rest's time is read off the
+  module's mark, not typed.
+- RED FIRST, MEASURED: written before the mend, on 449a52d2's code: "a site at rest that meets the glyph
+  beside its centre: expected 1 to be +0".
+
+### (b) Each card of an elite's own thing, with its line (ENEMIES-elites.md)
+
+- l.143, Crossed Hex-Wands, Elder Briar Witch, the Hex-Cross Root Glyph: "obeying `LandRule.SiteRest` 1.50 s,
+  no overlap and a way round it at `EscapeGap`". Names the rest: as (a). Tested (above).
+- l.177, Acid Stampede, Bile-Belly Troll, the Troll Bile Pools of the wake: "obeying `LandRule.SiteRest`
+  1.50 s, no overlap and `EscapeGap` 2.1 L ... Candidate spots skipped by cap or site checks show only a
+  brief harmless cosmetic splash". Names the rest: as (a). Tested (bile-belly-troll.test.ts: a site at rest
+  that meets the stop's footprint beside its centre: the pool goes to the first spot of the wake clear of
+  it; the rest over: the stop).
+- l.192, Belly Belch's veteran trim, the Flank Bile Spill: "obeying `LandRule.SiteRest` 1.50 s, no overlap
+  and `EscapeGap` 2.1 L (omitting any pool cleanly if cap or site checks fail". Names the rest: as (a). The
+  same code as l.177's (`layPools`); NO TEST OF ITS OWN with a site at rest.
+- l.243, Obsidian Lance-Charge, Obsidian Scarab-Guard, the Sand Ridge: "claiming shared
+  `LandRule.SandRidgesCap` ... and obeying `LandRule.SiteRest` 1.50 s, open-floor clearance for both tips".
+  Names the rest: as (a). Tested (obsidian-scarab-guard.test.ts: a site at rest past a tip, its centre
+  outside the ridge: no ridge; the rest over: one).
+- l.254, Horn-Toss Fissure, the Sand Ridge: "under shared `LandRule.SandRidgesCap`, `LandRule.SiteRest`
+  1.50 s, open-floor tip clearance and `EscapeGap`". Names the rest: as (a). Tested (the same test, this card).
+- l.111, Triple Briar Lunge, Alpha Dire Wolf, the Briar Snag (the land's rule): "obeying `LandRule.SiteRest`
+  1.50 s, no overlap with walls or other snags": so since ELITES 14 (`ruleSiteFree`); unchanged.
+- No card is silent: every line of ENEMIES-elites.md that lays a thing on the ground names
+  `LandRule.SiteRest` (l.439, Fae Glamour, is NOT DONE). My pick of "no bar" stands for no card, and nothing
+  of it goes to the manager.
+- RED CONTROL, MEASURED (/tmp/el/ruleoff17.log; the pool's and the ridge's tests passed at once, so the rule
+  was taken off and put back): a rest no bar (449a52d2's code): 4 red (the glyph, the pool, the ridge of
+  both cards); a rest read by its own shape of no size (edfe36db's code): the same 4 red and one more (the
+  snag's "a site at rest clear of it").
+
+### (c) The other way round: what is built today
+
+- The glyph's own footprint rests for its card's `LandRule.SiteRest` after its end IN ITS WITCH'S BAG: it
+  refuses that Witch's next glyph where the two circles meet, and goes with her. It refuses no other body's
+  glyph and no instance of a rule (a snag of the land asks the module's rests, and `Host.rest` rests only a
+  hazard that names a rule). While the glyph is pending or live a Wolf's snag is refused on it (my hand:
+  a patch on a patch); the module's `siteFree` for a regular's rule reads no glyph (it names no rule), and
+  whether another test of the module's refuses a regular's snag there is UNKNOWN to me. The Troll's pools and the Scarab-Guard's ridge rest the same way, in their body's bag: the ridge,
+  though it claims the land's shared cap, names no rule on its hazard and so leaves no rest a regular's
+  ridge would see. The lead's pick (c) to the manager (the glyph's footprint rests for the next glyph and
+  for a rule's instance alike) is NOT BUILT.
+
+### MEASURED
+
+- The whole run, on a scratch never pushed: aa95c996 = trial/t34 5e001e6f (first parent) + agent/elites
+  f4a34ef6 (second parent), merged with no conflict; the tree clean before and after, nothing run beside
+  it, niced (nice -n 15). 4:18 PM to 4:37 PM MT.
+  `npm test` exit 0: plan-values --check equals the plan; `tsc --noEmit` clean; vitest 708 files, 708
+  passed, 0 failed; 10858 tests passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10918); 1131.92 s.
+  `npm run build` exit 0.
+- Before it, on the same scratch: `tsc --noEmit` clean; tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: 87 files, 1457 tests, 0 failed.
+- NOT MEASURED: f4a34ef6 on main f7c9f80a alone (it cannot compile without its pair).
+- None of this is a trial: the trial in a fresh clone stays the judge.
+
+### PICKS
+
+64 lines that say PICK (`rg -c PICK`): play.ts 39, cards.ts 24, reads.ts 1 (one fewer than ELITES 16: the
+site at rest is RULED). STAND-INS: 0.
+
+### NOT DONE
+
+- The lead's (c): an elite's own thing's rest seen by another body or by a rule (above).
+- A test of the Flank Bile Spill (l.192) with a site at rest.
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
 ## ELITES 16, the Cadence over land 8 as ruled (BUILD-32, 2 (f)); the snag's rest and the Small Child by the frame (Dec 3, 2026, 4:04 PM MT), branch agent/elites, code rev 449a52d2
 
 Holds ELITES 15 whole (code rev 3e510534). A PAIR TWICE: it needs the data's f8693a64 (`rosterChild`; in DV26
