@@ -190,28 +190,38 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 
 ## PAINTED 1 and WORLD: the floor, the props and the bodies through the whole path
 
-MEASURED on the joined rev (main d3960359, SEAM 2 1af14e7a, the floors' 089329e1 and the bodies' 272b8895 merged). `npm run art` packs five parts of `assets-src/`:
+MEASURED on the joined rev of WORLD 2 (main d8ad8b5b with the first batch, which holds SEAM 2 1af14e7a and PACK 4244efc0; the floors' 73d7ef7d with FLOOR 2 and the props, the bodies' ebae86da merged). `npm run marks` (the tools builder's, on main since the batch): PASS, 3 files under `public/assets/`, 3 traced to marked originals or to code, 0 faults. `npm run art` packs five parts of `assets-src/`:
 
 | Pack | Parts | Frames | Sheets | Bytes | Picture memory once loaded |
 | --- | --- | --- | --- | --- | --- |
-| `la1` | `body-la1-boar-raider`, `body-la1-gargoyle-hound`, `floor-la1`, `props-la1` | 162 | `la1-0.webp` 2048x732, 1,302,832; `la1-1.webp` 1254x1254 (the floor's base tile, alone and opaque), 1,624,788 | 2,927,620 | 12,286,608 |
+| `la1` | `body-la1-boar-raider`, `body-la1-gargoyle-hound`, `floor-la1`, `props-la1` | 157 | `la1-0.webp` 2048x688, 1,297,186; `la1-1.webp` 1254x1254 (the floor's base tile, alone and opaque), 2,204,588 | 3,501,774 | 11,926,160 |
 | `common` | `body-common` (made by code) | 1 | `common-0.webp` 128x32, 632 | 632 | 16,384 |
 
-`la1/pack.json` holds 22 originals by path and sha256 and a `from` on every frame. `npm run art -- --check`: 5 parts, 2 packs, 3 sheets, 163 frames, 2,928,252 bytes, whole, exit 0.
+`la1/pack.json` holds 22 originals by path and sha256 and a `from` on every frame. `npm run art -- --check`: 5 parts, 2 packs, 3 sheets, 158 frames, 3,502,406 bytes, whole, exit 0.
+
+What the page asks for, MEASURED as the files' bytes (a host may send the JSON smaller):
+
+| When | Files | Bytes |
+| --- | --- | --- |
+| the page's first load (`install()`): the shared pack | `common/pack.json` 795, `common-0.webp` 632 | 1,427 |
+| the page's first load: the code of `src/world/` in the page's script (esbuild, minified, PixiJS and `src/data` left out: the app holds them already) | | 22,343 |
+| the level's start (`enter('LA1.1')`): the land's pack | `la1/pack.json` 66,893, `la1-0.webp` 1,297,186, `la1-1.webp` 2,204,588 | 3,568,667 |
+
+The `la1` pack adds nothing to the first load: no file of it is asked for before a level's start. Of the level's start, 2,204,588 bytes are the floor's one base tile, kept lossless; the floors' builder may set `"lossy": 90` on it (the measure of the texture format: about a quarter of the bytes, colours off by 4.82 of 255 on the mean), which is its choice and Brandon's eye, not the pack's.
 
 The stills are of the real level at the wide window (1920x1080), seed 20261202, cap row `computer`, on this page's own rider (a slow round; `src/world/sheets/dev/level.ts`), each tick stilled twice: with nothing entered, then with the pictures. Nothing else differs between two pictures of a pair.
 
 | What | Command | Tick | Bodies | Stand-in: bytes, parts | Painted: bytes, parts, of them pictures |
 | --- | --- | --- | --- | --- | --- |
-| the Boar Raider (PAINTED 1): `installBodies()` and `enter` of `common` and `la1`, the floor's painter not named | `node src/world/sheets/dev/painted.mjs --what "Boar Raider"` | 1800 | 27, all `enemy_la1_boar_raider` | 99,516, 294 | 210,489, 166, 76 |
-| the floor and the Boar Raider (WORLD): the app's door, `install('/assets/')` and `enter('LA1.1')` | `node src/world/sheets/dev/painted.mjs --what "floor and Boar Raider" --door --box 743,77,983,347` | 1800 | 27 | 99,516, 294 | 4,005,058, 231, 169 |
-| the level through the door two minutes in | `node src/world/sheets/dev/painted.mjs --what "the level through the door" --door --at 120` | 7200 | 91: 65 Boar Raiders and 25 Gargoyle Hounds painted, 1 Ironclad Captain a stand-in | 150,310, 822 | 4,070,756, 469, 356 |
+| the Boar Raider (PAINTED 1): `installBodies()` and `enter` of `common` and `la1`, the floor's painter not named | `node src/world/sheets/dev/painted.mjs --what "Boar Raider"` | 1800 | 27, all `enemy_la1_boar_raider` | 99,516, 294 | 210,493, 166, 76 |
+| the floor and the Boar Raider (WORLD): the app's door, `install('/assets/')` and `enter('LA1.1')` | `node src/world/sheets/dev/painted.mjs --what "floor and Boar Raider" --door --box 743,77,983,347` | 1800 | 27 | 99,516, 294 | 4,941,821, 201, 139 |
+| the level through the door two minutes in | `node src/world/sheets/dev/painted.mjs --what "the level through the door" --door --at 120` | 7200 | 91: 65 Boar Raiders and 25 Gargoyle Hounds painted, 1 Ironclad Captain a stand-in | 150,310, 822 | 4,973,611, 437, 324 |
 
 The files are `proof/Dusk Knight - <what> stand-in, seed 20261202 tick <tick> - 1920x1080.png`, the same with `painted`, and `proof/Dusk Knight - <what> stand-in and painted at 400 percent - 1928x1080.jpg`; the facts are in `proof/boar-raider-pair.json`, `floor-and-boar-raider-pair.json` and `the-level-through-the-door-pair.json`. In the first row the crate is painted too: the pack `la1` names the props' looks itself, so they stand as soon as the pack does.
 
 The door is tried in the same run, MEASURED: with a base that holds no pack, `ready` and `enter` answer false, `faults()` names `common` and `la1`, and the level draws 0 pictures; after the door's `leave` the level draws 0 pictures and the stand-ins' own count of parts again (294 at tick 1800, 822 at tick 7200).
 
-My look. Tick 1800: the field is the painted grass with its earth patches, paving, stones and flowers, with no seam and no repeat that I can find in the window; every Boar Raider is painted with its shadow under its feet and its light rim, none is cut, none has a box around it, and each stands where its stand-in stood; the crate is painted. Tick 7200: the Gargoyle Hounds are painted among the Boar Raiders and the food barrel is painted. A regular body is 44 pixels tall at the wide window (0.55 L): the plan's size for the class, not the pack's. Still stand-ins in these pictures: the knight and his mount, the Small solid (the stone disc), the gems, the pouch, the elite (the Ironclad Captain, his form mark and health mark), the stampede's warning lane and the hit shape.
+My look. Tick 1800: the field is the painted grass of FLOOR 2 with its worn paving, tan wear, stones and flowers, with no seam and no repeat that I can find in the window; every Boar Raider is painted with its shadow under its feet and its light rim, none is cut, none has a box around it, and each stands where its stand-in stood; the crate is painted. Tick 7200: the Gargoyle Hounds are painted among the Boar Raiders and the food barrel is painted. A regular body is 44 pixels tall at the wide window (0.55 L): the plan's size for the class, not the pack's. Still stand-ins in these pictures: the knight and his mount, the Small solid (the stone disc), the gems, the pouch, the elite (the Ironclad Captain, his form mark and health mark), the stampede's warning lane and the hit shape.
 
 ### The stand-ins of the level's scene, and who paints each
 
@@ -247,7 +257,7 @@ MEASURED: `src/scenes/level/standins.ts` holds 25 ids on this rev (the sample ma
 
 ## The measure of mipmaps
 
-`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the bodies' painters named and the packs `common` and `la1` entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; the sheet of 2048x732 stood with 1 level and with 12). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
+`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the bodies' painters named and the packs `common` and `la1` entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; the sheet of WORLD 8d9775c3, 2048x732, stood with 1 level and with 12; not taken again for WORLD 2, the ruling stands by the lead's word of 2:40 AM MT). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
 
 | Zoom of the rules' camera | Pixels of the sheet a screen pixel | Mipmaps | Edge | Flicker |
 | --- | --- | --- | --- | --- |

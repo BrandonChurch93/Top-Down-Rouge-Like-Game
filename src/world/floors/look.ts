@@ -18,23 +18,26 @@ export interface DecalKind {
   /** The share of the cells that hold one, at `graphics_quality` high. */
   readonly share: number;
   /**
-   * How it may be turned: 'any' angle (a patch with no side to it: earth, a drift of grass), by 'quarter' turns
+   * How it may be turned: 'any' angle (a patch with no side to it: earth), by 'quarter' turns
    * (paving: its slabs keep LA1's set on a corner), or 'none' (painted with a side to it: only mirrored).
    */
   readonly turns: 'any' | 'quarter' | 'none';
-  /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through (a drift of grass, not a thing). */
+  /** How solid it is drawn, 0 to 1: under 1 the grass under it shows through. */
   readonly alpha: number;
+  /** Frames of which one lies under it at its own place, turned any way (the worn earth under a group of paving). */
+  readonly under?: readonly string[];
+  /** The share of this kind's decals that have one under them. */
+  readonly underShare?: number;
 }
 
 /**
- * From the ground up: drifts of darker grass, worn earth, then paving, then loose stones, then flowers. PICK
- * (see the head of the file).
+ * From the ground up: worn earth, then paving (each group over a stretch of worn earth of its own, so that the
+ * wear joins the paving as in LA1), then loose stones, then flowers. PICK (see the head of the file).
  * A kind's cells are its own (a salt of the hash), so the kinds do not line up with each other.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'drift', frames: ['drift_a', 'drift_b', 'drift_c', 'drift_d'], cellL: 3.3, share: 0.75, turns: 'any', alpha: 0.55 },
-  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], cellL: 3.7, share: 0.5, turns: 'any', alpha: 0.75 },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f', 'paving_g'], cellL: 5.4, share: 0.34, turns: 'quarter', alpha: 1 },
+  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d', 'earth_e', 'earth_e'], cellL: 4.6, share: 0.45, turns: 'any', alpha: 1 },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e'], cellL: 5.2, share: 0.42, turns: 'quarter', alpha: 1, under: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], underShare: 0.8 },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];

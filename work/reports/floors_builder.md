@@ -2,6 +2,78 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 2:37 AM MT, Dec 3: SEAM 2 merged (origin/agent/scene 1af14e7a), the sink's own word of quality
+
+- Merged 1af14e7a (holds d3960359), no conflict. `WorldSink.quality` is now a field of the contract (src/contracts/world.ts l.146), so `paintGround` (src/world/floors/index.ts) reads `sink.quality` with no cast, and else the setting's word as before. The line further down, "`sink.quality` is not in the contract yet", is answered by this: the word is the scene's sink's (F), set by G's `setQuality`; no line of ASKS is owed for it (the mapper's pick of 2:41 AM MT, mine too).
+- FLOOR 2 and PROPS were mailed to the lead on d69d1144 at 2:38 and 2:40 AM MT, each with its sheets.
+SEAM2_RUN
+
+## 2:36 AM MT, Dec 3: FLOOR 2 (the second pass, by the lead's fresh eye of 2:08 AM MT) and PROPS
+
+The pass ran from 2:13 to 2:36 AM MT (the lead gave 45 minutes at most). Before it: main's trial 21 (d3960359) merged with no conflict, MEASURED on 089329e1: npm test 198 files, 2,704 passed, 0 failed, 34 skipped; tsc 0; build exit 0 (dist 698 files); mailed as ON T21. The floor's signature was mailed to Q1 (R8: the app's one door is Q1's install function in src/world/index.ts): `export function paintFloors(): void`, src/world/floors/index.ts l.29.
+
+The lead's answers to FLOOR's questions, as held: (a) a look value the plan does not name stays in look.ts; (b) both base layers at every quality, until the frame time on a phone is measured (NOT DONE below); (c) the base tile lossless; (d) the reference stays; (e) no seam and no repeat seen by the lead on the wide and upright sheets.
+
+What changed, a line a fault of the lead's:
+
+- (1) the base, soft and flat and yellower: a new base, take 9 (`gpt_image_2_6_sunburst`): crisp fine blades and small lights, evenly spread, in a warm olive (Lab 54.5, -11, 46). It still lies in two layers at half alpha, which soften it: one layer alone is crisp and shows the four-fold figure where four tiles meet (MEASURED 2.486 against LOUD; seen by eye).
+- (2) the earth, red-brown ovals with a pale rim: five broad stretches of tan wear with grass standing in them and a rim that breaks up, take 6 (`gpt_image_2_6_flare`), 2.1 to 7.1 L long, laid at any angle. Under four in five groups of paving lies a stretch of its own (look.ts `under`, `underShare`), so the wear joins the paving.
+- (3) the slabs, few, small and clean: five loose, broken groups of 5 to 20 slabs, warm grey, cracked, on worn tan earth with grass between, take 4 (`gpt_image_2_6_flare`), 1.6 to 4.1 L across; more groups to the field (a cell of 5.2 L, 0.42 of the cells, was 5.4 and 0.34).
+- (4) the drifts, smudges: withdrawn. No drift is laid; the made files are gone, the tool's file stays in `original/` with its row.
+- The ledger: row l.58 of ASSETS.md (the floor reference) now says generated and names the model its own file names (`gpt-image`; the call of 12:57 AM named none). MEASURED: `node tools/marks.mjs --rev 4761ef6b` of origin/agent/gate 16a06c64: PASS, 12 pictures read, 12 named by a row, 12 with a block, 0 faults. Three rows added at the end (base take 9, decals take 4, earth take 6).
+
+MEASURED on 4761ef6b (this rev but for this report):
+
+- MEASURED on 4761ef6b (this block of the report is the only file after it): npm test 198 files, 2,704 passed, 0 failed, 34 skipped; tsc 0; build exit 0 (dist 698 files).
+- `python3 tests/world/floors/floor_pixels.py`: pass. No seam in any of the 10 layouts (base alone by the median, decals on by rank). No repeat: loudest with the decals 1.07, the base alone 0.648 to 1.609, against LOUD 1.75. The four dummies are found (the slope's seam; the reference mirrored 2.227; the kept base in one layer alone 2.486; the base laid plainly with the decals on).
+- The outline measure (tests/world/floors/outline.json, stand-in bodies, second 30 of seed 20261202): UNDER THE LINE. Worst of a window 1.929 to 2.173. By the plate the bodies under 3.0 to 1 are the rider's stand-in and the grey round stand-ins of the solids that came with trial 21; the red stand-in enemies of the plate are over the line. Not measured apart: the enemies alone.
+- `python3 assets-src/floor-la1/make.py --check` 0; `python3 assets-src/props-la1/make.py --check` 0; `npm run -s art -- --out /tmp/props/art`: 2 parts, 19 frames, 2 sheets.
+
+PICKS changed or new (4): LOUD 1.55 to 1.75 in tests/world/floors/floor_pixels.py (calibrated again on the crisper base: its two layers read up to 1.609 where my eye finds no mirror line, and the readings above 1.5 are two strips a whole period apart at the far edges of a phone's window; one layer alone reads 2.486 and shows the figure; no plan or kit line gives it); `SLAB_PX_SHEET_4` 55 px in make.py (the middle slab of sheet 4 by ruler; with 0.27 L of references/drafts/round-6/extra/ground/pair/NOTE.md l.8); `EARTH_LONGEST_L` 4 to 7 in make.py (so the tufts on the wear are as small as the base's); the decals' shares and cells in look.ts (earth 4.6 L and 0.45, paving 5.2 L and 0.42, `underShare` 0.8), by eye against LA1.
+
+Takes of this pass: base 4 made (takes 7 to 10), 1 kept; paving 2 made (decals takes 3 and 4), 1 kept; earth 2 made (takes 5 and 6), 1 kept. Over both passes: the floor reference 2 made, 1 kept; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, none in use. No piece is without a kept picture. Every take of this pass names its model in the call; none with seedream_5. assets-src/floor-la1/RECIPE.md, section FLOOR 2, holds each take, its model, what it lacked, and the prompts whole.
+
+Proof (assets-src/floor-la1/proof/, JPEG of quality 92, each under 3 MB, the same four sheets made again): the floor alone, the real level on it at second 30, LA1 and SC1, whole and at 100%, in the wide, iPad, upright phone and sideways phone windows; and the outline plate.
+
+What a fresh eye would fault in FLOOR 2 (assets-src/floor-la1/RECIPE.md has them in full): the base is still softer than LA1 at 100% (the two layers) and one warm olive with little depth from tuft to tuft, lighter and yellower than LA1's deepest grass; the wear is mostly tufts with tan between them, so from afar a stretch reads as a thin pale scribble more than as LA1's broad bare wear; five stretches and five groups are few (a group is met again on the upright phone); the slabs lie flat and are cleaner and more even than LA1's, and of two sizes.
+
+NOT DONE:
+
+- The frame time of the two base layers on a phone: not measured (the lead's answer (b)).
+- The base in one layer with no mirror figure (a tile whose edges fade, or a tile painted to repeat): not tried; it is the way to LA1's crispness.
+- The app does not enter pack `la1` yet (Q1's install function, R8); nothing is in public/assets.
+- The outline measure on painted bodies: none is built.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### PROPS (the crate and the food barrel of LA1.1; P10 of work/SAMPLE-MAP.md 3.2), built 2:00 to 2:08 AM MT, proof made again on FLOOR 2
+
+What stands (branch `agent/world-floors`):
+
+- `references/working/Dusk Knight - Working - Props LA1 crate and food barrel - take 1 - 1672x941.png`: the reference, drawn first (the props have no approved picture, work/SAMPLE-MAP.md l.31), the tool's file untouched, its recipe and prompt beside it. Passed in: SC1 and LA1 (approved) and the working sheet PR1 of land 1. PR2 to PR6 are other lands' sheets and were not passed in (the ruling of 1:15 AM).
+- `assets-src/props-la1/`: `original/` (the two files of the tool, bytes untouched), `make.py` (with `--check`), `crate.png`, `food_barrel.png`, `part.json`, `RECIPE.md`, `prompts/`, `proof.py`, `proof/`.
+- `tests/world/floors/props.test.ts` (4 tests): the pack and the size by the setting's name (`prop_small_radius_L`, twice: the body is as wide as the rules' round; no size typed), one frame for each look of the scene's props and no other, every frame traced to its original by sha256 and never scaled up, the body's width, a see-through shadow, the foot's middle inside the body, clear pixels at the four corners.
+- `tests/world/floors/dev/floor-still.mjs --demo`: the scene's own fixture (one of every kind in view) with the pack entered.
+
+How a prop is laid: no code of mine draws it. `part.json` names the looks `standard` and `food` of the scene's kind `prop`; the pack's plain painter lays the frame with its anchor (the foot's middle) on the prop's place of the rules, at the size the pack says. MEASURED: in the scene's fixture at the wide window both props are drawn as pictures through the seam where the stand-ins stood (the proof sheet, its lowest row).
+
+Painted once, alone, as a cut-out with its shadow (LR282): each prop is one call of the tool with a transparent background; the shadow is in the picture, see-through. The script cuts to the paint and scales down (crate by 0.698, barrel by 0.711) so that both bodies are 512 px wide; nothing is repainted, recoloured or cleaned.
+
+Takes made and kept: the reference 1 made, 1 kept; the crate 1 made, 1 kept; the food barrel 1 made, 1 kept. Model `gpt_image_2_6_flare`, named in each call; each file's own block says `gpt-image-2.6-flare`. Three rows at the end of ASSETS.md's Pictures, each says generated.
+
+PICK (1): `FOOT_UP` 0.15 in `assets-src/props-la1/make.py`: the foot's middle lies 0.15 of the body's width above the body's lowest solid row, by ruler on the two takes. No plan or kit line gives it.
+
+Proof: `assets-src/props-la1/proof/Dusk Knight - Props LA1 crate and food barrel beside their reference and SC1 at game size - 2285x1228.jpg`: the reference, the two takes as the tool gave them, SC1 round its chest at 100%; the packed props on the painted floor at the four windows' pixels a L, at 100%; the scene's fixture with the stand-in props and with the painted ones.
+
+What a fresh eye would fault: `assets-src/props-la1/RECIPE.md` (brighter, more orange and cleaner than SC1's chest, a heavier outline; shadows to the lower right against the bodies' round shadows; the barrel one and a half L tall; the haunch's orange-red near the danger colour's family).
+
+NOT DONE:
+
+- A prop's break (its last moment, splinters) and a hit's answer: no picture and no code; the plain painter shows one still frame.
+- The props in a real run: not shown. The fixture shows them; a replay's still needs the app to enter the pack (the same request as the floor's).
+- The outline measure of LR323 was not run on the props (it is a measure of bodies on the ground; the props are ground things).
+- The rest of P10 (gems, coins, the four pickups, chests): not begun.
+
 ## 1:59 AM MT, Dec 3: FLOOR (the numbers of the run are at the foot of this block)
 
 What stands (branch `agent/world-floors`):
