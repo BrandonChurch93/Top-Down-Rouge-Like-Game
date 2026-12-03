@@ -4,7 +4,7 @@
 // way out, the slot of a place whose When does not hold, and the giants of every land that are made of it.
 // Every expected number is read from the data: the settings, the two cards' named measures, the card's words.
 import { describe, expect, it } from 'vitest';
-import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
+import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
@@ -119,6 +119,14 @@ function beforePlace(f: BossFixture, step: number): void {
     return before && o.until - f.state.clock.tick <= 1;
   }, `the last tick before place ${step}`);
 }
+
+describe('the data of the Giant Pack Flanker', () => {
+  it('the count the data names for card G2 (DV20) is the card\'s word and the lanes its Timeline shows', () => {
+    expect(kitNumber('G2', 'Tell', 'count')).toBe(lanesOfCard());
+    const shown = [...kitCard('G2').fields['Timeline']!.raw.matchAll(/lane (\d+) shows/g)].map((m) => Number(m[1]));
+    expect(shown).toEqual(Array.from({ length: lanesOfCard() }, (_, k) => k + 1));
+  });
+});
 
 describe('the loop of the Giant Gargoyle Hound', () => {
   it('plays Cut-in, rest, Cut-in, rest, Pounce Chain, opening, each for the ticks of its card; the first loop tells longer', () => {

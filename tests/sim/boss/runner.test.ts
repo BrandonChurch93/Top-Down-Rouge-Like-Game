@@ -5,7 +5,8 @@
 import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import type { Shape, Vec } from '../../../src/sim/contract/index';
+import { solidCircle, solidGap } from '../../../src/sim/contract/index';
+import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
 import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -843,7 +844,53 @@ describe('the Runner\'s escape (l.542, l.543)', () => {
     expect(own(f).escaped).toBe(true);
   });
 
-  it.todo('it steers round a solid block in its way to the gate, along the wall (l.542): no solid stands in a Runner\'s ring today (kit/addenda/007: a ring locks clear of solid props); waits for a barrier another module lays there');
+  it('it steers round a solid block in its way to the gate, along the block\'s edge (l.542), and is away at the gate: the block is the test\'s own, laid on its straight way (a ring locks clear of solid props, kit/addenda/007, so no field lays one there)', () => {
+    const ride = (block: boolean) => {
+      const f = fixture();
+      const ring = f.fight.ring!;
+      reach(f, 'caltrop');
+      rideTo(f, { x: ring.x, y: ring.y + ring.r / 2 });
+      lastTick(f);
+      until(f, () => own(f).phase === 'gate', 'the ride for the gate');
+      // Where it is through the gate: its body at the wall there.
+      const out = (ring.r - f.body.radius) / ring.r;
+      const gate = { x: ring.x + (own(f).gate!.x - ring.x) * out, y: ring.y + (own(f).gate!.y - ring.y) * out };
+      const from = { x: f.body.pos.x, y: f.body.pos.y };
+      const whole = Math.hypot(gate.x - from.x, gate.y - from.y);
+      const ux = (gate.x - from.x) / whole;
+      const uy = (gate.y - from.y) / whole;
+      const r = n(f, 'prop_medium_radius_L');
+      // The block: a round prop of the data's medium size, its middle on the straight way, half the way along.
+      const solid: Solid = { id: 1, class: 'medium', shape: solidCircle(from.x + (ux * whole) / 2, from.y + (uy * whole) / 2, r) };
+      // The condition this test asks about: the block stands whole between the boar and the gate, touching neither.
+      expect(whole / 2).toBeGreaterThan(r + f.body.radius + f.body.radius);
+      if (block) f.state.field.solids = [solid];
+      let ticksRidden = 0;
+      let aside = 0;
+      let least = Infinity;
+      while (own(f).phase === 'gate') {
+        tick(f);
+        ticksRidden += 1;
+        expect(ticksRidden).toBeLessThan(f.ctx.ticks(n(f, 'runner.escape_s')));
+        least = Math.min(least, solidGap(solid.shape, f.body.pos.x, f.body.pos.y, f.body.radius));
+        aside = Math.max(aside, Math.abs((f.body.pos.x - from.x) * -uy + (f.body.pos.y - from.y) * ux));
+      }
+      return { f, ticksRidden, aside, least, reach: r + f.body.radius };
+    };
+    const open = ride(false);
+    const round = ride(true);
+    // With no block it rides straight through where the block would stand.
+    expect(open.aside).toBeLessThan(NEAR);
+    expect(open.least).toBeLessThan(0);
+    // With the block: over it on no tick, aside of its straight way by the block's reach at the least, later at the gate, and away.
+    expect(round.least).toBeGreaterThanOrEqual(-NEAR);
+    expect(round.aside).toBeGreaterThanOrEqual(round.reach - NEAR);
+    expect(round.ticksRidden).toBeGreaterThan(open.ticksRidden);
+    for (const x of [open, round]) {
+      expect(own(x.f).phase).toBe('gone');
+      expect(own(x.f).escaped).toBe(true);
+    }
+  });
 });
 
 describe('the Runner\'s gold (l.544, l.545)', () => {
