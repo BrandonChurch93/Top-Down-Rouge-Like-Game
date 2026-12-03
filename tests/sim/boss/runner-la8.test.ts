@@ -390,15 +390,25 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
   });
 
   it('off the rails as near to both circles: the outer one before the inner', () => {
-    const f = onRails(chariot());
-    const c = f.fight.ring!;
-    const mid = (outer(f) + inner(f)) / 2;
-    f.body.pos = { x: c.x + mid * Math.SQRT1_2, y: c.y + mid * Math.SQRT1_2 };
-    until(f, () => !rl(f).on, 'it is off the rails');
-    tick(f);
-    expect(out(f)).toBeGreaterThan(mid);
-    until(f, () => rl(f).on, 'it is back on the rails');
-    expect(rl(f).leg!.rail).toBe('outer');
+    // Half way between the circles, on many bearings between two spokes: whatever the rounding of the two lengths.
+    const BEARINGS = 32;
+    let tried = 0;
+    for (let k = 1; k < BEARINGS; k++) {
+      const f = onRails(chariot());
+      const c = f.fight.ring!;
+      const mid = (outer(f) + inner(f)) / 2;
+      const bearing = ((Math.PI / 2) * k) / BEARINGS;
+      // Only where both spokes lie farther off than the circles do.
+      if (mid * Math.min(Math.cos(bearing), Math.sin(bearing)) <= (outer(f) - inner(f)) / 2 + NEAR) continue;
+      tried += 1;
+      f.body.pos = { x: c.x + mid * Math.cos(bearing), y: c.y + mid * Math.sin(bearing) };
+      until(f, () => !rl(f).on, 'it is off the rails');
+      tick(f);
+      expect(out(f)).toBeGreaterThan(mid);
+      until(f, () => rl(f).on, 'it is back on the rails');
+      expect(rl(f).leg!.rail).toBe('outer');
+    }
+    expect(tried).toBeGreaterThan(BEARINGS / 4);
   });
 
   it('off the rails in the ring\'s middle, as near to the inner circle as to a spoke\'s end: a circle before a spoke', () => {
@@ -636,11 +646,20 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
   });
 
   it('a visit is one quarter of the inner rail: it takes the next spoke out', () => {
-    const f = onInner(chariot());
+    const f = chariot();
+    stand(f, across(f, herdIn(f)));
+    let spoke = 0;
+    until(f, () => {
+      if (rl(f).leg!.rail === 'spoke') spoke = out(f) - inner(f);
+      return rl(f).leg!.rail === 'inner';
+    }, 'it reaches the inner rail');
     const leg = structuredClone(rl(f).leg!);
-    const from = { ...f.body.pos };
-    // It came onto the inner rail on this tick: no farther along it than its longest stride, a Sprint's.
-    expect(far(from, by(f, leg.at, inner(f)))).toBeLessThan(sprint(f));
+    // It came onto the inner rail on this tick, on a spoke's stride (l.198 "at Run with its Sprint bursts":
+    // a Run's, or a Sprint's in a burst): what the stride had left at the junction it rode on along the rail.
+    const stride = own(f).burstLeft > 0 ? sprint(f) : run(f);
+    expect(spoke).toBeGreaterThan(0);
+    expect(spoke).toBeLessThanOrEqual(stride);
+    expect(rode(f, by(f, leg.at, inner(f)), 'inner')).toBeCloseTo(stride - spoke, 9);
     until(f, () => rl(f).leg!.rail !== 'inner', 'it leaves the inner rail');
     expect(rl(f).leg).toEqual({ rail: 'spoke', at: wrap(leg.at + leg.way), way: 1 });
     expect(far(f.body.pos, by(f, leg.at + leg.way, inner(f)))).toBeLessThan(run(f));
