@@ -3,7 +3,8 @@
 // no number of the game and no rule stands here. A hand keeps the cards of some bodies (the sixteen named
 // elites in ./elites/, a behaviour's own file beside this one); the module keeps the body: its place, its
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
-// the contract, the data and the core's rng and math, and nothing else of this folder.
+// the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
+// rng and math, and nothing else of this folder: never index.ts.
 import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
@@ -54,12 +55,27 @@ export interface Host {
    * share of the way it went, 1 when nothing stood in it: a hand never writes `pos` across a solid itself.
    */
   step(e: Enemy, dx: number, dy: number): number;
+  /**
+   * The share of the way (dx, dy) the body could go from where it stands before a solid or a ring's wall
+   * stops it, 1 when the way is clear. It moves nothing: a card asks it of a lane before it commits.
+   */
+  way(e: Enemy, dx: number, dy: number): number;
   /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
   link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
   /** End every link `by` holds. */
   unlink(by: Enemy): void;
   /** Put a child of `parent` on the field; null when the cap is full or the place is not legal. */
   spawnChild(body: DataId, pos: Vec, parent: Enemy): Enemy | null;
+  /**
+   * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
+   * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
+   * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   */
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
+  perish(e: Enemy): void;
+  /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */
+  escape(e: Enemy): void;
 }
 
 /** A file of cards the module hands some of its bodies to. */

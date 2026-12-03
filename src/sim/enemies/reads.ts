@@ -126,12 +126,21 @@ export function tierNum(state: State, ctx: Ctx, heading: string, name: string): 
 const CLASS_WORDS: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 
 /**
+ * The damage classes a card's Strike names, in the order of its words (a stand-in until the data names each:
+ * the Deep Fuse's "Heavy in core or Hit in outer area", ENEMIES-behaviours.md l.292).
+ */
+export function classesOf(heading: string): DamageClass[] {
+  const raw = fieldOf(heading, 'Strike').raw;
+  return CLASS_WORDS.map((c) => ({ c, at: raw.search(new RegExp(`\\b${c}\\b`)) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.c);
+}
+
+/**
  * The damage class of a card's strike: the data's strikeClass where the view names the card; else (a
  * stand-in, as the measures) the first class word of the card's Strike.
  */
 export function classOf(heading: string): DamageClass {
   const named = namedOf(heading)?.strikeClass;
-  const word = CLASS_WORDS.find((c) => c === named) ?? CLASS_WORDS.find((c) => new RegExp(`\\b${c}\\b`).test(fieldOf(heading, 'Strike').raw));
+  const word = CLASS_WORDS.find((c) => c === named) ?? classesOf(heading)[0];
   if (!word) throw new Error(`The card "${heading}" names no damage class`);
   return word;
 }

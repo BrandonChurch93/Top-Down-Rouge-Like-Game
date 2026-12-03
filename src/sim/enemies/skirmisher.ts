@@ -6,7 +6,7 @@ import { atan2, cos, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, holdHazard, inLesson, inProgress, keysOf, lock, over } from './hand';
+import { bagOf, bearing, dist, enter, faceRider, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
 import { classOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
@@ -25,7 +25,7 @@ function playOf(e: Enemy): Play {
 }
 
 function headingOf(e: Enemy): string {
-  return e.form === 'elite' || e.form === 'namedElite' ? ELITE : REGULAR;
+  return tierOf(e) === 'elite' ? ELITE : REGULAR;
 }
 
 /**
@@ -69,7 +69,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   // body lays a Bolt line for each ray, as wide as the bolt's damage, to the bolt's far end (l.244, l.255).
   // PICK (the contract holds no mark apart from a hazard): a line is a hazard that is spent on the tick its
   // tell ends, so it is drawn as a tell and never hurts; the shots are laid at the release.
-  if (!marked(heading, e.form === 'regular')) return;
+  if (!marked(heading, tierOf(e) === 'regular')) return;
   const cls = classOf(heading);
   const reach = num(heading, 'shotReach_L');
   for (const dir of rayBearings(heading, aim)) {
@@ -106,7 +106,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
 
 export const skirmisher: Hand = {
   plays(e: Enemy): boolean {
-    return e.owner === 'enemies' && e.role === ROLE && (e.form === 'regular' || e.form === 'elite');
+    return e.role === ROLE && tierOf(e) !== null;
   },
 
   /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
@@ -144,7 +144,7 @@ export const skirmisher: Hand = {
     } else if (k.st === 'recover' && over(state, e)) {
       k.st = 'move';
       // The cooldown runs from the recovery's end (l.254); the tougher tier's is the regular's alone (l.250).
-      k.cds[0] = tick + ctx.ticks(e.form === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'regular' ? tierNum(state, ctx, heading, 'cooldown_s') : num(heading, 'cooldown_s'));
     }
     if (k.st !== 'move') {
       e.vel = { x: 0, y: 0 };
@@ -192,6 +192,6 @@ export const skirmisher: Hand = {
    * of a body that leaves does today (the module's own leaving).
    */
   leave(state: State, _ctx: Ctx, e: Enemy): void {
-    for (const h of state.hazards) if (h.ownerId === e.id && h.owner === 'enemies' && h.phase !== 'spent') h.phase = 'spent';
+    spendOwn(state, e);
   },
 };

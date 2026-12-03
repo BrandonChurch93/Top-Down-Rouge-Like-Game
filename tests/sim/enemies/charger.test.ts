@@ -1,0 +1,241 @@
+// The Telegraphed Charger's hand (ENEMIES-behaviours.md l.199 to l.224): Ram and Turnback Ram. Every expected
+// number is the card's own measure by its name or a setting of the data.
+import { describe, expect, it } from 'vitest';
+import type { Enemy, Hazard } from '../../../src/sim/contract/index';
+import { charger, legOf } from '../../../src/sim/enemies/charger';
+import { keysOf } from '../../../src/sim/enemies/hand';
+import { classOf, marked, num } from '../../../src/sim/enemies/reads';
+import { makeHandBed } from './handbed';
+import type { HandBed } from './handbed';
+
+const RAM = 'Ram, Telegraphed Charger';
+const TURNBACK = 'Turnback Ram, elite Telegraphed Charger';
+const LAND = 'LA1';
+const BODY = 'Battering Rammer';
+
+const mid = (heading: string): number => (num(heading, 'rangeFrom_L') + num(heading, 'range_L')) / 2;
+
+function bedWith(form: 'regular' | 'elite', heading: string): { bed: HandBed; e: Enemy } {
+  const bed = makeHandBed([charger]);
+  bed.rider({ x: mid(heading), y: 0 });
+  return { bed, e: bed.put(LAND, BODY, form, { x: 0, y: 0 }) };
+}
+
+const xs = (h: Hazard): [number, number] => (h.shape.kind === 'capsule' ? [h.shape.x0, h.shape.x1] : [NaN, NaN]);
+
+describe('Ram, Telegraphed Charger', () => {
+  it('reads its measures by name', () => {
+    for (const name of ['rangeFrom_L', 'range_L', 'cooldown_s', 'tell_s', 'strike_s', 'laneLength_L', 'laneWidth_L', 'frontDepth_L', 'recovery_s', 'tougher_laneLength_L', 'tougher_strike_s', 'cap', 'capLater', 'capThroughLand']) {
+      expect(num(RAM, name), name).toBeGreaterThan(0);
+    }
+    expect(num(RAM, 'rangeFrom_L')).toBeLessThan(num(RAM, 'range_L'));
+    expect(num(RAM, 'laneLength_L')).toBeGreaterThan(num(RAM, 'range_L'));
+    expect(num(RAM, 'tougher_laneLength_L')).toBeGreaterThan(num(RAM, 'laneLength_L'));
+    expect(num(RAM, 'cap')).toBeLessThan(num(RAM, 'capLater'));
+    expect(classOf(RAM)).toBe('Heavy');
+    expect(marked(RAM, true)).toBe(true);
+  });
+
+  it('starts only in its range, with its lane clear', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const { state, ctx } = bed;
+    for (const x of [num(RAM, 'rangeFrom_L') / 2, num(RAM, 'range_L') + num(RAM, 'rangeFrom_L')]) {
+      bed.rider({ x, y: 0 });
+      expect(charger.think(state, ctx, e, bed.host)).toBe('free');
+      expect(keysOf(e).st).toBe('move');
+    }
+    bed.rider({ x: mid(RAM), y: 0 });
+    // A solid on the lane: no charge.
+    bed.wall = () => 1 / num(RAM, 'laneLength_L');
+    expect(charger.think(state, ctx, e, bed.host)).toBe('free');
+    bed.wall = () => 1;
+    expect(charger.think(state, ctx, e, bed.host)).toBe('busy');
+    expect(keysOf(e).st).toBe('tell');
+  });
+
+  it('lays its lane for the tell, never turns, runs the lane in the strike\'s time and hurts with its moving front only', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const { state, ctx } = bed;
+    const k = keysOf(e);
+    const r = num(RAM, 'laneWidth_L') / 2;
+    bed.step();
+    expect(k.st).toBe('tell');
+    const lane = bed.hazardsOf(e);
+    expect(lane.length).toBe(1);
+    expect(lane[0]!.phase).toBe('tell');
+    expect(lane[0]!.class).toBe(classOf(RAM));
+    expect(lane[0]!.shape).toEqual({ kind: 'capsule', x0: r, y0: 0, x1: num(RAM, 'laneLength_L') - r, y1: 0, r });
+    const tellAt = state.clock.tick;
+    // The rider rides off the lane, behind the Charger's start: the lane stays, the body does not turn.
+    bed.rider({ x: -r - bed.data.number('rider_hurt_radius_L') - r, y: 0 });
+    bed.step(ctx.ticks(num(RAM, 'tell_s')) - 1, () => {
+      expect(e.pos).toEqual({ x: 0, y: 0 });
+      expect(bed.hazardsOf(e)[0]!.phase).toBe('tell');
+    });
+    expect([k.dx, k.dy]).toEqual([1, 0]);
+    // The strike: a step a tick; the hurtbox is never behind the origin and never ahead of the body.
+    const n = ctx.ticks(num(RAM, 'strike_s'));
+    let steps = 0;
+    bed.step(n, () => {
+      steps += 1;
+      expect(k.st).toBe('strike');
+      expect(e.pos.x).toBeCloseTo(num(RAM, 'laneLength_L') * steps / n);
+      const h = bed.hazardsOf(e)[0]!;
+      expect(h.phase).toBe('live');
+      const [x0, x1] = xs(h);
+      expect(x0).toBeGreaterThanOrEqual(0);
+      expect(x1 + r).toBeLessThanOrEqual(e.pos.x + r);
+      expect(x1 - x0).toBeLessThanOrEqual(num(RAM, 'laneLength_L') / n + num(RAM, 'frontDepth_L'));
+    });
+    // The first step is run on the tick the tell ends, the last one tick before the strike's time is over.
+    expect(state.clock.tick).toBe(tellAt + ctx.ticks(num(RAM, 'tell_s')) + n - 1);
+    expect(e.pos.x).toBeCloseTo(num(RAM, 'laneLength_L'));
+    // The rider stood behind the origin, off the rectangle's rear edge: untouched.
+    expect(bed.touches).toEqual([]);
+    bed.step();
+    expect(k.st).toBe('recover');
+    expect(bed.hazardsOf(e)).toEqual([]);
+    expect(k.until - state.clock.tick).toBe(ctx.ticks(num(RAM, 'recovery_s')));
+    bed.step(ctx.ticks(num(RAM, 'recovery_s')));
+    expect(k.st).toBe('move');
+    expect(k.cds[0]).toBe(state.clock.tick + ctx.ticks(num(RAM, 'cooldown_s')));
+  });
+
+  it('hurts a rider on the lane once as its front arrives, and not one who stands in the lane it has passed', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const { ctx } = bed;
+    const k = keysOf(e);
+    bed.step(1 + ctx.ticks(num(RAM, 'tell_s')) - 1);
+    expect(k.st).toBe('tell');
+    expect(bed.touches).toEqual([]);
+    bed.until(() => k.st === 'recover');
+    expect(bed.touches.map((t) => t.class)).toEqual([classOf(RAM)]);
+    // A second charge, the rider set down in the lane behind the front once it has passed.
+    const two = bedWith('regular', RAM);
+    const k2 = keysOf(two.e);
+    two.bed.until(() => k2.st === 'strike');
+    two.bed.rider({ x: -num(RAM, 'laneLength_L'), y: 0 });
+    two.bed.until(() => two.e.pos.x > num(RAM, 'frontDepth_L') + num(RAM, 'laneWidth_L') + two.bed.data.number('rider_hurt_radius_L'));
+    expect(k2.st).toBe('strike');
+    two.bed.rider({ x: 0, y: 0 });
+    two.bed.until(() => k2.st === 'recover');
+    expect(two.bed.touches).toEqual([]);
+  });
+
+  it('stops at a solid, cuts the rest of the lane and recovers from there', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const k = keysOf(e);
+    bed.rider({ x: mid(RAM), y: num(RAM, 'laneLength_L') });
+    e.pos = { x: 0, y: num(RAM, 'laneLength_L') };
+    bed.until(() => k.st === 'strike');
+    const wallX = num(RAM, 'laneLength_L') / 2;
+    bed.wall = (b, dx) => (dx > 0 ? Math.max(0, Math.min(1, (wallX - b.pos.x) / dx)) : 1);
+    const strikeAt = bed.state.clock.tick;
+    bed.until(() => k.st !== 'strike');
+    expect(k.st).toBe('recover');
+    // The recovery begins on the tick the solid stopped it, before the lane's time is over.
+    expect(bed.state.clock.tick).toBeLessThan(strikeAt + bed.ctx.ticks(num(RAM, 'strike_s')) - 1);
+    expect(k.until - bed.state.clock.tick).toBe(bed.ctx.ticks(num(RAM, 'recovery_s')));
+    expect(e.pos.x).toBeCloseTo(wallX);
+    expect(bed.hazardsOf(e).every((h) => h.phase === 'spent')).toBe(true);
+  });
+
+  it('holds to the card\'s count of Chargers at once, and on a later land lets a second run only a lane that does not cross', () => {
+    const active = (land: number, crossing: boolean): number => {
+      const bed = makeHandBed([charger]);
+      bed.state.meta.level = { ...bed.state.meta.level, land };
+      bed.rider({ x: 0, y: 0 });
+      const d = mid(RAM);
+      // Two Chargers on one side, their lanes apart; or one each side of a corner, their lanes crossing past the rider.
+      const a = bed.put(LAND, BODY, 'regular', { x: d, y: 0 });
+      const b = bed.put(LAND, BODY, 'regular', crossing ? { x: 0, y: d } : { x: -d, y: 0 });
+      bed.step(bed.ctx.ticks(num(RAM, 'tell_s')) - 1);
+      return [a, b].filter((o) => keysOf(o).st !== 'move').length;
+    };
+    const late = num(RAM, 'capThroughLand') + 1;
+    expect(active(late - 1, false)).toBe(num(RAM, 'cap'));
+    expect(active(late, false)).toBe(num(RAM, 'capLater'));
+    expect(active(late, true)).toBe(num(RAM, 'cap'));
+  });
+
+  it('runs the tougher tier\'s longer lane in its longer time', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('tier2_from_level') };
+    expect(legOf(bed.state, bed.ctx, e, 0)).toEqual({ len: num(RAM, 'tougher_laneLength_L'), seconds: num(RAM, 'tougher_strike_s'), tell: num(RAM, 'tell_s') });
+    const k = keysOf(e);
+    bed.rider({ x: mid(RAM), y: num(RAM, 'tougher_laneLength_L') });
+    e.pos = { x: 0, y: num(RAM, 'tougher_laneLength_L') };
+    bed.until(() => k.st === 'strike');
+    const from = bed.state.clock.tick;
+    bed.until(() => k.st === 'recover');
+    expect(bed.state.clock.tick - from).toBe(bed.ctx.ticks(num(RAM, 'tougher_strike_s')));
+    expect(e.pos.x).toBeCloseTo(num(RAM, 'tougher_laneLength_L'));
+  });
+});
+
+describe('Turnback Ram, elite Telegraphed Charger', () => {
+  it('reads its measures by name', () => {
+    for (const name of ['rangeFrom_L', 'range_L', 'cooldown_s', 'tell_s', 'returnTell_s', 'laneLength_L', 'strike_s', 'returnLength_L', 'returnStrike_s', 'laneWidth_L', 'frontDepth_L', 'recovery_s']) {
+      expect(num(TURNBACK, name), name).toBeGreaterThan(0);
+    }
+    expect(num(TURNBACK, 'returnLength_L')).toBeLessThan(num(TURNBACK, 'laneLength_L'));
+    expect(num(TURNBACK, 'returnTell_s')).toBeLessThan(num(TURNBACK, 'tell_s'));
+    expect(num(TURNBACK, 'laneWidth_L')).toBeGreaterThan(num(RAM, 'laneWidth_L'));
+    expect(classOf(TURNBACK)).toBe('Heavy');
+  });
+
+  it('runs out, recovers, locks a second lane from where it stopped at the rider, runs back, and cools down after the last recovery', () => {
+    const { bed, e } = bedWith('elite', TURNBACK);
+    const { state, ctx } = bed;
+    const k = keysOf(e);
+    bed.step();
+    const t0 = state.clock.tick;
+    expect(k.st).toBe('tell');
+    expect(bed.hazardsOf(e)[0]!.shape).toMatchObject({ x1: num(TURNBACK, 'laneLength_L') - num(TURNBACK, 'laneWidth_L') / 2, r: num(TURNBACK, 'laneWidth_L') / 2 });
+    // The rider rides aside for the first leg and waits beside the stop point, in range for the return.
+    const stop = num(TURNBACK, 'laneLength_L');
+    bed.rider({ x: stop, y: mid(TURNBACK) });
+    const out = ctx.ticks(num(TURNBACK, 'tell_s')) + ctx.ticks(num(TURNBACK, 'strike_s')) + ctx.ticks(num(TURNBACK, 'recovery_s'));
+    bed.step(out - 1);
+    expect(k.st).toBe('recover');
+    expect(e.pos.x).toBeCloseTo(stop);
+    expect(bed.touches).toEqual([]);
+    // It faced the rider in the first recovery, after its travel.
+    expect(k.fy).toBeCloseTo(1);
+    bed.step();
+    expect(state.clock.tick).toBe(t0 + out);
+    expect(k.st).toBe('tell');
+    expect(k.dx).toBeCloseTo(0);
+    expect(k.dy).toBeCloseTo(1);
+    const back = bed.hazardsOf(e);
+    expect(back.length).toBe(1);
+    expect(back[0]!.phase).toBe('tell');
+    expect(back[0]!.liveAt - state.clock.tick).toBe(ctx.ticks(num(TURNBACK, 'returnTell_s')));
+    expect(back[0]!.shape).toMatchObject({ y1: num(TURNBACK, 'returnLength_L') - num(TURNBACK, 'laneWidth_L') / 2 });
+    // The rider stays: the return lands, once.
+    bed.step(ctx.ticks(num(TURNBACK, 'returnTell_s')) + ctx.ticks(num(TURNBACK, 'returnStrike_s')));
+    expect(bed.touches.map((t) => t.class)).toEqual([classOf(TURNBACK)]);
+    expect(e.pos.y).toBeCloseTo(num(TURNBACK, 'returnLength_L'));
+    expect(k.st).toBe('recover');
+    bed.step(ctx.ticks(num(TURNBACK, 'recovery_s')));
+    expect(k.st).toBe('move');
+    expect(k.cds[0]).toBe(state.clock.tick + ctx.ticks(num(TURNBACK, 'cooldown_s')));
+    expect(state.hazards).toEqual([]);
+  });
+
+  it('skips the return when the rider is out of its range or the way back is not clear', () => {
+    for (const why of ['rider', 'terrain']) {
+      const { bed, e } = bedWith('elite', TURNBACK);
+      const k = keysOf(e);
+      bed.until(() => k.st === 'recover');
+      if (why === 'rider') bed.rider({ x: e.pos.x, y: num(TURNBACK, 'range_L') + num(TURNBACK, 'rangeFrom_L') });
+      else {
+        bed.rider({ x: e.pos.x, y: mid(TURNBACK) });
+        bed.wall = () => 0;
+      }
+      bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
+      expect(k.st, why).toBe('move');
+      expect(k.cds[0]).toBe(bed.state.clock.tick + bed.ctx.ticks(num(TURNBACK, 'cooldown_s')));
+    }
+  });
+});
