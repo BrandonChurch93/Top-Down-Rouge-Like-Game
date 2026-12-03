@@ -493,3 +493,19 @@ export function readTopHudShare(feelText: string, aspect: number): Cited<number>
   if (best === null) throw new Error(`${FEEL_FILE} l.${table.headerLine}: the table of device shapes has no row`);
   return { value: best.share, file: FEEL_FILE, line: best.line };
 }
+
+// ---------------------------------------------------------------------------------------------------
+// The share of the gems the model's rider collects
+
+/**
+ * The model's base pickup share: the share of the gems a rider with no upgrades collects (balance_model.py,
+ * BASE_PICKUP_SHARE; BALANCE.md, the row "Base pickup share (model only)"). `planLine` is the row of BALANCE.md,
+ * which must say the same number.
+ */
+export function readPickupShare(modelText: string, balanceText: string): Cited<number> & { planLine: number } {
+  const found = lineOf(modelText, /\bBASE_PICKUP_SHARE=(\d+(?:\.\d+)?)/, MODEL_FILE);
+  const row = lineOf(balanceText, /^\|\s*Base pickup share[^|]*\|\s*(\d+(?:\.\d+)?)%/, BALANCE_FILE);
+  const value = Number(found.match[1]);
+  if (Math.round(value * 100) !== Math.round(Number(row.match[1]))) throw new Error(`${MODEL_FILE} l.${found.line} says ${value} and ${BALANCE_FILE} l.${row.line} says ${row.match[1]}%`);
+  return { value, file: MODEL_FILE, line: found.line, planLine: row.line };
+}

@@ -70,6 +70,8 @@ export const OWN = {
   roundTheCrowd: 2,
   /** How much a body's nearness weighs (one over the gap squared, times this). */
   bodyWeight: 1,
+  /** Whether he uses the grace after a hit (1) or rides as if he had none (0): the switch of the trial that measured what the use gains. */
+  graceUse: 1,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -466,7 +468,7 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest counts.
   // While his grace runs no body holds him and none can hurt him: he rides through the pack, and a body counts
   // only from the moment the grace is over (the place at the end of the look ahead always counts).
-  const grace = graceLeftS(state, senses);
+  const grace = OWN.graceUse > 0 ? graceLeftS(state, senses) : 0;
   for (const b of seen.bodies) {
     let least = Infinity;
     for (let i = 1; i <= OWN.pathSamples; i++) {

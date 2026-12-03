@@ -60,3 +60,9 @@ Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level
 ## The ground by minute
 
 Beside the level and the kills by minute the table prints, for each rider, the gems lying at each whole minute and the share of the kills' XP he had gathered by then (the lead's word of 8:05 PM): the model's level rows are of a rider who gathers every gem, and the ground holds no more than `gem_merge_over` gems.
+
+## The grace after a hit, and the window
+
+- After a hit that landed, for as long as that hit's safety runs, no body slows or turns the knight (`game-plan/BALANCE-feel.md` l.251). The rider module keeps the tick it ends at as `state.rider.own.graceUntil`; `graceLeftS` of `policy.ts` reads it, and while it runs the rider weighs a body only from the moment the grace is over: he rides out through the pack to the clearest place one look ahead on. `OWN.graceUse` is the switch of the trial that measured what the use gains.
+- The riders start from the window's view with its top HUD strip (`work/CAMERA.md`): the wide window of `config/showcase.json`, and `hudTop` = the plan's top HUD share of the row of that shape (`game-plan/BALANCE-feel.md`, the table of device shapes) times the height, as `viewOf(aspect, data, share)` of the contract gives it. The share stands until the function of `src/ui/` that measures the composed HUD is on main. The table's head prints the window.
+- The ground by minute prints the XP lying in the gems beside their count.
