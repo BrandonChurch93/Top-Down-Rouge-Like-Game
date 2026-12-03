@@ -1,6 +1,6 @@
 # OWED: what every owner says is not done or stands in
 
-State: OWED rev 3, written Dec 3, 2026, 3:31 AM MT by the mapper (`/root/phase1_mapper`), kept as `work/CONTRACT-3-ASKS.md` is: on `agent/phase2-map`, newest state in place, made again at each landing. It holds main `fa0ae7a1` (T22 LANDED, pushed 3:14 AM MT: BED 22B 6c4ab40b on 83c5599a; the ring's shown spot and the camera on it, the shove's way round a body at a wall, the rider's side of the way-out check over a body, a boss and a giant that walk round a solid; STATED by the lead's mail of 3:15 AM MT). Rev 2 was `127fd5b` (the pushed head with it, `0d17c84`), on d8ad8b5b; rev 1 was `fdd256e`.
+State: OWED rev 3, written Dec 3, 2026, 3:31 AM MT (mended 3:42 AM MT: the rows O253 and O259 to O262 stood under the bodies' painter and stand now under the floors', the marks' and the effects'; no count by wait moved) by the mapper (`/root/phase1_mapper`), kept as `work/CONTRACT-3-ASKS.md` is: on `agent/phase2-map`, newest state in place, made again at each landing. It holds main `fa0ae7a1` (T22 LANDED, pushed 3:14 AM MT: BED 22B 6c4ab40b on 83c5599a; the ring's shown spot and the camera on it, the shove's way round a body at a wall, the rider's side of the way-out check over a body, a boss and a giant that walk round a solid; STATED by the lead's mail of 3:15 AM MT). Rev 2 was `127fd5b` (the pushed head with it, `0d17c84`), on d8ad8b5b; rev 1 was `fdd256e`.
 
 Labels: MEASURED (I ran it or read the tree), STATED (a file or a mail says it; the file and line stand in the row), UNKNOWN. A row's words are its owner's, STATED by the file and line of the row, unless the row says MEASURED. A commit's subject is STATED: I read the subject, not the code. No row was placed by a guess: a wait or a gate line I could not read off a file or a mail is UNKNOWN; the one placing that is a pick of mine says PICK (O132).
 
@@ -42,13 +42,14 @@ Rev 2 held 238 open rows: CONTRACT 3 37, CONTRACT 4 5, the data 10, another owne
 | V1 scaffold_builder | 13 | 1 | 1 | 2 | 5 |  |  | 3 | 1 |  |
 | K1 sandbox_prober | 4 |  |  |  | 1 | 2 | 1 |  |  |  |
 | R1 phase1_mapper | 4 |  |  |  | 1 | 1 |  |  |  | 2 |
-| Q bodies_builder | 13 | 1 |  | 1 | 4 | 1 |  | 4 | 2 |  |
-| Q floors_builder | 9 |  |  |  | 3 | 2 | 2 | 2 |  |  |
+| Q bodies_builder | 8 | 1 |  | 1 | 1 | 1 |  | 3 | 1 |  |
+| Q floors_builder | 10 |  |  |  | 4 | 2 | 2 | 2 |  |  |
 | Q sheets_builder | 4 |  |  |  | 2 | 1 | 1 |  |  |  |
 | the lead | 3 |  |  |  | 1 |  | 2 |  |  |  |
 | no owner named | 3 |  |  |  |  |  |  | 1 | 2 |  |
-| Q effects_painter | 2 |  |  |  |  | 1 |  | 1 |  |  |
+| Q effects_painter | 3 |  |  |  | 1 | 1 |  | 1 |  |  |
 | Q kit_builder | 4 |  |  |  | 1 | 2 |  | 1 |  |  |
+| Q marks_painter | 3 |  |  |  | 1 |  |  | 1 | 1 |  |
 | all | 248 | 32 | 5 | 11 | 45 | 50 | 6 | 54 | 30 | 15 |
 
 By the gate line it blocks (a row may block more than one; rows not owed are left out):
@@ -95,11 +96,12 @@ M2 has no open row but the parts': the register and its check are on main. M3 ha
 - DATA pipeline_builder (6): O136 * The elites' view: in part in DV16 d79eb59 (Split-Orb's second class as `strikeClasses`, the five bands as ...; O137 * A view `runnerLand(land)`; O139 * The screens helper's parsed locks, mount land, value kind, charge setting; the lesson-showing rules; O141 * A view of `lord_hit_land_mult` by all eight lands; O217 * The sound's view `soundTriggers` lacks the 53 cues' rows and 11 triggers (S1's R l.55, r3). DV16 d79eb59 adds ...; O218 The land table's overrides of a role's kit cards by land, as a view (J2 asks)
 - T1 tools_builder (3): O150 MARKS: no signature is checked; a shipped file outside `public/assets/` is not held by rule 3; a block in a JPEG or ...; O221 One whole gate run on d8ad8b5b, the result in one mail (ordered by the lead, 2:53 AM MT); O222 Marks as a line of the gate ("from the first pack's landing"); the gate's search of the plan's text keys reads `src/ui` ...
 - V1 scaffold_builder (3): O155 The upgrades' ids are checked for form only (`readSaveRules()` no longer throws on main: SAVES 6b0ae3f7 and DV15 are on ...; O157 H6 in full: the writer's claim shared between tabs, Take over, the other tabs read-only; O160 The lost graphics context survived, in `src/core/` with the packs owner
-- Q bodies_builder (4): O171 The proof from the replay file (`npm run view -- --replay` stands on agent/capture); O174 * Of the bodies: the keys' faults of the four RECIPE.md files; the hound's wings in wind-up, strike and recovery; the ...; O228 No elite hound stands in the run of seed 20261202 before it ends: the hound's elite is shown by the dev page's strips ...; O259 **new** MARKS (the marks' painter, `agent/world-marks`): the pairs on the painted floor, the stills at the four windows, the ...
+- Q bodies_builder (3): O171 The proof from the replay file (`npm run view -- --replay` stands on agent/capture); O174 * Of the bodies: the keys' faults of the four RECIPE.md files; the hound's wings in wind-up, strike and recovery; the ...; O228 No elite hound stands in the run of seed 20261202 before it ends: the hound's elite is shown by the dev page's strips ...
 - Q floors_builder (2): O229 * P10 after LOOT 21663cb0 (the gems and the gold) and CHEST a68541e (the three chests, the four pickups): the three ...; O231 The base in one layer with no mirror figure (a tile whose edges fade, or a tile painted to repeat): not tried; the ...
 - no owner named (1): O188 * GATE 19B b59b4dea (the plan's check of record as the gate's M7 step): built. MEASURED at 3:25 AM MT: `agent/gate` ...
 - Q effects_painter (1): O234 FX DEATH (Q7, P12): the real level from the replay at the four windows beside FX7-1, the death at 100 and 400 percent ...
 - Q kit_builder (1): O238 The enemy's health bar and the numbers (`level.enemy.health`, `level.number`): not begun
+- Q marks_painter (1): O259 **new** MARKS (the marks' painter, `agent/world-marks`): the pairs on the painted floor, the stills at the four windows, the ...
 
 ### 2.2 The lead's: built, and waiting on a landing or a trial
 
@@ -176,7 +178,7 @@ MEASURED by `git merge-base --is-ancestor fa0ae7a1 origin/<branch>` on the heads
 | weapons | `agent/weapons` | `430c866` | yes | O14 O15 O17 O18 O20 O23 O24 |
 | weapons (the helper) | `agent/weapons-2` | `6376fe8` | yes | O15 |
 | SAVES | `agent/saves` | `6b87241` | NO |  |
-| PARTS 4 with the mapper's ledgers | `agent/parts` | `0e63f02` | yes | O168 |
+| PARTS 4 with the mapper's ledgers | `agent/parts` | `c8169f8` | yes | O168 |
 | the ledgers | `agent/phase2-map` | this commit | yes |  |
 | JUDGED 3 | `agent/capture` | `47ac0ba` | yes | O100 |
 | GATE | `agent/gate` | `1cefbd6` | NO | O188 O221 |
@@ -524,7 +526,7 @@ Not holding fa0ae7a1 at that fetch: `agent/world-sheets`, `agent/screens`, `agen
 | O169 | 2,310 parts, every one in the state `stand-in` | `parts/PARTS.json` (agent/parts) | not owed: the state this gate asks (`kit/07` l.71) | none |
 | O226 * | The register's `attack` kind is 87 lines read from the catalogue; DV15 holds 156 attack cards. Whether the kind follows the data's cards is my open question | the lead's mail of 3:10 AM MT | not owed: the lead's word of 3:10 AM MT: the pick stands (the kind stays the catalogue's 87 lines until a painter names a part by a card) | parts |
 
-### Q bodies_builder (13)
+### Q bodies_builder (8)
 
 | Id | What | File and line | Waits on | Gate line |
 |---|---|---|---|---|
@@ -536,13 +538,8 @@ Not holding fa0ae7a1 at that fetch: `agent/world-sheets`, `agent/screens`, `agen
 | O175 | No picture got a number: the comparison sets do not exist | R l.38 | UNKNOWN: who makes the sets: UNKNOWN | none |
 | O227 | The rim's width is held in L, not in LR202's whole device px: the sink is to give the length of one device px in L. The health bar's lower side is to clear a painted elite (1.35 L above the feet) | R l.47, l.49, l.50 (r2) | the lead: asked for `kit/REQUESTS.md`; Q8 paints the bar | none |
 | O228 | No elite hound stands in the run of seed 20261202 before it ends: the hound's elite is shown by the dev page's strips only | R l.45 (r2) | nothing | none |
-| O253 **new** | LOOT 21663cb0 and CHEST a68541e (Q2): built on `agent/world-floors` (MEASURED: a68541e holds fa0ae7a1); they reach main through Q1's door | `floors_builder.md` l.5 (r3) | sheets_builder (WORLD 3, after the sim batch: the lead, 3:15 AM MT; c92164d packs 3a26af26, not CHEST) | none |
-| O259 **new** | MARKS (the marks' painter, `agent/world-marks`): the pairs on the painted floor, the stills at the four windows, the clip, the other three shapes' pairs; Way A fronts (chevrons, ticks); the gold cue of an elite that leaves. Since MARKS 1: bcd0e78, the approved look by the lead's ruling (STATED by the commit's subject) | `marks_painter.md` l.69 to l.77 (`agent/world-marks`) | nothing | none |
-| O260 **new** | MARKS: the release flash and a lane cleared behind its leading body (the item carries no live age); the live settings `highlight_enemy_attacks` and `danger_mark_palette` reach no painter | `marks_painter.md` l.74, l.75 | UNKNOWN: the report names no one to give them (the seam is the scene's and the sheets') | none |
-| O261 **new** | MARKS: the overlap order (`mark_draw_order`), the wash cap of two, and "after the light": "the scene lays the rows; a painter sees one item" | `marks_painter.md` l.73, l.77 | scene_builder | none |
-| O262 **new** | A painter's proof from a committed replay: `replays/la1-1-none-seed-0.json` is refused by name on the data set of main (MEASURED by Q7: `refuseReplay`); "prove from your own ride of the same rider and seed and say so on the still" (the lead, 3:15 AM MT) | `effects_painter.md` l.14 (r3); the lead's mail of 3:15 AM MT | riders_builder (RIDE T22, O89) | none |
 
-### Q floors_builder (9)
+### Q floors_builder (10)
 
 | Id | What | File and line | Waits on | Gate line |
 |---|---|---|---|---|
@@ -555,6 +552,7 @@ Not holding fa0ae7a1 at that fetch: `agent/world-sheets`, `agent/screens`, `agen
 | O231 | The base in one layer with no mirror figure (a tile whose edges fade, or a tile painted to repeat): not tried; the outline measure on painted bodies: none is built | R l.42, l.44 (r2) | nothing | none |
 | O232 | The frame time of the two base layers on a phone: not measured | R l.41 (r2) | Brandon: a real device (as O184) | none |
 | O248 * | Addendum 009 (Q2, the props): a painted prop leaves by the same show; "no solid is painted yet" (`floors_builder.md` l.29, r3) | `floors_builder.md` l.29 (r3) | scene_builder (what the prop's item carries, O244), and its own three solids (O229) | none |
+| O253 **new** | LOOT 21663cb0 and CHEST a68541e (Q2): built on `agent/world-floors` (MEASURED: a68541e holds fa0ae7a1); they reach main through Q1's door | `floors_builder.md` l.5 (r3) | sheets_builder (WORLD 3, after the sim batch: the lead, 3:15 AM MT; c92164d packs 3a26af26, not CHEST) | none |
 
 ### Q sheets_builder (4)
 
@@ -581,12 +579,13 @@ Not holding fa0ae7a1 at that fetch: `agent/world-sheets`, `agent/screens`, `agen
 | O188 * | GATE 19B b59b4dea (the plan's check of record as the gate's M7 step): built. MEASURED at 3:25 AM MT: `agent/gate` 1cefbd6 does not hold fa0ae7a1 | `tools_builder.md` l.3 to l.20 (r2) | nothing (merge fa0ae7a1 and mail the rev by its name (the lead, 3:15 AM MT: a rev that does not hold fa0ae7a1 is not listed for the sim batch); "GATE" is in the sim batch's list) | M7 |
 | O189 | 16 screens have no binder file by their name on agent/screens e7b19fd (MEASURED): banish_confirm, controller_lost, defeat, end_run_confirm, found_banner, fusion, land_rules, leave_prompt, main_menu, post_revive, remap_keys, restart_confirm, revive_prompt, settings, title, victory. Whether each needs one: UNKNOWN | `src/ui/binders/` (agent/screens) | UNKNOWN: G, G2 or G3: UNKNOWN | plays |
 
-### Q effects_painter (2)
+### Q effects_painter (3)
 
 | Id | What | File and line | Waits on | Gate line |
 |---|---|---|---|---|
 | O234 | FX DEATH (Q7, P12): the real level from the replay at the four windows beside FX7-1, the death at 100 and 400 percent in the level, the 5 second clip; `graphics_quality` does not thin the pieces; `flashing` off and `reduce_motion` are not read; the Greatsword's swing (P11) and the status marks (P14) | `work/reports/effects_painter.md` (`agent/world-effects` cb6f3f3) l.14 | nothing | none |
 | O235 | The sink to carry `blood_effects` and `vfx_brightness_pct`; the spark's and the burst's item to carry the direction of the blow | `work/reports/effects_painter.md` l.14, l.15 | the lead: asked for `kit/REQUESTS.md` | none |
+| O262 **new** | A painter's proof from a committed replay: `replays/la1-1-none-seed-0.json` is refused by name on the data set of main (MEASURED by Q7: `refuseReplay`); "prove from your own ride of the same rider and seed and say so on the still" (the lead, 3:15 AM MT) | `effects_painter.md` l.14 (r3); the lead's mail of 3:15 AM MT | riders_builder (RIDE T22, O89) | none |
 
 ### Q kit_builder (4)
 
@@ -596,6 +595,14 @@ Not holding fa0ae7a1 at that fetch: `agent/world-sheets`, `agent/screens`, `agen
 | O237 | The three screens painted at the four windows (they need PAINT and the composer's `piece`) | `work/reports/kit_builder.md` l.53 | screens_helper_3 (PAINT) and screens_app_builder (`piece`) | none |
 | O238 | The enemy's health bar and the numbers (`level.enemy.health`, `level.number`): not begun | `work/reports/kit_builder.md` l.54 | nothing (Q8's by the lead's mail of 2:40 AM MT) | none |
 | O239 | Three parts lacking (`icon.guide_arrow`, `icon.close`, `icon.boss_skull`): none generated; "each goes to the lead first as a reference" | `work/reports/kit_builder.md` l.30, l.55 | the lead: a reference each | none |
+
+### Q marks_painter (3)
+
+| Id | What | File and line | Waits on | Gate line |
+|---|---|---|---|---|
+| O259 **new** | MARKS (the marks' painter, `agent/world-marks`): the pairs on the painted floor, the stills at the four windows, the clip, the other three shapes' pairs; Way A fronts (chevrons, ticks); the gold cue of an elite that leaves. Since MARKS 1: bcd0e78, the approved look by the lead's ruling (STATED by the commit's subject) | `marks_painter.md` l.69 to l.77 (`agent/world-marks`) | nothing | none |
+| O260 **new** | MARKS: the release flash and a lane cleared behind its leading body (the item carries no live age); the live settings `highlight_enemy_attacks` and `danger_mark_palette` reach no painter | `marks_painter.md` l.74, l.75 | UNKNOWN: the report names no one to give them (the seam is the scene's and the sheets') | none |
+| O261 **new** | MARKS: the overlap order (`mark_draw_order`), the wash cap of two, and "after the light": "the scene lays the rows; a painter sees one item" | `marks_painter.md` l.73, l.77 | scene_builder | none |
 
 ### 3.1 Closed
 
@@ -693,7 +700,7 @@ The newest pushed report of each agent, found over every branch of origin by the
 | `work/reports/kit_builder.md` | `agent/world-kit` | `3e7cced` | `c85686e` | yes | l.5 to l.63 |
 | `work/reports/lords_builder.md` | `agent/lords` | `e42b8d8` | `531a685` | yes | l.6 to l.85 |
 | `work/reports/marks_painter.md` | `agent/world-marks` | `bcd0e78` | not there | yes | l.6 to l.78 |
-| `work/reports/phase1_mapper.md` | `agent/parts` | `0e63f02` | `94bc198` | yes | l.3 to l.18 |
+| `work/reports/phase1_mapper.md` | `agent/parts` | `c8169f8` | `94bc198` | yes | l.3 to l.18 |
 | `work/reports/pipeline_builder.md` | `agent/data-views` | `d79eb59` | `6079b13` | yes | l.5 to l.87 |
 | `work/reports/rider_field_builder.md` | `agent/rider-field` | `c7c22e8` | `9b58823` | yes | l.5 to l.35, l.36 to l.56, l.57 to l.72 |
 | `work/reports/riders_builder.md` | `agent/riders` | `bd6b503` | `ff38b0a` | yes | l.6 to l.43 |
