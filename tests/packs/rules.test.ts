@@ -1,7 +1,7 @@
 // The tests of game-plan/PACKS.md section 12 that prove what holds across the pages: a run in flight, the
 // fault of paid and not bought, restore, the dimmed controls, a pack's things elsewhere, the save, the
 // list's limits and the sample list. Each carries the plan's name.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { bindDoor } from '../../src/packs/bind';
@@ -316,6 +316,11 @@ describe('a pack\'s things elsewhere, and the save (PACKS.md sections 8 and 9)',
     }
     const save = readFileSync(join(ROOT, 'src', 'app', 'store.ts'), 'utf8');
     expect(save).not.toMatch(/packs|PurchaseService|doorways/);
+    // The save and the export code, where they stand (src/app/save/, named by the save's agent, Dec 3, 2026, 1:52 AM MT): no file of theirs names a pack.
+    const saveFolder = join(ROOT, 'src', 'app', 'save');
+    for (const file of existsSync(saveFolder) ? sources(saveFolder) : []) {
+      expect(readFileSync(file, 'utf8'), relative(ROOT, file)).not.toMatch(/\bpacks?\b|packs\/|PurchaseService/i);
+    }
   });
 
   it('packs_worn_thing_falls_back: a save that names a pack thing as worn wears the base thing where the pack is not owned, and keeps the choice', () => {
