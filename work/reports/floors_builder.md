@@ -16,7 +16,7 @@ What the rev holds:
 
 A correction of LOOT 3a26af26: the loot's reference has a clear ground (alpha) and no glow. My proof script dropped the alpha and showed its clear pixels black, with what looked like a glow, and I wrote that into the reference's recipe as a fault of the tool. Both are mended in this rev: the proof shows the reference on the pale ground that was asked, the recipe says what happened. The reference's file itself was always right; the sheet mailed at 3:07 AM MT showed it wrongly.
 
-MEASURED on this tree: `npm test` exit 0: 233 files, 232 passed, 0 failed, 1 skipped; 3,189 tests, 3,147 passed, 0 failed, 42 skipped (3:16 to 3:23 AM MT, on the merge 3e6df41d). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 702 files. `python3 assets-src/props-la1/make.py --check` ok (17 files). MARKS_LINE
+MEASURED on this tree: `npm test` exit 0: 233 files, 232 passed, 0 failed, 1 skipped; 3,189 tests, 3,147 passed, 0 failed, 42 skipped (3:16 to 3:23 AM MT, on the merge 3e6df41d). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 702 files. `python3 assets-src/props-la1/make.py --check` ok (17 files). Marks (`node tools/marks.mjs --rev 74e1b32b...` of origin/agent/gate 16a06c64, on the commit before this line): PASS, 32 pictures read, 32 with a block, 0 faults.
 
 Takes (made, kept): chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: loot reference 1, 1; loot sheet 1, 1; floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use; props reference 1, 1; crate 1, 1; barrel 1, 1.
 
