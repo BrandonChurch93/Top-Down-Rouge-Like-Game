@@ -270,6 +270,17 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
   return { x: (0 - n.y) * ai.round, y: n.x * ai.round };
 }
 
+/**
+ * The half angle of a body's guard on the level being ridden: the tougher tier's from the level tier2_from_level
+ * of a land on (BALANCE.md l.230, "level 6 of each land"; ENEMIES-rosters.md l.23).
+ * PICK (BALANCE.md l.958, "Tougher tier (not modelled separately; inside the level step)"): the rules hold no
+ * tier of a body; of the tougher tier they take this one line, the wider arc, by the level's number alone.
+ */
+function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
+  if (def.guardHalfTough === def.guardHalf) return def.guardHalf;
+  return ctx.data.level(state.meta.start.level).level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
+}
+
 /** Where a body in pursuit heads. */
 function goal(state: State, e: Enemy, def: BodyDef): Vec {
   const rider = state.rider;
@@ -620,6 +631,28 @@ function leave(state: State, e: Enemy): void {
   unlink(state, e.id);
 }
 
+/**
+ * No minus zero is left in a body. A step of no length along a direction below zero gives one (a body held
+ * still, a body slowed to nothing); the text of a save holds it as a plain zero, and the state would not come
+ * back from that text as it went. Adding a zero makes a minus zero a plain one and leaves every other number
+ * as it is; the sign of a zero is never read (the engine-math ruling).
+ */
+function plainZeros(e: Enemy): void {
+  const ai = aiOf(e);
+  e.pos.x += 0;
+  e.pos.y += 0;
+  e.prev.x += 0;
+  e.prev.y += 0;
+  e.vel.x += 0;
+  e.vel.y += 0;
+  ai.fx += 0;
+  ai.fy += 0;
+  ai.dx += 0;
+  ai.dy += 0;
+  ai.gx += 0;
+  ai.gy += 0;
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -650,6 +683,7 @@ export const enemies: EnemiesModule = {
     mine.forEach((e, i) => {
       const solids = solidsFor(state, defs[i]!);
       if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+      plainZeros(e);
     });
   },
 
@@ -730,8 +764,16 @@ export const enemies: EnemiesModule = {
     // leaves it to the build): a hit that says its kind and names no place it comes from passes in full. A hit
     // that fills nothing (a sender not yet on contract 2) is read as before: direct, from where the rider
     // stands.
-    const up = def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally');
-    const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, def.guardHalf);
+    // The Heavy Shieldbearer's guard is the same guard by its behaviour (ENEMIES-behaviours.md l.163, "A guard
+    // in motion or wind-up"; l.172, the Shield Shove's Recovery: "guard down"; l.183, the Braced Shove's:
+    // "0.72 s unguarded"). Its facing follows the rider while it walks and stands still from the tell on
+    // ("stops turning during a tell"), so a hit from its side in the wind-up passes in full.
+    // PICK (ENEMIES-behaviours.md l.163 names motion and wind-up, l.172 the Recovery, and says nothing of the
+    // Strike of 0.14 s between them): the guard stands through the Strike and falls with the Recovery, as the
+    // Captain's does.
+    const half = guardHalfOf(state, ctx, def);
+    const up = half > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally');
+    const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);
     if (guarded) amount *= def.guardMult;
     const dealt = Math.min(amount, e.hp);
     e.hp -= dealt;
@@ -819,7 +861,8 @@ export const enemies: EnemiesModule = {
       const shared = sharedStatus(e);
       const has = shared.push;
       if (has && has.tick === tick && Math.sqrt(has.x * has.x + has.y * has.y) >= Math.abs(d)) continue;
-      shared.push = { x: ux * d, y: uy * d, tick };
+      // `+ 0`: a pull along an axis would leave a minus zero in the state (plainZeros says why none is kept).
+      shared.push = { x: ux * d + 0, y: uy * d + 0, tick };
     }
   },
 };
