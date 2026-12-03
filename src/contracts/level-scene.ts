@@ -50,6 +50,14 @@ export interface LevelScene {
   setDiagnostic(name: SceneDiagnostic): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];
+  /**
+   * The signals of the scene for the sound, since the last taking, in the order they arose: a drawn prop with
+   * a sound came into view (`scene.propInView`) or, for a sound that loops, left it (`scene.propOutOfView`),
+   * `key` the cue's id of the sound's table. They arise only in `tick`, so a replay gives the same; the scene
+   * keeps none over a taking. The caller takes them after each tick and hands each to the sound's session.
+   * Absent on a scene that sends none.
+   */
+  takeSignals?(): { trigger: string; key: string }[];
   /** Forget everything of a run, before another starts. */
   reset(): void;
   destroy(): void;
