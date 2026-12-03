@@ -29,6 +29,11 @@ export type LordStep =
   | 'strike'
   | 'recovery'
   | 'rest'
+  /**
+   * The named Hit follow-up found no way out beside the mark the card before it left live: he waits for that
+   * mark to drain, then tries the plain fallback once (l.33).
+   */
+  | 'wait'
   /** A gate was reached: unhittable and harmless for lord_phase_break_s. */
   | 'break'
   /** Victory is locked: lord_death_s, then the ring breaks into gems. */
@@ -63,6 +68,11 @@ export type LordOwn = {
   face: number;
   /** The hazards of the card under way, by id. */
   hazards: number[];
+  /**
+   * The marks that outlive their card into the named Hit follow-up (l.33): the hazard's id, the code of the
+   * card that laid it and the tick it drains.
+   */
+  held: { id: number; card: string; until: number }[];
   /** The tick a strike of his last landed on the rider; -1 when none has. */
   landedAt: number;
   /** His helpers: the body's id and the tick it stepped out. */
@@ -234,6 +244,37 @@ export function laid(c: CardCtx): Hazard[] {
     if (h && h.phase !== 'spent') out.push(h);
   }
   return out;
+}
+
+/**
+ * A card keeps one of its own marks past its strike (l.33 "Only the named Hit follow-up can start while a
+ * warning-marked area from the previous card remains live: D6 to D4, F5 to F2, A5 to A4, G7 to G1, R8 to R7"):
+ * the mark stays as the card left it (live, or to be made live by nobody else) through the recovery, the rest
+ * and the follow-up's tell until `until`, when the frame drains it. It stays under its card's one damage
+ * event: a landing of it or of a fellow ends them all. The follow-up's room to answer is checked against it
+ * (startTell). A gate, the death and a Rise again end it with every other mark.
+ */
+export function hold(c: CardCtx, h: Hazard, until: Tick): void {
+  if (!c.own.hazards.includes(h.id)) throw new Error(`${c.own.card} holds a mark that is not its own`);
+  c.own.hazards = c.own.hazards.filter((id) => id !== h.id);
+  c.own.held.push({ id: h.id, card: c.own.card, until });
+  h.endAt = until;
+}
+
+/** The marks kept past their card that still stand. */
+export function heldMarks(c: CardCtx): Hazard[] {
+  const out: Hazard[] = [];
+  for (const m of c.own.held) {
+    const h = c.state.hazards.find((x) => x.id === m.id);
+    if (h && h.phase !== 'spent') out.push(h);
+  }
+  return out;
+}
+
+/** The code of the card of the slot after the one under way (the loop's first after its last, and after a phase's entry card). */
+export function followedBy(c: CardCtx): string {
+  const slots = slotsOf(c);
+  return slots[(c.own.slot + 1) % slots.length]!;
 }
 
 /** A card ends one of its own marks before the strike does (a stamp that hurt at its one instant). */
@@ -419,6 +460,7 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     aim: atan2(ring.y - pos.y, ring.x - pos.x),
     face: atan2(ring.y - pos.y, ring.x - pos.x),
     hazards: [],
+    held: [],
     landedAt: -1,
     helpers: [],
     window: false,
@@ -477,19 +519,38 @@ export function endHazards(c: CardCtx): void {
  * of the hit itself the rider's own safety turns the fellows away.
  */
 function noteLanded(c: CardCtx): void {
-  let landed = false;
+  const { state, own } = c;
+  const tick = state.clock.tick;
+  /** The cards a mark of which landed. */
+  const landed: string[] = [];
   const still: number[] = [];
-  for (const id of c.own.hazards) {
-    const h = c.state.hazards.find((x) => x.id === id);
+  for (const id of own.hazards) {
+    const h = state.hazards.find((x) => x.id === id);
     // Spent by the rider's step, or spent and already swept away by the clean-up: it landed. (A mark the
     // frame or a card ends itself leaves this list as it is ended.)
-    if (!h || h.phase === 'spent') landed = true;
+    if (!h || h.phase === 'spent') landed.push(own.card);
     else still.push(id);
   }
-  c.own.hazards = still;
-  if (!landed) return;
-  c.own.landedAt = c.state.clock.tick;
-  endHazards(c);
+  own.hazards = still;
+  // The marks kept past their card (hold): landed the same way, or drained at their tick.
+  const kept: LordOwn['held'] = [];
+  for (const m of own.held) {
+    const h = state.hazards.find((x) => x.id === m.id);
+    if (!h || h.phase === 'spent') landed.push(m.card);
+    else if (tick >= m.until) h.phase = 'spent';
+    else kept.push(m);
+  }
+  own.held = kept;
+  if (landed.length === 0) return;
+  own.landedAt = tick;
+  // "the same one-hit cap applies" (D6, l.349): the fellows of a mark that landed end, kept or not.
+  if (landed.includes(own.card)) endHazards(c);
+  own.held = own.held.filter((m) => {
+    if (!landed.includes(m.card)) return true;
+    const h = state.hazards.find((x) => x.id === m.id);
+    if (h) h.phase = 'spent';
+    return false;
+  });
 }
 
 /** The grid of places the way-out check tries: a fineness of the check, no number of the game. */
@@ -603,7 +664,11 @@ export function tellSOf(c: CardCtx, card: LordCard): number {
 /** True when the marks a card has laid leave the rider a way out in its tell (l.30): a card's own try of a placement. */
 export function answerable(c: CardCtx, card: LordCard): boolean {
   const shapes = laid(c).map((h) => h.shape);
-  return shapes.length === 0 || wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined);
+  if (shapes.length === 0) return true;
+  // "Recheck LR29 at the follow-up lock against the full current mark and revised rider position" (l.33): a
+  // mark the card before left live counts with the card's own.
+  for (const h of heldMarks(c)) shapes.push(h.shape);
+  return wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined);
 }
 
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
@@ -628,6 +693,16 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
     endHazards(c);
     own.marks = [];
     const plain = c.lord.cards[c.lord.section.fallback]!;
+    if (heldMarks(c).length > 0) {
+      // "If no safe layout exists, wait for the old area to expire, then try the plain fallback once" (l.33).
+      own.card = plain.code;
+      own.fallback = true;
+      own.mem = {};
+      own.step = 'wait';
+      own.from = tick;
+      own.until = Math.max(tick, ...own.held.map((m) => m.until));
+      return;
+    }
     if (card.code !== plain.code) return startTell(c, plain, true);
     own.fallback = true;
     own.step = 'recovery';
@@ -664,6 +739,10 @@ function nextStep(c: CardCtx): void {
     case 'approach':
       // "Approach at Walk up to 1.2 s if needed; when that fails use the named plain fallback and consume
       // that slot" (l.40).
+      startTell(c, c.lord.cards[c.lord.section.fallback]!, true);
+      return;
+    case 'wait':
+      // The old area has drained (noteLanded runs before this): the plain fallback, once.
       startTell(c, c.lord.cards[c.lord.section.fallback]!, true);
       return;
     case 'tell':
@@ -857,6 +936,7 @@ function cancel(c: CardCtx): void {
   // "clear all enemy hazards" (l.43): any hazard his helpers left stands down with them.
   for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
   removeHelpers(c);
+  own.held = [];
   own.marks = [];
   own.props = [];
   own.mem = {};
@@ -1069,6 +1149,7 @@ export function lordRest(state: State, ctx: Ctx, seconds: number): void {
   endHazards(c);
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   closeWindow(c);
+  own.held = [];
   own.marks = [];
   own.props = [];
   own.mem = {};
