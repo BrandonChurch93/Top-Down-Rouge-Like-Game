@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../../src/sim/contract/index';
-import type { CapRowName, LevelId, RunStart, SimData, SimEvent, State } from '../../src/sim/contract/index';
+import type { CapRowName, LevelId, RunStart, SimData, State } from '../../src/sim/contract/index';
 import { SHOWCASE_FILE, parseArgs } from '../../bots/command';
 import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
