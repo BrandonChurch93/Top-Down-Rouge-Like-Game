@@ -31,6 +31,7 @@ const body = (land: string, name: string, at: (h: string) => Vec, rider: (h: str
 };
 
 const shooter = body('LA1', 'Brigand Crossbowman', (h) => ({ x: mid(h), y: 0 }));
+const toad = body('LA3', 'Venom Toad', () => ({ x: mid('Single Bolt, Skirmisher'), y: 0 }));
 const sapper = body('LA1', 'Siege Sapper', () => ({ x: num('Lit Fuse, Sapper', 'range_L'), y: 0 }));
 const rammer = body('LA1', 'Battering Rammer', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const wraith = body('LA4', 'Sand Wraith', () => ORIGIN, () => ({ x: num('Shell Snap, Splitter', 'range_L') / 2, y: 0 }));
@@ -61,6 +62,7 @@ const flock = (bed: HandBed): null => {
 const PLAYS: readonly Play[] = [
   { heading: 'Single Bolt, Skirmisher', form: 'regular', lay: shooter('regular') },
   { heading: 'Fan Shot, elite Skirmisher', form: 'elite', lay: shooter('elite') },
+  { heading: 'Acid Glob and Puddle, LA3 Venom Toad', form: 'regular', lay: toad('regular') },
   { heading: 'Lit Fuse, Sapper', form: 'regular', lay: sapper('regular') },
   { heading: 'Deep Fuse, elite Sapper', form: 'elite', lay: sapper('elite') },
   { heading: 'Dead Fuse, Sapper killed by the player or by another Sapper before a live blast', form: 'regular', lay: sapper('regular'), onDeath: true },
@@ -85,7 +87,7 @@ const PLAYS: readonly Play[] = [
 ];
 
 /** The cards of the nine behaviours and the event that no hand plays yet. */
-const NOT_BUILT: readonly string[] = ['Acid Glob and Puddle, LA3 Venom Toad'];
+const NOT_BUILT: readonly string[] = [];
 
 /** The plan's side (the stand-in of this file's head). */
 function planHasMark(heading: string, form: EnemyForm): boolean {
@@ -126,6 +128,25 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
       }
     });
   }
+
+  it('M9: Acid Glob and Puddle (regular): the pool\'s ring is laid before the pool can hurt', () => {
+    // The Toad's glob has no mark (the row above); the pool it leaves is the land rule's deposit, a hazard
+    // of its own name with a tell of its own (ENEMIES-behaviours.md l.266: "lock a solid Landing ring ...
+    // fill inward for 0.60 s ... No rider damage during the puddle tell").
+    const bed = makeHandBed(HANDS.map((h) => h.hand));
+    toad('regular')(bed, 'Acid Glob and Puddle, LA3 Venom Toad');
+    const ring = (): boolean => bed.state.hazards.some((h) => h.shape.kind === 'circle' && h.shape.r > 0);
+    expect(bed.until(ring)).toBe(true);
+    const pool = bed.state.hazards.find((h) => h.shape.kind === 'circle' && h.shape.r > 0)!;
+    expect(pool.phase).toBe('tell');
+    expect(pool.liveAt).toBe(bed.state.clock.tick + bed.ctx.ticks(num('Acid Glob and Puddle, LA3 Venom Toad', 'poolTell_s')));
+    const before = bed.touches.length;
+    bed.step(pool.liveAt - bed.state.clock.tick - 1);
+    expect(bed.touches.length).toBe(before);
+    bed.step();
+    expect(bed.touches.length).toBe(before + 1);
+    expect(bed.touches[before]!.id).toBe(pool.id);
+  });
 
   it('M9: the count of cards with a ground mark and without, each beside the plan\'s', () => {
     const headings = new Set(enemyCards.map((c) => c.heading));
