@@ -12,6 +12,7 @@ import { ironBulwark } from './iron_bulwark';
 import { knightLance } from './knight_lance';
 import { longbow } from './longbow';
 import { rimeGlaive } from './rime_glaive';
+import { runeStones } from './rune_stones';
 import { saintsRay } from './saints_ray';
 import { spikedFlail } from './spiked_flail';
 import { thunderBell } from './thunder_bell';
@@ -22,6 +23,7 @@ const LIST: WeaponDef[] = [
   // Phase 2 (work/PHASE-2-MAP.md, C2), one line a weapon.
   saintsRay,
   rimeGlaive,
+  runeStones,
   // The two fusions whose parents are both in the pool (BALANCE-weapons.md l.1097, l.1134).
   unbrokenCharge, cometFlail,
 ];

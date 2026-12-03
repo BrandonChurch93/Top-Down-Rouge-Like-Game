@@ -1,0 +1,187 @@
+// Weapon 13, the Rune Stones (game-plan/BALANCE-weapons.md l.699 to l.749; timing l.136; the shared rules
+// of a bounce with nowhere to go, l.96 to l.110). Aim: Facing, then bounce; fires on every cooldown. The
+// stones leave on the facing in a tight fan, turn at each hit to the nearest foe within
+// w_runestones_bounce_reach_L that the stone has not hit, and turn at the edges of a box of
+// w_runestones_box_L centred on the knight while they fly. Each stone is one strike of LR78 with its own
+// list: b bounces give b + 1 hits; with no unhit foe in reach the bounces left return to the body last hit,
+// one a jump gap, together w_runestones_lone_return_total_share of the stone's hit on it. Evolved (Wyrd
+// Stones): three stones and Shock. Quiver adds stones at the fan's edges; Fletching's pierce becomes
+// bounces; Duration lengthens the life; Area sizes the stone, not the box.
+import { cos, hypot, sin } from '../../core/math';
+import { proseNumber } from '../../data/index';
+import { stepSeconds } from '../contract/index';
+import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
+import { DEG, LEFT, addShock, animScale, byNearThenOld, cycle, facingAngle, foes, hit, inCapsule, nearest, num, nums, ownList, ownNumber, periodS, row, rowFlag, send, strikeProps } from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { sized } from './shapes';
+
+/** One stone: one strike of LR78 (l.100), with its own list of bodies hit. */
+interface Stone extends JsonObject {
+  x: number; y: number; dx: number; dy: number;
+  /** The tick its life ends, the bounces it has left, the bodies it has hit. */
+  until: Tick; bounces: number; taken: number[];
+  /** Taken at the launch (BALANCE-build.md l.34, "hit, speed and shape values snapshot at launch"). */
+  damage: number; step: number; radius: number; shock: boolean;
+  /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its cast. */
+  share: number; extra: boolean; shot: number;
+  /** While it returns (LR78): the amount of each return (-1 while it flies), the body, the returns left, the next one's tick. */
+  back: number; last: number; left: number; nextAt: Tick;
+}
+
+const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
+const flies = (s: Stone): boolean => s.back < 0;
+
+/** The fan's half-angle for a count of stones, in degrees: the list holds one for each count the rows have. */
+function half(count: number): number {
+  const fan = nums('w_runestones_fan_deg');
+  return fan[Math.min(count, fan.length) - 1]!;
+}
+
+/**
+ * The angle between two neighbours of the fan, in degrees.
+ * PICK (BALANCE-build.md l.24, "at that pattern's authored spacing"; BALANCE-weapons.md l.136 gives one stone
+ * no neighbour): one stone's spacing is that of the next fan, the two stones'.
+ */
+function spacing(count: number): number {
+  return count > 1 ? (half(count) + half(count)) / (count - 1) : spacing(count + 1);
+}
+
+/**
+ * The angles of one cast from the facing, in degrees, positive to the knight's left (l.120): the row's
+ * stones evenly across the fan, then Quiver's at the fan's edges, left and right in turn, from the closest
+ * to the widest, each one spacing farther out (BALANCE-build.md l.24).
+ * PICK (BALANCE-build.md l.24, "alternate the same firing pattern's left and right edges"): the left edge first.
+ */
+function angles(own: number, extra: number): number[] {
+  const h = half(own);
+  const gap = spacing(own);
+  const list: number[] = [];
+  for (let i = 0; i < own; i++) list.push(own > 1 ? i * gap - h : 0);
+  for (let k = 0; k < extra; k++) {
+    const out = h + gap * (Math.floor(k / 2) + 1);
+    list.push(k % 2 === 0 ? out : -out);
+  }
+  return list;
+}
+
+/** The stones of one cast leave. */
+function loose(f: Fire, stones: Stone[]): void {
+  const at = f.state.rider.pos;
+  const own = row(f, 'count');
+  const facing = facingAngle(f.state);
+  angles(own, f.d.extraCount).forEach((deg, i) => {
+    // w_runestones_max_alive (l.721): the oldest stone in flight vanishes when a new one would pass it; a
+    // stone whose returns are being drawn is not counted and is not removed.
+    while (stones.filter(flies).length >= num('w_runestones_max_alive')) stones.splice(stones.findIndex(flies), 1);
+    const a = facing + LEFT * deg * DEG;
+    stones.push({
+      x: at.x, y: at.y, dx: cos(a), dy: sin(a),
+      until: f.now + f.ctx.ticks(num('w_runestones_life_s') * f.d.durationMult),
+      // Fletching's pierce becomes bounces, one for one (l.722).
+      bounces: row(f, 'bounces') + f.d.extraPierce, taken: [],
+      damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
+      radius: sized(f, num('w_runestones_radius_L')), shock: rowFlag(f, 'shock'),
+      share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
+      back: -1, last: -1, left: 0, nextAt: 0,
+    });
+  });
+}
+
+/** One axis of the box: a stone past an edge and flying outward turns back and is set as far inside as it had gone out. */
+function edge(place: number, way: number, centre: number, halfSide: number): { place: number; way: number } {
+  const lo = centre - halfSide;
+  const hi = centre + halfSide;
+  if (place > hi && way > 0) return { place: Math.max(lo, hi + hi - place), way: -way };
+  if (place < lo && way < 0) return { place: Math.min(hi, lo + lo - place), way: -way };
+  return { place, way };
+}
+
+/** A stone's tick. False when the stone is over. */
+function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
+  if (!flies(s)) {
+    if (f.now < s.nextAt) return true;
+    const last = f.state.enemies.find((e) => e.id === s.last);
+    // The returns left are dropped when the body is gone (l.104).
+    if (!standing(last)) return false;
+    send(f, last, s.back);
+    s.left -= 1;
+    s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
+    return s.left > 0;
+  }
+  if (f.now >= s.until) return false;
+  const from: Vec = { x: s.x, y: s.y };
+  s.x += s.dx * s.step;
+  s.y += s.dy * s.step;
+  const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, s.x, s.y, s.radius);
+  // A prop in the stone's path breaks and turns nothing (frame.ts, strikeProps).
+  strikeProps(f, reaches);
+  // PICK (BALANCE-weapons.md l.105, "A bouncing stone that passes through the same body again counts as a
+  // return"; l.100, a jump goes to a body "this strike has not hit"): a stone in flight passes through a
+  // body on its list and lands no hit on it; the returns alone pay for a body hit before.
+  for (const e of foes(f.state).filter((b) => !s.taken.includes(b.id) && reaches(b)).sort(byNearThenOld(from))) {
+    if (s.extra) {
+      // Quiver's hits on one foe in one cast (quiver_extra_same_target_cap): a stone past the cap flies on.
+      if (quiver.filter((q) => q[0] === s.shot && q[1] === e.id).length >= num('quiver_extra_same_target_cap')) continue;
+      quiver.push([s.shot, e.id]);
+    }
+    s.taken.push(e.id);
+    // For a guard: a direct hit from the stone's place; a stone has no pierce (its Fletching is bounces).
+    // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
+    // of the stone's path this tick, the place it came from, as the Longbow's arrow.
+    const result = hit(f, e, s.damage, { local: s.share, from });
+    if (s.shock) addShock(f, e);
+    // The hit after the last bounce ends the stone (l.718).
+    if (s.bounces <= 0) return false;
+    // The turn: to the nearest foe this stone has not hit, within reach of the body just hit, centre to
+    // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
+    const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
+    if (next) {
+      s.bounces -= 1;
+      const far = hypot(next.pos.x - s.x, next.pos.y - s.y);
+      if (far > 0) {
+        s.dx = (next.pos.x - s.x) / far;
+        s.dy = (next.pos.y - s.y) / far;
+      }
+      return true;
+    }
+    // Nowhere to go: the bounces left return to this body, one a jump gap, all together the lone share of
+    // what this stone's hit sent to it (l.102, l.103); dropped when the hit killed it (l.104).
+    if (!standing(e)) return false;
+    s.back = (result.amount * num('w_runestones_lone_return_total_share')) / s.bounces;
+    s.last = e.id;
+    s.left = s.bounces;
+    s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
+    return true;
+  }
+  // The box's edges turn a stone only while it flies (l.718); they are free and unlimited (l.714).
+  // PICK (BALANCE-weapons.md l.703, l.714, "a fixed 10.0 x 10.0 L box centred on the knight"): the box's
+  // size is fixed and its centre is the knight's place of each tick, so it goes with him.
+  const at = f.state.rider.pos;
+  const halfSide = num('w_runestones_box_L') / 2;
+  const x = edge(s.x, s.dx, at.x, halfSide);
+  const y = edge(s.y, s.dy, at.y, halfSide);
+  s.x = x.place;
+  s.dx = x.way;
+  s.y = y.place;
+  s.dy = y.way;
+  return true;
+}
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  if (cycle(f, cooldown)) f.own['loosed'] = false;
+  const stones = ownList<Stone>(f.own, 'stones');
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  const scale = animScale(periodS(f, cooldown), num('w_runestones_anim_s'));
+  if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_runestones_windup_s') * scale)) {
+    f.own['loosed'] = true;
+    loose(f, stones);
+  }
+  // Quiver's hits on one foe in one cast: pairs of cast and foe, kept while a stone of that cast lives.
+  const alive = stones.map((s) => s.shot);
+  const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => alive.includes(q[0]));
+  f.own['stones'] = stones.filter((s) => fly(f, s, quiver)) as Json;
+  f.own['quiver'] = quiver;
+}
+
+export const runeStones: WeaponDef = { id: 'rune_stones', key: 'runestones', prefix: 'w', tick };
