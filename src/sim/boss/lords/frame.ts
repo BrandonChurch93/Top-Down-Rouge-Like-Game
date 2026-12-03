@@ -1085,11 +1085,28 @@ function frozen(c: CardCtx): boolean {
 // ---------------------------------------------------------------------------------------------------
 // The helpers
 
-function removeHelpers(c: CardCtx): void {
+/**
+ * Contract 3 (V2: enemyBeat 'helperRemoved'; SOUND.md D006, l.1290: "A helper reaches 9.0 s after it emerged,
+ * or a gate or revive resets the fight: it disappears, which is not a kill"): a called helper is taken off,
+ * said once a helper, by the helper's own id and body, on the tick it goes.
+ */
+function saysRemoved(ctx: Ctx, helper: Enemy): void {
+  ctx.emit({ type: 'enemyBeat', id: helper.id, body: helper.body, beat: 'helperRemoved' });
+}
+
+/**
+ * The helpers go. `said`: each says its removal (saysRemoved).
+ * PICK (SOUND.md D006, l.1290, names the helper's life and "a gate or revive"; D007, l.1291: at the final
+ * blow "all hazards and helpers are cleared", in the row of the blow's own sound): at a gate each helper says
+ * it, at the final blow none does. A Rise again takes no helper off (l.43: the lord "keeps ... living
+ * helpers"). To undo: `true` where `lock` cancels.
+ */
+function removeHelpers(c: CardCtx, said: boolean): void {
   const { state, ctx, own } = c;
   for (const h of own.helpers) {
     const e = enemyById(state, h.id);
     if (!e || e.gone) continue;
+    if (said) saysRemoved(ctx, e);
     // "disappearance on a reset is not a kill" (l.41).
     ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
     departs(state, e, false, null);
@@ -1126,6 +1143,7 @@ function tendHelpers(c: CardCtx): void {
     if (!e || e.gone) continue;
     // "Remove at lord_helper_lifetime_s = 9.0 s after emergence" (l.41).
     if (tick >= h.born + life) {
+      saysRemoved(ctx, e);
       ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
       departs(state, e, false, null);
       continue;
@@ -1151,13 +1169,13 @@ function tendHelpers(c: CardCtx): void {
 // ---------------------------------------------------------------------------------------------------
 // The gates and the death
 
-/** Every tell, strike, helper and prop of his ends (l.38, l.43). */
-function cancel(c: CardCtx): void {
+/** Every tell, strike, helper and prop of his ends (l.38, l.43). `helpersSay`: see removeHelpers. */
+function cancel(c: CardCtx, helpersSay: boolean): void {
   const { state, ctx, fight, own, body } = c;
   endHazards(c);
   // "clear all enemy hazards" (l.43): any hazard his helpers left stands down with them.
   for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
-  removeHelpers(c);
+  removeHelpers(c, helpersSay);
   own.held = [];
   own.marks = [];
   sinkProps(c, () => true);
@@ -1172,7 +1190,7 @@ function cancel(c: CardCtx): void {
 function gate(c: CardCtx): void {
   const { state, ctx, own, body, kit } = c;
   const tick = state.clock.tick;
-  cancel(c);
+  cancel(c, true);
   own.phase += 1;
   own.plainTells = true;
   own.step = 'break';
@@ -1190,7 +1208,7 @@ function lock(c: CardCtx, weapon: DataId | null): void {
   const tick = state.clock.tick;
   // "On reaching zero in the final phase, lock victory immediately, clear all enemy hazards and helpers, stop
   // damage globally" (l.43).
-  cancel(c);
+  cancel(c, false);
   body.hp = 0;
   body.targetable = false;
   own.step = 'dying';
