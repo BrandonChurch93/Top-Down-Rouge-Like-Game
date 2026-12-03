@@ -30,6 +30,17 @@ export function bearing(from: Vec, to: Vec, fallback: Vec): Vec {
   return d > 0 ? { x: (to.x - from.x) / d, y: (to.y - from.y) / d } : fallback;
 }
 
+/**
+ * The cards of a body by its form: the regular's for a body of the waves, of an event or of a fight's
+ * helpers, the elite's for an elite form of a regular body; null for a body whose cards are another hand's
+ * (a named elite, a giant, a boss).
+ */
+export function tierOf(e: Enemy): 'regular' | 'elite' | null {
+  if (e.owner !== 'enemies') return null;
+  if (e.form === 'regular' || e.form === 'event' || e.form === 'helper') return 'regular';
+  return e.form === 'elite' ? 'elite' : null;
+}
+
 /** Enter a stage of a card for its seconds. */
 export function enter(state: State, ctx: Ctx, e: Enemy, st: CardStage, seconds: number): void {
   const k = keysOf(e);
@@ -70,6 +81,19 @@ export function inProgress(state: State, role: string): number {
 export function inLesson(state: State): boolean {
   const lesson = state.director.own['lessonUntil'];
   return typeof lesson === 'number' && state.clock.tick < lesson;
+}
+
+/**
+ * Spend the hazards of a body that leaves, but for those that are to outlive it (own.stays: a blast laid at
+ * its death, a pool).
+ */
+export function spendOwn(state: State, e: Enemy): void {
+  for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['stays'] !== true) h.phase = 'spent';
+}
+
+/** The other bodies of the enemies' own whose hurt circle lies in or on a disk. */
+export function bodiesIn(state: State, centre: Vec, radius: number, but: number): Enemy[] {
+  return state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.id !== but && dist(o.pos, centre) <= radius + o.hurtRadius);
 }
 
 /** A hazard by its id; undefined when it left the list. */

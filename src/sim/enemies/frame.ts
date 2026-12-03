@@ -60,6 +60,16 @@ export interface Host {
   unlink(by: Enemy): void;
   /** Put a child of `parent` on the field; null when the cap is full or the place is not legal. */
   spawnChild(body: DataId, pos: Vec, parent: Enemy): Enemy | null;
+  /**
+   * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
+   * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
+   * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   */
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
+  perish(e: Enemy): void;
+  /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */
+  escape(e: Enemy): void;
 }
 
 /** A file of cards the module hands some of its bodies to. */

@@ -21,8 +21,14 @@ export interface HandBed extends Fixture {
   links: { by: number; targets: number[]; until: number; speedOnly: boolean }[];
   unlinks: number[];
   children: Enemy[];
-  /** Every hazard that touched the rider while live, in order. */
+  /** Every hazard that landed on the rider, in order: one a tick at most, as the rider's own step lands them. */
   touches: Touch[];
+  /** What the hands asked of the host for a body: a strike on it, its own death, its escape. */
+  hurts: { tick: number; target: number; cls: DamageClass; by: number; killed: boolean }[];
+  perished: number[];
+  escaped: number[];
+  /** A kill of the rider's on a body, as the module plays it: the hand's `died`, then its `leave`. */
+  kill(e: Enemy): void;
   /** Set false to refuse every new tell (the arrival grace, the screen, the budget). */
   allow: { start: boolean };
   /** Every hazard ever seen in the list, by id: its first phase and its first shape. */
@@ -41,7 +47,7 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
   const { state, ctx, data } = f;
   const dt = 1 / data.stepHz;
   const bed: HandBed = {
-    ...f, links: [], unlinks: [], children: [], touches: [], allow: { start: true }, seen: new Map(),
+    ...f, links: [], unlinks: [], children: [], touches: [], hurts: [], perished: [], escaped: [], allow: { start: true }, seen: new Map(),
     host: {
       mayStart: () => bed.allow.start,
       raw: (cls) => CLASSES.indexOf(cls) + 1,
@@ -58,6 +64,26 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
         bed.children.push(child);
         return child;
       },
+      hurt(target, cls, by) {
+        target.hp -= bed.host.raw(cls) * hurtShare;
+        const killed = target.hp <= 0;
+        bed.hurts.push({ tick: state.clock.tick, target: target.id, cls, by: by ? by.id : -1, killed });
+        if (killed) bed.kill(target);
+        return killed;
+      },
+      perish(e) {
+        bed.perished.push(e.id);
+        gone(e);
+      },
+      escape(e) {
+        bed.escaped.push(e.id);
+        gone(e);
+      },
+    },
+    kill(e) {
+      if (e.gone) return;
+      handOf(e)?.died?.(state, ctx, e, bed.host, null);
+      gone(e);
     },
     put: (land, name, form, pos) => make(bodyId(data, land, name), form, pos),
     step(n = 1, each) {
@@ -72,15 +98,17 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
         for (const hand of hands) hand.tick?.(state, ctx, bed.host);
         for (const e of state.enemies.filter((o) => o.owner === 'enemies' && !o.gone)) {
           e.prev = { x: e.pos.x, y: e.pos.y };
-          const hand = hands.find((h) => h.plays(e));
-          if (!hand) continue;
+          const hand = handOf(e);
+          if (!hand || e.gone) continue;
           if (tick < e.stunUntil) hand.hold(state, ctx, e);
           else hand.think(state, ctx, e, bed.host);
         }
         const radius = data.number('rider_hurt_radius_L');
+        let landed = false;
         for (const h of state.hazards) {
           if (!bed.seen.has(h.id)) bed.seen.set(h.id, { phase: h.phase, tick, hazard: structuredClone(h) });
-          if (h.phase !== 'live' || !shapeTouchesRider(h.shape, state.rider.prev, state.rider.pos, radius)) continue;
+          if (landed || h.phase !== 'live' || !shapeTouchesRider(h.shape, state.rider.prev, state.rider.pos, radius)) continue;
+          landed = true;
           bed.touches.push({ tick, id: h.id, attack: h.attack, class: h.class, ownerId: h.ownerId });
           if (h.once) h.phase = 'spent';
         }
@@ -102,6 +130,17 @@ export function makeHandBed(hands: readonly Hand[], seed?: number): HandBed {
       state.rider.prev = { x: pos.x, y: pos.y };
     },
   };
+
+  // The bed's `raw` is a class's place in a list; a body's health is the data's. A strike of the bed takes a
+  // share of the health of the weakest class a place of the list, so that the strongest class kills it.
+  const hurtShare = data.number('hp_fodder') / CLASSES.length;
+  const handOf = (e: Enemy): Hand | undefined => hands.find((h) => h.plays(e));
+
+  function gone(e: Enemy): void {
+    handOf(e)?.leave(state, ctx, e);
+    e.gone = true;
+    e.targetable = false;
+  }
 
   function make(body: DataId, form: EnemyForm, pos: Vec): Enemy {
     const row = rosterBody(data, body);
