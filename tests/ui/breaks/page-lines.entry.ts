@@ -7,6 +7,7 @@
 // (tests/ui/breaks/record-lines.py). Not a test and not a part of the site; nothing of the game is typed here.
 import { CanvasTextMetrics, TextStyle } from 'pixi.js';
 import { clearLines, compose, type Item } from '../../../src/ui/compose';
+import { iconWidth, wordsRoom } from '../../../src/ui/beside';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { committedKit, layingOf } from '../../../src/ui/paint';
@@ -21,8 +22,9 @@ interface ItemRow { text: string; w: number; s: number; lines: number; icon: boo
 const kit = committedKit();
 const broken = new Map<string, { lines: string[]; width: number }>();
 
-/** The lines the canvas makes of a word, with the painter's own style of it. */
-function pageLines(item: Word): { lines: string[]; width: number } {
+/** The lines the canvas makes of a word, with the painter's own style of it, in the painter's own room: beside an icon, what the icon and its gap leave (paint.ts `beside`). */
+function pageLines(word: Word): { lines: string[]; width: number } {
+  const item = word.icon === undefined ? word : { ...word, rect: wordsRoom(word.rect, { width: iconWidth(kit.register, word.icon.piece, word.icon.h), height: word.icon.h, gap: word.icon.gap, side: word.icon.side }) };
   const { wrap, spacing } = layingOf(item);
   const face = kit.face();
   const key = JSON.stringify([item.text, item.sizePx, item.weight, wrap ? item.rect.width : 0, face, spacing]);
