@@ -3,6 +3,57 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 28, so far: the cut behind the body, the death by the painters of the picture (written Dec 3, 8:48 AM MT)
+
+Branch `agent/scene-28` (code 2226bcc8, over SCENE 27's listed head 3adc6c36, which stays where it is on
+`agent/scene-27`). The lead's mail of 8:41 AM MT. For t32. NOT YET A FINISHED REV: the merge of main waits
+for T30 LANDED, and with it the ride test and the built-page still on the rev.
+
+ON THE REV
+- The cut edge (the lead's ruling: "the lane's cut lies at the back of the body's circle where that is
+  farther back than the hurt shape's back, so it never crosses the painted body"): `keptLane(lane, hurt,
+  body)` (footprint.ts). The body is the hazard's owner (`Hazard.ownerId`), living, at the place the picture
+  draws it (between `prev` and `pos`); a hazard of no body, or of a body that is gone, is cut as before.
+  PICK (new, footprint.ts): a body whose circle does not touch the lane's band or lies past either end is
+  not read (a lord beside the herd he sends). To undo: drop the test of `onLane`.
+- The search you asked for (figures the model keeps from an event with something read off the registered
+  painters). Read: every `lookFor`, `topOver`, `drawnHeightL` of src/scenes/level/ (`rg`), and what calls
+  them. FOUND: 1 beside the number, in the picture: the death (`enemyKilled`, model.ts). Whether the dead
+  body was kept and whether a burst was made were both asked at the death. CURED the same way: both are kept
+  at every death; the list asks the painters at each picture (`burstShown`; the dead body's own test was
+  there). Bars, pips, status marks, the elite's rim and the callout: STATED, none keeps a painter's answer;
+  each is read off the state and the painters at the list. `table.ts` (`wholeKindPainted`,
+  `standInIdsLeft`): asked when called, nothing kept.
+  A second, NOT a picture and NOT touched: the props' sound signals (prop-sounds.ts) ask the painted world's
+  feeds once a tick ("each answering only while its pack's textures stand"), so a page whose pack comes in
+  later sends `scene.propInView` later. That is the sound's, by its own design; listed as seen.
+  STATED, a side of the cure: a burst that is not shown (a painted death with no painter of the burst) now
+  takes a place of the scene's cap of marks, where before it was never made.
+- Tests: hazard-mark "keeps a live lane ..." holds the body's cases (wider body, body ahead, off the band,
+  past each end, touching from the side, the owner in the picture at alpha 0 and a half, gone, none);
+  seam-bodies "one step is one picture: a death ...": two models over one made run, one ticked with no
+  painter and one with, every picture of the two one list, with the painter in and with it gone.
+- CONTROLS, MEASURED (each put back): the old model.ts stashed: both tests fail (2 failed, 16 passed of the
+  two files); `onLane` not asked: the lane test fails; the body never read: the lane test fails.
+- MEASURED on 2226bcc8, 8:45 to 8:48 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 32 files, 213 passed, 0 failed, 0 skipped;
+  `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0. Whole `npm test`: not run (not owed).
+- PICKS in my folders: 60 (1 new). MANIFEST not moved.
+
+SEEN, the built page with the new cut (scratch: trial t30 1827c42b with this rev's files laid over,
+`node out/work/scene/built-lane.mjs wide LA1.3`, exit 0, no error, no fault; LA1.3 seed 20261202, Breaker
+Charge, tick 12944 live; `out/work/scene/attach/scene28-built-lane-t30-overlay-LA1.3-live12944-cut-at-body-200.png`,
+86ba44366000, as it is on the left, stand-ins on the right):
+- The lane's square back edge now lies behind the Ogre's circle (the ring round his feet), a little clear
+  of it, with bare grass behind; before it ran across his back foot. From the facts file: the body's back
+  lies 27 px farther back along the lane than the back of what hurts.
+- Faults: his painted back and cape come right up to the cut edge (the picture is wider than the circle
+  there), and his head and shoulder stand over the lane's far side edge. The cut no longer crosses his feet;
+  it is not clear of the whole painted body. A stump inside the lane is tinted with it.
+
+NOT DONE: merge of main (T30 not landed at 8:48, origin/main b370ceda); the ride test and the built still
+on the rev; `ENTRY_MARK_LOOK` back (MARKS 8 not on main); the Loose Drum (no contract word).
+
 ## SCENE 27, the 77 of step 40047: one step is one picture (written Dec 3, 8:38 AM MT)
 
 Branch `agent/scene-27`. The lead's mail of 8:30 AM MT, point 2; the marks' painter's (Q6's) case of 8:40 by its stamp.
