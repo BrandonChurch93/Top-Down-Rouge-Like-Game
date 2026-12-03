@@ -2,6 +2,46 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV20, written Dec 3, 2026, 7:18 AM MT
+
+Branch agent/data-views, a fast-forward of DV19 d0974678 plus a merge of main 5e88c7a7 (the planning record's art folder; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded` (DV19: `e42ef9b6...`). Additive: no entry of DV19 is gone or changed in kind or shape; no export of src/data/index.ts is renamed or removed.
+
+### What it holds
+
+1. `route_probe_step_s` and `route_probe_directions` (the lead's order of 7:12 AM MT, for the rider and field agent's way out): two settings under the plan's own names, where `way_out_clear_L`, `way_out_solid_L`, `EscapeGap`, `ClearancePad` and `boss_reach_margin_s` live. `settingNumber('route_probe_step_s')` = 0.1, unit s (raw "0.10 s"); `settingNumber('route_probe_directions')` = 16 (a count). Both game-plan/ENEMIES-behaviours.md l.39, "Use `route_probe_step_s` 0.10 s and `route_probe_directions` 16 equal compass bearings plus stopping"; rows 116 and 117 of pipeline/settings.prose.tsv (the settings' reader of sentences does not take this line; the same door as `mark_draw_order`); provenance `nameIsThePlans`, no PICK. The build stops by name if the line no longer reads so. B, D and D2 read them by `settingNumber(name)` (type `SettingName`). Settings read: 1,230 (DV19: 1,228), 0 differ.
+   What grows by it, said because two lists are longer: `enemy-cards.json` cards[2] ("Keep a way out") `.settings` 5 to 7 names, and `first-run.json` `enemies.settings` 42 to 44 names (the lists of the settings a card's field and the first run's enemies name). MEASURED: no file of src/ or tests/ outside src/data reads either list (rg).
+2. J's names for the giants (asks of 6:25 and 6:36 AM MT), in `views.kitNumbers` by rows of pipeline/kit-numbers.where.tsv:
+   - `kitNumber('G2', 'Tell', 'count')` = 3: the word "three Charge lanes", game-plan/ENEMIES-bosses.md l.638 (Pounce Chain).
+   - `kitNumber('G3', 'When', 'from_L')` = 3: "the rider is 3 L or more away", l.648 (Wall Breaker).
+   - `kitNumber('G3', 'Strike', 'ring_s')` = 0.15: "the end ring hurts, Heavy, 0.15 s", l.651.
+   (J's mail said l.638, l.647, l.650; the provenance counts lines from one.) `views.kitNumbers` now holds 36 numbers on 19 cards, 22 keys (DV19: 33, 17, 21).
+3. `views.inheritedAttacks`, a new view: the numbers of a move a giant inherits from a behaviour, by rows of the new pipeline/inherited-numbers.where.tsv (the same reader and reads as the behaviours' numbers; reader call in pipeline/lib/build.mjs). First card: `Giant Ram, inherited giant Telegraphed Charger move`, game-plan/ENEMIES-behaviours.md l.230: `laneLength_L` 4.8, `strike_s` 0.7, `laneWidth_L` 1.9, `frontDepth_L` 1.9; `strikeClass` Heavy. Read by `inheritedAttack(card)` and `inheritedAttackNumber(card, key)`; types `InheritedAttackCard`, `InheritedAttackMeasure`, `InheritedAttack`.
+   DECISION (what, why, where): J asked for `enemyCardNumber(card, 'Strike', 'long_L' | 'deep_L')`. Not done so, for two reasons. `enemyCardNumber` gives only what the general parser of a card names itself (src/data/enemy-card-measures.json), and a where row cannot add to it. And the card may not join `views.behaviourAttacks`: its `order` is a list agents read, and it must not grow (the hard rule; a first build did put it there and the additive check showed the list 24 to 25: taken back before any commit). So a view of its own; the build stops if a card stands in both (pipeline/lib/build.mjs, "is already a card of the behaviours' numbers"). The keys are the regular Ram's own (`behaviourAttackNumber('Ram, Telegraphed Charger', 'laneLength_L')` and so on): one thing, one name. Each of the four reads is a pattern of the plan's words ("^<n> L in ", " L in <n> s, ", " s, <n> L wide ", " and leading depth <n> L clipped to the lane"), not a place among the field's measures: the build stops by name when the line changes.
+4. Tests: pipeline/tests/inheritednumbers.test.mjs (2), tests/data/giant-charger.test.ts (3), tests/data/way-out-probe.test.ts (2). pipeline/README.md: one paragraph on the new view.
+
+### MEASURED (this clone, node v20, the head's tree, which holds main 5e88c7a7)
+
+- No whole npm test: the lead's order of 5:40 AM MT (focused folders; the trial is the judge).
+- `npm run data` exit 0: settings read 1,230, differ 0, differ between two places of the plan 0; pipeline tests 139 pass, 0 fail. `npm run data:check`: src/data/ equals a fresh build, 99 files.
+- `npx vitest run tests/data tests/sound tests/sim/boss`: 127 files, 1,801 passed, 0 failed, 10 skipped, 19 todo. `npx tsc --noEmit` exit 0. `npm run build`: dist/ holds 703 files; `npm run hostcheck`: PASS.
+- Additive against DV19 d0974678 (every entry of every JSON of src/data and its provenance, deep): changed are only MANIFEST.json (hashes and counts), the two lists of item 1, and in views.json and its provenance the counts and the sorted list of names of `kitNumbers` (one key more, so later places shift); nothing gone. `git diff d0974678 -- 'src/data/*.ts'`: no line removed.
+- The gates' keys by number (the lead's order of 6:34 AM MT): already in DV19 (16 lines `lordPhase <lord>|2` and `|3` in src/data/sound-triggers.json of d0974678); nothing to do in DV20. L1 and the sound are told.
+
+### Answers given by mail, for the record
+
+- To the sound (its find of 26 `attackBeat` lines whose attack is no card of mine), MEASURED against DV19's data: E064, E065 are the card `Acid Glob and Puddle, LA3 Venom Toad`; 17 lines name a boss's signature (the words before the colon of the `Signature` cell of the land's bosses, levels.json), B134 inside prose; B452 names two cards (`Giant Hook, ...`, `Giant Shield Shove, ...`); B114 `Briar Snag` is no card (the hazard is `Briar Snags`); B127, B128, B554 are prose. OFFERED, not built: a view of the bosses' signature names by enemy id.
+- To the mapper: O138 (`lingering_ground_every_s` = 1) and O334 (ten names: `greatroc.gust_cone_deg`, `greatroc.gust_clear_L`, `matriarch.breath_cone_deg`, `matriarch.breath_len_L`, `matriarch.breath_s`, `mammoth.crew_bolt_tell_s`, `mammoth.crew_bolt_len_L`, `mammoth.crew_bolt_wide_L`, `mammoth.crew_arc_deg`, `sled.cut_loose_tell_s`) are built since DV18 c56a8316; main 5e88c7a7 holds only the Great Roc's two. They wait on DV18's landing, not on me. (Two first lines of mine to the mapper and one to the lead said "on main" and "not built" without a measure; both corrected by mail within minutes.)
+
+### PICKS
+
+None new in code or in a where file: the two settings bear the plan's own names; the keys of items 2 and 3 are names of this pipeline's files in the manner of the ones beside them, not values of the game.
+
+### NOT DONE
+
+- The elites' three sound keys (L032, L033 by the heading's name `Obsidian Lance-Charge`; A059 as `recovery`): built on the local branch keep/dv19-elite-keys, held back because SOUND 8 5c31be9e is not on main (MEASURED at 7:14 AM MT: main 5e88c7a7 is no descendant of it), and without it tests/sound/pairing.test.ts goes red.
+- The view of the bosses' signature names (offered to the sound; no answer yet).
+- Still open from before: numbers that stand only in mark_paint.py; the lesson-showing rules; the 8 other word-valued rows of the appendix; a view of the overrides; the warchief's radius (no plan line).
+
 ## DV19, written Dec 3, 2026, 6:27 AM MT
 
 Branch agent/data-views, on a tree that holds main b636686e (T28, which holds SOUND 6 cdd9dcfc and DV17; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `e42ef9b6a0a9842f9aee0844de0cf2241a20f11d2627c7c99d3517664f006f14` (DV18: `941f3be4...`). Not pushed before 6:30:28 AM MT (one move of the data set an hour; DV18 was pushed at 5:30:28 AM MT).
