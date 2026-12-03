@@ -608,6 +608,54 @@ describe('addendum 015, rules 2 to 5, 8, 10 and 11: the names, the taking, and w
     }
   }, LONG);
 
+  it('line 5 (d), a hiding while the ride\'s end or its beginning waits for the browser\'s answer. The end: the page holds no ride any more and its hiding writes nothing; a launch is offered the ride as last saved, unpaid, and pays it once. The beginning: the ride\'s record is written under the page\'s name; the account in the store names no ride, so a launch brings nothing over, offers nothing and removes the name', async () => {
+    // The end in flight.
+    const t = await taken();
+    const bSaved = await saveOnce(t.b, t.aSaved);
+    t.b.tab.freeze();
+    void t.b.saves.settle(settlement(5));
+    await turn();
+    const before = whole(t.store.kept);
+    expect((await within(t.b.saves.leave(t.b.sim!.saved(), 'background'))).saved).toBe(false);
+    await sameTask();
+    expect(whole(t.store.kept)).toEqual(before);
+    t.b.tab.end();
+    const next = await launch(t.store, t.web);
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(bSaved);
+    expect(next.page.saves.account().gold).toBe(2);
+    expect(Object.keys(next.page.saves.account().receipts).length).toBe(0);
+    expect((await next.page.saves.settle(settlement(5))).paid).toBe(true);
+    expect((await next.page.saves.settle(settlement(5))).paid).toBe(false);
+    expect(next.page.saves.account().gold).toBe(7);
+
+    // The beginning in flight.
+    const store = ownCopies();
+    const web = browser();
+    const p = await openPage(store.page().door, web.tab());
+    const pToken = store.kept.get(CLAIM_KEY)!;
+    p.tab.freeze();
+    void p.begin();
+    await turn();
+    expect(rideKeys(store.kept)).toEqual([]);
+    expect((await Promise.race([hide(p), sameTask().then(() => null)]))).toBeNull();
+    expect(namesOf(store.kept, pToken).length).toBe(1);
+    p.tab.end();
+    const copy = store.page();
+    const door = haltingDoor(copy.door);
+    const after = await openPage(door, web.tab());
+    expect(after.saves.status()).toBe('saved');
+    expect(after.saves.run()).toEqual({ kind: 'none' });
+    expect(after.saves.hasRun()).toBe(false);
+    expect(after.saves.rides()).toBe(0);
+    expect(rideKeys(store.kept)).toEqual([]);
+    // Nothing was brought under the new holder's name: the name of the page before was removed, and that is all of a ride the launch touched.
+    const token = store.kept.get(CLAIM_KEY)!;
+    expect(token).not.toBe(pToken);
+    expect(door.keys().filter((key) => key.startsWith(RIDE + token + '.'))).toEqual([]);
+    expect(door.keys().filter((key) => key.startsWith(RIDE)).every((key) => key.startsWith(RIDE + pToken + '.'))).toBe(true);
+  }, LONG);
+
   it('NOT STOPPED, rule 10 and line 5 (a), the measure: an account write of the old tab that the browser answered before the taking lands after it, on the account\'s one name. The new tab made no account write since: it loses the profile at its next one and a launch shows the old tab\'s account. It made one: the old tab\'s replaces it unseen. It made two or more: the old tab\'s is not the newest and changes nothing', async () => {
     for (const since of [0, 1, 2]) {
       let late: Promise<{ saved: boolean }> | null = null;
