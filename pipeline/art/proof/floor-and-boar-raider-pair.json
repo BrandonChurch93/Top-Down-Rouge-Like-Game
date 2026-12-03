@@ -37,7 +37,7 @@
     "la1": true
   },
   "base": "/assets/",
-  "named": 2,
+  "named": 4,
   "before": {
     "parts": 294,
     "pool": 294,
@@ -52,11 +52,11 @@
     }
   },
   "after": {
-    "parts": 201,
+    "parts": 205,
     "pool": 294,
     "dynamicShapes": 1,
-    "pictures": 139,
-    "standIns": 23,
+    "pictures": 141,
+    "standIns": 21,
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 27,
@@ -72,8 +72,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 4941821,
-      "sha256": "516f369fde0b0ccdccb8d41a17b85da7945f075fda5663c5e4d538bd728211c8"
+      "bytes": 4941690,
+      "sha256": "1df12a2fa20576157c65e8b4243cbee1fb51c6895a6b5794b1c7ac89a8a66a5d"
     }
   },
   "outside": 0,

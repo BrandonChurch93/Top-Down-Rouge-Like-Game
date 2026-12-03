@@ -12,6 +12,17 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WORLD 3 (the lead's word of 3:02 AM MT: the bodies' next rev, `npm run view` through the door, the mipmap measure again)
+
+- Holds main d8ad8b5b, the floors' 3a26af26 (mailed 3:07 AM MT: gems and gold of land 1 in `props-la1`, the props without their painted shadow) and the bodies' f9cbc8b3 (BODY RIM daaa74fc, mailed 3:06 AM MT: the elite of both regulars, the hound's move, arrival and death taken again; f9cbc8b3 mends ASSETS.md). No conflict.
+- The bodies' daaa74fc alone made `npm run marks` FAIL, 18 faults, all of ASSETS.md (three rows that named moved files, fifteen elite originals with no row by their whole path). Mailed to Q3 at 3:12 AM MT; f9cbc8b3 came back and the marks PASS, 55 pictures, 0 faults. `npm run marks` is not in `npm test`: a painter's green rev can fail it, so I run it on every merge.
+- `npm run art`: 7 parts, 2 packs, 3 sheets, 302 frames, 4,930,552 bytes; `la1` 301 frames (138 of them the two elites), `la1-0.webp` 2048x1648, 2,725,332 bytes, 19,790,480 bytes of picture memory (WORLD 2: 11,926,160).
+- The page: first load 1,427 bytes of the shared pack and 27,550 bytes of `src/world/` in the script, by a command now written in PACK.md (WORLD 2's tree by it: 23,275; the 22,343 I mailed with WORLD 2 came from a command I did not keep). The level's start: 5,061,429 bytes of `la1` (WORLD 2: 3,568,667).
+- `npm run view` calls the door with no line of mine or of `tools/`: it opens the game's page, and the app's WORLD BOOT asks for the land and makes `game.draw()` wait for it. MEASURED in a scratch join of this branch and `origin/agent/screens` c37771d1 by `node src/world/sheets/dev/view-door.mjs`: the door says painted, the still of `npm run view` shows the painted ground, props and Boar Raiders. On this branch alone the script exits 1 (the app has no door here). Every committed replay is refused on the data set of DV15, so no judged view can be made until the riders' replays of this data set land; the script makes its own short run in the page, NOT committed.
+- The mipmap measure taken again on this packing: edges lost 19% at zoom 1, 34% at the widest zoom; the flicker 0.142% against 0.137%, 0.396% against 0.264%. Mipmaps stay off.
+- The kit's 295168e (mailed 3:07 AM MT) is NOT merged: by its own word `npm run marks` reads 13 faults with it (11 WebP originals, the font), asked of the lead.
+- NOT DONE: no elite stands in my stills (none in the field at tick 1800 or 7200 of this ride), so the elite painted is STATED by Q3, not MEASURED by me.
+
 ## WORLD 2 (the lead's order of 2:40 AM MT), branch agent/world-sheets
 
 - Holds main d8ad8b5b (the first batch: SEAM 2, PACK 4244efc0, the gate's tools with `npm run marks`, the capture's tools, the parts register, the data set eaac330b), the floors' 73d7ef7d (FLOOR 2 d69d1144, the props, the ground's painter on the contract's `sink.quality`) and the bodies' ebae86da (Boar Raider and Gargoyle Hound). The bodies' be9d32d2 is newer and was not mailed to me: not merged. No conflict in any merge.
