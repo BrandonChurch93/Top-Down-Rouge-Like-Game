@@ -65,7 +65,7 @@ def main():
     steps = int(look('SHADOW_STEPS', None)); step_alpha = 1 - (1 - sh['alphaPct'] / 100) ** (1 / steps)
     fade = look('BREAK', 'fadeShare')
     props = [t for t in THINGS['things'] if t['kind'] == 'prop']
-    # the whole prop; its burst; its wreck whole; the wreck with a quarter of its time left
+    # the whole prop; its burst; its wreck whole; the wreck with a quarter of the show left
     shows = [('frame', 1.0), (0, 1.0), (1, 1.0), (1, min(1.0, 0.25 / fade))]
     pw, ph = 190, 170
     rows = [row1]
@@ -94,7 +94,7 @@ def main():
                         ImageDraw.Draw(layer).ellipse((cx - rx + inn, cy - ry + inn, cx + rx - inn, cy + ry - inn), fill=rgb + (round(255 * step_alpha * alpha),))
                         panel.alpha_composite(layer)
                     panel.alpha_composite(pic, (round(cx - ax * s), round(cy - ay * s)))
-            row.append((f'{word} window, {ppl:.1f} px a L, 100%: whole; the burst ({look("BREAK", "burstS")} s); the wreck; the wreck near its end', panel.convert('RGB')))
+            row.append((f'{word} window, {ppl:.1f} px a L, 100%: whole; the burst (the first {look("BREAK", "burstShare")} of the show); the wreck; the wreck with a quarter of the show left', panel.convert('RGB')))
         rows.append(row)
     W = max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in rows)
     H = PAD + sum(LAB + max(p.height for _, p in r) + PAD for r in rows)

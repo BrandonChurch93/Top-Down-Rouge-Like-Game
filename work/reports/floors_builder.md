@@ -2,6 +2,40 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:50 AM MT, Dec 3: SOLIDS (the three solid props of land 1, the break frames of the crate and the barrel); holds main 1f6cef3
+
+By the lead's order of 3:26 AM MT ("the three solids and the break frames, then the open chest frame, then the keg, then the floor's pass 3").
+
+What the rev holds:
+
+- The merge of origin/main 1f6cef3 (J OVER, addendum 008 on the boss's side), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Solids LA1 ruins and stumps - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in LA1, the working sheet PR1 on a pale ground, SC1; take 1 of 1). Seven things: a broken pillar, a standing stone, a stump; a ruined round tower, a rubble mound; a ruined wall, a fallen log.
+- Three sheets, each take 1 of 1, `gpt_image_2_6_flare`, the tool's files untouched: `assets-src/floor-la1/original/solid_small_sheet_t1.png`, `solid_medium_sheet_t1.png`, `solid_long_sheet_t1.png` (each passed in the reference and LA1). `assets-src/floor-la1/solids.py` (called by `make.py`) cuts them into ten frames, each scaled down to the floor part's pixels a L: `solid_small_pillar`, `_stone`, `_stump`; `solid_medium_tower`, `_rubble`; `solid_long_a` to `_e` (one wall lying five ways). The body of each (its stone or wood, without leaves, flowers and outline) is sized by name: two of `prop_small_radius_L`, two of `prop_medium_radius_L`, `prop_long_length_L`. Each frame has its own `anchor` and its `from` in `part.json`.
+- The painter `src/world/floors/solids.ts` (named by `paintFloors()`, no new call for Q1): kind `solid`, looks `small`, `medium`, `long`, form `*`. Which painting a solid shows is its id modulo the count. A wall: of the five paintings and their mirrors the one nearest the scene's spine, turned by what is left (at most 14.5 degrees over every 15 degrees of spine, MEASURED in the proof script). The plan's contact shadow under each (BALANCE-feel.md l.216).
+- Addendum 009: a solid whose item holds `clearedAt` sinks to its foot and fades by the item's `t` (the share of its leaving that is spent; F's mail of 3:42 AM MT: the length is the scene's, I type none). No flash, ring, burst or danger colour; no new picture.
+- The break frames: `assets-src/props-la1/original/prop_break_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in my props' reference and SC1; take 1 of 1), cut by `make.py` into `crate_break_0`, `crate_break_1`, `food_barrel_break_0`, `food_barrel_break_1` (the burst, the wreck), set `break` of the two prop looks. The painter (`things.ts`, `breakAt`): a prop whose item holds `brokenAt` shows its burst for the first `BREAK.burstShare` of the item's `t`, then its wreck, fading over the last `BREAK.fadeShare`.
+- `BODY_PX` of `props-la1` 512 to 360: the break sheet's props are 435 and 375 pixels wide and a picture is never scaled up. Every made file of the part is made again (same pictures, fewer pixels; the originals untouched); the three older proofs are made again.
+- Proofs (JPEG of quality 92): `assets-src/floor-la1/proof/Dusk Knight - Solids LA1 beside their reference and LA1 at game size - 2336x2642.jpg`; `assets-src/props-la1/proof/Dusk Knight - Break frames LA1 of the crate and the food barrel beside their reference at game size - 2042x1248.jpg`.
+
+Settled with others:
+
+- The haunch (the lead's point 1, 3:26 AM MT): the kit holds no approved picture of the haunch and Q8 draws none (Q8's mail, 3:27 AM MT). Mine stands as the one drawing (`assets-src/props-la1/pickup_food.png` and its original); the Heal card's picture is cut from my original when G asks, never drawn again.
+- The war chest's row and the two fields (F's mail, 3:42 AM MT): SCENE 16, agent/scene 6c866943, not on main: the demo row holds a war chest; a cleared solid carries `clearedAt` and `t`; a prop that broke carries `brokenAt` and `t` (R17). F's FAULT to know: the rules send no event at a break, so the scene reads "in the list last tick, gone this tick" as a break. None of it is run against my painter until SCENE 16 is on main.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,248 tests, 3,206 passed, 0 failed, 42 skipped (3:42 to 3:49 AM MT, on the merge f95f2a9 with this rev's changes). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/floor-la1/make.py --check` exit 0; `python3 assets-src/props-la1/make.py --check` ok (21 files); `npx vitest run tests/world/floors` 3 files, 31 passed. `research/round6/tools/danger_check.py` on the ten solid frames: 0 pixels inside the danger window (0.000% each); the four break frames 0.0% (by `make.py`). The packer (`npm run art -- --out /tmp/props/art`, nothing committed of it): la1, 115 frames, 2 sheets, 13,236,880 bytes of picture memory once loaded.
+
+Takes (made, kept): solids reference 1, 1; small sheet 1, 1; medium sheet 1, 1; long sheet 1, 1; break sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; loot reference 1, 1; loot sheet 1, 1; props reference 1, 1; crate 1, 1; barrel 1, 1; floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use. No piece is near the tripwire but the base (10).
+
+PICKS: 6 kinds, in the two recipes under PICKS with their lines: `solids.py` `FOOT_FLAT` 0.5 and `WALL_HIGH` 0.19 (where the rules' place lies in a painting, by ruler on the kept sheets) and the body's mask; `look.ts` `SOLID_SHADOW.wide` 1.15 and `BREAK` (burst for the first 0.2 of the show, the wreck fading over its last half); `make.py` `BREAKS` (the standing box of each prop in the sheet, by ruler), `BODY_PX` 360, `GROW_PX` 30; which things stand for which class (BALANCE-feel.md l.312: read off PR1 to PR6 and LA1).
+
+What a fresh eye would fault (no number): the wall is painted thinner than the ground it blocks (about 0.6 to 0.78 L of stone where the rules' capsule is 1.0 L). A wall is turned from its painting by up to 14.5 degrees and its light turns with it. The scene draws solids flat under every body and mark (model.ts l.611 to l.627; LR71), so a body north of the tall pillar is drawn over its top, not behind it. One long look only (no fallen log); all five walls are one wall. The tower is a low ring beside LA1's tower. Cleaner and more evenly lit than LA1's ruins, the flowers at the feet thicker. The barrel's wreck is 1.6 times as wide as the barrel, the crate's 1.28 times; the bursting barrel shows no food; two frames are a jump, not a motion. PR1, passed into the reference, is a working draft the plan names (BALANCE-feel.md l.312), not an approved picture.
+
+Proof and replays (the lead, 3:15 AM MT): my stills ride no committed replay. They are the scene's own fixture (the demo list) through the seam; the wall at every 15 degrees, the leaving solid and the break frames are drawn by the proof scripts from the made frames by the painter's rule, not by the game, and say so on the sheet.
+
+NOT DONE: the show of addendum 009 and the break show are unseen in the game until SCENE 16 is on main (tested against the item's fields only); the war chest unseen in the fixture until then; the open frame of a touched chest (its take is made, not in this rev); the keg; the loot's second pass; a soft-edged shadow frame; floor pass 3; the frame time at the upright phone's window; the outline measure on painted bodies; the things seen in a real run (Q1's WORLD).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## 3:25 AM MT, Dec 3: CHEST (the three chests and the four pickups of land 1); holds main fa0ae7a1 (t22)
 
 By the lead's orders of 2:38 AM MT (then the chest) and 3:10 AM MT (the chest, the four pickups, the three solids and the break frames first), and of 3:15 AM MT (merge fa0ae7a1).

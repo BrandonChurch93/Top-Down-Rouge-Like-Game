@@ -7,7 +7,7 @@
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
-import { CLEARED, SOLID_SHADOW } from './look';
+import { SOLID_SHADOW } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
 
@@ -63,30 +63,23 @@ export function wayFor(ways: readonly Way[], angle: number): { way: Way; turn: n
 }
 
 /**
- * Addendum 009 (kit/addenda/009-a-lords-ring.md, rule 3): the tick a lord's lock cleared this solid, where the
- * scene's item carries it (the lead, Dec 3, 2026, 3:10 AM MT: "the show reads `clearedAt` from the item of
- * the list"). Absent: it stands.
+ * How much of a solid is left: 1 while it stands. Addendum 009 (kit/addenda/009-a-lords-ring.md, rule 3): a
+ * solid that a lord's lock cleared carries `clearedAt` and is listed by the scene for the length of its
+ * leaving, with `t` the share of that leaving that is spent (src/contracts/world.ts; the length is the
+ * scene's, no time is typed here). It sinks to its foot and fades by that share; 0: it is not drawn. No
+ * flash, no ring, no burst, no colour of danger, no new picture.
  */
-function clearedAtOf(item: WorldItem): number | undefined {
-  return (item as WorldItem & { readonly clearedAt?: number }).clearedAt;
-}
-
-/**
- * How much of a solid is left at a moment: 1 while it stands; from the tick it was cleared it sinks to its
- * foot and fades over CLEARED.ticks; 0 after, and it is not drawn. No flash, no ring, no colour of danger.
- */
-export function leftOf(item: WorldItem, now: number): number {
-  const at = clearedAtOf(item);
-  if (at === undefined) return 1;
-  const gone = (now - at) / CLEARED.ticks;
-  return gone <= 0 ? 1 : gone >= 1 ? 0 : 1 - gone;
+export function leftOf(item: WorldItem): number {
+  // `clearedAt` is a field of WorldItem from SCENE 16 (agent/scene 6c866943); until that is on main it is read so.
+  if ((item as WorldItem & { readonly clearedAt?: number | undefined }).clearedAt === undefined) return 1;
+  return item.t <= 0 ? 1 : item.t >= 1 ? 0 : 1 - item.t;
 }
 
 function painterOf(rows: readonly SolidRow[]): WorldPainter {
   const ways = waysOf(rows);
   const walls = rows.some((r) => r.angleDeg !== undefined);
   return (item: WorldItem, sink: WorldSink): void => {
-    const left = leftOf(item, sink.now ?? 0);
+    const left = leftOf(item);
     if (left <= 0) return;
     let row = rows[item.id % rows.length]!;
     let mirror = false;

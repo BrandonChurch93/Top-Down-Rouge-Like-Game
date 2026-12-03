@@ -136,12 +136,12 @@ def main():
     panel.alpha_composite(marks)
     row4 = [(f'the wall for a spine at every 15 degrees (white line: the rules\' spine, {walls[0]["bodyL"]} L, through the wall\'s place), by the painter\'s rule; drawn here from the made frames, 100%', panel.convert('RGB'))]
     # a solid leaving
-    ticks = int(look('CLEARED', 'ticks')); shares = [0, 0.2, 0.4, 0.6, 0.8]
+    shares = [0, 0.2, 0.4, 0.6, 0.8]
     pw, ph = 190, 220
     panel = field(len(shares) * 2, 1, pw, ph, 10, 840)
     for j, frame in enumerate(('floor-la1/solid_medium_tower', 'floor-la1/solid_small_pillar')):
         for i, sh in enumerate(shares): lay(panel, frame, pw * (j * len(shares) + i + 0.5), 150, scale, left=1 - sh)
-    row5 = [(f'a solid that a lord\'s lock cleared (addendum 009): at ticks {", ".join(str(round(x * ticks)) for x in shares)} of {ticks} it sinks to its foot and fades; drawn here by the painter\'s rule, 100%', panel.convert('RGB'))]
+    row5 = [('a solid that a lord\'s lock cleared (addendum 009): with ' + ', '.join(str(x) for x in shares) + ' of its leaving spent (the item\'s t) it sinks to its foot and fades; drawn here by the painter\'s rule, 100%', panel.convert('RGB'))]
     rows = (row1, row2, row3, row4, row5)
     W = max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in rows)
     H = PAD + sum(LAB + max(p.height for _, p in r) + PAD for r in rows)

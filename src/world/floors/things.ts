@@ -59,34 +59,24 @@ export function hoverOf(id: number, now: number): number {
 }
 
 /**
- * kit/REQUESTS.md R17: the tick a prop broke, where the scene's item carries it ("a prop that broke stays in
- * the scene's list for a short named time with brokenAt, as a dead body's deadAt"). Absent: it is whole.
+ * What a broken prop is seen as (kit/REQUESTS.md R17): `spent` is the share of the scene's show that is over,
+ * the `t` of an item that carries `brokenAt` (src/contracts/world.ts). Its bursting frame for the first
+ * BREAK.burstShare, then its wreck, which fades over the last BREAK.fadeShare; at 1 nothing. `null`: nothing
+ * is drawn.
  */
-function brokenAtOf(item: WorldItem): number | undefined {
-  return (item as WorldItem & { readonly brokenAt?: number }).brokenAt;
-}
-
-/**
- * What a broken prop is seen as at a moment: its bursting frame for BREAK.burstS, then its wreck, which
- * fades in the last BREAK.fadeShare of BREAK.wreckS; after that nothing. `null`: nothing is drawn.
- */
-export function breakAt(thing: Thing, brokenAt: number, now: number): { frame: string; alpha: number } | null {
+export function breakAt(thing: Thing, spent: number): { frame: string; alpha: number } | null {
   const [burst, wreck] = thing.breaks ?? [];
-  if (!burst || !wreck) return null;
-  const gone = now - brokenAt;
-  const burstTicks = ticksOf(BREAK.burstS);
-  if (gone < burstTicks) return { frame: burst, alpha: 1 };
-  const spent = (gone - burstTicks) / ticksOf(BREAK.wreckS);
-  if (spent >= 1) return null;
+  if (!burst || !wreck || spent >= 1) return null;
+  if (spent < BREAK.burstShare) return { frame: burst, alpha: 1 };
   return { frame: wreck, alpha: Math.min(1, (1 - spent) / BREAK.fadeShare) };
 }
 
 function painterOf(thing: Thing): WorldPainter {
   const wide = SHADOW_WIDE[thing.kind] ?? 1;
   return (item: WorldItem, sink: WorldSink): void => {
-    const brokenAt = brokenAtOf(item);
-    if (brokenAt !== undefined) {
-      const seen = breakAt(thing, brokenAt, sink.now ?? 0);
+    // `brokenAt` is a field of WorldItem from SCENE 16 (agent/scene 6c866943); until that is on main it is read so.
+    if ((item as WorldItem & { readonly brokenAt?: number | undefined }).brokenAt !== undefined) {
+      const seen = breakAt(thing, item.t);
       if (!seen) return;
       shadowOf(sink, item.x, item.y, thing.wL, wide, 0, seen.alpha);
       lay(sink, seen.frame, item.x, item.y, 1, false, 0, WHITE, seen.alpha);

@@ -87,13 +87,14 @@ export const SHADOW_STEPS = 2;
 export const HOVER = { lowL: 0.03, highL: 0.08, periodS: 1.6, apart: 0.382 } as const;
 
 /**
- * A breakable prop as it breaks (kit/REQUESTS.md R17; the plan gives the break no picture and no time): it
- * is seen bursting where it stood for `burstS` seconds of the rules' clock, then as its wreck for `wreckS`,
- * which fades over its last `fadeShare`. PICK of the floors' builder: a burst as short as a hit's flash and a
- * wreck that is gone within a second, so that the loot it dropped is not hidden for long. The scene's own
- * time for a broken prop in its list (R17) ends the show earlier where it is shorter.
+ * A breakable prop as it breaks (kit/REQUESTS.md R17; the plan gives the break no picture and no time). The
+ * scene lists a prop that broke for its own short named time and hands `t`, the share of that time that is
+ * spent (src/contracts/world.ts): no time is typed here. The prop is seen bursting where it stood for the
+ * first `burstShare` of the show, then as its wreck, which fades over the show's last `fadeShare`. PICK of
+ * the floors' builder: a burst as short as a hit's flash, and a wreck that is fading for half the show, so
+ * that the loot it dropped is not hidden for long.
  */
-export const BREAK = { burstS: 0.1, wreckS: 0.9, fadeShare: 0.5 } as const;
+export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
 
 // ---------------------------------------------------------------------------------------------------
 // The solid props (src/world/floors/solids.ts).
@@ -104,12 +105,3 @@ export const BREAK = { burstS: 0.1, wreckS: 0.9, fadeShare: 0.5 } as const;
  * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
  */
 export const SOLID_SHADOW = { wide: 1.15 } as const;
-
-/**
- * Addendum 009 (kit/addenda/009-a-lords-ring.md, rule 3: "a short show made by code: the Builder's pick"):
- * a solid that a lord's lock cleared sinks to its foot and fades over this many ticks of the rules. The count
- * is the scene's pick as the lead mailed it on Dec 3, 2026, 3:06 AM MT ("sinks to its foot and fades over 30
- * ticks; no flash, no ring, no burst, no colour of danger, no sound, no new picture"); the plan names none.
- * It is read from the scene's own name as soon as the scene gives one (asked of F, Dec 3, 3:27 AM MT).
- */
-export const CLEARED = { ticks: 30 } as const;

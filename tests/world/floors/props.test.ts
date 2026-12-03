@@ -211,28 +211,34 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
         // the two frames of its break are frames of the part, each traced to the tool's file
         expect(t.breaks).toHaveLength(2);
         for (const b of t.breaks!) expect(part.frames.some((f) => `${part.part}/${f.name}` === b), b).toBe(true);
-        const burst = ticksOf(BREAK.burstS);
-        const wreck = ticksOf(BREAK.wreckS);
-        expect(breakAt(t, 100, 100)).toEqual({ frame: t.breaks![0], alpha: 1 });
-        expect(breakAt(t, 100, 100 + burst)).toEqual({ frame: t.breaks![1], alpha: 1 });
-        expect(breakAt(t, 100, 100 + burst + wreck)).toBeNull();
+        // `t` of the item is the share of the scene's show that is spent (src/contracts/world.ts): no time is typed
+        expect(breakAt(t, 0)).toEqual({ frame: t.breaks![0], alpha: 1 });
+        expect(breakAt(t, BREAK.burstShare / 2)).toEqual({ frame: t.breaks![0], alpha: 1 });
+        expect(breakAt(t, BREAK.burstShare)).toEqual({ frame: t.breaks![1], alpha: 1 });
+        expect(breakAt(t, 1)).toBeNull();
         let before = 1;
-        for (let k = 0; k < wreck; k++) {
-          const seen = breakAt(t, 100, 100 + burst + k)!;
+        const steps = 60;
+        for (let k = 0; k < steps; k++) {
+          const seen = breakAt(t, BREAK.burstShare + (1 - BREAK.burstShare) * k / steps)!;
           expect(seen.frame).toBe(t.breaks![1]);
           expect(seen.alpha).toBeLessThanOrEqual(before);
           expect(seen.alpha).toBeGreaterThan(0);
           before = seen.alpha;
         }
+        expect(before).toBeLessThan(1);
         // through the scene's register: a whole prop is its one picture; a broken one is the frame of its moment
         const whole = Object.freeze({ ...blankItem(), kind: 'prop', id: 3, look: t.look, form: '', x: 1, y: 1, size: 0.5 }) as unknown as WorldItem;
-        const broken = Object.freeze({ ...whole, brokenAt: 100 }) as unknown as WorldItem;
+        const broken = (spent: number) => Object.freeze({ ...whole, brokenAt: 100, t: spent }) as unknown as WorldItem;
         laid.length = 0; lookFor('prop', t.look, '')!(whole, sink(100));
         expect(laid[laid.length - 1]!.what).toBe(t.frame);
-        laid.length = 0; lookFor('prop', t.look, '')!(broken, sink(100));
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(0), sink(100));
         expect(laid).toHaveLength(SHADOW_STEPS + 1);
         expect(laid[laid.length - 1]!.what).toBe(t.breaks![0]);
-        laid.length = 0; lookFor('prop', t.look, '')!(broken, sink(100 + burst + wreck));
+        // the wall clock and the sink's tick change nothing: the share alone is read
+        const first = JSON.stringify(laid);
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(0), sink(9_999));
+        expect(JSON.stringify(laid)).toBe(first);
+        laid.length = 0; lookFor('prop', t.look, '')!(broken(1), sink(130));
         expect(laid).toEqual([]);
       }
     } finally { unregisterThings(); drop(all as never); }

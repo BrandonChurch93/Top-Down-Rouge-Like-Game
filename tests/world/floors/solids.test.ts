@@ -16,7 +16,7 @@ import { SOLID_CLASSES, blankItem } from '../../../src/scenes/level/kinds';
 import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { PACK } from '../../../src/world/floors/layout';
-import { CLEARED, SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
+import { SHADOW_STEPS, SOLID_SHADOW } from '../../../src/world/floors/look';
 import { SOLIDS, SOLIDS_PACK, leftOf, registerSolids, turnBetween, unregisterSolids, wayFor } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import things from '../../../src/world/floors/things.json';
@@ -161,28 +161,28 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
     } finally { unregisterSolids(); drop(json as never); }
   });
 
-  it('a solid that a lord\'s lock cleared sinks to its foot and fades by the tick of the rules, and is then not drawn (addendum 009)', () => {
+  it('a solid that a lord\'s lock cleared sinks to its foot and fades by the share the scene hands, and is then not drawn (addendum 009)', () => {
     hold(json as never); registerSolids();
     try {
       for (const c of SOLID_CLASSES) {
         const whole = paintOne(solid(c, 4), 500)[SHADOW_STEPS]!;
-        const cleared = solid(c, 4, { clearedAt: 500 });
-        expect(leftOf(solid(c, 4), 10_000)).toBe(1);
-        // at the lock's tick it is whole
-        expect(paintOne(cleared, 500)[SHADOW_STEPS]).toEqual(whole);
+        // `t` without `clearedAt` is no leaving: a solid that stands is whole whatever its `t`
+        expect(leftOf(solid(c, 4, { t: 0.7 }))).toBe(1);
+        // at the lock's tick (t 0) it is whole
+        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 0 }), 500)[SHADOW_STEPS]).toEqual(whole);
         let before = 1;
-        for (let t = 1; t < CLEARED.ticks; t++) {
-          const got = paintOne(cleared, 500 + t);
+        const steps = 30;
+        for (let k = 1; k < steps; k++) {
+          const got = paintOne(solid(c, 4, { clearedAt: 500, t: k / steps }), 500 + k);
           const pic = got[SHADOW_STEPS]!;
-          // the same picture, in the same place, as wide, lower and fainter each tick; nothing else is laid
+          // the same picture, in the same place, as wide, lower and fainter each step; nothing else is laid
           expect(got).toHaveLength(SHADOW_STEPS + 1);
           expect([pic.what, pic.x, pic.y, pic.sx, pic.rot, pic.ax, pic.ay]).toEqual([whole.what, whole.x, whole.y, whole.sx, whole.rot, whole.ax, whole.ay]);
           expect(pic.alpha).toBeLessThan(before);
           expect(pic.sy / whole.sy).toBeCloseTo(pic.alpha, 12);
           before = pic.alpha;
         }
-        expect(paintOne(cleared, 500 + CLEARED.ticks)).toEqual([]);
-        expect(paintOne(cleared, 500 + CLEARED.ticks + 900)).toEqual([]);
+        expect(paintOne(solid(c, 4, { clearedAt: 500, t: 1 }), 530)).toEqual([]);
       }
     } finally { unregisterSolids(); drop(json as never); }
   });
