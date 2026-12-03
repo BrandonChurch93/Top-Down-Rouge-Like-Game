@@ -1,0 +1,42 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 3:57 AM MST" (the reminder that came with it); saved by root, clock read 3:58:46 AM MT, Thu Dec 3 2026]
+PAB107 hand-in, 3:57 AM MT, Thu Dec 3. Start 3:52:19 (/ 1,309,978,624 B free, /dev/shm 91,709,440 B); end 3:57:05 (/ 1,307,394,048 B, /dev/shm 91,709,440 B). Folder r6/marks/out/pab107/. Nothing in r6/tools/, game/ not entered, made-up trees in /dev/shm removed.
+
+FILES (bytes, sha256)
+- gitff9.py 11,926 03c72aae57d05309f78f2cd3c1221d45fdfb620ce4b1fac3caf85873efe55952
+- gitff9-vs-8.diff 3,266 a48e70adf133ae6175d11ed25293e683de03fa99b754dfa17b183950fc052964 (diff -u against r6/tools/gitff8.py b1a4b2d6…; 53 lines)
+- test107c.sh 10,029 3c78af8df65b4300f53e01ade109d2e632d775bd33979477abc29380fadb1f51 (the proof; builder pab89/test89lib.sh, read only)
+- TEST-GITFF9.log 13,151 4cbb88c7144b32cd58e447c61981c746a3a0f234d35e91294eb92f394d0781f7 (its run, 3:56:02–3:56:46)
+- SHA256SUMS-2 1,098 34d2653fc1911b9914da1d8ec0f7e991a7c4d469b0a321994a01aa2114d84244 (10 lines, every other file)
+NOT PROVED, kept:
+- test107_NOT-PROVED-case1-free-bytes-in-output-case6-same-blob-twice.sh 9,624 5cc63b84…a9 and TEST-GITFF9_NOT-PROVED-…log 13,125 86f3cb6c…e0: the case-1 output compare held the free bytes; case 6 gave the skipped and the written path the same bytes, so one blob, and "not fetched" could not be judged.
+- test107b_NOT-PROVED-case1-output-line-compares-commit-ids.sh 9,844 160a0a93…6e and TEST-GITFF9-b_NOT-PROVED-…log 13,150 ddf54492…1a: the case-1 output compare still held the commit ids of twin builds.
+- o_NOT-PROVED-trial-output-the-tests-wrote-here-cases-2-to-4 746 B c64fb62e…bc: the harness wrote its output file into my folder for cases 2–4 (overwritten across the three runs); last content is case 4's taken-prefix --dry.
+- SHA256SUMS_NOT-PROVED-names-o-before-its-rename 926 a329e0ca…e7.
+
+THE CHANGE (STATED; see the diff): skip_from_env() reads GITFF_SKIP, splits on ":", refuses with "STOP: GITFF_SKIP prefix '…' &lt;why&gt;; nothing read or written" on stderr and exit 2 (empty, no trailing /, leading /, "..", "//", is/under/holds one of MINE), else SKIP = file SKIP + the prefixes. main() sets it first, before any git call, and prints "skip list: … (N from GITFF_SKIP)". Docstring gains a gitff9 paragraph; both usage lines name gitff9.py. Not changed: the reflog text still says "(root, gitff8)" — I left it, as the order said nothing else; root's pick whether to change it. Without the variable the only change is that one printed line.
+
+CASES (MEASURED, test107c, git 2.53.0; skip prefixes assets-src/:pipeline/, seeded on origin and brought in by gitff8 so the clone held old blobs and files)
+1. No variable, gitff8 vs gitff9 on twin builds: both exit 0; ls-files -s -v equal, working files equal, HEAD tree = origin tree in both; output equal apart from the skip-list line, free bytes and commit ids. Proves: no change without the variable.
+2. GITFF_SKIP set: exit 0. assets-src/a1.png (changed; its working file was the old blob, removed), assets-src/new.png, pipeline/p1.txt, pipeline/n.txt: no file, new blob absent from the store, index = origin's blob, mark S. Untouched under the prefixes (old.png, p2.txt) and every other incoming path equal origin; plain/y.txt deleted; HEAD = origin; status --porcelain empty.
+3. Edited working file at a changed skipped path: exit 1 (STOP in step 3); working files, index, HEAD the same; the edit kept.
+4. Refused, each exit 2 with HEAD, index, working files and object files the same: '' , 'assets-src', '/assets-src/', 'assets-src/../pipeline/', 'assets-src//', 'assets-src/::pipeline/', 'references/drafts/round-6/', 'references/kit/parts/', 'references/drafts/round-7/kit/records/', 'research/round6/run-tools/x/', 'references/', 'references/drafts/', 'research/'. Taken: 'references/working/' (--dry, exit 0, "(1 from GITFF_SKIP)").
+5. Second fast-forward on case 2's clone (a1 changed again, p1 deleted): exit 0; a1 index = new blob, S, blob absent; p1 gone from the index; working files same; blobs in store 8 -&gt; 8; HEAD = origin; status empty.
+6. gitland10.sh (r6/tools, c86edf07…) with GITFF=gitff9.py, GITFF_SKIP set, a records file, origin moved before the run and again by a pre-push hook (assets-src/h1.png + plain/h1.txt, other bytes): exit 0; gitff9 ran twice (ff and --to merge), both "2 from GITFF_SKIP"; 1 plumbing merge, 2 parents; landcheck1 PASS; pushed, origin = HEAD; records file on origin; h1.png not written, S, blob absent; plain/h1.txt written; status empty.
+7. FLOOR_B=999,999,999,999,999: gitff8, gitff9, gitff9 with the variable all exit 1 with the same floor STOP, 0 files written, HEAD and index the same. gitff8 and gitff9 leave the same working tree; with the variable, skipped working files that held the old blob are removed before the stop (as gitff8 already does for research/round7/); a rerun finishes.
+pab92, pab98–pab106 have no file newer than gitff9.py; r6/tools/gitff8.py and gitland10.sh unchanged.
+
+LINES FOR ROOT, landing 29 (STATED; message file is root's)
+cd /home/user/workspace/game
+1. DRYRUN=1 GITFF=/home/user/workspace/r6/marks/out/pab107/gitff9.py GITFF_SKIP=assets-src/:pipeline/:references/working/:public/ bash /home/user/workspace/r6/tools/gitland10.sh &lt;message file&gt;
+(gitland10's DRYRUN does not run the fast-forward; to see gitff9's counts first: git -c remote.origin.promisor=true -c remote.origin.partialclonefilter=blob:none fetch -q origin, then GITFF_SKIP=assets-src/:pipeline/:references/working/:public/ python3 -B /home/user/workspace/r6/marks/out/pab107/gitff9.py --repo /home/user/workspace/game --dry. The fetch writes refs and trees only.)
+2. GITFF=/home/user/workspace/r6/marks/out/pab107/gitff9.py GITFF_SKIP=assets-src/:pipeline/:references/working/:public/ bash /home/user/workspace/r6/tools/gitland10.sh &lt;message file&gt;
+
+STATED from your INCOMING-R29-1.tsv (read, second column taken as size): with the four new prefixes plus the file's two, 374 paths skip (A 359 / 144,944,823 B, M 15 / 249,528 B); 430 are written or deleted (A 272 / 5,095,697 B, M 157 / 5,682,861 B, D 1); none lies under root's four folders.
+
+UNKNOWN
+- Whether root's working copies of the 15 changed skipped paths equal the old or new blob; if one does not, gitff9 stops in step 3 before writing (case 3).
+- The real disk loss: about 10.8 MB written plus the fetched blobs into the store; landing 28 lost about 1.9x its written bytes.
+- / free fell about 2.6 MB during my runs, which used only /dev/shm; the cause is not known to me.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

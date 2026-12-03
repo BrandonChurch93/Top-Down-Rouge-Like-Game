@@ -23,7 +23,7 @@ import { args, at, mt, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { distSum } from './lib/dist-sum.mjs';
-import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS } from './lib/walk-list.mjs';
+import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS, NOT_IN_PLAN } from './lib/walk-list.mjs';
 
 export const OUT = 'out/work/walk';
 const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gamePng'];
@@ -43,10 +43,11 @@ export function textAsked(word, names) {
 /**
  * Every still of a walk as one flat list, a line a still: the shape the Phase 2 gate reads (tools/GATE-2.md,
  * WALK: `stills: [{ screen, window, still }]`), with the moment, the text size and the picture's hash beside.
- * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string }[] }[]} results
+ * A still of a moment the plan's lists do not name carries its mark (tools/lib/walk-list.mjs, NOT_IN_PLAN).
+ * @param {{ window: string, stills: { screen: string, moment: string, textPct: number, file: string, sha256: string, mark?: string }[] }[]} results
  */
 export function flatStills(results) {
-  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256 })));
+  return results.flatMap((r) => r.stills.map((s) => ({ screen: s.screen, window: r.window, still: s.file, moment: s.moment, textPct: s.textPct, sha256: s.sha256, ...(s.mark ? { mark: s.mark } : {}) })));
 }
 
 /** The page of every still, by window and screen: plain HTML beside the stills, every picture by a relative path. */
@@ -57,14 +58,14 @@ export function contactSheet(walk) {
     `<h1>The walk, ${esc(walk.made)}, commit ${esc(walk.commit ?? 'not said by git')}${walk.dirty ? ' and changes not committed' : ''}</h1>`];
   for (const w of walk.windows) {
     parts.push(`<h2>${esc(w.window)} (${w.width} x ${w.height}, the ${esc(w.family ?? 'unknown')} layouts): ${w.stills.length} stills${w.failed.length ? `, <span class="bad">${w.failed.length} failed</span>` : ''}</h2>`);
-    for (const s of w.stills) parts.push(`<figure><a href="${esc(s.file)}"><img loading="lazy" src="${esc(s.file)}" alt=""></a><figcaption>${esc(s.screen)} / ${esc(s.moment)}${s.textPct === walk.textPcts[0] && walk.textPcts.length === 1 ? '' : `, text ${s.textPct}`}</figcaption></figure>`);
+    for (const s of w.stills) parts.push(`<figure><a href="${esc(s.file)}"><img loading="lazy" src="${esc(s.file)}" alt=""></a><figcaption>${esc(s.screen)} / ${esc(s.moment)}${s.textPct === walk.textPcts[0] && walk.textPcts.length === 1 ? '' : `, text ${s.textPct}`}${s.mark ? ` (${esc(s.mark)})` : ''}</figcaption></figure>`);
     for (const f of w.failed) parts.push(`<p class="bad">${esc(f.screen)} / ${esc(f.moment)}: ${esc(f.why)}</p>`);
   }
   return parts.join('\n') + '\n';
 }
 
 /** One window walked. Gives its record. */
-async function walkWindow(browser, baseUrl, window, composed, names, textPcts, only, out) {
+async function walkWindow(browser, baseUrl, window, composed, names, textPcts, only, out, notInPlan) {
   const opened = await openGamePage(browser, baseUrl, window, { needs: NEEDS });
   const result = { window: window.name, width: window.width, height: window.height, family: null, stills: [], failed: [], absent: [], empty: [], samePicture: [], outside: opened.outside, faults: opened.faults };
   try {
@@ -72,7 +73,7 @@ async function walkWindow(browser, baseUrl, window, composed, names, textPcts, o
     result.family = layout.family;
     if (layout.widthPx !== window.width || layout.heightPx !== window.height) throw new Error(`The page lays ${layout.widthPx} x ${layout.heightPx}, not the window's ${window.width} x ${window.height}.`);
     if (!names.families.includes(layout.family)) throw new Error(`The page lays the family "${layout.family}", which ${LAYOUTS} has no name for (${names.families.join(', ')}).`);
-    const plan = walkSteps(composed, layout.family, textPcts, only);
+    const plan = walkSteps(composed, layout.family, textPcts, only, notInPlan);
     result.absent = plan.absent;
     result.empty = plan.empty;
     const seen = new Map();
@@ -120,14 +121,14 @@ export async function main(a = args()) {
   }
   const windows = windowsAsked(list(a.window));
   const out = typeof a.out === 'string' ? a.out : OUT;
-  console.log(`walk: ${LAYOUTS} holds ${counts.screens} screens, ${counts.moments} moments, ${counts.files} layout files; the plan names ${plan.planned} screens: ${plan.composed.length} composed, ${plan.waiting.length} waiting${plan.waiting.length ? ` (${plan.waiting.join(', ')})` : ''}${plan.unplanned.length ? `; folders that are no screen of the plan: ${plan.unplanned.join(', ')}` : ''}`);
+  console.log(`walk: ${LAYOUTS} holds ${counts.screens} screens, ${counts.moments} moments, ${counts.files} layout files; the plan names ${plan.planned} screens: ${plan.composed.length} composed, ${plan.waiting.length} waiting${plan.waiting.length ? ` (${plan.waiting.join(', ')})` : ''}${plan.unplanned.length ? `; folders that are no screen of the plan: ${plan.unplanned.join(', ')}` : ''}${plan.unplannedMoments.length ? `; ${plan.unplannedMoments.length} moments ${NOT_IN_PLAN}, each walked and marked: ${plan.unplannedMoments.join(', ')}` : ''}`);
   if (composed.unread.length) console.log(`walk: NOTE  ${composed.unread.length} files of the folders have no layout's name and are not walked: ${composed.unread.slice(0, 6).join(', ')}${composed.unread.length > 6 ? ' ...' : ''}`);
   if (a.list) {
     for (const family of names.families) {
-      const steps = walkSteps(composed, family, textPcts, only);
+      const steps = walkSteps(composed, family, textPcts, only, plan.unplannedMoments);
       console.log(`walk: the ${family} layouts: ${steps.steps.length} stills at text ${textPcts.join(', ')}${steps.absent.length ? `; ${steps.absent.length} moments not composed for it` : ''}${steps.empty.length ? `; folders with no layout: ${steps.empty.join(', ')}` : ''}`);
     }
-    for (const s of composed.screens) if (only === null || only.includes(s.id)) console.log(`walk:   ${s.id}: ${s.moments.map((m) => m.id).join(', ') || 'no layout'}`);
+    for (const s of composed.screens) if (only === null || only.includes(s.id)) console.log(`walk:   ${s.id}: ${s.moments.map((m) => `${m.id}${plan.unplannedMoments.includes(`${s.id}/${m.id}`) ? ` (${NOT_IN_PLAN})` : ''}`).join(', ') || 'no layout'}`);
     return 0;
   }
 
@@ -148,7 +149,7 @@ export async function main(a = args()) {
     for (const window of windows) {
       let result;
       try {
-        result = await walkWindow(launched.browser, site.url, window, composed, names, textPcts, only, out);
+        result = await walkWindow(launched.browser, site.url, window, composed, names, textPcts, only, out, plan.unplannedMoments);
       } catch (e) {
         result = { window: window.name, width: window.width, height: window.height, family: null, stills: [], failed: [{ screen: '(the page)', moment: '', textPct: textPcts[0], why: String(e.message ?? e).split('\n')[0] }], absent: [], empty: [], samePicture: [], outside: [], faults: [] };
       }

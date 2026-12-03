@@ -1,0 +1,39 @@
+// The numbers a named elite holds between its cards: each by the plan's words, none typed, none fallen back to.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readEliteBodies, EliteBodyError } from '../lib/elitebodies.mjs';
+
+const file = 'game-plan/ENEMIES-elites.md';
+const card = (heading, words) => ({ heading, file, fields: { 'Class words': { raw: words, measures: [], settings: [] } } });
+const cards = { cards: [
+  card('2. Keeper (LA1 Named Elite 2)', 'Elite health. Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown.'),
+  card('10. Caller (LA5 Named Elite 2)', 'Holds `RitualBand` 3.00 to 5.00 L; retreats at Slow if rider closes inside 2.00 L.'),
+  card('Lash, Keeper', 'Hit.'),
+] };
+const prov = { cards: [{ line: 64, fields: { 'Class words': 67 } }, { line: 328, fields: { 'Class words': 331 } }, { line: 71, fields: { 'Class words': 72 } }] };
+const HEAD = 'card\tkey\tread\n';
+const where = (rows) => ({ path: 'w.tsv', text: HEAD + rows.join('\n') + '\n' });
+
+test('a named elite is held by the name in its heading, each key by the words of its own section', () => {
+  const r = readEliteBodies(cards, prov, file, where([
+    '2. Keeper (LA1 Named Elite 2)\tbandFrom_L\tClass words~Retreats along `RitualBand`',
+    '2. Keeper (LA1 Named Elite 2)\tbandTo_L\tClass words/Retreats along `RitualBand` [\\d.]+ to ([\\d.]+) L/',
+    '10. Caller (LA5 Named Elite 2)\tbandFrom_L\tClass words~Holds `RitualBand`',
+    '10. Caller (LA5 Named Elite 2)\tretreatInside_L\tClass words~if rider closes inside',
+  ]));
+  const typed = { Keeper: { bandFrom_L: '2.60', bandTo_L: '4.40' }, Caller: { bandFrom_L: '3.00', retreatInside_L: '2.00' } };
+  assert.deepEqual(r.value.order, ['Keeper', 'Caller']);
+  assert.deepEqual(r.value.names, ['bandFrom_L', 'bandTo_L', 'retreatInside_L']);
+  for (const [name, keys] of Object.entries(typed)) for (const [k, v] of Object.entries(keys)) assert.equal(r.value.elites[name].numbers[k], Number(v), `${name} ${k}`);
+  assert.equal(r.value.elites.Keeper.land, 'LA1');
+  assert.equal(r.value.elites.Caller.heading, '10. Caller (LA5 Named Elite 2)');
+  assert.equal(r.provenance.Keeper.line, 64);
+  assert.equal(r.counts.elites, 2);
+  assert.equal(r.counts.numbers, 4);
+});
+
+test('words the section no longer holds stop the read by name; so does a card that is no section of an elite', () => {
+  assert.throws(() => readEliteBodies(cards, prov, file, where(['2. Keeper (LA1 Named Elite 2)\tbandFrom_L\tClass words~Holds `RitualBand`'])), EliteBodyError);
+  assert.throws(() => readEliteBodies(cards, prov, file, where(['Lash, Keeper\tbandFrom_L\tClass words~Hit'])), EliteBodyError);
+  assert.throws(() => readEliteBodies(cards, prov, file, where(['3. Nobody (LA1 Named Elite 2)\tbandFrom_L\tClass words~Holds'])), EliteBodyError);
+});

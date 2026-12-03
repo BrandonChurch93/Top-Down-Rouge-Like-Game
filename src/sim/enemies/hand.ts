@@ -1,0 +1,164 @@
+// What every hand of this folder shares (Phase 2, wave 0): the keys of a body's bag a hand reads and writes,
+// the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
+// card stands here and no number of the game.
+import { atan2, hypot } from '../../core/math';
+import type { Ctx, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
+import type { CardKeys, CardStage } from './frame';
+import { rosterBody } from './bodies';
+import { cardOf } from './reads';
+
+/** The keys of the module's bag a hand uses: the frame's, the cooldowns and the body's side. */
+export type Keys = CardKeys & { cds: number[]; side: number };
+
+export function keysOf(e: Enemy): Keys {
+  return e.ai as unknown as Keys;
+}
+
+/** A hand's own bag under a key of the body's bag, made on the first ask. */
+export function bagOf<T extends JsonObject>(e: Enemy, key: string, make: () => T): T {
+  if (e.ai[key] === undefined) e.ai[key] = make();
+  return e.ai[key] as T;
+}
+
+export function dist(a: Vec, b: Vec): number {
+  return hypot(a.x - b.x, a.y - b.y);
+}
+
+/** The unit bearing from a place to another; the fallback when the two are one place. */
+export function bearing(from: Vec, to: Vec, fallback: Vec): Vec {
+  const d = dist(from, to);
+  return d > 0 ? { x: (to.x - from.x) / d, y: (to.y - from.y) / d } : fallback;
+}
+
+/**
+ * The cards of a body by its form: the regular's for a body of the waves, of an event or of a fight's
+ * helpers, the elite's for an elite form of a regular body; null for a body whose cards are another hand's
+ * (a named elite, a giant, a boss).
+ */
+export function tierOf(e: Enemy): 'regular' | 'elite' | null {
+  if (e.owner !== 'enemies') return null;
+  if (e.form === 'regular' || e.form === 'event' || e.form === 'helper') return 'regular';
+  return e.form === 'elite' ? 'elite' : null;
+}
+
+/** Enter a stage of a card for its seconds. */
+export function enter(state: State, ctx: Ctx, e: Enemy, st: CardStage, seconds: number): void {
+  const k = keysOf(e);
+  k.st = st;
+  k.until = state.clock.tick + ctx.ticks(seconds);
+}
+
+/** True on the tick the stage under way ends. */
+export function over(state: State, e: Enemy): boolean {
+  return state.clock.tick >= keysOf(e).until;
+}
+
+/** Lock the bearing of an attack and turn the body to it. */
+export function lock(e: Enemy, dir: Vec): void {
+  const k = keysOf(e);
+  k.dx = dir.x;
+  k.dy = dir.y;
+  k.fx = dir.x;
+  k.fy = dir.y;
+}
+
+/** Turn a body that moves to face the rider. */
+export function faceRider(state: State, e: Enemy): void {
+  const k = keysOf(e);
+  const to = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+  k.fx = to.x;
+  k.fy = to.y;
+}
+
+/** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */
+export function inProgress(state: State, role: string): number {
+  let n = 0;
+  for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && o.role === role && keysOf(o).st !== 'move') n += 1;
+  return n;
+}
+
+/**
+ * True while a body is linked by a rally, whoever laid it: the War Banner's own record (`ai.rally`) or the
+ * module's (`ai.rallyUntil`, what Host.link writes once the hands are wired). A rally's "unlinked" reads this.
+ */
+export function linked(state: State, o: Enemy): boolean {
+  const link = o.ai['rally'] as { until?: number } | undefined;
+  if (link && typeof link.until === 'number' && state.clock.tick < link.until) return true;
+  const until = o.ai['rallyUntil'];
+  return typeof until === 'number' && state.clock.tick < until;
+}
+
+/** True while the first lesson beat of a role runs (the director keeps its end in its own bag: a stand-in). */
+export function inLesson(state: State): boolean {
+  const lesson = state.director.own['lessonUntil'];
+  return typeof lesson === 'number' && state.clock.tick < lesson;
+}
+
+/**
+ * Spend the hazards of a body that leaves, but for those that are to outlive it (own.stays: a blast laid at
+ * its death, a pool).
+ */
+export function spendOwn(state: State, e: Enemy): void {
+  for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['stays'] !== true) h.phase = 'spent';
+}
+
+/** The other bodies of the enemies' own whose hurt circle lies in or on a disk. */
+export function bodiesIn(state: State, centre: Vec, radius: number, but: number): Enemy[] {
+  return state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.id !== but && dist(o.pos, centre) <= radius + o.hurtRadius);
+}
+
+/** A hazard by its id; undefined when it left the list. */
+export function hazardBy(state: State, id: number): Hazard | undefined {
+  return id < 0 ? undefined : state.hazards.find((h) => h.id === id);
+}
+
+/** Shift a hazard's two ticks by one: a tick the body that made it is held. */
+export function holdHazard(state: State, id: number): void {
+  const h = hazardBy(state, id);
+  if (h && h.phase !== 'spent') {
+    h.liveAt += 1;
+    h.endAt += 1;
+  }
+}
+
+/**
+ * The heading of the card a body plays among a role's: the card that names the body itself (\"LA3 Venom
+ * Toad\") where one does, else the elite's for an elite form, else the regular's. Null when none of the
+ * headings given is the body's.
+ */
+export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, byBody: readonly string[] = []): string | null {
+  const name = rosterBody(ctx.data, e.body).name;
+  const own = byBody.find((h) => h.includes(name));
+  if (own) return cardOf(own).heading;
+  if (e.form === 'regular' || e.form === 'event' || e.form === 'helper') return regular;
+  return e.form === 'elite' ? elite : null;
+}
+
+/** True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. */
+export function shapeTouches(shape: Shape, p: Vec, r: number): boolean {
+  if (shape.kind === 'capsule') {
+    const ax = shape.x1 - shape.x0;
+    const ay = shape.y1 - shape.y0;
+    const len2 = ax * ax + ay * ay;
+    const t = len2 > 0 ? Math.min(Math.max(((p.x - shape.x0) * ax + (p.y - shape.y0) * ay) / len2, 0), 1) : 0;
+    return hypot(p.x - shape.x0 - ax * t, p.y - shape.y0 - ay * t) <= shape.r + r;
+  }
+  const d = hypot(p.x - shape.x, p.y - shape.y);
+  if (shape.kind === 'circle') return d <= shape.r + r;
+  if (d > shape.rOuter + r || d < shape.rInner - r) return false;
+  if (shape.kind === 'ring' || d <= r) return true;
+  const turn = Math.PI + Math.PI;
+  const off = Math.abs(atan2(p.y - shape.y, p.x - shape.x) - shape.dir) % turn;
+  return Math.min(off, turn - off) <= shape.halfAngle;
+}
+
+/**
+ * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
+ * live hazard"): no solid of the field, not on the rider's body, in no live hazard.
+ */
+export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
+  const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
+  if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
+  if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;
+  return !state.hazards.some((h) => h.phase === 'live' && shapeTouches(h.shape, p, r));
+}
