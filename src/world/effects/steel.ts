@@ -48,7 +48,11 @@ export const LOOK = {
   fadeFrom: 0.55,
   /** How far a piece grows over its life: from, to. */
   /** A death's flash is held inside the drawn body (agreed with the bodies' painter, Dec 3: the body falls under it and is seen). */
-  flashGrow: [0.5, 0.7],
+  flashGrow: [0.34, 0.5],
+  /** A death's flash is a spark at the wound, not a blaze over the body: in a crowd five of them fall on one tick (FX4-3_m1). */
+  flashAlpha: 0.85,
+  /** A death's embers are thin: they are laid added, and five deaths' embers lie over one another. */
+  emberAlpha: 0.75,
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
@@ -185,12 +189,12 @@ export function steelDeath(book: FrameBook, settings: () => EffectSettings, unit
       put(sink, book, 'blood-2', item.x, sy, grow, left, rot, (1 - whole) * fade, false);
     } else {
       put(sink, book, 'grit', item.x, sy, grow, left, rot, fade, false);
-      put(sink, book, 'embers', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * brightness, true);
+      put(sink, book, 'embers', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
     }
 
     // 4. the flash of the blow, on top: the heart for the first part of the death, then its embers flying out
     const flash = 1 - clamp01(t / LOOK.flashEnds);
-    put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * brightness, true);
-    put(sink, book, 'spark-3', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * brightness, true);
+    put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
+    put(sink, book, 'spark-3', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
   };
 }

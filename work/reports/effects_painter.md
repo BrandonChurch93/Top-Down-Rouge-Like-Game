@@ -1,5 +1,23 @@
 # effects_painter: report (newest on top)
 
+## FX 2 (the death thinned for a crowd), branch agent/world-effects
+
+Written 4:01 AM MT, Thursday December 3 2026 (started 2:32 AM MT; 89 working minutes). It holds main 1f6cef35 (T23), merged, not rebased. The proof under `assets-src/fx-steel/proof/` is made anew, the same files in place of FX 1's.
+
+- What changed, by code and by script, with no new take (the PICK is in `assets-src/fx-steel/RECIPE.md`):
+  - The dust: `cut.py` softens `dust-1` and `dust-2` (colour and alpha blurred together), so the hard lobes and their dark rim are gone; it is laid at about half its width and 0.55 of its alpha.
+  - The spray and the splinters stay about the body; the splinters are small.
+  - The embers fly out as thin streaks to about a body's height beyond the body and are gone at 0.8 of the death's life.
+  - The flash is a spark at the wound (about a third to a half of what it was across, 0.85 of its light) and is gone at 0.3 of the life, which is 0.09 s of the burst's 0.3 s: before the 0.20 s that /root/bodies_builder asked.
+- The lead's fault 7 (five deaths in one place hide the fall), MEASURED on the sheet `Who draws what` (this branch merged with the bodies' e01561a in a worktree of its own, pushed nowhere): LESSENED, not cured. At 9 ticks after the death the falling bodies show through; at 3 ticks five sparks and five sprays side by side still cover the chests of the five bodies. Approved FX4-3 shows each body whole. What is left to try, in this order: the angle of the blow (R15) so that the spray leaves the body to one side and not over it; the spray laid behind the body's own picture, which is the scene's order of layers and would be an ask; fewer pieces a death where several deaths fall on one tick (the painter reads one item and no other, so this too would be an ask: a count on the item).
+- /root/bodies_builder's three points of 3:54 AM MT (a scratch merge of its 11e18eb3 with FX 1): (1) the hound throws red blood: it bleeds until the burst carries the body's look, which is R16, in SCENE 16, not on main yet; (2) the burst stood about three bodies tall and its flash covered the first key of the fall wholly: in FX 2 the flash is smaller than the body and the dust thin, see above for what is left; (3) FX7-1's struck boars keep their whole body with one spark each and no fountain: the spray now stays about the body and is a few specks at the game's size.
+- I misquoted the kit in FX 1's point 3. `kit/03-METHOD.md` l.132 says "no effect hides a pickup for longer than the effect's own death". The burst lies over the gems for its own 0.3 s and no longer, so that is no fault of the scene's order and I withdraw it.
+- SCENE 16 (6c866943, in trial t24, not on main): R14 `sink.blood` and `sink.brightnessPct` (the number as the data writes it; absent: the data's default); R15 `angle` on a spark's and a burst's item; R16 a burst's `look` is the dead body's data id and its `form` the body's form. This rev reads none of them: main does not carry them, and the trial is not to be merged. They are the next rev's, after the T24 LANDED mail.
+- Still open from FX 1: the stills are the page's own rider on the real rules at seed 20261202, a run for each window (the committed replay is refused until the ride's replay is made anew).
+- P11 so far, in the working tree and not in this rev: the Greatsword's take 1 bent onto the data's arcs as three keys of the sweep (`assets-src/fx-greatsword/`), the painter `src/world/effects/greatsword.ts` with its tests, and a figure sheet on the dev page; it comes as its own rev with its proof beside FX4-1.
+- Takes: fx-steel 2 made, 2 kept (glow 1 of 12, matter 1 of 12); fx-greatsword 1 made (swing 1 of 12). All `gpt_image_2_6_flare`.
+- MEASURED on this rev: in the mail and in the commit after this one.
+
 ## FX 1 (the deaths and the sparks in the real level), branch agent/world-effects
 
 Written 3:34 AM MT, Thursday December 3 2026 (started 2:32 AM MT). The proof is under `assets-src/fx-steel/proof/`; it is made by `src/world/effects/dev/still.mjs` (the stills, the clip's frames) and `assets-src/fx-steel/level_proof.py` (the sheets), nothing by hand.
