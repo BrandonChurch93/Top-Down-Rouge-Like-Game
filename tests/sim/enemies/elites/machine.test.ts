@@ -313,7 +313,8 @@ describe('the elites\' hand', () => {
     // A solid stands half a lane past the first lunge's stop: the rider is still in range, the lane is not clear.
     bed.wall = n('reach_L') + half(n('reach_L'));
     const seen = runOut(bed, at);
-    expect(seen.laid.map((l) => l.form)).toEqual(['rush']);
+    // One lunge and, at the stop of that last completed lunge, its snag (l.111; ./patches.test.ts).
+    expect(seen.laid.map((l) => l.form)).toEqual(['rush', 'patch']);
     expect(bed.e.pos.x).toBeCloseTo(n('reach_L'));
     expect(seen.end - seen.laid[0]!.endAt).toBe(bed.ctx.ticks(n('pivot_s')) + bed.ctx.ticks(n('recovery_s')));
   });
@@ -413,7 +414,7 @@ describe('a group of marks lands once (the rider is the rider\'s own module and 
 
   it('Crossed Hex-Wands: the two shots cross on the rider and deal one Hit between them', () => {
     const { bed, seen } = play('Crossed Hex-Wands, Elder Briar Witch', (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }));
-    expect(seen.laid.length).toBe(bed.cards[0]!.acts[0]!.marks.length);
+    expect(seen.laid.filter((l) => l.form === 'shot').length).toBe(bed.cards[0]!.acts[0]!.marks.length);
     expect(bed.hits.map((h) => h.class)).toEqual(['Hit']);
   });
 

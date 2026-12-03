@@ -179,6 +179,33 @@ describe('the binder of the Outfitter', () => {
     }
   });
 
+  it('the worn look picked, of any tab: the one moment composed with it, and its Equipped pill at the foot with no line and no EQUIP', () => {
+    const isPill = (el: LayoutElement): boolean => el.part?.startsWith('pill') === true;
+    const withPill = MOMENTS.filter((m) => filesOf(m).some((f) => find(f.file.elements, isPill) !== null));
+    expect(withPill).toHaveLength([KEY].length);
+    const [worn] = withPill as [string];
+    for (const family of FAMILIES) expect(filesOf(worn).some((f) => f.family === family), family).toBe(true);
+    for (const tab of LOOK_TABS) {
+      for (const look of looksOf(tab)) {
+        const view: OutfitView = { ...newSaveView(tab), picked: look.id, owned: [look.id], worn: { [tab]: look.id } };
+        expect(formOf(view)).toBe('worn');
+        expect(momentsOf(view)).toEqual([worn]);
+        // A look not worn is never shown on the pill's file.
+        for (const other of [{ ...view, worn: {} }, { ...view, worn: {}, owned: [] }]) if (formOf(other) !== 'worn') expect(momentsOf(other)).not.toContain(worn);
+      }
+      const first = looksOf(tab)[0]!;
+      for (const { name, file } of filesOf(worn)) {
+        const out = shown(file, { ...newSaveView(tab), picked: first.id, owned: [first.id], worn: { [tab]: first.id } });
+        expect(live(out).filter(isPill).map((el) => el.text_key), name).toEqual(live(file.elements).filter(isPill).map((el) => el.text_key));
+        expect(live(out).filter(isPill), name).toHaveLength([first].length);
+        expect(footOn(out), name).toEqual([]);
+        expect(equipOn(out), name).toBeUndefined();
+        expect(tabOn(out), name).toBe(tab);
+        expect(named(out, 'look name')!.name_id, name).toBe(first.id);
+      }
+    }
+  });
+
   it('one look a tab is worn: equipping another moves EQUIPPED, and a look worn but not owned falls back to the start\'s', () => {
     for (const tab of LOOK_TABS) {
       const [start, other] = [looksOf(tab).find((i) => i.lock.kind === 'start')!, looksOf(tab).find((i) => i.lock.kind === 'none')!];

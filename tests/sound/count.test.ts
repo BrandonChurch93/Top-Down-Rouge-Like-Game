@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
-  CUES_OF_TODAY, CUE_IDS, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
+  ANY, CUES_OF_TODAY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRIGGERS, TRIGGER_NAMES, cueCounts, cuesFrom, cuesOf, cuesOfSignals, cuesWaiting, ends, isLoop, newMemory, pairing, reachOf, signalsOf, signalsOfStart, sourceOf, sourcesOf,
 } from '../../src/sound/index';
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
@@ -149,6 +149,15 @@ describe('whole runs of the first level', () => {
       expect(counter.counts()).toEqual(counts);
       console.log(`SOUND ride ${r.name}, seed ${r.seed}: ${events.length} events, ${fired.length} cues of ${CUES_OF_TODAY.length} fired; `
         + `${begun.size} loops started and ended, none left sounding: ${[...begun].sort().map((cue) => `${cue} ${counter.ended()[cue]}`).join(', ')}`);
+      // The attacks the rules sent: each beat's body and attack are a body and an attack some line of the pairing
+      // names (at any beat: a beat no row sounds at, a recovery, is no fault). A name the owner sends another way
+      // than the plan's card writes it would be a cue that never sounds.
+      const known = new Set(CUE_IDS.flatMap((cue) => pairing[cue]!.filter((pair) => pair.trigger === 'attackBeat').map((pair) => pair.key.split(KEY_JOIN).slice(0, 2).join(KEY_JOIN))));
+      const sent = new Set(events.flatMap((event) => (event.type === 'attackBeat' ? [[event.body, event.attack].join(KEY_JOIN)] : [])));
+      const unknown = [...sent].filter((word) => !known.has(word) && !known.has([ANY, word.split(KEY_JOIN)[1]].join(KEY_JOIN)));
+      console.log(`SOUND ride ${r.name}: ${events.filter((event) => event.type === 'attackBeat').length} beats of attacks sent, of ${sent.size} attacks `
+        + `(${[...sent].sort().join(', ')}); ${unknown.length} the pairing does not name`);
+      expect(unknown).toEqual([]);
     }, RIDE_MS);
   }
 });

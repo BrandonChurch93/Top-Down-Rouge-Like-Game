@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "bccd951fabadc9d363ca26318051e1051352d8fa",
-  "head": "bccd951fabadc9d363ca26318051e1051352d8fa",
+  "tree": "4fe420624d4e9e8d23f48278c1508a644b21b84f",
+  "head": "4fe420624d4e9e8d23f48278c1508a644b21b84f",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -28,8 +28,8 @@
     "ground": "LA1"
   },
   "counts": {
-    "parts": 228,
-    "pool": 229,
+    "parts": 174,
+    "pool": 233,
     "dynamicShapes": 0,
     "pictures": 173,
     "standIns": 16,
@@ -67,8 +67,8 @@
     "y": 5.90445011227913,
     "size": 0.2,
     "facing": 1,
-    "px": 925.5993518114767,
-    "py": 468.41303276077406,
+    "px": 925.6258124307901,
+    "py": 467.94436476065334,
     "rPx": 16,
     "share": 0.6309523809523809,
     "frames": [
@@ -84,12 +84,12 @@
     "stateSince": null,
     "until": null,
     "card": null,
-    "x": 6.737261627477054,
-    "y": 10.667865797089318,
+    "x": 6.737028448255871,
+    "y": 10.667934351842263,
     "size": 0.2,
     "facing": -1,
-    "px": 1063.531553548646,
-    "py": 849.4862875455891,
+    "px": 1063.5393598302649,
+    "py": 849.0231039257039,
     "rPx": 16,
     "share": null,
     "frames": [
@@ -99,8 +99,8 @@
     ]
   },
   "file": "pipeline/art/proof/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 156 - 1920x1080.png",
-  "bytes": 5132654,
-  "sha256": "5bd90ec6ce21a412e203b4ab7f311720e904d868e7a9523339e8f2e392ecfab8",
+  "bytes": 5131628,
+  "sha256": "1bcdeb5cb264ac0e4df80eed90c63b28a9ead53945f4571c4bd796f5f66ab0e4",
   "outside": 0,
   "errors": []
 }

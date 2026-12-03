@@ -43,6 +43,9 @@ const START = MOUNTS.find((m) => m.land === null)!;
 const HELD = MOUNTS.filter((m) => m.land !== null);
 const filled = (row: LayoutElement): number => pipsOf(row).filter((p) => p.state?.includes('filled') === true).length;
 const isCloth = (el: LayoutElement): boolean => el.name_id !== undefined && ITEMS.some((i) => i.id === el.name_id);
+const isStepper = (el: LayoutElement): boolean => el.role === 'stepper';
+/** The horse cloths sold with no lock: what an account may have bought. */
+const BOUGHT = ITEMS.filter((i) => i.tab === ITEMS.find((c) => c.id.startsWith('horse_cloth'))!.tab && i.lock.kind === 'none').map((i) => i.id);
 const boxes = (elements: LayoutElement[]): unknown => [...each(elements)].map((el) => el.box);
 const shown = (elements: LayoutElement[], view: StableView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
 const won = (mounts: readonly Mount[]): Record<number, number> => Object.fromEntries(mounts.filter((m) => m.land !== null).map((m) => [m.land!.number, m.land!.levels.length]));
@@ -63,6 +66,8 @@ function viewOn(elements: LayoutElement[]): StableView {
     mount: idOn(tickedOn(tiles, named(elements, 'worn tick badge'))!)!,
     picked: idOn(tiles.find(isPicked)!)!,
     cloth: find(elements, isCloth)!.name_id!,
+    // A file whose cloth row is a stepper is composed for an account with more cloths than the one of the start.
+    ...(find(elements, isStepper) === null ? {} : { looks: BOUGHT }),
     preview,
     legend: find(elements, (el) => el.text_key?.startsWith(TRIGGER) === true)!.text_key!.slice(TRIGGER.length),
   };
@@ -163,7 +168,7 @@ describe('the binder of the Stable', () => {
           expect(find(out, (el) => el.text_key?.startsWith(TRIGGER) === true)!.text_key).toBe(`${TRIGGER}${line}`);
           const art = stage > NONE ? namedStage(view, line)! : pickedOf(view)!.id;
           expect(find(out, (el) => el.name === `mount art ${art}`)!.picture, name).toContain(`/${art}`);
-          if (formOf(view) === 'equipped') expect(momentOf(view)).toBe(stage > NONE ? 'mutation_preview' : 'stall_save_a');
+          if (formOf(view) === 'equipped') expect(momentOf(view)).toBe(stage > NONE ? 'mutation_preview' : find(file.elements, isStepper) === null ? 'stall_save_a' : 'horse_cloth_stepper');
         }
       }
       // A stage past the last is the last; one below none is none; a line the plan does not name tells no legend of its own.
@@ -315,20 +320,51 @@ describe('the road of the Stable', () => {
     expect(road.press({ ...newSaveView(), picked: held.id }, EQUIP)).toBeNull();
     expect(road.press(newSaveView(), EQUIP)).toBeNull();
   });
-  it('an arrow of the horse cloth asks the account to wear the cloth before or after, among those it may wear and round their ends; one cloth alone stays', () => {
+  it('an arrow of the horse cloth asks the account to wear the cloth before or after, among those it may wear, and stops at their ends; one cloth alone stays', () => {
     const alone = newSaveView();
     expect(road.clothsOf(alone)).toEqual([clothOf(alone)]);
     for (const arrow of [LESS, MORE]) expect(road.press(alone, arrow)).toEqual({ kind: 'stay', view: alone });
-    const bought = CLOTHS.filter((c) => c.lock.kind === 'none').map((c) => c.id);
-    const view: StableView = { ...newSaveView(), looks: bought };
+    const view: StableView = { ...newSaveView(), looks: BOUGHT };
     const may = road.clothsOf(view);
-    expect(may).toEqual(CLOTHS.filter((c) => c.lock.kind === 'start' || bought.includes(c.id)).map((c) => c.id));
+    expect(may).toEqual(CLOTHS.filter((c) => c.lock.kind === 'start' || BOUGHT.includes(c.id)).map((c) => c.id));
     expect(may.length).toBeGreaterThan([alone].length);
     may.forEach((cloth, at) => {
       const worn = { ...view, cloth };
-      expect(road.press(worn, MORE)).toEqual({ kind: 'deed', view: worn, deed: { type: DEED.equipLook, kind: KIND, look: may[(at + [cloth].length) % may.length]! }, then: 'stay' });
-      expect(road.press(worn, LESS)).toEqual({ kind: 'deed', view: worn, deed: { type: DEED.equipLook, kind: KIND, look: may.at(at - [cloth].length)! }, then: 'stay' });
+      const [before, after] = [may[at - [cloth].length], may[at + [cloth].length]];
+      const asks = (look: string | undefined): unknown => (look === undefined ? { kind: 'stay', view: worn } : { kind: 'deed', view: worn, deed: { type: DEED.equipLook, kind: KIND, look }, then: 'stay' });
+      expect(road.press(worn, MORE)).toEqual(asks(after));
+      expect(road.press(worn, LESS)).toEqual(asks(before));
     });
+    expect(road.press({ ...view, cloth: may[NONE]! }, LESS)?.kind).toBe('stay');
+    expect(road.press({ ...view, cloth: may.at(-[view].length)! }, MORE)?.kind).toBe('stay');
+  });
+  it('the cloth row is a stepper where the view may wear more than one cloth and rides its mount with no line previewed; the stepper is spent at an end', () => {
+    const STEPPER = 'horse_cloth_stepper';
+    const view: StableView = { ...newSaveView(), looks: BOUGHT };
+    const may = road.clothsOf(view);
+    expect(momentOf(newSaveView())).not.toBe(STEPPER);
+    expect(momentOf(view)).toBe(STEPPER);
+    // No composed file holds the stepper beside a line previewed or another mount in the stall.
+    expect(momentOf({ ...view, preview: { [lineNames[NONE]!]: [view].length } })).toBe('mutation_preview');
+    expect(momentOf({ ...view, picked: HELD[NONE]!.id })).toBe('locked_mount');
+    expect(momentOf({ ...view, picked: HELD[NONE]!.id, owned: [HELD[NONE]!.id] })).toBe('earned_mount');
+    const files = FILES.filter((f) => f.moment === STEPPER);
+    for (const family of FAMILIES) expect(files.some((f) => f.family === family), family).toBe(true);
+    for (const { name, file } of files) {
+      may.forEach((cloth, at) => {
+        const worn = { ...view, cloth };
+        const stepper = find(shown(file.elements, worn), isStepper)!;
+        expect(stepper.name_id, name).toBe(cloth);
+        expect(stepper.at_start === true, name).toBe(at === NONE);
+        expect(stepper.at_end === true, name).toBe(at === may.length - [cloth].length);
+        // The arrow of an end takes no press: the controls drawn live are those press answers with a cloth.
+        const live = pressable(file, shown(file.elements, worn)).filter((id) => id === LESS || id === MORE);
+        expect(live, name).toEqual([LESS, MORE].filter((arrow) => road.press(worn, arrow)?.kind === 'deed'));
+      });
+      const one = find(shown(file.elements, newSaveView()), isStepper)!;
+      expect([one.at_start, one.at_end], name).toEqual([true, true]);
+    }
+    for (const { name, file } of FILES.filter((f) => f.moment !== STEPPER)) expect(find(file.elements, isStepper), name).toBeNull();
   });
   it('the view of an account: its wallet, its clears, its mounts, the mount of its loadout, its cloth; the stall, the preview and the legend kept', () => {
     const empty = emptyKept();

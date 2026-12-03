@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, enemyCards, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, DamageClass, EnemyForm, SolidClass, WeaponShape } from '../../sim/contract/index';
@@ -191,10 +191,15 @@ export function bodyKey(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 }
 
+/** The head of the name of a land's group of the bestiary, before the land's code ("Bestiary / LA1: Borderland Keep"). */
+const BESTIARY = 'Bestiary / ';
+/** How the name of a land's group begins: the bestiary's other groups (its attacks) hold no bodies. */
+const BESTIARY_OF_A_LAND = `${BESTIARY}LA`;
+
 function buildBodyLooks(): Map<string, BodyLook> {
   const looks = new Map<string, BodyLook>();
   for (const [groupName, group] of Object.entries(catalogue)) {
-    if (!groupName.startsWith('Bestiary / LA')) continue;
+    if (!groupName.startsWith(BESTIARY_OF_A_LAND)) continue;
     for (const id of group.order) {
       const row = group.items[id]!;
       const kindAndRole = row['Kind and role']?.raw ?? '';
@@ -223,6 +228,54 @@ const bodyLookAsWritten = new Map<string, BodyLook>();
 export function bodyIds(): string[] {
   bodyLooks ??= buildBodyLooks();
   return [...new Set([...bodyLooks.values()].map((l) => l.id))];
+}
+
+/**
+ * The forms a body of the bestiary can be listed in, by the kind word of its row (the column "Kind and role",
+ * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon).
+ * PICK (GAME-PLAN-catalogue.md l.218; src/sim/contract/types.ts l.454, "a lord is form 'boss'"): the data has
+ * no table of the forms a body can be listed in, so the kind word is read the widest way the rules allow: a
+ * Regular as itself, as an elite, as a boss's helper and as an event's body; a Named elite, a Giant, a Boss
+ * and a Lord each in the one form of that name. Too wide keeps a stand-in on the list a little longer; too
+ * narrow would take one off that can still show. To undo: the rows below, or a table of the data in their place.
+ */
+const FORMS_OF_KIND: Readonly<Record<string, readonly EnemyForm[]>> = {
+  'Regular': ['regular', 'elite', 'helper', 'event'],
+  'Named elite': ['namedElite'],
+  'Giant': ['giant'],
+  'Boss': ['boss'],
+  'Lord': ['boss'],
+};
+
+export interface LandBody {
+  /** The body's id of the data. */
+  id: string;
+  /** The code of its land ("LA1"), as its group of the bestiary names it. */
+  land: string;
+  /** The forms it can be listed in (FORMS_OF_KIND). */
+  forms: readonly EnemyForm[];
+}
+
+let landBodyRows: LandBody[] | null = null;
+
+/** The bodies of a land's bestiary, each with the forms it can show; with no land, those of every land. */
+export function landBodies(land?: string): readonly LandBody[] {
+  if (!landBodyRows) {
+    const rows: LandBody[] = [];
+    for (const [groupName, group] of Object.entries(catalogue)) {
+      if (!groupName.startsWith(BESTIARY_OF_A_LAND)) continue;
+      const code = groupName.slice(BESTIARY.length).split(':')[0]!.trim();
+      for (const id of group.order) {
+        const kindAndRole = group.items[id]!['Kind and role']?.raw ?? '';
+        const word = kindAndRole.split(':')[0]!.trim();
+        const forms = FORMS_OF_KIND[word];
+        if (!forms) throw new Error(`The scene has no forms for the kind "${word}" of the body ${id} (${groupName}): its rows are ${Object.keys(FORMS_OF_KIND).join(', ')}`);
+        rows.push({ id, land: code, forms });
+      }
+    }
+    landBodyRows = rows;
+  }
+  return land === undefined ? landBodyRows : landBodyRows.filter((b) => b.land === land);
 }
 
 /** The look of a body of the data. Throws by name on a body the bestiary does not hold. */
@@ -515,6 +568,43 @@ export type RingLook = (typeof RING_LOOKS)[number];
  * R36): an item of its own, so that a painter can take it. Its forms are the elites' (ELITE_FORMS).
  */
 export const RING_GOING = 'going';
+
+/**
+ * The looks, on the kind `shape`, of the knight's weapons' shapes that lie on the ground: a trail, a smoke.
+ * The model lists them under the bodies; every other shape over them (kit/REQUESTS.md R60; the lead's
+ * ruling of Dec 3, 2026, 9:02 AM MT: "a shape that lies on the ground (looks mutation_fire and censer) is
+ * listed UNDER the bodies"). Each is the id the rules give the shape (WeaponShape.weapon): a weapon's id of
+ * the data, a mutation line's id (tests/scenes/level/weapon-shapes.test.ts holds both to the rules' own).
+ */
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer'];
+
+/** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
+const MUTATION_HEAD = 'mutation_';
+
+/**
+ * Every look and form a weapon's shape can be listed with (WeaponShape.weapon and .form): each weapon of the
+ * data plain and evolved, each fusion, each mutation line (the rules list a line's shape as `base`).
+ * PICK (src/sim/contract/types.ts l.371, "weapon: DataId"; the data names no list of the weapons that lay a
+ * shape): every weapon, fusion and line is taken to lay one. One that lays none keeps the stand-in on the
+ * list until a painter is named for it; to undo, the three lists below.
+ */
+export function shapeCases(): [string, string][] {
+  const out: [string, string][] = [];
+  for (const id of Object.keys(weapons)) out.push([id, 'base'], [id, 'evolved']);
+  for (const id of Object.keys(fusions)) out.push([id, 'fusion']);
+  for (const line of dataTableIds('mutations')) out.push([`${MUTATION_HEAD}${line}`, 'base']);
+  return out;
+}
+
+/** The looks of a weapon's hit line (the kind `trace`): the number of its slot, as the model writes it. */
+export function traceLooks(): string[] {
+  return Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot));
+}
+
+/** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
+export function isGroundShape(look: string): boolean {
+  return GROUND_SHAPE_LOOKS.includes(look);
+}
 
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
