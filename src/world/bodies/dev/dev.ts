@@ -74,10 +74,10 @@ const BODIES = PAINTED.map(pageBody);
 const bodyOf = (id: string) => { const b = BODIES.find((x) => x.part === id) ?? BODIES.find((x) => x.id === id); if (!b) throw new Error(`"${id}" is no painted body: ${BODIES.map((x) => x.id).join(', ')}`); return b; };
 const asked = new Map<string, number>();
 /** What the painters were handed in one picture, in the order the scene handed it. */
-let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean }[] = [];
+let handed: { id: number; x: number; y: number; facing: 1 | -1; form: string; dead: boolean; look: string; deadAt: number | undefined }[] = [];
 const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   asked.set(key, (asked.get(key) ?? 0) + 1);
-  handed.push({ id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined });
+  handed.push({ id: it.id, x: it.x, y: it.y, facing: it.facing, form: it.form, dead: it.deadAt !== undefined, look: it.look, deadAt: it.deadAt });
   p(it, s);
 };
 
@@ -190,6 +190,42 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
   return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, heading, elitesInView, pxPerL: Math.max(width / v.w, height / v.h) };
 }
 
+/**
+ * Ride on, a tick at a time, from where the run stands, until a painted body lies dying well inside the view,
+ * `share` of its death clip gone (the middle key at 0.5); at most `seconds` more of the rules' clock. The
+ * painter must be on. Every death found on the way is counted. What was found, or null.
+ */
+function rideToDeath(seconds: number, share: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; into: number; of: number; x: number; y: number; pxPerL: number; dyingInView: number; livingNear: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    if (sim.state.run.overlay !== null) continue;
+    show(0);
+    const st = sim.state, v = st.view, now = st.clock.tick;
+    const dying = handed.filter((h) => h.deadAt !== undefined && Math.abs(h.x - v.x) < v.w * 0.35 && Math.abs(h.y - v.y) < v.h * 0.35);
+    for (const h of dying) {
+      const b = BODIES.find((x) => x.id === h.look && x.forms.includes(h.form));
+      if (!b || (part !== undefined && b.part !== part)) continue;
+      const of = b.body.clips.death.ticks, into = now - h.deadAt!;
+      if (into < of * share || into > of * share + 1) continue;
+      const livingNear = handed.filter((o) => !o.dead && Math.hypot(o.x - h.x, o.y - h.y) < 1).length;
+      return { tick: now, clockS: now / hz, id: h.id, look: h.look, form: h.form, part: b.part, into, of, x: h.x - v.x, y: h.y - v.y, pxPerL: Math.max(width / v.w, height / v.h), dyingInView: dying.length, livingNear };
+    }
+  }
+  return null;
+}
+
+/** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
+function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean } | null {
+  const h = handed.find((it) => it.id === id);
+  if (!h) return null;
+  const v = need().state.view, k = Math.max(width / v.w, height / v.h);
+  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, dead: h.dead };
+}
+
 /** One picture on the canvas; what the scene's view counted for it. */
 function show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
   handed = [];
@@ -273,7 +309,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 }
 
 const bodiesDev = {
-  load, paint, laid, strip, startRun, rideTo, show, png,
+  load, paint, laid, strip, startRun, rideTo, rideToDeath, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
