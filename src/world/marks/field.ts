@@ -141,8 +141,19 @@ export function paintHealth(sink: WorldSink, x: number, y: number, radius: numbe
 }
 
 /**
- * The health mark as a painter, for the row the scene is asked for (work/reports/marks_painter.md,
- * Requests): an item of its own with the bar's middle at `x`, `y` (the lift over a painted body is the
+ * How far over the bar's middle the top of the painted health mark stands, for a body of the radius
+ * `radius` (in L): the track's share over its anchor, at `scaleFor(the part, the radius)`. 0 where the pack
+ * held has no such picture. For the scene's sum of a number's `size2` over a painted health mark
+ * (kit/REQUESTS.md R39): the bar's lift and this.
+ */
+export function healthTopL(radius: number): number {
+  const track = frameInfo(HEALTH_FRAMES.track);
+  if (!track || !(radius > 0)) return 0;
+  return (track.hL * track.ay * radius) / fieldNumbers().unitL;
+}
+
+/**
+ * The health mark as a painter, for the row the scene is asked for (kit/REQUESTS.md R38): an item of its own with the bar's middle at `x`, `y` (the lift over a painted body is the
  * scene's: kit/REQUESTS.md R12), the body's radius as `size` and the share of health left as `value`.
  * Not registered: the contract has no such kind yet, and until it has the scene lays its stand-in bar.
  */

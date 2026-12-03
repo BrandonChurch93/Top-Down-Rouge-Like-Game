@@ -13,7 +13,7 @@ import { arena, hazard, ring, warning } from './paint';
 export { paintDanger, cardOf, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
-export { fieldPictures, health, number, paintHealth } from './field';
+export { fieldPictures, health, healthTopL, number, paintHealth } from './field';
 
 type Register = (kind: WorldKind, look: string, form: string, painter: WorldPainter) => void;
 

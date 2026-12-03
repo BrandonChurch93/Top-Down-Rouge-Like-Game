@@ -1,7 +1,83 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+
+## MARKS 4 (Dec 3, 2026, 5:10 to 5:26 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
+
+- MEASURED on 1cbd5b9e (main 4d7e88cd merged), the one whole run: `npm test` exit 0: plan-values --check
+  passed, tsc --noEmit clean, vitest 349 files, 349 passed, 0 failed, 0 skipped; 4,856 tests, 4,751
+  passed, 94 skipped, 11 todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 18,557,122 bytes.
+  The marks' own: `npx vitest run tests/world/marks tests/doorways/rights.test.ts` 4 files, 115 passed,
+  3 skipped (the 3 read Q8's ui-kit files, not on main: R40). The commit after 1cbd5b9e holds only this
+  report.
+- THE PROOF FOLDER IS `assets-src/marks/proof/` (the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does
+  not live under src/; Q1's mail of 5:08 AM MT: tests/doorways/rights.test.ts was red on main 4d7e88cd by
+  my pictures under `src/world/marks/proof/`, "a picture that ships with no pack.json that names it").
+  MARKS PROOFS 05460e32 (branch `agent/world-marks-proofs`, parent 9417f6d8, the last commit of mine that
+  WORLD 3 e5031175 holds: MEASURED an ancestor): the move of the 21 files then there and this report's
+  path, nothing else. MEASURED in a scratch never pushed (05460e32 + e5031175 + main 4d7e88cd, the last
+  for the test itself, which e5031175 does not hold): `npx vitest run tests/doorways/rights.test.ts
+  tests/world/marks` 2 files, 103 passed, 0 failed.
+- Merged into this branch (6964575a): all 24 proof files of the tip (23 PNG, 1 mp4; each blob the same
+  as before the move, checked by its hash) stand under `assets-src/marks/proof/`; none under src/.
+- Main 4d7e88cd (T26) merged (71c528b8). The data set is another (DV16): my ride
+  `la1-1-none-seed-0-on-1f6cef3.json` is refused on it, so every still of the proof is of main 1f6cef35
+  and is made again when the riders' ride on the new data is committed (STATED by the lead, 4:49 AM MT).
+- THE CONTRAST SCREEN'S LIST (R37; the tools agent's mail of 4:45 AM MT): `src/world/marks/dev/screens.json`,
+  `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
+  half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
+  same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
+  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
+  of the repo, a land once, the two of a pair of one size, none under src/ or public/.
+  MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two
+  files laid into tools/ for the run and taken out again; not on main yet):
+  `PASS LA1: outer edge #240812; dark edge 5658 px, pale edge 2829 px; 10th percentile 4.25:1 in colour,
+  4.24:1 in grey (at least 3); 99.9% of the dark edge has its pale edge within 12 px (at least 95%)`;
+  `PASS LA8: dark edge 8632 px, pale edge 2913 px; 6.27:1 in colour, 6.25:1 in grey; 100.0% within 12 px`;
+  `PASS 2 pairs, 2 measured, 2 passed; of the plan's lands not in the list: LA2; 0 faults`.
+  The same figures as my `dev/screen.py` (4.25/4.24, 6.27/6.25). LA2 has no painted floor in the game.
+- `npm run marks` on this tree (it reads where each picture comes from, not a mark against its floor:
+  that is `mark-floor`): `PASS 35 pictures read of this tree (28 named by a row of ASSETS.md, 7 with no
+  row); 35 with a block, 0 with none, 0 not read; 3 files under public/assets/, 3 traced; 0 faults`.
+- The scene's mail of 4:53 AM MT (agent/scene-18 aef850f9, not on main): the kind `health` (R38) is laid
+  by the scene for ANY look and form; R39 is measured by the scene in a sink off my painter, `healthTopL`
+  is not imported; R27's entry mark is the kind `warning`, look `entry`; R29 gives `liveAt` and `endAt`;
+  R28 lists the marks latest strike first; R30 gives `sink.highlightAttacks` and `sink.markPalette`.
+  NOT DONE until SCENE 18 is on main: the `health` painter's registration, the entry mark by its look,
+  the release flash and the lane cleared behind by `liveAt`/`endAt`, the two settings. My `health`
+  painter lays nothing turned (rot 0: track, fill, rim).
+
+## After MARKS 3 (Dec 3, 2026, 4:34 to 4:42 AM MT; on the branch, mailed with the next rev)
+
+- The lead's mail of 4:31 AM MT: QUESTION 1 (the health row) and QUESTION 2 (a digit 0.69 em tall) stand
+  as picked; my 14 requests are R27 to R40 of kit/REQUESTS.md (12 is R38, 13 is R39, 14 is R40).
+- For R39 (a number clear of the painted health mark): `healthTopL(radius)` in `field.ts`, exported by
+  `src/world/marks/index.ts`: how far over the bar's middle the painted track's top stands for a body of
+  that radius, in L; 0 where the pack held has no such picture. The scene's `size2` of a number over a
+  painted health mark is then the bar's lift and this. Mailed to the scene agent in one line.
+- MEASURED: `npx vitest run tests/world/marks/field.test.ts`: 11 passed, 0 failed, 3 skipped (the same three
+  that read Q8's files); `tsc --noEmit` clean. The whole `npm test` is not run again for it: it runs with
+  the next rev.
+- To the tools agent (R37): the method of `dev/screen.py`, in one mail.
+- THE ROUND FRONTS' BRIGHTENING IS MEASURED (it was a pick of MARKS, "not measured off FX6-7 and FX6-9"):
+  `dev/measure-round.py <moment 2> <moment 3>` (4:37 AM MT). Its lines:
+  - FX6-7 (the Disk): the head's ring 514 x 257 px, 0.72 of the outer edge's half width; 242 of 360 rays
+    kept; `Bright interior motion` over the fill of moment 3 (#D15859), by the distance behind the head as
+    a share of the head's radius: -0.06 at 0.30, -0.05 at 0.22, -0.05 at 0.14, -0.02 at 0.10, +0.00 at 0.08,
+    +0.08 at 0.06, +0.23 at 0.04, +0.34 at 0.03, +0.46 at 0.02.
+  - FX6-9 (the shockwave): the head's ring 889 x 448 px, 0.75 of the outer edge's half width; 119 of 360
+    rays kept; +0.03 from 0.30 to 0.08, +0.05 at 0.06, +0.10 at 0.04, +0.15 at 0.03, +0.29 at 0.02.
+  So a round front brightens over about 0.06 to 0.08 of its head's radius, where the lane does over 0.22
+  of its length. In `numbers.ts`: `GLOW_ROUND_SHARE = 0.07` (PICK 11 changed: the middle of the two measured
+  reaches, kit/00-README.md l.46), rising to the lane's 0.5 at the head (the Disk's measure; the
+  shockwave's is weaker: a fault a fresh eye may see on a shockwave). Before it was the lane's 0.22.
+- Made again with it (4:40 AM MT; 13 stills, each state hash equal to headless): the pairs of the circle,
+  the sector, the ring and the stand-in ground; the stills of steps 14655 and 21664. The screen again on
+  the three round shapes: PASS, 4.19:1 / 4.18:1 (39155), 4.23:1 / 4.24:1 (39356), 4.14:1 / 4.12:1 (14655):
+  the same as before, as the edge did not change.
+- MEASURED after it: `npx vitest run tests/world/marks`: 2 files, 109 passed, 0 failed, 3 skipped; tsc clean.
 
 ## MARKS 3 (Dec 3, 2026, about 4:30 AM MT; holds main 1f6cef35; the code and the proof are rev de0ef4ad, the commit after it adds this report)
 
@@ -67,7 +143,7 @@ numbers and an enemy's health mark are painted with Q8's pieces (the lead's mail
   references/approved/ under a name I found (Q8 measured its pieces on UI2-1); the field pair below is
   stand-in beside painted, not painted beside approved.
 
-### Proof (`src/world/marks/proof/`; all of my own ride on 1f6cef3, rider none, seed 0)
+### Proof (`assets-src/marks/proof/`, moved from `src/world/marks/proof/` by the lead's ruling of Dec 3, 2026, 5:10 AM MT; all of my own ride on 1f6cef3, rider none, seed 0)
 
 - New: `… pair Breaker Charge lane dark rim in use above and approved crimson edge under beside FX6-3
   moment 2 on the painted floor - 1332x2388.png` and `… on the land 8 floor dark rim in use above and
@@ -217,7 +293,7 @@ wins", kit/00-README.md l.46).
   The boss's ring: warning 18219, locked 18399, gone 20352; warning 38637, locked 38817, dead 40994.
 - The moments of a pair are the approved ones': the share 0, 0.5 and 0.9 of the tell (mark_paint.py STEPS).
 
-### Proof (`src/world/marks/proof/`; all of my own ride, as said above)
+### Proof (`assets-src/marks/proof/`, moved there from `src/world/marks/proof/` by the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does not live under src/; all of my own ride, as said above)
 
 - `Dusk Knight - Marks boss ring faint in the warning left and locked right LA1.1 steps 18300 and 18450 - 1832x900.png`
 - `Dusk Knight - Marks clip LA1.1 Breaker Charge tell from its start to its strike 5 seconds - 1920x1080.mp4`
