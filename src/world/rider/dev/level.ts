@@ -44,6 +44,13 @@ let door: WorldDoor | null = null;
 let stop: { at: number; again: number; last: InputEvent | null } | null = null;
 /** What happened to the rider on the way: the ticks of his hits and of his turns, for the proof's choice of a clip. */
 const seen = { hits: [] as number[], turns: [] as number[], halts: [] as number[], starts: [] as number[] };
+/**
+ * ?reduce=on: Reduce Motion as the app sets it on both sides (src/contracts/level-scene.ts, setReduceMotion): the
+ * scene is told, and the rules are given the option with the inputs of the first step. The ride is then MY OWN
+ * RIDE, the replay's inputs with that option before them, and not the recorded one.
+ */
+const reduce = new URLSearchParams(window.location.search).get('reduce') === 'on';
+scene.setReduceMotion(reduce);
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
@@ -77,6 +84,7 @@ const riderLevel = {
     seen.halts.length = 0;
     seen.starts.length = 0;
     scene.reset();
+    scene.setReduceMotion(reduce);
     return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
@@ -85,7 +93,8 @@ const riderLevel = {
     while (played < Math.min(to, steps) && sim.state.run.end === null) {
       const facing = sim.state.rider.facing;
       const stood = Math.hypot(sim.state.rider.vel.x, sim.state.rider.vel.y) === 0;
-      const whole = inputs.get(played) ?? [];
+      const asIs = inputs.get(played) ?? [];
+      const whole = reduce && played === 0 ? [{ type: 'options', reduceMotion: true } as InputEvent, ...asIs] : asIs;
       const given = stop === null || played < stop.at ? whole : [
         ...whole.filter((i) => i.type !== 'steer'),
         ...(played === stop.at ? [{ type: 'steer', x: 0, y: 0 } as InputEvent] : played === stop.again && stop.last ? [stop.last] : []),
