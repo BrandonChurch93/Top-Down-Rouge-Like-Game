@@ -3,7 +3,7 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
-## LORDS 5 TO 8 rev 11, Dec 3, 2026, 12:36 PM MT: 26 comment lines that cited a wrong plan line set right (comments alone)
+## LORDS 5 TO 8 rev 11, Dec 3, 2026, 12:34 PM MT: 26 comment lines that cited a wrong plan line set right (comments alone)
 
 On rev 10 (6c0fc5f2) and a merge of origin/main d6a3d888 (merge 8f7432e7). `src/data/MANIFEST.json` not
 moved by me. The first lords' agent's files untouched. The lead's YES: its mail of 12:32 PM MT ("comments
