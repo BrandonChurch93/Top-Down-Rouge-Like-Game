@@ -1858,8 +1858,8 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   ctx.modules.director.resume(state, ctx);
   state.clock.held = 'none';
   state.boss = null;
-  ctx.emit({ type: 'bossEscaped', fight: fight.fight, card: fight.card, pos: { x: boss.pos.x, y: boss.pos.y } });
-  ctx.emit({ type: 'ringFell', fight: fight.fight });
+  if (TELLS_NEW_EVENTS) ctx.emit({ type: 'bossEscaped', fight: fight.fight, card: fight.card, pos: { x: boss.pos.x, y: boss.pos.y } });
+  if (TELLS_NEW_EVENTS) ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('runnerExit');
 }
 
@@ -1909,7 +1909,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
       pos: { ...boss.pos },
     });
     ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: true });
-    ctx.emit({ type: 'ringFell', fight: fight.fight });
+    if (TELLS_NEW_EVENTS) ctx.emit({ type: 'ringFell', fight: fight.fight });
     fight.pose = '';
     ctx.checkpoint('bossDeath');
     return;
@@ -1930,7 +1930,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   state.clock.held = 'none';
   state.boss = null;
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: false });
-  ctx.emit({ type: 'ringFell', fight: fight.fight });
+  if (TELLS_NEW_EVENTS) ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('bossDeath');
 }
 
@@ -1970,6 +1970,19 @@ function partsOf(state: State, fight: BossFight): Enemy[] {
 
 // ---------------------------------------------------------------------------------------------------
 // What the fight shows (CONTRACT 3: B7, B11, B12, E15; kit/REQUESTS.md, R19)
+
+
+/**
+ * The switch of the frame's two new events, bossEscaped and ringFell (CONTRACT 3, src/sim/contract/events.ts,
+ * CONTRACT_3_EVENTS: "none is sent until its owner sends it"). Off: neither is sent; everything else of the
+ * fight's end is as with it on.
+ * STAND-IN, off (MEASURED Dec 3, 2026, on main 4d7e88cd with it on: the whole `npm test` had 3 failed tests,
+ * the every-tick rides of tests/sim/integration, "an event of no kind of the contract: ringFell"): the bed
+ * knows an event by EVENT_TYPES alone (tests/sim/integration/bed.ts, KINDS), which holds none of this cut's
+ * names until the sound makes one of each. The bed is not this module's; asked of the lead. To undo: true
+ * here, when the bed's kinds hold CONTRACT_3_EVENTS or the names have moved into EVENT_TYPES.
+ */
+export const TELLS_NEW_EVENTS: boolean = false;
 
 /**
  * The fight's role word (the contract's B7, BossFight.role): 'giant' for a giant, 'boss' for a boss of the

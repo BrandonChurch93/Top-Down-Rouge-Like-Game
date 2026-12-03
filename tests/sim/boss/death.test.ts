@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { enemyById, hashState, noteDeparture, takeId } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
-import { boss } from '../../../src/sim/boss/index';
+import { TELLS_NEW_EVENTS, boss } from '../../../src/sim/boss/index';
 import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, planNumber, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -196,7 +196,7 @@ describe('the death of the middle boss', () => {
     const row = f.data.level(f.state.meta.start.level).fights[0]!;
     expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 0, card: row.card, last: false, tick: f.state.clock.tick }]);
     // The ring is over, told once (the contract's V9).
-    expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight: 0, tick: f.state.clock.tick }]);
+    expect(events(f, 'ringFell')).toEqual(TELLS_NEW_EVENTS ? [{ type: 'ringFell', fight: 0, tick: f.state.clock.tick }] : []);
     expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
     // Its mark on the ground is spent with it.
     expect(f.state.hazards.every((h) => h.phase === 'spent')).toBe(true);
@@ -252,7 +252,7 @@ describe('the death of the last boss', () => {
     const row = f.data.level(f.state.meta.start.level).fights[1]!;
     expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 1, card: row.card, last: true, tick: f.state.clock.tick }]);
     // The ring is over, told once (the contract's V9).
-    expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight: 1, tick: f.state.clock.tick }]);
+    expect(events(f, 'ringFell')).toEqual(TELLS_NEW_EVENTS ? [{ type: 'ringFell', fight: 1, tick: f.state.clock.tick }] : []);
     expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
   });
 

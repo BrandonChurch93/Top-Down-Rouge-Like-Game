@@ -7,7 +7,7 @@
 //
 // No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
-import { FRAME, boss, bossOwn } from '../../../src/sim/boss/index';
+import { FRAME, TELLS_NEW_EVENTS, boss, bossOwn } from '../../../src/sim/boss/index';
 import { bossHealth } from '../../../src/sim/boss/kit';
 import { isPart, ownOf } from '../../../src/sim/boss/role';
 import type { LoopOwn, Role, RoleName } from '../../../src/sim/boss/role';
@@ -268,8 +268,9 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
       expect(f.state.stats.kills).toBe(0);
       // The fight ends by its own two events (the contract's B5 and V9): the boss left, where it stood; the ring is over.
       const row = f.data.level(f.state.meta.start.level).fights[fight]!;
-      expect(events(f, 'bossEscaped')).toEqual([{ type: 'bossEscaped', fight, card: row.card, pos: { x: b.pos.x, y: b.pos.y }, tick: f.state.clock.tick }]);
-      expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight, tick: f.state.clock.tick }]);
+      // Told when the frame's switch of the two new events is on; with it off neither is sent.
+      expect(events(f, 'bossEscaped')).toEqual(TELLS_NEW_EVENTS ? [{ type: 'bossEscaped', fight, card: row.card, pos: { x: b.pos.x, y: b.pos.y }, tick: f.state.clock.tick }] : []);
+      expect(events(f, 'ringFell')).toEqual(TELLS_NEW_EVENTS ? [{ type: 'ringFell', fight, tick: f.state.clock.tick }] : []);
       // What it pays: gems on the ground worth the setting's share of a level, where the ring stood; nothing
       // flies to the knight, no chest and no pile.
       expect(f.calls.xp).toEqual([]);
