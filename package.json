@@ -23,7 +23,6 @@
     "playproof": "node tools/playproof.mjs",
     "replay": "node tools/replay.mjs --twice --all-rates",
     "bots": "node bots/run.mjs",
-    "probe": "node bots/probe.mjs",
     "gate": "node tools/gate.mjs",
     "modes": "node tools/modes-check.mjs",
     "hostcheck": "node tools/hostcheck.mjs",

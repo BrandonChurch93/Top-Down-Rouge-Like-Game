@@ -1,0 +1,448 @@
+// The ride of the levels (bots/levels-ride.ts) over a double of the loop: the words of the command, the levels
+// and the windows from the data and config/showcase.json, the test rider kept alive and refused by M5's
+// command, a throw kept with its file and line while the ride goes on, one line a level with what the ride
+// met, the highest count beside each cap, the sound cues counted through the seam, and the record the gate reads.
+// The double's world is made up for the test: its lengths and counts are the test's own.
+import { describe, expect, it } from 'vitest';
+import * as simIndex from '../../src/sim/index';
+import { CAP_ROW_NAMES, levelId, parseLevelId } from '../../src/sim/contract/index';
+import type { CapRowName, LevelId, RunStart, SimData, SimEvent, State } from '../../src/sim/contract/index';
+import { SHOWCASE_FILE, parseArgs } from '../../bots/command';
+import type { SimApi } from '../../bots/command';
+import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
+import {
+  CAP_KINDS, EVENT_FORM, FAMILY_COMPUTER, FAMILY_IPAD, FIGHT_KINDS, LEVELS_RECORD, LEVELS_RIDER, LEVELS_RIDERS, LEVELS_TABLE, NOT_BUILT, NO_ELITE_TIMES, OWN_END, TEST_RIDER, TEST_RIDER_AS,
+  capLines, capRowOfFamily, cueReach, everyLevel, fightKind, keepAlive, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
+  gatherRides, levelsCommand, levelsPlan, levelsRecordOf, levelsResult, levelRide, levelRides, levelsSetup, rideWindows, thrownAt,
+} from '../../bots/levels-ride';
+import type { CueMap, LevelLine, LevelsIo, LevelRide, WindowRule } from '../../bots/levels-ride';
+import { DoubleSim } from './doubles';
+import type { DoubleScript } from './doubles';
+import { data, read } from './files';
+
+const hz = data.stepHz;
+const levels = everyLevel(data);
+const first = levels[0]!;
+const second = levels[1]!;
+const third = levels[2]!;
+const windowsOfFile = Object.entries((JSON.parse(read(SHOWCASE_FILE)) as { windows: Record<string, { width?: number; height?: number }> }).windows)
+  .filter(([, w]) => typeof w.width === 'number' && typeof w.height === 'number').map(([name]) => name);
+const seedFrom = readModelSeeds(read(MODEL_FILE)).value.from;
+
+/** The line of this file a marked throw stands on, read from the file's own text. */
+const lineOfMark = (mark: string): number => read('tests/bots/levels.test.ts').split('\n').findIndex((l) => l.includes(`// ${mark}`)) + 1;
+
+/** A made-up window rule: a window whose name holds "phone" is a phone's, "ipad" the iPad's, any other the computer's. */
+const rule: WindowRule = {
+  shareOf: () => 0,
+  familyOf: (name) => (/phone/i.test(name) ? 'upright_phone' : /ipad/i.test(name) ? FAMILY_IPAD : FAMILY_COMPUTER),
+  from: 'the test',
+};
+
+/** A made-up run of a few seconds with a body or two, one of them an event's for a while. */
+const TICKS = 4 * hz;
+const body = (state: State, id: number, form: State['enemies'][number]['form']) => {
+  // On screen, a quarter of the view's width from its middle.
+  const at = { x: state.view.x + state.view.w / 4, y: state.view.y };
+  state.enemies.push({ ...({} as State['enemies'][number]), id, owner: 'enemies', form, pos: { ...at }, prev: { ...at }, radius: 0, contact: false, gone: false });
+};
+const script = (more: Partial<DoubleScript> = {}): DoubleScript => ({
+  ticks: TICKS,
+  route: 'clear',
+  lay(state) {
+    body(state, 1, 'regular');
+    body(state, 2, 'regular');
+  },
+  each(state, send) {
+    const t = state.clock.tick;
+    // An event's three bodies come at the first second and leave at the second.
+    if (t === hz) for (let i = 0; i < 3; i++) body(state, 10 + i, EVENT_FORM as 'event');
+    if (t === 2 * hz) for (const e of state.enemies) if (e.form === EVENT_FORM) e.gone = true;
+    // The level's first fight is warned of, locked and killed; an elite arrives in its first slot, twice told.
+    if (t === 0) send({ type: 'bossWarning', tick: t, fight: 0, card: 'c' });
+    if (t === 1) send({ type: 'ringLocked', tick: t, fight: 0 });
+    if (t === 2) send({ type: 'bossKilled', tick: t, fight: 0, card: 'c', last: false });
+    if (t === 1 || t === 2) send({ type: 'eliteArrived', tick: t, id: 3, body: 'b', slot: 0 });
+    // A hit each tick that would kill a rider no one keeps alive within the run.
+    state.rider.hp -= state.rider.maxHp / (TICKS / 2);
+    if (state.rider.hp <= 0) throw new Error('the made-up knight is dead');
+    if (t % hz === 0) send({ type: 'enemyKilled', tick: t, id: 1, body: 'b', form: 'regular', weapon: null, credit: true, pos: { x: 0, y: 0 } });
+  },
+  ...more,
+});
+
+/** The api of the rules with a double for the loop: each level's double is the test's. */
+const api = (make: (start: RunStart, seed: number, capRow: CapRowName, d?: SimData) => DoubleSim): SimApi => ({
+  buildData: simIndex.buildData, buildModules: simIndex.buildModules, viewOf: simIndex.viewOf, EVENT_TYPES: simIndex.EVENT_TYPES,
+  stubModules: simIndex.stubModules, MODULE_NAMES: simIndex.MODULE_NAMES,
+  createSim: (start, seed, capRow, _modules, options) => make(start, seed, capRow, options?.data),
+});
+const io = () => {
+  const written = new Map<string, string>();
+  const seen: LevelRide[] = [];
+  const made: LevelsIo = { read, write: (file, text) => void written.set(file, text), progress: (_done, _total, ride) => void seen.push(ride) };
+  return { made, written, seen };
+};
+
+/** A made-up map of the cues: one at the run's beginning, one for each kill, one the rules can fire and no ride reaches. */
+const cues: CueMap = {
+  open: (start) => ({ begin: () => [`begin ${start.level}`], event: (event) => (event.type === 'enemyKilled' ? ['kill', 'kill too'] : []) }),
+  reachable: ['kill', 'kill too', 'never'],
+  list: ['kill', 'never', ...levels.map((id) => `begin ${id}`)],
+  from: 'the test',
+};
+
+/** The second level throws when its sim is made; the third throws in a step at its first second; every other plays to its end. */
+const sims = api((start, seed, capRow, d) => {
+  if (start.level === second) throw new Error('the made-up start is refused'); // MARK-START
+  return new DoubleSim(start, seed, capRow, script(start.level === third ? {
+    each(state) {
+      if (state.clock.tick === hz) throw new Error('the made-up step is refused'); // MARK-STEP
+    },
+  } : {}), d);
+});
+
+describe('the words of the ride of the levels', () => {
+  it('rides every level in every window by the test rider on one seed when no word is given', () => {
+    expect(parseLevelsArgs([])).toEqual({ levels: null, windows: null, rider: LEVELS_RIDER, seeds: 1, out: null, jobs: null, part: null });
+    expect(LEVELS_RIDER).toBe(TEST_RIDER);
+  });
+
+  it('names the test rider apart from the plan\'s riders, and the command of M5\'s table refuses him', () => {
+    expect(RIDER_NAMES as readonly string[]).not.toContain(TEST_RIDER);
+    expect(LEVELS_RIDERS).toEqual([...RIDER_NAMES, TEST_RIDER]);
+    expect(RIDER_NAMES).toContain(TEST_RIDER_AS);
+    expect(planRiderOf(TEST_RIDER)).toBe(TEST_RIDER_AS);
+    for (const name of RIDER_NAMES) expect(planRiderOf(name)).toBe(name);
+    expect(() => parseArgs(['--rider', TEST_RIDER])).toThrow(/--rider takes/);
+    expect(parseLevelsArgs(['--rider', TEST_RIDER]).rider).toBe(TEST_RIDER);
+  });
+
+  it('keeps a living knight whole and leaves a dead one dead', () => {
+    const hurt = { rider: { hp: 1, maxHp: 3 } };
+    keepAlive(hurt);
+    expect(hurt.rider.hp).toBe(hurt.rider.maxHp);
+    const dead = { rider: { hp: 0, maxHp: 3 } };
+    keepAlive(dead);
+    expect(dead.rider.hp).toBe(0);
+  });
+
+  it('reads the levels, a land, the windows, the rider, the seeds and the file, and refuses a word it does not know', () => {
+    expect(parseLevelsArgs(['--levels', `${first},${second}`, '--windows', 'a,b', '--rider', RIDER_NAMES[0], '--seeds', '2', '--out', 'x.md']))
+      .toEqual({ levels: [first, second], windows: ['a', 'b'], rider: RIDER_NAMES[0], seeds: 2, out: 'x.md', jobs: null, part: null });
+    expect(parseLevelsArgs(['--jobs', '3', '--part', '1/3'])).toMatchObject({ jobs: 3, part: { index: 1, of: 3 } });
+    expect(() => parseLevelsArgs(['--jobs', '0'])).toThrow(/whole number/);
+    expect(() => parseLevelsArgs(['--part', '3/3'])).toThrow(/index below the count/);
+    const land = parseLevelId(levels[levels.length - 1]!).land;
+    const ofLand = levelsAsked(parseLevelsArgs(['--land', String(land)]), data);
+    expect(ofLand).toEqual(levels.filter((id) => parseLevelId(id).land === land));
+    expect(ofLand.length).toBeGreaterThan(0);
+    expect(() => parseLevelsArgs(['--land', String(land), '--levels', first])).toThrow(/do not go together/);
+    expect(() => parseLevelsArgs(['--levels', 'first'])).toThrow();
+    expect(() => parseLevelsArgs(['--rider', 'some'])).toThrow(/is one of/);
+    expect(() => parseLevelsArgs(['--seeds', '0'])).toThrow(/whole number/);
+    expect(() => parseLevelsArgs(['--check'])).toThrow(/no word of the ride of the levels/);
+    expect(() => parseLevelsArgs(['--out'])).toThrow(/needs a value/);
+  });
+
+  it('names every level of the data once, in the data\'s order, and refuses a level the data does not hold', () => {
+    const count = data.tables.levels.reduce((n, land) => n + land.levels.length, 0);
+    expect(levels.length).toBe(count);
+    expect(new Set(levels).size).toBe(count);
+    expect(levelsAsked(parseLevelsArgs([]), data)).toEqual(levels);
+    const beyond = levelId({ land: data.tables.levels.length + 1, level: 1 });
+    expect(() => levelsAsked(parseLevelsArgs(['--levels', beyond]), data)).toThrow(/holds no level/);
+  });
+});
+
+describe('the windows of the ride', () => {
+  it('rides every window of config/showcase.json with the cap row of the family the window rule gives it', () => {
+    const windows = rideWindows(simIndex, { read }, data, rule);
+    expect(windows.map((w) => w.name)).toEqual(windowsOfFile);
+    for (const w of windows) {
+      expect(w.capRow).toBe(capRowOfFamily(rule.familyOf(w.name, { width: 0, height: 0 })));
+      expect(w.view.w).toBeGreaterThan(0);
+      expect(w.view.h).toBeGreaterThan(0);
+    }
+    // Every row of the contract is ridden by a window of the file.
+    for (const row of CAP_ROW_NAMES) expect(windows.some((w) => w.capRow === row)).toBe(true);
+  });
+
+  it('gives the three rows of the plan to the families: no touch, computer; the iPad, ipad; any other, phone', () => {
+    expect(capRowOfFamily(FAMILY_COMPUTER)).toBe('computer');
+    expect(capRowOfFamily(FAMILY_IPAD)).toBe('ipad');
+    expect(capRowOfFamily('upright_phone')).toBe('phone');
+    expect(capRowOfFamily('sideways_phone')).toBe('phone');
+    for (const family of [FAMILY_COMPUTER, FAMILY_IPAD, 'upright_phone']) expect(CAP_ROW_NAMES).toContain(capRowOfFamily(family));
+  });
+
+  it('rides the row Computer in every window when no window rule is handed in', () => {
+    for (const w of rideWindows(simIndex, { read }, data)) expect(w.capRow).toBe(capRowOfFamily(FAMILY_COMPUTER));
+  });
+});
+
+describe('a throw', () => {
+  it('is kept with its words and the file and line of the first frame in the repo\'s own code', () => {
+    let caught: unknown;
+    try {
+      throw new Error('made up'); // MARK-HERE
+    } catch (error) {
+      caught = error;
+    }
+    expect(thrownAt(caught)).toEqual({ message: 'made up', file: 'tests/bots/levels.test.ts', line: lineOfMark('MARK-HERE') });
+  });
+
+  it('passes over the frames of node_modules and reads a path of the loader with its query', () => {
+    const error = new Error('deep');
+    error.stack = ['Error: deep', '    at run (/repo/node_modules/vite/dist/x.js:9:9)', '    at fight (/repo/src/sim/boss/index.ts?t=12:34:5)', '    at step (/repo/src/sim/loop/sim.ts:7:1)'].join('\n');
+    expect(thrownAt(error)).toEqual({ message: 'deep', file: 'src/sim/boss/index.ts', line: 34 });
+    error.stack = 'Error: deep\n    at run (node:internal/x:1:1)';
+    expect(thrownAt(error)).toEqual({ message: 'deep', file: null, line: null });
+    expect(thrownAt('a word')).toEqual({ message: 'a word', file: null, line: null });
+  });
+});
+
+describe('one ride', () => {
+  const setup = levelsSetup(sims, { read }, LEVELS_RIDER, cues, 'abc1234');
+  const window = rideWindows(simIndex, { read }, data, rule)[0]!;
+
+  it('rides a level to its end: the end, the counts, the cues and the highest count beside each cap', () => {
+    const ride = levelRide(setup, first, window, seedFrom);
+    expect(ride.thrown).toBeNull();
+    expect(ride.end!.route).toBe('clear');
+    expect(ride.seed).toBe(seedFrom);
+    expect(ride.end!.steps).toBe(TICKS);
+    expect(ride.waveS).toBe(TICKS / hz);
+    // Two bodies; three more of an event from the first second to the second.
+    expect(ride.most).toEqual({ ordinary: 2, event: 5 });
+    expect(ride.mostAlive).toBe(5);
+    expect(ride.mostAliveS).toBe((hz + 1) / hz);
+    expect(ride.mostOnScreen).toBe(5);
+    expect(ride.events['enemyKilled']).toBe(TICKS / hz);
+    expect(ride.events['runEnded']).toBe(1);
+    expect(ride.cues).toEqual({ [`begin ${first}`]: 1, kill: TICKS / hz, 'kill too': TICKS / hz });
+    // What of the level the ride met: its ticks, its first fight warned of, locked and killed, one elite slot once.
+    expect(ride.ticks).toBe(TICKS);
+    expect(ride.fights).toEqual({ warned: [0], met: [0], killed: [0] });
+    expect(ride.eliteSlots).toEqual([0]);
+  });
+
+  it('keeps the test rider alive through a run that kills a rider of the plan, and names that throw of the double', () => {
+    const plain = levelRide(levelsSetup(sims, { read }, TEST_RIDER_AS, cues), first, window, seedFrom);
+    expect(plain.thrown!.message).toBe('the made-up knight is dead');
+    expect(plain.ticks).toBeLessThan(TICKS);
+    expect(levelRide(setup, first, window, seedFrom).end!.route).toBe(OWN_END);
+  });
+
+  it('keeps a throw of the start and a throw of a step, with what the ride had counted', () => {
+    const atStart = levelRide(setup, second, window, seedFrom);
+    expect(atStart.end).toBeNull();
+    expect(atStart.thrown).toEqual({ message: 'the made-up start is refused', file: 'tests/bots/levels.test.ts', line: lineOfMark('MARK-START') });
+    expect(atStart.events).toEqual({});
+    const inStep = levelRide(setup, third, window, seedFrom);
+    expect(inStep.end).toBeNull();
+    expect(inStep.thrown).toEqual({ message: 'the made-up step is refused', file: 'tests/bots/levels.test.ts', line: lineOfMark('MARK-STEP') });
+    expect(inStep.waveS).toBe(1);
+    expect(inStep.cues).toEqual({ [`begin ${third}`]: 1 });
+    // Its two laid bodies were counted before the throw; no body of an event came.
+    expect(inStep.most).toEqual({ ordinary: 2, event: null });
+  });
+
+  it('says so when the tree gives no loop', () => {
+    const { createSim: _none, ...bare } = sims;
+    void _none;
+    expect(levelRide(levelsSetup(bare, { read }, LEVELS_RIDER), first, window, seedFrom).thrown!.message).toMatch(/no createSim/);
+  });
+});
+
+describe('the ride of the levels', () => {
+  const asked: LevelId[] = [first, second, third, levels[levels.length - 1]!];
+  const run = () => {
+    const files = io();
+    const result = levelsCommand(parseLevelsArgs(['--levels', asked.join(','), '--out', LEVELS_TABLE]), sims, files.made, { buildCommit: 'abc1234', rules: 'The rules of the test.', windowRule: rule, cues });
+    return { ...files, result };
+  };
+  const { result, written, seen } = run();
+  const lines = result.text.split('\n');
+
+  it('goes on after a throw: every level is ridden in every window, and the throws are counted', () => {
+    expect(result.rides.length).toBe(asked.length * windowsOfFile.length);
+    expect(seen.length).toBe(result.rides.length);
+    expect(result.levels).toEqual(asked);
+    expect(result.thrown).toBe(2 * windowsOfFile.length);
+    expect(result.levelsEnded).toBe(asked.length - 2);
+    for (const r of result.rides) expect(r.end === null).toBe(r.level === second || r.level === third);
+    expect(written.get(LEVELS_TABLE)).toBe(result.text);
+    expect(result.pass).toBe(false);
+  });
+
+  it('prints one line a level: its own end with what the ride met, or `not built` with what throws, its file and line and whose it is', () => {
+    for (const id of asked) expect(lines.filter((l) => l.startsWith(`| ${id} |`)).length).toBe(1);
+    const cells = (id: LevelId) => lines.find((l) => l.startsWith(`| ${id} |`))!.split(' | ');
+    const head = lines.find((l) => l.startsWith('| Level |'))!.split(' | ');
+    const cell = (id: LevelId, name: string) => cells(id)[head.findIndex((h) => h.replace(/^\| /, '') === name)]!;
+    const facts = data.level(first);
+    const kinds = facts.fights.map(fightKind);
+    expect(cell(first, 'Seed')).toBe(String(seedFrom));
+    expect(cell(first, 'The end')).toMatch(/^the level's own: clear at /);
+    expect(cell(first, 'Ticks')).toBe(String(TICKS));
+    expect(cell(first, 'Waves met')).toBe(`${wavesOf(facts.lengthS, TICKS / hz).met} of ${wavesOf(facts.lengthS, TICKS / hz).of}`);
+    expect(cell(first, 'Elites met')).toBe(facts.eliteTimesS.length === 0 ? NO_ELITE_TIMES : `1 of ${facts.eliteTimesS.length}`);
+    // The double locks and kills the level's first fight alone.
+    for (const [kind, name] of [['giant', 'Giants'], ['boss', 'Boss'], ['lord', 'Lord']] as const) {
+      const of = kinds.filter((k) => k === kind).length;
+      const met = kinds[0] === kind ? 1 : 0;
+      expect(cell(first, name)).toBe(of === 0 ? 'none in the level' : of === 1 ? (met === 1 ? 'met' : 'not met') : `${met === of ? 'met' : 'not met'}, ${met} of ${of}`);
+    }
+    expect(cell(first, 'Fights won')).toBe(`1 of ${facts.fights.length}`);
+    expect(cell(first, 'Throws')).toBe('0');
+    expect(cell(first, 'Sound events fired')).toBe(`3 cues, ${1 + 2 * (TICKS / hz)} times`);
+    expect(cell(second, 'The end')).toBe(`${NOT_BUILT} (throws at 0:00)`);
+    expect(cell(second, 'Throws')).toBe(`${windowsOfFile.length} of ${windowsOfFile.length} rides`);
+    const threw = lines.find((l) => l.startsWith(`| ${second} |`))!;
+    expect(threw).toContain(`the made-up start is refused (tests/bots/levels.test.ts l.${lineOfMark('MARK-START')}); ${whoseOf('tests/bots/levels.test.ts')}`);
+    expect(lines.find((l) => l.startsWith(`| ${third} |`))).toContain(`the made-up step is refused (tests/bots/levels.test.ts l.${lineOfMark('MARK-STEP')})`);
+    expect(result.text).toContain(`${asked.length - 2} of ${asked.length} levels reach their own end (${OWN_END}) in every ride`);
+    expect(result.text).toContain(`the TEST RIDER \`${TEST_RIDER}\``);
+    // The throws are gathered by their place, with whose the file is.
+    expect(lines.filter((l) => l.startsWith('| tests/bots/levels.test.ts l.')).length).toBe(2);
+  });
+
+  it('names an end that is not the level\'s own, in the line and under the throws', () => {
+    const dies = api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script({ route: 'death' }), d));
+    const died = levelsCommand(parseLevelsArgs(['--levels', first]), dies, io().made, { windowRule: rule, cues });
+    expect(died.lines[0]).toMatchObject({ level: first, end: 'death', ownEnd: false, error: null, throws: 0 });
+    expect(died.lines[0]!.named).toMatch(/^another end: death at /);
+    expect(died.text.split('\n').find((l) => l.startsWith(`| ${first} |`))).toContain('| another end: death at ');
+    expect(died.text).toContain(`The rides that end another way than the level's own (${windowsOfFile.length}): ${first} in ${windowsOfFile[0]}, death at `);
+    expect(died.levelsEnded).toBe(0);
+    expect(died.pass).toBe(false);
+  });
+
+  it('reads a fight\'s kind from the data: the lord by its flag, a giant by its row, every other a boss; and whose a file is', () => {
+    const all = levels.flatMap((id) => data.level(id).fights);
+    for (const kind of FIGHT_KINDS) expect(all.some((f) => fightKind(f) === kind)).toBe(true);
+    for (const f of all) expect(fightKind(f)).toBe(f.row.lord === true ? 'lord' : f.row.giantOf !== undefined || f.row.who.startsWith('Giant') ? 'giant' : 'boss');
+    expect(whoseOf('src/sim/boss/index.ts')).toContain('boss');
+    expect(whoseOf('src/sim/enemies/bodies.ts')).toContain('enemies');
+    expect(whoseOf('src/sim/loop/sim.ts')).toContain('loop');
+    expect(whoseOf(null)).toContain('not known');
+    expect(whoseOf('elsewhere/x.ts')).toBe('the owner of elsewhere/x.ts');
+  });
+
+  it('counts a wave as a minute of the wave clock, met when the clock ran into it', () => {
+    const lengthS = data.level(first).lengthS;
+    const all = wavesOf(lengthS, lengthS);
+    expect(all.met).toBe(all.of);
+    expect(wavesOf(lengthS, 0).met).toBe(0);
+    expect(wavesOf(lengthS, 1).met).toBe(1);
+    expect(wavesOf(lengthS, lengthS + 1).met).toBe(all.of);
+    expect(all.of).toBe(Math.ceil(lengthS / S_PER_MIN));
+  });
+
+  it('prints each window beside its cap row and the six caps beside the highest count (M6)', () => {
+    for (const name of windowsOfFile) {
+      const row = capRowOfFamily(rule.familyOf(name, { width: 0, height: 0 }));
+      const line = lines.find((l) => l.startsWith(`| ${name} | ${row} (cap_${row}, cap_event_${row}) |`))!;
+      expect(line).toContain(`| ${data.capRow(row).ordinary} | ${data.capRow(row).event} | 5 |`);
+    }
+    expect(result.caps.length).toBe(CAP_ROW_NAMES.length * CAP_KINDS.length);
+    for (const c of result.caps) {
+      expect(c.cap).toBe(data.capRow(c.row)[c.kind]);
+      expect(c.highest).toBe(c.kind === 'event' ? 5 : 2);
+      expect(c.level).toBe(first);
+      expect(lines.some((l) => l.startsWith(`| ${c.row} | ${c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`} | ${c.cap} | ${c.highest} |`))).toBe(true);
+    }
+  });
+
+  it('says a cap is not measured when no ride of its row saw a step of its kind, and NO when a count passes it', () => {
+    const none = capLines([], data);
+    expect(none.every((c) => c.highest === null && c.level === null)).toBe(true);
+    const row = CAP_ROW_NAMES[0];
+    const over: LevelRide = { ...result.rides[0]!, capRow: row, most: { ordinary: data.capRow(row).ordinary + 1, event: null } };
+    const text = printLevels({ rides: [over], levels: [over.level], windows: rideWindows(simIndex, { read }, data, rule).filter((w) => w.name === over.window), data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [] });
+    expect(text).toContain(`| ${row} | cap_${row} | ${data.capRow(row).ordinary} | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | NO |`);
+    expect(text).toContain(`| ${row} | cap_event_${row} | ${data.capRow(row).event} | not seen | - | not measured |`);
+    expect(text).toContain('No map of the sound cues was handed to the ride');
+  });
+
+  it('prints the count of every sound cue fired, the cues not reached and the cues the list lacks (M10)', () => {
+    const ended = result.rides.filter((r) => r.end !== null).length;
+    expect(lines).toContain(`| kill | ${ended * (TICKS / hz)} | ${ended} |`);
+    expect(lines).toContain(`| begin ${first} | ${windowsOfFile.length} | ${windowsOfFile.length} |`);
+    // A ride that threw in a step keeps the cue of its beginning; one that threw at its start has none.
+    expect(lines).toContain(`| begin ${third} | ${windowsOfFile.length} | ${windowsOfFile.length} |`);
+    expect(lines.some((l) => l.startsWith(`| begin ${second} |`))).toBe(false);
+    expect(result.text).toContain('not reached by any ride (1): never.');
+    expect(result.text).toContain('Fired and not named by the list (1; there must be none): kill too. M10 FAILS.');
+    expect(result.cuesOutside).toEqual(['kill too']);
+  });
+
+  it('reads the reach of the cues through the sound owner\'s function when it is handed in, and fails on a cue outside the list alone', () => {
+    const owners: CueMap = { ...cues, reach: (counts) => ({ notReached: ['owner says never'], outside: Object.keys(counts).filter((cue) => cue === 'kill') }) };
+    expect(cueReach({ kill: 1, other: 1 }, owners)).toEqual({ notReached: ['owner says never'], outside: ['kill'] });
+    expect(cueReach({ kill: 1 }, undefined)).toEqual({ notReached: null, outside: null });
+    // Every level to its own end and every cue in the list: the ride passes; one cue outside: it fails.
+    const whole = api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script(), d));
+    const inList: CueMap = { ...cues, list: [...cues.list!, 'kill too'] };
+    const good = levelsCommand(parseLevelsArgs(['--levels', first]), whole, io().made, { windowRule: rule, cues: inList });
+    expect(good.levelsEnded).toBe(1);
+    expect(good.cuesOutside).toEqual([]);
+    expect(good.pass).toBe(true);
+    const bad = levelsCommand(parseLevelsArgs(['--levels', first]), whole, io().made, { windowRule: rule, cues });
+    expect(bad.levelsEnded).toBe(1);
+    expect(bad.pass).toBe(false);
+  });
+
+  it('prints the count of every event of the rules, also one that never fired', () => {
+    for (const name of simIndex.EVENT_TYPES) expect(lines.filter((l) => l.startsWith(`| ${name} |`)).length).toBe(1);
+    expect(lines).toContain(`| bossWarning | ${result.rides.filter((r) => r.end !== null).length} | ${result.rides.filter((r) => r.end !== null).length} |`);
+  });
+
+  it('gives the gate its record: every level once with its line, the cues, the cues outside the list and the six caps', () => {
+    const record = JSON.parse(levelsRecordOf(result, { commit: 'c', tree: 't', dataHash: data.hash, table: LEVELS_TABLE })) as {
+      commit: string; pass: boolean; levels: LevelLine[]; cues: Record<string, number>; cuesOutside: string[];
+      caps: { row: string; kind: string; highest: number | null; cap: number; level: string | null }[]; rides: unknown[];
+    };
+    expect(LEVELS_RECORD.startsWith('out/')).toBe(true);
+    expect(record.commit).toBe('c');
+    expect(record.pass).toBe(false);
+    expect(record.levels.map((l) => l.level)).toEqual(asked);
+    expect(record.levels).toEqual(result.lines);
+    expect(record.levels.find((l) => l.level === first)).toMatchObject({ end: OWN_END, ownEnd: true, named: null, error: null, seed: seedFrom, ticks: TICKS, throws: 0 });
+    const refused = record.levels.find((l) => l.level === second)!;
+    expect(refused).toMatchObject({ end: null, ownEnd: false, file: 'tests/bots/levels.test.ts', line: lineOfMark('MARK-START'), throws: windowsOfFile.length });
+    expect(refused.error).toContain('the made-up start is refused');
+    expect(refused.named).toMatch(new RegExp(`^${NOT_BUILT}: the made-up start is refused`));
+    expect(levelLine(first, [], data)).toMatchObject({ end: null, ownEnd: false, named: 'not ridden' });
+    expect(record.cues['kill']).toBe(result.rides.filter((r) => r.end !== null).length * (TICKS / hz));
+    expect(record.cuesOutside).toEqual(['kill too']);
+    expect(record.caps.length).toBe(CAP_ROW_NAMES.length * CAP_KINDS.length);
+    for (const c of record.caps) expect(c.cap).toBe(data.number((c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`) as Parameters<typeof data.number>[0]));
+    expect(record.rides.length).toBe(result.rides.length);
+  });
+
+  it('gives the same table twice', () => {
+    expect(run().result.text).toBe(result.text);
+  });
+
+  it('gives the same table when the rides are ridden in shares, side by side, and put back in order', () => {
+    const args = parseLevelsArgs(['--levels', asked.join(','), '--out', LEVELS_TABLE]);
+    const options = { buildCommit: 'abc1234', rules: 'The rules of the test.', windowRule: rule, cues };
+    const plan = levelsPlan(args, sims, { read }, options);
+    expect(plan.todo.length).toBe(result.rides.length);
+    const of = 3;
+    // The shares come back as a file gives them: plain data, and the last share first.
+    const shares = Array.from({ length: of }, (_, index) => JSON.parse(JSON.stringify(levelRides(plan, { index, of }))) as LevelRide[]).reverse();
+    expect(shares.reduce((n, share) => n + share.length, 0)).toBe(plan.todo.length);
+    const again = levelsResult(plan, gatherRides(plan, shares), args, sims, io().made, options);
+    expect(again.text).toBe(result.text);
+    expect(again.rides).toEqual(result.rides);
+    expect(() => gatherRides(plan, shares.slice(1))).toThrow(/hold 0 rides/);
+    expect(() => gatherRides(plan, [...shares, shares[0]!])).toThrow(/hold 2 rides/);
+  });
+
+  it('refuses a window config/showcase.json does not hold', () => {
+    expect(() => levelsCommand(parseLevelsArgs(['--levels', first, '--windows', 'porthole']), sims, io().made)).toThrow(/holds no window "porthole"/);
+  });
+});
