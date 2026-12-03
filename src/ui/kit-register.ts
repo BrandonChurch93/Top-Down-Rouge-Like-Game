@@ -54,6 +54,13 @@ export interface KitPart {
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
   turned?: boolean;
+  /**
+   * An icon whose ink is given one colour by code, its shape (the picture's alpha) kept (RULINGS-G2 P2C-147 (i);
+   * compose.py l.148: a STAND-IN until the icon is painted in that ink): `ink` says so, `ink_colour` is the
+   * colour, `#RRGGBB`. The picture is that of the part it is a copy of (the same `file`).
+   */
+  ink?: boolean;
+  ink_colour?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -127,6 +134,8 @@ function faultOf(row: unknown): string | null {
   if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
   if (row.well_mask !== undefined && !isFile(row.well_mask)) return 'names a well shape that is no file of the pack';
   if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
+  if (row.ink !== undefined && typeof row.ink !== 'boolean') return 'is in an ink by a word that is no yes or no';
+  if (row.ink === true && !isHex(row.ink_colour)) return 'is drawn in one ink and gives no ink_colour of the form #RRGGBB';
   return null;
 }
 
@@ -208,8 +217,8 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true }
-  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string }
+  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
 const STAND_IN: Laid = { kind: 'stand_in' };
@@ -234,7 +243,8 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   const bleed = row.bleed ?? NO_BLEED;
   // A turned picture is read lying down: its file's height is its width as read. What is laid is told of the
   // picture as read (its sides, its place and its size); `turned` tells the painter to lay the file a quarter back.
-  const turned = row.turned === true ? { turned: true as const } : {};
+  // A picture drawn in one ink is laid as any other; `ink` tells the painter the colour.
+  const how = { ...(row.turned === true ? { turned: true as const } : {}), ...(row.ink === true && row.ink_colour !== undefined ? { ink: row.ink_colour } : {}) };
   const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
   const innerW = w - bleed.left - bleed.right;
   const innerH = h - bleed.top - bleed.bottom;
@@ -243,7 +253,7 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
-    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...turned };
+    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...how };
   }
   const frame = row.kind === 'frame' && row.slice !== undefined && row.slice_pt !== undefined;
   const cut: Sides = frame ? row.slice! : { left: row.caps?.[0] ?? 0, top: 0, right: row.caps?.[1] ?? 0, bottom: 0 };
@@ -260,7 +270,7 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
-    ...turned,
+    ...how,
   };
 }
 
@@ -422,7 +432,15 @@ export function wellShape(register: KitRegister, piece: Piece | undefined, rect:
   const mask = rowOf(register, piece)?.row.well_mask;
   const laid = lay(register, piece, rect);
   if (mask === undefined || (laid.kind !== 'slices' && laid.kind !== 'whole')) return null;
-  return { ...laid, address: addressOf(mask) };
+  // The shape is laid as the track is laid and in its own colours: white where the well is, whatever the track's ink.
+  const { ink: _ink, ...shape } = laid;
+  return { ...shape, address: addressOf(mask) };
+}
+
+/** The matrix that gives every pixel of a picture the ink `#RRGGBB` and keeps its own alpha: four rows of five (red, green, blue, alpha; the fifth is added). */
+export function inkMatrix(ink: string): number[] {
+  const [r, g, b] = channelsOf(ink).map((c) => c / CHANNEL_MOST);
+  return [0, 0, 0, 0, r!, 0, 0, 0, 0, g!, 0, 0, 0, 0, b!, 0, 0, 0, 1, 0];
 }
 
 /** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
