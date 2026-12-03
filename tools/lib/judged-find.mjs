@@ -42,8 +42,8 @@ function spans(trace, take) {
 }
 
 /**
- * The rules, by name. Each takes the trace and gives { step, words }: the step whose picture the view is,
- * and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
+ * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
+ * end): the step whose picture the view is, and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
  * PICK (kit/07-QUALITY-BAR.md l.99 to l.108 says what each view shows and not which of the ride's moments it
  * is; l.97 leaves the second to the Builder): each rule below is the plainest reading of its words, and the
  * first such step of the ride where several are equal.
@@ -93,11 +93,15 @@ export const FINDERS = {
     if (summary.length === 0) throw new Error('the first chest of the ride never shows its summary');
     return { step: summary.at(-1).step, words: `the first chest's summary (steps ${summary[0].step} to ${summary.at(-1).step})` };
   },
-  /** "the Results": the ride's last step, where it is over. */
+  /**
+   * "the Results": the ride's last step, where it is over, a clear or a death as the ride went (the lead's
+   * ruling of Dec 3, 2026, 2:37 AM MT: "still 4 is the ride's end, and a first run that dies is a true
+   * Results"). `atEnd` asks the caller to say which end it is, by the name of the screen that stands there.
+   */
   results(trace) {
     const last = trace.at(-1);
     if (!last || !last.ended) throw new Error('the ride reaches no end');
-    return { step: last.step, words: 'the end of the ride' };
+    return { step: last.step, words: 'the end of the ride', atEnd: true };
   },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {

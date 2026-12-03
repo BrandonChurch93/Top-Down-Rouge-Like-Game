@@ -75,12 +75,19 @@ export interface DrawItem {
   since: number | undefined;
   hitAt: number | undefined;
   deadAt: number | undefined;
+  /**
+   * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
+   * `t` is the share of its leaving that is spent. `undefined` on a solid that stands and on every other kind.
+   */
+  clearedAt: number | undefined;
+  /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
+  brokenAt: number | undefined;
 }
 
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, hitAt: undefined, deadAt: undefined,
+    speed: undefined, since: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined,
   };
 }
 

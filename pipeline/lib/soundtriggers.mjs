@@ -368,7 +368,9 @@ export function readSoundTriggers(made, coverage, where) {
       }
     } else if (group === 'S' && land) {
       const code = landCode(Number(land[1]));
-      if (/land track/.test(name)) say('the land\'s track', 'name', [pair('runBegins.land', code)]);
+      // The land's track is back when a boss falls and the level goes on (the sound owner's reading of
+      // game-plan/SOUND.md l.1681, "except in a boss or lord fight", agent/sound of Dec 3, 2026).
+      if (/land track/.test(name)) say('the land\'s track', 'name', [pair('runBegins.land', code), pair('levelGoesOn.land', code)]);
       else if (/war horn/.test(name)) say('the land\'s war horn', 'name', [pair('bossWarning.land', code)]);
       else {
         const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));

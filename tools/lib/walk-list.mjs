@@ -85,15 +85,29 @@ export function planScreens(files = PLAN_LISTS) {
   return out;
 }
 
-/** The composed screens against the plan's: which are composed, which wait, and which folder is no screen of the plan. */
+/**
+ * The mark of a row of the walk whose moment is composed and named by neither of the plan's two lists for its
+ * screen (the lead's ruling of Dec 3, 2026, 3:12 AM MT: the lists were drafted before the composing round;
+ * such a moment "becomes a row of the walk of its own, marked ... and printed"; nothing is dropped).
+ */
+export const NOT_IN_PLAN = "composed, not in the plan's list";
+
+/**
+ * The composed screens against the plan's: which are composed, which wait, which folder is no screen of the
+ * plan, and which moment of a planned screen's folder the plan's list does not name for it (`<screen>/<moment>`).
+ * The last two are said, never failed: a composed source is carried whole (the screens' owners), and the walk
+ * opens whatever a folder holds. A screen the plan lists with no folder stays `waiting`; a moment the plan
+ * lists with no layout is no row (there is nothing to open).
+ */
 export function againstPlan(composed, plan) {
   const folders = new Set(composed.screens.map((s) => s.id));
-  const named = new Set(plan.map((s) => s.id));
+  const named = new Map(plan.map((s) => [s.id, new Set(s.moments)]));
   return {
     planned: plan.length,
     composed: plan.filter((s) => folders.has(s.id)).map((s) => s.id),
     waiting: plan.filter((s) => !folders.has(s.id)).map((s) => s.id),
     unplanned: [...folders].filter((id) => !named.has(id)).sort(),
+    unplannedMoments: composed.screens.flatMap((s) => (named.has(s.id) ? s.moments.filter((m) => !named.get(s.id).has(m.id)).map((m) => `${s.id}/${m.id}`) : [])).sort(),
   };
 }
 
@@ -110,8 +124,11 @@ export function stillName(window, screen, moment, textPct, names) {
  * @param {string} family
  * @param {number[]} textPcts
  * @param {string[] | null} [only] screen ids; null for all
+ * @param {string[]} [notInPlan] the moments the plan's lists do not name (`<screen>/<moment>`, againstPlan's
+ *   `unplannedMoments`): each row of one carries `mark: NOT_IN_PLAN`
  */
-export function walkSteps(composed, family, textPcts, only = null) {
+export function walkSteps(composed, family, textPcts, only = null, notInPlan = []) {
+  const marked = new Set(notInPlan);
   const steps = [];
   const absent = [];
   const empty = [];
@@ -120,8 +137,9 @@ export function walkSteps(composed, family, textPcts, only = null) {
     if (screen.moments.length === 0) { empty.push(screen.id); continue; }
     for (const moment of screen.moments) {
       for (const textPct of textPcts) {
-        if ((moment.families[family] ?? []).includes(textPct)) steps.push({ screen: screen.id, moment: moment.id, textPct });
-        else absent.push({ screen: screen.id, moment: moment.id, textPct });
+        const row = { screen: screen.id, moment: moment.id, textPct, ...(marked.has(`${screen.id}/${moment.id}`) ? { mark: NOT_IN_PLAN } : {}) };
+        if ((moment.families[family] ?? []).includes(textPct)) steps.push(row);
+        else absent.push(row);
       }
     }
   }
