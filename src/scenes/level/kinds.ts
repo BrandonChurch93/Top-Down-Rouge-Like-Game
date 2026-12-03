@@ -284,9 +284,11 @@ export function damageNumbersWord(): string {
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
  * of research/round7/compose/look/hud/RULES.md rule 44 (l.96): "big hits in `value` in gold, the other damage
  * numbers in `small`". The gold is the face of the HUD's gold numerals (the style `number_gold`) and the
- * light the face of its style `small`, both read from src/data/ui/styles.json. The two sizes of that rule
- * are sizes of table 7 of game-plan/rulings/LR487.md (l.25), which is in no data file and goes by the
- * window's family, which the scene is not told: a need, and until then the two ratios of standin-style.ts.
+ * light the face of its style `small`, both read from src/data/ui/styles.json. PICK
+ * (game-plan/rulings/LR487.md l.25, table 7: the two sizes of that rule, `value` and `small`, are in no
+ * data file and go by the window's family, which the scene is not told): the two faces come from the
+ * styles, and the two sizes stay the scene's own ratios of the pickup's collect radius (standin-style.ts,
+ * RATIO.digitBig and RATIO.digit) until the table is data and the family is told.
  */
 export function numberColours(): { big: number; plain: number } {
   const st = styles as unknown as { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
@@ -299,7 +301,7 @@ export function numberColours(): { big: number; plain: number } {
   return { big: face('number_gold'), plain: face('small') };
 }
 
-/** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (GAME-PLAN-settings.md l.96). */
+/** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (game-plan/GAME-PLAN-settings.md l.101). */
 export function cutFadeS(): number {
   return proseNumber('reduce_motion_boss_camera_crossfade_s');
 }
@@ -374,7 +376,10 @@ export interface ShakeNumbers {
   decayS: number;
   /** The most trauma: a share of the ceiling. */
   traumaMax: number;
-  /** A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to. In L. */
+  /**
+   * A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to, which is also a
+   * Heavy or Crushing hit on the knight (game-plan/SOUND.md l.259, row M012; riderHitShakeL). In L.
+   */
   lightMinL: number;
   lightMaxL: number;
   riderHitL: number;
@@ -403,10 +408,22 @@ export function shakeNumbers(): ShakeNumbers {
  * (game-plan/BALANCE-feel.md l.177, "boss slams and crushes apply `0.20 to 0.28 L`", names no attack and no
  * class): a boss's hazard of the class `Heavy` is a slam and takes the range's low end, one of the class
  * `Crushing` is a crush and takes its high end; a `Graze` or a `Hit` of his shakes only when it lands on the
- * rider, as the rider's hit.
+ * rider, as the rider's hit (riderHitShakeL).
  */
 export function slamShakeL(n: ShakeNumbers, cls: DamageClass): number {
   return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : 0;
+}
+
+/**
+ * The amount of a hit that lands on the knight, in L, by the hit's class, whoever deals it (the manager's
+ * order of Dec 2, 2026, 10:03 PM MT). game-plan/SOUND.md l.259, row M012: "when the hit is of class Heavy
+ * (20%) or Crushing (35%), such as a boss slam; the shake is 0.20 to 0.28 L"; game-plan/BALANCE-feel.md l.177
+ * gives the rider's hit `0.14 L`. PICK (SOUND.md l.259 names the range for the two classes and not which
+ * class takes which end): a `Graze` and a `Hit` the rider's amount, a `Heavy` the range's low end, a
+ * `Crushing` its high end, the same split as slamShakeL. The larger of two jolts stands (model.ts, jolt).
+ */
+export function riderHitShakeL(n: ShakeNumbers, cls: DamageClass): number {
+  return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : n.riderHitL;
 }
 
 // ---------------------------------------------------------------------------------------------------
