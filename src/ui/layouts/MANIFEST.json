@@ -626,6 +626,54 @@
    "sha256": "57bc0ec3d96fd1c6d0897b2fb4aa203e16a526aa5eca44eb00affa58b5e08338",
    "bytes": 17922
   },
+  "hud/hud_guide_arrows_off_computer.json": {
+   "sha256": "9608ad57590d22df1c2c1057eb3e7e7d63a1f6efc9f17e1ef9f30369715ad986",
+   "bytes": 17456
+  },
+  "hud/hud_guide_arrows_off_computer_t125.json": {
+   "sha256": "5194cd9185cf6184163199fe1d1d4c6eec0ad467cadfdbe7b950ab5d84af985d",
+   "bytes": 17457
+  },
+  "hud/hud_guide_arrows_off_computer_t150.json": {
+   "sha256": "53cc23582dfcc04e56d98c232827c1857b8c2f5376dae5a030a81bec7db9bb44",
+   "bytes": 17456
+  },
+  "hud/hud_guide_arrows_off_ipad.json": {
+   "sha256": "4aa32060bd6ef6b2d5078234caa235aae1b23aa142f570094d8341a3e10ba000",
+   "bytes": 17432
+  },
+  "hud/hud_guide_arrows_off_ipad_t125.json": {
+   "sha256": "68f0aa1e5399ec4618a609fc96556f2692a1ea84d31fb85444e19c01a5a9cc7f",
+   "bytes": 17433
+  },
+  "hud/hud_guide_arrows_off_ipad_t150.json": {
+   "sha256": "06f688650baa7b1b29c54197583757f72de72b84b916d4f861a99ba50748c11d",
+   "bytes": 17432
+  },
+  "hud/hud_guide_arrows_off_upright_phone.json": {
+   "sha256": "247b2e80162127963c1863b3bc9aaa27e2b268feb2286f5bc715eb9f127a1521",
+   "bytes": 15991
+  },
+  "hud/hud_guide_arrows_off_upright_phone_t125.json": {
+   "sha256": "eece43791e175ed44c070b06161874bd7aee259a940cc8c589ba2c549e785d5e",
+   "bytes": 15992
+  },
+  "hud/hud_guide_arrows_off_upright_phone_t150.json": {
+   "sha256": "50cb38684d38a598de627b48be2f2349bee59718d98266033c56bd8c31f4271d",
+   "bytes": 15991
+  },
+  "hud/hud_guide_arrows_off_sideways_phone.json": {
+   "sha256": "b4aa01baac20aea3ef9c8d74266fda5291acc6947d0f47e493727cc8b4a0c94a",
+   "bytes": 17370
+  },
+  "hud/hud_guide_arrows_off_sideways_phone_t125.json": {
+   "sha256": "d7227d8c1c183e48562ace59e3ea298b263d1762334c313d66130af6eea09560",
+   "bytes": 17371
+  },
+  "hud/hud_guide_arrows_off_sideways_phone_t150.json": {
+   "sha256": "6d3fb7515eebed7370c29d52db16592905386eb425bfb3035ae379e65df54166",
+   "bytes": 17370
+  },
   "teach_captions/teach_ride_computer.json": {
    "sha256": "96ad0f58325138d67f5e4841f6309f32b349c24e7a0318c8313e1160d46e773d",
    "bytes": 16474

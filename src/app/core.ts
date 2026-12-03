@@ -99,6 +99,8 @@ export function createCore(options: CoreOptions): Core {
   let carry = 0;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
+  /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
+  let skipOwed = false;
 
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
   function capRowOfWindow(): CapRowName {
@@ -126,6 +128,7 @@ export function createCore(options: CoreOptions): Core {
     steerSent = { x: 0, y: 0 };
     carry = 0;
     relay = null;
+    skipOwed = false;
     store.countRun();
     sounds.app('runBegins');
     core.onRun?.();
@@ -194,7 +197,11 @@ export function createCore(options: CoreOptions): Core {
     if (control === 'pause') { sounds.app('pause'); return send({ type: 'pause' }); }
     if (overlay === null) return 'none';
     // card_input_delay_s: the rules take no press on an overlay before its inputFrom; the app sends none.
-    if (run.gateTick < overlay.inputFrom) return 'none';
+    if (run.gateTick < overlay.inputFrom) {
+      // But the Skip of a chest's reveal is kept for the tick the guard is over (the ruling under the chest's branch below).
+      if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { skipOwed = true; return 'input'; }
+      return 'none';
+    }
     if (overlay.kind === 'hand') {
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
@@ -226,7 +233,14 @@ export function createCore(options: CoreOptions): Core {
       }
     }
     if (overlay.kind === 'chest') {
-      if (overlay.stage === 'reveal') return control === 'run.chest.skip' ? send({ type: 'skip' }) : 'none';
+      // The manager's ruling of Dec 2 (point 12): "the screen sends its `skip` when the guard is over, or again
+      // until it is taken." The rules drop a skip inside card_input_delay_s (src/sim/chests/index.ts, `early`),
+      // so the press is kept and sent by step() at the first tick the guard is over.
+      if (overlay.stage === 'reveal') {
+        if (control !== 'run.chest.skip') return 'none';
+        skipOwed = true;
+        return 'input';
+      }
       if (overlay.stage === 'choice') {
         const card = /^card:(\d+)$/.exec(control);
         if (card) {
@@ -291,6 +305,12 @@ export function createCore(options: CoreOptions): Core {
     }
     bodies.push(...held);
     held = [];
+    // A Skip pressed on a chest's reveal: sent when the rules' guard is over, and dropped when the reveal is gone.
+    if (skipOwed) {
+      const open = state.run.overlay;
+      if (playback || open === null || open.kind !== 'chest' || open.stage !== 'reveal') skipOwed = false;
+      else if (tick >= open.inputFrom) bodies.push({ type: 'skip' });
+    }
     const hadOverlay = state.run.overlay;
     const report = sim.step(bodies);
     for (const event of report.events) {
