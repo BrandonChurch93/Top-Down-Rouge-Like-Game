@@ -19,7 +19,7 @@
 //                    neutral entry mark or without its full 0.90 s fill tell; never triggers Cinder Fall
 //                    when any called guard dies."
 //
-// What it gives the role (warlord.ts, WarlordSeams): the ember rifts of a Call to Arms, as marks for the
+// What it gives the role (warlord.ts, WarlordSeams `begin`, `tick`, `staggers` and `called`): the ember rifts of a Call to Arms, as marks for the
 // role to lay with their tell at the entry marks once the guards have stepped out; and the word that the
 // banner has emptied: the Marshal breaks off and kneels open. The role lays the rifts as its own hazards,
 // clears its marks that are not yet live, stands open and takes the loop up again.
@@ -31,15 +31,12 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - The role's seams `tick` (every tick of the fight), `staggers` (asked on every tick: it breaks off and
-//   stands open) and `called` (the guards have stepped out at the entry marks), asked of J2 on Dec 3, 2026
-//   (points A, B and G of that mail). Until the role asks at them the Marshal plays the kit plain.
 // - `marshal.rift_radius_L` (l.132 "0.9 L radius") and `marshal.isolate_min_guards` (l.133 "at least two
 //   living guards"): numbers the card writes with no name, asked of the data agent on Dec 3, 2026 (laid for
 //   its DV16). While the data holds none of a name: no rift is laid, the banner never goes out.
 // - "never triggers Cinder Fall when any called guard dies" (l.135): the land's rule on a helper's death is
 //   the enemies' and the frame's (CONTRACT 3), no part of the role's seams.
-import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, State, Vec } from '../contract/index';
+import type { BossFight, Json } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -50,19 +47,6 @@ export const EMPTY_THE_BANNER_KEY = 'warlord.la6';
 
 /** The name of its rifts on the card (l.132 "a live striped ember rift"; the table's Mark, "fire rift"). */
 export const EMBER_RIFT = 'Ember Rift';
-
-/** Ground a signature hands the role to lay as hazards of its own: a tell of `tellS`, then live for `lifeS`. */
-export type Ground = { name: string; class: DamageClass; tellS: number; lifeS: number; marks: Shape[] };
-
-/** The seams of this signature the Warlord's role does not ask at yet (WAITS, above). */
-export interface EmptyTheBannerSeams extends WarlordSeams {
-  /** Every tick of the fight, before the role moves. */
-  tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
-  /** Asked on every tick: an answer breaks off what it does (never a strike under way) and it stands open. */
-  staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number } | null;
-  /** The guards of a Call to Arms have stepped out at its entry marks: the ground that burns there. */
-  called?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, marks: readonly Vec[]): Ground | null;
-}
 
 export type BannerAuraOwn = {
   /** How the aura shows (l.132): `warm` with a guard inside it, `ash` empty with guards enough outside it, `off` else. */
@@ -78,7 +62,7 @@ export function bannerAuraOwn(fight: BossFight): BannerAuraOwn {
 }
 
 /** Empty the Banner, for the Warlord's role: `warlord(frame, [emptyTheBanner()])`. */
-export function emptyTheBanner(): Signature<EmptyTheBannerSeams> {
+export function emptyTheBanner(): Signature<WarlordSeams> {
   return {
     land: 6,
     role: 'Warlord',
@@ -150,6 +134,7 @@ export function emptyTheBanner(): Signature<EmptyTheBannerSeams> {
           class: 'Graze',
           tellS: ctx.data.number('marshal.rift_tell_s'),
           lifeS: ctx.data.number('marshal.rift_life_s'),
+          once: false,
           marks: marks.map((m) => ({ kind: 'circle', x: m.x + 0, y: m.y + 0, r })),
         };
       },

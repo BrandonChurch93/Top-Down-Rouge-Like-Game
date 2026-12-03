@@ -2,17 +2,18 @@
 // l.157 to l.161, its gold l.163): one describe a line of its card, Sees, Happens, Can do, Never. Every
 // expected number is read from the data by its name, never from the role's kit or the signature's file.
 //
-// Two seams of this signature the role does not ask at yet (WAITS, src/sim/boss/runner-la6.ts): `cooled` and
-// `tick`. A test asks at them as the role will: `cooled` once a puddle on the tick it hardens, with the coin
-// laid on the field as the role's spill lays it and counted in the role's gold; `tick` first on every tick.
-// The skid itself goes through the role (its seam `shies`).
+// The role asks at every seam of the signature (`tick`, `patchLifeS`, `cooled`, `shies`), and the tests of
+// "through the role" ride the role's own Molten Tithe Spill to its cooling. The field of these tests is a
+// stand that only notes what is placed, so a test lays each placed coin on the field's list as the field
+// does (`step`). Where a test needs a trail at a place and a tick of its own it asks `cooled` as the role
+// does (`harden`): once a puddle, the coin laid at its middle and counted in the role's gold.
 //
 // Two numbers of l.159 have no name in the data yet (asked of the data agent, its DV16): the fixture stands
 // another number of the data in for each (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { kitCardNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
-import type { Vec } from '../../../src/sim/contract/index';
+import type { Coin, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { moltenTrail, moltenTrailOwn, MOLTEN_TRAIL_KEY } from '../../../src/sim/boss/runner-la6';
@@ -41,6 +42,7 @@ const n = (f: F, name: string) => f.data.number(name as Parameters<F['data']['nu
 const need = (f: F) => n(f, 'tithe_rider.greed_coins');
 const fresh = (f: F) => f.ctx.ticks(n(f, 'tithe_rider.greed_window_s'));
 /** Farther from the Runner than every card's range: no attack starts. */
+let coinId = 0;
 const beyond = (f: F) => Math.max(...(['R1', 'R2', 'R3', 'R4'] as const).map((c) => kitCardNumber(c, 'When', 'within_L'))) + n(f, 'rider_body_radius_L');
 
 /** The rider keeps far from the Runner, toward the ring's middle from it: it flees and starts no attack. */
@@ -49,12 +51,17 @@ function keepAway(f: F): void {
   rideTo(f, at(f.body.pos, Math.atan2(ring.y - f.body.pos.y, ring.x - f.body.pos.x), beyond(f)));
 }
 
-/** One world tick as the role will play it: the signature's `tick` first, then the role's move. */
+/** One world tick: the role's move (it asks the signature's `tick` first), then the field lays what was placed. */
 function step(f: F, away = true): void {
   if (away) keepAway(f);
   f.state.clock.tick += 1;
-  S.tick!(f.state, f.ctx, f.fight, f.body);
+  const placed = f.calls.placed.length;
   f.role.move(f.state, f.ctx, f.fight, f.body);
+  for (const thing of f.calls.placed.slice(placed) as { kind: string; pos: Vec; gold: number; line: Coin['line'] }[]) {
+    if (thing.kind !== 'coin') continue;
+    coinId += 1;
+    f.state.field.coins.push({ id: coinId, pos: { ...thing.pos }, gold: thing.gold, line: thing.line });
+  }
 }
 
 function steps(f: F, k: number, away = true): void {
@@ -67,7 +74,26 @@ function fleeing(f: F): void {
   expect(own(f).phase).toBe('run');
 }
 
-let coinId = 0;
+/**
+ * The rider rides close behind the Rider until its Molten Tithe Spill is told: the puddles the role laid.
+ * `middle` stands the Rider in the ring's middle first, where the whole line behind it lies in the ring (a
+ * ring beyond the wall is not laid, ENEMIES-bosses.md l.154).
+ */
+function spillTold(f: F, middle = true) {
+  if (middle) {
+    const ring = f.fight.ring!;
+    f.body.pos = { x: ring.x, y: ring.y };
+    f.body.prev = { x: ring.x, y: ring.y };
+  }
+  for (let i = 0; own(f).phase !== 'tell'; i++) {
+    if (i > f.ctx.ticks(n(f, 'runner.escape_s'))) throw new Error('never told the spill');
+    rideTo(f, at(f.body.pos, own(f).head + Math.PI, f.body.radius + n(f, 'rider_body_radius_L')));
+    step(f, false);
+  }
+  expect(own(f).attack).toBe('caltrop');
+  return standing(f).filter((h) => h.shape.kind === 'circle');
+}
+
 /**
  * A trail hardens: the role asks `cooled` for each puddle on this tick and lays what it answers through its
  * spill, a coin of the ordinary value at the puddle's middle, counted in the fight's gold. Gives the coins' ids.
@@ -132,7 +158,46 @@ describe('Molten Trail and Greed Turn, Sees (LA6 l.158, l.163)', () => {
     expect(trail(f).puddles).toHaveLength(1);
   });
 
-  it.todo('through the role: when a puddle of the Molten Tithe Spill has lain tithe_rider.r1_patch_life_s the role asks `cooled` and lays the coin at its middle (WAITS for J2: the seam and the kit\'s life by land)');
+  it('through the role: a puddle of the Molten Tithe Spill lies live for tithe_rider.r1_patch_life_s, the land\'s own time and not the kit card\'s, and then the role lays its coin at its middle', () => {
+    const f = titheRider();
+    fleeing(f);
+    const laid = spillTold(f);
+    expect(laid).toHaveLength(f.kit.caltrop.count);
+    const life = f.ctx.ticks(n(f, 'tithe_rider.r1_patch_life_s'));
+    expect(life).not.toBe(f.ctx.ticks(kitCardNumber('R1', 'Strike', 'for_s')));
+    for (const h of laid) expect(h.endAt - h.liveAt).toBe(life);
+    const before = f.calls.placed.length;
+    const spilt = own(f).spilt;
+    while (f.state.clock.tick < laid[0]!.endAt) {
+      expect(laid.every((h) => h.phase !== 'spent')).toBe(true);
+      expect(trail(f).puddles).toHaveLength(0);
+      step(f);
+    }
+    // Hardened: the molten ground is spent, a coin of the ordinary value lies at each puddle's middle.
+    expect(laid.every((h) => h.phase === 'spent')).toBe(true);
+    const coins = f.calls.placed.slice(before);
+    const each = n(f, 'tithe_rider.trail_puddle.coins');
+    expect(coins).toHaveLength(laid.length * each);
+    laid.forEach((h, k) => {
+      const m = h.shape as { x: number; y: number };
+      expect(coins[k * each]).toEqual({ kind: 'coin', pos: { x: m.x, y: m.y }, gold: n(f, 'coin'), line: 'coin' });
+    });
+    expect(own(f).spilt).toBe(spilt + laid.length * each * n(f, 'coin'));
+    expect(trail(f).puddles.map((p) => p.at)).toEqual(laid.map(() => f.state.clock.tick));
+  });
+
+  it('through the role: with the fight\'s gold at runner.trail_gold_cap the puddles lie their time and cool to slag, no coin laid', () => {
+    const f = titheRider();
+    fleeing(f);
+    const laid = spillTold(f);
+    own(f).spilt = n(f, 'runner.trail_gold_cap');
+    const before = f.calls.placed.length;
+    while (f.state.clock.tick < laid[0]!.endAt) step(f);
+    expect(laid.every((h) => h.phase === 'spent')).toBe(true);
+    expect(f.calls.placed.slice(before)).toHaveLength(0);
+    expect(trail(f).puddles).toHaveLength(0);
+    expect(own(f).spilt).toBe(n(f, 'runner.trail_gold_cap'));
+  });
 });
 
 describe('Molten Trail and Greed Turn, Happens (LA6 l.159)', () => {
@@ -308,6 +373,30 @@ describe('Molten Trail and Greed Turn, Can do (LA6 l.160)', () => {
   });
 });
 
+describe('Molten Trail and Greed Turn, Can do through the role (LA6 l.160)', () => {
+  it('wait for the role\'s own trail to cool, sweep tithe_rider.greed_coins of its coins: the Rider skids, open for tithe_rider.greed_stagger_s', () => {
+    const f = titheRider();
+    fleeing(f);
+    const laid = spillTold(f);
+    while (f.state.clock.tick < laid[0]!.endAt) step(f);
+    const lying = f.state.field.coins.filter((c) => laid.some((h) => Math.hypot(c.pos.x - (h.shape as { x: number }).x, c.pos.y - (h.shape as { y: number }).y) === 0));
+    expect(lying.length).toBeGreaterThanOrEqual(need(f));
+    // The coins are seen lying; then the rider sweeps them up, one short first.
+    step(f);
+    sweep(f, lying.slice(0, need(f) - 1).map((c) => c.id));
+    step(f);
+    expect(f.fight.open).toBe(false);
+    sweep(f, lying.slice(need(f) - 1, need(f)).map((c) => c.id));
+    while (own(f).phase !== 'opening') {
+      if (f.state.clock.tick > laid[0]!.endAt + fresh(f)) throw new Error('the Rider never turned');
+      step(f);
+    }
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'tithe_rider.greed_stagger_s')));
+    expect(trail(f).turned).toBe(own(f).loop);
+  });
+});
+
 describe('Molten Trail and Greed Turn, Never (LA6 l.161)', () => {
   it('never cools a puddle into a coin past runner.trail_gold_cap: with the fight\'s gold one coin short of room, every puddle is slag', () => {
     const f = titheRider();
@@ -334,12 +423,7 @@ describe('Molten Trail and Greed Turn, Never (LA6 l.161)', () => {
   it('never skips the tell on R1: with the signature the Molten Tithe Spill is told for the card\'s whole time', () => {
     const f = titheRider();
     fleeing(f);
-    for (let i = 0; own(f).phase !== 'tell'; i++) {
-      if (i > f.ctx.ticks(n(f, 'runner.escape_s'))) throw new Error('never told the spill');
-      rideTo(f, at(f.body.pos, own(f).head + Math.PI, f.body.radius + n(f, 'rider_body_radius_L')));
-      step(f, false);
-    }
-    expect(own(f).attack).toBe('caltrop');
+    spillTold(f, false);
     let told = 0;
     while (own(f).phase === 'tell') {
       expect(standing(f).every((h) => h.phase === 'tell')).toBe(true);
@@ -362,23 +446,28 @@ describe('Molten Trail and Greed Turn, the stronger form and the role (LA6 l.162
     expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'tithe_rider.greed_stagger_s')));
   });
 
-  it('the role with no signature handed in is unchanged: it keeps no state of the signature, and with no coin swept the two ride the same', () => {
+  it('the role with no signature handed in is unchanged: it keeps no state of the signature, its puddles lie the kit card\'s time and leave no coin; the signature changes no step and no tell of the ride', () => {
     const a = titheRider();
     const b = plain();
     expect(b.fight.own[MOLTEN_TRAIL_KEY]).toBeUndefined();
     const run = a.ctx.ticks(n(a, 'runner.opening_s')) * a.kit.caltrop.count;
+    const ride = (f: F) => ({ phase: own(f).phase, attack: own(f).attack, loop: own(f).loop, head: own(f).head, until: own(f).until });
     for (let i = 0; i < run; i++) {
       // The rider rides close behind the one, and stands at the same place for the other: attacks are told.
       const behind = at(a.body.pos, own(a).head + Math.PI, a.body.radius + n(a, 'rider_body_radius_L'));
       rideTo(a, behind);
       rideTo(b, behind);
       step(a, false);
-      b.state.clock.tick += 1;
-      b.role.move(b.state, b.ctx, b.fight, b.body);
+      step(b, false);
       expect(b.body.pos).toEqual(a.body.pos);
-      expect(runnerOwn(b.fight)).toEqual(own(a));
+      expect(ride(b)).toEqual(ride(a));
     }
+    const told = (f: F) => f.state.hazards.map((h) => ({ attack: h.attack, class: h.class, shape: h.shape, liveAt: h.liveAt }));
     expect(a.state.hazards.length).toBeGreaterThan(0);
-    expect(b.state.hazards).toEqual(a.state.hazards);
+    expect(told(b)).toEqual(told(a));
+    const patches = (f: F) => f.state.hazards.filter((h) => h.shape.kind === 'circle').map((h) => h.endAt - h.liveAt);
+    expect(new Set(patches(b))).toEqual(new Set([b.ctx.ticks(kitCardNumber('R1', 'Strike', 'for_s'))]));
+    expect(new Set(patches(a))).toEqual(new Set([a.ctx.ticks(n(a, 'tithe_rider.r1_patch_life_s'))]));
+    expect(b.calls.placed).toHaveLength(0);
   });
 });

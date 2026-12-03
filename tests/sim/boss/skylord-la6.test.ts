@@ -2,17 +2,20 @@
 // l.110): one describe a line of its card, Sees, Happens, Can do, Never, and the stronger form's line. Every
 // expected number is read from the data by its name, never from the role's kit or the signature's file.
 //
-// The two seams of this signature the role does not ask at yet (WAITS, src/sim/boss/skylord-la6.ts): `landed`
-// and `struck`. A test asks at them as the role will: `landed` once on the tick a Block Drop's block lands,
-// `struck` once for each hit of a weapon on a fallen block. The slab is the role's own block, fallen in the
-// role's own Block Drop, wherever the test needs no other place for it.
+// The slab is the role's own block, fallen in the role's own Block Drop, and its lines are the hazards the
+// role laid at the signature's word. Where a test needs a slab at a place of its own it lays a block as the
+// role's Block Drop leaves one and asks the signature's `landed` as the role does. A weapon's hit on the slab
+// comes through the role's own door (`hit`) on a body that stands in the slab: the frame lays no such body
+// yet (WAITS, src/sim/boss/skylord-la6.ts), so the test stands one there. The seam `struck` is also asked
+// by itself, for its answer.
 //
 // Five numbers of l.106 and l.107 have no name in the data yet (asked of the data agent, its DV16): the
 // fixture stands another number of the data in for each (signs-b-helpers.ts), so the rule is proved and not
 // the value.
 import { describe, expect, it } from 'vitest';
-import { buildData } from '../../../src/sim/contract/index';
-import type { Shape } from '../../../src/sim/contract/index';
+import { kitCardDurationS } from '../../../src/data/index';
+import { addEnemy, buildData } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, Shape } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { HOT_SLAB_KEY, SLAB_SHARD, hotSlabOwn, shatterTheHotSlab } from '../../../src/sim/boss/skylord-la6';
@@ -48,14 +51,22 @@ const need = (f: F) => n(f, 'ember_wyrm.slab_break_hits');
 /** One hit of a weapon on a slab, as the role will tell it: what the weapon dealt, whatever it is. */
 const hit = (f: F, block: Block, dealt = n(f, 'rider_body_radius_L')) => S.struck!(f.state, f.ctx, f.fight, f.body, block, dealt);
 
-/** The role's own Block Drop lands its block: the tick it fell, and what the signature answers the role. */
+/** The Slab Shards the role has laid and that are not spent. */
+const shards = (f: F): Hazard[] => f.state.hazards.filter((h) => h.attack === SLAB_SHARD && h.phase !== 'spent');
+
+/** The role's own Block Drop lands its block: the tick it fell, and the lines the role laid from it. */
 function drop(f: F) {
   untilPhase(f, 'flight');
   const block = own(f).blocks[own(f).blocks.length - 1]!;
-  const before = structuredClone(block);
-  const got = S.landed!(f.state, f.ctx, f.fight, f.body, block);
-  expect(block).toEqual(before);
-  return { block, lines: got?.lines ?? null };
+  return { block, lines: shards(f) };
+}
+
+/** A body of the fight that stands in a slab: what a weapon hits when it hits the slab (WAITS: the frame's). */
+function bodyIn(f: F, block: Block): Enemy {
+  return addEnemy(f.state, {
+    ...structuredClone(f.body), form: 'helper', owner: 'boss', pos: { x: block.x, y: block.y }, prev: { x: block.x, y: block.y },
+    radius: block.r, hurtRadius: block.r, carriesGold: false, ai: {},
+  });
 }
 
 /** A slab on the floor at a place the test needs: a block as the role's Block Drop leaves it, landed this tick. */
@@ -88,7 +99,15 @@ function shatter(f: F, block: Block) {
 /** A place this far from the Wyrm's body, toward the ring's middle from it. */
 function fromWyrm(f: F, away: number): P {
   const ring = f.fight.ring!;
-  return at(f.body.pos, Math.atan2(ring.y - f.body.pos.y, ring.x - f.body.pos.x), away);
+  const r = radiusOfBlock();
+  const toward = Math.atan2(ring.y - f.body.pos.y, ring.x - f.body.pos.x);
+  // Toward the ring's middle first, then turned by sixteenths of a turn, to the first place that lies in the
+  // ring and on no slab that already lies (the role finds a hit's slab by its place).
+  for (let k = 0; k < 16; k++) {
+    const p = at(f.body.pos, toward + (k * Math.PI) / 8, away);
+    if (far(p, ring) + r < ring.r && own(f).blocks.every((b) => far(p, b) > b.r + r)) return p;
+  }
+  throw new Error('no free place for a slab at that range of the Wyrm');
 }
 
 const capsules = (marks: Shape[]) => marks.map((m) => structuredClone(m) as Capsule);
@@ -98,17 +117,19 @@ const SIDES: P[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: 
 describe('Shatter the Hot Slab, Sees (LA6 l.106)', () => {
   it('the slab that lands throws four lines from its four sides: Slab Shard, Graze, each from the slab\'s edge, ember_wyrm.shard_length_L long and ember_wyrm.shard_width_L wide', () => {
     const f = wyrm();
-    expect(f.fight.own[HOT_SLAB_KEY]).toBeUndefined();
+    expect(f.fight.own[HOT_SLAB_KEY]).toEqual({ slabs: [] });
     const ring = f.fight.ring!;
     // The rider waits in the ring's middle: the slab falls there, far from the wall.
     rideTo(f, { x: ring.x, y: ring.y });
     const { block, lines } = drop(f);
     expect(far(block, ring) + block.r + n(f, 'ember_wyrm.shard_length_L')).toBeLessThan(ring.r);
-    expect(lines).not.toBeNull();
-    expect(lines!.name).toBe(SLAB_SHARD);
-    expect(lines!.class).toBe('Graze');
-    expect(lines!.marks).toHaveLength(SIDES.length);
-    capsules(lines!.marks).forEach((m, k) => {
+    expect(lines).toHaveLength(SIDES.length);
+    for (const h of lines) {
+      expect(h.class).toBe('Graze');
+      expect(h.owner).toBe('boss');
+      expect(h.ownerId).toBe(f.body.id);
+    }
+    capsules(lines.map((h) => h.shape)).forEach((m, k) => {
       const side = SIDES[k]!;
       expect(m.kind).toBe('capsule');
       expect(m.x0).toBeCloseTo(block.x + side.x * block.r, 9);
@@ -154,18 +175,38 @@ describe('Shatter the Hot Slab, Sees (LA6 l.106)', () => {
     expect(slabs(f)).toEqual([{ block: second.id, hits: 0 }]);
   });
 
+  it('the lines are told before they fly: laid on the tick the slab lands, a tell of ember_wyrm.shard_tell_s (longer by boss_first_loop_extra_tell_s in the fight\'s first loop), then live for the kit\'s Bolt-line strike, each spent by its first hit', () => {
+    const f = wyrm();
+    const { lines } = drop(f);
+    const landed = f.state.clock.tick;
+    expect(own(f).loop).toBe(0);
+    const tell = f.ctx.ticks(n(f, 'ember_wyrm.shard_tell_s') + n(f, 'boss_first_loop_extra_tell_s'));
+    for (const h of lines) {
+      expect(h.phase).toBe('tell');
+      expect(h.liveAt - landed).toBe(tell);
+      expect(h.endAt - h.liveAt).toBe(f.ctx.ticks(kitCardDurationS('M1', 'Strike')));
+      expect(h.once).toBe(true);
+    }
+    until(f, () => f.state.clock.tick === lines[0]!.liveAt, 'the tell ends');
+    expect(lines.every((h) => h.phase === 'live')).toBe(true);
+    until(f, () => f.state.clock.tick === lines[0]!.endAt, 'the shards have flown');
+    expect(shards(f)).toHaveLength(0);
+    // The seam's own answer: the card's tell, plain.
+    const again = slabAt(f, { x: f.fight.ring!.x, y: f.fight.ring!.y }).lines!;
+    expect(again).toMatchObject({ name: SLAB_SHARD, class: 'Graze', tellS: n(f, 'ember_wyrm.shard_tell_s'), lifeS: kitCardDurationS('M1', 'Strike'), once: true });
+  });
+
   named('ember_wyrm.shard_tell_s', 'the plan\'s own numbers stand by their names: ember_wyrm.shard_tell_s, ember_wyrm.shard_length_L, ember_wyrm.shard_width_L', () => {
     const f = wyrm(false, real);
     const ring = f.fight.ring!;
     rideTo(f, { x: ring.x, y: ring.y });
-    const { lines } = drop(f);
-    const m = capsules(lines!.marks)[0]!;
-    expect(lines!.tellS).toBe(real.number('ember_wyrm.shard_tell_s' as never));
+    untilPhase(f, 'flight');
+    const lines = slabAt(f, { x: ring.x, y: ring.y }).lines!;
+    const m = capsules(lines.marks)[0]!;
+    expect(lines.tellS).toBe(real.number('ember_wyrm.shard_tell_s' as never));
     expect(m.x1 - m.x0).toBeCloseTo(real.number('ember_wyrm.shard_length_L' as never), 9);
     expect(m.r).toBeCloseTo(real.number('ember_wyrm.shard_width_L' as never) / 2, 9);
   });
-
-  it.todo('through the role: on the tick the Molten Slab Drop\'s block lands the role asks `landed` and lays the four lines as hazards of its own, a tell of ember_wyrm.shard_tell_s and then live (WAITS for J2: the seam)');
 });
 
 describe('Shatter the Hot Slab, Happens (LA6 l.107)', () => {
@@ -245,7 +286,40 @@ describe('Shatter the Hot Slab, Happens (LA6 l.107)', () => {
     expect(shatter(f, beyond)).toEqual({ breaks: true, openS: null });
   });
 
-  it.todo('through the role: a weapon\'s hit on the slab reaches `struck`; at its word the role takes the slab off the floor, drops the Wyrm where it hovers, opens it for ember_wyrm.slab_vent_open_s and clears its marks not yet live (WAITS for J2: the seam; and for the slab as a body a weapon can hit)');
+  it('through the role\'s own door: the hits of the count on a body in the slab take the slab off the floor, drop the Wyrm where it hovers and open it for ember_wyrm.slab_vent_open_s; then the loop is taken up', () => {
+    const f = wyrm();
+    untilPhase(f, 'flight');
+    const { block } = slabAt(f, fromWyrm(f, n(f, 'ember_wyrm.slab_vent_range_L') / 2));
+    const stood = bodyIn(f, block);
+    const where = { ...f.body.pos };
+    for (let k = 1; k < need(f); k++) {
+      f.role.hit!(f.state, f.ctx, f.fight, stood, n(f, 'rider_body_radius_L'));
+      expect(own(f).blocks).toContainEqual(block);
+      expect(own(f).phase).toBe('flight');
+      expect(f.fight.open).toBe(false);
+    }
+    f.role.hit!(f.state, f.ctx, f.fight, stood, n(f, 'rider_body_radius_L'));
+    expect(own(f).blocks.some((b) => b.id === block.id)).toBe(false);
+    expect(own(f).phase).toBe('beat');
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'ember_wyrm.slab_vent_open_s')));
+    expect(f.body.pos).toEqual(where);
+    until(f, () => !f.fight.open, 'the opening ends');
+    until(f, () => own(f).phase === 'tell', 'the loop is taken up with a tell');
+  });
+
+  it('through the role\'s own door: a slab broken beyond the range is off the floor and the Wyrm flies on, never open', () => {
+    const f = wyrm();
+    untilPhase(f, 'flight');
+    const { block } = slabAt(f, fromWyrm(f, n(f, 'ember_wyrm.slab_vent_range_L') + NEAR));
+    const stood = bodyIn(f, block);
+    for (let k = 0; k < need(f); k++) f.role.hit!(f.state, f.ctx, f.fight, stood, n(f, 'rider_body_radius_L'));
+    expect(own(f).blocks.some((b) => b.id === block.id)).toBe(false);
+    expect(own(f).phase).toBe('flight');
+    expect(f.fight.open).toBe(false);
+  });
+
+  it.todo('a weapon reaches the slab: the frame lays the slab as a body a weapon can hit (WAITS for the frame and the data: its catalogue id and size)');
 });
 
 describe('Shatter the Hot Slab, Can do (LA6 l.108)', () => {
@@ -267,7 +341,8 @@ describe('Shatter the Hot Slab, Never (LA6 l.109)', () => {
     const f = wyrm();
     const ring = f.fight.ring!;
     const tellS = n(f, 'ember_wyrm.shard_tell_s');
-    expect(drop(f).lines!.tellS).toBe(tellS);
+    const first = drop(f);
+    for (const h of first.lines) expect(h.liveAt - f.state.clock.tick).toBeGreaterThanOrEqual(f.ctx.ticks(tellS));
     expect(slabAt(f, { x: ring.x - ring.r / 2, y: ring.y + ring.r / 3 }).lines!.tellS).toBe(tellS);
     expect(slabAt(f, { x: ring.x, y: ring.y - ring.r + radiusOfBlock() }).lines!.tellS).toBe(tellS);
   });
@@ -336,13 +411,19 @@ describe('Shatter the Hot Slab, the stronger form (LA6 l.110): the Dread Ember W
 });
 
 describe('Shatter the Hot Slab is the Citadel\'s alone', () => {
-  it('the role with no signature handed in keeps no cracked slab, and plays the same loop tick for tick', () => {
-    const loop = (f: F) => phaseLog(f, () => own(f).loop >= 1);
+  it('the role with no signature handed in keeps no cracked slab and lays no shard; the signature adds its lines beside the loop and changes no step of it', () => {
+    const loop = (f: F) => phaseLog(f, () => {
+      if (f === a) expect(shards(f)).toHaveLength(0);
+      else thrown += shards(f).length;
+      return own(f).loop >= 1;
+    });
+    let thrown = 0;
     const a = plain();
     const b = wyrm();
     expect(loop(b)).toEqual(loop(a));
     expect(a.fight.own[HOT_SLAB_KEY]).toBeUndefined();
-    expect(b.state.hazards).toEqual(a.state.hazards);
+    expect(thrown).toBeGreaterThan(0);
+    expect(b.state.hazards.filter((h) => h.attack !== SLAB_SHARD).map((h) => h.attack)).toEqual(a.state.hazards.map((h) => h.attack));
   });
 });
 
@@ -350,7 +431,7 @@ if (unnamed('ember_wyrm.shard_tell_s') || unnamed('ember_wyrm.slab_break_hits'))
   describe('Shatter the Hot Slab, while the data holds no name for a number of l.106 and l.107 (asked of the data agent)', () => {
     it('no shard line is laid, the slab does not break and the smoke drops nobody: the slab is the kit\'s plain block', () => {
       const f = wyrm(false, real);
-      untilPhase(f, 'flight');
+      expect(drop(f).lines).toHaveLength(0);
       const { block, lines } = slabAt(f, fromWyrm(f, NEAR));
       expect(lines).toBeNull();
       for (let k = 0; k < real.number('tithe_rider.spill.coins'); k++) expect(hit(f, block)).toBeNull();

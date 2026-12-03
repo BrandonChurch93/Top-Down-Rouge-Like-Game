@@ -18,7 +18,7 @@
 //   Never   (l.109) "Never fires a Slab Shard without its full 0.9 s Bolt line; never hurts the rider with
 //                    the upward smoke vent; never drops the slab without a full 1.0 s Landing ring."
 //
-// What it gives the role (skylord.ts, SkylordSeams): the four shard lines of a slab that has landed, as
+// What it gives the role (skylord.ts, SkylordSeams `landed` and `struck`): the four shard lines of a slab that has landed, as
 // marks for the role to lay with their tell, and the word of a weapon's hit on a slab: whether it breaks,
 // and whether its smoke drops the Wyrm, and for how long it lies open. The role lays the lines as its own
 // hazards, takes the broken slab off the floor, drops the body, stands open and takes the loop up again.
@@ -28,20 +28,19 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - The role's seams `landed` (a Block Drop's block has landed) and `struck` (a weapon's hit on a fallen
-//   block), asked of J2 on Dec 3, 2026 (points C and D of that mail). Until the role asks at them the slab
-//   is the kit's plain block.
 // - The slab as a body a weapon can hit (the frame and the data: a catalogue id and a size for it), as the
-//   standard of land 1 (warlord-la1.ts). Until then its hits come only through the role.
+//   standard of land 1 (warlord-la1.ts). The role asks `struck` for a hit on a body of the fight that stands
+//   in a fallen block (skylord.ts, hit); the frame lays no such body yet, so no weapon reaches the slab.
 // - `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L` (l.106),
 //   `ember_wyrm.slab_break_hits` and `ember_wyrm.slab_vent_range_L` (l.107): numbers the card writes with no
 //   name, asked of the data agent on Dec 3, 2026 (laid for its DV16). While the data holds none of a name:
 //   no shard line is laid, the slab does not break, the smoke drops nobody.
-import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, State } from '../contract/index';
+import { kitCardDurationS } from '../../data/index';
+import type { BossFight, Json, Shape } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, toRingWall, unitOf } from './role';
 import type { Signature } from './role';
 import { skylordOwn } from './skylord';
-import type { Block, SkylordSeams } from './skylord';
+import type { SkylordSeams } from './skylord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const HOT_SLAB_KEY = 'skylord.la6';
@@ -54,42 +53,28 @@ const TAU = 2 * Math.PI;
 /** The sides of a slab, one a quarter turn (l.106 "four cardinal ... from its four sides"): geometry, no number of the game. */
 const SIDES = [0, 1, 2, 3].map((k) => (k * TAU) / 4);
 
-/** Marks a signature hands the role to lay as hazards of its own: a tell of `tellS`, then live. */
-export type Lines = { name: string; class: DamageClass; tellS: number; marks: Shape[] };
-
-/** The seams of this signature the Skylord's role does not ask at yet (WAITS, above). */
-export interface HotSlabSeams extends SkylordSeams {
-  /** A Block Drop's block has landed: the marks it throws; null for the kit's plain block. */
-  landed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block): { lines: Lines } | null;
-  /**
-   * A weapon's hit landed on a fallen block. `breaks`: the role takes the block off the floor. `openS` not
-   * null: the body drops to the floor where it hovers and lies open that long; marks not yet live are cleared.
-   */
-  struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block, dealt: number): { breaks: boolean; openS: number | null } | null;
-}
-
 export type HotSlabOwn = {
   /** The cracked slabs that lie: the fallen block's number and the hits it has taken. */
   slabs: { block: number; hits: number }[];
 };
 
-/** Its state; laid at the first slab (the Skylord's role asks at no seam at the fight's start yet). */
 export function hotSlabOwn(fight: BossFight): HotSlabOwn {
-  if (fight.own[HOT_SLAB_KEY] === undefined) {
-    const own: HotSlabOwn & Record<string, Json> = { slabs: [] };
-    laySignOwn(fight, HOT_SLAB_KEY, own);
-  }
   return fight.own[HOT_SLAB_KEY] as unknown as HotSlabOwn;
 }
 
 /** Shatter the Hot Slab, for the Skylord's role: `skylord(frame, [shatterTheHotSlab()])`. */
-export function shatterTheHotSlab(): Signature<HotSlabSeams> {
+export function shatterTheHotSlab(): Signature<SkylordSeams> {
   return {
     land: 6,
     role: 'Skylord',
     name: 'Shatter the Hot Slab',
     key: HOT_SLAB_KEY,
     seams: {
+      begin(_state, _ctx, fight) {
+        const own: HotSlabOwn & Record<string, Json> = { slabs: [] };
+        laySignOwn(fight, HOT_SLAB_KEY, own);
+      },
+
       /**
        * Sees (l.106): four Bolt lines from the slab's four sides, `ember_wyrm.shard_length_L` long and
        * `ember_wyrm.shard_width_L` wide, Graze, after a tell of `ember_wyrm.shard_tell_s`.
@@ -97,6 +82,10 @@ export function shatterTheHotSlab(): Signature<HotSlabSeams> {
        * axes, right, down, left and up of the screen, whatever way the Wyrm faced; each starts at the
        * slab's edge (the fallen block's radius from its middle).
        * A line that would pass the ring wall is drawn only up to it (ENEMIES-bosses.md l.154).
+       * PICK (l.106 "0.9 s Bolt lines" writes the tell and no time of the shards' flight): they fly as the
+       * kit's Bolt lines do, for the strike of the kit's card of Bolt lines, the Fan Volley (card M1, Strike,
+       * ENEMIES-bosses.md l.316), and as there a shard is spent by the hit it lands.
+       * The role lays them as its own ground, with their tell, if the rider has a way out of them.
        */
       landed(_state, ctx, fight, _body, block) {
         const own = hotSlabOwn(fight);
@@ -116,7 +105,8 @@ export function shatterTheHotSlab(): Signature<HotSlabSeams> {
           if (!(length > 0)) continue;
           marks.push({ kind: 'capsule', x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, r: wideL / 2 });
         }
-        return marks.length > 0 ? { lines: { name: SLAB_SHARD, class: 'Graze', tellS, marks } } : null;
+        if (marks.length === 0) return null;
+        return { lines: { name: SLAB_SHARD, class: 'Graze', tellS, lifeS: kitCardDurationS('M1', 'Strike'), once: true, marks } };
       },
 
       /**

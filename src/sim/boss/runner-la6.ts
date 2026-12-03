@@ -21,7 +21,8 @@
 //                    (`tithe_rider.trail_puddle.coins` = 1, up to five coins per spill) ... any spill or
 //                    cooled puddle past the cap drops nothing (puddles cool to dull grey slag)."
 //
-// What it gives the role (runner.ts, RunnerSeams): what a puddle of the Caltrop Spill becomes when its time
+// What it gives the role (runner.ts, RunnerSeams `begin`, `tick`, `patchLifeS`, `cooled` and `shies`): how
+// long a puddle of the Caltrop Spill lies in this land, what a puddle of the Caltrop Spill becomes when its time
 // has run (so many coins, or slag), and the word that it shies when the rider has swept up a trail's coins.
 // The role lays the puddles with their tell, takes them up, lays the coins through its capped spill, stands
 // open and takes the loop up again.
@@ -32,16 +33,13 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - The role's seams `cooled` (a puddle's time has run: what it becomes, laid at its middle) and `tick` (every
-//   tick of the fight), asked of J2 on Dec 3, 2026 (points H and A of that mail). Until the role asks at
-//   them no puddle cools into a coin. Until `tick` is asked the coins are watched only on the ticks the role
-//   asks `shies` (the ticks it flees with no attack under way).
-// - `tithe_rider.r1_patch_life_s` (the land table's override of card R1, l.158): the puddles' life is the
-//   role's kit by land (asked of J2 in the same mail).
+// - The land table's other overrides of the kit's cards (l.147 to l.155) are the role's kit by land, a view
+//   of the data by land (asked of J2 on Dec 3, 2026, who asks the data agent). The puddles' life alone is
+//   handed here, through the seam `patchLifeS`, because the cooling hangs on it.
 // - `tithe_rider.greed_coins` and `tithe_rider.greed_window_s` (l.159 "at least three ... within 2.0 s"): two
 //   numbers the card writes with no name, asked of the data agent on Dec 3, 2026 (laid for its DV16). While
 //   the data holds none of a name the Rider never turns.
-import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, Json, State, Tick } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -52,14 +50,6 @@ export const MOLTEN_TRAIL_KEY = 'runner.la6';
 
 /** No measure of the game: two places no farther apart than this are one place (as runner-la1.ts). */
 const SAME = 1e-9;
-
-/** The seams of this signature the Runner's role does not ask at yet (WAITS, above). */
-export interface MoltenTrailSeams extends RunnerSeams {
-  /** Every tick of the fight, before the role moves. */
-  tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
-  /** A puddle of the Caltrop Spill has lain its time: the coins it cools into at its middle; none for slag. */
-  cooled?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, at: Vec): { coins: number } | null;
-}
 
 export type Puddle = {
   /** Its middle, and the tick it hardened: the puddles of one trail harden on one tick. */
@@ -146,7 +136,7 @@ function watch(state: State, ctx: Ctx, fight: BossFight): void {
 }
 
 /** Molten Trail and Greed Turn, for the Runner's role: `runner(frame, [moltenTrail()])`. */
-export function moltenTrail(): Signature<MoltenTrailSeams> {
+export function moltenTrail(): Signature<RunnerSeams> {
   return {
     land: 6,
     role: 'Runner',
@@ -160,6 +150,14 @@ export function moltenTrail(): Signature<MoltenTrailSeams> {
 
       tick(state, ctx, fight) {
         watch(state, ctx, fight);
+      },
+
+      /**
+       * Sees (l.158): "live striped Graze patch for 3.0 s, `tithe_rider.r1_patch_life_s` = 3.0", the land's
+       * own life of the Caltrop Spill's patches in place of the kit's (card R1).
+       */
+      patchLifeS(_state, ctx) {
+        return ctx.data.number('tithe_rider.r1_patch_life_s');
       },
 
       /**
