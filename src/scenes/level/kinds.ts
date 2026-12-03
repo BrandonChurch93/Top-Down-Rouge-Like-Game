@@ -366,6 +366,30 @@ export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY
  */
 export const MARK_DRAW_ORDER: string = 'soonest_on_top';
 
+/**
+ * How the washes of danger marks that lie over each other are painted: `mark_overlap_paint = stacked`
+ * (game-plan/GAME-PLAN-settings.md l.167: "The wash stacks once").
+ * PICK (GAME-PLAN-settings.md l.167 gives the word its one value, and src/data/ of this tree holds no row
+ * of that name): the word is written here, by its name, until the data carries it; the view throws by name
+ * on a word it has no rule for.
+ */
+export const MARK_OVERLAP_PAINT: string = 'stacked';
+
+let washCap = -1;
+
+/**
+ * The most washes of danger marks one pixel carries: `mark_overlap_wash_cap` (GAME-PLAN-settings.md l.167,
+ * "Floor under three or more also carries it twice, never more"). A whole number of 1 or more.
+ */
+export function markWashCap(): number {
+  if (washCap < 0) {
+    const cap = settingNumber('mark_overlap_wash_cap');
+    if (!Number.isInteger(cap) || cap < 1) throw new Error(`mark_overlap_wash_cap is a whole number of 1 or more, got ${cap}`);
+    washCap = cap;
+  }
+  return washCap;
+}
+
 /** The look of an event's warning mark: its shape. Throws by name on a shape the contract does not have. */
 export function warningLook(shape: string): HazardShape {
   if ((HAZARD_SHAPES as readonly string[]).includes(shape)) return shape as HazardShape;

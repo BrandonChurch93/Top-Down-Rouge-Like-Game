@@ -3,6 +3,83 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 22: main b636686e merged; R28, the cap of the washes of marks that lie over each other (written Dec 3, 6:23 AM MT)
+
+Branch `agent/scene-22`, on SCENE 21 510fd482: the merge of main b636686e (ee0cd4c1) and one commit. Outside
+my folders: `src/contracts/world.ts`, lent (the sink word `wash`, the lead's mail of 5:17 AM; one sentence at
+l.178 on, the lead's mail of 6:11 AM; no type of an item changed). `src/data/MANIFEST.json` not moved.
+
+What it holds:
+
+- The sink word `wash` (src/contracts/world.ts, WorldSink, optional, beside `add`, the same arguments): a
+  shape laid as a part of a danger mark's wash. All the wash parts one thing lays in one picture are one
+  wash. The one who draws lays a wash on no pixel where `mark_overlap_wash_cap` washes of things laid
+  earlier already lie (settingNumber, 2 in this data). Fronts and lines go through `add`, uncounted. A
+  painter writes `(sink.wash ?? sink.add)`: where the word is absent the part is laid as any part.
+- How (src/scenes/level/wash.ts, view.ts): one counter a pixel, the graphics card's stencil; the wash of a
+  mark is laid where the count is under the cap, and adds one. A mark's own parts that lie over each other
+  (a capsule's box and its two ends) lay and count once: each mark has its own depth and a pixel takes a
+  mark's wash only where the depth is not that mark's. The gate is turned by nodes of the scene's own in
+  the layer (label `wash gate`), before a mark's wash and after it, and once at the picture's end, where
+  the count is cleared. A picture with no wash has no such node and touches neither buffer.
+- The table: the faint whole fill of a hazard's tell goes through `wash`. Two PICKs, below.
+- world.ts l.178 on: a circle's `x2`, `y2` are the knight's shown place in the same picture (R48), written.
+- Proof script: `node src/scenes/level/dev/wash-still.mjs --windows wide,ipad,phoneUpright,phoneSideways
+  [--texture]`: n circles of one tell in a row, each over the next; the canvas read at a point of every
+  count (0 to n), against the colour the cap gives and the colour no cap would give; exit 1 on NOT HELD.
+
+MEASURED:
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 25 files passed, 0 failed; 173 tests passed, 0
+  failed, 0 skipped. `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS. No whole
+  `npm test`, no build: NOT RUN (the trial is the judge, the lead's mail of 5:40 AM).
+- Controls, red by tests/scenes/level/wash.test.ts and restored (`cmp`): 4. One wash more than the cap (4
+  tests red); a depth test that does not tell a mark from itself (4 red); the count lost between two marks
+  (1 red); the table lays the tell's fill as any part (2 red).
+- On the graphics card (the machine's own Chromium, headless), 4 marks, cap 2, in four windows (wide
+  1920x1080, ipad 2048x1536, phoneUpright 1179x2556, phoneSideways 2556x1179), the same numbers in each:
+  ground 61,90,52; 1 wash over 119,117,58; 2, 3 and 4 over 160,135,62 (no cap would give 188,148,64 and
+  208,158,66). HELD, exit 0. Run twice: the eight stills are the same bytes.
+- The same with `--texture` (the whole picture drawn into one texture first, with antialias, and that onto
+  the canvas): HELD in the four windows, the same numbers. This is a texture pass like the one of Reduce
+  motion's cross-fade, set by the proof page; the cross-fade's own code in view.ts was NOT run with washes.
+- A control of the script itself: the first build of the gate cleared the count between two marks, and
+  the script read NOT HELD with the uncapped colours.
+- Stills (out/work/scene/wash/, sha256 first 12, from the files in place): wash-wide 9e04e843d94e,
+  wash-ipad 866932230ce5, wash-phoneUpright 0785d1808e05, wash-phoneSideways d1642b627284,
+  wash-wide-texture 018ecdf353a3, wash-ipad-texture 62e7a31e975f, wash-phoneUpright-texture 5b68a94b8c89,
+  wash-phoneSideways-texture 819e84a42214.
+- Looked at: wash-wide and wash-phoneUpright-texture. Four orange circles in a row above the knight, each
+  over the next, inside the purple ring. The two end slivers are one wash (paler), all the middle is one
+  even tone: no darker band where three or four lie. The four edge lines are whole and cross each other
+  (lines are not capped). Faults: the row lies partly over the purple ring's band and under a chest's pale
+  ring in the upright phone (the proof's own framing, not the game's); the marks are the stand-in's.
+
+PICKS: 59 by `node tools/picks.mjs` (57 on the merge alone); 2 new:
+
+- src/scenes/level/kinds.ts, MARK_OVERLAP_PAINT = `stacked` (GAME-PLAN-settings.md l.167), until DV18's word
+  is on main; the view throws by name on any other word.
+- src/scenes/level/table.ts, hazard(): a strike's one fill is its front and is not counted (l.167, l.168).
+
+NOT DONE, and needs:
+
+- The painted marks do not use the word yet: src/world/marks/paint.ts lays its wash through `sink.add`
+  (STATED, read on origin/agent/world-marks). Until the marks' painter writes `(sink.wash ?? sink.add)`
+  for its wash, the cap holds on the stand-in alone. R28's row stays open in the kit (not mine).
+- The stand-in's second fill of a tell (the one that grows) is not counted and stacks where tells lie over
+  each other. The proof reads the marks at the tell's start, where that fill has no size. It ends with the
+  painted marks, whose one wash climbs.
+- A picture (a sheet's cell) cannot be a wash: the word takes a shape only.
+- Where a mask of Pixi's holds the stencil of the target, the washes of that pass are laid uncounted (the
+  gate does not turn). No mask is in src/ today (STATED, by search).
+- Which washes are kept: the count follows the order painted, as the plan says (GAME-PLAN-settings.md
+  l.167, "In painting order, a mark's wash is not laid on a pixel where two washes already lie"). With
+  `mark_draw_order` soonest on top the soonest mark is painted last: where more than the cap lie it is
+  its wash that is held back; its fronts and lines show whole (STATED from the code; the proof's marks
+  land on one tick).
+- Cost, NOT MEASURED in frames: each mark with a wash breaks the batch twice (one node before, one after).
+- Next, in the order the lead holds: DV18's two words once on main, R36, veteran, O59, propsInView.
+
 ## SCENE 21: R48, a circle's second place is the knight's shown place (written Dec 3, 6:01 AM MT)
 
 Branch `agent/scene-21`, on SCENE 20 225fdae8: one commit (c95b3543) and a second that mends this report's words. Outside my folders:

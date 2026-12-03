@@ -175,7 +175,9 @@ export interface WorldItem {
    * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
    * `id` the shape's own; `look` the weapon's id of the data (`mutation_<line>` for a mutation's);
    * `form` the weapon's form (base, evolved, fusion); `value` the weapon's slot (-1 for a mutation's).
-   * `shape` the kind of its geometry, and by it: circle: `x`, `y`, `size` = r. sector: `x`, `y`, `size` the
+   * `shape` the kind of its geometry, and by it: circle: `x`, `y`, `size` = r, and `x2`, `y2` the knight's
+   * shown place in the same picture (kit/REQUESTS.md R48), also on a circle listed on after it left the
+   * rules' list. sector: `x`, `y`, `size` the
    * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle. ring: `x`, `y`, `size`,
    * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
    * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
@@ -231,6 +233,16 @@ export interface WorldSink {
    * or false, laid over. A frame the register does not hold is not drawn.
    */
   picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  /**
+   * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
+   * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
+   * wash parts one thing lays in one picture are one wash, however they lie over each other. The one who
+   * shows the scene lays a wash on no pixel where `mark_overlap_wash_cap` washes of things laid earlier in
+   * the same picture already lie; a painter sees one thing and cannot hold that. A mark's fronts and lines
+   * go through `add` and are never held back. A shape only: a picture cannot be a wash. Absent: this sink
+   * counts nothing, and a painter lays its wash through `add`.
+   */
+  wash?(shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
   /**
    * The moment of this picture in ticks of the rules: the state's tick plus the share between two ticks.
    * What a painter moves (a stride, a breath), it moves by this. Absent: 0 (a list drawn for no run).

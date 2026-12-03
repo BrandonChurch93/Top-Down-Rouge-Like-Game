@@ -7,8 +7,8 @@
 // registered no Sprite is ever made and the level draws as it did before the seam.
 //
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { Container, Graphics, Sprite } from 'pixi.js';
-import type { GraphicsContext, Texture } from 'pixi.js';
+import { Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
+import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
@@ -19,7 +19,9 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
+import { markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
+import { WashGate, WASH_TURN } from './wash';
 
 /** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
 const DYNAMIC_SHAPES_KEPT = 96;
@@ -51,10 +53,32 @@ export function setFrameSource(find: ((name: string) => Texture | null) | null):
   frameOf = find ?? worldFrame;
 }
 
+/**
+ * A turn of the wash's gate at a place of the order (wash.ts; kit/REQUESTS.md R28): a node with no pixel of
+ * its own that stands before the place's shape and, when the picture is drawn, opens the gate for the mark
+ * `mark` or, at 0, closes it. Shown only where the gate turns: before the first wash part of a mark, and
+ * before the first part after a wash.
+ */
+interface Turn {
+  node: RenderContainer;
+  mark: number;
+  /** The first wash of the picture: the count starts from nothing. */
+  fresh: boolean;
+  /** The layer's last child: after every part, it ends the count of the picture. */
+  last: boolean;
+}
+
 /** One picture's parts: a container at the camera's place and scale, and its pool of parts. */
 interface Layer {
   box: Container;
   parts: Graphics[];
+  /** The gate's turn of a place of the order, where one was ever needed there. Empty until a wash is laid. */
+  turns: (Turn | undefined)[];
+  /** The last child of the box: it ends the count of a picture that laid a wash. Absent until a wash is laid. */
+  tail?: Turn;
+  /** The mark the gate stands open for as the list is laid (0: closed), and whether the picture laid a wash yet. */
+  gate: number;
+  washed: boolean;
   /**
    * The picture of a place of the order, where a picture was ever laid there: it stands right after that
    * place's shape among the box's children, and only one of the two shows. Empty until a painter lays a picture.
@@ -67,7 +91,7 @@ interface Layer {
 }
 
 function makeLayer(): Layer {
-  return { box: new Container(), parts: [], pics: [], used: 0, shown: 0, pictures: 0 };
+  return { box: new Container(), parts: [], turns: [], gate: 0, washed: false, pics: [], used: 0, shown: 0, pictures: 0 };
 }
 
 export class LevelView implements LevelScene {
@@ -87,14 +111,23 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
-    add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
+    add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
+    wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
     now: 0,
   };
+  /** The wash's gate (wash.ts), one for both layers: a layer is drawn whole before the other. */
+  private readonly washGate = new WashGate();
+  /** What PixiJS believes it last set of the graphics card's state, to be laid again after the gate. */
+  private readonly believed = new DrawState();
+  /** The place in the list of the thing being laid, the thing whose wash was laid last, and the marks with a wash so far. */
+  private item = -1;
+  private washItem = -1;
+  private marks = 0;
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
@@ -289,7 +322,16 @@ export class LevelView implements LevelScene {
     this.into = layer;
     layer.used = 0;
     layer.pictures = 0;
-    for (let i = 0; i < list.length; i++) layItem(list[i]!, this.sink, this.onPainter);
+    layer.gate = 0;
+    layer.washed = false;
+    this.washItem = -1;
+    this.marks = 0;
+    for (let i = 0; i < list.length; i++) {
+      this.item = i;
+      layItem(list[i]!, this.sink, this.onPainter);
+    }
+    // After every part of a picture that laid a wash, its count is ended.
+    if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);
     layer.shown = layer.used;
     return k;
@@ -301,10 +343,93 @@ export class LevelView implements LevelScene {
       layer.parts[i]!.visible = false;
       const pic = layer.pics[i];
       if (pic) pic.visible = false;
+      const turn = layer.turns[i];
+      if (turn) turn.node.visible = false;
     }
+    if (from === 0 && layer.tail) layer.tail.node.visible = false;
   }
 
-  private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number): void {
+  /**
+   * The mark of the wash being laid: all the wash parts of one thing of the list are one wash, and each
+   * thing with a wash has a number of its own in the picture, from 1 (src/contracts/world.ts, `wash`).
+   */
+  private washMark(): number {
+    if (MARK_OVERLAP_PAINT !== 'stacked') throw new Error(`The scene has no rule for mark_overlap_paint "${MARK_OVERLAP_PAINT}"`);
+    if (this.washItem !== this.item) {
+      this.washItem = this.item;
+      this.marks++;
+    }
+    return this.marks;
+  }
+
+  /** A node that turns the gate when the picture is drawn; hidden until a place needs it. */
+  private makeTurn(last = false): Turn {
+    const turn: Turn = { node: new RenderContainer((renderer) => this.turnGate(renderer, turn)), mark: 0, fresh: false, last };
+    turn.node.label = WASH_TURN;
+    turn.node.visible = false;
+    return turn;
+  }
+
+  /**
+   * The gate at a place of the order, as the list is laid: the part at `at` (its shape is `g`) is a wash
+   * part of the mark `mark`, or at 0 no wash. A turn stands before the shape only where the gate turns there.
+   */
+  private gateAt(layer: Layer, at: number, g: Graphics, mark: number): void {
+    let turn = layer.turns[at];
+    if (mark === layer.gate) {
+      if (turn) turn.node.visible = false;
+      return;
+    }
+    if (!turn) {
+      turn = this.makeTurn();
+      layer.turns[at] = turn;
+      layer.box.addChildAt(turn.node, layer.box.getChildIndex(g));
+      if (!layer.tail) {
+        layer.tail = this.makeTurn(true);
+        layer.box.addChild(layer.tail.node);
+      }
+    }
+    turn.mark = mark;
+    turn.fresh = mark > 0 && !layer.washed;
+    turn.node.visible = true;
+    layer.gate = mark;
+    if (mark > 0) layer.washed = true;
+  }
+
+  /**
+   * The gate turned, as the picture is drawn (wash.ts). Where a mask about the scene holds the stencil, the
+   * gate stays shut and the washes are laid uncounted. After the gate closes PixiJS forgets the stencil
+   * comparison it last set and lays its own depth test and depth mask again, so that what it believes of the
+   * graphics card is true.
+   */
+  private turnGate(renderer: Renderer, turn: Turn): void {
+    const pixi = renderer as WebGLRenderer;
+    const gl = pixi.gl;
+    if (!gl) return;
+    const gate = this.washGate;
+    if (turn.mark > 0) {
+      if (!gate.open) {
+        const targets = renderer.renderTarget;
+        // The buffers of the stencil and the depth, where the picture is drawn into a texture that has none yet.
+        targets.ensureDepthStencil();
+        const mode = (targets.getGpuRenderTarget(targets.renderTarget) as { stencilMode?: STENCIL_MODES }).stencilMode;
+        if (mode !== undefined && mode !== STENCIL_MODES.DISABLED && mode !== STENCIL_MODES.NONE) return;
+      }
+      gate.before(gl, turn.mark, markWashCap(), turn.fresh);
+      return;
+    }
+    if (turn.last) {
+      if (!gate.end(gl)) return;
+    } else {
+      if (!gate.open) return;
+      gate.after(gl);
+    }
+    pixi.stencil.resetState();
+    this.believed.data = pixi.state.stateId;
+    pixi.state.forceState(this.believed);
+  }
+
+  private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, mark: number): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
@@ -313,10 +438,11 @@ export class LevelView implements LevelScene {
     if (!g) {
       g = new Graphics(ctx);
       layer.parts.push(g);
-      layer.box.addChild(g);
+      this.addPart(layer, g);
     } else if (g.context !== ctx) {
       g.context = ctx;
     }
+    if (mark !== layer.gate || layer.turns[layer.used]) this.gateAt(layer, layer.used, g, mark);
     const pic = layer.pics[layer.used];
     if (pic) pic.visible = false;
     layer.used++;
@@ -327,6 +453,12 @@ export class LevelView implements LevelScene {
     g.tint = this.diagnostic === 'standins' && !this.painting ? flagged(colour) : colour;
     g.alpha = alpha;
     g.visible = true;
+  }
+
+  /** A new place's shape, last among the box's children but for the node that closes the gate after all. */
+  private addPart(layer: Layer, g: Graphics): void {
+    if (layer.tail) layer.box.addChildAt(g, layer.box.getChildIndex(layer.tail.node));
+    else layer.box.addChild(g);
   }
 
   /**
@@ -346,9 +478,10 @@ export class LevelView implements LevelScene {
     if (!g) {
       g = new Graphics(this.shapes.disc);
       layer.parts.push(g);
-      layer.box.addChild(g);
+      this.addPart(layer, g);
     }
     g.visible = false;
+    if (layer.gate !== 0 || layer.turns[at]) this.gateAt(layer, at, g, 0);
     let pic = layer.pics[at];
     if (!pic) {
       pic = new Sprite(texture);

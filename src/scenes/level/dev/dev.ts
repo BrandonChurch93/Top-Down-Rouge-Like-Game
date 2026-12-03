@@ -5,6 +5,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
+import { addHazard } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
@@ -12,9 +13,9 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, WIND_REACHED_SHARE, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, WIND_REACHED_SHARE, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
-import { CLEARED_SHOW_TICKS, LINE_SHARE, RATIO } from '../standin-style';
+import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
 import { capScene, demoScene } from './demo-state';
 import { rideUntil } from './ride';
@@ -120,6 +121,72 @@ function loadGoing(row: string, after: number, eased = false): { going: number; 
   run = null;
   const by = eliteGoing();
   return { going: elites.length, tick: state.clock.tick, haltTicks: ticksOf(by.haltS), lastTicks: ticksOf(by.lastS), zoom: v.zoom };
+}
+
+/** The class of the marks of the wash's proof: one class, so one colour of wash. */
+const WASH_PROOF_CLASS = 'Hit';
+
+/**
+ * The proof of the wash's count (kit/REQUESTS.md R28; wash.ts): the demo state with no body and no mark of
+ * its own, and `n` circle tells of one class in a row over the knight, their tells just begun (no front is
+ * laid yet), so spaced that the point `j` of the row lies under `j` + 1 of them and half a spacing from every
+ * edge line; a first point lies under none. `marked` false: the same state with no mark, for the ground under
+ * each point. Gives the points in pixels of the canvas with how many marks lie over each, and the wash's
+ * colour and strength (standin-style.ts) and the cap (kinds.ts), for the script to say what each point
+ * should show. The framing (the row's place and width in the view) is this page's own.
+ * `texture`: the picture of the tick is drawn into one texture first and that texture onto the canvas, as the
+ * picture before a cut is under Reduce motion (view.ts, fade): the gate then turns in a texture's own pass.
+ */
+function washProof(row: string, n: number, marked: boolean, texture = false): { points: { x: number; y: number; over: number }[]; colour: number; alpha: number; cap: number; radiusPx: number } {
+  const world = scene.root.children[0] as Container;
+  world.cacheAsTexture(false);
+  const dev = demoScene(width / height, capRow(row));
+  const state = dev.state;
+  state.enemies = [];
+  state.hazards = [];
+  state.shapes = [];
+  const v = state.view;
+  const k = Math.max(width / v.w, height / v.h);
+  // The row's whole width is a third of the narrower side of the view, a quarter of the view's height above its middle.
+  const span = Math.min(v.w, v.h) / 3;
+  const d = span / (2 * n - 1);
+  const r = (n * d) / 2;
+  const x0 = v.x - ((n - 1) * d) / 2;
+  const y = v.y - v.h / 4;
+  if (marked) {
+    for (let i = 0; i < n; i++) {
+      addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'wash proof', class: WASH_PROOF_CLASS, phase: 'tell', shape: { kind: 'circle', x: x0 + i * d, y, r }, liveAt: state.clock.tick * 2, endAt: state.clock.tick * 4, once: true, own: {} });
+    }
+  }
+  scene.reset();
+  scene.tick(state, []);
+  shown = state;
+  run = null;
+  if (texture) {
+    // Laid once, so the texture has what to hold; one pixel of it is one pixel of the canvas.
+    scene.draw(state, 0);
+    world.cacheAsTexture({ resolution: k, antialias: true });
+  }
+  const points: { x: number; y: number; over: number }[] = [];
+  for (let j = -1; j < n; j++) {
+    const x = x0 + (j + 1 / 2 - n / 2) * d;
+    points.push({ x: Math.round(width / 2 + (x - v.x) * k), y: Math.round(height / 2 + (y - v.y) * k), over: j + 1 });
+  }
+  return { points, colour: COLOUR.tell[WASH_PROOF_CLASS], alpha: ALPHA.tellFill, cap: markWashCap(), radiusPx: r * k };
+}
+
+/** The colour of the canvas at points of it, as the graphics card holds it: one picture drawn, then read. */
+function pixelsAt(points: readonly { x: number; y: number }[]): number[][] {
+  sceneDev.show(0, 'none');
+  const { gl } = stage;
+  const out: number[][] = [];
+  const px = new Uint8Array(4);
+  for (const p of points) {
+    // The graphics card counts the rows from the bottom.
+    gl.readPixels(p.x, height - 1 - p.y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    out.push([px[0]!, px[1]!, px[2]!]);
+  }
+  return out;
 }
 
 function need(): State {
@@ -465,6 +532,8 @@ const sceneDev = {
   },
   /** One more tick of the ride, following the body `rideTo('windUp', ...)` stopped on (the strip of a tell). */
   windStep,
+  washProof,
+  pixelsAt,
   /** The same body as it stands now, with no step. */
   windNow(): Record<string, number | string | boolean> {
     return windNow(need());

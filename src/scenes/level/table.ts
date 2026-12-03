@@ -30,6 +30,11 @@ export type ShapeName = StaticShape | DynamicShape;
 export interface PartSink {
   add(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
   /**
+   * A part of the wash of a danger mark, counted by the one who draws (src/contracts/world.ts, `wash`;
+   * kit/REQUESTS.md R28). Absent: a sink that counts nothing; the wash goes through `add`.
+   */
+  wash?(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
+  /**
    * The length of one point of the screen in L, at this picture (the view sets it from the canvas, the
    * logical view and the pixels of a point). Absent or 0: no floor is held (a list drawn for no screen).
    */
@@ -451,19 +456,28 @@ for (const shape of HAZARD_SHAPES) {
   for (const cls of DAMAGE_CLASSES) HAZARD_ROWS.set(`${shape}.${cls}`, { shape, tell: COLOUR.tell[cls as DamageClass], strike: COLOUR.strike[cls as DamageClass] });
 }
 
+/**
+ * A part laid as any part, or, `washed`, as a part of a danger mark's wash: counted where the sink counts
+ * (src/contracts/world.ts, `wash`; kit/REQUESTS.md R28), and through `add` where it does not.
+ */
+function lay(s: PartSink, washed: boolean, shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void {
+  if (washed && s.wash) s.wash(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+  else s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
 /** A capsule from one place to another: a box its length and a half disc at each end, so no part lies over another. */
-function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r: number, colour: number, alpha: number): void {
+function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r: number, colour: number, alpha: number, washed = false): void {
   const dx = x1 - x0;
   const dy = y1 - y0;
   const len = Math.hypot(dx, dy);
   if (len === 0) {
-    s.add('disc', x0, y0, r, r, 0, colour, alpha);
+    lay(s, washed, 'disc', x0, y0, r, r, 0, colour, alpha);
     return;
   }
   const turn = Math.atan2(dy, dx);
-  s.add('box', (x0 + x1) / 2, (y0 + y1) / 2, len, 2 * r, turn, colour, alpha);
-  s.add('half', x1, y1, r, r, turn, colour, alpha);
-  s.add('half', x0, y0, r, r, turn + Math.PI, colour, alpha);
+  lay(s, washed, 'box', (x0 + x1) / 2, (y0 + y1) / 2, len, 2 * r, turn, colour, alpha);
+  lay(s, washed, 'half', x1, y1, r, r, turn, colour, alpha);
+  lay(s, washed, 'half', x0, y0, r, r, turn + Math.PI, colour, alpha);
 }
 
 /**
@@ -477,20 +491,27 @@ function hazard(it: DrawItem, s: PartSink): void {
   const tell = it.form === 'tell';
   const colour = tell ? row.tell : row.strike;
   const whole = tell ? ALPHA.tellFill : ALPHA.strike;
+  // The faint fill of a tell is the mark's wash: the one who draws counts it, and no pixel carries more than
+  // `mark_overlap_wash_cap` of them (kit/REQUESTS.md R28). PICK (game-plan/GAME-PLAN-settings.md l.167,
+  // l.168: the wash is counted, "Fronts, lines and the Bolt's track are not counted or capped"; the stand-in
+  // of a strike is one fill, which the plan names neither): a strike's fill is its front, and is not counted.
+  // The fill that grows as the tell runs is the stand-in's front of the tell and is not counted either: where
+  // tells lie over each other it stacks. It ends with the painted marks, whose one wash climbs.
+  const washed = tell;
   const r = it.size;
   switch (row.shape) {
     case 'circle':
-      s.add('discBig', it.x, it.y, r, r, 0, colour, whole);
+      lay(s, washed, 'discBig', it.x, it.y, r, r, 0, colour, whole);
       if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
-      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole);
+      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
       if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
     case 'sector': {
       const inner = r > 0 ? it.size2 / r : 0;
-      s.add('sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
+      lay(s, washed, 'sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
       if (tell) {
         // The fill grows from the inner edge to the outer.
         const reach = it.size2 + (r - it.size2) * it.t;
@@ -500,7 +521,7 @@ function hazard(it: DrawItem, s: PartSink): void {
     }
     case 'ring': {
       const inner = r > 0 ? it.size2 / r : 0;
-      s.add('annulus', it.x, it.y, r, r, 0, colour, whole, inner);
+      lay(s, washed, 'annulus', it.x, it.y, r, r, 0, colour, whole, inner);
       if (tell) {
         const reach = it.size2 + (r - it.size2) * it.t;
         if (reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
