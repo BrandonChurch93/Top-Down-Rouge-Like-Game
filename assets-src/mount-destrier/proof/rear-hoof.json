@@ -1,0 +1,169 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/hoof-measure.py. L behind the ground pivot (the key's anchor), along the picture, toward the tail.",
+ "px_per_L": 337,
+ "ground_band_below_pivot_L": [
+  0.024,
+  0.071
+ ],
+ "gallop_rear_touch_behind_L": [
+  0.138,
+  0.289,
+  0.636
+ ],
+ "gallop_mean_L": 0.354,
+ "gallop_nearest_L": 0.138,
+ "gallop_farthest_L": 0.636,
+ "halt_rear_touch_behind_L": [
+  0.213,
+  0.214,
+  0.347,
+  0.433
+ ],
+ "halt_mean_L": 0.302,
+ "hooves": [
+  {
+   "key": "horse-gallop-1",
+   "rear": true,
+   "touches": false,
+   "touch_L": -0.206,
+   "from_L": -0.233,
+   "to_L": -0.18,
+   "below_pivot_L": 0.005
+  },
+  {
+   "key": "horse-gallop-2",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.289,
+   "from_L": -0.363,
+   "to_L": -0.245,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-gallop-2",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.138,
+   "from_L": -0.206,
+   "to_L": -0.096,
+   "below_pivot_L": 0.053
+  },
+  {
+   "key": "horse-gallop-3",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.636,
+   "from_L": -0.665,
+   "to_L": -0.558,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-gallop-4",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.092,
+   "from_L": 0.031,
+   "to_L": 0.138,
+   "below_pivot_L": 0.065
+  },
+  {
+   "key": "horse-gallop-4",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.254,
+   "from_L": 0.176,
+   "to_L": 0.319,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-gallop-5",
+   "rear": false,
+   "touches": true,
+   "touch_L": -0.144,
+   "from_L": -0.194,
+   "to_L": -0.111,
+   "below_pivot_L": 0.024
+  },
+  {
+   "key": "horse-gallop-5",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.125,
+   "from_L": 0.034,
+   "to_L": 0.182,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-halt-1",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.433,
+   "from_L": -0.505,
+   "to_L": -0.375,
+   "below_pivot_L": 0.059
+  },
+  {
+   "key": "horse-halt-1",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.213,
+   "from_L": -0.28,
+   "to_L": -0.152,
+   "below_pivot_L": 0.036
+  },
+  {
+   "key": "horse-halt-1",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.055,
+   "from_L": -0.013,
+   "to_L": 0.112,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-halt-1",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.204,
+   "from_L": 0.136,
+   "to_L": 0.263,
+   "below_pivot_L": 0.047
+  },
+  {
+   "key": "horse-halt-2",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.347,
+   "from_L": -0.392,
+   "to_L": -0.321,
+   "below_pivot_L": 0.024
+  },
+  {
+   "key": "horse-halt-2",
+   "rear": true,
+   "touches": true,
+   "touch_L": -0.214,
+   "from_L": -0.276,
+   "to_L": -0.157,
+   "below_pivot_L": 0.039
+  },
+  {
+   "key": "horse-halt-2",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.055,
+   "from_L": -0.009,
+   "to_L": 0.11,
+   "below_pivot_L": 0.071
+  },
+  {
+   "key": "horse-halt-2",
+   "rear": false,
+   "touches": true,
+   "touch_L": 0.206,
+   "from_L": 0.139,
+   "to_L": 0.267,
+   "below_pivot_L": 0.047
+  }
+ ]
+}

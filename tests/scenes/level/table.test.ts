@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -126,9 +126,18 @@ describe('the draw table of a level\'s scene', () => {
     }
     // The states of a body each change its picture.
     const base = picture(partsOf(item('enemy', { look: body, form: 'regular' })), blankItem());
-    for (const flag of [FLAG.flash, FLAG.stunned, FLAG.slowed, FLAG.untargetable, FLAG.carriesGold]) {
+    for (const flag of [FLAG.flash, FLAG.untargetable]) {
       expect(picture(partsOf(item('enemy', { look: body, form: 'regular', flags: flag })), blankItem())).not.toBe(base);
     }
+    // The status marks are no part of the body's row (R62): each is an item of its own, a picture a look.
+    const marks = new Set<string>();
+    for (const m of STATUS_MARKS) {
+      expect(picture(partsOf(item('enemy', { look: body, form: 'regular', flags: m.flag })), blankItem())).toBe(base);
+      const parts = partsOf(item('status', { look: m.look, flags: m.flag }));
+      expect(parts.length, m.look).toBeGreaterThan(0);
+      marks.add(picture(parts, blankItem()));
+    }
+    expect(marks.size).toBe(STATUS_MARKS.length);
     const boss = PHASE_1_BODIES.find((b) => b.form === 'boss')!;
     expect(picture(partsOf(item('enemy', { look: boss.body, form: 'boss', flags: FLAG.open })), blankItem()))
       .not.toBe(picture(partsOf(item('enemy', { look: boss.body, form: 'boss' })), blankItem()));
@@ -199,15 +208,18 @@ describe('the draw table of a level\'s scene', () => {
     const hurts = new Set<number>([...Object.values(COLOUR.tell), ...Object.values(COLOUR.strike)]);
     const pictures = new Set<string>();
     for (const shape of LOOKS.warnings) {
-      const it = item('warning', { look: shape, form: 'tell', t: 0.5, x2: 6, y2: 2, size2: 0.8, arc: 0.3, angle: 1 });
+      // A solid's mark and a neutral's say their geometry in `shape` (kinds.ts, WARNING_SOLID, WARNING_NEUTRAL; neutral-hazard.test.ts has their drawing).
+      const it = item('warning', { look: shape, form: 'tell', t: 0.5, x2: 6, y2: 2, size2: 0.8, arc: 0.3, angle: 1, ...(shape === WARNING_SOLID || shape === WARNING_NEUTRAL ? { shape: HAZARD_SHAPES[0] } : {}) });
       const parts = partsOf(it);
       sound(parts, `the warning ${shape}`);
       for (const p of parts) expect(hurts.has(p.colour), `the warning ${shape} is in no colour of a hurt`).toBe(false);
       pictures.add(picture(parts, it));
     }
-    // An entry mark of a boss's call is drawn as a circle's warning is (R27: the word is for a painter).
-    expect(pictures.size).toBe(LOOKS.warnings.length - 1);
-    expect(LOOKS.warnings).toEqual([...HAZARD_SHAPES, WARNING_ENTRY]);
+    // An entry mark of a boss's call is drawn as a circle's warning is (R27: the word is for a painter), and
+    // the stand-in draws a neutral's mark as it draws a solid's (kinds.ts, WARNING_NEUTRAL): two pairs of twins.
+    const twins = [WARNING_ENTRY, WARNING_NEUTRAL];
+    expect(pictures.size).toBe(LOOKS.warnings.length - twins.length);
+    expect(LOOKS.warnings).toEqual([...HAZARD_SHAPES, WARNING_ENTRY, WARNING_SOLID, WARNING_NEUTRAL]);
     // The ring less its gap: one arc that faces away from the gap and stops at the gap's two sides.
     const gapDir = 1;
     const gapHalf = 0.3;

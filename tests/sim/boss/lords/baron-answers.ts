@@ -1,5 +1,5 @@
 // How a rider answers the Drowned Baron's cards (each card's "Rider answer", game-plan/ENEMIES-lords.md l.217
-// to l.275): B2 "already be inside the finish"; B5 "stay outside the outer rim until both beats are spent",
+// to l.281): B2 "already be inside the finish"; B5 "stay outside the outer rim until both beats are spent",
 // down the dry notch; B6 "behind the seal". The others are laid ahead of him: a step behind his locked aim.
 import type { Enemy, Vec } from '../../../../src/sim/contract/index';
 import type { LordOwn } from '../../../../src/sim/boss/lords/index';

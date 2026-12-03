@@ -3,9 +3,12 @@
 // tick of his last hit with `angle` the way it threw him, `since` the tick his facing last changed.
 // Every expected number is read from the state or worked out from it here.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
+import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { FLAG, RING_LOOKS, riderFlashS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -83,6 +86,84 @@ describe('the rider\'s moments on his item', () => {
         expect(Math.sin(it.angle)).toBeCloseTo(0, 12);
       }
     }
+  });
+
+  it('says the end of the safety his last hit began (R63): none before the first, then the rules\' timer as that hit set it, kept through a safety laid later, gone at a reset', () => {
+    const { model, state } = begin();
+    const r = state.rider;
+    expect(step(model, state).endAt).toBeUndefined();
+    // The rules write the timer at the landing, in the tick of the event (src/sim/rider/index.ts): so does the test.
+    const land = (setting: 'safety_after_hit_s' | 'lord_hit_grace_s'): number => {
+      r.safetyUntil = state.clock.tick + 1 + ticksOf(settingNumber(setting));
+      return r.safetyUntil;
+    };
+    const first = land('safety_after_hit_s');
+    let it = step(model, state, [hit(state, -1)]);
+    expect([it.hitAt, it.endAt]).toEqual([state.clock.tick, first]);
+    expect(first).toBeGreaterThan(state.clock.tick);
+    // A safety another rule lays later (a revive's) moves the rules' timer and not the hit's end.
+    r.safetyUntil = state.clock.tick + ticksOf(settingNumber('revive_safety_s'));
+    expect(r.safetyUntil).not.toBe(first);
+    for (const alpha of [0, 0.5, 1]) expect(step(model, state, [], alpha).endAt).toBe(first);
+    // The next hit, a lord's: its own end, by the lord's setting.
+    const second = land('lord_hit_grace_s');
+    it = step(model, state, [hit(state, -1)]);
+    expect([it.hitAt, it.endAt]).toEqual([state.clock.tick, second]);
+    model.reset();
+    it = step(model, state);
+    expect([it.hitAt, it.endAt]).toEqual([undefined, undefined]);
+    // No other thing of the list takes the rider's reading of the field: a body has none.
+    for (const o of copy(model.list(state, 0))) if (o.kind === 'enemy') expect(o.endAt).toBeUndefined();
+  });
+
+  it('says the same end on a run of the real rules: at each landed hit, the hit\'s tick and the plan\'s safety after a hit', () => {
+    const sim = createSim({ ...firstRideStart(), view: viewOf(aspectOf(PHASE_1_WINDOWS[0])), keptAlive: true }, 1, 'computer', buildModules());
+    const model = new SceneModel();
+    const safety = ticksOf(settingNumber('safety_after_hit_s'));
+    // The length of the test's ride, standing: a length of the test, no number of the game.
+    const RIDE_TICKS = ticksOf(settingNumber('safety_after_hit_s')) * 64;
+    let hits = 0;
+    for (let i = 0; i < RIDE_TICKS; i++) {
+      const report = sim.step([]);
+      model.tick(sim.state, report.events);
+      const landed = report.events.filter((e) => e.type === 'riderHit');
+      const rider = model.list(sim.state, 0).find((o) => o.kind === 'rider')!;
+      if (landed.length > 0) {
+        hits++;
+        const tick = landed[landed.length - 1]!.tick;
+        expect([rider.hitAt, rider.endAt]).toEqual([tick, tick + safety]);
+        expect(rider.endAt).toBe(sim.state.rider.safetyUntil);
+      } else if (hits === 0) expect(rider.endAt).toBeUndefined();
+      else expect(rider.endAt).toBe(rider.hitAt! + safety);
+    }
+    expect(hits).toBeGreaterThan(1);
+  });
+
+  it('says Reduce Motion to his painter by a bit of his flags, in every picture while it is on, hit or not; his hit, its way and its end are given under both', () => {
+    const { model, state } = begin();
+    const r = state.rider;
+    const bit = (it: DrawItem): number => it.flags & FLAG.reduceMotion;
+    expect(bit(step(model, state))).toBe(0);
+    model.setReduceMotion(true);
+    expect(bit(step(model, state))).toBe(FLAG.reduceMotion);
+    r.safetyUntil = state.clock.tick + 1 + ticksOf(settingNumber('safety_after_hit_s'));
+    const foe = state.enemies.find((e) => e.pos.x !== r.pos.x || e.pos.y !== r.pos.y)!;
+    const under = step(model, state, [hit(state, foe.id)]);
+    expect(bit(under)).toBe(FLAG.reduceMotion);
+    expect([under.hitAt, under.endAt]).toEqual([state.clock.tick, r.safetyUntil]);
+    expect(under.angle).toBe(Math.atan2(r.pos.y - foe.pos.y, r.pos.x - foe.pos.x));
+    // In every picture of the tick, and on him alone.
+    for (const alpha of [0, 0.5, 1]) {
+      const list = copy(model.list(state, alpha));
+      for (const o of list) expect(o.flags & FLAG.reduceMotion, o.kind).toBe(o.kind === 'rider' ? FLAG.reduceMotion : 0);
+    }
+    // Off again: the bit goes, the hit's three stay as they were.
+    model.setReduceMotion(false);
+    const off = step(model, state);
+    expect(bit(off)).toBe(0);
+    expect([off.hitAt, off.angle, off.endAt]).toEqual([under.hitAt, under.angle, under.endAt]);
+    // The bit is no other bit of the scene's.
+    expect(Object.values(FLAG).filter((v) => v === FLAG.reduceMotion)).toHaveLength(1);
   });
 
   it('says no turn before the first, then the tick his facing last changed, and forgets all at a reset', () => {
@@ -233,5 +314,45 @@ describe('the rider\'s moments on his item', () => {
     model.reset();
     item = step(model, state);
     expect([item.since, item.turnFrom]).toEqual([undefined, undefined]);
+  });
+  it('lays no ring on the floor at his hit (addendum 012, rule 7): the list holds nothing new but his own item\'s word of it, at the hit and through his safety', () => {
+    expect((RING_LOOKS as readonly string[]).includes('riderHit')).toBe(false);
+    for (const from of [-1, 0]) {
+      const { model, state } = begin();
+      const foe = state.enemies[0]!;
+      step(model, state);
+      const kindsOf = (alpha: number): string[] => copy(model.list(state, alpha)).filter((it) => it.kind !== 'rider').map((it) => `${it.kind}/${it.look}/${it.id}`);
+      const before = kindsOf(0);
+      const rings = before.filter((k) => k.startsWith('ring/')).length;
+      const struck = step(model, state, [hit(state, from < 0 ? from : foe.id)]);
+      expect(struck.hitAt).toBe(state.clock.tick);
+      // The list about him is the list of the tick before: no item came with the hit.
+      expect(kindsOf(0)).toEqual(before);
+      // Between two ticks too (the bodies' order follows their places: the same items, sorted).
+      expect(kindsOf(0.5).sort()).toEqual([...before].sort());
+      for (let n = 0; n < ticksOf(settingNumber('safety_after_hit_s')); n++) {
+        step(model, state);
+        expect(kindsOf(0).filter((k) => k.startsWith('ring/')).length).toBe(rings);
+      }
+    }
+  });
+
+  it('flashes him for the plan\'s pulse of a hit, read by its name (flash_hit_pulse_s), to the tick; a hit inside the pulse begins it again', () => {
+    expect(riderFlashS()).toBe(proseNumber('flash_hit_pulse_s'));
+    const span = ticksOf(proseNumber('flash_hit_pulse_s'));
+    expect(span).toBeGreaterThan(0);
+    const { model, state } = begin();
+    const flashed = (it: DrawItem): boolean => (it.flags & FLAG.flash) !== 0;
+    expect(flashed(step(model, state))).toBe(false);
+    // The tick of the hit and every tick of the pulse after it, and no tick more.
+    const seen: boolean[] = [flashed(step(model, state, [hit(state, -1)]))];
+    for (let n = 1; n <= span + span; n++) seen.push(flashed(step(model, state)));
+    expect(seen).toEqual(seen.map((_, n) => n < span));
+    // A second hit at the pulse's last tick: the pulse runs whole from it.
+    const again: boolean[] = [flashed(step(model, state, [hit(state, -1)]))];
+    for (let n = 1; n < span; n++) again.push(flashed(step(model, state)));
+    again[again.length - 1] = flashed(step(model, state, [hit(state, -1)]));
+    for (let n = 1; n <= span; n++) again.push(flashed(step(model, state)));
+    expect(again).toEqual(again.map((_, n) => n < span + span - 1));
   });
 });

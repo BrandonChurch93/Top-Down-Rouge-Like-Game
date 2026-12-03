@@ -1,4 +1,4 @@
-// The frame of a lord's fight (game-plan/ENEMIES-lords.md l.24 to l.46, "Rules every lord follows"): the
+// The frame of a lord's fight (game-plan/ENEMIES-lords.md l.12 to l.46, "Rules every lord follows"): the
 // entrance and its warning, the ring, the three phases and their gates, the loop of a phase (a slot is a walk
 // up when the card asks a range, the tell, the strike, the recovery plain or open, the rest), the helpers, the
 // death, the Rise again. A lord is his section of the plan (numbers.ts: the order of his cards, his fallback,
@@ -201,6 +201,12 @@ export interface LordCard {
    * by the same measure as any other; the card only says where to look.
    */
   places?(c: CardCtx): Vec[];
+  /**
+   * A second way out the card itself names, asked where the check over all its marks found none (D7 "or a
+   * validated route during the harmless pivot"): true when the rider has it. `tellS`: the seconds of the tell
+   * now; `held`: the marks a card before left live. The card answers by the same check (wayOut, ridesOn).
+   */
+  orElse?(c: CardCtx, tellS: number, held: AnyShape[]): boolean;
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -452,7 +458,7 @@ export function helperBodies(c: CardCtx): Enemy[] {
 }
 
 /**
- * A card paces a helper toward a place, harmless (W5 l.170 "Living wolves pace to opposite flanks harmlessly").
+ * A card paces a helper toward a place, harmless (W5 l.185 "Living wolves pace to opposite flanks harmlessly").
  * THE SEAM (seam.ts, ask 1e): a held helper does not pace by its own gait today, so the frame steps its body.
  * PICK (the card names no pace, and the regular's gait is the enemies' module's to read): at the lord's own
  * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring.
@@ -679,7 +685,7 @@ function noteLanded(c: CardCtx): void {
   own.held = kept;
   if (landed.length === 0) return;
   own.landedAt = tick;
-  // "the same one-hit cap applies" (D6, l.349): the fellows of a mark that landed end, kept or not.
+  // "the same one-hit cap applies" (D6, l.356): the fellows of a mark that landed end, kept or not.
   if (landed.includes(own.card)) endHazards(c);
   own.held = own.held.filter((m) => {
     if (!landed.includes(m.card)) return true;
@@ -711,7 +717,7 @@ const HELD_SHARE = 1 / 16;
  * closed form.
  * A place that TOUCHES the distance it must keep counts (the arithmetic's own width, EDGE, as the boss agent's
  * `beyond` and its `placeFree(..., fromSolid - EDGE)` have it). Two cards leave a gap of exactly
- * boss_safe_gap_L "with no margin" (D7's corridor and its intersection, l.363; D1's seam, l.297): the one
+ * boss_safe_gap_L "with no margin" (D7's corridor and its intersection, l.363; D1's seam, l.298): the one
  * place a clear disk fits there is at exactly the distance from both lines, and without the width the rounding
  * of the last digit decided whether it counted (MEASURED before this line: D7's intersection, the rider
  * standing on its middle, counted at 412 of 1,825 places in an open ring; the check found its way out at a
@@ -765,11 +771,50 @@ export type LordWay = {
   place: { x: number; y: number };
 };
 
-function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
-  const { state, ctx, body } = c;
+/**
+ * The measure of the way-out check for a knight at `rider` with so many ticks and so much floor to ride:
+ * how far a place that counts may lie, which places count against the marks, and which he reaches.
+ */
+function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes: AnyShape[], refuge: ((p: Vec) => boolean) | undefined): { reach: number; counts: (p: Vec) => boolean; reached: (p: Vec) => boolean } {
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
+  const riderR = c.ctx.data.number('rider_body_radius_L');
+  const stride = c.kit.rideLs / c.ctx.data.stepHz;
+  const solids = blocks(c);
+  // The nearest centre that counts may be half the disk farther than he can ride.
+  const reach = ride + fromSolid;
+  const counts = (p: Vec): boolean =>
+    dist(p, ring) <= ring.r - fromSolid + EDGE && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
+    && (refuge === undefined || refuge(p));
+  const reached = (p: Vec): boolean =>
+    firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, 1)
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, -1);
+  return { reach, counts, reached };
+}
+
+/**
+ * A second ride of the same check, for a card whose strike holds a harmless pause between two sets of marks
+ * (D7, l.363: "a validated route during the harmless pivot"): true when the place `to` counts against
+ * `shapes` by the measures of the way-out check and a knight at `from` reaches it in `seconds` at his plain
+ * riding speed, round the solids as the check rides.
+ * PICK (l.30, "The route must fit in the printed warning minus 0.30 s of read time", speaks of a warning; a
+ * pause in a strike is none, and the marks that follow it were warned with the first through the whole
+ * tell): no read time is taken off the seconds. To undo: take boss_reach_margin_s off them here.
+ * `from` is the middle of the clear disk the first ride ended in, and he may stand anywhere in it; `to` is the
+ * middle of the disk he must be in at the end. From the far side of the one into the near side of the other
+ * is the distance between the two middles, so that is what he must be able to ride: the half disk the first
+ * ride is given (rideOf, `reach`) is not given a second time.
+ */
+export function ridesOn(c: CardCtx, from: Vec, to: Vec, shapes: AnyShape[], seconds: number): boolean {
+  const s = Math.max(0, seconds);
+  const { counts, reached } = rideOf(c, from, c.ctx.ticks(s), s * c.kit.rideLs, shapes, undefined);
+  return dist(to, from) <= s * c.kit.rideLs + EDGE && counts(to) && reached(to);
+}
+
+function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+  const { state, ctx, body } = c;
   const riderR = ctx.data.number('rider_body_radius_L');
   const stride = c.kit.rideLs / ctx.data.stepHz;
   let from: Vec = state.rider.pos;
@@ -788,16 +833,7 @@ function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Ve
     clear = { at: { x: way.at.x, y: way.at.y }, ticks };
   }
   const rider = from;
-  const solids = blocks(c);
-  // The nearest centre that counts may be half the disk farther than he can ride.
-  const reach = ride + fromSolid;
-  const counts = (p: Vec): boolean =>
-    dist(p, ring) <= ring.r - fromSolid + EDGE && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
-    && (refuge === undefined || refuge(p));
-  const reached = (p: Vec): boolean =>
-    firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
-    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, 1)
-    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, rideTicks, -1);
+  const { reach, counts, reached } = rideOf(c, rider, rideTicks, ride, shapes, refuge);
   if (counts(rider)) return { clear, place: { x: rider.x, y: rider.y } };
   for (const p of places) if (dist(p, rider) <= reach && counts(p) && reached(p)) return { clear, place: { x: p.x, y: p.y } };
   for (let i = 1; i <= WAY_OUT_RINGS; i++) {
@@ -869,8 +905,11 @@ export function answerable(c: CardCtx, card: LordCard): boolean {
   if (shapes.length === 0) return true;
   // "Recheck LR29 at the follow-up lock against the full current mark and revised rider position" (l.33): a
   // mark the card before left live counts with the card's own.
-  for (const h of heldMarks(c)) shapes.push(h.shape);
-  return wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined, card.places ? card.places(c) : []);
+  const held = heldMarks(c).map((h) => h.shape);
+  shapes.push(...held);
+  if (wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined, card.places ? card.places(c) : [])) return true;
+  // A card that names a second way out is asked for it where the first is not there.
+  return card.orElse !== undefined && card.orElse(c, tellSOf(c, card), held);
 }
 
 /**
@@ -1052,8 +1091,8 @@ function nextStep(c: CardCtx): void {
 const MARCH_SLACK = 1e-9;
 
 /**
- * The march (ENEMIES-lords.md l.840, "March and stop"; SOUND.md D009, D026, D043, D061: "one sound on each
- * weight transfer"): the moment `step` of bossBeat at each weight transfer of a lord who marches. "Each weight
+ * The march (ENEMIES-lords.md l.838 to l.840, "March and stop"; SOUND.md D009, D026, D043, D061: "one sound on each
+ * weight transfer"): the moment `step` of bossBeat at each weight transfer of a lord who marches. "each weight
  * transfer lasts the drawn step length divided by the lord's speed, so a planted foot never slides": the next
  * transfer begins when he has marched the step's length (`lord_march_step_L`) since the last began, whatever
  * his speed. Called on each tick he marches, with the length he went.
@@ -1107,7 +1146,7 @@ export function holdInRing(fight: BossFight, body: Enemy): void {
 }
 
 /**
- * The Freeze on a lord (l.40, LR67 and LR80): it "can hold locomotion, rest or recovery"; "once a tell or
+ * The Freeze on a lord (l.40, LR67 and LR80): it "can hold locomotion, rest or recovery"; "Once a tell or
  * strike is committed" it "cannot pause, retarget or move the announced attack off its clock". The weapons
  * write the hold as stunUntil (and its length, the half time of a lord, is theirs); the frame reads it as the
  * two built bosses do. Gives true when this tick is held.
@@ -1142,7 +1181,7 @@ function saysRemoved(ctx: Ctx, helper: Enemy): void {
  * The helpers go. `said`: each says its removal (saysRemoved).
  * PICK (SOUND.md D006, l.1290, names the helper's life and "a gate or revive"; D007, l.1291: at the final
  * blow "all hazards and helpers are cleared", in the row of the blow's own sound): at a gate each helper says
- * it, at the final blow none does. A Rise again takes no helper off (l.43: the lord "keeps ... living
+ * it, at the final blow none does. A Rise again takes no helper off (l.43: "keep phase, health and
  * helpers"). To undo: `true` where `lock` cancels.
  */
 function removeHelpers(c: CardCtx, said: boolean): void {
@@ -1284,8 +1323,8 @@ function finish(c: CardCtx): void {
   state.stats.killsByMinute[minute]! += 1;
   departs(state, body, true, own.killer);
   ctx.emit({ type: 'enemyKilled', id: body.id, body: body.body, form: body.form, weapon: own.killer, credit: true, pos: { ...body.pos } });
-  // "the ring breaks into gems" (l.43): the lords' moment, and contract 3's end of a ring (V9), which "the
-  // fight's frame sends" once at every end of a ring.
+  // "the ring breaks into gems" (l.43): the lords' moment, and contract 3's end of a ring (V9), which the fight's
+  // frame sends once at every end of a ring (events.ts: "The fight's frame sends it").
   moment(ctx, body, 'ringBreaks');
   ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: fight.last });
@@ -1495,14 +1534,15 @@ function damageLord(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyH
 }
 
 /**
- * For the rider, at a Rise again (l.43; exact-rules J10): "The lord keeps phase, health and living helpers at
- * a revive, plays the 2.0 s rest pose with every tell and strike cancelled, then resumes the current loop
- * from its first slot". No first-pass hold after it (l.33).
+ * For the rider, at a Rise again (l.43; exact-rules J10): "keep phase, health and helpers. Clear every attack
+ * in flight and its mark ... and pose the lord harmlessly at rest for 2.0 s ... Resume the current loop from
+ * its first slot and a full warning, without replaying one-time phase entry cards". No first-pass hold after
+ * it (l.33).
  */
 export function lordRest(state: State, ctx: Ctx, seconds: number): void {
   const was = stoodMarks(state, ctx);
   restLord(state, ctx, seconds);
-  // "every tell and strike cancelled" (l.43): each mark says its end, none as a hit (beats.ts, the pick).
+  // "Clear every attack in flight and its mark" (l.43): each mark says its end, none as a hit (beats.ts, the pick).
   saysMarks(state, ctx, was, true);
   showsFight(state, ctx);
 }
@@ -1523,7 +1563,7 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.marks = [];
   sinkProps(c, () => true);
   own.mem = {};
-  // "every tell and strike cancelled" (l.43): a card's shield goes with its card, and he is hittable in the rest.
+  // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, tick);
   own.step = 'rest';
