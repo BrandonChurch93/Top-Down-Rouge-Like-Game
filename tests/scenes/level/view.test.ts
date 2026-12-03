@@ -1,0 +1,193 @@
+// The view's own bookkeeping, with no canvas: PixiJS only wants a `navigator` to be imported under Node, and
+// nothing here draws. What the pictures look like is seen in the stills of dev/still.mjs.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Container } from 'pixi.js';
+import type { LevelScene } from '../../../src/contracts/level-scene';
+import { capScene, demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
+import { STAND_INS } from '../../../src/scenes/level/standins';
+import { rowOf } from '../../../src/scenes/level/table';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder, windowPx } from './run';
+
+type ViewModule = typeof import('../../../src/scenes/level/view');
+type IndexModule = typeof import('../../../src/scenes/level/index');
+let viewModule: ViewModule;
+let indexModule: IndexModule;
+
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  viewModule = await import('../../../src/scenes/level/view');
+  indexModule = await import('../../../src/scenes/level/index');
+});
+
+const world = (scene: LevelScene): Container => scene.root.children[0] as Container;
+const laid = (scene: LevelScene): Container[] => (world(scene).children as Container[]).filter((c) => c.visible);
+
+/** The parts the table gives for a state, as the view should lay them. */
+function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked: (m: SceneModel) => void) {
+  const model = new SceneModel();
+  ticked(model);
+  const rec = recorder();
+  for (const it of copy(model.list(dev.state, alpha))) rowOf(it.kind).parts(it, rec.sink);
+  return rec.parts.filter((p) => p.sx !== 0 && p.sy !== 0 && p.alpha > 0);
+}
+
+describe('the view of a level\'s scene', () => {
+  it('is what createLevelScene makes, with the contract\'s whole surface', () => {
+    const scene = indexModule.createLevelScene();
+    expect(scene).toBeInstanceOf(viewModule.LevelView);
+    for (const name of ['resize', 'tick', 'draw', 'setDiagnostic', 'standIns', 'reset', 'destroy'] as const) expect(typeof scene[name]).toBe('function');
+    expect(scene.standIns()).toEqual(STAND_INS);
+    scene.destroy();
+  });
+
+  it('fills the canvas with the logical view, with no bar, in each window of Phase 1', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const px = windowPx(name);
+      const dev = demoScene(aspectOf(name));
+      const scene = indexModule.createLevelScene();
+      scene.resize(px.width, px.height);
+      scene.tick(dev.state, dev.events);
+      scene.draw(dev.state, 1);
+      const w = world(scene);
+      const k = w.scale.x;
+      expect(w.scale.y).toBe(k);
+      // The view covers the canvas in both directions, and the camera's centre is the canvas's centre.
+      expect(dev.state.view.w * k).toBeGreaterThanOrEqual(px.width - 1e-6);
+      expect(dev.state.view.h * k).toBeGreaterThanOrEqual(px.height - 1e-6);
+      expect(k).toBeCloseTo(Math.max(px.width / dev.state.view.w, px.height / dev.state.view.h), 9);
+      expect(w.position.x + dev.state.view.x * k).toBeCloseTo(px.width / 2, 6);
+      expect(w.position.y + dev.state.view.y * k).toBeCloseTo(px.height / 2, 6);
+      // The ground's field, the first part, reaches past every edge of the canvas.
+      const field = laid(scene)[0]!;
+      expect(field.position.x * k + w.position.x - (field.scale.x * k) / 2).toBeLessThanOrEqual(0);
+      expect(field.position.x * k + w.position.x + (field.scale.x * k) / 2).toBeGreaterThanOrEqual(px.width);
+      expect(field.position.y * k + w.position.y - (field.scale.y * k) / 2).toBeLessThanOrEqual(0);
+      expect(field.position.y * k + w.position.y + (field.scale.y * k) / 2).toBeGreaterThanOrEqual(px.height);
+      scene.destroy();
+    }
+  });
+
+  it('fills a canvas of another shape than the view too: the larger scale holds, so no bar shows', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const px = windowPx('phoneUpright');
+    const scene = indexModule.createLevelScene();
+    scene.resize(px.width, px.height);
+    scene.draw(dev.state, 1);
+    const k = world(scene).scale.x;
+    expect(dev.state.view.w * k).toBeGreaterThanOrEqual(px.width);
+    expect(dev.state.view.h * k).toBeCloseTo(px.height, 6);
+    scene.destroy();
+  });
+
+  it('lays exactly the parts the table gives, in order, each at its place, size, turn, colour and alpha', () => {
+    const px = windowPx('wide');
+    const dev = demoScene(aspectOf('wide'));
+    const scene = indexModule.createLevelScene();
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    scene.draw(dev.state, 0.5);
+    const want = expectedParts(dev, 0.5, (m) => m.tick(dev.state, dev.events));
+    const got = laid(scene);
+    expect(got.length).toBe(want.length);
+    want.forEach((p, i) => {
+      const g = got[i]!;
+      expect([g.position.x, g.position.y, g.scale.x, g.scale.y, g.alpha, g.tint]).toEqual([p.x, p.y, p.sx, p.sy, p.alpha, p.colour]);
+      expect(g.rotation).toBeCloseTo(p.rot, 12);
+    });
+    scene.destroy();
+  });
+
+  it('lays the flag colour over every stand-in in the `standins` view, and frames the canvas in it', () => {
+    const px = windowPx('wide');
+    const dev = demoScene(aspectOf('wide'));
+    const scene = indexModule.createLevelScene();
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    scene.setDiagnostic('standins');
+    scene.draw(dev.state, 0.5);
+    const want = expectedParts(dev, 0.5, (m) => m.tick(dev.state, dev.events));
+    const got = laid(scene);
+    expect(got.length).toBe(want.length);
+    want.forEach((p, i) => expect(got[i]!.tint).toBe(viewModule.flagged(p.colour)));
+    // The flag over white is the flag itself; over any colour no channel is above the flag's.
+    expect(viewModule.flagged(0xffffff)).toBe(STAND_IN_FLAG_COLOUR);
+    for (const p of want) {
+      const t = viewModule.flagged(p.colour);
+      for (const shift of [16, 8, 0]) expect((t >>> shift) & 255).toBeLessThanOrEqual((STAND_IN_FLAG_COLOUR >>> shift) & 255);
+    }
+    const frame = scene.root.children[1] as Container;
+    expect(frame.tint).toBe(STAND_IN_FLAG_COLOUR);
+    expect(frame.getLocalBounds().width).toBe(px.width);
+    expect(frame.getLocalBounds().height).toBe(px.height);
+    // Back to the plain view: the colours are the table's again and the frame is gone.
+    scene.setDiagnostic('none');
+    scene.draw(dev.state, 0.5);
+    laid(scene).forEach((g, i) => expect(g.tint).toBe(want[i]!.colour));
+    expect(frame.getLocalBounds().width).toBe(0);
+    expect(() => scene.setDiagnostic('no_such_view' as 'none')).toThrow(/no_such_view/);
+    scene.destroy();
+  });
+
+  it('makes no new object for a body in a picture: the pool holds, at the event cap of the Computer row', () => {
+    const px = windowPx('wide');
+    const dev = capScene(aspectOf('wide'), 'computer');
+    const scene = indexModule.createLevelScene() as InstanceType<ViewModule['LevelView']>;
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    // One round of pictures through a tick: the pool grows to the most parts any of them lays.
+    const round = (): void => { for (let i = 0; i < 8; i++) scene.draw(dev.state, i / 8); };
+    round();
+    const first = scene.counts();
+    const objects = world(scene).children.slice();
+    expect(first.parts).toBeGreaterThan(dev.state.enemies.length);
+    expect(first.pool).toBeGreaterThanOrEqual(first.parts);
+    // Every round after it makes nothing: the same objects, in the same places of the pool.
+    round();
+    round();
+    const later = scene.counts();
+    expect(later.pool).toBe(first.pool);
+    expect(later.dynamicShapes).toBe(first.dynamicShapes);
+    expect(world(scene).children.length).toBe(objects.length);
+    world(scene).children.forEach((c, i) => expect(c).toBe(objects[i]));
+    scene.destroy();
+  });
+
+  it('gives the same picture for the same run whatever draws came between, and nothing after reset()', () => {
+    const px = windowPx('ipad');
+    const quiet = madeRun('ipad');
+    const busy = madeRun('ipad');
+    const a = indexModule.createLevelScene();
+    const b = indexModule.createLevelScene();
+    a.resize(px.width, px.height);
+    b.resize(px.width, px.height);
+    const snapshot = (scene: LevelScene) => laid(scene).map((g) => [g.position.x, g.position.y, g.scale.x, g.scale.y, g.rotation, g.alpha, g.tint]);
+    for (let i = 0; i < 24; i++) {
+      a.tick(quiet.dev.state, quiet.step());
+      b.tick(busy.dev.state, busy.step());
+      for (let k = 0; k < i % 3; k++) b.draw(busy.dev.state, (k + 1) / 4);
+    }
+    a.draw(quiet.dev.state, 0.5);
+    b.draw(busy.dev.state, 0.5);
+    expect(snapshot(b)).toEqual(snapshot(a));
+    // After reset() the scene's own marks are gone: it draws as a new scene draws the same state.
+    a.reset();
+    expect(laid(a).length).toBe(0);
+    a.draw(quiet.dev.state, 0.5);
+    const fresh = indexModule.createLevelScene();
+    fresh.resize(px.width, px.height);
+    fresh.draw(quiet.dev.state, 0.5);
+    expect(snapshot(a)).toEqual(snapshot(fresh));
+    for (const s of [a, b, fresh]) s.destroy();
+  });
+
+  it('says so when asked for a picture before it has a canvas, or given a canvas of no size', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const scene = indexModule.createLevelScene();
+    expect(() => scene.draw(dev.state, 0)).toThrow(/resize/);
+    expect(() => scene.resize(0, 100)).toThrow(/size/);
+    scene.destroy();
+    scene.destroy();
+  });
+});

@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, buildData, gateClosed, hashState, makeState,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -16,12 +16,7 @@ import type {
 /** Seconds in a minute: a unit of time, not a number of the game. */
 const S_PER_MIN = 60;
 
-/**
- * The input `view` holds the rectangle in whole thousandths of L: a unit of the file format, not a number of the game.
- * PICK (work/PHASE-1-MAP.md section 3.3, the inputs hold whole numbers only): the unit is named here; it could
- * move beside STEER_GRID in the frozen contract, through the lead.
- */
-export const VIEW_UNITS_PER_L = 1000;
+// The unit of the input `view` is VIEW_UNITS_PER_L of the contract's inputs.ts (revision 1 moved it there).
 
 export interface SimOptions {
   /** The data; by default the data of src/data/. */
@@ -311,6 +306,8 @@ class Loop implements Sim {
     // reward that opens on that tick does not move the fight's time.
     clock.tick += 1;
     clock.sinceCheckpoint += 1;
+    // Revision 1 of the contract: state.departed holds the bodies that left on the last tick and on this one.
+    if (state.departed.length > 0 && state.departed[0]!.tick < clock.tick - 1) state.departed = state.departed.filter((d) => d.tick >= clock.tick - 1);
     const waveRuns = clock.held === 'none' && due.bossWarning === null;
     if (waveRuns) clock.wave += 1;
 
