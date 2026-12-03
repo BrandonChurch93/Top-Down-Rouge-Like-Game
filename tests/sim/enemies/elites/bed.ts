@@ -7,7 +7,7 @@
 // their tell, for the card's time), it hurts where the plan says (a live shape that covers the places named and
 // none of the places beside them), and it ends (the recovery, then the cooldown).
 import { expect } from 'vitest';
-import { catalogue } from '../../../../src/data/index';
+import { catalogue, rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, Vec } from '../../../../src/sim/contract/index';
@@ -38,7 +38,10 @@ export interface EliteBed extends Fixture {
   bag(): EliteBag;
   keys(): CardKeys;
   rider(x: number, y: number): void;
+  /** A walking regular of the elite's own land (the body every rally's When line names). */
   regular(x: number, y: number): Enemy;
+  /** A regular by its shown name. */
+  named(name: string, x: number, y: number): Enemy;
   /** One tick: the clock, the module's flip, the hand's tick, its think (its hold on a held tick), the clean-up. */
   step(n?: number, each?: () => void): void;
   hazards(): Hazard[];
@@ -46,6 +49,19 @@ export interface EliteBed extends Fixture {
   touched(p: Vec): boolean;
   /** With the real rider (`takes`): every hit that landed on him, in order. */
   hits: { tick: number; class: DamageClass; attack: string }[];
+}
+
+/** The word of a body's gait in its land's roster, read here apart from the hand's own reader. */
+export function gaitWord(land: string, name: string): string | undefined {
+  const classes = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes;
+  return (classes?.['speed'] ?? classes?.['gait'])?.class;
+}
+
+/** The first body of a land's roster that walks: its shown name. */
+export function walkerOf(land: string): string {
+  const found = rosters.find((l) => l.code === land)?.bodies.find((b) => gaitWord(land, b.name) === 'Walk');
+  if (!found) throw new Error(`The roster of ${land} holds no walking body`);
+  return found.name;
 }
 
 /** The id and the land of a body by its shown name. */
@@ -127,7 +143,8 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       state.rider.pos = { x, y };
       state.rider.prev = { x, y };
     },
-    regular: (x, y) => body(found.id, 'regular', x, y, radius),
+    regular: (x, y) => body(idByName(walkerOf(found.land)).id, 'regular', x, y, radius),
+    named: (name, x, y) => body(idByName(name).id, 'regular', x, y, radius),
     step: (n = 1, each) => {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;

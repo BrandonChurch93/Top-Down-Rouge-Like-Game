@@ -14,8 +14,8 @@ import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, Sta
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked } from '../hand';
 import { births, cardsOfElite } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
-import { eliteBand, eliteGait, eliteHas, eliteNumber } from './reads';
+import type { Act, Card, Lock, Look, Mark, Motion, Whom } from './cards';
+import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -63,7 +63,7 @@ export interface EliteBag {
 }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null }
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -136,10 +136,25 @@ function lockOn(state: State, e: Enemy): Lock {
 /** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers, Burrowers"): the plan's role words. */
 const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower'];
 
-/** The bodies a rally may link inside `r` L of a place: the nearest first, ties by arrival (the rules are at `regulars` below). */
-function eligibleNear(state: State, at: Vec, r: number): Enemy[] {
+/** The word of a body's gait: the roster's (./reads.ts, rosterGait), kept once read. */
+const gaits = new Map<DataId, string | null>();
+function gaitOf(id: DataId): string | null {
+  let found = gaits.get(id);
+  if (found !== undefined) return found;
+  const body = bodyOf(id);
+  found = body ? rosterGait(body.land, body.name) : null;
+  gaits.set(id, found);
+  return found;
+}
+
+/**
+ * The bodies a rally of `who` may link inside `r` L of a place: the nearest first, ties by arrival (the rules
+ * are at `regulars` below). `land` is the caster's own.
+ */
+function eligibleNear(state: State, at: Vec, r: number, who: Whom, land: string | null): Enemy[] {
   return state.enemies
     .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
+      && (who.gaits === null || who.gaits.includes(gaitOf(o.body) ?? '')) && (!who.ownLand || (land !== null && bodyOf(o.body)?.land === land))
       && hypot(o.pos.x - at.x, o.pos.y - at.y) <= r)
     .sort((a, b) => hypot(a.pos.x - at.x, a.pos.y - at.y) - hypot(b.pos.x - at.x, b.pos.y - at.y) || a.spawnTick - b.spawnTick || a.id - b.id);
 }
@@ -157,10 +172,12 @@ function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
     // children)". "Unlinked" is the module's read (`linked` of ../hand, D's ruling of Dec 3, 2026).
     // PICK (ENEMIES-behaviours.md l.414 "One link per ally, no stacking or re-roll during its life"; l.119 and
     // l.122 of Pack Snarl do not say "unlinked"): a linked body is not a target of any of the five rallies.
-    // PICK (the state holds no gait, no land and no word for "underground"): a body's gait and land are not
-    // read, and a Flier or a Burrower is left out wherever it is, as the War Banner's hand leaves it out.
+    // The gait and the land each line names are the card's `who` (./cards.ts, Whom), read of the roster: the
+    // body's gait word by its land and name, and its land of the catalogue (the manager's BUILD-24, point 2).
+    // PICK (the state holds no word for "underground"): a Flier or a Burrower is left out wherever it is, as
+    // the War Banner's hand leaves it out.
     // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
-    regulars: (r) => eligibleNear(state, e.pos, r),
+    regulars: (r, who) => eligibleNear(state, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,
     lock: () => lockOn(state, e),
   };
@@ -415,7 +432,7 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     bag.spots = [];
   }
   if (card.rally) {
-    const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach).slice(0, card.rally.targets);
+    const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach, card.rally.who).slice(0, card.rally.targets);
     const until = tick + card.rally.ticks;
     if (targets.length > 0) host.link(e, targets, until, card.rally.speedOnly);
     bag.rallied = targets.map((o) => o.id);
@@ -425,7 +442,7 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     // on the strike's first tick, for the card's duration.
     // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
     const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether } : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand } : null;
   }
 }
 
@@ -452,7 +469,7 @@ function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
   bag.rallied = held.filter((o) => !out.includes(o)).map((o) => o.id);
   const room = z.targets - bag.rallied.length;
   if (room <= 0) return;
-  const come = eligibleNear(state, z, z.r).slice(0, room);
+  const come = eligibleNear(state, z, z.r, z, bodyOf(e.body)?.land ?? null).slice(0, room);
   if (come.length === 0) return;
   host.link(e, come, z.until, z.speedOnly);
   for (const o of come) bag.rallied.push(o.id);

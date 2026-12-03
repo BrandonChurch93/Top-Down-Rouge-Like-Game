@@ -79,8 +79,8 @@ export interface Look {
   cool(card: number): boolean;
   /** The card whose recovery ended on this tick, or -1. */
   fresh: number;
-  /** The regulars inside `r` L of the body, nearest first. */
-  regulars(r: number): Enemy[];
+  /** The regulars a rally of `who` may link inside `r` L of the body, nearest first. */
+  regulars(r: number, who: Whom): Enemy[];
   /** The children of this body that live. */
   adds: number;
   lock(): Lock;
@@ -96,7 +96,43 @@ export interface Summon {
   markR: number;
 }
 
+/**
+ * The bodies a rally links, as its When line names them: the gaits (the roster's class words) and whether the
+ * body is of the caster's own land.
+ */
+export interface Whom {
+  /** Null: the line names no gait. */
+  gaits: readonly string[] | null;
+  ownLand: boolean;
+}
+
+/** "eligible unlinked walking regular" (l.42): a walker of any land. */
+const WALKERS: Whom = { gaits: ['Walk'], ownLand: false };
+/**
+ * "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)" (l.119): the Weald is the
+ * Alpha's own land.
+ * PICK (l.119 names three bodies in brackets after "walking or running Weald regular"; the Briarling is a child,
+ * which waits on the form `child`): the brackets are read as examples, and the gait and the land decide. To
+ * undo: a list of names beside `gaits`.
+ */
+const OWN_WALKERS_AND_RUNNERS: Whom = { gaits: ['Walk', 'Run'], ownLand: true };
+/**
+ * "at least one unlinked mire regular is inside 3.00 L" (l.206, the toll's gate): the mire is the Witch's own
+ * land, and the line names no gait. Whom the toll links is `WALKERS` above: "snapshots up to 5 eligible walking
+ * regulars inside 3.00 L" (l.206), "up to 5 walking regulars inside 3.00 L gain" (l.209), no land named.
+ */
+const OWN_REGULARS: Whom = { gaits: null, ownLand: true };
+/**
+ * "eligible unlinked walking desert regular" (l.272); "eligible unlinked walking LA8 statue regular" (l.551):
+ * the desert and LA8 are each the caster's own land.
+ * PICK (l.551 says "statue regular" and the roster names no body a statue by a field; ENEMIES-rosters.md l.900:
+ * "every living statue on the terrace"): every regular of LA8 is a statue. To undo: a list of names here.
+ */
+const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true };
+
 export interface Rally {
+  /** Whom it links. */
+  who: Whom;
   reach: number;
   targets: number;
   ticks: number;
@@ -295,7 +331,7 @@ function build(ticks: Ticks): Card[] {
   };
 
   /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = ''): void => {
+  const rallyCard = (h: string, line: number, who: Whom, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = ''): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
@@ -303,8 +339,8 @@ function build(ticks: Ticks): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
-      rally: { reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0 },
-      when: (look) => (look.regulars(n('range_L')).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
+      rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0 },
+      when: (look) => (look.regulars(n('range_L'), who).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
     });
   };
 
@@ -335,7 +371,7 @@ function build(ticks: Ticks): Card[] {
   // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
   {
     const h = 'Shield-Wall Rally, Ironclad Captain';
-    rallyCard(h, 40, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
+    rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
       ['the link on the bodies it reaches (l.45): host.link, the module keeps it until CONTRACT 3']);
     coneCard('Heavy Cleave, Ironclad Captain', 51, -1, true, ['the Level 6 Backhand (l.60): the data names no veteran trim'], true);
   }
@@ -370,7 +406,7 @@ function build(ticks: Ticks): Card[] {
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
     const s = 'Pack Snarl, Alpha Dire Wolf';
-    rallyCard(s, 117, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
+    rallyCard(s, 117, OWN_WALKERS_AND_RUNNERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -437,11 +473,11 @@ function build(ticks: Ticks): Card[] {
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
-      rally: { reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0 },
+      rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0 },
       when: (look) => {
         if (look.d > n('range_L')) return null;
         const l = look.lock();
-        return births(summon, look, l).length > 0 || look.regulars(n('reach_L')).length > 0 ? l : null;
+        return births(summon, look, l).length > 0 || look.regulars(n('reach_L'), OWN_REGULARS).length > 0 ? l : null;
       },
     });
     const g = 'Mire Grasp, Coven Mire-Witch';
@@ -482,7 +518,7 @@ function build(ticks: Ticks): Card[] {
   // 8. Sun-Priestess (l.262).
   {
     const s = 'Solar Standard, Sun-Priestess';
-    rallyCard(s, 270, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
+    rallyCard(s, 270, OWN_WALKERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
       [], true);
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
@@ -708,7 +744,7 @@ function build(ticks: Ticks): Card[] {
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const c = 'Harmonic Cadence, Chime Caller';
-    rallyCard(c, 549, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link', 'the staff held (l.551) and the refresh a broken staff cancels (l.554): the Chime-Staff prop, CONTRACT 3'], false, 'refresh_s');
+    rallyCard(c, 549, OWN_WALKERS, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link', 'the staff held (l.551) and the refresh a broken staff cancels (l.554): the Chime-Staff prop, CONTRACT 3'], false, 'refresh_s');
   }
 
   return cards;
