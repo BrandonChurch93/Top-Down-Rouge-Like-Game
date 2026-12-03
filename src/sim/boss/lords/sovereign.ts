@@ -341,13 +341,14 @@ function avalancheGate(code: string, heading: string): LordCard {
       const ring = c.fight.ring!;
       const rider = c.state.rider.pos;
       const mid = dist(rider, ring) > 0 ? bearing(ring, rider) : c.own.aim + TURN / 2;
-      // PICK (l.439 "a 36-degree opening along a legal exit" names no place in the arc; l.40 "Place at least
-      // one opening each phase within a 2 L ride from a legal safe route", and F6 is the loop's last slot):
-      // the gate lies toward the lord, as far from the rider's bearing as the lord's is and no farther than
-      // the arc holds the whole of it; "Rotate the arc if needed": the other way next, then on the rider.
+      // PICK (l.439 "a 36-degree opening along a legal exit" names no place in the arc; l.447 "stay clear of
+      // its edges as it narrows": the gate has a bank to either side; l.40 "Place at least one opening each
+      // phase within a 2 L ride from a legal safe route", and F6 is the loop's last slot): the gate lies beside
+      // the rider's bearing on the side the lord's bearing is, its near edge on the rider's bearing at the
+      // most, so that the way through it leads toward the lord. "Rotate the arc if needed": the gate to the
+      // other side next, then on the rider's bearing.
       const toLord = dist(c.body.pos, ring) > 0 ? wrap(bearing(ring, c.body.pos) - mid) : 0;
-      const most = arc / 2 - gap / 2;
-      const turn = Math.max(-most, Math.min(most, toLord));
+      const turn = Math.max(-gap / 2, Math.min(gap / 2, toLord));
       const of = c.ctx.ticks(strikeS);
       const placements = [turn, -turn, 0].map((g) =>
         banks(mid, mid + g).map(([dir, halfAngle]): Shape => ({ kind: 'sector', x: ring.x, y: ring.y, rInner: inner, rOuter: outer, dir, halfAngle })));
@@ -426,9 +427,26 @@ function crownOfRime(code: string, heading: string): LordCard {
 
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
+  const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
+  // The phase F3 opens, from 1: the place of his one-time entry card in the plan's order.
+  const rimPhase = section.entry.indexOf('F3') + 1;
+  if (rimPhase < 1) throw new Error(`${section.name}: the Fight order names F3 the entry card of no phase`);
   return {
     section,
     helpers: null,
+    // PICK (l.411 "or the card falls back to a harmless rim reset"; l.43 a Rise again resumes "without
+    // replaying one-time phase entry cards"; l.376 Phase III keeps "the smaller ice rim already made by F3"):
+    // when F3 was cut short before the wall stood (a Rise again in it, or the second gate reached in it), the
+    // wall still comes in, harmless and with no card: from then on it stands at the rider's outer edge or at
+    // the new rim, whichever is farther out, and only ever comes in, as in F3's own strike.
+    tend(c) {
+      const ring = c.fight.ring!;
+      if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
+      // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
+      if (c.own.phase === rimPhase && (c.own.step === 'break' || (c.own.card === 'F3' && (c.own.step === 'tell' || c.own.step === 'strike')))) return;
+      ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+      holdInRing(c.fight, c.body);
+    },
     cards: {
       F1: borealSweep('F1', h['F1']!),
       F2: needles('F2', h['F2']!),
