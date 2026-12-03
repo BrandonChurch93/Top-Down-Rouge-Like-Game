@@ -873,15 +873,16 @@ function poolsInPlay(state: State, pool: Pool): number {
 
 /**
  * A footprint that may hold a new thing of the land (ENEMIES-behaviours.md l.519, l.523): on no solid, on no
- * pending or live thing that stays, and on no site of this body that still rests.
+ * pending or live thing that stays, on no site of a rule that the module keeps at rest, and on no site of
+ * this body that still rests.
  * PICK (l.519 "may not overlap another pending or live rule footprint": the state names no rule footprint):
  * a hazard that stays after its body (`own.stays`, the module's word of ../frame.ts) is one. To undo: the
  * second line below.
- * PICK (l.523, a rule's site rests "before the same footprint may host another instance": an instance of the
- * rule; ../frame.ts, Host.rest: the rest "shows nothing, hurts nothing and holds no place of the land"): the
- * module's mark of a site at rest (`own.rest`) is no thing that stays for an elite's own pool, ridge or
- * glyph, which are no instance of a land's rule; a land rule's patch asks `ruleSiteFree`, which reads the
- * rest's footprint. To undo: `h.own['rest'] !== true` in the second line below.
+ * RULED (the lead, Dec 3, 2026, 4:12 PM MT, by the cards' own words): each of an elite's own things is laid
+ * "obeying `LandRule.SiteRest` 1.50 s" (ENEMIES-elites.md l.143 the glyph, l.177 and l.192 the Troll's pools,
+ * l.243 and l.254 the ridge), so a site at rest refuses it, and by "any intersection of shapes" (l.523): the
+ * module's mark of a site at rest (`own.rest`, ../landrule.ts restSite) is read by the footprint it carries
+ * (`own.site`), not by its own shape of no size.
  * PICK (l.523 `LandRule.SiteRest`: the state keeps nothing of a hazard that ended): the sites of an elite's
  * own things (a pool, a ridge, the glyph) rest in the bag of the body that laid them, and go with it. The
  * site of a land's rule (the snag) rests with the module (../frame.ts, Host.rest; `seedPatch` below).
@@ -889,7 +890,12 @@ function poolsInPlay(state: State, pool: Pool): number {
 function siteFree(state: State, ctx: Ctx, bag: EliteBag, p: Vec, r: number): boolean {
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
   if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
-  if (state.hazards.some((h) => h.phase !== 'spent' && h.own['stays'] === true && h.own['rest'] !== true && shapeTouches(h.shape, p, r))) return false;
+  for (const h of state.hazards) {
+    if (h.phase === 'spent') continue;
+    if (h.own['rest'] === true) {
+      if (shapeTouches(h.own['site'] as unknown as AnyShape, p, r)) return false;
+    } else if (h.own['stays'] === true && shapeTouches(h.shape, p, r)) return false;
+  }
   return !(bag.sites ?? []).some((s) => state.clock.tick < s.until && dist(s, p) < s.r + r);
 }
 

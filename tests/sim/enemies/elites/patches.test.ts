@@ -437,22 +437,45 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     expect(count({ taken: (p) => solid(1)(p) || solid(-1)(p) })).toBe(0);
   });
 
-  // ENEMIES-behaviours.md l.523: a rule's site rests "before the same footprint may host another instance":
-  // an instance of the rule. The glyph is "separately named" and no rule of the land (l.143), and the rest
-  // "shows nothing, hurts nothing and holds no place of the land" (../frame.ts, Host.rest): the module's mark
-  // of a snag's site at rest, laid here by the module's own restSite, is nothing the glyph may not lie on.
-  it('a snag\'s site at rest under the crossing does not refuse the glyph: the rest is the rule\'s, and the glyph is none of it', () => {
+  // ENEMIES-elites.md l.143: the glyph is laid "obeying `LandRule.SiteRest` 1.50 s, no overlap and a way round
+  // it at `EscapeGap` ...; if cap is full or placement fails, both rays still fire cleanly with no glyph".
+  // ENEMIES-behaviours.md l.523: the rest runs "from the end of the live phase before the same footprint may
+  // host another instance (any intersection of shapes counts as the same site)". The lead's ruling of Dec 3,
+  // 2026, 4:12 PM MT: a footprint at rest refuses the glyph by any intersection of the two shapes, not at
+  // the rest's centre alone and not never. The rest here is the module's own (../landrule.ts, restSite), of
+  // a snag of the land, as the Wolf's and the regulars' snags leave it.
+  it('a site at rest refuses the glyph wherever the two footprints meet, and both rays still fire; once the rest is over the same place takes it', () => {
     const open = ride(h, rider);
     expect(open.patches.length).toBe(1);
+    const at = open.patches[0]!.at;
     const snag = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!;
-    const site: Hazard['shape'] = { kind: 'circle', x: rider.x, y: rider.y, r: snag.r };
+    const disk = (c: Vec): Hazard['shape'] => ({ kind: 'circle', x: c.x, y: c.y, r: snag.r });
+    // Beside the crossing: the rest's centre lies outside the glyph, and the two footprints meet.
+    const beside: Vec = { x: rider.x + r0 + half(snag.r), y: rider.y };
+    expect(Math.hypot(beside.x - rider.x, beside.y - rider.y)).toBeGreaterThan(r0);
+    expect(Math.hypot(beside.x - rider.x, beside.y - rider.y)).toBeLessThan(r0 + snag.r);
+    // Clear of it: the two footprints do not meet.
+    const clear: Vec = { x: rider.x + r0 + snag.r + snag.r, y: rider.y };
+    expect(Math.hypot(clear.x - rider.x, clear.y - rider.y)).toBeGreaterThan(r0 + snag.r);
+    // The rest of a snag whose live phase ended on `endAt`; what the module rests it for is read off its mark.
     let rest: Hazard | undefined;
-    const r = ride(h, rider, { setup: (bed) => { rest = restSite(bed.state, bed.ctx, { id: NEVER }, snag.of, undefined, site, open.patches[0]!.at, NEVER); } });
-    fired(r);
+    const lay = (c: Vec, endAt: number) => (bed: EliteBed): void => { rest = restSite(bed.state, bed.ctx, { id: NEVER }, snag.of, undefined, disk(c), endAt, NEVER); };
+    const tried = (c: Vec, endAt: number): Ride => { const r = ride(h, rider, { setup: lay(c, endAt) }); fired(r); return r; };
+    const refused = tried(beside, at);
     expect(rest!.own['rest']).toBe(true);
-    expect(rest!.endAt, 'the rest still stands as the glyph is laid').toBeGreaterThan(open.patches[0]!.at);
-    expect(r.patches.length).toBe(1);
-    expect(r.patches[0]!.centre.x).toBeCloseTo(rider.x);
-    expect(r.patches[0]!.centre.y).toBeCloseTo(rider.y);
+    const span = rest!.endAt - at;
+    expect(span, 'the rest still stands as the glyph is due').toBeGreaterThan(0);
+    expect(refused.patches.length, 'a site at rest that meets the glyph beside its centre').toBe(0);
+    expect(momentsOf(refused.bed).some((m) => m.beat === 'glyph')).toBe(false);
+    expect(tried({ x: rider.x, y: rider.y }, at).patches.length, 'a site at rest under the crossing').toBe(0);
+    expect(tried(clear, at).patches.length, 'a site at rest clear of the glyph').toBe(1);
+    // The control: the same place, the rest over on the tick the glyph is laid (the module flips a hazard by
+    // the clock before any hand plays) takes it; a rest that ends a tick later does not.
+    const after = tried(beside, at - span);
+    expect(rest!.endAt).toBe(at);
+    expect(after.patches.length, 'the same place once the rest is over').toBe(1);
+    expect(after.patches[0]!.centre.x).toBeCloseTo(rider.x);
+    expect(after.patches[0]!.centre.y).toBeCloseTo(rider.y);
+    expect(tried(beside, at - span + 1).patches.length, 'the same place a tick before the rest is over').toBe(0);
   });
 });
