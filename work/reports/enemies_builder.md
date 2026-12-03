@@ -1,5 +1,64 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 7:56 AM MT. ENEMIES 7: CONTRACT 3A3 (a part of the enemies' own; shockSpent), and M9's printed pair
+
+The lead's order of 7:42 AM MT (3A3 first, within the half hour); A's three asks of the enemies. The tree
+holds main 7fcf9876 and B WAY OUT 2806a947 (merged by the lead's order of 7:42 AM MT, e57620ba; nothing of
+mine reads it yet). The code and the tests are baee689d; the M9 line is 28191998.
+
+**What it holds**
+
+- A part of the enemies' own (`EnemyForm` 'part', owner 'enemies'; src/sim/enemies/index.ts):
+  it names its holder in `parent` (SpawnRequest.parent, as before); it is planted where it is asked and not
+  moved to a free place; it is no body of `move` (no thought, no card, no crowd's push, no pose, act or
+  facing), `contact` stays false and `pushShare` is 0; the far removal never takes it; it stands in no cap
+  (Host.spawnChild's count, and the director's `bodies`: alive, on screen, the caps, the room made).
+- A hit on it (`enemies.damage`): the amount, after a `takenMult` written on it, is handed to its holder's
+  hand by the new `Hand.partHit?(state, ctx, holder, part, amount, hit, host): number` (src/sim/enemies/
+  frame.ts), which keeps the part's own health and gives back what landed; that is told as enemyHit and as
+  `dealt`, `killed` is always false, the part's `hp` and the holder's are never spent.
+- It leaves with its holder, killed or removed, with no kill and no reward; cleared on screen it leaves
+  nothing on the ground; another body's blast (Host.hurt) leaves it.
+- `EnemyHit.shockSpent` is copied to the event enemyHit, for a body and for a part, absent when not true.
+- For D2 (mailed): plant with `ctx.modules.enemies.spawn(state, ctx, { body, form: 'part', pos, hpMult, hp,
+  slot: -1, parent: holder.id })`; write its size and health on the body it gets back; break or recall it
+  with `host.escape(part)`; `Hand.partHit` on the hand that plays the holder.
+- M9 (the tools agent's mail of 7:50 AM MT): the printed pair now counts by the list's cell `mark`, as the
+  gate does: 23 with a ground mark (17 laid it before the hit; 6 are a regular's card whose mark the plan
+  gives to an elite, a giant, a boss or a lord alone, played as a regular, none laid, as the line says),
+  7 without; the count by the form played (17 and 13) stays held beside it.
+
+**MEASURED** (7:44 to 7:56 AM MT, on the tree of baee689d; the M9 line after it, alone)
+
+- tsc --noEmit: exit 0 (after both commits).
+- Focused (tests/sim/enemies, tests/sim/director, engine-math, no-clock): 70 files, 888 passed, 0 failed,
+  0 skipped (11 new: tests/sim/enemies/part.test.ts 10, tests/sim/director/part.test.ts 1).
+- The riding set with tests/sound: 40 files, 535 passed, 0 failed, 29 skipped.
+- tests/sim/enemies/m9.test.ts after its change: 31 passed; its line: "M9: enemies' hands: with a ground
+  mark 23 (the list's 23; ...), without 7 (the list's 7); 30 cards played ..., 0 not built".
+- Rule-offs (/tmp/mut9.py, each put back): 20, all red: the part in the child cap; a blast hurts it; it
+  outlives its holder; every part leaves with any holder; it thinks and moves; the far removal takes it; it
+  is moved to a free place; it takes damage as a body; no takenMult; the hand not asked; the asked amount
+  told; the asked amount dealt; no shockSpent on a part; none on a body; shockSpent always; a kill takes
+  it; a cleared part drops; it takes a push; the director counts it. One more was not red and was CUT: a
+  part named in `paysNothing` (no kill reaches it, so the word was dead).
+
+**NOT run**: the whole npm test; npm run build. No ride holds a part: no card plants one until D2's does.
+
+**PICKS** (84 lines in 17 files; 2 new, both src/sim/enemies/index.ts)
+
+1. `enemies.damage` on a part whose holder's hand takes no `partHit` (the contract names no such case): the
+   whole amount is told as dealt and nothing is kept. To undo: the line of `landed`.
+2. `enemies.kill` asked of a part does nothing (the contract says "never removes the part by `hp`" and
+   names no kill of a part): its holder's hand alone takes it off the field. To undo: one line.
+
+**QUESTION** for the lead and the tools agent, with my pick: the six regular's cards (Hook, Cut-in, Shield
+Shove, Single Bolt, Shell Snap, Back Kick) are counted "with a ground mark" by the list, and no form my
+module plays lays their mark (an elite plays its own card; the giants' inherited moves are J's four rows; a
+boss's or a lord's use is theirs). My pick, written in the line itself so that no reader is misled: they
+count with the list's 23 as "held as the line says for a regular", and the line says how many laid a mark
+(17) and how many are such cards (6).
+
 ## Dec 3, 2026, 7:40 AM MT. ENEMIES 6: BEATS, with the 3B line, on main 7fcf9876 (T29 LANDED)
 
 The lead's orders of 6:58 and 7:22 AM MT (BEATS), of 7:25 AM MT (the 3B line) and of 7:30 AM MT (merge main).
