@@ -153,8 +153,8 @@ export function riderPlan(): RiderPlan {
       // mount itself`; the manager's BUILD-31 (e): golden, on the mount's own picture, nothing of it on the
       // floor as a closed loop or a glow. The plan names no colour and no width of it): the gold is the one gold
       // the plan's lines name, `elite_rim_gold_rgb`; the aura hugs his contour and reaches `look.auraLeast`
-      // times as far as the hurt's outline at its widest (never under once, so the outline, laid over it,
-      // never hides it), and `look.auraWide` times at the tick of the rise. To change it for Brandon's eye:
+      // times as far as the hurt's outline at its widest (never under once, so it is never the thinner of the
+      // two pictures of a safety), and `look.auraWide` times at the tick of the rise. To change it for Brandon's eye:
       // `look` of rig-marks.json.
       const outline = lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L')
         + lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L') + lineNumber('edge_ivory_L');
@@ -385,8 +385,13 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     }
   }
   // a rider at no health has no safety to show
-  const hurt = down || fall ? 0 : hurtWidth(m, now, p.hurt);
   const aura = down || fall ? 0 : auraReach(item, m.steady, now, p.aura);
+  // PICK (rule 7 of kit/addenda/012-sizes-and-lengths.md, l.42: the outline is of `the safety which that hit
+  // starts`; the hit that felled him starts none, and through the safety of a rise no hit lands,
+  // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
+  // outline of a hit is laid over it (seen on a rise by the rules: a white line of a hit round a rising
+  // knight for the hit's safety). To undo: `|| aura > 0`.
+  const hurt = down || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
   return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null };
 }
 
@@ -467,7 +472,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
     // `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96) and not a tick more; where the sink says no such ticks,
     // not at all. PICK (BUILD-31 3 (c) and the lead's ruling of `sinceEnd` name no flash in the fall).
-    const said = pose.fall && !(sinceEnd !== undefined && sinceEnd < p.flashTicks) ? 0 : flashShare(item.flags);
+    const spent = pose.fall !== null && !(sinceEnd !== undefined && sinceEnd < p.flashTicks);
+    // The same bit where no hit can be told by the world's ticks (seen on a rise by the rules, the scene's rev
+    // 05e31912). Under the revive prompt the world stands too, and he was a pale white ghost for as long as
+    // the prompt stood; no clock of the sink runs there, so no white shape is laid on a rider at no health.
+    // Through the safety of a rise no hit lands (src/sim/contract/types.ts l.294; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
+    // left over for the ticks it had not run: he rose as a flat white figure. PICK (no line of the plan names
+    // a flash under the prompt or on a rise): none is laid while the prompt stands or the aura does.
+    const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null) || pose.aura > 0;
+    const said = spent || noHit ? 0 : flashShare(item.flags);
     const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
     const w = pose.width;
     const side = w < 0 ? -1 : 1;
