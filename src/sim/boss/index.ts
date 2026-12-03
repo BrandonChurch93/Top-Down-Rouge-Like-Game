@@ -71,6 +71,16 @@ export type BossOwn = {
   rose: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
+  /**
+   * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
+   * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
+   * is fight.ring. ringShown is the spot of this tick, for the scene. ringShownOff is what the camera reads:
+   * it runs before this module in a tick, so it is handed the offset of its next tick, from the knight's
+   * place of that tick while the ring is not locked and from the locked centre after; its aim of a tick is
+   * then ringShown of that tick to the last bit. It is nothing where the shown spot rests.
+   */
+  ringShown: { x: number; y: number };
+  ringShownOff: { x: number; y: number };
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -192,10 +202,11 @@ function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: num
 /**
  * The switch of the ring's slide off the solid props at its lock (ringSpot). On: the ring slides. Off: it locks
  * round the knight where he is, as it did, and the way-out check alone answers for a prop at its wall.
- * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT, put to the manager as the game question; ENEMIES-bosses.md
- * l.78 slides the ring off "a wall or solid edge of the map" and names no prop): to undo, false here.
+ * RULED (the manager's addendum 007, kit/addenda/007-a-ring-and-the-solids.md, rule 2, on ENEMIES-bosses.md
+ * l.78, which slides the ring off "a wall or solid edge of the map" and names no prop). The switch is the
+ * lever of its rule 10: the other choice is Brandon's, and false here is how his word is taken.
  */
-export const RING_SLIDES_OFF_PROPS = false;
+export const RING_SLIDES_OFF_PROPS = true;
 
 /**
  * How many props make a pocket at the wall of a ring: a prop the wall crosses, or one that stands inside with
@@ -226,9 +237,11 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * nearest spot of any piece of ground these bound is the knight's own place, the foot of his place on one of
  * them, or a point where two cross: a list of so many points and no more, each looked at once, so the search
  * ends.
- * PICK (the lead's, of Dec 3, 2026, 12:13 AM MT; l.78 names no case of no legal spot): where no spot in the
- * slide's reach is free of pockets, the ring takes the spot of the list with the fewest such props, the
- * nearest of those, and the way-out check answers for what is left. To undo: RING_SLIDES_OFF_PROPS.
+ * RULED (addendum 007, rule 4; l.78 names no case of no legal spot): where no spot in the slide's reach is free
+ * of pockets, the ring takes the spot of the list with the fewest such props, the nearest of those, and the
+ * way-out check answers for what is left.
+ * OWED (addendum 007, rule 5, the walled fields): the rules' state holds no wall of a map (LA1.1 is an Open
+ * Field); what yields at a map wall is built with the first walled level, when the contract carries its walls.
  */
 export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number): Vec {
   let best = { x: knight.x, y: knight.y };
@@ -261,23 +274,73 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   return best;
 }
 
+/**
+ * Where the ring would lock if the warning ended on this tick (addendum 007, rules 2 and 6): the knight's
+ * place, slid off the solid props that would make a pocket at its wall (ringSpot). The Open Field has no wall
+ * and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
+ * every one a wall in the slide's reach could meet: the field's own list of the place where it gives one,
+ * else the state's list near the view. way_out_clear_L and boss_arena_slide_keep_inside_L are read from the
+ * data by name (the kit's wayOutClearL; here).
+ */
+function lockSpot(state: State, ctx: Ctx, r: number): Vec {
+  const knight = state.rider.pos;
+  if (!RING_SLIDES_OFF_PROPS) return { x: knight.x, y: knight.y };
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - keep) ?? solidsOf(state);
+  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep);
+}
+
+/**
+ * One tick of the shown ring (addendum 007, rule 6: "the faint ring shows where the fight will be, and
+ * nothing steps ... Where the would-be spot jumps as the knight passes a prop, the drawn ring glides to it,
+ * and the camera's rule at a ring is aimed at the same spot. How it glides is the Builder's pick").
+ * PICK (rule 6 leaves the glide to the build; the lead's pick of Dec 3, 2026, 1:30 AM MT): the wall locks
+ * whole and at once at the would-be spot of the lock's tick, and no reader of the rules reads a gliding
+ * number. What glides is what is drawn. Through the warning the shown spot rides with the knight and only its
+ * offset from him moves, by a fixed length a tick toward the would-be spot's offset: with no prop in reach
+ * the shown ring is centred on him at every tick, however fast he rides (l.78). From the lock on the shown
+ * spot moves by that length toward the locked centre and rests on it. The length is made of named numbers:
+ * knight_ride_speed_L_s x (the ring's radius less boss_arena_slide_keep_inside_L) /
+ * boss_arena_slide_keep_inside_L, a tick's share of it, so that a shown ring one whole slide behind is on the
+ * wall no later than a knight who stood the keep-inside deep can ride to it. (The contract carries no top
+ * speed of the knight for a tick: the setting stands for it.) To undo: write the ring's own place into
+ * ringShown and nothing into ringShownOff.
+ * One spot, to the last bit: the camera runs before this module in a tick (the rider's step 5), so the spot
+ * of a tick is made of the offset the tick before left (the knight's place of this tick plus it, or the
+ * locked centre plus it), which is the sum the camera made on this tick; then the offset of the next tick
+ * is made. A jump of the would-be spot so shows a tick later, in the picture and in the ring alike.
+ */
+function glideRing(state: State, ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  const ring = fight.ring!;
+  const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
+  const step = (kitFor(state, ctx).rideLs * (ring.r - keep)) / keep / ctx.data.stepHz;
+  const knight = state.rider.pos;
+  const from = ring.locked ? ring : knight;
+  own.ringShown = { x: from.x + own.ringShownOff.x, y: from.y + own.ringShownOff.y };
+  // Where the offset goes: nothing from a locked centre; from the knight, the would-be spot's offset now.
+  const to = ring.locked ? { x: 0, y: 0 } : { x: ring.x - knight.x, y: ring.y - knight.y };
+  own.ringShownOff = toward(own.ringShownOff, to, step);
+}
+
+/** A place moved toward another by a length at most: the other place itself where it is that near. */
+function toward(from: Vec, to: Vec, step: number): Vec {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  if (d <= step) return { x: to.x, y: to.y };
+  return { x: from.x + (dx / d) * step, y: from.y + (dy / d) * step };
+}
+
 function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const ring = fight.ring!;
-  // The Open Field has no wall and no solid edge of the map; its solid props stay where they stand (l.165;
-  // LR71) and the ring slides off them (ringSpot). The props asked for are every one a wall in the slide's
-  // reach could meet: the field's own list of the place where it gives one, else the state's list near the view.
-  const knight = state.rider.pos;
-  let spot = { x: knight.x, y: knight.y };
-  if (RING_SLIDES_OFF_PROPS) {
-    const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
-    const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * ring.r - keep) ?? solidsOf(state);
-    spot = ringSpot(props, knight, ring.r, kit.wayOutClearL, keep);
-  }
-  ring.x = spot.x;
-  ring.y = spot.y;
+  // The ring locks where it would lock on this tick (lockSpot): move() wrote that spot into the ring before
+  // it called here. The shown ring is not moved: where it has not arrived it goes on (glideRing), its
+  // offset counted from the locked centre from here on and no longer from the knight.
   ring.locked = true;
+  own.ringShownOff = { x: own.ringShownOff.x - (ring.x - state.rider.pos.x), y: own.ringShownOff.y - (ring.y - state.rider.pos.y) };
   ctx.emit({ type: 'ringLocked', fight: fight.fight });
 
   const levelId = state.meta.start.level;
@@ -1380,6 +1443,7 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
     state.clock.held = 'warning';
+    const spot = lockSpot(state, ctx, kit.ringR);
     const own: BossOwn = {
       kind,
       // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
@@ -1408,6 +1472,9 @@ export const boss: BossModule = {
       tripped: false,
       rose: false,
       unheld: 0,
+      // It appears where the ring would lock now: there is nothing yet to glide from.
+      ringShown: { x: spot.x, y: spot.y },
+      ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
     };
     state.boss = {
       fight: index,
@@ -1416,8 +1483,9 @@ export const boss: BossModule = {
       enemyId: -1,
       stage: 'warning',
       warningUntil: tick + ctx.ticks(kit.warningS),
-      // Drawn faint and moving with the rider until it locks (l.78).
-      ring: { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false },
+      // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
+      // what is drawn faint is own.ringShown.
+      ring: { x: spot.x, y: spot.y, r: kit.ringR, locked: false },
       open: false,
       openUntil: 0,
       own,
@@ -1439,8 +1507,10 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     if (fight.stage === 'warning') {
       const ring = fight.ring!;
-      ring.x = state.rider.pos.x;
-      ring.y = state.rider.pos.y;
+      const spot = lockSpot(state, ctx, ring.r);
+      ring.x = spot.x;
+      ring.y = spot.y;
+      glideRing(state, ctx, fight);
       if (!own.cleared && tick >= own.clearAt) {
         own.cleared = true;
         clearField(state, ctx);
@@ -1448,6 +1518,7 @@ export const boss: BossModule = {
       if (tick >= fight.warningUntil) startFight(state, ctx, fight);
       return;
     }
+    glideRing(state, ctx, fight);
     const body = enemyById(state, fight.enemyId);
     if (!body || body.gone) return;
     runLoop(state, ctx, fight, body);
