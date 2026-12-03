@@ -72,9 +72,12 @@ export interface WriterClaim {
   /**
    * This page's own name among the pages of the browser (kit/addenda/015-the-save-at-the-hiding.md, rule 3:
    * the token "is unique to one holder of the claim ... whatever each of them read from the store"): the
-   * name the browser's locks give the page (its client id), where the browser answers; else the number of
-   * the page's own lock, which no other living page holds. Nothing of it is read from the store, and no
-   * number is drawn (tests/no-clock.test.ts). Rejects when the browser gives neither.
+   * name the browser's locks give the page (its client id), found by the page's own lock as `holds` finds
+   * it. Nothing of it is read from the store, and no number is drawn (tests/no-clock.test.ts). Rejects when
+   * the browser does not say.
+   * PICK (rule 3: "How it is made unique is the Builder's"): where the browser's locks answer no question
+   * at all (`query` not there; no browser that has the locks lacks it), the name is empty: the token is then
+   * the count of holders alone, as unique as that count is, and `holds` is no guard there either.
    */
   self(): Promise<string>;
 }
@@ -256,9 +259,11 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
       return held !== null && holders.get(name) === me;
     },
     async self() {
+      if (locks.query === undefined) return '';
       const mine = await own();
-      const me = locks.query === undefined ? undefined : holdersIn(await locks.query())?.get(mine);
-      return me ?? mine.slice(name.length + 1);
+      const me = holdersIn(await locks.query())?.get(mine);
+      if (me === undefined) throw new Error('The browser did not say which page this is.');
+      return me;
     },
   };
 }
