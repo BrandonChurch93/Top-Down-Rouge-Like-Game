@@ -2,6 +2,78 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## DV17 IN THE SCREENS, the fades, and stills of the pages the door opens (Dec 3, 2026, 6:27 AM MT)
+
+On T28 LANDED (the lead, 6:11 AM MT). The branch holds main b636686e (merge 09696185) and G's ROAD 2 a5ef701a
+(merge b8bf9367); neither merge had a conflict. Rev 206f1619, one commit on b8bf9367; the stills' tool is the
+commit after it. src/data/MANIFEST.json not moved.
+
+MEASURED on 206f1619's tree, 6:18 to 6:19 AM MT, focused (the lead, 5:40 AM MT: no whole npm test beside a
+trial): `npx vitest run tests/ui tests/app tests/packs`: exit 0; 95 files: 95 passed, 0 failed; 1,182 tests: 1,181
+passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0; dist/ 2,482 files, 53,755,481
+bytes; `dist/assets/face-table-*.js` 86,137 bytes, its own chunk; `game-*.js` 1,874,406 bytes. The whole
+`npm test` was NOT run.
+
+### What 206f1619 holds
+
+- `src/ui/binders/codex_bestiary.ts`: `loreOf(id)` is the data's `bestiaryLore(id)` for every body (DV17), so a
+  giant's, a boss's and a lord's page say their two sentences; the roster and text-key road of mine is gone. A
+  lord's three class words are `lordClassCaps` by the plate's three keys (`menu.codex.health`, `.damage`,
+  `.speed`). `lacks()` no more names lore.
+- `tests/ui/binders/codex_owed.json` `codex_bestiary_holes`: still 79 lines by the test's print; the seven
+  lords' lines now read "no phase attacks in src/data" (were "no lore, classes, phase attacks"); 72 giants and
+  bosses still lack classes (DV18's `bestiaryClasses`, in t29, not on main). The picked (21) and owed (3,
+  QUARRELMASTER on the iPad) lists did not move with the lords' sentences laid: MEASURED by the same test.
+- `src/ui/binders/land_rules.ts`: the land's own plate fades over `land_rule_caption_fade_s`, the last of
+  `land_rule_caption_s` (SCREENS-run.md l.1026, "it fades over its last 0.4 s"), from the tick the app keeps in
+  `landRuleMetAt`. STATED: the app keeps no `landRuleMetAt` yet (CONTRACT 3), so no page shows this fade yet;
+  the binder test calls `bind` with the field set.
+- `src/ui/run-moments.ts`: `fadeShare(tick, end, fade)` and `fadeTo(el, share)` (the element's `opacity`
+  multiplied; compose.ts carries it down the tree).
+  PICK (SCREENS-run.md l.927 and l.1026: a fade-out is named, no curve): the fade is even, one equal step a
+  tick, whole at its first tick and nothing at its end.
+
+### The found weapon's banner: built, on a branch of its own, waits on one line of G's
+
+`origin/agent/screens-3-banner` 154711f6 (one commit on 206f1619; not on agent/screens-3). The banner stays
+`found_weapon_banner_s` and then fades over `found_weapon_banner_fade_s` (SCREENS-run.md l.927, "followed by a
+0.4 s fade-out"): `momentOf` holds the screen through the fade (`endsAt()`), the binder lowers the banner's
+opacity alone. MEASURED on that tree: `tests/ui/binders/found_banner.test.ts` 7 passed; `tests/app/run-screens.test.ts`
+4 failed of 11 (l.75, one a window: the tick at which the HUD comes back reads the stay and the fade, the test
+expects the stay). tests/app is G's: G was mailed the line at 6:20 AM MT (`expect(...tick).toBe(endsAt())`) to
+take with the commit in a rev of its own. Not for a trial alone.
+
+### Stills of the pages the door opens (owed since the lead's mail of 4:42 AM MT)
+
+`tests/ui/stills/grown3.mjs` (new): each Codex tab is opened live through G's door (`window.game.openLive`), every
+tile the door leaves live is pressed, and one page is kept of each moment a press leads to, in the four windows
+at the three Text sizes; where the door reaches an item the kept list of picks names for that window and size,
+that item's page is the one kept. MEASURED 6:24 AM MT on the build of 206f1619: 36 stills in
+`out/work/stills/screens-3/grown/` (not committed: out/work/ is ignored), 12 a page kind:
+- `codex_armoury/early` (the evolve shape): blight_curse on the computer at 150% is a pick of the list (the
+  material's pill); the others are the last tile that opened the page.
+- `codex_armoury/later_reveal` (the two-box shape): thunder_bell, a pick of the list in 8 of the 12 (the
+  computer and the iPad at every size, both phones at 150%).
+- `codex_bestiary/entry` (a regular's page): siege_sapper, with its own two sentences.
+Looked at by eye (four of the 36: thunder_bell iPad 150%, siege_sapper iPad 100%, computer 150%, upright phone
+100%): the pill stands at its word's width under the name, the page's words are the body's own, nothing is cut.
+They are drawn with the stand-in parts: this clone holds no kit pack (public/assets/ui absent).
+No ride is in these stills: they are the door's menus over the account the door reads, no replay.
+
+NOT REACHED by the door, so no still: the Armoury's fuse shape; the Bestiary's elite, lord and land-rule pages;
+any name that took a third line (21 places, all giants and bosses) and QUARRELMASTER. Why (MEASURED in the
+page): the door's account is the stand-in of the lists' Save A (five regulars of the first land met, nothing
+revealed, made or bought), and `window.game` has no call that gives an account. A still of those pages needs
+either an account given at the door (G's) or a save that has met them.
+
+### NOT DONE
+
+- DV18's classes of giants and bosses (not on main).
+- The banner's fade on agent/screens-3 (waits on G's line).
+- QUARRELMASTER on the iPad (with the manager; three places held by name).
+- Stills of the page kinds the door does not reach (above).
+- All carried from the sections below.
+
 ## POINT 4 and POINT 2 (Dec 3, 2026, 5:24 AM MT): the pills and the head's third line built as picked; the table its own chunk
 
 By the lead's mail of 5:07 AM MT (points 2 and 4) and 5:17 AM MT. Rev e10079eb, one commit on 9a12a082 (which is
