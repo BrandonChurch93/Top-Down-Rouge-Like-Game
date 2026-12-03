@@ -29,6 +29,8 @@ export interface ChestRide {
   chest: GroundChest;
   /** The seed the ride was made with: the first under which the rules rolled this chest. */
   seed: number;
+  /** The ride's modules, made anew: what a replay of the ride is checked with (checkReplay(sim.replay(), modules())). */
+  modules: () => Modules;
 }
 
 /** Where the ride stands when it is given: under the reveal (the peaks), or at the summary (after one Skip). */
@@ -123,7 +125,7 @@ export function chestRide(wanted: ChestWanted, at: ChestAt = 'summary'): ChestRi
     waitGuard(sim);
     if (at === 'summary' && overlay.stage === 'reveal') { sim.step([{ type: 'skip' }]); waitGuard(sim); }
     const chest = sim.state.field.chests.find((c) => c.id === overlay.chestId)!;
-    return { sim, overlay: overlayOf(sim)!, chest, seed };
+    return { sim, overlay: overlayOf(sim)!, chest, seed, modules: () => modulesOf(wanted) };
   }
   throw new Error(`No seed up to ${TRIES} rolls a chest of ${wanted.count} places from "${wanted.source}"`);
 }
