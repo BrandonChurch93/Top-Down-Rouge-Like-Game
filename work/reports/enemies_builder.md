@@ -1,5 +1,76 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 7:21 AM MT. ENEMIES 5: the lesson tell's reserved place (on ENEMIES 4 38a325a2)
+
+The lead's order of 6:22 AM MT (Q2) and of 6:58 AM MT; ENEMIES-behaviours.md l.38 ("Give the first clear
+lesson tell its reserved place; otherwise prioritize an announced elite ...") and l.646 ("The 18 s
+`lesson_beat_s` reserves the new role's first display and at most one active warning of that new role, with a
+familiar Swarmer as its only companion. A timed elite still arrives but cannot steal that first tell place").
+The rev is b8201d8f (the code and the tests); the measures below were made on its tree before the commit.
+
+**What it holds**
+
+- The director (src/sim/director/index.ts): `beginLesson` writes with `lessonUntil` the beat's role into its
+  own bag (`lessonRole`: the plan's first slot of the lesson's minute; `SWEEP_ROLE` for the event-only lesson
+  of l.648) and clears the note; `noteLessonTell`, each tick of the beat until it is made, notes
+  `lessonTold` when a body of that role that is no elite stands in its tell (`Enemy.act`, the contract's own
+  field: the director imports nothing of the enemies' folder). Both keys are absent before a level's first
+  beat, so the state of a ride before it is as it was.
+- The enemies (`takePlace` and the `Book` in src/sim/enemies/index.ts), while the beat runs:
+  a body of the new role (elites apart) starts no card while another of that role holds a place; and until
+  the first tell was noted, one of the land's places is kept from every other body, an elite too, and a body
+  of the new role takes it before every claim that waits. A place in use is never taken back. The book
+  counts the role's places (`held`) so a crowd costs no pass over the field.
+- Both are stand-ins on the director's own bag, as `lessonUntil` already is for the Cut-in's lesson cap: the
+  contract names no field for a lesson. A field of the contract (A's) would replace three reads.
+
+**MEASURED** (7:13 to 7:20 AM MT, working tree of this rev)
+
+- tsc --noEmit: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  63 files, 807 passed, 0 failed, 0 skipped (17 new: tests/sim/enemies/lesson.test.ts 10,
+  tests/sim/director/lesson.test.ts 7).
+- The set that rides the whole game (tests/sim/integration, tests/sim/loop, tests/bots,
+  tests/sim/field/loop.test.ts, tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts,
+  tests/world/bodies/clip.test.ts, tests/sim/boss/warlord-la2.test.ts): 33 files, 438 passed, 0 failed,
+  29 skipped.
+- Rule-offs (/tmp/mut6.py, each put back): 15, of which 14 red (1 to 6 tests each): no kept place; no
+  one-warning cap; the role's body waits behind the claims; kept for the whole beat; kept though the role
+  holds; an elite counted as of the lesson; the beat outliving its end; `held` not counted at the book's
+  opening; `held` not counted at a take; the director writing no role; no note; the note kept over a new
+  beat; the sweep beginning no beat; an elite's tell noted. NOT red: the note made on any stage of a card
+  and not only its tell (a tell always comes first for a body the director sees each tick; I found no
+  state that tells them apart).
+- NOT run: the whole `npm test`, `npm run build` (the trial is the judge; a trial may be running).
+
+**The measure owed with ENEMIES 4** (mailed 7:03 AM MT; one probe, not committed; LA1.1, seed 20261202,
+rider none, window wide, playRun to its end)
+
+| rev | ride's end | world ticks | Cut-in tells (regular + formation) | Crossing Pair tells | strikes begun | ended at a solid | most attacks at once | ticks above 2 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 80e4dc5a | clear | 44,769 | 517 (507 + 10) | 4 | 328 | 0 | 2 | 0 |
+| 38a325a2 | clear | 46,216 | 472 (464 + 8) | 2 | 320 | 1 (13 of 16 ticks, tick 27362, no root) | 2 | 0 |
+
+UNKNOWN: why a tell did not reach a strike (189 and 152); the probe did not record a tell's end.
+
+**PICKS** (79 lines in 17 files; 2 new)
+
+- src/sim/enemies/index.ts, `takePlace` (l.646): the place is kept until the role's first tell of the beat
+  was noted, and not for the whole beat. To undo: `reserve` without `!b.told`.
+- src/sim/director/index.ts, `noteLessonTell` (l.38, "clear"): the first tell of the role under way in the
+  beat, wherever its body stands. To undo: one more condition in its loop.
+
+**NOT DONE**
+
+- "or debut another unlearned move during the beat" (l.646): an elite's own cards are the second hand's; my
+  count only keeps the place from it. Told to no one yet; it is in the mail's NOT DONE.
+- The lesson of a level with two beats (Lesson A and B) is played by the same code and by no test of a ride
+  of such a level (the test sets the director's minute back to begin a beat anew).
+- ENEMIES BEATS, M9 (7 rows left by the mapper's count: 37 mine, 30 played), CONTRACT 3A3, Keep a way out
+  (waits on B's `wayOut`; the teller is B's `tellWayOut`), `Hand.settle?`, hazardEnded, form 'child',
+  Hazard.mark/effect, landRuleMet, helperRemoved, eliteArrived.veteran; root and push in the travel of the
+  Dive, the Crow Sweep and the Erupt.
+
 ## Dec 3, 2026, 6:57 AM MT. ENEMIES 4: BUILD-26 points 2b, 2d, 3, 4, 6, 7 and StartGap (on ENEMIES 3 af6fd47b, DV19 d0974678 merged)
 
 The lead's orders of 6:11, 6:14 and 6:34 AM MT on the manager's BUILD-26. The rev is dfa9909a (the code and
