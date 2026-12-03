@@ -147,7 +147,7 @@ export function entryIn(elements: LayoutElement[]): string | null {
 }
 
 const ART = /(enemy_[a-z0-9_]+?)(\.phase\d+)?\.webp$/;
-const LAND_ART = /LA\d+(?=\.webp$)/;
+const LAND_ART = /LA\d+(?=(?:_\d+)?\.webp$)/;
 const RULE_KEYS = /^(menu\.codex\.rule_|run\.hud\.land_rule_)la\d+$/;
 const ATTACK = 'attack ';
 const WORDS = ' words';
