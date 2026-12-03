@@ -1105,6 +1105,90 @@
       "unit": "L/s",
       "value": 16
     },
+    "reduce_motion_HitFlash_tint_s": {
+      "raw": "enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
+    "reduce_motion_boss_camera_crossfade_s": {
+      "raw": "Replaces zoom swoop with a 0.20 s opacity cross-fade (or single step cut) to the framed ring view",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.2
+    },
+    "reduce_motion_camera_lead_s": {
+      "raw": "sets `camera_lead_s` = 0.0 s so camera never drifts ahead of movement",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0
+    },
+    "reduce_motion_card_fade_s": {
+      "raw": "Steady golden glow border and crisp 0.15 s opacity fade",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.15
+    },
+    "reduce_motion_chest_fade_s": {
+      "raw": "a calm open-chest frame and a 0.20 s opacity fade straight into the chest summary",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.2
+    },
+    "reduce_motion_facing_flip_s": {
+      "raw": "0.00 s crisp instant mirror flip.",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0
+    },
+    "reduce_motion_mark_preview_fade_s": {
+      "raw": "The missing pieces of the edge fade in over the same 0.15 s without growing along the outline",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.15
+    },
+    "reduce_motion_mark_step1_pct": {
+      "raw": "a steady positional step at 0%, 50% and 90% of the authored tell",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 0
+    },
+    "reduce_motion_mark_step2_pct": {
+      "raw": "a steady positional step at 0%, 50% and 90% of the authored tell",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 50
+    },
+    "reduce_motion_mark_step3_pct": {
+      "raw": "a steady positional step at 0%, 50% and 90% of the authored tell",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 90
+    },
+    "reduce_motion_plinth_snap_deg": {
+      "raw": "Crisp 45 deg angle snaps on button press",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 45
+    },
+    "reduce_motion_rider_hit_jolt_L": {
+      "raw": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0
+    },
+    "reduce_motion_rider_hit_tint_s": {
+      "raw": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.15
+    },
+    "reduce_motion_screen_shake_pct": {
+      "raw": "Forced to `0` (zero camera translation and zero roll).",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0
+    },
     "rune_stone_jump_gap_s": {
       "raw": "a Rune Stone uses 0.08 s too",
       "readFromProse": true,

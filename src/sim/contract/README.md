@@ -66,7 +66,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | 14 | bossWarning | `boss.warning`, when `due.bossWarning` is set and no overlay opened in step 13 |
 | 15 | cleanUp | `enemies.cleanUp`, `field.cleanUp`, the periodic checkpoint |
 
-While the run is `settling` (after Clear) a tick runs the clocks and `field.settle` only, until the field sets `victory`.
+While the run is `settling` (after Clear) a tick runs the clocks, then `rider.settleCamera` if the rider has one, then `field.settle`, and nothing else, until the field sets `victory`. `settleCamera(state, ctx)` is the camera's step alone (the lead's ruling of Dec 2, 2026, 9:11 PM MT: the camera's way back from a ring starts however the fight ends, so its ease runs in the settling too): it writes `view.x`, `view.y`, `view.zoom` and the rider's own camera state, moves no body, reads no input, draws no random number. It is optional; the stub has none. After the run's end (`run.end` set) no tick runs and nothing moves.
 
 When an overlay closes at the gate, the loop opens what waits, with no live tick between (exact-rules F1, D8): a touched chest, then a queued hand; when nothing waits it calls `rider.rewardsClosed` (the place of `overlay_safety_s`). Pause gives no fresh safety.
 

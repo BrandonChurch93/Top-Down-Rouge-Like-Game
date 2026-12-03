@@ -93,6 +93,38 @@ describe('the order of a tick', () => {
     });
     expect(sim.state.clock.wave).toBe(wave);
   });
+
+  it('a rider with a camera step for the settling is called once in each of its ticks, before the settlement, and in no other tick', () => {
+    const log: string[] = [];
+    const moved: number[] = [];
+    const rider: RiderModule = {
+      ...stubRider,
+      settleCamera(state) {
+        moved.push(state.clock.tick);
+        state.view.x += 1;
+      },
+    };
+    const sim = testSim(spied({ ...stubModules(), rider }, log));
+    ride(sim, new TestRider(), (state) => state.run.phase === 'settling');
+    expect(log).not.toContain('rider.settleCamera');
+    const cleared = sim.state.clock.tick;
+    const viewX = sim.state.view.x;
+    const riderAt = { ...sim.state.rider.pos };
+    log.length = 0;
+    const ticks = ticksOf(settingNumber('victory_settle_s'));
+    idle(sim, ticks);
+    expect(sim.state.run.phase).toBe('victory');
+    expect(log).toEqual(Array.from({ length: ticks }, () => ['rider.settleCamera', 'field.settle']).flat());
+    expect(moved).toEqual(Array.from({ length: ticks }, (_, i) => cleared + 1 + i));
+    expect(sim.state.view.x).toBe(viewX + ticks);
+    expect(sim.state.rider.pos).toEqual(riderAt);
+    // After the end no tick runs.
+    log.length = 0;
+    idle(sim, ticks);
+    expect(log).toEqual([]);
+    // The run with the camera's step replays to the same hashes.
+    expect(checkReplay(sim.replay(), { ...stubModules(), rider }).equal).toBe(true);
+  });
 });
 
 describe('the gate (step 0)', () => {

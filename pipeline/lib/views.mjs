@@ -325,7 +325,7 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
       continue;
     }
     if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
-    const unit = /<(?:n|list)> ?(L\/s|degree|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1] ?? '';
+    const unit = /<(?:n|list)> ?(L\/s|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1]?.replace(/^deg$/, 'degree') ?? '';
     const rec = { unit, raw: hit[0], readFromProse: true };
     if (kinds.includes('<items%>')) {
       if (kinds.length !== 1) throw new ViewError(`${at}: <items%> stands alone in its words`);
