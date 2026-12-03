@@ -15,8 +15,8 @@ Rev 19's does, so that agent/lords merges with Sand Ridges 3 without a conflict 
   data's view of the plan's row by all eight lands (DV17), land 1's own note in it (BALANCE.md l.254 "Lands 1
   to 3 are 1 in every row", l.263 the row of lands 4 to 8 and "(land 1: 1.08, LR58)"). The STAND-IN is gone
   (`hitMultOf`: the settings' five columns, and 1 for a land with none). What moves in play: Castellan Vane's
-  strikes are multiplied by land 1's factor; lands 2 to 8 keep the values they had (MEASURED: the tests of
-  lands 2 to 8 read the plan and were green before and after).
+  strikes are multiplied by land 1's factor; lands 2 to 8 keep the values they had (MEASURED by the first
+  red control below: with the stand-in put back, land 1's tests alone go red).
 - tests/sim/boss/lords/plan-balance.ts (new): the tests' own reading of BALANCE.md for a per-land factor:
   the row's cell under "Land <n>", else the row's own note "(land <n>: ...)", else the sentence above the
   table; it throws for a land none of the three names. No number is typed.
@@ -33,7 +33,7 @@ Rev 19's does, so that agent/lords merges with Sand Ridges 3 without a conflict 
   COSTS: this one line of mine and nothing in the contract's files (PROP_CLASSES is exported already;
   tests/sim/integration/fills.ts l.128 reads it). What it gives up: a wall, a pillar or a gate inside a
   lord's ring is no longer counted by the eight rides; whether any stands inside one on LA1.10 to LA8.10 is
-  UNKNOWN (not measured; the rides were green by both counts). Said to the contract agent, low, 2:41 PM MT.
+  UNKNOWN (not measured; the rides were green by both counts). Said to the contract agent, low, after the lead's 2:39 PM MT mail.
 
 MEASURED on 1ae42f10's tree, niced, one at a time:
 - `npx tsc --noEmit -p .`: no error.
@@ -69,7 +69,7 @@ NOT MINE, SEEN: BALANCE.md l.263 gives `lord_hit_land_mult` to "the lord level's
 l.262 `boss_hit_land_mult` to the bosses of lands 4 to 8. MEASURED by `git grep hit_land_mult\|landMult` on
 origin/main 3717e06c, origin/agent/boss and origin/agent/boss-2, src/sim/boss/index.ts, kit.ts and roles:
 one hit each, a comment ("the tuning of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1"). The
-mapper's OWED.md names neither (`rg`, 2:20 PM MT). Said to the first boss agent and the mapper, low.
+mapper's OWED.md on origin/agent/phase2-map names neither (`rg`, read before the lead's 2:13 PM MT mail). Said to the first boss agent and the mapper, low.
 
 PICKS: 0 new (the factor's place in a strike is the old line of lordRaw). NOT DONE: O126 D3's trail (next,
 started), O445, Sand Ridges 4, O397. QUESTIONS: none.
