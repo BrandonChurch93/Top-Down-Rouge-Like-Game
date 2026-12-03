@@ -16,7 +16,9 @@ import { DRAW_TABLE, layItem, rowOf } from '../../../src/scenes/level/table';
 import { censer } from '../../../src/sim/weapons/censer';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
+import { ALPHA, COLOUR, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import type { Part } from './run';
 
 let painted: string | null = null;
 afterEach(() => {
@@ -38,10 +40,72 @@ function laid(state: State, id: number, shape: AnyShape, over: Partial<WeaponSha
 const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => copy(model.list(state, alpha)).filter((it) => it.kind === 'shape');
 const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
 
+/** The slack of a sum of floats, no number of the game. */
+const EDGE_SLACK = 1e-9;
+/** How many places a side the test's grid over a shape holds: no number of the game. */
+const GRID = 160;
+
+/** A turn brought into (-PI, PI]. */
+const wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
+
+/** True where a part of the stand-in covers a place: a box by its length and width, a band of a round or of a cut of one. */
+function covers(p: Part, x: number, y: number): boolean {
+  const dx = x - p.x;
+  const dy = y - p.y;
+  if (p.shape === 'box') {
+    const along = dx * Math.cos(p.rot) + dy * Math.sin(p.rot);
+    const across = -dx * Math.sin(p.rot) + dy * Math.cos(p.rot);
+    return Math.abs(along) <= p.sx / 2 && Math.abs(across) <= p.sy / 2;
+  }
+  const d = Math.hypot(dx, dy);
+  if (p.shape === 'annulus') return d <= p.sx && d >= p.sx * p.p0;
+  if (p.shape === 'sector') return d <= p.sx && d >= p.sx * p.p1 && Math.abs(wrap(Math.atan2(dy, dx) - p.rot)) <= p.p0;
+  throw new Error(`The test has no reading of the part "${p.shape}"`);
+}
+
+/** How deep inside a shape of the rules a place lies: its distance to the shape's edge, under 0 outside it. */
+function depthIn(shape: AnyShape, x: number, y: number): number {
+  switch (shape.kind) {
+    case 'circle':
+      return shape.r - Math.hypot(x - shape.x, y - shape.y);
+    case 'capsule': {
+      const ax = shape.x1 - shape.x0;
+      const ay = shape.y1 - shape.y0;
+      const len2 = ax * ax + ay * ay;
+      const t = len2 === 0 ? 0 : Math.min(1, Math.max(0, ((x - shape.x0) * ax + (y - shape.y0) * ay) / len2));
+      return shape.r - Math.hypot(x - shape.x0 - ax * t, y - shape.y0 - ay * t);
+    }
+    case 'ring': {
+      const d = Math.hypot(x - shape.x, y - shape.y);
+      return Math.min(shape.rOuter - d, d - shape.rInner);
+    }
+    case 'sector': {
+      const dx = x - shape.x;
+      const dy = y - shape.y;
+      const d = Math.hypot(dx, dy);
+      const off = Math.abs(wrap(Math.atan2(dy, dx) - shape.dir));
+      // To a straight side: across it, where the place lies within a quarter turn of it.
+      const side = shape.halfAngle - off;
+      const toSide = side >= Math.PI / 2 ? d : d * Math.sin(side);
+      return Math.min(shape.rOuter - d, d - shape.rInner, toSide);
+    }
+    case 'box': {
+      const half = Math.hypot(shape.hx, shape.hy);
+      const ux = shape.hx / half;
+      const uy = shape.hy / half;
+      const along = (x - shape.x) * ux + (y - shape.y) * uy;
+      const across = -(x - shape.x) * uy + (y - shape.y) * ux;
+      return Math.min(half - Math.abs(along), shape.w - Math.abs(across));
+    }
+    default:
+      throw new Error(`The test has no reading of the shape "${(shape as { kind: string }).kind}"`);
+  }
+}
+
 describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
   it('lists a shape that lies on the ground under the bodies, a body on a trail over it; every other shape over them (R60)', () => {
-    // The two looks are the rules' own ids: the fire line of the mutations and the Censer.
-    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), censer.id].sort());
+    // The looks are the rules' own ids: the fire line and the holy line of the mutations, and the Censer.
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), censer.id].sort());
     const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
     const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
     for (const name of PHASE_1_WINDOWS) {
@@ -322,39 +386,104 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     expect(shapesOf(model, state, 0)).toEqual([]);
   });
 
-  it('draws every geometry by the stand-in of a weapon\'s swing, fainter before it is live and once it ended, and hands a painter of the weapon the item', () => {
+  it('draws every geometry of a shape over the bodies by its edge alone, a thin line inside the shape with no fill (the lead\'s ruling of Dec 3, 10:31 AM MT); a shape on the ground keeps its faint wash; both fainter before live and once ended; a painter of the weapon is handed the item', () => {
     expect(DRAW_TABLE.shape.standIns).toEqual(DRAW_TABLE.trace.standIns);
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const state = dev.state;
     const at = state.rider.pos;
     const r = settingNumber('rider_body_radius_L');
-    state.shapes = [];
-    laid(state, 1, { kind: 'circle', x: at.x, y: at.y, r });
-    laid(state, 2, { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + r * 3, y1: at.y, r: r / 2 });
-    laid(state, 3, { kind: 'sector', x: at.x, y: at.y, rInner: r, rOuter: r * 2, dir: 0, halfAngle: 1 });
-    laid(state, 4, { kind: 'ring', x: at.x, y: at.y, rInner: r, rOuter: r * 2 });
-    const box = laid(state, 5, shapeBox(at.x, at.y, r * 2, 0, r / 2));
-    const model = new SceneModel();
-    model.tick(state, []);
-    const items = shapesOf(model, state, 0);
-    const shapesLaid = items.map((it) => { const rec = recorder(); expect(layItem(it, rec.sink)).toBe(false); return rec.parts; });
-    expect(shapesLaid.map((parts) => parts.map((p) => p.shape))).toEqual([['discBig'], ['box', 'half', 'half'], ['sector'], ['annulus'], ['box']]);
-    // The sector and the ring carry their numbers; the box is its whole length by its whole width, turned its way.
-    expect(shapesLaid[2]![0]).toMatchObject({ x: at.x, y: at.y, sx: r * 2, sy: r * 2, rot: 0, p0: 1, p1: r / (r * 2) });
-    expect(shapesLaid[3]![0]).toMatchObject({ sx: r * 2, p0: r / (r * 2) });
-    const b = box.shape as Extract<AnyShape, { kind: 'box' }>;
-    expect(shapesLaid[4]![0]).toMatchObject({ x: b.x, y: b.y, sx: 2 * Math.hypot(b.hx, b.hy), sy: 2 * b.w, rot: 0 });
-    // Fainter before it is live, and once it left the list.
-    const live = shapesLaid[0]![0]!.alpha;
-    for (const phase of WEAPON_SHAPE_PHASES) {
-      const rec = recorder();
-      layItem({ ...items[0]!, state: phase }, rec.sink);
-      if (phase === 'live') expect(rec.parts[0]!.alpha).toBe(live);
-      else expect(rec.parts[0]!.alpha).toBeLessThan(live);
+    const turn = Math.PI / 5;
+    const made = (weapon: string): { items: DrawItem[]; shapes: AnyShape[]; parts: Part[][] } => {
+      state.shapes = [];
+      const shapes: AnyShape[] = [
+        { kind: 'circle', x: at.x, y: at.y, r },
+        { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + r * 3 * Math.cos(turn), y1: at.y + r * 3 * Math.sin(turn), r: r / 2 },
+        { kind: 'sector', x: at.x, y: at.y, rInner: r, rOuter: r * 2, dir: turn, halfAngle: 1 },
+        { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: r * 2, dir: -turn, halfAngle: 1 },
+        { kind: 'ring', x: at.x, y: at.y, rInner: r, rOuter: r * 2 },
+        shapeBox(at.x, at.y, at.x + r * 4 * Math.cos(turn), at.y + r * 4 * Math.sin(turn), r / 2),
+      ];
+      for (const [i, shape] of shapes.entries()) laid(state, i + 1, shape, { weapon });
+      const model = new SceneModel();
+      model.tick(state, []);
+      const items = shapesOf(model, state, 0);
+      expect(items.length).toBe(shapes.length);
+      return { items, shapes, parts: items.map((it) => { const rec = recorder(); expect(layItem(it, rec.sink)).toBe(false); return rec.parts; }) };
+    };
+    const starter = state.meta.start.loadout.starter;
+    expect(isGroundShape(starter)).toBe(false);
+    const over = made(starter);
+    // No fill: no part is a whole disc or half disc, every round part is a thin band, every box a thin line.
+    expect(over.parts.map((parts) => parts.map((p) => p.shape))).toEqual([['annulus'], ['box', 'box', 'sector', 'sector'], ['sector', 'sector', 'box', 'box'], ['sector', 'box', 'box'], ['annulus', 'annulus'], ['box', 'box', 'box', 'box']]);
+    for (const [i, parts] of over.parts.entries()) {
+      const it = over.items[i]!;
+      const w = it.size * LINE_SHARE.edgeThin;
+      // The line never under its width, and over it by one step of the band's share at the most.
+      const step = it.size / (RATIO.lineSteps * RATIO.lineSteps);
+      for (const p of parts) {
+        expect([p.colour, p.alpha]).toEqual([COLOUR.weapon[0], ALPHA.tellEdge]);
+        if (p.shape === 'box') expect(Math.min(p.sx, p.sy)).toBeCloseTo(w, 12);
+        else {
+          const band = p.sx * (1 - (p.shape === 'annulus' ? p.p0 : p.p1));
+          expect(band).toBeGreaterThanOrEqual(w - EDGE_SLACK);
+          expect(band).toBeLessThanOrEqual(w + step + EDGE_SLACK);
+        }
+      }
+      // By the places themselves, over a grid about the shape: a place the stand-in covers lies inside the
+      // shape and no farther from its edge than the line is wide; and the line is there (some place is covered).
+      const reach = it.size * 4;
+      let covered = 0;
+      let deep = 0;
+      for (let gx = 0; gx <= GRID; gx++) {
+        for (let gy = 0; gy <= GRID; gy++) {
+          const x = at.x - reach + (2 * reach * gx) / GRID;
+          const y = at.y - reach + (2 * reach * gy) / GRID;
+          const depth = depthIn(over.shapes[i]!, x, y);
+          if (depth > w + step + EDGE_SLACK) deep++;
+          if (!parts.some((p) => covers(p, x, y))) continue;
+          covered++;
+          expect(depth, `${it.shape} at ${gx},${gy}`).toBeGreaterThanOrEqual(-EDGE_SLACK);
+          expect(depth, `${it.shape} at ${gx},${gy}`).toBeLessThanOrEqual(w + step + EDGE_SLACK);
+        }
+      }
+      expect(covered, String(it.shape)).toBeGreaterThan(0);
+      // The test bites: the grid holds places deep inside the shape, where a fill would lie.
+      expect(deep, String(it.shape)).toBeGreaterThan(0);
     }
-    const ended = recorder();
-    layItem({ ...items[0]!, endAt: state.clock.tick }, ended.sink);
-    expect(ended.parts[0]!.alpha).toBeLessThan(live);
+    // At a picture that knows its screen, the line holds the floor of a mark's line.
+    const far = recorder();
+    const pointL = over.items[0]!.size;
+    layItem(over.items[0]!, { ...far.sink, pointL });
+    expect(far.parts[0]!.sx * (1 - far.parts[0]!.p0)).toBeGreaterThan(over.items[0]!.size * LINE_SHARE.edgeThin + EDGE_SLACK);
+    // A shape that lies on the ground (listed under the bodies) keeps its faint wash over its whole area.
+    for (const look of GROUND_SHAPE_LOOKS) {
+      const ground = made(look);
+      expect(ground.parts.map((parts) => parts.map((p) => p.shape))).toEqual([['discBig'], ['box', 'half', 'half'], ['sector'], ['sector'], ['annulus'], ['box']]);
+      for (const parts of ground.parts) for (const p of parts) expect(p.alpha).toBe(ALPHA.tellFill);
+      expect(ground.parts[2]![0]).toMatchObject({ x: at.x, y: at.y, sx: r * 2, sy: r * 2, rot: turn, p0: 1, p1: r / (r * 2) });
+      expect(ground.parts[4]![0]).toMatchObject({ sx: r * 2, p0: r / (r * 2) });
+      const b = ground.shapes[5] as Extract<AnyShape, { kind: 'box' }>;
+      expect(ground.parts[5]![0]).toMatchObject({ x: b.x, y: b.y, sx: 2 * Math.hypot(b.hx, b.hy), sy: 2 * b.w, rot: Math.atan2(b.hy, b.hx) });
+    }
+    // Fainter before it is live, and once it left the list: over the bodies and on the ground alike.
+    const items = made(starter).items;
+    for (const first of [items[0]!, made(GROUND_SHAPE_LOOKS[0]!).items[0]!]) {
+      const liveRec = recorder();
+      layItem(first, liveRec.sink);
+      const live = liveRec.parts[0]!.alpha;
+      for (const phase of WEAPON_SHAPE_PHASES) {
+        const rec = recorder();
+        layItem({ ...first, state: phase }, rec.sink);
+        expect(rec.parts.length).toBeGreaterThan(0);
+        for (const p of rec.parts) {
+          if (phase === 'live') expect(p.alpha).toBe(live);
+          else expect(p.alpha).toBeLessThan(live);
+        }
+      }
+      const ended = recorder();
+      layItem({ ...first, endAt: state.clock.tick }, ended.sink);
+      for (const p of ended.parts) expect(p.alpha).toBeLessThan(live);
+    }
     // A geometry the scene has no row for is refused by name.
     expect(() => rowOf('shape').parts({ ...items[0]!, shape: 'no_such_shape' }, recorder().sink)).toThrow(/no_such_shape/);
     // A painter named for the weapon is handed the item, and the stand-in lays nothing of it.

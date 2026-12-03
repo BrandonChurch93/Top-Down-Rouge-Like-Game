@@ -1,6 +1,6 @@
-// The Telegraphed Charger (game-plan/ENEMIES-behaviours.md l.199 to l.224): a body that walks after the
+// The Telegraphed Charger (game-plan/ENEMIES-behaviours.md l.199 to l.223): a body that walks after the
 // rider, locks a lane, and runs it. Its cards: Ram (the regular) and Turnback Ram (the elite, two legs). The
-// Giant Ram (l.226) is the boss's hand's. NOT BUILT: "align on its last visible straight route; no charging
+// Giant Ram (l.225) is the boss's hand's. NOT BUILT: "align on its last visible straight route; no charging
 // while turning a blind corner" (l.201: the state holds no sight line).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
@@ -98,10 +98,10 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
 }
 
 /**
- * One tick of the charge (l.207, l.218): the body goes a tick's share of the lane, and the hurtbox is the
+ * One tick of the charge (l.208, l.219): the body goes a tick's share of the lane, and the hurtbox is the
  * front of the lane behind its leading edge, as deep as the card says, its rear edge never behind the
  * locked origin. True when the body went the whole step.
- * PICK (ENEMIES-behaviours.md l.207, "Move the front of a 0.75 L deep hurtbox along the lane": the card does
+ * PICK (ENEMIES-behaviours.md l.208, "Move the front of a 0.75 L deep hurtbox along the lane": the card does
  * not say where the body stands on it): the leading edge is where the body's centre is, since both go the
  * lane's length in the strike's time.
  */
@@ -177,7 +177,7 @@ export const charger: Hand = {
       k.until = tick + play.n;
     }
     if (k.st === 'strike') {
-      // "Stop the body at a wall, pillar or ridge and cut the remaining lane; no extra collision hit" (l.207).
+      // "Stop the body at a wall, pillar or ridge and cut the remaining lane; no extra collision hit" (l.208).
       // A root stops the travel as a solid does: the unreached lane is cleared and the Recovery begins where
       // the body stands (l.28; BALANCE-build.md LR80).
       const done = over(state, e);
@@ -187,7 +187,7 @@ export const charger: Hand = {
     }
     if (k.st === 'recover') {
       e.vel = { x: 0, y: 0 };
-      // "During the first, point toward the rider only after travel is done" (l.219).
+      // "During the first, point toward the rider only after travel is done" (l.220).
       if (tierOf(e) === 'elite' && play.leg === 0) faceRider(state, e);
       if (!over(state, e)) return 'busy';
       // The return (l.216): "test again from the real landed feet; skip the return if the rider, terrain or
@@ -231,7 +231,7 @@ export const charger: Hand = {
     return 'busy';
   },
 
-  // "One reserved place for both" legs of the Twin Line (l.216): the first recovery keeps the place.
+  // "One place for both legs" of the Turnback Ram (l.216): the first recovery keeps the place.
   keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).leg === 0,
 
   hold(): void {

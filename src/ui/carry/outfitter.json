@@ -3,6 +3,7 @@
  "build": {
   "source": "pipeline/compose/layouts",
   "moments": [
+   "locked_look_lord_not_approved",
    "look_turned_not_approved"
   ]
  },
@@ -137,6 +138,51 @@
   "locked_look_ipad_t150.json": {
    "sha256": "9308c4fceca5491c22d41c14bfe6d48de0343eea524fbc0265f10d4597f90b6f",
    "bytes": 26281
+  },
+  "locked_look_lord_not_approved_computer.json": {
+   "sha256": "0434bf09317a4dc576c1a676a0a695371474dcaf078db16a095d6ec5bc79c234",
+   "bytes": 27718,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_computer_t125.json": {
+   "sha256": "5f6e7bcdb69304db764c3800fa5a31bb04385d410cf6242cf5a3ce4585781b26",
+   "bytes": 28770,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_computer_t150.json": {
+   "sha256": "bcc18e13ef4d22db65d8523975905ee2d81d45fc584404ed15a1cde852c04f95",
+   "bytes": 27796,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_ipad.json": {
+   "sha256": "d6a3847ebb1317749a5b94beca62902ee2ca656d529bcc98424916c136bcd7fb",
+   "bytes": 26489,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_ipad_t125.json": {
+   "sha256": "a3b9569692dbca0027950d7de78b5289bd3e3e13f180b070cf2d4969d1f4a2e1",
+   "bytes": 26535,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_ipad_t150.json": {
+   "sha256": "6b93f336e13c2a159a52676da127252055a4380711f5004e6feb6112eecc6fb6",
+   "bytes": 26528,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_sideways_phone.json": {
+   "sha256": "6cc1eb45f7bc62c87fafb32f936a0c9cb6b93fb680188454c778896cd08e5245",
+   "bytes": 18067,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_sideways_phone_t125.json": {
+   "sha256": "5250e25e6ef74d8066507582701d8fc3136918204a333aa2e1455346a56a476e",
+   "bytes": 18068,
+   "notApproved": true
+  },
+  "locked_look_lord_not_approved_sideways_phone_t150.json": {
+   "sha256": "d85691b4694a50a80b93684eafdbe2503f8a16e6569acde0f61603abb5da5253",
+   "bytes": 18780,
+   "notApproved": true
   },
   "locked_look_lord_upright_phone.json": {
    "sha256": "a9348149196b93d3a05bb1b8d2d81de75a0df93b6956fc62316c620be5f72db6",

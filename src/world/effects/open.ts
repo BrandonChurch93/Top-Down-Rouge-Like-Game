@@ -278,6 +278,13 @@ export const CURSE = {
   strikeFrom: 0.6,
   body: 1,
   glow: 0.3,
+  /**
+   * A return: both ends on the one body (game-plan/BALANCE-weapons.md l.102: "Each return is drawn leaving
+   * and coming back"). PICK (no place is named to leave to): the strike alone, on the body, swelling from
+   * this share of its painted size to the whole at the middle of its life and back, so that it leaves the
+   * body and comes back to it.
+   */
+  returnFrom: 0.45,
 } as const;
 
 /**
@@ -286,17 +293,25 @@ export const CURSE = {
  * size: the vine is as thick as it was painted for the range of the data, whatever the two bodies' distance. `rangeL`: the length the vine piece was laid for (the setting
  * part.json names). Whole lengths of the vine are laid end to end, each a little longer or shorter than
  * painted so that they end on the struck body, every other one upside down; they show one after the other as
- * the vine grows; the strike is laid on the struck body when the vine arrives.
+ * the vine grows; the strike is laid on the struck body when the vine arrives. Where the two places are one
+ * (a return) the strike alone is laid, out and back (`CURSE.returnFrom`).
  */
 export function curseVine(book: FrameBook, settings: SettingsOf, rangeL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const reach = Math.hypot(dx, dy);
-    if (!(reach > 0) || !(rangeL > 0)) return;
+    if (!(rangeL > 0)) return;
     const vine = book(`${CURSE_PART}/vine`), strike = book(`${CURSE_PART}/strike`);
     if (!vine || !strike) return;
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
+    if (!(reach > 0)) {
+      // a return: from the body to the body
+      if (dx !== 0 || dy !== 0) return;
+      const s = CURSE.returnFrom + (1 - CURSE.returnFrom) * Math.sin(Math.PI * t);
+      twice(sink, `${CURSE_PART}/strike`, strike, item.x, item.y, strike.wL * s, strike.hL * s, turnOf(item.x, item.y), (1 - t * (1 - CURSE.fadeTo)) * brightness, CURSE.body, CURSE.glow);
+      return;
+    }
     const rot = Math.atan2(dy, dx);
     const ux = dx / reach, uy = dy / reach;
     const late = clamp01((t - CURSE.fadeFrom) / (1 - CURSE.fadeFrom));

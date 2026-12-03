@@ -1,22 +1,22 @@
-// The Plunderer (game-plan/ENEMIES-behaviours.md l.484 to l.498): a body that flees the rider with its gold,
+// The Plunderer (game-plan/ENEMIES-behaviours.md l.486 to l.500): a body that flees the rider with its gold,
 // bursts into a Sprint when he is close, wards a straight chase off once with a Back Kick, and escapes off
 // the camera when its clock is over. It never hunts: the hand moves the body on every tick.
-// NOT BUILT: the escape gates of the Walled Courtyard and the Bridge (l.486, BALANCE-feel.md l.307: the
+// NOT BUILT: the escape gates of the Walled Courtyard and the Bridge (l.488, BALANCE-feel.md l.307: the
 // contract holds no gate; on every field the body flees as on the Open Field); "If the safe escape for the
-// rider is not clear, continue running" (l.490: the way out rule, ENEMIES-behaviours.md l.39, is not built).
+// rider is not clear, continue running" (l.492: the way out rule, ENEMIES-behaviours.md l.39, is not built).
 import { atan2, cos } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
-import { classOf, has, marked, num, tougher } from './reads';
+import { classOf, has, marked, num, tougher, unmarked } from './reads';
 
 const ROLE = 'Plunderer';
 const KICK = 'Back Kick, Plunderer';
 
 // The role's own measures (`burstWithin_L`, `plunderer_burst_s`, `plunderer_burst_rest_s`: ENEMIES-behaviours.md
-// l.486) stand in the plan's prose alone and the data names none of them: the body runs with no burst until
+// l.488) stand in the plan's prose alone and the data names none of them: the body runs with no burst until
 // it does (burstOf below asks for each by its name).
 
 /** The hand's bag on a body: the tick it was first seen, its burst's two clocks, and its one kick. */
@@ -30,7 +30,7 @@ function playOf(e: Enemy): Play {
 export interface Burst { within_L: number; burst_s: number; rest_s: number }
 
 /**
- * The burst as the data names it (l.486; l.498, "Tougher tier ... shortens `plunderer_burst_rest_s`"), or
+ * The burst as the data names it (l.488; l.500, "Tougher tier ... shortens `plunderer_burst_rest_s`"), or
  * null while the data names no part of it.
  */
 export function burstOf(state: State, ctx: Ctx): Burst | null {
@@ -46,7 +46,7 @@ export function burstOf(state: State, ctx: Ctx): Burst | null {
 }
 
 /**
- * The gait of this tick (l.486): "Once within 1.20 L of the rider, can Sprint for `plunderer_burst_s`, then
+ * The gait of this tick (l.488): "Once within 1.20 L of the rider, can Sprint for `plunderer_burst_s`, then
  * Run for at least `plunderer_burst_rest_s` before bursting again."
  */
 export function gaitAt(play: { burstUntil: number; restUntil: number }, tick: number, near: boolean, burstTicks: number, restTicks: number): Gait {
@@ -67,10 +67,10 @@ function past(view: State['view'], p: Vec): number {
 const AXES: readonly Vec[] = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
 
 /**
- * The way a body flees (l.486, the Open Field: "flee toward the camera edge away from the rider"): straight
+ * The way a body flees (l.488, the Open Field: "flee toward the camera edge away from the rider"): straight
  * away from him. While its clock runs ("Do not escape before that clock expires") a step that would carry
  * it off the camera is not taken.
- * PICK (ENEMIES-behaviours.md l.486 says of a gate reached early, "take the open tangent that increases
+ * PICK (ENEMIES-behaviours.md l.488 says of a gate reached early, "take the open tangent that increases
  * distance from the rider and turn back when eligible", and of the Open Field's edge nothing): the edge of
  * the camera is read as that gate: of the ways along the edge that keep the body on camera, the one most
  * away from the rider.
@@ -113,13 +113,16 @@ export const plunderer: Hand = {
     if (k.st === 'tell') {
       e.vel = { x: 0, y: 0 };
       if (!over(state, e)) return 'busy';
-      // S1 (l.494): the cone behind the body, where it stood through the tell ("Do not move the Cone").
+      // S1 (l.496): the cone behind the body, where it stood through the tell ("Do not move the Cone").
       enter(state, ctx, e, 'strike', num(KICK, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
         const cls = strikeClass(state, ctx, e, classOf(KICK));
+        const shape = coneOf(e);
+        const none = unmarked(KICK, tierOf(e) === 'regular', shape, tick);
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'live',
-          shape: coneOf(e), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          shape, liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+          ...(none ? { mark: none } : {}),
         }).id;
       }
       return 'busy';
@@ -130,16 +133,16 @@ export const plunderer: Hand = {
     }
     if (k.st === 'recover') {
       if (!over(state, e)) return 'busy';
-      // R3 (l.495): back to the Run away from the rider; "It does not gain a free Sprint because it attacked".
+      // R3 (l.497): back to the Run away from the rider; "It does not gain a free Sprint because it attacked".
       k.st = 'move';
       k.hz = -1;
     }
 
-    // The clock of its escape starts when it is first seen (l.486, "on first visible entry").
+    // The clock of its escape starts when it is first seen (l.488, "on first visible entry").
     if (play.seenAt < 0 && past(state.view, e.pos) < e.radius) play.seenAt = tick;
     const eligible = play.seenAt >= 0 && tick >= play.seenAt + ctx.ticks(ctx.data.number('gold_runner_escape_s'));
     if (eligible && past(state.view, e.pos) >= e.radius) {
-      // Off the camera with its clock over: the escape is done, and pays nothing (l.486). Contract 3, V2
+      // Off the camera with its clock over: the escape is done, and pays nothing (l.488). Contract 3, V2
       // (SOUND.md, E034, "A plunderer gets away").
       ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'escape' });
       host.escape(e);
@@ -149,13 +152,13 @@ export const plunderer: Hand = {
     const burst = burstOf(state, ctx);
     const gait = gaitAt(play, tick, burst !== null && d <= burst.within_L, burst ? ctx.ticks(burst.burst_s) : 0, burst ? ctx.ticks(burst.rest_s) : 0);
     const len = host.stride(e, gait);
-    // PICK (ENEMIES-behaviours.md l.486, "Start `gold_runner_escape_s` on first visible entry", says nothing
+    // PICK (ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` on first visible entry", says nothing
     // of the way it comes into view): until it is seen it runs at the rider, as an arrival of the waves does.
     const way = play.seenAt < 0 ? bearing(e.pos, rider, { x: k.fx, y: k.fy }) : fleeWay(state.view, e.pos, rider, !eligible, len, { x: k.fx, y: k.fy });
 
-    // Back Kick (l.490): the rider trails within its range and behind the flee bearing, the body is in no
+    // Back Kick (l.492): the rider trails within its range and behind the flee bearing, the body is in no
     // burst, and it has not kicked in this life.
-    // PICK (ENEMIES-behaviours.md l.490, "behind the flee bearing", names no angle): behind is inside the
+    // PICK (ENEMIES-behaviours.md l.492, "behind the flee bearing", names no angle): behind is inside the
     // kick's own cone about the reverse of the flee bearing, so that no warning starts for a rider the
     // cone could not reach.
     const toRider = bearing(e.pos, rider, { x: 0 - way.x, y: 0 - way.y });
@@ -167,12 +170,12 @@ export const plunderer: Hand = {
     };
     if (!play.kicked && play.seenAt >= 0 && gait !== 'Sprint' && d <= num(KICK, 'range_L') && behind && host.mayStart(e) && takePlace(host, e, laid)) {
       play.kicked = true;
-      // W3 (l.493): "The grounded exit bearing and warning lock together."
+      // W3 (l.495): "The grounded exit bearing and warning lock together."
       lock(e, way);
       e.vel = { x: 0, y: 0 };
       enter(state, ctx, e, 'tell', num(KICK, 'tell_s'));
       k.hz = -1;
-      // No ground mark for a regular (l.491); the cone from W1 for an elite, a giant, a boss or a lord (l.492).
+      // No ground mark for a regular (l.493); the cone from W1 for an elite, a giant, a boss or a lord (l.494).
       if (marked(KICK, tierOf(e) === 'regular')) {
         const cls = strikeClass(state, ctx, e, classOf(KICK));
         k.hz = addHazard(state, {
@@ -200,7 +203,7 @@ export const plunderer: Hand = {
   },
 };
 
-/** The kick's cone: behind the body's locked exit bearing, from its place (l.494). */
+/** The kick's cone: behind the body's locked exit bearing, from its place (l.496). */
 function coneOf(e: Enemy, k: { dx: number; dy: number } = keysOf(e)): { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number } {
   return { kind: 'sector', x: e.pos.x, y: e.pos.y, rInner: 0, rOuter: num(KICK, 'reach_L'), dir: atan2(0 - k.dy, 0 - k.dx), halfAngle: radians(num(KICK, 'cone_deg')) / 2 };
 }
