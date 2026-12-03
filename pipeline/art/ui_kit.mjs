@@ -169,6 +169,50 @@ const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
 const BY_CODE = ['ramp', 'dashed', 'glyph'];
+/** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
+export const COMPOSE = 'research/round7/compose/compose.py';
+/** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
+export const GLOSS = ['gloss_strength', 'gloss_h', 'gloss_at'];
+/**
+ * The compose tool's own value of each of GLOSS for a ramp whose row names none, read from the tool's text and
+ * never typed here: every `e.get('<name>', <number>)` inside `def ramp_rows`. A name the function reads with two
+ * different numbers, or with none, is a fault (thrown): then the tool has no one value to carry.
+ * @param {string} text the compose tool's source
+ * @returns {{ values: Record<string, number>, lines: [number, number] }} `lines`: the function's first and last line, from 1
+ */
+export function glossOfTool(text) {
+  const all = text.split('\n');
+  const first = all.findIndex((l) => /^\s*def ramp_rows\(/.test(l));
+  if (first < 0) throw new Error(`${COMPOSE}: no ramp_rows`);
+  const indent = all[first].match(/^\s*/)[0].length;
+  let last = first + 1;
+  while (last < all.length && !(all[last].trim() !== '' && all[last].match(/^\s*/)[0].length <= indent)) last += 1;
+  while (all[last - 1].trim() === '') last -= 1;
+  const body = all.slice(first, last).join('\n');
+  const values = {};
+  for (const name of GLOSS) {
+    const found = [...body.matchAll(new RegExp(`\\.get\\('${name}', ([0-9.]+)\\)`, 'g'))].map((m) => Number(m[1]));
+    if (found.length === 0 || found.some((v) => v !== found[0] || !Number.isFinite(v))) throw new Error(`${COMPOSE}: ramp_rows gives ${name} no one value (${found.join(', ') || 'none'})`);
+    values[name] = found[0];
+  }
+  return { values, lines: [first + 1, last] };
+}
+/**
+ * Why a row drawn by code as a ramp cannot be drawn by a painter that types no number of the compose tool
+ * (the screens' reader, src/ui/kit-register.ts `codeFaultOf`): it gives `gloss_strength`, a share, and where
+ * that is above 0 `gloss_h` and `gloss_at`, shares too. Empty when the rows are whole.
+ * @param {Record<string, Record<string, unknown>>} byCode
+ */
+export function rampFaultsOf(byCode) {
+  const share = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1;
+  const faults = [];
+  for (const [name, row] of Object.entries(byCode)) {
+    if (row.kind !== 'ramp') continue;
+    if (!share(row.gloss_strength)) { faults.push(`${name}: a ramp with no gloss_strength (0: no gloss)`); continue; }
+    if (row.gloss_strength > 0) for (const f of GLOSS.slice(1)) if (!share(row[f])) faults.push(`${name}: a ramp with a gloss and no ${f}`);
+  }
+  return faults;
+}
 /**
  * The compose tool's icons drawn by code (the lead's ruling of Dec 3, 2026, 9:21 AM MT: `icon.arrow` and
  * `icon.plus` are not lacking; the record draws them by code, so they go under `by_code` with the record's
@@ -360,6 +404,20 @@ export function take(root = ROOT, rev = 'origin/main') {
     // bar.fill.gold: "the register takes the record's row as it stands ..., marked in the register as the
     // record's proposal, not approved"): the words are carried whole, read and not typed.
     if (BY_CODE.includes(row.kind) && typeof made === 'string' && made.includes('PROPOSAL')) row.proposal = made;
+    // A ramp whose row of the record names no number of its gloss (bar.fill.gold): the compose tool draws it by
+    // its own values (compose.py `ramp_rows`), and the screens' reader types none of them (src/ui/kit-register.ts
+    // `codeFaultOf`), so the row carries them, read from the tool's text, with the place they were read (`gloss_from`).
+    // PICK (the lead's order of Dec 3, 2026, 1:31 PM MT: "each number read from the record"): the record's row
+    // names a gloss colour and no strength, so the strength is the tool's, not 0: that is the gloss the composed
+    // pictures were drawn with. Easy to undo: a `gloss_strength` in the record's row is taken as it stands.
+    if (row.kind === 'ramp') {
+      const named = GLOSS.filter((f) => row[f] === undefined && (f === GLOSS[0] || (row[GLOSS[0]] ?? 1) > 0));
+      if (named.length > 0) {
+        const tool = glossOfTool(recordFile(root, rev, COMPOSE).toString('utf8'));
+        for (const f of named) row[f] = tool.values[f];
+        row.gloss_from = { file: COMPOSE, blob: execFileSync('git', ['rev-parse', `${rev}:${COMPOSE}`], { cwd: root }).toString().trim(), lines: tool.lines, names: named, what: 'the compose tool\'s own value for a ramp whose row of the record names none' };
+      }
+    }
     if (row.states) row.states = sorted(Object.fromEntries(Object.entries(row.states).filter(([, to]) => want.has(to))));
     if (typeof file === 'string') {
       // The record names its files by the path of the machine it was made on; the repo's path begins at `references/`.
@@ -680,6 +738,8 @@ export function build(root = ROOT) {
   const held = holdsOf(root, parts);
   faults.push(...held.faults);
   for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
+  // A ramp by code gives every number of its gloss: the screens' reader types none.
+  faults.push(...rampFaultsOf(byCode));
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
