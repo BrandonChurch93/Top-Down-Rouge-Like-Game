@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
-import type { SimEvent } from '../../../src/sim/contract/index';
+import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -565,7 +565,9 @@ describe('the model of a level\'s scene', () => {
     expect(n.maxL).toBe(settingNumber('camera_shake_max_L'));
     expect(n.riderHitL).toBe(proseNumber('camera_shake_rider_hit_L'));
     expect(n.slamMaxL).toBe(proseNumber('camera_shake_boss_slam_max_L'));
-    expect(n.lightMinL).toBeLessThan(n.lightMaxL);
+    // The light hits' two ends may be equal, and may both be nothing (the data settles them, not this test).
+    expect(n.lightMinL).toBeGreaterThanOrEqual(0);
+    expect(n.lightMinL).toBeLessThanOrEqual(n.lightMaxL);
     expect(n.lightMaxL).toBeLessThan(n.riderHitL);
     expect(n.riderHitL).toBeLessThan(n.slamMinL);
     expect(n.slamMaxL).toBeLessThanOrEqual(n.maxL);
@@ -577,7 +579,7 @@ describe('the model of a level\'s scene', () => {
     const body = state.enemies.find((e) => e.form === 'regular')!;
     const model = new SceneModel();
     const hit = (crit: boolean): SimEvent => ({ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: 1, crit, pos: { ...body.pos } });
-    const riderHit = (): SimEvent => ({ type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: 1, taken: 1, attack: 'a test hit', from: -1 });
+    const riderHit = (cls: DamageClass = 'Hit'): SimEvent => ({ type: 'riderHit', tick: state.clock.tick, class: cls, raw: 1, taken: 1, attack: 'a test hit', from: -1 });
     const step = (events: SimEvent[]): number => {
       state.clock.tick++;
       model.tick(state, events);
@@ -620,6 +622,25 @@ describe('the model of a level\'s scene', () => {
     crush.phase = 'live';
     expect(step([])).toBeCloseTo(n.slamMaxL * n.share);
     expect(step([])).toBeLessThan(n.slamMaxL * n.share);
+    // A hit on the knight shakes by its class, whoever deals it: a Graze and a Hit the rider's amount, a Heavy
+    // the slams' low end, a Crushing their high end; a lighter one after a heavier one lowers nothing.
+    state.hazards.splice(state.hazards.indexOf(crush), 1);
+    const fresh = (cls: DamageClass): number => {
+      model.reset();
+      step([]);
+      return step([riderHit(cls)]);
+    };
+    expect(riderHitShakeL(n, 'Graze')).toBe(n.riderHitL);
+    expect(riderHitShakeL(n, 'Hit')).toBe(n.riderHitL);
+    expect(riderHitShakeL(n, 'Heavy')).toBe(n.slamMinL);
+    expect(riderHitShakeL(n, 'Crushing')).toBe(n.slamMaxL);
+    expect(fresh('Graze')).toBeCloseTo(n.riderHitL * n.share);
+    expect(fresh('Hit')).toBeCloseTo(n.riderHitL * n.share);
+    expect(fresh('Heavy')).toBeCloseTo(n.slamMinL * n.share);
+    expect(fresh('Crushing')).toBeCloseTo(n.slamMaxL * n.share);
+    const lighter = step([riderHit('Graze')]);
+    expect(lighter).toBeLessThan(n.slamMaxL * n.share);
+    expect(lighter).toBeGreaterThan(n.riderHitL * n.share);
     // The same picture twice: the shake is a pure function of the run.
     const first = { ...model.shake };
     model.list(state, 1);

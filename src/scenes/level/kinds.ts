@@ -374,7 +374,10 @@ export interface ShakeNumbers {
   decayS: number;
   /** The most trauma: a share of the ceiling. */
   traumaMax: number;
-  /** A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to. In L. */
+  /**
+   * A light weapon hit, from and to; the rider's hit; a boss's slam or crush, from and to, which is also a
+   * Heavy or Crushing hit on the knight (game-plan/SOUND.md l.259, row M012; riderHitShakeL). In L.
+   */
   lightMinL: number;
   lightMaxL: number;
   riderHitL: number;
@@ -403,10 +406,22 @@ export function shakeNumbers(): ShakeNumbers {
  * (game-plan/BALANCE-feel.md l.177, "boss slams and crushes apply `0.20 to 0.28 L`", names no attack and no
  * class): a boss's hazard of the class `Heavy` is a slam and takes the range's low end, one of the class
  * `Crushing` is a crush and takes its high end; a `Graze` or a `Hit` of his shakes only when it lands on the
- * rider, as the rider's hit.
+ * rider, as the rider's hit (riderHitShakeL).
  */
 export function slamShakeL(n: ShakeNumbers, cls: DamageClass): number {
   return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : 0;
+}
+
+/**
+ * The amount of a hit that lands on the knight, in L, by the hit's class, whoever deals it (the manager's
+ * order of Dec 2, 2026, 10:03 PM MT). game-plan/SOUND.md l.259, row M012: "when the hit is of class Heavy
+ * (20%) or Crushing (35%), such as a boss slam; the shake is 0.20 to 0.28 L"; game-plan/BALANCE-feel.md l.177
+ * gives the rider's hit `0.14 L`. PICK (SOUND.md l.259 names the range for the two classes and not which
+ * class takes which end): a `Graze` and a `Hit` the rider's amount, a `Heavy` the range's low end, a
+ * `Crushing` its high end, the same split as slamShakeL. The larger of two jolts stands (model.ts, jolt).
+ */
+export function riderHitShakeL(n: ShakeNumbers, cls: DamageClass): number {
+  return cls === 'Crushing' ? n.slamMaxL : cls === 'Heavy' ? n.slamMinL : n.riderHitL;
 }
 
 // ---------------------------------------------------------------------------------------------------

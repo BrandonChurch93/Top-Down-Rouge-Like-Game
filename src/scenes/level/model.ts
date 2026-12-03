@@ -11,7 +11,7 @@ import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
-  pickupLook, pickupSize, propLook, riderRadius, shakeNumbers, slamShakeL, warningLook,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
@@ -273,7 +273,8 @@ export class SceneModel {
       }
       case 'riderHit':
         this.riderFlashUntil = e.tick + this.life.riderFlash;
-        this.jolt(this.shakeBy.riderHitL);
+        // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
+        this.jolt(riderHitShakeL(this.shakeBy, e.class));
         this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'riderHealed':
