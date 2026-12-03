@@ -133,7 +133,8 @@ test('views: every value of the prose stands once in the plan, on the line its r
     assert.ok(!Object.hasOwn(settings, name), `${name} is no setting`);
     assert.ok((v.value === undefined) !== (v.values === undefined), name);
     const got = v.values ?? [v.value];
-    const digits = numbersIn(v.raw.replace(/`[^`]*`/g, ''));
+    // a span in code marks that begins with a number is a number of the plan (`0.00 L`); any other is a name
+    const digits = numbersIn(v.raw.replace(/`([^`]*)`/g, (m, span) => (/^\d/.test(span) ? span : '')));
     const inWords = got.filter((n) => !digits.includes(n));
     assert.ok(inWords.length === 0 || digits.length < got.length, `${name}: ${got} of "${v.raw}"`);
     for (const n of got) assert.equal(typeof n, 'number', name);
