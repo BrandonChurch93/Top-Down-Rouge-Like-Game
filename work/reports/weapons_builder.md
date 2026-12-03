@@ -2,11 +2,11 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## G's ask on the Victory panel's row of a mutation line (Dec 3, 2026, 7:52 AM MT): no tick added
+## G's ask on the Victory panel's row of a mutation line (Dec 3, 2026, 7:50 AM MT): no tick added
 
 The lead's mail of 7:50 AM MT: the row "Holy" (`mutation_holy`, my pick in src/sim/weapons/mutation.ts l.32) shows a total and no DPS, because the state holds no tick the line began; G's pick is to leave it so. STATED, read and not run: the plan asks no DPS of a mutation line. game-plan/SCREENS-run.md l.820 and l.1357 list "each weapon carried" with total and DPS, and every checked sample of game-plan/BALANCE.md l.707 to l.724 lists weapons only; game-plan/GAME-PLAN-text.md l.303 words `run.result.damage_dps` as an "Optional value in the existing results row when known", and l.77 as shown "when its ledger supplies the value"; SCREENS-run.md l.821 allows it "only for a ledger-backed inline DPS value". So G's pick stands with the plan, no tick is added, and no mail goes out (the lead: "else nothing"). To undo, if the manager wants one: one tick in `build.own` of the line, written the tick its stage first stands above 0.
 
-## WEAPONS 6 (Dec 3, 2026, 7:32 AM MT): main 7fcf9876 (T29) merged; the two events are sent, and a hit that spends a Shock says so
+## WEAPONS 6 (Dec 3, 2026, 7:31 AM MT): main 7fcf9876 (T29) merged; the two events are sent, and a hit that spends a Shock says so
 
 The rev is the commit that adds this section, on main 7fcf9876 (T29; it holds WEAPONS 4 and CONTRACT 3A2 at 865bf051), merged in e1273b73, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 6 (a report cannot hold the measure of its own commit).
 
