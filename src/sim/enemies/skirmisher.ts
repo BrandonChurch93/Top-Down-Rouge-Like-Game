@@ -5,14 +5,14 @@
 // are not built: a body whose card they are plays the plain card of its form.
 // NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); "clipped
 // against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
-// (l.268); "A regular reveal teaches one pool before mixing it" (l.272); the other two carriers of the
-// Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse), whose deposits would count under the same cap.
+// (l.268); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
+// Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
-import { noteSnagShot } from './landrule';
+import { BILE_RULE, noteSnagShot, restSite, ruleCap, ruleInPlay, siteFree } from './landrule';
 import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
@@ -21,9 +21,6 @@ const REGULAR = 'Single Bolt, Skirmisher';
 const ELITE = 'Fan Shot, elite Skirmisher';
 
 const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
-/** The land rule whose deposit the Toad's pool is (l.548). */
-const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
-
 /** The word a shot of this hand carries in Hazard.own.hand. */
 const SHOT = 'skirmisher.shot';
 /** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
@@ -36,18 +33,12 @@ function isToad(ctx: Ctx, e: Enemy): boolean {
   return headingFor(ctx, e, REGULAR, ELITE, [ACID]) === ACID;
 }
 
-/** The land rule's name on a deposit (Hazard.own.deposit), whichever carrier laid it. */
-const DEPOSIT = BILE.split(',')[0]!.trim();
-
 /**
- * The deposits in play, reserved, warned or live, by the land rule's name on them (l.265: the cap "covers
- * pending and live deposits from all three carriers").
+ * The land rule's name on a deposit and on a reservation (Hazard.own.rule), whichever carrier laid it: the
+ * rule's count (ruleInPlay) is of all three (l.265: the cap "covers pending and live deposits from all three
+ * carriers"), under the cap of the level (ruleCap; l.524, "Levels 1 to 3 use a cap of one across the land").
  */
-function poolsInPlay(state: State): number {
-  let n = 0;
-  for (const h of state.hazards) if (h.own['deposit'] === DEPOSIT && h.phase !== 'spent') n += 1;
-  return n;
-}
+const DEPOSIT = BILE_RULE;
 
 /**
  * The places of the Skirmisher cap that pools hold for bodies that stand in no attack (l.268: "Reserve the
@@ -74,14 +65,14 @@ function heldByPools(state: State): number {
  * l.268 is the module's budget: not held here.
  */
 function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
-  if (poolsInPlay(state) >= ctx.data.number('LandRule.LingeringBileCap')) return;
+  if (ruleInPlay(state, DEPOSIT) >= ruleCap(state, ctx, 'LandRule.LingeringBileCap')) return;
   const cls = classesOf(ACID)[1]!;
   const never = Number.MAX_SAFE_INTEGER;
   addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
     effect: 'none',
-    own: { hand: RESERVE, deposit: DEPOSIT, glob: -1, effect: 'none', stays: true },
+    own: { hand: RESERVE, rule: DEPOSIT, claim: true, glob: -1, effect: 'none', stays: true },
   });
 }
 
@@ -226,13 +217,17 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
     const liveAt = state.clock.tick + ctx.ticks(num(ACID, 'poolTell_s'));
     const endAt = liveAt + ctx.ticks(num(ACID, 'poolLive_s'));
     const pool: AnyShape = { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 };
+    // The shared placement (l.519): no pool over another rule's footprint, a site at rest or a mark in its
+    // tell; then the rest of its own site from its live window's end (l.524).
+    if (!siteFree(state, pool)) continue;
     if (!hasRoom(host, null, [{ shape: pool, from: liveAt, to: endAt }])) continue;
-    addHazard(state, {
+    const ring = addHazard(state, {
       ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
       shape: pool,
       liveAt, endAt, once: true, raw: held.raw ?? 0,
-      own: { hand: POOL, deposit: DEPOSIT, stays: true },
+      own: { hand: POOL, rule: DEPOSIT, stays: true },
     });
+    restSite(state, ctx, { id: held.ownerId }, DEPOSIT, undefined, pool, endAt, ring.id);
   }
 }
 

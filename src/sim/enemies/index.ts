@@ -23,7 +23,7 @@ import { shotsEnded } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
@@ -873,6 +873,9 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
   // A card that lays its mark lays it now, for the whole tell; a regular's lays none (CardDef.mark): its
   // strike's shape comes with the strike (strikeHazard, from think).
   if (card.mark) strikeHazard(state, ctx, e, card, 'tell');
+  // Lingering Bile (l.550, "others claim on starting their authored parent attack"): a Marsh Leech claims
+  // its deposit as its rush is told; of a pair once, at the first cut's tell.
+  if (card.kind === 'lane') claimBile(state, ctx, e);
 }
 
 /**
@@ -1111,6 +1114,9 @@ function snagAtTip(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
 function cardEnded(state: State, ctx: Ctx, e: Enemy, card: CardDef, blocked: boolean): void {
   const ai = aiOf(e);
   if (card.kind === 'cone') snagAtTip(state, ctx, e, card);
+  // Lingering Bile (l.550, "Marsh Leech can seed at the Cut-in landing point"; l.557, "only ... last linked
+  // landing can make one"): the claimed deposit at the stopped feet; the rush's damage is over.
+  else leaveBile(state, ctx, hostOf(state, ctx), e, e.pos, 0, blocked);
   const at = card.kind === 'cone' ? { x: ai.ox + ai.dx * card.reachL, y: ai.oy + ai.dy * card.reachL } : { x: e.pos.x, y: e.pos.y };
   rulesEnded(state, ctx, hostOf(state, ctx), e, { at, dir: { x: ai.dx, y: ai.dy }, card: card.heading, blocked });
 }
