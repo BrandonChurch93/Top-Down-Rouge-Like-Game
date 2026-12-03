@@ -458,6 +458,26 @@ describe('the reveal (exact-rules D7; the contract\'s revision 1)', () => {
     }
   });
 
+  it('a skip inside card_input_delay_s is dropped: not kept for later, the delay not started again; the first skip after it is taken', () => {
+    const r = rig(later);
+    carry(r.state, relicA, firstRank());
+    const overlay = openReveal(r, r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'elite'));
+    const from = overlay.inputFrom;
+    expect(from).toBeGreaterThan(r.state.run.gateTick);
+    // A skip at every tick of the guard: each is dropped and the guard's end stays where it was.
+    for (; r.state.run.gateTick < from; r.state.run.gateTick++) {
+      press(r, { type: 'skip' });
+      expect(overlay).toMatchObject({ stage: 'reveal', inputFrom: from });
+    }
+    // The guard is over and no press comes: none of the dropped ones was kept.
+    expect(r.state.run.gateTick).toBe(from);
+    expect(chestOf(r.state)).toMatchObject({ stage: 'reveal', inputFrom: from });
+    // The first skip after the guard is taken.
+    press(r, { type: 'skip' });
+    expect(overlay.stage).toBe('summary');
+    expect(overlay.inputFrom).toBe(from + delayOf(r));
+  });
+
   it('a press ends it and is used up: it goes to the summary with the places drawn at the opening, and nothing is collected, redrawn or picked', () => {
     for (const input of [{ type: 'skip' }, { type: 'confirm' }, { type: 'prompt', prompt: 'chestCollect' }, { type: 'prompt', prompt: 'chestRedraw' }, { type: 'prompt', prompt: 'chestChoice', choice: null }]) {
       const r = rig(later);
