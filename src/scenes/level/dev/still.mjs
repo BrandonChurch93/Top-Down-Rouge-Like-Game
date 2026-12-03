@@ -147,12 +147,24 @@ try {
     const settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
     const number = (key) => { const v = settings[key]?.value; if (typeof v !== 'number') throw new Error(`src/data/settings.json has no number "${key}"`); return v; };
     const WARNING_TICK = 60;
+    // The top HUD strip's share of each window: the plan's own table (BALANCE-feel.md, "Top HUD share"), by the window's shape.
+    const feel = JSON.parse(readFileSync(at('src/data/plan-tables/BALANCE-feel.json'), 'utf8'));
+    const hudTable = feel.tables.find((t) => t.header.includes('Top HUD share'));
+    const hudShare = (shape) => {
+      const row = hudTable?.rows.find((r) => r[0].startsWith(shape));
+      const cell = row?.[hudTable.header.indexOf('Top HUD share')];
+      const pct = Number(String(cell).replace('%', ''));
+      if (!row || !Number.isFinite(pct)) throw new Error(`the plan's table has no Top HUD share for "${shape}"`);
+      return pct / 100;
+    };
     const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')], ['locked', 'ring', 4]];
     const facts = [];
     for (const name of typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'phoneSideways', 'phoneUpright']) {
       const w = plan.windows[name];
       const p = await open(w.widthPx, w.heightPx);
-      await p.page.evaluate(([r, s, d]) => { window.sceneDev.startRun(r, s); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale]);
+      const share = a.nohud ? 0 : hudShare(w.shape);
+      await p.page.evaluate(([r, s, d, h]) => { window.sceneDev.startRun(r, s, h); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale, share]);
+      console.log(`scene zoom: ${name}: top HUD share ${share}`);
       for (const [label, stop, seconds] of w.heightPx > w.widthPx ? [['fight', 'ring', 4]] : zoomStops) {
         const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
         if (got.end !== 'reached') { failed = true; console.error(`scene zoom: ${name}: the stop ${label} was not reached (${got.end})`); break; }
@@ -160,7 +172,7 @@ try {
         const floors = await p.page.evaluate(([d, radii]) => window.sceneDev.floors(d, radii), [w.deviceScale, [number('enemy_fodder_body_radius_L'), number('boss_arena_radius_L')]]);
         const file = `${OUT}/zoom-${name}-${label}.png`;
         writeFileSync(at(file), bytes);
-        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, stop: label, ...got, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, hudTopShare: share, stop: label, ...got, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
         console.log(`scene zoom: ${file}  ${w.widthPx}x${w.heightPx}  tick ${got.tick} (${got.clockS.toFixed(2)} s): zoom ${got.zoom}, view ${got.viewW.toFixed(3)} x ${got.viewH.toFixed(3)} L, ${got.pxPerL.toFixed(2)} px a L; boss ${got.boss}, ring locked ${got.ringLocked}, ring r ${got.ringR} at ${got.ringDx.toFixed(2)}, ${got.ringDy.toFixed(2)} L from the view's middle; hp ${got.hp}`);
       }
       if (p.errors.length) { failed = true; console.error(`scene zoom: errors of the page at ${name}: ${p.errors.join(' | ')}`); }

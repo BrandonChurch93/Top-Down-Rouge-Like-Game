@@ -59,8 +59,9 @@ function need(): State {
 }
 
 /** Start a run of the real rules (the loop and the modules of the registry) in this window's view, for the dev rider (ride.ts). */
-function startRun(row: string, seed: number): { view: { w: number; h: number } } {
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, capRow(row), buildModules());
+function startRun(row: string, seed: number, hudTopShare = 0): { view: { w: number; h: number } } {
+  // The top HUD strip's share of the window's height, for the camera at a ring (work/CAMERA.md); 0 is none.
+  run = createSim({ ...firstRideStart(), view: viewOf(width / height, undefined, hudTopShare) }, seed, capRow(row), buildModules());
   scene.reset();
   shown = run.state;
   return { view: { w: run.state.view.w, h: run.state.view.h } };
