@@ -30,14 +30,12 @@ async function replaysTwice() {
   let failed = 0;
   if (files.length === 0) {
     console.log('determinism: NONE  replays/ holds no committed replay: no replay was played twice, so M4 is not proven here.');
-    return { results, failed, standIn: null };
+    return { results, failed };
   }
-  let standIn = false;
   const plays = [];
   // Two loads of the rules: nothing a first play left in a module can reach the second.
   for (let pass = 0; pass < 2; pass++) {
     const rules = await openRules();
-    standIn = rules.standIn;
     try {
       plays.push(files.map((name) => {
         try {
@@ -50,7 +48,6 @@ async function replaysTwice() {
       await rules.close();
     }
   }
-  if (standIn) console.log('determinism: STAND-IN  the loop of the rules (src/sim/loop/) is not on this branch; the replays ran on tests/capture/standin-loop.ts.');
   files.forEach((name, i) => {
     const [first, second] = [plays[0][i], plays[1][i]];
     const error = first.error ?? second.error;
@@ -66,14 +63,14 @@ async function replaysTwice() {
     results.push({ file: name, equal, steps: first.play.steps, checkpoints: first.play.checkpoints.length, matched: same.matched, hashFirst: first.play.hash, hashSecond: second.play.hash, end: first.play.end });
     console.log(`determinism: ${equal ? 'PASS' : 'FAIL'}  ${name}: two plays of ${first.play.steps} steps ${equal ? `give ${same.matched} equal checkpoint hashes and the end hash ${first.play.hash}` : `DIFFER: ${differenceWords({ ...same, play: second.play }) || `end hash ${first.play.hash} against ${second.play.hash}`}`}`);
   });
-  return { results, failed, standIn };
+  return { results, failed };
 }
 
 try {
   if (a['replays-only']) {
     const replays = await replaysTwice();
     mkdirSync(at('out/work/determinism'), { recursive: true });
-    writeFileSync(at('out/work/determinism/replays.json'), JSON.stringify(record({ made: mt(), standInLoop: replays.standIn, replays: replays.results }), null, 2) + '\n');
+    writeFileSync(at('out/work/determinism/replays.json'), JSON.stringify(record({ made: mt(), replays: replays.results }), null, 2) + '\n');
     if (replays.results.length) console.log(`determinism: ${replays.failed ? 'FAIL' : 'PASS'}  ${replays.results.length - replays.failed} of ${replays.results.length} committed replays equal over two plays`);
     process.exit(replays.failed ? 1 : 0);
   }
@@ -115,9 +112,9 @@ try {
     await browser.close();
     await site.close();
   }
-  const replays = a['frames-only'] ? { results: [], failed: 0, standIn: null } : await replaysTwice();
+  const replays = a['frames-only'] ? { results: [], failed: 0 } : await replaysTwice();
   mkdirSync(at('out/work/determinism'), { recursive: true });
-  writeFileSync(at('out/work/determinism/determinism.json'), JSON.stringify(record({ made: mt(), browser: version, drawing, results, standInLoop: replays.standIn, replays: replays.results }), null, 2) + '\n');
+  writeFileSync(at('out/work/determinism/determinism.json'), JSON.stringify(record({ made: mt(), browser: version, drawing, results, replays: replays.results }), null, 2) + '\n');
   console.log(`determinism: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} windows equal byte for byte (browser ${version}, drawn in ${drawing})`);
   if (replays.results.length) console.log(`determinism: ${replays.failed ? 'FAIL' : 'PASS'}  ${replays.results.length - replays.failed} of ${replays.results.length} committed replays equal over two plays`);
   if (failed || replays.failed) process.exit(1);

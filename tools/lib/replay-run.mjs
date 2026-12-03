@@ -1,9 +1,8 @@
 // The shared code of `replay`, `determinism` and `playproof`: one adapter onto the rules (src/sim/), and the
 // playing and checking of a replay file under Node (machine check M4, kit/07-QUALITY-BAR.md).
 //
-// The adapter. The loop of the rules is src/sim/loop/ (agent A's). While that folder is not on the branch, the
-// stand-in tests/capture/standin-loop.ts is loaded in its place and every result says so (`standIn: true`).
-// Nothing else in the three tools knows which of the two it runs on.
+// The adapter. The rules are loaded once, here, through tools/load-ts.mjs: the contract and the loop of
+// src/sim/index.ts (createSim, frame, frameRules, refuseReplay). Nothing else in the three tools imports them.
 //
 // No number of the game is typed here: the picture rates are read from game-plan/STORES.md, section 4, the
 // step rate and the clamp from the data through the loop's own frameRules().
@@ -11,24 +10,22 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { at } from '../lib.mjs';
 import { openTs } from '../load-ts.mjs';
 
-export const REAL_LOOP = 'src/sim/loop/index.ts';
-export const STAND_IN_LOOP = 'tests/capture/standin-loop.ts';
+export const RULES = 'src/sim/index.ts';
 export const REPLAY_DIR = 'replays';
 
 /**
- * Opens the rules. Gives the contract (`sim`: buildModules, buildData, hashState, the refusals), the loop
- * (`loop`: createSim, frame, frameRules, refuseReplay), whether the loop is the stand-in, and close().
+ * Opens the rules. Gives `sim` (everything src/sim/index.ts exports: buildModules, createSim, frame,
+ * frameRules, refuseReplay, hashState ...), the data, `load(file)` for another TypeScript module of the repo
+ * (a registry of test doubles) and close().
  */
 export async function openRules() {
   const ts = await openTs();
   try {
-    const standIn = !existsSync(at(REAL_LOOP));
-    const sim = await ts.load('src/sim/index.ts');
-    const loop = await ts.load(standIn ? STAND_IN_LOOP : REAL_LOOP);
-    for (const call of ['createSim', 'frame', 'frameRules', 'refuseReplay']) {
-      if (typeof loop[call] !== 'function') throw new Error(`The loop (${standIn ? STAND_IN_LOOP : REAL_LOOP}) has no ${call}().`);
+    const sim = await ts.load(RULES);
+    for (const call of ['buildModules', 'buildData', 'createSim', 'frame', 'frameRules', 'refuseReplay']) {
+      if (typeof sim[call] !== 'function') throw new Error(`${RULES} exports no ${call}().`);
     }
-    return { sim, loop, standIn, loopFile: standIn ? STAND_IN_LOOP : REAL_LOOP, data: sim.buildData(), close: () => ts.close() };
+    return { sim, data: sim.buildData(), load: (file) => ts.load(file), close: () => ts.close() };
   } catch (e) {
     await ts.close();
     throw e;
@@ -116,15 +113,21 @@ function inputsByTick(file) {
  * Plays a replay file from its start to its last step. Without `fps`: one step after another. With `fps`:
  * as a page drawing that many pictures a second would, each picture's length given to the loop's accumulator,
  * which says how many steps it runs. Refuses by name (ReplayFormatError, ReplayDataSetError) before a step.
+ * `modules`: a function giving another registry than the game's (the doubles of a test); the game's when not given.
+ * @param {object} rules
+ * @param {object} file
+ * @param {{ fps?: number | null, modules?: (() => object) | null }} [options]
  */
-export function playFile(rules, file, { fps = null } = {}) {
-  const { sim, loop, data } = rules;
+export function playFile(rules, file, options = {}) {
+  const fps = options.fps ?? null;
+  const modules = options.modules ?? null;
+  const { sim, data } = rules;
   // The format first: a file of another format may not even hold the other fields.
-  loop.refuseReplay(file, data);
+  sim.refuseReplay(file, data);
   const faults = replayFaults(file);
   if (faults.length) throw new Error(`This replay is not played: ${faults.join('; ')}.`);
   const inputs = inputsByTick(file);
-  const run = loop.createSim(file.start, file.seed, file.capRow, sim.buildModules(), { data, buildCommit: file.buildCommit ?? '' });
+  const run = sim.createSim(file.start, file.seed, file.capRow, modules ? modules() : sim.buildModules(), { data, buildCommit: file.buildCommit ?? '' });
   let played = 0;
   let frames = 0;
   let mostStepsInAFrame = 0;
@@ -136,10 +139,10 @@ export function playFile(rules, file, { fps = null } = {}) {
     while (played < file.steps) one();
   } else {
     if (!(fps > 0)) throw new Error(`A picture rate is above 0, got ${fps}.`);
-    const frameRules = loop.frameRules(data, null);
+    const frameRules = sim.frameRules(data, null);
     let carry = 0;
     while (played < file.steps) {
-      const f = loop.frame(carry, 1 / fps, frameRules);
+      const f = sim.frame(carry, 1 / fps, frameRules);
       carry = f.carry;
       frames += 1;
       mostStepsInAFrame = Math.max(mostStepsInAFrame, f.ticks);
@@ -183,7 +186,12 @@ export function comparePlay(played, recorded) {
   };
 }
 
-/** Plays a file and compares the play with the file. `{ equal, checkpoints, matched, difference, endEqual, play }`. */
+/**
+ * Plays a file and compares the play with the file. `{ equal, checkpoints, matched, difference, endEqual, play }`.
+ * @param {object} rules
+ * @param {object} file
+ * @param {{ fps?: number | null, modules?: (() => object) | null }} [options]
+ */
 export function checkFile(rules, file, options = {}) {
   const play = playFile(rules, file, options);
   return { ...comparePlay(play, file), play };

@@ -1,0 +1,312 @@
+// The game's calls of the frame interface (src/capture/game-interface.ts), on the fake Game of ./fake/game.ts:
+// the real loop of the rules with the fake's modules, no browser. Every expected number is read from the
+// data, from the config or from the run itself.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
+import { DATA_SET_HASH } from '../../src/data/index';
+import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, buildData, createSim, firstRideStart } from '../../src/sim/index';
+import type { InputBody, ReplayFile } from '../../src/sim/index';
+import { createFakeGame } from './fake/game';
+import type { FakeWindow } from './fake/game';
+import { buildModules } from './fake/modules';
+
+const ROOT = join(import.meta.dirname, '..', '..');
+const data = buildData();
+const hz = data.stepHz;
+
+/** The windows by name: the sizes of config/showcase.json, touch and device scale of the plan's reference shapes. */
+function windows(): Record<string, FakeWindow> {
+  const sizes = JSON.parse(readFileSync(join(ROOT, 'config', 'showcase.json'), 'utf8')).windows as Record<string, { width?: number; height?: number }>;
+  const shapes = JSON.parse(readFileSync(join(ROOT, 'src', 'scenes', 'test', 'plan-values.json'), 'utf8')).windows as Record<string, { touch: boolean; deviceScale: number }>;
+  const out: Record<string, FakeWindow> = {};
+  for (const [name, size] of Object.entries(sizes)) {
+    if (typeof size.width !== 'number' || typeof size.height !== 'number' || !shapes[name]) continue;
+    out[name] = { width: size.width, height: size.height, touch: shapes[name].touch, deviceScale: shapes[name].deviceScale };
+  }
+  return out;
+}
+
+function fake(window = 'wide') {
+  return createFakeGame({ windows: windows(), window });
+}
+
+/** A run of the fake's modules with steering, a pick on each hand and a Pause, for `stop` steps or to its end. */
+function handMade(seed: number, stop: number | null): ReplayFile {
+  const run = createSim(firstRideStart(), seed, 'computer', buildModules(), { data });
+  let n = 0;
+  while (stop === null ? run.state.run.end === null : n < stop) {
+    const inputs: InputBody[] = [];
+    const open = run.state.run.overlay;
+    if (n % hz === 0) inputs.push({ type: 'steer', x: ((n * 37) % 2001) - 1000, y: ((n * 91) % 2001) - 1000 });
+    if (open !== null && open.kind === 'hand' && run.state.run.gateTick === open.inputFrom) inputs.push({ type: 'pick', position: open.handNo % open.cards.length });
+    if (n === 2 * hz) inputs.push({ type: 'pause' });
+    if (n === 3 * hz) inputs.push({ type: 'resume' });
+    run.step(inputs);
+    n += 1;
+  }
+  return run.replay();
+}
+
+let whole: ReplayFile;
+let short: ReplayFile;
+/** Steps enough for the first hand of the fake's director and a pick on it: two minutes of the wave clock. */
+const SHORT_STEPS = 2 * 60 * hz;
+
+beforeAll(() => {
+  whole = handMade(7, null);
+  short = handMade(7, SHORT_STEPS);
+});
+
+describe('the hand-made replays of the fake', () => {
+  it('hold a hand, a pick and checkpoints, and the whole one an end', () => {
+    expect(short.steps).toBe(SHORT_STEPS);
+    expect(short.inputs.some((i) => i.type === 'pick')).toBe(true);
+    expect(short.checkpoints.some((c) => c.why === 'afterPick')).toBe(true);
+    expect(whole.end).not.toBeNull();
+    expect(whole.steps).toBeGreaterThan(short.steps);
+  });
+});
+
+describe('loadReplay', () => {
+  it('loads an object, starts its run at step 0 and says what it holds', async () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    const info = await calls.loadReplay(short);
+    expect(info).toMatchObject({ name: null, seed: short.seed, capRow: short.capRow, level: short.start.level, modelWay: false, steps: short.steps, inputs: short.inputs.length, checkpoints: short.checkpoints.length, at: 0 });
+    expect(calls.run()).toMatchObject({ step: 0, end: null });
+    expect(calls.screen().id).toBe('hud');
+  });
+
+  it('loads by a name under replays/ through the page\'s fetch, and refuses a name that is a path', async () => {
+    const asked: string[] = [];
+    const calls = gameCalls(fake(), { fetchReplay: async (name) => { asked.push(name); return structuredClone(short); } });
+    const info = await calls.loadReplay('warrior-la1-1');
+    expect(asked).toEqual(['warrior-la1-1']);
+    expect(info.name).toBe('warrior-la1-1');
+    await expect(calls.loadReplay('../secret')).rejects.toThrow(/name/);
+    expect(asked).toEqual(['warrior-la1-1']);
+  });
+
+  it('refuses another data set and another format by name, before a step', async () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    await expect(calls.loadReplay({ ...structuredClone(short), dataHash: 'another-data-set' })).rejects.toBeInstanceOf(ReplayDataSetError);
+    await expect(calls.loadReplay({ ...structuredClone(short), format: REPLAY_FORMAT + 1 })).rejects.toBeInstanceOf(ReplayFormatError);
+    expect(game.state()).toBeNull();
+    expect(calls.replayInfo()).toBeNull();
+    expect(() => refuseReplayFile(null)).toThrow(/no replay file/);
+    expect(() => refuseReplayFile({ format: REPLAY_FORMAT, dataHash: DATA_SET_HASH })).toThrow(/not whole/);
+    expect(refuseReplayFile(short)).toBe(short);
+  });
+});
+
+describe('toTick and checkReplay', () => {
+  it('steps to a tick with no picture between, and the page\'s checkpoints equal the file\'s', async () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    await calls.loadReplay(whole);
+    const half = Math.floor(whole.steps / 2);
+    const mid = calls.toTick(half);
+    expect(mid.step).toBe(half);
+    expect(game.seen.draws).toHaveLength(0);
+    const part = calls.checkReplay();
+    expect(part).toMatchObject({ equal: true, whole: false, endEqual: null, difference: null });
+    expect(part.made).toBe(whole.checkpoints.filter((c) => c.gateTick < half).length);
+    const end = calls.toTick(whole.steps);
+    expect(end.step).toBe(whole.steps);
+    expect(end.end).toEqual(whole.end);
+    expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, made: whole.checkpoints.length, matched: whole.checkpoints.length, endEqual: true });
+    expect(calls.stateHash()).toBe(whole.checkpoints[whole.checkpoints.length - 1]!.hash);
+    expect(() => calls.toTick(whole.steps + 1)).toThrow(/beyond/);
+  });
+
+  it('goes back by starting again, and comes to the same hash', async () => {
+    const calls = gameCalls(fake());
+    await calls.loadReplay(short);
+    const at = Math.floor(short.steps / 3);
+    const first = calls.toTick(at).hash;
+    calls.toTick(short.steps);
+    const again = calls.toTick(at);
+    expect(again.step).toBe(at);
+    expect(again.hash).toBe(first);
+  });
+
+  it('counts on the world tick and on the wave clock when asked', async () => {
+    const calls = gameCalls(fake());
+    await calls.loadReplay(short);
+    // The run was paused for a second: the world stood, the steps went on.
+    const world = calls.toTick(4 * hz, 'world');
+    expect(world.tick).toBe(4 * hz);
+    expect(world.step).toBeGreaterThan(world.tick);
+    const wave = calls.toTick(60 * hz, 'wave');
+    expect(wave.wave).toBe(60 * hz);
+    expect(() => calls.toTick(short.steps * 2, 'wave')).toThrow(/beyond/);
+  });
+
+  it('says where a changed replay parts from the page', async () => {
+    const bent: ReplayFile = structuredClone(short);
+    const pick = bent.inputs.findIndex((i) => i.type === 'pick');
+    bent.inputs.splice(pick, 1);
+    const calls = gameCalls(fake());
+    await calls.loadReplay(bent);
+    calls.toTick(bent.steps);
+    const check = calls.checkReplay();
+    expect(check.equal).toBe(false);
+    expect(check.difference).not.toBeNull();
+    expect(check.matched).toBeLessThan(check.recorded);
+  });
+
+  it('needs a replay and a run', () => {
+    const calls = gameCalls(fake());
+    expect(() => calls.toTick(1)).toThrow(/No replay/);
+    expect(() => calls.checkReplay()).toThrow(/No replay/);
+    expect(calls.run()).toBeNull();
+    expect(calls.stateHash()).toBeNull();
+    expect(calls.gameReplay()).toBeNull();
+    expect(calls.advance(3)).toBeNull();
+  });
+});
+
+describe('the run by hand', () => {
+  it('startRun, queueInputs and advance give the replay\'s hashes, and gameReplay gives the run back', async () => {
+    const calls = gameCalls(fake());
+    const start = calls.startRun(structuredClone(short.start), short.seed, short.capRow);
+    expect(start.step).toBe(0);
+    calls.queueInputs(short.inputs);
+    const end = calls.advance(short.steps)!;
+    expect(end.step).toBe(short.steps);
+    const record = calls.gameReplay()!;
+    expect(record.inputs).toEqual(short.inputs);
+    expect(record.checkpoints).toEqual(short.checkpoints);
+    expect(calls.replayInfo()).toBeNull();
+    expect(() => calls.advance(-1)).toThrow(/whole number/);
+  });
+
+  it('counts the sound events of the run', async () => {
+    const calls = gameCalls(fake());
+    expect(calls.soundCounts()).toEqual({});
+    await calls.loadReplay(short);
+    calls.toTick(short.steps);
+    const counts = calls.soundCounts();
+    const picks = short.inputs.filter((i) => i.type === 'pick').length;
+    expect(counts.handPicked).toBe(picks);
+    expect(counts.handOpened).toBeGreaterThanOrEqual(picks);
+  });
+});
+
+describe('the window, the text size and the screens', () => {
+  it('sets a window by name and by size, and the text size', () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    const all = windows();
+    calls.setWindow('phoneUpright');
+    expect(calls.layout()).toMatchObject({ widthPx: all.phoneUpright!.width, heightPx: all.phoneUpright!.height, capRow: 'phone' });
+    const ask = { width: all.ipad!.width, height: all.ipad!.height, touch: true, insets: { top: 0, right: 0, bottom: 0, left: 0 } };
+    calls.setWindow(ask);
+    expect(calls.layout()).toMatchObject({ widthPx: ask.width, heightPx: ask.height, capRow: 'ipad' });
+    expect(game.seen.windows).toEqual(['phoneUpright', ask]);
+    expect(() => calls.setWindow('no-such-window')).toThrow(/no window/);
+    const pct = data.number('text_size_pct');
+    calls.setTextSize(pct);
+    expect(calls.layout().scale).toBe(pct / 100);
+  });
+
+  it('opens a screen by id and moment, and plays both routes to a run by the controls', () => {
+    const calls = gameCalls(fake());
+    expect(calls.openScreen('title', 'returning_main')).toEqual({ id: 'title', moment: 'returning_main' });
+    const game = fake();
+    const route = gameCalls(game);
+    const seen: string[] = [];
+    route.openScreen('title', 'returning_main');
+    for (let guard = 0; guard < 8 && route.run() === null; guard++) {
+      seen.push(route.screen().id);
+      game.press(route.controls()[0]!.id);
+    }
+    expect(seen).toEqual(['title', 'main_menu', 'land_view', 'loadout']);
+    expect(route.screen().id).toBe('hud');
+    expect(game.state()!.run.gateTick).toBe(0);
+    route.openScreen('title', 'first_ride');
+    expect(route.run()).toBeNull();
+    game.press(route.controls()[0]!.id);
+    expect(route.screen().id).toBe('hud');
+    expect(() => route.openScreen('no_such_screen')).toThrow(/no screen/);
+  });
+
+  it('seeds the next run started from a screen, once', () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    calls.seedNextRun(short.seed);
+    calls.openScreen('title', 'first_ride');
+    game.press('title.ride');
+    expect(calls.gameReplay()!.seed).toBe(short.seed);
+    calls.openScreen('title', 'first_ride');
+    game.press('title.ride');
+    expect(calls.gameReplay()!.seed).not.toBe(short.seed);
+    expect(() => calls.seedNextRun(0.5)).toThrow(/whole number/);
+  });
+});
+
+describe('one frame, and info', () => {
+  it('draws one picture with the interface on or off', async () => {
+    const game = fake();
+    const canvas = { toDataURL: (type: string) => `data:${type};base64,` };
+    const calls = gameCalls(game, { canvas });
+    await calls.loadReplay(short);
+    calls.toTick(hz);
+    const on = await calls.renderGame();
+    expect(on).toMatchObject({ interface: true, alpha: 1, screen: { id: 'hud' }, widthPx: calls.layout().widthPx });
+    expect(on.run!.step).toBe(hz);
+    const off = await calls.renderGame({ interface: false, alpha: 0.5 });
+    expect(off).toMatchObject({ interface: false, alpha: 0.5 });
+    expect(game.seen.draws).toEqual([{ interface: true, alpha: 1 }, { interface: false, alpha: 0.5 }]);
+    await expect(calls.renderGame({ alpha: 2 })).rejects.toThrow(/alpha/);
+    expect(await calls.gamePng({ interface: false })).toBe('data:image/png;base64,');
+    expect(game.seen.draws).toHaveLength(3);
+    await expect(gameCalls(game).gamePng()).rejects.toThrow(/canvas/);
+  });
+
+  it('lists the stand-ins of the scene and of the screens in info()', async () => {
+    const game = fake();
+    const calls = gameCalls(game);
+    await calls.loadReplay(short);
+    calls.toTick(short.steps);
+    const info = calls.info().game as Record<string, unknown>;
+    expect(info.standIns).toEqual(game.standIns());
+    expect(info.standInsNote).toBeNull();
+    expect(info.dataHash).toBe(DATA_SET_HASH);
+    expect(info.replayFormat).toBe(REPLAY_FORMAT);
+    expect(info.replay).toMatchObject({ steps: short.steps, at: short.steps });
+    const counts = calls.soundCounts();
+    expect(info.soundEventsFired).toBe(Object.values(counts).reduce((a, b) => a + b, 0));
+    expect(info.soundEventsHeard).toBe(Object.keys(counts).length);
+  });
+});
+
+describe('installGameInterface', () => {
+  it('lays the game\'s calls beside Phase 0\'s and takes none away', async () => {
+    const said: unknown[] = [];
+    const base = {
+      ready: Promise.resolve(),
+      info: () => ({ mode: 'capture', scene: 'phase-0' }),
+      setWindow: (ask: unknown) => { said.push(ask); },
+      render: () => 'phase-0 frame',
+      seek: (t: number) => t,
+    };
+    const game = fake();
+    const api = installGameInterface(game, { base });
+    await api.ready;
+    expect(api.render()).toBe('phase-0 frame');
+    expect(api.seek(3)).toBe(3);
+    const info = api.info() as Record<string, unknown>;
+    expect(info).toMatchObject({ mode: 'capture', scene: 'phase-0' });
+    expect((info.game as { screen: unknown }).screen).toEqual({ id: 'title', moment: 'first_ride' });
+    api.setWindow('ipad');
+    expect(said).toEqual(['ipad']);
+    expect(api.layout().capRow).toBe('ipad');
+    for (const call of ['loadReplay', 'toTick', 'setWindow', 'setTextSize', 'openScreen', 'stateHash', 'soundCounts', 'renderGame', 'info'] as const) {
+      expect(typeof api[call]).toBe('function');
+    }
+  });
+});

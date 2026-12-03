@@ -31,17 +31,18 @@ function ratesAsked() {
  * Every proof of one file. Gives its record; `pass` is the whole of it.
  * @param {object} rules
  * @param {object} replay
- * @param {{ rates?: number[], twice?: boolean }} [options]
+ * @param {{ rates?: number[], twice?: boolean, modules?: (() => object) | null }} [options]
  */
 export function proveFile(rules, replay, options = {}) {
   const rates = options.rates ?? [];
   const twice = options.twice ?? false;
+  const modules = options.modules ?? null;
   const lines = [];
-  const base = checkFile(rules, replay);
+  const base = checkFile(rules, replay, { modules });
   let pass = base.equal;
   lines.push({ proof: 'checkpoints', pass: base.equal, words: base.equal ? `${base.matched} of ${base.checkpoints} checkpoints equal, the end equal` : differenceWords(base) });
   if (twice) {
-    const again = playFile(rules, replay);
+    const again = playFile(rules, replay, { modules });
     const same = comparePlay(again, base.play);
     const equal = same.equal && again.hash === base.play.hash;
     pass &&= equal;
@@ -49,7 +50,7 @@ export function proveFile(rules, replay, options = {}) {
   }
   const byRate = [];
   for (const fps of rates) {
-    const check = checkFile(rules, replay, { fps });
+    const check = checkFile(rules, replay, { fps, modules });
     const equal = check.equal && check.play.hash === base.play.hash && check.play.steps === base.play.steps;
     pass &&= equal;
     byRate.push({ fps, frames: check.play.frames, mostStepsInAFrame: check.play.mostStepsInAFrame, hash: check.play.hash, equal });
@@ -74,7 +75,6 @@ async function main() {
   const results = [];
   let failed = 0;
   try {
-    if (rules.standIn) console.log(`replay: STAND-IN  the loop of the rules (src/sim/loop/) is not on this branch; this run uses ${rules.loopFile}.`);
     if (from && rates.length) console.log(`replay: the picture rates ${rates.join(', ')} are from ${from}`);
     for (const name of files) {
       let shown = name;
@@ -97,8 +97,8 @@ async function main() {
   } finally {
     await rules.close();
   }
-  writeJson(out, { made: mt(), loop: rules.loopFile, standIn: rules.standIn, dataHash: rules.data.hash, rates, ratesFrom: from, results });
-  console.log(`replay: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} replays equal at every checkpoint and at the end${rates.length ? `, and at ${rates.join(', ')} pictures a second` : ''}${rules.standIn ? ' (STAND-IN loop)' : ''}; record: ${out}`);
+  writeJson(out, { made: mt(), dataHash: rules.data.hash, rates, ratesFrom: from, results });
+  console.log(`replay: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} replays equal at every checkpoint and at the end${rates.length ? `, and at ${rates.join(', ')} pictures a second` : ''}; record: ${out}`);
   return failed ? 1 : 0;
 }
 
