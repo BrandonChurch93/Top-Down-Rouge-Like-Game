@@ -4,7 +4,7 @@
 // after each call and writes nothing into it. No number of the game is typed here.
 import { hypot } from '../../../src/core/math';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { sharedStatus, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import { firstHit, sharedStatus, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
 
 export interface RingFacts {
@@ -29,6 +29,12 @@ export interface RingFacts {
   pushes: number;
   /** Of them: those whose whole displacement would have ended past the wall. */
   atWall: number;
+  /**
+   * Of those: the ones with a solid of the field on the body's way to the wall (contract 2, state.field.solids;
+   * BALANCE-build.md l.112, "against terrain or arena edges"). Such a body may stop on the solid, so the bed
+   * asks of it only that it does not stand past the wall, not that it stands where its line meets the wall.
+   */
+  solidFirst: number;
   /** Of those: the bodies that had left the field, or whose push still waited, a tick later (not judged). */
   notJudged: number;
   /** Of those judged: the bodies that stood past the wall a tick later, and the farthest past it. */
@@ -46,11 +52,11 @@ export interface RingFacts {
 export function newRingFacts(): RingFacts {
   return {
     watched: 0, ringR: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
-    asked: 0, inFight: 0, pushes: 0, atWall: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
+    asked: 0, inFight: 0, pushes: 0, atWall: 0, solidFirst: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
 
-interface Waiting { id: number; form: string; meet: { x: number; y: number }; tick: number }
+interface Waiting { id: number; form: string; meet: { x: number; y: number }; tick: number; solidFirst: boolean }
 const keyOf = (id: number, tick: number): string => `${id}:${tick}`;
 
 export interface RingWatch {
@@ -99,7 +105,10 @@ export function notePushes(facts: RingFacts, watch: RingWatch, state: State): vo
       const t = (-b + Math.sqrt(Math.max(0, b * b - a * c))) / a;
       facts.atWall += 1;
       facts.atWallBy[e.form] = (facts.atWallBy[e.form] ?? 0) + 1;
-      watch.waiting.push({ id: e.id, form: e.form, meet: { x: e.pos.x + t * push.x, y: e.pos.y + t * push.y }, tick: state.clock.tick });
+      const meet = { x: e.pos.x + t * push.x, y: e.pos.y + t * push.y };
+      const solidFirst = firstHit(solidsOf(state), e.pos.x, e.pos.y, meet.x, meet.y, e.radius) !== null;
+      if (solidFirst) facts.solidFirst += 1;
+      watch.waiting.push({ id: e.id, form: e.form, meet, tick: state.clock.tick, solidFirst });
     }
   }
 }
@@ -130,6 +139,7 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
       if (out - most > facts.farthestPast) facts.farthestPast = out - most;
       if (facts.firstPast === '') facts.firstPast = `tick ${state.clock.tick}: enemy ${e.id} (${e.body}, ${e.form}) pushed at tick ${was.tick} stands ${out - most} L past the wall`;
     }
+    if (was.solidFirst) continue;
     const off = hypot(e.pos.x - was.meet.x, e.pos.y - was.meet.y);
     if (off > facts.farthestFromMeet) facts.farthestFromMeet = off;
     // The push is applied at the top of the body's move and the body then takes its own step of the tick
@@ -143,7 +153,9 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
   if (!worldTick) return;
   // The camera. The ease is over a tick after the fight has stood for its ticks, whichever of the rider and
   // the boss comes first in the tick's order.
-  if (fight === null || ring === null) {
+  // The fight's end is the boss's death: from there the camera goes back to the rider (work/CAMERA.md), and
+  // after the last boss the fly-in moves it (found by the bed's first ride that cleared, Dec 3, 2026).
+  if (fight === null || ring === null || fight.stage === 'dead') {
     watch.fight = null;
     watch.seen = 0;
     return;
@@ -180,6 +192,6 @@ export function ringLine(f: RingFacts): string {
   const camera = f.watched === 0
     ? 'no tick of a ring fight after the ease'
     : `${f.watched} ticks after the ease, the zoom from ${f.zoomLeast} to ${f.zoomMost}, the outer ring inside the HUD-clear rectangle by ${f.slackLeast} L at the least (tick ${f.slackTick}), cut in ${f.cutTicks} ticks${f.firstCut === '' ? '' : ` (first: ${f.firstCut})`}`;
-  return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}), not judged ${f.notJudged}, `
+  return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}; ${f.solidFirst} of them with a solid on the way), not judged ${f.notJudged}, `
     + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L (${f.farthestBeyondStep} L more than its own step of that tick)`;
 }

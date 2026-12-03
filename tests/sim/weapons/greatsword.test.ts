@@ -3,7 +3,7 @@
 // most one side cut in one attack (LR82). Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
 import { settingNumber, settingNumbers, settings } from '../../../src/data/index';
-import { DEG } from '../../../src/sim/weapons/frame';
+import { DEG, LEFT } from '../../../src/sim/weapons/frame';
 import { checkRows, checkTolerance, dps, impliedCrowd, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
@@ -93,12 +93,15 @@ describe('the Greatsword\'s side cut (LR82)', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const reach = rowOf('w_greatsword_radius_L', r) / 2;
     const side = (rowOf('w_greatsword_arc_deg', r) / 2) * DEG;
-    const a = still(fx, Math.cos(side) * reach, Math.sin(side) * reach);
-    const b = still(fx, Math.cos(-side) * reach, Math.sin(-side) * reach);
+    // The knight faces +x on a ground whose y grows down the screen: his left hand is the side of the
+    // lesser y, a turn against the clock (BALANCE-weapons.md l.120, l.124; ground.test.ts measures it).
+    const a = still(fx, Math.cos(side * LEFT) * reach, Math.sin(side * LEFT) * reach);
+    const b = still(fx, Math.cos(-side * LEFT) * reach, Math.sin(-side * LEFT) * reach);
+    expect(a.pos.y).toBeLessThan(b.pos.y);
     run(fx, fx.ctx.ticks(rowOf('w_greatsword_cooldown_s', r)));
     const first = fx.hits.filter((h) => h.amount === rowOf('w_greatsword_damage', r));
     expect(first.length).toBe(settingNumber('w_greatsword_cuts'));
-    expect(new Set(first.map((h) => h.enemyId))).toEqual(new Set([a.id, b.id]));
+    expect(first.map((h) => h.enemyId)).toEqual([a.id, b.id]);
     expect(first[0]!.tick).toBeLessThan(first[1]!.tick);
     // Each landed cut lays its Bleed.
     expect((a.status['bleed'] as unknown[]).length).toBe(settingNumber('w_greatsword_bleed_stacks_per_hit'));
