@@ -38,6 +38,66 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## M9: the 60 cards of the five roles, each ground mark played (the lead's word of 6:11 AM MT; Dec 3, 2026, 7:06 AM MT)
+
+One new file, `tests/sim/boss/m9-roles.test.ts`; no file of `src/` moved.
+
+THE ROWS (the mapper's word of 7:03 AM MT, its row O298): 60 rows of `pipeline/GROUND-MARKS.tsv`. Of set
+kit, M1 to M4, Bo1 to Bo4, S1 to S4, W1 to W4, R1 to R4 (20: 18 with a mark, 2 with none, W1 Call to Arms
+and W2 Rallying Roar). Of set boss, the 40 bodies of the Marksman, the Bombardier, the Skylord, the Warlord
+and the Runner in lands 1 to 8 (40 with a mark). J's 44 are not counted here.
+
+WHAT A TEST PLAYS. 40 tests, a body each (`M9: the <role> of land <n>, <name>: each attack of its card`).
+The body is the land's own (`roleFixture(make, role, strong, land)`: the land's numbers), played by the
+role as the frame wires it (`rolesOn(frame)[role]`, roles.ts): the stronger form first, the plain form for
+a card the stronger form did not tell. The rider is put on a wheel of places round the boss (6 shares of
+the ring's radius by 8 turns, each held 1, 13, 61, then 181 ticks, a pass after another: the test's own
+choices, shares and counts of ticks, no number of the game) while no card is under way, and stands while
+one is. For each attack of the land's card (`bossAttackCards('LA<n>')`), by its kit code:
+
+- the card was told (`LoopOwn.card` held its code);
+- the kit card and the land's card say the same of the mark (`attackCard('kit', code).groundMark.lays`);
+- where the line names a mark: at least one hazard of the body's was first seen in phase `tell`, with
+  `liveAt` later than that tick, and no neutral cue (`own.effect: 'none'`); every such hazard lay before
+  its hit; and the shapes laid are the shapes of the marks the line names and no other (Bolt line, Charge
+  lane and Stampede lane a capsule, Landing ring a circle, Shockwave ring a ring, Cone a sector);
+- where the line says none (W1, W2): no such hazard.
+
+One test more prints the line and holds the counts: the plan's two counts are counted from the data
+(`attackCardsOf('kit')` of the codes played, the land's cards), the build's from what the 40 plays laid,
+and the two pairs must be equal; their sum must be the 60 the mapper laid (the one count typed, a count of
+a split of the work).
+
+MEASURED (Dec 3, 2026, 7:05 AM MT, on this rev over main 5e88c7a7):
+
+- the file by itself: 41 passed, 0 failed, 1.4 s;
+- the printed line: `M9: the roles' cards (Marksman, Bombardier, Skylord, Warlord, Runner): with a ground
+  mark 58 (the plan's 58), without 2 (the plan's 2); 60 cards played: of set kit M1 M2 M3 M4 Bo1 Bo2 Bo3
+  Bo4 S1 S2 S3 S4 W1 W2 W3 W4 R1 R2 R3 R4 (no mark: W1 W2); of set boss LA1 Brigand Quarrelmaster, ...`
+  (the 40 bodies by name);
+- the shapes laid, a card: M1, M2, M4 capsule; M3 circle; Bo1, Bo3, Bo4 circle; Bo2 circle and capsule
+  (its Charge lane and its Landing ring); S1, S4 capsule; S2 circle; S3 ring; W3 sector; W4 capsule; R1
+  circle; R2, R3 capsule; R4 sector; W1, W2 nothing;
+- the gate's reading of the line (`countsPrinted`, tools/lib/gate2.mjs of origin/agent/gate e1b513d5, READ,
+  not run): the phrase `with a ground mark` is followed by 58 and `without` by 2;
+- a mutation, then undone: a hazard of the Runner's laid in phase `live` in place of `tell` (runner.ts
+  l.547): 9 of the 41 failed and the line read `with a ground mark 57 (the plan's 58), without 3 (the
+  plan's 2)`; the file put back, `git status` clean of it;
+- `npx tsc --noEmit`: 0; `tests/sim/boss` with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`:
+  98 files, 1,707 passed, 0 failed, 10 skipped, 18 todo. The whole `npm test` and `npm run build`: NOT RUN
+  (the lead's rule of 6:45 AM MT and his word of 6:58 AM MT, "No whole test is owed").
+
+WHAT IT DOES NOT PROVE (STATED):
+
+- Lands 2 to 8 are played by the kit with the land 1 signatures, since `rolesOn` (J's roles.ts on main)
+  wires only those: the land's body and numbers are its own, the land's own signature seam (SIGNS A's and
+  SIGNS B's) is not in the play. A signature that changes how a kit card lays its mark is proved by its
+  own test, not by this one.
+- Where the mark lies and how large it is are the cards' own tests' (a test a kit card, this folder);
+  this file asks only that it lies, in its shape, before the hit.
+- The gate itself was not run by me: UNKNOWN whether M9 sums to the list's counts with the other owners'
+  lines.
+
 ## FOX TRAIL: the rider on the trail ahead of the Fox at R3's place, measured (the lead's word of 2:30 AM MT; Dec 3, 2026, 6:58 AM MT)
 
 On ROLES SOLIDS 6e6a1a49 (main b636686e). No role's rule changed: the rev holds one new test file,
