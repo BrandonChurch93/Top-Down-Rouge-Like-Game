@@ -376,7 +376,7 @@ function rideToAct(seconds: number, cuts: number, part?: string): { found: { tic
 
 /**
  * Ride on, a tick at a time, from where the run stands, until the rules themselves hold a painted body frozen
- * (Enemy.stunUntil past the tick, of a form that is no helper: regular.ts, frozenOf) well inside the view, and
+ * (Enemy.shown holds `frozen`, E14, and Enemy.stunUntil is past the tick) well inside the view, and
  * `into` ticks of its Freeze have gone; at most `seconds` more of the rules' clock. "Well inside" and clear
  * of the knight as rideToDeath's. What was found, or null.
  */
@@ -391,7 +391,7 @@ function rideToFrozen(seconds: number, into: number, part?: string): { tick: num
     follow(sim.state);
     const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
     const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
-    const frozen = st.enemies.filter((e) => e.hp > 0 && e.stunUntil > now && e.form !== 'helper' && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)));
+    const frozen = st.enemies.filter((e) => e.hp > 0 && e.stunUntil > now && e.shown?.includes('frozen') === true && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)));
     for (const id of since.keys()) if (!frozen.some((e) => e.id === id)) since.delete(id);
     for (const e of frozen) {
       if (!since.has(e.id)) since.set(e.id, now);
@@ -487,11 +487,13 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
       widthPx,
       // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
       pixelL: 1 / px,
-      // the one shape a painted body lays, the boxes of its ice block (ice.ts): a unit square about its middle,
-      // as the scene's own (src/scenes/level/shapes.ts l.130)
+      // the shapes a painted body lays, the boxes and the points of its ice block (ice.ts): a unit square about
+      // its middle and a unit point along its x, as the scene's own (src/scenes/level/shapes.ts l.130, l.131)
       add: (shape, x, y, sx, sy, rot, colour, alpha) => {
-        if (shape !== 'box') throw new Error(`the strip draws a painted body's boxes alone, got "${shape}"`);
-        const g = new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL);
+        if (shape !== 'box' && shape !== 'tri') throw new Error(`the strip draws a painted body's boxes and points alone, got "${shape}"`);
+        const g = shape === 'box'
+          ? new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL)
+          : new Graphics().poly([HALF_UNIT, 0, -HALF_UNIT, -HALF_UNIT, -HALF_UNIT, HALF_UNIT]).fill(WHITE_FILL);
         g.position.set(x * px, y * px);
         g.scale.set(sx * px, sy * px);
         g.rotation = rot;

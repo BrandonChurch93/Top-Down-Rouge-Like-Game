@@ -4,12 +4,12 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
-import { PAINTED } from '../../../src/world/bodies/index';
+import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, PHONE_ROW, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, ringPxAt, ringScreenWidthPx, veteranRing } from '../../../src/world/bodies/plan';
-import { ICE, iceLeanOf } from '../../../src/world/bodies/ice';
-import { regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
+import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf } from '../../../src/world/bodies/ice';
+import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
-import { CAP_ROW_NAMES } from '../../../src/sim/contract/types';
+import { CAP_ROW_NAMES, SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 
@@ -166,12 +166,12 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     }
   });
 
-  it('lays the block over the body: after the body\'s pictures, of boxes alone, in the plan\'s ice, light and dark', () => {
+  it('lays the block over the body: after the body\'s pictures, of boxes and points alone, in the plan\'s ice, light and dark', () => {
     const s = sink(40);
     paint(item({ flags: FLAG.stunned }), s.sink);
     expect(s.shapes.length).toBeGreaterThan(0);
     expect(s.shapes.length).toBeLessThanOrEqual(ICE.parts);
-    expect([...new Set(s.shapes.map((p) => p.shape))]).toEqual(['box']);
+    expect([...new Set(s.shapes.map((p) => p.shape))]).toEqual(['box', 'tri']);
     // over the body: every picture of the body comes first
     const firstShape = s.order.findIndex((o) => o.startsWith('shape '));
     expect(firstShape).toBe(s.pics.length);
@@ -193,7 +193,34 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(block.rot).toBe(iceLeanOf(0));
     expect(iceLeanOf(1)).not.toBe(iceLeanOf(2));
     // its dark line is closed: four sides
-    expect(s.shapes.filter((p) => p.colour === ice.darkRgb)).toHaveLength(4);
+    expect(s.shapes.filter((p) => p.shape === 'box' && p.colour === ice.darkRgb)).toHaveLength(4);
+  });
+
+  it('wears a crown of solid points that stand above the body, each on its dark shape, a line larger', () => {
+    const s = sink(40, { pixelL: 1 / 80 });
+    paint(item({ flags: FLAG.stunned }), s.sink);
+    const points = s.shapes.filter((p) => p.shape === 'tri'), f = every('')!;
+    expect(points).toHaveLength(2 * ICE.crown.length);
+    const block = s.shapes[0]!;
+    // the points come last, over the top line
+    expect(s.shapes.slice(-points.length)).toEqual(points);
+    for (let k = 0; k < points.length; k += 2) {
+      const dark = points[k]!, own = points[k + 1]!;
+      expect(dark.colour).toBe(ice.darkRgb);
+      expect(own.colour).toBe(ice.rgb);
+      expect(own.alpha).toBe(1);
+      expect([dark.x, dark.y, dark.rot]).toEqual([own.x, own.y, own.rot]);
+      expect(dark.sx).toBeGreaterThan(own.sx);
+      expect(dark.sy).toBeGreaterThan(own.sy);
+      // it points up (a quarter turn back from the block's lean, and its own lean of the pick) and lies
+      // wholly above the body's box
+      expect(own.rot).toBeCloseTo(block.rot - Math.PI / 2 + ICE.crown[k / 2]![3] * 2 * Math.PI, 12);
+      expect(Math.abs(ICE.crown[k / 2]![3])).toBeLessThan(1 / 16);
+      expect(own.y + own.sx / 2).toBeLessThan(4 - f.hL);
+      // and within the block's width, along the block's own leaning top
+      const along = (own.x - block.x) * Math.cos(block.rot) + (own.y - block.y) * Math.sin(block.rot);
+      expect(Math.abs(along) + own.sy / 2).toBeLessThanOrEqual(block.sx / 2 + 1e-9);
+    }
   });
 
   it('holds the body still in the ice: one key, no squash and no lean, whatever the moment', () => {
@@ -233,6 +260,58 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(s.pics).toEqual(plain.pics);
   });
 
+  it('the scene\'s item `status`, `frozen` after a body: no second block on a body that wears its ice', () => {
+    expect(SHOWN_STATUSES).toContain(FROZEN_ITEM.look);
+    const mark = (id: number, over: Partial<WorldItem> = {}): WorldItem => ({ ...item({ id, size: 0.5, ...over }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem);
+    const s = sink(40);
+    paint(item({ id: 7, flags: FLAG.stunned }), s.sink);
+    const laid = s.shapes.length;
+    expect(laid).toBeGreaterThan(0);
+    frozenMark(mark(7, { flags: FLAG.stunned }), s.sink);
+    expect(s.shapes).toHaveLength(laid);
+    // RED CONTROL: the same item after another body, or at another moment of the rules, lays its own block
+    frozenMark(mark(8), s.sink);
+    expect(s.shapes).toHaveLength(2 * laid);
+    const later = sink(41);
+    frozenMark(mark(7), later.sink);
+    expect(later.shapes).toHaveLength(laid);
+  });
+
+  it('that item after a helper the pick left bare: the block round the helper\'s own box, as a regular wears it', () => {
+    const mark = (id: number): WorldItem => ({ ...item({ id, size: 0.5, flags: FLAG.stunned }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem);
+    const helper = sink(40), regular = sink(40);
+    paint(item({ id: 7, form: 'helper', flags: FLAG.stunned }), helper.sink);
+    expect(helper.shapes).toHaveLength(0);
+    frozenMark(mark(7), helper.sink);
+    paint(item({ id: 7, flags: FLAG.stunned }), regular.sink);
+    expect(helper.shapes).toEqual(regular.shapes);
+    // a body that is not stunned tells nothing: the item after it is taken for a stand-in's
+    const none = sink(40);
+    paint(item({ id: 9 }), none.sink);
+    frozenMark(mark(9), none.sink);
+    expect(none.shapes[0]!.sx).toBeCloseTo(2 * 0.5 * (1 + 2 * ICE.pad), 12);
+  });
+
+  it('that item with no painted body before it (a stand-in): a block round the item\'s place, its sides the diameter', () => {
+    const s = sink(77);
+    const r = 0.4;
+    frozenMark({ ...item({ id: 31, size: r }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem, s.sink);
+    const block = s.shapes[0]!;
+    expect([block.x, block.y]).toEqual([3, 4]);
+    expect(block.sx).toBeCloseTo(2 * r * (1 + 2 * ICE.pad), 12);
+    expect(block.alpha).toBe(ICE.fill);
+    expect(s.pics).toHaveLength(0);
+  });
+
+  it('is named with the bodies\' painters, once a pack that holds painted bodies', () => {
+    const named: string[] = [];
+    const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (painter === frozenMark) named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
+    const packs = [...new Set(bodyLines().map((l) => l.pack))];
+    expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${FROZEN_ITEM.form}`));
+    expect(count).toBe(bodyLines().length + packs.length);
+    expect(frozenOf({ ...item({ flags: FLAG.stunned }), deadAt: 3 } as WorldItem)).toBe(false);
+  });
+
   it('a dead body wears none, and a body that fades wears it by its share', () => {
     const dead = sink(40);
     paint({ ...item({ flags: FLAG.stunned }), deadAt: 38 } as WorldItem, dead.sink);
@@ -246,7 +325,7 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     const PIXEL_L = 1 / 80;
     const s = sink(40, { pixelL: PIXEL_L });
     paint(item({ flags: FLAG.stunned }), s.sink);
-    const dark = s.shapes.filter((p) => p.colour === ice.darkRgb);
+    const dark = s.shapes.filter((p) => p.shape === 'box' && p.colour === ice.darkRgb);
     expect(dark).toHaveLength(4);
     for (const line of dark) {
       const px = Math.min(Math.abs(line.sx), Math.abs(line.sy)) / PIXEL_L;

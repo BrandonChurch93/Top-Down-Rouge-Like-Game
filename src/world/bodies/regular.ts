@@ -8,7 +8,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
-import { layIce } from './ice';
+import { layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, ringPxAt, ringScreenWidthPx, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -97,14 +97,20 @@ export function headShift(part: string, key: string, toward: string | undefined,
 }
 
 /**
- * Whether the item is a body frozen in ice (game-plan/GAME-PLAN-systems.md l.175, Freeze).
- * PICK (the item carries `stunned` and no word of why; asked of the lead for kit/REQUESTS.md, Dec 3, 2026,
- * 12:32 PM MT, as a fact `frozen` of its own): the rules stun a body in two places, the weapons' Freeze
- * (src/sim/weapons/frame.ts l.932, l.964) and a lord's hold of its helper (src/sim/boss/lords/frame.ts l.441);
- * so a stunned body of any form but `helper` is frozen, and a helper is never. A dead body is not frozen.
+ * Whether the body's own painter lays the ice over it (game-plan/GAME-PLAN-systems.md l.175, Freeze) and holds
+ * it still. A dead body is not frozen.
+ * PICK (the lead's word of Dec 3, 2026, 12:48 PM MT: the pick stands): the body's item carries `stunned` and
+ * no word of why, and the rules stun a body in two places, the weapons' Freeze (src/sim/weapons/frame.ts
+ * l.932, l.964) and a lord's hold of its helper (src/sim/boss/lords/frame.ts l.441); so a stunned body of any
+ * form but `helper` is frozen, and a helper is not.
+ * What the pick cannot tell, a helper the weapons froze, the scene tells (R78 of kit/REQUESTS.md, agreed with
+ * the scene's agent on Dec 3, 2026, 12:56 PM MT): it lists one item `status`, `frozen` right after the body
+ * whose Enemy.shown holds `frozen` (E14, src/sim/weapons/frame.ts l.1178), and ice.ts (`frozenMark`) lays the
+ * block there where this painter has not laid it.
  */
 export function frozenOf(item: WorldItem): boolean {
-  return (item.flags & FLAG.stunned) !== 0 && item.form !== HELPER_FORM && (item as { readonly deadAt?: number }).deadAt === undefined;
+  if ((item as { readonly deadAt?: number }).deadAt !== undefined) return false;
+  return (item.flags & FLAG.stunned) !== 0 && item.form !== HELPER_FORM;
 }
 /** The form of a lord's helper (src/world/bodies/index.ts, the Boar Raider's third form). */
 const HELPER_FORM = 'helper';
@@ -240,10 +246,13 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
       }
     }
-    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it is held in.
-    if (frozen) {
+    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
+    // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
+    if ((item.flags & FLAG.stunned) !== 0) {
       const [mx, my] = middleOf(f);
-      layIce(sink, item.x + mx * scale * item.facing, item.y + my * scale, f.wL * scale, f.hL * scale, item.id, alpha);
+      const cx = item.x + mx * scale * item.facing, cy = item.y + my * scale;
+      noteBody(sink, item.id, cx, cy, f.wL * scale, f.hL * scale, alpha);
+      if (frozen) layIce(sink, cx, cy, f.wL * scale, f.hL * scale, item.id, alpha);
     }
   };
 }
