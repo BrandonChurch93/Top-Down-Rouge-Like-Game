@@ -24,6 +24,11 @@ STATED, NOT MEASURED BY ME
 A FAULT OF MINE, SAID
 - At 2:07 PM MT I made a scratch worktree on trial/t33d 50d5c2e4 + 33dcbe0a to see the field bite, with no order for it (the order of 2:01 PM MT was for the tests/ui run alone). 8 stills were drawn in it; then I saw the rule, stopped, and removed the worktree and the stills. Nothing of it was pushed, committed on a branch or used in this report. The check waits on an order.
 
+THE REGISTER AND THE SCREENS' NEW LAYOUTS (2:29 PM MT; the screens' painter's mail of 2:27 PM MT)
+- STATED by it: on a scratch of t33d + the screens' tip, `ui_kit.test.ts` "holds what lies in public/assets/ui/ ... to the sources as they are now" is red: the packed register is older than the layouts.
+- MEASURED by me in a thrown-away worktree of bafa37a9 with `src/ui/layouts` and `src/data/ui` of origin/agent/screens 87234d420 laid in (never committed, removed): the build ends whole with no fault; `evolution` is a screen of the run half; the register differs in `asked_by` alone, of two rows: `icon.skip` gains `evolution`, `seal` gains `main_menu`. No `hold` changes, no picture changes; the kit is 22,520,645 bytes there.
+- The cure is no code of mine: the register names the screens that ask a picture, so it is packed on the tree that holds the screens' layouts (the sheets' painter's commit).
+
 NOT DONE
 - The seen check of the field in the trial's painter (above). The lone lacking name stays `references/kit/parts/redraw/seal.seal.png`.
 
