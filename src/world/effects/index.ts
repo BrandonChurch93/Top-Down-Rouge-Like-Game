@@ -10,6 +10,7 @@ import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import { greatswordCut } from './greatsword';
 import type { EffectSettings, FrameBook } from './steel';
+import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 
 /** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
@@ -54,6 +55,20 @@ export function arcsOfTheData(): number[] {
 export function bigDeathSpray(book?: FrameBook): WorldPainter {
   const pack = book ?? (world as Sheets).frameInfo;
   return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL());
+}
+
+/**
+ * The painters of the other three starters over a frame book (the pack's `frameInfo`), each with the size its
+ * part.json names, read by name. As the Greatsword's cut, they answer no row of the seam yet.
+ */
+export function lancePainter(book: FrameBook): WorldPainter {
+  return lanceThrust(book, effects, settingNumber(LANCE_PART_SETTING));
+}
+export function flailPainter(book: FrameBook): WorldPainter {
+  return flailBall(book, effects, settingNumber(FLAIL_PART_SETTING));
+}
+export function arrowPainter(book: FrameBook): WorldPainter {
+  return arrowFlight(book, settingNumber(ARROW_PART_SETTING));
 }
 
 /**

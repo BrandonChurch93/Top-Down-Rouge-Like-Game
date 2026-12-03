@@ -11,6 +11,8 @@
 //                  asked, drawn by the same painters through a sink of the page's own: one figure a moment.
 //   swing(...)     the Greatsword's cut on the data's sector on a flat ground, a figure a moment, by the
 //                  painter of greatsword.ts through a sink of the page's own (the scene lists no such item yet).
+//   starters(...)  the Knight's Lance's thrust, the Spiked Flail's ball and the Longbow's arrow on the data's
+//                  shapes on a flat ground, a figure a moment, by the painters of starters.ts, the same way.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
@@ -25,7 +27,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, bigDeathSpray, effects, greatswordPainter, installEffects, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, arrowPainter, bigDeathSpray, effects, flailPainter, greatswordPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -85,6 +87,7 @@ type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: num
  * pair (BALANCE-weapons.md l.124), 3 the evolved cut all the way round. `rank`: 0 to 4, or -1 for the evolved
  * form. `shape`: the sector that hurts drawn as a thin line. `bodies`: painted Boar Raiders standing in it.
  */
+type StarterMoment = { what: 'lance' | 'flail' | 'arrow'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
 const effectsDev = {
@@ -366,6 +369,109 @@ const effectsDev = {
     });
     app.renderer.render(app.stage);
     return { url: alone.toDataURL('image/png'), width: w, height: h, laid, sectors };
+  },
+  /**
+   * The other three starters on a flat ground at `px` pixels a L, a figure a moment, the rider a disc of
+   * `rider_body_radius_L` (the page's own mark). Every size is the data's, read by name:
+   *   lance: the lane from the rider along his facing (`facing` 1 right, -1 left), `reach` the jab's, the
+   *          couched thrust's or the evolved couched thrust's length of the rank, the lane's width;
+   *   flail: the ball at `turn` (a share of a turn, clockwise from the right) on the chain of the rank;
+   *   arrow: the arrow flying at `turn`, a few rider's widths ahead of him.
+   * `shape`: the outline of what hurts. `bodies`: boars in the way, for the size.
+   */
+  async starters(moments: StarterMoment[], px: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][]; shapes: Record<string, number>[] }> {
+    const riderR = settingNumber('rider_body_radius_L');
+    /** The page's own: the room about a figure, in rider's radii. */
+    const ROOM = 1.5;
+    const span = (m: StarterMoment): { w: number; h: number; lengthL: number } => {
+      if (m.what === 'lance') {
+        const lengthL = m.reach === 'jab' ? settingNumbers('w_lance_jab_length_L')[m.rank]! : m.reach === 'couch' ? settingNumbers('w_lance_couch_length_L')[m.rank]! : settingNumber('w_lance_couch_length_L_evolved');
+        return { w: lengthL + settingNumber('w_lance_lane_width_L') / 2 + riderR, h: settingNumber('w_lance_lane_width_L') * 4, lengthL };
+      }
+      if (m.what === 'flail') {
+        const lengthL = m.rank < 0 ? settingNumber('w_flail_chain_L_evolved') : settingNumbers('w_flail_chain_L')[m.rank]!;
+        const d = 2 * (lengthL + settingNumber('w_flail_ball_radius_L'));
+        return { w: d, h: d, lengthL };
+      }
+      return { w: riderR * 14, h: riderR * 14, lengthL: riderR * 5 };
+    };
+    const spans = moments.map(span);
+    const cellW = Math.max(...spans.map((s) => s.w)) + 2 * ROOM * riderR, cellH = Math.max(...spans.map((s) => s.h)) + 2 * ROOM * riderR;
+    const w = Math.ceil(moments.length * cellW * px), h = Math.ceil(cellH * px);
+    const alone = document.getElementById('strip') as HTMLCanvasElement;
+    if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+    app.renderer.resize(w, h);
+    app.renderer.background.color = ground;
+    row.removeChildren().forEach((c) => c.destroy());
+    const painters = { lance: lancePainter(frameInfo), flail: flailPainter(frameInfo), arrow: arrowPainter(frameInfo) };
+    const boar = regularBody(BOAR.id, BOAR.part);
+    const boarPainter = regularPainter(boar, frameInfo);
+    const laid: string[][] = [];
+    const shapes: Record<string, number>[] = [];
+    const LINE = { color: 0x101014, width: 1, alpha: 0.9 };
+    moments.forEach((m, i) => {
+      const names: string[] = [];
+      const sink: WorldSink = {
+        now: 0,
+        add: () => { /* an effect lays no shape */ },
+        picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
+          const t = frame(name);
+          if (!t) return;
+          const sp = new Sprite(t);
+          sp.anchor.set(ax, ay);
+          sp.position.set(x * px, y * px);
+          sp.scale.set((sx * px) / t.width, (sy * px) / t.height);
+          sp.rotation = rot;
+          sp.tint = tint;
+          sp.alpha = alpha;
+          if (add) sp.blendMode = 'add';
+          row.addChild(sp);
+          names.push(name);
+        },
+      };
+      const s = spans[i]!;
+      const facing = m.facing ?? 1;
+      const turn = (m.turn ?? 0) * 2 * Math.PI;
+      // the lance's rider stands at the lane's near end, the others at the figure's middle
+      const x = m.what === 'lance' ? i * cellW + (facing > 0 ? ROOM * riderR + riderR : cellW - ROOM * riderR - riderR) : (i + 0.5) * cellW;
+      const y = cellH / 2;
+      const body = (bx: number, by: number, id: number): void => boarPainter({ id, kind: 'enemy', x: bx, y: by, x2: 0, y2: 0, size: paintedForL(), size2: 0, angle: 0, arc: 0, facing: -facing, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0 } as WorldItem, sink);
+      const line = new Graphics();
+      const item = { id: i + 1, kind: 'trace', x, y, x2: x, y2: y, size: 0, size2: 0, angle: turn, arc: 0, facing, look: m.what, form: '', t: m.t ?? 0, value: 0, flags: 0 };
+      if (m.what === 'lance') {
+        const half = settingNumber('w_lance_lane_width_L') / 2;
+        const endX = x + facing * s.lengthL;
+        if (m.bodies) { body(x + facing * s.lengthL * 0.55, y + half * 0.5, 60 + i); body(x + facing * s.lengthL * 0.95, y - half * 0.4, 80 + i); }
+        // the rules' capsule: the lane's two sides and its two round ends
+        line.moveTo(x, y - half).lineTo(endX, y - half).arc(endX, y, half, -Math.PI / 2, Math.PI / 2, facing < 0).lineTo(x, y + half).arc(x, y, half, Math.PI / 2, -Math.PI / 2, facing < 0);
+        Object.assign(item, { x2: endX, size: half });
+        shapes.push({ lengthL: s.lengthL, halfWidthL: half });
+      } else if (m.what === 'flail') {
+        const r = settingNumber('w_flail_ball_radius_L');
+        const bx = x + Math.cos(turn) * s.lengthL, by = y + Math.sin(turn) * s.lengthL;
+        if (m.bodies) { body(x + Math.cos(turn + 0.5) * s.lengthL, y + Math.sin(turn + 0.5) * s.lengthL, 60 + i); }
+        line.circle(bx, by, r).circle(x, y, s.lengthL);
+        Object.assign(item, { x: bx, y: by, x2: x, y2: y, size: r });
+        shapes.push({ chainL: s.lengthL, ballRadiusL: r });
+      } else {
+        const r = settingNumber('w_longbow_arrow_radius_L');
+        const ax = x + Math.cos(turn) * s.lengthL, ay = y + Math.sin(turn) * s.lengthL;
+        if (m.bodies) body(x + Math.cos(turn) * s.lengthL * 1.35, y + Math.sin(turn) * s.lengthL * 1.35, 60 + i);
+        line.circle(ax, ay, r);
+        Object.assign(item, { x: ax, y: ay, x2: ax - Math.cos(turn) * r, y2: ay - Math.sin(turn) * r, size: r });
+        shapes.push({ arrowRadiusL: r });
+      }
+      if (!m.alone) {
+        const mark = new Graphics();
+        mark.circle(x * px, y * px, riderR * px).fill({ color: 0x2a2a30, alpha: 0.9 });
+        row.addChild(mark);
+      }
+      painters[m.what](item as WorldItem, sink);
+      if (m.shape) { line.scale.set(px); line.stroke({ ...LINE, width: 1 / px }); row.addChild(line); } else line.destroy();
+      laid.push(names);
+    });
+    app.renderer.render(app.stage);
+    return { url: alone.toDataURL('image/png'), width: w, height: h, laid, shapes };
   },
 };
 declare global { interface Window { effectsDev: typeof effectsDev } }

@@ -7,6 +7,8 @@
 //                                                          effects' painters and with the scene's stand-ins
 //   node src/world/effects/dev/still.mjs --swing           the Greatsword's cut on a flat ground at the wide window's pixels a L:
 //                                                          the data's sector, cut 1, cut 2 and the evolved round cut, moment by moment
+//   node src/world/effects/dev/still.mjs --starters        the Lance's thrust, the Flail's ball and the Longbow's arrow on the
+//                                                          data's shapes on a flat ground, at the wide window's pixels a L
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
 //   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
@@ -148,6 +150,36 @@ try {
       const file = `${OUT}/swing-${label}.png`;
       facts.push({ file, swing: label, width: s.width, height: s.height, pxPerL: px, shares: LIFE, laid: s.laid, sectors: s.sectors, sha256: save(file, s.url) });
       console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L; ${s.laid.map((l) => l.filter((n) => n.startsWith('fx-greatsword')).join('+') || 'nothing').join(', ')}`);
+    }
+    if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
+    if (w.outside.length) failed = true;
+    await w.context.close();
+  }
+  if (a.starters) {
+    const w = await open('wide');
+    const px = cfg.windows.wide.width / (await w.page.evaluate(() => window.effectsDev.startRun('computer', 1).w));
+    /** The moments of a thrust, as shares of its life, and the places of a ball and of an arrow, as shares of a turn: the page's own choice of what to show. */
+    const LIFE = [0, 0.1, 0.2, 0.35, 0.55, 0.75, 0.95];
+    const TURNS = [0, 0.125, 0.25, 0.4, 0.5, 0.7, 0.875];
+    const rows = {
+      'lance-jab-rank-1-shape': LIFE.map((t) => ({ what: 'lance', reach: 'jab', rank: 0, t, shape: true })),
+      'lance-jab-rank-1-bodies': LIFE.map((t) => ({ what: 'lance', reach: 'jab', rank: 0, t, bodies: true })),
+      'lance-jab-rank-1-facing-left': LIFE.map((t) => ({ what: 'lance', reach: 'jab', rank: 0, t, bodies: true, facing: -1 })),
+      'lance-couch-rank-1-shape': LIFE.filter((_, i) => i % 2 === 0).map((t) => ({ what: 'lance', reach: 'couch', rank: 0, t, shape: true, bodies: true })),
+      'lance-couch-evolved': [0.2, 0.75].map((t) => ({ what: 'lance', reach: 'evolved', rank: -1, t, shape: true })),
+      'flail-rank-1-shape': TURNS.map((turn) => ({ what: 'flail', rank: 0, turn, shape: true })),
+      'flail-rank-1-bodies': TURNS.map((turn) => ({ what: 'flail', rank: 0, turn, bodies: true })),
+      'flail-evolved-shape': TURNS.filter((_, i) => i % 2 === 0).map((turn) => ({ what: 'flail', rank: -1, turn, shape: true })),
+      'arrow-shape': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, shape: true })),
+      'arrow-bodies': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, bodies: true })),
+    };
+    for (const [label, moments] of Object.entries(rows)) {
+      // at the game's size only: the proof's script enlarges a strip pixel by pixel (a figure drawn at four
+      // times the pixels would show more than the game does)
+      const s = await w.page.evaluate(([m, p, g]) => window.effectsDev.starters(m, p, g), [moments, px, GROUND]);
+      const file = `${OUT}/starters-${label}.png`;
+      facts.push({ file, starters: label, width: s.width, height: s.height, pxPerL: px, moments, laid: s.laid, shapes: s.shapes, sha256: save(file, s.url) });
+      console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
     }
     if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
     if (w.outside.length) failed = true;
