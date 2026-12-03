@@ -316,7 +316,10 @@ export function build(root = ROOT) {
     const held = words !== '' && bytes.toString('latin1').replaceAll('\0', '').toLowerCase().includes(words.toLowerCase());
     if (!held) faults.push(`the face ${f.file} does not carry its licence's name in itself, and the licence's text cannot ship (the built site names no outside address)`);
     files.set(f.file, bytes);
-    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), licence: heading, licence_in: 'the face itself (its name table)', licence_text: `${SRC}/${f.licence}`, licence_sha256: f.licence_sha256, from: `${SRC}/${f.file}`, sha256: f.sha256 };
+    // The features the screens were composed and measured with (research/round7/compose/SCHEMA.md l.268:
+    // the lining, even figures): the styles' own word, carried so that the painter can hand it to the face.
+    const features = readJson(join(root, STYLES)).features;
+    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), ...(typeof features === 'string' && features !== '' ? { features } : {}), licence: heading, licence_in: 'the face itself (its name table)', licence_text: `${SRC}/${f.licence}`, licence_sha256: f.licence_sha256, from: `${SRC}/${f.file}`, sha256: f.sha256 };
   }
 
   const asked = (name) => asks.get(name)?.screens;
