@@ -507,8 +507,9 @@ function burnBefore(a: BurnShot, b: BurnShot): boolean {
  * later pays on after the stronger ends, to its own timer; at equal strength a weapon before a mutation,
  * then the older."
  * So the body holds every unexpired Burn in the order they would pay. A Burn that can never pay is not
- * held: one that an other outlasts (or ends with) and pays before. "The older" is read as the Burn laid
- * first; a source that lays its own strength again renews its Burn's timer and keeps its age.
+ * held: one that an other outlasts (or ends with) and pays before.
+ * PICK (BALANCE-build.md l.86, "then older source", and the ruling's "then the older"): the older is the
+ * Burn laid first; a source that lays its own strength again renews its Burn's timer and keeps its age.
  */
 export function addBurn(f: Fire, e: Enemy, basis: number): void {
   if (!alive(e)) return;
