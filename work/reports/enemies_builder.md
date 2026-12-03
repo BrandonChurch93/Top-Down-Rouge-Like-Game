@@ -1,5 +1,297 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 12:34 PM MT. ENEMIES 18: a regular's own blow carries mark kind none
+
+The lead's order of 12:03 PM MT, point (1), and its ruling of 12:10 PM MT. Code 8c76bd0e on b4cbf83e
+(ENEMIES 16 + 17). origin/main is d6a3d888 at 12:31 PM MT (read by git fetch): nothing to merge.
+MANIFEST not moved. Nothing of the contract asked: `Hazard.mark` and its kind 'none' are the contract's.
+
+**What it holds**
+
+- `src/sim/enemies/reads.ts`, `unmarked(heading, regular, shape, tick)`: the mark of a blow whose card lays
+  none for this body: `{ kind: 'none', shape, from: tick }`; null where the card lays its own (the data's
+  `groundMark` of the card, through `marked`).
+- `src/sim/enemies/index.ts`, `strikeHazard`: the hazard of a card that lays no mark for this body (the
+  data's `CardDef.mark` false) carries that mark from the strike's first tick. The Cut-in's lane moves as
+  the body runs: its mark's shape follows the hazard's.
+- `src/sim/enemies/plunderer.ts` (Back Kick) and `src/sim/enemies/splitter.ts` (Shell Snap): the same, by
+  `unmarked`, for a body of the tier regular (forms regular, event, helper: `tierOf` of hand.ts).
+- The five blows: Hook, Cut-in, Shield Shove, Shell Snap, Back Kick (ENEMIES-behaviours.md l.81, "No ground
+  mark for a regular (LR467 (1)). The wind-up is the warning", on the Hook's card; l.36 for the rule).
+- Kept as they were: an elite's, a giant's, a boss's and a lord's marks (an elite plays its own card, laid
+  in the tell, with no `mark` field on the hazard); a regular's attack of 2.0 L or more of ground travel
+  (l.36, `regular_mark_min_travel_L`: the Ram, the Dive and the others keep theirs); a missile in flight (Single Bolt, Fan Shot, Acid
+  Glob) carries no mark and is drawn as a shot (the ruling of 12:10 PM MT).
+- Where the data holds it: which card lays no mark for a regular is the data's flag
+  `groundMark.regularNone` of each attack card (src/data/attack-cards.ts l.83), read through `marked`. The
+  2.0 L of l.36 is held by the data only as words of the card file, not as a number: no number was needed
+  (the per-card flag settles each card) and none was asked of the data agent.
+
+**Tests** (`tests/sim/enemies/mark-none.test.ts`, 15 tests)
+
+Each of the five blows by a regular: the hazard's mark is kind none, its shape the hazard's, its `from` the
+strike's first tick, and no hazard of the body stands in the tell. The Cut-in's mark moves with its lane.
+An event body and a helper: the same. The elite of each card: its hazard stands in the tell and carries no
+`mark` field. A regular Ram: its lane stands in the tell, no `mark` field. A Skirmisher's bolt: no `mark`
+field. The list of cards with `regularNone` in the data is the five named, read from the data.
+
+**MEASURED**
+
+- Rule-offs: 14 red of 14 (the script of the run: each one line of the code or of a read changed, the test
+  file run, the line put back; the tree unchanged after).
+- Focused, on 8c76bd0e: tests/sim/enemies/mark-none.test.ts 15 passed; tsc --noEmit 0.
+- Whole, on 8c76bd0e, `nice -n 15 npm test`, begun 12:13 PM MT: plan-values check passed, tsc 0, vitest
+  603 files passed, 0 failed; 9,297 tests passed, 0 failed, 47 skipped, 15 todo; 1,050.76 s. EXIT 0.
+- `npm run build` on 8c76bd0e: EXIT 0.
+- This section's commit adds this file alone to 8c76bd0e.
+
+**PICKS**: 100 lines in 19 files of src/sim/enemies and src/sim/director (elites/ not counted); none new.
+
+**NOT DONE**
+
+- BUILD-31 item 7 (e) (the Burrower asks its place when the travel ends) and (f) (a regular's cone strike
+  takes no push): the next rev, ENEMIES 19, on the landed main's tip.
+- The Hierarch's guards (the post): built and tested in a side tree, not in this rev: ENEMIES 20.
+- `Host.rest?(e, hazard)` for the second hand; a `solid` hazard bars a rule's site (after 3B lands).
+
+**The line owed on BUILD-31 7(f), READ from the code at 8c76bd0e**
+
+A regular in the tell of one of the module's cards takes no push today: `planted` (index.ts l.683 to
+l.691) is true in the tell of every card, by ENEMIES-behaviours.md l.36 ("the body stays planted for the
+tell and the aim stays locked from its first frame"), and `shareOf` gives 0 for it (l.732). So no push
+moves it in the wind-up. Were it moved, the cone would strike from where the body stands on the strike's
+first tick (`strikeHazard`, l.925: the body's place as the hazard is laid; for a card with no mark that is
+the tell's end, l.1145) along the bearing locked on the tell's first tick (`startTell`, l.867, l.868; never
+turned after). That is the manager's reading. The cone's strike takes its push today (the pick he refused):
+the cone lies where it was laid and the body slides out from under it.
+The manager's (f) says the wind-up keeps the table's push (l.83); l.36 says the body stays planted for the
+tell. The two do not agree: asked of the lead in the mail.
+
+## Dec 3, 2026, 12:05 PM MT. ENEMIES 16: a shot ends at the first wall and at a standing Sand Ridge; the free line; BUILD-30 2(b). ENEMIES 17: the plan's lines cited where they stand (comments only)
+
+BUILD-30 point 2(b) (the lead, 10:35 AM MT) and L1's open line of 11:31 AM MT ("a regular Skirmisher's
+shot does not read stopsShots at a crest; a warned Bolt made shorter"). Code c45aad6b on ENEMIES 15
+94c6dd2a; merged with origin/main c406e7bc as 6963dedb; one comment's cite mended as b1038a35, where the
+whole run below was measured. ENEMIES 17 b203f5dc on top of it changes comments alone (the check is below);
+merged with origin/main d6a3d888 (three files of kit/, no code) as 5b60c352.
+MANIFEST not moved. Nothing of the contract asked: the stop reads contract 3's `Barrier.stopsShots` and the
+solids' class 'wall' (src/sim/contract/types.ts l.885: "An enemy's shot ends at the first 'wall'").
+3B (3619d19e) is not on main and is not in this rev.
+
+**What ENEMIES 16 holds**
+
+- `src/sim/enemies/skirmisher.ts`, `shotStops(state)`: what ends a shot of this hand: the solids of the
+  class 'wall' and the barriers that say `stopsShots: true`. No prop, no pillar and no other barrier
+  (BALANCE-feel.md l.326: solids "never block shots").
+- `openLen(stops, x, y, ux, uy, len, r)`: how far a disk of radius r flies before its rim meets the first
+  of them (the contract's `firstHit`).
+- The Bolt, each ray of the Fan Shot and the Toad's glob in flight (the hand's `tick`): each step is cut
+  at the first stop that stands on that tick, one that rose after the lock as well (l.564, "an already
+  warned Bolt or Ram can only become shorter, never change direction"; l.246, "stopped at first wall or
+  rider impact"; l.268, "At wall, rider impact or maximum range stop"). The shot stays live for the tick
+  of that last step (it can still land beside the edge) and is spent on the next, alone ("clipped
+  individually at walls", l.257): the rays that flew with it count one ray fewer, so "one Hit maximum"
+  holds as before. A stop within the first step, on the tick of release, ends it there.
+- What follows a shot's end follows it where it stopped, with no line added: the Toad's pool fills its
+  ring there, a Thorn Archer's snag is left there (l.539, "bolt terminal ground point"), and the land
+  rules are told the end (Host.ended) with that tip.
+- The lines of a tell (the Bolt line and the Fan's, locked at the tell; the shapes asked of the way out)
+  are cut where a wall or a ridge would end the shot on that tick; a ridge that rises later moves no
+  line (l.519, "Never slide a locked mark").
+- `lineFree(state, e, heading, aim)`, asked where the hand takes its aim: no shot's tell begins while a
+  wall or a standing ridge lies between the body and the rider ("Only in `FireBand` with a visible free
+  line", l.242; l.37; l.564, "New attack previews treat the ridge as solid terrain"). PICK, below.
+- BUILD-30 2(b) needed no line of code: every ground body of the module moves, rushes and tests its lane
+  through the contract's `solidsOf` (the field's solids and its barriers), a body that flies through
+  none. The tests are new: see below. `ground bodies pass barriers` and `fliers stopped` are among the
+  rule-offs.
+
+**CHANGE OF THE GAME**: on today's fields no solid is of the class 'wall' (the walled maps are to add
+them), so the change is at a standing ridge alone (a barrier with `stopsShots`: D2's elite hands lay
+them, L1's Sand Ridges will): a regular Skirmisher's Bolt, an elite's Fan ray and a Toad's glob end at
+its near edge, and a Skirmisher behind one begins no shot until the line is free.
+
+**Tests** (tests/sim/enemies/shot-stops.test.ts, new, 20 tests; tests/sim/enemies/lanes.test.ts, 2 more)
+
+- One hand's bed: the classes that stop; openLen; a Bolt against a ridge risen after the lock (ends at
+  the near edge, on its line, place for place as with no ridge until then; the rider behind is not hit
+  and is hit with no ridge; the last step lands, gone the next tick; a wall as a ridge; a prop and a
+  barrier that stops no shot do not; a ridge on the first step); the free line (no tell with a ridge or
+  a wall between, a tell on the tick after it is gone; a ridge behind or beside, a prop, a barrier that
+  stops no shot hide nothing); the Fan (a line cut at the lock alone; the stopped ray goes alone; one Hit
+  maximum after); the Toad's pool where the glob stopped.
+- The module itself (the driver's bed): a Thorn Archer's snag where its bolt stopped; a Ram against a
+  ridge risen in its tell (stops at first contact, never off its line, the card's own Recovery from the
+  stop, no hit left); no Ram begins across a ridge and it begins on the tick the ridge is gone; a ground
+  body walks round a ridge and is never in it; a body that flies passes over it place for place.
+- lanes.test.ts: "at a solid it stops on its line, its hit is spent, and its Recovery runs from the
+  stop" is played twice a card now, the solid as a prop and as a ridge that stands (a barrier).
+- The ridge's two lengths are read from the card "Sand Ridges, LA4 Flanker, Heavy Shieldbearer and
+  Charger" (Tell: 1.50 L, 0.45 L); every other number from the cards and the settings.
+
+**MEASURED** (this machine, niced)
+
+- On b1038a35 (ENEMIES 16, whole): `npm test` exit 0: 602 files passed, 9,282 tests passed, 0 failed, 47
+  skipped, 15 todo, 979.78 s. `npm run build` exit 0.
+- On 5b60c352 (ENEMIES 16 and 17 with main d6a3d888; from b1038a35 it differs by the comments of ENEMIES
+  17 and three files of kit/): `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0;
+  tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts: 83 files
+  passed, 1,244 tests passed, 0 failed; `npm run build` exit 0. No whole `npm test` was run on 5b60c352.
+- Rule-offs of ENEMIES 16 (/tmp/mut16.py, each alone against shot-stops.test.ts and lanes.test.ts, on the
+  tree of c45aad6b): 21 red of 21: nothing stops a shot; no wall stops; no ridge stops; any barrier
+  stops; every solid stops; openLen without the radius; openLen whole; flight not clipped; flight
+  clipped and not marked; flight without the radius; release not clipped; release clipped and not
+  marked; spent on the tick of the stop; siblings not told; stopped never spent; no free line asked;
+  free line to the reach; free line always; lines not clipped; ground bodies pass barriers; fliers
+  stopped. `git diff --stat` the same before and after.
+- The M9 line, unchanged: with a ground mark 25, without 8; 33 cards played.
+- STATED, not run here: the trial in a fresh clone.
+
+**PICKS**: one new, 100 lines in 19 files of src/sim/enemies and src/sim/director (elites' apart).
+
+- src/sim/enemies/skirmisher.ts, lineFree (l.242 names the free line and no test of it): the line is
+  the centre ray's, with the shot's own width, from the body to the rider's place along the aim (its
+  reach at the most); a wall behind the rider hides nothing. To undo: the call in the hand's think.
+
+**ENEMIES 17** (comments only): the cards' lines cited where they stand in the plan now, each by the
+quoted words looked up in game-plan/ENEMIES-behaviours.md: banner.ts (When l.414, Tell l.415, Strike
+l.417, Recovery l.418; the elite's l.425, l.428, l.429), charger.ts (Strike l.208 and l.219, Recovery
+l.220, the family's end l.223, Giant Ram l.225; the quoted words "One place for both legs" as l.216 has
+them), flier.ts (the elite's When l.451, its Wind-up l.453; "Reserve one place for both dives" as l.451
+has it), plunderer.ts (every line two on: l.486 to l.500), summoner.ts (the cards' lines two on; the
+family's end l.406), and the first line of charger.test.ts and plunderer.test.ts. A script paired the
+66 changed lines: the code of each pair is the same text.
+
+**NOT DONE**
+
+- The siteFree bar for a hazard with the effect `solid` (the lead's ruling of 11:34 AM MT): waits for 3B
+  on main, with its red control; my three readers of Hazard.effect are looked at again then.
+- The Toad's ring "clipped against solid terrain" (l.266); "when the safe gap remains" (l.242); a "small
+  sand puff" (l.564) is a picture and no event of the contract names it.
+- A ridge that rises on a body or on a shot already inside it: not played by a test.
+- Older, unchanged: attackBeat preview/lock/end; hazardEnded; `Hand.settle?`; form 'child'; Hazard.mark;
+  landRuleMet; helperRemoved; eliteArrived.veteran; root/push in the travel of Dive, Crow Sweep, Erupt;
+  a ride test with two lesson beats; Briar Snags through DV23's `landRuleAttackNumber`; "no contact
+  double-count with the leech" (l.553).
+
+## Dec 3, 2026, 11:30 AM MT. ENEMIES 15: the director sends the Marble Acolytes' file (LA8, Geometric Formation)
+
+The lead's ruling of 10:16 AM MT (the sending is the director's, a rev of its own after Lingering Bile's
+carriers) on L2's need of 10:20 AM MT. Code d154ab8d on ENEMIES 14b b1c9b170; merged with origin/main
+34a176cf (it holds t31's 2b954df4) as 2776eaeb, where everything below was measured. MANIFEST not moved.
+No file of the enemies' folder moved; nothing of the contract asked.
+
+**What it holds**
+
+- `src/sim/director/file.ts` (new), pure parts read from the card "Geometric Formation, LA8 Swarmer,
+  Skirmisher and Charger" (ENEMIES-behaviours.md l.605): `fileBody` (the body the When names first, "Marble
+  Acolyte may use the waves' rostered column budget", on a level whose waves send it), `fileMost` ("up to
+  three bodies per file", the count by its word), `fileGapL` ("0.80 L apart along the grid bearing", the
+  When's first length), `fileBearing`, `fileHead`, `filePlace`, `FILE_KEY` ('file'), `FILE_CARD`.
+- `src/sim/director/index.ts`: `sendFile` and a branch of `runWaves`. On a level whose roster holds the
+  body, each arrival of that body's slot is a file: up to `fileMost` bodies (no more than the ordinary cap
+  has room for), born on one tick in one line, the first nearest the screen and each next `fileGapL`
+  behind it against the bearing, every one a regular with `ai.file = { id, x, y }` in its bag before its
+  first think (`id` one a file and new for each file of the level; `x, y` one of (1,0), (0,1), (-1,0),
+  (0,-1)).
+- The first body's place is drawn as every arrival's (`spawnPlace`, the same two numbers of `spawn.place`,
+  so no stream moved for another level) and, when a solid blocks it, sent out by whole radii along the
+  file's own line; a later body whose place a solid blocks is not born, nor any after it (a file is never
+  bent).
+- The budget: the bodies past the first are taken from the arrivals to come (`own.acc` goes under nought by
+  them and the waves send nothing until it is paid); every body is counted as an arrival of its slot, so
+  the roster's shares stand; `state.director.alive` counts each. A file adds no body to the level (l.517,
+  "These rules add no spawns by themselves"; l.523, "do not increase the wave population").
+- `src/sim/director/sweep.ts`: `COUNT_WORDS` exported (one word, no other change).
+- The director asks nothing of `LandRule.GeometricFormationCap`, the lesson's "first a single open file",
+  the march, the release or the bracket: those are the rule's (L2's formation.ts), which reads the word.
+
+**CHANGE OF THE GAME** on the levels of LA8 alone (the land whose roster holds the Marble Acolyte): its
+Acolytes arrive in files of up to three in place of one at a time, as many of them a minute as before.
+Until L2's rule is on main the word in the bag is read by nothing and the bodies chase as before.
+
+**MEASURED on 2776eaeb** (this machine, niced)
+
+- Whole `npm test`: exit 0; 601 files passed of 601; 9,260 tests passed, 0 failed, 47 skipped, 15 todo;
+  985.56 s. `npm run build`: exit 0. `npx tsc --noEmit`: exit 0.
+- Focused (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  82 files passed; 1,222 tests passed, 0 failed.
+- New: tests/sim/director/file.test.ts, 12 tests, the real director and the real enemies' module in the
+  loop: the card's reads; the bearing for each edge and past a corner; the first place; one tick, one line,
+  one number, one bearing; off the screen by the spawn margin and the gap; a number of its own for every
+  file; the budget's sum tick by tick against `budgetAt` (the flow, the top-up, less every body born); the
+  slot's arrivals and `owed`; the cap's room; a blocked later place; a blocked first place; a level of
+  another land sends none.
+- Rule-offs: 19 red of 19 (/tmp/mut15.py: the debit off; the word off; one number for every file; the gap
+  doubled; the place's sign; the first place not set; the bearing flipped; the bearing on the other axis;
+  a later place not asked of the field; the first place not sent out; sent out the wrong way; the cap's
+  room off; the count less one; the arrivals by one; alive by one; every land; no file; later bodies
+  elite; the first place set half off the screen). The tree was whole after (git status read).
+- The M9 line of my rows, unchanged: "with a ground mark 25 ..., without 8 ...; 33 cards played".
+- STATED by L2 (11:22 AM MT), not run by me: file.test.ts green beside its rule from its rev 4.
+
+**PICKS** (3 new; `rg -c PICK` over my two folders, the elites' aside: 99 lines in 19 files)
+
+1. src/sim/director/index.ts, runWaves: "the waves' rostered column budget" (l.605) is a budget no setting
+   names. The pick: the arrivals the waves owe the Acolyte's slot; every arrival of the slot a file; the
+   bodies past the first borrowed from the arrivals to come. The lead's word of 10:31 AM MT: no number, the
+   pick stands and goes to the manager. To undo: drop the branch.
+2. src/sim/director/file.ts, fileBearing: "along the grid bearing" (l.605) names no bearing. The pick: the
+   floor's axes are the state's x and y (as L2's GRID_AXES), and a file comes straight in across the edge
+   its place lies past. To undo: the function.
+3. src/sim/director/file.ts, fileHead: l.605 names no place for a file. The pick: where an arrival would
+   come (BALANCE.md l.337, l.338), but for a place past a corner, which is set onto the nearest line that
+   crosses the screen with the body whole. To undo: give the place back.
+
+**NOT DONE**
+
+- l.533's "65 to 85% of Acolyte file requests enter as files" is a check of the plan on the rule's side
+  (which files march); the director counts no such share.
+- The owed list of the report under this one stands: the Single Bolt stopped at a crest and grounded
+  movement against a standing `solid` (after 3B's sha), the drifted cites of banner.ts, charger.ts,
+  flier.ts, plunderer.ts and summoner.ts, and the rest named there.
+
+## Dec 3, 2026, 10:52 AM MT. ENEMIES 14b: the plan's lines as cited made right; the whole run on it
+
+The lead's word of 10:31 AM MT (the whole `npm test` and the build before ENEMIES 14 is listed; "one line with
+the plan's file and line for the cap, quoted: your l.524 ... is an empty line in my copy"). On ENEMIES 14
+d14b3d24. Comments and three test titles alone; no line of code moved. MANIFEST not moved.
+
+**The cap's line**: game-plan/ENEMIES-behaviours.md l.523: "Levels 1 to 3 use a cap of one across the land,
+including pending reservations and visible instances". My l.524 was wrong by one (l.524 is empty).
+
+**What it holds**
+
+- Every `l.524` of my files is now l.523 (landrule.ts, skirmisher.ts, toad.test.ts, lingering-bile.test.ts,
+  briar-snags.test.ts, cinder-fall.test.ts).
+- Two comments quoted words the plan does not hold ("For casts that create several marks, the cap counts the
+  cast": landrule.ts at ruleInPlay, frame.ts at Host.cast). They now quote l.523 as it stands: "A cast with
+  multiple rays or a file with several bodies counts as one instance". One more ("killed before release" as
+  Briar Snags' l.544, landrule.ts at snagsWhereShotsEnd) is gone: the phrase is the Sapper's (l.287).
+- Lines made right where the quoted words stand on another line (checked by a script that looks each quoted
+  phrase up in the plan file): Briar Snags' Changes is l.546 (was l.544; the card is l.537 to l.546), Cinder
+  Fall's Changes is l.590 (was l.588; the card is l.581 to l.590), the Toad's Recovery l.269 and Changes
+  l.272 (were l.268, l.270), the Sapper's Strike l.283 (was l.285), Fae Glamour's l.595 and l.597 (were
+  l.593, l.595), the caps' table l.525.
+
+**MEASURED** (on this tree; whole runs niced, the layouts' blobs fetched first)
+
+- `npm test` whole: exit 0. plan-values check passed; tsc passed; vitest 579 files passed, 0 failed;
+  8,965 tests passed, 0 failed, 47 skipped, 14 todo; 959 s.
+- `npm run build`: exit 0 (dist/ holds 2,708 files).
+- The focused and riding counts of ENEMIES 14 below were measured on d14b3d24, before these comment changes.
+
+**NOT DONE**
+
+- The same script finds cited lines off by one or two in older hands of mine, not touched here: banner.ts
+  (l.412 for l.414, l.416 for l.418, l.427 for l.429), charger.ts (l.207 for l.208, l.219 for l.220),
+  flier.ts (l.451 for l.453), plunderer.ts (l.490 for l.492, l.498 for l.500), summoner.ts (l.364, l.367,
+  l.375, l.386, l.389, l.397, each two short). A rev of comments alone, after ENEMIES 15.
+- L1's note of 10:42 AM MT: a Single Bolt that meets a ridge's crest (Barrier.stopsShots, l.564) is not
+  stopped by skirmisher.ts; mine, after contract 3B.
+- BUILD-30, 2 (b) (grounded bodies' movement and ground rushes against a standing `solid` hazard, l.564):
+  nothing built; it waits for 3B's sha. My three readers of a hazard's effect are named to the contract agent.
+
 ## Dec 3, 2026, 10:30 AM MT. ENEMIES 14: Lingering Bile's two other carriers (LA3), and the Toad's pool under the rule's shared cap and placement
 
 The lead's word of 9:26 and 9:30 AM MT ("You keep the frame and Lingering Bile"; "each rule its own rev with
@@ -13,7 +305,7 @@ its M9 row played in the real module and its rule-offs red"). On ENEMIES 13 3e81
     sequence, and none with the cap full ("without the place, use the plain parent effect"). The claim is a
     neutral hazard of no size that never goes live (`own.hand` `landrule.bile.claim`, `own.rule`,
     `own.claim: true`), as the Toad's reservation is: the rule's count (ruleInPlay) holds it from that tick
-    (l.524, "including pending reservations"). It carries no `own.stays`: it goes with a body that falls in
+    (l.523, "including pending reservations"). It carries no `own.stays`: it goes with a body that falls in
     its attack ("interrupted attacks never deposit"; a Sapper killed before its live blast, l.557).
   - `leaveBile(state, ctx, host, e, at, after, blocked)`: the claim becomes the ring through layRule (the
     cap, the site, the land's place passed on from the body, the way out, the rest of the site): a Landing
@@ -32,9 +324,9 @@ its M9 row played in the real module and its rule-offs red"). On ENEMIES 13 3e81
   Fuse never calls it.
 - src/sim/enemies/skirmisher.ts (the Venom Toad, l.263 to l.272): its reservation and its pool now carry
   `own.rule` (was `own.deposit`, a key no other file read), so the three carriers are one count; the cap is
-  ruleCap (one across the land through the early levels, l.524; the Toad read the setting alone before:
+  ruleCap (one across the land through the early levels, l.523; the Toad read the setting alone before:
   a CHANGE of the game at levels 1 to 3 of LA3: two Toads' pools at once are now one). The pool is laid
-  only on a free site (siteFree) and rests its site after (restSite), as l.519 and l.524 say of every rule.
+  only on a free site (siteFree) and rests its site after (restSite), as l.519 and l.523 say of every rule.
 - tests/sim/enemies/lingering-bile.test.ts (new, 18 tests, the real module); toad.test.ts (11 to 14 tests:
   the cap test at an early and at a later level, the site's rest, no pool over another rule's footprint);
   m9.test.ts: the row 'Lingering Bile' (a regular Marsh Leech, rides 'Cut-in', the real module).

@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""The shape of a bar track's well, as a picture: for every track of kit.json that has two ends, a run and a
+`well`, `<name>.well.png` in this folder, of the track picture's own size, white and whole where the well is and
+clear everywhere else (the rim, its lines, the studs). The screens' painter lays it exactly as it lays the
+track and shows the fill only inside it (the row's `well_mask`; asked by the screens' painter, G3, by mail of
+Dec 3, 2026, 11:00 AM MT).
+
+    python3 assets-src/ui-kit/wells/make.py                      writes the masks and wells.json
+    python3 assets-src/ui-kit/wells/make.py --rev origin/main    the commit the record's measure is read from
+    python3 assets-src/ui-kit/wells/make.py --check              writes nothing; exit 1 when a mask or wells.json is
+                                                                 not what the track's picture and the measure
+                                                                 wells.json names give now
+
+HOW THE WELL IS FOUND. Not here: by the record's own measure, the method `well` of the compose tool
+(research/round7/compose/compose.py; SCHEMA.md l.545: "read on the track's own picture: the dark floor around the
+middle of the plain run ..., as far as it runs unbroken into the two ends. The rim and its lines stay outside").
+The method's text is read from git (research/ is never checked out) and run as it stands on the track's picture,
+asked to lay the well at the picture's own size; its numbers (the lift, the rows it calls the middle, the filter)
+are the tool's and none is typed here. A picture the record marks `turned` is read lying down, as the tool reads
+it (`image`, "its top is its left end"), and the mask is turned back, so that it lies as the file lies.
+
+ONE THING IS DONE TO WHAT THE MEASURE GIVES, and it is a PICK: of the well, only the one piece that holds the
+middle of the picture is kept. Why: the measure floods the dark floor from the middle and then closes specks with
+a filter; where the flood ran out along a hairline of shadow (bar.xp.track: under the stud of its left tip), the
+filter cuts the hairline into islands that lie on the rim, not on the floor. An island is not reached from the
+middle, so it is no part of the well. Where the measure leaves no island the mask is the measure's, pixel for pixel.
+The bounds of the mask (`well`: px in from each side of the picture, as SCHEMA.md l.546 writes them) and the
+record's own (`record_well`) are both written; they differ only where an island was dropped.
+
+Needs Pillow and numpy. Reads no clock and no random number: the same sources give the same bytes.
+"""
+import hashlib, io, json, os, re, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(SRC))
+MEASURE = 'research/round7/compose/compose.py'
+INDEX = 'wells.json'
+
+
+def sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def measure_text(rev):
+    """The record's method as it stands at `rev`: from the line that sets its lift to the line before the next method."""
+    whole = subprocess.run(['git', '-C', ROOT, 'show', f'{rev}:{MEASURE}'], check=True, capture_output=True).stdout.decode('utf8')
+    lines = whole.split('\n')
+    first = next((i for i, l in enumerate(lines) if re.match(r'\s+WELL_LIFT\s*=', l)), None)
+    start = next((i for i, l in enumerate(lines) if re.match(r'\s+def well\(self, pid, w, h, k\):', l)), None)
+    if first is None or start is None or first > start:
+        raise SystemExit(f'{MEASURE} at {rev}: no `WELL_LIFT` before a method `well(self, pid, w, h, k)`')
+    end = next(i for i in range(start + 1, len(lines)) if re.match(r'\s+def \w+\(', lines[i]))
+    return '\n'.join(lines[first:end]).rstrip() + '\n'
+
+
+def measure_of(text):
+    """The method, made to run on one picture: a stand-in for the tool that holds what the method asks of it."""
+    scope = {'np': np, 'Image': Image, 'ImageDraw': ImageDraw, 'ImageFilter': ImageFilter, 'LANCZOS': Image.LANCZOS}
+    exec('class Tool:\n' + text, scope)
+    return scope['Tool']
+
+
+def read_well(Tool, name, row, picture):
+    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; islands dropped)"""
+    tool = Tool()
+    lying = picture.transpose(Image.ROTATE_90) if row.get('turned') else picture
+    tool.P = {name: row}; tool.cache = {}; tool.image = lambda pid: lying
+    sw, sh = lying.size
+    laid, box, why = tool.well(name, sw, sh, 1)
+    if why:
+        raise SystemExit(f'{name}: the record\'s measure does not read its well: {why}')
+    well = laid > 0.5      # the measure's own line between in and out: it takes its bounds of the well so
+    # The one piece that holds the middle of the picture (flooded by Pillow, four ways, as the measure floods).
+    row_mid = np.where(well[sh // 2])[0]
+    seed = int(row_mid[np.argmin(np.abs(row_mid - sw // 2))])
+    flood = Image.fromarray((well * 255).astype('uint8'), 'L').copy()      # a copy: a picture made of an array may not be written to
+    ImageDraw.floodfill(flood, (seed, sh // 2), 128)
+    kept = np.asarray(flood) == 128
+    dropped = int(well.sum() - kept.sum())
+
+    def bounds(m):
+        ys, xs = np.where(m)
+        return [int(xs.min()), int(ys.min()), int(sw - 1 - xs.max()), int(sh - 1 - ys.max())]
+
+    out = Image.fromarray(kept)
+    if row.get('turned'):
+        out = out.transpose(Image.ROTATE_270)
+    return np.asarray(out), bounds(well), bounds(kept), dropped
+
+
+def png_of(mask):
+    """White and whole where the well is; white and clear elsewhere (no dark edge when a scaler mixes the two)."""
+    h, w = mask.shape
+    a = np.full((h, w, 4), 255, 'uint8'); a[..., 3] = np.where(mask, 255, 0)
+    buf = io.BytesIO(); Image.fromarray(a, 'RGBA').save(buf, 'PNG', optimize=False, compress_level=9)
+    return buf.getvalue()
+
+
+def make(text, measure):
+    kit = json.load(open(os.path.join(SRC, 'kit.json'), encoding='utf8'))
+    Tool = measure_of(text)
+    files, rows = {}, {}
+    for name in sorted(kit['rows']):
+        row = kit['rows'][name]
+        if row.get('kind') != 'plate' or not row.get('caps') or 'well' not in row or 'original' not in row:
+            continue
+        original = open(os.path.join(SRC, row['original']), 'rb').read()
+        if sha256(original) != row['sha256']:
+            raise SystemExit(f'{name}: {row["original"]} is not the file kit.json holds (sha256)')
+        mask, record, own, dropped = read_well(Tool, name, row, Image.open(io.BytesIO(original)).convert('RGBA'))
+        if record != row['well']:
+            raise SystemExit(f'{name}: the measure gives the well {record}, the record\'s row says {row["well"]}: the measure and the row are not of one record')
+        png = png_of(mask)
+        file = f'{name}.well.png'
+        files[file] = png
+        rows[name] = {'file': f'wells/{file}', 'sha256': sha256(png), 'size': [int(mask.shape[1]), int(mask.shape[0])],
+                      'of': row['original'], 'of_sha256': row['sha256'], 'record_well': record, 'well': own,
+                      **({'turned': True} if row.get('turned') else {}), 'dropped_px': dropped}
+    index = {
+        'note': 'Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track\'s well as a picture of the track picture\'s own size, read by the record\'s own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure\'s well that are not reached from the middle and are left out (see make.py).',
+        'measure': measure,
+        'rows': rows,
+    }
+    files[INDEX] = (json.dumps(index, indent=2) + '\n').encode('utf8')
+    return files
+
+
+def main(argv):
+    check = '--check' in argv
+    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'origin/main'
+    index_path = os.path.join(HERE, INDEX)
+    if check:
+        # The measure wells.json names, read by its own blob: the same text, whatever main holds now.
+        held = json.load(open(index_path, encoding='utf8'))['measure']
+        whole = subprocess.run(['git', '-C', ROOT, 'cat-file', 'blob', held['blob']], check=True, capture_output=True).stdout.decode('utf8')
+        lines = whole.split('\n')
+        text = '\n'.join(lines[held['lines'][0] - 1:held['lines'][1]]).rstrip() + '\n'
+        if sha256(text.encode('utf8')) != held['sha256']:
+            raise SystemExit(f'{MEASURE}: blob {held["blob"]} l.{held["lines"][0]} to l.{held["lines"][1]} is not the text wells.json holds (sha256)')
+        measure = held
+    else:
+        text = measure_text(rev)
+        whole = subprocess.run(['git', '-C', ROOT, 'show', f'{rev}:{MEASURE}'], check=True, capture_output=True).stdout.decode('utf8')
+        at = whole.index(text.rstrip())
+        first = whole.count('\n', 0, at) + 1
+        blob = subprocess.run(['git', '-C', ROOT, 'rev-parse', f'{rev}:{MEASURE}'], check=True, capture_output=True).stdout.decode().strip()
+        lift = re.search(r'WELL_LIFT\s*=\s*(\d+)', text)
+        measure = {'file': MEASURE, 'blob': blob, 'lines': [first, first + text.rstrip().count('\n')], 'sha256': sha256(text.encode('utf8')),
+                   'method': 'well', 'lift': int(lift.group(1))}
+    files = make(text, measure)
+    bad = []
+    for file, data in files.items():
+        path = os.path.join(HERE, file)
+        if check:
+            if not os.path.exists(path): bad.append(f'{file} is not there')
+            elif open(path, 'rb').read() != data: bad.append(f'{file} is not what the sources give now')
+        else:
+            open(path, 'wb').write(data)
+    if check:
+        for f in sorted(os.listdir(HERE)):
+            if f.endswith('.png') and f not in files: bad.append(f'{f} is a picture this script did not write')
+    rows = json.loads(files[INDEX])['rows']
+    for name, r in rows.items():
+        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s'))
+    for b in bad: print('FAULT', b)
+    print(f'wells: {len(rows)} masks, measure {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]}), lift {measure["lift"]}' + (', whole' if check and not bad else ''))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

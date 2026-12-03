@@ -289,6 +289,31 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
 export const CUE = { arcs: 3, arcDeg: 70, firstDeg: 8, widthInDarks: 3 } as const;
 
+// PICK 17 (research/round6/tools/mark_paint.py l.358 to l.364, fixture FX9-3, "Sand Ridges open corner
+// bracket", the plate's footprint of l.90 and l.505: each corner piece runs along the long side from 0.43 to
+// the corner at 0.75 and is 0.138 thick against a half thickness of 0.225; game-plan/LEAD-RULINGS.md l.219,
+// LR162: "FX9-3 keeps open corner brackets for Sand Ridges only ... neutral cues never paint a central
+// wash"): the bracket of a thing that will stand solid, as shares of its own footprint, so that a footprint
+// of any size wears the same bracket. `along`: an arm's length on a long side, of half the footprint's
+// length; `mostOfRoom`: the most a line is wide, of the footprint's lesser half measure (the line is the
+// cue's own, CUE.widthInDarks, where that is narrower).
+// PICK 18 (the lead's ruling of Dec 3, 2026, 11:34 AM MT: "At the ridge's own size the four pieces read as
+// dashes: offer a form that reads as a bracket at 1.50 L by 0.45 L, your pick"): the back of each bracket is
+// the WHOLE end, so the ridge wears two square brackets open toward each other and not the fixture's four
+// corner pieces (l.519 counts four): at 0.45 L an end broken in its middle leaves two stubs shorter than
+// the line is wide, which read as the ends of two dashes. Still broken and never closed: the long middle
+// between the two brackets is bare (LR290 (2)). To undo: `across` back, an arm on each end from its corner.
+// These are shares of the plate's paint and no number of the game: the footprint is the rules'.
+// To undo the look: the case `solid` of paint.ts (warning, brokenMark) and this line.
+export const BRACKET = { along: (0.75 - 0.43) / 0.75, mostOfRoom: 0.138 / 0.225 } as const;
+
+// PICK 19 (game-plan/ENEMIES-behaviours.md l.562, "neutral broken tan bracket", names no colour, and no
+// table of src/data carries a tan; research/round6/tools/mark_paint.py l.69, the palette `neutral` of the
+// fixtures the bracket was drawn with: graphite `#30343C`, off-white `#DEDFDD` and, as its third and fourth,
+// `#796A53`): the tan of a solid's bracket. The lead's ruling of Dec 3, 2026, 11:34 AM MT: "the pieces tan,
+// the edge as your other marks carry it". To undo: this line.
+export const SOLID = { tan: 0x796a53 } as const;
+
 // The gold cue of an elite going off at a boss's warning (the row `ring`, the look `going`; kit/REQUESTS.md
 // R36). The plan words it and draws it nowhere: game-plan/ENEMIES-elites.md l.19 "withdraws cleanly off the
 // nearest edge with a gold departure cue (LR70)", l.18 "a gold edge arrow ... (LR70; never danger crimson,
@@ -310,6 +335,24 @@ export function eliteRadiusL(): number {
   return settingNumber('enemy_elite_body_radius_L');
 }
 export const GOING = { heads: 2, stepR: 0.7, armR: 0.7, armDeg: 45, lineInDarks: 2.5, edgeInDarks: 0.5 } as const;
+
+// PICK (game-plan/ENEMIES-bosses.md l.71, "each through the screen edge nearest where it left with an edge
+// cue"; ENEMIES-elites.md l.19, "with a gold edge cue and `arrival_grace_s`"; l.18, "never danger crimson,
+// never the boss horn"; no approved picture shows it; the lead's mail of Dec 3, 2026, 9:54 AM MT: the cue is
+// this part's once the scene lists it; the scene's mail of 10:21 AM MT: the row `ring`, the look `coming`):
+// the cue of an elite that comes back is the going's heads (GOING, the same gold, the same dark, the same
+// size) pointing the way he comes. The rules set him beyond the edge by `spawn_ring_margin_L` and his radius,
+// so the heads ahead of his body would lie off the window through the top and the left edge; while he is
+// outside the view the heads therefore lie just inside the edge he comes through, the first wholly inside it
+// (the item's second place: his drawn place held to the view), and once he is in they lie ahead of his body
+// as the going's do. A second place farther from him than `edgeReach` times the distance the rules set him
+// beyond an edge is no edge of his (a list that hands none): the heads then lie ahead of his body.
+// To undo: this row and `coming` of paint.ts; the scene's stand-in comes back when the row is not registered.
+/** How far beyond an edge of the view the rules set a body down, less its radius, by its name of the plan. */
+export function spawnMarginL(): number {
+  return settingNumber('spawn_ring_margin_L');
+}
+export const COMING = { edgeReach: 2 } as const;
 
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.

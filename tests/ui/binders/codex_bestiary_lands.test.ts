@@ -1,10 +1,12 @@
 // The Bestiary's land pages: a land chosen in the row shows its page in the grid's place. Every expectation is
 // read from the data, the fixture or the layout as carried.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { each, kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';
 import { controlOf, isDark } from '../../../src/ui/binders/codex_armoury';
-import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, pairs, press, show, shownView, teachesRule, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
+import { BESIDE, LAND_PAGES, PAGES, bestiaryMoment, bind, bodiesOf, entryIn, fitsLand, landIn, landMoment, landOf, pagedIn, pairs, press, show, shownView, teachesRule, tilesOf, viewMoment, wideIn, WIDE_SAMPLE } from '../../../src/ui/binders/codex_bestiary';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -13,6 +15,7 @@ import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import { everyFile, said } from './screens3_helpers';
 import owed from './codex_owed.json';
+import rules from '../../../src/data/ui/rules.json';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
@@ -23,7 +26,17 @@ const a = shownView();
 const lands = rosters.map((l) => l.code);
 const pages: readonly string[] = Object.values(LAND_PAGES);
 const landFiles = files.filter((f) => pages.includes(f.moment));
+/** The window's page in wide tiles, as the app's binder is given it (BindContext.sibling): the lesson page's file of the same family and Text size. */
+const wideOf = (family: string, size: string) => (): LayoutElement[] | null => files.find((f) => f.moment === LAND_PAGES.lesson && f.family === family && f.size === size)?.file.elements ?? null;
+const windowOf = (file: LayoutFile): { family: string; size: string } => files.find((f) => f.file === file)!;
 const laid = (file: LayoutFile, view: BestiaryView): LayoutElement[] => {
+  const copy = structuredClone(file.elements);
+  const { family, size } = windowOf(file);
+  show(copy, view, file, wideOf(family, size));
+  return copy;
+};
+/** The same with no page in wide tiles to take from: what the plan of columns alone lays. */
+const bare = (file: LayoutFile, view: BestiaryView): LayoutElement[] => {
   const copy = structuredClone(file.elements);
   show(copy, view, file);
   return copy;
@@ -74,6 +87,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     for (const { file, moment } of files) {
       const pair = paired.find((p) => p.moment === moment);
       if (pair !== undefined) expect(landMoment(landIn(file.elements)!), moment).toBe(pair.landPage);
+      else if (moment === WIDE_SAMPLE) expect(landMoment(landIn(file.elements)!), moment).toBe(LAND_PAGES.rule); // the wide tile's sample: a land's rule page
       else if (!pages.includes(moment)) expect(landIn(file.elements), moment).toBeNull();
     }
   });
@@ -130,8 +144,8 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
           }
           if (name === undefined) continue;
           expect(name.name_id, `${at}: ${id}`).toBe(id);
-          // Its name fits its box, but for the names held as OWED (the next test).
-          if (!OWED.includes(owedLine(moment, `${family}${size}`, id))) expect(judge(name, file, said(name)).fits, `${at}: ${id}`).toBe(true);
+          // Its name fits its box: in the columns' tile, or in the wide tile where no count of columns holds it (the test after this one).
+          expect(judge(name, file, said(name)).fits, `${at}: ${id}`).toBe(true);
           // The name begins under its picture, or at its right where the lists gave way to wide tiles.
           const beside = name.box![X]! >= picture.box![X]! + picture.box![W]!;
           if (!beside) expect(name.box![Y]!, `${at}: ${id}`).toBeGreaterThanOrEqual(picture.box![Y]! + picture.box![H]!);
@@ -182,13 +196,13 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     console.log(`bestiary: the names' rule held against the composed page of two lines ${held} times`);
   });
 
-  it('OWED: the names that do not fit their tile with every body of the land met, by name (a word wider than the tile at the fewest columns of the plan: the lists lay the wide tile there)', () => {
+  it('the names no count of columns holds with every body of the land met, by name (a word wider than the tile at the fewest columns of the plan: the lists lay the wide tile there)', () => {
     const found: string[] = [];
     for (const { file, moment, family, size } of landFiles) {
       const sample = entryIn(file.elements);
       for (const land of lands.filter((l) => landMoment(l) === moment)) {
         const view: BestiaryView = { ...a, met: bodiesOf(land), land, ...(sample === null ? {} : { opened: bodiesOf(land).find((id) => fitsLand(id, land))! }) };
-        for (const { tile, id } of tilesOf(laid(file, view))) {
+        for (const { tile, id } of tilesOf(bare(file, view))) {
           const name = nameOn(tile)!;
           const judged = judge(name, file, said(name));
           if (!judged.fits) found.push(owedLine(moment, `${family}${size}`, id));
@@ -198,9 +212,125 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
         }
       }
     }
-    console.log(`bestiary: OWED on the land pages, ${found.length} names of ${new Set(found.map((line) => line.split(' | ')[2])).size} bodies`);
+    console.log(`bestiary: on the land pages the columns do not hold ${found.length} names of ${new Set(found.map((line) => line.split(' | ')[2])).size} bodies`);
     if (process.env['PRINT_OWED'] !== undefined) console.log(JSON.stringify(found));
     expect(found).toEqual(OWED);
+  });
+
+  it('THE WIDE TILE (the build\'s own layout, NOT APPROVED): a land\'s page whose names no count of columns holds stands in the lists\' wide tiles, one column, and every name fits its room', () => {
+    const wideName = (tile: LayoutElement): boolean => { const name = nameOn(tile); return name !== undefined && name.box![X]! >= pictureOn(tile).box![X]! + pictureOn(tile).box![W]!; };
+    const inWide = (elements: LayoutElement[]): boolean => tilesOf(elements).some(({ tile }) => wideName(tile));
+    const floors = rules.shapes as unknown as Record<string, { sizes: Record<string, { h?: number }> }>;
+    const gone: string[] = [];
+    const held: string[] = [];
+    for (const { file, moment, family, size } of landFiles) {
+      if (inWide(file.elements)) continue; // the lists' own page in wide tiles: as composed
+      const sample = entryIn(file.elements);
+      const from = wideIn(wideOf(family, size)() ?? []);
+      for (const land of lands.filter((l) => landMoment(l) === moment)) {
+        const opened = sample === null ? undefined : bodiesOf(land).find((id) => fitsLand(id, land))!;
+        const everyOne: BestiaryView = { ...a, met: bodiesOf(land), land, ...(opened === undefined ? {} : { opened }) };
+        for (const view of [everyOne, accountOf(land, opened)]) {
+          const at = `${moment} ${family}${size} ${land} (${view.met.length} met)`;
+          const [plain, elements] = [bare(file, view), laid(file, view)];
+          if (!inWide(elements)) { expect(elements, at).toEqual(plain); continue; }
+          if (view === everyOne) gone.push(`${family}${size} ${land}`);
+          // Only where the window has the lists' wide tile composed, and only on a page that stands alone.
+          expect(from, at).not.toBeNull();
+          expect(pagedIn(family), at).toBe(true);
+          const tiles = tilesOf(elements);
+          const before = tilesOf(plain);
+          const [first] = tiles;
+          const high = first!.tile.box![H]!;
+          // The same bodies in the same order under the same names (a control is its tile's name), from the same top and left, as wide as the row.
+          expect(tiles.map((t) => [t.id, t.tile.name, controlOf(t.tile.name)]), at).toEqual(before.map((t) => [t.id, t.tile.name, controlOf(t.tile.name)]));
+          expect([first!.tile.box![X], first!.tile.box![Y]], at).toEqual([before[0]!.tile.box![X], before[0]!.tile.box![Y]]);
+          expect(first!.tile.box![W], at).toBe(from!.met.box![W]);
+          // One height, never under the rules' floor for a tile of its role; rows the lists' gap apart.
+          expect(high, at).toBeGreaterThanOrEqual(floors[file.shape]!.sizes[first!.tile.role!]!.h!);
+          const rim = pictureOn(from!.met).box![X]!;
+          tiles.forEach(({ tile, id }, i) => {
+            const met = view.met.includes(id);
+            const model = met ? from!.met : from!.unmet;
+            expect(tile.box, `${at}: ${id}`).toEqual([first!.tile.box![X], first!.tile.box![Y]! + i * (high + from!.gap), first!.tile.box![W], high]);
+            // The tile is the lists' wide tile: its ground, its rim, its cut corner, its role; no part of the kit's square tile.
+            const { name: _n, box: _b, children: _c, note: _t, ...look } = tile as LayoutElement & Record<string, unknown>;
+            const { name: _mn, box: _mb, children: _mc, note: _mt, ...asked } = model as LayoutElement & Record<string, unknown>;
+            expect(look, `${at}: ${id}`).toEqual(asked);
+            expect(isDark(tile), `${at}: ${id}`).toBe(!met);
+            // The picture: a square inside the rim at the leading edge, this body's, darkened where the lists darken it.
+            const picture = pictureOn(tile);
+            expect(picture.box, `${at}: ${id}`).toEqual([rim, rim, high - rim * [X, Y].length, high - rim * [X, Y].length]);
+            expect(picture.picture!.includes(id), `${at}: ${id}`).toBe(true);
+            expect((picture as LayoutElement & { darken?: number }).darken, `${at}: ${id}`).toBe((pictureOn(model) as LayoutElement & { darken?: number }).darken);
+            const name = nameOn(tile);
+            expect(name !== undefined, `${at}: ${id}`).toBe(met);
+            for (const k of kids(tile)) {
+              expect(k.box![X]!, `${at}: ${k.name}`).toBeGreaterThanOrEqual(rim);
+              expect(k.box![X]! + k.box![W]!, `${at}: ${k.name}`).toBeLessThanOrEqual(tile.box![W]! - rim);
+              expect(k.box![Y]!, `${at}: ${k.name}`).toBeGreaterThanOrEqual(rim);
+              expect(k.box![Y]! + k.box![H]!, `${at}: ${k.name}`).toBeLessThanOrEqual(high - rim);
+            }
+            if (name === undefined) {
+              // The padlock stands on the picture, at its foot, as large as the lists lay it.
+              const lock = kids(tile).find((k) => k !== picture)!;
+              const asLaid = kids(model).find((k) => k.picture === undefined)!;
+              expect([lock.box![W], lock.box![H], lock.icon], `${at}: ${id}`).toEqual([asLaid.box![W], asLaid.box![H], asLaid.icon]);
+              expect(lock.box![Y]! + lock.box![H]!, `${at}: ${id}`).toBe(picture.box![Y]! + picture.box![H]!);
+              return;
+            }
+            // The name: this body's, at the picture's right, as far from it and from the tile's end as the lists keep it, and it FITS ITS ROOM.
+            const [modelName, modelPicture] = [nameOn(model)!, pictureOn(model)];
+            expect(name.name_id, `${at}: ${id}`).toBe(id);
+            expect(name.box![X]! - (picture.box![X]! + picture.box![W]!), `${at}: ${id}`).toBe(modelName.box![X]! - (modelPicture.box![X]! + modelPicture.box![W]!));
+            expect(tile.box![W]! - (name.box![X]! + name.box![W]!), `${at}: ${id}`).toBe(model.box![W]! - (modelName.box![X]! + modelName.box![W]!));
+            expect(judge(name, file, said(name)).fits, `${at}: ${id}`).toBe(true);
+            if (view === everyOne && OWED.includes(owedLine(moment, `${family}${size}`, id))) held.push(owedLine(moment, `${family}${size}`, id));
+          });
+          // The pane's content ends as far under its last tile as the file composed it, and the names stand at one height.
+          const under = (els: LayoutElement[]): number => (named(els, 'bodies') as LayoutElement & { content_h: number }).content_h - Math.max(...tilesOf(els).map((t) => t.tile.box![Y]! + t.tile.box![H]!));
+          expect(under(elements), at).toBeCloseTo(under(file.elements));
+          expect(new Set(tiles.flatMap(({ tile }) => (nameOn(tile) === undefined ? [] : [JSON.stringify([nameOn(tile)!.box, nameOn(tile)!.lines])]))).size, at).toBe(1);
+        }
+      }
+    }
+    console.log(`bestiary: land pages in the wide tile with every body met, ${gone.length}: ${gone.join(', ')}`);
+    // Every name the columns do not hold fits its room in the wide tile, each by name.
+    expect(held.sort()).toEqual([...OWED].sort());
+    expect(OWED.length).toBeGreaterThan(0);
+  });
+
+  it('THE WIDE TILE\'s sample files (not approved; shown from outside, to look at): the lent folder holds each as laid here', () => {
+    // To lay them: LAY_WIDE=pipeline/compose/layouts/codex_bestiary npx vitest run tests/ui/binders/codex_bestiary_lands.test.ts
+    // then node src/ui/carry-screen.mjs codex_bestiary. One file a window that has a name the columns do not hold: its first such land,
+    // every second body met and the bodies of those names with them, so the page shows both forms of the tile.
+    const root = fileURLToPath(new URL('../../../', import.meta.url));
+    const lent = `${root}pipeline/compose/layouts/${SCREEN}`;
+    const to = process.env['LAY_WIDE'];
+    const windows = [...new Set(OWED.map((line) => line.split(' | ')[1]!))];
+    const samples = windows.map((window) => {
+      const ids = OWED.filter((line) => line.split(' | ')[1] === window).map((line) => line.split(' | ')[2]!);
+      const land = lands.find((l) => ids.some((id) => landOf(id) === l))!;
+      const carried = landFiles.find((f) => f.moment === landMoment(land) && `${f.family}${f.size}` === window)!;
+      const met = bodiesOf(land).filter((id, i) => i % [a, a].length === 0 || ids.includes(id));
+      const elements = laid(carried.file, { ...a, met, land });
+      const file: LayoutFile = { ...carried.file, screen: carried.file.screen.endsWith(carried.moment) ? `${carried.file.screen.slice(0, -carried.moment.length)}${WIDE_SAMPLE}` : carried.file.screen, elements };
+      return { name: `${WIDE_SAMPLE}_${window}.json`, written: JSON.stringify(file, null, [a].length), elements, ids, met };
+    });
+    expect(samples.length).toBe(windows.length);
+    for (const sample of samples) {
+      // The sample shows what it is for: the names the columns do not hold, each on a wide tile, and a body not met beside them.
+      const tiles = tilesOf(sample.elements);
+      for (const id of sample.ids.filter((id) => sample.met.includes(id))) expect(nameOn(tiles.find((t) => t.id === id)!.tile)!.box![X]!, `${sample.name}: ${id}`).toBeGreaterThan(pictureOn(tiles.find((t) => t.id === id)!.tile).box![X]!);
+      expect(tiles.some((t) => isDark(t.tile)) && tiles.some((t) => !isDark(t.tile)), sample.name).toBe(true);
+    }
+    if (to !== undefined) {
+      mkdirSync(`${root}${to}`, { recursive: true });
+      for (const sample of samples) writeFileSync(`${root}${to}/${sample.name}`, sample.written);
+      console.log(`bestiary: ${samples.length} sample files of the wide tile laid in ${to}/`);
+    }
+    if (!existsSync(lent)) { console.log('bestiary: the lent folder is not checked out here; nothing was compared'); return; }
+    for (const sample of samples) expect(readFileSync(`${lent}/${sample.name}`, 'utf8'), sample.name).toBe(sample.written);
   });
 
   it('refuses a land on the page of the other kind, and a body of another land beside a land\'s page', () => {
@@ -277,8 +407,14 @@ describe('the Bestiary\'s reducer and its moment, with a land chosen', () => {
       const view = accountOf(land, opened);
       expect(viewMoment(view, !pagedIn(family)), moment).toBe(moment);
       const elements = structuredClone(file.elements);
-      bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
+      const { size } = windowOf(file);
+      const sibling = (from: string): LayoutFile | null => files.find((f) => f.moment === from && f.family === family && f.size === size)?.file ?? null;
+      bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling });
       expect(elements, moment).toEqual(laid(file, view));
+      // Until the window's page in wide tiles has come (the app lays the screen again when it has), the page stands in its columns.
+      const early = structuredClone(file.elements);
+      bind(early, { screen: SCREEN, state: null, ui: freshRunUi(), file, view, sibling: () => null });
+      expect(early, moment).toEqual(bare(file, view));
       expect(landIn(elements), moment).toBe(land);
     }
   });

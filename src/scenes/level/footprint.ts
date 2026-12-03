@@ -37,9 +37,15 @@ export function printedOf(h: Hazard): HazardMark | null {
  * A missile: a live hazard spent by its first hit whose shape is a capsule, the place it was and the place it
  * is (types.ts, Hazard.once, Hazard.prev). One that carries a printed footprint is ground and no missile (the
  * lead's ruling above), but for the kinds of GROUND_AND_SHOT.
+ * One of the kind `none` is no missile either: it is a body's own blow (a regular's Hook, Cut-in, Shield
+ * Shove, Shell Snap, Back Kick; game-plan/ENEMIES-behaviours.md l.40, l.81, l.84), which the body's wind-up
+ * and strike picture show, and nothing of it is listed at all. A missile in flight carries no mark. So
+ * ruled by the lead on Dec 3, 2026, 12:10 PM MT: "a hazard of mark kind none is listed as nothing at all, a
+ * missile neither".
  */
 export function isShot(h: Hazard): boolean {
   if (h.phase !== 'live' || !h.once || h.shape.kind !== 'capsule') return false;
+  if (h.mark !== undefined && h.mark.kind === 'none') return false;
   const m = printedOf(h);
   return m === null || GROUND_AND_SHOT.includes(m.kind);
 }

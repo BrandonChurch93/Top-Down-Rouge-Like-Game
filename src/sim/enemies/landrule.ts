@@ -1,8 +1,8 @@
 // The land rules (ENEMIES-behaviours.md l.502 to l.535): "authored variants, not new enemy classes". What
-// the rules share (the caps of l.522 to l.533, the shared placement of l.519) and the rules built so far:
-//  - Briar Snags, LA2 (l.537 to l.544): a root patch that slows and hurts nothing, left once by a completed
+// the rules share (the caps of l.521 to l.533, the shared placement of l.519) and the rules built so far:
+//  - Briar Snags, LA2 (l.537 to l.546): a root patch that slows and hurts nothing, left once by a completed
 //    Hook of a Briar Thrall, at the end of a Thorn Archer's bolt, and by a Bramble Pod's Shell Snap.
-//  - Cinder Fall, LA6 (l.581 to l.588): a warned Graze pulse at the feet of a Hellhound, an Obsidian Knight
+//  - Cinder Fall, LA6 (l.581 to l.590): a warned Graze pulse at the feet of a Hellhound, an Obsidian Knight
 //    or an Iron Juggernaut that the rider or an ally's blast killed.
 //  - Lingering Bile, LA3 (l.548 to l.557): a warned pool that grazes once, left where a Marsh Leech's
 //    Cut-in landed and at the centre of a Bloat Corpse's live blast; the Venom Toad's pool (skirmisher.ts,
@@ -51,7 +51,7 @@ export const BILE_CLAIM = 'landrule.bile.claim';
 export const BILE_CARRIERS: readonly string[] = ['Marsh Leech', 'Bloat Corpse'];
 
 /**
- * The card that names the measures every land rule shares. PICK (ENEMIES-behaviours.md l.524, "Levels 1 to 3
+ * The card that names the measures every land rule shares. PICK (ENEMIES-behaviours.md l.523, "Levels 1 to 3
  * use a cap of one across the land ... `LandRule.SiteRest` 1.50 s"; ENEMIES-elites.md l.26, LR52, "the exact
  * ... caps ... of the carrier card"): the data names the cap of the first levels, the level the later cap
  * holds from, the site's rest and the snag's width on no card of the behaviours and in no setting; it names
@@ -62,8 +62,8 @@ export const BILE_CARRIERS: readonly string[] = ['Marsh Leech', 'Bloat Corpse'];
 const SHARED = 'Triple Briar Lunge, Alpha Dire Wolf';
 
 /**
- * The most instances of a land rule at once on the level being ridden (l.524: "Levels 1 to 3 use a cap of
- * one across the land, including pending reservations and visible instances"; the table of l.526: the
+ * The most instances of a land rule at once on the level being ridden (l.523: "Levels 1 to 3 use a cap of
+ * one across the land, including pending reservations and visible instances"; the table of l.525: the
  * rule's own setting from level 4 on).
  */
 export function ruleCap(state: State, ctx: Ctx, setting: SettingName): number {
@@ -75,8 +75,8 @@ const stands = (h: Hazard, rule: string): boolean => h.own['rule'] === rule && h
 
 /**
  * The instances of a rule in play: "Count previews and live snags" (l.539). The hazards of one cast are one
- * instance for as long as any of them stands (l.523, "For casts that create several marks, the cap counts
- * the cast"; l.572, "Count all three previewed or live rays together"): each carries the cast's number.
+ * instance for as long as any of them stands (l.523, "A cast with multiple rays or a file with several bodies
+ * counts as one instance"; l.572, "Count all three previewed or live rays together"): each carries the cast's number.
  */
 export function ruleInPlay(state: State, rule: string): number {
   const casts = new Set<number>();
@@ -115,7 +115,7 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
 }
 
 /**
- * True when a disk may host a new effect of a rule (Shared placement, l.519; l.524):
+ * True when a disk may host a new effect of a rule (Shared placement, l.519; l.523):
  *  - "Newly placed rule effects may not overlap another pending or live rule footprint": no effect of any
  *    rule that stands meets it (a claim that waits for its place, `own.claim`, has no footprint yet);
  *  - "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host
@@ -171,11 +171,11 @@ export function carries(ctx: Ctx, e: Enemy, names: readonly string[]): boolean {
   return names.includes(rosterBody(ctx.data, e.body).name);
 }
 
-/** True for a body that leaves snags (l.544). */
+/** True for a body that leaves snags (l.539). */
 export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNAG_CARRIERS);
 
 /**
- * The rest of a rule's site (l.524: "use `LandRule.SiteRest` 1.50 s from the end of the live phase before
+ * The rest of a rule's site (l.523: "use `LandRule.SiteRest` 1.50 s from the end of the live phase before
  * the same footprint may host another instance"): a mark of no size that shows nothing, hurts nothing and
  * carries the footprint (the module has no bag of its own in the state), from now until the rest's end
  * after `endAt`. `of`: the number of the effect it rests for, so that a rule whose effect never went live
@@ -233,7 +233,7 @@ export function snagRadius(): number {
   return across / 2;
 }
 
-/** The snag's times in seconds: its tell (l.540), its live time (l.542) and the rest of its site (l.524). */
+/** The snag's times in seconds: its tell (l.540), its live time (l.542) and the rest of its site (l.523). */
 export function snagTimes(): { tell: number; live: number; rest: number } {
   return { tell: enemyCardNumber(SNAGS, 'Tell', 'time_s'), live: enemyCardNumber(SNAGS, 'Strike', 'time_s'), rest: eliteAttackNumber(SHARED, 'snagSiteRest_s') };
 }
@@ -272,8 +272,8 @@ export function noteSnagShot(ctx: Ctx, e: Enemy, shot: Hazard): void {
 /**
  * The noted shots that ended on this tick (on the rider, at their reach, or with their group), before the
  * spent leave the list: each leaves its snag where its tip was. A shot that went with its shooter was
- * cancelled, not ended, and leaves none (l.539, "no trap from ... a cancelled strike"; l.544, "killed before
- * release": the skirmisher's own PICK spends a shot in flight with its shooter).
+ * cancelled, not ended, and leaves none (l.539, "no trap from ... a cancelled strike": the skirmisher's own PICK spends a
+ * shot in flight with its shooter).
  */
 export function snagsWhereShotsEnd(state: State, ctx: Ctx, host: Host): void {
   for (const h of [...state.hazards]) {
@@ -293,7 +293,7 @@ export function cinderMeasures(): { radius: number; tell: number; strike: number
 }
 
 /**
- * Cinder Fall (l.583 to l.588): "On an actual lethal hit to Hellhound, Obsidian Knight or Iron Juggernaut,
+ * Cinder Fall (l.583 to l.590): "On an actual lethal hit to Hellhound, Obsidian Knight or Iron Juggernaut,
  * once per corpse at its final feet": the module calls it from its kill alone ("Clear, despawn and
  * called-helper removal never trigger it"), after the body let its own hazards go. A Landing ring in its
  * tell, then "One ... Graze pulse inside the exact disk"; "no damaging fire pool"; the recovery is the
@@ -333,7 +333,7 @@ const claimOf = (state: State, e: Enemy): Hazard | undefined => state.hazards.fi
  * A Marsh Leech or a Bloat Corpse claims its deposit as its own attack starts (l.550: "Commit at most one
  * deposit per parent sequence under `LandRule.LingeringBileCap` ... others claim on starting their authored
  * parent attack"): one a sequence (a second cut of a pair claims no other), and none with the cap full
- * ("without the place, use the plain parent effect"). The cap counts it from this tick (l.524, "including
+ * ("without the place, use the plain parent effect"). The cap counts it from this tick (l.523, "including
  * pending reservations").
  * The claim is a neutral hazard of no size that never goes live, as the Toad's reservation is (skirmisher.ts,
  * reservePool: the contract holds no reservation apart from a hazard): nothing is drawn and nothing hurts.

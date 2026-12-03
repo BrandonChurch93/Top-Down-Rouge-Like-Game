@@ -561,7 +561,7 @@ function freePlace(e: Enemy): void {
  * count while announced, not while their links sit on screen"); through the strike of a card that hurts;
  * while a hand says the card keeps it (Hand.keeps) or a second cut of the module's own pair may follow the
  * recovery; and while a hazard of the body that can hurt is in its tell or live (a shot in flight; a pool,
- * l.268: "Reserve the original Skirmisher and warning place through the last live damage if there is a
+ * l.269: "Reserve the original Skirmisher and warning place through the last live damage if there is a
  * pool"; a mark that hurts nothing holds none). The strike is named beside the hazards so that a tick of a
  * strike on which no mark of it lies keeps the place as well.
  * PICK (ENEMIES-behaviours.md l.38 says nothing of a place whose body is gone while its shot still flies or
@@ -928,10 +928,13 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   ai.oy = y;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.
   const liveAt = phase === 'tell' ? ai.until : state.clock.tick;
+  const shape = cardShape(card, x, y, dx, dy);
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
-    shape: cardShape(card, x, y, dx, dy),
+    shape,
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
+    // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
+    ...(card.mark ? {} : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
 }
@@ -1038,7 +1041,7 @@ function standStill(state: State, e: Enemy): void {
   const tick = state.clock.tick;
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
-  // A land rule's step that the hold caught stands with the body (Fae Glamour, l.595, "Freeze pauses a
+  // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
   // regular or elite's step at its current pose and progress"): its place is kept through the hold.
   if (ai.ruleStep === tick - 1) ai.ruleStep = tick;
   const h = hazardOf(state, ai);
@@ -1106,7 +1109,7 @@ function snagAtTip(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
 }
 
 /**
- * The last completed movement of one of the module's own cards is over (LandRule.ended; l.544, l.568: "Only
+ * The last completed movement of one of the module's own cards is over (LandRule.ended; l.546, l.568: "Only
  * the last completed movement of a pair"): a cone's end is its fan's tip, from where the cut was locked
  * along its bearing to its reach (Briar Snags' own anchor, and the land rules' of the list); a lane's is
  * the stopped feet. `blocked`: a solid or a root stopped the rush short.
@@ -1145,7 +1148,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.st = 'recover';
     ai.until = tick + ctx.ticks(card.recoveryS);
     ai.hz = -1;
-    // Briar Snags (l.539, "Once per completed Hook ... Anchor at Hook fan tip"; l.544, "in a linked pair
+    // Briar Snags (l.539, "Once per completed Hook ... Anchor at Hook fan tip"; l.546, "in a linked pair
     // only the last completed cut can leave a snag"): a single cut, or the second of a pair.
     if (!card.pair || ai.cut === 1) cardEnded(state, ctx, e, card, false);
   } else if (ai.st === 'recover' && tick >= ai.until) {
@@ -1158,7 +1161,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
     } else {
-      // The first cut of a pair whose second does not follow was its last completed cut (l.544).
+      // The first cut of a pair whose second does not follow was its last completed cut (l.546).
       if (card.pair && ai.cut === 0) cardEnded(state, ctx, e, card, short);
       ai.st = 'move';
       ai.cut = 0;
@@ -1201,7 +1204,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         // body's centre is, since both go the lane's length in the strike's time; as the Charger's.
         const front = Math.min(along(e, ai), card.reachL);
         const rear = Math.max(Math.min(front - card.depthL, was), 0);
-        if (h && h.phase !== 'spent' && front > rear) h.shape = laneShape(ai, rear, front, card.widthL);
+        if (h && h.phase !== 'spent' && front > rear) {
+          h.shape = laneShape(ai, rear, front, card.widthL);
+          if (h.mark?.kind === 'none') h.mark.shape = h.shape;
+        }
       }
     }
     e.contact = false;
@@ -1217,7 +1223,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   }
 
   // A land rule's step carries the body (LandRule.step; Fae Glamour, l.594): no card, no pursuit; "the real
-  // carrier stays hittable, but causes no body touch" (l.595); the place it holds stays its own.
+  // carrier stays hittable, but causes no body touch" (l.597); the place it holds stays its own.
   if (rulesStep(state, ctx, host, e)) {
     e.contact = false;
     ai.ruleStep = tick;
@@ -1232,7 +1238,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
-      // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.593, "test
+      // A land rule's start, before the body's own feet are tested (LandRule.start; Fae Glamour, l.595, "test
       // the fully formed copy's position first, rather than requiring the original feet to be in range").
       if (anyRuleStarts() && rulesStart(state, ctx, host, e, () => {
         const from = aim(state, e, next, false, solids);
@@ -1460,7 +1466,7 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   e.hp = 0;
   if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
   leave(state, ctx, e);
-  // Cinder Fall (l.588): "Death from an ally blast may start one only if it is a real gameplay death".
+  // Cinder Fall (l.590): "Death from an ally blast may start one only if it is a real gameplay death".
   if (died) {
     cinderFall(state, ctx, hostOf(state, ctx), e);
     rulesDied(state, ctx, hostOf(state, ctx), e);

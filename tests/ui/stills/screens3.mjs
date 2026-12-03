@@ -5,6 +5,9 @@
 // the file as carried, the lists' own sample) and drawn to out/work/stills/screens-3/<screen>/<moment>_<window>.png.
 // The build is made first if it is not there. Nothing is typed of the game: the windows are the config's, the
 // moments are the files of src/ui/layouts/<screen>/.
+//   STILL_MOMENT=<part of a moment's name>   only the moments whose name holds it
+//   STILL_WHEEL=<share of the height>:<pixels>   the wheel is turned that far over the point at half the window's
+//     width and that share of its height (a pane's or a list's later part) before the still; its name ends `_wheel`.
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { at, config } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
@@ -15,6 +18,8 @@ const asked = process.argv.slice(2);
 const screens = asked.length > 0 ? asked : SCREENS;
 const windows = windowsOf(config());
 const OUT = 'out/work/stills/screens-3';
+const only = process.env.STILL_MOMENT ?? '';
+const wheel = process.env.STILL_WHEEL === undefined ? null : process.env.STILL_WHEEL.split(':').map(Number);
 
 // Resolves when the page has had no file in flight for a few looks in a row (a look is one frame of the page).
 async function quiet(page, flying, looks = 30) {
@@ -44,16 +49,21 @@ try {
       const tail = size === '' ? '' : `_${size}`;
       for (const screen of screens) {
         const end = `_${family}${tail}.json`;
-        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))];
-        if (moments.length === 0 && size === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
+        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))].filter((m) => m.includes(only));
+        if (moments.length === 0 && size === '' && only === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
           await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
           // The kit's pictures and the face are asked for when the first screen is painted: draw it once, then wait until the page has no file in flight.
           if (!settled) { await p.page.evaluate(() => window.showcase.renderGame()); await quiet(p.page, flying); settled = true; }
+          if (wheel !== null) {
+            await p.page.mouse.move(width / 2, height * wheel[0]);
+            await p.page.mouse.wheel(0, wheel[1]);
+            await p.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done())));
+          }
           await p.page.evaluate(() => window.showcase.renderGame());
           const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
           mkdirSync(at(`${OUT}/${screen}`), { recursive: true });
-          writeFileSync(at(`${OUT}/${screen}/${moment}_${name}${tail}.png`), bytes);
+          writeFileSync(at(`${OUT}/${screen}/${moment}_${name}${tail}${wheel === null ? '' : '_wheel'}.png`), bytes);
           made += 1;
         }
       }

@@ -484,8 +484,36 @@ export const ENTRY_MARK_LOOK: string = WARNING_ENTRY;
  */
 export const WARNING_SOLID = 'solid';
 
-/** Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark. */
-export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY, WARNING_SOLID];
+/**
+ * The look of the mark of a hazard that has an effect and is no solid (the lead's ruling of Dec 3, 2026,
+ * 11:34 AM MT, on a fault seen on main's built page: the Sapper's Dead Fuse and the Captain's Shield-Wall
+ * Rally, both effect none, were painted as crimson danger circles, because they wore their shape's look, the
+ * look of an event's warning, which is an approved danger family): "No hazard with an effect is listed under
+ * a danger look (the contract's own word, src/sim/contract/types.ts l.776 to l.778): effect none goes under a
+ * look `neutral` on `warning`, its geometry in `shape`, as `solid` has; an event's warning (no effect, raw 0)
+ * keeps its shape's look; a slow hazard gets a look of its own when its first maker writes one, never a
+ * danger look." The item says its geometry in `shape`, with the fields of that geometry as a hazard's item
+ * has them.
+ * PICK (the ruling above names no look for a slow hazard before its maker writes one, and forbids a danger
+ * look): until then a slow hazard is listed under `neutral` too. To undo: isPlainNeutral below.
+ * A NEED of the contract (kit/REQUESTS.md R71, the lead's): the plan gives some of these marks a look of
+ * their own ("a neutral broken spark at the death point", game-plan/ENEMIES-behaviours.md l.302; the
+ * bone-gold aura, game-plan/ENEMIES-elites.md l.568); a hazard does not name its mark, and the scene reads
+ * neither the attack's name nor the bag for it, so `neutral` is one look for all of them.
+ */
+export const WARNING_NEUTRAL = 'neutral';
+
+/**
+ * Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark, the
+ * mark of every other hazard with an effect.
+ */
+export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY, WARNING_SOLID, WARNING_NEUTRAL];
+
+/**
+ * The looks of the row `warning` that a painter paints in a danger family: an event's warning, by its shape
+ * (the approved event marks). No hazard with an effect is listed under one of them (WARNING_NEUTRAL).
+ */
+export const WARNING_DANGER_LOOKS: readonly string[] = HAZARD_SHAPES;
 
 /**
  * The word of a hazard's effect that makes it solid for a time and hurts nobody. The contract of this
@@ -505,6 +533,14 @@ export const EFFECT_SOLID = 'solid';
  */
 export function isNeutralHazard(h: Hazard): boolean {
   return h.raw === 0 || h.effect !== undefined;
+}
+
+/**
+ * True for a hazard with an effect that has no look of its own: every effect but solid (WARNING_NEUTRAL; a
+ * slow hazard with them, a PICK said there). Such a hazard is listed under the look `neutral`.
+ */
+export function isPlainNeutral(h: Hazard): boolean {
+  return h.effect !== undefined && !isSolidHazard(h);
 }
 
 /** True for a hazard whose effect is solid (EFFECT_SOLID). */
@@ -676,9 +712,12 @@ export function eliteComingFromL(): number {
  * The model lists them under the bodies; every other shape over them (kit/REQUESTS.md R60; the lead's
  * ruling of Dec 3, 2026, 9:02 AM MT: "a shape that lies on the ground (looks mutation_fire and censer) is
  * listed UNDER the bodies"). Each is the id the rules give the shape (WeaponShape.weapon): a weapon's id of
- * the data, a mutation line's id (tests/scenes/level/weapon-shapes.test.ts holds both to the rules' own).
+ * the data, a mutation line's id (tests/scenes/level/weapon-shapes.test.ts holds each to the rules' own).
+ * The holy line's two bars lie on the ground beside the knight and are listed with them (the lead's request
+ * of Dec 3, 2026, 11:02 AM MT, the effects' painter's ask: "mutation_holy listed with R60's ground looks,
+ * under the bodies and the knight ... its upper wing lies on his body").
  */
-export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer'];
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy'];
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
@@ -706,6 +745,17 @@ export function traceLooks(): string[] {
 /** True for a weapon's shape that lies on the ground (GROUND_SHAPE_LOOKS). */
 export function isGroundShape(look: string): boolean {
   return GROUND_SHAPE_LOOKS.includes(look);
+}
+
+/**
+ * The most opacity the ground looks are drawn at, all of them together (kit/REQUESTS.md R70, the lead's
+ * pick of one cap; game-plan/BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`: ground effects "never
+ * draw above this opacity anywhere, so a ground danger mark under them reads"). A share above 0, 1 at most.
+ */
+export function groundAlphaMax(): number {
+  const most = settingNumber('weapon_ground_alpha_max');
+  if (!(most > 0) || most > 1) throw new Error(`The most opacity of a ground effect is a share above 0 and 1 at most, got ${most}`);
+  return most;
 }
 
 // ---------------------------------------------------------------------------------------------------

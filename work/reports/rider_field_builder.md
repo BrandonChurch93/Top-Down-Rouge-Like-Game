@@ -2,6 +2,25 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 12:06 PM MT: B REAR HOOF b28eab51, the pair of DV24 f1ed3a93, for t33 (addendum 013, rule 1); the whole run on the scratch merge; L1's statement of the way out
+
+It stands on B SOLID 2 ae69026c (main 34a176cf, CONTRACT 3B 3619d19e). The lead's mail of 11:34 AM MT; the data's mails of 11:36 and 11:41 AM MT.
+
+- `src/sim/rider/index.ts` (l.1061): the rear hoof point reads `ctx.data.number('rider_rear_hoof_back_L')` where it read rider_body_radius_L. Nothing else that reads rider_body_radius_L changes. The PICK there is gone (rider/index.ts: 36 lines with the word to 35).
+- `tests/sim/rider/contract3.test.ts`: the three tests of the point read the new name; three tests more: the same ride up to a wall with one name doubled in the data of the fixture: rider_rear_hoof_back_L doubled moves the point and not where the wall holds him; rider_body_radius_L doubled moves where the wall holds him and not the point. No number typed.
+
+MEASURED:
+- On b28eab51 alone: red, as the pair must be: `npx tsc --noEmit` 3 errors (2 mine: the name is no SettingName before DV24, index.ts l.1061 and contract3.test.ts l.17; 1 the scene's of 3B); the focused set (rider, field, contract/hazard-effect, engine-math, no-clock): 41 files, 26 failed, 15 passed; 334 failed, 412 passed (every test that steps the rider throws "setting rider_rear_hoof_back_L is not a number in src/data/settings.json").
+- On a never-pushed merge with DV24 (ae69026c + f1ed3a93 + this commit's two files): the focused set and tests/data/addenda-settings.test.ts: 42 files, 789 passed, 0 failed. Red control: the old name read again: 2 of the 3 new tests red.
+- On the never-pushed merge b28eab51 + f1ed3a93 + the scene's 4b f484d3a5 (local 00443dcb): `npx tsc --noEmit` exit 0; `nice -n 15 npm test`, one run alone, 11:48 to 12:05 PM MT: exit 1; 605 files, 602 passed, 3 failed; 9,221 passed, 5 failed, 47 skipped, 15 todo; 999 s. `npm run build` exit 0. The five reds, none in my folders:
+  - tests/world/marks/marks.test.ts, three ("a look nobody knows ...", "the row ring riderHit ...", "the row warning ..."), and tests/world/sheets/door.test.ts, one ("gives every flag a bit of its own ..."): STATED by the scene agent through the lead (11:15 AM MT): red on any tree with the scene's 4b until WORLD 8 stands.
+  - tests/sim/enemies/elites/obsidian-scarab-guard.test.ts, one ("Obsidian Lance-Charge: a lane, then the body travels it"): STATED by the data agent (11:41 AM MT): DV23's, red until ELITES 12 b7f92c05 is in the tree.
+- VOID, my error: the whole run of 11:16 AM MT on ae69026c + f484d3a5. The shell said it had stopped my first start and it had not; my second start ran beside it, and the two timed each other out and shared one pack folder (12 and 13 files red). Not counted. Since then: one start, and a look at the processes before it.
+
+L1's statement of way-out.ts (the lead's mail of 11:34; my answer of 11:39; the lead's pick of 11:45): where no damage shape is laid, live or warned, wayOut answers 'where he is' (way-out.ts l.555 to l.556), a solid to be or not: as I mean it, on ENEMIES-behaviours.md l.39 ("Check existing and new damage shapes ... through the latest scheduled hit"). It is not l.564's route where nothing hurts. A reader of its own for that: offered, not ordered ("not now").
+
+NOT DONE: the keg on the standard as a test in the repo (owed on T32's main). No ride with L1's ridge laid as 'solid' and raised.
+
 ## Dec 3, 2026, 11:15 AM MT: B SOLID 2 2f70686f, for t33, on CONTRACT 3B 3619d19e (the casts gone; FieldModule.freePlaceAlong wired; the cost with solids to be)
 
 What it stands on: main 34a176cf (T31 LANDED 2b954df4 and the kit landing's merge) by the merge f8bbb218 (11:05 AM MT; no file of my folders in it); CONTRACT 3B 3619d19e (A's mail of 11:12 AM MT, agent/integration) by the merge 9722f2b3. Both merges end with the trailer; no rebase, no force. The rev holds all of the held B SOLID TO BE (4db8f15c, 77e90d65), 3c345854, 4ed1e80f and this.

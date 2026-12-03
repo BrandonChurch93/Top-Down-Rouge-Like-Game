@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -540,11 +540,13 @@ function warning(it: DrawItem, s: PartSink): void {
   const c = COLOUR.warning;
   const r = it.size;
   const line = Math.max(r * RATIO.warningEdge, lineFloorL(s));
-  if (it.look === WARNING_SOLID) {
+  if (it.look === WARNING_SOLID || it.look === WARNING_NEUTRAL) {
     // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID; game-plan/ENEMIES-behaviours.md
     // l.562, "neutral broken tan bracket"): the edge of its shape in pieces, pale, and no more. None of
     // danger's shapes (LEAD-RULINGS.md l.377, LR290): no fill, no line that closes, nothing that grows.
-    if (!shapeEdge(it, s, line, c, ALPHA.warningEdge, true)) throw new Error(`The scene has no row for a solid's mark of the shape "${String(it.shape)}" (warning ${it.id})`);
+    // The mark of every other hazard with an effect (kinds.ts, WARNING_NEUTRAL) is drawn the same by this
+    // stand-in: the two are told apart by the marks' painter, by the look's word.
+    if (!shapeEdge(it, s, line, c, ALPHA.warningEdge, true)) throw new Error(`The scene has no row for the mark "${it.look}" of the shape "${String(it.shape)}" (warning ${it.id})`);
     return;
   }
   // An entry mark of a boss's call (kinds.ts, WARNING_ENTRY) is drawn as a circle's warning is.
