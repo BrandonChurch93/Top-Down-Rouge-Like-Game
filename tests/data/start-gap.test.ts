@@ -30,3 +30,18 @@ describe('status_icon_L', () => {
     expect((views.prose as unknown as Record<string, { unit: string }>)['status_icon_L']!.unit).toBe('L');
   });
 });
+
+// `CaptainBraceKnockback`, the plan's own name for the push cap on the regulars the Ironclad Captain links (the
+// elites' ask of Dec 3, 2026, by the manager's BUILD-26 point 4): on the Strike of his card, the line that also
+// names CaptainRallyTargets' neighbours.
+describe('CaptainBraceKnockback', () => {
+  it('is the plan\'s own name and number on its line of the elites', () => {
+    const p = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number; words: string }> } }).prose.values;
+    const cap = p['CaptainBraceKnockback']!;
+    expect(cap.file).toBe(p['CaptainRallyTargets']!.file);
+    expect(cap.words.startsWith('`CaptainBraceKnockback` (')).toBe(true);
+    expect(cap.words).toContain(`${proseNumber('CaptainBraceKnockback').toFixed(2)}x push cap`);
+    expect(proseNumber('CaptainBraceKnockback')).toBeGreaterThan(0);
+    expect(proseNumber('CaptainBraceKnockback')).toBeLessThanOrEqual(1);
+  });
+});

@@ -13967,6 +13967,12 @@
     "how": "each value by the plan's own words around it; its plan file and line stand under values",
     "line": 1,
     "values": {
+      "CaptainBraceKnockback": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the plan's words \"`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked\" (pipeline/views.where.tsv line 115)",
+        "line": 45,
+        "words": "`CaptainBraceKnockback` (0.50x push cap on linked regulars while linked"
+      },
       "CaptainRallyTargets": {
         "file": "game-plan/ENEMIES-elites.md",
         "how": "the plan's words \"Selects up to `CaptainRallyTargets` <n> nearest walking regulars\" (pipeline/views.where.tsv line 17)",

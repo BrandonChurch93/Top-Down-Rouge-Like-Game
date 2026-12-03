@@ -6243,6 +6243,12 @@
     ]
   },
   "prose": {
+    "CaptainBraceKnockback": {
+      "raw": "`CaptainBraceKnockback` (0.50x push cap on linked regulars while linked",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
     "CaptainRallyTargets": {
       "raw": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars",
       "readFromProse": true,

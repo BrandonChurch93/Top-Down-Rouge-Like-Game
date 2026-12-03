@@ -112,3 +112,4 @@ cone_front_from, cone_front_run, cone_front_of	GAME-PLAN-settings.md	its radius 
 disk_front_from, disk_front_run, disk_front_of	GAME-PLAN-settings.md	its radius is (<n> + <n> x progress) / <n> of the painted radius	
 StartGap	ENEMIES-behaviours.md	`StartGap` is <n> s between starts of different enemies in the same behaviour	
 status_icon_L	BALANCE-feel.md	| Overhead enemy status icon | <n> L (min	
+CaptainBraceKnockback	ENEMIES-elites.md	`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked	

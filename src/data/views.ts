@@ -11,6 +11,7 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[]; overridden?: boolean }
 export type ProseValueName =
+  | "CaptainBraceKnockback"
   | "CaptainRallyTargets"
   | "GuardMultiplier"
   | "HitFlash_lasts_s"
