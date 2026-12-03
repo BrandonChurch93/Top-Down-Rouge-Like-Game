@@ -717,6 +717,29 @@ describe('the painter of the knight on the Destrier', () => {
     expect(whites(paint({ flags: FLAG.flash }, 300, every, death)).length).toBe(5);
   });
 
+  it('lays no white shape of a hit where no hit can be told by the world\'s ticks: under the revive prompt (the world stands, the bit of the hit that felled him stands with it) and through the safety of a rise (no hit lands in it; the bit is that hit\'s, left over)', () => {
+    const named = (FLAG as { hitTint?: number }).hitTint;
+    const white = (laid: Laid[]): Laid[] => laid.filter((l) => part(l.frame).startsWith('flash-') && l.tint === 0xffffff && !l.add);
+    for (const bit of named === undefined ? [FLAG.flash] : [FLAG.flash, named]) {
+      // under the prompt: no health, the run not ended; the same picture with the bit as without it
+      for (const now of [300, 301, 330]) {
+        expect(white(paint({ flags: FLAG.down | bit, hitAt: 300 }, now))).toEqual([]);
+        expect(paint({ flags: FLAG.down | bit, hitAt: 300 }, now)).toEqual(paint({ flags: FLAG.down, hitAt: 300 }, now));
+      }
+      // through the rise's safety, from its first tick to its last; the aura stands
+      for (const now of [300, 301, 302, 300 + life / 2, 300 + life - 1]) {
+        const laid = paint(risen({ flags: bit }), now);
+        expect(white(laid)).toEqual([]);
+        expect(laid).toEqual(paint(risen(), now));
+        expect(laid.some((l) => l.add)).toBe(true);
+      }
+      // the safety over: a hit's white shape is laid again
+      expect(white(paint(risen({ flags: bit }), 300 + life)).length).toBe(5);
+    }
+    // a living rider outside a rise: as before
+    expect(white(paint({ flags: FLAG.flash }, 300)).length).toBe(5);
+  });
+
   it('draws the rider at no health still and faint', () => {
     const a = paint({ flags: FLAG.down }, 10), b = paint({ flags: FLAG.down }, 400);
     expect(a).toEqual(b);

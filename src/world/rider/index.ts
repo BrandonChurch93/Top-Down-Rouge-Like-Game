@@ -467,7 +467,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
     // `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96) and not a tick more; where the sink says no such ticks,
     // not at all. PICK (BUILD-31 3 (c) and the lead's ruling of `sinceEnd` name no flash in the fall).
-    const said = pose.fall && !(sinceEnd !== undefined && sinceEnd < p.flashTicks) ? 0 : flashShare(item.flags);
+    const spent = pose.fall !== null && !(sinceEnd !== undefined && sinceEnd < p.flashTicks);
+    // The same bit where no hit can be told by the world's ticks (seen on a rise by the rules, the scene's rev
+    // 05e31912). Under the revive prompt the world stands too, and he was a pale white ghost for as long as
+    // the prompt stood; no clock of the sink runs there, so no white shape is laid on a rider at no health.
+    // Through the safety of a rise no hit lands (src/sim/contract/types.ts l.294; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
+    // left over for the ticks it had not run: he rose as a flat white figure. PICK (no line of the plan names
+    // a flash under the prompt or on a rise): none is laid while the prompt stands or the aura does.
+    const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null) || pose.aura > 0;
+    const said = spent || noHit ? 0 : flashShare(item.flags);
     const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
     const w = pose.width;
     const side = w < 0 ? -1 : 1;

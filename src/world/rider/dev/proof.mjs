@@ -217,11 +217,11 @@ try {
       fact.rise = await page.evaluate(() => window.riderLevel.answer(true));
       if (!fact.rise.revived) throw new Error(`the answer raised no rise: ${JSON.stringify(fact.rise)}`);
       const life = fact.rise.safetyUntil - fact.rise.tick;
+      // the world's ticks after the tick the rise was answered on; the last two are the safety's last tick and the tick it ends
       fact.riseTicks = [0, 2, 6, Math.floor(life / 4), Math.floor(life / 2), Math.floor(life * 3 / 4), Math.floor(life * 5 / 6), life - 1, life];
-      past = 0;
       for (const t of fact.riseTicks) {
-        fact.riseStood = await page.evaluate((n) => window.riderLevel.on(n), t - past);
-        past = t;
+        fact.riseStood = await page.evaluate(([to, n]) => window.riderLevel.toTick(to, n), [fact.rise.tick + t, Number(a.limit ?? 8000)]);
+        if (fact.riseStood.tick !== fact.rise.tick + t) throw new Error(`the world did not reach tick ${fact.rise.tick + t}: ${JSON.stringify(fact.riseStood)}`);
         fact.riseRider = await shoot(`rise-${String(t).padStart(5, '0')}`);
       }
       if (fact.fallAges.length) {

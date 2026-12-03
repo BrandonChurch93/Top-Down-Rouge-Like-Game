@@ -227,11 +227,15 @@ const riderLevel = {
     scene.tick(sim.state, report.events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
   },
-  /** One step of my own ride (the replay's inputs as they stand, the stick as it was let go), the scene ticked. */
-  on(n: number): { step: number; tick: number; end: string | null } {
+  /**
+   * My own ride on (the replay's inputs as they stand, the stick as it was let go) until the world's tick is
+   * `tick`, `limit` steps at most: a step under an overlay (a hand of cards) is no tick of the world.
+   */
+  toTick(tick: number, limit: number): { step: number; tick: number; end: string | null; overlay: string | null } {
     const sim = need();
-    riderLevel.stepTo(played + n);
-    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended') };
+    const stopAt = Math.min(played + limit, steps);
+    while (sim.state.clock.tick < tick && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
   },
   /** Who gave the value of ?flashing= to the picture: the scene's own setFlashing, or the page's hand. */
   flashingBy(): string { return flashingBy; },
