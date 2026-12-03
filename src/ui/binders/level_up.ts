@@ -5,6 +5,7 @@ import type { HandCard } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
+import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
 import { bodyLines, partnerLine } from '../card-lines';
 import type { Line } from '../card-lines';
@@ -62,7 +63,7 @@ const HAIR = 1 / 100;
  * their lowest line and their lower edge and between a body's end and the foot rule under it, the step from one
  * foot picture to the next, and the width of a tag by its words.
  */
-interface CardForm { statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number> }
+interface CardForm { statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number>; /** The size a line's words are drawn at in this file (the Text size), for the room they take. */ drawn(el: LayoutElement, size: number): number }
 
 /** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
 function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
@@ -71,7 +72,7 @@ function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
   return body !== undefined && rule !== undefined && rule[X] + rule[WIDTH] > body[X] && rule[X] <= body[X] + body[WIDTH];
 }
 
-function formOf(cards: LayoutElement[]): CardForm {
+function formOf(cards: LayoutElement[], file: BindContext['file']): CardForm {
   const parts = cards.flatMap((el) => kids(el));
   let pad = Infinity;
   let ruleGap = Infinity;
@@ -95,6 +96,7 @@ function formOf(cards: LayoutElement[]): CardForm {
   return {
     statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
     pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths,
+    drawn: (el, size) => sizeAt(el, file, size),
   };
 }
 
@@ -126,7 +128,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const copy = structuredClone(pattern);
       const size = (copy.size ?? 0) * share;
       const may = isDesc ? form.descLines ?? copy.lines ?? 1 : copy.lines ?? 1;
-      const takes = linesIn(wide(line, size), width, may);
+      const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
       const h = alone ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
@@ -164,7 +166,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
   const gap = form.picStep !== undefined && form.picStep > picW ? form.picStep - picW : sampleGap ?? size * GLYPH_SHARE;
   const lead = count === 0 ? 0 : count * picW + count * gap;
   const room = areaW - lead;
-  const width = wide(partner, size);
+  const width = wide(partner, form.drawn(foot, size));
   const takes = linesIn(width, room, foot.lines ?? 1);
   const wordsH = (form.footLine ?? footBox[HEIGHT]) * share * takes;
   const rowH = Math.max(wordsH, picH);
@@ -272,13 +274,13 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
   strip.children = [...kids(strip).filter((el) => !slots.includes(el)), ...made];
 }
 
-function bindHand(elements: LayoutElement[], { state }: BindContext & { state: NonNullable<BindContext['state']> }): void {
+function bindHand(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
-  const form = formOf(cards);
+  const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
@@ -292,7 +294,7 @@ function bindHand(elements: LayoutElement[], { state }: BindContext & { state: N
   bindBuildStrip(elements, state);
 }
 
-function bindBanish(elements: LayoutElement[], { state }: BindContext & { state: NonNullable<BindContext['state']> }): void {
+function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { state: NonNullable<BindContext['state']> }): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk === null) return;
@@ -301,7 +303,7 @@ function bindBanish(elements: LayoutElement[], { state }: BindContext & { state:
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card]));
+  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file));
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;

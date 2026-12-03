@@ -4,10 +4,12 @@
 // is a setting, a number computed from settings, or a row of the plan.
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
-import { levelId, viewOf } from '../../../src/sim/contract/index';
+import { levelId, solidGap, viewOf } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, field } from '../../../src/sim/field/index';
 import { BRIDGE, OPEN_FIELD, WALLED_COURTYARD, borderInside, nearestOnBorder } from '../../../src/sim/field/maps';
 import type { Walls } from '../../../src/sim/field/maps';
+import { wayClear } from '../../../src/sim/field/solids';
+import { BED_SEEDS } from '../integration/bed';
 import { planTables } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
@@ -102,20 +104,44 @@ describe('a breakable on a Walled Courtyard is laid inside the walls and off the
     }
   }
 
-  it('a place drawn inside the walls stands as it is drawn: at the start every prop lies on the rectangle grown by the margin and its radius', () => {
-    const f = on(WALLED_COURTYARD, { x: 0, y: 0 }, Math.max(...ASPECTS));
-    const hw = f.state.view.w / TWO + MARGIN + PROP_R;
-    const hh = f.state.view.h / TWO + MARGIN + PROP_R;
-    // In the widest of the plan's windows the grown rectangle lies whole inside the yard.
-    expect(hw + PROP_R).toBeLessThan(COURT_HALF);
-    expect(hh + PROP_R).toBeLessThan(COURT_HALF);
+  it('a place drawn inside the walls and free of the pillars stands as it is drawn: at the start such a prop lies on the rectangle grown by the margin and its radius; one drawn too near a pillar lies free of it, at the way\'s clear from its edge', () => {
+    // Mended on Dec 3, 2026, when the Courtyard got its eight pillars (BALANCE-feel.md l.305): until then
+    // nothing stood in the yard and every place drawn inside the walls stood as drawn. It asks what it
+    // asked of every place that is free, and of the others that they are free and no farther than need be.
     const tol = COURT_HALF * Number.EPSILON * TWO;
-    const laid = lay(f, settingNumber('courtyard_pillar_count'), (p) => {
-      const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;
-      const onY = Math.abs(Math.abs(p.pos.y) - hh) <= tol && Math.abs(p.pos.x) <= hw + tol;
-      expect(onX || onY).toBe(true);
-    });
-    expect(laid).toBeGreaterThan(0);
+    const near = COURT_HALF * Math.sqrt(Number.EPSILON);
+    let asDrawn = 0;
+    let moved = 0;
+    for (const seed of BED_SEEDS) {
+      const f = on(WALLED_COURTYARD, { x: 0, y: 0 }, Math.max(...ASPECTS), seed);
+      const hw = f.state.view.w / TWO + MARGIN + PROP_R;
+      const hh = f.state.view.h / TWO + MARGIN + PROP_R;
+      // In the widest of the plan's windows the grown rectangle lies whole inside the yard.
+      expect(hw + PROP_R).toBeLessThan(COURT_HALF);
+      expect(hh + PROP_R).toBeLessThan(COURT_HALF);
+      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO);
+      expect(pillars.length).toBe(settingNumber('courtyard_pillar_count'));
+      lay(f, settingNumber('courtyard_pillar_count'), (p) => {
+        const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;
+        const onY = Math.abs(Math.abs(p.pos.y) - hh) <= tol && Math.abs(p.pos.x) <= hw + tol;
+        // Laid free of every pillar, whichever it is.
+        expect(field.freePlace!(f.state, f.ctx, p.pos, p.radius)).toEqual(p.pos);
+        if (onX || onY) {
+          asDrawn++;
+          return;
+        }
+        // Not as drawn: a pillar moved it. It lies at the clear from that pillar's edge and no farther, and
+        // it is whole out of the rectangle shown.
+        moved++;
+        const gap = Math.min(...pillars.map((s) => solidGap(s.shape, p.pos.x, p.pos.y, p.radius)));
+        expect(Math.abs(gap - wayClear(f.ctx))).toBeLessThanOrEqual(near);
+        expect(offScreen(f, p)).toBe(true);
+      });
+    }
+    expect(asDrawn).toBeGreaterThan(0);
+    // The seeds of the bed hold both: a place that stood and a place a pillar moved. (Should a change of
+    // the data leave none moved, this line says so, and the arm above is then asked nothing.)
+    expect(moved).toBeGreaterThan(0);
   });
 
   it('a place drawn outside the walls goes to the nearest place of the same edge inside them', () => {

@@ -13,6 +13,8 @@
 //   --death 200            instead of the stills: ride to that second, then on to the first painted body that lies
 //                          dying well inside the view, and take its three keys as they play in the level, the
 //                          painter on, and the first of them with the painter off (death-<window>-<n>.png, DEATH.json)
+//   --part body-x-elite    with --death: only a death of that part (an elite's: one still a key, at the key's middle)
+//   --within 300           with --death: how many seconds past that second a death is waited for (90 where none is given)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -92,11 +94,16 @@ try {
       const from = Number(a.death);
       await page.evaluate(([sec]) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, [from]);
       // the three keys of a death: a sixth, a half and five sixths of its clip
-      const first = await page.evaluate(() => window.bodiesDev.rideToDeath(90, 1 / 6));
-      if (!first) { failed = true; console.error(`bodies still: ${name}: no painted body died well inside the view within 90 s of second ${from}`); await context.close(); continue; }
+      const within = typeof a.within === 'string' ? Number(a.within) : 90;
+      const only = typeof a.part === 'string' ? a.part : null;
+      // the keys of the death waited for: three of a regular's, the count of its own of a part named
+      const keys = only ? (await page.evaluate(() => window.bodiesDev.bodies)).find((b) => b.part === only)?.clips.deathStarts.length : 3;
+      if (!keys) { failed = true; console.error(`bodies still: "${only}" is no painted part`); await context.close(); continue; }
+      const first = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToDeath(w, 1 / (2 * n), p ?? undefined), [within, keys, only]);
+      if (!first) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} died well inside the view within ${within} s of second ${from}`); await context.close(); continue; }
       const hz = Math.round(first.tick / first.clockS);
-      const third = first.of / 3;
-      for (let k = 0; k < 3; k++) {
+      const third = first.of / keys;
+      for (let k = 0; k < keys; k++) {
         const tick = first.tick + Math.round(k * third);
         for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
           const shot = await page.evaluate(([t, h, m, id]) => { window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(m); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, laid, at: window.bodiesDev.where(id) }; }, [tick, hz, mode, first.id]);
@@ -104,7 +111,7 @@ try {
           deaths.push({ file, window: name, width, height, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
         }
       }
-      console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${[0, 1, 2].map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
+      console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${Array.from({ length: keys }, (_, k) => k).map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
@@ -134,8 +141,22 @@ try {
         hook: [...mid(hook.keys.windup, hook.tell, 0), ...mid(hook.keys.strike, hook.strike, hook.tell), ...mid(hook.keys.recovery, hook.recovery, hook.tell + hook.strike)],
         snap: [{ hook: hook.tell - 2 }, { hook: hook.tell - 1 }, { hook: hook.tell }, { hook: hook.tell + 1 }],
         walk: [0, 1, 2, 3].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 })),
+        // the death: each key at its middle; then, of an elite's last key, the rim half gone dark and the body half gone
+        // each key at its middle; an elite's last key at five moments in the order of time (its rim goes dark
+        // over the key's first half, the body goes over the second)
+        death: [...clips.deathStarts.map((s, k) => ({ death: (s + (k + 1 < clips.deathStarts.length ? clips.deathStarts[k + 1] : clips.death)) / 2 })).slice(0, elite ? -1 : undefined), ...(elite ? [0, 1 / 6, 1 / 3, 1 / 2, 3 / 4].map((q) => ({ death: clips.deathStarts.at(-1) + (clips.death - clips.deathStarts.at(-1)) * q })) : [])],
         rest: [{ idle: clips.idle / 4 }, { idle: (clips.idle * 3) / 4 }, { arrival: clips.arrival / 6 }, { arrival: clips.arrival / 2 }, { arrival: (clips.arrival * 5) / 6 }, { hit: 0 }, { hit: clips.hit * 0.75 }, { death: clips.death / 6 }, { death: clips.death / 2 }, { death: clips.death * 0.7 }],
       };
+      // an elite's head on its own layer (the crest): the first key of the walk from its first tick to its
+      // last and the second key's first tick; then the same of the tell's first key and of the strike's
+      const through = (make, from, to) => [0, 1 / 4, 1 / 2, 3 / 4, 31 / 32].map((q) => make(from + (to - from) * q)).concat([make(to)]);
+      if (elite) {
+        strips.crest = [
+          ...through((t) => ({ walk: t }), 0, clips.move / 4),
+          ...through((t) => ({ hook: t }), hook.keys.windup[0], hook.keys.windup[1]),
+          ...through((t) => ({ hook: hook.tell + t }), hook.keys.strike[0], hook.keys.strike[1]),
+        ];
+      }
       for (const [label, moments] of Object.entries(strips)) {
         // an elite's strips: 100 percent and 300 percent (the rim's own proof), a regular's 100 and 400
         for (const zoom of elite ? [1, 3] : [1, 4]) {
@@ -146,7 +167,18 @@ try {
         }
       }
     }
-    console.log(`bodies still: ${name}: strips hook, snap, walk, rest at 1x and 4x (an elite's 3x) of ${bodies.map((b) => b.part).join(', ')}`);
+    // the veteran ring (LR202) round each elite: the walk again, as a veteran
+    for (const { id, part, elite, clips } of bodies) {
+      if (!elite) continue;
+      const short = part.replace(/^body-[a-z0-9]+-/, '');
+      const moments = [0, 1].map((k) => ({ walk: (clips.move * (k + 0.5)) / 4 }));
+      for (const zoom of [1, 3]) {
+        const s = await page.evaluate(([m, px, z, g, b]) => window.bodiesDev.strip(m, px, z, g, 1, b, true), [moments, got.pxPerL, zoom, GROUND, part]);
+        const file = `${OUT}/strip-${name}-${short}-veteran-${zoom}x.${STILL_KIND}`;
+        facts.push({ file, window: name, body: id, part, elite, veteran: true, width: s.width, height: s.height, pxPerL: got.pxPerL, zoom, strip: 'veteran', moments, frames: s.frames, sha256: save(file, s.url) });
+      }
+    }
+    console.log(`bodies still: ${name}: strips hook, snap, walk, death, rest at 1x and 4x (an elite's 3x) of ${bodies.map((b) => b.part).join(', ')}`);
     if (clipS > 0 && name === 'wide') {
       const dir = `${OUT}/clip`;
       rmSync(at(dir), { recursive: true, force: true });
