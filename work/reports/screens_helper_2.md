@@ -6,7 +6,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
-### SCREEN ROAD 3 (Dec 3, 2026, 5:52 AM MT): the six carried moments bound
+### SCREEN ROAD 3 on cbeb891b (Dec 3, 2026, 5:49 AM MT): the six carried moments bound
 
 - Holds G's origin/agent/screens-carry6 c0f50cb1 (a fast-forward on aa3522af: CARRY.json, MANIFEST.json and
   72 files, all G's; I wrote none of the three) and the bindings of its six moments.
@@ -29,7 +29,11 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 - `g2/account.ts`: `Kept.pending?`; `g2/deeds.ts`: `OPENS.victory`.
 - MEASURED (focused, as the lead ordered beside trial t28; no whole npm test): `npx vitest run tests/ui`:
   67 files passed, 0 failed; 768 tests passed, 0 failed, 1 skipped. `npx tsc --noEmit -p .` printed nothing.
-  The 12 tests G named red on c0f50cb1 are green. UNKNOWN until a trial: the whole `npm test`.
+  The 12 tests G named red on c0f50cb1 are green. Also MEASURED on cbeb891b in my clone (niced): `npx
+  vitest run tests/app tests/tools tests/packs`: 36 files passed, 539 tests passed, 0 failed, 0 skipped;
+  `node tools/plan-values.mjs --check` passes; `npm run build` exit 0 (0 outside addresses); page-check
+  `bound`, 32 PASS and 0 FAIL each: main_menu (6 moments shown in each window), title (5), land_view (3).
+  UNKNOWN until a trial: the whole `npm test`.
 - PICK, new (1): `main_menu.ts` l.103, `viewOf`: the first entry of the account's `pending` is read as the
   oldest (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first"; the save names no order).
 - NOT SHOWN, for no file is composed with them (each falls to the plain moment, held by a test): a lock
