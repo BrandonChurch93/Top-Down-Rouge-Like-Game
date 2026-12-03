@@ -12,6 +12,7 @@ node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-w
 - `--model-way` adds the rows of the model's way (`RunStart.modelWay`: the rules waive a hit by a draw), under their own heading. The switch is off unless asked and stands in the replay file's start.
 - Two riders whose starts are equal (on a new save the expected rider holds no rank) ride the same runs: each is played once and counted for both, and the table's head says so.
 - `--out FILE` also writes the table to a file. The committed table is `bots/out/<level>.md`.
+- `node bots/run.mjs --record replays` plays nothing but the committed replays: it reads the lines of `replays/README.md` (the file, the level, the rider, the seed), plays each run on this tree, plays it again from its file, and writes each file and its line anew (`bots/record.ts`). It is run after every merge that moves the rules or the data, since a committed replay plays equal only on the tree it was recorded on (machine check M4). About a minute for the three replays of LA1.1.
 - Exit 1 only when a run did not reach an end without error, or a replay played again is not equal. A row that reads `not met` is no failed check.
 
 | File | What |

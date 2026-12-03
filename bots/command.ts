@@ -143,6 +143,14 @@ export interface HudStrip {
   from: string;
 }
 
+/** The window the riders start in: the wide window of config/showcase.json with its top HUD strip. */
+export function startWindow(sim: Pick<SimApi, 'viewOf'>, io: Pick<CommandIo, 'read'>, data: SimData, strip?: HudStrip) {
+  const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
+  const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
+  const share = strip ? strip.shareOf(WINDOW_NAME, wide) : hud.value;
+  return { view: sim.viewOf(wide.width / wide.height, data, share), share, hud };
+}
+
 export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = '', strip?: HudStrip): CommandResult {
   if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
   const createSim = sim.createSim;
@@ -157,13 +165,10 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
   // The window's view with its top HUD strip (work/CAMERA.md): the share of the height the app's own function
   // measures on the composed HUD, or without it the plan's share for the window's shape; through the contract's
   // viewOf, which gives hudTop = share x h.
-  const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
-  const share = strip ? strip.shareOf(WINDOW_NAME, wide) : hud.value;
-  const view = sim.viewOf(wide.width / wide.height, data, share);
+  const { view, share, hud } = startWindow(sim, io, data, strip);
   const seeds = args.seeds ?? modelSeeds.seeds;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
   const ways = args.modelWay ? [false, true] : [false];
