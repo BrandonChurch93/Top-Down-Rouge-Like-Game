@@ -15,7 +15,9 @@ What it does, and nothing else:
      reads, so that the painter knows the line's radius);
   4. the starburst is shrunk by the gold ring's share, the two glints by that share times GLINT_SHARE; each is
      set with the middle of its brightest paint on the canvas's middle;
-  5. writes pieces/gem.png, pickup.png, burst.png, heal.png, level.png and pieces/index.json.
+  5. writes pieces/gem.png, pickup.png, burst.png and pieces/index.json; since the redraw inside LR290 the two
+     rings are measured and cut no more (a closed loop is danger's alone), and two more pieces are cut from the
+     same sheet: pieces/spark.png (a gold mote) and pieces/dash.png (a short stretch of the gold ring's line).
 No colour is repainted and nothing is painted in or out.
 """
 import hashlib, json, os
@@ -139,6 +141,81 @@ def line_radius(px):
     return int(np.argmax(m))
 
 
+# R-LR290 (Dec 3 2026): two more pieces cut from the same sheet, for a heal, a level and a revive drawn inside
+# LR290 and LR328 (game-plan/LEAD-RULINGS.md l.377, l.415): no closed ring. Each is a part of the painting as it
+# is, with a soft window about it so that the cut has no hard edge; no colour is repainted.
+MOTE_ROOM = 1.3      # the box cut about a mote, in the mote's own bright width, each way from its middle
+MOTE_CORE = 0.55     # the alpha that counts as a mote's bright heart
+DASH_HALF_DEG = 14   # PICK: a dash is this much of the gold ring's round each way from its middle (28 degrees of 360)
+DASH_SOFT_DEG = 5    # the last degrees of each end fall off to nothing
+DASH_AT_DEG = 90     # the dash is cut at the ring's foot (down the sheet), where a dash lies before the knight
+DASH_LINE = 0.5      # the line's width: the radii about its palest circle whose pale paint is over this share of that circle's
+DASH_SEEK = 12       # the palest circle is sought this many sheet pixels each way from the measured radius
+DASH_RIM = 3.0       # the fall to nothing at each rim of the line, in sheet pixels
+
+
+def smooth(v):
+    v = np.clip(v, 0.0, 1.0)
+    return v * v * (3 - 2 * v)
+
+
+def mote(px, cx, cy, beyond):
+    """The largest bright mote of a piece that lies further than `beyond` from (cx, cy): a square about it,
+    MOTE_ROOM of its width each way, faded to nothing at the square's rim. Returns the cut and what was measured."""
+    from scipy import ndimage as ndi
+    lab, n = ndi.label(px[:, :, 3] >= MOTE_CORE * 255)
+    best = None
+    for i, sl in enumerate(ndi.find_objects(lab)):
+        m = lab[sl] == i + 1
+        my, mx = (sl[0].start + sl[0].stop) / 2.0, (sl[1].start + sl[1].stop) / 2.0
+        if np.hypot(mx - cx, my - cy) <= beyond:
+            continue
+        if best is None or m.sum() > best[0]:
+            best = (int(m.sum()), mx, my, max(m.shape))
+    if best is None:
+        raise SystemExit('no free mote was found')
+    area, mx, my, wide = best
+    half = int(round(wide * MOTE_ROOM))
+    x0, y0 = int(round(mx)) - half, int(round(my)) - half
+    if x0 < 0 or y0 < 0 or x0 + 2 * half > px.shape[1] or y0 + 2 * half > px.shape[0]:
+        raise SystemExit('the mote lies too near the piece\'s rim')
+    cutout = px[y0:y0 + 2 * half, x0:x0 + 2 * half].copy()
+    yy, xx = np.mgrid[0:2 * half, 0:2 * half]
+    r = np.hypot(xx + 0.5 - half, yy + 0.5 - half) / half
+    cutout[:, :, 3] = np.round(cutout[:, :, 3] * smooth((1.0 - r) / 0.5)).astype(np.uint8)
+    cutout[cutout[:, :, 3] == 0] = 0
+    return cutout, {'at': [x0 + half, y0 + half], 'brightPx': area, 'brightWide': int(wide), 'half': half}
+
+
+def dash(px, radius):
+    """A part of a ring's line: DASH_HALF_DEG each way from DASH_AT_DEG, the line's own width and no more (the
+    rays and the haze beyond it are left out), soft at both ends and at both rims. The ring's middle stays where
+    it is, so that the painter turns the dash about it."""
+    h, w = px.shape[:2]
+    cx, cy = w / 2.0, h / 2.0
+    yy, xx = np.mgrid[0:h, 0:w]
+    dx, dy = xx + 0.5 - cx, yy + 0.5 - cy
+    r = np.hypot(dx, dy)
+    # the line is the ring's white heart: the paint's palest channel times its alpha, on the mean of each circle
+    pale = px[:, :, :3].min(axis=2).astype(np.float64) * px[:, :, 3] / 255.0
+    ri = np.round(np.hypot(xx - cx, yy - cy)).astype(np.int64)
+    m = np.bincount(ri.ravel(), weights=pale.ravel()) / np.maximum(np.bincount(ri.ravel()), 1)
+    peak = int(np.argmax(m[radius - DASH_SEEK:radius + DASH_SEEK + 1])) + radius - DASH_SEEK
+    inner = outer = peak
+    while m[inner - 1] >= DASH_LINE * m[peak]:
+        inner -= 1
+    while m[outer + 1] >= DASH_LINE * m[peak]:
+        outer += 1
+    off = np.abs((np.degrees(np.arctan2(dy, dx)) - DASH_AT_DEG + 180.0) % 360.0 - 180.0)
+    along = smooth((DASH_HALF_DEG - off) / DASH_SOFT_DEG)
+    soft = DASH_RIM
+    across = smooth((r - (inner - soft)) / soft) * smooth(((outer + 1 + soft) - r) / soft)
+    out = px.copy()
+    out[:, :, 3] = np.round(out[:, :, 3] * along * across).astype(np.uint8)
+    out[out[:, :, 3] == 0] = 0
+    return out, {'inner': inner, 'outer': outer, 'halfDeg': DASH_HALF_DEG, 'softDeg': DASH_SOFT_DEG, 'atDeg': DASH_AT_DEG}
+
+
 def main():
     px, sha = sheet(SHEET)
     (gem, *_), (pickup, *_), (burst, *_), (heal, *_), (level, *_) = parts(px, 5, 1)
@@ -147,11 +224,30 @@ def main():
     k_heal, k_level = radius / r_heal, radius / r_level
     out, index = {}, {'sheet': SHEET, 'sha256': sha, 'canvas': CANVAS, 'unitPx': UNIT_PX, 'reach': REACH, 'radiusPx': radius,
                       'lineRadiusPainted': {'heal': r_heal, 'level': r_level}, 'share': {'heal': k_heal, 'level': k_level, 'burst': k_level, 'gem': k_level * GLINT_SHARE, 'pickup': k_level * GLINT_SHARE}, 'sizePx': {}}
-    for name, piece, k, ring in (('gem', gem, k_level * GLINT_SHARE, False), ('pickup', pickup, k_level * GLINT_SHARE, False), ('burst', burst, k_level, False), ('heal', heal, k_heal, True), ('level', level, k_level, True)):
+    # R-LR290 (the lead's ruling of Dec 3 2026, 1:52 PM MT): the two closed rings are cut no more; they are still
+    # measured, for the starburst's share and for the dash, which is cut from the gold ring's line.
+    for name, piece, k, ring in (('gem', gem, k_level * GLINT_SHARE, False), ('pickup', pickup, k_level * GLINT_SHARE, False), ('burst', burst, k_level, False)):
         small = scaled(piece, k)
         ox, oy = (small.shape[1] / 2.0, small.shape[0] / 2.0) if ring else heart(small)
         out[name] = place(small, ox, oy)
         index['sizePx'][name] = [int(small.shape[1]), int(small.shape[0])]
+    # the two pieces of the redraw inside LR290: a gold mote of the pickup's glint (a heal's is the same mote, tinted
+    # green by the painter) and a dash of the gold ring's line; each at the share of its ring (the gold mote is not
+    # halved as its glint is: it is laid alone)
+    cut_spark, m_spark = mote(pickup, *heart(pickup), 0.25 * pickup.shape[1])
+    cut_dash, m_dash = dash(level, r_level)
+    index['redraw'] = {'spark': m_spark, 'dash': m_dash}
+    for name, piece, k in (('spark', cut_spark, k_level),):
+        small = scaled(piece, k)
+        out[name] = place(small, small.shape[1] / 2.0, small.shape[0] / 2.0)
+        x0, y0, x1, y1 = box(out[name])
+        index['sizePx'][name] = [x1 - x0, y1 - y0]
+        index['share'][name] = k
+    small = scaled(cut_dash, k_level)
+    out['dash'] = place(small, small.shape[1] / 2.0, small.shape[0] / 2.0)
+    x0, y0, x1, y1 = box(out['dash'])
+    index['sizePx']['dash'] = [x1 - x0, y1 - y0]
+    index['share']['dash'] = k_level
     write(index, out)
 
 
