@@ -20,7 +20,7 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `npm run pack -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
 | `npm run pack -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
-| `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/` |
+| `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/`: on the sheets' own page and in the real level (`--seed`, `--at` seconds) |
 | `node pipeline/art/measure.mjs` | the measure of the texture format, below |
 
 `npm run pack` needs python3 with Pillow for lossless WebP, as `npm run data` does (STATED, kit/PROGRESS.md l.211). `--check`, `--format png` and `npm test` need no Python (kit/PROGRESS.md l.264: `npm test` stays hermetic).
@@ -110,13 +110,17 @@ All of it is given by `src/world/index.ts`, the one file the scene reads.
 | `enter(pack, base?)` | loads `<base><pack>/pack.json` and its sheets; true once the pack's painters stand. Under Node it answers false and asks for no file. |
 | `leave(pack)` | the pack's painters leave the register, its textures are freed. |
 | `paint(pack, kind, look, form, painter)` | names a painter whose frames lie in a pack. Its line is in the register only while the pack's textures stand; before, and after `leave`, `lookFor` answers null and the scene lays its stand-in. |
-| `register`, `unregister`, `lookFor`, `ANY`, `FLAG` | the scene builder's, as in SEAM SHAPE dca88c53 |
+| `register`, `unregister`, `lookFor`, `ANY`, `FLAG` | the scene builder's, as in SEAM SHAPE dca88c53 and SEAM 9a597e20 |
 | `frame(name)` | the texture of `<part>/<frame>`: a sub-rect of its sheet, the pack's anchor as `defaultAnchor`, no trim, no turn. Null where no pack entered holds it. |
 | `frameInfo(name)` | the frame's `wL`, `hL`, `ax`, `ay`. |
 | `lay(sink, name, x, y, scale, mirror, rot, tint, alpha)` | lays a frame with its anchor on x, y at the size the pack says. Painters call this, never `sink.picture` with sizes of their own. |
 | `scaleFor(part, size)` | a thing's radius over the part's `unitL`. |
 
-The scene does not call `enter` (the scene builder's ruling 8 of 1:06 AM MT): whoever shows the scene does.
+The scene does not call `enter` (the scene builder's ruling 8 of 1:06 AM MT): whoever shows the scene does. Today nothing in the app or the capture calls it, so the built game shows stand-ins until that one line is asked for in kit/REQUESTS.md.
+
+What a painter owes (ruling 7 as corrected at 1:18 AM MT): the body, its shadow, its form mark and the flash. The scene keeps over a painted body the slow ring, the status marks, the health mark and the going's cue. The flash needs the sink's 11th word `add`, which the contract does not name yet; `lay` does not pass it.
+
+The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`). It never writes in a part's folder and never saves the tool's file again: it reads only the files a manifest names, and a packed sheet is a new file.
 
 ## The check
 
@@ -203,6 +207,17 @@ MEASURED, `node src/world/sheets/dev/still.mjs` (facts in `proof/stills.json`): 
 
 In each window, before `enter`: 0 pictures, 27 stand-ins, 0 files asked. After `enter`: 0 stand-ins, 0 frames missing. After `leave`: 27 stand-ins again.
 
-The stills are of the sheets' dev page (`src/world/sheets/dev/`), not of the real level: SEAM (the scene asking `lookFor` and drawing pictures) was not in when this was written. The page goes the whole way a painted thing will go but for the sink, which is its own and follows the scene's rulings.
+These four are of the sheets' own page (`src/world/sheets/dev/index.html`), whose sink is its own and follows the scene's rulings.
+
+In the REAL level, through the seam (SEAM 9a597e20: the scene asks `lookFor` for each thing and draws what the painter lays with pooled sprites). The page `src/world/sheets/dev/level.html` holds the build's scene (`createLevelScene`) on the build's render path, on a run of the real rules: seed 20261202, cap row computer, ridden by inputs alone to 30.00 s of the rules' clock. Two painters are named for the test pack: the ground (the test tile over the view) and every enemy (a coded shadow and the turning test body, half its width drawn as the body's radius). The knight, what lies on the ground and the weapons stay stand-ins: no painter is named for them.
+
+| Window | Still | Bytes | Bodies in the run | Parts drawn | Of them pictures | Painters asked |
+| --- | --- | --- | --- | --- | --- | --- |
+| wide | `proof/Dusk Knight - test sheet in the level - 1920x1080.png` | 157,301 | 25 | 182 | 126 | 23 |
+| iPad | `proof/Dusk Knight - test sheet in the level - 2048x1536.png` | 413,329 | 28 | 172 | 113 | 26 |
+| upright phone | `proof/Dusk Knight - test sheet in the level - 1179x2556.png` | 413,949 | 24 | 182 | 121 | 24 |
+| sideways phone | `proof/Dusk Knight - test sheet in the level - 2556x1179.png` | 413,590 | 29 | 199 | 133 | 29 |
+
+MEASURED in each window: before `enter` 0 pictures and no painter asked; after `leave` 0 pictures and no painter asked; no address outside the page's own server was asked for. The run's bodies differ by window because the view differs (the rules place by the view).
 
 In each still, from the top: the disc at six classes' radii with the rules' round as a white edge; the manifest's look by the plain painter, eight things a frame apart, the right four mirrored; the same look at the six radii; posts on their feet with the rules' round, every second one mirrored.

@@ -1,0 +1,52 @@
+# sheets_builder: report (newest on top)
+
+## PACK, Q1 (P2 of work/SAMPLE-MAP.md 3.2), branch agent/world-sheets
+
+Started 12:53 AM MT, Thursday December 3 2026. The full account of the pack is `pipeline/art/PACK.md`; this file holds what the mail has no room for.
+
+### What stands
+
+| Thing | Where |
+| --- | --- |
+| `npm run pack`, `npm run pack -- --check` | `pipeline/art/pack.mjs`, `pipeline/art/lib/` (PNG read and write, picture work, the WebP writer) |
+| The loader, `lay`, the plain painter of a manifest's look | `src/world/sheets/pack.ts`, `src/world/sheets/load.ts` |
+| `enter`, `leave`, `entered`, `paint`, `frame`, `frameInfo`, `scaleFor` beside the scene's register | `src/world/index.ts` |
+| The measure of the texture format | `pipeline/art/measure.mjs`, numbers in `pipeline/art/PACK.md` and `pipeline/art/proof/measure.json` |
+| The code-made test part | `pipeline/art/test-part/` (`make.mjs`, `test-body/`, `test-floor/`) |
+| The proof pages and their stills | `src/world/sheets/dev/` (`index.html` the sheets' own page, `level.html` the real level, `still.mjs`), `pipeline/art/proof/` |
+| Tests | `tests/world/sheets/pack.test.ts`, `tests/world/sheets/loader.test.ts` |
+| The one lent line | `package.json`: `"pack": "node pipeline/art/pack.mjs"` |
+
+The branch holds SEAM 9a597e20 (merged from agent/seam-pictures) and origin/main as of the rev.
+
+### MEASURED
+
+- The pack writes the same bytes on every run: a test packs the test part twice and compares the hashes of every file.
+- `npm run pack -- --check` on the repo: 0 parts, 0 packs, whole, exit 0 (no part's folder is on this branch). The tests break a pack three ways (a source changed since the pack, a packed file changed or laid there by hand, a frame's file gone) and the check names each and fails. The limits of 4096 a side and of 50 MB a file are read in the check's code; no test breaks them on a packed folder (one test lays frames into several sheets and finds none over the limit).
+- Pixels a L: wide 80.00, iPad 98.53, both phones 96.44. The pack scales to 98.53 and never up.
+- Texture format, Chromium 159.0.8154.6 on software drawing, median of 21 loads. Bodies sheet 1024x408: PNG 428,452 bytes, 10.3 ms; lossless WebP method 4 322,154 bytes, 12.6 ms; lossy 90 126,636 bytes, 15.5 ms, colour off by 9.88 on average and 87 at most. Floor 940x1673: PNG 3,073,102 bytes, 37.7 ms; lossless 2,482,446 bytes, 60.2 ms; lossy 90 586,946 bytes, 50.4 ms, colour off by 4.82 on average and 59 at most. Full table in PACK.md.
+- RULING: lossless WebP for every sheet with alpha (25% under PNG on bodies, 19% on the floor). A floor tile that stands alone and is opaque may ask for lossy in its manifest; the default is lossless. `--format png` remains.
+- The test pack: 12 frames, 2 sheets, 16,564 bytes in files, 331,364 bytes of picture memory.
+- The real level with the test pack entered, seed 20261202, 30.00 s of the rules' clock: wide 126 pictures of 182 parts, iPad 113 of 172, upright phone 121 of 182, sideways phone 133 of 199. Before `enter` and after `leave`: 0 pictures, no painter asked. No address outside the page's server asked.
+- A trial, not committed: the Boar Raider's folder of agent/world-bodies 875c1de6 (`part.json` and `keys/`, read by `git archive` into `out/work/`) packs as it stands: 23 frames, 1 sheet of 512x188, 106,294 bytes, 385,024 bytes of picture memory; `--check` whole, exit 0. I looked at the sheet: the edges are clean, no frame is cut.
+
+### The picture tool
+
+One test take was made (transparent PNG, 1254x1254, the tool's default model, before the lead's rule of 1:15 AM that every take names its model). It works in my sandbox. The take is not kept. Finding: of 1,572,516 pixels 1,347,833 were clear, 241 fully solid and 224,442 between, so the pack cleans alpha (12..236) by default. Takes made 1, kept 0.
+
+### Mails sent
+
+- /root/scene_builder, about 1:03 AM: what SEAM SHAPE lacked for the sheets (enter and leave, trimmed frames, anchors not clamped, `add`, filtering at load, frame names).
+- /root/floors_builder and /root/bodies_builder, about 1:04 AM (11 minutes after the start): what a part's folder must hold.
+
+### PICKS
+
+11, each with its file and line, in `pipeline/art/PACK.md` under PICKS.
+
+### NOT DONE
+
+- Nothing in the app or the capture calls `enter(<land>)`: the built game shows stand-ins until one line is added outside my folders.
+- `public/assets/` is empty: no part's folder is on main yet.
+- The flash: `lay` does not pass the sink's 11th word `add`, which the contract does not name yet.
+- UNKNOWN: load time on a phone or with a GPU (measured on software drawing only); shimmer of a moving body without mipmaps.
+- The first full `npm test` of this package failed one test of the scene's folder (no file outside it may name its dev folder): a comment in my still script named it. Fixed; my level page uses the scene's public entry and a rider of its own.
