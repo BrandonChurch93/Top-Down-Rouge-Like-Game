@@ -214,10 +214,16 @@ export interface RiderPose {
   hurt: number;
 }
 
-/** True while the hit's steady tint stands: the scene's word where the item can carry it, else the stopgap's count under Reduce Motion. */
+/**
+ * True while the hit's steady tint is drawn: under Reduce Motion only, by the scene's word where the item can
+ * carry it, else by the stopgap's count. PICK (GAME-PLAN-settings.md l.97 is Reduce Motion's line; l.36 asks
+ * of `reduced` no tint): where the moment is not steady the tint changes nothing, since the one pulse stands
+ * at its widest over those ticks already, and a held width would end in a cut. To undo: the first line.
+ */
 export function tinted(m: RiderMoment, now: number, h: HurtPlan): boolean {
+  if (!m.steady) return false;
   if (m.tint !== undefined) return m.tint;
-  return m.steady && m.hitAt !== undefined && now >= m.hitAt && now < m.hitAt + h.tintTicks;
+  return m.hitAt !== undefined && now >= m.hitAt && now < m.hitAt + h.tintTicks;
 }
 
 /**
@@ -332,14 +338,30 @@ export type CapeLook = 'edged' | 'bare';
 /** THE ONE LINE: the cape the game lays. Write 'bare' here to turn on the cape without the edge. */
 export const CAPE: CapeLook = 'edged';
 
-/** TRIAL (RIDER 11, fault 2): how the hurt's line is laid while the flash stands. */
-const flashLine = (): string => (globalThis as { RIDER_FLASH_LINE?: string }).RIDER_FLASH_LINE ?? 'pale';
+/**
+ * How the hurt's outline meets the hit's white shape while the item carries `flash` (RIDER 11). `pale`: as it
+ * was, the white shape whole, and the outline's pale line lies against it: at the size of the game the two read
+ * as one fatter white shape for the flash's ticks (kit/FAULTS.md, one thing reads as another). `edge`: each
+ * layer's own dark edge (its `edge-` key, the rig's one outline) is laid over its white shape, so the white
+ * shape keeps his contour and the pair of lines lies as on every other tick.
+ * A third way was tried and is not kept: the pair turned for the flash's ticks, dark inside and pale outside
+ * (it reads worse: the heaviest thing on him, and the pair jumps back at the flash's end). The three beside
+ * each other: assets-src/rider/proof, `Hurt outline in the flash three ways`.
+ * PICK (the painter's, RIDER 11): `edge` reads best. It is NOT the one laid: it changes the look of the hit's
+ * white shape, which Brandon holds (the lead's ruling of 12:10 PM MT, Dec 3, 2026: "bring the still of
+ * both"). Under the setting `reduced`, and under Reduce Motion unless `off`,
+ * the knight's item carries no flash (GAME-PLAN-settings.md l.36), and neither way is seen.
+ */
+export type FlashLine = 'pale' | 'edge';
+/** THE ONE LINE: write 'edge' here to keep the rig's dark edge over the hit's white shape. */
+export const FLASH_LINE: FlashLine = 'pale';
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
- * looks; `hurt` false lays no outline of the hurt (the proof's still of the flash as it was, dev/level.ts).
+ * looks; `hurt` false lays no outline of the hurt (the proof's still of the flash as it was, dev/level.ts);
+ * `line` is one of the two ways the outline meets the white shape (FlashLine).
  */
-export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true): WorldPainter {
+export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true, line: FlashLine = FLASH_LINE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
     const pose = poseAt(item, sink.now ?? 0, p);
@@ -393,13 +415,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
         lay(`${KNIGHT}/flash-knight`, seat, join.lean);
       };
-      if (flash && flashLine() === 'turned') {
-        ring(h.fromL + pose.hurt + h.rimL, h.pale);
-        ring(h.fromL + pose.hurt, h.dark);
-      } else {
-        ring(h.fromL + pose.hurt + h.rimL, h.dark);
-        ring(h.fromL + pose.hurt, h.pale);
-      }
+      ring(h.fromL + pose.hurt + h.rimL, h.dark);
+      ring(h.fromL + pose.hurt, h.pale);
     }
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
@@ -412,7 +429,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     if (flash) {
       const lit = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
         one(`${part}/flash-${key}`, at, rot);
-        if (edged && flashLine() === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
+        if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       };
       lit(MOUNT, pose.tail, join.dock, pose.tailRot, true);
       lit(MOUNT, `horse-${pose.state}`, here, 0, true);
@@ -433,21 +450,22 @@ interface Sheets {
 /**
  * What a proof page asked to see (dev/level.ts): kept, because the app's door names the painter anew with no
  * argument after the page has (src/world/index.ts, `installRider()`). The game asks nothing, and so lays the
- * cape of `CAPE` and the hurt's outline.
+ * cape of `CAPE`, the hurt's outline, and the line of `FLASH_LINE` in the flash.
  */
-const shown: { cape: CapeLook; hurt: boolean } = { cape: CAPE, hurt: true };
+const shown: { cape: CapeLook; hurt: boolean; line: FlashLine } = { cape: CAPE, hurt: true, line: FLASH_LINE };
 
 /**
  * Name the rider's painter for the pack `common` (kind `rider`, every look, every form). Safe twice; loads
  * nothing: its line stands in the register only while the pack's textures stand, and until then the scene
- * lays its stand-in. Answers how many lines were named. `cape` and `hurt` are a proof page's (see `shown`).
+ * lays its stand-in. Answers how many lines were named. `cape`, `hurt` and `line` are a proof page's (see `shown`).
  */
-export function installRider(register: Sheets = world as Sheets, cape?: CapeLook, hurt?: boolean): number {
+export function installRider(register: Sheets = world as Sheets, cape?: CapeLook, hurt?: boolean, line?: FlashLine): number {
   if (cape !== undefined) shown.cape = cape;
   if (hurt !== undefined) shown.hurt = hurt;
+  if (line !== undefined) shown.line = line;
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'rider', any, any, riderPainter(frameInfo, shown.cape, shown.hurt));
+  paint(PACK, 'rider', any, any, riderPainter(frameInfo, shown.cape, shown.hurt, shown.line));
   return 1;
 }

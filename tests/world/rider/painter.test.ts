@@ -1,11 +1,11 @@
 // The painter of the knight on the Destrier: what it lays, in which order, by which clock, and that it keeps no memory.
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
-import { CAPE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan, tinted } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
 
@@ -350,17 +350,59 @@ describe('the painter of the knight on the Destrier', () => {
     expect(hurtWidth(lord, 300 + grace / 2, h)).toBeCloseTo(hurtWidth(bare, 300 + safety / 2, h), 12);
   });
 
-  it('holds one width from start to end and throws him nowhere where the moment is steady (Reduce Motion): the bit reduceMotion of the item\'s flags, read by its name where FLAG holds it, and no item is steady where FLAG holds none', () => {
-    const m = { ...momentOf(item({ hitAt: 300, angle: 2 })), steady: true };
-    const widths = new Set<number>();
-    for (let now = 300; now < 300 + safety; now += QUARTER) widths.add(hurtWidth(m, now, h));
-    expect(widths.size).toBe(1);
-    expect([...widths][0]).toBeGreaterThanOrEqual(h.leastL);
+  it('holds two steady widths and no pulse where the moment is steady (Reduce Motion): the widest while the hit\'s tint stands, then the least to the safety\'s end, and throws him by reduce_motion_rider_hit_jolt_L only; the bit reduceMotion of the item\'s flags, read by its name where FLAG holds it, and no item is steady where FLAG holds none', () => {
+    const tint = proseNumber('reduce_motion_rider_hit_tint_s') * hz;
+    expect(h.tintTicks).toBe(tint);
+    expect(tint).toBeGreaterThan(0);
+    expect(tint).toBeLessThan(safety);
+    expect(plan.steadyJoltL).toBe(proseNumber('reduce_motion_rider_hit_jolt_L'));
+    // the stopgap's own count, where the scene says nothing of the tint (`tint` undefined)
+    const m = { ...momentOf(item({ hitAt: 300, angle: 2 })), steady: true, tint: undefined };
+    let before = Infinity;
+    for (let now = 300; now < 300 + safety; now += QUARTER) {
+      const w = hurtWidth(m, now, h);
+      expect(tinted(m, now, h)).toBe(now < 300 + tint);
+      expect(w).toBe(now < 300 + tint ? h.peakL : h.leastL);
+      expect(w).toBeLessThanOrEqual(before);
+      before = w;
+    }
+    expect(before).toBe(h.leastL);
+    expect(h.leastL).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
     expect(hurtWidth(m, 300 + safety, h)).toBe(0);
+    expect(tinted(m, 299, h)).toBe(false);
+    // the scene's word, where the item carries it: the painter counts nothing itself
+    const said = (on: boolean) => ({ ...m, tint: on });
+    expect(hurtWidth(said(true), 300 + safety - 1, h)).toBe(h.peakL);
+    expect(hurtWidth(said(false), 300, h)).toBe(h.leastL);
+    expect(hurtWidth(said(true), 300 + safety, h)).toBe(0);
+    // full motion: the tint changes nothing, the one pulse stands
+    for (const now of [300, 300 + tint - 1, 300 + tint, 300 + safety - 1]) {
+      const full = { ...m, steady: false };
+      expect(tinted({ ...full, tint: true }, now, h)).toBe(false);
+      expect(hurtWidth({ ...full, tint: true }, now, h)).toBe(hurtWidth(full, now, h));
+    }
     const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
     expect(Math.hypot(thrown.dx, thrown.dy)).toBeCloseTo(settingNumber('rider_hit_recoil_L'), 9);
-    expect([still.dx, still.dy]).toEqual([0, 0]);
-    expect(still.hurt).toBe([...widths][0]);
+    expect(Math.hypot(still.dx, still.dy)).toBe(plan.steadyJoltL);
+    expect(still.hurt).toBe(h.peakL);
+    expect(poseAt(item({ hitAt: 300, angle: 2 }), 300 + tint, plan, m).hurt).toBe(h.leastL);
+    // the jolt is the plan's by its name: a plan with another one throws him that far, steady, while the tint stands, and no longer
+    const jolted = { ...plan, steadyJoltL: 0.5 };
+    for (const now of [300, 300 + tint - 1]) {
+      const pose = poseAt(item({ hitAt: 300, angle: 2 }), now, jolted, m);
+      expect([pose.dx, pose.dy]).toEqual([Math.cos(2) * 0.5, Math.sin(2) * 0.5]);
+    }
+    const after = poseAt(item({ hitAt: 300, angle: 2 }), 300 + tint, jolted, m);
+    expect([after.dx, after.dy]).toEqual([0, 0]);
+    // the tint's bit, by its name where FLAG holds it; where FLAG holds none the moment says nothing of it
+    const tintBit = (FLAG as { hitTint?: number }).hitTint;
+    const every1 = Object.values(FLAG as unknown as Record<string, number>).reduce((x, y) => x | y, 0);
+    if (tintBit === undefined) {
+      expect(momentOf(item({ hitAt: 300, flags: every1 })).tint).toBeUndefined();
+    } else {
+      expect(momentOf(item({ hitAt: 300, flags: tintBit })).tint).toBe(true);
+      expect(momentOf(item({ hitAt: 300, flags: every1 & ~tintBit })).tint).toBe(false);
+    }
     expect(momentOf(item({ hitAt: 300 })).steady).toBe(false);
     const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
     const all = Object.values(FLAG as unknown as Record<string, number>).reduce((x, y) => x | y, 0);
@@ -369,7 +411,8 @@ describe('the painter of the knight on the Destrier', () => {
     } else {
       expect(momentOf(item({ hitAt: 300, flags: bit })).steady).toBe(true);
       expect(momentOf(item({ hitAt: 300, flags: all & ~bit })).steady).toBe(false);
-      expect([poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300).dx, poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300).dy]).toEqual([0, 0]);
+      const held = poseAt(item({ hitAt: 300, angle: 2, flags: bit }), 300);
+      expect(Math.hypot(held.dx, held.dy)).toBe(plan.steadyJoltL);
     }
   });
 
@@ -428,6 +471,38 @@ describe('the painter of the knight on the Destrier', () => {
   it('lays the white shape of every layer over the rig while the flash is set', () => {
     const laid = paint({ flags: FLAG.flash }, 0).map((l) => part(l.frame));
     expect(laid.slice(-5)).toEqual([`flash-${rig.tail[1]}`, `flash-horse-${rig.gallop[0]}`, `flash-${rig.mane[0]}`, `flash-${rig.cape[0]}`, 'flash-knight']);
+  });
+
+  it('keeps the white shape whole in the flash as the game lays it (FLASH_LINE), and lays each layer\'s dark edge over its white shape where the painter is made with the line `edge` and the outline stands', () => {
+    expect(FLASH_LINE).toBe('pale');
+    const names = (now: number): string[] => {
+      const pose = poseAt(item(), now);
+      return [`flash-${pose.tail}`, `flash-horse-${pose.state}`, `flash-${pose.mane}`, `flash-${pose.cape}`, 'flash-knight'];
+    };
+    const edgeOf = (f: string): string => f.replace('flash-', 'edge-');
+    const made = (over: Partial<WorldItem>, now: number, cape = CAPE): string[] => {
+      const s = sink(now);
+      riderPainter(every, cape, true, 'edge')(item(over), s.sink);
+      return s.laid.map((l) => part(l.frame));
+    };
+    const lit = names(300);
+    // the game's own: the five white shapes last, nothing over them, with the outline or without
+    expect(paint({ flags: FLAG.flash, hitAt: 300 }, 300).map((l) => part(l.frame)).slice(-5)).toEqual(lit);
+    // the line `edge`: every white shape with its own edge next over it, in the rig's order
+    expect(made({ flags: FLAG.flash, hitAt: 300 }, 300).slice(-10)).toEqual(lit.flatMap((f) => [f, edgeOf(f)]));
+    // at the same place, size and turn as the white shape under it
+    const s = sink(300);
+    riderPainter(every, CAPE, true, 'edge')(item({ flags: FLAG.flash, hitAt: 300, angle: 2 }), s.sink);
+    const last = s.laid.slice(-10);
+    for (let i = 0; i < last.length; i += 2) expect({ ...last[i + 1]!, frame: '' }).toEqual({ ...last[i]!, frame: '' });
+    // the cape without the rig's edge wears none over its white shape either
+    expect(made({ flags: FLAG.flash, hitAt: 300 }, 300, 'bare').slice(-9)).toEqual(lit.flatMap((f) => (f.includes('cape') ? [f] : [f, edgeOf(f)])));
+    // a flash with no outline standing (no hit, or the safety over) is the white shape whole
+    expect(made({ flags: FLAG.flash }, 300).slice(-5)).toEqual(lit);
+    expect(made({ flags: FLAG.flash }, 300).slice(-6, -5)[0]!.startsWith('flash-')).toBe(false);
+    expect(made({ flags: FLAG.flash, hitAt: 300 }, 300 + safety).slice(-5)).toEqual(names(300 + safety));
+    // and without the flash the line changes nothing
+    expect(made({ hitAt: 300 }, 300)).toEqual(paint({ hitAt: 300 }, 300).map((l) => part(l.frame)));
   });
 
   it('draws the rider at no health still and faint', () => {

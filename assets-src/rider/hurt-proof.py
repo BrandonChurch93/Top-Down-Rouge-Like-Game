@@ -46,6 +46,45 @@ if mode == 'keep':
         os.remove(f)
     sys.exit(0)
 
+if mode == 'lines':
+    # The line in the flash three ways (RIDER 11, the fault `a fatter flash inside the flash`): the strips of
+    # `proof.mjs --line pale|turned|edge` of a tree that still holds the trial's switch (b56c8a11), each kept by
+    # `keep <pale|turned|edge> <hit> lines`. `lines <hit> <words of the tree>` writes the sheet.
+    hit, tree_words = int(sys.argv[2]), sys.argv[3]
+    hz = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['sim_step_hz']['value']
+    flash = round(json.load(open(os.path.join(ROOT, 'src/data/views.json')))['prose']['flash_hit_pulse_s']['value'] * hz)
+    shown = list(range(flash * 2))                       # the ticks of the flash and as many after it
+    CW, CH, BAR, BIG, BW, BH = 320, 200, 30, 4, 160, 150
+    rows = [('pale', f'AS IT WAS: the pale line next to the white shape. Ticks after the hit: {shown[0]} to {shown[-1]}; the flash stands on the first {flash}. 100 percent of the wide window.'),
+            ('turned', 'THE PAIR TURNED while the flash stands: the dark line next to the white shape, the pale one outside. A FRESH EYE WOULD FAULT: heavier than anything else on him; the pair jumps back at the flash\'s end (flicker or pop).'),
+            ('edge', 'THE RIG\'S OWN DARK EDGE KEPT OVER THE FLASH (the painter\'s pick): the white shape keeps his contour, and the pair lies as on every other tick. A FRESH EYE WOULD FAULT: the white shape is no longer one flat white.')]
+    W = CW * len(shown)
+    assert W == BW * BIG * len(rows)
+    H = (BAR + CH) * len(rows) + BAR + BH * BIG + BAR
+    sheet = Image.new('RGB', (W, H), (18, 20, 16))
+    d = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype(FONT, 15)
+    def bar(y, words):
+        if d.textlength(words, font=font) > W - 16: sys.exit(f'these words are wider than the sheet: {words}')
+        d.text((8, y + BAR // 2), words, font=font, fill=(232, 230, 222), anchor='lm')
+    def cut(which, step, w, h, lift=0):
+        im = Image.open(os.path.join(ROOT, f'out/work/rider/hurt/h{hit}-lines/{which}/{step:05d}.png'))
+        cx, cy = im.width // 2, im.height // 2 - lift
+        return im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2))
+    for r, (which, words) in enumerate(rows):
+        bar(r * (BAR + CH), words)
+        for i, t in enumerate(shown):
+            sheet.paste(cut(which, hit + t, CW, CH), (i * CW, r * (BAR + CH) + BAR))
+    y = (BAR + CH) * len(rows)
+    bar(y, f'{BIG}00 percent, tick 1 after the hit. Left as it was, middle the pair turned, right the rig\'s own edge kept.')
+    for i, (which, _) in enumerate(rows):
+        sheet.paste(cut(which, hit + 1, BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, y + BAR))
+    bar(H - BAR, tree_words)
+    name = f'Dusk Knight - Hurt outline in the flash three ways, replay la1-1-none-seed-0 hit at step {hit} - {W}x{H}.png'
+    sheet.save(os.path.join(HERE, 'proof', name))
+    print(name)
+    sys.exit(0)
+
 # What a sheet says of its tree and its ride: the words of its name after `as it was`, the words of its first bar,
 # the fault a fresh eye would name. A label's words of its tree stand on a bar of their own, the last.
 TREES = {
@@ -56,8 +95,8 @@ TREES = {
                   'while the flash stands (now the plan\'s length) the pale line still reads as a fatter flash.'),
 }
 TREES['reduce'] = ('own ride of la1-1-none-seed-0 with Reduce Motion on',
-                   'Scratch, never pushed: RIDER 11 a062a613 with SCENE 29 rev 4b f484d3a5 and WORLD 8 bc9c8a4d. My own ride: the inputs of replay la1-1-none-seed-0 with the option Reduce Motion before them, same data set.',
-                   'the steady line stands at full strength to its last tick and is gone at once; in the flash it reads as a fatter flash.')
+                   'Scratch, never pushed: RIDER 11 b56c8a11 with SCENE 29 rev 4b f484d3a5 and WORLD 8 bc9c8a4d. My own ride: the inputs of replay la1-1-none-seed-0 with the option Reduce Motion before them, same data set.',
+                   'the cut from wide to thin is a small step (flicker or pop). The white flash is this tree\'s scene.')
 hit = int(sys.argv[2])
 label = sys.argv[3] if len(sys.argv) > 3 else ''
 tree_name, tree_words, fault = TREES[label]
@@ -86,7 +125,8 @@ recoil = round(settings['rider_hit_recoil_s']['value'] * hz)      # how long ful
 early = round(recoil / 2) if two_forms else 1                      # the upper pair of the large pictures
 if two_forms:
     bar(0, f'FULL MOTION (the same ride, the scene not told of the option: this sheet\'s device). The outline widest on the hit and drawn in; he is thrown for {recoil} ticks. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} a second).')
-    bar(BAR + CH, f'REDUCE MOTION, as the app sets it: one width from first tick to last, he is not thrown; gone on tick {safety}. A FRESH EYE WOULD FAULT: {fault}')
+    tint = round(json.load(open(os.path.join(ROOT, 'src/data/views.json')))['prose']['reduce_motion_rider_hit_tint_s']['value'] * hz)
+    bar(BAR + CH, f'REDUCE MOTION, as the app sets it: wide and steady for {tint} ticks, then thin and steady; not thrown; gone on tick {safety}. A FRESH EYE WOULD FAULT: {fault}')
 else:
   bar(0, f'AS IT WAS: the flash alone. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} ticks a second). 100 percent of the wide window.' + (f' {tree_words}' if not label else ''))
   bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end.' + (f' A FRESH EYE WOULD FAULT: {fault}' if fault else ''))

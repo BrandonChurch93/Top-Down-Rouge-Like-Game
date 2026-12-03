@@ -8,7 +8,6 @@
 // set. This page plays the file's inputs on the rules of this tree all the same and says, in `load`, whether
 // the two data sets are one; where they are not, the ride shown is these inputs on today's rules, not the
 // recorded ride. No part of the built site.
-(globalThis as { RIDER_FLASH_LINE?: string }).RIDER_FLASH_LINE = new URLSearchParams(window.location.search).get('line') ?? 'pale';
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';
@@ -19,7 +18,7 @@ import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, installRider } from '../index';
+import { CAPE, FLASH_LINE, installRider } from '../index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -147,7 +146,8 @@ const riderLevel = {
     // ?cape=bare lays the cape without the rig's edge, for the pair shown to Brandon (CapeLook); else the game's own
     // ?hurt=off lays no outline of the hurt: the flash as it was before rule 7 of addendum 012, for the still beside it
     const asked = new URLSearchParams(window.location.search);
-    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off');
+    // ?line=edge keeps the rig's dark edge over the hit's white shape (FlashLine); else the game's own
+    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off', asked.get('line') === 'edge' ? 'edge' : FLASH_LINE);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);

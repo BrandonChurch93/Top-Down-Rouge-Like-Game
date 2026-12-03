@@ -3,14 +3,14 @@
 // not one made up here, and the painter lays it.
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { FLAG } from '../../../src/world/index';
 import { lineNumber } from '../../../src/world/bodies/plan';
-import { poseAt, riderPainter } from '../../../src/world/rider/index';
+import { poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
 
@@ -60,7 +60,7 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
-  it('holds one width and is not thrown while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
+  it('holds at most two steady widths, the wider first and the least last, and is not thrown while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
     const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
     const { model, state } = begin();
     model.setReduceMotion(true);
@@ -68,15 +68,19 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     let item = step(model, state, true);
     if (bit === undefined || (item.flags & bit) === 0) ctx.skip();
     const at = state.clock.tick, end = item.endAt ?? at + safety;
-    const widths = new Set<number>();
+    const widths: number[] = [];
     for (let now = at; now < end; now++) {
       const pose = poseAt(item, now);
-      widths.add(pose.hurt);
-      expect([pose.dx, pose.dy]).toEqual([0, 0]);
+      if (widths[widths.length - 1] !== pose.hurt) widths.push(pose.hurt);
+      expect(Math.hypot(pose.dx, pose.dy)).toBe(proseNumber('reduce_motion_rider_hit_jolt_L'));
       item = step(model, state);
     }
-    expect(widths.size).toBe(1);
-    expect([...widths][0]).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
+    // no pulse: one cut at most, from the tint's width to the least
+    expect(widths.length).toBeGreaterThanOrEqual(1);
+    expect(widths.length).toBeLessThanOrEqual(2);
+    expect(widths[0]!).toBeGreaterThanOrEqual(widths[widths.length - 1]!);
+    expect(widths[widths.length - 1]).toBe(riderPlan().hurt.leastL);
+    expect(widths[widths.length - 1]!).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
