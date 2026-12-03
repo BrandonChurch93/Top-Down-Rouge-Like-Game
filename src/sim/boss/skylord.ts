@@ -25,7 +25,8 @@ import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { rad } from './kit';
 import { angleTo, cardCount, cardMeasure, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
-import type { Frame, LoopOwn, Role, RoleKit } from './role';
+import { seamsOf } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const SKYLORD_KEY = 'skylord';
@@ -153,7 +154,29 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
 }
 
 /** A lane from ring wall to ring wall: its two ends on the wall and its length. */
-type Lane = { x0: number; y0: number; x1: number; y1: number; length: number };
+export type Lane = { x0: number; y0: number; x1: number; y1: number; length: number };
+
+/** A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away. */
+export type Block = { id: number; x: number; y: number; r: number; until: Tick };
+
+/**
+ * The moments of the Skylord a land's signature may take (role.ts, Signature). Each is optional; without it
+ * the kit is played plain.
+ */
+export interface SkylordSeams {
+  /**
+   * A dive's lane locks (a Swoop's; each lane of a Cross Swoop), before its way-out check. The answer is how
+   * far along the lane from its start the dive runs and the number of the fallen block it ends at; null for
+   * the kit's lane from wall to wall. The role draws the mark that far and no farther, checks the way out on
+   * that mark, and lets the block lie until the dive has ended, whatever its time.
+   */
+  lane?(state: State, ctx: Ctx, fight: BossFight, lane: Lane, wide: number): { length: number; block: number } | null;
+  /**
+   * A dive has ended at the block its lane was cut at: where the body lies and for how long it lies open, in
+   * the perch's place. The role takes the block off the floor.
+   */
+  crashed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, lane: Lane, block: Block): { at: Vec; openS: number };
+}
 
 const NO_LANE: Lane = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
 
@@ -177,8 +200,17 @@ export type SkylordOwn = LoopOwn & {
   goal: { x: number; y: number };
   /** Rookery Call: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
-  /** The fallen blocks: where each lies, its radius and the tick it crumbles away. */
-  blocks: { x: number; y: number; r: number; until: Tick }[];
+  /** The fallen blocks, and how many have fallen in this fight (the next one's number). */
+  blocks: Block[];
+  fallen: number;
+  /**
+   * The number of the fallen block the lane under way ends at, and the second lane of a Cross Swoop; -1 for a
+   * lane from wall to wall. Only a land's signature cuts a lane (SkylordSeams.lane).
+   */
+  stop: number;
+  secondStop: number;
+  /** True through a perch that is a crash against a block (SkylordSeams.crashed). */
+  crashed: boolean;
 };
 
 export function skylordOwn(fight: BossFight): SkylordOwn {
@@ -190,9 +222,19 @@ function orderOf(own: SkylordOwn): SkylordAttack[] {
   return own.strong ? ['drop', 'swoop', 'call', 'swoop', 'cross'] : ['drop', 'swoop', 'call', 'swoop'];
 }
 
-/** The lane as the mark of its tell: as wide as the card says, from wall to wall. */
-function laneShape(lane: Lane, wide: number): Shape {
-  return { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, r: wide / 2 };
+/**
+ * The lane as the mark of its tell: as wide as the card says, from wall to wall. A lane cut at a fallen block
+ * ends at the block: its round end is drawn back by its own radius, so that the mark reaches the lane's end
+ * and no farther.
+ */
+function laneShape(lane: Lane, wide: number, cut = false): Shape {
+  const half = wide / 2;
+  if (!cut || !(lane.length > 0)) return { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, r: half };
+  const back = Math.min(half, lane.length) / lane.length;
+  return {
+    kind: 'capsule', x0: lane.x0, y0: lane.y0,
+    x1: lane.x1 - (lane.x1 - lane.x0) * back + 0, y1: lane.y1 - (lane.y1 - lane.y0) * back + 0, r: half,
+  };
 }
 
 /**
@@ -212,9 +254,29 @@ function onLane(lane: Lane, inside: number, along: number): Vec {
 }
 
 /** The Skylord, on the frame's hand. */
-export function skylord(frame: Frame): Role<SkylordKit> {
+export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] = []): Role<SkylordKit> {
   function kitFor(state: State, ctx: Ctx): SkylordKit {
     return skylordKit(ctx.data, state.meta.level.land);
+  }
+
+  /** The seams of the land's signature; null in a land whose signature was not handed in. */
+  function seamsFor(state: State): SkylordSeams | null {
+    return seamsOf(signs, 'Skylord', state.meta.level.land);
+  }
+
+  /** A lane as it locks: the kit's from wall to wall, or cut where the land's signature ends it. */
+  function locked(state: State, ctx: Ctx, fight: BossFight, lane: Lane, wide: number): { lane: Lane; stop: number } {
+    const cut = seamsFor(state)?.lane?.(state, ctx, fight, lane, wide) ?? null;
+    if (!cut || !(lane.length > 0)) return { lane, stop: -1 };
+    const share = Math.min(1, Math.max(0, cut.length / lane.length));
+    return {
+      lane: {
+        x0: lane.x0, y0: lane.y0,
+        x1: lane.x0 + (lane.x1 - lane.x0) * share + 0, y1: lane.y0 + (lane.y1 - lane.y0) * share + 0,
+        length: lane.length * share,
+      },
+      stop: cut.block,
+    };
   }
 
   /** The ticks a dive takes: its lane at the card's fixed pace (l.434), one tick at least. */
@@ -275,15 +337,16 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const rider = state.rider.pos;
     const s = kit.swoop;
     const aim = angleTo(body.pos, rider, own.aim);
-    const lane = chord(fight.ring!, rider, aim);
+    const { lane, stop } = locked(state, ctx, fight, chord(fight.ring!, rider, aim), s.wideL);
     const tellS = tellSeconds(ctx.data, own, s.tellS);
-    const mark = laneShape(lane, s.wideL);
+    const mark = laneShape(lane, s.wideL, stop >= 0);
     // The way-out check (LR29; l.144): no place clear of the lane in reach, and the plain attack is played.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
     own.attack = 'swoop';
     own.dive = 0;
     own.lane = lane;
+    own.stop = stop;
     climb(own, body, onLane(lane, kit.insideL, 0));
     const liveAt = tick + ctx.ticks(tellS);
     const hazard = addHazard(state, {
@@ -310,10 +373,10 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     const rider = state.rider.pos;
     const c = kit.cross;
     const aim = angleTo(body.pos, rider, own.aim);
-    const first = chord(fight.ring!, rider, aim);
-    const second = chord(fight.ring!, rider, aim + c.turn);
+    const { lane: first, stop } = locked(state, ctx, fight, chord(fight.ring!, rider, aim), c.wideL);
+    const { lane: second, stop: secondStop } = locked(state, ctx, fight, chord(fight.ring!, rider, aim + c.turn), c.wideL);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
-    const mark = laneShape(first, c.wideL);
+    const mark = laneShape(first, c.wideL, stop >= 0);
     // The way-out check of the first lane (LR29; l.144): none in reach, and the plain attack is played.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
@@ -321,6 +384,8 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     own.dive = 1;
     own.lane = first;
     own.second = second;
+    own.stop = stop;
+    own.secondStop = secondStop;
     climb(own, body, onLane(first, kit.insideL, 0));
     const raw = frame.raw(state, ctx, c.class);
     const liveAt = tick + ctx.ticks(tellS);
@@ -331,7 +396,7 @@ export function skylord(frame: Frame): Role<SkylordKit> {
     // The timeline of l.468: "second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s".
     const secondLiveAt = endAt + ctx.ticks(tellS);
     const preview = addHazard(state, {
-      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: laneShape(second, c.wideL),
+      ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: laneShape(second, c.wideL, secondStop >= 0),
       liveAt: secondLiveAt, endAt: secondLiveAt + diveTicks(ctx, kit, second), once: false, raw, own: { mark_state: 'preview' },
     });
     own.hazard = hazard.id;
@@ -442,14 +507,26 @@ export function skylord(frame: Frame): Role<SkylordKit> {
   function perch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
-    const at = onLane(own.lane, kit.insideL, own.lane.length);
-    body.pos.x = at.x;
-    body.pos.y = at.y;
+    let at = onLane(own.lane, kit.insideL, own.lane.length);
+    let openS = kit.perchS;
+    // A lane the land's signature cut at a fallen block: the dive ended against the block, and the signature
+    // says what takes the perch's place. The block is off the floor.
+    const block = own.blocks.find((b) => b.id === own.stop);
+    const crash = block ? seamsFor(state)?.crashed?.(state, ctx, fight, body, own.lane, block) ?? null : null;
+    if (block && crash) {
+      own.blocks = own.blocks.filter((b) => b.id !== block.id);
+      at = crash.at;
+      openS = crash.openS;
+    }
+    own.crashed = crash !== null;
+    own.stop = -1;
+    body.pos.x = at.x + 0;
+    body.pos.y = at.y + 0;
     own.air = 'ground';
     own.dive = 0;
     own.phase = 'perch';
     own.from = state.clock.tick;
-    own.until = state.clock.tick + ctx.ticks(kit.perchS);
+    own.until = state.clock.tick + ctx.ticks(openS);
     setOpen(state, ctx, fight, true, own.until);
   }
 
@@ -482,7 +559,8 @@ export function skylord(frame: Frame): Role<SkylordKit> {
           // The block stays where it fell (l.444). The rest that follows is the flight to the ring wall for a
           // new block, counted once (l.425, l.445).
           const mark = own.goal;
-          own.blocks.push({ x: mark.x, y: mark.y, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS) });
+          own.blocks.push({ id: own.fallen, x: mark.x, y: mark.y, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS) });
+          own.fallen += 1;
           own.phase = 'flight';
           own.from = tick;
           own.until = tick + ctx.ticks(kit.drop.flightS);
@@ -495,7 +573,15 @@ export function skylord(frame: Frame): Role<SkylordKit> {
           own.until = tick + ctx.ticks(kit.call.recoveryS);
           return;
         }
-        if (own.attack === 'cross' && own.dive === 1) {
+        if (own.attack === 'cross' && own.dive === 1 && own.stop >= 0) {
+          // PICK (the land card of the Keep l.126 "A block can stop either dive of the cross" names no fate of
+          // the second lane when the first dive ends against a block): the second lane is cancelled, as when
+          // its own check fails (l.465), and what takes the perch's place follows the first dive.
+          const second = state.hazards.find((h) => h.id === own.preview);
+          if (second) second.phase = 'spent';
+          own.preview = -1;
+          own.secondStop = -1;
+        } else if (own.attack === 'cross' && own.dive === 1) {
           // The second lane's own way-out check when its fill starts (l.158, l.465): if it fails the lane is
           // cancelled and the perch follows the first dive.
           const second = state.hazards.find((h) => h.id === own.preview);
@@ -510,6 +596,8 @@ export function skylord(frame: Frame): Role<SkylordKit> {
             body.pos.x = at.x;
             body.pos.y = at.y;
             own.lane = own.second;
+            own.stop = own.secondStop;
+            own.secondStop = -1;
             climb(own, body, onLane(own.second, kit.insideL, 0));
             own.phase = 'tell';
             own.from = tick;
@@ -517,10 +605,12 @@ export function skylord(frame: Frame): Role<SkylordKit> {
             return;
           }
           if (second) second.phase = 'spent';
+          own.secondStop = -1;
         }
         return perch(state, ctx, fight, body);
       }
       case 'perch':
+        own.crashed = false;
         setOpen(state, ctx, fight, false, tick);
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'recovery':
@@ -648,6 +738,10 @@ export function skylord(frame: Frame): Role<SkylordKit> {
         goal: { x: body.pos.x, y: body.pos.y },
         marks: [],
         blocks: [],
+        fallen: 0,
+        stop: -1,
+        secondStop: -1,
+        crashed: false,
       });
     },
 
@@ -655,8 +749,10 @@ export function skylord(frame: Frame): Role<SkylordKit> {
       const own = skylordOwn(fight);
       const tick = state.clock.tick;
       stepBody(ctx, body, () => {
-        // A block crumbles away when its time is over (skylord.block_life_s).
-        if (own.blocks.some((b) => tick >= b.until)) own.blocks = own.blocks.filter((b) => tick < b.until);
+        // A block crumbles away when its time is over (skylord.block_life_s); a block a lane under way ends at
+        // lies until that dive has ended (SkylordSeams.lane).
+        const lies = (b: Block): boolean => tick < b.until || b.id === own.stop || b.id === own.secondStop;
+        if (!own.blocks.every(lies)) own.blocks = own.blocks.filter(lies);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike')) return;
         if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);
@@ -676,6 +772,9 @@ export function skylord(frame: Frame): Role<SkylordKit> {
       own.hazard = -1;
       own.preview = -1;
       own.dive = 0;
+      own.stop = -1;
+      own.secondStop = -1;
+      own.crashed = false;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       own.phase = 'rest';
       own.attack = '';

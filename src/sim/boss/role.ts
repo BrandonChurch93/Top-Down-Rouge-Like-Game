@@ -74,6 +74,35 @@ export interface Role<K extends RoleKit = RoleKit> {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// A land's signature
+
+/**
+ * A land card's signature (game-plan/BOSS-CARD-FORMAT.md l.46, l.47; ENEMIES-bosses.md l.674): "the one thing
+ * this body does that no other boss in the game does", written on its land card in four lines: Sees, Happens,
+ * Can do, Never. It is a file of its own beside its role (`<role>-la<land>.ts`) and this object is all that
+ * file gives the role. The role calls the seams at the moments it names (each role has its own interface of
+ * seams, every seam of it optional) and plays its plain kit where a seam is absent and in every fight of
+ * another land. A signature that keeps state keeps it under its own `key` of fight.own, plain data as a
+ * role's. It reads its numbers by name, as a role does.
+ */
+export interface Signature<Seams> {
+  /** The land of its card, from 1, and the role of the body that carries it. */
+  land: number;
+  role: RoleName;
+  /** Its name on the land card ("Stone on Stone"). */
+  name: string;
+  /** The key of fight.own it keeps its state under; a signature with no state lays nothing there. */
+  key: string;
+  seams: Seams;
+}
+
+/** The seams of a role's signature in a land; null where the land has none among those handed in. */
+export function seamsOf<Seams>(signs: readonly Signature<Seams>[], role: RoleName, land: number): Seams | null {
+  for (const sign of signs) if (sign.role === role && sign.land === land) return sign.seams;
+  return null;
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The state every role keeps of its loop
 
 /** The part of a role's bag every role has. Each role adds its own fields. */
