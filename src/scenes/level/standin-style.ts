@@ -81,6 +81,8 @@ export const COLOUR = {
 export const ALPHA = {
   shadow: 0.35,
   untargetable: 0.45,
+  /** A hit body where the flashes are reduced: its own colours, a little thinner, for the flash's time. */
+  hitTint: 0.7,
   down: 0.4,
   tellEdge: 0.9,
   tellFill: 0.3,

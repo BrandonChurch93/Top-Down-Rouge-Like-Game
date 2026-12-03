@@ -53,6 +53,15 @@ export interface WorldFlags {
    * src/world/index.ts carries the value too (that file is not the scene's): the scene sets the bit from this rev on.
    */
   readonly reduceMotion?: 4096;
+  /**
+   * The knight's capped pulse of a hit (kit/REQUESTS.md R75; game-plan/GAME-PLAN-settings.md l.36, `reduced`
+   * "caps luminance pulses"): on the rider's item, where the player's `flashing` is reduced (sink.flashing),
+   * in the place of `flash` and for the same ticks (`flash_hit_pulse_s` from the hit); the scene times it,
+   * the knight's painter lays the pulse at its cap and never the whole figure flat white. Under `off` he
+   * carries neither bit. Optional only until `FLAG` of src/world/index.ts carries the value too (that file
+   * is not the scene's).
+   */
+  readonly hitTint?: 8192;
 }
 
 /**
@@ -186,8 +195,11 @@ export interface WorldItem {
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
-   * and `until`. Whether a tell is the card's first is the painter's to reckon (`until` less
-   * `stateSince` beside the card's tell).
+   * and `until`, and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
+   * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
+   * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
+   * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
+   * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;

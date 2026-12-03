@@ -13,7 +13,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR } from '../../../src/scenes/level/standin-style';
-import { DRAW_TABLE, casesOf, layItem, standInCases, standInIdsLeft, standInsWhy } from '../../../src/scenes/level/table';
+import { BROKEN_RING_SHAPES, DRAW_TABLE, casesOf, layItem, standInCases, standInIdsLeft, standInsWhy } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -142,6 +142,11 @@ describe('the status marks of a body, items of their own (R62)', () => {
     // The slowed ring lies about the body, wider than it; the stun mark over its top; the gold dot within it.
     expect(slowed).toMatchObject({ x: at.x, y: at.y, colour: COLOUR.slow });
     expect(slowed.sx).toBeGreaterThan(at.size);
+    // A harmless cue (LEAD-RULINGS.md l.377, LR290 (2); the manager's BUILD-31, 8 (d)): the slow's ring is
+    // separated segments, no closed line. RED CONTROL: the closed thin line it was laid with is none of them.
+    expect(BROKEN_RING_SHAPES).toContain(slowed.shape);
+    expect(BROKEN_RING_SHAPES).not.toContain('edgeThin');
+    expect(BROKEN_RING_SHAPES).not.toContain('edge');
     expect(stunned).toMatchObject({ x: at.x, colour: COLOUR.stun });
     expect(stunned.y).toBeLessThan(at.y - at.size);
     expect(gold).toMatchObject({ x: at.x, colour: COLOUR.goldCarrier });

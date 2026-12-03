@@ -10,7 +10,7 @@ import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/i
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel } from '../../../src/scenes/level/kinds';
+import { FLAG, FLASHING_WORDS, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
@@ -127,15 +127,18 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(false);
       scene.setMarkPalette(`${word}.other`);
-      scene.setFlashing(`${flashing}.other`);
+      // Another word of the setting's three (kinds.ts, FLASHING); a word that is none of them throws.
+      const other = FLASHING_WORDS.find((w) => w !== flashing)!;
+      scene.setFlashing(other);
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(null);
       scene.setMarkPalette(null);
       scene.setFlashing(null);
       scene.draw(dev.state, 1);
-      expect(got.map((g) => [g.highlight, g.palette, g.flashing])).toEqual([[undefined, undefined, undefined], [true, word, flashing], [false, `${word}.other`, `${flashing}.other`], [undefined, undefined, undefined]]);
+      expect(got.map((g) => [g.highlight, g.palette, g.flashing])).toEqual([[undefined, undefined, undefined], [true, word, flashing], [false, `${word}.other`, FLASHING_WORDS.find((w) => w !== flashing)!], [undefined, undefined, undefined]]);
       expect(() => scene.setMarkPalette('')).toThrow(/danger_mark_palette/);
       expect(() => scene.setFlashing('')).toThrow(/flashing/);
+      expect(() => scene.setFlashing(`${flashing}.other`)).toThrow(/flashing/);
       // The width is the canvas's own, on every picture, and a pixel of it is the sink's pixel.
       for (const g of got) {
         expect(g.widthPx).toBe(px.width);

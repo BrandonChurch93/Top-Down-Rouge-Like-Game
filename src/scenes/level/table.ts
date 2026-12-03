@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, FLASHING, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -17,6 +17,11 @@ export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
 ] as const;
+/**
+ * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
+ * cue that is ring-shaped is laid with one of these (game-plan/LEAD-RULINGS.md l.377, LR290 (2)).
+ */
+export const BROKEN_RING_SHAPES: readonly StaticShape[] = ['dash'];
 /** The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner share. */
 export const DYNAMIC_SHAPES = ['annulus', 'sector'] as const;
 export type StaticShape = (typeof STATIC_SHAPES)[number];
@@ -42,6 +47,11 @@ export interface PartSink {
   /** The length of one device pixel in L, at this picture (the view sets it). Absent or 0: no screen. */
   readonly pixelL?: number;
   /**
+   * The word of the player's `flashing` (src/contracts/world.ts, `flashing`): a stand-in of a hit body reads
+   * it as a painter does. Absent: the setting's start.
+   */
+  readonly flashing?: string;
+  /**
    * The two sizes of a number in the field, in points of the screen, a big hit's and the others', as the app
    * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
    */
@@ -62,7 +72,6 @@ export interface PictureSink extends PartSink {
   readonly brightnessPct?: number;
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
-  readonly flashing?: string;
   inMark?: WorldSink['inMark'];
 }
 
@@ -277,8 +286,13 @@ function enemy(it: DrawItem, s: PartSink): void {
   const look = bodyLook(it.look);
   const mark = FORM_MARK[it.form as EnemyForm];
   if (!mark) throw new Error(`The scene has no row for the enemy form "${it.form}" (body ${it.look}, id ${it.id})`);
-  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
-  const flash = (it.flags & FLAG.flash) !== 0;
+  // A hit body by the word of the player's `flashing` (model.ts, setFlashing; game-plan/GAME-PLAN-settings.md
+  // l.36, l.97): on, drawn white; reduced, "a gentle 0.05 s opacity tint with no bright pulse", its own
+  // colours a little thinner; off, as if not hit, whatever flag came.
+  const hit = (it.flags & FLAG.flash) !== 0;
+  const gentle = hit && s.flashing === FLASHING.reduced;
+  const flash = hit && !gentle && s.flashing !== FLASHING.off;
+  const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -333,7 +347,9 @@ function status(it: DrawItem, s: PartSink): void {
   const r = it.size;
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   switch (it.look as StatusLook) {
-    case 'slowed': s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
+    // A harmless cue (game-plan/LEAD-RULINGS.md l.377, LR290 (2): "A ring-shaped cue is broken into
+    // separated segments", no closed outline, no glow, no fill; the manager's BUILD-31, 8 (d)): dashes.
+    case 'slowed': s.add('dash', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
     case 'stunned': s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a); break;
     case 'gold': s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a); break;
     default: throw new Error(`The scene has no row for the status mark "${it.look}" (body ${it.id}): its rows are ${STATUS_LOOKS.join(', ')}`);

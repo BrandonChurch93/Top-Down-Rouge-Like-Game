@@ -37,6 +37,12 @@ export const FLAG = {
   veteran: 2048,
   /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
   reduceMotion: 4096,
+  /**
+   * The knight's capped pulse of a hit, where the flashes are reduced (kit/REQUESTS.md R75; the name and the
+   * bit agreed with the knight's painter on Dec 3, 2026): on the rider's item, in the flash's place and for
+   * its ticks (model.ts, setFlashing).
+   */
+  hitTint: 8192,
 } as const satisfies WorldFlags;
 
 /**
@@ -892,6 +898,23 @@ export function numberFloorPt(): number {
 export function riderFlashS(): number {
   return proseNumber('flash_hit_pulse_s');
 }
+
+/**
+ * The three words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36: "`on`, `reduced`,
+ * `off`"): the first is the setting's start, read from the data; the other two are the plan's words.
+ */
+export const FLASHING = { on: settingWord('flashing'), reduced: 'reduced', off: 'off' } as const;
+/** The three, as a list: a word handed to the scene is one of them (model.ts, setFlashing). */
+export const FLASHING_WORDS: readonly string[] = [FLASHING.on, FLASHING.reduced, FLASHING.off];
+
+/**
+ * The words of the rider's item's `state` (model.ts, the rider; the lead's ruling of Dec 3, 2026, 12:37 PM
+ * MT; the manager's BUILD-31, 2 (e) and 3 (c)): `risen` while the safety of a rise runs (`until` the tick it
+ * ends), `down` from the end of a run by death (`stateSince` that tick). Absent at every other time.
+ * PICK of the two words, agreed with the knight's painter by mail: the plan names the aura
+ * (game-plan/SCREENS-run.md l.1130) and the fall, and no word of a list.
+ */
+export const RIDER_STATE = { risen: 'risen', down: 'down' } as const;
 
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md

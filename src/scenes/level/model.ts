@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksO
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, isGroundShape,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
   STATUS_MARKS,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -126,9 +126,13 @@ export class SceneModel {
    * facing last changed (-1: it has not).
    */
   private riderHitAt = -1;
+  /** The word of the player's `flashing` (setFlashing). */
+  private flashing: string = FLASHING.on;
   private riderHitAngle = 0;
   /** The tick at which the safety his last hit began ends (R63); -1 where he was never hit. */
   private riderHitSafeUntil = -1;
+  /** The tick of his last rise (the event `revived`); -1 where the scene saw none. */
+  private riderRoseAt = -1;
   private riderFaced: 1 | -1 | 0 = 0;
   private riderTurnedAt = -1;
   /** The tick of his turn before that one; -1 while he has turned once or never (kit/REQUESTS.md R22). */
@@ -253,6 +257,7 @@ export class SceneModel {
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
+    this.riderRoseAt = -1;
     this.riderFaced = 0;
     this.riderTurnedAt = -1;
     this.riderTurnedBefore = -1;
@@ -285,6 +290,32 @@ export class SceneModel {
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
+  }
+
+  /**
+   * The word of the player's `flashing` as the one who shows the scene hands it (kinds.ts, FLASHING;
+   * game-plan/GAME-PLAN-settings.md l.36, l.96, l.97; the lead's order of Dec 3, 2026, 12:10 PM MT). The
+   * app hands `reduced` while Reduce Motion is active and the player's own word is not `off`, so the
+   * scene reads this word alone. Null, or never called: the setting's start.
+   *  - `on`: a hit body carries the flash, the knight his pulse (FLAG.flash), as before the word.
+   *  - `reduced`: the knight carries no flash; for the same ticks he carries FLAG.hitTint, and his painter
+   *    lays the pulse at its cap, never the whole figure flat white (the manager's BUILD-31, 2 (b), Dec 3,
+   *    2026: "With reduced the pulse is capped ... the cap is the painter's logged pick"). An enemy's
+   *    flash flag stays: its painter reads the same word from the sink and lays the gentle tint of
+   *    game-plan/GAME-PLAN-settings.md l.97 in the flash's place.
+   *  - `off`: no flash flag on any body, and no capped pulse: "with flashing Off no cue is a bright
+   *    flash" (game-plan/GAME-PLAN-systems.md l.608); the knight's hurt outline (hitAt, endAt) stays.
+   * PICK (l.36 says `reduced` "caps luminance pulses" and l.96 gives the pulse one length; l.97's "steady
+   * 0.15 s outline tint" lies inside the hurt's outline, which holds one strength for the whole safety,
+   * BUILD-31, 2 (c)): the capped pulse lasts as the pulse does, `flash_hit_pulse_s`, with Reduce Motion or
+   * without it, and `reduce_motion_rider_hit_tint_s` times nothing of the list. Agreed with the knight's
+   * painter by mail on Dec 3, 2026. To undo: the lines of the list that read this word for the rider.
+   * It takes effect from the next picture; nothing is kept that a replay would not give again.
+   */
+  setFlashing(word: string | null): void {
+    if (word === null) { this.flashing = FLASHING.on; return; }
+    if (!FLASHING_WORDS.includes(word)) throw new Error(`The flashing is one of ${FLASHING_WORDS.join(', ')}, got "${word}"`);
+    this.flashing = word;
   }
 
   /** After each tick of the rules, with the events of that tick. */
@@ -547,6 +578,7 @@ export class SceneModel {
         this.ring('heal', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'revived':
+        this.riderRoseAt = e.tick;
         this.ring('revive', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'levelEarned':
@@ -1052,7 +1084,7 @@ export class SceneModel {
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
       const flashed = this.flashAt.get(d.id);
-      if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
+      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     }
 
     // Bodies by their y, the farther first; two at one y in id order. A regular or an elite that winds up
@@ -1085,7 +1117,7 @@ export class SceneModel {
       it.hitAt = this.moments.hitAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       const flashed = this.flashAt.get(e.id);
-      if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
+      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
       if (e.stunUntil > now) it.flags |= FLAG.stunned;
       if (e.slowMult < 1) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
@@ -1150,6 +1182,28 @@ export class SceneModel {
       r.angle = this.riderHitAngle;
       r.endAt = this.riderHitSafeUntil;
     }
+    // His fall and the safety after a rise, by the three fields a body says its act by (the lead's ruling
+    // of Dec 3, 2026, 12:37 PM MT: "NO new field where the three that stand can say it"; src/contracts/world.ts,
+    // `state`, kit/REQUESTS.md R75). Each is read from the rules' state at every picture, so a list drawn
+    // from a state the scene never saw a tick of says the same.
+    //  - The fall (the manager's BUILD-31, 3 (c)): the run ended by death, which is the lethal hit with no
+    //    revive left and the press of Fall alike (src/sim/rider/index.ts, death and overlayInput): the word
+    //    RIDER_STATE.down, and `stateSince` the tick of that end. No `until`: its length is his painter's.
+    //  - The safety after a rise (BUILD-31, 2 (e): "golden, on the mount's own picture, for
+    //    `revive_safety_s`"; game-plan/SCREENS-run.md l.1130, l.1143): while the rules hold it
+    //    (rider.reviveSafetyUntil, 0 where none runs: written at a rise and again where the rewards a rise
+    //    opened close, taken back at its end): the word RIDER_STATE.risen, `until` that tick, and
+    //    `stateSince` the tick of the rise where the scene saw the event. The picture is his painter's; the
+    //    scene lays nothing of it on the floor (game-plan/LEAD-RULINGS.md l.377, LR290 (1)).
+    const end = state.run.end;
+    if (end !== null && end.route === 'death') {
+      r.state = RIDER_STATE.down;
+      r.stateSince = end.tick;
+    } else if (rider.reviveSafetyUntil !== 0) {
+      r.state = RIDER_STATE.risen;
+      if (this.riderRoseAt >= 0) r.stateSince = this.riderRoseAt;
+      r.until = rider.reviveSafetyUntil;
+    }
     // The player's option, said to his painter (R63): while Reduce Motion is on, in every picture, so that
     // the hurt's outline holds one strength and the jolt is the setting's own; the scene draws neither.
     if (this.reduceMotion) r.flags |= FLAG.reduceMotion;
@@ -1163,7 +1217,11 @@ export class SceneModel {
       // And where a whole flip to this facing would have begun, whatever turns came before (turnFrom).
       r.turnFrom = this.riderTurnFrom;
     }
-    if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
+    // By the word of `flashing` (setFlashing): his pulse, or his capped pulse, or neither; one length.
+    if (this.riderFlashUntil > now) {
+      if (this.flashing === FLASHING.on) r.flags |= FLAG.flash;
+      else if (this.flashing === FLASHING.reduced) r.flags |= FLAG.hitTint;
+    }
     if (rider.hp <= 0) r.flags |= FLAG.down;
 
     // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second

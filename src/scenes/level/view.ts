@@ -266,13 +266,14 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * The word of the player's `flashing`, for the painters (`sink.flashing`; kit/REQUESTS.md, the marks'
-   * painter's row of update 17); null takes it back. Handed by the one who shows the scene, as the palette
-   * is. Not in the contract of the scene yet.
+   * The word of the player's `flashing` (src/contracts/level-scene.ts, setFlashing): for the painters
+   * (`sink.flashing`; kit/REQUESTS.md, the marks' painter's row of update 17) and for the list (model.ts,
+   * setFlashing: which body carries a flash, and the knight's capped pulse); null takes it back. Handed by
+   * the one who shows the scene, as the palette is. A word that is none of the setting's three throws.
    */
   setFlashing(word: string | null): void {
+    this.model.setFlashing(word);
     if (word === null) delete this.sink.flashing;
-    else if (word === '') throw new Error('The flashing is a word of the setting flashing, got an empty one');
     else this.sink.flashing = word;
   }
 
