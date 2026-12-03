@@ -60,7 +60,8 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
   switch (start.trigger) {
     // The bed and the ground sound "from level start to level end" (l.1556 on); the land's music gives way to the
     // boss's at ring lock (l.1681: "except in a boss or lord fight").
-    case 'runBegins.land': return isMusic(cue) ? [pair('ringLocked', ANY), RUN_ENDS] : [RUN_ENDS];
+    // A lord's ring is told by its own name (src/sound/signals.ts, the pick at ringLocked): the land's music ends at both.
+    case 'runBegins.land': return isMusic(cue) ? [pair('ringLocked', ANY), pair('ringLocked.lord', ANY), RUN_ENDS] : [RUN_ENDS];
     case 'levelGoesOn.land': return [];
     // "While the rider is near the drawn prop" (l.1566).
     case 'scene.propInView': return [pair('scene.propOutOfView', start.key), RUN_ENDS];
