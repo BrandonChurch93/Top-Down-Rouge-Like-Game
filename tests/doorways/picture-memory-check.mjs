@@ -1,0 +1,72 @@
+// node tests/doorways/picture-memory-check.mjs
+// The measured half of game-plan/STORES.md section 4, the eighth line ("Sprite sheets are ... px a side at
+// most, loaded per land and released. A written ledger of picture memory, with a danger line at about ... MB.
+// ... Proved by: the ledger file, and the peak shown on the measurement's results screen."). The written half
+// is pipeline/PICTURE-MEMORY.tsv and tests/doorways/picture-memory.test.ts.
+//
+// The built page rides a run at each of the four judged windows with a count laid under it before its own
+// scripts run (TALLY_SCRIPT of src/app/doorways/picture-memory.mjs): every texture and render buffer the page
+// asks of WebGL 2 and every one it gives back. The proof holds when the count sees the page's pictures at all,
+// the peak stands under the plan's danger line, no texture is wider than the plan's sheet side, and every
+// picture file of the build stands in the ledger. The two numbers are read from the plan's sentence.
+//
+// Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
+// in out/work/picture-memory/peak.json.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
+import { at, config } from '../../tools/lib.mjs';
+import { LEDGER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+
+ensureBuilt();
+const plan = planLine();
+const site = await serveDist();
+const { browser } = await launch({});
+let bad = 0;
+const say = (ok, text) => { if (!ok) bad += 1; console.log(`picture-memory: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
+const cfg = config();
+const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'object');
+// A second of the run for each stop; the rate is the plan's, read by its name.
+const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
+const measures = [];
+
+try {
+  // The files: every picture of the build stands in the ledger.
+  const ledger = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')[1]);
+  const shipped = pictureFiles(at('dist'));
+  const lacking = shipped.filter((f) => !ledger.includes(f));
+  say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
+
+  for (const [name, win] of windows) {
+    const context = await browser.newContext({ viewport: { width: win.width, height: win.height }, deviceScaleFactor: 1 });
+    await context.addInitScript(TALLY_SCRIPT);
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    const m = await page.evaluate(async (steps) => {
+      try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+      const g = window.game;
+      g.openScreen('title', 'first_ride');
+      await g.draw();
+      const title = { ...window.__pictureMemory };
+      g.pressControl('menu.title.ride');
+      if (g.state() === null) return { fault: 'Ride started no run.' };
+      for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
+      const canvas = document.getElementById('stage');
+      return { title, run: { ...window.__pictureMemory }, canvas: { width: canvas.width, height: canvas.height }, screen: g.screen().id };
+    }, STEPS);
+    if (m.fault || faults.length) { say(false, `${name}: ${m.fault ?? faults.join(' | ').slice(0, 300)}`); await context.close(); continue; }
+    measures.push({ window: name, ...m });
+    say(m.run.peakBytes > 0 && m.run.made > 0, `${name}: the count sees the page's pictures (${m.run.made} made, ${m.run.released} released, ${m.run.textures} textures and ${m.run.buffers} render buffers held on ${m.screen})`);
+    say(m.run.peakBytes < plan.dangerBytes, `${name}: the peak is ${mb(m.run.peakBytes)} MB (${mb(m.title.peakBytes)} MB on the Title), under the danger line of ${plan.dangerMb} MB; the canvas itself, ${m.canvas.width} by ${m.canvas.height}, is not in the count`);
+    say(m.run.largestSide <= plan.sideMax, `${name}: the widest texture is ${m.run.largestSide} px a side, of ${plan.sideMax} px at most`);
+    await context.close();
+  }
+  mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });
+  writeFileSync(at('out', 'work', 'picture-memory', 'peak.json'), JSON.stringify({ plan, measures }, null, 2) + '\n');
+} finally {
+  await browser.close();
+  await site.close();
+}
+console.log(`picture-memory: ${bad === 0 ? 'PASS' : 'FAIL'}`);
+process.exit(bad === 0 ? 0 : 1);

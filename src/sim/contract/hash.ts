@@ -16,9 +16,14 @@
 //      as if it were not there, so a run that gives none hashes as it did before the options' lines.
 //   8. The solids (`field.solids`) are hashed only when one stands in the window: an absent or an empty list
 //      is hashed as if it were not there, so a run that meets no solid hashes as it did before contract 2.
+//   9. What contract 3 added to the state at rest is not hashed: `run.extraTryUsed` when false,
+//      `rider.reviveSafetyUntil` when 0, `build.own` with no key that holds a value, `stats.rises` when 0,
+//      `stats.firstSteerTick` when NO_TICK, `shapes` when empty, and `field.barriers` when absent or empty
+//      are hashed as if they were not there. Each is hashed whole when it is anything else, so a run in
+//      which no owner has written one hashes as it did before contract 3.
 // The hash is 16 hexadecimal digits. It is no secret hash: it tells two states apart, nothing more.
 import { mix32 } from '../../core/rng';
-import { ZOOM_NONE } from './state';
+import { NO_TICK, ZOOM_NONE } from './state';
 import type { State } from './types';
 
 export type HashState = (state: State) => string;
@@ -96,8 +101,8 @@ function viewHashed(view: State['view']): Record<string, unknown> {
   return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
 }
 
-/** Rule 7: options with no key that holds a value. */
-function nothingGiven(options: State['options'] | undefined): boolean {
+/** Rule 7 (and rule 9 for `build.own`): a bag with no key that holds a value. */
+function nothingGiven(options: object | undefined): boolean {
   return options === undefined || Object.values(options).every((v) => v === undefined);
 }
 
@@ -108,17 +113,53 @@ function nothingGiven(options: State['options'] | undefined): boolean {
  * stands in it and no hash moves. To undo: hash the field as it stands.
  */
 function fieldHashed(field: State['field']): Record<string, unknown> {
-  return { ...field, solids: field.solids !== undefined && field.solids.length > 0 ? field.solids : undefined };
+  return {
+    ...field,
+    solids: field.solids !== undefined && field.solids.length > 0 ? field.solids : undefined,
+    // Rule 9.
+    barriers: field.barriers !== undefined && field.barriers.length > 0 ? field.barriers : undefined,
+  };
+}
+
+/**
+ * Rule 9: the parts of the state that contract 3 widened, as they are hashed. A field at rest is left out
+ * (rule 5 does the rest).
+ * PICK (the lead's order of Dec 3, 2026, 2:08 AM MT, "src/data/MANIFEST.json moved in t21: a replay
+ * committed before it is refused until H's ride lands", asks no second ride for the cut): the new fields
+ * are made in makeState, so that no reader meets an absent one, and hashed only once written, so that no
+ * hash and no replay moves by the cut alone. To undo: hash the state as it stands.
+ */
+const REST: { [K in keyof State]?: (part: State[K]) => unknown } = {
+  view: viewHashed,
+  field: fieldHashed,
+  run: (run) => ({ ...run, extraTryUsed: run.extraTryUsed ? true : undefined }),
+  rider: (rider) => ({ ...rider, reviveSafetyUntil: rider.reviveSafetyUntil === 0 ? undefined : rider.reviveSafetyUntil }),
+  build: (build) => ({ ...build, own: nothingGiven(build.own) ? undefined : build.own }),
+  stats: (stats) => ({ ...stats, rises: stats.rises === 0 ? undefined : stats.rises, firstSteerTick: stats.firstSteerTick === NO_TICK ? undefined : stats.firstSteerTick }),
+};
+
+/** One part of the state as it is hashed. */
+function hashedPart<K extends keyof State>(state: State, key: K): unknown {
+  const rest = REST[key] as ((part: State[K]) => unknown) | undefined;
+  return rest === undefined ? state[key] : rest(state[key]);
+}
+
+/** Rules 7 and 9: a whole part of the state that is left out. */
+function leftOut(state: State, key: keyof State): boolean {
+  if (key === 'log') return true;
+  if (key === 'options') return nothingGiven(state.options);
+  if (key === 'shapes') return state.shapes === undefined || state.shapes.length === 0;
+  return false;
 }
 
 /** The hash of a state, by the rule above. */
 export const hashState: HashState = (state) => {
   const h = new Hasher();
-  const keys = (Object.keys(state) as (keyof State)[]).filter((k) => k !== 'log' && !(k === 'options' && nothingGiven(state.options))).sort();
+  const keys = (Object.keys(state) as (keyof State)[]).filter((k) => !leftOut(state, k)).sort();
   h.feed(keys.length);
   for (const k of keys) {
     h.text(k);
-    walk(h, k === 'view' ? viewHashed(state.view) : k === 'field' ? fieldHashed(state.field) : state[k], k);
+    walk(h, hashedPart(state, k), k);
   }
   return h.hex();
 };

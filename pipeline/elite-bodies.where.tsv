@@ -1,0 +1,12 @@
+card	key	read
+2. Houndmaster (LA1 Named Elite 2)	bandFrom_L	Class words~Retreats along `RitualBand`
+2. Houndmaster (LA1 Named Elite 2)	bandTo_L	Class words/Retreats along `RitualBand` [\d.]+ to ([\d.]+) L/
+4. Elder Briar Witch (LA2 Named Elite 2)	bandFrom_L	Class words~Holds `RitualBand`
+4. Elder Briar Witch (LA2 Named Elite 2)	bandTo_L	Class words/Holds `RitualBand` [\d.]+ to ([\d.]+) L/
+8. Sun-Priestess (LA4 Named Elite 2)	bandFrom_L	Class words/Holds ([\d.]+) to [\d.]+ L range/
+8. Sun-Priestess (LA4 Named Elite 2)	bandTo_L	Class words/Holds [\d.]+ to ([\d.]+) L range/
+10. Blizzard Caller (LA5 Named Elite 2)	bandFrom_L	Class words~Holds `RitualBand`
+10. Blizzard Caller (LA5 Named Elite 2)	bandTo_L	Class words/Holds `RitualBand` [\d.]+ to ([\d.]+) L/
+10. Blizzard Caller (LA5 Named Elite 2)	retreatInside_L	Class words~if rider closes inside
+14. Armillary Countess (LA7 Named Elite 2)	bandFrom_L	Class words~Holds `RitualBand`
+14. Armillary Countess (LA7 Named Elite 2)	bandTo_L	Class words/Holds `RitualBand` [\d.]+ to ([\d.]+) L/

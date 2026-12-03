@@ -8,6 +8,8 @@ import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, JsonObject, LevelDa
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
+import { SWEEP_EDGES, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
+import type { SweepBook } from './sweep';
 
 export * from './plan-of-level';
 export { eliteSlotBodies, lessonBeatS, stampedeLaneWidthL } from './plan';
@@ -75,6 +77,10 @@ interface Own {
   kept: Kept[];
   /** The last ring that landed: its tick and the bearing of its open gap. The enemies read it (a stand-in). */
   gap: { tick: number; x: number; y: number };
+  /** The Crow Sweeps of the level (./sweep.ts): the wave block of the last one and how many it has seen. */
+  sweeps?: SweepBook;
+  /** A sweep that is due and waits for a safe start: its size and the edge its flock tries first, drawn once. */
+  sweepDue?: { size: number; edge: number };
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -416,8 +422,18 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // are read as: a due event waits, and starts on the first tick both hold.
   const gapOver = own.lastEvent < 0 || state.clock.wave - own.lastEvent >= ctx.ticks(data.number('ev_min_gap_s'));
   const bossNear = level.fights.some((f, i) => !state.fightsDone.includes(i) && f.atS >= now && f.atS - now <= data.number('ev_boss_clear_s'));
-  const kind = gapOver && !bossNear ? EVENT_KINDS.find((k) => now >= own.next[k]!) : undefined;
-  if (kind) {
+  // On a level whose roster has met the land's event-only flock, the stampede's turn is a Crow Sweep
+  // (./sweep.ts, sweepBody): its flock forms at once outside an edge and its own hand marks the lane for the
+  // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
+  // safe tick (ENEMIES-behaviours.md l.648) and holds no other event back.
+  const sweep = sweepBody(data, level);
+  const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
+  const kind = due.find((k) => k !== 'stampede' || sweep === null || formSweep(state, ctx, sweep));
+  if (kind === 'stampede' && sweep !== null) {
+    own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind });
+  } else if (kind) {
     const stream = ctx.stream('spawn.event');
     const range = data.tables.settings[`ev_${kind}_size`].value as { from: number; to: number };
     const size = range.from + stream.int(range.to - range.from + 1);
@@ -454,6 +470,42 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   if (landing.length === 0) return;
   own.pending = own.pending.filter((p) => p.at > tick);
   for (const p of landing) land(state, ctx, p);
+}
+
+/**
+ * Form the flock of a Crow Sweep now, if it may start (ENEMIES-behaviours.md l.114: "One sweep per wave block
+ * (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the
+ * middle of a crowd"); true when it formed. The size is the stampede's (BALANCE.md l.325, one clock), never
+ * past the event's cap. Each body is given its heading as its velocity on the tick it spawns (the stand-in of
+ * the stampede's bodies: SpawnRequest holds no heading).
+ * PICK (l.114, "one event in play", names no end of an event): an event is in play while its warning runs or
+ * a body it landed lives.
+ */
+function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; first: boolean }): boolean {
+  const own = ownOf(state);
+  const data = ctx.data;
+  const all = bodies(state);
+  const book = own.sweeps ?? { block: -1, count: 0 };
+  const inPlay = own.pending.length + (all.some((e) => e.form === 'event') ? 1 : 0);
+  if (!maySweep(book, state.clock.minute, sweepLimitPerBlock(data), inPlay)) return false;
+  if (!own.sweepDue) {
+    // The draws of a sweep, made once, on the first tick it could start: its size and the edge it tries first.
+    const stream = ctx.stream('spawn.event');
+    const range = data.tables.settings['ev_stampede_size'].value as { from: number; to: number };
+    own.sweepDue = { size: range.from + stream.int(range.to - range.from + 1), edge: stream.int(SWEEP_EDGES.length) };
+  }
+  const size = Math.min(own.sweepDue.size, Math.max(0, state.meta.capRow.event - all.length));
+  if (size === 0) return false;
+  const r = bodyRadius(data, body.hpClass, 'event');
+  const plan = pickSweep(state.view, state.rider.pos, own.sweepDue.edge, size, r, data.number('spawn_ring_margin_L'), sweepLaneWidthL(data), all);
+  if (plan === null) return false;
+  for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1).vel = { x: plan.dir.x, y: plan.dir.y };
+  // The event-only lesson (l.648): the first sweep of the level that first meets the flock reserves the
+  // lesson's beat.
+  if (body.first && book.block < 0) own.lessonUntil = state.clock.tick + ctx.ticks(lessonBeatS());
+  own.sweeps = noteSweep(book, state.clock.minute);
+  delete own.sweepDue;
+  return true;
 }
 
 /** Land an event's bodies, never past the event's cap. */
