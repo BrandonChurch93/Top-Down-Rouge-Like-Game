@@ -4899,6 +4899,52 @@
       "Judicator of the Gate",
       "Chime Caller"
     ],
+    "strikeClasses": {
+      "Alpha Dire Wolf": [
+        "Heavy"
+      ],
+      "Armillary Countess": [],
+      "Bile-Belly Troll": [
+        "Graze"
+      ],
+      "Blizzard Caller": [
+        "Hit"
+      ],
+      "Brimstone Warlock": [
+        "Graze"
+      ],
+      "Chime Caller": [
+        "Hit"
+      ],
+      "Coven Mire-Witch": [],
+      "Dread Champion": [
+        "Hit"
+      ],
+      "Elder Briar Witch": [
+        "Hit"
+      ],
+      "Frost Giant Jarl": [
+        "Graze"
+      ],
+      "Houndmaster": [
+        "Hit"
+      ],
+      "Huntsman of the Glade": [
+        "Hit"
+      ],
+      "Ironclad Captain": [
+        "Hit"
+      ],
+      "Judicator of the Gate": [
+        "Hit"
+      ],
+      "Obsidian Scarab-Guard": [
+        "Heavy"
+      ],
+      "Sun-Priestess": [
+        "Hit"
+      ]
+    },
     "verbs": [
       "adds",
       "upgrades",
@@ -6887,6 +6933,143 @@
       }
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
+  },
+  "runnerLands": {
+    "byLand": {
+      "LA1": {
+        "boss": "Fox Plunder-Rider",
+        "events": {
+          "cart_thump": {
+            "coins": 5
+          },
+          "headoff": {
+            "coins": 5
+          }
+        },
+        "runner": "fox",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA2": {
+        "boss": "Reliquary Hart",
+        "events": {},
+        "runner": "hart",
+        "spill": {
+          "coins": 15,
+          "pouches": 0
+        },
+        "unreachable_max_s": 0
+      },
+      "LA3": {
+        "boss": "Toadback Smuggler",
+        "events": {},
+        "runner": "smuggler",
+        "spill": {
+          "coins": 0,
+          "pouches": 2
+        },
+        "unreachable_max_s": 0
+      },
+      "LA4": {
+        "boss": "Gold-Thief on a Sand Strider",
+        "events": {
+          "collapse": {
+            "coins": 5
+          },
+          "sledge_thump": {
+            "coins": 5
+          }
+        },
+        "runner": "goldthief",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 1.5
+      },
+      "LA5": {
+        "boss": "Draugr Sled-Robber",
+        "events": {
+          "fishtail": {
+            "coins": 5
+          }
+        },
+        "runner": "sled",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA6": {
+        "boss": "Ashen Tithe-Rider",
+        "events": {
+          "trail_puddle": {
+            "coins": 1
+          },
+          "whip": {
+            "coins": 5
+          }
+        },
+        "runner": "tithe_rider",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA7": {
+        "boss": "Hob Horse-Thief",
+        "events": {
+          "coffer_thump": {
+            "coins": 5
+          }
+        },
+        "runner": "horsethief",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA8": {
+        "boss": "Treasury Chariot",
+        "events": {
+          "lid_slam": {
+            "coins": 5
+          }
+        },
+        "runner": "chariot",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      }
+    },
+    "names": [
+      "unreachable_max_s",
+      "spill.pouches",
+      "spill.coins"
+    ],
+    "order": [
+      "LA1",
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "role": "runner",
+    "spillWords": [
+      "pouches",
+      "coins"
+    ]
   },
   "splitterChildren": {
     "count": 2,

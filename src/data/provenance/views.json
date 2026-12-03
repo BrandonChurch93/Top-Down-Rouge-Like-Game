@@ -11609,7 +11609,8 @@
       "words": "Starting on Level 6 of each land, named elites appear in veteran trim"
     },
     "how": "the level: the shared rule \"Level 6 veteran trim (PROPOSAL, E2, LR54)\", the words \"Starting on Level <n> of each land\"; an elite's trim: the Changes of its attack cards (one bears it, the others say \"No second veteran behaviour on this card\")",
-    "line": 24
+    "line": 24,
+    "strikeClasses": "the damage classes the Changes of the card that bears the trim write as \"<Class> once\", in the plan's order; none where they write none"
   },
   "enemyAttacks": {
     "cards": {
@@ -13667,6 +13668,218 @@
           951
         ]
       }
+    }
+  },
+  "runnerLands": {
+    "byLand": {
+      "LA1": {
+        "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+        "heading": "Fox Plunder-Rider (Runner)",
+        "line": 156,
+        "settings": {
+          "fox.cart_thump.coins": {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 181
+          },
+          "fox.headoff.coins": {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 181
+          },
+          "fox.spill.coins": {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 181
+          },
+          "fox.spill.pouches": {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 181
+          },
+          "fox.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+            "line": 181
+          }
+        }
+      },
+      "LA2": {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "heading": "Reliquary Hart (Runner)",
+        "line": 147,
+        "settings": {
+          "hart.spill.coins": {
+            "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+            "line": 178
+          },
+          "hart.spill.pouches": {
+            "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+            "line": 177
+          },
+          "hart.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+            "line": 172
+          }
+        }
+      },
+      "LA3": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "heading": "Toadback Smuggler (Runner)",
+        "line": 148,
+        "settings": {
+          "smuggler.spill.coins": {
+            "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+            "line": 179
+          },
+          "smuggler.spill.pouches": {
+            "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+            "line": 178
+          },
+          "smuggler.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+            "line": 173
+          }
+        }
+      },
+      "LA4": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "heading": "Gold-Thief on a Sand Strider (Runner)",
+        "line": 167,
+        "settings": {
+          "goldthief.collapse.coins": {
+            "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+            "line": 187
+          },
+          "goldthief.sledge_thump.coins": {
+            "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+            "line": 194
+          },
+          "goldthief.spill.coins": {
+            "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+            "line": 194
+          },
+          "goldthief.spill.pouches": {
+            "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+            "line": 194
+          },
+          "goldthief.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+            "line": 194
+          }
+        }
+      },
+      "LA5": {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "heading": "Draugr Sled-Robber (Runner)",
+        "line": 140,
+        "settings": {
+          "sled.fishtail.coins": {
+            "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+            "line": 164
+          },
+          "sled.spill.coins": {
+            "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+            "line": 164
+          },
+          "sled.spill.pouches": {
+            "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+            "line": 164
+          },
+          "sled.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+            "line": 164
+          }
+        }
+      },
+      "LA6": {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "heading": "Ashen Tithe-Rider (Runner)",
+        "line": 139,
+        "settings": {
+          "tithe_rider.spill.coins": {
+            "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+            "line": 163
+          },
+          "tithe_rider.spill.pouches": {
+            "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+            "line": 163
+          },
+          "tithe_rider.trail_puddle.coins": {
+            "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+            "line": 163
+          },
+          "tithe_rider.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+            "line": 163
+          },
+          "tithe_rider.whip.coins": {
+            "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+            "line": 163
+          }
+        }
+      },
+      "LA7": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "heading": "Hob Horse-Thief (Runner)",
+        "line": 173,
+        "settings": {
+          "horsethief.coffer_thump.coins": {
+            "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+            "line": 198
+          },
+          "horsethief.spill.coins": {
+            "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+            "line": 198
+          },
+          "horsethief.spill.pouches": {
+            "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+            "line": 198
+          },
+          "horsethief.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+            "line": 198
+          }
+        }
+      },
+      "LA8": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "heading": "Treasury Chariot (Runner)",
+        "line": 178,
+        "settings": {
+          "chariot.lid_slam.coins": {
+            "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+            "line": 203
+          },
+          "chariot.spill.coins": {
+            "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+            "line": 203
+          },
+          "chariot.spill.pouches": {
+            "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+            "line": 203
+          },
+          "chariot.unreachable_max_s": {
+            "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+            "line": 203
+          }
+        }
+      }
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the role's word and the names are the code marks `<runner>.<name>` of game-plan/ENEMIES-bosses.md; a land's Runner is the boss of that role on its land card; each number is the setting of that name on the Runner's own first part",
+    "line": 542,
+    "rule": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "marks": [
+        {
+          "line": 542,
+          "span": "`<runner>.unreachable_max_s`"
+        },
+        {
+          "line": 545,
+          "span": "`<runner>.spill.pouches`"
+        },
+        {
+          "line": 545,
+          "span": "`<runner>.spill.coins`"
+        }
+      ]
     }
   },
   "splitterChildren": {
