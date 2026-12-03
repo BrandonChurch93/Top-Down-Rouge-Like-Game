@@ -34,7 +34,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { rad } from './kit';
-import { angleTo, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
+import { angleTo, laySignOwn, signOwn, toRingWall, unitOf } from './role';
 import type { Signature } from './role';
 import { skylordKit, skylordOwn } from './skylord';
 import type { SkylordSeams } from './skylord';
@@ -88,9 +88,8 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
        * edge on that line.
        * PICK (l.131 "never aims ... straight into a wall or pillar with less than 2.0 L of clear approach"
        * does not say what it does instead): with less than `greatroc.gust_clear_L` from the chest to the
-       * first wall along the cone's middle line, the ring's or a wall of the map where the field wrote one
-       * (state.field.bounds; role.ts toFirstWall), or with a solid on that line nearer than that, there is
-       * no downdraft.
+       * ring wall along the cone's middle line, or with a solid on that line nearer than that, there is no
+       * downdraft.
        * PICK (l.131 "a wall or pillar" names no list): every solid the contract gives (solidsOf: the
        * field's solids and its barriers, the Skylord's fallen blocks among them, which the role raises).
        */
@@ -103,7 +102,7 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         const face = angleTo(body.pos, state.rider.pos, skylordOwn(fight).aim) + 0;
         const u = unitOf(face);
         const chest: Vec = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
-        if (toFirstWall(state.field.bounds ?? null, fight.ring!, chest, face) < clearL) return null;
+        if (toRingWall(fight.ring!, chest, face) < clearL) return null;
         if (firstHit(solidsOf(state), chest.x, chest.y, chest.x + u.x * clearL, chest.y + u.y * clearL)) return null;
         own.x = chest.x;
         own.y = chest.y;
