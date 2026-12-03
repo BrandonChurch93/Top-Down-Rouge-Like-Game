@@ -33,10 +33,19 @@ export type EnemyBeat = (typeof ENEMY_BEATS)[number];
  * weapon. 'fire' is the tick an attack starts, sent from the weapons' frame for every weapon, with or
  * without a foe; the others are each weapon's own. A closed list, so that tsc holds the names. The asks'
  * rev 19: 'second' (the Pyre of Kings' second ring) and 'burn' (the Censer's circle when it burns).
+ * Contract 3B (the manager's BUILD-30, 1; SOUND.md l.318, l.350, l.351, l.1775, l.1807): 'volley', the tick
+ * The Wild Hunt's two arrows leave. The Hunt has two attacks and each tells its own start: a falcon's dive
+ * sends 'fire' on the tick it begins, as the Storm Falcons' does (W044 is the dive's, for all three weapons
+ * of its row), the arrows send 'volley' (W076, the Hunt's alone) on the tick they are loosed and no 'fire'
+ * at their cycle's start, and a dive that lands sends 'land' (W077).
+ * PICK (SOUND.md l.1775, W044 lists `the_wild_hunt` beside the falcons; l.1807, W076 is the Hunt's alone;
+ * the manager's reading and the lead's pick of Dec 3, 2026, 10:35 AM MT): the dive keeps 'fire' and the
+ * arrows take the new name, so no row of the sound's table moves but W076. To undo: one word here, and
+ * the Hunt's two senders.
  */
 export const WEAPON_BEATS = [
   'fire', 'couched', 'couchedThrust', 'pass', 'land', 'burst', 'catch', 'block', 'ready', 'snap', 'pull', 'bite', 'jump', 'bounce', 'summon',
-  'end', 'shatter', 'second', 'burn',
+  'end', 'shatter', 'second', 'burn', 'volley',
 ] as const;
 export type WeaponBeat = (typeof WEAPON_BEATS)[number];
 
@@ -57,13 +66,12 @@ export type SimEventBody =
    * for every other hit.
    * Contract 3 (H13; ENEMIES-behaviours.md l.283, l.305): a hit no weapon of the rider dealt (the Sapper's
    * blast, the Dead Fuse) says `source: 'enemy'`; such a hit is credited to no weapon, whatever `weapon` holds.
-   * PICK (work/CONTRACT-3-ASKS.md, H13; the kit's rule 4): `weapon` stays a DataId in this cut and the sender
-   * writes the dealing body's own data id in it: a null here breaks the sound's reader (src/sound/signals.ts
-   * l.100, on main d8ad8b5b). When that line takes a null, one line here makes it `DataId | null`. To undo:
-   * nothing. (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
+   * Contract 3B: `weapon` may be null on such a hit (EnemyHit.weapon, modules.ts); a reader credits a weapon
+   * only where `source` is absent and `weapon` is no null.
+   * (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
    * Contract 3A2: it is copied from the request's EnemyHit.shockSpent by whoever lands the hit, as `smite` is.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
@@ -211,14 +219,16 @@ export const EVENT_TYPES = [
   'chestChoice', 'chestRedrawn', 'chestCollected', 'evolved', 'fused', 'mutationStage', 'eliteArrived',
   'eliteWithdrawn', 'eliteReturned', 'eventStarted', 'bossWarning', 'fieldCleared', 'ringLocked', 'bossOpen',
   'bossKilled', 'quarterReached', 'checkpoint', 'revivePrompt', 'revived', 'runEnded',
+  // Contract 3B: the names contract 3 added (CONTRACT_3_EVENTS below), in its order.
+  'attackBeat', 'enemyBeat', 'hazardEnded', 'bossBeat', 'lordPhase', 'lordKilled', 'bossEscaped', 'ringChanged', 'ringFell',
+  'weaponFired', 'statusLaid', 'riderMoved', 'riderTurned', 'riderBumped', 'propBroken', 'itemDropped', 'freezeEnded', 'auraEnded',
+  'landRuleMet',
 ] as const satisfies readonly SimEvent['type'][];
 
 /**
  * Contract 3: the names of the events this cut added; none is sent until its owner sends it.
- * PICK (work/CONTRACT-3-ASKS.md, the V rows; the kit's rule 4): they stand in a list of their own and
- * EVENT_TYPES stays the events of before the cut: the sound's count holds one made event for each name of
- * EVENT_TYPES (tests/sound/count.test.ts l.80; src/sound/triggers.ts l.5), and a longer list breaks it. When
- * the sound makes one of each, the names move into EVENT_TYPES and this list goes. To undo: nothing.
+ * Contract 3B: every one stands in EVENT_TYPES too (the sound makes one of each now), so EVENT_TYPES is
+ * every event name once. This list stays for a reader that asks which names contract 3 brought.
  */
 export const CONTRACT_3_EVENTS = [
   'attackBeat', 'enemyBeat', 'hazardEnded', 'bossBeat', 'lordPhase', 'lordKilled', 'bossEscaped', 'ringChanged', 'ringFell',

@@ -1,0 +1,1860 @@
+{
+ "screen": "Store, layout B, banners_item_short_gold_not_approved",
+ "screen_id": "store",
+ "shape": "upright_phone",
+ "proposals": [
+  "The pane of the selected thing is one size for every thing of a tab that can be bought: it keeps the room of the tallest name of that tab, the line's room and the plate. Why: nothing in the pane moves from card to card. A locked thing whose reason needs more height than that (a locked achievement at a larger Text size) takes it from the preview or the stock.",
+  "A locked or owned thing: its one line (or its lock lines) stands centred in the room the line and the plate take, with no coin and no price (store 3). Why: one place for the action and for the reason there is none.",
+  "Larger Text size, where two columns of tiles with the name under the picture do not hold a name or leave the picture under half of the tile: the stock keeps two columns as wide tiles (picture left, words right), and at the largest size one column of them. Why: the words keep their size, and more than one whole row stays in view (M55).",
+  "Phones at a larger Text size: the stock takes ONE step of its give-way order for all six tabs, the first at which every tab's cards hold their words and one row of them stands whole in the least window any case of that shape, Text size and device leaves (a NEW badge over the tabs, the key legend, the highest pane); where none does, the last step, the lowest card. Why: a card that never stands whole cannot be read in one look (P2C-70 (b)), and the stock does not change its form from tab to tab. At Text size 100% the cards stand as ruled (110 and 149).",
+  "A thing that cannot be bought, where its reason leaves the figure less than the least picture (the sideways phone at the largest Text size): the figure is not drawn, and the thing's name stands over its reason. Why: the reason is what the player needs there, and the thing's picture stands on its card beside the frame, in focus. It is the last step and changes the frame for that one thing.",
+  "Sideways phone: the preview's frame is 293 pt wide (P2C-102 (a), which amends line 542's 269) for all six tabs, on touch and with a controller; the Weapons preview takes the first step of its give-way order there (the medallion beside its words). At a larger Text size it may widen to half the page. Why: the frame does not jump from tab to tab; larger text takes room from the preview or the stock, never from a touch target (line 541).",
+  "The preview gives way in this order where its room is short: the show beside the name and the words; then the pool note leaves the preview and stands under the Found weapons heading. Why: the words keep their size and the action its place.",
+  "iPad and sideways phone: the two turns are named in the key legend, not under the arrows (P2C-70 (e)). Where the legend's second row leaves the preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not name the turns.",
+  "Computer and upright phone: the key legend carries the tabs' keys and Back; the plinth's turns are not said twice, their caps stand under the turn arrows. Why: the figure keeps its size with them (P2C-70 (e)); on the upright phone the legend with the two turns takes three rows (88 pt against 32) and leaves the stock 148 pt with a controller, under one card of 149.",
+  "Where the selected card is not in view from the top of the list, the stock is drawn scrolled so its row stands whole at the top of the window and the cut row is under it. Why: a cut row at the foot says there is more below (LR304); a cut row at the top shows names or prices without their pictures.",
+  "A thing gold can buy with gold enough: the rule with its diamond stands under the name, in the line's room, as painted; short of gold the line `Need N more gold.` takes that room. Why: the room is kept in every state (N11) and is never a hole. The sideways phone has no rule and keeps no room for it (P2C-74 (b)): the name stands straight over the button, and a thing short of gold takes the line's room from the figure, as a locked thing's lines do.",
+  "Sideways phone with keys or a controller: the two turn arrows are not drawn; the legend names the turns (P2C-74 (c)).",
+  "The low card is 110 pt on the upright phone (`store 1`, P2C-44) and 149 on the sideways phone, on all six tabs (P2C-70 (b)). On the iPad and the computer the tile is as high as lets two rows stand whole in the stock's window, one height in every state of a shape, and on every tab but one whose names take two lines (the computer's Dyes) (the paintings show two whole rows: about 245 by 250 pt and 495 by 388). Why: a second row cut through its pictures reads as broken.",
+  "NEW on a stock tile stands at the tile's upper right corner: on the picture's corner of a tile with its name under the picture, and on a wide row on the row's corner, never on the thing's picture nor on its name; where the name would meet it, the name yields (the lead, 8:21 PM MT Dec 1, point 3; a PROPOSAL of Project Planner). Why: the corner is where the tab carries its own (M53).",
+  "On the sideways phone, the iPad and the computer the stock stands in a frame of its own, as painted (UI75-4, UI75-2, UI75-1); on the upright phone it has none, as painted (UI75-3)."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    297.0,
+    91.0,
+    68.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "0",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    149.0,
+    95.0,
+    95.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.store.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    98.0,
+    123.5,
+    197.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      90.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      106.5,
+      3.5,
+      90.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      94.5,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab WEAPONS",
+     "box": [
+      0.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_weapons",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (d): 2 rows of 3 tabs, each row filling the width, equal widths (115); every label 15 pt on up to two lines (LR244 (2)); 19.0 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      123.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_armour"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      246.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      0.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      123.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      246.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    16.0,
+    272.0,
+    361.0,
+    172.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    118.5,
+    398.5,
+    156.0,
+    37.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art banner_charging_boar",
+   "box": [
+    139.5,
+    280.0,
+    114.0,
+    130.0
+   ],
+   "picture": "art/cache/banner_charging_boar.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    24.0,
+    384.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    317.0,
+    384.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "card selected thing",
+   "box": [
+    16.0,
+    692.0,
+    361.0,
+    126.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "stock",
+   "clip": "y",
+   "box": [
+    16.0,
+    452.0,
+    361.0,
+    232.0
+   ],
+   "content_h": 821.5,
+   "children": [
+    {
+     "name": "tile Crimson Standard",
+     "box": [
+      7.0,
+      7.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (Part 2, store 1, as the wide tile; redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Crimson Standard name",
+       "box": [
+        5.5,
+        61.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_default"
+      },
+      {
+       "name": "Crimson Standard rule",
+       "box": [
+        5.5,
+        80.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Crimson Standard rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Crimson Standard rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Crimson Standard rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Crimson Standard line 1",
+       "box": [
+        5.5,
+        86.0,
+        153.5,
+        17.0
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "text_key": "menu.store.owned"
+      }
+     ]
+    },
+    {
+     "name": "PLACEHOLDER ART",
+     "box": [
+      12.5,
+      12.5,
+      153.5,
+      50.5
+     ],
+     "fill": "rgba(120,40,160,.35)",
+     "stroke": "rgba(200,120,255,.9)",
+     "stroke_w": 1,
+     "bleed": true,
+     "children": [
+      {
+       "name": "placeholder words ART",
+       "box": [
+        8,
+        0,
+        137.5,
+        50.5
+       ],
+       "text": "ART",
+       "free": true,
+       "style": "small",
+       "size": 12,
+       "scales": false
+      }
+     ]
+    },
+    {
+     "name": "tile Charging Boar",
+     "box": [
+      179.5,
+      7.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Charging Boar picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_charging_boar.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Charging Boar gold rim",
+       "box": [
+        0.0,
+        0.0,
+        164.5,
+        108.5
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Charging Boar name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_charging_boar"
+      },
+      {
+       "name": "Charging Boar rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Charging Boar rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Charging Boar rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Charging Boar rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Charging Boar line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile White Tower",
+     "box": [
+      7.0,
+      123.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "White Tower picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_white_tower.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "White Tower name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_white_tower"
+      },
+      {
+       "name": "White Tower rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "White Tower rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "White Tower rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "White Tower rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "White Tower line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Silver Crescent",
+     "box": [
+      179.5,
+      123.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Silver Crescent picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_silver_crescent.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Silver Crescent name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_silver_crescent"
+      },
+      {
+       "name": "Silver Crescent rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Silver Crescent rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Silver Crescent rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Silver Crescent rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Silver Crescent line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Black Raven",
+     "box": [
+      7.0,
+      240.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Black Raven picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_black_raven.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Black Raven name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_black_raven"
+      },
+      {
+       "name": "Black Raven rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Black Raven rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Black Raven rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Black Raven rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Black Raven line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Golden Stag",
+     "box": [
+      179.5,
+      240.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Golden Stag picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_golden_stag.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Golden Stag name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_golden_stag"
+      },
+      {
+       "name": "Golden Stag rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Golden Stag rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Golden Stag rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Golden Stag rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Golden Stag line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Silver Wolf",
+     "box": [
+      7.0,
+      356.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Silver Wolf picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_silver_wolf.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Silver Wolf name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_silver_wolf"
+      },
+      {
+       "name": "Silver Wolf rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Silver Wolf rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Silver Wolf rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Silver Wolf rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Silver Wolf line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Upright Bear",
+     "box": [
+      179.5,
+      356.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Upright Bear picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_upright_bear.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Upright Bear name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_upright_bear"
+      },
+      {
+       "name": "Upright Bear rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Upright Bear rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Upright Bear rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Upright Bear rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Upright Bear line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Gold Key",
+     "box": [
+      7.0,
+      473.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Gold Key picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_gold_key.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gold Key name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_gold_key"
+      },
+      {
+       "name": "Gold Key rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Gold Key rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Gold Key rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Gold Key rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Gold Key line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Smith's Anvil",
+     "box": [
+      179.5,
+      473.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Smith's Anvil picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_smiths_anvil.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Smith's Anvil name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_smiths_anvil"
+      },
+      {
+       "name": "Smith's Anvil rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Smith's Anvil rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Smith's Anvil rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Smith's Anvil rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Smith's Anvil line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Broad Oak",
+     "box": [
+      7.0,
+      589.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Broad Oak picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_broad_oak.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Broad Oak name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_broad_oak"
+      },
+      {
+       "name": "Broad Oak rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Broad Oak rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Broad Oak rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Broad Oak rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Broad Oak line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile White Horseshoe",
+     "box": [
+      179.5,
+      589.5,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "White Horseshoe picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_white_horseshoe.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "White Horseshoe name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_white_horseshoe"
+      },
+      {
+       "name": "White Horseshoe rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "White Horseshoe rule left",
+         "box": [
+          0.0,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "White Horseshoe rule right",
+         "box": [
+          83.5,
+          2.0,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "White Horseshoe rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "White Horseshoe line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Coiled Serpent",
+     "box": [
+      7.0,
+      706.0,
+      164.5,
+      108.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Coiled Serpent picture",
+       "box": [
+        5.5,
+        5.5,
+        153.5,
+        50.5
+       ],
+       "picture": "art/cache/banner_coiled_serpent.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Coiled Serpent name",
+       "box": [
+        5.5,
+        56.0,
+        153.5,
+        19.5
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "valign": "bottom",
+       "lines": 2,
+       "name_id": "banner_coiled_serpent"
+      },
+      {
+       "name": "Coiled Serpent rule",
+       "box": [
+        5.5,
+        75.5,
+        153.5,
+        5.5
+       ],
+       "children": [
+        {
+         "name": "Coiled Serpent rule left",
+         "box": [
+          0.0,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "Coiled Serpent rule right",
+         "box": [
+          83.5,
+          2.5,
+          70.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "Coiled Serpent rule diamond",
+         "box": [
+          74.0,
+          0.0,
+          5.5,
+          5.5
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      },
+      {
+       "name": "Coiled Serpent line 1",
+       "box": [
+        5.5,
+        81.0,
+        153.5,
+        22.0
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 17.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "200"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "selected thing",
+   "box": [
+    24.0,
+    700.0,
+    345.0,
+    29.0
+   ],
+   "style": "item_name",
+   "size": 24,
+   "scales": false,
+   "lines": 2,
+   "name_id": "banner_charging_boar"
+  },
+  {
+   "name": "buy",
+   "box": [
+    24.0,
+    754.0,
+    345.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "children": [
+    {
+     "name": "buy word",
+     "box": [
+      82.0,
+      0,
+      68,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.store.buy"
+    },
+    {
+     "name": "buy price",
+     "box": [
+      158.0,
+      0,
+      153,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "200"
+     },
+     "icon_h": 30.5,
+     "gap": 6.5
+    }
+   ]
+  },
+  {
+   "name": "short of gold",
+   "box": [
+    24.0,
+    733.0,
+    345.0,
+    17.0
+   ],
+   "style": "small",
+   "size": 14,
+   "scales": true,
+   "text_key": "menu.store.short",
+   "vars": {
+    "amount": "200"
+   }
+  }
+ ]
+}

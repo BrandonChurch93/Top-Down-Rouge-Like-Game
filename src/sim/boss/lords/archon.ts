@@ -349,9 +349,9 @@ function sectorOf(c: CardCtx, axis: number, full: number, from: number, to: numb
  * R6 First Light (l.719 to l.726): "Use the fixed arena center and its floor inlay as the source ... Align a
  * four-sector fan along one of the four fixed arena axes ...: the one nearest the bearing from the arena's
  * centre to the rider when the tell starts that still passes the room-to-answer check ... the centre line of
- * the first pair. Four alternating sectors, each 90 degrees from center to rim ... The later pair is a
+ * the first pair ... Four alternating sectors, each 90 degrees from center to rim ... The later pair is a
  * preview (`mark_state` = `preview`) until the first pair has struck ... so it does not close floor on the
- * first beat. The first gaps, the floor under that preview, are the way out of the first beat ... Leave a
+ * first beat ... The first gaps, the floor under that preview, are the way out of the first beat ... Leave a
  * refuge of radius 1.5 L at the center ... S1, 0.00 to 0.12 s: ... the first sectors sweep from the refuge at
  * the inlay; S2, 0.12 to 0.35 s: first fronts reach the rim and go out; S3, 0.35 to 2.35 s: ... spent sectors
  * unfill ...; S4, 2.35 to 2.70 s: opposite wing stamps and the second sectors sweep out. The 2.00 s handover
@@ -435,7 +435,7 @@ function firstLight(code: string, heading: string): LordCard {
         return;
       }
       if (t === one) {
-        // "a harmless ... handover" (l.722) begins (contract 3, V3).
+        // "handover is fully harmless" (l.722): it begins (contract 3, V3).
         say(c, 'handover');
         for (const h of parts(c, 'first')) spend(c, h);
         // "the first pair has struck": the later pair's fill begins, warned through the whole handover:

@@ -92,7 +92,7 @@ export function fanCard(code: string, heading: string, turn: 1 | -1, m: FanMeasu
       if (!h) return;
       h.phase = 'live';
       // PICK (l.28 gives the leading edge and no trailing one): the fan is live from the edge the blade
-      // entered at to its leading edge; what the blade has crossed stays live to the strike's end (l.32
+      // entered at to its leading edge; what the blade has crossed stays live to the strike's end (l.31
       // "Marks that outlast the wind-up remain as an active outline until the last damaging frame").
       const swept = (full * (t + 1)) / of;
       const dir = c.own.aim + turn * (swept / 2 - full / 2);
@@ -114,7 +114,7 @@ export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard
 
 /**
  * A line whose moving front alone hurts, from the front foot down the locked aim (W5): "shorten duration
- * proportionally if the rim cuts the line. Only its moving front hits" (l.28: "A travelling lane uses its
+ * proportionally if the rim cuts the line. Only its moving front hits" (l.188; l.28: "A travelling lane uses its
  * stated distance divided by strike time or the card's explicit travel pace"). The lord stays planted.
  */
 export function boltCard(code: string, heading: string, m: { long: number; wide: number; pace: number; depth: number }): LordCard {
@@ -166,7 +166,7 @@ export function stampCard(code: string, heading: string, stampS: number, strikeS
 }
 
 /**
- * A thrust down a lane (V2): "only the forward moving steel head hits"; the head travels the lane's stated
+ * A thrust down a lane (V2): "only the forward moving steel head hits" (l.77); the head travels the lane's stated
  * length in the strike's time and is lord_moving_head_depth_L deep (l.28).
  */
 export function thrustCard(code: string, heading: string): LordCard {
@@ -284,7 +284,7 @@ export function callCard(code: string, heading: string, refs: (c: CardCtx, r: nu
       return of;
     },
     strike(c, t) {
-      // PICK (V6 l.116 "0.35 s. The rammers step out within their marks"; l.41 "hittable on entry and cannot
+      // PICK (V6 l.121 "0.35 s. The rammers step out within their marks"; l.41 "hittable on entry and cannot
       // hit during it"): the bodies stand at the strike's first tick, so that the whole step out is the
       // entry; a helper's life is counted from that tick.
       if (t !== 0) return;

@@ -618,3 +618,32 @@ MEASURED on `6771d4e8` (main `d2f4fe5b`): `npx tsc --noEmit -p .` exit 0; `npx v
 MEASURED on the same commit with `c7e0aeed` merged on a local scratch tree (never committed, never pushed): tsc exit 0; `npx vitest run tests/sim/integration`: 14 files passed, 189 tests passed, 0 failed, 29 skipped. The eight rides' lines: asked 43, 74, 78, 82, 91, 108, 192 and 279, each equal to its begun, with cancelled 0 and held 0 at the end; one ride (asked 279) had delayed 1 and most held at once 1, the other seven delayed 0. So on LA1.1 the way out held one start in eight rides and gave up none. NOT RUN: the whole `npm test` and the build on this commit (tests only; no file of `src/` moved).
 
 The gate's riders on LA1.1 with the slide on (owed above, the lead's mail of 3:45 AM MT, C.7). STATED from `bots/out/LA1.1.md` on main `d2f4fe5b` (RIDE T28, `74eee1c5`: build `29b53669a` on main `b636686e`, 20 seeds a rider; the bed ran no ride of it); MEASURED by `git merge-base --is-ancestor` that the commit which laid `RING_SLIDES_OFF_PROPS` (`65cba884`) is in `b636686e`. Clear rate at the first attempt: rider none 95% (95% interval 76.4 to 99.1), expected 95% (76.4 to 99.1), all 100% (83.9 to 100); each row reads met.
+
+## Contract 3B: the four flips, a solid to be, the first free place along a way, the Wild Hunt's volley (`agent/integration`, on main `2b954df4`; Dec 3, 2026, 11:09 AM MT)
+
+The lead's orders of 9:13, 9:54, 10:12, 10:25 and 10:35 AM MT. One rev of the contract's own lines, cut on T31's main, a pair in t33 with F's SCENE 29 rev 4 `bd06a9a4` (both land or neither): on main alone the shape flip leaves one tsc line, F's (`src/scenes/level/model.ts` l.1232, `keptLane`), which the scene's rev cures.
+
+1. The four flips. `Hazard.shape: AnyShape`; `Pickup.kind: PickupKind`; `weapon: DataId | null` in the call `EnemyHit` and in the event `enemyHit`; the 19 names of `CONTRACT_3_EVENTS` stand in `EVENT_TYPES` too (53 names, each once; `CONTRACT_3_EVENTS` stays as the list of what contract 3 brought). Picks 7, 8, 10, 14 and 15 of contract 3 are closed.
+2. `Hazard.effect` takes `'solid'` (`HAZARD_EFFECTS`, `HazardEffect`): L1's Sand Ridges, on the manager's conditions (a) to (f) of BUILD-30, 2. The README holds every reader of a hazard's effect and what each does with it, and the three readers that read no effect (F's `isWarning` by `raw === 0`, H's gate rider, F's dev ride).
+3. `FieldModule.freePlaceAlong?(state, ctx, pos, radius, wx, wy): Vec`, optional, with B's words (J's ask for addendum 012, rule 10).
+4. `WEAPON_BEATS` gains `'volley'` (20 names): the Wild Hunt's arrows; its dive keeps `'fire'` (the manager's BUILD-30, 1). One PICK, marked in `events.ts`.
+5. The contract's own lines turned with the flips: the bed's `KINDS` is `EVENT_TYPES` alone; the fills test's pickup of no kind is written past the type on purpose; `way.ts` imports the enemies' `wayHeld` by name (main holds ENEMIES 9), so every ride prints the sum.
+
+Tests: `tests/sim/contract/contract3b.test.ts` (7: a box on a hazard and the real rider hurt by it, the pickup's kind, a null weapon, one list of every event name, the optional call), `tests/sim/contract/hazard-effect.test.ts` (7: the words, the real rider's hit step and slow, and the test of (e) with its red control: a whole run of the loop through a tell and a standing).
+
+MEASURED on this rev's code (main `2b954df4` merged, the lines of 3B laid), Dec 3, 2026, 11:05 to 11:09 AM MT:
+- `npx tsc --noEmit -p .`: 1 error, `src/scenes/level/model.ts(1232,129)`, the scene's, cured by its SCENE 29 (rev 4 `bd06a9a4`, the pair). On the scratch merge with it: see the hand-in mail.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/sound tests/bots tests/sim/weapons/contract3.test.ts tests/sim/field/solids.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`: exit 0; 46 files of 46; 849 passed, 0 failed, 29 skipped (the skipped are the fills' rows of modules not yet filled).
+- The eight rides print the way out's sum with the enemies' own count: asked 43, 74, 78, 82, 91, 108, 192, 279, each equal to begun, cancelled 0, held 0; one ride delayed 1, most held at once 1.
+NOT MEASURED on this rev alone: the whole `npm test` and `npm run build` (red on main alone by the scene's one line; they are run on the scratch merge with the pair).
+
+What each owner turns on this cut, for t33 (STATED from the trees named):
+- B (`agent/rider-field` `4ed1e80f`): the casts out of `tests/sim/rider/way-out.test.ts` l.63 and `tests/sim/rider/words.test.ts` l.60, l.157; `freePlaceAlong` wired on the field module.
+- L1: the Sand Ridges' tell says `effect: 'solid'` in place of `'none'`, and raises the barrier at `liveAt`.
+- C: `'volley'` on the tick the Hunt's arrows are loosed (`src/sim/weapons/the_wild_hunt.ts`, where `loosed` turns true); `'fire'` on the tick a falcon begins its dive (`src/sim/weapons/storm_falcons.ts` l.231, the `quiet` switch and its PICK go); the arrows' cycle start sends no beat. `tests/sim/weapons/contract3.test.ts` l.23 may read `EVENT_TYPES` alone (it passes as it is).
+- The sound: `tests/sound/gen/pairing-gen.ts`, `W076: 'volley'`, with the manager's test (W044 at a dive's start and at no pair of arrows; W076 the other way round; a red control).
+- F: SCENE 29 rev 4 `bd06a9a4` (the pair); `src/scenes/level/model.ts` l.36 and `dev/ride.ts` l.54 read an effect as neutral.
+- H: `bots/policy.ts` l.336, a hazard with an effect is no danger; a riders' table made after this cut names 19 more events (`bots/command.ts` l.322).
+- J: the gem's place through `field.freePlaceAlong?.()`. D: grounded movement against a standing ridge; a hit no weapon dealt may write a null weapon.
+
+For the cut after (CONTRACT 3C, then 4): the shape with a hole as a new member of the shapes in two steps (the type and its one rule first, the flip when the probe prints 0 owed lines); the list of CONTRACT 4 above; the weapon-touchable copy of a body; C's finding of 10:18 AM MT on the cost of `src/sim/contract/solids.ts` in a crowd (13.6 s of 56.3 s of a profiled ride).

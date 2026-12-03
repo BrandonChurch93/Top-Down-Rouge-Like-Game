@@ -21,7 +21,7 @@ function stretch(from: Vec, aim: number, length: number, wide: number): Shape {
 }
 
 /**
- * W1 Antler Rush (l.139 to l.147): he runs down a strip toward the locked rider; in the last stretch the head
+ * W1 Antler Rush (l.139 to l.148): he runs down a strip toward the locked rider; in the last stretch the head
  * lifts and only two fork tips hurt, a notch between them.
  */
 function antlerRush(code: string, heading: string): LordCard {
@@ -100,7 +100,7 @@ function antlerRush(code: string, heading: string): LordCard {
 }
 
 /**
- * W6 Crown in the Oak (l.189 to l.197): a root knot at his front foot that hurts on the launch alone, and two
+ * W6 Crown in the Oak (l.194 to l.203): a root knot at his front foot that hurts on the launch alone, and two
  * branches from it whose moving fronts hurt, each ending where it arrives.
  */
 function crownInTheOak(code: string, heading: string): LordCard {
@@ -124,10 +124,14 @@ function crownInTheOak(code: string, heading: string): LordCard {
     ready: () => true,
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
+      // PICK (l.196 "Plant at the locked origin" names no point of him the fork leaves; l.199 "he gouges the
+      // root knot"): the knot's middle is the front edge of his body on the locked aim (frame.ts, frontFoot,
+      // as V1's fan "from the front foot", l.66), so that the knot is floor before him and not his own
+      // body. To undo: `at` is his body's middle.
       const at = frontFoot(c, c.own.aim);
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
-      // PICK (l.191 "Plant at the locked origin and angle two ... branches 45 degrees apart"; l.196 "Do not
+      // PICK (l.196 "Plant at the locked origin and angle two ... branches 45 degrees apart"; l.202 "Do not
       // stand at the fork's base. Take the open notch beyond the narrowing throat, or cross to the nearest
       // exterior"): the fork opens on the locked rider, a branch half the angle to each side of the aim, so
       // that the rider at the lock is in its throat or its notch and never under a branch.
@@ -172,7 +176,7 @@ function crownInTheOak(code: string, heading: string): LordCard {
   };
 }
 
-/** W5's wolves (l.170): "Living wolves pace to opposite flanks harmlessly." */
+/** W5's wolves (l.185): "Living wolves pace to opposite flanks harmlessly." */
 function toFlanks(c: CardCtx): void {
   const wolves = helperBodies(c);
   if (wolves.length === 0) return;
@@ -212,7 +216,7 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
     helpers: lordHelpers(ctx.data, section.land),
     cards: {
       W1: antlerRush('W1', h['W1']!),
-      // PICK (W2 l.151 "A wedge moves left to right through the edge" names no side to stand on): his own
+      // PICK (W2 l.153 "A wedge moves left to right through the edge" names no side to stand on): his own
       // left to his own right as he faces the locked rider, which is with the state's growing angle.
       // PICK (W2 names no point the fan is drawn from): his front foot, as V1's fan is (l.66), so that the
       // pocket "under the haft" is floor in front of his body and not the body itself.
@@ -229,7 +233,7 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
       W3: stampCard('W3', w3, named(w3, 'Keys', 'time_s'), named(w3, 'Strike', 'duration_s'), (c) => [
         { kind: 'circle', x: c.state.rider.pos.x, y: c.state.rider.pos.y, r: named(w3, 'Tell', 'radius_L') },
       ]),
-      // PICK (W4 l.161 "two opposite clear entry points at radius 5 L, rotated to the nearest visible fit";
+      // PICK (W4 l.174 "two opposite clear entry points at radius 5 L, rotated to the nearest visible fit";
       // l.136 "leave a clear lane back to the axe wielder"; the card names no centre and no first bearing):
       // 5 L from the ring's middle, the one fixed point every such circle stays inside the wall round, the
       // pair square to the line from him to the locked rider, his left first; each then turns clockwise to

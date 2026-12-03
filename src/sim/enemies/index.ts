@@ -928,10 +928,13 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   ai.oy = y;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.
   const liveAt = phase === 'tell' ? ai.until : state.clock.tick;
+  const shape = cardShape(card, x, y, dx, dy);
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
-    shape: cardShape(card, x, y, dx, dy),
+    shape,
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
+    // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
+    ...(card.mark ? {} : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
 }
@@ -1201,7 +1204,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         // body's centre is, since both go the lane's length in the strike's time; as the Charger's.
         const front = Math.min(along(e, ai), card.reachL);
         const rear = Math.max(Math.min(front - card.depthL, was), 0);
-        if (h && h.phase !== 'spent' && front > rear) h.shape = laneShape(ai, rear, front, card.widthL);
+        if (h && h.phase !== 'spent' && front > rear) {
+          h.shape = laneShape(ai, rear, front, card.widthL);
+          if (h.mark?.kind === 'none') h.mark.shape = h.shape;
+        }
       }
     }
     e.contact = false;

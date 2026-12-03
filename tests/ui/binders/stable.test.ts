@@ -6,15 +6,15 @@ import { catalogue, levels } from '../../../src/data/index';
 import { NO_VALUE, each, find, kids, named } from '../../../src/ui/bind';
 import { ITEMS } from '../../../src/ui/binders/store';
 import {
-  CLOTH, EQUIP, LINES, MOUNTS, bind, clothOf, formOf, idOn, isLocked, isPicked, isWon, lineControl, momentOf, mountControl, mountOf,
-  namedStage, newSaveView, pickedOf, pipsOf, riddenOf, rowsOf, screens, show, stageOf, tickedOn, tilesOf,
+  BUILT, CLOTH, EQUIP, LINES, MOUNTS, bind, clothOf, formOf, idOn, isLocked, isPicked, isWon, lineControl, momentOf, mountControl, mountOf,
+  namedStage, newSaveView, ownOf, pickedOf, pipsOf, riddenOf, rowsOf, screens, show, stageOf, tickedOn, tilesOf,
 } from '../../../src/ui/binders/stable';
 import type { Mount, StableView } from '../../../src/ui/binders/stable';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled } from './g2-kit';
 import * as road from '../../../src/ui/binders/stable';
 import { STEPPER_ENDS } from '../../../src/ui/compose';
 import { kindOf } from '../../../src/ui/binders/store';
@@ -27,7 +27,10 @@ const STAND = STANDS.stable;
 const ALL = carried('stable');
 /** The build's own moment of a turn (not approved) is no moment a view asks for: the binder lays its stand-in on the others. */
 const STOOD = ALL.filter((f) => f.moment === STAND.turned);
-const FILES = ALL.filter((f) => f.moment !== STAND.turned);
+/** The build's moments of the cloth's stepper (BUILT in the name, not approved) are read apart, from where they are laid. */
+const FILES = ALL.filter((f) => f.moment !== STAND.turned && !f.moment.endsWith(BUILT));
+const LAID = laid('stable').filter((f) => f.moment.endsWith(BUILT));
+const LAID_MOMENTS = [...new Set(LAID.map((f) => f.moment))];
 /** The other moments of a file's own family and text size, as the app hands them to a binder. */
 const siblingOf = (of: { family: string; size: string }) => (moment: string): LayoutFile | null => ALL.find((f) => f.moment === moment && f.family === of.family && f.size === of.size)?.file ?? null;
 const isStand = (el: LayoutElement): boolean => el.name === TURNED.name;
@@ -344,7 +347,7 @@ describe('the road of the Stable', () => {
     const may = road.clothsOf(view);
     expect(momentOf(newSaveView())).not.toBe(STEPPER);
     expect(momentOf(view)).toBe(STEPPER);
-    // No composed file holds the stepper beside a line previewed or another mount in the stall.
+    // No file of the planning's holds the stepper beside a line previewed or another mount in the stall: with no moments given, the planning's.
     expect(momentOf({ ...view, preview: { [lineNames[NONE]!]: [view].length } })).toBe('mutation_preview');
     expect(momentOf({ ...view, picked: HELD[NONE]!.id })).toBe('locked_mount');
     expect(momentOf({ ...view, picked: HELD[NONE]!.id, owned: [HELD[NONE]!.id] })).toBe('earned_mount');
@@ -365,6 +368,58 @@ describe('the road of the Stable', () => {
       expect([one.at_start, one.at_end], name).toEqual([true, true]);
     }
     for (const { name, file } of FILES.filter((f) => f.moment !== STEPPER)) expect(find(file.elements, isStepper), name).toBeNull();
+  });
+  it('more than one cloth beside a mount under its lord, a mount won, or a line previewed: the build\'s moment (not approved) holds the stepper where the screen holds it', () => {
+    const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
+    expect(LAID_MOMENTS.length).toBeGreaterThan(NONE);
+    for (const moment of LAID_MOMENTS) {
+      expect(MOMENTS, moment).not.toContain(moment);
+      // Laid in every window the planning lays the moment it is made of, in every text size.
+      const of = moment.slice(NONE, -BUILT.length);
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(LAID.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(FILES.some((f) => f.moment === of && f.family === family));
+    }
+    // Each laid file is the binder's showing of the account read off it, and that account asks for it.
+    for (const { name, moment, file } of LAID) {
+      const view = viewOn(file.elements);
+      expect(road.clothsOf(view).length, name).toBeGreaterThan([view].length);
+      expect(ownOf(view), name).toBe(moment);
+      expect(momentOf(view, LAID_MOMENTS), name).toBe(moment);
+      // Where the screen does not hold it (the carry not made): the planning's moment, as before.
+      expect(`${momentOf(view)}${BUILT}`, name).toBe(moment);
+      expect(momentOf(view, LAID_MOMENTS.filter((m) => m !== moment)), name).toBe(momentOf(view));
+      const out = shown(file.elements, view);
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      expect(boxes(out), name).toEqual(boxes(file.elements));
+      expect(unanswered(pressable(file, out), (id) => road.press(view, id), DEAD), name).toEqual([]);
+      // The stepper walks the cloths the view may wear and is spent at an end, as on the planning's own fixture.
+      const may = road.clothsOf(view);
+      may.forEach((cloth, at) => {
+        const worn = { ...view, cloth };
+        const stepper = find(shown(file.elements, worn), isStepper)!;
+        expect(stepper.name_id, name).toBe(cloth);
+        expect(stepper.at_start === true, name).toBe(at === NONE);
+        expect(stepper.at_end === true, name).toBe(at === may.length - [cloth].length);
+        const live = pressable(file, shown(file.elements, worn)).filter((id) => id === LESS || id === MORE);
+        expect(live, name).toEqual([LESS, MORE].filter((arrow) => road.press(worn, arrow)?.kind === 'deed'));
+      });
+    }
+    // Every such view has its moment; with one cloth, or on the planning's own stepper, none is the build's.
+    const many: StableView = { ...newSaveView(), looks: BOUGHT };
+    const beside: StableView[] = [
+      { ...many, preview: { [lineNames[NONE]!]: [many].length } },
+      { ...many, picked: HELD[NONE]!.id },
+      { ...many, picked: HELD[NONE]!.id, owned: [HELD[NONE]!.id] },
+    ];
+    expect(beside.map((v) => ownOf(v)!).sort()).toEqual([...LAID_MOMENTS].sort());
+    for (const v of beside) {
+      expect(momentOf(v, LAID_MOMENTS)).toBe(ownOf(v));
+      const one = { ...v, looks: [] };
+      expect(ownOf(one)).toBeNull();
+      expect(momentOf(one, LAID_MOMENTS)).toBe(momentOf(v));
+    }
+    expect(ownOf(many)).toBeNull();
+    expect(momentOf(many, LAID_MOMENTS)).toBe(momentOf(many));
+    for (const { name, file } of FILES) { const view = viewOn(file.elements); if (ownOf(view) === null) expect(momentOf(view, LAID_MOMENTS), name).toBe(momentOf(view)); }
   });
   it('the view of an account: its wallet, its clears, its mounts, the mount of its loadout, its cloth; the stall, the preview and the legend kept', () => {
     const empty = emptyKept();
