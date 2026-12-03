@@ -1,0 +1,166 @@
+// npm run walk: opens every composed screen in the four windows and keeps a still of each.
+//
+//   npm run walk                             every moment of every screen, the four windows, the first text size
+//   npm run walk -- --window wide,ipad       these windows only (names of `windows` in config/showcase.json)
+//   npm run walk -- --screen chest,pause     these screens only (folders of src/ui/layouts/)
+//   npm run walk -- --text all               every text size of the data; or one, as --text 150
+//   npm run walk -- --list                   no browser: prints what the walk would open and what waits
+//   --out <dir>                              another folder for the stills (default out/work/walk)
+//   --gpu                                    draw on the graphics card, not in software
+//
+// What it walks is read from the folders of src/ui/layouts/ when it runs (tools/lib/walk-list.mjs): a new
+// screen joins by its folder alone. Each still is the game's own picture of the screen opened from outside
+// with the fixed state of its moment (window.showcase.openScreen and gamePng, src/capture/game-interface.ts),
+// written to <out>/<window>/<screen>--<moment>.png; the record is <out>/walk.json and a page of every
+// still, <out>/index.html (walk-part.json and index-part.html for a walk of some windows or some screens).
+//
+// A step fails when the screen does not open, when another screen or moment stands after it, when the
+// picture has not the window's size, or when the page faults on it. The command fails (exit 1) when a step
+// failed, when nothing was walked, or when the page asked for an address outside this machine.
+import { rmSync, writeFileSync } from 'node:fs';
+import { args, at, mt, writeJson } from './lib.mjs';
+import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
+import { call, keepStill, openGamePage, windowsAsked } from './lib/game-page.mjs';
+import { againstPlan, composedCounts, composedScreens, layoutNames, planScreens, stillName, walkSteps, LAYOUTS } from './lib/walk-list.mjs';
+
+export const OUT = 'out/work/walk';
+const NEEDS = ['openScreen', 'screen', 'layout', 'controls', 'setTextSize', 'gamePng'];
+
+const list = (value) => (typeof value === 'string' ? value.split(',').map((s) => s.trim()).filter(Boolean) : null);
+
+/** The text sizes asked for: the first of the data when none is named, `all` for every one, or the ones named. */
+export function textAsked(word, names) {
+  if (word === undefined || word === true) return [names.textPcts[0]];
+  if (word === 'all') return [...names.textPcts];
+  const asked = String(word).split(',').map(Number);
+  const unknown = asked.filter((p) => !names.textPcts.includes(p));
+  if (unknown.length) throw new Error(`--text takes all, or text sizes of the data (${names.textPcts.join(', ')}), not ${unknown.join(', ')}.`);
+  return asked;
+}
+
+/** The page of every still, by window and screen: plain HTML beside the stills, every picture by a relative path. */
+export function contactSheet(walk) {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const parts = [`<!doctype html><meta charset="utf-8"><title>The walk</title>`,
+    `<style>body{background:#111;color:#ddd;font:14px sans-serif;margin:16px}figure{display:inline-block;margin:6px;vertical-align:top}img{height:260px;display:block;border:1px solid #444}figcaption{max-width:340px}.bad{color:#f66}</style>`,
+    `<h1>The walk, ${esc(walk.made)}, commit ${esc(walk.commit ?? 'not said by git')}${walk.dirty ? ' and changes not committed' : ''}</h1>`];
+  for (const w of walk.windows) {
+    parts.push(`<h2>${esc(w.window)} (${w.width} x ${w.height}, the ${esc(w.family ?? 'unknown')} layouts): ${w.stills.length} stills${w.failed.length ? `, <span class="bad">${w.failed.length} failed</span>` : ''}</h2>`);
+    for (const s of w.stills) parts.push(`<figure><a href="${esc(s.file)}"><img loading="lazy" src="${esc(s.file)}" alt=""></a><figcaption>${esc(s.screen)} / ${esc(s.moment)}${s.textPct === walk.textPcts[0] && walk.textPcts.length === 1 ? '' : `, text ${s.textPct}`}</figcaption></figure>`);
+    for (const f of w.failed) parts.push(`<p class="bad">${esc(f.screen)} / ${esc(f.moment)}: ${esc(f.why)}</p>`);
+  }
+  return parts.join('\n') + '\n';
+}
+
+/** One window walked. Gives its record. */
+async function walkWindow(browser, baseUrl, window, composed, names, textPcts, only, out) {
+  const opened = await openGamePage(browser, baseUrl, window, { needs: NEEDS });
+  const result = { window: window.name, width: window.width, height: window.height, family: null, stills: [], failed: [], absent: [], empty: [], samePicture: [], outside: opened.outside, faults: opened.faults };
+  try {
+    const layout = await call(opened.page, 'layout');
+    result.family = layout.family;
+    if (layout.widthPx !== window.width || layout.heightPx !== window.height) throw new Error(`The page lays ${layout.widthPx} x ${layout.heightPx}, not the window's ${window.width} x ${window.height}.`);
+    if (!names.families.includes(layout.family)) throw new Error(`The page lays the family "${layout.family}", which ${LAYOUTS} has no name for (${names.families.join(', ')}).`);
+    const plan = walkSteps(composed, layout.family, textPcts, only);
+    result.absent = plan.absent;
+    result.empty = plan.empty;
+    const seen = new Map();
+    let textNow = null;
+    for (const step of plan.steps) {
+      const faultsBefore = opened.faults.length;
+      const began = process.hrtime.bigint();
+      try {
+        if (textNow !== step.textPct) { await call(opened.page, 'setTextSize', step.textPct); textNow = step.textPct; }
+        await call(opened.page, 'openScreen', step.screen, step.moment);
+        const still = await keepStill(opened.page, `${out}/${stillName(window.name, step.screen, step.moment, step.textPct, names)}`);
+        // Read after the draw: the screen that stands under the picture kept.
+        const stands = await call(opened.page, 'screen');
+        if (stands.id !== step.screen || stands.moment !== step.moment) throw new Error(`"${stands.id}/${stands.moment}" stands, not what was asked for`);
+        if (still.width !== window.width || still.height !== window.height) throw new Error(`the picture is ${still.width} x ${still.height}, not the window's ${window.width} x ${window.height}`);
+        if (opened.faults.length > faultsBefore) throw new Error(`the page faulted: ${opened.faults.slice(faultsBefore).join('; ')}`);
+        const controls = await call(opened.page, 'controls');
+        const ms = Number((process.hrtime.bigint() - began) / 1000000n);
+        const file = still.file.slice(out.length + 1);
+        result.stills.push({ ...step, file, bytes: still.bytes, sha256: still.sha256, controls: controls.length, controlsEnabled: controls.filter((c) => c.enabled).length, ms });
+        // Two moments may truly look the same; a walk where many do has a screen that did not draw. Named, not failed.
+        const key = `${step.textPct}/${still.sha256}`;
+        if (seen.has(key)) result.samePicture.push({ file, as: seen.get(key) }); else seen.set(key, file);
+      } catch (e) {
+        result.failed.push({ ...step, why: String(e.message ?? e).split('\n')[0] });
+      }
+    }
+    if (textNow !== null && textNow !== names.textPcts[0]) await call(opened.page, 'setTextSize', names.textPcts[0]);
+  } finally {
+    await opened.close();
+  }
+  return result;
+}
+
+export async function main(a = args()) {
+  const names = layoutNames();
+  const composed = composedScreens();
+  const counts = composedCounts(composed);
+  const plan = againstPlan(composed, planScreens());
+  const textPcts = textAsked(a.text, names);
+  const only = list(a.screen);
+  if (only !== null) {
+    const unknown = only.filter((id) => !composed.screens.some((s) => s.id === id));
+    if (unknown.length) throw new Error(`There is no folder ${LAYOUTS}/${unknown.join(`, ${LAYOUTS}/`)}: not a composed screen.`);
+  }
+  const windows = windowsAsked(list(a.window));
+  const out = typeof a.out === 'string' ? a.out : OUT;
+  console.log(`walk: ${LAYOUTS} holds ${counts.screens} screens, ${counts.moments} moments, ${counts.files} layout files; the plan names ${plan.planned} screens: ${plan.composed.length} composed, ${plan.waiting.length} waiting${plan.waiting.length ? ` (${plan.waiting.join(', ')})` : ''}${plan.unplanned.length ? `; folders that are no screen of the plan: ${plan.unplanned.join(', ')}` : ''}`);
+  if (composed.unread.length) console.log(`walk: NOTE  ${composed.unread.length} files of the folders have no layout's name and are not walked: ${composed.unread.slice(0, 6).join(', ')}${composed.unread.length > 6 ? ' ...' : ''}`);
+  if (a.list) {
+    for (const family of names.families) {
+      const steps = walkSteps(composed, family, textPcts, only);
+      console.log(`walk: the ${family} layouts: ${steps.steps.length} stills at text ${textPcts.join(', ')}${steps.absent.length ? `; ${steps.absent.length} moments not composed for it` : ''}${steps.empty.length ? `; folders with no layout: ${steps.empty.join(', ')}` : ''}`);
+    }
+    for (const s of composed.screens) if (only === null || only.includes(s.id)) console.log(`walk:   ${s.id}: ${s.moments.map((m) => m.id).join(', ') || 'no layout'}`);
+    return 0;
+  }
+
+  ensureBuilt();
+  // Old stills of a whole walk are taken away, so the folder holds this walk alone. A part of a walk (some
+  // windows, some screens) leaves the rest and writes its record and its page beside the whole walk's.
+  const whole = only === null && a.window === undefined;
+  if (whole) rmSync(at(out), { recursive: true, force: true });
+  const recordFile = `${out}/${whole ? 'walk' : 'walk-part'}.json`;
+  const pageFile = `${out}/${whole ? 'index' : 'index-part'}.html`;
+  const site = await serveDist();
+  const launched = await launch({ gpu: Boolean(a.gpu) });
+  const results = [];
+  try {
+    for (const window of windows) {
+      let result;
+      try {
+        result = await walkWindow(launched.browser, site.url, window, composed, names, textPcts, only, out);
+      } catch (e) {
+        result = { window: window.name, width: window.width, height: window.height, family: null, stills: [], failed: [{ screen: '(the page)', moment: '', textPct: textPcts[0], why: String(e.message ?? e).split('\n')[0] }], absent: [], empty: [], samePicture: [], outside: [], faults: [] };
+      }
+      results.push(result);
+      const ok = result.failed.length === 0 && result.stills.length > 0 && result.outside.length === 0;
+      console.log(`walk: ${ok ? 'PASS' : 'FAIL'}  ${window.name} (${window.width} x ${window.height}, the ${result.family ?? 'unknown'} layouts): ${result.stills.length} stills of ${new Set(result.stills.map((s) => s.screen)).size} screens kept, ${result.failed.length} failed${result.absent.length ? `, ${result.absent.length} moments not composed for it` : ''}${result.samePicture.length ? `, ${result.samePicture.length} stills equal to an earlier one byte for byte` : ''}${result.outside.length ? `, ${result.outside.length} outside addresses asked for` : ''}`);
+      for (const f of result.failed) console.log(`walk:   FAIL  ${f.screen}/${f.moment}${f.textPct === names.textPcts[0] ? '' : ` at text ${f.textPct}`}: ${f.why}`);
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
+  }
+  const stills = results.reduce((n, r) => n + r.stills.length, 0);
+  const failed = results.reduce((n, r) => n + r.failed.length, 0);
+  const outside = results.reduce((n, r) => n + r.outside.length, 0);
+  const pass = failed === 0 && outside === 0 && results.every((r) => r.stills.length > 0);
+  const walk = record({ made: mt(), whole, browser: launched.version, drawing: launched.drawing, layouts: LAYOUTS, counts, plan, textPcts, only, pass, stills, failed, windows: results });
+  writeJson(recordFile, walk);
+  writeFileSync(at(pageFile), contactSheet(walk));
+  console.log(`walk: ${pass ? 'PASS' : 'FAIL'}  ${stills} stills of ${new Set(results.flatMap((r) => r.stills.map((s) => s.screen))).size} of the ${counts.screens} composed screens in ${results.length} windows, ${failed} failed; record: ${recordFile}; every still on one page: ${pageFile}`);
+  return pass ? 0 : 1;
+}
+
+if (process.argv[1] && at(process.argv[1]) === at('tools/walk.mjs')) {
+  main().then((code) => process.exit(code), (e) => {
+    console.error(`walk: ${e.message ?? e}`);
+    process.exit(1);
+  });
+}
