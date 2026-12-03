@@ -115,7 +115,8 @@ describe('the solid props of a level\'s scene', () => {
       for (const p of parts) expect(STATIC_SHAPES as readonly string[]).toContain(p.shape);
       const body = parts.filter((p) => p.colour !== COLOUR.shadow);
       // The foot itself, in the rim's colour and whole: a disc of the radius at the centre, or a box along
-      // the spine to the depth with a disc of the radius at each end.
+      // the spine to the depth with a half disc of the radius at each end, turned outwards, so that no part
+      // of the foot lies over another (a foot that thins is then one even shape).
       const rim = body.filter((p) => p.colour === COLOUR.solidRim && p.alpha === 1 && p.shape !== 'edge');
       if (sh.kind === 'circle') {
         expect(rim).toEqual([expect.objectContaining({ shape: 'disc', x: sh.x, y: sh.y, sx: sh.r, sy: sh.r })]);
@@ -127,12 +128,19 @@ describe('the solid props of a level\'s scene', () => {
         expect(box.sy).toBeCloseTo(sh.r + sh.r, 12);
         expect(Math.cos(box.rot) * half).toBeCloseTo(sh.hx, 12);
         expect(Math.sin(box.rot) * half).toBeCloseTo(sh.hy, 12);
-        const ends = rim.filter((p) => p.shape === 'disc');
-        expect(ends.map((p) => [p.x, p.y, p.sx, p.sy])).toEqual([[sh.x - sh.hx, sh.y - sh.hy, sh.r, sh.r], [sh.x + sh.hx, sh.y + sh.hy, sh.r, sh.r]]);
+        expect(rim.filter((p) => p.shape === 'disc')).toEqual([]);
+        const ends = rim.filter((p) => p.shape === 'half');
+        expect(ends.map((p) => [p.x, p.y, p.sx, p.sy])).toEqual([[sh.x + sh.hx, sh.y + sh.hy, sh.r, sh.r], [sh.x - sh.hx, sh.y - sh.hy, sh.r, sh.r]]);
+        // Each end's round side looks away from the middle: along the spine at the far end, against it at the near one.
+        ends.forEach((p, i) => {
+          const way = i === 0 ? 1 : -1;
+          expect(Math.cos(p.rot) * half).toBeCloseTo(way * sh.hx, 12);
+          expect(Math.sin(p.rot) * half).toBeCloseTo(way * sh.hy, 12);
+        });
       }
       // Every disc of the body lies within the foot: its far side is no farther out than the rules' edge.
       for (const p of body) {
-        if (p.shape !== 'disc' && p.shape !== 'edge') continue;
+        if (p.shape !== 'disc' && p.shape !== 'half' && p.shape !== 'edge') continue;
         expect(solidGap(sh, p.x, p.y, Math.max(Math.abs(p.sx), Math.abs(p.sy))), `a ${p.shape} of the ${so.class} solid`).toBeLessThanOrEqual(1e-9);
       }
       // And nothing of the body, a box's corner included, reaches farther from the middle than the foot's far end.

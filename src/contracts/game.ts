@@ -7,7 +7,7 @@
 // on these calls and on no inner part of the app.
 import type { CapRowName, InputEvent, ReplayFile, RunStart, State } from '../sim/contract/index';
 import type { Insets } from '../core/window';
-import type { SceneStandIn } from './level-scene';
+import type { SceneDiagnostic, SceneStandIn } from './level-scene';
 
 /** A window to lay the game out in: a name of `windows` in config/showcase.json, or a size in device pixels. */
 export type GameWindowAsk =
@@ -67,8 +67,18 @@ export interface Game {
    */
   focus(): string | null;
   layout(): LayoutNow;
-  /** Start a run from outside, past the menus: a replay, or a rider played in the page. */
-  startRun(start: RunStart, seed: number, capRow: CapRowName): void;
+  /**
+   * Start a run from outside, past the menus: a replay, or a rider played in the page.
+   * Contract 3 (P2; kit/07-QUALITY-BAR.md l.97, M4): `buildCommit` is the commit the run's state carries
+   * (meta.buildCommit, a part of the state hash): given by the page when it plays a replay file, so that the
+   * replay meets its checkpoints; where not given, the app's own.
+   */
+  startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void;
+  /**
+   * Contract 3 (P1; kit/05-ARCHITECTURE.md l.107; kit/REQUESTS.md, R6): hand the name on to the level
+   * scene's own setDiagnostic (level-scene.ts). Optional until the app fills it.
+   */
+  setDiagnostic?(name: SceneDiagnostic): void;
   /** Hold these inputs: each is taken at its own tick (InputEvent.tick), beside what the devices give. */
   queueInputs(inputs: readonly InputEvent[]): void;
   /** `driven` only: call step() of the rules this many times, with no picture; the scene ticks with it. */

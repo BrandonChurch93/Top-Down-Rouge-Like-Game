@@ -1,0 +1,136 @@
+--- ../pab102/page19_patch4.py	2026-12-03 08:56:12.923989818 +0000
++++ page19_patch5.py	2026-12-03 08:59:52.363989818 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3 -B
+-"""page19_patch4.py | PAB98 with PAB99, PAB100, PAB101 and PAB102 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
++"""page19_patch5.py | PAB98 with PAB99 to PAB103 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
+ 
+ Standard library only. Run with python3 -B.
+ Every check runs before anything is written. A failed check stops the run,
+@@ -101,6 +101,9 @@
+                     help="root's lines file: path_row, a tab, the text (optional)")
+     ap.add_argument('--pick-lines', default=None,
+                     help='pick lines file: path_row, a tab, the words (optional)')
++    ap.add_argument('--replace-lines', default=None,
++                    help='replace lines file: tile id, a tab, old text, a tab, '
++                         'new text (optional)')
+     ap.add_argument('--items', default=None,
+                     help="root's own items file, 9 columns (optional)")
+     ap.add_argument('--updated', required=True, help='the text for updated')
+@@ -243,6 +246,48 @@
+                            f'a pick line')
+         ok('every show row has exactly one pick line', f'{len(picks)} pick lines')
+ 
++        # ---- replace lines (PAB103)
++        show_tiles = {r['slot'].split('/')[0] for r in rows
++                      if r['action'] == 'show'}
++        replaces = []       # (tile id, index in faceLines, old, new, where)
++        seen_rep = set()
++        for i, ln in enumerate(read_tsv_rows(a.replace_lines, 'replace lines')
++                               if a.replace_lines else [], 1):
++            c = ln.split('\t')
++            w = f'replace lines line {i}'
++            if len(c) != 3:
++                raise Stop(f'{w}: check replace: {len(c)} cells, not 3 (tile id, '
++                           f'old text, new text)')
++            tid, old, new = c
++            if tid not in tiles:
++                raise Stop(f'{w}: check replace: tile {tid!r} is not in the '
++                           f'data file')
++            if tid not in show_tiles:
++                raise Stop(f'{w}: check replace: no show row of the table names '
++                           f'tile {tid}')
++            if (tid, old) in seen_rep:
++                raise Stop(f'{w}: check replace: tile {tid} and this old text '
++                           f'are given twice')
++            seen_rep.add((tid, old))
++            where, idx = tiles[tid]
++            tl = (before['tiles'] if where == 'tiles'
++                  else before['tellKeys']['tiles'])[idx]
++            hits = [j for j, f in enumerate(tl['faceLines'])
++                    if f.get('text') == old]
++            if len(hits) != 1:
++                raise Stop(f'{w}: check replace: the old text is the text of '
++                           f'{len(hits)} lines of tile {tid}, not exactly one')
++            if not new.strip() or new == old:
++                raise Stop(f'{w}: check replace: the new text is empty or equal '
++                           f'to the old text')
++            if 'display' in tl['faceLines'][hits[0]]:
++                raise Stop(f'{w}: check replace: the line has a display field '
++                           f'as well as its text; the format does not say '
++                           f'whether display changes (RUN-103.md)')
++            replaces.append((tid, hits[0], old, new, w))
++        ok('replace lines', f'{len(replaces)} lines to replace'
++           if a.replace_lines else 'no replace lines file')
++
+         def resolve(slot, where_txt):
+             parts = slot.split('/')
+             if len(parts) == 2:
+@@ -436,6 +481,10 @@
+             return (obj['tiles'] if where == 'tiles'
+                     else obj['tellKeys']['tiles'])[idx]
+ 
++        # PAB103: replacements are made before any line is appended.
++        for tid, pos, old, new, w in replaces:
++            tile_of(after, tid)['faceLines'][pos]['text'] = new
++
+         changes = ['# CHANGES-19', '',
+                    'One line for each slot of the table, in table order: '
+                    'before, after, and the source of each gained line. '
+@@ -509,6 +558,9 @@
+             changes.append(f'- {w} (root\'s items) | {it["slot"]} | comparison '
+                            f'item added: {it["new_dest"]} "{it["new_name"]}" / '
+                            f'{it["stamp"]}')
++        for tid, pos, old, new, w in replaces:
++            changes.append(f'- replaced ({w}) | tile {tid} | old: {old} | '
++                           f'new: {new}')
+         for tid in gained_tiles:
+             t = tile_of(after, tid)
+             t['faceLines'].extend(tile_lines[tid])
+@@ -559,6 +611,25 @@
+         if tb != ta or gb != ga or after['legend'][:len(before['legend'])] != before['legend']:
+             raise Stop('check nothing else changes: tellKeys, groundMarks or '
+                        'legend changed outside the rules')
++        # PAB103 point 3: a named tile keeps its build-18 lines.
++        rep_at = {(tid, pos): new for tid, pos, _, new, _ in replaces}
++        for tid in sorted(named):
++            old_l = tile_of(before, tid)['faceLines']
++            new_l = tile_of(after, tid)['faceLines']
++            if len(new_l) < len(old_l):
++                raise Stop(f'check old lines: tile {tid} has fewer lines')
++            for j, f in enumerate(old_l):
++                g = dict(new_l[j])
++                if (tid, j) in rep_at:
++                    if g.get('text') != rep_at[(tid, j)]:
++                        raise Stop(f'check old lines: tile {tid} line {j + 1} '
++                                   f'is not its replacement')
++                    g['text'] = f.get('text')
++                if g != f:
++                    raise Stop(f'check old lines: tile {tid} line {j + 1} '
++                               f'differs from build 18')
++        ok('named tiles keep their build-18 lines (number, order, kind, text '
++           'but the replaced)', f'{len(named)} tiles, {len(replaces)} replaced')
+         ok('every tile the table does not name is equal before and after',
+            f'{len(tiles) - len(named)} tiles compared')
+         out_raw = dump(after).encode('utf-8')
+@@ -574,6 +645,7 @@
+             'root_items': len(items),
+             'empty_slot_rows': empty_slot_rows,
+             'pick_lines': len(picks),
++            'lines_replaced': len(replaces),
+             'files_key_before': before['files'],
+             'files_key_after': after['files'],
+             'counts_written': bool(rows),
+@@ -603,10 +675,11 @@
+     with open(os.path.join(a.out, 'CHANGES-19.md'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         f.write('\n'.join(changes) + '\n')
+-    rec = {'tool': 'page19_patch4.py (PAB98 with PAB99, PAB100, PAB101 and PAB102)',
++    rec = {'tool': 'page19_patch5.py (PAB98 with PAB99 to PAB103)',
+            'inputs': {'data': a.data, 'data_sha256': data_sha, 'tree': a.tree,
+                       'table': a.table, 'root_lines': a.root_lines,
+                       'items': a.items, 'pick_lines': a.pick_lines,
++                      'replace_lines': a.replace_lines,
+                       'updated': a.updated},
+            'checks': checks, 'counts': counts,
+            'page_files_after_build': total_after,

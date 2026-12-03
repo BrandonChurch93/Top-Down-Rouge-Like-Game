@@ -14,7 +14,7 @@ import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
 import { ELITE_FORMS, FLAG, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
-import { LINE_SHARE, RATIO } from '../standin-style';
+import { CLEARED_SHOW_TICKS, LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
 import { capScene, demoScene } from './demo-state';
 import { rideUntil } from './ride';
@@ -54,6 +54,29 @@ function load(which: string, row: string, after: number): { enemies: number; haz
   shown = dev.state;
   run = null;
   return { enemies: dev.state.enemies.length, hazards: dev.state.hazards.length, tick: dev.state.clock.tick };
+}
+
+/**
+ * The demo state with every solid of its list cleared as a lord's ring clears it (kit/addenda/009-a-lords-ring.md:
+ * the field stamps `clearedAt` on the entry), then `after` ticks more: for the stills of the props' leaving.
+ * `clear` false: the same ticks with nothing cleared, the picture to hold the others against.
+ */
+function loadCleared(row: string, after: number, clear = true): { cleared: number; tick: number; showTicks: number } {
+  const dev = demoScene(width / height, capRow(row));
+  const state = dev.state;
+  scene.reset();
+  scene.tick(state, []);
+  state.clock.tick++;
+  const solids = clear ? state.field.solids ?? [] : [];
+  for (const so of solids) (so as typeof so & { clearedAt?: number }).clearedAt = state.clock.tick;
+  scene.tick(state, []);
+  for (let i = 0; i < after; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  shown = state;
+  run = null;
+  return { cleared: solids.length, tick: state.clock.tick, showTicks: CLEARED_SHOW_TICKS };
 }
 
 /**
@@ -252,6 +275,7 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
 const sceneDev = {
   width, height,
   loadGoing,
+  loadCleared,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */

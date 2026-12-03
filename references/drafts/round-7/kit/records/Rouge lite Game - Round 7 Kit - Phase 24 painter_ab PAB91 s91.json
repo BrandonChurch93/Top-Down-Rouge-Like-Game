@@ -1,0 +1,23 @@
+{
+"start": "Wed Dec  2 19:10:00 MST 2026",
+"free0": [
+1279029248,
+124973056
+],
+"files": 27187,
+"barred": 1602,
+"after5pm": 470,
+"linkcount_over1": 35402,
+"xz_offer": 1,
+"xz_freed": 163840,
+"xz_hold": 137,
+"xz_hold_freed": 45555712,
+"att": 2,
+"att_freed": 8192,
+"largest_packed": 10764,
+"end": "Wed Dec  2 19:12:06 MST 2026",
+"free1": [
+1278775296,
+124948480
+]
+}

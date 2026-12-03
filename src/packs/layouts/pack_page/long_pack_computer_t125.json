@@ -1,0 +1,962 @@
+{
+ "screen": "Packs, a pack's page, long_pack",
+ "screen_id": "pack_page",
+ "shape": "computer",
+ "proposals": [
+  "CURE, computer at Text size 1.25: the contents' tiles stand in 2 columns, not 3 (a name did not hold).",
+  "PROPOSAL, where the parts stand. Upright phone: a frame at the top with the picture (345 by 194 pt), the name and the line; under it `IN THIS PACK` and the tiles in two columns, which scroll; at the foot a pane with the line's room and the price button across it, as the Store's BUY spans its pane. Sideways phone: a frame at the left (293 pt, the Store's own) with the picture, the name and the line; `IN THIS PACK` and the tiles at the right; the price button at the foot's right end (272 pt), its line at its left. iPad and computer: two frames, 4 to 5: at the left the pack (picture, name, line, and at the frame's foot the price button across it), at the right `IN THIS PACK`: the preview over the tiles. Why: the price stands with the pack and never under one thing's preview, where it would read as that thing's price; and it is in view at rest on every shape and Text size (P2C-153 (b)), because nothing it stands in scrolls.",
+  "PROPOSAL, the preview. iPad and computer: the Store's own preview (the medallion for a weapon, the figure on its turning plinth for a look) stands in the contents frame over the tiles, with the thing's name and kind under it; the first thing is selected when the page opens. The two phones: no room holds the picture and a preview at once, so at rest the tiles stand alone, and a thing tapped or focused is shown by the Store's preview in the picture's own box until the focus leaves the tiles (touch: until the frame is tapped). The other arrangement (not drawn): the two phones show the tile alone, always. P2C-192 (h) (5), the lead's PROPOSAL, built: with keys or a controller on a phone the first focus stands on the pack's frame, so the page opens on the pack's picture with every device; the frame takes no press. The computer (P2C-192 (h) (1)): the tiles stand in three columns and the preview takes the row they give up.",
+  "PROPOSAL, where a notice stands: the passing notice plate (`plate.notice`). iPad and computer: straight over the action's place, a gap above it, on the bare ground of the pack's frame: where the eye is after the press, and it covers nothing; where its head would come over the pack's line it slides down into the bare room over the price, and where the tallest of the four does not hold whole there either, all four stand as on the phones. The two phones: at the top of the pack's frame, over the picture's head, because all that lies over the action there is a control (a tile) and the library lays no notice on a control (P2C-147 (g)). Where the plate over the picture's head would hide more than half of the picture, the picture is not drawn while the notice stands and the plate is centred in the picture's room (Project Planner, 9:31 PM MT, Dec 1). It takes no press. The other arrangement (not drawn): the top of the pack's frame on every shape.",
+  "PROPOSAL, the lines that stay: `Purchases are turned off on this device.` and `Cannot reach the store.` stand in the line's room straight over the button, as the Store's `Need N more gold.` does (SHARED N11); the room is kept in every state, so the button never moves. Store not reached: `TRY AGAIN` is a `second` button in the price button's place (one action; the gold `main` is the price alone).",
+  "PROPOSAL, `Owned` and `Pending`: the words alone in the button's place, with no plate, `Owned` with the tick: nothing there reads as a thing to press.",
+  "PROPOSAL, focus: the first focus stands on the first tile (the two phones: on the pack's frame), never on the price; the order is the pack's frame (phones), the tiles, the price, Back. With keys or a controller the legend names Back, and the plinth's two turns where the Store's legend names them (P2C-70 (e)).",
+  "PROPOSAL, the contents' tiles: the Store's wide tile (the picture at the left, the name over the kind in `fine`, the kind in the singular: P2C-192 (h) (3)) in two columns, on the computer in three (P2C-192 (h) (1)), so that six things stand in view at once at Text size 100% on all four shapes; one column where a name does not hold in two. The other arrangement (not drawn): the Store's tile with the name under the picture, two things across, four in view on the upright phone and two on the sideways phone."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    48.0,
+    48.0,
+    1824.0,
+    128.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    68.0,
+    74.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "header seal",
+   "box": [
+    787.0,
+    62.0,
+    100.0,
+    100.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      26.0,
+      25.0,
+      48.0,
+      50.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    898.0,
+    69.0,
+    235.0,
+    86.5
+   ],
+   "style": "title",
+   "size": 72.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.packs.title"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    48.0,
+    989.0,
+    168.5,
+    43.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Esc",
+     "box": [
+      0.0,
+      0.0,
+      73.0,
+      43.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      78.5,
+      0.0,
+      90.0,
+      43.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "card the pack",
+   "box": [
+    48.0,
+    187.0,
+    801.5,
+    791.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "pack picture long",
+   "box": [
+    62.0,
+    201.0,
+    773.5,
+    435.0
+   ],
+   "picture": "art/cache/LA3_1280.webp",
+   "fit": "contain",
+   "note": "STAND-IN: a land painting already under art/ with SAMPLE across it stands in for a pack's picture; no pack is painted (P2C-185 (b))"
+  },
+  {
+   "name": "sample band long",
+   "box": [
+    62.0,
+    380.0,
+    773.5,
+    77.0
+   ],
+   "dim": "panel",
+   "bleed": true
+  },
+  {
+   "name": "sample word long",
+   "box": [
+    62.0,
+    380.0,
+    773.5,
+    77.0
+   ],
+   "style": "item_name",
+   "size": 55,
+   "scales": false,
+   "text": "SAMPLE",
+   "free": true,
+   "at_edge": "picture"
+  },
+  {
+   "name": "pack name",
+   "box": [
+    62.0,
+    647.0,
+    773.5,
+    66.0
+   ],
+   "style": "item_name",
+   "size": 55,
+   "scales": false,
+   "lines": 2,
+   "text": "Sample pack of 25 letters",
+   "free": true
+  },
+  {
+   "name": "pack line",
+   "box": [
+    62.0,
+    718.5,
+    773.5,
+    39.0
+   ],
+   "style": "text",
+   "size": 26,
+   "scales": true,
+   "valign": "top",
+   "lines": 3,
+   "text": "Sample line at the longest a line may be: 45.",
+   "free": true
+  },
+  {
+   "name": "price",
+   "box": [
+    62.0,
+    862.0,
+    773.5,
+    102.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 56.0,
+   "scales": false,
+   "text": "Rp 249.000,00",
+   "free": true
+  },
+  {
+   "name": "card in this pack",
+   "box": [
+    870.0,
+    187.0,
+    1002.0,
+    791.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "head IN THIS PACK",
+   "box": [
+    884.0,
+    201.0,
+    303.0,
+    56.0
+   ],
+   "style": "item_name",
+   "size": 39,
+   "scales": true,
+   "align": "left",
+   "text_key": "menu.packs.contents",
+   "at_edge": "whole"
+  },
+  {
+   "name": "head IN THIS PACK rule",
+   "box": [
+    1198.0,
+    223.0,
+    660.0,
+    12.0
+   ],
+   "children": [
+    {
+     "name": "head IN THIS PACK rule left",
+     "box": [
+      0.0,
+      5.5,
+      318.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "head IN THIS PACK rule right",
+     "box": [
+      341.5,
+      5.5,
+      318.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "head IN THIS PACK rule diamond",
+     "box": [
+      324.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "preview ring",
+   "box": [
+    1220.0,
+    262.5,
+    301.5,
+    301.5
+   ],
+   "part": "ring.medallion"
+  },
+  {
+   "name": "preview art longbow",
+   "box": [
+    1277.5,
+    320.0,
+    187.0,
+    187.0
+   ],
+   "picture": "art/cache/longbow.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "the thing selected 1",
+   "box": [
+    884.0,
+    569.5,
+    974.0,
+    59.5
+   ],
+   "style": "item_name",
+   "size": 42,
+   "scales": true,
+   "lines": 2,
+   "name_id": "longbow"
+  },
+  {
+   "name": "the thing selected 2",
+   "box": [
+    884.0,
+    629.0,
+    974.0,
+    39.0
+   ],
+   "style": "small_dim",
+   "size": 26,
+   "scales": true,
+   "text_key": "menu.packs.kind_weapon"
+  },
+  {
+   "name": "contents",
+   "clip": "y",
+   "box": [
+    884.0,
+    688.0,
+    974.0,
+    276.0
+   ],
+   "content_h": 549.0,
+   "children": [
+    {
+     "name": "tile Longbow",
+     "box": [
+      7.0,
+      7.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Longbow picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/longbow.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Longbow gold rim",
+       "box": [
+        0.0,
+        0.0,
+        465.5,
+        80.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 3.0,
+       "cut": 4.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Longbow name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "longbow"
+      },
+      {
+       "name": "Longbow line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_weapon"
+      }
+     ]
+    },
+    {
+     "name": "tile Raven Knight",
+     "box": [
+      484.0,
+      7.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Raven Knight picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/armour_raven_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Raven Knight name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_raven_knight"
+      },
+      {
+       "name": "Raven Knight line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_armour"
+      }
+     ]
+    },
+    {
+     "name": "tile Old Legion",
+     "box": [
+      7.0,
+      98.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Old Legion picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/armour_old_legion.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Old Legion name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "armour_old_legion"
+      },
+      {
+       "name": "Old Legion line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_armour"
+      }
+     ]
+    },
+    {
+     "name": "tile Frost dye",
+     "box": [
+      484.0,
+      98.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Frost dye picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/dye_frost.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Frost dye name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_frost"
+      },
+      {
+       "name": "Frost dye line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_dye"
+      }
+     ]
+    },
+    {
+     "name": "tile Storm dye",
+     "box": [
+      7.0,
+      189.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Storm dye picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/dye_storm.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Storm dye name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "dye_storm"
+      },
+      {
+       "name": "Storm dye line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_dye"
+      }
+     ]
+    },
+    {
+     "name": "tile Silver Crescent",
+     "box": [
+      484.0,
+      189.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Silver Crescent picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/banner_silver_crescent.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Silver Crescent name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_silver_crescent"
+      },
+      {
+       "name": "Silver Crescent line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_banner"
+      }
+     ]
+    },
+    {
+     "name": "tile Black Raven",
+     "box": [
+      7.0,
+      280.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Black Raven picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/banner_black_raven.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Black Raven name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "banner_black_raven"
+      },
+      {
+       "name": "Black Raven line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_banner"
+      }
+     ]
+    },
+    {
+     "name": "tile Gold Filigree",
+     "box": [
+      484.0,
+      280.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Gold Filigree picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/card_frame_gold_filigree.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gold Filigree name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_gold_filigree"
+      },
+      {
+       "name": "Gold Filigree line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_card_frame"
+      }
+     ]
+    },
+    {
+     "name": "tile Castle Stone",
+     "box": [
+      7.0,
+      371.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Castle Stone picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/card_frame_castle_stone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Castle Stone name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_castle_stone"
+      },
+      {
+       "name": "Castle Stone line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_card_frame"
+      }
+     ]
+    },
+    {
+     "name": "tile Amber Steps",
+     "box": [
+      484.0,
+      371.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Amber Steps picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/horse_cloth_amber_steps.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Amber Steps name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_amber_steps"
+      },
+      {
+       "name": "Amber Steps line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_horse_cloth"
+      }
+     ]
+    },
+    {
+     "name": "tile Ivory Loops",
+     "box": [
+      7.0,
+      462.0,
+      465.5,
+      80.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 4.0,
+     "children": [
+      {
+       "name": "Ivory Loops picture",
+       "box": [
+        1.0,
+        1.0,
+        78.0,
+        78.0
+       ],
+       "picture": "art/cache/horse_cloth_ivory_loops.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Ivory Loops name",
+       "box": [
+        84.5,
+        1.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "lines": 2,
+       "name_id": "horse_cloth_ivory_loops"
+      },
+      {
+       "name": "Ivory Loops line 1",
+       "box": [
+        84.5,
+        40.0,
+        374.5,
+        39.0
+       ],
+       "style": "small_dim",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.packs.kind_horse_cloth"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

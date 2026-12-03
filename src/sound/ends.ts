@@ -1,6 +1,6 @@
 // What ends a loop.
 //
-// The pairing (src/sound/pairing.json) names what starts a cue. A loop of the sound list sounds until its
+// The pairing (src/sound/pairing.ts) names what starts a cue. A loop of the sound list sounds until its
 // row's own words end it ("it stops when input stops", "from ring lock to boss death"): src/sound/ends.json
 // names that end for every loop, a trigger and a key a line, as the pairing does. It is made by
 // tests/sound/gen/ends-gen.ts from the pairing and held to it by tests/sound/ends.test.ts.

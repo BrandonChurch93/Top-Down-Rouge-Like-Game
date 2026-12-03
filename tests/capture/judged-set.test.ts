@@ -7,13 +7,14 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FOLDER, PLAN, README, readme, readmeEntries, replaysNamed, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { factsOf, fileWord, replayName, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { SCREEN_LISTS, endScreen, factsOf, fileWord, replayName, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
+import * as flow from '../../src/ui/flow';
 import { CAP_ROW, WINDOW_NAME } from '../../bots/command';
 
 const ROOT = join(import.meta.dirname, '../..');
@@ -100,6 +101,17 @@ describe('a unit\'s views once set', () => {
     for (const name of rest) expect(part[name], name).toEqual(cfg.units[unit]!.views[name]);
   });
 
+  it('writes the end\'s screen on a view of a ride\'s end, and takes an earlier ride\'s end off a view that names none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN) as [string];
+    const withEnd = viewsSet(unit, cfg, { [first]: { ...found[first]!, end: 'Defeat' } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(withEnd[first]!.end).toBe('Defeat');
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = withEnd;
+    const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(again[first]!, 'end')).toBe(false);
+    for (const view of Object.values(set)) expect(Object.hasOwn(view, 'end')).toBe(false);
+  });
+
   it('names the replays of the folder that the config\'s views name, each once', () => {
     const next: Config = structuredClone(cfg);
     expect(replaysNamed(next, FOLDER)).toEqual([]);
@@ -116,7 +128,7 @@ describe('the folder\'s README', () => {
     replay: { dataHash: data.hash, steps: hz, checkpoints: [{}, {}], end: { route: 'clear', tick: hz } },
   });
   const [aWindow, otherWindow] = windowNames as [string, string];
-  const a = rideOf(aWindow, ['seed 0: ends in death at step 9; x still1 (r): never']);
+  const a = { ...rideOf(aWindow, ['seed 0: w: x still1 (r): never']), end: { title: 'Defeat' } };
   const b = rideOf(otherWindow);
   const found = { unitA: { still1: { ride: a, second: 0.5, step: hz / 2, rule: 'densestCrowd', words: 'most' }, clip: { ride: b, second: 0, step: 0, rule: 'opening', words: 'start' } } };
   const text = readme([a, b], found, hz, 'abc1234', data.hash) as string;
@@ -126,7 +138,9 @@ describe('the folder\'s README', () => {
     expect([...entries.keys()].sort()).toEqual([a.name, b.name].sort());
     const [line, passed] = entries.get(a.name)!;
     for (const word of [`level ${level}`, 'rider none', 'seed 1', `window ${aWindow}`, 'cap row computer', `data ${data.hash}`, `${hz} steps`, '2 checkpoints', `ends in clear at tick ${hz}`, 'unitA still1 at second 0.5', 'densestCrowd: most']) expect(line, word).toContain(word);
-    expect(passed).toContain('seed 0: ends in death at step 9');
+    expect(passed).toContain('seed 0: w: x still1 (r): never');
+    expect(line).toContain(`ends in clear at tick ${hz}, on the screen Defeat.`);
+    expect(entries.get(b.name)![0]).toContain(`ends in clear at tick ${hz}. Its views`);
     expect(entries.get(b.name)).toHaveLength(1);
     expect(text).toContain('build abc1234');
     expect(text).toContain(`node tools/judged.mjs --set`);
@@ -226,5 +240,31 @@ describe('the committed replays that M4\'s proof plays', () => {
     }
     // The folders of the repo as they stand: every file named lies in one of the two and is a .json.
     for (const file of committedReplays() as string[]) expect(REPLAY_DIRS.some((dir: string) => file.startsWith(`${dir}/`)) && file.endsWith('.json'), file).toBe(true);
+  });
+});
+
+describe('the screen a ride ends on', () => {
+  const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
+  const rules = { load: async () => flow };
+  type Listed = { id: string; title?: string };
+  const listed = (SCREEN_LISTS as string[]).flatMap((file) => (JSON.parse(io.read(file)) as { screens: Listed[] }).screens);
+  /** As much of a state as the game's own pick of the screen reads at a run's end. */
+  const ended = (route: string) => ({ run: { end: { route, tick: 1 }, overlay: null, pause: null }, gold: { chestGoldAtEnd: 0 }, boss: null });
+
+  it('is the screen the game\'s own flow picks, with the name the plan\'s list gives it: one name for a clear, another for a death', async () => {
+    const titles: string[] = [];
+    for (const route of ['clear', 'death']) {
+      const state = ended(route);
+      const picked = flow.runScreen(state as unknown as Parameters<typeof flow.runScreen>[0], flow.freshRunUi());
+      const end = await endScreen(rules, io, state);
+      expect(end).toEqual({ id: picked.id, moment: picked.moment, title: listed.find((s) => s.id === picked.id)!.title, route });
+      expect(typeof end.title).toBe('string');
+      titles.push(end.title);
+    }
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it('refuses a ride that is not over', async () => {
+    await expect(endScreen(rules, io, { run: { end: null } })).rejects.toThrow(/is not over/);
   });
 });

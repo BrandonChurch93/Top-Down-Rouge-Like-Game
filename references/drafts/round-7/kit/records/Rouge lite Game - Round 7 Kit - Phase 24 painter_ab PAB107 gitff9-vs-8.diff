@@ -1,0 +1,53 @@
+--- /home/user/workspace/r6/tools/gitff8.py	2026-12-03 01:14:35.487989818 +0000
++++ gitff9.py	2026-12-03 10:52:57.839989818 +0000
+@@ -9,7 +9,13 @@
+ is moved back to the merge base with the index and working files kept, so the next commit is made on top of origin.
+ gitff8 (PAB89 draft) = gitff7 less that move back (no replay: merge, never rebase), plus --to <commit>: bring the index
+ and working files from HEAD to that commit instead of origin/main (gitland9 uses it for its plumbing merge, whose first
+-parent is HEAD); every check, the SKIP list and the floor are the same.  usage: gitff8.py [--repo DIR] [--to COMMIT] [--dry]
++parent is HEAD); every check, the SKIP list and the floor are the same.
++gitff9 (PAB107 draft, painter_ab) = gitff8 plus env GITFF_SKIP: path prefixes separated by ":", added to SKIP for that run
++(root's pick 530: assets-src/, pipeline/, references/working/, public/ are not written from landing 29 on). A prefix is refused
++with a STOP line and exit 2 before anything is read or written when it is empty, does not end with "/", starts with "/", holds
++".." or "//", or is one of root's four folders (MINE), lies under one or holds one. The run prints the whole skip list it uses
++and how many prefixes came from the variable. Without the variable it does what gitff8 does.
++usage: [GITFF_SKIP=a/:b/] gitff9.py [--repo DIR] [--to COMMIT] [--dry]
+ 
+ WHY: `git merge`, `git pull`, `git checkout`, `git reset --hard` and `git read-tree -m` each ask for blobs the
+ clone does not hold (Round 1 to 5 pictures) and would fetch gigabytes. This touches only the paths the incoming
+@@ -20,7 +26,7 @@
+   4. write each new blob to its path (one blob at a time; a blob the fetch did not bring is fetched alone),
+      remove deleted paths;
+   5. set exactly those index entries (update-index --index-info), move HEAD with update-ref, refresh.
+-usage: python3 -B r6/tools/gitff6.py [--repo DIR] [--dry]     exit 0 = level or fast-forwarded
++usage: python3 -B r6/tools/gitff9.py [--repo DIR] [--to COMMIT] [--dry]     exit 0 = level or fast-forwarded
+ """
+ import os, subprocess, sys, hashlib, shutil
+ 
+@@ -31,7 +37,26 @@
+ DEAD = '/dev/null/no-lazy-fetch'
+ 
+ 
++def skip_from_env():  # gitff9: GITFF_SKIP, checked before anything is read or written
++    raw = os.environ.get('GITFF_SKIP')
++    if raw is None:
++        return SKIP, 0
++    extra = raw.split(':')
++    for p in extra:
++        why = ('empty' if p == '' else 'does not end with "/"' if not p.endswith('/') else 'starts with "/"' if p.startswith('/')
++               else 'holds ".."' if '..' in p else 'holds "//"' if '//' in p else "is one of root's four folders" if p in MINE
++               else "lies under one of root's four folders" if p.startswith(MINE) else "holds one of root's four folders" if any(m.startswith(p) for m in MINE)
++               else '')
++        if why:
++            print(f'STOP: GITFF_SKIP prefix {p!r} {why}; nothing read or written', file=sys.stderr)
++            sys.exit(2)
++    return SKIP + tuple(extra), len(extra)
++
++
+ def main():
++    global SKIP
++    SKIP, nextra = skip_from_env()
++    print(f'skip list: {", ".join(SKIP)} ({nextra} from GITFF_SKIP)')
+     args = sys.argv[1:]
+     repo = '/home/user/workspace/game'
+     if '--repo' in args:

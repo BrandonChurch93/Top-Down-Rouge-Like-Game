@@ -1,0 +1,35 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 1:34 AM MST" (the reminder that came with it); saved by root, clock read 1:35:53 AM MT, Thu Dec 3 2026]
+PAB100 hand-in | painter_ab | 1:34:40 AM MT, Thu Dec 3 2026
+
+Free bytes at start (1:33:12): / 1,356,333,056 and /dev/shm 100,532,224. At end (1:34:40): / 1,354,342,400 and /dev/shm 100,532,224. /dev/shm/pab100/ is removed. r6/marks/out/pab100/ holds 1,523,887 B, and its fixture/ has 54 files. MEASURED: nothing in r6/marks/out/pab98/ changed; the SHA-256 of its 12 top-level files matches the PAB98 hand-in.
+
+Files in r6/marks/out/pab100/:
+- page19_patch2.py 26,477 B 96b1083061b4f9c54d0f7b74f6b3e58739cfb45b0f942ec7152ac82cb0a84d86
+- DIFF-100.txt 4,460 B c0d3ff0b1d4ad37662794b0a6b62d9dfa6edb04e6108ec721d43878b91b31f39 (diff -u pab98/page19_patch.py page19_patch2.py; checked against a fresh diff with cmp)
+- RUN-100.md 3,697 B 505c366ce2856300acb3d943655a0ca55cfd426a312e246b8b0790d8934b3de3
+- CONTROLS-100.md 9,789 B a6c77d8c4e6e56f4864f071da3e6641be8a373a60196fbcd0d6ae1ccf1678cef
+- make_fixture100.py 12,508 B 8a29a1f46684165c04079c2fabb8fcbf6155af7e974a06db95f18eb1592f3de7
+- run_controls100.py 4,960 B 88a45d747847246f48be4f20afa233c7fb0584c2a1f361f3ed18cb073b07cf3e
+- FIXTURE-MANIFEST-100.tsv 5,515 B 31fbbebb9ff5dad6f891ff16564f500a51964e31a71237833a007bcd64f22ae2 (bytes and SHA-256 of the 54 fixture files)
+- Kept, not proved: make_fixture100_NOT-PROVED-no-4999-data.py 12,302 B ebea8f8d…a11e; run_controls100_NOT-PROVED-no-4999-data.py 4,932 B 2fb52b48…d20a; fixture_NOT-PROVED-no-4999-data/. In that first run, C06 and C16e stopped on the files key before they reached the 5,000 check. The new fixture adds a data file with files 4999 for those two.
+
+The change:
+- Right after TREE is read, the tool stops with "check files key: data file files key is &lt;n or missing&gt;, TREE lists &lt;m&gt; files" when the key is missing or not equal to TREE's count.
+- files is set to TREE's count plus the ADD-19.tsv names.
+- An after-check confirms it.
+- CHECK-19.json has files_key {before, after}, and CHANGES-19.md has one line about it.
+- The pab98 fixture had files 0, so the controls run on a new fixture in pab100/ whose key equals its TREE count (13).
+
+Controls, every one run again on page19_patch2.py. MEASURED; all 31 were as expected:
+- GOOD: written, files 13 to 15. C05c: 13 to 14 (SAME.png equals a listed name and adds nothing). C05d: 13 to 14. C16 items: 13 to 17. C17: 13 to 15.
+- C01 (header alone): byte for byte equal, 13 to 13. C01c: only updated differs.
+- C18 (files key 12 against a TREE of 13): stopped. C18b (no files key): stopped.
+- These stopped as before, each leaving no output: C02a, C02b, C03a, C03b, C04a, C04b, C04c, C05a, C05b, C07, C08, C09, C10, C11, C13, C14, C16b, C16c, C16d, C12 (untouched tile) and C15 (folder exists).
+- C06 (5,001) and C16e (5,003) stopped on the file total.
+
+Proof by identity, rerun as ordered: a header-only table of my own, no lines file, no items file, and --updated 'Nov 30, 2026, 7:33 PM MT', on build 18's real data6.js and TREE-18.tsv. The data file came back byte for byte (cmp equal). The files key went 3127 to 3127, and CHANGES-19.md reads "files key: 3127 -&gt; 3127 (TREE 3127 plus 0 new names in ADD-19.tsv)". No real table was opened.
+
+One note, in RUN-100.md: the files-key check runs before the 5,000 check, so a data file that does not match its TREE stops on the key first.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]
