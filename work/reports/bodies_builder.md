@@ -1,5 +1,57 @@
 # bodies_builder (Q3, bodies): report, newest on top
 
+## HOW A BODY REGISTERS (for every painter of a body; as mailed to /root/giants_painter, Dec 3, 2:37 AM MT; from rev be9d32d2)
+
+1. REGISTER: no edit of Q3's files. Make `src/world/bodies/big/index.ts` and export `BODIES: readonly BodyLine[]` (type from `../index`: `{ pack, look, form, painter: (frames: FrameBook) => WorldPainter }`). `installBodies()` reads it by `import.meta.glob('./big/index.ts')` and names each line with `paint(pack, 'enemy', look, form, painter(frameInfo))` after its own. With no such file nothing changes. Never call `register` yourself: the line must hang on its pack.
+2. FOLDER: `part.json` = `{ part, pack: 'la1', size: { px, L, pick }, anchor: [x, y]` (the foot point on the keys' one canvas)`, frames: [{ name, file, from }]` (`from` = the tool's untouched file under `original/`)`, looks: [{ kind, look, form, sets }] }`. Frame names the painter asks: `<part>/<clip>-<n>`, `<part>/edge-<clip>-<n>`, `<part>/flash-<clip>-<n>`. Also `keys.json` (which key stands where on each sheet; `cal` = the scale figure), `keys/index.json`, `marks.json`, `RECIPE.md`, `original/`, `passed-in/`. Q3's scripts read their OWN folder (no path argument): COPY `cut-keys.py`, `derive.py`, `proof.py`, `level-proof.py` from `assets-src/body-la1-boar-raider/` (upright body: anchored by the stance) or `-gargoyle-hound/` (long body: by the paint's mean column). What the packer takes is Q1's word.
+3. SAFE to import: `clip.ts` `keyAt`, `tellKeys`, `tellLoad`, `easeInOut`, `easeOut`, `frameOf`, `Moment`, `Pose`, `Clip`; `plan.ts` `edgeAndShadow`, `lineNumber`, `lineColour`, `cardTicks`, `stepHz`, `drawnLengthL(class)`, `bodyOfPlan(id)`; `regular.ts` `momentOf`, `FrameBook`, `SHADOW_FRAME`, and `regularPainter(body, frames, radiusL)` itself for a body of whole keys (it scales by `item.size` over `radiusL`). REGULAR-ONLY: `clipsOf` and `regularClipTable` (the regular's Clip table, the role's first card), `codeMotionOfRegular`, `poseAt`'s attack branch. On the item today (SEAM 2): `since`, `hitAt`, `speed`, `deadAt`, `facing`, `size`, `flags`. NOT on it: the attack's state, its end tick, its card (R7, with CONTRACT 3); a giant's phase and ring: ask F.
+4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
+5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
+
+## Dec 3, 2026, BODY RIM (the elite rim on both regulars, P8; the five mends of the lead's mail of 2:35 AM MT; the LR323 proof; branch agent/world-bodies)
+
+Start: 12:53 AM MT. Written at 3:00 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds, over BODY HOUND ebae86da
+
+- `assets-src/body-la1-boar-raider-elite/`, `assets-src/body-la1-gargoyle-hound-elite/`: the elite of each regular as a part of its own, made whole by its `make.py` from the regular's folder: the same 23 keys and the originals in use copied byte for byte (sha256 checked by the script and again by `tests/world/bodies/keys.test.ts`), `edge/` and `flash/` made by the regular's `derive.py` at the Elite's length (1.35 L, `game-plan/BALANCE-feel.md` l.239, read from the plan's line). No picture was generated for them: 0 takes.
+- `src/world/bodies/regular.ts`: `regularBody(id, part, elite)`; the rim by code (LR175, `game-plan/LEAD-RULINGS.md` l.232): the key's flash shape tinted, 12 copies in a ring, the dark line then the gold, over the shadow and under the key and its edge; only while the body is whole. `plan.ts` `eliteRim()`, `ELITE_CLASS`; `plan-lines.mjs` reads six more values of LR175 (24 in all). `index.ts`: `PAINTED` holds four rows, the two elites with `forms: ['elite']`; `installBodies()` names 7 lines.
+- The hound, second takes of three sheets (the lead's mends 3, 4, 5): `original/t2_move.png`, `t2_arrival.png`, `t2_death.png` (model `gpt_image_2_6_flare` named in each call; sha256 and what take 1 lacked in the hound's `RECIPE.md`); the three first takes moved, bytes unchanged, to `original/not-kept/`. Takes of the hound: 11 made, 7 sheets in use. Of the boar: 15 made, 8 in use. Of the elites: 0.
+- `src/world/bodies/dev/`: the page can lay the bodies bare (no edge pair) and gives an account of what the scene handed over (`laid`: headings, order); `still.mjs` makes the bare still, the elites' strips, and probes a run for a second with a split crowd and an elite in the view.
+- `assets-src/body-la1-gargoyle-hound/pair-proof.py`: the LR323 sheets.
+- `ASSETS.md`: 8 rows added at the end (3 second takes, 3 rows for the first takes moved to `not-kept/`, 2 for the elite parts); no row rewritten.
+
+### The five mends, MEASURED (the level, `node src/world/bodies/dev/still.mjs --seed 20261202 --at 206 --clip 5`, tick 12360, the real rules ridden by the page's rider)
+
+1. One way: nothing was wrong in the painter, and no code of mine changed for it. Each body is mirrored by its own `item.facing`, which the scene holds by the body's own heading. At second 120 (the still of BODY HOUND) the rules themselves moved 81 of the bodies right and 5 left: the page's rider circles and the crowd trails it. At second 206 the crowd is split. Bodies handed to the painters, looking right, looking left; of the living, looking the way they move, against it (the scene's hold of a turn), standing: wide 145, 26, 119; 110, 21, 14. iPad 132, 22, 110; 102, 22, 8. Upright phone 136, 33, 103; 108, 20, 8. Sideways phone 122, 27, 95; 93, 17, 12.
+2. The order: 0 breaks of the ground's order among the living bodies handed over, at all four windows (the scene sorts by the ground's place, `src/scenes/level/model.ts` l.712 to l.716; the dead lie under the living). A hound still lies across boars where they stand in one clump: the bodies are drawn larger than their soft circles (the hound 0.70 L long over a radius of 0.24 L). That is the plan's size against the plan's radius, not the order.
+3. `arrival-1`: 298 px tall at the keys' scale where the stand (`idle-1`) is 306; take 1 stood 430.
+4. The wings: raised and half open in the four keys of the run (take 2). NOT taken again: wind-up, strike, recovery, where they still lie back.
+5. `death-2`: the broken wing lies on the ground before the forelegs.
+
+- LR323: the same crowd bare and with the pair, 100 percent over 300 percent, one sheet a window, in the hound's `proof/` (`Dusk Knight - LR323 ...`). Nothing of the rule was changed.
+- Painter on, parts with no painter, parts with, pictures: wide 80.00 px a L, 150 bodies, 102 boars in the view: 1279, 605, 459 (bare: 460, 314). iPad 98.53: 133, 103: 1184, 572, 420 (440, 288). Upright phone 96.44: 138, 97: 1231, 609, 432 (473, 296). Sideways phone 96.44: 134, 77: 1116, 553, 390 (431, 268). One elite boar handed over in each window; in the view at the wide and the upright phone windows.
+- Sizes in px at the wide, iPad, upright and sideways windows. Boar Raider, plan 0.55 L (`game-plan/ENEMIES-rosters.md` l.29, l.43): 44.0, 54.2, 53.0, 53.0; drawn (the idle key's body alone) 43.1, 53.0, 51.9, 51.9 tall. Gargoyle Hound, plan 0.70 L taken as its length: 56.0, 69.0, 67.5, 67.5; drawn 53.2 by 31.2, 65.6 by 38.4, 64.2 by 37.6, 64.2 by 37.6. Elite, plan 1.35 L: 108.0, 133.0, 130.2, 130.2 before the rim; the rim adds 0.0375 L a side (3.0, 3.7, 3.6, 3.6 px).
+- The manager's note of 2:30 AM MT, for every proof here: the approved HUD picture drew its boar larger against the knight than the plan sizes it (`Boar Raider 0.66 x 0.76 L` in the picture, `game-plan/BALANCE-feel.md` l.237; 0.55 L by the plan, LR182, `game-plan/SCREENS-run.md` l.1198), and it draws the knight 2.73 times larger than the game's view (`BALANCE-feel.md` l.74). So against that picture the boar stands smaller twice: by the view and against the knight. The plan's size holds.
+- Tests, tsc, build: in the mail of this rev (the whole `npm test` and `npm run build` run on the rev itself, after the merge of main d8ad8b5b).
+
+### What a fresh eye would fault
+
+- In each `RECIPE.md`, by the kinds of `kit/FAULTS.md`. The chief ones: the rim is four lines at 300 percent where EN27 shows two; the scene's health bar lies across the painted elite's chest; the hound's wings in its attack; a hound across boars in a clump; the ivory edge whitens the hound's tail (LR323's own look, for Brandon's eye).
+
+### NOT DONE
+
+- The Elite column beyond the rim (crest, cloak, the elite's own keys); the veteran ring (LR202, from Level 6); the rim while a body fades.
+- No elite hound stands in the run of seed 20261202 before it ends at second 273: the hound's elite is shown by the dev page's strips only.
+- The hound's wings in wind-up, strike and recovery. The plan's line on gaps narrower than two pixels in the edge. Values by the pipeline's names. The replay proof by `npm run view`. P9.
+- The rim's width is held in L (2.0 and 1.0 px at the wide window, 2.46 and 1.23 iPad, 2.41 and 1.21 both phones), not in LR202's whole device px: it waits for the request below.
+
+### Asked (for kit/REQUESTS.md, in the mail)
+
+- The sink to give the length of one device px in L, so the rim can be LR202's whole device px. My pick until then: the width in L.
+- The health bar's lower side to clear a painted body (1.35 L above the feet of an elite). Q8 paints the bar.
+- A painted burst over a painted death: mine and Q7's to settle. My pick: no burst over a painted death.
+
 ## Dec 3, 2026, BODY HOUND (the Gargoyle Hound painted; the walk out of step; on t21 and SEAM 2; branch agent/world-bodies)
 
 Start: 12:53 AM MT. Written at 2:27 AM MT. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
