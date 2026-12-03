@@ -2,6 +2,41 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## ROAD 5: the save's banners on the Title and Main, Retry save, Take over, a page that only reads. Dec 3, 2026, 7:11 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 4 (1a272aaf) and holds V1's SAVES 8 3b377183 (`agent/saves`, merged whole at 744ac57e, no line of it changed; SAVES 8 holds SAVES 5 to 7): it must stand after SAVES 8. The code of the rev is 256e268a. The mapper's row O351.
+
+### What the rev holds
+
+- `src/app/trouble.ts` (new): the save's standing read as G2's banner (`saved` none, `cannotSave` `storage`, `elsewhere` `other_tab`), the ground each of the two screens gives G3's notices (`title`, `main`), the banner laid on a view and read back, the three deeds of the notices the app answers.
+- `src/app/core.ts`: every view of the Title and of Main is made with the banner of the save's standing (`seen`); the Title's first launch under a refusing storage is the composed `first_ride_cannot_save`; the view is stood again when the standing changes (`sync`, at each read of the screen and each press). A press the screen's own binder answers with null goes to G3's `press({ trouble, ground }, control)` (G2's ask 2): Retry save asks `saves.retry()`; Take over asks `saves.takeOver()` and reads the settings anew (H6: reread before anything is offered); Export code hands `saves.exportCode()` to `Core.onExport`.
+- A page that only reads (H6, exact-rules l.129): the Title's Ride, a Ride of the Land view, Retry of the results and Restart start no ride (Restart leaves to Main); a deed (buy, refund, equip) and Delete Save are refused.
+- `saves.onClaim` (V1's SAVES 5 API): on `asked` a ride of ours that has not ended is paused (one `pause` pressed and one step, unless paused already or a playback) and `saves.checkpoint(sim.saved(), 'pause')` is awaited; on `lost` the ride is paused.
+- `src/app/game.ts`: `core.onExport` lays the code on the page's clipboard where there is one.
+- `tests/app/trouble.test.ts` (new, 13 tests): a door that refuses and a second page by fakes of the browser's locks and channel. `tests/app/page-check.mjs` `only=save`: 4 checks more (a page whose `localStorage` throws, at each of the four windows).
+
+### MEASURED
+
+- No whole `npm test` (the lead's ruling of 5:40 AM MT). On my tree at 256e268a: `npx tsc --noEmit` clean; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 132 files passed, 0 failed; 1,717 tests passed, 0 failed, 2 skipped.
+- `npm run build`: exit 0; dist/ 2,558 files, 54,304,097 bytes in this clone; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs only=save`: 10 PASS, 0 FAIL. The four new: with the page's storage refused, at wide, ipad, phoneUpright and phoneSideways the Title is `first_ride_cannot_save`, `menu.save.retry` and `menu.save.export_btn` are live, the Title's Ride is taken and a ride stands after two steps, page faults 0. The still `out/work/screens/wide--save--cannot_save.png` read by eye: the banner "Progress cannot be saved" with "Retry save" and "Export code" stands across the top, above the Title's name and its Ride; no control of the Title lies under it.
+- `node tests/app/page-check.mjs` (whole, without `bound`): 62 PASS, 0 FAIL, exit 0.
+- Over the trial's tree: `origin/trial/t29b` at be70a28f with this rev's code merged (scratch 57282397, never pushed; no conflict): `npx tsc --noEmit` clean; the six folders: 143 files passed, 0 failed; 1,848 tests passed, 0 failed, 4 skipped. (tests/world/sheets/held.test.ts passed in this run; it is the same test that timed out once at ROAD 4.)
+
+### PICKS (1, marked `PICK` in two places)
+
+- `src/app/core.ts` `offered` and `src/app/game.ts`: the banner's Export code lays the code on the clipboard (exact-rules l.131, H7, says Settings "can export the in-memory account snapshot" and l.133, H8, what the code is; neither says where a press on the banner's button puts it). Easiest to undo: one hook, `Core.onExport`; a page without a clipboard does nothing and says nothing.
+
+### NOT DONE
+
+- Banners that have no composed file in the planning's source are not drawn: the other tab's banner on the Title and on a Main with no ride saved, the storage banner on Main and on a returning Title. On those views the controls H6 names refuse and no banner says why. G2's COMPOSER 4 79201e6b holds the build's own files for them (`not_approved`); carrying them is G2's ask of 7:10 AM MT of the carry scripts, not in this rev.
+- Main's `second_tab` (a saved ride shown under the other tab's banner) is wired and not reachable: the account shows no ride until Resume is built.
+- `saves.stopTakeOver()`: no composed wait to leave, so never called. Take over is proven with fakes of the browser's locks and channel in the test, not in two real tabs of a browser.
+- The full views of a `newer` or `damaged` save and `play_unsaved` (l.135, H9): the notices' deed `play_unsaved` is answered by nothing.
+- Export code tells the player nothing after the press (no composed word for it).
+- G2's ask 3 (VIEW VICTORY as an `open` with `presentation`): not in this rev.
+- Resume (O350) is next; then O353, O354, O355, O352 as listed under ROAD 4.
+
 ## ROAD 4: the save behind the app: the account, the settings, a ride kept and settled once. Dec 3, 2026, 6:56 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 3 (791c680f) and holds V1's SAVES 5 9876a09c (`agent/saves`, merged whole, no line of it changed): it must stand after SAVES 5. The code of the rev is e2d764d7.
