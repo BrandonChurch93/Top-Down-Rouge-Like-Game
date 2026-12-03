@@ -1,5 +1,37 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## J3, SIGNS B FIX: the empty suite of runner-la7 on DV16's data, branch `agent/signs-b`, Dec 3, 2026
+
+Written Dec 3, 2026, 4:21 AM MT. The lead's mail of 4:12 AM MT: trial t24 ended red on
+`tests/sim/boss/runner-la7.test.ts`, "No test found in suite".
+
+- CAUSE (MEASURED by reading): the suite "Pin the Shadow, while the data names no length of the head"
+  declared its todo and its test inside `if (unnamed(HEAD))`. DV16 d79eb59 names
+  `horsethief.shadow_head_L`, the suite stood empty and vitest fails an empty suite.
+- THE MEND (60a3ff36, the test file alone): the `if` stands round the `describe`. No assertion is
+  loosened and none removed.
+- THE SAME SHAPE elsewhere (MEASURED by reading all nine test files of lands 6, 7 and 8): none.
+  `skylord-la6.test.ts` l.447 already has its `if` round the `describe`; the `if`s of `warlord-la6`,
+  `runner-la6`, `warlord-la8` and `runner-la8` stand inside suites that hold other tests.
+- FOUND BY THE PROOF ON DV16's DATA, and mended in 540e8a83 (two test files of land 8, no source): DV16
+  names more than the numbers I asked for. It names `warlord.keep_L` too, J2's name, and from then on the
+  Warlord walks away from a knight nearer than that in its rest. Eight tests of `warlord-la8.test.ts`
+  stood the knight 3 L from the Hierarch and took it for standing still: the square walked off the test's
+  marks. Now the knight "well outside" stands `warlord.keep_L` away where the data names it, and the test
+  of the Mace Reave keeps him by the open side as the Hierarch backs off. Three tests of
+  `runner-la8.test.ts` held only on the stand-ins' radii (the last stride onto the rail ends a little
+  along it; the spoke at the card's radii takes longer than the glint's second at a Run; a chariot may
+  come onto the inner rail in a Sprint's stride): each now holds on both.
+- MEASURED on both data sets, the nine test files of lands 6, 7 and 8:
+  on `agent/signs-b` 540e8a83 (the names not in the data): 9 files, 255 passed, 0 failed, 18 todo;
+  on a scratch never pushed, 540e8a83 with DV16 d79eb59 merged (the names in the data): 9 files, 258
+  passed, 0 failed, 5 todo; `tests/sim/boss/` whole there: 36 files, 642 passed, 10 skipped, 13 todo;
+  `runner-la7.test.ts` alone there: 25 passed, 1 todo, no empty suite.
+- The 5 todo that stay on DV16's data are not numbers: the hounds' copies (LA7 l.196), the haze's draw
+  order (LA7 l.140), the stilts and the rider's module (LA7 l.166), the slab as a body a weapon hits (LA6
+  l.107), Cinder Fall on a guard's death (LA6 l.135).
+- The whole run of the tree is in the mail `SIGNS B FIX <rev>`.
+
 ## J3, SIGNS B: land 7, the Gloaming Glade, branch `agent/signs-b`, Dec 3, 2026
 
 Written Dec 3, 2026, 3:30 AM MT. The branch holds main fa0ae7a1 (T22 LANDED) and `agent/boss-2` 4e5128c.
