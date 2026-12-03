@@ -68,8 +68,9 @@ describe('the road of the Land view', () => {
       const controls = pressable(of.file, shown(of.file.elements, view));
       expect(controls.length, of.name).toBeGreaterThan(NONE);
       expect(unanswered(controls, (id) => press(view, id), DEAD), of.name).toEqual([]);
-      // The live seals are the open levels: the frame gives a locked seal no pointer (src/ui/compose.ts: its state is one of the off states), though the reducer takes its press.
-      expect(controls.filter((id) => ALL.some((n) => id === sealControl(n))).sort(), of.name).toEqual(ALL.filter((n) => isOpenLevel(view, n)).map(sealControl).sort());
+      // Every seal is live: the frame leaves a locked seal its pointer (src/ui/compose.ts: `locked` is dimmed for the look and is no off state), and its press picks the locked level.
+      expect(controls.filter((id) => ALL.some((n) => id === sealControl(n))).sort(), of.name).toEqual(ALL.map(sealControl).sort());
+      for (const n of ALL.filter((l) => !isOpenLevel(view, l))) expect(press(view, sealControl(n)), of.name).toEqual({ kind: 'stay', view: { ...view, level: n } });
     }
   });
   it('a level is named as the rules name it', () => {

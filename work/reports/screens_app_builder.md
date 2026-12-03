@@ -2,6 +2,38 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## ROAD 3: a locked control takes a press (Main's lock tips, the locked level's panel); the six moments bound; the found weapon's banner through its fade. Dec 3, 2026, 6:35 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It holds main b636686e (T28 LANDED), ROAD 2 (a5ef701a), G2's `agent/screens-2` at ee6722bf (SCREEN ROAD 3 061972df: the six moments carried on c0f50cb1 and bound; 03b344b1: its test on the save's `Pending`; its road test restated) and G3's 154711f6 (the banner's fade). It must stand after ROAD 2. No file of src/data/ is moved by a commit of mine; the six moments' lines of `src/ui/layouts/MANIFEST.json` and CARRY.json come with c0f50cb1.
+
+### What the rev holds
+
+- `src/ui/compose.ts`: `locked` is no longer among the states that take no press (`OFF_STATES`: disabled, dimmed); it stays among the states drawn dim (`DIM_STATES`). The lead's mail of 6:11 AM MT; SCREENS-menus.md l.576 (a locked door of Main shows its lock tip) and l.581 (a locked level shows the lock line in place of START). MEASURED over the carried layouts: the state `locked` is on Main's two doors and the Land view's seals and nowhere else (36, 36 and 216 elements; three of the kit's swatch sheet), and the binders that set it are those two; what the press does is their reducers' (G2's).
+- `tests/ui/compose-controls.test.ts`: at each family a locked control is live and drawn as dim as a disabled one; a disabled and a dimmed one take none.
+- `tests/app/page-check.mjs`, `only=locks` (and in the whole check): at each of the four windows, on a fresh profile, a real pointer (the page's mouse on the canvas, at the middle of the box the page reports) on Main's two locked doors and on the last seal of the Land view. With `stills`: `<window>--locks--main_menu.png`, `<window>--locks--land_view.png`.
+- `tests/app/run-screens.test.ts` l.71: the found weapon's banner is held through its stay and its fade (G3's 154711f6, SCREENS-run.md l.927; the two settings read by name).
+- Merges only beside these: main, G2, G3.
+
+### MEASURED
+
+- No whole `npm test` (the lead's ruling of 5:40 AM MT). On my tree (20ec2ebf, the code of this rev): `npx tsc --noEmit` clean; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 129 files passed, 0 failed; 1,672 tests passed, 2 skipped.
+- `npm run build`: exit 0; dist/ 2,554 files, 54,272,066 bytes in this clone; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs only=locks`: 12 PASS, 0 FAIL: at wide, ipad, phoneUpright, phoneSideways the doors give `locked_row_tooltip` and `locked_row_tooltip_codex`, the seal gives `level_locked`; page faults 0. The two stills of the wide window were looked at: the tip "Defeat your first boss" under CODEX; LEVEL 10's panel with "Win the level before" where START stood.
+- `node tests/app/page-check.mjs bound` (whole, every moment as composed and as bound, the devices, the locks): 52 PASS, 0 FAIL, exit 0.
+- Over the next trial's tree. `trial/t29` was not pushed when this was measured, so the tree was made here (scratch, never pushed): main b636686e and the lead's list for t29 merged in its order.
+  - Without WORLD 4 (seventeen revs, no conflict, then 20ec2ebf): `npx tsc --noEmit` clean; the six folders: 128 files passed, 2 failed; 1,693 tests passed, 4 failed, 2 skipped. The four are in tests/world, none in my folders: tests/world/floors/solids.test.ts 3 (the class `pillar` of the rules has no picture there: WORLD 4 is what is missing) and tests/world/sheets/held.test.ts 1 (a time-out at 5 s beside the page-check; alone: 3 passed).
+  - With WORLD 4 89758ca9: its merge conflicts in `pipeline/PICTURE-MEMORY.tsv` (taken its side, in the scratch only). tsc: 2 errors, `wrongFoot` at src/world/bodies/big/ogre.ts l.71 and tests/world/bodies/big/ogre.test.ts l.104 (the giants' cure the lead named is not in). The six folders: 133 files passed, 8 failed, 13 tests; those read fail at ogre.ts l.71 (`openS` of undefined), tests/app/world-boot.test.ts among them by that line; tests/ui/piece.test.ts timed out at 5 s under load there and is green in the tree above. Not read one by one: the rest of tests/world.
+
+### PICKS
+
+None new in code. One of the order of work: the save (V1's SAVES 5 9876a09c) is not wired in this rev; it is begun on a branch of its own (`wip/save`, not pushed) and goes in ROAD 4, because `locked` was the next rev asked and the trial's tree was not pushed.
+
+### NOT DONE
+
+- The save's wiring (above). G2's asks that hang on it: `trouble` laid on Main's and the Title's view (`second_tab`, `first_ride_cannot_save` are bound and reached by no road yet), a banner's offers handed to G3's `save_notices` press, VIEW VICTORY's `open` of `victory` with a presentation (the road has no row for it).
+- A locked seal and a locked door by the keys and by a controller: not tested by me (the focus takes a live control; no test of mine moves it there).
+- ROAD 2's and ROAD 1's lists stand.
+
 ## ROAD 2: the page waits for the widths' table (G3's seam); the six moments are handed to G2. Dec 3, 2026, 5:46 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 1 (71362b54) and must stand after it, after G2's SCREEN ROAD 2 (aa3522af, which holds 431fda14) and after G3's e10079eb; it holds both branches whole (merges cf0cfe17 of `agent/screens-2` at aa3522af, a0e8fb75 of `agent/screens-3` at c4a5bf63). main is 5228ca74 and is in it. No file of src/data/ moves.
