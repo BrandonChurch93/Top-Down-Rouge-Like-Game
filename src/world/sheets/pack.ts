@@ -23,6 +23,14 @@ export interface FrameInfo {
 
 export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number }
 
+/**
+ * The first sheet of a pack that is wider or taller than `side` pixels; null where every sheet fits. The loader
+ * asks it with the device's own largest picture before it fetches a sheet (load.ts, deviceSide).
+ */
+export function overSide(json: Pick<PackJson, 'sheets'>, side: number): PackSheet | null {
+  return json.sheets.find((s) => s.width > side || s.height > side) ?? null;
+}
+
 /** A part's size: `unitL` is the value of the setting its manifest names (a body's radius), absent for a size picked by hand. */
 export interface PackPart { readonly sizeL: number; readonly unitL?: number; readonly setting?: string; readonly pxPerL: number }
 

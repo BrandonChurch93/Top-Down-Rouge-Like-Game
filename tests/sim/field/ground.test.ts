@@ -614,4 +614,33 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
       { enemyId: boss.id, amount: pairs[5]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
     ]);
   });
+
+  it('a boss\'s part on screen is never killed by a keg: it takes the boss\'s one hit, and a part of a lord the lord\'s (src/sim/contract/types.ts l.449 to l.453, "hit like the boss"; BALANCE-build.md l.124)', () => {
+    const hits: object[] = [];
+    const killed: number[] = [];
+    const f = fieldFixture({}, {
+      enemies: {
+        init() {}, move() {}, cleanUp() {},
+        spawn: () => { throw new Error('not used'); },
+        damage(_s, _c, hit) { hits.push({ ...hit }); return { dealt: hit.amount, killed: false }; },
+        kill(_s, _c, id) { killed.push(id); },
+        remove() {},
+      },
+    });
+    const pairs = f.ctx.data.numbers('keg_large_hit_by_class');
+    const { x: cx, y: cy } = f.state.view;
+    const edge = f.state.view.w / 2 - TOUCH;
+    // A part whose share is under the boss's cap; a lord's part at the lord's cap's own health; an ordinary body, the twin.
+    const part = body(f, cx + edge, cy, { form: 'part', hpClass: 'Boss', owner: 'boss', contact: false, maxHp: pairs[5]! });
+    const lords = body(f, cx - edge, cy, { form: 'part', hpClass: 'Lord', owner: 'boss', contact: false, maxHp: pairs[7]! / pairs[6]! });
+    const regular = body(f, cx, cy - edge);
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.keg, amount: 0 });
+    const keg = { ...f.state.field.pickups.find((p) => p.kind === PICKUP.keg)!.pos };
+    tick(f);
+    expect(killed).toEqual([regular.id]);
+    expect(hits).toEqual([
+      { enemyId: part.id, amount: pairs[5]! * pairs[4]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: lords.id, amount: pairs[7]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+    ]);
+  });
 });

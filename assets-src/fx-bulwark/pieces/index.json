@@ -1,0 +1,26 @@
+{
+  "sheet": "original/t1_bulwark.png",
+  "sha256": "9a51ae0ab61f40690b45de17ae666a83d67c488a91d32330b682ec9fac9edcab",
+  "canvas": 1024,
+  "ringBox": [
+    88,
+    87,
+    1157,
+    1138
+  ],
+  "rimPainted": [
+    504.5,
+    478.5
+  ],
+  "rimPx": 400,
+  "pieces": {
+    "wave": {
+      "paintBox": [
+        87,
+        71,
+        935,
+        950
+      ]
+    }
+  }
+}

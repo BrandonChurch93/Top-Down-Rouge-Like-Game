@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { courtyardPillars, planTable, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, levelId, planPoint, solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { PROP_CLASSES, STEER_GRID, levelId, planPoint, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Solid } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { WALLED_COURTYARD, gatesOf } from '../../../src/sim/field/maps';
@@ -28,6 +28,9 @@ const BODY = settingNumber('rider_body_radius_L');
 const FULL = settingNumber('knight_ride_speed_L_s');
 /** The rounding of a few sums of places of the yard's size. */
 const SMALL = Number.EPSILON * HALF * HALF;
+
+/** The contract's class of a Walled Courtyard's pillar (src/sim/contract/types.ts l.869). */
+const PILLAR: Solid['class'] = 'pillar';
 
 /** Every level of the plan whose map shape is the Walled Courtyard (GAME-PLAN-systems.md, How the ten levels differ). */
 const COURT_LEVELS: readonly number[] = ((): number[] => {
@@ -63,7 +66,7 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
     expect(COURT_LEVELS.length).toBeGreaterThan(0);
   });
 
-  it('every Courtyard level holds exactly courtyard_pillar_count pillars: Small solids, at the plan\'s places in the plan\'s order, ids from 0, the same for every seed and level', () => {
+  it('every Courtyard level holds exactly courtyard_pillar_count pillars and no other solid: of the class \'pillar\' (the lead\'s order of Dec 3, 2026, 8:26 AM MT), of the Small size (prop_small_radius_L), at the plan\'s places in the plan\'s order, ids from 0, the same for every seed and level', () => {
     const points = courtyardPillars();
     expect(points.length).toBe(COUNT);
     for (const level of COURT_LEVELS) {
@@ -75,11 +78,13 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
         list.forEach((s, i) => {
           const at = planPoint(points[i]!.x_L, points[i]!.y_L);
           expect(s.id).toBe(i);
-          expect(s.class).toBe('small');
+          expect(s.class).toBe(PILLAR);
           expect(s.shape).toEqual({ kind: 'circle', x: at.x, y: at.y, r: R });
         });
         // The state's list holds those the camera is near, the same solids.
         for (const s of solidsOf(f.state)) expect(list[s.id]).toEqual(s);
+        // And the contract knows the word, and it is no prop's.
+        expect(PROP_CLASSES as readonly string[]).not.toContain(PILLAR);
       }
     }
   });
@@ -116,6 +121,18 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
     // The bounds are the plan's settings.
     expect(Number(CHECK['start clearance']!.least)).toBe(settingNumber('prop_start_clear_L'));
     expect(Number(CHECK['pillar-to-wall gap']!.least)).toBe(settingNumber('prop_min_gap_L'));
+  });
+
+  it('a pillar is no prop: a clearing over the whole yard clears none, marks none and the eight block as before (addendum 009, rule 2, "every solid prop"; LR71, "Pillars stay when a ring forms.")', () => {
+    const f = court();
+    const before = all(f);
+    expect(field.clearSolids(f.state, f.ctx, 0, 0, HALF * Math.SQRT2 + R)).toEqual([]);
+    expect(all(f)).toEqual(before);
+    for (const s of solidsOf(f.state)) expect(s.clearedAt).toBeUndefined();
+    // The twin: on an Open Field the same call clears the props it covers.
+    const open = fieldFixture({}, {}, BED_SEEDS[0]);
+    expect(mapShape(open.state)).not.toBe(WALLED_COURTYARD);
+    expect(field.clearSolids(open.state, open.ctx, 0, 0, HALF * Math.SQRT2 + R).length).toBeGreaterThan(0);
   });
 
   it('a pillar stops the knight as a Small solid does: riding at its middle he ends on its rim and never inside it', () => {
