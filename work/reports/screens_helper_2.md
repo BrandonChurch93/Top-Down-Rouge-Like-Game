@@ -6,6 +6,165 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### FINDING, the tabs' equal widths (Dec 3, 2026, 4:29 PM MT): the line the lead asked for (his mail stamped 4:28 PM MT)
+
+MEASURED now with a copy of the composer whose `compose.py` and `dk/` equal main f7c9f80a's (`cmp`, `diff -rq`),
+the two tabs KEYBOARD and CONTROLLER on the upright phone, labels 102.0 and 124.5 wide at 18 pt, the same at
+100%, 125% and 150%:
+
+- The widget, `research/round7/compose/dk/tabs2.py` l.106 (`tab_reach`), l.210 (`_lay_equal`), l.226
+  (`_lay_words`): an equal width holds where the widest label and `tab_reach` at each side fit. `tab_reach` is
+  17.67 there (the report above said "about 17.3": that is the rivets' reach its docstring names, before the
+  one screen pixel it adds). In 323 pt the equal width is 157.5 and 124.5 + 2 x 17.67 = 159.8, so it lays the
+  tabs by their words: 146.5 and 168.5.
+- The lint, `research/round7/compose/compose.py` l.2348 to l.2351 with `rules.json` l.549 (`tab_label_room_pt`
+  16): equal widths are asked where the widest label and 16 at each side fit the equal width and a half point:
+  124.5 + 32 = 156.5, not more than 158.0, so it asks 157.5 and 157.5 and says MISS, `tab widths in one row`.
+- So the two disagree wherever the equal width less the widest label lies from 31.5 to 35.3 (here 33.0).
+- Touched: the build's Remap keys on the upright phone alone, the four moments that hold the tabs
+  (`capture_pad`, `controller_caps`, `controller_caps_playstation`, `controller_caps_nintendo`, each
+  `_not_approved`), three sizes, 12 files. There the tabs' box is taken 2 pt in at each side (319: equal width
+  155.5, 156.5 is more than 156.0, so the lint asks none; the widget lays 144.5 and 166.5). No other file of
+  mine holds the sentence (`rg`, 12 of 54). The planning's files: STATED lint PASS, so none shows the MISS;
+  not scanned by me for a row inside the band.
+- Changed: neither file.
+
+---
+
+### REMAP PHONES 1 (Dec 3, 2026, 4:23 PM MT): Remap keys on the two phones, the phone Controls group with REMAP KEYS, the forced Screen shake row under a controller
+
+Asked by G (his mail stamped 2:27 PM MT), taken by the lead (mails stamped 2:42 and 2:45 PM MT: BUILD-33A 6 (c),
+BUILD-32 point 2 (g)). Rev `7323b4ba5`: `7f3b7151a`, `2f97d196c` (the composed files), `017814cf7`, `ce7ec5830`
+(the binders and tests), `42337ca80` (README rows), `db72d749b` (merge of main f7c9f80a, T33d landed),
+`7323b4ba5` (merge of G's 6a2f7ebe). `src/data/MANIFEST.json`, `src/ui/layouts/` and every file of `src/app/`
+are as G's 6a2f7ebe and main give them: the rev's own tree differs from the merge of those two in 94 files
+(MEASURED by `git merge-tree`): 87 composed files, 2 moment modules, the README, 2 binders, 2 tests.
+
+**What it holds**
+
+- `pipeline/compose/layouts/remap_keys/`, 54 files, every one `_not_approved`: the planning's nine moments
+  (`list`, `capture`, `capture_pad`, `swap`, `after_reset`, `key_caps`, `controller_caps`,
+  `controller_caps_playstation`, `controller_caps_nintendo`) as `<moment>_not_approved`, on the upright and
+  the sideways phone, at 100%, 125%, 150%. Lint PASS and the render exit 0 on all 54 (MEASURED, the last lay).
+  Pictures looked at, outside the repo: both phones at 100% and 150%, the upright controller tab at 125%.
+  - The sideways phone: the module's own build of each moment. With a controller the read-only row
+    `Button prompts` stands on the tabs' line at its right: under the tabs, as on the wide shapes, the list's
+    window was 54 pt at 100% and 17 pt at 150% against a row of 56 (MEASURED on the module's build). At 150%
+    the controller's list shows one whole row at a time.
+  - The upright phone: the build's own (`moments/remap_keys.py`, `upright()`), in the form Settings has there
+    (rulings/LR489.md: one tall panel with a head of the first form, Back in the head): a plate per action, no
+    well; the action's name, then each slot on its own line with its column word at the left; at 150% the word
+    stands over its slot. The controller's one slot stands beside the name, under it at 150%. `Button prompts`
+    stacks at 150% (the family's word asks 153.0 for PlayStation, the library's value row gives 149.5), one
+    form for the three families (LR321 (2): the room grows, stacks or wraps, in that order).
+  - FINDING, for the composer's owner, changed by nobody here: in a 323 pt box the tab widget (`dk/tabs2.py`,
+    the rivets' reach beside a label, about 17.3) lays KEYBOARD and CONTROLLER each as wide as its word, and
+    the composer's lint (`tab_label_room_pt` 16) asks them equal. The build takes the tabs 2 pt in at each side
+    (319 wide), where both read the row the same way (`agreed_tabs()`).
+- `pipeline/compose/layouts/settings/`, 33 files, every one `_not_approved`, lint PASS, render exit 0, pictures
+  looked at:
+  - `group_controls_computer_not_approved` (the two phones, 3 sizes, 6 files): touch and a keyboard: the four
+    touch stick rows, then REMAP KEYS.
+  - `group_controls_touch_remap_not_approved` (the three touch shapes, 3 sizes, 9 files): touch, a controller
+    and the row shown: the four touch rows, the four controller rows, REMAP KEYS. PICK (GAME-PLAN-settings.md
+    l.55, "or a controller, while the controller list of Section 4 stays"): the planning's
+    `group_controls_touch` holds no REMAP KEYS row on any touch shape, the iPad too, so a controller alone
+    never reaches the view; this moment is laid so the road can choose it. Whether it does is the lead's.
+  - `focus_group_tab_forced_zero_not_approved`, `focus_rail_and_row_forced_zero_not_approved` (the three touch
+    shapes, 3 sizes, 18 files): the two controller moments of Display with Reduce motion on (l.93).
+  - REMAP KEYS is the last row of its list and in most files stands under the window at rest; it is in sight
+    at rest on the upright phone at 100% with a keyboard.
+- `src/ui/binders/remap_keys.ts`: `BUILT`; a form with no sibling of its name is looked for as
+  `<moment>_not_approved`; the action's name is found past the slot column's words; a row un-marked from a swap
+  keeps its plate where the rows at rest wear one.
+- `src/ui/binders/settings.ts`: the forced row of Screen shake is taken from the built sibling under the two
+  controller moments too (`shakePairs()`); the dim row without the words (PICK, l.93) is now met only where no
+  sibling is at hand.
+- Tests: `tests/ui/binders/remap_keys.test.ts` (the suite run on the planning's files and on the build's, and
+  a describe of the built files), `tests/ui/binders/settings.test.ts` (the pairs, the built Controls group).
+  Both read the planning's files from the carry less `_not_approved`, and the build's from where they are
+  laid, so the set is the same before and after G's carry. Two mutation checks, each put back: without the
+  `bare` branch 1 test fails; with the first pair alone 3 fail.
+
+**What the road must choose (G's files, not written here)**
+
+- Remap keys on a phone opens on `list_not_approved`; the binder finds every other form from the siblings.
+- `settingsMoment` (src/app/core.ts) today picks, of the kinds of a group, the one ending `_touch` or
+  `_computer`: none of the three built names of Controls ends so, so they are never chosen until it is
+  changed, and nothing changes meanwhile. A keyboard on a phone: `group_controls_computer_not_approved`. A
+  controller on a touch shape: `group_controls_touch_remap_not_approved`, if the lead takes the PICK.
+- The carry: 54 files of remap_keys, 33 of settings.
+
+**MEASURED**
+
+- On `7323b4ba5` (main f7c9f80a and G's 6a2f7ebe in it), whole `npm test` (nice -n 15, began 3:36 PM, ended
+  3:55 PM MT by the clock, 1145 s): exit 1. 668 files: 665 passed, 3 failed. 10,295 tests: 10,231 passed,
+  3 failed, 1 expected fail, 46 skipped, 14 todo. `npx tsc --noEmit -p .` printed nothing. The three:
+  - `tests/ui/carry.test.ts` 1 and `tests/ui/carry-screen.test.ts` 1: the carry behind the source (the 87
+    laid, not carried: 3216 against 3129). G's; green with his carry.
+  - `tests/world/kit/ui_kit.test.ts` 1 (`public/assets/ui/kit/register.json` and `pack.json` "not what the
+    sources give now"): NOT of this rev. The register built from this tree differs from the committed one in
+    one line, `evolution` among the `asked_by` of the row `icon.skip`: the 36 `src/ui/layouts/evolution/` files
+    G's 6a2f7ebe adds, against main's register. With my 87 copied into `src/ui/layouts/` the built register
+    is byte-equal to the one built without them (`cmp`). Owners: G (the carry), the packs' owner (the register).
+- On a scratch never pushed, `37303e016`, the merge of `7323b4ba5` and trial/t34 `5e001e6fa` (no conflict; tree
+  `c84d3587`; the branch deleted after), whole `npm test` (nice -n 15, began 3:57 PM, ended 4:16 PM MT by the
+  clock, 1124 s): exit 1. 710 files: 708 passed, 2 failed. 10,929 tests: 10,867 passed, 2 failed, 1 expected
+  fail, 46 skipped, 13 todo. The 2 are the carry's two above and nothing else; the kit's test is green there.
+  `npx tsc --noEmit -p .` printed nothing; `npm run build` exit 0; `node tools/hostcheck.mjs` last line `PASS:
+  no outside address, every loaded path relative and in the site, no size line failed.`; `node --test
+  pipeline/tests/` 154 pass, 0 fail.
+- On the same scratch with G's own carry run in the working tree and taken out again, never committed (`node
+  src/ui/carry-screen.mjs remap_keys settings`, exit 0: remap_keys 18 moments, 108 layouts, 54 of them the
+  build's; settings 29 moments, 284 layouts, 33 of them the build's): `tests/ui tests/app tests/tools
+  tests/packs tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts` (began 4:17 PM, ended 4:20 PM
+  MT): 167 files passed, 2007 tests passed, 0 failed, 2 skipped.
+- The carry copied in by hand and taken out again (never committed), on `ce7ec5830` (read 3:31 PM MT):
+  `tests/ui/binders tests/ui/composed-paths.test.ts tests/app` 84 files passed, 940 passed, 0 failed;
+  `node tests/app/page-check.mjs bound only=remap_keys` exit 0, 36 PASS, 0 FAIL, 9 moments shown in each of
+  the four windows; `only=settings` exit 0, 36 PASS, 0 FAIL, moments shown 18 (wide), 24 (iPad), 24 (upright
+  phone), 26 (sideways phone). Whether the 24 and 26 hold the built Settings moments is UNKNOWN: the log
+  names none.
+- On `7323b4ba5`: `npm run build` exit 0; `node tools/hostcheck.mjs` the same PASS line; `node --test
+  pipeline/tests/` 146 pass, 0 fail; `git diff --name-only origin/main -- research/ references/ game-plan/
+  prompts/ PLAN.md` printed nothing.
+- `tests/ui/binders/remap_keys.test.ts` 28 passed (on `017814cf7`), `tests/ui/binders/settings.test.ts` 16
+  passed (on `ce7ec5830`).
+
+**BUILD-32B 2 (c) 5a, the lead's ASK (mail stamped 4:05 PM MT): where first focus lies when the gold control is shown disabled**
+
+MEASURED on `7323b4ba5` by a test written, run and removed (never committed): every file of `main_menu` and
+`title` under the other tab's banner composed as laid, and G's `Focus.peek` (src/app/inputs/intents.ts, the
+function the game asks) on its controls. Not ridden in the page: what the running game rings there is UNKNOWN.
+
+- Main, LEVEL SELECT shown disabled, 60 files (the build's four `other_tab*_not_approved` moments, 48, and the
+  planning's `second_tab`, 12): the focus lands on `menu.main.stable`, the first control of the column's order
+  that is live; before it VIEW VICTORY or the Resume card (where shown), LEVEL SELECT, UPGRADES and STORE are
+  not live. In the three early-menu moments the Stable is a locked door: it is live and Confirm shows its lock
+  tip. The banner's offer `menu.save.take_over` stands after the column in the order, though higher on the page.
+- Title, RIDE shown disabled, 12 files (`first_ride_other_tab_not_approved`): the column holds RIDE alone and
+  no control of it takes a press; the focus lands on the banner's offer `menu.save.take_over`, the one live
+  control. The manager's reading names no control here.
+- Title, `returning_other_tab_not_approved`, 12 files: MAIN MENU is live there and keeps the focus.
+- The rule is G's file, not mine (PICK there: the first live control that is not of the header).
+
+**BUILD-32, kept here**
+
+- Point 0: `land_view --prove` against main 3717e06c: 142 files, 142 byte-equal, 0 differ, exit 0 (began
+  2:43 PM MT, READ from the output folder's file time; the end's minute UNKNOWN).
+- Point 2 (g), the measure behind the 18 files: the plain row's value box is 58 / 70 / 83 wide on the iPad
+  and 43 / 53 / 63 on the phones (100 / 125 / 150%); the forced words ask 185.8 / 228.0 / 270.2 and
+  135.1 / 168.9 / 202.7. The minute of that measure is UNKNOWN.
+- A correction of mine: the "2:50 PM" in my mail on point 2 (g) was typed, not read from the clock. From the
+  lead's mail stamped 2:45 PM MT on, every stamp of mine is read from `TZ=America/Boise date` at the moment.
+
+**NOT DONE**
+
+- The carry, the road's choice, the gate walk's entries: G's.
+- The sideways phone with a controller at 150% shows one row of the list at a time; no other form was tried.
+
+---
+
 ### VICTORY SEAL 1 (Dec 3, 2026, 11:26 AM MT): the build's copy of Main's `view_victory`, its seal named by the kit's row
 
 Commits: `f4aa943a5` (the 12 files, the binder, the test), `f71b60c8f` (merges of G's f44de1ea7 and main
