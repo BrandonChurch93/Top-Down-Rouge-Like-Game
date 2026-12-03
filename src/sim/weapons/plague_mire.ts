@@ -6,13 +6,17 @@
 // cooldown only; Projectile count, Projectile speed and pierce do nothing; a crit rolls for each foe of each
 // tick. Pools stay on the ground.
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addRot, byNearThenOld, cycle, densestSpot, dist, foes, hit, inCircle, num, ownList, row, rowHas, strikeProps } from './frame';
+import {
+  addRot, beat, byNearThenOld, cycle, densestSpot, dist, foes, hit, inCircle, nameOf, num, ownList, row, rowHas,
+  show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { planWord } from './plan_words';
 import { sized } from './shapes';
 
 /** A pool: its place, the tick it opens (the bubbling over), its life in ticks, the tick of its next tick. */
-interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick }
+/** `born`, `n`: the tick it was laid, and its own number for the scene (frame.ts, nameOf). */
+interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: number; nextAt: Tick; born: Tick; n: number }
 
 /**
  * The spots of the densest search's grid that lie nearer than `gap` to a pool already placed: the frame's
@@ -59,20 +63,33 @@ function tick(f: Fire): void {
     const life = f.ctx.ticks(row(f, 'life_s') * f.d.durationMult);
     for (const s of spots(f, first, radius)) {
       // "the oldest pool closes when a new one would pass this" (l.949).
-      if (pools.length >= num('w_mire_max_pools')) pools.shift();
-      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt });
+      if (pools.length >= num('w_mire_max_pools')) {
+        // The beat `end` (game-plan/SOUND.md l.333, "or a 9th pool closes the oldest"): another pool opens with it.
+        beat(f, 'end', pools[0]!, false);
+        pools.shift();
+      }
+      pools.push({ x: s.x, y: s.y, openAt, life, nextAt: openAt, born: f.now, n: nameOf(f) });
     }
   }
   const every = f.ctx.ticks(num('w_mire_tick_s'));
   const damage = row(f, 'damage');
   const spread = rowHas(f, 'spread_L') ? sized(f, row(f, 'spread_L')) : 0;
   const rotS = num('status_rot_s');
+  /** The pools whose life ran out on this tick: each sends the beat `end` once the tick's count is known. */
+  const ended: Pool[] = [];
   const kept: Pool[] = [];
   const ticked: Enemy[] = [];
   for (const p of pools) {
     const age = f.now - p.openAt;
-    if (age >= p.life) continue;
+    if (age >= p.life) {
+      ended.push(p);
+      continue;
+    }
     kept.push(p);
+    // For the scene (contract 3, W1): the pool, a tell while it bubbles, live while it ticks; it grows with its age.
+    show(f, `pool${p.n}`, { kind: 'circle', x: p.x, y: p.y, r: radius + (spread * Math.max(age, 0)) / p.life }, {
+      from: p.born, until: p.openAt + p.life - 1, phase: age < 0 ? 'tell' : 'live',
+    });
     if (f.now < p.nextAt) continue;
     // PICK (BALANCE-weapons.md l.141, "then ticks every 0.50 s for its life", names no first tick): the
     // first tick falls as the pool opens, each later one a tick time after the one before, while it lives.
@@ -93,6 +110,9 @@ function tick(f: Fire): void {
   // pool's tick of this simulation tick is dealt, so the pools of one cast do not raise each other's tick
   // on a body that carried no Rot; the ticks after it are raised as all damage is.
   for (const e of ticked) addRot(f, e, rotS);
+  // The beat `end` (game-plan/SOUND.md l.333, "A pool reaches the end of its life"); `last` is true on the
+  // one after which no pool of this weapon is open (contract 3, V8; SOUND.md l.332, "While any pool is open").
+  ended.forEach((p, i) => beat(f, 'end', p, kept.length === 0 && i === ended.length - 1));
   f.own['pools'] = kept as Json;
 }
 

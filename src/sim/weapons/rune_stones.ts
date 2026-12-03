@@ -11,7 +11,10 @@ import { cos, hypot, sin } from '../../core/math';
 import { proseNumber } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { DEG, LEFT, addShock, animScale, byNearThenOld, cycle, facingAngle, foes, hit, inCapsule, nearest, num, nums, ownList, ownNumber, periodS, row, rowFlag, send, strikeProps } from './frame';
+import {
+  addShock, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
+  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -26,6 +29,8 @@ interface Stone extends JsonObject {
   share: number; extra: boolean; shot: number;
   /** While it returns (LR78): the amount of each return (-1 while it flies), the body, the returns left, the next one's tick. */
   back: number; last: number; left: number; nextAt: Tick;
+  /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
@@ -72,7 +77,11 @@ function loose(f: Fire, stones: Stone[]): void {
   angles(own, f.d.extraCount).forEach((deg, i) => {
     // w_runestones_max_alive (l.721): the oldest stone in flight vanishes when a new one would pass it; a
     // stone whose returns are being drawn is not counted and is not removed.
-    while (stones.filter(flies).length >= num('w_runestones_max_alive')) stones.splice(stones.findIndex(flies), 1);
+    while (stones.filter(flies).length >= num('w_runestones_max_alive')) {
+      // The beat `end` (game-plan/SOUND.md l.314, "or when a 13th would be thrown"): the oldest stone in flight goes.
+      beat(f, 'end', stones.find(flies)!, false);
+      stones.splice(stones.findIndex(flies), 1);
+    }
     const a = facing + LEFT * deg * DEG;
     stones.push({
       x: at.x, y: at.y, dx: cos(a), dy: sin(a),
@@ -82,7 +91,7 @@ function loose(f: Fire, stones: Stone[]): void {
       damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_runestones_radius_L')), shock: rowFlag(f, 'shock'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
-      back: -1, last: -1, left: 0, nextAt: 0,
+      back: -1, last: -1, left: 0, nextAt: 0, born: f.now, n: nameOf(f),
     });
   });
 }
@@ -103,6 +112,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     const last = f.state.enemies.find((e) => e.id === s.last);
     // The returns left are dropped when the body is gone (l.104).
     if (!standing(last)) return false;
+    // The beat `bounce` (game-plan/SOUND.md l.313, "and returns on a lone target"): a return is a bounce.
+    beat(f, 'bounce', last.pos);
     send(f, last, s.back);
     s.left -= 1;
     s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
@@ -136,6 +147,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
     const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
     if (next) {
+      // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
+      beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;
       const far = hypot(next.pos.x - s.x, next.pos.y - s.y);
       if (far > 0) {
@@ -160,6 +173,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   const halfSide = num('w_runestones_box_L') / 2;
   const x = edge(s.x, s.dx, at.x, halfSide);
   const y = edge(s.y, s.dy, at.y, halfSide);
+  // The beat `bounce` (game-plan/SOUND.md l.313, "or turns at the edge of the 10 L box round the knight").
+  if (x.way !== s.dx || y.way !== s.dy) beat(f, 'bounce', { x: x.place, y: y.place });
   s.x = x.place;
   s.dx = x.way;
   s.y = y.place;
@@ -180,7 +195,20 @@ function tick(f: Fire): void {
   // Quiver's hits on one foe in one cast: pairs of cast and foe, kept while a stone of that cast lives.
   const alive = stones.map((s) => s.shot);
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => alive.includes(q[0]));
-  f.own['stones'] = stones.filter((s) => fly(f, s, quiver)) as Json;
+  const kept: Stone[] = [];
+  const ended: Stone[] = [];
+  for (const s of stones) {
+    if (!fly(f, s, quiver)) ended.push(s);
+    else {
+      // For the scene (contract 3, W1): a stone in flight; one whose returns are being drawn has no place.
+      if (flies(s)) show(f, `stone${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: s.radius }, { from: s.born, until: s.until - 1, flight: true });
+      kept.push(s);
+    }
+  }
+  // The beat `end` (game-plan/SOUND.md l.314, "A stone vanishes after its last hit, after 3.0 s"); `last` is
+  // true on the one after which no stone of this weapon is left (contract 3, V8).
+  ended.forEach((s, i) => beat(f, 'end', s, kept.length === 0 && i === ended.length - 1));
+  f.own['stones'] = kept as Json;
   f.own['quiver'] = quiver;
 }
 

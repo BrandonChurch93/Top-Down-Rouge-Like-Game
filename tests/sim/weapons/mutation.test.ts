@@ -95,7 +95,7 @@ describe('the power of the mutations (LR56)', () => {
     fx.state.build.mutation = {};
     still(fx, 0, 0);
     run(fx, fx.ctx.ticks(cap), rideStraight);
-    expect(fx.hits.every((h) => !h.weapon.startsWith('mutation_'))).toBe(true);
+    expect(fx.hits.every((h) => !h.weapon?.startsWith('mutation_'))).toBe(true);
   });
 });
 
@@ -470,13 +470,11 @@ describe('the ledger of a line', () => {
 
 describe('the rules that were stand-ins until T21 (BLD l.194, l.198, l.200)', () => {
   const elementOf = (name: string) => factsOf(weaponOfLine(name))!.element;
-  /** The health written in a line's ledger (the bag is kept in a carried slot's own). */
+  /** The health written in a line's ledger (the bag is kept in the weapons' own that is no slot's: contract 3, W2). */
   const written = (fx: WeaponFixture, name: string): number => {
     let sum = 0;
-    for (const slot of fx.state.build.weapons) {
-      const bag = slot.own[`mutation_${name}`] as { ledger?: [number, number][] } | undefined;
-      for (const r of bag?.ledger ?? []) sum += r[1];
-    }
+    const bag = fx.state.build.own[`mutation_${name}`] as { ledger?: [number, number][] } | undefined;
+    for (const r of bag?.ledger ?? []) sum += r[1];
     return sum;
   };
   /** The Greatsword's first hit on a still body in its reach, in a run that shows Steel and one line more at a stage. */
@@ -522,7 +520,7 @@ describe('the rules that were stand-ins until T21 (BLD l.194, l.198, l.200)', ()
       const pw = power(fx.state);
       body.status['shock'] = { until: Number.MAX_SAFE_INTEGER, from: 0, share: pw.f, weapon: mutationId('storm') };
       // The line's whole allowance of the window is written as dealt on this tick.
-      fx.slot.own['mutation_storm'] = { ledger: [[fx.state.clock.tick, pw.D * shares[0]! * pw.f * window]] };
+      fx.state.build.own['mutation_storm'] = { ledger: [[fx.state.clock.tick, pw.D * shares[0]! * pw.f * window]] };
     });
     expect(full.amount).toBeCloseTo(plain.amount);
     expect(full.body.status['shock']).toBeUndefined();

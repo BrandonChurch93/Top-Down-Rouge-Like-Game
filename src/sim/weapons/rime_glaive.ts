@@ -8,7 +8,10 @@
 import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
-import { addChill, aimable, animScale, byNearThenOld, cycle, foes, hit, inCapsule, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, strikeProps } from './frame';
+import {
+  addChill, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCapsule, nameOf, nearestFirst, num, ownList,
+  ownNumber, periodS, row, rowFlag, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -23,6 +26,8 @@ interface Glaive {
   damage: number; step: number; radius: number; chill: boolean;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its throw. */
   share: number; extra: boolean; shot: number;
+  /** The tick it was thrown, and its own number for the scene (frame.ts, nameOf). */
+  born: number; n: number;
 }
 
 /** Throw the glaives of one attack. */
@@ -51,6 +56,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
       damage: row(f, 'damage'), step: row(f, 'speed_L_s') * f.d.flightSpeedMult * stepSeconds(),
       radius: sized(f, num('w_glaive_radius_L')), chill: rowFlag(f, 'chill'),
       share: i < own ? 1 : f.d.more['quiverHitShare'] ?? 1, extra: i >= own, shot: ownNumber(f.own, 'attackNo', 0),
+      born: f.now, n: nameOf(f),
     });
   }
 }
@@ -117,7 +123,13 @@ function tick(f: Fire): void {
         g.taken = [];
       }
     }
-    if (!home) live.push(g);
+    // The beat `catch` (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/BALANCE-weapons.md l.527): the
+    // glaive is back in the knight's hand. Until then it is a shot in flight for the scene (W1).
+    if (home) beat(f, 'catch', at);
+    else {
+      show(f, `glaive${g.n}`, { kind: 'circle', x: g.x, y: g.y, r: g.radius }, { from: g.born, until: f.now, flight: true });
+      live.push(g);
+    }
   }
   f.own['glaives'] = live;
   f.own['quiver'] = quiver;

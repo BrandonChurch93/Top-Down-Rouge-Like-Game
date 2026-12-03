@@ -6,7 +6,7 @@
 import { cos, sin } from '../../core/math';
 import { CLOCKWISE, stepSeconds } from '../contract/index';
 import type { Json, JsonObject } from '../contract/index';
-import { addRot, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
+import { addRot, beat, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, show, strikeProps, TURN, wrap } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
 
@@ -21,7 +21,8 @@ export function flailStep(f: Fire, periodRow: number): number {
  */
 export function swing(f: Fire, periodRow: number, balls: number, chain: number, ballRadius: number, damage: number, onHit: (e: ReturnType<typeof foes>[number], basis: number, x: number, y: number) => void): void {
   const at = f.state.rider.pos;
-  const before = ownNumber(f.own, 'angle', facingAngle(f.state));
+  const facing = facingAngle(f.state);
+  const before = ownNumber(f.own, 'angle', facing);
   const after = before + flailStep(f, periodRow);
   f.own['angle'] = after % TURN;
   const gate = (f.own['gate'] ??= {}) as JsonObject;
@@ -34,6 +35,13 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
     const x1 = at.x + cos(after + turn) * chain;
     const y1 = at.y + sin(after + turn) * chain;
     strikeProps(f, (b) => inCapsule(b, x0, y0, x1, y1, ballRadius));
+    // The beat `pass` (game-plan/SOUND.md l.281, l.283, "a ball passes the front"): sent on the tick a ball
+    // crosses the knight's facing.
+    const ahead = wrap(before + turn - facing);
+    const then = ahead + (after - before);
+    if ((ahead < 0 && then >= 0) || (ahead > 0 && then <= 0)) beat(f, 'pass', { x: x1, y: y1 });
+    // For the scene (contract 3, W1): the ball where it is, for as long as the weapon is carried.
+    show(f, `ball${b}`, { kind: 'circle', x: x1, y: y1, r: ballRadius }, { from: f.slot.since, until: f.now });
     for (const e of foes(f.state)) {
       if (gate[e.id] !== undefined || !inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
       gate[e.id] = f.now + gateTicks;

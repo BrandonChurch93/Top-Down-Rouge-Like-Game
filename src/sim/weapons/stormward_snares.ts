@@ -11,7 +11,7 @@
 // Projectile speed and pierce do nothing. A crit rolls for each foe of each snap, each bolt and each jump.
 import { proseNumber } from '../../data/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addShock, byNearThenOld, foes, hit, inCircle, nearest, num, nums, ownList, row, send, strikeProps } from './frame';
+import { addShock, beat, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
@@ -31,6 +31,8 @@ interface Bolt extends JsonObject {
   back: number; each: number;
   /** Taken when it is called (BALANCE-build.md l.34): its damage and its strike circle. */
   damage: number; radius: number;
+  /** The tick it was called, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
@@ -54,7 +56,7 @@ function call(f: Fire, s: Snare, bolts: Bolt[]): void {
     x: spot.x, y: spot.y, until: f.now + f.ctx.ticks(num('w_bell_hit_s')), taken: [], target: sprang ? sprang.id : -1, last: -1, amount: 0,
     // The Bell's jump gap is the Stormward bolts' too (l.102, "0.08 s for the Bell chain and Stormward bolts").
     jumps: row(f, 'jumps'), nextAt: f.now + f.ctx.ticks(proseNumber('bell_chain_jump_gap_s')), back: 0, each: 0,
-    damage: row(f, 'bolt_damage'), radius: sized(f, num('w_bell_strike_radius_L')),
+    damage: row(f, 'bolt_damage'), radius: sized(f, num('w_bell_strike_radius_L')), born: f.now, n: nameOf(f),
   });
 }
 
@@ -91,6 +93,8 @@ function chain(f: Fire, b: Bolt): void {
       b.nextAt = -1;
       return;
     }
+    // The beat `jump` (game-plan/SOUND.md l.311, "With no other foe in reach the jumps return").
+    beat(f, 'jump', body.pos);
     send(f, body, b.each);
     b.back -= 1;
     b.nextAt = b.back > 0 ? f.now + gap : -1;
@@ -104,6 +108,8 @@ function chain(f: Fire, b: Bolt): void {
   const from: Vec = body ? { x: body.pos.x, y: body.pos.y } : { x: b.x, y: b.y };
   const next = nearest(foes(f.state), from, row(f, 'jump_range_L'), b.taken);
   if (next) {
+    // The beat `jump` (game-plan/SOUND.md l.311, "Stormward Snares: each bolt jumps twice").
+    beat(f, 'jump', next.pos);
     b.taken.push(next.id);
     // For a guard the jump is a direct hit from the place it leaves, as the Doom Bell's jump (thunder_bell.ts).
     const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), from });
@@ -139,7 +145,11 @@ function tick(f: Fire): void {
   // spends the Shock of the bolt it called.
   f.own['snares'] = spring(f, snares, row(f, 'snap_damage'), bleedS, (s) => call(f, s, bolts)) as Json;
   for (const b of bolts) {
-    if (f.now < b.until) strike(f, b);
+    if (f.now < b.until) {
+      // For the scene (contract 3, W1): the bolt's strike circle while it is live.
+      show(f, `bolt${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.born, until: b.until - 1 });
+      strike(f, b);
+    }
     if (b.nextAt >= 0 && f.now >= b.nextAt) chain(f, b);
   }
   f.own['bolts'] = bolts.filter((b) => f.now + 1 < b.until || b.nextAt >= 0) as Json;

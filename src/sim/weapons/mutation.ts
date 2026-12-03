@@ -4,15 +4,19 @@
 // damage a second; f, the shared clip; P = D / mutation_dps_reference x f on damage, bases and Halo's heal;
 // G = clamp(sqrt(P)) on lengths; the ten-second ledgers of BLD l.196.
 //
-// Where a line's own timers live: the contract gives the weapons no bag of their own but the slots, so a
-// line's state is kept in the `own` of a carried slot (the slot that already holds it, else the first).
+// Where a line's own timers live: in state.build.own (contract 3, W2), the weapons' bag that is no slot's,
+// under `mutation_<line>`; the ledger of the whole build under `mutationAll`.
 //
-// STAND-INS of the rules here, each named where it stands, both waiting for CONTRACT 3: the rear hoof point
-// is the rider's place; terrain clips nothing.
+// STAND-IN of the rules here, named where it stands: terrain clips nothing. The rear hoof point is the
+// rider's (contract 3, W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State } from '../contract/index';
-import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, deal, dist, facingAngle, foes, freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, nearestFirst, num, nums, ownList, ownNumber, push, mutationId } from './frame';
+import {
+  addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
+  freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
+  nums, ownList, ownNumber, push, show,
+} from './frame';
 import type { Books, Control, Fire, HitOptions, Kill } from './frame';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
@@ -90,11 +94,9 @@ interface M {
   hurt: boolean;
 }
 
-/** The slot's own that keeps a bag of this name: the one that holds it already, else the first slot's. */
+/** The bag of this name in the weapons' own that is no slot's (contract 3, W2: state.build.own). */
 function keeper(state: State, name: string): JsonObject {
-  const slots = state.build.weapons;
-  const slot = slots.find((s) => s.own[name] !== undefined) ?? slots[0]!;
-  return (slot.own[name] ??= {}) as JsonObject;
+  return (state.build.own[name] ??= {}) as JsonObject;
 }
 
 /** A Fire for the frame's statuses: the line's id, its own bag. */
@@ -232,7 +234,9 @@ function touching(m: M): Enemy[] {
 }
 
 /** A small foe (BLD l.140): an ordinary Fodder or Light body, never an elite or larger. */
-const small = (e: Enemy) => (e.form === 'regular' || e.form === 'helper') && (e.hpClass === 'Fodder' || e.hpClass === 'Light');
+// PICK (game-plan/BALANCE-build.md l.157, "small foes"; src/sim/contract/types.ts, EnemyForm 'child'): a
+// body another body summoned is an ordinary body here, as a helper is.
+const small = (e: Enemy) => (e.form === 'regular' || e.form === 'helper' || e.form === 'child') && (e.hpClass === 'Fodder' || e.hpClass === 'Light');
 
 function steel(m: M, stage: number, own: JsonObject): void {
   const [minSpeed, rearm, bleedBasis, stacks] = tuple('steel', 1);
@@ -241,8 +245,12 @@ function steel(m: M, stage: number, own: JsonObject): void {
   // Stage 2 adds a hit at any speed; stage 3 replaces its health. One contact timer for the hit and the Bleed.
   const contactHp = stage >= 2 ? tuple('steel', stage)[0]! : 0;
   if (riding || stage >= 2) {
+    let told = false;
     for (const e of touching(m)) {
       if (!rearmed(m, e, 'mutSteel', rearm!)) continue;
+      // The line's beat (contract 3, W3: `fire` under `mutation_<line>`): once on a tick the contact acts.
+      if (!told) beat(f, 'fire', m.state.rider.pos);
+      told = true;
       // For a guard: the mount's own body touches, a direct hit from the knight's place.
       if (stage >= 2) strike(m, 'steel', e, contactHp, { from: m.state.rider.pos });
       if (riding) addBleed(f, e, bleedBasis! * m.pw.P, num('status_bleed_s'), stacks);
@@ -253,6 +261,8 @@ function steel(m: M, stage: number, own: JsonObject): void {
     if (m.now >= ownNumber(own, 'pulseAt', m.now)) {
       own['pulseAt'] = m.now + m.ctx.ticks(cooldown!);
       const at = m.state.rider.pos;
+      beat(f, 'fire', at);
+      show(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
       for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G)) push(f, e, at, pushOf(m, e, pushL!));
     }
   }
@@ -264,7 +274,9 @@ function fire(m: M, stage: number, own: JsonObject): void {
   const [width, life, hp, burnBasis] = tuple('fire', stage);
   const [stampS, tickS, minSpeed, burnRearm] = nums('mutation_fire_trail_cadence');
   const f = fireOf(m, 'fire', own);
-  const at = m.state.rider.pos;
+  // Contract 3 (W5; BLD l.149): the trail is laid at the rear hoof point the rider writes; "Absent until the
+  // rider writes it: a reader then takes rider.pos" (types.ts, Rider.rearHoof).
+  const at = m.state.rider.rearHoof ?? m.state.rider.pos;
   const pieces = ownList<Piece>(own, 'trail').filter((p) => p.until > m.now);
   // A stamp every stampS of valid travel, joined to the last by one swept capsule; a stop breaks the join.
   if (speedOf(m.state) >= minSpeed!) {
@@ -273,11 +285,14 @@ function fire(m: M, stage: number, own: JsonObject): void {
       const last = own['last'] as { x: number; y: number } | undefined;
       pieces.push({ x0: last?.x ?? at.x, y0: last?.y ?? at.y, x1: at.x, y1: at.y, half: (width! * m.pw.G) / 2, until: m.now + m.ctx.ticks(life!), hp: hp! * m.pw.P, burn: burnBasis! * m.pw.P });
       own['last'] = { x: at.x, y: at.y };
+      beat(f, 'fire', at);
     }
   } else {
     delete own['last'];
     delete own['stampAt'];
   }
+  // For the scene (contract 3, W1): every piece of the trail that stands, under the line's id and slot -1.
+  for (const p of pieces) show(f, `piece@${p.until}`, { kind: 'capsule', x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1, r: p.half }, { from: p.until - m.ctx.ticks(life!), until: p.until - 1 });
   own['trail'] = pieces as Json;
   // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage.
   const due = every(m, own, 'tickAt', tickS!);
@@ -310,8 +325,13 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const galloping = typeof own['gallopFrom'] === 'number' && m.now - own['gallopFrom'] >= m.ctx.ticks(gallopS!);
   if (galloping && m.now >= ownNumber(own, 'scanAt', m.now)) {
     own['scanAt'] = m.now + m.ctx.ticks(scanS!);
+    let told = false;
     for (const e of foes(m.state)) {
-      if (inCircle(e, at.x, at.y, sparkRadius! * m.pw.G) && rearmed(m, e, 'mutStorm', rearm!)) addShock(f, e, m.pw.f);
+      if (!inCircle(e, at.x, at.y, sparkRadius! * m.pw.G) || !rearmed(m, e, 'mutStorm', rearm!)) continue;
+      // The line's beat: once on a scan that sparks one foe or more.
+      if (!told) beat(f, 'fire', at);
+      told = true;
+      addShock(f, e, m.pw.f);
     }
   }
   if (stage < 2) return;
@@ -319,6 +339,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   if (!every(m, own, 'arcAt', period!)) return;
   const first = nearestFirst(foes(m.state), at, radius! * m.pw.G)[0];
   if (!first) return;
+  beat(f, 'fire', first.pos);
   // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT, "its own body if it has one"; BALANCE-build.md l.154,
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
   // each jump from the foe it leaves.
@@ -343,6 +364,8 @@ function frost(m: M, stage: number, own: JsonObject): void {
   const at = m.state.rider.pos;
   const facing = facingAngle(m.state);
   const half = (angle! * DEG) / 2;
+  beat(f, 'fire', at);
+  show(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half }, { from: m.now, until: m.now });
   for (const e of foes(m.state)) {
     if (!inSector(e, at.x, at.y, length! * m.pw.G, facing - half, facing + half)) continue;
     // Stage 3: a direct Freeze on a small foe; an immune one, and every other body, takes the Chill stacks.
@@ -398,6 +421,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
     const [period, reach, width, pushL, most] = tuple('holy', 2);
     if (every(m, own, 'wingsAt', period!)) {
       const body = num('rider_body_radius_L');
+      beat(f, 'fire', r.pos);
       for (const side of [1, -1]) {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
         const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
@@ -410,6 +434,7 @@ function holy(m: M, stage: number, own: JsonObject): void {
     if (every(m, own, 'gloryAt', period!)) {
       // The strongest visible bodies (aim_strongest_rule): the big ones first, then the most health left.
       const order = aimable(m.state).sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || a.id - b.id);
+      if (order.length > 0) beat(f, 'fire', r.pos);
       // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
       // direct hit that passes.
       for (const e of order.slice(0, most)) strike(m, 'holy', e, hp!, { from: null }, true);
@@ -423,11 +448,19 @@ function blight(m: M, stage: number, own: JsonObject): void {
   // The mark of this line: the status bonus x f; stage 3 raises its own new marks (BLD l.163).
   const bonus = num('status_rot_damage_taken') * m.pw.f * (stage >= 3 ? tuple('blight', 3)[4]! : 1);
   const mark = (e: Enemy) => addRot(f, e, num('status_rot_s'), bonus);
-  for (const e of touching(m)) if (rearmed(m, e, 'mutBlight', tuple('blight', 1)[0]!)) mark(e);
+  let told = false;
+  for (const e of touching(m)) {
+    if (!rearmed(m, e, 'mutBlight', tuple('blight', 1)[0]!)) continue;
+    // The line's beat: once on a tick the touch marks one foe or more.
+    if (!told) beat(f, 'fire', at);
+    told = true;
+    mark(e);
+  }
   if (stage >= 2 && m.hurt) {
     const [cooldown, radius, most] = tuple('blight', 2);
     if (m.now >= ownNumber(own, 'puffAt', m.now)) {
       own['puffAt'] = m.now + m.ctx.ticks(cooldown!);
+      beat(f, 'fire', at);
       for (const e of nearestFirst(foes(m.state), at, radius! * m.pw.G).slice(0, most)) mark(e);
     }
   }
@@ -436,6 +469,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
     for (const k of m.kills) {
       if (!k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
+      beat(f, 'fire', k);
       for (const e of nearestFirst(foes(m.state), k, spread! * m.pw.G).slice(0, most)) mark(e);
     }
   }

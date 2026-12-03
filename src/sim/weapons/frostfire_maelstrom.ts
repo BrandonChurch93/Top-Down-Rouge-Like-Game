@@ -7,7 +7,7 @@
 // up to the Pyre's cap; attack speed shortens the cooldown; Projectile count, Duration, Projectile speed and
 // pierce do nothing; a crit rolls for each foe of each ring.
 import type { Json, JsonObject, Tick } from '../contract/index';
-import { addBurn, animScale, cycle, foes, freeze, frozen, hit, inRing, num, ownList, periodS, push, row, strikeProps } from './frame';
+import { addBurn, animScale, beat, cycle, foes, freeze, frozen, hit, inRing, num, ownList, periodS, push, row, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { bandAt } from './pyre_nova';
 import { radial } from './shapes';
@@ -38,6 +38,8 @@ function tick(f: Fire): void {
     const into = f.now - r.at;
     if (into < 0 || into >= span) continue;
     const { inner, outer } = bandAt(last, into, span);
+    // For the scene (contract 3, W1): the ring's band as it stands on this tick, for the ring's whole growth.
+    show(f, `${r.fire ? 'fire' : 'ice'}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at, until: r.at + span - 1 });
     strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
     for (const e of foes(f.state)) {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;
@@ -53,6 +55,8 @@ function tick(f: Fire): void {
       // "a foe still Frozen when it is hit shatters: that hit deals 1.5 x damage" (l.1115).
       // PICK (l.1115 names no end of the Freeze at a shatter): the shatter does not thaw the foe.
       const mult = frozen(f, e) ? shatter : 1;
+      // The beat `shatter` (game-plan/SOUND.md l.349, "The fire ring hits a foe that is still Frozen").
+      if (frozen(f, e)) beat(f, 'shatter', e.pos);
       const result = hit(f, e, damage, { local: mult, from: at, area: true });
       push(f, e, at, reach);
       // PICK (l.1115, "that hit deals 1.5 x damage"; check_weapons.py l.490 burns on the ring's damage): the

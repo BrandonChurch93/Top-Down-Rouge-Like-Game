@@ -6,9 +6,9 @@
 // own pass. Area scales the width and the length, the length never past w_ray_length_cap_L. Projectile
 // count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe on each pass.
 import { cos, sin } from '../../core/math';
-import { CLOCKWISE } from '../contract/index';
+import { CLOCKWISE, shapeBox } from '../contract/index';
 import type { Json, JsonObject, Tick, Vec } from '../contract/index';
-import { animScale, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, strikeProps, TURN } from './frame';
+import { animScale, beat, cycle, facingAngle, foes, hit, inSector, num, ownList, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -70,6 +70,8 @@ function tick(f: Fire): void {
     const beams = s.taken.length;
     for (let b = 0; b < beams; b++) {
       const turn = (b * TURN) / beams;
+      // For the scene (contract 3, W1): the beam where it stands at the end of this tick's turn.
+      show(f, `beam${b}@${s.from}`, shapeBox(at.x, at.y, at.x + cos(after + turn) * length, at.y + sin(after + turn) * length, half), { from: s.from, until: s.from + s.ticks - 1 });
       const reaches = (body: Body) => inSector(body, at.x, at.y, length, lo + turn, hi + turn) || inBeam(body, at, before + turn, length, half) || inBeam(body, at, after + turn, length, half);
       strikeProps(f, reaches);
       const taken = s.taken[b]!;
@@ -83,7 +85,11 @@ function tick(f: Fire): void {
       }
     }
   }
-  f.own['sweeps'] = sweeps.filter((s) => s.turned < s.ticks) as Json;
+  const kept = sweeps.filter((s) => s.turned < s.ticks);
+  // The beat `end` (game-plan/SOUND.md l.326, "The full circle is done and the beam ends"); `last` is true
+  // when no sweep of this weapon is open after it (contract 3, V8).
+  sweeps.filter((s) => s.turned >= s.ticks).forEach((_, i, ended) => beat(f, 'end', at, kept.length === 0 && i === ended.length - 1));
+  f.own['sweeps'] = kept as Json;
 }
 
 export const saintsRay: WeaponDef = { id: 'saints_ray', key: 'ray', prefix: 'w', tick };

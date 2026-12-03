@@ -126,7 +126,7 @@ function tick(f: Fire): void {
     // flag): every dive lays Shock, as the Falcons' dives do from the rank that gives it.
     shock: true,
     // The Storm Eagles' lightning is the evolved Falcons' and is not kept (l.1121 names the dives and Shock).
-    bolt: 0, boltRadius: 0,
+    bolt: 0, boltRadius: 0, quiet: true,
     // PICK (BALANCE-weapons.md l.1122, "A falcon dive marks its target for 4.0 s", names no tick): the mark
     // is laid on the tick the dive strikes, on its target when that foe still stands; a later dive at a
     // marked foe starts the mark's time again. A dive whose target is gone before it lands marks nothing.

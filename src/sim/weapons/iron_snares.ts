@@ -8,7 +8,10 @@
 // foe of each snap or bite. Snares stay on the ground.
 import { cos, sin } from '../../core/math';
 import type { Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addBleed, animScale, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, num, ownList, ownNumber, periodS, push, root, row, rowHas, strikeProps, TURN } from './frame';
+import {
+  addBleed, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, nameOf, num,
+  ownList, ownNumber, periodS, push, root, row, rowHas, show, strikeProps, TURN,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { planWord, planWords } from './plan_words';
 import { sized } from './shapes';
@@ -19,6 +22,8 @@ export interface Snare extends JsonObject {
   armAt: Tick; until: Tick;
   /** The tick it sprang, -1 while it waits; the bites it has begun; the bodies its live snap or bite has hit. */
   sprungAt: Tick; bites: number; hit: number[];
+  /** The tick it was dropped, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
 }
 
 /** The places of one drop. */
@@ -57,8 +62,12 @@ export function drop(f: Fire, snares: Snare[]): void {
   for (const p of places(f)) {
     // "the oldest unsprung snare vanishes when a new one would pass this" (l.620).
     const waiting = snares.filter((s) => s.sprungAt < 0);
-    if (waiting.length >= num('w_snares_max_alive')) snares.splice(snares.indexOf(waiting[0]!), 1);
-    snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [] });
+    if (waiting.length >= num('w_snares_max_alive')) {
+      // The beat `end` (game-plan/SOUND.md l.305, "or when a 13th would be placed"): the oldest waiting snare goes.
+      beat(f, 'end', waiting[0]!, false);
+      snares.splice(snares.indexOf(waiting[0]!), 1);
+    }
+    snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [], born: f.now, n: nameOf(f) });
   }
 }
 
@@ -128,16 +137,29 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
   const trigger = num('w_snares_trigger_radius_L');
   const pullTicks = maw ? f.ctx.ticks(planWord('w_snares_pull_s_evolved')) : 0;
   const kept: Snare[] = [];
+  /** The unsprung snares whose time ran out on this tick: each sends the beat `end` once the tick's count is known. */
+  const ended: Snare[] = [];
+  const snapRadius = sized(f, row(f, 'snap_radius_L'));
   for (const s of snares) {
     if (s.sprungAt < 0) {
-      if (f.now >= s.until) continue;
+      if (f.now >= s.until) {
+        ended.push(s);
+        continue;
+      }
       // "a foe whose hurt circle touches this circle springs the snare" (l.618), once it is armed.
       if (f.now < s.armAt || !foes(f.state).some((e) => inCircle(e, s.x, s.y, trigger))) {
+        // For the scene (contract 3, W1): a waiting snare, a tell until it arms, armed after.
+        show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: trigger }, { from: s.born, until: s.until - 1, phase: f.now < s.armAt ? 'tell' : 'armed' });
         kept.push(s);
         continue;
       }
       s.sprungAt = f.now;
-      if (maw) pull(f, s, pullTicks);
+      // The beats of a sprung snare (game-plan/SOUND.md l.304, l.306): it snaps shut; the Maw's jaws pull.
+      beat(f, 'snap', s);
+      if (maw) {
+        beat(f, 'pull', s);
+        pull(f, s, pullTicks);
+      }
       sprung?.(s);
     } else if (maw && f.now - s.sprungAt < pullTicks) {
       pull(f, s, pullTicks);
@@ -148,10 +170,18 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
     while (s.bites < bites && into >= s.bites * gap) {
       s.bites += 1;
       s.hit = [];
+      // The beat `bite` (game-plan/SOUND.md l.307, "each catch bites three times"): sent as each bite of the Maw begins.
+      if (maw) beat(f, 'bite', s);
     }
     if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
-    if (s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1) kept.push(s);
+    const stays = s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1;
+    // For the scene: a sprung snare, live on its place until its last bite and its pull are through.
+    show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, { from: s.born, until: s.sprungAt + Math.max((bites - 1) * gap + live, pullTicks) - 1 });
+    if (stays) kept.push(s);
   }
+  // The beat `end` (game-plan/SOUND.md l.305, "A snare that was not sprung vanishes after 6 s"); `last` is
+  // true on the one after which no snare of this weapon is on the field (contract 3, V8).
+  ended.forEach((s, i) => beat(f, 'end', s, kept.length === 0 && i === ended.length - 1));
   return kept;
 }
 
