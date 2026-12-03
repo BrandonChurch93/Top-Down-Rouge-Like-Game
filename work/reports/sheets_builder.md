@@ -2,7 +2,7 @@
 
 ## WORLD and R8 (the lead's order of 2:08 AM MT), branch agent/world-sheets
 
-- R8: `install(base?)` in `src/world/index.ts`, the app's one door. It calls the floors' `paintFloors()` and the bodies' `installBodies()`, starts the load of the shared pack `common`, and gives `{ ready, enter(level), leave(level), faults() }`. `enter` takes the level's id (`LA1.1`) or the land's code, never rejects, and answers false where there is no pack: the scene keeps its stand-ins. Its shape was mailed to /root/screens_app_builder at 2:27 AM MT. Tests: `tests/world/sheets/door.test.ts` (4).
+- R8: `install(base?)` in `src/world/index.ts`, the app's one door. It calls the floors' `paintFloors()` and the bodies' `installBodies()`, starts the load of the shared pack `common`, and gives `{ ready, enter(level), leave(level), faults() }`. `enter` takes the level's id (`LA1.1`) or the land's code, never rejects, and answers false where there is no pack: the scene keeps its stand-ins. Its shape was mailed to /root/screens_app_builder at 2:27 AM MT. Tests: `tests/world/sheets/door.test.ts` (6).
 - The three world branches stand together here: main d3960359, SEAM 2 1af14e7a (origin/agent/scene), the floors' 089329e1 (FLOOR 3c210fda and its props) and the bodies' 272b8895 (BODY 6432500b and the Gargoyle Hound). No conflict in any merge. The floors' branch brought the capture's `tools/view.mjs`, `views.mjs`, `walk.mjs`, `rates.mjs` with it (it had merged agent/capture); they are not mine and I did not touch them.
 - `npm run art` on the joined tree: 5 parts, 2 packs, 3 sheets, 163 frames, 2,928,252 bytes; `la1` is 12,286,608 bytes of picture memory once loaded; 22 originals named by path and sha256. `public/assets/` is committed as the script wrote it.
 - The stills (wide window, seed 20261202): the floor and the Boar Raider through the door at tick 1800; the level two minutes in at tick 7200 (Boar Raiders, Gargoyle Hounds, the food barrel); the Boar Raider's own pair at tick 1800 for PAINTED 1. Numbers and my look: `pipeline/art/PACK.md`, PAINTED 1 and WORLD. Every proof that shows a run was taken again on this tree.
@@ -10,6 +10,8 @@
 - The list of the scene's stand-ins and who paints each: PACK.md, the same section. MEASURED 25 ids on this rev, not 22.
 - The loader's fault for a missing pack now reads the same whether the site answers 404 or its own page.
 - Mipmaps measured a third time on the new sheet (2048x732): the ruling stands, off.
+- No run-time probe: `npm run art` writes `src/world/sheets/packs.json` (the packs on disk), the loader reads it at build time and the door asks for no other pack; the check holds the list to `public/assets/`. Why: the capture's page counts a refused load as a fault (`tools/lib/game-page.mjs` l.63), so a land with no pack must cost no request.
+- Agreed with /root/screens_helper_3 (R5) at 2:36 AM MT: `public/assets/ui/` is the interface kit's, written by its own script; my check leaves a folder with no `pack.json` alone and lets no part name a pack after it; its register carries the same mark (`originals`, `from`).
 - NOT DONE: the app does not call `install` yet (G's WORLD BOOT); `npm run view` of the capture does not call it either, so a replayed view shows stand-ins. The load time on a phone or a graphics card is STILL UNKNOWN.
 
 ## PAINTED 1 (the lead's order of 1:39 AM MT), branch agent/world-sheets

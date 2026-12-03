@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
-import { MAX_SIDE, PAD, ROOT, buildAll, checkAll, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
+import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { alphaBox, cleanAlpha, cutByAlpha, resize, shelves } from '../../../pipeline/art/lib/image.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
@@ -128,6 +128,30 @@ describe('npm run art -- --check', () => {
     expect(faults).toMatch(/by-hand\.png is not named by pack\.json/);
     pack();
     expect(checkAll({ src, out }).faults).toEqual([]);
+  });
+
+  it('leaves another script\'s folder alone, and lets no pack take its name', () => {
+    mkdirSync(join(out, 'ui', 'kit'), { recursive: true });
+    writeFileSync(join(out, 'ui', 'kit', 'register.json'), '{}');
+    const r = checkAll({ src, out });
+    expect(r.faults).toEqual([]);
+    expect(r.notes.join('\n')).toMatch(/ui: it holds no pack\.json/);
+    pack();
+    expect(readFileSync(join(out, 'ui', 'kit', 'register.json'), 'utf8')).toBe('{}');
+    expect(foreign(out, ['ui', 'test'])).toHaveLength(1);
+    expect(foreign(out, ['ui'])[0]).toMatch(/no part may name the pack "ui"/);
+    rmSync(join(out, 'ui'), { recursive: true });
+  });
+
+  it('holds the list of the packs the game reads to the packs on disk', () => {
+    const list = join(WORK, 'packs.json');
+    expect(checkAll({ src, out, list }).faults.join('\n')).toMatch(/packs\.json does not name the packs/);
+    writeFileSync(list, listText(['test']));
+    expect(checkAll({ src, out, list }).faults).toEqual([]);
+    writeFileSync(list, listText(['test', 'other']));
+    expect(checkAll({ src, out, list }).faults.join('\n')).toMatch(/packs\.json does not name the packs/);
+    // the game's own list is the one the game's own check holds
+    expect(readFileSync(join(ROOT, LIST), 'utf8')).toBe(listText(JSON.parse(readFileSync(join(ROOT, LIST), 'utf8')).packs));
   });
 
   it('names a frame whose file is not there, and packs nothing then', () => {
