@@ -12,7 +12,7 @@
 //
 // WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
 // screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
-// victory and defeat, the run's two ends, since KIT 5).
+// victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
@@ -41,9 +41,10 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
  * The kit's screens. The three of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening),
  * and the run's two ends, Victory and Defeat (the lead's mail of 8:09 AM MT, Dec 3, 2026: Victory's head plate asked
  * `section.strip` in state `gold`, which a register cut for the three screens did not hold, so its dark word lay on
- * the iron strip. Defeat asks the same parts and the same state).
+ * the iron strip. Defeat asks the same parts and the same state). And Pause, by the lead's order of 8:46 AM MT,
+ * Dec 3, 2026 (KIT 6).
  */
-export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
+export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat', 'pause'];
 
 /**
  * Names taken ahead of their screens: parts the carried layouts of screens outside SCREENS name, laid in the
@@ -52,7 +53,25 @@ export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
  * of every grid (the lead's order of Dec 3, 2026, 8:56 AM MT, on the screens' painter's finding: a chosen
  * tile read like a locked one). The screens that ask each are read from the layouts, not typed.
  */
-export const AHEAD = ['well.art.chosen', 'well.art.locked'];
+export const AHEAD = [
+  'well.art.chosen', 'well.art.locked',
+  // KIT 6 rev 2 (the lead's order of Dec 3, 2026, 9:04 AM MT, step 2): the parts with no row, by G3's count of
+  // the elements that name them (its measure 7b2aa78d), worst first: the first twenty that have a painted file.
+  'tab', 'button.iconbox', 'plate.lesson.stud', 'plate.wallet', 'chip', 'header.bar', 'path.dash', 'button.dock',
+  'medallion.element', 'plaque.land', 'icon.turn_left', 'key.wide', 'bar.fill.gold', 'bar.groove.track',
+  'frame.page.rails.t1', 'node', 'plinth', 'cap.bumper', 'badge', 'plate.notice.stud',
+  // KIT 6 rev 3: the next twenty of the same list, in its order. `cap.trigger.wide` and `panel.gold` are held by
+  // the record as a proof's file (references/drafts/round-7/kit/proofs/), taken as its row names them by the
+  // lead's yes of Dec 3, 2026, 9:15 AM MT; their rows of the register say so (`proof`).
+  'banner.save', 'panel.parchment.ornament', 'cap.round', 'cap.trigger.wide', 'tag.new', 'panel.parchment.frame',
+  'plate.name.mount', 'panel.gold', 'plate.notice', 'button.warn', 'frame.page.corners.t2', 'button.second2',
+  'flourish.rule', 'plate.lesson', 'tooltip', 'tooltip.pointer', 'ring.medallion', 'card.frame.gold', 'field.text',
+  'banner.danger',
+  // KIT 6 rev 4: the last ten of the list. `scroll.thumb` and `scroll.track` are the two the record marks
+  // `turned`; the register carries the word (the lead's yes of Dec 3, 2026, 9:15 AM MT; kit/REQUESTS.md R61).
+  'base.knight', 'card.frame.evolved', 'seal.collar', 'scroll.thumb', 'scroll.track', 'button.disabled.run970',
+  'pill.dark.plain.h160', 'cap.small', 'button.danger.c.t1', 'button.danger',
+];
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
@@ -76,11 +95,37 @@ export const TAKES = 'takes';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
 /** What a row of the register carries over from the record as it stands. */
-const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
-const BY_CODE = ['ramp', 'dashed'];
+const BY_CODE = ['ramp', 'dashed', 'glyph'];
+/**
+ * The compose tool's icons drawn by code (the lead's ruling of Dec 3, 2026, 9:21 AM MT: `icon.arrow` and
+ * `icon.plus` are not lacking; the record draws them by code, so they go under `by_code` with the record's
+ * numbers, as the bar fills do). The file: each glyph is the inside of an SVG the tool draws in a square box,
+ * strokes in the label's colour with round ends and round joins (research/round7/compose/compose.py,
+ * `icon_html`); the box's side is told by the file's own note, read here, never typed.
+ */
+export const GLYPHS = 'research/round7/compose/icons.json';
+const GLYPH_ENDS = { cap: 'round', join: 'round' };
+
+/** A glyph of the record as a row by code: its strokes (each path's `d` and width) and its box, from the record's own words. */
+function glyphRow(icons, name, sha) {
+  if (!name.startsWith('icon.')) return null;
+  const short = icons.aliases?.[name.slice('icon.'.length)] ?? name.slice('icon.'.length);
+  const glyph = icons.glyphs?.[short];
+  if (typeof glyph !== 'string') return null;
+  const box = /(\d+) by (\d+)/.exec(icons._note ?? '');
+  if (!box) throw new Error(`${GLYPHS}: its note tells no box ("N by N")`);
+  const strokes = [...glyph.matchAll(/<path d='([^']+)'([^>]*)\/>/g)].map(([, d, rest]) => {
+    const w = /stroke-width='([\d.]+)'/.exec(rest);
+    if (!w || !/fill='none'/.test(rest)) throw new Error(`${GLYPHS}: ${short} holds a path that is no plain stroke`);
+    return { d, width: Number(w[1]) };
+  });
+  if (strokes.length === 0 || strokes.length !== (glyph.match(/</g) ?? []).length) throw new Error(`${GLYPHS}: ${short} holds a shape that is no path`);
+  return { kind: 'glyph', by_code: true, box: [Number(box[1]), Number(box[2])], strokes, ...GLYPH_ENDS, ink: 'the label\'s colour', glyph, record: GLYPHS, record_sha256: sha, status: 'placeholder' };
+}
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
@@ -88,6 +133,9 @@ const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 /** The size of a PNG or a WebP, read from its header. */
+/** The size of a row's picture as its file lies: the record's `size`, turned back where the record says `turned`. */
+const own = (row) => (row.turned === true ? [row.size?.[1], row.size?.[0]] : [row.size?.[0], row.size?.[1]]);
+
 export function sizeOf(bytes, name = 'the picture') {
   const b = Buffer.from(bytes);
   if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
@@ -155,6 +203,9 @@ export function asksOf(root = ROOT) {
   // in every state a carried layout names, else the painter draws the part itself for that state and the
   // picture lies (an empty pip drawn filled; the lead's order of Dec 3, 2026, 9:04 AM MT, on G3's measure).
   // Such a state is added to the part's `states`, with the screens that ask it under `states_elsewhere`.
+  // And every icon of every carried layout (the lead's asking of Dec 3, 2026, 9:15 AM MT): where the register
+  // holds no row of an icon's name the composer lays its stand-in, a ring (src/ui/compose.ts, "every other icon
+  // is a ring until the kit's icons are cut"), and the ring stood on every screen outside the order.
   const ahead = new Set(AHEAD);
   const held = new Set(asks.keys());
   const elsewhere = (name, state, screen) => {
@@ -170,7 +221,7 @@ export function asksOf(root = ROOT) {
       const walk = (e) => {
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
-        if (typeof e.icon === 'string' && ahead.has(e.icon)) add(e.icon, 'icon', undefined, screen);
+        if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
         for (const c of e.children ?? []) walk(c);
       };
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
@@ -269,6 +320,14 @@ export function take(root = ROOT, rev = 'origin/main') {
     row.sha256 = sha256(bytes);
     rows[bound] = row;
   }
+  // The icons the record has no row for and no bind holds: the compose tool's own glyph of that name, by code.
+  const iconsBytes = recordFile(root, rev, GLYPHS);
+  const icons = JSON.parse(iconsBytes.toString('utf8'));
+  for (const a of asks.values()) {
+    if (a.what !== 'icon' || rows[a.name] || record[a.name]) continue;
+    const row = glyphRow(icons, a.name, sha256(iconsBytes));
+    if (row) rows[a.name] = row;
+  }
   const face = recordFile(root, rev, FACE.from), licence = recordFile(root, rev, FACE.licence);
   const name = (p) => p.slice(p.lastIndexOf('/') + 1);
   files.set(`fonts/${name(FACE.from)}`, face);
@@ -285,7 +344,7 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
-  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, files: files.size };
+  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, glyphs: Object.values(rows).filter((r) => r.kind === 'glyph').length, files: files.size };
 }
 
 /**
@@ -315,7 +374,8 @@ export function build(root = ROOT) {
       const bytes = readFileSync(path);
       if (sha256(bytes) !== row.sha256) faults.push(`${name}: ${from} is not the file kit.json holds (sha256)`);
       const size = sizeOf(bytes, from);
-      if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
+      const said = own(row);
+      if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${said.join(' x ')}${row.turned ? ' (its size, turned back)' : ''}`);
       files.set(out, bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
@@ -337,11 +397,20 @@ export function build(root = ROOT) {
     if (kind === 'plate' && !Array.isArray(row.caps)) return { why: 'a plate with no caps in the record' };
     const pic = picture(name);
     if (!pic) return { why: 'its original is not there' };
-    const out = { file: pic.file, size: row.size, frame: { x: 0, y: 0, w: row.size[0], h: row.size[1] }, kind };
+    // `size` and `frame` are the picture's own, as the file lies. A row the record marks `turned` is a picture
+    // painted upright that the record measured lying down: its `size` there is after a quarter turn, and its
+    // caps lie along the picture's height (the first at the top, the second at the bottom). The register says
+    // `turned` and gives the file's own box; the painter lays it (kit/REQUESTS.md R61).
+    const [w, h] = own(row);
+    const out = { file: pic.file, size: [w, h], frame: { x: 0, y: 0, w, h }, kind };
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
     if (row.kind !== kind) out.kit_kind = row.kind;
+    // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
+    // file, not a part's. The row says so by the record's path, so that Brandon's list can name it (the lead's
+    // word of Dec 3, 2026, 9:15 AM MT).
+    if (typeof row.source === 'string' && !row.source.startsWith(KIT_FILES)) out.not_a_part = row.source;
     out.from = pic.from;
     return { row: out };
   };
@@ -460,7 +529,7 @@ export function build(root = ROOT) {
     const licence = licences.get(path);
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
-    const [w, h] = kit.rows[name].size;
+    const [w, h] = own(kit.rows[name]);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -481,8 +550,7 @@ export function build(root = ROOT) {
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
 
 /** --check: what lies in public/assets/ui/ against what the sources give now. The faults by name; none when whole. */
-export function check(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function check(root = ROOT, out = join(root, OUT), made = build(root)) {
   const faults = [...made.faults];
   const have = walk(out);
   for (const [path, bytes] of made.files) {
@@ -494,8 +562,7 @@ export function check(root = ROOT, out = join(root, OUT)) {
 }
 
 /** Write public/assets/ui/ whole: what was there and is no longer made goes. */
-export function write(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function write(root = ROOT, out = join(root, OUT), made = build(root)) {
   if (made.faults.length) return made;
   rmSync(out, { recursive: true, force: true });
   for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
@@ -520,7 +587,7 @@ function main(argv) {
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
-    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound} of ${RECORD}, ${t.bound} bound by ${BINDS}) and ${t.files} files into ${SRC}/`);
+    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound - t.glyphs} of ${RECORD}, ${t.bound} bound by ${BINDS}, ${t.glyphs} glyphs by code of ${GLYPHS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));
