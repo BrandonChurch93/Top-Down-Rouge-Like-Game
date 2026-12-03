@@ -96,7 +96,7 @@ describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
   });
 });
 
-describe('the field clearing (ENEMIES-bosses.md l.64 to l.72; LR33, LR4; ruling O14)', () => {
+describe('the field clearing (ENEMIES-bosses.md l.63 to l.72; LR33, LR4; ruling O14)', () => {
   /** A field with bodies on and off the screen and an elite; gives their ids. */
   function field(f: ReturnType<typeof bossFixture>) {
     const v = f.state.view;

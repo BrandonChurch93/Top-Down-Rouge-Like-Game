@@ -292,7 +292,7 @@ describe('Quake Stomp (card B3)', () => {
     const turn = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
     untilPhase(f, 'tell', 'quake');
     const first = turn(gapMiddle(f) - bearing(f));
-    // PICK of the module (ENEMIES-bosses.md l.279, "on the left in odd loops"): the left is the aim less the offset.
+    // PICK of the module (ENEMIES-bosses.md l.280, "on the left in odd loops"): the left is the aim less the offset.
     expect(first).toBeCloseTo(-offset);
     untilPhase(f, 'opening');
     untilPhase(f, 'tell', 'quake');
