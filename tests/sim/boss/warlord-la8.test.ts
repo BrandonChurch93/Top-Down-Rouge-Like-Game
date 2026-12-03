@@ -7,8 +7,9 @@
 // stub of the rider moves nobody, so a test puts the knight where a stride would have brought him; the
 // Hierarch is stood in the ring's middle first, so that every side of its square lies inside the ring wall.
 //
-// Three numbers of l.170 have no name in the data yet (asked of the data agent, its DV16): the fixture
-// stands another number of the data in for each (signs-b-helpers.ts), so the rule is proved, not the value.
+// Three numbers of l.170 had no name in the data until its DV16 (main 4d7e88cd). On a data set that names
+// one, the test of its own value runs; on one that does not, the fixture stands another number of the data
+// in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
 import { addHazard, buildData } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, Shape } from '../../../src/sim/contract/index';

@@ -11,6 +11,11 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { words } from '../words';
 import { fightName } from './boss_warning';
+import type { Step } from '../road';
+import type { Kept } from './g2/account';
+import { LANDS_KEPT, clearsOf, levelName, openLevel } from './g2/account';
+import { OPENS } from './g2/deeds';
+import { viewIn } from './g2/view';
 
 export const screens = ['land_view'] as const;
 
@@ -158,12 +163,11 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number)
   }
 }
 
-export const bind: Binder = (elements) => {
-  const level = shownLevel();
+/** Lay a level of the data over a copy of a file of the Land view: the wallet as written, the panel of the level, the lane with the level to win next. */
+function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number): void {
   const land = levels.find((l) => l.number === level.land);
   if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
-  // The wallet: PICK (src/app/store.ts keeps no gold in Phase 1, work/PHASE-1-MAP.md 6): the layouts' mark of no value.
-  setText(named(elements, 'wallet'), NO_VALUE);
+  setText(named(elements, 'wallet'), wallet);
   setVars(elements, 'menu.land.level', { level: level.level });
 
   const featured = featuredKey(level);
@@ -183,8 +187,77 @@ export const bind: Binder = (elements) => {
   }
   setVars(elements, 'menu.land.length', { clock: clockText(level.lengthS * stepHz()) });
   setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
+  bindLane(elements, level.level, frontier);
+}
 
-  // The lane. The moment of a cleared level (it shows `menu.land.cleared`) has the next level as the one to win.
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** What the Land view reads of the account, and the level picked. */
+export interface LandView {
+  gold: number;
+  /** The land, by its code. */
+  land: string;
+  /** The level picked: the one the panel shows. */
+  level: number;
+  /** The levels cleared of the land. */
+  cleared: readonly number[];
+}
+
+const levelsOf = (code: string): number[] => (LANDS_KEPT.find((l) => l.code === code)?.levels ?? []).map((l) => l.level);
+/**
+ * The level to win next of a view's land: the first not cleared; past the last where all are. A level is
+ * open up to it (the lock line `menu.land.level_lock`: a level opens when the level before is won).
+ */
+export function frontierOf(view: Pick<LandView, 'land' | 'cleared'>): number {
+  const all = levelsOf(view.land);
+  return all.find((n) => !view.cleared.includes(n)) ?? all.length + 1;
+}
+export const isOpenLevel = (view: LandView, level: number): boolean => levelsOf(view.land).includes(level) && level <= frontierOf(view);
+/** The composed moment of a view: a level won shows `menu.land.cleared`; the level to win next does not. */
+export const momentOf = (view: LandView): 'level_cleared' | 'level_open' => (view.cleared.includes(view.level) ? 'level_cleared' : 'level_open');
+
+/** The control of a seal: the id its name gives it (src/ui/compose.ts, controlId). */
+export const sealControl = (level: number): string => `seal_${level}`;
+export const START = 'menu.land.start';
+
+/** Lay a view over a copy of a file of the Land view. */
+export function show(elements: LayoutElement[], view: LandView): void {
+  lay(elements, buildData().level(levelName(view.land, view.level) as LevelData['id']), count(view.gold), frontierOf(view));
+}
+
+export const bind: Binder = (elements, ctx) => {
+  const view = viewIn<LandView>(ctx);
+  if (view !== undefined) { show(elements, view); return; }
+  // No view of the road: the level of the first ride, with no wallet kept (the layouts' mark of no value).
+  // The moment of a cleared level (it shows `menu.land.cleared`) has the next level as the one to win.
+  const level = shownLevel();
   const cleared = byKey(elements, 'menu.land.cleared').length > 0;
-  bindLane(elements, level.level, cleared ? level.level + 1 : level.level);
+  lay(elements, level, NO_VALUE, cleared ? level.level + 1 : level.level);
 };
+
+/**
+ * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a
+ * view that was keeps its land and its pick. With neither, the land of the level to win next. PICK
+ * (game-plan/SCREENS-menus.md l.582 names no level the panel opens on): the level to win next of the land;
+ * where every level is won, its last.
+ */
+export function viewOf(account: Kept, was?: Partial<LandView>): LandView {
+  const land = was?.land !== undefined && levelsOf(was.land).length > 0 ? was.land : openLevel(account).land;
+  const cleared = clearsOf(account, land), all = levelsOf(land);
+  const made = { gold: account.gold, land, cleared, level: Math.min(frontierOf({ land, cleared }), all[all.length - 1]!) };
+  return was?.level !== undefined && isOpenLevel(made, was.level) ? { ...made, level: was.level } : made;
+}
+
+/**
+ * A press (SCREENS-menus.md l.582: "Start opens Loadout for the chosen unlocked level"). A seal of an open
+ * level picks it; START opens the Loadout, `with` the level as the rules name it. Back leaves the screen
+ * (to the World Map). PICK (l.582: "A locked level shows `Win the level before` in the level panel, in
+ * place of `START`"; no file of the Land view is composed with a locked level picked, and a locked seal is
+ * no live control of any): a locked seal takes no press, and START takes none on a level that is not open.
+ */
+export function press(view: LandView, control: string): Step<LandView> | null {
+  const seal = levelsOf(view.land).find((n) => control === sealControl(n));
+  if (seal !== undefined) return isOpenLevel(view, seal) ? { kind: 'stay', view: { ...view, level: seal } } : null;
+  if (control === START) return isOpenLevel(view, view.level) ? { kind: 'open', view, screen: OPENS.loadout, with: { level: levelName(view.land, view.level) } } : null;
+  return null;
+}

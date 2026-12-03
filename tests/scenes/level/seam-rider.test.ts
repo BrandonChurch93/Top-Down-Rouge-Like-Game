@@ -131,6 +131,47 @@ describe('the rider\'s moments on his item', () => {
     expect(again).toBeGreaterThan(turned);
   });
 
+  it('says the turn before his last beside it (R22): none after one turn, then the tick of the turn before; none under Reduce motion or after a reset', () => {
+    const { model, state } = begin();
+    const r = state.rider;
+    const turn = (): number => {
+      r.facing = r.facing === 1 ? -1 : 1;
+      return state.clock.tick + 1;
+    };
+    expect(step(model, state).sinceBefore).toBeUndefined();
+    const first = turn();
+    let it = step(model, state);
+    // One turn: there is none before it.
+    expect([it.since, it.sinceBefore]).toEqual([first, undefined]);
+    const second = turn();
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([second, first]);
+    // Facing the same side on: both stand; the facing before this one lasted from the first turn to the second.
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([second, first]);
+    expect(it.since! - it.sinceBefore!).toBe(second - first);
+    step(model, state);
+    const third = turn();
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([third, second]);
+    // Under Reduce motion neither is said (R18); a turn under it is still counted.
+    model.setReduceMotion(true);
+    const fourth = turn();
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([undefined, undefined]);
+    model.setReduceMotion(false);
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([fourth, third]);
+    // No other item carries it.
+    for (const other of copy(model.list(state, 0.5))) if (other.kind !== 'rider') expect(other.sinceBefore, other.kind).toBeUndefined();
+    model.reset();
+    turn();
+    it = step(model, state);
+    expect([it.since, it.sinceBefore]).toEqual([undefined, undefined]);
+    const next = turn();
+    expect([step(model, state).since, step(model, state).sinceBefore]).toEqual([next, undefined]);
+  });
+
   it('carries none of the four on any other item but a body\'s', () => {
     const { model, state } = begin();
     step(model, state, [hit(state, state.enemies[0]!.id)]);

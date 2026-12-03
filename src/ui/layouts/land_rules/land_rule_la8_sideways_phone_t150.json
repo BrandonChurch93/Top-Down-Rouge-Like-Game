@@ -1,0 +1,4413 @@
+{
+ "screen": "Land-rule lessons, land_rule_la8",
+ "screen_id": "land_rules",
+ "shape": "sideways_phone",
+ "proposals": [
+  "P2C-167 (c): the rule of Land 8 stands on 3 balanced lines, a sentence's end kept at a line's end where the breaker gives one, by the width of the words' box: \"Foes here march in files / and shoot in straight lines. / Look for the gaps.\".",
+  "At this Text size the rule takes 3 lines (P2-5 says up to two). Why: the words at this size do not stand on two lines of the plate at the room's full width; the type is not made smaller.",
+  "At this Text size the plate takes 4 pt of the gap above the knight (8 pt at 100%). Why: its lines stand in no less; the type is not made smaller.",
+  "At a larger Text size the plate grows as wide as its words grew, up to its room, before it takes a line more. Why: the lines then break where they do at 100%.",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "floor of Land 8 (stand-in: the land painting LA8; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "picture": "art/cache/LA8_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    667.5,
+    156.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    666.0,
+    136.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    693.0,
+    156.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    691.5,
+    136.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    718.5,
+    156.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    717.5,
+    136.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    598.0,
+    161.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    597.0,
+    141.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    755.5,
+    165.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    754.0,
+    144.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    266.5,
+    170.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    265.0,
+    149.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    542.5,
+    186.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    541.0,
+    165.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    568.0,
+    186.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    566.5,
+    165.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    593.5,
+    186.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    592.0,
+    165.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    224.5,
+    190.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    223.0,
+    169.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    250.5,
+    190.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    249.0,
+    169.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    276.0,
+    190.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    274.5,
+    169.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    755.5,
+    190.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    754.0,
+    170.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    598.0,
+    212.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    597.0,
+    192.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    547.0,
+    213.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    545.5,
+    193.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    824.5,
+    214.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    823.0,
+    194.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    55.5,
+    215.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    54.5,
+    195.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    81.5,
+    215.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    80.0,
+    195.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    755.5,
+    216.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    754.0,
+    196.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    672.5,
+    217.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    670.0,
+    197.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    105.0,
+    218.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    103.5,
+    197.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    130.5,
+    218.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    129.0,
+    197.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    156.0,
+    218.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    155.0,
+    197.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    182.0,
+    218.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    180.5,
+    197.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    207.5,
+    218.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    206.0,
+    197.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    266.5,
+    221.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    265.0,
+    201.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    295.5,
+    228.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    294.0,
+    208.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    84.0,
+    237.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    83.0,
+    217.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    638.5,
+    239.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    637.0,
+    219.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    664.5,
+    239.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    663.0,
+    219.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    690.0,
+    239.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    688.5,
+    219.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    755.5,
+    242.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    754.0,
+    221.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    162.0,
+    244.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    160.5,
+    224.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    266.5,
+    247.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    265.0,
+    226.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    185.0,
+    248.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    182.5,
+    227.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    210.5,
+    248.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    208.0,
+    227.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    236.0,
+    248.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    233.5,
+    227.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    131.5,
+    251.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    129.0,
+    230.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    95.5,
+    258.5,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    92.5,
+    229.0,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    547.0,
+    265.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    545.5,
+    244.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    833.0,
+    267.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    831.5,
+    246.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    162.0,
+    270.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    160.5,
+    249.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    60.5,
+    271.0,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    57.5,
+    241.5,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    690.5,
+    274.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    689.0,
+    254.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    716.0,
+    274.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    714.5,
+    254.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    741.5,
+    274.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    740.0,
+    254.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    767.5,
+    274.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    766.0,
+    254.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    793.0,
+    274.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    791.5,
+    254.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    257.5,
+    275.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    255.0,
+    255.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    131.5,
+    277.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    129.0,
+    256.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    33.0,
+    278.5,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    30.0,
+    249.0,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    292.0,
+    282.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    290.5,
+    262.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    95.5,
+    284.0,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    92.5,
+    254.5,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    414.5,
+    289.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    412.0,
+    268.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    547.0,
+    291.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    545.5,
+    270.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    833.0,
+    293.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    831.5,
+    272.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    672.5,
+    294.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    670.0,
+    274.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    641.5,
+    299.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    639.0,
+    278.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    257.5,
+    301.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    255.0,
+    280.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    33.0,
+    304.0,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    30.0,
+    275.0,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    487.5,
+    308.0,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    486.5,
+    287.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    95.5,
+    309.5,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    92.5,
+    280.5,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    414.5,
+    315.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    412.0,
+    294.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    547.0,
+    316.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    545.5,
+    296.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    771.0,
+    317.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    769.5,
+    297.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    831.0,
+    320.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    829.5,
+    300.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    641.5,
+    324.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    639.0,
+    304.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    257.5,
+    327.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    255.0,
+    306.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor ground shadow",
+   "box": [
+    487.5,
+    333.5,
+    7.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Choir Cantor",
+   "box": [
+    486.5,
+    313.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    221.5,
+    334.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    220.0,
+    313.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor ground shadow",
+   "box": [
+    95.5,
+    335.5,
+    15.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Praetor",
+   "box": [
+    92.5,
+    306.0,
+    21.5,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la8_marble_praetor.webp",
+   "fit": "contain",
+   "crop": [
+    93.0,
+    8.0,
+    411.5,
+    616.5
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    546.5,
+    338.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    544.0,
+    317.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    19.5,
+    338.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    18.0,
+    317.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    414.5,
+    340.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    412.0,
+    320.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    833.0,
+    344.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    831.5,
+    323.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    40.5,
+    348.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    39.0,
+    327.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    66.0,
+    348.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    65.0,
+    327.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    641.5,
+    350.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    639.0,
+    330.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    257.5,
+    352.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    255.0,
+    332.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    499.0,
+    353.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    496.5,
+    333.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    524.5,
+    353.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    522.0,
+    333.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    576.0,
+    353.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    573.5,
+    333.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    614.0,
+    358.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    612.5,
+    338.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    221.5,
+    359.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    220.0,
+    339.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    341.0,
+    363.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    339.5,
+    342.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    367.0,
+    363.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    365.5,
+    342.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    392.5,
+    363.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    391.0,
+    342.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    418.0,
+    363.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    417.0,
+    342.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    546.5,
+    363.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    544.0,
+    343.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    19.5,
+    364.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    18.0,
+    343.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    641.5,
+    376.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    639.0,
+    355.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    264.0,
+    377.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    262.5,
+    357.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    289.5,
+    377.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    288.0,
+    357.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    315.0,
+    377.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    314.0,
+    357.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    614.0,
+    384.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    612.5,
+    364.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    221.5,
+    385.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    220.0,
+    364.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    792.5,
+    386.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    791.0,
+    365.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    818.0,
+    386.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    816.5,
+    365.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    843.5,
+    386.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    842.5,
+    365.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    416.5,
+    387.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    415.0,
+    367.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    442.0,
+    387.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    440.5,
+    367.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    467.5,
+    387.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    466.0,
+    367.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    193.0,
+    387.5,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    190.5,
+    367.0,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel ground shadow",
+   "box": [
+    546.5,
+    389.0,
+    13.0,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Brazen Eye-Wheel",
+   "box": [
+    544.0,
+    368.5,
+    18.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+   "fit": "contain",
+   "crop": [
+    157.5,
+    6.25,
+    321.25,
+    406.25
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte ground shadow",
+   "box": [
+    19.5,
+    389.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Marble Acolyte",
+   "box": [
+    18.0,
+    369.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "file bracket dark edge side 1",
+   "shape": "line",
+   "points": [
+    324.0,
+    151.5,
+    324.0,
+    233.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "file bracket dark edge side 2",
+   "shape": "line",
+   "points": [
+    324.0,
+    233.5,
+    354.5,
+    233.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "file bracket dark edge side 3",
+   "shape": "line",
+   "points": [
+    354.5,
+    233.5,
+    354.5,
+    151.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "file bracket dark edge side 4",
+   "shape": "line",
+   "points": [
+    354.5,
+    151.5,
+    324.0,
+    151.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "broken ivory file bracket side 1",
+   "shape": "line",
+   "points": [
+    324.0,
+    151.5,
+    324.0,
+    233.5
+   ],
+   "stroke": "#E7E6E1",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "broken ivory file bracket side 2",
+   "shape": "line",
+   "points": [
+    324.0,
+    233.5,
+    354.5,
+    233.5
+   ],
+   "stroke": "#E7E6E1",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "broken ivory file bracket side 3",
+   "shape": "line",
+   "points": [
+    354.5,
+    233.5,
+    354.5,
+    151.5
+   ],
+   "stroke": "#E7E6E1",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "broken ivory file bracket side 4",
+   "shape": "line",
+   "points": [
+    354.5,
+    151.5,
+    324.0,
+    151.5
+   ],
+   "stroke": "#E7E6E1",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    6.420000000000001,
+    3.852
+   ]
+  },
+  {
+   "name": "enemy_la8_marble_acolyte ground shadow",
+   "box": [
+    335.5,
+    168.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Marble Acolyte",
+   "box": [
+    334.5,
+    148.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la8_marble_acolyte ground shadow",
+   "box": [
+    335.5,
+    194.5,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Marble Acolyte",
+   "box": [
+    334.5,
+    174.0,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la8_marble_acolyte ground shadow",
+   "box": [
+    335.5,
+    220.0,
+    7.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Marble Acolyte",
+   "box": [
+    334.5,
+    199.5,
+    10.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+   "fit": "contain",
+   "crop": [
+    221.97,
+    91.52,
+    214.39,
+    475.3
+   ],
+   "bleed": true
+  },
+  {
+   "name": "Cantor bolt line fill",
+   "box": [
+    357.5,
+    237.0,
+    160.5,
+    14.0
+   ],
+   "fill": "rgba(230,57,98,.30)",
+   "rotate": 180,
+   "bleed": true
+  },
+  {
+   "name": "Cantor bolt line dark border side 1",
+   "shape": "line",
+   "points": [
+    518.0,
+    237.0,
+    357.5,
+    237.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line dark border side 2",
+   "shape": "line",
+   "points": [
+    357.5,
+    237.0,
+    357.5,
+    251.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line dark border side 3",
+   "shape": "line",
+   "points": [
+    357.5,
+    251.0,
+    518.0,
+    251.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line dark border side 4",
+   "shape": "line",
+   "points": [
+    518.0,
+    251.0,
+    518.0,
+    237.0
+   ],
+   "stroke": "#240812",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line core side 1",
+   "shape": "line",
+   "points": [
+    518.0,
+    237.0,
+    357.5,
+    237.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line core side 2",
+   "shape": "line",
+   "points": [
+    357.5,
+    237.0,
+    357.5,
+    251.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line core side 3",
+   "shape": "line",
+   "points": [
+    357.5,
+    251.0,
+    518.0,
+    251.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "Cantor bolt line core side 4",
+   "shape": "line",
+   "points": [
+    518.0,
+    251.0,
+    518.0,
+    237.0
+   ],
+   "stroke": "#CD2449",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt"
+  },
+  {
+   "name": "enemy_la8_choir_cantor ground shadow",
+   "box": [
+    521.0,
+    244.5,
+    9.0,
+    5.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Choir Cantor",
+   "box": [
+    519.0,
+    218.0,
+    13.0,
+    29.0
+   ],
+   "picture": "art/cache/enemy_la8_choir_cantor.webp",
+   "fit": "contain",
+   "crop": [
+    54.21,
+    0.4,
+    276.58,
+    623.6
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    404.5,
+    205.0,
+    42.5,
+    13.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    398.0,
+    169.5,
+    56.0,
+    43.5
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    409.0,
+    216.0,
+    33.5,
+    5.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    410.0,
+    217.0,
+    25.0,
+    3.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    59.0,
+    12.0,
+    678.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    134.5,
+    26.0,
+    125.5,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      125.5,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142307692307691
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    160.5,
+    26.0,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    73.5,
+    26.0,
+    78.5,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    59.0,
+    22.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    90.0,
+    26.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    66.5,
+    29.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    394.0,
+    21.5,
+    64.0,
+    30.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 24,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    362.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    466.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    566.0,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    574.5,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    596.0,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    655.5,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    664.0,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    685.5,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    59.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    89.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    88.0,
+    56.0,
+    32.0,
+    31.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    111.0,
+    55.0,
+    10.0,
+    10.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    119.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    149.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    179.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    209.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    59.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    89.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    119.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    149.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    179.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    209.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    745.0,
+    12.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 8",
+   "box": [
+    245.0,
+    59.0,
+    355.0,
+    98.5
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 8 stud 1",
+     "box": [
+      5.5,
+      48.0,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 8 stud 2",
+     "box": [
+      346.5,
+      48.0,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 8 words",
+     "box": [
+      25.0,
+      0.0,
+      305.0,
+      98.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 3,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la8"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

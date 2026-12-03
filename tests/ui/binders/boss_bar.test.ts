@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { bind, screens } from '../../../src/ui/binders/boss_bar';
 import { fightsOf } from '../../../src/ui/binders/boss_warning';
-import { clockText, count, each, healthVars, named } from '../../../src/ui/bind';
+import { STANDING_STAGES, bossStands, clockText, count, each, healthVars, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import { words } from '../../../src/ui/words';
@@ -59,6 +59,27 @@ describe('the binder of the boss bar', () => {
     body.hp = body.maxHp;
     body.gone = true;
     expect(fill()).toBe(0);
+  });
+
+  it('a lord\'s break and his death keep the fight\'s bar and his health in it; the warning and the dead stage do not (contract 3, B2)', () => {
+    const state = runState();
+    const body = stand(state, 0, state.rider.maxHp, state.rider.maxHp);
+    body.hp = body.maxHp / FAMILIES.length;
+    const file = layout('boss_bar', 'bar_giant');
+    const fill = (): number => named(bound('boss_bar', file, state, freshRunUi(), true).elements, 'boss health bar fill')!.amount!;
+    expect(STANDING_STAGES).toEqual(['fight', 'break', 'dying']);
+    for (const stage of STANDING_STAGES) {
+      state.boss!.stage = stage;
+      expect(bossStands(state), stage).toBe(true);
+      expect(runScreen(state, freshRunUi()), stage).toEqual({ id: 'boss_bar', moment: 'bar_giant' });
+      expect(fill(), stage).toBe(share(body.hp, body.maxHp));
+    }
+    for (const stage of ['warning', 'dead'] as const) {
+      state.boss!.stage = stage;
+      expect(bossStands(state), stage).toBe(false);
+      expect(runScreen(state, freshRunUi()), stage).not.toEqual({ id: 'boss_bar', moment: 'bar_giant' });
+      expect(fill(), stage).toBe(0);
+    }
   });
 
   it('at the level\'s clear: the empty bar under the name of the level\'s last fight, and the words Level clear', () => {

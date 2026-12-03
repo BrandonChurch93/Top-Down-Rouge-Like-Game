@@ -1,0 +1,277 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "early",
+  "focus_entry",
+  "focus_tab",
+  "later_reveal",
+  "later_reveal_recipe",
+  "sections_scrolled"
+ ],
+ "files": {
+  "early_computer.json": {
+   "sha256": "bea4f67e1e822d0909e84ad18aba2ece49cb68cd3c0dce1007bc252da283e98b",
+   "bytes": 45064
+  },
+  "early_computer_t125.json": {
+   "sha256": "b2e7e3bf8048fec6092109b5e7b5d4a03b81be670a938054c05441c498d2adbd",
+   "bytes": 45089
+  },
+  "early_computer_t150.json": {
+   "sha256": "0238c66d7e7133386339f94a912a78a08c40e93d7d6dc7814a22efeb0aaac83f",
+   "bytes": 45277
+  },
+  "early_ipad.json": {
+   "sha256": "533b596b0671141ff775bf06971e2eddd8be8e4469ab83760dc0d66e4c71a4de",
+   "bytes": 44840
+  },
+  "early_ipad_t125.json": {
+   "sha256": "dbb380c158d7f3aa49a505d9f870b6e4f1f8c215cd3e340a0cbdb86e3426bb0d",
+   "bytes": 44628
+  },
+  "early_ipad_t150.json": {
+   "sha256": "be1be1c42a1340bfb53ae69433612dee0d5f86cf0905cb0b4a9d12c2a23a4ac1",
+   "bytes": 44628
+  },
+  "early_sideways_phone.json": {
+   "sha256": "2cb1d2db5c2acd3d98095c501e826aa71f8394f53c8d349526f0b4bdda232532",
+   "bytes": 44911
+  },
+  "early_sideways_phone_t125.json": {
+   "sha256": "a0c6ebcfb0a0edcebb34fa1a907c1b4b201293c1effcee27ce748e627f784660",
+   "bytes": 44515
+  },
+  "early_sideways_phone_t150.json": {
+   "sha256": "a758071196992bbff5b621caf1d96e936835c4e39e21c17762b0f8249f9fa9ab",
+   "bytes": 44516
+  },
+  "early_upright_phone.json": {
+   "sha256": "a4789a26fc8fe342720c791f7b88b8587a821c6ff45c8c2e3c9aeeca3f227cd6",
+   "bytes": 46018
+  },
+  "early_upright_phone_t125.json": {
+   "sha256": "a580f0c12faf6195cd16d2e79a79c840399292dedd65100c8d32bc8096a5817e",
+   "bytes": 45897
+  },
+  "early_upright_phone_t150.json": {
+   "sha256": "954987857372ce0a37a7c664e836dbe9dbb249345468f9c0ee1c6a8fc9982afb",
+   "bytes": 45900
+  },
+  "focus_entry_computer.json": {
+   "sha256": "2b666fe9c27c1d99e71896a8f5efefc55f076274eb2b7cb651119d85e2af2e61",
+   "bytes": 45090
+  },
+  "focus_entry_computer_t125.json": {
+   "sha256": "5f3b828c3b50ebdc0cad511007a139a79180930cc810fd5e36745acd34792660",
+   "bytes": 45115
+  },
+  "focus_entry_computer_t150.json": {
+   "sha256": "fabf5410f52bf34b1cd9d19a5c97198f72587a74cca565b3d7fa31a3099253dc",
+   "bytes": 45303
+  },
+  "focus_entry_ipad.json": {
+   "sha256": "97af096149e37dd2a938bc6347ecf42b68fe3112910ca6b0711f30215a18cfe4",
+   "bytes": 44866
+  },
+  "focus_entry_ipad_t125.json": {
+   "sha256": "f0f529720b94ebca94d7567207eb97e73945101d039786e9bd705e24857d2665",
+   "bytes": 44654
+  },
+  "focus_entry_ipad_t150.json": {
+   "sha256": "d0672daf84931d7b83a321ae8ec9aa8d9d18e65cd5017d743dce5e61562eaa22",
+   "bytes": 44654
+  },
+  "focus_entry_sideways_phone.json": {
+   "sha256": "e949e20c15bc3c5827fdae140d8701affec174b3f253964e7c06a77f1a9d8a3f",
+   "bytes": 44937
+  },
+  "focus_entry_sideways_phone_t125.json": {
+   "sha256": "c5626586afda44cbf3da82d18697629c119e56a1961309d6666b1ee9cdbb941b",
+   "bytes": 44541
+  },
+  "focus_entry_sideways_phone_t150.json": {
+   "sha256": "5427b15d4951fb152a63949478ea6c292d2c7fdfce9230e3a99851d12f296470",
+   "bytes": 44542
+  },
+  "focus_entry_upright_phone.json": {
+   "sha256": "acebb4f88623285043515668b6075314bfc4747a482ce01a559128a7626bc818",
+   "bytes": 46044
+  },
+  "focus_entry_upright_phone_t125.json": {
+   "sha256": "fb253800d8eb16dea172923560f1564bd42598bfa1a2b37390dd9d002f82a73a",
+   "bytes": 45923
+  },
+  "focus_entry_upright_phone_t150.json": {
+   "sha256": "483a200e58ad8ee886f8a45c5738f73d7fe603e7d997471716f57295cc3ecbe0",
+   "bytes": 45926
+  },
+  "focus_tab_computer.json": {
+   "sha256": "df9b8a309429bc503490a58115d961b7a7bd32ccd9ec6ef3ebd871208fa380a1",
+   "bytes": 45088
+  },
+  "focus_tab_computer_t125.json": {
+   "sha256": "4bf478c250df5648a3c31279135302260262e56f3e53bda14036f798afbea597",
+   "bytes": 45113
+  },
+  "focus_tab_computer_t150.json": {
+   "sha256": "88473382524a0298afa93fedf38f89490fcbda860f9c760ca3ac54d2a9690ef8",
+   "bytes": 45301
+  },
+  "focus_tab_upright_phone.json": {
+   "sha256": "710488884d63913c1194ba52a34dc66d55fc4c7ec58eb95a68a60a2c2332b5f2",
+   "bytes": 46042
+  },
+  "focus_tab_upright_phone_t125.json": {
+   "sha256": "0aad36a31e091d06bd589306ee4c43a6780c506de6ddfebfb9c6cebd195322d8",
+   "bytes": 45921
+  },
+  "focus_tab_upright_phone_t150.json": {
+   "sha256": "cf6519de79d3dff8cca13b4af2a643931726efab15b376d2b5941d71aa18a645",
+   "bytes": 45924
+  },
+  "later_reveal_computer.json": {
+   "sha256": "224d840252abfeb2e5650150a5b9e725b18dbb92e40ce50ea5cf6f9e2077b66e",
+   "bytes": 48215
+  },
+  "later_reveal_computer_t125.json": {
+   "sha256": "d53410791c0898bc03e8cf816c16d0831ff401aced7c700870cf8b486fb8b3bd",
+   "bytes": 48241
+  },
+  "later_reveal_computer_t150.json": {
+   "sha256": "9e927deedd18f6ef34d0092bcffaa5d05278f5279755c0210a01e1c194ea90a7",
+   "bytes": 48478
+  },
+  "later_reveal_ipad.json": {
+   "sha256": "d5555a4c612c9d8499c3c74f7dbb3894145a17228181b7dd9654c3966a6c8cd7",
+   "bytes": 47984
+  },
+  "later_reveal_ipad_t125.json": {
+   "sha256": "991adcd0347d0724e4718938503426be899be4e0409c7ff36d7b814066fab8b6",
+   "bytes": 47821
+  },
+  "later_reveal_ipad_t150.json": {
+   "sha256": "f526961f2d3e250cb1d6ebda749c1fd2929cb02dd14a936fcb92de841a2d293a",
+   "bytes": 47821
+  },
+  "later_reveal_recipe_computer.json": {
+   "sha256": "5a40e240492c2b0fbfe44f204a088ec8b5dd4bfb04333ecfc34ee0b1fc3a9d07",
+   "bytes": 44328
+  },
+  "later_reveal_recipe_computer_t125.json": {
+   "sha256": "584286458ed8a79dab57a473d7e1b8ede6791039fb2182b61c26ae4978884de4",
+   "bytes": 44353
+  },
+  "later_reveal_recipe_computer_t150.json": {
+   "sha256": "bf507bfc484ad9c76410e2deb5ad09773239439d2bb12bf3bbd7f1ac72e7106e",
+   "bytes": 44541
+  },
+  "later_reveal_recipe_ipad.json": {
+   "sha256": "fa7f589c3edba0563a9a6551867ee8dbefb9df1e41a284c59912cecd769dd45a",
+   "bytes": 44107
+  },
+  "later_reveal_recipe_ipad_t125.json": {
+   "sha256": "5e0104cb77ccb0cb24aeab9f1db48a3a924f82b834eeaf62d86f68d0787433a0",
+   "bytes": 43895
+  },
+  "later_reveal_recipe_ipad_t150.json": {
+   "sha256": "e7332612fb9a38fb6ae0a3120d0ad50fbfe3f282021254f675a15fe7902b54b7",
+   "bytes": 43895
+  },
+  "later_reveal_recipe_sideways_phone.json": {
+   "sha256": "bd36ff98b0174f628cba3d71de88b3c2da23887b96ab7212c17ca090127fa062",
+   "bytes": 44178
+  },
+  "later_reveal_recipe_sideways_phone_t125.json": {
+   "sha256": "12e16661439f60f941dd0f4f02103bd083da4a6f5d67a618422ccca9f792b7ed",
+   "bytes": 43782
+  },
+  "later_reveal_recipe_sideways_phone_t150.json": {
+   "sha256": "9a0d63aad6d1de1c44ab594d2427de260723929eda9864eb22e789c2aa35f849",
+   "bytes": 43783
+  },
+  "later_reveal_recipe_upright_phone.json": {
+   "sha256": "198a4faf76d3aa485d9fe2413068b9d39f660cd68a014e2b9d24f2736dc7272c",
+   "bytes": 45285
+  },
+  "later_reveal_recipe_upright_phone_t125.json": {
+   "sha256": "49deb6ff664a0ef447f2c8e8c213009b70d42e786f13f55ca733900926de1957",
+   "bytes": 45164
+  },
+  "later_reveal_recipe_upright_phone_t150.json": {
+   "sha256": "2b76a07b851305553cb6fb178ec3e158b6991115e77b8c83b2fcff593918deb7",
+   "bytes": 45167
+  },
+  "later_reveal_sideways_phone.json": {
+   "sha256": "5b9b4321f2df4d4ec7639ac180c193c497da584eede068f0fd4f9239e0515f7b",
+   "bytes": 48100
+  },
+  "later_reveal_sideways_phone_t125.json": {
+   "sha256": "dcf0428b4fa34518d07d99467537d43d53b7c48fd7a17f01149d6ad3c73e394e",
+   "bytes": 47704
+  },
+  "later_reveal_sideways_phone_t150.json": {
+   "sha256": "c24f8ed1107faf954af8edcc22bfdaa59425f5dac848f932f509cb6382b7d655",
+   "bytes": 47706
+  },
+  "later_reveal_upright_phone.json": {
+   "sha256": "0352b954bba09e168e01059a9f0e007411035a2f7a98925dc3a9c67f2565cf8d",
+   "bytes": 49207
+  },
+  "later_reveal_upright_phone_t125.json": {
+   "sha256": "16e24845aba616c4ed9c4071be46e97ad45615b1abec6a7fd53977da78f3c94a",
+   "bytes": 49086
+  },
+  "later_reveal_upright_phone_t150.json": {
+   "sha256": "e822b97b81758a35ba80cbaae77cf271e274ec26ecf087f234bc1e4910e80c29",
+   "bytes": 49089
+  },
+  "sections_scrolled_computer.json": {
+   "sha256": "8002fadeecfaac8bfa93aad3b2a7b04f0fb1e1da4be9a64b43a4003a028dc207",
+   "bytes": 43938
+  },
+  "sections_scrolled_computer_t125.json": {
+   "sha256": "730e434026eb48bb9f9c228dbdbe7a1a2b8cb015caac99bd9f37e75b365c2bf7",
+   "bytes": 43938
+  },
+  "sections_scrolled_computer_t150.json": {
+   "sha256": "33ba7d12ea120e54cb08047675609c52ca086fcaa186ae052b180019f9231098",
+   "bytes": 44150
+  },
+  "sections_scrolled_ipad.json": {
+   "sha256": "48df24d86ef5bbf39df16c4c00f504278d2ea578ba88efc3f88b43f68556e689",
+   "bytes": 43717
+  },
+  "sections_scrolled_ipad_t125.json": {
+   "sha256": "9b42d16297479a5efa3ffec077dcf9905f57f5b54c9d5d87b62b8744bd20bdb9",
+   "bytes": 43505
+  },
+  "sections_scrolled_ipad_t150.json": {
+   "sha256": "39095d4e01f41e05afdd022216def46259eb0b9b78663cba2aacb5fadc07c19e",
+   "bytes": 43506
+  },
+  "sections_scrolled_sideways_phone.json": {
+   "sha256": "de3942c424c05f9f3bc1264376110071ec1f27110e1931e19503b85c528648ea",
+   "bytes": 43788
+  },
+  "sections_scrolled_sideways_phone_t125.json": {
+   "sha256": "a87443492fdf7d7967aacf1755993206dfe20c71a0e65e1528f5f150ab15d69e",
+   "bytes": 43414
+  },
+  "sections_scrolled_sideways_phone_t150.json": {
+   "sha256": "204af16960421ea0ac6184e174df8e8a74f94dbbed2eaad70e239a837a35aac5",
+   "bytes": 43417
+  },
+  "sections_scrolled_upright_phone.json": {
+   "sha256": "eb4a516fcd197451375603a5fba33d9f3b9ced37f34a75f2389cf838b5174f6c",
+   "bytes": 44894
+  },
+  "sections_scrolled_upright_phone_t125.json": {
+   "sha256": "b2da701950da954a7f6c84e925a4501278de4b12ddfa87c3d2aa304dca4c86b2",
+   "bytes": 44796
+  },
+  "sections_scrolled_upright_phone_t150.json": {
+   "sha256": "8ce842629c7e9509f29080c0efd2f70372be6333e2221748511b446dadc11f48",
+   "bytes": 44799
+  }
+ }
+}

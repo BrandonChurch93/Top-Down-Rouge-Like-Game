@@ -1,0 +1,32 @@
+{
+  "fire": {
+    "1": "mutation_fire_ember_hooves",
+    "2": "mutation_fire_blazing_hooves",
+    "3": "mutation_fire_scorched_earth"
+  },
+  "storm": {
+    "1": "mutation_storm_static_charge",
+    "2": "mutation_storm_stormcrest",
+    "3": "mutation_storm_living_lightning"
+  },
+  "steel": {
+    "1": "mutation_steel_forged_plate",
+    "2": "mutation_steel_war_barding",
+    "3": "mutation_steel_ironclad"
+  },
+  "blight": {
+    "1": "mutation_blight_blight_veins",
+    "2": "mutation_blight_plague_hide",
+    "3": "mutation_blight_blightborn"
+  },
+  "frost": {
+    "1": "mutation_frost_frost_breath",
+    "2": "mutation_frost_rime_horns",
+    "3": "mutation_frost_winter_crown"
+  },
+  "holy": {
+    "1": "mutation_holy_halo",
+    "2": "mutation_holy_wings_of_light",
+    "3": "mutation_holy_radiant_glory"
+  }
+}

@@ -1,0 +1,56 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "revive_prompt"
+ ],
+ "files": {
+  "revive_prompt_computer.json": {
+   "sha256": "d068ece22b15eb25c22b6b8860c4f4493c83a5e02f96b93e28ab93c8c4811803",
+   "bytes": 19077
+  },
+  "revive_prompt_computer_t125.json": {
+   "sha256": "1650a7010c069dc445abe0fa1c204e977387c43eb3953b8db05b9127ceb98b13",
+   "bytes": 19093
+  },
+  "revive_prompt_computer_t150.json": {
+   "sha256": "7078fd1b72a6e07fbc3a439f4e299fb1ed2eac7bdcff1458ef2257ae49e86683",
+   "bytes": 19093
+  },
+  "revive_prompt_ipad.json": {
+   "sha256": "e17128f0017ba74f674c73941aeba45cfc0606472d03d88bdb9a579a00d534d1",
+   "bytes": 18743
+  },
+  "revive_prompt_ipad_t125.json": {
+   "sha256": "af4921f5e1244f4a2e42f95df3776e8234c610d4228407b4124afd3bc8b80d8d",
+   "bytes": 18744
+  },
+  "revive_prompt_ipad_t150.json": {
+   "sha256": "b308bd8a5648a235be38d84a997f84ba8bd9da8d00509d7e4c58d374457096dc",
+   "bytes": 18743
+  },
+  "revive_prompt_sideways_phone.json": {
+   "sha256": "7039fa796a8c358e8519047bd656c676b50afda59d770ffed7291adc0571f5fc",
+   "bytes": 18983
+  },
+  "revive_prompt_sideways_phone_t125.json": {
+   "sha256": "007e6154b007f7056c8203bd6f9d8021c1b9bae3813f6e56b32709d0c173ebce",
+   "bytes": 18984
+  },
+  "revive_prompt_sideways_phone_t150.json": {
+   "sha256": "f187bee1e25898e16b5056c76e8cc2f91a01cd2056a49cfb6972cd6de1d35a06",
+   "bytes": 18983
+  },
+  "revive_prompt_upright_phone.json": {
+   "sha256": "4d35b471b1b525a8161c21ca7695431368c8bc008f0741ee4d456d09dd015553",
+   "bytes": 17637
+  },
+  "revive_prompt_upright_phone_t125.json": {
+   "sha256": "70821b562730f5f0c0ab6cf5777a0d95a1641ae6c4d87403214bb4791fd941f6",
+   "bytes": 17637
+  },
+  "revive_prompt_upright_phone_t150.json": {
+   "sha256": "dfbd712f97e09b8fa4cfa8280bdd603b7eddfdee966c23583b276b9e54a843dd",
+   "bytes": 18006
+  }
+ }
+}

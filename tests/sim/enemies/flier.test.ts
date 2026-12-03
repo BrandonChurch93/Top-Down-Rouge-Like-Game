@@ -13,6 +13,9 @@ const ECHO = 'Echo Dive, elite Flier';
 const LAND = 'LA1';
 const BODY = 'Rookery Gargoyle';
 
+/** The orbit's distance (ENEMIES-behaviours.md l.436), the data's setting. */
+const ORBIT = (): number => makeHandBed([flier]).ctx.data.number('flier_orbit_L');
+
 const mid = (heading: string): number => (num(heading, 'rangeFrom_L') + num(heading, 'range_L')) / 2;
 
 /** A Flier at the origin, the rider standing in the middle of its range to its right. */
@@ -35,14 +38,41 @@ describe('Dive, Flier', () => {
     expect([classOf(DIVE), classOf(ECHO)]).toEqual(['Hit', 'Hit']);
   });
 
-  it('is the module\'s to move out of its range, and never throws a touch hit', () => {
-    const { bed, e } = bedWith('regular');
-    for (const x of [num(DIVE, 'rangeFrom_L') / 2, num(DIVE, 'range_L') + num(DIVE, 'rangeFrom_L')]) {
-      bed.rider({ x, y: 0 });
-      e.contact = true;
-      expect(flier.think(bed.state, bed.ctx, e, bed.host)).toBe('free');
-      expect(e.contact).toBe(false);
-      expect(keysOf(e).st).toBe('move');
+  it('runs round the rider at its orbit while it plays no card, by its side, and never throws a touch hit', () => {
+    const orbit = ORBIT();
+    for (const side of [1, -1]) {
+      for (const x of [num(DIVE, 'rangeFrom_L') / 2, orbit, num(DIVE, 'range_L') + num(DIVE, 'rangeFrom_L')]) {
+        const { bed, e } = bedWith('regular');
+        const { state, ctx } = bed;
+        const k = keysOf(e);
+        k.side = side;
+        // No dive: its cooldown runs for the whole of the walk.
+        k.cds[0] = state.clock.tick + ctx.ticks(num(DIVE, 'cooldown_s')) + ctx.ticks(num(DIVE, 'cooldown_s'));
+        bed.rider({ x, y: 0 });
+        const stride = bed.host.stride(e, 'Run');
+        const far = (): number => Math.sqrt((e.pos.x - x) * (e.pos.x - x) + e.pos.y * e.pos.y);
+        const from = far();
+        let turned = 0;
+        // As many ticks as bring it to the ring from where it stands, and as many again along it.
+        const ticks = Math.ceil(Math.abs(from - orbit) / stride) + ctx.ticks(num(DIVE, 'cooldown_s'));
+        for (let i = 0; i < ticks; i++) {
+          const was = { ...e.pos };
+          const gap = Math.abs(far() - orbit);
+          e.contact = true;
+          expect(flier.think(state, ctx, e, bed.host)).toBe('busy');
+          expect(e.contact).toBe(false);
+          expect(k.st).toBe('move');
+          // One stride of its Run a tick, and never farther from the ring than it was (but by the ring's bend).
+          expect(Math.sqrt((e.pos.x - was.x) * (e.pos.x - was.x) + (e.pos.y - was.y) * (e.pos.y - was.y))).toBeCloseTo(stride);
+          expect(Math.abs(far() - orbit)).toBeLessThanOrEqual(Math.max(gap, stride * stride / orbit));
+          // The turn round the rider: the side of the way from the rider to the body the step lies on.
+          turned += (was.x - x) * (e.pos.y - was.y) - was.y * (e.pos.x - was.x);
+          // It faces the rider.
+          expect(k.fx * (x - e.pos.x) + k.fy * (0 - e.pos.y)).toBeCloseTo(far());
+        }
+        expect(far(), `from ${from}`).toBeCloseTo(orbit, 1);
+        expect(Math.sign(turned)).toBe(side);
+      }
     }
   });
 
@@ -84,7 +114,8 @@ describe('Dive, Flier', () => {
     bed.step(ctx.ticks(num(DIVE, 'recovery_s')) - 1, () => expect(k.st).toBe('recover'));
     bed.step();
     expect(k.st).toBe('move');
-    expect(e.pos.x).toBeCloseTo(point.x);
+    // Aloft and free again, it sets out for its orbit on that tick (the rider stands beyond it, to its right).
+    expect(e.pos.x).toBeCloseTo(point.x + bed.host.stride(e, 'Run'));
     expect(k.cds[0]).toBe(state.clock.tick + ctx.ticks(num(DIVE, 'cooldown_s')));
     expect(bed.touches.length).toBe(1);
     // In range again: no new dive before the cooldown's end.

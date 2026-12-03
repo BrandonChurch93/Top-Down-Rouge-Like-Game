@@ -184,6 +184,8 @@ describe('what the module lends the hands', () => {
     for (const child of brood) {
       expect(child.ai['small']).toBe(1);
       expect(child.ai['parent']).toBe(e.id);
+      // Contract 3 (E2): the field holds it too, for whoever reads the body.
+      expect(child.parent).toBe(e.id);
       expect(word).toContain(child.hpClass);
       expect(child.maxHp).toBe(settingNumber(`hp_${child.hpClass.toLowerCase()}` as SettingName));
       expect(child.radius).toBe(settingNumber(`enemy_${child.hpClass.toLowerCase()}_body_radius_L` as SettingName));
@@ -230,6 +232,7 @@ describe('what the module lends the hands', () => {
     for (const add of adds) {
       expect(isSummon(add)).toBe(true);
       expect(add.ai['parent']).toBe(e.id);
+      expect(add.parent).toBe(e.id);
     }
     const before = bed.calls.drops.length;
     enemies.kill(bed.state, bed.ctx, adds[0]!.id, null);

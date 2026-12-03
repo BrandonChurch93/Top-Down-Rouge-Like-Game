@@ -74,28 +74,28 @@
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
   "assets-src/mount-destrier/keys/horse-halt-1.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/edge/horse-halt-1.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/flash/horse-halt-1.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/keys/horse-halt-2.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/edge/horse-halt-2.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/flash/horse-halt-2.png": {
-   "original": "assets-src/mount-destrier/original/t2_horse.png",
-   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/keys/mane-1.png": {
    "original": "assets-src/mount-destrier/original/t2_mane.png",

@@ -1,0 +1,221 @@
+// The Settings screen's rows (game-plan/GAME-PLAN-settings.md l.26 to l.58; game-plan/SCREENS-menus.md,
+// Settings): each row of a group's list shows the value the view holds of its setting. A row is found by
+// its label's text key (`menu.settings.<setting>.label`), which every row of the composed files bears; what
+// kind of row it is, its choices and its range are the plan's table (src/ui/settings-rows.ts). The tabs,
+// Back and the Save group's rows are not this file's. See src/ui/bind.ts for a binder's shape.
+import { strings } from '../../data/index';
+import { each, kids } from '../bind';
+import type { BindContext, Binder } from '../bind';
+import { STEPPER_ENDS } from '../compose';
+import type { LayoutElement } from '../layouts';
+import type { Step } from '../road';
+import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../settings-rows';
+import type { ChoiceRow, RangeRow, SettingRow } from '../settings-rows';
+import { hasWords, words } from '../words';
+import { viewIn } from './g2/view';
+
+export const screens = ['settings'] as const;
+
+/** What the composed files say of a row beyond a LayoutElement's own fields: a toggle's side, a slider's share, a stepper's ends. */
+type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolean; at_end?: boolean; free?: boolean };
+
+/**
+ * What the screen shows. `values` holds every setting of the plan's table. `calm` is what the device asks of
+ * motion, which the app gives; the player's own on or off wins over it (GAME-PLAN-settings.md l.89).
+ */
+export interface SettingsView { values: Record<string, string | number>; calm: boolean }
+/** The deed a press asks: the one value set. */
+export const SET = 'set';
+const PREFIX = 'setting:';
+export const settingControl = (setting: string): string => `${PREFIX}${setting}`;
+const [LESS, MORE] = STEPPER_ENDS;
+export const lessControl = (setting: string): string => `${PREFIX}${setting}:${LESS}`;
+export const moreControl = (setting: string): string => `${PREFIX}${setting}:${MORE}`;
+
+const LABEL = /^menu\.settings\.(\w+)\.label$/;
+const CHOICE = 'menu.settings.choice.';
+/** The slider that Reduce Motion forces to none, the setting that asks it, and the two moments that hold its two rows (GAME-PLAN-settings.md l.93, the table L93). */
+export const SHAKE = { setting: 'screen_shake_pct', by: 'reduce_motion', forced: 'slider_forced_zero', plain: 'group_display', words: 'menu.settings.shake_reduced' } as const;
+/** The row that is dim unless another setting stands at one choice, and its reason line (GAME-PLAN-settings.md l.50, LR399). */
+export const NEEDS = { setting: 'mouse_steer_hold_required', by: 'mouse_control_mode', choice: 'steer', reason: 'menu.settings.needs_steer' } as const;
+const DISABLED = 'disabled';
+
+/** The view of a set of values: each setting the values lack stands at its default. */
+export function viewOf(values: Record<string, string | number>, was?: SettingsView): SettingsView {
+  const all: Record<string, string | number> = {};
+  for (const row of settingRows()) all[row.setting] = values[row.setting] ?? row.default;
+  return { values: all, calm: was?.calm ?? false };
+}
+const valueOf = (view: SettingsView, row: SettingRow): string | number => view.values[row.setting] ?? row.default;
+
+/** Whether Reduce Motion is active: the player's on or off, else what the device asks (GAME-PLAN-settings.md l.89). */
+export function isCalm(view: SettingsView): boolean {
+  const [on, off] = flagWords(), asked = String(view.values[SHAKE.by] ?? '');
+  return asked === on ? true : asked === off ? false : view.calm;
+}
+/** Whether a row takes no press as the view stands. */
+export function isDim(view: SettingsView, setting: string): boolean {
+  if (setting === SHAKE.setting) return isCalm(view);
+  if (setting === NEEDS.setting) return String(view.values[NEEDS.by] ?? '') !== NEEDS.choice;
+  return false;
+}
+
+/**
+ * The text key and blanks of a choice: `menu.settings.choice.<word>`; or the one key of the choices that ends
+ * `_<word>` (text_100, fps_60, palette_default), the word as the plan writes it or as its number (delay_0);
+ * or the one key whose words hold the blank `{<unit>}`, filled with the choice as the plan writes it.
+ */
+export function choiceWords(row: ChoiceRow, choice: string): { key: string; vars?: Record<string, string> } | null {
+  if (hasWords(`${CHOICE}${choice}`)) return { key: `${CHOICE}${choice}` };
+  const keys = Object.keys(strings).filter((k) => k.startsWith(CHOICE));
+  for (const tail of [choice, String(Number(choice))]) {
+    const ending = keys.filter((k) => k.endsWith(`_${tail}`));
+    if (ending.length === 1) return { key: ending[0]! };
+  }
+  const blank = keys.filter((k) => (strings as Record<string, string>)[k]!.includes(`{${row.unit}}`));
+  return blank.length === 1 ? { key: blank[0]!, vars: { [row.unit]: choice } } : null;
+}
+
+/** The words an element shows as the file has it. */
+const shownOn = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
+/** The words of a slider's value in the form the file writes its sample in ("80%", "0.14"): the sample, with its number the value's, to the step's decimals. */
+const rangeWords = (row: RangeRow, value: number, sample: LayoutElement): string => shownOn(sample).replace(/\d+(?:\.\d+)?/, onStep(row, value).toFixed(row.decimals));
+
+const settingOf = (el: LayoutElement): string | null => LABEL.exec(el.text_key ?? '')?.[1] ?? null;
+/** The rows of a file's lists: each element that holds a setting's label, by its setting. */
+export function rowsOn(elements: LayoutElement[]): { row: LayoutElement; setting: string }[] {
+  const out: { row: LayoutElement; setting: string }[] = [];
+  for (const el of each(elements)) for (const k of kids(el)) { const setting = settingOf(k); if (setting !== null) out.push({ row: el, setting }); }
+  return out;
+}
+const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
+/** The words of a row that are not its label: a toggle's word, a slider's value. */
+const wordOf = (row: LayoutElement): RowPart | null => kids(row).find((k) => k.role === undefined && settingOf(k) === null && (k.text_key !== undefined || k.text !== undefined)) ?? null;
+const flag = (el: RowPart, name: 'at_start' | 'at_end', on: boolean): void => { if (on) el[name] = true; else delete el[name]; };
+const dim = (el: LayoutElement | null, on: boolean): void => { if (el === null) return; if (on) el.state = DISABLED; else if (el.state === DISABLED) delete el.state; };
+
+/** Lay one row's value on it. */
+function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
+  const value = valueOf(view, plan), off = isDim(view, plan.setting);
+  if (plan.kind === 'choice') {
+    const at = choiceAt(plan, value), said = at < 0 ? null : choiceWords(plan, plan.choices[at]!);
+    const toggle = part(row, 'toggle'), stepper = part(row, 'stepper');
+    if (toggle !== null) {
+      toggle.on = at === 0;
+      const word = wordOf(row);
+      if (word !== null && said !== null) word.text_key = said.key;
+      row.control = settingControl(plan.setting);
+      dim(row, off); dim(toggle, off);
+    } else if (stepper !== null) {
+      if (said !== null) { stepper.text_key = said.key; if (said.vars) stepper.vars = said.vars; else delete stepper.vars; }
+      flag(stepper, 'at_start', at === 0);
+      flag(stepper, 'at_end', at === plan.choices.length - 1);
+      stepper.control = settingControl(plan.setting);
+    }
+  } else if (plan.kind === 'range') {
+    const slider = part(row, 'slider'), word = wordOf(row);
+    if (slider === null) return;
+    slider.control = settingControl(plan.setting);
+    const forcedForm = word?.text_key === SHAKE.words;
+    // The forced row says its own words and stands at none: it is the file's, whole. So is a forced row no sibling could change for the plain one.
+    if (forcedForm) return;
+    // PICK (GAME-PLAN-settings.md l.93: "Slider shows `0 (Reduce Motion)`"; the lead's ruling of Dec 3, 2026, 1:37 AM MT
+    // on a thing with no composed form): a list with no composed forced row (see shakeList) shows the plain row dim and
+    // at none, its value in the row's own form. The forced row's words are not laid there: MEASURED, they fit the plain
+    // row's value box in none of those files at any Text size (tests/ui/binders/settings.test.ts, OWED).
+    if (off) { dim(row, true); dim(slider, true); }
+    const at = off ? plan.least : Number(value);
+    slider.value = shareOf(plan, at);
+    // A value the sample already says stays the sample's own element, key and all.
+    if (word !== null) { const said = rangeWords(plan, at, word); if (said !== shownOn(word)) { delete word.text_key; delete word.vars; word.text = said; word.free = true; } }
+  }
+}
+
+/** The list a setting's row stands in. */
+const listOf = (elements: LayoutElement[], setting: string): LayoutElement | null => {
+  for (const el of each(elements)) if (kids(el).some((row) => kids(row).some((k) => settingOf(k) === setting))) return el;
+  return null;
+};
+/** What a list bears beyond a LayoutElement's own fields: the height of all its rows, and where the app has scrolled it. */
+type ListPart = LayoutElement & { content_h?: number };
+/** What a row bears of the app's focus ring. */
+type Ringed = LayoutElement & { focus?: boolean };
+
+/** Whether two lists are one shape: the same elements in the same boxes, and the same height of rows. */
+const sameShape = (a: ListPart, b: ListPart): boolean => a.content_h === b.content_h && JSON.stringify([...each([a])].map((el) => [el.name, el.box])) === JSON.stringify([...each([b])].map((el) => [el.name, el.box]));
+
+/**
+ * The Screen shake row as Reduce Motion asks it. The forced row is not the plain row with other words: its
+ * boxes differ, and at the larger Text sizes its words wrap, the row is taller and every row under it stands
+ * lower. So the list takes the rows, the box and the height of the moment that holds the row wanted (the
+ * same family and Text size), and keeps its own place of scroll and its own ring of focus; the values are
+ * laid on those rows after. It does so only where the list is, box for box, the list of the moment of its
+ * own kind: a list of another shape (the list beside a touch device's key legend) has no composed forced row,
+ * and with no sibling given (a test that binds a file by hand) nothing is known of either; there `lay` dims
+ * the row it has, at none.
+ */
+function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindContext): void {
+  const list: ListPart | null = listOf(elements, SHAKE.setting);
+  const row = list === null ? null : kids(list).find((r) => kids(r).some((k) => settingOf(k) === SHAKE.setting)) ?? null;
+  const want = isCalm(view);
+  if (list === null || row === null || (row.state === DISABLED) === want) return;
+  const listIn = (moment: string): ListPart | null => { const file = ctx.sibling?.(moment) ?? null; return file === null ? null : listOf(file.elements, SHAKE.setting); };
+  const own = listIn(want ? SHAKE.plain : SHAKE.forced), from = listIn(want ? SHAKE.forced : SHAKE.plain);
+  if (own === null || from === null || from.name !== list.name || !sameShape(list, own)) return;
+  const ring = new Map(rowsOn([list]).map((r) => [r.setting, r.row as Ringed]));
+  list.children = structuredClone(kids(from));
+  if (from.box !== undefined) list.box = [...from.box];
+  if (from.content_h !== undefined) list.content_h = from.content_h; else delete list.content_h;
+  for (const { row: made, setting } of rowsOn([list])) {
+    const was = ring.get(setting), now = made as Ringed;
+    if (was?.focus !== undefined) now.focus = was.focus; else delete now.focus;
+    if (was?.part !== undefined) now.part = was.part; else delete now.part;
+  }
+}
+
+export const bind: Binder = (elements, ctx) => {
+  const view = viewIn<SettingsView>(ctx) ?? viewOf({});
+  shakeList(elements, view, ctx);
+  for (const { row, setting } of rowsOn(elements)) {
+    const plan = settingRow(setting);
+    if (plan === null || plan.kind === 'other') continue;
+    lay(row, plan, view);
+  }
+  // PICK (game-plan/GAME-PLAN-settings.md l.50, LR399: the row is "dimmed with" its reason line and "nothing in the
+  // list moves when the mode changes"; what the line does while the row is live is not said): the reason line
+  // shows while the row is dim and is left out while it is live; its place stays empty.
+  for (const el of each(elements)) if (el.text_key === NEEDS.reason) { if (isDim(view, NEEDS.setting)) delete el.hidden; else el.hidden = true; }
+};
+
+/** The setting and the end a control names; null where it is not a row's. */
+function named(control: string): { plan: SettingRow; end: string | null } | null {
+  if (!control.startsWith(PREFIX)) return null;
+  const [setting, end] = control.slice(PREFIX.length).split(':');
+  const plan = settingRow(setting ?? '');
+  return plan === null || (end !== undefined && end !== LESS && end !== MORE) ? null : { plan, end: end ?? null };
+}
+
+/**
+ * A press on a row. A toggle's row turns it; a stepper's or a slider's `:less` and `:more` step it; a press on
+ * a slider sets it where the press landed (`along`, from its left end to its right, none to all). Each asks
+ * the one value set, and the screen stays. Null where the row is dim, or the value would not change.
+ * PICK (game-plan/GAME-PLAN-settings.md l.26 to l.58 names no way round; the composed files mark a stepper's
+ * first and last choice, `at_start` and `at_end`): a stepper and a slider stop at their ends.
+ */
+export function press(view: SettingsView, control: string, along?: number): Step<SettingsView> | null {
+  const hit = named(control);
+  if (hit === null || hit.plan.kind === 'other' || isDim(view, hit.plan.setting)) return null;
+  const { plan, end } = hit, now = valueOf(view, plan);
+  let next: string | number | null = null;
+  if (plan.kind === 'choice') {
+    const at = choiceAt(plan, now);
+    const to = plan.flag && end === null ? (at === 0 ? 1 : 0) : end === LESS ? at - 1 : end === MORE ? at + 1 : -1;
+    if (at >= 0 && to >= 0 && to < plan.choices.length) next = choiceValue(plan.choices[to]!);
+  } else {
+    const at = onStep(plan, Number(now));
+    next = end === LESS ? onStep(plan, at - plan.step) : end === MORE ? onStep(plan, at + plan.step) : along === undefined ? null : atShare(plan, along);
+    if (next === at) next = null;
+  }
+  if (next === null) return null;
+  return { kind: 'deed', view: { ...view, values: { ...view.values, [plan.setting]: next } }, deed: { type: SET, setting: plan.setting, value: next }, then: 'stay' };
+}
