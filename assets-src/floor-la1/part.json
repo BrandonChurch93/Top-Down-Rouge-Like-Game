@@ -2,8 +2,8 @@
   "part": "floor-la1",
   "pack": "la1",
   "size": {
-    "px": 1254,
-    "L": 12.726514,
+    "px": 1094,
+    "L": 11.102716,
     "pick": "the base tile is laid at the sharpest window's pixels a L (the windows of config/showcase.json through view_area_L2, view_min_aspect and view_max_aspect of src/data/settings.json; the sum of pipeline/art/pack.mjs, sharpest), so it is never drawn larger than painted (LR330 point 1); made by assets-src/floor-la1/make.py"
   },
   "anchor": "centre",
@@ -14,31 +14,6 @@
       "alone": true,
       "opaque": true,
       "from": "original/floor_base_t9.png"
-    },
-    {
-      "name": "earth_a",
-      "file": "earth_a.png",
-      "from": "original/floor_earth_t6.png"
-    },
-    {
-      "name": "earth_b",
-      "file": "earth_b.png",
-      "from": "original/floor_earth_t6.png"
-    },
-    {
-      "name": "earth_c",
-      "file": "earth_c.png",
-      "from": "original/floor_earth_t6.png"
-    },
-    {
-      "name": "earth_d",
-      "file": "earth_d.png",
-      "from": "original/floor_earth_t6.png"
-    },
-    {
-      "name": "earth_e",
-      "file": "earth_e.png",
-      "from": "original/floor_earth_t6.png"
     },
     {
       "name": "flowers_violet",
@@ -53,27 +28,32 @@
     {
       "name": "paving_a",
       "file": "paving_a.png",
-      "from": "original/floor_decals_t4.png"
+      "from": "original/floor_decals_t5.png"
     },
     {
       "name": "paving_b",
       "file": "paving_b.png",
-      "from": "original/floor_decals_t4.png"
+      "from": "original/floor_decals_t5.png"
     },
     {
       "name": "paving_c",
       "file": "paving_c.png",
-      "from": "original/floor_decals_t4.png"
+      "from": "original/floor_decals_t5.png"
     },
     {
       "name": "paving_d",
       "file": "paving_d.png",
-      "from": "original/floor_decals_t4.png"
+      "from": "original/floor_decals_t5.png"
     },
     {
       "name": "paving_e",
       "file": "paving_e.png",
-      "from": "original/floor_decals_t4.png"
+      "from": "original/floor_decals_t5.png"
+    },
+    {
+      "name": "paving_f",
+      "file": "paving_f.png",
+      "from": "original/floor_decals_t5.png"
     },
     {
       "name": "stones_a",
@@ -94,6 +74,31 @@
       "name": "stones_d",
       "file": "stones_d.png",
       "from": "original/floor_decals_t2.png"
+    },
+    {
+      "name": "wear_a",
+      "file": "wear_a.png",
+      "from": "original/floor_earth_t7.png"
+    },
+    {
+      "name": "wear_b",
+      "file": "wear_b.png",
+      "from": "original/floor_earth_t7.png"
+    },
+    {
+      "name": "wear_c",
+      "file": "wear_c.png",
+      "from": "original/floor_earth_t7.png"
+    },
+    {
+      "name": "wear_d",
+      "file": "wear_d.png",
+      "from": "original/floor_earth_t7.png"
+    },
+    {
+      "name": "wear_e",
+      "file": "wear_e.png",
+      "from": "original/floor_earth_t7.png"
     },
     {
       "name": "solid_small_pillar",
