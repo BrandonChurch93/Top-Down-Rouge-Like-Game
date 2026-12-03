@@ -3,9 +3,10 @@
 // (Bow of the Long Winter): three arrows, one at each of the three nearest, a bonus on big targets, and its
 // hits Freeze outright. Everything of the build counts: Quiver adds arrows at quiver_extra_hit_share,
 // Fletching speed and pierce, Area the arrow's size (not its range).
+import { hypot } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
-import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas } from './frame';
+import { addChill, aimable, animScale, byNearThenOld, cycle, foes, freeze, hit, inCapsule, isBig, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -29,7 +30,7 @@ function loose(f: Fire, arrows: Arrow[]): void {
   for (let i = 0; i < count; i++) {
     const t = targets[i] ?? targets[0]!;
     const aim: Vec = { x: t.pos.x - at.x, y: t.pos.y - at.y };
-    const len = Math.hypot(aim.x, aim.y);
+    const len = hypot(aim.x, aim.y);
     // A foe on the knight himself: the arrow leaves on the facing.
     const dx = len === 0 ? f.state.rider.facing : aim.x / len;
     const dy = len === 0 ? 0 : aim.y / len;
@@ -64,6 +65,8 @@ function tick(f: Fire): void {
     a.y += a.dy * go;
     a.left -= go;
     const met = foes(f.state).filter((e) => !a.taken.includes(e.id) && inCapsule(e, from.x, from.y, a.x, a.y, radius)).sort(byNearThenOld(from));
+    // A prop in the arrow's path breaks and spends none of its hits (frame.ts, strikeProps).
+    strikeProps(f, (b) => inCapsule(b, from.x, from.y, a.x, a.y, radius));
     for (const e of met) {
       if (a.hits <= 0) break;
       if (a.extra) {

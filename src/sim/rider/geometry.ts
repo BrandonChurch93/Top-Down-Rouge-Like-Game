@@ -2,6 +2,7 @@
 // A shot is a capsule from where it was to where it is: the swept segment-against-circle test that
 // game-plan/BALANCE-feel.md l.412 makes a build requirement (a fast shot moves farther in one tick than the
 // rider's hurt circle is wide, so a test of the shot's end point alone would let it pass through him).
+import { atan2, cos, hypot, sin } from '../../core/math';
 import type { Shape, Vec } from '../contract/index';
 
 /** The square of the distance from a point to the segment a-b. */
@@ -52,7 +53,7 @@ function turnBetween(a: number, b: number): number {
 /**
  * True when the shape touches the rider's hurt circle.
  * PICK (src/sim/contract/types.ts, Shape: the unit of `dir` and `halfAngle` is not written): radians, with
- * `dir` measured as Math.atan2(y, x) measures it.
+ * `dir` measured as atan2(y, x) of src/core/math.ts measures it.
  */
 export function shapeTouchesRider(shape: Shape, prev: Vec, pos: Vec, riderRadius: number): boolean {
   switch (shape.kind) {
@@ -65,23 +66,23 @@ export function shapeTouchesRider(shape: Shape, prev: Vec, pos: Vec, riderRadius
     case 'capsule':
       return capsuleTouchesRider(shape.x0, shape.y0, shape.x1, shape.y1, shape.r, prev, pos, riderRadius);
     case 'ring': {
-      const d = Math.hypot(pos.x - shape.x, pos.y - shape.y);
+      const d = hypot(pos.x - shape.x, pos.y - shape.y);
       return d <= shape.rOuter + riderRadius && d >= shape.rInner - riderRadius;
     }
     case 'sector': {
       const dx = pos.x - shape.x;
       const dy = pos.y - shape.y;
-      const d = Math.hypot(dx, dy);
+      const d = hypot(dx, dy);
       if (d > shape.rOuter + riderRadius || d < shape.rInner - riderRadius) return false;
       // The rider's centre on the sector's own point: every direction is inside it.
       if (d === 0) return true;
       if (shape.halfAngle >= Math.PI) return true;
-      if (turnBetween(Math.atan2(dy, dx), shape.dir) <= shape.halfAngle) return true;
+      if (turnBetween(atan2(dy, dx), shape.dir) <= shape.halfAngle) return true;
       // Outside the angle: the hurt circle may still lie over one of the two straight edges.
       for (const side of [-1, 1] as const) {
         const a = shape.dir + side * shape.halfAngle;
-        const cx = Math.cos(a);
-        const cy = Math.sin(a);
+        const cx = cos(a);
+        const cy = sin(a);
         const ax = shape.x + cx * shape.rInner;
         const ay = shape.y + cy * shape.rInner;
         const bx = shape.x + cx * shape.rOuter;
