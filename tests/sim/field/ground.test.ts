@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor, pullSpeed } from '../../../src/sim/field/index';
+import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
@@ -403,7 +404,12 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
         const dx = Math.abs(p.pos.x - v.x) - p.radius;
         const dy = Math.abs(p.pos.y - v.y) - p.radius;
         expect(dx > v.w / 2 || dy > v.h / 2).toBe(true);
-        expect(Math.max(dx - v.w / 2, dy - v.h / 2)).toBeCloseTo(settingNumber('spawn_ring_margin_L'), 9);
+        // By the margin where its place is free of the solids; where a solid stood there, further out along
+        // the same bearing and never nearer (tests/sim/field/solids.test.ts holds the free place).
+        const out = Math.max(dx - v.w / 2, dy - v.h / 2);
+        if (solidsNear(f.state, f.ctx, p.pos, cellSide(f.ctx)).length === 0) expect(out).toBeCloseTo(settingNumber('spawn_ring_margin_L'), 9);
+        // (The rounding of a few sums of places of the view's size.)
+        else expect(out).toBeGreaterThanOrEqual(settingNumber('spawn_ring_margin_L') - Number.EPSILON * v.w * v.w);
         bearings.add(`${Math.sign(p.pos.x - v.x)},${Math.sign(p.pos.y - v.y)}`);
       }
     }
