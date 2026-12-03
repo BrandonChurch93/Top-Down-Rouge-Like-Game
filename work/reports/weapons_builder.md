@@ -2,6 +2,152 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 12 (Dec 3, 2026, 2:19 PM MT): the Lance's and the Bulwark's tells, the Storm line's arc, the Holy line's glory strikes, as shapes for the scene
+
+By the lead's mail of 1:58 PM MT ("NEXT, in your order, your NOT DONE list: the tells' shapes (Lance, Bulwark), the Storm line's arc, the Holy line's glory strikes"). The rev is the commit that adds this section, on WEAPONS 11 0f7b644a (main 470a8a74 in it). The whole run's numbers are in the mail.
+
+What it holds (files: src/sim/weapons/knight_lance.ts, iron_bulwark.ts, mutation.ts; tests/sim/weapons/contract3.test.ts, mutation.test.ts):
+- knight_lance.ts: from the tick an attack starts to the tick before its hit window opens, the thrust's lane is shown in the phase `tell` (name `tell@<start>`, from the start, until the window's first tick less one): the capsule the lane will be, from the knight as he is on that tick, the jab's or the couched thrust's length and the lane's width. The wind-up's time is the row's `w_lance_windup_s` for a jab and the plan's word `w_lance_couched_hit_from_s` for a couched thrust, scaled as the attack's timings are. The lane that hits (`lane@<start>`) is untouched: its id, its start (the window's first tick) and its geometry are what they were.
+- iron_bulwark.ts: from the tick a wave is called (a pulse, or a block) to the tick before it starts to grow, the whole circle the wave will reach is shown in the phase `tell` (name `tell@<called>`), round the knight as he is on that tick. The wave that hits (`wave@<called>`) is untouched.
+- mutation.ts, Storm: each leap of the arc is a capsule of no radius on the tick of its strike alone (`bolt`): `arc@<tick>` from the knight's place to the first body, `jump<i>@<tick>` from the body the arc leaves to the body it strikes.
+- mutation.ts, Holy: each body Radiant Glory strikes is shown on the tick of the strike alone as a circle at the body's place, as wide as the body is to a hit (`glory<i>@<tick>`).
+- No rule moved: no hit, no status, no beat, no clock is changed. What changes is `state.shapes`, which is in the state's hash: a ride that carries the Lance, the Bulwark, the Storm line at its second stage or the Holy line at its third has another hash than before from the first tick such a shape stands.
+
+PICKS, four, each marked at its line:
+1. knight_lance.ts, `tell@` (BALANCE-weapons.md l.125): the plan names the wind-up's time and no place for it; the tell is the lane the thrust will be. A shape of its own beside the lane, so the lane keeps its start. To undo: the one `show`.
+2. iron_bulwark.ts, `tell@` (BALANCE-weapons.md l.133): the tell is the whole circle the wave will reach (the row's radius), not the 0.3 L it starts from. A shape of its own beside the wave. To undo: the one `show`.
+3. mutation.ts, `bolt` (BALANCE-build.md l.153, l.154; GAME-PLAN-systems.md l.330): a leap has no width in the plan; it is a capsule of no radius, as the Blight Curse's thread. To undo: a width of the data in `r`.
+4. mutation.ts, the glory's circle (BALANCE-build.md l.160; GAME-PLAN-systems.md l.334): the flash has no size in the plan; it is shown as the body it falls on (`hurtRadius`). To undo: a size of the data in `r`.
+
+Why a tell of its own and not one shape with two phases (as the Fireball's blast is): STATED, read in src/scenes/level/model.ts l.1183 and src/world/effects/weapons.ts l.166, l.175: the scene gives a painter `t` as the share of the shape's life from `from` to `until`, and the Lance's and the Bulwark's painters play the thrust and the wave over that share. One shape from the attack's start would stretch both over the wind-up; a second shape leaves the painted thrust and wave as they are.
+
+FOR THE PAINTER (STATED, not run in a picture): weapons.ts l.166 gives every capsule of `knight_lance` to the thrust's painter and l.175 every circle of `iron_bulwark` to the wave's, whatever the phase. Until those two lines pass by an item whose `state` is `tell` (or paint a tell for it), the wind-up's ticks draw the thrust and the wave's whole circle early, and let them go out, before the hit. One line to the effects' painter is sent with this rev.
+
+MEASURED (2:17 PM MT, on the tree of this commit):
+- `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 42 files, 1307 passed, 0 failed (1291 before, 16 new: 12 of the Lance, a jab and a couched thrust at each of its six rows; 2 of the Bulwark, its first rank and its evolved row, a block's wave among them; 1 of the arc at the two stages that have it; 1 of the flash).
+- Red control: with src/sim/weapons of 0f7b644a under the new tests (`git stash push -- src/sim/weapons`, then the sixteen by name), 16 failed of 16; with the change, 16 passed.
+- `npx vitest run tests/scenes/level/weapon-shapes.test.ts tests/sim/integration/contract3-fills.test.ts tests/world/effects tests/sim/contract/contract3.test.ts`: 11 files, 212 passed, 1 expected fail, 0 failed.
+- `npx tsc --noEmit`: the three errors of 0f7b644a that are not the weapons' (src/scenes/level/model.ts l.1266, tests/sim/boss/warlord-ride.ts l.182 and l.187: cured by SCENE 29 rev 6 08e5cea9 and by 2a21a346 of agent/boss-2), none in src/sim/weapons or tests/sim/weapons.
+- PICK marks: 99 in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), 95 before.
+
+No test weakened: no line of an existing test is changed; the two test files gain tests and three imports (`animScale`, `proseNumber`, `LINE_SLOT`).
+
+NOT DONE:
+- The Unbroken Charge's tells (the fusion keeps the Lance's thrust and the Bulwark's wave). Built and taken out again: the test "unbroken_charge: each jab shows its lane" (contract3.test.ts l.505) asks every capsule of the fusion to be in the phase `live` and counts the capsules' ids against the attacks; a tell of the fusion's lane fails it (MEASURED: 1 failed of 1291 with it in), and that test is not mine to change without the manager's word. My pick: leave the fusion without tells until that word.
+- The per-body read left in `showStatuses` (WEAPONS 11). The ridge question (ENEMIES-behaviours.md l.564) is with the manager; nothing more is built on it.
+
+## WEAPONS 11 (Dec 3, 2026, 12:43 PM MT): a body no weapon has marked is passed by (the weapons' own share of the ride's time)
+
+By the lead's mail of 12:14 PM MT, point 4 ("Your own 1.3 s (showStatuses at frame.ts l.1097, fire) in your next rev"). The rev is the commit that adds this section, on WEAPONS 10 81dcd209. The whole run's numbers are in the mail. Under it in this section: the measure of 12:12 PM MT, the crowd's count of 12:28 PM MT and the correction of 12:30 PM MT, which were mailed short.
+
+What it holds (files: src/sim/weapons/frame.ts, tests/sim/weapons/contract3.test.ts):
+- frame.ts, `tickStatuses`: a body whose status bag is empty (no key at all: `empty`) has its `slowMult` written whole and is passed by. The reading it skips would find no bleed, burn, rot, chill, freeze, shock, root or slow, and would write the same `slowMult`. The setting `status_chill_slow_per_stack` is read once a tick, not once a body.
+- frame.ts, `showStatuses`: a body that showed nothing before, whose `slowMult` is not under the whole, whose bag holds none of the seven marks the function reads (`bare`), and that no hit took the Smite bonus on this tick, is passed by. The reading it skips would build nine falses, find nothing to show, delete an absent `shown` and tell nothing.
+- No rule moved, no number added, no PICK. `fire` (index.ts l.48) is untouched: its "own time" in the profile is tickStatuses and showStatuses, which the engine inlines into it.
+- contract3.test.ts, ONE TEST ADDED, none touched: "a body no weapon has marked", over every weapon at its first rank and its evolved row and every fusion: a body set out of every reach, its `slowMult` written `1 - status_chill_slow_per_stack` by another hand before each tick, has it made whole on every tick, never holds the key `shown`, keeps an empty bag and its hp, is told no `statusLaid`, while other bodies of the same bed are marked (asked: more than none). No number typed. NO RED CONTROL IS POSSIBLE: the change keeps behaviour, so the test passes on the old frame.ts too (MEASURED 12:40 PM MT, old frame.ts checked out, 1 passed; then the new file put back). It stands as the guard of the fast path, not as a proof of a change.
+
+MEASURED, the same game (12:31 to 12:39 PM MT; a scratch test, not committed, run on the new frame.ts and on the old): six rides in the real loop (iron_bulwark, frost_horn, blight_curse, thunder_bell, censer, fireball; rank 1, the bed's first seed), and for each the sha of the replay file's checkpoints, the sha of every event of the ride, the count of `statusLaid`, the body-ticks with `shown`, the enemies' end state and the damage by weapon: the two outputs are identical byte for byte (`cmp /tmp/hn.txt /tmp/ho.txt`, no difference).
+
+MEASURED, the time (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp`, the ride and its replay in one profile; own time of the functions of src/sim/weapons/):
+
+| | before (81dcd209) | after (12:41 PM MT) |
+|---|---|---|
+| all of src/sim/weapons/ | 5.30 s of 55.9 s | 3.88 s of 53.6 s |
+| showStatuses | 1.23 s, and 0.26 s its inner function | 0.72 s |
+| fire (the two above inlined) | 0.81 s | 0.49 s |
+| tickStatuses | 0.39 s | 0.25 s |
+
+The test under the profile, after: the ride 26.9 s, its replay 26.1 s. So about 0.7 s of a ride (1.4 s of the ride and its replay) is given back, of the 1.3 s a ride the weapons grew by from T26 to T31. What is left in showStatuses (about 0.35 s a ride) is the reading of every body once a tick (`gone`, the bag, `shown`, `slowMult`); it cannot be less without a list of the marked bodies kept beside the state, which is state the replay would have to carry, so it is NOT DONE and not proposed. One run each; a profile's tenth of a second is the machine's noise.
+
+### The measure of 12:12 PM MT (the lead's mail of 12:03 PM MT): where a first-level ride's time goes
+
+MEASURED 12:03 to 12:12 PM MT, one ride (the Iron Bulwark's rank 1, no replay) under a profile on each tree of main, with a scratch test that counts the bodies (not committed; the tables whole are /tmp/prof-trees.txt on my machine, 628 lines):
+
+| tree of main | ride | body-ticks | most at once | µs a body-tick | the enemies' step | of it the enemies' own code | of it contract/solids.ts | weapons | rider |
+|---|---|---|---|---|---|---|---|---|---|
+| T26 4d7e88cd | 19.4 s | 1,386,897 | 145 | 14.0 | 13.6 s | 6.6 s | 5.5 s | 1.5 s | 0.7 s |
+| T28 b636686e | 19.0 s | 1,386,884 | 145 | 13.7 | 13.2 s | 6.6 s | | 1.5 s | 0.7 s |
+| T29 7fcf9876 | 24.1 s | 1,504,538 | 183 | 16.0 | 16.6 s | 8.4 s | | 2.5 s | 1.0 s |
+| T30 d2f4fe5b | 27.8 s | 1,571,712 | 186 | 17.7 | 19.3 s | 11.0 s | | 2.9 s | 1.2 s |
+| T31 34a176cf | 28.4 s | 1,571,712 | 186 | 18.1 | 19.8 s | 11.2 s | 6.9 s | 2.8 s | 1.3 s |
+
+The Censer's rank 1: 17.4 s on T26 (1,267,137 body-ticks, most 134), 25.8 s on T31 (1,475,396, most 184). The Iron Snares' on T31: 15.2 s.
+- Where it went: of the 9.0 s the ride grew by, 6.2 s is the enemies' step (4.6 s its own code, 1.4 s solids.ts called from it), 1.3 s the weapons, 0.6 s the rider, the rest the loop and the director. The crowd is 13 percent larger in body-ticks; a body-tick costs 29 percent more.
+- The limit: `LIMIT` in the real tests is `(level.lengthS + level.lengthS) * data.stepHz` milliseconds, handed to vitest as the test's timeout. It bounds how long this machine may take to run a ride; no line of the game reads it. So it holds the machine's speed, nothing of the game. My pick, which the lead took (12:14 PM MT): the ride stays as long as it is, the tests are split (WEAPONS 8, 9), no limit is lifted.
+- The top functions on T31, by own time (the lines are of the SOURCE at 34a176cf, corrected at 12:30 PM MT: the profile names the lines of the code as vitest runs it, which differ): contract/solids.ts enterShape l.208 2.6 s, enterBox l.188 1.5 s, moveRound l.137 1.3 s, outFrom l.56 0.9 s; enemies/index.ts move l.1471 1.5 s (its thinking pass, the second `all.forEach`, l.1497), separate l.1334 1.3 s, wayRound l.738 0.9 s, think l.1044 0.8 s, pursue l.1012 0.6 s, and plainZeros l.1450, setPose l.152; enemies/bodies.ts bodyDef l.311 1.0 s; weapons/frame.ts showStatuses 0.6 s (l.1155 at 34a176cf). The rows went to D and to A at 12:19 PM MT with the command, by the lead's yes, no change asked.
+
+### The crowd (the lead's mail of 12:14 PM MT, point 3): at which merge the body-ticks rise
+
+MEASURED 12:17 to 12:28 PM MT, body-ticks alone (no profile) of the same ride on fifteen first-parent merges of T29 and T30 (/tmp/crowd-merges.txt on my machine). The count moves at three merges, and at no other of the fifteen:
+
+| merge | what it lands | owner | body-ticks | most at once | killed |
+|---|---|---|---|---|---|
+| ccc358cd and the three merges before it in T29 | | | 1,386,884 | 145 | 101 |
+| 4296f15d, and the two counted after it in T29 | ELITES 3 4278b00c (BUILD-24, point 2) | agent/elites | 1,504,538 | 183 | 84 |
+| 0cf09df3 | ENEMIES BUDGET 80e4dc5a | agent/enemies | 1,469,050 | 181 | 99 |
+| 9f517be8, the six counted after it in T30, and 81dcd209 | ENEMIES 6 f202dec5 (BUILD-26's points) | agent/enemies | 1,571,712 | 186 | 77 |
+
+- The bodies that come are 519 on every one of the trees, minute by minute the same (60, 74, 95, 111, 172, 7). What differs is how many the rider's bot kills in the fifth minute (70, 45, 62, 49), so how long the hounds live (a hound's mean ticks alive 5,181, 5,873, 5,719, 5,984).
+- Eight seeds on the four trees (the bed's two and 11 to 16; /tmp/crowd-seeds.txt), mean body-ticks: 1,265,666 before ELITES 3; 1,278,469 with it (+1.0 percent); 1,266,615 with ENEMIES BUDGET (+0.1 percent); 1,294,678 with ENEMIES 6 (+2.3 percent). Kills in all: 1,210, 1,082, 1,176, 1,196.
+- My reading, STATED: no merge makes more bodies come. The 13 percent is this one seed's chance (the fight falls otherwise, fewer die); over eight seeds the crowd is within 2.3 percent. UNKNOWN: whether the 2.3 percent is a real drift; eight seeds do not settle it.
+
+PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`): none new, none gone.
+
+NOT DONE: the list of marked bodies named above (not proposed); shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
+## WEAPONS 10 (Dec 3, 2026, 11:13 AM MT): The Wild Hunt tells each of its two attacks' start (BUILD-30, point 1), on CONTRACT 3B 3619d19e
+
+By the manager's BUILD-30, point 1 (10:34 AM MT), the lead's mails of 10:35, 10:41 and 11:02 AM MT and A's of 11:12 AM MT. The rev is the commit that adds this section. Under it: WEAPONS 9 a1636489; the merge of main 34a176cf (a0573166; main was 2b954df4, T31, when the lead wrote, and 34a176cf, the kit landing 32 of two text records, when I fetched); the merge of CONTRACT 3B 3619d19e of agent/integration (67d4fba3), by the lead's order ("on A's 3B sha"), never rebased.
+
+What it holds (files: src/sim/weapons/the_wild_hunt.ts, src/sim/weapons/storm_falcons.ts, tests/sim/weapons/contract3.test.ts):
+- storm_falcons.ts, `flock`: the beat `fire` is sent at the start of every dive of every flock (the Falcons', the Eagles', the Hunt's). The switch `quiet` is gone, with its PICK (one name for an attack's start, the Hunt's dive told by `land` alone): the manager said no to it.
+- the_wild_hunt.ts: `quiet: true` is gone, so each dive of the Hunt says `fire` on the tick the falcon begins it (the Falcons' own tick: the dive is made, its tell begins, the rise follows). The volley's clock names no beat (`cycle(f, cooldown, ready, null)`). `loose` tells whether arrows left; when they did, the beat `volley` is sent on that tick, at the knight. A volley whose draw ends with nothing to aim at looses none and says nothing.
+- A CHANGE the mail names: before, `fire` was sent at the volley's cycle start, which is the draw's first tick (`w_longbow_windup_s`, scaled, before the arrows leave); now `volley` is on the tick the arrows leave, as the manager's line and W076's own words have it ("two arrows leave"; SOUND.md l.350).
+- contract3.test.ts, ONE TEST REPLACED, by the manager's ruling: "the_wild_hunt: `fire` is the arrows' alone; a dive is told by its `land`" asked `count(fire)` = the volleys' attackNo, `land` > 0, `summon` > 0, attackNo > 0. That first ask is what BUILD-30 refuses. The test in its place, "`fire` is said once for each dive on the tick the falcon begins it, `volley` once on each tick arrows leave, and the volley's clock says neither", asks, tick by tick over the span, with what the scene is shown new on the tick as the witness (a dive's circle, phase tell, from this tick; an arrow's capsule, in flight, from this tick): the count of `fire` is the dives begun on the tick; the count of `volley` is one when arrows left and none else; both at the knight's place; on a tick the volley's clock starts an attack and no dive begins and no arrow leaves, nothing is said but `land` and `summon`; the span holds each of the three cases (asked); `fire` in all = the flock's attackNo; `volley` in all = the volleys' attackNo or one less (the last may be in its draw); and the old test's `land` > 0 and `summon` > 0. No number typed.
+- RED CONTROL, MEASURED 10:43 AM MT: the new test on the old the_wild_hunt.ts and storm_falcons.ts fails ("volley at tick 9: expected +0 to be 1"; 1 failed); with the change it passes. The test "every beat is one of the contract's" (untouched) held `volley` red until 3B's list: MEASURED before the merge of 3B, 1 failed ("to include 'volley'"), after it 42 files, 1290 passed.
+- The sound agent writes the test of BUILD-30 (d) (the lead's mail of 10:41); the two beats are what it reads.
+
+A FAULT NOT MINE, found by the merge of 3B (MEASURED 11:12 AM MT, `npx tsc --noEmit` on the merge 67d4fba3 alone, my change stashed, and again with it): one error, src/scenes/level/model.ts(1232,129), TS2345, "Argument of type 'AnyShape' is not assignable to parameter of type 'Shape'" (`keptLane(lane, h.shape)`; the file is SCENE 27's, on main since T31; 3B makes a hazard's shape AnyShape). a0573166 (main 34a176cf merged, before 3B) was clean (MEASURED 11:05 AM MT). So `npm test` stops at tsc on any tree that holds 3B and main as they stand; no file of mine is in the error.
+
+PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`): one gone (storm_falcons.ts, `quiet`), none new.
+
+NOT DONE: shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
+## WEAPONS 9 (Dec 3, 2026, 10:25 AM MT): every ride of the weapons' and its replay are a test apiece
+
+By the lead's mail of 10:16 AM MT ("all sixteen rides split the same way in WEAPONS 9 for t33: a ride and its replay a test apiece, the same limit, every ask as it stands, and the report names each test's seconds after the split"). The rev is the commit that adds this section, on WEAPONS 8 c3b4b316 (main 261d92f5). The whole `npm test` and the build are run on this commit itself; their numbers are in the mail. A split is a change of the time's bound, not a cure for the crowd's cost: the profile's lines went to A (contract/solids.ts, 13.6 s of 56.3 s) and to D (enemies/index.ts, about 15 s) at 10:17 AM MT, one line each, no change asked.
+
+What it holds (files: tests/sim/weapons/real_ride.ts and the seventeen tests/sim/weapons/*.real.test.ts; no file of src/):
+- real_ride.ts: `SPLIT` and `replayed(r)` are here now, once, for all seventeen files (in WEAPONS 8 they stood in the Bulwark's file). `replayed` asks that the ride came back, did not throw and owes its replay, runs it (`Ride.again`), and asks the four lines every file asked of the replay, word for word: `replay` not null, `checkpoints` greater than 0, `difference` null, `equal` true.
+- The twelve weapons' files of one shape and the Iron Snares' (its evolved ride still asks nothing of the boss's body, comment kept): `whole` is named `rode` and holds every line it held but the replay's four; each `it` is a `describe` of the same name with "the ride" and "its replay", each with the same `LIMIT`. The asks that followed `whole` (the evolved rank and row label) stand in "the ride".
+- The four fusions' files (Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn): the one test is a `describe` of the same name with "the ride" (every line but the replay's four) and "its replay".
+- blight_curse.real.test.ts: rank 1 as the others (its `curse.bursts` ask in "the ride"); the evolved ride is still ridden once (`evolvedRide`) for "the ride", "its replay" and the Pestilence tests after them, which are untouched, as are the five tests of the real removals.
+- Count of `expect(` by file, before and after (MEASURED, `grep -c`): each of the sixteen lost the replay's four and no other (29 to 25 the Curse's, 17 to 13 or 15 to 11 a fusion's, 16 to 12 the others); the Bulwark's 19 to 12 (its four and the three guards moved to real_ride.ts, which holds 7). Tests in the seventeen files: 67 where WEAPONS 8 had 39 (WEAPONS 7: 37). (Mended 11:13 AM MT with WEAPONS 10: this line first said 41 and 39, a fault of my count; the whole run's total moved by 28, 8876 to 8904, as the mail WEAPONS 9 says.)
+
+MEASURED 10:18 to 10:24 AM MT, `RIDE_FACTS=/tmp/fr.txt nice -n 15 npx vitest run tests/sim/weapons/*.real.test.ts`, the seventeen files alone, two workers side by side: 17 files passed; 66 passed, 1 skipped (67), 386 s. The limit of each test is 72 s; the longest test took 29.2 s. Each test's seconds:
+- blight_curse (11 tests): rank 1 the ride 17.4 s, its replay 17.0 s; evolved the ride 17.0 s, its replay 16.4 s
+- cathedral_of_dawn (2 tests): fusion the ride 16.6 s, its replay 14.2 s
+- censer (4 tests): rank 1 the ride 26.1 s, its replay 25.3 s; evolved the ride 19.0 s, its replay 18.2 s
+- cinder_hatchets (4 tests): rank 1 the ride 21.8 s, its replay 20.7 s; evolved the ride 18.3 s, its replay 18.0 s
+- frost_horn (4 tests): rank 1 the ride 23.1 s, its replay 22.5 s; evolved the ride 21.4 s, its replay 20.2 s
+- frostfire_maelstrom (2 tests): fusion the ride 18.7 s, its replay 17.8 s
+- iron_bulwark (4 tests): rank 1 the ride 29.2 s, its replay 28.1 s; evolved the ride 24.2 s, its replay 23.1 s
+- iron_snares (4 tests): rank 1 the ride 16.0 s, its replay 14.4 s; evolved the ride 18.0 s, its replay 17.5 s
+- plague_mire (4 tests): rank 1 the ride 24.9 s, its replay 22.6 s; evolved the ride 24.3 s, its replay 24.0 s
+- pyre_nova (4 tests): rank 1 the ride 23.8 s, its replay 23.1 s; evolved the ride 18.8 s, its replay 17.6 s
+- rime_glaive (4 tests): rank 1 the ride 19.5 s, its replay 18.8 s; evolved the ride 18.7 s, its replay 17.8 s
+- rune_stones (4 tests): rank 1 the ride 16.8 s, its replay 14.5 s; evolved the ride 17.2 s, its replay 16.3 s
+- saints_ray (4 tests): rank 1 the ride 16.8 s, its replay 15.6 s; evolved the ride 15.6 s, its replay 15.1 s
+- storm_falcons (4 tests): rank 1 the ride 16.4 s, its replay 15.9 s; evolved the ride 18.8 s, its replay 18.4 s
+- stormward_snares (2 tests): fusion the ride 17.6 s, its replay 17.5 s
+- the_wild_hunt (2 tests): fusion the ride 13.7 s, its replay 12.7 s
+- thunder_bell (4 tests): rank 1 the ride 16.1 s, its replay 15.0 s; evolved the ride 17.7 s, its replay 16.4 s
+In a whole run, beside the other folders' tests, a test takes longer than here (WEAPONS 8's whole run: the Bulwark's 28.7 s and 27.8 s, about as here).
+
+MEASURED: the thirty facts lines of this run (`/tmp/fr.txt`) are, sorted, the thirty of WEAPONS 8's whole run (`/tmp/f.txt`, the sixteen rides unsplit), to the letter (`diff`, 0 lines): no ride and no replay changed by the split.
+
+PICKS: 96 marks in 28 files, none new. NOT DONE: as WEAPONS 8 below.
+
 ## WEAPONS 8, second part (Dec 3, 2026, 10:00 AM MT): the Bulwark's ride and its replay are a test apiece; main 261d92f5 merged
 
 By the lead's mail of 9:51 AM MT ("make the ride shorter or split it; the limit is not raised"). WEAPONS 8 is now three commits on WEAPONS 7 2682bfff: aff559d1 (the Curse's threads, the section below), the merge of main 261d92f5 (2bbc06be, never rebased) and the commit that adds this section. The whole `npm test` and the build are run on that last commit; their numbers are in the mail.
