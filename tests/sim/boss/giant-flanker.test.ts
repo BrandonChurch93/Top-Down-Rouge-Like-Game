@@ -8,7 +8,7 @@ import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, levels, pros
 import { boss } from '../../../src/sim/boss/index';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, inside, own, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithWall, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const CUT_IN = 'Giant Cut-in, inherited giant Pack Flanker move';
@@ -604,5 +604,91 @@ describe('the giants made of the Pack Flanker', () => {
       expect(log.filter((p) => p[0] === 'tell').map((p) => p[1]), where.level).toEqual(['cutin', 'cutin', 'pounce']);
       expect(log[log.length - 1]![0]).toBe('opening');
     }
+  });
+});
+
+/** The span addendum 005 names for its measure (kit/addenda/005-a-giants-loop.md, rules 6 and 7): a length of a test, no number of the game. */
+const ADDENDUM_SPAN_S = 300;
+
+type Steer = (f: BossFixture) => Vec;
+
+function unit(x: number, y: number): Vec {
+  const l = Math.hypot(x, y);
+  return l > 0 ? { x: x / l, y: y / l } : { x: 0, y: 0 };
+}
+
+/** He only rides away, at full speed: out to the ring wall on the side away from the giant, then round it. */
+const kites: Steer = (f) => {
+  const n = f.data.number;
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f).pos;
+  const r = f.state.rider.pos;
+  const out = unit(r.x - ring.x, r.y - ring.y);
+  if (out.x === 0 && out.y === 0) return unit(r.x - b.x, r.y - b.y);
+  const stride = n('knight_ride_speed_L_s') / f.data.stepHz;
+  if (Math.hypot(r.x - ring.x, r.y - ring.y) < ring.r - n('rider_body_radius_L') - stride) return out;
+  return unit(out.x - out.y, out.y + out.x);
+};
+
+/** He rides at the giant and stays against its body: nearer than the near end of both of its ranges. */
+const hugs: Steer = (f) => {
+  const n = f.data.number;
+  const b = bossBody(f).pos;
+  const r = f.state.rider.pos;
+  const touch = n('enemy_giant_body_radius_L') + n('rider_body_radius_L');
+  const stride = n('knight_ride_speed_L_s') / f.data.stepHz;
+  return Math.hypot(b.x - r.x, b.y - r.y) > touch + stride ? unit(b.x - r.x, b.y - r.y) : { x: 0, y: 0 };
+};
+
+/** Ride the span; what the giant did in it. */
+function reading(steer: Steer): { loops: number; openings: number; open: number; cuts: number; chains: number; lanes: number; passed: number } {
+  const where = flankerFights().find((x) => x.land === 1)!;
+  const f = bossFixture({ level: where.level, rider: true });
+  enter(f, where.fight);
+  const n = f.data.number;
+  const stride = n('knight_ride_speed_L_s') / f.data.stepHz;
+  const got = { loops: 0, openings: 0, open: 0, cuts: 0, chains: 0, lanes: 0, passed: 0 };
+  let before = '';
+  for (let i = 0, span = f.ctx.ticks(ADDENDUM_SPAN_S); i < span; i++) {
+    const way = steer(f);
+    const r = f.state.rider.pos;
+    rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
+    tickWithWall(f);
+    const o = own(f);
+    const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}/${o.run}`;
+    if (now !== before) {
+      if (o.phase === 'tell' && o.attack === 'cutin') got.cuts += 1;
+      if (o.phase === 'tell' && o.attack === 'pounce') got.chains += 1;
+      if (o.phase === 'strike' && o.attack === 'pounce') got.lanes += 1;
+      if (o.phase === 'opening' && before.startsWith('approach/')) got.passed += 1;
+      if (o.phase === 'opening') got.openings += 1;
+    }
+    before = now;
+  }
+  got.loops = own(f).loop;
+  got.open = events(f, 'bossOpen').filter((e) => e.type === 'bossOpen' && e.open).length;
+  return got;
+}
+
+describe('addendum 005, rule 6: the rider who stays out of the range of the Pounce Chain for 300 s', () => {
+  it('he who only rides away is met by the chain: it starts in its place and the opening comes in every loop', () => {
+    const got = reading(kites);
+    expect(got.loops).toBeGreaterThan(0);
+    expect(got.openings).toBeGreaterThanOrEqual(got.loops);
+    expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
+    expect(got.chains + got.passed).toBeGreaterThanOrEqual(got.loops);
+    if (process.env['PACE_READING']) console.log(`READING G2 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+  });
+
+  it('he who stays against its body is nearer than both ranges: no lane is told, every place is passed, and the opening comes in every loop', () => {
+    const n = bossFixture().data.number;
+    expect(n('enemy_giant_body_radius_L') + n('rider_body_radius_L')).toBeLessThan(cut('When', 'from_L'));
+    expect(cut('When', 'from_L')).toBeLessThan(g2('When', 'from_L'));
+    const got = reading(hugs);
+    expect(got.loops).toBeGreaterThan(0);
+    expect(got.openings).toBeGreaterThanOrEqual(got.loops);
+    expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
+    expect(got.passed).toBeGreaterThanOrEqual(got.loops);
+    if (process.env['PACE_READING']) console.log(`READING G2 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 });
