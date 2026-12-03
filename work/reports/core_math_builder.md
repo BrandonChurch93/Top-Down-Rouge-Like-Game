@@ -1,5 +1,90 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 4 (the stand-in names onto the names of the asks, rev 18 and 19), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, on main d3960359. Files of mine only (`src/sound/`, `tests/sound/`) and this report.
+src/data/MANIFEST.json not moved. ElevenLabs: 0 calls; no sound file. `origin/agent/contract-3` did not exist when
+this rev was made (MEASURED: `git fetch origin; git branch -r`, 2:34 AM MT: only agent/contract and agent/contract-2),
+so the names are those of work/CONTRACT-3-ASKS.md rev 18 (read whole, STATED) and the mapper's mail of rev 19
+(STATED, 2:41 AM MT), not those of a cut. Nothing of `src/sound/signals.ts` changed: every re-keyed trigger still
+waits (source `contract3`); none is told from an event yet.
+
+### MEASURED on 8fb2b37a (Dec 3, 2:35 to 2:42 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 193 files passed, 0 failed; 2,660 tests
+  passed, 0 failed, 35 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 14,655,330 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run, tests/sound: 5 files, 49 tests passed (pairing 4, engine 20, count 12, ends 9, session 4).
+- Its printed lines, the same as SOUND 3's: `SOUND cues 1356; with a trigger of today's rules 353; waiting 1003: only
+  CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; the scripted rider of LA1.1, seed 20261202: 2,324
+  events, 29 cues of 353, 4 loops started and ended, none left sounding; the rider who steers every tick: 11,525
+  events, 51 cues, 5 loops started and ended, none left sounding; `loops: 83; with an end of today's events: 82; with
+  an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the scene: 4`; `lines of app: 78; cues only app
+  fires: 61`; `lines of scene: 24; cues only scene fires: 20`.
+- `git diff 309e551c 8fb2b37a` over pairing.json and ends.json, counted by a script: 44 cues of the pairing changed, 3
+  ends changed, 1,356 cues in the list.
+- UNKNOWN: the browser. Nothing of this rev was run in a browser.
+
+### 1. What changed: 44 cues of the pairing, 3 ends, the names of 6 triggers
+
+The list stays at 1,356 cues, 353 with a trigger of today's rules, 1,003 waiting (922 CONTRACT 3, 61 app, 20 scene):
+every change is in a key or a name of a trigger that waits on CONTRACT 3.
+
+| Was (SOUND 3) | Is (SOUND 4) | By | Cues |
+| --- | --- | --- | --- |
+| `runnerBeat <moment>` | `bossBeat *\|<moment>` | rev 18, V4 folded into V3 (`coins`, `gate`, `lastSeconds`, `sprint`) | B007, B008, B430, B439, U004 |
+| `runnerEscaped <card>` | `bossEscaped <card>` | rev 18, B5 | B060, B336, B407, U005 |
+| `lordWarning <card>` | `bossWarning.lord <card>` (told from `bossWarning` when the fight's `role` is `lord`) | rev 18, B7 | D008, D025, D042, D060, D080, D101, D121, D142 |
+| `lordRingLocked <card>` | `ringLocked.lord <card>` (the same, from `ringLocked`) | rev 18, B7 | S020, S021 |
+| `enemyBeat <lord's body>\|step` | `bossBeat <lord's body>\|step` | rev 19, ask 5s (L1 and L2 asked; silence by the cut is keep) | D009, D026, D043, D061, D081, D102, D122, D143 |
+| `attackBeat <body>\|<attack>\|other` | `bossBeat <body>\|pivot`, `bossBeat <body>\|rimRises` | rev 18, V3: L1's and L2's own names | D078, D090 |
+| `attackBeat ...\|Geometric Formation\|other` | `...\|tell` | PICK, below | E096 |
+| `enemyBeat <body>\|<the row's words run together>` | `enemyBeat <body>\|copyStep`, `staffBroken` (rev 18, V2); `glyph`, `snag`, `cadence` (rev 19, ask 5t, D2 asked) | V2 | L078, L079; L075, L076, L080 |
+| `weaponFired <weapon>\|loop` | `weaponFired <weapon>\|fire` | rev 19, W3: `loop` is gone from the closed list | W022, W051, W058 |
+| `statusLaid Bleed` (and five more) | `statusLaid bleed` (the contract's lower case) | rev 18, W4 | W065, W066, W067, W068, W069, W071 |
+| end `bossBeatEnded <body>\|<cue>` | end `hazardEnded.owner <body>\|<cue>` (told from `hazardEnded` when it carries `body`) | rev 18, V7 | B314, B358, B368 |
+
+- Triggers gone from `src/sound/triggers.ts`: `runnerBeat`, `runnerEscaped`, `lordWarning`, `lordRingLocked`,
+  `bossBeatEnded`. New: `bossEscaped`, `bossWarning.lord`, `ringLocked.lord`, `hazardEnded.owner`.
+- Kept as they were: `weaponFired.last` (rev 18, V8: `last` on the beat `end`), `ringFell` (V9), `lordKilled` (B4),
+  `lordPhase` with the keys `first` and `second` (B3: the mapper reads `phase` as a number, 2 at the first gate and 3
+  at the second, STATED by two mails and not by a cut; I re-key only when A's cut shows it), `weaponFired`'s `second`
+  (W018) and `burn` (W048; rev 19, ask 5r, C asked).
+- After the change no cue of the list holds the beat `other`: MEASURED by a count over pairing.json and ends.json
+  (attackBeat: tell 446, strike 480, recovery 9, lock 2, end 7; enemyBeat: 11 beats, all of rev 18 V2 or rev 19;
+  weaponFired: 19 beats, all of rev 19 W3).
+- The three ends of B314, B358 and B368 still hold the cue's own id where `hazardEnded.attack` will stand: the plan's
+  rows name the thing ("ground effect that stays", "release or travel of Loose Drum"), not the attack's id. A
+  stand-in until the boss's owner names the attack; it is one table of `tests/sound/gen/ends-gen.ts` (`LASTING`).
+- D061 (the Pharaoh's march, "for as long as the Pharaoh lives", SOUND.md l.1345) now starts by `bossBeat` and keeps
+  its ends: `lordKilled *`, the body's last one gone, the run's end.
+- A thing of the making, not of the game: `src/sound/ends.ts` reads ends.json as the ends test loads, so a renamed
+  trigger cannot be written by `SOUND_ENDS_WRITE=1` alone; the test's head says how (a test of one line).
+
+### 2. PICKS of this rev (2; the 26 before stand: 28 in all)
+
+1. E096, the march of Geometric Formation, starts at the file's beat `tell` (`tests/sound/gen/pairing-gen.ts`,
+   `BEAT_BY_HAND`; game-plan/ENEMIES-behaviours.md l.797, "Neutral file bracket"; SOUND.md's row E096 names no beat).
+   Easiest to undo: one row of one table.
+2. U004 ("When the 30 s clock runs out and the Runner turns for the far gate") sounds at the Runner's moment `gate`,
+   the same moment as B439 ("the escape bar fills and the gate opens") (`tests/sound/gen/pairing-gen.ts`, BY_HAND;
+   game-plan/SOUND.md rows U004 and B439). The Runner's owner (J2) was not asked by the mapper; if it names a
+   moment of its own for the clock's end, it is one key.
+
+### 3. NOT DONE
+
+- `src/sound/signals.ts` tells none of the CONTRACT 3 triggers: the cut is not on origin. When A pushes
+  `agent/contract-3` I read its events.ts and move each trigger it carries from `contract3` to `rules`.
+- `src/sound/pairing.ts` on the data's view (`soundTriggers` of src/data/index, DV15): waits on BATCH 1 LANDED. The
+  data's view was made from a1c7eca and lacks the changes of SOUND 2, 3 and 4; the rows are mailed to the data.
+- The two tests of the 81 cues (`unsent('app', sent)`, `unsent('scene', sent)`) are G's and F's to lay.
+- The browser: UNKNOWN. Nothing played; no engine that plays.
+
+### 4. QUESTIONS
+
+None new. Open with the manager: S020 and S021 both start at the Dawn Archon's ring (pick: count as listed; S021
+alone sounds when the engine plays).
+
 ## SOUND 3 (what ends each of the 83 loops), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, main d3960359 (T21) merged in at 5b4d97f (a merge, no rebase, no conflict). Files of mine
