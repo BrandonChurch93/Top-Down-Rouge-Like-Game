@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:52 AM MT)
+## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:48 AM MT)
 
 Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code before the
 merge (8b14bd59, ba22a960, 59e3f7b0, 38651a5b, 55648452), the merge of main 7fcf9876 (T29) 6dd91211, one
@@ -184,7 +184,7 @@ ffde7cf90a65; scene25-ring-spot-phoneUpright-seed3-behind.png 976123170aa2; scen
 26e0eed01088.
 
 The lead's question of 7:36 AM (BUILD-24: does a strike of LA1.1 come with nothing drawn before it), my
-half, answered by mail at 7:49 AM. MEASURED on main itself: a worktree at 7fcf9876 (/tmp/main-wt, sparse as
+half, answered by mail at about 7:47 AM (the mail's own head says 7:49: I typed it ahead of the clock). MEASURED on main itself: a worktree at 7fcf9876 (/tmp/main-wt, sparse as
 my clone), `npm run build` exit 0, dist/ served, `?mode=probe&scene=game&window=wide`, LA1.1, seed 20261202,
 by a script of mine under that worktree's out/work (not committed; it reads `window.showcase`):
 
