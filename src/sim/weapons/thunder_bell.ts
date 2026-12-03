@@ -6,8 +6,8 @@
 // later, to the nearest foe the bolt has not struck within the chain's range, for the chain's share of the
 // bolt's damage; with nowhere to go the jump returns to the bolt's target (LR78). Area scales the strike
 // circle only; Quiver adds bolts at quiver_extra_hit_share; a crit rolls for each bolt on each foe.
-import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas } from './frame';
+import type { Json, JsonObject, Tick } from '../contract/index';
+import { addShock, aimable, animScale, byNearThenOld, cycle, foes, hit, inCircle, nearest, nearestFirst, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, send, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -22,17 +22,6 @@ interface Bolt extends JsonObject {
   share: number; extra: boolean; peal: number;
   /** The tick its chain jumps; -1 when it has no chain or the jump is done. */
   jumpAt: Tick;
-}
-
-/**
- * A return of LR78 (BALANCE-weapons.md l.103): it rolls nothing, adds no status and takes no bonus, so it
- * does not go through the frame's `hit`.
- * STAND-IN (the frame exports no plain send of a made amount): the amount goes to enemies.damage here and
- * is counted to the weapon as the frame counts a hit.
- */
-function sendReturn(f: Fire, e: Enemy, amount: number): void {
-  const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit: false });
-  f.state.stats.damageByWeapon[f.id] = (f.state.stats.damageByWeapon[f.id] ?? 0) + result.dealt;
 }
 
 /** Land the bolts of one peal: one on each of the nearest in turn; spare bolts on the nearest again. */
@@ -76,7 +65,7 @@ function jump(f: Fire, b: Bolt): void {
     return;
   }
   // Nowhere to go: the one unused jump returns to the bolt's target, if it still stands and the bolt hit it.
-  if (alive && b.first >= 0) sendReturn(f, target, b.first * num('w_bell_lone_return_total_share'));
+  if (alive && b.first >= 0) send(f, target, b.first * num('w_bell_lone_return_total_share'));
 }
 
 function tick(f: Fire): void {
@@ -97,6 +86,7 @@ function tick(f: Fire): void {
   const shocks = rowFlag(f, 'shock');
   for (const b of bolts) {
     if (f.now < b.until) {
+      strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
       // Its target first, then the others in its circle, the nearer to its centre first.
       const met = foes(f.state)
         .filter((e) => !b.taken.includes(e.id) && inCircle(e, b.x, b.y, radius))

@@ -6,6 +6,7 @@ import {
   levels, quarterBonusMarksS, settingFlag, settingNumber, settingWord, settings, views,
   proseNumber, proseNumbers, kitCard, kitCards, kitCardDurationS, kitCardNumber, enemyCards, enemyCardMeasures, enemyCardNumber,
   relics, relic, planTable, planTableNames,
+  tacticalItemChances, tacticalCarrierShares, touchStickRadiusPt, bossChestOddsFromLevel, attackSpeed, attackSpeedLS,
   landRuleDamageShare, pricePerRankWeights, warChestOdds, splitterChildren, summonerRaiseCount, testUpgradeSet, weaponKindBudget,
 } from '../../src/data/index';
 import type { CardWeightWord, SettingName, ProseValueName, KitCardCode, RelicId, PlanTableName } from '../../src/data/index';
@@ -36,7 +37,7 @@ describe('settingFlag over every setting of the unit flag', () => {
     for (const n of flags) if (settings[n].kind === 'word') expect(settingWord(n)).toBe(settings[n].value);
   });
   it('still throws for a word that is no switch, and for a number', () => {
-    const word = names.find((n) => settings[n].kind === 'word' && settings[n].unit !== 'flag')!;
+    const word = names.find((n) => settings[n].kind === 'word' && settings[n].unit !== 'flag' && settings[n].value !== on && settings[n].value !== off)!;
     const num = names.find((n) => settings[n].kind === 'number')!;
     expect(() => settingFlag(word)).toThrow();
     expect(() => settingFlag(num)).toThrow();
@@ -170,6 +171,47 @@ describe('the readers of more settings the plan keeps as text', () => {
       expect(settings[k].kind).toBe('text');
       expect(Object.keys(weaponKindBudget(k)).sort()).toEqual([...views.weaponKindBudgets.header].sort());
       expect(Object.values(weaponKindBudget(k)).every((n) => typeof n === 'number' && n > 0)).toBe(true);
+    }
+  });
+});
+
+describe('the readers of the third group of views', () => {
+  it('give the tactical roll of a prop as shares that add up to the whole, the last being no item, and the carriers\' shares', () => {
+    const roll = tacticalItemChances();
+    expect(roll.length).toBe(views.dropChances.items.length + 1);
+    expect(roll.reduce((a, r) => a + r.share, 0)).toBeCloseTo(views.dropChances.items[0]!.share * (views.dropChances.items.reduce((a, i) => a + i.percent, views.dropChances.none.percent) / views.dropChances.items[0]!.percent));
+    expect(roll[roll.length - 1]!.pickup).toBeNull();
+    expect(roll.slice(0, -1).every((r) => r.pickup !== null && r.pickup.includes(r.word))).toBe(true);
+    expect(tacticalCarrierShares().map((c) => c.share)).toEqual(views.dropChances.items.map((i) => i.carrierFraction[0]! / i.carrierFraction[1]!));
+    expect((settings as Record<string, unknown>)[views.dropChances.name]).toBeUndefined();
+    expect(views.dropChances.readFromProse).toBe(true);
+  });
+  it('give the radius of the touch stick for every word the plan names, the word of the setting among them', () => {
+    const t = views.touchStickSize;
+    expect(t.order).toContain(settingWord('touch_stick_size'));
+    for (const w of t.order) expect(touchStickRadiusPt(w)).toBe(t.sizes[w].radius_pt);
+    const first = t.sizes[t.order[0]!];
+    for (const w of t.order) if (t.sizes[w].times !== undefined) expect(t.sizes[w].radius_mm).toBeCloseTo(first.radius_mm * t.sizes[w].times!);
+    expect(() => touchStickRadiusPt('a word the plan does not name' as never)).toThrow();
+  });
+  it('give the level from which the boss chest\'s better odds hold, a level of the data', () => {
+    const level = bossChestOddsFromLevel();
+    expect(settings[views.bossChestOddsFromLevel.ofSetting]).toBeDefined();
+    expect(levels[0]!.levels.some((l) => l.level === level)).toBe(true);
+  });
+  it('give the speed of every attack and speed class; a row of several speeds needs the word of one', () => {
+    for (const name of views.attackSpeeds.order) {
+      const a = attackSpeed(name);
+      expect(a.name).toBe(name);
+      if (a.labels) {
+        expect(() => attackSpeedLS(name)).toThrow();
+        a.labels.forEach((w, i) => expect(attackSpeedLS(name, w)).toBe(a.speeds_L_s[i]));
+      } else {
+        expect(attackSpeedLS(name)).toBe(a.speeds_L_s[0]);
+        expect(() => attackSpeedLS(name, 'a word')).toThrow();
+        if (a.inBrackets?.unit === 'L/s') expect(attackSpeedLS(name)).toBe(a.inBrackets.value);
+      }
+      expect(a.tell_s).toBeGreaterThanOrEqual(0);
     }
   });
 });

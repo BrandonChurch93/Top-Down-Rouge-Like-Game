@@ -1,4 +1,378 @@
 {
+  "armourSetPrices": {
+    "by": 100,
+    "from": 600,
+    "lastCount": 3,
+    "lastPrice": 1500,
+    "order": [
+      "armour_borderland_keep",
+      "armour_blackwood_weald",
+      "armour_blighted_mire",
+      "armour_scorched_wastes",
+      "armour_frostpeak_pass",
+      "armour_ashen_citadel",
+      "armour_fae_court",
+      "armour_winged_lancer",
+      "armour_tourney_champion",
+      "armour_lion_knight",
+      "armour_raven_knight",
+      "armour_old_legion"
+    ],
+    "prices": [
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1300,
+      1400,
+      1500,
+      1500,
+      1500
+    ],
+    "raw": "600 to 1,500 by 100, last three 1,500",
+    "sets": {
+      "armour_ashen_citadel": 1400,
+      "armour_blackwood_weald": 900,
+      "armour_blighted_mire": 1000,
+      "armour_borderland_keep": 600,
+      "armour_fae_court": 1500,
+      "armour_frostpeak_pass": 1200,
+      "armour_lion_knight": 1300,
+      "armour_old_legion": 800,
+      "armour_raven_knight": 1500,
+      "armour_scorched_wastes": 1100,
+      "armour_tourney_champion": 700,
+      "armour_winged_lancer": 1500
+    },
+    "setting": "price_armour_sets",
+    "to": 1500
+  },
+  "attackSpeeds": {
+    "classes": {
+      "Breaker Charge": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Breaker Charge (`1.6 L` lane)",
+          "Computer 16:9 (5.94 L)": "1.84 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.70",
+          "Sideways phone (5.26 L)": "1.76 s (tell PASS)",
+          "Speed (L/s)": "8.00",
+          "Tell (s)": "1.10",
+          "Upright phone (6.11 L)": "1.86 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.97 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`1.6 L` lane",
+          "unit": "L",
+          "value": 1.6,
+          "word": "lane"
+        },
+        "name": "Breaker Charge",
+        "needFromRest_s": 0.7,
+        "row": "Breaker Charge (`1.6 L` lane)",
+        "speeds_L_s": [
+          8
+        ],
+        "tell_s": 1.1
+      },
+      "Crow Sweep": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Crow Sweep (`1.4 L` lane)",
+          "Computer 16:9 (5.94 L)": "2.35 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.67",
+          "Sideways phone (5.26 L)": "2.26 s (tell PASS)",
+          "Speed (L/s)": "6.96",
+          "Tell (s)": "1.50",
+          "Upright phone (6.11 L)": "2.38 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "2.50 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`1.4 L` lane",
+          "unit": "L",
+          "value": 1.4,
+          "word": "lane"
+        },
+        "name": "Crow Sweep",
+        "needFromRest_s": 0.67,
+        "row": "Crow Sweep (`1.4 L` lane)",
+        "speeds_L_s": [
+          6.96
+        ],
+        "tell_s": 1.5
+      },
+      "Event Stampede": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Event Stampede (`2.0 L` lane)",
+          "Computer 16:9 (5.94 L)": "2.85 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.75",
+          "Sideways phone (5.26 L)": "2.69 s (tell PASS)",
+          "Speed (L/s)": "4.40",
+          "Tell (s)": "1.50",
+          "Upright phone (6.11 L)": "2.89 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "3.08 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`2.0 L` lane",
+          "unit": "L",
+          "value": 2,
+          "word": "lane"
+        },
+        "name": "Event Stampede",
+        "needFromRest_s": 0.75,
+        "row": "Event Stampede (`2.0 L` lane)",
+        "speeds_L_s": [
+          4.4
+        ],
+        "tell_s": 1.5
+      },
+      "Gait": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Gait: Slow / Walk / Run / Sprint",
+          "Computer 16:9 (5.94 L)": "3.30 / 2.48 / 1.86 / 1.35 s",
+          "Cue rule (`LR83`)": "Ordinary walk-in",
+          "Need from rest (s)": "n/a",
+          "Sideways phone (5.26 L)": "2.92 / 2.19 / 1.64 / 1.19 s",
+          "Speed (L/s)": "1.8 / 2.4 / 3.2 / 4.4",
+          "Tell (s)": "0.00",
+          "Upright phone (6.11 L)": "3.40 / 2.55 / 1.91 / 1.39 s",
+          "iPad 4:3 (6.94 L)": "3.85 / 2.89 / 2.17 / 1.58 s"
+        },
+        "labels": [
+          "Slow",
+          "Walk",
+          "Run",
+          "Sprint"
+        ],
+        "name": "Gait",
+        "needFromRest_s": null,
+        "row": "Gait: Slow / Walk / Run / Sprint",
+        "speeds_L_s": [
+          1.8,
+          2.4,
+          3.2,
+          4.4
+        ],
+        "tell_s": 0
+      },
+      "Giant Ram": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Giant Ram (`4.8 L` cap, on-screen)",
+          "Computer 16:9 (5.94 L)": "1.70 s (tell PASS)",
+          "Cue rule (`LR83`)": "On-screen start only",
+          "Need from rest (s)": "0.73",
+          "Sideways phone (5.26 L)": "1.70 s (tell PASS)",
+          "Speed (L/s)": "6.86",
+          "Tell (s)": "1.00",
+          "Upright phone (6.11 L)": "1.70 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.70 s (tell PASS)"
+        },
+        "inBrackets": {
+          "note": "on-screen",
+          "raw": "`4.8 L` cap, on-screen",
+          "unit": "L",
+          "value": 4.8,
+          "word": "cap"
+        },
+        "name": "Giant Ram",
+        "needFromRest_s": 0.73,
+        "row": "Giant Ram (`4.8 L` cap, on-screen)",
+        "speeds_L_s": [
+          6.86
+        ],
+        "tell_s": 1
+      },
+      "Lord Vane Last Gate": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Lord Vane Last Gate (`5.0 L` cap)",
+          "Computer 16:9 (5.94 L)": "1.95 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.68",
+          "Sideways phone (5.26 L)": "1.95 s (tell PASS)",
+          "Speed (L/s)": "10.00",
+          "Tell (s)": "1.45",
+          "Upright phone (6.11 L)": "1.95 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.95 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`5.0 L` cap",
+          "unit": "L",
+          "value": 5,
+          "word": "cap"
+        },
+        "name": "Lord Vane Last Gate",
+        "needFromRest_s": 0.68,
+        "row": "Lord Vane Last Gate (`5.0 L` cap)",
+        "speeds_L_s": [
+          10
+        ],
+        "tell_s": 1.45
+      },
+      "Marksman Bolt Wall": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Marksman Bolt Wall (`30 L/s` bolt)",
+          "Computer 16:9 (5.94 L)": "1.40 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.53",
+          "Sideways phone (5.26 L)": "1.38 s (tell PASS)",
+          "Speed (L/s)": "30.00",
+          "Tell (s)": "1.20",
+          "Upright phone (6.11 L)": "1.40 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.43 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`30 L/s` bolt",
+          "unit": "L/s",
+          "value": 30,
+          "word": "bolt"
+        },
+        "name": "Marksman Bolt Wall",
+        "needFromRest_s": 0.53,
+        "row": "Marksman Bolt Wall (`30 L/s` bolt)",
+        "speeds_L_s": [
+          30
+        ],
+        "tell_s": 1.2
+      },
+      "Marksman Fan Volley": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Marksman Fan Volley (`40 L/s` bolt)",
+          "Computer 16:9 (5.94 L)": "1.05 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.53",
+          "Sideways phone (5.26 L)": "1.03 s (tell PASS)",
+          "Speed (L/s)": "40.00",
+          "Tell (s)": "0.90",
+          "Upright phone (6.11 L)": "1.05 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.07 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`40 L/s` bolt",
+          "unit": "L/s",
+          "value": 40,
+          "word": "bolt"
+        },
+        "name": "Marksman Fan Volley",
+        "needFromRest_s": 0.53,
+        "row": "Marksman Fan Volley (`40 L/s` bolt)",
+        "speeds_L_s": [
+          40
+        ],
+        "tell_s": 0.9
+      },
+      "Regular Ram": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Regular Ram (`3.2 L` cap, on-screen)",
+          "Computer 16:9 (5.94 L)": "1.45 s (tell PASS)",
+          "Cue rule (`LR83`)": "On-screen start only",
+          "Need from rest (s)": "0.59",
+          "Sideways phone (5.26 L)": "1.45 s (tell PASS)",
+          "Speed (L/s)": "5.82",
+          "Tell (s)": "0.90",
+          "Upright phone (6.11 L)": "1.45 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.45 s (tell PASS)"
+        },
+        "inBrackets": {
+          "note": "on-screen",
+          "raw": "`3.2 L` cap, on-screen",
+          "unit": "L",
+          "value": 3.2,
+          "word": "cap"
+        },
+        "name": "Regular Ram",
+        "needFromRest_s": 0.59,
+        "row": "Regular Ram (`3.2 L` cap, on-screen)",
+        "speeds_L_s": [
+          5.82
+        ],
+        "tell_s": 0.9
+      },
+      "Skirmisher Single Bolt": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Skirmisher Single Bolt (`5.0 L` cap)",
+          "Computer 16:9 (5.94 L)": "1.40 s (tell PASS)",
+          "Cue rule (`LR83`)": "On-screen start only",
+          "Need from rest (s)": "0.52",
+          "Sideways phone (5.26 L)": "1.40 s (tell PASS)",
+          "Speed (L/s)": "7.69",
+          "Tell (s)": "0.75",
+          "Upright phone (6.11 L)": "1.40 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.40 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`5.0 L` cap",
+          "unit": "L",
+          "value": 5,
+          "word": "cap"
+        },
+        "name": "Skirmisher Single Bolt",
+        "needFromRest_s": 0.52,
+        "row": "Skirmisher Single Bolt (`5.0 L` cap)",
+        "speeds_L_s": [
+          7.69
+        ],
+        "tell_s": 0.75
+      },
+      "Skylord Swoop": {
+        "cells": {
+          "Attack / speed class (max travel cap)": "Skylord Swoop (`1.8 L` lane)",
+          "Computer 16:9 (5.94 L)": "1.79 s (tell PASS)",
+          "Cue rule (`LR83`)": "Always-on chevron",
+          "Need from rest (s)": "0.72",
+          "Sideways phone (5.26 L)": "1.73 s (tell PASS)",
+          "Speed (L/s)": "10.00",
+          "Tell (s)": "1.20",
+          "Upright phone (6.11 L)": "1.81 s (tell PASS)",
+          "iPad 4:3 (6.94 L)": "1.89 s (tell PASS)"
+        },
+        "inBrackets": {
+          "raw": "`1.8 L` lane",
+          "unit": "L",
+          "value": 1.8,
+          "word": "lane"
+        },
+        "name": "Skylord Swoop",
+        "needFromRest_s": 0.72,
+        "row": "Skylord Swoop (`1.8 L` lane)",
+        "speeds_L_s": [
+          10
+        ],
+        "tell_s": 1.2
+      }
+    },
+    "header": [
+      "Attack / speed class (max travel cap)",
+      "Speed (L/s)",
+      "Tell (s)",
+      "Need from rest (s)",
+      "Computer 16:9 (5.94 L)",
+      "iPad 4:3 (6.94 L)",
+      "Upright phone (6.11 L)",
+      "Sideways phone (5.26 L)",
+      "Cue rule (`LR83`)"
+    ],
+    "order": [
+      "Gait",
+      "Regular Ram",
+      "Giant Ram",
+      "Event Stampede",
+      "Crow Sweep",
+      "Skirmisher Single Bolt",
+      "Breaker Charge",
+      "Skylord Swoop",
+      "Lord Vane Last Gate",
+      "Marksman Fan Volley",
+      "Marksman Bolt Wall"
+    ]
+  },
+  "bossChestOddsFromLevel": {
+    "level": 5,
+    "ofSetting": "boss_chest_odds_from_level5"
+  },
   "bossTimes": {
     "rows": [
       {
@@ -69,6 +443,51 @@
       "recipe relic": 2
     }
   },
+  "dropChances": {
+    "items": [
+      {
+        "carrierFraction": [
+          1,
+          3
+        ],
+        "carrierShare": 0.3333333333333333,
+        "percent": 8,
+        "pickup": "Rallying Horn",
+        "share": 0.08,
+        "word": "Horn"
+      },
+      {
+        "carrierFraction": [
+          1,
+          3
+        ],
+        "carrierShare": 0.3333333333333333,
+        "percent": 6,
+        "pickup": "Powder Keg",
+        "share": 0.06,
+        "word": "Keg"
+      },
+      {
+        "carrierFraction": [
+          1,
+          3
+        ],
+        "carrierShare": 0.3333333333333333,
+        "percent": 4,
+        "pickup": "Stillwater Phial",
+        "share": 0.04,
+        "word": "Phial"
+      }
+    ],
+    "name": "drop_chances",
+    "none": {
+      "percent": 82,
+      "share": 0.82,
+      "words": "no tactical"
+    },
+    "raw": "one categorical tactical roll: Horn 8%, Keg 6%, Phial 4%, no tactical 82%.",
+    "readFromProse": true
+  },
   "eliteTimes": {
     "rows": [
       {
@@ -122,6 +541,134 @@
       }
     ],
     "setting": "elite_times_s"
+  },
+  "enemyAttacks": {
+    "cards": {
+      "Crossing Pair, elite Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Crossing Pair, elite Pack Flanker",
+        "numbers": {
+          "cooldown_s": 2.6,
+          "cuts": 2,
+          "laneWidth_L": 0.52,
+          "rangeFrom_L": 0.7,
+          "range_L": 1.6,
+          "reach_L": 1.5,
+          "recovery_s": 0.45,
+          "strike_s": 0.26,
+          "tell_s": 0.85
+        },
+        "strikeClass": "Hit"
+      },
+      "Cut-in, Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Cut-in, Pack Flanker",
+        "numbers": {
+          "cooldown_s": 2.6,
+          "cuts": 1,
+          "laneWidth_L": 0.52,
+          "rangeFrom_L": 0.7,
+          "range_L": 1.6,
+          "reach_L": 1.5,
+          "recovery_s": 0.45,
+          "strike_s": 0.26,
+          "tell_s": 0.72
+        },
+        "strikeClass": "Hit"
+      },
+      "Heavy Cleave, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Heavy Cleave, Ironclad Captain",
+        "numbers": {
+          "GuardArc_deg": 100,
+          "cone_deg": 110,
+          "cooldown_s": 3.4,
+          "cuts": 1,
+          "range_L": 2.3,
+          "reach_L": 2.5,
+          "recovery_s": 0.78,
+          "strike_s": 0.16,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Hook, Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Hook, Swarmer",
+        "numbers": {
+          "cone_deg": 55,
+          "cooldown_s": 2.1,
+          "cuts": 1,
+          "range_L": 0.85,
+          "reach_L": 0.75,
+          "recovery_s": 0.32,
+          "strike_s": 0.1,
+          "tell_s": 0.7
+        },
+        "strikeClass": "Graze"
+      },
+      "Raking Pair, elite Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Raking Pair, elite Swarmer",
+        "numbers": {
+          "cone_deg": 55,
+          "cooldown_s": 2.1,
+          "cuts": 2,
+          "range_L": 0.85,
+          "reach_L": 0.75,
+          "recovery_s": 0.32,
+          "secondFanTurn_deg": 35,
+          "strike_s": 0.1,
+          "tell_s": 0.76
+        },
+        "strikeClass": "Graze"
+      },
+      "Shield-Wall Rally, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Shield-Wall Rally, Ironclad Captain",
+        "numbers": {
+          "CaptainRallyDuration_s": 4,
+          "GuardArc_deg": 100,
+          "cooldown_s": 6,
+          "cuts": 1,
+          "range_L": 3,
+          "reach_L": 3,
+          "recovery_s": 0.45,
+          "strike_s": 0.2,
+          "tell_s": 0.9
+        },
+        "strikeClass": null
+      }
+    },
+    "classes": [
+      "Crushing",
+      "Graze",
+      "Heavy",
+      "Hit"
+    ],
+    "names": [
+      "CaptainRallyDuration_s",
+      "GuardArc_deg",
+      "cone_deg",
+      "cooldown_s",
+      "cuts",
+      "laneWidth_L",
+      "rangeFrom_L",
+      "range_L",
+      "reach_L",
+      "recovery_s",
+      "secondFanTurn_deg",
+      "strike_s",
+      "tell_s"
+    ],
+    "order": [
+      "Hook, Swarmer",
+      "Raking Pair, elite Swarmer",
+      "Cut-in, Pack Flanker",
+      "Crossing Pair, elite Pack Flanker",
+      "Shield-Wall Rally, Ironclad Captain",
+      "Heavy Cleave, Ironclad Captain"
+    ]
   },
   "frameStallPause": {
     "raw": "0.50 s",
@@ -231,6 +778,24 @@
         4
       ]
     },
+    "bell_chain_jump_gap_s": {
+      "raw": "0.08 s for the Bell chain and Stormward bolts",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.08
+    },
+    "boss_entry_keys": {
+      "raw": "so a boss's four keys take",
+      "readFromProse": true,
+      "unit": "",
+      "value": 4
+    },
+    "boss_entry_s": {
+      "raw": "keys take 1.0 s and a giant's",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 1
+    },
     "boss_warning_field_clears_at_s": {
       "raw": "At 1.0 s: the field clears",
       "readFromProse": true,
@@ -279,11 +844,53 @@
       "unit": "L",
       "value": 0.85
     },
+    "giant_entry_keys": {
+      "raw": "s and a giant's three take",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "giant_entry_s": {
+      "raw": "and a giant's three take 0.75 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.75
+    },
     "lesson_beat_s": {
       "raw": "The 18 s `lesson_beat_s` reserves",
       "readFromProse": true,
       "unit": "s",
       "value": 18
+    },
+    "pickup_pull_ramp_after_s": {
+      "raw": "L/s` after `0.25 s` of flight",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.25
+    },
+    "pickup_pull_ramp_speed_L_s": {
+      "raw": "accelerating to `16.0 L/s` after",
+      "readFromProse": true,
+      "unit": "L/s",
+      "value": 16
+    },
+    "pickup_pull_ramps_to_L_s": {
+      "raw": "(ramps to 16.0 L/s)",
+      "readFromProse": true,
+      "unit": "L/s",
+      "value": 16
+    },
+    "rune_stone_jump_gap_s": {
+      "raw": "a Rune Stone uses 0.08 s too",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.08
+    },
+    "skip_credit_least_xp": {
+      "raw": "rounded down in the smallest XP unit and never less than 1 (LR",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",
@@ -311,6 +918,18 @@
       "readFromProse": true,
       "unit": "L",
       "value": 0.6
+    },
+    "window_rest_ms": {
+      "raw": "When the size has rested for 200 ms",
+      "readFromProse": true,
+      "unit": "ms",
+      "value": 200
+    },
+    "window_side_change_pct": {
+      "raw": "either side of the window changed by more than 15% since the last layout",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 15
     }
   },
   "quarterBonusMarks": {
@@ -365,6 +984,38 @@
       }
     ],
     "setting": "test_upgrade_set"
+  },
+  "touchStickSize": {
+    "ofSetting": "touch_stick_size",
+    "on": "iPhone 15/16",
+    "order": [
+      "medium",
+      "small",
+      "large"
+    ],
+    "readFromProse": true,
+    "sizes": {
+      "large": {
+        "radius_mm": 14.4,
+        "radius_pt": 86.9,
+        "radius_px": 260.8,
+        "times": 1.2
+      },
+      "medium": {
+        "diameter_mm": 24,
+        "diameter_pt": 144.9,
+        "diameter_px": 434.6,
+        "radius_mm": 12,
+        "radius_pt": 72.4,
+        "radius_px": 217.3
+      },
+      "small": {
+        "radius_mm": 9.6,
+        "radius_pt": 58,
+        "radius_px": 173.9,
+        "times": 0.8
+      }
+    }
   },
   "warChestOdds": {
     "odds": [

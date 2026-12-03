@@ -4,8 +4,9 @@
 // w_fireball_child_offset_L from it in a plus turned to the facing. Quiver: before evolving one more ball
 // at the next densest spot for each extra, after evolving one more child blast on a diagonal, at
 // quiver_extra_hit_share. Flight speed shortens the lob; Area scales the blast and the child offset.
+import { cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
-import { TURN, addBurn, animScale, cycle, densestSpot, facingAngle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, rowHas } from './frame';
+import { addBurn, animScale, cycle, densestSpot, facingAngle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, rowHas, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -24,7 +25,7 @@ export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, chi
   const out: Blast[] = [{ x: spot.x, y: spot.y, from: landsAt, to, share, taken: [] }];
   for (let i = 0; i < children; i++) {
     const a = facingAngle(f.state) + firstTurn + (i * TURN) / children;
-    out.push({ x: spot.x + Math.cos(a) * offset, y: spot.y + Math.sin(a) * offset, from: landsAt, to, share, taken: [] });
+    out.push({ x: spot.x + cos(a) * offset, y: spot.y + sin(a) * offset, from: landsAt, to, share, taken: [] });
   }
   return out;
 }
@@ -33,6 +34,7 @@ export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, chi
 export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, pushL: number, burn: boolean): Blast[] {
   for (const b of blasts) {
     if (f.now < b.from) continue;
+    strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
     for (const e of foes(f.state)) {
       if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;
       b.taken.push(e.id);

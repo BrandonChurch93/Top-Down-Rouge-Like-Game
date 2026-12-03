@@ -15,6 +15,7 @@ const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * S_PER_
 const NUM = '\\d+(?:\\.\\d+)?';
 /** Numbers the plan writes as words. */
 const NUMBER_WORDS = { half: 1 / 2, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const ITEM = `[A-Za-z][A-Za-z ]*? ${NUM}%`;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** "a, b (label); c, d (label)" : the lists of a cell and the label of each. */
@@ -171,6 +172,42 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     prov.pricePerRank = { ...s.at, how: 'the setting\'s text: the weights of the ranks in order, after the word weights' };
   }
   {
+    // "<a> to <b> by <c>, last <word> <b>": a ladder of prices, and how many sets stand on its last rung. The
+    // row's note says how many sets there are; the catalogue binds each set to its rung. The prices of the cell,
+    // in order of size, must be the prices of the catalogue's sets, in order of size.
+    const name = 'price_armour_sets', s = setting(name);
+    const MONEY = '\\d{1,3}(?:,\\d{3})*', money = (t) => Number(t.replace(/,/g, ''));
+    const m = new RegExp(`^(${MONEY}) to (${MONEY}) by (${MONEY}), last (${Object.keys(NUMBER_WORDS).join('|')}) (${MONEY})$`).exec(s.raw);
+    if (!m) throw new ViewError(`${s.where}: the text is not "<a> to <b> by <c>, last <word> <price>"`);
+    const from = money(m[1]), to = money(m[2]), by = money(m[3]), lastCount = NUMBER_WORDS[m[4]], lastPrice = money(m[5]);
+    if (!(by > 0) || to < from || (to - from) % by !== 0 || lastPrice !== to || !Number.isInteger(lastCount)) throw new ViewError(`${s.where}: the ladder does not end on the price of its last sets`);
+    const rungs = [];
+    for (let x = from; x <= to; x += by) rungs.push(x);
+    const prices = [...rungs.slice(0, -1), ...new Array(lastCount).fill(lastPrice)];
+    const note = /\| (\d+) gold sets\. \|$/.exec(byPath.get(s.at.file).lines[s.at.line - 1].trim());
+    if (!note) throw new ViewError(`${s.where}: the row's note does not say "<n> gold sets."`);
+    if (Number(note[1]) !== prices.length) throw new ViewError(`${s.where}: the cell gives ${prices.length} prices and the note says ${note[1]} gold sets`);
+    const head = `${name.replace(/^price_/, '').replace(/_sets$/, '')}_`;
+    let table = null, tableFile = null;
+    for (const [file, md] of byPath) for (const t of md.tables) {
+      if (!t.rows.length || !t.rows.every((r) => r.cells[0].startsWith(head))) continue;
+      if (table) throw new ViewError(`view: two tables hold the sets ${head}<name> (${tableFile}:${table.line}, ${file}:${t.line})`);
+      table = t; tableFile = file;
+    }
+    const col = table ? table.header.findIndex((h) => /^Price\b/.test(h)) : -1;
+    if (col < 0) throw new ViewError(`view: no table of the plan holds the sets ${head}<name> with a column of prices`);
+    const sets = {}, order = [], lines = {};
+    for (const r of table.rows) {
+      const c = r.cells[col];
+      if (!new RegExp(`^${MONEY}$`).test(c) || !(money(c) > 0)) continue; // owned from the start, or opened by a deed: no price in gold
+      sets[r.cells[0]] = money(c); order.push(r.cells[0]); lines[r.cells[0]] = r.line;
+    }
+    const bySize = (list) => [...list].sort((x, y) => x - y);
+    if (!same(bySize(prices), bySize(order.map((id) => sets[id])))) throw new ViewError(`${s.where}: the prices of the cell (${bySize(prices).join(', ')}) are not the prices of the sets of ${tableFile}:${table.line} (${bySize(order.map((id) => sets[id])).join(', ')})`);
+    values.armourSetPrices = { setting: name, raw: s.raw, from, to, by, lastCount, lastPrice, prices: bySize(prices), order, sets };
+    prov.armourSetPrices = { ...s.at, how: 'the setting\'s text: the rungs of the ladder, with the named count of sets on its last; the same prices, in order of size, as the priced sets of the catalogue\'s table, which binds each set to its rung', catalogue: { file: tableFile, line: table.line, rows: lines } };
+  }
+  {
     // "<n> items <p>%, <n> items <p>%"
     const name = 'war_chest_odds', s = setting(name);
     const odds = s.raw.split(', ').map((item) => {
@@ -233,36 +270,160 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
 
   // 5 and after: values that stand only in the prose. A row of the where file names the value, its plan file and
   // the plan's own words around it, with <n> where a number stands, <w> where a number is written as a word and
-  // <list> where numbers stand apart by commas. The words must stand once in the file. The unit is the one
+  // <list> where numbers stand apart by commas (<_> stands for one word that is not read). The words must stand once in the file. The unit is the one
   // the words give right after the first number (s or L), or none.
   const rows = parseTsv(where.text);
-  if (rows.header.join('\t') !== 'view\tplan_file\tpattern') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern`);
-  const prose = {}, proseProv = {};
+  if (rows.header.join('\t') !== 'view\tplan_file\tpattern\tagrees_with') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern, agrees_with`);
+  const prose = {}, proseProv = {}, agrees = [], tablesAt = {};
+  const PLACE = /<n>|<w>|<list>|<items%>/g;
   for (const r of rows.rows) {
-    const [view, planFile, pattern] = r.cells;
+    const [view, planFile, pattern, agreesWith] = r.cells;
     const at = `${where.path} line ${r.line}`;
     if (!view || !planFile || !pattern) throw new ViewError(`${at}: three columns are needed`);
-    if (/\d/.test(pattern.replace(/<n>|<w>|<list>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
+    if (/\d/.test(pattern.replace(PLACE, '').replace(/<_>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
     if (!md) throw new ViewError(`${at}: the plan file ${file} is not read`);
-    const kinds = [...pattern.matchAll(/<n>|<w>|<list>/g)].map((m) => m[0]);
-    if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w> or <list>)`);
+    if (view.startsWith('table:')) {
+      // A table of the plan, by the words of its header's first cell: one table of the file must have them.
+      const found = md.tables.filter((t) => t.header[0] === pattern);
+      if (found.length !== 1) throw new ViewError(`${at}: ${found.length} tables of ${file} open their header with "${pattern}"; one is needed`);
+      tablesAt[view.slice('table:'.length)] = { file, table: found[0] };
+      continue;
+    }
+    const kinds = [...pattern.matchAll(PLACE)].map((m) => m[0]);
+    if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w>, <list> or <items%>)`);
     const source = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`);
+      .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`)
+      .replace(/<items%>/g, `(${ITEM}(?:, ${ITEM})+)`)
+      .replace(/<_>/g, '[a-z]+');
     const re = new RegExp(source, 'g');
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ViewError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
     if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
-    const numbers = kinds.flatMap((k, i) => {
-      const t = hits[0].m[i + 1];
-      return k === '<n>' ? [Number(t)] : k === '<w>' ? [NUMBER_WORDS[t]] : t.split(', ').map(Number);
-    });
-    const unit = /<(?:n|list)> (s|L)\b/.exec(pattern)?.[1] ?? '';
+    const unit = /<(?:n|list)> ?(L\/s|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1] ?? '';
     const rec = { unit, raw: hits[0].m[0], readFromProse: true };
-    if (kinds.length === 1 && kinds[0] !== '<list>') rec.value = numbers[0]; else rec.values = numbers;
+    if (kinds.includes('<items%>')) {
+      if (kinds.length !== 1) throw new ViewError(`${at}: <items%> stands alone in its words`);
+      rec.items = hits[0].m[1].split(', ').map((item) => { const m = new RegExp(`^(.*) (${NUM})%$`).exec(item); return { words: m[1], percent: Number(m[2]) }; });
+    } else {
+      const numbers = kinds.flatMap((k, i) => {
+        const t = hits[0].m[i + 1];
+        return k === '<n>' ? [Number(t)] : k === '<w>' ? [NUMBER_WORDS[t]] : t.split(', ').map(Number);
+      });
+      if (kinds.length === 1 && kinds[0] !== '<list>') rec.value = numbers[0]; else rec.values = numbers;
+    }
     prose[view] = rec;
     proseProv[view] = { file, line: hits[0].line, how: `the plan's words "${pattern}" (${where.path} line ${r.line})` };
+    if (agreesWith) agrees.push({ view, agreesWith, at });
+  }
+  // A value the plan writes in two places: the row names the other; the two must be the same or the build fails.
+  for (const a of agrees) {
+    const x = prose[a.view], y = prose[a.agreesWith];
+    if (!y) throw new ViewError(`${a.at}: ${a.agreesWith} is no value of this file`);
+    if (JSON.stringify([x.value, x.values, x.unit]) !== JSON.stringify([y.value, y.values, y.unit])) throw new ViewError(`${a.at}: ${a.view} (${proseProv[a.view].file}:${proseProv[a.view].line}) and ${a.agreesWith} (${proseProv[a.agreesWith].file}:${proseProv[a.agreesWith].line}) differ in the plan`);
+    proseProv[a.view].agreesWith = a.agreesWith;
+  }
+
+  // The tactical items of a prop or a carrier (the plan's `drop_chances`, which is no setting): the roll of a
+  // standard prop is one sentence; the table of the pickups gives each item's share of the props again and its
+  // share of the marked carriers. A view row stands only where the two agree and the roll adds up to the whole.
+  {
+    const name = 'drop_chances_roll', roll = prose[name], rollAt = proseProv[name];
+    if (!roll?.items) throw new ViewError(`${where.path}: no row of items for ${name}`);
+    const md = byPath.get(rollAt.file);
+    const mark = /`([a-z_]+)`: (\d+)% of standard props and (\d+)\/(\d+) of tactical-marked eligible regulars/;
+    const fromTable = [];
+    for (const t of md.tables) for (const r of t.rows) for (const c of r.cells) { const m = mark.exec(c); if (m) fromTable.push({ pickup: r.cells[0], line: r.line, name: m[1], percent: Number(m[2]), fraction: [Number(m[3]), Number(m[4])] }); }
+    const names = new Set(fromTable.map((x) => x.name));
+    if (names.size !== 1 || Object.hasOwn(settings, [...names][0])) throw new ViewError(`${rollAt.file}: the rows of the pickups do not name one share in code marks that is no setting`);
+    const items = [], none = [], lines = {};
+    for (const it of roll.items) {
+      const rowsOf = fromTable.filter((x) => x.pickup.split(' ').includes(it.words));
+      if (!rowsOf.length) { none.push(it); continue; }
+      if (rowsOf.length !== 1 || rowsOf[0].percent !== it.percent) throw new ViewError(`${rollAt.file}:${rollAt.line}: "${it.words} ${it.percent}%" and the row of the pickups differ`);
+      const row = rowsOf[0];
+      items.push({ word: it.words, pickup: row.pickup, percent: it.percent, share: it.percent / PER_CENT, carrierFraction: row.fraction, carrierShare: row.fraction[0] / row.fraction[1] });
+      lines[it.words] = row.line;
+    }
+    if (items.length !== fromTable.length || none.length !== 1) throw new ViewError(`${rollAt.file}:${rollAt.line}: the roll and the rows of the pickups do not hold the same items, with one item more for no pickup`);
+    if (roll.items.reduce((a, x) => a + x.percent, 0) !== PER_CENT) throw new ViewError(`${rollAt.file}:${rollAt.line}: the roll does not add up to the whole`);
+    values.dropChances = { name: [...names][0], raw: roll.raw, readFromProse: true, items, none: { words: none[0].words, percent: none[0].percent, share: none[0].percent / PER_CENT } };
+    prov.dropChances = { file: rollAt.file, line: rollAt.line, how: `the sentence of the roll (${where.path}); each item again in its row of the table of the pickups, where its share of the marked carriers stands`, rows: lines };
+    delete prose[name]; delete proseProv[name];
+  }
+
+  // The radius of the touch stick for each word of touch_stick_size: one line of the feel file, read whole.
+  {
+    const name = 'touch_stick_size', s = settings[name], open = `- \`${name} = `;
+    if (!s || s.kind !== 'word') throw new ViewError(`view: the setting ${name} is not a word`);
+    const hits = [];
+    for (const [file, md] of byPath) md.lines.forEach((l, i) => { if (l.startsWith(open)) hits.push({ file, line: i + 1, text: l }); });
+    if (hits.length !== 1) throw new ViewError(`view: ${hits.length} lines open with "${open}"; one is needed`);
+    const h = hits[0], n = NUM;
+    const m = new RegExp('^- `' + name + ' = ([a-z]+)`: radius `(' + n + ') mm` \\(`(' + n + ') mm` diameter\\), equal to `(' + n + ') pt` \\(`(' + n + ') px`\\) radius and `(' + n + ') pt` \\(`(' + n + ') px`\\) diameter on ([^.]+)\\. (.*)$').exec(h.text);
+    if (!m) throw new ViewError(`${h.file}:${h.line}: the line is not "<word>: radius <mm> (<mm> diameter), equal to <pt> (<px>) radius and <pt> (<px>) diameter on <a device>. ..."`);
+    const sizes = { [m[1]]: { radius_mm: Number(m[2]), diameter_mm: Number(m[3]), radius_pt: Number(m[4]), radius_px: Number(m[5]), diameter_pt: Number(m[6]), diameter_px: Number(m[7]) } };
+    const order = [m[1]];
+    for (const part of m[9].replace(/\.$/, '').split('; ')) {
+      const q = new RegExp('^`([a-z]+)` \\(`(' + n + ')x`\\) = `(' + n + ') mm` radius \\(`(' + n + ') pt / (' + n + ') px`\\)$').exec(part);
+      if (!q || Object.hasOwn(sizes, q[1])) throw new ViewError(`${h.file}:${h.line}: "${part}" is not "<word> (<n>x) = <mm> radius (<pt> / <px>)"`);
+      sizes[q[1]] = { times: Number(q[2]), radius_mm: Number(q[3]), radius_pt: Number(q[4]), radius_px: Number(q[5]) };
+      order.push(q[1]);
+    }
+    if (m[1] !== s.value) throw new ViewError(`${h.file}:${h.line}: the line opens with ${m[1]}; the setting says ${s.value}`);
+    values.touchStickSize = { ofSetting: name, on: m[8], order, sizes, readFromProse: true };
+    prov.touchStickSize = { file: h.file, line: h.line, how: 'the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names' };
+  }
+
+  // The level from which boss_chest_odds_from_level<n> holds. It does not stand in the name alone: the one line
+  // of the plan that names the setting in code marks and says "From level <n> of a land" gives it, and the cell
+  // of the setting's own row says it again. Where the two differ the build stops.
+  {
+    const found = Object.keys(settings).filter((k) => /^boss_chest_odds_from_level\d+$/.test(k));
+    if (found.length !== 1) throw new ViewError(`view: ${found.length} settings are named boss_chest_odds_from_level<n>; one is needed`);
+    const name = found[0], p = settingsProv[name], hits = [];
+    for (const [file, md] of byPath) md.lines.forEach((l, i) => {
+      const m = l.includes(`\`${name}\``) ? /\bFrom level (\d+) of a land\b/.exec(l) : null;
+      if (m) hits.push({ file, line: i + 1, level: Number(m[1]) });
+    });
+    if (hits.length !== 1) throw new ViewError(`view: ${hits.length} lines of the plan name ${name} and say "From level <n> of a land"; one is needed`);
+    const row = byPath.get(p.file).lines[p.line - 1];
+    const cell = /from level (\d+)\b/.exec(row.replace(`\`${name}\``, ''));
+    if (!cell) throw new ViewError(`${p.file}:${p.line}: the row of ${name} does not say "from level <n>"`);
+    if (Number(cell[1]) !== hits[0].level) throw new ViewError(`${hits[0].file}:${hits[0].line} says from level ${hits[0].level} and the cell of ${p.file}:${p.line} says from level ${cell[1]}: the two lines of ${name} differ`);
+    values.bossChestOddsFromLevel = { ofSetting: name, level: hits[0].level };
+    prov.bossChestOddsFromLevel = { file: hits[0].file, line: hits[0].line, how: 'the words "From level <n> of a land" of the one line of the plan that names the setting in code marks; the cell of the setting\'s own row says the same level', agreesWith: { file: p.file, line: p.line } };
+  }
+
+  // The attacks and speed classes of the feel file's table (the enemies' shots among them): a row's name, the
+  // measure in its brackets, its speeds in L/s, its tell and the time needed from rest.
+  {
+    const at = tablesAt.attackSpeeds;
+    if (!at) throw new ViewError(`${where.path}: no row table:attackSpeeds`);
+    const t = at.table, h = t.header;
+    if (!/\(L\/s\)$/.test(h[1] ?? '') || !/\(s\)$/.test(h[2] ?? '') || !/\(s\)$/.test(h[3] ?? '')) throw new ViewError(`${at.file}:${t.line}: the header's second cell is not in L/s, or its third and fourth are not in s`);
+    const order = [], classes = {}, lines = {};
+    const nums = (c) => { const parts = c.split(' / '); return parts.every((x) => new RegExp(`^${NUM}$`).test(x)) ? parts.map(Number) : null; };
+    for (const r of t.rows) {
+      const where_ = `${at.file}:${r.line}`;
+      const m = /^([^:(]+?)(?:: ([^(]+?))?(?: \((.*)\))?$/.exec(r.cells[0]);
+      if (!m || Object.hasOwn(classes, m[1])) throw new ViewError(`${where_}: "${r.cells[0]}" is not "<name>[: <words>] [(<a measure>)]", or stands twice`);
+      const speeds = nums(r.cells[1]), tell = nums(r.cells[2]), need = r.cells[3] === 'n/a' ? null : nums(r.cells[3]);
+      if (!speeds || !tell || tell.length !== 1 || (need !== null && need.length !== 1)) throw new ViewError(`${where_}: the speeds, the tell or the time from rest are not numbers`);
+      const rec = { name: m[1], row: r.cells[0], speeds_L_s: speeds, tell_s: tell[0], needFromRest_s: need === null ? null : need[0], cells: Object.fromEntries(h.map((x, i) => [x, r.cells[i]])) };
+      if (m[2]) { rec.labels = m[2].split(' / '); if (rec.labels.length !== speeds.length) throw new ViewError(`${where_}: ${rec.labels.length} words and ${speeds.length} speeds`); }
+      else if (speeds.length !== 1) throw new ViewError(`${where_}: several speeds and no words for them`);
+      if (m[3]) {
+        const q = new RegExp('^`(' + NUM + ') (L/s|L)` ([a-z]+)(?:, (.*))?$').exec(m[3]);
+        if (!q) throw new ViewError(`${where_}: the brackets "${m[3]}" are not "<n> <unit> <word>"`);
+        rec.inBrackets = { raw: m[3], value: Number(q[1]), unit: q[2], word: q[3] };
+        if (q[4]) rec.inBrackets.note = q[4];
+      }
+      classes[m[1]] = rec; order.push(m[1]); lines[m[1]] = r.line;
+    }
+    values.attackSpeeds = { header: h, order, classes };
+    prov.attackSpeeds = { file: at.file, line: t.line, how: `the table whose header opens with the words ${where.path} names; a row's name stands before its colon or its brackets`, rows: lines };
   }
 
   // 5. The frame stall after which the page pauses: no setting holds it.

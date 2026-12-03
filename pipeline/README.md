@@ -33,10 +33,31 @@ Other flags of `data.mjs`: `--out <folder>`, `--overrides <file>`, `--root <fold
 | `relics.json` | The relics keyed by their setting names, in the order of the plan's table, each row's cells as the plan writes them (`pipeline/lib/relics.mjs`). |
 | `plan-tables/*.json` | Every table of the plan's catalogue files as the plan's cells, not interpreted. |
 | `ui/*.json` | The composed screen lists, rules, styles, icons and the interface kit's list, carried as they stand. |
-| `provenance/*.json` | Key to plan file and line for every file above, the not parsed list, the setting tables read. Not imported by `index.ts`. |
+| `provenance/*.json` | Key to plan file and line for every file above, the not parsed list, the setting tables read. Not imported by `index.ts` or by any module. |
 | `MANIFEST.json` | The plan commit, the sha256 of every plan file read, the counts, the sha256 of every made file, and `dataSetHash`. |
-| `index.ts` | Typed access for the game code (needs `resolveJsonModule`). |
+| `<module>.ts` | The typed access to one data file (needs `resolveJsonModule`): `settings.ts`, `text.ts`, `sound.ts`, `first-run.ts`, `rosters.ts`, `levels.ts`, `boss-cards.ts`, `enemy-cards.ts`, `catalogue.ts`, `weapons.ts`, `views.ts`, `kit-cards.ts`, `enemy-card-measures.ts`, `relics.ts`, `plan-tables.ts`, `manifest.ts`, and `types.ts` (types only, no data). A module imports its own data file and, of another module, types only. |
+| `index.ts` | Every name of every module again, under the same name (`export * from './<module>'`). |
 
-`dataSetHash` covers every made file but `provenance/`, `MANIFEST.json` and `index.ts`. Keys are sorted, no time stamp is written, so the bytes are the same on every run.
+`dataSetHash` covers every made file but `provenance/`, `MANIFEST.json`, `index.ts` and the modules (their sha256 are in `MANIFEST.json`: `indexTsSha256`, `typedModulesSha256`). Keys are sorted, no time stamp is written, so the bytes are the same on every run.
 
 A table cell in a made view is `{ raw }`, with `value` (and `kind`, `unit`) only when the whole cell is one value: a number, a number with its unit, a list of numbers, a range, clock times (in seconds).
+
+## What a page carries
+
+A page carries the data file of each name it uses and no other, whether it imports the name from its module (`src/data/settings`) or from `src/data/index`: every constant a module reads at its top is marked as having no effect (`/* @__PURE__ */`), so the builder drops a module whose names the page does not use, with its data file. `tests/data/modules.test.ts` builds a page that uses `settingNumber` alone with the page's own builder and fails when it carries more than `settings.json`.
+
+The split is made in `pipeline/lib/indexts.mjs` (`PARTS`: the line a part opens with, and its module). The pipeline stops when a part's line is gone, when two modules import one data file, or when a data file is imported by none.
+
+`planTable(name)` carries every file of `plan-tables/`: it answers at once, and a file loaded on demand would make it answer later (a promise), which would break its callers. A page should not use it; the tests do.
+
+## The enemy attacks under one set of names
+
+`views.json` holds `enemyAttacks`: the measures of the cards `pipeline/attacks.where.tsv` names, under the same names on every card (`range_L`, `rangeFrom_L`, `cooldown_s`, `tell_s`, `cuts`, `secondFanTurn_deg`, `strike_s`, `reach_L`, `laneWidth_L`, `cone_deg`, `recovery_s`; a name the plan writes in code marks keeps its spelling, with its unit after it: `CaptainRallyDuration_s`, `GuardArc_deg`), and `strikeClass`, the one damage class the first sentence of Strike names. The where file types no number: a row `card` names a card by the plan's heading, its plan file and the names it gives; a row `words` gives the names of the numbers in the plan's own words of one field (`<n>` a number, `<w>` a number written as a word, `^` the field's first words, `body:<label>` a field of the card above the attack). The pipeline stops, naming the card, when a card no longer gives a name its row lists, gives one it does not list, or gives one twice. The plan file and line of every name are in `provenance/views.json` under `enemyAttacks.cards`. Read with `enemyAttackNumber(card, name)`, `enemyAttackHas`, `enemyAttack(card).strikeClass`.
+
+## Two places that must agree
+
+Where the plan writes one value in two places the view reads one and checks the other, and the pipeline stops when they differ: `bossChestOddsFromLevel` (the prose line that names the setting and says "From level <n> of a land", against the cell of the setting's row), `armourSetPrices` (the setting's ladder, against the note's count of sets and the prices of the catalogue's sets in order of size), and every row of `views.where.tsv` with `agrees_with`.
+
+## Switches
+
+`settingFlag(name)` reads yes and no, and the words on and off of a setting of the unit `flag` or of a table that has no column of units (`cap_toughness_convert`). A setting of the unit `enum` is a choice of several words and is no switch, even when its word today is on or off (`flashing`, `mouse_control_mode`): `settingFlag` throws for it. The entry of `settings.json` is not changed.

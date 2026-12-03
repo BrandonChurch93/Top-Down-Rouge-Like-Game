@@ -4,6 +4,7 @@
 // WeaponDef; index.ts lists them in registry.ts.
 //
 // No number of the game is typed here: every one is a setting read by name.
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
 import type { Ctx, DataId, Derived, Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
@@ -58,7 +59,7 @@ export interface WeaponDef {
   tick(f: Fire): void;
   /**
    * For a weapon with a shield: an enemy hit is about to remove rider health. True when the weapon turns it
-   * to 0 (it spends what it spends). Asked through `blockHit` of index.ts.
+   * to 0 (it spends what it spends). Asked through `weapons.block` of index.ts (the contract's revision 1).
    */
   block?(f: Fire): boolean;
 }
@@ -177,7 +178,7 @@ export function aimable(state: State): Enemy[] {
 }
 
 export function dist(a: Vec, b: Vec): number {
-  return Math.hypot(a.x - b.x, a.y - b.y);
+  return hypot(a.x - b.x, a.y - b.y);
 }
 
 /** The order of the ties: nearer, then older on the field, then the lower id. */
@@ -254,13 +255,16 @@ export function wrap(a: number): number {
   return x;
 }
 
-export function inCircle(e: Enemy, x: number, y: number, r: number): boolean {
-  return Math.hypot(e.pos.x - x, e.pos.y - y) <= r + e.hurtRadius;
+/** What a shape is tested against: a place and a hurt radius (a foe; a breakable prop by its radius). */
+export interface Body { pos: Vec; hurtRadius: number }
+
+export function inCircle(e: Body, x: number, y: number, r: number): boolean {
+  return hypot(e.pos.x - x, e.pos.y - y) <= r + e.hurtRadius;
 }
 
 /** A band between two radii round a point (a growing ring, a ball's path). */
-export function inRing(e: Enemy, x: number, y: number, rInner: number, rOuter: number): boolean {
-  const d = Math.hypot(e.pos.x - x, e.pos.y - y);
+export function inRing(e: Body, x: number, y: number, rInner: number, rOuter: number): boolean {
+  const d = hypot(e.pos.x - x, e.pos.y - y);
   return d <= rOuter + e.hurtRadius && d >= rInner - e.hurtRadius;
 }
 
@@ -269,27 +273,39 @@ function segDist(px: number, py: number, x0: number, y0: number, x1: number, y1:
   const dy = y1 - y0;
   const len2 = dx * dx + dy * dy;
   const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - x0) * dx + (py - y0) * dy) / len2));
-  return Math.hypot(px - (x0 + t * dx), py - (y0 + t * dy));
+  return hypot(px - (x0 + t * dx), py - (y0 + t * dy));
 }
 
 /** A lane or a swept shot: the segment from one point to another, with a half-width. */
-export function inCapsule(e: Enemy, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
+export function inCapsule(e: Body, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
   return segDist(e.pos.x, e.pos.y, x0, y0, x1, y1) <= r + e.hurtRadius;
 }
 
 /** A sector from angle `from` turning to angle `to` (to >= from, the positive turn), out to a radius. */
-export function inSector(e: Enemy, x: number, y: number, r: number, from: number, to: number): boolean {
+export function inSector(e: Body, x: number, y: number, r: number, from: number, to: number): boolean {
   const dx = e.pos.x - x;
   const dy = e.pos.y - y;
-  const d = Math.hypot(dx, dy);
+  const d = hypot(dx, dy);
   if (d > r + e.hurtRadius) return false;
   if (to - from >= TURN || d <= e.hurtRadius) return true;
   const mid = (from + to) / 2;
   const half = (to - from) / 2;
-  if (Math.abs(wrap(Math.atan2(dy, dx) - mid)) <= half) return true;
+  if (Math.abs(wrap(atan2(dy, dx) - mid)) <= half) return true;
   // The centre lies outside the two edges: the body is touched if its hurt circle reaches an edge.
-  const edge = (a: number) => segDist(e.pos.x, e.pos.y, x, y, x + Math.cos(a) * r, y + Math.sin(a) * r) <= e.hurtRadius;
+  const edge = (a: number) => segDist(e.pos.x, e.pos.y, x, y, x + cos(a) * r, y + sin(a) * r) <= e.hurtRadius;
   return edge(from) || edge(to);
+}
+
+/**
+ * The breakable props a hit's shape reaches (the contract's revision 1): each is given to the field, which
+ * breaks it as the rider's touch does. A prop is tested by its own radius, in id order; it spends nothing
+ * of the attack (no pierce, no jump, no place on a hit list).
+ */
+export function strikeProps(f: Fire, reaches: (b: Body) => boolean): void {
+  const props = f.state.field.props;
+  if (props.length === 0) return;
+  const met = props.filter((p) => reaches({ pos: p.pos, hurtRadius: p.radius })).map((p) => p.id).sort((a, b) => a - b);
+  for (const id of met) f.ctx.modules.field.hitProp?.(f.state, f.ctx, id, f.id);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -333,8 +349,26 @@ export function takeKills(): Kill[] {
   return out;
 }
 
-function noteKill(e: Enemy, rotted: boolean): void {
-  kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+/**
+ * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175):
+ * the whole steps of boss_kill_proc_every_share of its full health a boss has lost at a health `hp`. Every
+ * kill effect of this module counts a boss by these steps and by nothing else; the boss keeps no count.
+ */
+export function bossSteps(e: Enemy, hp: number = e.hp): number {
+  return Math.floor((e.maxHp - Math.max(hp, 0)) / e.maxHp / num('boss_kill_proc_every_share'));
+}
+
+/**
+ * The kill effects a loss of health sets off, read after the damage: one for a body it killed; for a boss
+ * one for each step its health went past since `before` (its death is the last of those steps, not one more).
+ */
+export function killEffects(e: Enemy, before: number, killed: boolean): number {
+  if (e.form !== 'boss') return killed ? 1 : 0;
+  return bossSteps(e) - bossSteps(e, before);
+}
+
+function noteKills(e: Enemy, rotted: boolean, before: number, killed: boolean): void {
+  for (let n = killEffects(e, before, killed); n > 0; n--) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
 }
 
 export function credit(state: State, weapon: DataId, dealt: number): void {
@@ -355,14 +389,28 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
     crit = f.ctx.stream('crit').next() * PERCENT < f.d.critChancePct;
     if (crit) amount *= num('crit_damage_mult');
     if (options.smite && isBig(e)) amount *= 1 + num('status_smite_bonus');
-    if (takeShock(f.state, e)) amount *= 1 + num('status_shock_bonus');
+    amount *= 1 + num('status_shock_bonus') * takeShock(f.state, e);
     amount *= 1 + rotOn(f.state, e);
   }
   const rotted = rotOn(f.state, e) > 0;
+  const before = e.hp;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit });
   credit(f.state, f.id, result.dealt);
-  if (result.killed) noteKill(e, rotted);
+  noteKills(e, rotted, before, result.killed);
   return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
+}
+
+/**
+ * A made amount sent as it stands (a return of LR78, BALANCE-weapons.md l.103): it rolls nothing, takes no
+ * bonus and adds no status. It goes through enemies.damage, is counted by weapon, and its kill is noted.
+ */
+export function send(f: Fire, e: Enemy, amount: number): HitResult {
+  const rotted = rotOn(f.state, e) > 0;
+  const before = e.hp;
+  const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit: false });
+  credit(f.state, f.id, result.dealt);
+  noteKills(e, rotted, before, result.killed);
+  return { dealt: result.dealt, killed: result.killed, basis: amount, amount, crit: false };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -374,9 +422,11 @@ interface StatusBag {
   bleed?: Dot[];
   burn?: Dot;
   chill?: Tick[];
+  /** The strength of each Chill stack beside it, as a share of a whole stack; absent while every stack is whole. */
+  chillShare?: number[];
   frozenUntil?: Tick;
   freezeImmuneUntil?: Tick;
-  shock?: { until: Tick; from: Tick };
+  shock?: { until: Tick; from: Tick; share?: number };
   rot?: Mark[];
   rootUntil?: Tick;
   slow?: { until: Tick; loss: number };
@@ -449,18 +499,27 @@ export function rotOn(state: State, e: Enemy): number {
   return best;
 }
 
-/** Shock: one charge, renewed. The hit that lays it cannot consume it. */
-export function addShock(f: Fire, e: Enemy): void {
+/**
+ * Shock: one charge, renewed. The hit that lays it cannot consume it. `share` is the part of the status's
+ * bonus this charge pays (a mutation's charge pays the bonus times f, BLD l.170); a renewal never weakens a
+ * live charge.
+ */
+export function addShock(f: Fire, e: Enemy, share = 1): void {
   if (!alive(e)) return;
-  bag(e).shock = { until: f.now + f.ctx.ticks(num('status_shock_s')), from: f.now };
+  const s = bag(e);
+  const live = s.shock && s.shock.until > f.now ? s.shock.share ?? 1 : 0;
+  const best = Math.max(live, share);
+  s.shock = { until: f.now + f.ctx.ticks(num('status_shock_s')), from: f.now };
+  if (best !== 1) s.shock.share = best;
 }
 
-/** Consume the body's Shock charge if one stood before this hit. */
-function takeShock(state: State, e: Enemy): boolean {
+/** Consume the body's Shock charge if one stood before this hit: the share of the bonus it pays, 0 when none. */
+function takeShock(state: State, e: Enemy): number {
   const s = bag(e);
-  if (!s.shock || s.shock.until <= state.clock.tick) return false;
+  if (!s.shock || s.shock.until <= state.clock.tick) return 0;
+  const share = s.shock.share ?? 1;
   delete s.shock;
-  return true;
+  return share;
 }
 
 /** The share of a control's length a body takes (boss_freeze_resistance for elites, giants and bosses). */
@@ -469,16 +528,50 @@ function controlShare(e: Enemy): number {
 }
 
 /**
+ * A control weakened at its source (the mount's mutations, BLD l.171 and mutation_cc_cap): the share of a
+ * Chill stack's slow and of a Freeze's length, the most one slow may take, the longest a Freeze may last.
+ */
+export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
+
+/** What a control needs of a firing: the tick and the run's services. */
+export type Clock = Pick<Fire, 'now' | 'ctx'>;
+
+/**
+ * A Freeze that is no weapon's, on one body (the contract's revision 1: the Stillwater Phial,
+ * BALANCE-build.md l.125): `freezeS` nominal, through the ordinary Freeze immunity, then starting it; the
+ * body's own share of a control stands (boss_freeze_resistance for an elite). A hard body never hard-freezes
+ * from it: it takes the speed loss `hardSlow` for `hardSlowS` seconds, the strongest slow standing.
+ */
+export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number, hardSlowS: number): void {
+  if (!alive(e)) return;
+  const s = bag(e);
+  if (hardBody(e)) {
+    slow(c, e, hardSlow, c.now + c.ctx.ticks(hardSlowS));
+    return;
+  }
+  const until = c.now + c.ctx.ticks(freezeS * controlShare(e));
+  // A Freeze that stands longer is not cut short.
+  if ((s.frozenUntil ?? 0) >= until) return;
+  s.chill = [];
+  delete s.chillShare;
+  s.frozenUntil = until;
+  s.freezeImmuneUntil = until + c.ctx.ticks(num('status_freeze_immunity_s'));
+  e.stunUntil = Math.max(e.stunUntil, until);
+}
+
+/**
  * Freeze. A regular or an elite stops (stunUntil); its Chill is consumed; immunity follows the thaw.
  * PICK (BLD l.73, LR67): a giant or a boss may hard-freeze only outside a committed tell, which this module
  * cannot see; it always takes the substituted slow (hard_body_control_slow) for the resisted length.
  */
-export function freeze(f: Fire, e: Enemy): void {
+export function freeze(f: Clock, e: Enemy, control?: Control): void {
   if (!alive(e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
-  const until = f.now + f.ctx.ticks(num('status_freeze_s') * controlShare(e));
+  const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
+  const until = f.now + f.ctx.ticks(length * controlShare(e));
   s.chill = [];
+  delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
   if (hardBody(e)) {
     slow(f, e, num('hard_body_control_slow'), until);
@@ -489,28 +582,38 @@ export function freeze(f: Fire, e: Enemy): void {
 }
 
 /** Chill: stacks with their own timers; at status_chill_stacks_to_freeze they are consumed by a Freeze. */
-export function addChill(f: Fire, e: Enemy, stacks = 1): void {
+export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void {
   if (!alive(e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now) return;
   const list = (s.chill ??= []);
+  // The strengths are kept only once a weakened stack has been laid; until then every stack is whole.
+  if (control && !s.chillShare) s.chillShare = list.map(() => 1);
+  const per = num('status_chill_slow_per_stack');
+  const share = control ? Math.min(per * control.share, control.slowMax ?? Number.POSITIVE_INFINITY) / per : 1;
   const immune = (s.freezeImmuneUntil ?? 0) > f.now;
   const until = f.now + f.ctx.ticks(num('status_chill_s') * controlShare(e));
   const toFreeze = num('status_chill_stacks_to_freeze');
   for (let i = 0; i < stacks; i++) {
     list.push(until);
+    s.chillShare?.push(share);
     if (immune) {
       // During immunity: one stack fewer than a Freeze needs, the newest replacing the earliest to expire.
-      while (list.length > toFreeze - 1) list.splice(list.indexOf(Math.min(...list)), 1);
+      while (list.length > toFreeze - 1) {
+        const at = list.indexOf(Math.min(...list));
+        list.splice(at, 1);
+        s.chillShare?.splice(at, 1);
+      }
     } else if (list.length >= toFreeze) {
-      freeze(f, e);
+      // A threshold Freeze takes the control of the stack that crossed the threshold (BLD l.171).
+      freeze(f, e, control);
       return;
     }
   }
 }
 
 /** A slow by a share of speed until a tick: the greatest single source stands. */
-export function slow(f: Fire, e: Enemy, loss: number, until: Tick): void {
+export function slow(f: Clock, e: Enemy, loss: number, until: Tick): void {
   const s = bag(e);
   if (s.slow && s.slow.until > f.now && s.slow.loss > loss) return;
   s.slow = { until, loss };
@@ -519,7 +622,7 @@ export function slow(f: Fire, e: Enemy, loss: number, until: Tick): void {
 /**
  * Root: travel stops and nothing else (LR80). The full time on a regular, elite_push_root_share on an elite;
  * a giant or a boss takes hard_body_control_slow for half the root instead.
- * STAND-IN (the contract names no root field): the root is written as slowMult 0 while it lasts.
+ * The contract's revision 1 (SharedStatus.rootUntil): the root is written as slowMult 0 while it lasts.
  */
 export function root(f: Fire, e: Enemy, seconds: number): void {
   if (!alive(e)) return;
@@ -539,7 +642,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
  * more than control_push_cap_L.
  * PICK (BLD l.71, l.72): the named elite's quarter push while moving and the planted poses are the enemy
  * cards'; this module cannot see a pose and asks the class ceiling.
- * STAND-IN (the contract gives the weapons no way to move a body): the asked displacement is left in
+ * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
  */
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
@@ -549,21 +652,35 @@ export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
-  const len = Math.hypot(dx, dy);
+  const len = hypot(dx, dy);
   if (len === 0) return;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
   // Same tick: the longest request stands (BLD l.77).
-  if (s.push && s.push.tick === f.now && Math.hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
+  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
   s.push = asked;
 }
 
-function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS: number): void {
-  const amount = d.basis * share * tickS * (1 + rotOn(state, e));
+/**
+ * A gate on the ticks of Bleed and Burn, by the weapon they are counted under: the room left for a tick's
+ * amount, and the note of what it dealt. The mount's mutations hold their marks' ticks to their ledgers so.
+ */
+export interface DotGate {
+  room(weapon: DataId): number;
+  paid(weapon: DataId, dealt: number): void;
+}
+
+function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS: number, gate?: DotGate): void {
+  let amount = d.basis * share * tickS * (1 + rotOn(state, e));
+  // What a ledger has no room for is dropped, never carried forward (BALANCE-build.md l.196).
+  if (gate) amount = Math.min(amount, gate.room(d.weapon));
+  if (amount <= 0) return;
   const rotted = rotOn(state, e) > 0;
+  const before = e.hp;
   const result = ctx.modules.enemies.damage(state, ctx, { enemyId: e.id, amount, weapon: d.weapon, crit: false });
   credit(state, d.weapon, result.dealt);
-  if (result.killed) noteKill(e, rotted);
+  gate?.paid(d.weapon, result.dealt);
+  noteKills(e, rotted, before, result.killed);
 }
 
 /**
@@ -571,7 +688,7 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Dot, share: number, tickS:
  * the mark ends), the ends of the marks, and the two fields the contract gives the weapons: slowMult (the
  * greatest single slow; Chill's own stacks add) and stunUntil.
  */
-export function tickStatuses(state: State, ctx: Ctx): void {
+export function tickStatuses(state: State, ctx: Ctx, gate?: DotGate): void {
   const now = state.clock.tick;
   const tickS = num('status_dot_tick_s');
   const every = ctx.ticks(tickS);
@@ -582,7 +699,7 @@ export function tickStatuses(state: State, ctx: Ctx): void {
       for (const d of s.bleed) {
         if (e.gone || e.hp <= 0) break;
         if (now >= d.next && d.next <= d.until) {
-          dotTick(state, ctx, e, d, num('status_bleed_dps_share'), tickS);
+          dotTick(state, ctx, e, d, num('status_bleed_dps_share'), tickS, gate);
           d.next += every;
         }
       }
@@ -591,14 +708,16 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     }
     if (s.burn && !e.gone && e.hp > 0) {
       if (now >= s.burn.next && s.burn.next <= s.burn.until) {
-        dotTick(state, ctx, e, s.burn, num('status_burn_dps_share'), tickS);
+        dotTick(state, ctx, e, s.burn, num('status_burn_dps_share'), tickS, gate);
         s.burn.next += every;
       }
       if (s.burn.until <= now) delete s.burn;
     }
     if (s.chill) {
+      if (s.chillShare) s.chillShare = s.chillShare.filter((_, i) => s.chill![i]! > now);
       s.chill = s.chill.filter((until) => until > now);
       if (s.chill.length === 0) delete s.chill;
+      if (!s.chill || s.chillShare?.every((x) => x === 1)) delete s.chillShare;
     }
     if (s.rot) {
       s.rot = s.rot.filter((m) => m.until > now);
@@ -609,7 +728,9 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     if (s.frozenUntil !== undefined && s.frozenUntil <= now) delete s.frozenUntil;
     if (s.freezeImmuneUntil !== undefined && s.freezeImmuneUntil <= now) delete s.freezeImmuneUntil;
     if (s.rootUntil !== undefined && s.rootUntil <= now) delete s.rootUntil;
-    const chill = (s.chill?.length ?? 0) * num('status_chill_slow_per_stack');
+    // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.171).
+    const stacks = s.chillShare ? s.chillShare.reduce((sum, x) => sum + x, 0) : s.chill?.length ?? 0;
+    const chill = stacks * num('status_chill_slow_per_stack');
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }

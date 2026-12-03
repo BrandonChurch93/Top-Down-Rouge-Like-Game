@@ -7,6 +7,7 @@
 import { STEER_GRID, MODEL_WAY_STREAM, enemyById, stepSeconds } from '../contract/index';
 import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
 import type { SettingName } from '../../data/index';
+import { hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
@@ -93,7 +94,7 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
   // min + (1 - min) x (tilt / full) ^ curve, with the tilt already past the device's dead zone (inputs.ts:
   // a `steer` input is "the tilt and direction after the device's own settings").
   const min = ctx.data.number('steer_min_speed_ratio');
-  return min + (1 - min) * Math.pow(tilt / full, ctx.data.number('steer_analog_curve'));
+  return min + (1 - min) * pow(tilt / full, ctx.data.number('steer_analog_curve'));
 }
 
 /**
@@ -163,8 +164,8 @@ function throughBodies(state: State, ctx: Ctx): void {
       continue;
     }
     // A Heavy or an Elite: the whole of his speed turns along the flank, never to nothing.
-    const speed = Math.hypot(vx, vy);
-    let t = Math.hypot(tx, ty);
+    const speed = hypot(vx, vy);
+    let t = hypot(tx, ty);
     if (t <= speed * Number.EPSILON) {
       tx = -uy;
       ty = ux;
@@ -177,7 +178,7 @@ function throughBodies(state: State, ctx: Ctx): void {
   // PICK (BALANCE-feel.md l.249, l.250 name each speed a minimum): where both rules bear on him the slower
   // of the two holds and they are not multiplied, so that he never rides under the Heavy slide's speed.
   let mult = 1;
-  if (small > 0) mult = Math.max(ctx.data.number('rider_small_crowd_floor'), Math.pow(ctx.data.number('rider_small_crowd_mult'), small));
+  if (small > 0) mult = Math.max(ctx.data.number('rider_small_crowd_floor'), powInt(ctx.data.number('rider_small_crowd_mult'), small));
   if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
   r.vel.x = vx * mult;
   r.vel.y = vy * mult;
@@ -206,11 +207,12 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
     count.waived += 1;
     return { landed: false, taken: 0, waived: true };
   }
-  // REVISION: weapons.block(state, ctx, hit) here. The contract's one revision adds it (the lead's mail of
+  // Revision 1 of the contract: weapons.block(state, ctx, hit) is asked here (the lead's mail of
   // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39): a hit it blocks returns
   // { landed: false, taken: 0, waived: false } from this line. Nothing is spent above it: no health, no
   // timer, no count of a landed hit, no event; and a hit the timers or the model's way turned away never
   // reaches it, so a charge is spent only on a hit that would take health.
+  if (ctx.modules.weapons.block?.(state, ctx, hit)) return { landed: false, taken: 0, waived: false };
   // BALANCE-build.md l.41: after_armour = max(raw x armour_floor_share, raw - armour); a Crushing attack
   // gives min(after_armour, max_HP x crushing_cap_share).
   let taken = Math.max(hit.raw * ctx.data.number('armour_floor_share'), hit.raw - state.build.derived.armour);
@@ -234,6 +236,38 @@ function promptGuard(ctx: Ctx): number {
   // PICK (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): the plan names no guard
   // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used.
   return ctx.ticks(ctx.data.number('card_input_delay_s'));
+}
+
+/**
+ * The ring's wall (game-plan/ENEMIES-bosses.md l.84: "Ours is a solid wall. Riding into it stops the horse
+ * against it ...; the rider slides along it"; touching it hurts nothing). While the ring is locked and the
+ * fight is on, his centre stays within the ring's radius less rider_body_radius_L of its centre (BALANCE-feel.md
+ * l.191: the body radius is the one "used for solid wall ... collision"; the lead's ruling of 7:14 PM MT and
+ * the boss module's line of 7:24 PM MT). A step that passes the wall is put back on it along the line from
+ * the ring's centre, and the outward part of his velocity is taken out: the part along the wall stays whole
+ * (BALANCE-feel.md l.330), so he slides. Straight into the wall nothing is left and he stands against it.
+ * PICK (ENEMIES-bosses.md l.84 does not say when the wall goes): it holds while the fight's stage is not
+ * 'dead'; the boss module marks the kill so, and the wall is gone with it.
+ */
+function holdInRing(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return;
+  const r = state.rider;
+  const ring = fight.ring;
+  const most = Math.max(0, ring.r - ctx.data.number('rider_body_radius_L'));
+  const dx = r.pos.x - ring.x;
+  const dy = r.pos.y - ring.y;
+  const out = Math.sqrt(dx * dx + dy * dy);
+  if (out <= most || out === 0) return;
+  const nx = dx / out;
+  const ny = dy / out;
+  r.pos.x = ring.x + nx * most;
+  r.pos.y = ring.y + ny * most;
+  const outward = r.vel.x * nx + r.vel.y * ny;
+  if (outward > 0) {
+    r.vel.x -= outward * nx;
+    r.vel.y -= outward * ny;
+  }
 }
 
 export const rider: RiderModule = {
@@ -277,7 +311,7 @@ export const rider: RiderModule = {
     const own = ownOf(state);
     const tx = r.steer.x / STEER_GRID;
     const ty = r.steer.y / STEER_GRID;
-    const len = Math.hypot(tx, ty);
+    const len = hypot(tx, ty);
     // With no input he stands still (SYS l.91). The heading turns at once (rider_turn_instant, FEEL l.263).
     if (len > 0) {
       own.dirX = tx / len;
@@ -299,6 +333,7 @@ export const rider: RiderModule = {
     const dt = stepSeconds();
     r.pos.x += r.vel.x * dt;
     r.pos.y += r.vel.y * dt;
+    holdInRing(state, ctx);
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');
@@ -319,7 +354,7 @@ export const rider: RiderModule = {
     for (const h of state.hazards) {
       if (h.phase !== 'live') continue;
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
-      const given = h.own['raw'];
+      const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
       const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
       const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
       // A shot is spent by its first landed hit; a pool stays.
@@ -380,25 +415,34 @@ export const rider: RiderModule = {
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
     for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
-    // Near enemies are pushed back. PICK (exact-rules G2, "reduced by the push rules in BALANCE-build.md
-    // ... limited to legal space"): the contract names no push of the enemies module, so the rider moves the
-    // bodies the enemies module owns by the full revive_push_distance_l, straight away from him; a boss's
-    // body is not moved (it takes its rest pose, which is the boss module's).
+    // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
+    // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces
+    // it by the rules of each body's class and pose and leaves it for the body's owner to apply.
     const pushRadius = ctx.data.number('revive_push_radius_l');
     const pushBy = ctx.data.number('revive_push_distance_l');
-    for (const e of state.enemies) {
-      if (e.gone || e.owner !== 'enemies') continue;
-      const dx = e.pos.x - r.pos.x;
-      const dy = e.pos.y - r.pos.y;
-      const d = Math.hypot(dx, dy);
-      if (d > pushRadius) continue;
-      const ux = d > 0 ? dx / d : r.facing;
-      const uy = d > 0 ? dy / d : 0;
-      e.pos.x += ux * pushBy;
-      e.pos.y += uy * pushBy;
-      e.prev.x = e.pos.x;
-      e.prev.y = e.pos.y;
+    const push = ctx.modules.enemies.push;
+    if (push !== undefined) {
+      push(state, ctx, { x: r.pos.x, y: r.pos.y }, pushRadius, pushBy);
+    } else {
+      // A stand-in for an enemies module that holds no push yet (the call is optional until every owner
+      // has filled his own): the bodies the enemies module owns move by the full revive_push_distance_l,
+      // straight away from him; a boss's body is not moved (its rest is the boss module's).
+      for (const e of state.enemies) {
+        if (e.gone || e.owner !== 'enemies') continue;
+        const dx = e.pos.x - r.pos.x;
+        const dy = e.pos.y - r.pos.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d > pushRadius) continue;
+        const ux = d > 0 ? dx / d : r.facing;
+        const uy = d > 0 ? dy / d : 0;
+        e.pos.x += ux * pushBy;
+        e.pos.y += uy * pushBy;
+        e.prev.x = e.pos.x;
+        e.prev.y = e.pos.y;
+      }
     }
+    // Revision 1 of the contract: the boss rests after a Rise again (exact-rules J10; revive_boss_rest_s).
+    ctx.modules.boss.rest?.(state, ctx, ctx.data.number('revive_boss_rest_s'));
     // The safety starts with live play, after any pending card or touched chest (G2): the loop then calls
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;

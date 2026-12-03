@@ -171,8 +171,12 @@ describe('Breaker Charge (card B1)', () => {
     const b = bossBody(f);
     const ring = f.state.boss!.ring!;
     // The Ogre stands at the wall on the ring's level line; the rider stands straight up the screen from it,
-    // inside the ring, so the lane runs up the screen into the wall.
-    rideTo(f, { x: b.pos.x, y: ring.y - b.hurtRadius - (Math.sqrt(ring.r * ring.r - (b.pos.x - ring.x) ** 2) - b.hurtRadius) / 2 });
+    // his body against its front edge and inside the wall, so the lane runs up the screen into the wall.
+    const pos = { x: b.pos.x, y: ring.y - b.hurtRadius - f.data.number('rider_body_radius_L') };
+    rideTo(f, pos);
+    tick(f);
+    // The wall did not move him: he stands where the test put him.
+    expect(f.state.rider.pos).toEqual(pos);
     return f;
   }
 

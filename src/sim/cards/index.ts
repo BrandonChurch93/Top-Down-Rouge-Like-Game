@@ -3,8 +3,9 @@
 //
 // Every hand is drawn through ctx.draw('levelUp', handNo, op, ...): op 0 is the first deal, and each Reroll
 // and each Banish refill takes the next op, so a hand shown again from the same state draws nothing new
-// (exact-rules H3). What the contract's HandOverlay does not name (which place a landed Hold took) is read
-// back from the hand's own stored deal in state.draws.levelUp.
+// (exact-rules H3). The place a landed Hold took is written once, at the hand's opening, in
+// HandOverlay.landedAt (the contract's revision 1).
+import { proseNumber } from '../../data/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
@@ -19,11 +20,10 @@ import { xpNeed } from './xp';
 export const SKIP_SOURCE = 'skip';
 
 /**
- * The least Skip pays (exact-rules C5, l.41: "rounded down in the smallest XP unit and never less than 1"; LR234).
- * PICK: the plan gives this floor no setting name (a fault of the plan, listed in the report), so it is named
- * here, once, and the test reads it from here.
+ * The least Skip pays (exact-rules C5, l.41: "rounded down in the smallest XP unit and never less than 1"; LR234):
+ * the plan's own word, by the data's view of it.
  */
-export const SKIP_FLOOR_XP = 1;
+export const SKIP_FLOOR_XP = proseNumber('skip_credit_least_xp');
 
 function hand(state: State): HandOverlay | null {
   const overlay = state.run.overlay;
@@ -59,7 +59,24 @@ function noteLevel(state: State): void {
   list[minute] = state.xp.level;
 }
 
+/** Exact-rules F4: hands are drafted only in live play before Clear. */
+function drafting(state: State): boolean {
+  return state.run.phase === 'live' && state.clock.held !== 'cleared';
+}
+
+/**
+ * Exact-rules F4: from Clear on no hand is owed. The cards own xp.handQueue, so every call of the module made
+ * from Clear on drops what is still pending in it (the lead's ruling of Dec 2, 2026, 7:06 PM MT), whether or
+ * not a gem is settled: a call of gainXp with nothing to add does it too.
+ */
+function dropPendingAfterClear(state: State): boolean {
+  if (drafting(state)) return false;
+  state.xp.handQueue.length = 0;
+  return true;
+}
+
 function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
+  const afterClear = dropPendingAfterClear(state);
   if (!(amount > 0)) return;
   // The Experience gain upgrade and Scholar's Crown apply to every source but Skip (BALANCE.md l.370; exact-rules C5).
   const credit = source === SKIP_SOURCE ? amount : amount * state.build.derived.xpMult;
@@ -67,17 +84,15 @@ function gainXp(state: State, ctx: Ctx, amount: number, source: string): void {
   xp.current += credit;
   ctx.emit({ type: 'xpGained', amount: credit, source });
   // Exact-rules F4: after Clear the level still advances, but no hand is queued and pending ones are discarded.
-  const drafting = state.run.phase === 'live' && state.clock.held !== 'cleared';
   while (xp.current >= xpNeed(xp.level)) {
     const cost = xpNeed(xp.level);
     xp.current -= cost;
     xp.level += 1;
     // PICK (exact-rules A4, B1: a queued hand "stores its level and the XP cost paid"): the level stored is the run level reached.
-    if (drafting) xp.handQueue.push({ level: xp.level, cost });
+    if (!afterClear) xp.handQueue.push({ level: xp.level, cost });
     noteLevel(state);
     ctx.emit({ type: 'levelEarned', level: xp.level });
   }
-  if (!drafting) xp.handQueue.length = 0;
 }
 
 function grant(state: State, ctx: Ctx, item: DataId): void {
@@ -95,6 +110,7 @@ function grant(state: State, ctx: Ctx, item: DataId): void {
 }
 
 function openHand(state: State, ctx: Ctx): void {
+  if (dropPendingAfterClear(state)) return;
   const entry = state.xp.handQueue.shift();
   if (!entry) return;
   // Exact-rules B1, C3: the build, the Hold and the pool are read at opening; a reserve is validated just before.
@@ -105,7 +121,10 @@ function openHand(state: State, ctx: Ctx): void {
   // A Hold that landed is fulfilled: the charge stays spent and it is not held on for another hand.
   if (deal.arrived !== null) state.xp.held = null;
   const cards = withFallbacks(deal.items.map((item, i) => itemCard(state, item, item === deal.arrived, deal.guaranteed[i] === true)));
-  state.run.overlay = { kind: 'hand', handNo, level: entry.level, cost: entry.cost, cards, inputFrom: guard(state, ctx), banishAsk: null, op: 1 };
+  // Exact-rules C3: the visible place the held item took, null when no Hold landed here; a Reroll or a Banish
+  // refill does not move it.
+  const landedAt = deal.arrived === null ? null : cards.findIndex((card) => card.item === deal.arrived);
+  state.run.overlay = { kind: 'hand', handNo, level: entry.level, cost: entry.cost, cards, inputFrom: guard(state, ctx), banishAsk: null, op: 1, landedAt };
   if (state.stats.firstCardTick < 0) state.stats.firstCardTick = state.clock.tick;
   ctx.emit({ type: 'handOpened', handNo, cards: structuredClone(cards) });
 }

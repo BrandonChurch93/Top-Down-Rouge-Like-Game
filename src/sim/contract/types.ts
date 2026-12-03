@@ -1,5 +1,6 @@
 // The contract of the rules: the state of a run and its parts (work/PHASE-1-MAP.md, 3.2 and 3.3).
 // FROZEN once the lead has merged it: a change goes through the lead (see README.md beside this file).
+// Revision 1 (Dec 2, 2026) is in: what it added is marked "Revision 1" where it stands, and README.md lists it.
 //
 // The state is plain data: numbers, text, yes or no, null, lists and plain objects. No class, no Map, no
 // Set, no function, no undefined left in a list. So it can be hashed, compared and, from Phase 2, saved.
@@ -154,6 +155,12 @@ export interface HandOverlay {
   banishAsk: number | null;
   /** How many draws this hand has made (the operation index of its next draw). */
   op: number;
+  /**
+   * Revision 1: the visible position the held item took when it landed in this hand (exact-rules C3); null
+   * when no Hold landed here. Written once, at the opening: a Reroll or a Banish refill does not move it.
+   * Optional until the cards module writes it; absent reads as "not told".
+   */
+  landedAt?: number | null;
 }
 
 /** A place of a chest's summary. */
@@ -168,7 +175,12 @@ export interface ChestPlace {
 export interface ChestOverlay {
   kind: 'chest';
   chestId: number;
-  stage: 'choice' | 'summary';
+  /**
+   * Revision 1 adds `reveal` (exact-rules D7): the reveal plays before the first decision; a Skip, or its
+   * own end, goes on to `choice` when a recipe is ready, else to `summary`. Nothing is picked, redrawn or
+   * collected in it, and the press that skips is used up. Quick Chests opens without it.
+   */
+  stage: 'reveal' | 'choice' | 'summary';
   /** The count of places this chest holds. */
   count: number;
   /** The ready recipes offered as a choice (data ids of the result), in the order shown. */
@@ -334,7 +346,10 @@ export type EnemyForm = 'regular' | 'elite' | 'namedElite' | 'giant' | 'boss' | 
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
-  /** The body's data id. */
+  /**
+   * The body's data id: the catalogue's id (`enemy_la1_boar_raider`), never the shown name. Revision 1 says
+   * so because a boss once passed the name; a boss's own body carries its catalogue id too.
+   */
   body: DataId;
   /** The role word of the plan (Swarmer, Pack Flanker ...). */
   role: string;
@@ -367,18 +382,92 @@ export interface Enemy {
   carriesGold: boolean;
   /** True from the tick it died or was removed; the clean-up of step 15 takes it out of the list. */
   gone: boolean;
-  /** The statuses the weapons laid on it: the weapons module's own. */
+  /**
+   * The statuses the weapons laid on it: the weapons module's own, but for the keys of SharedStatus, which
+   * the body's owner reads too (revision 1). Read them with sharedStatus(enemy) of state.ts.
+   */
   status: JsonObject;
   /** The state machine of its attack card and its motion: its owner's own. */
   ai: JsonObject;
 }
 
-/** The shape of a thing that hurts, in L. A shot is a capsule from where it was to where it is (the swept test). */
+/** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
+export interface PushAsk {
+  x: number;
+  y: number;
+  tick: Tick;
+}
+
+/**
+ * Revision 1: the keys of Enemy.status that more than one module reads. All else in the bag is the weapons'.
+ * A slow stays in Enemy.slowMult and a freeze or a stun in Enemy.stunUntil, as before.
+ */
+export interface SharedStatus {
+  /**
+   * A push that waits. Written by the weapons (one body) or by enemies.push (a circle of bodies), after the
+   * push rules of BALANCE-build.md. The body's owner applies it whole, in one tick, at the top of its next
+   * move and deletes the key. Asked twice on one tick, the longer one stands.
+   */
+  push?: PushAsk;
+  /** A root lasts until this tick. The weapons write it, with slowMult 0 while it lasts. */
+  rootUntil?: Tick;
+}
+
+/**
+ * The shape of a thing that hurts, in L. A shot is a capsule from where it was to where it is (the swept test).
+ * Revision 1: every angle is in radians. `dir` is the direction of the sector's middle, Math.atan2(y, x) of
+ * that direction (0 along +x, a quarter turn along +y); `halfAngle` is half of the sector's whole arc.
+ */
 export type Shape =
   | { kind: 'circle'; x: number; y: number; r: number }
   | { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number }
   | { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number }
   | { kind: 'ring'; x: number; y: number; rInner: number; rOuter: number };
+
+/**
+ * Revision 1 (the manager's ruling of Dec 2, 2026, 7:08 PM MT; GAME-PLAN-exact-rules.md l.99, G4;
+ * BALANCE-build.md l.200 and l.213): the kill's credit has three kinds.
+ *  - 'kill': a true kill. It counts everywhere: on-kill effects, the run's raw kills, lifetime kills, the
+ *    Bestiary, progress achievements; it pays its XP, gold and chest.
+ *  - 'helperKill': a boss's or a lord's helper that the rider kills. It counts for on-kill effects and for
+ *    the run's raw kills, and not for lifetime kills, the Bestiary or progress achievements; by LR1 it pays
+ *    no XP, gold or chest.
+ *  - 'removal': a leaving the rider did not earn. It counts for nothing.
+ * A boss's kill-equivalent event (boss_kill_proc_every_share) is none of the three: it sets off kill
+ * effects under the same caps, sends no enemyKilled, leaves no Departure and is a kill in no tally.
+ */
+export type KillKind = 'kill' | 'helperKill' | 'removal';
+
+/**
+ * Revision 1: a body that left the field, kept for one tick after it left so that a module can read a death
+ * across a tick (the events are taken every tick, and a gone body leaves the list in the same tick's
+ * clean-up). Written by whoever takes the body off: enemies.kill, enemies.remove, the far removal, the
+ * boss for a body of its own, each with noteDeparture(state, enemy, credit, weapon) of state.ts.
+ */
+export interface Departure {
+  /** The id the body had. (Not named `id`: the list stays in the order the bodies left.) */
+  enemyId: number;
+  body: DataId;
+  form: EnemyForm;
+  owner: Enemy['owner'];
+  /** The world tick it left on. */
+  tick: Tick;
+  /**
+   * As the event enemyKilled says it: true for a kill the rider earned (a boss and a boss-owned body
+   * included); false for every leaving he did not earn (the field clearing at a boss warning, the far
+   * removal, a withdrawal, helpers removed with their boss, the level's end).
+   */
+  credit: boolean;
+  /**
+   * The body was a helper of a boss or of a lord (form 'helper'). With `credit` it gives the three kinds of
+   * a leaving (KillKind; read it with killKind of state.ts). noteDeparture fills it from the body.
+   */
+  helper: boolean;
+  /** The weapon that killed it; null when none. */
+  weapon: DataId | null;
+  /** Where it stood. */
+  pos: Vec;
+}
 
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
@@ -397,6 +486,12 @@ export interface Hazard {
   endAt: Tick;
   /** True when it is spent by its first landed hit (a shot); false when it stays (a pool). */
   once: boolean;
+  /**
+   * Revision 1: the damage it deals before armour, as rider.hurt is given it (RiderHit.raw), so that the
+   * scene and the riders need not look it up. Optional until every maker of a hazard writes it: when absent
+   * the rider reads the older stand-in `own.raw`, and failing that the class's damage of the level.
+   */
+  raw?: number;
   /** Its owner's own: speed, aim, what it does next. */
   own: JsonObject;
 }
@@ -429,11 +524,17 @@ export interface Pickup {
   amount: number;
 }
 
+/**
+ * What dropped a chest. Revision 1 adds `war`: the war chest of a caught Runner (its odds are the data view
+ * warChestOdds()).
+ */
+export type ChestSource = 'elite' | 'boss' | 'war';
+
 export interface GroundChest {
   id: number;
   pos: Vec;
   /** What dropped it. */
-  source: 'elite' | 'boss';
+  source: ChestSource;
   /** The gold it pays if never opened, fixed when it dropped (exact-rules D9). */
   baseGold: number;
   opened: boolean;
@@ -561,7 +662,7 @@ export interface Checkpoint {
   hash: string;
 }
 
-/** Where exact-rules H2 lists a checkpoint. */
+/** Where exact-rules H2 lists a checkpoint. Revision 1 adds `discovery` and `runnerExit`, which H2 names too. */
 export type CheckpointWhy =
   | 'rideStart'
   | 'beforeHand'
@@ -570,8 +671,10 @@ export type CheckpointWhy =
   | 'afterCollect'
   | 'afterTool'
   | 'afterRecipe'
+  | 'discovery'
   | 'bossWarning'
   | 'bossDeath'
+  | 'runnerExit'
   | 'revivePrompt'
   | 'reviveChoice'
   | 'pause'
@@ -617,6 +720,12 @@ export interface State {
   charges: Charges;
   xp: Xp;
   enemies: Enemy[];
+  /**
+   * Revision 1: the bodies that left on the last world tick and on this one so far, in the order they left.
+   * The loop drops an older record in step 2. A reader that acts once on each death reads, in its own step,
+   * the records whose tick is state.clock.tick - 1: that tick is whole.
+   */
+  departed: Departure[];
   hazards: Hazard[];
   field: Field;
   director: Director;

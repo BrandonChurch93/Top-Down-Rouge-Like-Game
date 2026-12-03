@@ -1,9 +1,11 @@
-// Makes src/data/index.ts: typed access for the game code. Needs resolveJsonModule.
+// Makes the typed access for the game code: one small module per data file (src/data/settings.ts, views.ts,
+// kit-cards.ts ...), and src/data/index.ts, which gives every name of every module again under the same name.
+// A page that imports one module carries that module's data file only. Needs resolveJsonModule.
 import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-export function makeIndexTs({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
+function wholeText({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -66,11 +68,11 @@ export function settingNumbers(name: SettingName): number[] {
 /** The two words of a switch of the plan (a setting of the unit "flag"), as the plan writes them. */
 const FLAG_WORDS: Record<string, boolean> = ${JSON.stringify(flagWords)};
 
-/** A setting that is yes or no, or a switch of the unit "flag" that the plan writes as a word. Throws on a third word. */
+/** A setting that is yes or no, or a switch the plan writes on or off: a word of the unit "flag", or of a table that has no column of units. A word of a choice of several (the unit "enum") is no switch. Throws on any other. */
 export function settingFlag(name: SettingName): boolean {
   const s = settings[name];
   if (s && s.kind === 'boolean' && typeof s.value === 'boolean') return s.value;
-  if (s && s.kind === 'word' && s.unit === 'flag' && typeof s.value === 'string') {
+  if (s && s.kind === 'word' && (s.unit === 'flag' || s.unit === undefined) && typeof s.value === 'string') {
     const flag = FLAG_WORDS[s.value];
     if (typeof flag === 'boolean') return flag;
   }
@@ -153,9 +155,18 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
 export type ProseValueName =${union(Object.keys(views.prose))};
+export type TouchStickSizeWord =${union([...views.touchStickSize.order])};
+export type AttackSpeedClass =${union([...views.attackSpeeds.order])};
+/** A row of the feel file's table of attacks and speed classes. labels: the words of its speeds where it holds several. */
+export interface AttackSpeed { name: AttackSpeedClass; row: string; speeds_L_s: number[]; tell_s: number; needFromRest_s: number | null; labels?: string[]; inBrackets?: { raw: string; value: number; unit: string; word: string; note?: string }; cells: Record<string, string> }
 export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
 export type WeaponKindName =${union([...views.weaponKindBudgets.order])};
 export type CardWeightWord =${union([...views.cardWeights.order])};
+/** A card of the enemies' attacks that the view reads under one set of names (pipeline/attacks.where.tsv). */
+export type EnemyAttackCard =${union([...views.enemyAttacks.order])};
+/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
+export type EnemyAttackMeasure =${union([...views.enemyAttacks.names])};
+export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -171,6 +182,12 @@ export interface Views {
   summonerRaiseCount: CountByRoster;
   testUpgradeSet: { setting: SettingName; options: { word: string; ranks?: number }[] };
   weaponKindBudgets: { header: string[]; order: WeaponKindName[]; kinds: Record<WeaponKindName, { setting: WeaponKindName; row: string; cells: Record<string, number> }> };
+  dropChances: { name: string; raw: string; readFromProse: boolean; items: { word: string; pickup: string; percent: number; share: number; carrierFraction: number[]; carrierShare: number }[]; none: { words: string; percent: number; share: number } };
+  touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
+  bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
+  attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
+  armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
+  enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -220,6 +237,49 @@ export function summonerRaiseCount(rosterNamesIt: boolean): number { return rost
 export const testUpgradeSet = views.testUpgradeSet.options;
 /** wk_<kind>: the budget of a weapon kind, each cell of its row by the table's header. */
 export function weaponKindBudget(name: WeaponKindName): Record<string, number> { return { ...views.weaponKindBudgets.kinds[name].cells }; }
+/** The plan's drop_chances (no setting): the one tactical roll of a standard prop, in the plan's order; the last is no item (pickup null). */
+export function tacticalItemChances(): { word: string; pickup: string | null; share: number }[] {
+  const d = views.dropChances;
+  return [...d.items.map((i) => ({ word: i.word, pickup: i.pickup as string | null, share: i.share })), { word: d.none.words, pickup: null, share: d.none.share }];
+}
+/** The plan's drop_chances: the share of the marked carriers that carries each tactical item. */
+export function tacticalCarrierShares(): { word: string; pickup: string; share: number }[] { return views.dropChances.items.map((i) => ({ word: i.word, pickup: i.pickup, share: i.carrierShare })); }
+/** The radius of the touch stick in pt for a word of touch_stick_size, on the device views.touchStickSize.on names. */
+export function touchStickRadiusPt(size: TouchStickSizeWord): number {
+  const s = views.touchStickSize.sizes[size];
+  if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
+  return s.radius_pt;
+}
+/** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
+export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** price_armour_sets: the price of every gold set, in order of size (the ladder's rungs, with the named count of sets on its last). */
+export function armourSetPrices(): number[] { return [...views.armourSetPrices.prices]; }
+/** price_armour_sets: the price of one gold set by its id of the catalogue. Throws for a set that has no price in gold. */
+export function armourSetPrice(id: string): number {
+  const price = views.armourSetPrices.sets[id];
+  if (price === undefined) throw new Error('the catalogue gives ' + id + ' no price in gold');
+  return price;
+}
+/** An enemy attack under the one set of names: its numbers and the damage class of its strike (null: no direct damage). */
+export function enemyAttack(card: EnemyAttackCard): EnemyAttack { return views.enemyAttacks.cards[card]; }
+/** True when the card names this measure. */
+export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure): boolean { return views.enemyAttacks.cards[card].numbers[name] !== undefined; }
+/** One measure of an enemy attack by its name. Throws when the card's words name none. */
+export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
+  const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
+export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
+/** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */
+export function attackSpeedLS(name: AttackSpeedClass, label?: string): number {
+  const a = views.attackSpeeds.classes[name];
+  if (!a.labels) { if (label !== undefined) throw new Error('the row ' + name + ' holds one speed and no word ' + label); return a.speeds_L_s[0] as number; }
+  const i = label === undefined ? -1 : a.labels.indexOf(label);
+  if (i < 0) throw new Error('the row ' + name + ' holds several speeds: name one of ' + a.labels.join(', '));
+  return a.speeds_L_s[i] as number;
+}
 /** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
 export function proseNumber(name: ProseValueName): number {
   const v = views.prose[name].value;
@@ -284,4 +344,84 @@ export function planTable(name: PlanTableName): PlanTableFile { return planTable
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;
 export const PLAN_COMMIT: string = manifestJson.planCommit;
 `;
+}
+
+// Where each part of the typed access goes: [the words a line of the text opens with, the module]. A part
+// runs from its line to the next part's line. A module may have several parts; they keep their order.
+const PARTS = [
+  ['export type SettingKind =', 'settings'],
+  ['export type TextKey =', 'text'],
+  ['export type SoundCueId =', 'sound'],
+  ['/** A cell of a plan table:', 'types'],
+  ['/** One need of the first playable run:', 'first-run'],
+  ['export interface RosterField ', 'rosters'],
+  ['/** What the first playable run needs', 'first-run'],
+  ['/** The regular enemies and named elites', 'rosters'],
+  ['export interface Fight ', 'levels'],
+  ['export interface BossCard ', 'boss-cards'],
+  ['export interface LandLevels ', 'levels'],
+  ['/** The boss and giant cards of every land', 'boss-cards'],
+  ['export interface CardField ', 'types'],
+  ['export interface EnemyCard ', 'enemy-cards'],
+  ['export interface CatalogueGroup ', 'catalogue'],
+  ['export interface WeaponData ', 'weapons'],
+  ['// The views: values the settings hold only as text', 'views'],
+  ['// The kit cards of the bosses file', 'kit-cards'],
+  ['/** A measure named by the plan\'s words beside it', 'types'],
+  ['export interface KitCardField ', 'kit-cards'],
+  ['/** The named measures of the enemy cards, by the card\'s heading', 'enemy-card-measures'],
+  ['// The relics, keyed by their setting names', 'relics'],
+  ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
+  ['/** The hash of the whole data set.', 'manifest'],
+];
+const HEAD = '// MADE BY pipeline/data.mjs from the plan. Never edit by hand: run "node pipeline/data.mjs".';
+
+/** The modules of the typed access and index.ts: { '<name>.ts': text }. */
+export function makeIndexTs(opt) {
+  const lines = wholeText(opt).split('\n');
+  const first = lines.findIndex((l) => l.startsWith(PARTS[0][0]));
+  const jsonImports = lines.slice(0, first).filter((l) => /^import \w+ from '\.\/.*\.json';$/.test(l));
+  const bodies = new Map(), order = [];
+  let at = null, next = 0;
+  for (let i = first; i < lines.length; i++) {
+    if (next < PARTS.length && lines[i].startsWith(PARTS[next][0])) {
+      at = PARTS[next][1]; next++;
+      if (!bodies.has(at)) { bodies.set(at, []); order.push(at); } else bodies.get(at).push('');
+    } else if (PARTS.slice(next + 1).some(([w]) => lines[i].startsWith(w))) throw new Error(`index.ts: the part "${PARTS[next][0]}" is not where the list of parts says`);
+    bodies.get(at).push(lines[i]);
+  }
+  if (next !== PARTS.length) throw new Error(`index.ts: no line opens with "${PARTS[next][0]}"`);
+  // A constant read at the top of a module (a part of a data file, a list of names) is marked as having no
+  // effect, so a bundler drops the module and its data file when a page uses none of its names: without the
+  // mark the read itself counts as an effect and "import { settingNumber } from index" carries every file.
+  const pure = (l) => {
+    const m = /^(export const \w+(?:: [\w<>\[\], |]+)? = )(.*);$/.exec(l);
+    return m && /[.(]/.test(m[2]) ? `${m[1]}/* @__PURE__ */ (() => ${m[2]})();` : l;
+  };
+  const text = Object.fromEntries(order.map((m) => [m, bodies.get(m).map(pure).join('\n').replace(/\n+$/, '') + '\n']));
+  // The types a module gives, so another module can name them (a type import carries no data).
+  const typesOf = Object.fromEntries(order.map((m) => [m, [...text[m].matchAll(/^export (?:type|interface) (\w+)/gm)].map((x) => x[1])]));
+  const used = new Set();
+  const files = {};
+  for (const m of order) {
+    const head = [HEAD];
+    const mine = jsonImports.filter((l) => new RegExp(`\\b${/^import (\w+) /.exec(l)[1]}\\b`).test(text[m]));
+    for (const l of mine) { if (used.has(l)) throw new Error(`index.ts: two modules import ${l}`); used.add(l); head.push(l); }
+    for (const other of order) {
+      if (other === m) continue;
+      const names = typesOf[other].filter((n) => new RegExp(`\\b${n}\\b`).test(text[m])).sort(cmp);
+      if (names.length) head.push(`import type { ${names.join(', ')} } from './${other}';`);
+    }
+    files[`${m}.ts`] = `${head.join('\n')}\n\n${text[m]}`;
+  }
+  const left = jsonImports.filter((l) => !used.has(l));
+  if (left.length) throw new Error(`index.ts: no module uses ${left.join(' ')}`);
+  files['index.ts'] = `${HEAD}
+// Typed access to the made data: every name of every module of this folder, under the same name.
+// A page that needs one data file imports that module (./settings, ./views, ./kit-cards ...) and carries
+// no other file. The provenance (plan file and line of every value) is in ./provenance/ and is imported
+// by no module, so the shipped game need not carry it.
+${order.map((m) => `export * from './${m}';`).join('\n')}
+`;
+  return files;
 }

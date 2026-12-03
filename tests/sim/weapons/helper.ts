@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fusions, settings, weapons as weaponRows } from '../../../src/data/index';
-import { makeFixture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
+import { makeFixture, noteDeparture, stepSeconds, stubEnemies } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, EnemyHit, Fixture, FixtureOptions, Slot } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 
@@ -21,7 +21,7 @@ export interface WeaponFixture extends Fixture {
 }
 
 /** The enemies' damage for a test: health falls by the amount, bounded by what is left; a kill marks the body gone. */
-function testEnemies(hits: Landed[]): EnemiesModule {
+export function testEnemies(hits: Landed[]): EnemiesModule {
   return {
     ...stubEnemies,
     damage(state, _ctx, hit) {
@@ -30,7 +30,11 @@ function testEnemies(hits: Landed[]): EnemiesModule {
       if (!e || e.gone) return { dealt: 0, killed: false };
       const dealt = Math.min(e.hp, hit.amount);
       e.hp -= dealt;
-      if (e.hp <= 0) e.gone = true;
+      if (e.hp <= 0) {
+        // As the real enemies do (the contract's revision 1): the death is noted in state.departed.
+        e.gone = true;
+        noteDeparture(state, e, true, hit.weapon);
+      }
       return { dealt, killed: e.gone };
     },
   };

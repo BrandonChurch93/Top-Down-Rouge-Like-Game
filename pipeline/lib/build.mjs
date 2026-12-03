@@ -14,6 +14,7 @@ import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { readViews } from './views.mjs';
+import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
 import { makeIndexTs } from './indexts.mjs';
@@ -142,6 +143,16 @@ export function buildData(root, opt = {}) {
   // The views: values the settings hold only as text, or that stand in the prose, each read into a typed shape.
   const viewsWhere = 'pipeline/views.where.tsv';
   const views = readViews(firstRun.byPath, planDir, settings, settingsProv, { path: viewsWhere, text: fs.readFileSync(path.join(root, viewsWhere), 'utf8') });
+
+  // The enemy attacks under one set of names (a view over the enemy cards).
+  {
+    const attacksWhere = 'pipeline/attacks.where.tsv';
+    const attacks = readEnemyAttacks(enemyCards.values, enemyCards.provenance, planDir, settings, settingsProv, { path: attacksWhere, text: fs.readFileSync(path.join(root, attacksWhere), 'utf8') });
+    views.values.enemyAttacks = attacks.value;
+    views.provenance.enemyAttacks = attacks.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  }
 
   // The kit cards of the bosses file as fields, and the named measures of the enemy cards.
   const kitCards = readKitCards(firstRun.byPath, planDir, 'ENEMIES-bosses.md', settings);
@@ -290,11 +301,13 @@ export function buildData(root, opt = {}) {
     counts,
     files: Object.fromEntries(Object.keys(files).sort(cmp).map((n) => [n, sha256(files[n])])),
     dataSetHash,
-    dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
+    dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  files['index.ts'] = makeIndexTs({ views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
+  manifest.typedModulesSha256 = Object.fromEntries(Object.keys(typed).filter((n) => n !== 'index.ts').sort(cmp).map((n) => [n, sha256(typed[n])]));
   files['MANIFEST.json'] = stableJson(manifest);
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };
 }
