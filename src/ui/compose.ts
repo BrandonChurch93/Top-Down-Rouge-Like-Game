@@ -398,7 +398,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   readFaces(items, plainFaces);
-  const live = found.map((f) => !f.covered && !f.cut && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
+  const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
+  const live = found.map((f) => !f.covered && !f.cut && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
   const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? '') }));

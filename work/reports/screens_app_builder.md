@@ -2,6 +2,59 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## WORLD BOOT 2 and G1, third rev: the painted world's door, the helpers' newest, main d8ad8b5b. Dec 3, 2026, 2:59 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It holds origin/main d8ad8b5b (BATCH 1), origin/agent/screens-2 402378a2 (the Settings' binder and reducer, the eight binds reading the view, remap_keys' files as G2 had them) and origin/agent/screens-3 0e6fb5ad (PAINT 1, and land_rules, fusion, revive_prompt, post_revive carried), each by a merge that carries the trailer.
+
+### What the rev holds
+
+- WORLD BOOT (kit/REQUESTS.md R8), `src/app/world.ts`: `WorldBoot` calls the one install of `src/world/index.ts` once at boot; `enter(level)` at a level's start, awaited before the scene shows and before the clock steps a rule; `leave(level)` when the run is left or another level begins; the same level again (Retry, Restart) is no second load. Nothing of `src/world/` is edited. STATED: main's `src/world/index.ts` exports no `install` at d8ad8b5b, so the door answers false and the game plays on its stand-ins as before; when Q1's WORLD 2 lands the export, the app calls it with no edit of mine.
+- The graphics quality: the scene's `setQuality(word)` is told the option `graphics_quality` at boot and at each change, once a change. `src/app/store.ts`: `graphicsQuality`, `setGraphicsQuality`, `choicesOf(setting)` (the choices read from the plan's settings table). The contract `LevelScene` has no `setQuality`, so the call is by shape (a scene without it is left alone). `window.game.graphicsQualities()` and `setGraphicsQuality(word)` for the page's check.
+- SOUND 3 (the lead's line of 2:50 AM MT): merged with no conflict; the four lines of `src/app/core.ts` and the sound owner's `sounds.app(...)` calls stand as main has them; nothing of mine was changed by hand.
+- `src/ui/compose.ts`: a bar's fill is cut to its `amount` from the left, and a fill marked `well` with no box lies in its track (G3's finding: every bar was drawn full); an item of an element with a `part` carries `piece: { part, state?, pt }` for the painter (G3's ask, PAINT; `unitsPerPt` in `src/ui/window-rule.ts`); a stepper's arrow at the end it stands at takes no press (`at_start`, `at_end`, now fields of `LayoutElement` with `on` and `value`).
+- `src/ui/road.ts`: a Step kind `swap` (a sibling takes the screen's place); `back` goes to the screen's reducer first, and the road returns to the opener where it answers null. `src/ui/bind.ts`: `BindContext.view`, the screen's own view as its reducer left it. Types only: the road does not walk them yet.
+- Tests: `tests/app/world-boot.test.ts` (8), `tests/ui/bar-amount.test.ts` (20), four new in `tests/ui/compose-controls.test.ts`; page-check: the world at boot, the world in a run, each change of the quality told, in the four windows (12 lines).
+
+### MEASURED
+
+Written under this heading by the commit after this one, from the run on this tree.
+
+### PICKS of this rev: 0 new.
+
+### The store seams (the prober's ask, the lead's of 1:52 AM MT)
+
+M12.10 (STORES.md l.177) and M12.11 (l.178) are both proved by `tests/app/store-seams.test.ts` (30 tests).
+
+### PARTS 3: what a new save's first run can meet
+
+By SCREENS-menus.md l.575 ("`RIDE` goes straight to Keep Level 1 on first launch") and l.116 (the first Title offers `RIDE` and a small gear). "Wired" is what the build does today.
+
+- ALWAYS: title, hud, and victory or defeat. Wired.
+- ALWAYS by the plan, not wired: teach_captions (SCREENS-run.md l.889: four moments, five captions, each once at its first time; the first run is where they are met).
+- BY THE LEVEL (LA1.1 has its bosses): boss_warning, boss_bar, level_up, chest. Wired.
+- BY CHANCE of the run: evolve_fuse_choice and evolution (a weapon at its last rank with its relic, in a chest), wired; fusion (two parents in one run), not wired, UNKNOWN whether a first run of LA1.1 is long enough: the riders can say; controller_lost, wired; save_notices (a save that fails), not wired.
+- BY THE PLAYER'S CHOICE: pause, leave_prompt, end_run_confirm, restart_confirm, wired; banish_confirm (settings.json `starting_banishes` gives a new save its charge), wired; settings from the gear of the Title and from Pause, wired, its rows change nothing yet; from the Settings: remap_keys, import_save, delete_save, credits, not wired from a row.
+- NOT in a new save's first run: found_banner (SCREENS-run.md l.923: the weapon-reveal levels, the first is Land 1 level 5); land_rules (l.71: Lands 2 to 8); revive_prompt and post_revive (the revive is bought: BALANCE section 11 `single_revive`; a new save has no gold; UNKNOWN whether a pack's extra try, STORES.md l.184, can be had before the first run: the prober's); main_menu, world_map, land_view, loadout, outfitter, store, buy_confirm, refund_confirm, upgrades, stable, the three Codex screens (Main is offered by the returning Title, l.539); resume_panel and abandon_confirm (they need a ride kept from before); mount_won and campaign_ending (a lord's level); kit_swatch and app_icon (no screen of the game).
+
+### What Turn left, Turn right and the sideways lists block (the lead's ask of 1:52 AM MT)
+
+- Turn left and Turn right take the press and turn nothing on loadout, outfitter, stable and store (MEASURED: the four screens whose files name the control; buy_confirm and abandon_confirm show them under their dim, not live). G2 has the cut (a field of the view). The packs' plinth has its own (`packs.turn_left`, `packs.turn_right`), the prober's.
+- A list that scrolls sideways (`clip: x`) does not scroll: world_map on the sideways phone, codex_armoury on both phones, codex_bestiary on the four shapes (MEASURED: the screens whose files hold `"clip": "x"`). The Store's stock holds no such list in its files.
+
+### NOT DONE, in the lead's order, and faults
+
+- The Settings' rows change what they say: G2's binder and reducer are in the tree (`src/ui/binders/settings.ts`, `press(view, control, along?)`, deed `set`); the app does not call them yet. Next.
+- remap_keys: its files are in the tree by G2's merge (carried, not bound, not on the road); the two caps' marks are not drawn yet.
+- The five run screens: four carried by G3 in this rev, none bound or shown by the run yet.
+- The road whole (Main's doors, World Map, deeds to the save, the helpers' `press` and `viewOf` walked).
+- The sound's test of the app's lines (`unsent('app', sent)` empty, the sound owner's mail of 2:03 AM MT): not written. STATED from `linesFrom('app')` on this tree: 25 triggers, 78 lines; they name the Stable's pick, a mount won, the Bestiary's reveal, a purchase, an equip, the Codex, a land and a level chosen: screens the road does not walk yet. A test that fails cannot land and a test with a list of leaves is what the lead ruled out for M8, so it comes with the road. The core sends today only what the sound owner wrote in it (pause, resume, panelOpens, destructiveConfirm).
+- A stepper's arrow at its end is dead to a press but is not drawn dimmer (the arrows are no element of the files; the painter's part).
+- The size of the build (the lead's question of 2:40 AM MT, answered by mail): the 2,3xx files are the composed layouts, one chunk a file, fetched only when a screen asks; MEASURED on d287bf49: the Title loads 11 files, 4,331,931 bytes in the wide window.
+- The loop's 0-step and 2-step pictures (the lead's Q2): UNKNOWN until a measure on a real display.
+- A real pack on disk was never loaded by me: UNKNOWN until Q1's WORLD 2 is in my tree.
+- A FAULT OF MINE: two mails of this hour (to the lead, the build's size; to G2, the next cut) carried the times 2:52 and 2:53 AM MT, which I did not read from the clock; the clock read 2:44 AM MT after them.
+- Everything under NOT DONE of the second rev below still stands, but the bars (mended here).
+
 ## G1, second rev: the composer's three faults mended, Back and the gear, M7 and M8 with no leave. Dec 3, 2026, 1:45 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It holds origin/main b9888f8, origin/agent/screens-2 0c94bec (store, buy_confirm, refund_confirm, upgrades, mount_won, world_map) and origin/agent/screens-3 327a80e (the three Codex screens, credits, resume_panel and the other ten carried), each by a merge that carries the trailer.

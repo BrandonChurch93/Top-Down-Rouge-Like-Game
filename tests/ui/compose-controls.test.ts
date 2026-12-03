@@ -130,3 +130,29 @@ describe('the name of a land', () => {
     expect(levels.filter((land) => land.code !== undefined).length).toBe(levels.length);
   });
 });
+
+describe('a stepper at an end', () => {
+  it.each(FAMILIES)('%s: the arrow of the end a stepper stands at takes no press; its other arrow does', (family) => {
+    const [first, last] = [STEPPER_ENDS[0]!, STEPPER_ENDS[STEPPER_ENDS.length - 1]!];
+    let atEnds = 0;
+    let seen = 0;
+    // Every moment of the Settings in this family, at the first Text size (a file's name ends in the family).
+    for (const held of layoutsOf('settings').filter((l) => l.name.endsWith(`_${family}.json`))) {
+      const atEnd = everyElement(held.file).map((found) => found.el).filter((el) => el.role === 'stepper' && (el.at_start === true || el.at_end === true));
+      atEnds += atEnd.length;
+      const controls = composed(held.file.elements, family).made.controls;
+      for (const el of atEnd) {
+        const mine = controls.filter((c) => c.name === el.name);
+        const less = mine.find((c) => c.id.endsWith(`:${first}`))!;
+        const more = mine.find((c) => c.id.endsWith(`:${last}`))!;
+        // Out of the list's sight neither takes a press; in sight the spent end is dead and the other alive.
+        if (!less.enabled && !more.enabled) continue;
+        seen += 1;
+        expect(less.enabled, `${held.name}: ${el.name}, ${first}`).toBe(el.at_start !== true);
+        expect(more.enabled, `${held.name}: ${el.name}, ${last}`).toBe(el.at_end !== true);
+      }
+    }
+    expect(atEnds).toBeGreaterThan(0);
+    expect(seen).toBeGreaterThan(0);
+  });
+});
