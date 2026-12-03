@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
-from solids import build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
+from solids import WAITING, build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
 from ground import quilt, wear, cast, stone  # noqa: E402 (the base that repeats by itself; the worn paths; the colour moves)
 
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
@@ -230,7 +230,7 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
-    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': solid_rows}, indent=2) + '\n').encode()
+    out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING]}, indent=2) + '\n').encode()
     return out, meta
 
 def main():

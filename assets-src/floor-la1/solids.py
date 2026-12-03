@@ -45,7 +45,14 @@ ROUND = [
     # the sheet, the class of the rules (src/scenes/level/kinds.ts, SOLID_CLASSES), the setting of its radius, its things from the left
     ('solid_small_sheet_t1.png', 'small', 'prop_small_radius_L', ['solid_small_pillar', 'solid_small_stone', 'solid_small_stump']),
     ('solid_medium_sheet_t1.png', 'medium', 'prop_medium_radius_L', ['solid_medium_tower', 'solid_medium_rubble']),
+    # the pillar of a Walled Courtyard (game-plan/BALANCE-feel.md l.305: a `Small solid`, `prop_small_radius_L`),
+    # a class of its own in the scene's list since SCENE 19: one pillar painted three times
+    ('solid_pillar_sheet_t1.png', 'pillar', 'prop_small_radius_L', ['solid_pillar_a', 'solid_pillar_b', 'solid_pillar_c']),
 ]
+# Classes that are painted, cut and packed here while the scene's list of classes on main does not hold them yet
+# (the pillar: SCENE 19, in the lead's trial t29 on Dec 3, 2026). Their rows go to solids.json under `waiting`,
+# where no painter reads them, and move to `solids` in the commit that empties this list.
+WAITING = ('pillar',)
 # The wall, painted in five directions: two rows, read in reading order.
 LONG = ('solid_long_sheet_t1.png', 'long', 'prop_long_length_L', ['solid_long_a', 'solid_long_b', 'solid_long_c', 'solid_long_d', 'solid_long_e'], 2)
 

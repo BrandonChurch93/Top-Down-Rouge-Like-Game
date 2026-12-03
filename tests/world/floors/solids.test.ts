@@ -33,6 +33,8 @@ const BODY_L: Record<string, number> = {
   small: 2 * settingNumber('prop_small_radius_L'),
   medium: 2 * settingNumber('prop_medium_radius_L'),
   long: proseNumber('prop_long_length_L'),
+  // a Walled Courtyard's pillar is a Small solid (game-plan/BALANCE-feel.md l.305)
+  pillar: 2 * settingNumber('prop_small_radius_L'),
 };
 /**
  * The classes of the rules whose picture for land 1 is owed: no frame of assets-src/floor-la1 holds one yet,
@@ -45,6 +47,11 @@ const OWED: readonly string[] = ['pillar'];
 const CLASSES: readonly string[] = SOLID_CLASSES;
 /** The classes this part paints: those of its frames. */
 const PAINTED: readonly string[] = [...new Set(SOLIDS.map((s) => s.class))];
+/**
+ * Every made frame of a solid: those the painter reads and those that wait, cut and packed, for the scene's
+ * list of classes to hold their class (assets-src/floor-la1/solids.py, WAITING).
+ */
+const MADE = [...solids.solids, ...solids.waiting];
 
 describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
   it('give every class of the rules a picture, in the land\'s pack, and no other class', () => {
@@ -55,6 +62,9 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
     // no painted class is outside the rules' classes; no class is both painted and owed
     for (const c of PAINTED) expect(CLASSES, c).toContain(c);
     for (const c of OWED) expect(PAINTED, c).not.toContain(c);
+    // a frame that waits is of a class whose painter is owed, and the painter reads none of them
+    for (const s of solids.waiting) expect(OWED, s.frame).toContain(s.class);
+    expect(SOLIDS).toHaveLength(solids.solids.length);
     // a wall is painted in more than one direction; a round thing has none
     for (const s of SOLIDS) expect(s.angleDeg !== undefined, s.frame).toBe(s.class === 'long');
     expect(SOLIDS.filter((s) => s.class === 'long').length).toBeGreaterThan(2);
@@ -62,7 +72,7 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
 
   it('trace every frame to the tool\'s own file, untouched, and hold it at the floor\'s own pixels a L', () => {
     expect(solids.pxPerL).toBe(meta.pxPerL);
-    for (const s of solids.solids) {
+    for (const s of MADE) {
       const name = s.frame.split('/')[1]!;
       expect(s.frame.split('/')[0]).toBe(part.part);
       const f = part.frames.find((x) => x.name === name)!;
@@ -79,7 +89,7 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
   });
 
   it('paint each body to the size of the rules, read by name, with the ground pivot inside the paint', () => {
-    for (const s of solids.solids) {
+    for (const s of MADE) {
       expect(s.bodyL, s.frame).toBeCloseTo(BODY_L[s.class]!, 9);
       const f = part.frames.find((x) => x.name === s.frame.split('/')[1])!;
       const img = decodePng(readFileSync(join(SRC, f.file)));
