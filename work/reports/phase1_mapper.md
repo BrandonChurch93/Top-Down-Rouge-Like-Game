@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 4 on T22: holds fa0ae7a1 (Dec 3, 2026, 3:23 AM MT)
+
+Ordered by the lead at 3:15 AM MT (T22 LANDED: merge origin/main, run the whole test and the build, mail the rev by its name). The merge is `381d74a` (no conflict; no file of PARTS 4 moved by it: `git diff origin/main HEAD` names `parts/PARTS.json`, `pipeline/parts.mjs` and this file alone). `src/data/MANIFEST.json` is not moved.
+
+### MEASURED on 381d74a, 3:15 to 3:23 AM MT
+
+- `npm test` exit 0: 231 files (230 passed, 1 skipped), 3,166 tests, 3,123 passed, 0 failed, 43 skipped, 0 todo. tsc inside it and alone: exit 0.
+- `npm run build` exit 0: 702 files, 14,877,482 bytes (the lead's trial: the same two numbers).
+- `npm run parts -- --check`: PASS, 2,310 parts, all stand-in, 27 lines kept of parts the data no longer names.
+- The lead's trial counts 3,124 passed and 42 skipped; mine 3,123 and 43; the sum is the same 3,166. STATED cause: my clone holds neither `references/kit/parts/` nor `research/round7/compose/layouts/` (the standing rule: never check them out whole), so `tests/tools/review.test.ts` (1) and `tests/ui/carry.test.ts` (1) both skip by their own `skipIf`. Which of the two the lead's clone runs: UNKNOWN to me.
+- The 43 skipped, by file: run-away 9, rise 7, run-every-tick 4, run-purchases 4, run-wall 4, run-wide-block 4, run-wide 4, pickups 2, ringshown 1, ringspot 1, blight_curse.real 1, review 1, carry 1. Against d8ad8b5b (34): the two ringspot tests of the slide run now; new are rise 7 (until B1), pickups 2 (CONTRACT 3), and the "switch off" halves of ringspot and ringshown (1 each, `it.runIf(!RING_SLIDES_OFF_PROPS)`: not owed while the switch is on).
+
+### NOT DONE
+
+- Nothing of PARTS 4 changed: every part is a stand-in until a painter's folder names it (the register reads the folders; no painter's part is on main yet).
+
 ## OWED rev 2 and ASKS rev 21 (Dec 3, 2026, 3:09 AM MT)
 
 Ordered by the lead at 2:53 AM MT (OWED rev 2 on d8ad8b5b) and at 3:06 and 3:08 AM MT (addendum 009 into ASKS as rev 21). Both files are on `agent/phase2-map`, which holds main `83c5599a`.
