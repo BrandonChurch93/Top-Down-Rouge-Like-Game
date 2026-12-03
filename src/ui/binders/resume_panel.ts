@@ -1,15 +1,19 @@
 // The binder of the Resume Run panel: the saved run's land, level and wave clock, and what it carried with
 // its ranks, on the panel and on the Resume card of the menu behind it. No run is on hand on this screen
-// (state is null): the binder takes a plain view, and until the save exists (src/app/save/) `bind` shows the
-// view of the lists' fixture. See src/ui/bind.ts for a binder's shape.
+// (state is null): the binder takes a plain view; `bind` shows the view the road hands it, and the view of the
+// lists' fixture where the road hands none. See src/ui/bind.ts for a binder's shape.
 import { levels } from '../../data/index';
 import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { wordWidth } from '../own-words';
+import { designBox } from '../window-rule';
+import type { Family } from '../window-rule';
 import { nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Carried, SavedRun } from './fixtures/account';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 
 export const screens = ['resume_panel'] as const;
 
@@ -31,13 +35,22 @@ export function shownView(): ResumeView {
 /**
  * The moment of the panel a view asks for: a run this build cannot read shows the reason and DISCARD RUN
  * (`incompatible`; with the prompt DISCARD RUN opens over it, `discard_prompt`); a run saved inside a boss
- * fight shows the restart note (`boss_note`, exact rules l.191); else `panel`. The other moments of the
- * folder are the app's: where the focus stands (`focus_resume`, `tile_name`) and the parent behind (`over_title`).
+ * fight shows the restart note (`boss_note`, exact rules l.191); a tile named, where the family holds the
+ * moment, `tile_name`; else `panel`. The other moments of the folder are the app's: where the focus stands
+ * (`focus_resume`) and the parent behind (`over_title`).
  */
-export function resumeMoment(view: ResumeView, discarding = false): string {
+export function resumeMoment(view: ResumeView, discarding = false, moments: readonly string[] = []): string {
   if (view.run === UNREADABLE) return discarding || view.discarding === true ? 'discard_prompt' : 'incompatible';
-  return view.run.atBoss ? 'boss_note' : 'panel';
+  if (view.run.atBoss) return 'boss_note';
+  return view.named !== undefined && moments.includes(TILE_NAME) ? TILE_NAME : 'panel';
 }
+/**
+ * The moment with a tile's name plate. Given the moments the family holds a layout of (the road's
+ * `where.moments`), `resumeMoment` names it for a view with a tile named: the sideways phone alone holds it
+ * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). STATED: the lists
+ * composed no plate over the restart note (`boss_note`); a tile named there shows no name.
+ */
+export const TILE_NAME = 'tile_name';
 
 export const KINDS = ['weapons', 'relics'] as const;
 export type Kind = (typeof KINDS)[number];
@@ -241,8 +254,101 @@ function showLand(elements: LayoutElement[], code: string): void {
   }
 }
 
-/** Lay a view over a copy of a file of the panel. */
-export function show(elements: LayoutElement[], view: ResumeView): void {
+const TIP = /^tile name, ([^ ]+)$/;
+const HEAD_WORD = 'panel head word';
+/** research/round7/compose/dk/el.py l.18 (TOL): less than this of a unit is no covering. */
+const TOL = 0.01;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** dk/widgets.py l.3573: the pointer of a plate under its thing is the part turned half round, in degrees. */
+const HALF_TURN = 180;
+const SIDES = ['above', 'below'] as const;
+type Side = (typeof SIDES)[number];
+/** The Text size and the window a file was composed for: what the measure of a name needs. */
+export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
+interface Tip { tip: LayoutElement; words: LayoutElement; pointer: LayoutElement }
+function tipOf(elements: LayoutElement[]): Tip | null {
+  const tip = [...each(elements)].find((el) => TIP.test(el.name) && kids(el).length > 0);
+  const words = tip === undefined ? undefined : kids(tip).find((k) => k.name_id !== undefined);
+  const pointer = tip === undefined ? undefined : kids(tip).find((k) => k !== words);
+  return tip === undefined || words === undefined || pointer === undefined || tip.box === undefined || words.box === undefined || pointer.box === undefined ? null : { tip, words, pointer };
+}
+/** What the name plate of a file is wider by than its name on one line: taken before another name is laid. */
+function tipPad(elements: LayoutElement[], room: Room | undefined): number | null {
+  const t = tipOf(elements);
+  const wide = t === null || room === undefined ? null : wordWidth(t.words, room);
+  return t === null || wide === null ? null : t.words.box![W]! - Math.ceil(wide);
+}
+/** Where each element's box begins: the place of what holds it. */
+function origins(elements: LayoutElement[]): Map<LayoutElement, [number, number]> {
+  const out = new Map<LayoutElement, [number, number]>();
+  const walk = (list: LayoutElement[], x: number, y: number): void => {
+    for (const el of list) { out.set(el, [x, y]); walk(kids(el), x + (el.box?.[X] ?? 0), y + (el.box?.[Y] ?? 0)); }
+  };
+  walk(elements, 0, 0);
+  return out;
+}
+/**
+ * The name plate of a tile on the sideways phone (game-plan/SCREENS-menus.md l.545: "a tap on a tile, or the
+ * focus on it, shows its name in the `tooltip` part"; LR500): the plate of the file, given to the tile the view
+ * names (`named`), or left on the file's own tile with the name of the item now on it. It is laid as the lists
+ * laid the file's (research/round7/compose/dk/widgets.py tooltip(), l.3537 to l.3586, and
+ * screens/resume_panel.py l.614 to l.626): the plate is as wide as its name on one line and the room the file
+ * gave about it, and as tall as the file's; it stands above its tile, its middle over the tile's, inside the
+ * design box, and where it would cover the letters of the panel's head there, under the tile; its pointer
+ * faces the tile. Without the table of widths (src/ui/own-words.ts) the plate keeps the file's width.
+ * STATED: the lists' plate takes two lines for a name wider than their cap (dk/shapes.py l.148), a cap
+ * src/data does not hold; here a name stands on one line.
+ */
+function nameTile(elements: LayoutElement[], named: string | undefined, room: Room | undefined, pad: number | null): void {
+  const t = tipOf(elements);
+  if (t === null) return;
+  const { tip, words, pointer } = t;
+  const tiles = KINDS.flatMap((kind) => [...cellsOf(elements, kind).values()]).flatMap((c) => (c.tile === null ? [] : [c.tile]));
+  const id = named ?? (tip.hidden === true ? undefined : words.name_id);
+  const tile = id === undefined ? undefined : tiles.find((el) => shownId(el) === id);
+  if (tile === undefined || id === undefined) { tip.hidden = true; return; }
+  delete tip.hidden;
+  const was = tip.name;
+  tip.name = `tile name, ${id}`;
+  for (const k of kids(tip)) if (k.name.startsWith(was)) k.name = `${tip.name}${k.name.slice(was.length)}`;
+  words.name_id = id;
+  // The file's own measures: the plate's height, the pointer's, and how far the pointer stands into the plate.
+  const at = origins(elements);
+  const [th, pw, ph] = [words.box![H]!, pointer.box![W]!, pointer.box![H]!];
+  const into = words.box![Y]! > pointer.box![Y]! ? pointer.box![Y]! + ph - words.box![Y]! : words.box![Y]! + th - pointer.box![Y]!;
+  const wide = room === undefined || pad === null ? null : wordWidth(words, room);
+  const tw = wide === null ? words.box![W]! : Math.ceil(wide) + pad!;
+  const [ax, ay] = at.get(tile)!;
+  const anchor = { x: ax + tile.box![X]!, y: ay + tile.box![Y]!, w: tile.box![W]!, h: tile.box![H]! };
+  const within = room === undefined ? null : designBox(room.shape as Family);
+  const heads = [...each(elements)].filter((el) => el.name === HEAD_WORD && el.box !== undefined).map((el) => ({ x: at.get(el)![X]! + el.box![X]!, y: at.get(el)![Y]! + el.box![Y]!, w: el.box![W]!, h: el.box![H]! }));
+  const cx = anchor.x + anchor.w / 2;
+  const x = within === null ? cx - tw / 2 : Math.min(Math.max(cx - tw / 2, within.x), within.x + within.width - tw);
+  const pad_ = (words as Loose)['pad'];
+  const inset = (typeof pad_ === 'number' ? pad_ : 0) + pw / 2;
+  const px = Math.min(Math.max(cx, x + inset), x + tw - inset);
+  const plateAt = (side: Side): number => (side === 'above' ? anchor.y - ph - th : anchor.y + anchor.h + ph);
+  const clear = (side: Side): boolean => {
+    const y = plateAt(side);
+    if (within !== null && (y < within.y - TOL || y + th > within.y + within.height + TOL)) return false;
+    return !heads.some((a) => a.x < x + tw - TOL && a.x + a.w > x + TOL && a.y < y + th - TOL && a.y + a.h > y + TOL);
+  };
+  const side = SIDES.find(clear);
+  if (side === undefined) throw new Error(`The Resume panel's name plate of "${id}" stands clear of the head's word on neither side of its tile.`);
+  const y = plateAt(side);
+  const [ox, oy] = at.get(tip)!;
+  const top = side === 'above' ? y : y - ph + into;
+  tip.box = [x - ox, top - oy, tw, th + ph - into];
+  words.box = [0, y - top, tw, th];
+  pointer.box = [px - pw / 2 - x, side === 'above' ? th - into : 0, pw, ph];
+  if (side === 'above') delete pointer.rotate; else pointer.rotate = HALF_TURN;
+}
+
+/**
+ * Lay a view over a copy of a file of the panel. With the file's `room` the name plate of a tile (the sideways
+ * phone's `tile_name`) takes the width of the name it shows.
+ */
+export function show(elements: LayoutElement[], view: ResumeView, room?: Room): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   setVars(elements, 'menu.main.land_line', { land: landOf(view.open.land), level: view.open.level });
   const run = view.run;
@@ -252,11 +358,19 @@ export function show(elements: LayoutElement[], view: ResumeView): void {
   setVars(elements, 'menu.resume.level', { level: run.level });
   setVars(elements, 'menu.resume.clock', { clock: clockText(run.clock) });
   showLand(elements, run.land);
+  const pad = tipPad(elements, room);
   showCells(elements, run);
+  nameTile(elements, view.named, room, pad);
   showStrip(elements, run);
 }
 
-export const bind: Binder = (elements) => show(elements, shownView());
+/**
+ * The view the road hands (BindContext.view: the save's kept ride as the app reads it) is the one laid; where
+ * the road gave none (a still of the composed moment, a screen opened from outside) the lists' fixture is.
+ * The file is the caller's to choose by `resumeMoment(view)`: a run that cannot be read laid over a file of a
+ * run's values leaves those values as the file holds them.
+ */
+export const bind: Binder = (elements, ctx) => show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
 
 /** The controls of the panel and of its prompt, and the screens they lead to. */
 export const RESUME = 'menu.resume.resume';
@@ -274,9 +388,12 @@ const STRIP_TILE = /^tile_(weapons|relics)_tile_\d+_(\w+)$/;
  * cannot read). The X returns to the opener. RESUME asks the save for the run and goes to the ride. ABANDON
  * opens its prompt. On a run that cannot be read DISCARD RUN opens the prompt over the panel, whose DISCARD
  * asks the save to drop the run and returns, and whose CANCEL closes the prompt. A tile of the build strip
- * names its item (`named`, the moment `tile_name`).
+ * names its item (`named`, the moment `tile_name`); any other press, and a press on the tile named, puts the
+ * name away (research/round7/compose/screens/resume_panel.py l.51: "Any tap or a move of the focus puts it
+ * away").
  */
-export function press(view: ResumeView, control: string): Step<ResumeView> | null {
+export function press(given: ResumeView, control: string): Step<ResumeView> | null {
+  const { named: was, ...view } = given;
   const readable = view.run !== UNREADABLE;
   if (view.discarding === true) {
     if (control === CANCEL) return { kind: 'stay', view: { ...view, discarding: false } };
@@ -288,6 +405,6 @@ export function press(view: ResumeView, control: string): Step<ResumeView> | nul
   if (control === ABANDON && readable) return { kind: 'open', view, screen: ABANDON_CONFIRM, with: { road: 'resume' } };
   if (control === DISCARD && !readable) return { kind: 'stay', view: { ...view, discarding: true } };
   const tile = STRIP_TILE.exec(control);
-  if (tile !== null && readable) return { kind: 'stay', view: { ...view, named: tile[2]! } };
+  if (tile !== null && readable) return { kind: 'stay', view: tile[2] === was ? view : { ...view, named: tile[2]! } };
   return null;
 }

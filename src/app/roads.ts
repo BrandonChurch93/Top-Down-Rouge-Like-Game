@@ -89,7 +89,7 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   // PICK (game-plan/SCREENS-menus.md l.586 names no entry the Armoury opens on; every composed file of it holds
   // a detail beside or under its list): with no entry chosen the Armoury stands on its first composed moment.
   codex_armoury: held(() => armoury.shownView(), (view, control) => armoury.press(view, control), (view) => (view.chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(view.chosen))),
-  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family)), (view) => bestiary.bestiaryMoment(view.opened ?? null)),
+  codex_bestiary: held(() => bestiary.shownView(), (view, control, where) => bestiary.press(view, control, !bestiary.pagedIn(where.family), where.moments), (view, where) => bestiary.viewMoment(view, !bestiary.pagedIn(where.family), where.moments)),
   codex_achievements: held(() => achievements.shownView(), (view, control) => achievements.press(view, control), (view) => achievements.achievementsMoment(view)),
   // What the Settings open (l.577: "Delete Save has two steps"; l.547; l.588).
   delete_save: held((): erase.DeleteView => ({ step: erase.STEPS[0] }), (view, control) => erase.press(view, control), (view) => erase.deleteMoment(view.step)),

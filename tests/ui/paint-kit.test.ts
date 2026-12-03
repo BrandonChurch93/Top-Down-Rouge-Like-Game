@@ -1,7 +1,7 @@
 // kit/REQUESTS.md R5: a part of a layout is drawn by its picture where the kit's register has one, and as the
 // stand-in where it has none; a test holds both. The pictures of this file are made up (their sizes are no
 // number of the game); the size of a pt in each of the four windows is read from src/data/ui/rules.json.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
@@ -360,7 +360,7 @@ describe('the room inside a part\'s rims (the register\'s well; SCHEMA.md l.545)
 
 describe('the register committed in the tree (R5)', () => {
   const root = resolve(__dirname, '../..');
-  const onDisk = existsSync(resolve(root, REGISTER_FILE.slice(1)));
+  const onDisk = existsSync(resolve(root, REGISTER_FILE));
 
   it('is the register of no pack exactly when the tree has no register.json', () => {
     if (!onDisk) expect(COMMITTED).toEqual(NO_KIT);
@@ -369,6 +369,15 @@ describe('the register committed in the tree (R5)', () => {
 
   it('has no row that cannot be drawn', () => {
     expect(COMMITTED_FAULTS).toEqual([]);
+  });
+
+  it('is named by no path from the root of a host: the built script carries the names, and the host check reads such a string as a file the site loads', () => {
+    expect(REGISTER_FILE.startsWith('/')).toBe(false);
+    const source = readFileSync(resolve(root, 'src/ui/kit-register.ts'), 'utf8');
+    // A quoted string that starts at the root and ends as a file's name does.
+    expect([...source.matchAll(/(["'`])(\/[^"'`\s]+\.[a-z0-9]+)\1/gi)].map((m) => m[2])).toEqual([]);
+    // The register is read where a pack is in the tree: the relative pattern finds the same file.
+    if (onDisk) expect(COMMITTED).toEqual(readRegister(JSON.parse(readFileSync(resolve(root, REGISTER_FILE), 'utf8'))).register);
   });
 
   it('names no file that is not committed beside it: the built site asks for nothing that is not there', () => {
