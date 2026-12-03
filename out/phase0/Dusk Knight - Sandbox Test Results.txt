@@ -1,0 +1,58 @@
+Dusk Knight - Sandbox Test Results
+Agent: /root/sandbox_prober. Run: 2026-12-03 00:01 to 00:04 UTC (2026-12-02 17:01 to 17:04 MST), about 3 minutes of machine time. Every line is labeled MEASURED or UNKNOWN.
+
+STEP 1 - THE MACHINE
+MEASURED OS: Ubuntu 26.04.1 LTS, Linux kernel 6.1.155, x86_64
+MEASURED CPU count: 4
+MEASURED RAM: 7.8 GiB total, 7.2 GiB available, no swap
+MEASURED Free disk: 18 GB free of 25 GB on /
+MEASURED node v20.20.2; npm 10.8.2; python3 3.14.8; ffmpeg 8.0.1; git 2.53.0; gh 2.103.3. None missing.
+MEASURED Pillow 13.0.0 is installed for python3. The Python 'playwright' module is missing; the Node package playwright 1.65.1 is installed at /home/user/node_modules/playwright (require it by that path).
+MEASURED A Playwright browser is installed: ~/.cache/ms-playwright holds chromium-1255, chromium_headless_shell-1255 and ffmpeg-1013. It launched headless with no install step.
+UNKNOWN Whether 'npx -y playwright@latest install chromium' works and how long it takes: not run, because the step asks for it only when no browser is installed.
+
+STEP 2 - CLONE
+MEASURED Clone (--filter=blob:none --sparse): 2.41 seconds
+MEASURED Sparse checkout set (--no-cone '/*' '!/references/' '!/research/' '!/prompts/'): 1.31 seconds
+MEASURED Size of .git: 13 MB. Size of the working tree without .git: 9.3 MB (du -sh).
+MEASURED HEAD commit on main: 52649d18e2206bee48e4fa76c5fa0adea8955181 (2026-12-02 23:56:07 UTC, 'Build: Phase 0 started; shared rules copied again at 7921650, less the account lines')
+MEASURED Top level after checkout: .gitignore, AGENTS.md, PLAN.md, README.md, config/, game-plan/, kit/. references/, research/ and prompts/ were not checked out.
+
+STEP 3 - PUSH
+MEASURED Push succeeded: 'git push origin agent/sandbox-test' exit code 0 in 2.28 seconds, output ' * [new branch] agent/sandbox-test -> agent/sandbox-test'. No login prompt, no error.
+MEASURED Commit pushed: 0e92797c619b9d82c1b86d5d4adac20ad871dc42, author Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>, message 'Agent test: a sandbox pushes a branch' + blank line + trailer 'Co-authored-by: Perplexity <noreply@perplexity.ai>'. File SANDBOX-TEST.txt holds one line: 2026-12-03 00:01:33 UTC.
+MEASURED 'git ls-remote origin agent/sandbox-test' returns that same commit, so the branch is on GitHub. main was not pushed to; no force push.
+UNKNOWN 'gh api user --jq .login': not run, because the step asks for it only when the push fails for lack of a login.
+
+STEP 4 - VIDEO
+MEASURED 'Dusk Knight - Sandbox Test Clip - 1280x720.mp4' made with ffmpeg (testsrc2, libx264, yuv420p): 1141088 bytes. ffprobe: h264, 1280x720, 30 fps, 90 frames, 3.000 seconds.
+
+STEP 5 - WEBGL 2 IN HEADLESS CHROMIUM (Playwright 1.65.1)
+MEASURED Browser version string: 159.0.8154.6 (user agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36)
+MEASURED Default launch (no flags): webgl2 context created = True
+MEASURED   UNMASKED_VENDOR_WEBGL: Google Inc. (Google)
+MEASURED   UNMASKED_RENDERER_WEBGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+MEASURED   MAX_TEXTURE_SIZE: 8192; MAX_TEXTURE_IMAGE_UNITS: 32
+MEASURED   Also: VERSION 'WebGL 2.0 (OpenGL ES 3.0 Chromium)'; MAX_COMBINED_TEXTURE_IMAGE_UNITS 64; MAX_RENDERBUFFER_SIZE 8192; MAX_VIEWPORT_DIMS 8192x8192; MAX_SAMPLES 4; MAX_DRAW_BUFFERS 6; MAX_3D_TEXTURE_SIZE 2048; MAX_ARRAY_TEXTURE_LAYERS 2048
+MEASURED   getSupportedExtensions() (30): EXT_clip_control, EXT_color_buffer_float, EXT_color_buffer_half_float, EXT_conservative_depth, EXT_depth_clamp, EXT_float_blend, EXT_polygon_offset_clamp, EXT_texture_compression_bptc, EXT_texture_compression_rgtc, EXT_texture_filter_anisotropic, EXT_texture_mirror_clamp_to_edge, NV_shader_noperspective_interpolation, OES_draw_buffers_indexed, OES_sample_variables, OES_shader_multisample_interpolation, OES_texture_float_linear, OVR_multiview2, WEBGL_clip_cull_distance, WEBGL_compressed_texture_astc, WEBGL_compressed_texture_etc, WEBGL_compressed_texture_etc1, WEBGL_compressed_texture_s3tc, WEBGL_compressed_texture_s3tc_srgb, WEBGL_debug_renderer_info, WEBGL_debug_shaders, WEBGL_lose_context, WEBGL_multi_draw, WEBGL_polygon_mode, WEBGL_shader_pixel_local_storage, WEBGL_stencil_texturing
+MEASURED   Launch + probe took 627 ms
+MEASURED Launch with --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist: webgl2 context created = True
+MEASURED   UNMASKED_VENDOR_WEBGL: Google Inc. (Google)
+MEASURED   UNMASKED_RENDERER_WEBGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+MEASURED   MAX_TEXTURE_SIZE: 8192; MAX_TEXTURE_IMAGE_UNITS: 32
+MEASURED   Also: VERSION 'WebGL 2.0 (OpenGL ES 3.0 Chromium)'; MAX_COMBINED_TEXTURE_IMAGE_UNITS 64; MAX_RENDERBUFFER_SIZE 8192; MAX_VIEWPORT_DIMS 8192x8192; MAX_SAMPLES 4; MAX_DRAW_BUFFERS 6; MAX_3D_TEXTURE_SIZE 2048; MAX_ARRAY_TEXTURE_LAYERS 2048
+MEASURED   getSupportedExtensions() (31): EXT_clip_control, EXT_color_buffer_float, EXT_color_buffer_half_float, EXT_conservative_depth, EXT_depth_clamp, EXT_disjoint_timer_query_webgl2, EXT_float_blend, EXT_polygon_offset_clamp, EXT_texture_compression_bptc, EXT_texture_compression_rgtc, EXT_texture_filter_anisotropic, EXT_texture_mirror_clamp_to_edge, NV_shader_noperspective_interpolation, OES_draw_buffers_indexed, OES_sample_variables, OES_shader_multisample_interpolation, OES_texture_float_linear, OVR_multiview2, WEBGL_clip_cull_distance, WEBGL_compressed_texture_astc, WEBGL_compressed_texture_etc, WEBGL_compressed_texture_etc1, WEBGL_compressed_texture_s3tc, WEBGL_compressed_texture_s3tc_srgb, WEBGL_debug_renderer_info, WEBGL_debug_shaders, WEBGL_lose_context, WEBGL_multi_draw, WEBGL_polygon_mode, WEBGL_shader_pixel_local_storage, WEBGL_stencil_texturing
+MEASURED   Launch + probe took 616 ms
+MEASURED Difference between the two launches: vendor, renderer and limits are identical (software rendering, SwiftShader, in both). Extensions only in the flagged launch: EXT_disjoint_timer_query_webgl2. Extensions only in the default launch: none.
+
+STEP 6 - THE LARGEST PICTURE A REVIEWER SEES UNSCALED
+MEASURED Method: white PNGs filled with rows of random 4-digit numbers, DejaVu Sans 12 px, black, one number every 40 px, one row every 16 px. Each PNG was looked at whole with the image-reading tool; the nine numbers (first six of the top row, last three of the bottom row) were written to a file before any answer file was opened, then compared by script.
+MEASURED 1024x1024: 9 of 9 right
+MEASURED 1568x1568: 8 of 9 right (bottom row: read 9026, true 2066)
+MEASURED 2048x2048: 8 of 9 right (bottom row: read 3498, true 3684)
+MEASURED 3072x3072: 2 of 9 right
+MEASURED 4096x4096: 0 of 9 right
+MEASURED 1024x1024 crop (top-left) of a 4096x4096 picture: 9 of 9 right. (The crop cuts a 26th number in half at the right edge; the last three whole numbers of the bottom row were used.)
+MEASURED Note on the 4096 line: the first 4096 picture was looked at in the same step as its own crop, so its top row was no longer a blind read. It was thrown out and a second 4096 picture with new numbers was made and looked at alone; the 0 of 9 is from that second picture. The crop result is from the first picture.
+MEASURED Summary of the lines above: full marks at 1024 and on the 1024 crop; one misread each at 1568 and 2048; almost nothing right at 3072 and 4096. This fits a picture being scaled down somewhere above 1024 px a side, but does not prove the exact size. Safe rule from these numbers: for 12 px detail, send pictures of 1024 px or 1024 px crops.
+UNKNOWN The exact pixel size at which scaling starts and the exact size delivered: the image tool reports only the file size, not the delivered dimensions. Between 1024 (perfect) and 1568 (one error) no size was tested.
