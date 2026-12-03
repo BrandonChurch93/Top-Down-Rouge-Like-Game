@@ -300,13 +300,13 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
   /**
    * Passes the moment after a death. The app holds the field's screen for a moment after the step at which the
-   * knight dies, before the end's screen stands (kit/addenda/012, rule 4: the death moment, `death_moment_s`,
+   * knight dies, before the end's screen stands (kit/addenda/012-sizes-and-lengths.md l.39, rule 4: `death_moment_s`,
    * counted by the app; the rules take no step in it, so the state's hash and the replay stay). The screen that
    * stands right after the ending step stands through the whole moment, and the first change is to the end's
    * screen (STATED by the app's builder, Dec 3, 2026, 10:26 AM MT). So, for a run that ended by death alone:
    * while that screen still stands the loop is called again, a step at a time, for at most the moment's length
    * in ticks; if it never changes, it was the end's screen. Every other end calls nothing.
-   * PICK (kit/addenda/012, rule 4, gives the moment its length and no word on how a capture passes it): a view of
+   * PICK (kit/addenda/012-sizes-and-lengths.md l.39 gives the moment its length, no word on a capture's way through it): a view of
    * a ride's last step, and advanceUntil's stop at an end, show the screen of the end, not the moment before it.
    */
   function passEnd(): void {
