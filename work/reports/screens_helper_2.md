@@ -6,6 +6,95 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 4 (Dec 3, 2026, 7:05 AM MT): the composer on the planning's real art; 14 screens through the gate; the stand-in gone; the Outfitter's turn laid for O76, NOT APPROVED
+
+- Holds main 5e88c7a7 (the planning's `research/round7/compose/art/`, read only; a sparse pattern for that one
+  folder, 36 files; git fetches each source picture by its path as the library asks for it).
+- `pipeline/compose/lay.py`: the art library is the planning's `art/artlib.py`. Its `REPO` names the planning
+  machine's root; where that holds no `.git`, lay.py points it at this repo, so each piece is cut from the git
+  objects at the revision the index names. `dk/art.py`'s `path` is restated line for line with one change: the
+  cache file is written to `--cache`, outside the repo (default `/tmp/dk-compose-cache/real`); the layout names
+  it `art/cache/<id>.webp` as on main. Needs numpy and scipy beside Pillow.
+- (a) THE CACHE, MEASURED by sha256 against `art/CACHE-SHA256.txt` (807 listed): 328 pictures built by the 14
+  runs; 328 equal, 0 differ, 0 not listed. The other 479 listed are of screens not run.
+- (b) THE COMPOSED FILES, MEASURED with `lay.py <screen> --prove` against origin/main 5e88c7a7, three Text
+  sizes, four shapes: 1,657 of the planning's files rebuilt; 1,489 byte-equal, 168 equal but for the root of a
+  path, 0 differ, 0 not on main. By screen (equal + rooted): title 84 + 0; main_menu 207 + 12; loadout 21 + 36;
+  stable 84 + 24; outfitter 75 + 24; store 182 + 0; codex_armoury 66 + 0; codex_bestiary 108 + 0; settings
+  302 + 0; packs 84 + 0; pack_page 168 + 0; save_notices 60 + 24; import_save 48 + 24; delete_save 0 + 24.
+  The rooted: main_menu the seal's `icon` of `view_victory_*`; every other the `ref` line (read line by line
+  for delete_save, save_notices, import_save here; loadout and stable at COMPOSER 2 and 3).
+- The stand-in went: `pipeline/compose/standin/` is removed and lay.py has no `--standin`. Its four screens
+  (title, main_menu, loadout, stable) rebuild with the real library to the same counts. The real index confirms
+  what was fitted: the knight 792 by 543; the Tourney Champion 1515 by 1038. The Wingless Drake's source is
+  1448 by 1086 with its lowest painted point at 918 (STATED by `art_index.json`); the stand-in's 1280 by 960
+  with 811 was a fit of the same share, not the source's size.
+- The build's own 60 files of COMPOSER 1 to 3 (title 24, main_menu 24, stable 12) laid again with the real
+  library: `git status` shows none changed; lint PASS for each.
+- New: `pipeline/compose/moments/outfitter.py` and `layouts/outfitter/look_turned_not_approved_*` (12), for O76.
+  The library's own `on_plinth(owed='TURNED')` is given to the preview's figure (the form the Store's
+  `preview_turned` lays, store.py `look_show`). MEASURED: each file differs from the planning's `owned_equip`
+  of its shape in the screen's name, the `ref` line and the figure (the placeholder and its word for the
+  picture; the 12 compared element by element); lint PASS; drawn on a copy in /tmp at three Text sizes, four
+  shapes: tool exit 0, 0 MISS lines; two pictures looked at (computer 100%, upright phone 150%).
+- TRIED, not taken: the same `owed='TURNED'` for the Stable. The planning's `screens/stable.py` reads the
+  picture's box of what `w.turning` returns, and stops on the iPad and the upright phone with no picture
+  (`'NoneType' object has no attribute 'w'`, 6 of 12). The Stable's turn stays as COMPOSER 3 laid it.
+- MEASURED after the runs: `git status --short` shows nothing of `research/`; no `art/cache` and no
+  `__pycache__` stands under `research/`; `git diff --name-only origin/main -- research/ references/
+  game-plan/ prompts/ PLAN.md` prints nothing.
+- NOT DONE: no binder reads a build's composed file (no screen's code is changed until the rev is listed). The
+  Store has no build moment laid. The other 35 screen modules of the planning were not run through the gate.
+
+### COMPOSER 3 (Dec 3, 2026, 6:42 AM MT): the Stable through the gate; the Stable's turn laid for O76, NOT APPROVED
+
+- The gate, MEASURED with `lay.py stable --prove` against origin/main b636686e: 84 equal, 24 equal but for the
+  root of a path (the `ref` line), 0 differ, of 108. Loadout 21 + 36, title 84, main_menu 207 + 12 run again
+  with the same index: 0 differ.
+- Fitted: the Wingless Drake's foot share, 811 of 960, from its three figure boxes of main (`widest_mount`, the
+  computer); 405 and 406 of 480 do not give them, so the stand-in states 1280 by 960 (its 640 cache is 640 by
+  480, the size loadout's head crops ask). UNKNOWN: its source's own size. The two stage paintings are longer
+  than 640 px (main names their 1280 cache); their shape is read by no layout (three shapes tried, 108 equal).
+- New: `pipeline/compose/moments/stable.py` and `pipeline/compose/layouts/stable/stall_turned_not_approved_*`
+  (12). The planning's module has no state of a turn; `build(mod, S, m)` wraps the library's `w.turning` for the
+  one build and puts the library's placeholder `TURNED` (the Store's `preview_turned`) in the mount's own box.
+  MEASURED: each file differs from the planning's `stall_save_a` of its shape in the screen's name, the `ref`
+  line and that one element (two shapes read line by line); lint PASS; drawn on a copy in /tmp at three Text
+  sizes, four shapes: tool exit 0, 0 MISS lines; two pictures looked at.
+- PICK (O76; no plan line names the turned stall): the placeholder stands in the mount's own box, not in the
+  library's default figure box at the stall's foot, so nothing else of the stall moves when the mount turns.
+- NOT DONE: no binder reads the new file (the lead's rule: no screen's code is changed until the rev is
+  listed); the Outfitter (99 differ) and the Store (146 differ) are not through the gate.
+
+### COMPOSER 2 (Dec 3, 2026, 6:30 AM MT): everything of COMPOSER 1 moved out of research/ into pipeline/compose/; loadout through the gate
+
+- The manager's BUILD-27 and the lead's mail of 6:11 AM MT: nothing is laid, changed, moved or removed under
+  `research/`. Done in 03b344b1: `research/` stands as on main. MEASURED on this rev:
+  `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+  COMPOSER 1 (0e4e2545, 81dbf682) is superseded: its paths under `research/` are gone.
+- The folder (one line for the manager): the build's own composed files stand in
+  `pipeline/compose/layouts/<screen>/`, each with `not_approved` in its name. No planning file is mended yet.
+- `pipeline/compose/lay.py`: runs the planning's composer where it stands and writes nothing there (no
+  bytecode, no picture cache, no layout; MEASURED: `git status` shows only `pipeline/compose/` after every
+  run). The build's moments are `pipeline/compose/moments/main_menu.py` and `title.py` (`more(mod)`), laid over
+  the planning's modules by import: `screens/main_menu.py` and `screens/title.py` are byte-equal to main.
+- `pipeline/compose/standin/` (artlib.py, standin_index.json, README.md): the stand-in for the composer's `art/`.
+  The scripts of COMPOSER 1 (prove.sh, render_new.sh) are `lay.py --prove` and `lay.py --tool --render` now.
+- The gate, MEASURED with `lay.py <screen> --prove` on main b636686e's composer: title 84 equal; main_menu 207
+  equal and 12 equal but for the root of a path (the seal's `icon`, as the lead took it at 6:11); loadout 21
+  equal and 36 equal but for the root of a path (the `ref` line: `screens/loadout.py` names the reference from
+  `/home/user/workspace/r6_drafts/`, main's file from the repo root); 0 differ on the three.
+- Fitted for loadout: the knight's source 792 by 543; nine mounts, each the one whole-pixel size (searched 40 to
+  640 each way) that gives its 11 distinct head crops of main. Title and main_menu proven again with them.
+- The 48 files of `layouts/main_menu/` and `layouts/title/`: laid again by `lay.py` on the composer where it
+  stands; MEASURED byte-equal, each, to the 48 of COMPOSER 1 (81dbf682); lint PASS. One moment drawn after the
+  move on a copy of the composer in /tmp (`--tool --render`): 12 pictures, tool exit 0, 0 MISS lines.
+- Not through the gate, nothing laid: stable (57 equal, 24 but for a root, 3 differ, `mutation_preview` not
+  built: an id the index lacks), outfitter (99 differ), store (36 equal, 146 differ). Loadout has no moment
+  owed that I know of; the turn on the Outfitter and the Stable (O76) waits for their gate.
+- The word: the planning's composed file is "the planning's one"; where a section below says "approved" of a
+  planning file, read that.
+
 ### COMPOSER 1 on 0e4e2545 (Dec 3, 2026, 6:01 AM MT): the stand-in for art/ proven on two screens; four moments laid for O88, NOT APPROVED
 
 - The gate the lead set (5:40 AM MT: a stand-in index for a screen only if every composed file of it rebuilds
