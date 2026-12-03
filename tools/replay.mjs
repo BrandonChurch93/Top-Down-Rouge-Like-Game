@@ -14,6 +14,11 @@ import {
 } from './lib/replay-run.mjs';
 
 const a = args();
+// --twice and --all-rates take no value: a file named right after one of them is a file to play (so that
+// `npm run replay -- <file>`, whose script ends with the two flags, plays that file and not replays/).
+for (const flag of ['twice', 'all-rates']) {
+  if (typeof a[flag] === 'string') { a._.unshift(a[flag]); a[flag] = true; }
+}
 const out = typeof a.json === 'string' ? a.json : 'out/work/replay/replay.json';
 
 function ratesAsked() {
