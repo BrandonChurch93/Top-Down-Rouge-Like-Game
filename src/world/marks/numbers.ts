@@ -194,7 +194,19 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
     if (highlightAttacks === undefined && markPalette === undefined) atStart = held;
     return held;
   }
-  const palette = dangerPalette(name);
+  let palette: DangerPalette;
+  try {
+    palette = dangerPalette(name);
+  } catch (fault) {
+    // A word of the sink that the plan's table does not hold never throws a picture away: the setting's own
+    // start is painted and the word is said once (it is held under its own key from here on). The setting's
+    // own word with no row is a fault of the data and is thrown: the tests paint with it.
+    if (markPalette === undefined || name === settingWord('danger_mark_palette')) throw fault;
+    console.warn(`The marks have no danger palette "${name}": the setting's own, "${settingWord('danger_mark_palette')}", is painted in its place.`);
+    const own = paintNumbers(highlightAttacks, settingWord('danger_mark_palette'));
+    made.set(key, own);
+    return own;
+  }
   const approved = look === 'approved';
   const washFrom = proseNumber('mark_fill_from_pct');
   const numbers: PaintNumbers = {

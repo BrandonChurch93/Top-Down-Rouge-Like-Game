@@ -7,7 +7,7 @@ import { fieldNumberSize, settingNumber, views } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { installField } from '../../../src/world/marks/index';
-import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, STEP_OF_EM, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
+import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, NUMBER_STYLES, STEP_OF_EM, faceOf, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
 
 interface Picture { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean }
 
@@ -107,6 +107,15 @@ describe('with the field\'s pictures held', () => {
     expect(a.pictures[0]!.tint).toBe(n.big);
     expect(b.pictures[0]!.tint).toBe(n.plain);
     expect(a.pictures[0]!.sy / b.pictures[0]!.sy).toBeCloseTo(screen.numbersPt.big / screen.numbersPt.plain, 9);
+  });
+
+  it('the two styles of a number have a plain colour in the data, and a style with none is told apart', () => {
+    const n = fieldNumbers();
+    expect(faceOf(NUMBER_STYLES.big)).toBe(n.big);
+    expect(faceOf(NUMBER_STYLES.plain)).toBe(n.plain);
+    expect(faceOf(NUMBER_STYLES.big)).not.toBeNull();
+    expect(faceOf(NUMBER_STYLES.plain)).not.toBeNull();
+    expect(faceOf('no such style')).toBeNull();
   });
 
   it('a number\'s size is never under the floor in points of the screen, and no size of the type table is under it', () => {
