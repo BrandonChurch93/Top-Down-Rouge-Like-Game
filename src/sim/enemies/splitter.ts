@@ -11,7 +11,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
 import { at, cardOf, classOf, marked, num, standIns, tierNum, tougher, words } from './reads';
 
 const ROLE = 'Splitter';
@@ -189,7 +189,7 @@ export const splitter: Hand = {
       // S1 (l.321, l.332): the fixed box closes; "The feet anchor does not advance."
       enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
-        const cls = classOf(heading);
+        const cls = strikeClass(state, ctx, e, classOf(heading));
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'live',
           shape: boxOf(e, heading), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
@@ -219,7 +219,7 @@ export const splitter: Hand = {
     k.hz = -1;
     // No ground mark for a regular (l.318); the Clamp box for an elite (l.319, l.330).
     if (marked(heading, tierOf(e) === 'regular')) {
-      const cls = classOf(heading);
+      const cls = strikeClass(state, ctx, e, classOf(heading));
       k.hz = addHazard(state, {
         ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
         shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},

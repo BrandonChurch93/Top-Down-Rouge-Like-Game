@@ -18,6 +18,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import type { Gait, Hand, Host, SmallChild } from './frame';
+import { strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { hookCap, planNumber, warningBudget } from './plan';
 import { inSummonGrace, isSummon } from './summoner';
@@ -76,7 +77,6 @@ interface Ai {
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
 
-const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 /** The setting that holds each class's damage in land 1, level 1. */
 const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
 
@@ -361,15 +361,8 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
  */
 function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 'tell' | 'live'): void {
   const ai = aiOf(e);
-  let cls = card.class;
-  if (cls === 'Graze' && rallied(state, ai) && ai.rallyHit === 1) {
-    // A rally: the next Graze strike of a linked regular takes rally_strike_class.
-    const word = ctx.data.word('rally_strike_class');
-    const raised = DAMAGE_CLASSES.find((c) => c === word);
-    if (!raised) throw new Error(`rally_strike_class is no damage class: "${word}"`);
-    cls = raised;
-    ai.rallyHit = 0;
-  }
+  // A rally: the next Graze strike of a linked regular takes rally_strike_class (./hand.ts, strikeClass).
+  const cls = strikeClass(state, ctx, e, card.class);
   const { x, y } = e.pos;
   const { dx, dy } = ai;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.

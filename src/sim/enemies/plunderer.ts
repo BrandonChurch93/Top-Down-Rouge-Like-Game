@@ -9,7 +9,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, tierOf } from './hand';
 import { at, classOf, has, marked, num, standIns, tougher } from './reads';
 
 const ROLE = 'Plunderer';
@@ -116,7 +116,7 @@ export const plunderer: Hand = {
       // S1 (l.494): the cone behind the body, where it stood through the tell ("Do not move the Cone").
       enter(state, ctx, e, 'strike', num(KICK, 'strike_s'));
       if (!hazardBy(state, k.hz)) {
-        const cls = classOf(KICK);
+        const cls = strikeClass(state, ctx, e, classOf(KICK));
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'live',
           shape: coneOf(e), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
@@ -167,7 +167,7 @@ export const plunderer: Hand = {
       k.hz = -1;
       // No ground mark for a regular (l.491); the cone from W1 for an elite, a giant, a boss or a lord (l.492).
       if (marked(KICK, tierOf(e) === 'regular')) {
-        const cls = classOf(KICK);
+        const cls = strikeClass(state, ctx, e, classOf(KICK));
         k.hz = addHazard(state, {
           ownerId: e.id, owner: 'enemies', attack: KICK.split(',')[0]!.trim(), class: cls, phase: 'tell',
           shape: coneOf(e), liveAt: k.until, endAt: k.until + ctx.ticks(num(KICK, 'strike_s')), once: true, raw: host.raw(cls), own: {},
