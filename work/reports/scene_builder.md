@@ -3,6 +3,780 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 6: the ground looks as one layer at the most of a ground effect (R70); a hazard of mark kind none is nothing at all (written Dec 3, 12:25 PM MT)
+
+Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Commits on 42a1bf34: bfdf52e3 (the
+layer, kind none, their tests), bfbeb693 (the dev page's still), e2459aeb (a comment: the pick below), then
+this report. origin/main stands at d6a3d888 (MEASURED, `git fetch origin main` at about 12:22 PM MT): nothing to merge.
+
+### What it holds
+
+1. R70, the lead's yes of 12:03 PM MT ("one layer shown at the cap"). `src/scenes/level/view.ts`: every part
+   of an item of the kind `shape` whose look is a ground look (`GROUND_SHAPE_LOOKS`: mutation_fire, censer,
+   mutation_holy) is laid in ONE layer of the picture's box (`GROUND_LAYER`), a container shown through one
+   `AlphaFilter` at `weapon_ground_alpha_max` (`kinds.ts`, `groundAlphaMax()`, read by `settingNumber`;
+   game-plan/BALANCE-weapons.md l.1211, l.1334). Inside the layer a part is laid at its alpha over that
+   most. So one normal part alone is drawn as strong as it asked, and parts that lie over each other are
+   drawn at the most times what they cover together, never over the most. The layer stands among the box's
+   children at the place of the list where the first ground look comes (after every thing listed before
+   it, before every thing after), is moved only when that place changes, and is hidden in a picture with
+   no ground look. A wash gate that stands open before the layer is shut by a turn right before it, on the
+   picture the wash is counted in. The fade's second picture (the ghost) has a layer of its own by the same code.
+2. Kind none, the lead's ruling of 12:10 PM MT ("a hazard of mark kind none is listed as nothing at all, a
+   missile neither"). `src/scenes/level/footprint.ts`, `isShot`: a live `once` capsule whose mark is of
+   kind none is no shot. With the enemies' ENEMIES 18 (kind none on a body's own blows) the cream dot under
+   a Hound's Cut-in goes; a missile carries no mark and stays seen. NOT MEASURED on a ride: ENEMIES 18 is
+   not on my tree.
+3. The tests named, as ordered ("name the test that holds 'a hazard with mark kind none paints nothing',
+   or add it with its red control"): `tests/scenes/level/hazard-mark.test.ts`, "lists nothing at all for a
+   hazard of the kind `none`, in its tell and live, whatever its shape and whether it is spent by its first
+   hit" (16 cases: capsule, circle, sector, ring; once or staying; tell or live; RED CONTROL in each: the
+   same hazard with its mark taken off is listed), and the older "lays nothing on the ground for the kind
+   `none` ...", whose line on the live capsule now expects nothing.
+
+### MEASURED
+
+- `npx tsc --noEmit -p .`: no output, exit 0 (on e2459aeb).
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts` on e2459aeb: 43 files (41 passed, 2 failed); 409 tests: 405 passed, 4 failed, 0 skipped (/tmp/r6-d.log). The 4
+  failed are the same other parts' tests as in rev 5 (marks.test.ts x3: the looks `neutral`, riderHit, the
+  unknown look, green with MARKS 14 by its painter's own measure; door.test.ts: R46's flags), none of mine.
+  Mine alone (`tests/scenes/level`, no-clock, engine-math): 37 files, 254 passed, 0 failed (/tmp/r6-b.log, on
+  bfdf52e3's tree before the dev page's two files).
+- `npm run build` on e2459aeb: exit 0; dist/ holds 2782 files, 73,312,497 bytes; 0 paths not relative; 0 outside addresses that could be loaded (/tmp/r6-build3.log).
+- New tests: `tests/scenes/level/ground-layer.test.ts` (5 tests) and one in `wash.test.ts`. Red controls
+  RUN: with the division by the most taken out of `view.ts` the two tests of strength fail (2 failed, 3
+  passed); with the `none` line taken out of `isShot` two tests of hazard-mark fail; with the turn before
+  the layer hidden the layer's part is drawn with the gate open (asserted inside the test).
+- The dev page, `node src/scenes/level/dev/ground-still.mjs` (the demo state, the stand-in's flat fill of
+  the first ground look, 0, 1 and 3 circles on one place; software drawing; opacity measured on the canvas
+  in an 8 px square as (with - without) / (the fill's colour - without)):
+  one look 0.2989 (asks 0.3); three looks 0.3505 (the most is 0.35; three laid plainly 0.657). The 0.0005
+  over 0.35 is within one step of an 8-bit channel there (UNKNOWN which rounding; not looked into).
+  CONTROL, the same script with the layer switched off in `view.ts` (then put back): three looks 0.6548.
+  Facts `out/work/scene/rev6/FACTS.json` (67bceb173fbb), control `out/work/scene/rev6/control/FACTS.json`
+  (e1569e8ac4a2), git-ignored.
+- The built page (dist of bfdf52e3, build exit 0), `node out/work/scene/p5/shots.mjs LA1.1 20261202 all
+  3062,4532 wide`, against rev 5's stills of the same states (1136d635; state hashes 9a42d74cd2955aad and
+  7bd921fbf2569723 on both): 0 page errors. Tick 3062 (the Censer alone): 57,162 pixels differ, at most
+  26 of 255 on a channel. Tick 4532 (the Censer and two holy boxes): 58,374 differ, at most 39.
+- PICKS of my folders: 74 (`node tools/picks.mjs`, then `work/PICKS.md` put back), one more than rev 5.
+
+### SEEN (each still looked at by me)
+
+- `out/work/scene/attach/rev6-wide-ground-0-1-3-looks-and-3-with-the-layer-off-300.png` (95db0f955ad2), four
+  cuts at 300 percent side by side, the dev page's stand-ins: the knight is a white oval, an enemy a red
+  disc, the ground flat dark green. First: no look. Second: one pale green disc beside the knight. Third:
+  three on one place, a little paler than one, the ground still plainly seen through it. Fourth (the layer
+  off): the same three as a much whiter disc, the ground nearly lost. No fault seen in the first three.
+- `out/work/scene/attach/la11-seed20261202-all-tick4532-rev5-1136d635-left-rev6-bfdf52e3-right-300pct.png`
+  (b8377db520d1), the built page, rev 5 left, rev 6 right: the knight with lance on the grass, two wolves,
+  two raiders; a tall pale green box (the two holy boxes end to end, the scene's stand-in) and the Censer's
+  round smoke about him. Right: the box is nearly as before; the Censer's warm glow and its pale ring line
+  are FAINTER than left, the grass less yellowed.
+  FAULT TO JUDGE: that is the Censer's additive picture (its glow), which now adds to the layer and not to
+  the ground. So a ground look's ADDITIVE picture is no longer drawn as it was alone; only its normal parts
+  are. It is the pick below.
+
+### PICKS (74 in my folders; new in this rev: 1)
+
+- `src/scenes/level/view.ts`, `picture()`: a ground look's additive picture is laid inside the layer
+  (BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"; the plan says nothing of a picture
+  that adds light). To undo, one line: lay a picture with `add` in the picture's own layer. Told to the
+  effects' painter (about 12:22 PM MT by my clock), whose Censer it changes.
+
+### Told to other parts
+
+- The effects' painter: the Censer's glow under the layer (above), and yes to its R72 seam (kind `swing`).
+- The knight's painter: the bit `hitTint`, 8192, set by the scene for `reduce_motion_rider_hit_tint_s`.
+- The screens agent: the scene reads `state.view.base.hudTop * zoom` for the top strip; `setFlashing(word)`
+  after `setQuality`.
+- No list another part's test reads moved in this rev.
+
+### NOT DONE
+
+- The helpers' own page ride (running since 12:04 PM MT in the worktree of main 34a176cf; its end comes as
+  a report-only rev).
+- The flash rev (off: no flash flag; reduced: `hitTint` on the knight, an enemy's flag stays): after this,
+  by the lead's order of 12:10 PM MT. It needs `hitTint?: 8192` in `src/contracts/world.ts` (WorldFlags),
+  which is not mine.
+- The `coming` cue held clear of the top strip, and `size2` = the top of the health mark: the next rev.
+- The reader of R71's four words; the item `swing` (R72): after the contract's lines are on main.
+- No ride of the rules with ENEMIES 18: the Cut-in's dot going is proved by test alone.
+
+## SCENE 29 rev 5, a report-only rev: the page ride's end, the event Gargoyle Hound's Cut-in (written Dec 3, 12:00 PM MT)
+
+No code moved since a261e413. This closes the "NOT DONE at this writing" of the section below.
+
+MEASURED: `node out/work/scene/p5/strikes.mjs wide 3 still none 5 28000` in a worktree of main 34a176cf
+(`dist/` built there from 34a176cf), 11:18 to 11:59 AM MT, exit 0. LA1.1, seed 5, the no-upgrades rider kept
+alive, never steering, the wide window (1920 x 1080), every third step pictured: 28,403 steps, world tick
+28,000, 9,336 pictures drawn and checked, 0 faults, 0 page errors. Facts:
+`out/work/scene/p5/34a176cf/P5-FACTS-wide-still-none-5.json` (4e976b76b4ed), git-ignored.
+
+The strikes of the ride, each counted by the rules' own state at every step (strikes; with a tell before
+it; without; ticks of the tell; with a mark on the floor in the tell):
+
+| Body, form, card | Strikes | With tell | Without | Tell, ticks | Floor mark in the tell |
+|---|---|---|---|---|---|
+| Boar Raider, regular, Hook | 58 | 58 | 0 | 42 | 0 |
+| Gargoyle Hound, regular, Cut-in | 120 | 120 | 0 | 44 | 0 |
+| Ironclad Captain, Shield-Wall Rally | 6 | 6 | 0 | 54 | 6 |
+| Ironclad Captain, Heavy Cleave | 7 | 7 | 0 | 57 | 7 |
+| Boar Raider, ELITE, Raking Pair | 2 | 2 | 0 | 46 | 2 |
+| Boar Raider, EVENT, Hook | 2 | 2 | 0 | 42 | 0 |
+| Giant Boar Raider, Giant Hook | 6 | 6 | 0 | 54 to 66 | 6 |
+| Giant Boar Raider, G1 (War Cry) | 2 | 2 | 0 | 54 to 66 | 2 |
+| Gargoyle Hound, elite, Crossing Pair | 3 | 3 | 0 | 51 | 3 |
+| Gargoyle Hound, EVENT, Cut-in | 1 | 1 | 0 | 44 | 0 |
+
+No helper struck in this ride (helpers are born at tick 18673; the helper's Hook is shown by the probe of
+the section below, seed 20261202). So of the four the lead named: three by the page ride, one by the probe.
+
+The event Gargoyle Hound's Cut-in (id 3586, tell 27527 to 27571, strike 27571 to 27587), 400 percent:
+- `out/work/scene/p5/34a176cf/crops/p5-wide-tick27563-tell_enemy_la1_gargoyle_hound_event_Cut_in_Pack_Flanker-400pct.png`
+  (043b57c4ffc5). SEEN: two Gargoyle Hounds at the knight's left on the grass, among blue gems, a flask and
+  coins. The upper one, at the crop's centre (the event body), lies flat and stretched, head toward the
+  knight: the pose of the tell. The lower one runs. NO mark on the floor. The tell is seen as a pose alone,
+  about 55 px long on the page; nothing tells an event Hound from a regular one.
+- `...tick27571-strike_...-400pct.png` (dfdc7fc80f05). SEEN: the same Hound in a leaping pose, legs out; a
+  small cream dot under its hind legs (the strike's hazard, a capsule of radius 0.047 L with no `mark`,
+  painted as a danger mark of that size); the other Hound has run on to the right; a burst of fire and
+  sparks at the knight's cape (a weapon's, not the Hound's).
+  FAULT seen, the same as the event Boar Raider's: the strike paints a mark it never showed in its tell. In
+  this ride the live hazards with no hazard of the tell before them: Hook 22 and Cut-in 121 of the pictured
+  steps (the facts file, `lives`).
+
+## SCENE 29 rev 5: no hazard with an effect under a danger look (the look `neutral`); the holy line with the ground looks (R69); BUILD-24's strikes on main's built page; the four owed (written Dec 3, 11:47 AM MT)
+
+Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Code commit 1136d635; then the merge of
+origin/main d6a3d888 (six files under `kit/` alone: MEASURED, `git diff 1136d635 110dfdf3 --stat`), 110dfdf3;
+then this report. A PAIR with the marks' painter's MARKS 14 (the lead's ruling of 11:34 AM MT).
+
+### A correction of rev 4's report, first
+
+The line of the rev 4 section below that says the elites' marks with effect none moved from `hazard` to
+`warning` is FALSE: the elites write them with raw 0 where the class is null (`src/sim/elites/play.ts` l.388,
+READ), so they were warnings already. What rev 4's rule moved: the Sapper's Dead Fuse (`src/sim/enemies/sapper.ts`
+l.185 to l.187, raw > 0) and the Skirmisher's reserve (`skirmisher.ts` l.81 to l.83, radius 0, never live).
+Mailed to the lead at 11:22 AM MT.
+
+### What rev 5 holds
+
+1. `WARNING_NEUTRAL = 'neutral'` (kinds.ts), a look of the row `warning`. A hazard with an effect that is no
+   solid is listed under it, with its geometry in `shape` and that geometry's fields as a hazard's item has
+   them (as `solid`). An event's warning (no effect, raw 0) keeps its shape's look. `WARNING_LOOKS` is now
+   the four shapes, `entry`, `solid`, `neutral`. `WARNING_DANGER_LOOKS` names the looks of the row that a
+   painter paints in a danger family (the four shapes). `isPlainNeutral(h)`.
+2. The stand-in draws `neutral` as it draws `solid` (the shape's edge in pieces, pale, no fill): the two are
+   told apart by the marks' painter. Agreed with the marks' painter by mail (11:42 AM MT, its word: every
+   field stands; it paints the rim in separated pieces, graphite and off-white, no fill, steady).
+3. The test the lead ordered, `tests/scenes/level/neutral-hazard.test.ts`, "lists no hazard with an effect
+   under a danger look ...": every effect (none, slow, solid) x every class x tell and live x five shapes
+   (a box among them) x three raws. RED CONTROL in the same test: the judge says danger of the same shape
+   with no effect (hurting, and as an event's warning), and of an effect's item put back under its shape's
+   look as main had it. MEASURED beside it: with the model's new branch switched off (one line, put back
+   after) the file is 3 failed, 3 passed, the first red "none circle Graze tell raw undefined: warning
+   circle: expected true to be false".
+4. R69: `mutation_holy` is in `GROUND_SHAPE_LOOKS`: listed under the bodies and the knight.
+5. `dev/dev.ts`: the dev ride's count of warnings reads `isNeutralHazard`.
+
+### MEASURED (Dec 3, on 1136d635's code; the merge after it moved kit text alone)
+
+- `npx tsc --noEmit -p .` on 110dfdf3: exit 0 (11:45 AM MT).
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts` on 110dfdf3 (11:46 AM MT): 42 files,
+  398 passed, 4 failed, 0 skipped. The scene's own folders with no-clock and engine-math alone: 36 files, 247
+  passed, 0 failed (11:38 AM MT, before R69's one word; the 42-file run holds them all again).
+  THE FOUR REDS are the other parts' tests, the same four as rev 4b, each cured by a rev of its owner:
+  `tests/world/marks/marks.test.ts` "the row warning: the scene names its looks" (no case `solid` on main;
+  with MARKS 13 no case `neutral` until MARKS 14), "the row ring riderHit ... 0 cases", "a look nobody knows
+  never throws ..."; `tests/world/sheets/door.test.ts` "gives every flag a bit of its own" (reduceMotion,
+  WORLD 8).
+- `npm run build` on 1136d635: exit 0 (11:41 AM MT).
+- No whole `npm test` (the lead's word of 6:55 AM MT).
+- PICKS of the scene's folders: 73 (`node tools/picks.mjs`, then `rg -c`; the file put back). One new:
+  `src/scenes/level/kinds.ts`, WARNING_NEUTRAL: a slow hazard rides under `neutral` until its maker writes a
+  look for it.
+
+### What rev 5 does NOT change on a page: the pixels wait for MARKS 14 (MEASURED)
+
+The built page of 1136d635 with main's marks' painter, the same state as main's page (LA1.3, seed 20261202,
+rider all kept alive, wide, tick 3894, state hash 32d5ce00a447ef2e): the three Dead Fuses are still crimson
+danger circles. Pixels that differ from main 34a176cf's page: all inside the box 865,485 to 1010,528 (at the
+knight). Why (READ, `src/world/marks/paint.ts` l.133 to l.141): the marks' painter of main draws a look it
+has no case for as "a plain circle of the mark's size ... painted as the danger mark it may be". The same for
+the Captain's Shield-Wall Rally (LA1.1, tick 5480): rev 4b's page and rev 5's page differ in 0 pixels.
+Stills, each looked at:
+- `out/work/scene/p5/cmp/la13-tick3894-main-mine-diff-200.png` (dd415d9395ff): main left, rev 4b middle,
+  the difference right. Three overlapping crimson circles with dark rims, alike on both; in their boxes 0
+  of 84,681, 0 of 85,264, 0 of 84,972 pixels differ.
+- THE TWO STILLS OF THE RALLY, and a third:
+  `out/work/scene/p5/rev5/rally-la11-tick5480-main34a176cf-left-4b-f484d3a5-middle-rev5-1136d635-right-100pct.png`
+  (4d9295aab00e). SEEN in each: the Captain, gold outline, sword raised, in a crimson circle 3 L in radius
+  with a dark and pale double rim and a second double rim inside it (the front of the tell, nearly out), a
+  red wash over grass and paving. A danger mark in every sense; nothing neutral or bone-gold. The three
+  alike; main against the others differs in 499 pixels of the crop, at the knight's side.
+
+### BUILD-24's open point: the strikes on main 34a176cf's built page
+
+All on `dist/` built from main 34a176cf in a worktree (`/tmp/main-wt`), the wide window, the rider kept
+alive. Two ways, each said:
+(a) THE PAGE RIDE, every third picture drawn and checked as in the ride of 10:19: `node
+out/work/scene/p5/strikes.mjs wide 3 still none 5 28000` (LA1.1, seed 5, the no-upgrades rider, never
+steering). Started 11:18 AM MT; at this writing 18,000 of 28,403 steps, 5,880 pictures drawn, 0 faults, 0
+page errors. NOT DONE at this writing: its end, with the event Gargoyle Hound's Cut-in (tick 27571 in node);
+it follows as a report-only rev.
+(b) THE PROBE: the ride made in node by the real rules, played by the page from its replay, the page set to
+the tick (`out/work/scene/p5/shots.mjs`).
+
+| Body | Way | Level, seed, rider | Tell from, strike at | Still at 400 percent (sha256, first 12) |
+|---|---|---|---|---|
+| elite Boar Raider, Raking Pair | (a) | LA1.1, 5, none | 10964, 11010 | `p5/34a176cf/crops/p5-wide-tick11001-tell_..._Raking_Pair_elite_Swarmer-400pct.png` (a7849b31f6a5); strike `...tick11010-strike_...` (f84d7ecd9f4d) |
+| elite Boar Raider, Raking Pair | (b) | LA1.3, 20261202, all (the elites agent's ride: its ticks 5780 and 5826, id 302, the same here) | 5780, 5826 | 200 percent: `p5/elite/la13-elite-boar-tick5815-200pct.png` (2d131520073b), `...tick5826...` (901788ad0690) |
+| event Boar Raider, Hook | (a) | LA1.1, 5, none | 14880, 14922 | `...tick14914-tell_..._event_Hook_Swarmer-400pct.png` (a679845f7ddb); strike `...tick14922-strike_...` (191e116e1674) |
+| helper Boar Raider, Hook (one of 12 helpers of the Giant's War Cry) | (b) | LA1.1, 20261202, none, never steering | 18803, 18845 | `p5/helper/...tick18830-tell-helper-Hook-400pct.png` (737a2f04e795); strike (b2a1e1aea252); four ticks at 200 percent (4cf1d555daa6) |
+| event Gargoyle Hound, Cut-in | (a) | LA1.1, 5, none | strike 27571 in node | NOT DONE at this writing |
+
+(All under `out/work/scene/`, git-ignored.) WHAT I SEE, faults included:
+- Elite, LA1.1 tick 11001 (tell): the elite Boar Raider, large, gold outline, under the knight's horse (the
+  horse's legs lie over his head). Round him a danger cone with a dark and a pale rim, rounded, pointing up
+  at the knight; a hit spark on his leg. A regular Boar Raider below. The tell is seen: the mark, and the
+  body's raised arm at the top right, half under the horse. Tick 11010 (strike): the mark is gone (the
+  hazard is spent on its tick), the elite leans into the swing, the horse's legs are white (the knight's
+  hit flash), a round blue spark with a grey ring lies over the elite's head (the guard spark), blood spots,
+  a hound in white flash. FAULT seen: at the strike nothing on the floor says where it lands; the cone is
+  shown for the tell alone.
+- Elite, LA1.3 tick 5815 (tell): the elite Boar Raider with gold outline, cleaver raised, a pale-rimmed
+  crimson capsule mark at his feet toward the lower right, half under him; behind, two large crimson circles
+  (a Lit Fuse and its like); three brown discs with a white arrowhead are stand-ins of bodies with no sheet.
+  Tick 5826 (strike): the mark is a pink line alone, the elite swings, the knight stands over him.
+- Event Boar Raider, tick 14914 (tell): a Boar Raider under the flail's chain, at the horse's hind legs,
+  arm up; NO mark on the floor (a regular's card, LR467 (1)). Small and half hidden: the chain and the
+  knight lie over him. Tick 14922 (strike): a pink cone with a pale rim appears under him for the strike's
+  ticks, the knight is white (hit), a grey ring lies at the knight's feet (main's floor ring at his hit;
+  rev 4 takes it away). SEEN, a question for the enemies' side: a regular's strike paints a danger cone for
+  its six live ticks though it had none in its tell (the hazard carries no `mark`; `mark.kind` 'none' would
+  hide it, `src/scenes/level/footprint.ts` l.49 to l.57).
+- Helper, tick 18830 (tell): the helper Boar Raider stands at the horse's tail, a small pale cleaver raised
+  at the upper left; the horse's rump and the cape cover half of him; the Giant at the right edge; no mark.
+  Tick 18845 (strike): the knight a white shape, a grey ring at his feet, the helper bent forward at his
+  left. Nothing tells a helper from a regular in the picture (same sheet, no outline of its own).
+- Tick 18700, the same ride: the Giant's War Cry live, a wide crimson ring round the knight and the Giant.
+
+### The four owed of 11:02
+
+1. A Boar Raider in its tell beside a walker at 400 percent, the stand-in's edge alone: DONE on rev 4b's
+   page, and corrected. The circle of my still of tick 3062 is the Censer's, the effects' painter's paint
+   (below), no stand-in. A stand-in's edge shows only for a shape with no painter: in the ride (LA1.1, seed
+   20261202, rider all) those are `mutation_holy` (a box, 142 shape-ticks to tick 30000), `mutation_frost`
+   (a sector, first at tick 19655) and `mutation_storm` (a circle, first at tick 24283) (MEASURED in node, `out/work/scene/p5/find-standin.mjs`). Tick 4532:
+   `p5/owed1/la11-seed20261202-all-tick4532-main34a176cf-400pct.png` (a27f2c2f39a6) and
+   `...-scene-f484d3a5-400pct.png` (ff06f09b6867); 22,149 of 52,800 pixels of the crop differ. SEEN on
+   main: a flat mint wash over the bar, the Boar Raider in its tell (cleaver up) and the horse's legs pale
+   green under it. SEEN on rev 4b: no wash, a mint line round each of the two bars, the Boar Raider and the
+   horse's legs in full colour; a second Boar Raider and a Hound walk at the right, the same in both. FAULTS
+   of rev 4b's: the line is bright and about 2 px wide and crosses the horse's legs; where the two bars meet
+   at the knight the two lines lie side by side as one fat band.
+   With rev 5 (R69) the holy bars are ground looks: `p5/rev5/la11-seed20261202-all-tick4532-rev5-1136d635-400pct.png`
+   (9a0119956efe). SEEN: the mint wash lies on the grass, the Boar Raider in its tell and the horse's legs
+   stand over it in full colour; no line.
+2. The pixels of the marks with effect none on a built page: answered above (unchanged until MARKS 14).
+3. BUILD-30 3(b)'s test: NOT DONE. The contract's CONTRACT 3C a14f166a (HoledShape, HazardShape, wholeOf,
+   touchesHoled) is on `agent/integration`, not on main, and flips no field. STATED, the scene's readers of
+   `Hazard.shape` that will each be named and tested: `model.ts` l.1346 (the item's geometry: the painter of
+   the tell), `model.ts` l.1367 with `footprint.ts` keptLane (the lane's cut), `footprint.ts` l.42 (isShot),
+   `dev/ride.ts` l.57 (the dev ride's fleeing).
+4. Which test goes red if the two lists part: told at 11:10 (the marks' `marks.test.ts`, and now its
+   `looks.test.ts`, STATED by the marks' painter).
+
+### The grass inside the weapon's circle warmer than outside: whose paint (MEASURED)
+
+The effects' painter's Censer (`src/world/effects/weapons.ts` l.179, READ). At LA1.1, seed 20261202, rider
+all, tick 3062 the state holds one weapon's shape: `censer`, base, live, a circle of 1.8125 L at the knight;
+on the page that is centre 958,567 px, radius 145 px. Mean colour of main's page inside (0.6 to 0.95 of the
+radius) 182,147,61; on the rim (0.97 to 1.03) 209,171,67; outside (1.1 to 1.4) 156,131,57. Rev 4b's and rev
+5's pages: 182,147,61; 206,169,67; 156,131,57.
+
+### Addendum 013
+
+The scene reads `rider_body_radius_L` (kinds.ts, riderRadius): the entry mark's size and the lengths of the
+scene's tests. It reads no hoof point and places no trail: the trail is a shape of the rules.
+
+### NOT DONE
+
+- R70 (the ground looks as one layer at the cap): not in this rev. A question below.
+- The page ride's end and the event Gargoyle Hound's still; the helpers' own page ride (the probe alone).
+- BUILD-30 3(b)'s test (above). The narrow type of RING_LOOKS (waits for the effects' test).
+- The marks' painter's three asks of 11:42 on `coming` (the heads under the top bar; the interface's elite
+  plate over the cue at the bottom and side edges; `size2` = the top of his health mark): not in this rev.
+
+### QUESTIONS, each with my pick
+
+1. R70. I find no setting of 0.35 for it in `src/data` or the plan's settings (searched: `rg "0\.35"
+   game-plan/GAME-PLAN-settings.md`, two rows, neither it). One layer wants the view to draw the ground
+   looks into a group flattened once: my pick, each ground item laid at its own strength over the cap and
+   the group shown at the cap, so that one look alone is as it is today and two over each other never pass
+   the cap. I need the cap's name in the data.
+2. A regular's strike paints a danger cone for its live ticks (seen above). My pick: the enemies' side
+   says `mark.kind` 'none' on a card with no mark, and the scene already hides it.
+
+## SCENE 29 rev 4b: main 34a176cf merged (it holds T31's 2b954df4); what goes red where the scene's lists and the painters' part (written Dec 3, 11:10 AM MT)
+
+Branch `agent/scene-29`, for t33. `src/data/MANIFEST.json` not moved by me. The merge commit is 7103cd7e;
+this rev's own commit follows it. Files of mine moved after the merge: `src/scenes/level/kinds.ts`,
+`src/scenes/level/model.ts` (a comment), `tests/scenes/level/model.test.ts`.
+
+FOUND AT THE MERGE, AND SAID FIRST: rev 4 bd06a9a4 was green on its base and is NOT green with main.
+- `npx tsc --noEmit` on the merged tree, before any cure: exit 1, one line, tests/world/effects/rings.test.ts
+  (55,75) TS2367: the effects' painter's test compares each word of the scene's RING_LOOKS with `riderHit`,
+  and rev 4 took that word out of the list's type. CURED ON MY SIDE: RING_LOOKS is typed as a list of words
+  (`readonly string[]`; RingLook keeps its narrow type from a list beside it), marked STOPGAP in kinds.ts.
+  tsc exit 0 after it; tests/world/effects/rings.test.ts green (in the run below).
+- Four tests of two other parts are red on the merged tree and are NOT mine to cure (MEASURED, 11:09 AM MT:
+  `nice -n 10 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts
+  tests/world/effects/rings.test.ts tests/world/marks tests/world/sheets/door.test.ts`: 42 files, 397
+  passed, 4 failed, 0 skipped; the same four and no other in a run with all of tests/world at 11:06 AM MT:
+  72 files, 826 passed, 4 failed, 4 skipped, 1 todo):
+  1. tests/world/marks/marks.test.ts, "the row warning: the scene names its looks, 12 cases": the look
+     `solid` has no case in the marks' painter. This is the test that goes red when the scene's list of
+     warning looks and the painter's cases part (the lead's question of 11:02 AM MT).
+  2. tests/world/marks/marks.test.ts, "the row ring riderHit: the scene names its looks, 0 cases": the
+     painter still registers `ring|riderHit` and the scene names no such look now (addendum 012, rule 7).
+  3. tests/world/marks/marks.test.ts, "a look nobody knows never throws the picture away": its list of
+     looks said once gains `warning solid`.
+  4. tests/world/sheets/door.test.ts, "gives every flag a bit of its own": the scene's FLAG has
+     `reduceMotion` (rev 2, R63; the contract has it, src/contracts/world.ts l.55) and the world's FLAG
+     (src/world/sheets/words.ts on main) has not. This one is rev 2's, not rev 4's: the test's line that
+     holds the two lists to each other came to main after my base (82cea57a, WORLD 5), so it was not red on
+     the tree I measured rev 2 on. STATED, read and not run: origin/agent/world-sheets-7c bf55cb4a and
+     world-sheets-7 2acf3a03 have `reduceMotion` in words.ts.
+  So SCENE 29 can land green only with the marks' painter's cases (`solid`; the `riderHit` row gone; and
+  `coming`, which origin/agent/world-marks 2804c03f has, STATED) and the sheets' flag in the same trial.
+- On the built page of the merged tree the marks' painter does not throw at a look it has no case for (its
+  third test above: a plain circle, the look said once). STATED from that test's name and its red line.
+
+WHAT ELSE THIS REV HOLDS
+- `ENTRY_MARK_LOOK` is `WARNING_ENTRY` again: the stop-gap of 7:50 AM MT is over, since the marks' painter's
+  case for `entry` stands on main (src/world/marks/paint.ts, ENTRY_LOOK, l.367 and l.376, READ). The entry
+  marks of a boss's call go to the painter's neutral cue. model.test.ts now asks the word of every entry
+  mark. NOT MEASURED on a built page yet (the still is owed with point 5's ride of the Giant's War Cry).
+- The neutral rule's comment: `slow` with the others is the contract's own word, no pick (the lead's
+  reading, 11:02 AM MT). PICKS in my folders: 72 (73 less this one; MEASURED below).
+
+MEASURED on this rev's tree (11:09 AM MT): tsc exit 0; the run above; `node pipeline/parts.mjs --check`
+PASS; `nice -n 10 npm run build` exit 0, 0 outside addresses.
+
+## SCENE 29 rev 4: the gold cue of an elite coming on (R67); no floor ring at the knight's hit; his flash by the plan's name; a weapon's shape by its edge alone; a hazard with an effect is neutral, a solid's its own look (written Dec 3, 10:55 AM MT)
+
+Branch `agent/scene-29`, for t33, on rev 3's e4e3f7fd. `src/data/MANIFEST.json` not moved. Nothing of
+`src/contracts/`, `src/sim/`, `src/world/` moved. Files: in `src/scenes/level/` kinds.ts, model.ts, table.ts,
+standin-style.ts, standins.ts, STAND-INS.md, dev/dev.ts, dev/ride.ts, dev/neutral-still.mjs (new); in
+`tests/scenes/level/` coming.test.ts (new), neutral-hazard.test.ts (new), weapon-shapes.test.ts,
+seam-rider.test.ts, seam.test.ts, going.test.ts, table.test.ts.
+
+LISTS ANOTHER PART READS, MOVED BY THIS REV
+- `RING_LOOKS` loses `riderHit` (the scene lists no such ring now). The marks' painter still registers
+  `ring|riderHit` (src/world/marks/index.ts l.30; tests/world/marks/marks.test.ts l.369 expects it): it is
+  reached by no item now. tests/world/marks stayed green on this branch (MEASURED below).
+- The row `ring` gains the look `coming`, by form of ELITE_FORMS (casesOf('ring')).
+- `WARNING_LOOKS` gains `solid`. On main 261d92f5 the marks' painter is named for every look of `warning`
+  and its `cardOf` has no case for `solid` (as it had none for `entry`): the picture would throw at the first
+  hazard whose effect is solid. No rule of this branch's base makes one (the contract has no such word yet:
+  `rg "effect: '(none|slow|solid)'" src/sim` gives `none` alone), so no built page can reach it today. The
+  case is the marks' painter's, before the contract owner's `solid` has a maker.
+- No other part's test reads `WARNING_LOOKS` or `casesOf('warning')` (STATED from `rg` over tests/ and src/
+  outside my folders: 0 lines).
+
+WHAT IT HOLDS
+
+1. The gold cue of an elite coming on through an edge of the view (R67; the lead's ruling of 10:31 AM MT:
+   three events, the first arrival, the far-behind re-entry, the return after a middle boss).
+   - An item of its own: kind `ring`, look `coming`, `id` and `form` the elite's, `x`, `y` his drawn place
+     (between two ticks as his body), `size` his radius, `facing` his body's side, `angle` the way he comes
+     (into the view), `flags` 0, `t` 0 until the rules have him on screen, then the share of
+     `arrival_grace_s` spent (between two ticks too); gone at the grace's end, with him, and at reset().
+     `x2`, `y2` (asked by the marks' painter, 10:27 AM MT): his drawn place held to the view of this picture,
+     equal to `x`, `y` once he is inside. In the list after the going's cues, before the scene's own marks.
+   - Read from the body, not from an event. The row as built differs here from my words of 10:24 AM MT: the
+     three events are one fact on the body, `Enemy.onScreenTick < 0` on a living body of ELITE_FORMS (the
+     rules write -1 at his making, at the far-behind recovery, src/sim/enemies/index.ts, and at his return),
+     and the far-behind re-entry sends no event at all. `eliteReturned` and `eliteArrived` are not read.
+   - PICKS: (a) the way he comes is a right angle to the nearest edge of the rules' view at his last tick
+     outside (of two equal the first of left, right, up, down; the mirror of the going's rule), set anew at
+     every tick outside and kept once on screen; (b) its length is `arrival_grace_s`, counted from the tick
+     the rules have him on screen; (c) `x2`, `y2` are held to the whole view of the picture, not to the part
+     clear of the top HUD strip; (d) it is listed only within the spawn margin and his body's own allowance
+     of the view: farther off he is the app's to point at (src/ui/edge-marker.ts pins a gold marker for
+     every living elite outside the HUD-safe rectangle already, STATED).
+   - A NEED: the field's HUD row height is not on the state (State.view.base.hudTop is the boss's block),
+     so the scene cannot hold `x2`, `y2` clear of the strip. Through the top edge a head of the cue can lie
+     under the HUD strip; the app's own marker shows there.
+   - The stand-in (`level.elite.going`): the going's two gold points, the way he comes, laid from `x2`, `y2`
+     so that they are inside the view while he is outside it, and ahead of his body as the going's once he
+     is in, with no leap between. A painter named for `ring`, `coming` takes the item whole.
+
+2. No ring on the floor at the knight's hit (the lead's 10:25, 4a; addendum 012, rule 7): the `riderHit`
+   case lays none; `COLOUR.ring.riderHit` and `LIFE_S.riderFlash` are gone.
+
+3. The knight's flash at a hit lasts `flash_hit_pulse_s`, read by its name (4b; GAME-PLAN-settings.md l.96,
+   "0.05 s local warm-white hit pulse"). PICK: l.96 names the pulse of a hit and not whose.
+
+4. The stand-in of a weapon's shape draws the shape's edge alone and lays no fill over bodies (the lead's
+   ruling of 10:31 AM MT; PICK, a stand-in's look, R60 stands): a line inside the shape, the thin edge's
+   share of its size, held at the screen's floor, for every geometry (circle, capsule, sector, ring, box).
+   A shape that lies on the ground (GROUND_SHAPE_LOOKS: the fire line, the Censer; listed under the bodies)
+   keeps its faint wash.
+
+5. A hazard that is no danger mark is read from its effect too (the lead's order of 10:41 AM MT; BUILD-30
+   point 2 (e), (f)). `isNeutralHazard` (kinds.ts): raw 0, or any `effect`. Such a hazard is listed on the
+   row `warning`, never on `hazard`, whatever its raw; a boss's does not shake the picture; the dev rider
+   (dev/ride.ts) does not flee it. One whose effect is `solid` has the look `solid` (WARNING_SOLID), its
+   geometry in `shape`, and the stand-in draws the edge of its shape in separate pale pieces: no fill, no
+   line that closes, nothing that grows, no colour of a hurt (ENEMIES-behaviours.md l.562; LR290).
+   - PICKS: (a) every effect reads as neutral, `slow` with them (types.ts, H4/H5: "it is no danger mark";
+     no family is named for `slow`); (b) the look `solid` on the row `warning` (the seam has no word);
+     (c) `solid` is read as a word, since the contract of this branch's base has `none` and `slow` only.
+   - A change of what is listed today: the elites' marks made with `effect: 'none'` and no class
+     (src/sim/enemies/elites/play.ts l.356) were `hazard` items and are `warning` items now, look = shape.
+     [CORRECTED Dec 3, 11:22 AM MT: FALSE. They were warnings already (raw 0). See rev 5's section, top.]
+     On the built page both rows are the marks' painter's and both go to its `paintDanger` (STATED from
+     src/world/marks/paint.ts on main), so the pixels should not differ; NOT MEASURED on a built page.
+   - HONEST LIMIT: on the built page the row `warning` is the marks' painter's, and it paints an event's
+     mark as a danger mark. So "none of danger's shapes" for a solid is true of the scene's stand-in only,
+     until the marks' painter has the case `solid`.
+
+MEASURED (Dec 3, the tests ended 10:53 AM MT, the build 10:54 AM MT, by the logs' own times; on the tree of code commit f009bf60)
+- `npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/scenes/level tests/world/marks tests/world/rider tests/world/floors
+  tests/world/kit tests/tools/parts.test.ts tests/no-clock.test.ts tests/engine-math.test.ts`: 49 files,
+  456 passed, 0 failed, 0 skipped. No whole `npm test` (the lead's 6:55 AM MT).
+- `node pipeline/parts.mjs --check`: PASS.
+- `nice -n 15 npm run build`: exit 0; paths not relative 0; outside addresses 0.
+- PICKS in my folders: 73 (`node tools/picks.mjs`, counted in work/PICKS.md, the file put back); 66 at rev 3.
+- On a run of the real rules (coming.test.ts, the last test; firstRideStart, seed 1, wide, kept alive,
+  standing still, the first card of each hand): the first elite arrived at tick 5400 (the Ironclad
+  Captain), the cue was listed from that tick with `t` 0 while he was outside, then over his grace, and
+  was gone at its end; the stand-in's points lay inside the view at every tick.
+
+RED CONTROLS (each: the line broken, the test file run, red; the file put back and compared)
+- coming.test.ts: no cue while outside, 7 red; the way not kept once on screen, 8 red; `x2` not held to the
+  view, 4 red; `t` a tick early, 2 red; the stand-in laid from his body, 2 red; not forgotten at reset, 1
+  red. NOT a red: taking out the model's own tidy-up at the grace's end leaves the tests green (the list
+  drops a spent cue by itself; the tidy-up only frees the entry).
+- seam-rider.test.ts: a ring laid again at his hit, 1 red; the flash a tick longer, 1 red.
+- weapon-shapes.test.ts: a ring over the bodies filled again, 1 red; a capsule's end a whole half disc, 1
+  red; a sector's side laid outside the cut, 1 red.
+- neutral-hazard.test.ts: neutral read from the raw alone, 5 red; the dev rider reading the raw alone, 1
+  red; a solid's mark listed as an event's, 2 red; a solid's mark an unbroken edge, 1 red; a boss's solid
+  shaking, 1 red.
+
+STILLS (`node src/scenes/level/dev/neutral-still.mjs`, wide, 1920x1080; out/work/scene/rev4/, FACTS.json;
+the demo state with marks laid by hand, no ride of the rules, no pack: every mark is the scene's stand-in)
+- rev4-wide-elite-outside-whole-100 (346a4dbe9fe2): the Greatsword's cut is a thin white line of an arc
+  and two straight sides over the bodies, no wash on them. Two gold points stand at the right edge, a
+  quarter down, pointing left, where the elite waits outside. FAULT: the long white lines to the far
+  bodies (the demo's traces) read stronger than the cut's edge.
+- rev4-wide-elite-outside-marks-300 (1bb832b89635): the three solid's marks, pale blue-white pieces, over
+  the same three shapes as danger's tells (filled amber). The round is twelve dashes; the lane is three
+  dashes a side and three at each end. FAULTS: the cut's pieces are stubby squares, since its sides are
+  short beside the line's width, and they crowd at its inner arc, so it reads as scattered tiles more than
+  as a bracket; the pieces are the event warning's pale colour, not the "tan" of l.562 (the stand-in has
+  one colour for the neutral family); bodies stand over the marks, as over every ground mark.
+- rev4-wide-elite-outside-edge-300 (4f6f346d29e1): the two gold points inside the right edge, the elite
+  not in the picture.
+- rev4-wide-elite-inside-edge-300 (6801b8ca6c1d): the elite half inside the edge; the two gold points
+  ahead of his body, pointing into the view, clear of it.
+- rev4-wide-elite-inside-whole-100 (ba1e1a4649f7): the whole picture a tick after he is on screen: the
+  elite's red body cut by the right edge, a quarter down, his health bar over him, the two gold points
+  just left of him. The cut, the solid's three pale marks and the amber tells are as in the first still.
+  FAULT: the gold points are small beside the boss's stand-in next to them and are easy to miss at 100%.
+
+NOT DONE
+- BUILD-30 point 3 (b), the painter of the tell as a named reader of the hole: the contract of this
+  branch's base has no hole on a hazard. Owed when the contract owner's revision is on main.
+- The lead's point 5 (one strike each of the elite Boar Raider, the event bodies, the six helpers on the
+  built page of main, the tell seen): not begun.
+- No still of a solid's mark or of the coming cue on a built page with the packs: the first has no maker,
+  the second has its painter on agent/world-marks (not merged here; trial branches are read only).
+- `ENTRY_MARK_LOOK = WARNING_ENTRY`: waits for the marks' painter's case on main.
+- BUILD-30 point 3 (d): the scene draws no ivory line round either strip of land 7's Quake. MEASURED:
+  `rg -n -i "ivory|\blee\b|safe_gap" src/scenes/level -g '*.ts'` gives 0 lines of drawing (the boss
+  agent's finding stands; there is no other road in my folder).
+
+HONESTY NOTE ON REV 3'S REPORT: its "200 px" for the War Cry's rim "measured on the still" was read by eye
+from the picture, not by a script. It stands as STATED, not MEASURED.
+
+## SCENE 29 rev 3: keptLane takes AnyShape, a box read truly (for CONTRACT 3B); and BUILD-24 AGAIN on main 261d92f5 (written Dec 3, 10:20 AM MT)
+
+Branch `agent/scene-29`, for t33. Code head 52457424 (on rev 2's 7afb9698); this report is the commit after it.
+`src/data/MANIFEST.json` not moved. Nothing of `src/contracts/` moved by this rev. Two files:
+`src/scenes/level/footprint.ts`, `tests/scenes/level/hazard-mark.test.ts`.
+
+The order (the lead, 10:12 AM MT; the contract's owner, 10:12 AM MT): with Hazard.shape an AnyShape, tsc has
+one line, `keptLane(lane, h.shape)` in model.ts, whose taker took `hurt: Shape`. "keptLane takes AnyShape
+and draws or narrows every kind truly (a box is not skipped in silence: a test with a box)".
+
+What it holds
+- `keptLane(lane, hurt: AnyShape, body)`. A box that hurts is read by the rule the capsule and the circle
+  have (the PICK that was there: behind is behind the hindmost point of the shape that hurts now, along the
+  lane): its hindmost corner, which is its middle less the reach of its half vector along the lane and less
+  its half width times the share of it that lies along the lane. A box with no length has no way it lies:
+  its half width is taken whole, as a circle of that radius. A sector and a ring lie along no lane and clear
+  nothing, as before; the comment says so by name. No new PICK: the box is under the same one (66 in my
+  folders, MEASURED as in rev 2).
+- The other readers of Hazard.shape in my folder, STATED from `rg "h\.shape"`: model.ts l.1274 takes an
+  AnyShape already and lays a box as a lane (laneOf); footprint.ts l.42 asks whether the shape is a capsule
+  (a shot is a capsule that travels; a box is none) and narrows by the kind's own word.
+- NOT MEASURED by me: tsc with the contract's flip put on (src/sim/contract/ is not mine to edit, not even
+  for a trial); the contract's owner has a probe and is asked to run it on this sha.
+
+Tests (hazard-mark.test.ts, in the test of the kept lane; the count of tests is the same, 230)
+- a box along the lane, across it, askew by half a right angle, turned end for end, with no length, past
+  the far end, behind the start, with the body's circle behind it; a live lane whose hurt shape is a box,
+  in the picture's item; a ring and a sector leave the lane whole.
+
+Controls (MEASURED: footprint.ts copied to /tmp, broken, `npx vitest run
+tests/scenes/level/hazard-mark.test.ts`, put back, `cmp` equal)
+- D, the box's half width not read: 1 failed, 6 passed.
+- E, a box skipped (the lane whole): 1 failed, 6 passed.
+
+MEASURED on 52457424
+- `npx tsc --noEmit`: no output, exit 0.
+- `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 34 files,
+  230 passed, 0 failed, 0 skipped.
+- `node pipeline/parts.mjs --check`: PASS.
+- `nice -n 15 npm run build`: exit 0; dist/ holds 2708 files, 69388074 bytes; paths not relative 0; outside
+  addresses that could be loaded 0.
+- No whole `npm test` (not owed).
+
+### BUILD-24 AGAIN (the lead's order of 9:41 AM MT), MEASURED, done 10:18 AM MT
+
+On main 261d92f5 in a worktree (/tmp/main-wt, sparse as my clone; `npm run build` exit 0 there), its built
+page `?mode=probe&scene=game&window=wide`, LA1.1, seed 20261202, my own ride (rider `all`, kept alive,
+recorded by tools/lib/judged-ride.mjs recordRide; no committed replay): 39583 steps, ticks 1 to 38714, the
+level cleared (end: route clear, tick 38714, banked gold 1290, run level 32, kills 5429). Three passes, the
+scripts and their facts kept under out/work/scene/b24/ (git ignores it):
+- `node out/work/scene/built-b24.mjs wide 6`: a picture (renderGame) every 6 ticks over the whole level,
+  6,460 pictures, 0 thrown; page errors (pageerror and console error) 0.
+- `node out/work/scene/built-b24-cry.mjs wide`: a picture at every tick of the giant's card G1 (tell,
+  strike, recovery), 252 pictures, 0 thrown, 0 page errors.
+- `node out/work/scene/built-b24-kinds.mjs wide`: one still for each kind of strike at four fifths of its
+  tell, 10 stills, 0 thrown, 0 page errors.
+
+The War Cry is the card G1, its hazard "Warcry Rally" (a ring to 2.5 L). Twice in the ride: tell 18613 to
+18679 (66 ticks), strike 18679 to 18709, recovery to 18745; tell 19150 to 19204 (54 ticks), strike 19204 to
+19234, recovery to 19270. UNKNOWN why the first tell is 12 ticks longer than the second (the card says 0.9 s);
+the Giant Hook's tells are 54 to 66 too. At 7:48 AM MT on 7fcf9876 the picture threw at 18600 and 18626
+("The marks have no shape "entry""); on this main `ENTRY_MARK_LOOK` is 'circle' (kinds.ts l.393, STATED).
+
+Strikes (Enemy.act going to `strike`), each with the tell the state held before it:
+
+| body, form, card | strikes | after a tell | no tell | tell, ticks | a hazard in its tell |
+|---|---|---|---|---|---|
+| Boar Raider, regular, Hook | 8 | 8 | 0 | 42 | 0 |
+| Gargoyle Hound, regular, Cut-in | 49 | 49 | 0 | 44 | 0 |
+| Ironclad Captain, named elite, Shield-Wall Rally | 20 | 20 | 0 | 54 | 20 |
+| Ironclad Captain, named elite, Heavy Cleave | 13 | 13 | 0 | 57 | 13 |
+| Giant Boar Raider, giant, Giant Hook | 4 | 4 | 0 | 54 to 66 | 4 |
+| Giant Boar Raider, giant, G1 (War Cry) | 2 | 2 | 0 | 54 to 66 | 2 |
+| Gargoyle Hound, elite, Crossing Pair | 1 | 1 | 0 | 51 | 1 |
+| Siege-Breaker Ogre, boss, B1 | 2 | 2 | 0 | 66 to 78 | 2 |
+| Siege-Breaker Ogre, boss, B2 | 1 | 1 | 0 | 72 | 1 |
+| Siege-Breaker Ogre, boss, B3 | 1 | 1 | 0 | 72 | 1 |
+| all | 101 | 101 | 0 | 42 to 78 | 44 |
+
+The two regulars' hazards (Hook 8, Cut-in 49) are laid at the strike with no tell phase of their own: by
+game-plan/ENEMIES-behaviours.md l.81 a regular has no ground mark, the wind-up is the warning. What is drawn
+for them before the strike is the painted wind-up pose alone.
+
+What I saw
+- The tell (tick 18660, attached as a crop of the fight's ring, 23d9755a8f3f): the painted Keep floor, the
+  fight's grey ring, six entry marks at its wall drawn as small broken circles (my stop-gap look, not the
+  plan's dashed grey; the ring's band covers a part of each), the Giant Boar Raider painted, cleaver raised
+  and shield forward, at the middle of a red ring mark with a dark rim, a pale inner line and its filling
+  band at about seven tenths, his health bar and a gold number over him, a hit spark and a weapon's line on
+  him, the knight outside the mark at the lower right. The mark's painted rim is at 2.5 L grown by the
+  plan's 0.47 L (200 px at 68.2 px a L, measured on the still). Fault: the knight's pale weapon wash lies
+  over the mark's rim beside him.
+- The strike (tick 18694, attached, 6d7b4d1afe28): the band a red disc with a dark rim and a small hole at
+  the middle round the giant, who is mid-swing; six Boar Raiders stand on the six entry marks; the knight
+  outside, below. The same fault: the wash over the rim.
+- The ten stills of kinds (out/work/scene/b24/kinds-sheet-0.png, -1.png): a ring for the Shield-Wall Rally,
+  a fan for the Heavy Cleave, a cone for the Giant Hook, a lane for the Crossing Pair and for the Ogre's
+  B1, a circle for B2, a wide fan for B3; the two regulars with no mark, painted, small, beside the knight.
+  Faults: at 24408 the elite Hound is hidden under its own hit flash, sparks and two damage numbers; the
+  slowed ring on the elite and on the Ogre is the thin blue stand-in circle; the Ogre's fan tints a pillar
+  that stands in it (the scene's order, the PICK at model.ts l.836 on main: a mark is laid over a solid).
+
+UNKNOWN / NOT DONE
+- 5 ticks of 6 outside the War Cries were not drawn. The other windows, other seeds, other riders.
+- The elite Boar Raider (on the field from 10800), the event bodies and the six helpers struck 0 times in
+  this ride: nothing of theirs is measured.
+- A fault of my own tool, found and said: the json beside the first pass's stills holds the places of the
+  chunk's last tick, not of the still's (the page's state is a live object). The cry pass's json has it for
+  its `pos` and `rider` too. No number of this report is read from those fields; the third pass copies them.
+
+The lead's question (10:02 AM MT), a danger mark over or under a solid standing in it: no line of the plan
+settles it. It is the scene's PICK, marked at src/scenes/level/model.ts l.836 on main (l.876 here), on
+game-plan/BALANCE-feel.md l.326 (a solid never blocks a danger mark) and kit/02-SUBJECT.md l.105 (a mark
+over the floor, under the crowd); the lead's finding 151.4 of kit/PROGRESS.md has it: "Pick: leave it".
+
+## SCENE 29 rev 2: R63, the rider's item says the end of his hit's safety and Reduce Motion (written Dec 3, 9:55 AM MT)
+
+Branch `agent/scene-29`, for t33. Code head 87a644d1 (on rev 1's 23005148); this report is the commit after
+it. `src/data/MANIFEST.json` not moved. `src/contracts/world.ts` MOVED by one more thing than rev 1's word
+`status`: the optional flag `reduceMotion?: 4096` in `WorldFlags`. The lead's mail of 9:41 AM MT asks for "a
+flag on his item; the name is yours"; a flag of an item is a bit of `WorldFlags`, so I took the file as lent
+for that one line, as it was for `veteran` (R46). If that was not meant: the line and its comment leave
+world.ts, and `FLAG.reduceMotion` of src/scenes/level/kinds.ts stays the scene's own (kinds.ts then drops
+`satisfies WorldFlags` for that one name, as it would have for `veteran`). Nothing else of `src/contracts/`.
+
+The two names, for the knight's painter (Q4)
+- `endAt` on the rider's item (`WorldItem.endAt`, a field the contract has already): the tick at which the
+  safety his last hit began ends. It comes and goes with `hitAt` and `angle`: absent until his first hit of
+  the model's life, then held until the next hit or a reset. So the outline's span is `hitAt` to `endAt`.
+- `reduceMotion`, bit 4096 of `flags` (`WorldFlags.reduceMotion`): set on the rider's item in every picture
+  while the player's Reduce Motion is on, hit or not; on no other item. `hitAt`, `angle` and `endAt` are
+  given the same under both settings (MEASURED, the test below).
+
+What it holds
+- model.ts: at the event `riderHit` the scene reads `state.rider.safetyUntil` once and keeps it. The rules
+  write that timer at the landing, in the event's own tick (STATED, src/sim/rider/index.ts l.1127:
+  `rider.safetyUntil = tick + ticks(lord ? lord_hit_grace_s : safety_after_hit_s)`), so the kept tick is
+  the end of the safety that hit began. Two other rules raise the timer later with no hit (l.1659 a revive,
+  l.1698 an overlay's safety): the kept tick does not follow them, since the order asks for the timer "as
+  that hit set it".
+- kinds.ts: `FLAG.reduceMotion`; the comment of `DrawItem.endAt` says the rider's reading.
+- The scene draws nothing new: no outline, no jolt of the knight. Both are the painter's.
+
+PICK (1 new; 66 in my folders, was 65. MEASURED: `node tools/picks.mjs`, then
+`rg -c "^- \`(src|tests)/scenes/level" work/PICKS.md` = 66; work/PICKS.md put back, not committed)
+- src/scenes/level/model.ts, at the event `riderHit`: the event carries no end of the safety
+  (src/sim/contract/events.ts), so the scene reads the state's timer at the tick it is told of the hit and
+  does not work the two settings out again (which of the two a hit took, lord or not, is not on the event
+  either). To undo: one line. A NEED of the contract only if this is ever wrong: the tick on the event.
+
+Tests (tests/scenes/level/seam-rider.test.ts, 3 new; seam.test.ts, 1 moved)
+- on a made state: no `endAt` before a hit; the test lays the timer as the rules do (the event's tick plus
+  `ticksOf(settingNumber('safety_after_hit_s'))`), the hit's picture says that tick; the timer is then moved
+  by `revive_safety_s` with no hit and the item still says the hit's end, at three places between two ticks;
+  a second hit by `lord_hit_grace_s` says the new end; a reset forgets hit and end; no body carries `endAt`.
+- on the real rules (createSim, the first ride, the wide window, the rider standing, kept alive, for 64
+  lengths of the safety): at each `riderHit` the item says the event's tick and that tick plus
+  `ticksOf(settingNumber('safety_after_hit_s'))`, and that equals `state.rider.safetyUntil` in that tick;
+  between hits it stays the last hit's; more than one hit landed (the test fails if not).
+- Reduce Motion: the bit is absent while off; on, it is on the rider before any hit, at the hit, and at
+  three places between two ticks, and on no other item of the list; `hitAt`, `angle` (checked against the
+  striker's place) and `endAt` are the same on and off; off again, the bit goes.
+- seam.test.ts: the names the scene's FLAG has and the world's FLAG has not yet were `veteran` alone and are
+  now `veteran` and `reduceMotion`. No test of another part moved. STATED: src/world/sheets/words.ts types
+  its own bits as `WorldFlags` and compiles with the optional name unset (tsc clean, MEASURED below).
+
+Controls (MEASURED: model.ts copied to /tmp, broken, `npx vitest run tests/scenes/level/seam-rider.test.ts`,
+put back, `cmp` equal)
+- A, the timer read at every picture and not kept: 1 failed, 10 passed (the test of the end).
+- B, the bit set only after a hit: 1 failed, 10 passed (the test of Reduce Motion).
+- C, the kept end not cleared at a reset: 11 passed, NOT RED. The end is only given while `hitAt` is, and
+  a reset clears `hitAt`, so the line cannot be seen from outside; it is there for tidiness only. Said, not
+  hidden.
+
+MEASURED on 87a644d1
+- `npx tsc --noEmit`: no output, exit 0.
+- `nice -n 19 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 34 files,
+  230 passed, 0 failed, 0 skipped (was 227).
+- `node pipeline/parts.mjs --check`: PASS.
+- `nice -n 15 npm run build`: exit 0; dist/ holds 2708 files, 69387938 bytes; paths not relative 0;
+  outside addresses that could be loaded 0.
+- No whole `npm test` (none is owed of me, the lead's 6:55).
+
+NOT DONE
+- The outline and the jolt themselves: the painter's (Q4), not the scene's.
+- `FLAG` of src/world/index.ts does not carry the bit yet (not my file): a painter reads 4096 by
+  `WorldFlags.reduceMotion` until it does.
+- kit/addenda/012-sizes-and-lengths.md is named in two comments and is on main 261d92f5, not on this branch
+  until main is merged (the lead says when).
+- No still: nothing of the picture changes by this rev with no painter reading the two names.
+
+## SCENE 29: the kind `status` (R62): a body's slowed ring, stun mark and gold dot as items of their own (written Dec 3, 9:41 AM MT)
+
+Branch `agent/scene-29`. For t33. Code head cffb1f59; this report is the commit after it. It stands on SCENE
+28's head f0608389 (received for t32, not on main yet: the mend of standIns() it reads is there), and so on
+main d2f4fe5b; main is merged again when the lead says it moved. `src/data/MANIFEST.json` not moved.
+`src/contracts/world.ts` MOVED by the one word `status` in `WorldKind` (lent, the lead's mail of 9:30 AM MT;
+R62), after `enemy`; nothing else of `src/contracts/`. Every other file is of `src/scenes/level/`,
+`tests/scenes/level/` and this report.
+
+What it holds
+- kinds.ts: `ITEM_KINDS` gains `status` between `enemy` and `health`; `STATUS_MARKS` (each look with the bit
+  of the body's flags it stands for: slowed, stunned, gold) and `STATUS_LOOKS`.
+- model.ts: right after each living body's item, one item of the kind `status` for each of the three facts
+  the body carries, in the order slowed, stunned, gold. Each has the body's id, its drawn place (x, y), its
+  radius as `size`, its facing and its flags; form `''`, t 0. An elite going off has none; a dead body has
+  none. A winding body's second item (over the rider) has none: the marks stay with the body's first item.
+- table.ts: the row `status` lays a look by the stand-in `level.enemy.flash` where no painter of src/world/
+  is named for it, and by the painter where one is (`register('status', look, ...)`). The body's row lays
+  none of the three any more. `Row.over` and `KEPT_OVER` are gone: the scene lays nothing over a painted
+  thing. `casesOf('status')` is the three looks with the form `''`.
+- standIns(): `level.enemy.flash` is tied to the land's bodies and to the three looks, and leaves when all
+  of them have painters; before, it could never leave. Its line in standins.ts and STAND-INS.md says so.
+- The ids left on land 1 are the same 8 by this change (STATED, from the cases; not run on a built page).
+
+What changed to the eye, with no painter (STATED from the code; SEEN on the still below)
+- The stand-in's slowed ring was laid under the silhouette and is now laid over it, since it is an item
+  after the body. It is a thin ring wider than the body's radius; where a silhouette reaches past its
+  radius (a wing, a spike) the ring now crosses it and before lay under it.
+- Nothing else of a stand-in's picture moved: the same shapes, places, sizes and colours.
+
+Tests (tests/scenes/level/status.test.ts, new, 8 tests)
+- the looks and their bits; the table asked for exactly the three;
+- in every window of Phase 1, at three places between two ticks: each body's marks follow it with no other
+  item between, are exactly the facts the state gives it (read from Enemy.slowMult, stunUntil, carriesGold),
+  and carry the body's id, place, radius, facing and flags; each look is seen at least once;
+- a body with no fact has none; one with all has three in order; a stun that is over has none;
+- an elite going off has none, whatever he carried;
+- each look by the stand-in: one part, the ring about the body and wider, the stun mark over its top, the
+  dot within it, faint on a body nothing can aim at; a look the scene does not know throws;
+- a painter of one look takes that look alone and reads the body's id, place, radius and flags;
+- a painted body's marks by the stand-in, a stand-in body's marks by their painter;
+- `level.enemy.flash` leaves with the last of the bodies and the three looks, and names what is open.
+Moved with the kind: model.test (the layers: `status` lies among the bodies), table.test (the body's picture
+no longer changes with the three facts; each look is a picture of its own), seam.test (nothing is kept over
+a painted body; every id can leave look by look), wind-up.test and cleared-solids.test (the marks move among
+the bodies as the bodies' own order does, so they are counted and the other kinds held to their order).
+
+CONTROLS, MEASURED (each put back, `cmp` clean)
+- a mark listed for every body whatever it carries: status.test fails (2);
+- the body's flags not written on the mark: status.test fails (1);
+- one look not asked of the table: seam.test and status.test fail (3);
+- the body's row laying a gold dot again: table.test fails (1).
+
+MEASURED on cffb1f59 (Dec 3, 9:38 to 9:39 AM MT)
+- `npx tsc --noEmit`: clean.
+- `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`:
+  34 files, 227 passed, 0 failed, 0 skipped.
+- `nice -n 15 npx vitest run tests/world tests/scene.test.ts` with two of my files, on the tree before the
+  commit: 32 files, 457 passed, 0 failed, 4 skipped (the painters' tests that read the scene's list hold).
+- `node pipeline/parts.mjs --check`: PASS. `nice -n 15 npm run build`: exit 0.
+- The whole `npm test`: NOT RUN (not owed, the lead's mail of 6:55 AM MT).
+
+Still (out/work/scene/, git ignores it; looked at)
+- `node src/scenes/level/dev/still.mjs --windows wide`: level-wide.png (sha256 ac9765ec287b), the demo state
+  from the source, 35 bodies, 560 parts, 0 requests to another site. A crop of its middle is
+  attach/scene29-status-demo-wide-crop.png (8e0df4a166e2).
+- What I see: gold dots inside four bodies (three red, one grey); thin pale blue rings about four bodies to
+  the right of the knight, one of them white from a hit; small dashed yellow rings over the tops of three. FAULTS: the slowed ring
+  is one thin line and is hard to find among the weapon's sweep and the white hit bodies; a dashed ring over
+  a body's top reads as a mark and does not say "stunned" by itself. Both are the stand-in's as it was.
+
+PICKS: 65 in my folders (`node tools/picks.mjs`, counted and put back), none new.
+- Not a PICK, the lead's ruling: the order of a body's marks is the order the ruling names them.
+
+NOT DONE
+- No built-page ride and no count of ids on a built page for this rev (no ride was ordered).
+- `ENTRY_MARK_LOOK` = `WARNING_ENTRY` again: waits for the marks' `entry` case on main.
+- `FORMS_OF_KIND` read from the data's table: waits for that table.
+
 ## SCENE 28: ground shapes under the bodies (R60), the stand-in list by the land in hand, the lanes' ride, on main d2f4fe5b (written Dec 3, 9:24 AM MT)
 
 Branch `agent/scene-28`. For t32. Over SCENE 27's listed head 3adc6c36 (which stays on `agent/scene-27`) and

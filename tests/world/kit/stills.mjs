@@ -1,6 +1,6 @@
 // Stills of the kit's screens (the HUD, the Level up screen, the chest opening; Victory and Defeat since
 // KIT 5) in the four judged windows (config/showcase.json), at the Text size the page opens at:
-//   node tests/world/kit/stills.mjs            (or some of: hud level_up chest victory defeat)
+//   node tests/world/kit/stills.mjs            (or some of: hud level_up chest victory defeat; or `<screen>/<moment>`)
 // Copied from tests/ui/stills/screens3.mjs (the screens' painter's, as it told Q8 to), with the three screens
 // in its list and one Text size. Each moment of a screen's folder that the window's family has is opened from
 // outside (window.showcase.openScreen) and drawn to out/work/stills/kit/<screen>/<moment>_<window>.png. The
@@ -13,8 +13,11 @@ import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../too
 import { windowsOf } from '../../../src/core/config.mjs';
 import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
 
+// An asking of `<screen>/<moment>` draws that moment alone of that screen (more than one may be asked of a screen).
 const asked = process.argv.slice(2);
-const screens = asked.length > 0 ? asked : SCREENS;
+const only = new Map();
+for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
+const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const windows = windowsOf(config());
 const OUT = 'out/work/stills/kit';
 
@@ -69,8 +72,8 @@ try {
       const tail = size === '' ? '' : `_${size}`;
       for (const screen of screens) {
         const end = `_${family}${tail}.json`;
-        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))];
-        if (moments.length === 0 && size === '') missed.push(`${screen}: no file of the family ${family} (${name})`);
+        const moments = [...new Set(readdirSync(at(`src/ui/layouts/${screen}`)).filter((f) => f.endsWith(end)).map((f) => f.slice(0, -end.length)))].filter((m) => !only.has(screen) || only.get(screen).includes(m));
+        if (moments.length === 0 && size === '' && !only.has(screen)) missed.push(`${screen}: no file of the family ${family} (${name})`);
         for (const moment of moments) {
           await p.page.evaluate(([s, m]) => window.showcase.openScreen(s, m), [screen, moment]);
           await p.page.evaluate(() => window.showcase.renderGame());

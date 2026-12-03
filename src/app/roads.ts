@@ -74,15 +74,15 @@ const REMAP_MOMENT = 'list';
 
 export const ROADS: Readonly<Record<string, RoadScreen>> = {
   title: row(title, (view) => title.momentOf(view)),
-  main_menu: row(main, (view) => main.momentOf(view)),
+  main_menu: row(main, (view, where) => main.momentOf(view, where.moments)),
   world_map: row(map, (view) => map.momentOf(view)),
   land_view: row(land, (view) => land.momentOf(view)),
   loadout: row(loadout, () => LOADOUT_MOMENT),
-  outfitter: row(outfitter, (view) => outfitter.momentOf(view)),
-  store: row(store, (view) => store.momentOf(view)),
-  stable: row(stable, (view) => stable.momentOf(view)),
+  outfitter: row(outfitter, (view, where) => outfitter.momentOf(view, where.moments)),
+  store: row(store, (view, where) => store.momentOf(view, where.moments)),
+  stable: row(stable, (view, where) => stable.momentOf(view, where.moments)),
   upgrades: row(forge, (view, where) => forge.momentOf(view, where.moments)),
-  buy_confirm: row(buy, (view) => buy.momentOf(view)),
+  buy_confirm: row(buy, (view, where) => buy.momentOf(view, where.moments)),
   refund_confirm: row(refund, (view) => refund.momentOf(view)),
   mount_won: row(won, (view, where) => won.momentOf(view, where.moments)),
   // The Codex (G3): its views are the lists' fixture until the save keeps what they read (the PICK is each file's own).

@@ -115,11 +115,19 @@ function median(img, x0, y0, x1, y1) {
   return ch.map((v) => { v.sort((a, b) => a - b); return v[v.length >> 1]; });
 }
 
+/** The faces read of a build, held by the build's own object (facesOf). */
+const READ = new WeakMap();
+
 /**
  * The faces of the register's parts: name to { colour, why } or { colour: null, why }.
  * @param {{ register: { parts: Record<string, any> }, files: Map<string, Uint8Array> }} made what build() gives
  */
 export function facesOf(made) {
+  // One build, one reading: the faces are a function of what build() gave alone, and reading them decodes every
+  // picture of the register. They are held by that object, so a second asking of the same build reads nothing
+  // again (the kit's contrast test asks three times; Q1's measure of Dec 3, 2026, 9:53 AM MT: 5.6 s a reading).
+  const held = READ.get(made);
+  if (held) return held;
   const parts = made.register.parts;
   const read = new Map();
   const picture = (row) => {
@@ -140,7 +148,9 @@ export function facesOf(made) {
       else {
         const { width: w, height: h } = img;
         // A plate: between its caps, the middle half of its height. A frame with a middle of its own: inside its slice. A piece: its middle half both ways.
-        const box = row.kind === 'plate' && row.caps && w - row.caps[1] > row.caps[0] ? [row.caps[0], h >> 2, w - row.caps[1], h - (h >> 2)]
+        // A plate the record marks `turned` runs down its picture: its caps are the top and the bottom.
+        const box = row.kind === 'plate' && row.turned === true && row.caps && h - row.caps[1] > row.caps[0] ? [w >> 2, row.caps[0], w - (w >> 2), h - row.caps[1]]
+          : row.kind === 'plate' && row.caps && w - row.caps[1] > row.caps[0] ? [row.caps[0], h >> 2, w - row.caps[1], h - (h >> 2)]
           : row.kind === 'frame' ? [row.slice.left, row.slice.top, w - row.slice.right, h - row.slice.bottom]
             : [w >> 2, h >> 2, w - (w >> 2), h - (h >> 2)];
         const colour = median(img, ...box);
@@ -151,6 +161,7 @@ export function facesOf(made) {
     return out;
   };
   for (const name of Object.keys(parts)) face(name);
+  READ.set(made, faces);
   return faces;
 }
 

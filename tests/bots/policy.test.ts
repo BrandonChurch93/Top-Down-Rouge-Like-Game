@@ -2,7 +2,7 @@
 // own addEnemy and addHazard. Places and sizes laid here are the test's own scene, in multiples of lengths
 // the data holds; they are not numbers of the game.
 import { describe, expect, it } from 'vitest';
-import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
+import { PICKUP_KINDS, RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
 import type { AnyShape, Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
 import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, boxDistance, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
@@ -56,6 +56,26 @@ describe('steering by a plain rule', () => {
     expect(mind.tally.tell).toEqual({ met: 1, reacted: 1 });
   });
 
+  it('does not flee a hazard that carries an effect, and does not count it as an attack met; the same mark without one is fled', () => {
+    const shapeOf = (reach: number): Shape => ({ kind: 'circle', x: reach / 2, y: 0, r: reach * 0.75 });
+    for (const effect of ['none', 'slow'] as const) {
+      const state = fresh();
+      const mind = mindOf();
+      mark(state, shapeOf(reachOf(state, mind)), { effect });
+      expect(see(state, mind).shapes).toEqual([]);
+      expect(steerOf(state, mind)).toEqual({ x: 0, y: 0 });
+      expect(mind.tally.tell).toEqual({ met: 0, reacted: 0 });
+    }
+    // The control: the very same mark with no effect is an attack met, and he rides out of it.
+    const state = fresh();
+    const mind = mindOf();
+    const shape = shapeOf(reachOf(state, mind));
+    mark(state, shape);
+    expect(see(state, mind).shapes).toEqual([shape]);
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+    expect(mind.tally.tell).toEqual({ met: 1, reacted: 1 });
+  });
+
   it('logs a steering only when it changes', () => {
     const state = fresh();
     const mind = mindOf();
@@ -98,6 +118,24 @@ describe('steering by a plain rule', () => {
     state.field.chests[0]!.opened = true;
     state.field.gems[0]!.pos = { x: 0, y: -state.build.derived.pickupRadius / 2 };
     expect(goalOf(state, mind)).toBeNull();
+  });
+
+  it('rides to a food, a horn, a keg or a phial until he touches it: the reach of the gems does not take one', () => {
+    const touch = data.number('pickup_collect_radius_L');
+    for (const kind of PICKUP_KINDS) {
+      const state = fresh();
+      const mind = mindOf();
+      // Inside the reach that draws a gem to him, and outside the touch.
+      const near = state.build.derived.pickupRadius / 2;
+      expect(near).toBeGreaterThan(touch);
+      state.field.pickups.push({ id: 1, pos: { x: near, y: 0 }, kind, amount: 0 });
+      expect(goalOf(state, mind)).toEqual({ x: near, y: 0 });
+      // The control: a gem at the same place is his already, and no goal.
+      state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 2, pos: { x: -near, y: 0 } });
+      expect(goalOf(state, mind)).toEqual({ x: near, y: 0 });
+      state.field.pickups[0]!.pos = { x: touch / 2, y: 0 };
+      expect(goalOf(state, mind)).toBeNull();
+    }
   });
 
   it('puts safety before the goal: he does not ride through a live mark to the chest behind it, and takes the chest when the mark has gone', () => {

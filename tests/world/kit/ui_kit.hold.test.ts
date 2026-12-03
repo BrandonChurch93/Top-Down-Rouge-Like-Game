@@ -1,0 +1,214 @@
+// The kit rev after WORLD 9: the hold of every picture (`hold`: "run" or "menus"), and one file for two rows
+// the record gives one original (the lead's rulings of Dec 3, 2026, 12:03 PM MT).
+//
+// The words are worked out by pipeline/art/ui_kit.mjs `holdsOf` from the carried layouts and the two screen
+// lists of the data; this file holds what the register and the pack say, walks the layouts once more by itself,
+// and proves the working out on a made tree. No list of pictures is typed here.
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
+type El = { part?: string; state?: string; icon?: string; children?: El[] };
+type KitRow = { original?: string; take?: string; kind?: string };
+
+const made = build(ROOT);
+const parts = (made.register as { parts: Record<string, Part> }).parts;
+const files = made.files as Map<string, Uint8Array>;
+const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string; hold?: string }[] };
+const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
+const PICTURE = /\.(png|webp)$/;
+const [RUN, MENUS] = HOLDS as [string, string];
+const holdOfFile = new Map(pack.sheets.filter((s) => s.hold !== undefined).map((s) => [s.file, s.hold!]));
+
+/** Every file the layouts of a screen name, by this file's own walk (the moments wanted, or all). */
+function filesAsked(screen: string, moments?: string[]): Set<string> {
+  const out = new Set<string>();
+  const dir = join(ROOT, LAYOUTS, screen);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+    const layout = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { shape?: string; elements?: El[] };
+    if (moments && !moments.some((m) => f.startsWith(`${m}_${layout.shape}`))) continue;
+    const walk = (e: El) => {
+      for (const [name, state] of [[e.part, e.state], [e.icon, undefined]] as const) {
+        if (typeof name !== 'string' || !parts[name]) continue;
+        const to = typeof state === 'string' ? parts[name]!.states?.[state] : undefined;
+        const row = to && parts[to] ? parts[to]! : parts[name]!;
+        out.add(row.file);
+        if (row.well_mask) out.add(row.well_mask);
+      }
+      for (const c of e.children ?? []) walk(c);
+    };
+    for (const e of layout.elements ?? []) walk(e);
+  }
+  return out;
+}
+
+describe('the hold of the kit\'s pictures', () => {
+  it('the register builds with no fault, and there are two words', () => {
+    expect(made.faults).toEqual([]);
+    expect(HOLDS).toEqual(['run', 'menus']);
+  });
+
+  it('every picture of the pack has one of the two words, and what is no picture has none', () => {
+    let pictures = 0;
+    for (const s of pack.sheets) {
+      if (PICTURE.test(s.file)) { pictures += 1; expect(HOLDS, s.file).toContain(s.hold); }
+      else expect(s.hold, s.file).toBeUndefined();
+    }
+    expect(pictures).toBeGreaterThan(0);
+    expect(new Set(holdOfFile.values()).size, 'both words are in use').toBe(HOLDS.length);
+  });
+
+  it('the word is the file\'s: every row of a file says the pack\'s word, and a well\'s mask its track\'s', () => {
+    for (const [name, row] of Object.entries(parts)) {
+      expect(row.hold, name).toBe(holdOfFile.get(row.file));
+      if (row.well_mask) expect(holdOfFile.get(row.well_mask), `${name}: its mask`).toBe(row.hold);
+    }
+    // And no picture of the pack is without a row.
+    const rowed = new Set(Object.values(parts).flatMap((r) => (r.well_mask ? [r.file, r.well_mask] : [r.file])));
+    for (const f of holdOfFile.keys()) expect(rowed.has(f), f).toBe(true);
+  });
+
+  it('no picture a screen of the run half names is released under a land', () => {
+    const run = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id);
+    expect(run.length).toBeGreaterThan(0);
+    let seen = 0;
+    for (const screen of run) for (const f of filesAsked(screen)) { seen += 1; expect(holdOfFile.get(f), `${screen}: ${f}`).toBe(RUN); }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('nor one of a screen of the menus half that the run half\'s cross references let stand in a run', () => {
+    const run = JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { cross_references: { id: string }[] };
+    type Over = { screen: string; moments?: string[]; by?: string };
+    const list = OVER_A_RUN as Over[];
+    // Every cross reference of the data is stood by, and the list names none the data does not hold.
+    expect([...new Set(list.flatMap((o) => (o.by !== undefined ? [o.by] : [])))].sort()).toEqual(run.cross_references.map((x) => x.id).sort());
+    for (const { screen, moments } of list) {
+      const asked = filesAsked(screen, moments);
+      expect(asked.size, screen).toBeGreaterThan(0);
+      for (const f of asked) expect(holdOfFile.get(f), `${screen}: ${f}`).toBe(RUN);
+    }
+  });
+
+  it('a picture marked for the menus is named by no screen that stands in a run, and a part built into a control is of a run', () => {
+    const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]>; faults: string[] };
+    expect(held.faults).toEqual([]);
+    const run = new Set((JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id));
+    let menus = 0;
+    for (const [file, word] of held.holds) {
+      expect(holdOfFile.get(file), file).toBe(word);
+      if (word !== MENUS) continue;
+      menus += 1;
+      for (const s of held.askedBy.get(file) ?? []) expect(run.has(s), `${file} is of the menus and ${s} names it`).toBe(false);
+    }
+    expect(menus).toBeGreaterThan(0);
+    for (const [name, row] of Object.entries(parts)) if ((row.built_into ?? []).length > 0) expect(row.hold, name).toBe(RUN);
+    // The lead's ruling of 12:03 PM MT: a picture no layout names and no control is built from is kept, of the menus.
+    for (const [name, row] of Object.entries(parts)) {
+      if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
+    }
+  });
+});
+
+describe('one file for two rows of one original', () => {
+  const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+  /** The names of the register by the original the record gives them. */
+  const byOriginal = new Map<string, string[]>();
+  for (const [name, r] of Object.entries(kit)) if (typeof r.original === 'string' && !r.take && parts[name] && !parts[name]!.states) byOriginal.set(r.original, [...(byOriginal.get(r.original) ?? []), name]);
+  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort());
+
+  it('no picture ships twice', () => {
+    const seen = new Map<string, string>();
+    for (const s of pack.sheets.filter((x) => PICTURE.test(x.file))) {
+      expect(seen.get(s.sha256), `${s.file} is byte for byte ${seen.get(s.sha256)}`).toBeUndefined();
+      seen.set(s.sha256, s.file);
+    }
+  });
+
+  it('both names still resolve: each row has its own kind and numbers, the one file is there, and the second says whose it is', () => {
+    expect(shared.length).toBeGreaterThan(0);
+    for (const names of shared) {
+      const [first, ...rest] = names as [string, ...string[]];
+      const one = parts[first]!;
+      expect(one.copy_of, first).toBeUndefined();
+      expect(files.has(one.file), one.file).toBe(true);
+      expect(sha(files.get(one.file)!)).toBe(sha(readFileSync(join(ROOT, SRC, kit[first]!.original!))));
+      for (const name of rest) {
+        const row = parts[name]!;
+        expect(row.file, name).toBe(one.file);
+        expect(row.copy_of, name).toBe(first);
+        expect(row.size, name).toEqual(one.size);
+        // Its own kind as the record gives it (frame, plate or piece), with what that kind is laid by.
+        if (row.kind === 'frame') expect(row.slice !== undefined && (row.slice_pt ?? 0) > 0, name).toBe(true);
+        if (row.kind === 'plate') expect(Array.isArray(row.caps), name).toBe(true);
+        expect(files.has(`kit/${name}${one.file.slice(one.file.lastIndexOf('.'))}`), `${name} ships no file of its own`).toBe(false);
+      }
+    }
+  });
+});
+
+describe('the working out of the hold, on a made tree', () => {
+  const layout = (shape: string, elements: El[]) => JSON.stringify({ shape, elements });
+  const over = OVER_A_RUN as { screen: string; moments?: string[]; by?: string }[];
+  const CROSSES = [...new Set(over.flatMap((o) => (o.by !== undefined ? [o.by] : [])))];
+  function tree(cross: string[] = CROSSES) {
+    const root = mkdtempSync(join(tmpdir(), 'kit-hold-'));
+    const menus = [{ id: 'a_menu', moments: [{ id: 'm' }] }, ...over.map((o) => ({ id: o.screen, moments: [...(o.moments ?? []).map((id) => ({ id })), { id: 'another' }] }))];
+    mkdirSync(join(root, 'src/data/ui'), { recursive: true });
+    writeFileSync(join(root, HALVES.run), JSON.stringify({ screens: [{ id: 'a_run' }], cross_references: cross.map((id) => ({ id })) }));
+    writeFileSync(join(root, HALVES.menus), JSON.stringify({ screens: menus }));
+    const put = (screen: string, file: string, text: string) => { mkdirSync(join(root, LAYOUTS, screen), { recursive: true }); writeFileSync(join(root, LAYOUTS, screen, file), text); };
+    put('a_run', 'm_wide.json', layout('wide', [{ part: 'track' }, { part: 'pips', state: 'full', children: [{ icon: 'icon.run' }] }]));
+    put('a_menu', 'm_wide.json', layout('wide', [{ part: 'plaque' }, { part: 'pips', state: 'empty' }, { part: 'both' }]));
+    const withMoments = over.find((o) => (o.moments ?? []).length > 0)!;
+    put(withMoments.screen, `${withMoments.moments![0]}_wide_t125.json`, layout('wide', [{ part: 'banner' }, { part: 'both' }]));
+    put(withMoments.screen, 'another_wide.json', layout('wide', [{ part: 'notice' }]));
+    return { root, done: () => rmSync(root, { recursive: true, force: true }) };
+  }
+  const row = (file: string, more: Partial<Part> = {}): Part => ({ file, kind: 'piece', size: [1, 1], ...more });
+  const made = (): Record<string, Part> => ({
+    track: row('kit/track.png', { well_mask: 'kit/track.well.png' }),
+    pips: row('kit/pips.empty.png', { states: { empty: 'pips.empty', full: 'pips.full' } }),
+    'pips.empty': row('kit/pips.empty.png'),
+    'pips.full': row('kit/pips.full.png'),
+    'icon.run': row('kit/icon.run.png'),
+    plaque: row('kit/plaque.png'),
+    both: row('kit/both.png'),
+    banner: row('kit/banner.png'),
+    notice: row('kit/notice.png'),
+    knob: row('kit/knob.png', { built_into: ['Slider'] }),
+    unasked: row('kit/unasked.png'),
+  });
+
+  it('gives each picture its word', () => {
+    const t = tree();
+    try {
+      const held = holdsOf(t.root, made()) as { holds: Map<string, string>; faults: string[] };
+      expect(held.faults).toEqual([]);
+      expect(Object.fromEntries(held.holds)).toEqual({
+        'kit/track.png': RUN, 'kit/track.well.png': RUN, // a run screen names the track; the mask goes with it
+        'kit/pips.full.png': RUN, // the state a run screen names
+        'kit/pips.empty.png': MENUS, // the state a menu alone names
+        'kit/icon.run.png': RUN, // an icon, in a child
+        'kit/plaque.png': MENUS,
+        'kit/both.png': RUN, // a menu names it, and a moment that stands in a run
+        'kit/banner.png': RUN, // a moment of a menus screen that stands in a run
+        'kit/notice.png': MENUS, // another moment of the same screen
+        'kit/knob.png': RUN, // built into a control
+        'kit/unasked.png': MENUS,
+      });
+    } finally { t.done(); }
+  });
+
+  it('is refused where the data names a cross reference the list does not hold, or lacks one it holds', () => {
+    const more = tree([...CROSSES, 'a_new_way_into_a_menu']);
+    const less = tree(CROSSES.slice(1));
+    try {
+      expect((holdsOf(more.root, made()) as { faults: string[] }).faults.some((f) => f.includes('a_new_way_into_a_menu'))).toBe(true);
+      expect((holdsOf(less.root, made()) as { faults: string[] }).faults.some((f) => f.includes(CROSSES[0]!))).toBe(true);
+    } finally { more.done(); less.done(); }
+  });
+});
