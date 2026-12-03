@@ -82,7 +82,7 @@ the level lies in (`LA1` to `LA8`), '' where no level stands behind it. `src/dat
 
 ### PICKS
 
-One new: `src/scenes/level/bodies.ts` l.118, `deadFightBodyListedS` (R20's listing by `lord_death_s` until
+One new: `src/scenes/level/bodies.ts` l.117, `deadFightBodyListedS` (R20's listing by `lord_death_s` until
 R21's names). MEASURED by `node tools/picks.mjs` (work/PICKS.md put back after, not committed): 43 in my
 folders, of 435 in 127 files on this tree.
 
