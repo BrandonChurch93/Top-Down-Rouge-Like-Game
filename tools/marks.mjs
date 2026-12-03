@@ -17,7 +17,13 @@
 //       names no model names another than the file's);
 //   (2) a kept original with no block and no line that says why, in its RECIPE.md or in its row;
 //   and a file or a block it cannot read, and a file a row names that is not there: what it could not ask it
-//   does not pass.
+//   does not pass. A block is read from a PNG file (the chunk caBX), a JPEG file (its APP11 segments) and a
+//   WebP file (the chunk C2PA).
+//   (4) a block that does not hold together or is not this file's (tools/lib/c2pa-proof.mjs): an assertion
+//       that is not the one the claim holds the hash of (the model's name stands in one), a hash of the
+//       picture that is not this picture's (a block lifted from another file, or a picture changed after it
+//       was signed: "an original is never changed"), a signature that does not hold under the certificate
+//       the block carries, certificates that do not sign one another or were not good at the second of making.
 //   (3) a file that ships with no row that traces it to its marked original (Partner, Dec 3, 2026, 1:16 AM MT,
 //       by the lead's mail of 1:28 AM, H: "the script that makes a game file writes the original's path and
 //       sha256 into that piece's row, so that each shipped file can be traced to its marked original"). The
@@ -27,14 +33,19 @@
 //       the one the row holds, it carries its block (or a line says why it has none, as in (2)), and it has
 //       its own row in the table Pictures. No tool carries the block into a shipped file, and none is asked
 //       of one.
+//       Beside the packs, a picture under public/ outside public/assets/, or under src/, ships too, and no
+//       pack.json traces it: it fails by name.
 // It never writes a picture: it opens them to read, and writes one record, out/work/marks/marks.json.
-// It checks no signature: a block is read for what it says.
+// What it does not check, and says in every line: whether the certificate a block carries leads to a root
+// anybody trusts (no list of roots is held here), and whether it was revoked. A block that passes is whole,
+// is its file's, and was signed by the holder of the key of the certificate it carries.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BLOCK_CHUNK, markOf } from './lib/c2pa.mjs';
+import { BLOCK_PLACE, markOf } from './lib/c2pa.mjs';
+import { proofOf } from './lib/c2pa-proof.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,9 +56,11 @@ export const MARKS = {
   record: 'out/work/marks/marks.json',
   // Where the tool's files are kept as they came (ASSETS.md, "The tool's file is kept as it comes").
   folders: [/^assets-src\/[^/]+\/original\//, /^references\/working\//],
-  roots: ['assets-src', 'references/working', 'public/assets'],
+  roots: ['assets-src', 'references/working', 'public', 'src'],
   // What ships and the row that traces it (pipeline/art/PACK.md, pack.json: `sheets[]`, `frames{}` with `sheet` and `from`, `sources{}`, `originals{}`).
   shipped: 'public/assets',
+  // Where else a picture ships from: the site's public folder is copied whole, and a picture under src/ is bundled.
+  shipsToo: [/^public\//, /^src\//],
   pack: 'pack.json',
   manifest: 'part.json',
   madeByCode: 'code',
@@ -226,8 +239,25 @@ export function saysWhy(path, row, recipe) {
  * printed so, not failed; a row that names no model at all fails, with the word to write; a file with no
  * block is explained by the words `no content credentials` in its row's cell, or on a line of its recipe
  * that also holds the file's name; a file or block that cannot be read fails, since nothing was asked of it.
- * @param {{ path: string, mark: ReturnType<typeof markOf>, row: { line: number, model: string, dropped: boolean } | null, recipe: { path: string, text: string } | null, known: string[], refused: ReturnType<typeof refusedOf> }} m
+ * PICK (the same order, "what each generated picture's own file says of its making"; ASSETS.md, "The tool's file
+ * is kept as it comes"; the mapper's row O150, "no signature is checked"): a block that does not hold together
+ * or is not its file's (rule 4) fails every picture that carries it, kept or not, since what such a block
+ * says of the model was not asked of the file; `proof` not given means it was not asked, and the line says so.
+ * @param {{ path: string, mark: ReturnType<typeof markOf>, row: { line: number, model: string, dropped: boolean } | null, recipe: { path: string, text: string } | null, known: string[], refused: ReturnType<typeof refusedOf>, proof?: ReturnType<typeof proofOf> | null }} m
  */
+/** The words for a file that holds no block, by where a file of its kind would hold one. */
+const noneWords = (place) => (place === BLOCK_PLACE.jpeg ? 'no block in its APP11 segments' : `no chunk ${place ?? BLOCK_PLACE.png}`);
+
+/** The moment of a block's `when`, or null where it is no time. */
+const momentOf = (when) => { const d = new Date(String(when ?? '')); return Number.isNaN(d.getTime()) ? null : d; };
+
+/** A file's block and, where it has one that can be read, whether it holds together and is the file's. */
+export function askOf(bytes) {
+  const mark = markOf(bytes);
+  const proof = mark.block === true && mark.made !== null && mark.data ? proofOf(bytes, mark.data, { at: momentOf(mark.made.when) }) : null;
+  return { mark, proof };
+}
+
 export function judge(m) {
   const faults = [];
   const said = [];
@@ -238,7 +268,7 @@ export function judge(m) {
     return { text: `not read (${m.mark.fault}); ${where}`, faults };
   }
   if (m.mark.block === false) {
-    said.push(`none (no chunk ${BLOCK_CHUNK})`, where);
+    said.push(`none (${noneWords(m.mark.place)})`, where);
     if (kept) {
       const why = saysWhy(m.path, m.row, m.recipe);
       if (why) said.push(why);
@@ -248,12 +278,14 @@ export function judge(m) {
   }
   if (m.mark.made === null) {
     faults.push(`${m.path}: its block cannot be read (${m.mark.fault})`);
-    return { text: `block (${BLOCK_CHUNK}, ${m.mark.bytes} bytes), not read (${m.mark.fault}); ${where}`, faults };
+    return { text: `block (${m.mark.place ?? BLOCK_PLACE.png}, ${m.mark.bytes} bytes), not read (${m.mark.fault}); ${where}`, faults };
   }
   const made = m.mark.made;
-  said.push(`block (${BLOCK_CHUNK}, ${m.mark.bytes} bytes)`, `model ${made.model ?? 'not named'}`, `service ${made.service ?? 'not named'}`, `made ${secondOf(made.when) ?? 'not said'}`);
+  said.push(`block (${m.mark.place ?? BLOCK_PLACE.png}, ${m.mark.bytes} bytes)`, `model ${made.model ?? 'not named'}`, `service ${made.service ?? 'not named'}`, `made ${secondOf(made.when) ?? 'not said'}`);
   if (made.sourceType !== null) said.push(`source ${made.sourceType.slice(made.sourceType.lastIndexOf('/') + 1)}`);
   said.push(where);
+  if (m.proof) { said.push(m.proof.said); for (const f of m.proof.faults) faults.push(`${m.path}: its block does not hold: ${f}`); }
+  else said.push('whether the block holds together was not asked');
   const refused = refusedWord(made, m.refused);
   if (refused) faults.push(`${m.path}: made by the refused maker (${m.refused?.maker ?? 'maker not in the terms table'}): ${refused}; no take is made with \`${m.refused?.model}\` (ASSETS.md l.${m.refused?.line})`);
   if (made.model === null) faults.push(`${m.path}: its block names no model`);
@@ -281,6 +313,11 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
  * with no `from` passes only where the manifest of its part (a `part.json` among the pack's `sources`, whose
  * `part` is the frame's first word) says `"made": "code"`; a sheet no frame lies on is a fault, since
  * nothing says what it was made from.
+ * PICK (the mapper's row O150, "a shipped file outside public/assets/ is not held by rule 3"; kit/05, the
+ * built site is `public/` copied whole and `src/` bundled): a picture (`MARKS.picture`) under public/ outside
+ * public/assets/, or under src/, ships with no pack.json that could trace it, so it fails by name; the mend
+ * is to move it into a pack. Out of this reach, and said in the report: a picture written into code or a
+ * style sheet as a data address, a picture of a kind `MARKS.picture` does not name, and one a script draws.
  * @param {{ paths: string[], read: (path: string) => Uint8Array }} source
  * @returns {{ files: { file: string, pack: string | null, sheet: number | null, frames: number, code: string[], originals: string[] | null, faults: string[] }[], originals: Map<string, { sha256: string | null, files: string[] }>, faults: string[] }}
  */
@@ -340,6 +377,9 @@ export function tracesOf(source) {
     }
     if (bare.length) out.faults.push(`${file}: ${bare.length} frame${bare.length === 1 ? '' : 's'} on it (${bare.slice(0, 3).join(', ')}${bare.length > 3 ? ', ...' : ''}) name no original (\`from\`), and the part's manifest does not say \`"made": "${MARKS.madeByCode}"\``);
     out.originals.sort();
+  }
+  for (const file of source.paths.filter((p) => !p.startsWith(under) && MARKS.picture.test(p) && MARKS.shipsToo.some((re) => re.test(p))).sort()) {
+    files.push({ file, pack: null, sheet: null, frames: 0, code: [], originals: null, faults: [`${file}: a picture that ships from outside ${MARKS.shipped}/, where no ${MARKS.pack} can trace it to an original: move it into a pack`] });
   }
   for (const f of files) faults.push(...f.faults);
   return { files, originals, faults };
@@ -409,12 +449,12 @@ export function check(source, rules = null) {
       pictures.push({ path, there: false, row: row.line });
       continue;
     }
-    const mark = markOf(source.read(path));
+    const { mark, proof } = askOf(source.read(path));
     const recipePath = recipeFor(path, source.paths);
-    const read = judge({ path, mark, row, recipe: recipePath ? { path: recipePath, text: text(recipePath) } : null, known, refused });
+    const read = judge({ path, mark, row, recipe: recipePath ? { path: recipePath, text: text(recipePath) } : null, known, refused, proof });
     lines.push(`${path}: ${read.text}${read.faults.length ? '; FAULT' : ''}`);
     faults.push(...read.faults);
-    pictures.push({ path, there: true, row: row?.line ?? null, block: mark.block, bytes: mark.bytes, fault: mark.fault, made: mark.made, recipe: recipePath, faults: read.faults });
+    pictures.push({ path, there: true, row: row?.line ?? null, block: mark.block, place: mark.place, bytes: mark.bytes, fault: mark.fault, made: mark.made, proof: proof ? { assertions: proof.assertions, bound: proof.bound, signed: proof.signed, chain: proof.chain, alg: proof.alg, signer: proof.signer, issuer: proof.issuer, certificates: proof.certificates } : null, recipe: recipePath, faults: read.faults });
   }
   // (3) What ships, traced to its marked originals.
   const traced = tracesOf(source);
@@ -427,12 +467,14 @@ export function check(source, rules = null) {
     else {
       const bytes = source.read(path);
       const now = sha256(bytes);
-      const mark = markOf(bytes);
+      const { mark, proof } = askOf(bytes);
       const row = rowOf.get(path) ?? null;
       const recipePath = recipeFor(path, source.paths);
       const why = mark.block === true ? null : saysWhy(path, row, recipePath ? { path: recipePath, text: text(recipePath) } : null);
       if (held.sha256 !== null && now !== held.sha256) own.push(`${path}: ${of} is not the file the row was written from (sha256 now ${now.slice(0, 12)}, the row's ${held.sha256.slice(0, 12)}): an original is never changed`);
       if (mark.block !== true && why === null) own.push(`${path}: ${of} carries no block${mark.fault ? ` (${mark.fault})` : ''} and no line says why`);
+      // An original outside the kept folders is judged nowhere else: its block must hold here.
+      if (proof && proof.faults.length && !inFolders(path)) own.push(...proof.faults.map((f) => `${path}: ${of}: its block does not hold: ${f}`));
       if (row === null || row.dropped) own.push(`${path}: ${of} has no row in the table ${MARKS.pictures} of ${MARKS.ledger}`);
       words = `sha256 ${held.sha256 === null ? 'not in the row' : now === held.sha256 ? 'as the row holds' : 'NOT the row\'s'}, ${mark.block === true ? 'block' : why ? `no block (${why})` : 'NO block'}, ${row === null || row.dropped ? 'NO row' : `row l.${row.line}`}`;
     }
@@ -496,7 +538,7 @@ function main() {
   const summary = `${count(there.length, 'picture')} read of ${from} (${there.filter((p) => p.row !== null).length} named by a row of ${MARKS.ledger}, ${there.filter((p) => p.row === null).length} with no row); ` +
     `${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
     `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ` +
-    `${count(r.shipped.length, 'file')} under ${MARKS.shipped}/, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
+    `${count(r.shipped.filter((f) => f.file.startsWith(`${MARKS.shipped}/`)).length, 'file')} under ${MARKS.shipped}/, ${count(r.shipped.filter((f) => !f.file.startsWith(`${MARKS.shipped}/`)).length, 'picture')} that ship from elsewhere, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
   mkdirSync(dirname(join(ROOT, MARKS.record)), { recursive: true });
   writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
   for (const f of r.faults) console.log(`marks: FAULT ${f}`);
