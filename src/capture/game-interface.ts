@@ -6,7 +6,7 @@
 //   window.showcase.replayInfo()                 the replay on hand, and where the run stands in it
 //   window.showcase.toTick(tick, clock?)         go to a tick of it: from the start, stepping, no picture between
 //   window.showcase.checkReplay()                the checkpoints the page made so far against the file's
-//   window.showcase.startRun(start, seed, capRow), queueInputs(inputs), advance(steps)
+//   window.showcase.startRun(start, seed, capRow, buildCommit?), queueInputs(inputs), advance(steps)
 //   window.showcase.clock()                      the run's clocks and what stands open, with no hash made
 //   window.showcase.advanceUntil(steps)          steps one at a time, and stops early after the step at which the
 //                                                screen, the open reward or the wave clock's minute changed, or the run ended
@@ -22,6 +22,8 @@
 //   window.showcase.run()                        where the run stands (step, ticks, phase, overlay, end, hash)
 //   window.showcase.gameReplay()                 the run on hand as a replay file
 //   window.showcase.soundCounts()                how often each sound event fired
+//   window.showcase.setDiagnostic(name)          the level scene's diagnostic view (Game.setDiagnostic), there only
+//                                                where the app's Game has the call
 //   window.showcase.renderGame(options?)         draws one picture of the game, the interface on or off
 //   window.showcase.gamePng(options?)            the same, and resolves to the picture as a PNG data address
 //   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
@@ -32,7 +34,7 @@
 // taken (the tick of an input) unless the caller names the world tick or the wave clock.
 import { DATA_SET_HASH } from '../data/index';
 import type { Game, GameWindowAsk, ControlBox, LayoutNow, ScreenNow } from '../contracts/game';
-import type { SceneStandIn } from '../contracts/level-scene';
+import type { SceneDiagnostic, SceneStandIn } from '../contracts/level-scene';
 import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError } from '../sim/contract/index';
 import type { CapRowName, Checkpoint, InputEvent, ReplayFile, RunEnd, RunStart, State } from '../sim/contract/index';
 
@@ -128,7 +130,13 @@ export interface GameCalls {
   replayInfo(): ReplayInfo | null;
   toTick(tick: number, clock?: TickClock): RunNow;
   checkReplay(): ReplayPageCheck;
-  startRun(start: RunStart, seed: number, capRow: CapRowName): RunNow;
+  /** `buildCommit` is the name the run's state carries (Game.startRun, Contract 3); the app's own where not given. */
+  startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): RunNow;
+  /**
+   * The level scene's diagnostic view, handed on by the Game (Game.setDiagnostic, Contract 3; kit/REQUESTS.md, R6).
+   * The call is on the interface only where the app's Game has it, so that a tool can ask before it calls.
+   */
+  setDiagnostic?(name: string): void;
   queueInputs(inputs: readonly InputEvent[]): void;
   seedNextRun(seed: number): void;
   advance(steps: number): RunNow | null;
@@ -248,9 +256,13 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     return loaded;
   }
 
-  /** The replay's run at its start: the same start, seed and cap row, with every input waiting for its tick. */
+  /**
+   * The replay's run at its start: the same start, seed and cap row, with every input waiting for its tick, under
+   * the file's own build name (Game.startRun, Contract 3: the name is a part of the state hash, so the page meets
+   * the file's checkpoints only under it).
+   */
   function restart(file: ReplayFile): void {
-    game.startRun(structuredClone(file.start), file.seed, file.capRow);
+    game.startRun(structuredClone(file.start), file.seed, file.capRow, file.buildCommit);
     game.queueInputs(file.inputs);
     const now = needRun();
     if (now.step !== 0) throw new Error(`A run just started stands at step ${now.step}, not 0.`);
@@ -336,11 +348,15 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
       };
     },
 
-    startRun(start, seed, capRow) {
+    startRun(start, seed, capRow, buildCommit) {
       loaded = null;
-      game.startRun(start, seed, capRow);
+      if (buildCommit === undefined) game.startRun(start, seed, capRow);
+      else game.startRun(start, seed, capRow, buildCommit);
       return needRun();
     },
+
+    // The scene refuses a name it has no view for (LevelScene.setDiagnostic); the name goes on as it was given.
+    ...(typeof game.setDiagnostic === 'function' ? { setDiagnostic(name: string) { game.setDiagnostic!(name as SceneDiagnostic); } } : {}),
 
     queueInputs(inputs) {
       game.queueInputs(inputs);
