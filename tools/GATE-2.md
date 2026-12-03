@@ -49,6 +49,7 @@ another seam says so by mail; the reader is a few lines.
 | PLAY | the capture (I) | reads `out/work/playproof/phase-2.json`, as at Phase 1; a call never answered fails it | `node tools/playproof.mjs --gate 2` (its `GATE_PHASES` holds `1` alone today) |
 | LANDS | not named by a file; the tools agent's pick is the capture's play proof with the saves (V1) | reads `out/work/playproof/lands.json` | `node tools/playproof.mjs --lands` writing `{ dist, lands: [{ land, level, end, passed }] }`: one whole ride in each land of the data, from the save that opens everything |
 | JUDGED | the lead (the list), the builders of each unit (the views), the riders and the capture (the replays) | `## Judged list` of `kit/PROGRESS.md`, and `units.<id>.views` of `config/showcase.json` for every unit but `film` | the list written; each view with a whole `seed`, a `level` of the data (its id, `LA1.1`; `npm run gate` and every command that validates the config hold it against `src/data/levels.json`), a `second` of zero or more and a `window` of the config; its replay (its own `replay`, else the committed replay of its seed and level) among the committed replays (`committedReplays` of `tools/lib/replay-run.mjs`: `replays/`, and `judged/` once that list holds it) and passing M4 |
+| MARKS | the painter of the part a faulted file lies in; the packs' keeper (Q1) for a file that ships | runs `npm run marks` and reads its exit code, its last line and `out/work/marks/marks.json` | `tools/marks.mjs`: rules 1 to 4 of its head; a fault is named with its file |
 
 ## Beside the gate
 
@@ -63,6 +64,9 @@ another seam says so by mail; the reader is a few lines.
   `measure`, `crops`, `sheet`, `seq`, `pack` (the reviewers' pack) under `tools/`; `art` is the painters' sheet
   packer (`pipeline/art/pack.mjs`), `levels` the riders' ride of every level. `audiomap`, `cut` and `mix` are
   the film's and wait for its phase.
-- `npm run marks` (`tools/marks.mjs`) reads the content credentials of the kept originals and traces every file
-  under `public/assets/` to its marked original. It is its own command until the first pack is on main, and a
-  line of the gate from that landing (the lead, Dec 3, 2026, 2:13 AM MT).
+- `npm run marks` (`tools/marks.mjs`) reads the content credentials of the kept originals (PNG, JPEG, WebP),
+  asks each block whether it is whole, is its file's and is signed under the certificate it carries
+  (`tools/lib/c2pa-proof.mjs`; no root is held, so who holds the certificate is not checked), and traces every
+  file under `public/assets/` to its marked original; a picture that ships from `public/` outside
+  `public/assets/` or from `src/` fails by name. It is the gate's line MARKS since the first pack landed on
+  main (d8ad8b5b; the lead, Dec 3, 2026, 2:13 AM MT).

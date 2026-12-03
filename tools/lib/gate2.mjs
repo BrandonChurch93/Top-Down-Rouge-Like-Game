@@ -786,6 +786,36 @@ export function readWalk(m) {
 }
 
 /**
+ * The pictures' marks: `npm run marks` (tools/marks.mjs) run by the gate, read by its exit code, its last
+ * line and its record.
+ * PICKS (the lead's mail of Dec 3, 2026, 2:13 AM MT: marks "stays its own command until the first pack is on
+ * main; then a gate line"; the first pack landed with main d8ad8b5b; kit/07 names no such line): its name
+ * is MARKS; the gate runs the command itself, since it takes seconds and writes its one record under
+ * out/work/; a tree on which no file ships passes with that said (there is nothing to trace yet); any fault
+ * of the command, an exit code other than 0, a last line that is not its PASS, or no record fails the line.
+ * A fault's owner is the painter of the part the file lies in; a shipped file's is the packs' keeper.
+ * @param {{ code: number | null, lastLine: string, path: string, record: any, command: string }} m
+ */
+export function readMarks(m) {
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${m.command} exit code ${m.code ?? 'none'} and wrote no record ${m.path}${m.lastLine ? ` (its last line: ${m.lastLine})` : ''}. ${run}` };
+  if (m.record.fault) return { state: 'FAIL', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const pictures = (Array.isArray(m.record.pictures) ? m.record.pictures : []).filter((p) => p && p.there === true);
+  const shipped = Array.isArray(m.record.shipped) ? m.record.shipped : [];
+  const faults = (Array.isArray(m.record.faults) ? m.record.faults : []).map(String);
+  const own = [];
+  if (m.code !== 0) own.push(`${m.command} exit code ${m.code ?? 'none'}`);
+  if (!/^marks: PASS\b/.test(m.lastLine) && faults.length === 0) own.push(`the last line of ${m.command} does not begin "marks: PASS": ${m.lastLine || 'no line'}`);
+  const blocks = pictures.filter((p) => p.block === true);
+  const hold = blocks.filter((p) => p.proof && p.proof.assertions === true && p.proof.bound === true && p.proof.signed === true && p.proof.chain === true);
+  const traced = shipped.filter((f) => Array.isArray(f.faults) && f.faults.length === 0);
+  const text = `${plural(pictures.length, 'picture')} read (${pictures.filter((p) => p.row !== null && p.row !== undefined).length} named by a row of ASSETS.md); ${blocks.length} with a block, ${hold.length} of them whole, of their file and signed under the certificate they carry (no root is held: who holds the certificate is not checked)` +
+    `; ${shipped.length === 0 ? 'no file ships yet, so none is traced' : `${traced.length} of ${plural(shipped.length, 'shipped file')} traced to marked originals or to code`}; the refused model: ${m.record.refused?.model ?? 'not named'}; record ${m.path}` +
+    `${faults.length + own.length ? `; ${plural(faults.length + own.length, 'fault')}: ${list([...own, ...faults].map((f) => (f.length > 220 ? `${f.slice(0, 220)}...` : f)), 4)}. Owner of a fault: the painter of the part the file lies in, the packs' keeper (Q1) for a file that ships` : ''}`;
+  return { state: faults.length + own.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
  * The blockout proof, (b), a ride a land: one whole ride in each land of the data, in the headless browser on
  * the built site, from the save that opens everything.
  * PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b): "one whole ride a land from the save that

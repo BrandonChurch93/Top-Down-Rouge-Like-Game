@@ -434,6 +434,40 @@ describe('the blockout proof', () => {
   });
 });
 
+describe('the pictures\' marks, a line of the gate from the first pack\'s landing', () => {
+  const whole = { assertions: true, bound: true, signed: true, chain: true };
+  const picture = (path: string, more: Record<string, unknown> = {}) => ({ path, there: true, row: 3, block: true, proof: whole, ...more });
+  const record = { refused: { model: 'badmodel_5' }, pictures: [picture('a.png'), picture('b.png', { row: null }), { path: 'c.png', there: false, row: 4 }], shipped: [{ file: 'public/assets/la1/la1-0.webp', faults: [] }], faults: [] as string[] };
+  const base = { code: 0, lastLine: 'marks: PASS  2 pictures read', path: 'marks.json', record, command: 'npm run marks' };
+
+  it('passes on the command\'s PASS and says the counts of its record: the pictures, the blocks that hold, what ships', () => {
+    const r = g.readMarks(base);
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain(`${record.pictures.filter((p) => p.there).length} pictures read (1 named by a row of ASSETS.md)`);
+    expect(r.text).toContain('2 with a block, 2 of them whole');
+    expect(r.text).toContain('1 of 1 shipped file traced');
+    expect(r.text).toContain('who holds the certificate is not checked');
+    // A tree on which nothing ships has nothing to trace, and says so.
+    const none = g.readMarks({ ...base, record: { ...record, shipped: [] } });
+    expect(none.state).toBe('PASS');
+    expect(none.text).toContain('no file ships yet');
+  });
+
+  it('fails on a fault of the record, by name with its owner; on an exit code; on a last line that is no PASS; with no record', () => {
+    const fault = 'a.png: its block does not hold: it is not of this file\'s bytes';
+    const r = g.readMarks({ ...base, code: 1, lastLine: 'marks: FAIL', record: { ...record, pictures: [picture('a.png', { proof: { ...whole, bound: false } })], faults: [fault] } });
+    expect(r.state).toBe('FAIL');
+    expect(r.text).toContain('1 with a block, 0 of them whole');
+    expect(r.text).toContain(fault);
+    expect(r.text).toContain('Owner of a fault: the painter');
+    expect(g.readMarks({ ...base, code: 1 }).state).toBe('FAIL');
+    expect(g.readMarks({ ...base, lastLine: 'marks: something else' }).text).toContain('does not begin "marks: PASS"');
+    expect(g.readMarks({ ...base, record: null }).state).toBe('FAIL');
+    expect(g.readMarks({ ...base, record: null }).text).toContain('wrote no record marks.json');
+    expect(g.readMarks({ ...base, record: { fault: 'no JSON' } }).state).toBe('FAIL');
+  });
+});
+
 describe('the judged list present', () => {
   const view = { seed: 4, level: 'A.1', second: 12.5, window: 'wide' };
   const units = { film: { views: { still1: { seed: null } } }, rider: { views: { still1: view, clip: { ...view, replay: 'replays/a.json' } } } };
