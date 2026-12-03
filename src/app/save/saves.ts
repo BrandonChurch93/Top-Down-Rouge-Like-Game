@@ -125,6 +125,20 @@ export interface Saves {
   beginRun(state: State): Promise<Saved & { runId: string }>;
   /** Keep the rules' state of a checkpoint (the rules' Sim.saved()), with the reason the rules gave. */
   checkpoint(state: State, why: string): Promise<Saved>;
+  /**
+   * The checkpoint of a page that goes out of sight or away (game-plan/GAME-PLAN-settings.md l.56:
+   * "backgrounding always saves and pauses"; ./page-hidden): the ride's record is in the store before the
+   * task that asked ends, when no write is under way before it.
+   * It is the one write that does not wait for the browser's answer on who holds the claim (./claim,
+   * `holds`); the token in the store is its only check. MEASURED Dec 3, 2026, Chromium 159.0.8154.6: of a
+   * page that ends, a write made in the task of `pagehide` or `visibilitychange` reached the storage 5 times
+   * of 5, and a write made after an answer of the browser's locks 0 times of 5 (five ways to end a page);
+   * with the guard before this write too, tests/app/save/page-check.mjs lost the save of a page put away.
+   * NOT STOPPED here: an old tab whose claim was taken while it ran no task, and whose first task after is
+   * its own going out of sight, may still read its old token and write its ride's record. Only that record:
+   * the account and the device's settings wait for the browser's answer in this pass as in any other.
+   */
+  leave(state: State, why: string): Promise<Saved>;
   /** The player's deliberate discard of the ride under way or of one that cannot be read. */
   discardRun(): Promise<Saved>;
   /** Settle the ride: one receipt for its id, paid once however often this is called. */
@@ -186,13 +200,42 @@ export function createSaves(options: SavesOptions): Saves {
   let rereadDue = false;
   const listeners: Array<(event: ClaimEvent) => void | Promise<void>> = [];
 
-  /** The token checked on every write (H6). With no claim between pages there is nothing to check. */
-  async function owns(): Promise<void> {
+  /**
+   * True through the one pass that writes the ride's record of a page going out of sight (`leave`): that
+   * record is written in the task that asked, on the token alone.
+   */
+  let leaving = false;
+
+  /**
+   * The token checked on every write (H6). With no claim between pages there is nothing to check.
+   * `atOnce`: the write may not wait for the browser (`leave`).
+   */
+  async function owns(atOnce = false): Promise<void> {
     if (tabs === undefined) return;
     // A page whose store did not answer at launch asked for no claim: it writes nothing until Retry save has
     // taken one, and the banner of H7 stays.
     if (token === null) throw new Error('This page holds no claim on the profile.');
+    // The guard at the write itself (addendum 012, rule 5: the old tab "writes nothing"): the browser is
+    // asked who holds the claim, and only its answer lets the write through. The token read from the store
+    // is not enough: a page that ran no task while its claim was taken may still read its old token there
+    // (MEASURED, ./claim, `heard` and `holds`). After the answer the token is read, and the write follows in
+    // the same task.
+    if (!atOnce && !(await tabs.claim.holds())) throw new ClaimLost();
     if ((await door.read(KEY.claim)) !== token) throw new ClaimLost();
+  }
+  /**
+   * Write this page's token over the store's: the claim was just given to this page (H6; addendum 012, rule
+   * 5: "writes the new token"). The same guard stands before this write as before every other: false, and
+   * nothing written, when the browser says the claim is not this page's.
+   */
+  async function mark(): Promise<boolean> {
+    if (!(await tabs!.claim.holds())) return false;
+    const text = await door.read(KEY.claim);
+    const before = text === null ? NaN : Number(text);
+    const mine = String(Number.isSafeInteger(before) && before >= 0 ? before + 1 : 0);
+    await door.write(KEY.claim, mine);
+    token = mine;
+    return true;
   }
   /** The doorway as this file writes through it: a write or a removal only under this page's token. */
   const guarded: SaveDoor = {
@@ -200,8 +243,14 @@ export function createSaves(options: SavesOptions): Saves {
     write: async (key, text) => { await owns(); await door.write(key, text); },
     remove: async (key) => { await owns(); await door.remove(key); },
   };
+  /** The same for the ride's record, which alone a page going out of sight writes without the browser's answer. */
+  const guardedRide: SaveDoor = {
+    read: (key) => door.read(key),
+    write: async (key, text) => { await owns(leaving); await door.write(key, text); },
+    remove: async (key) => { await owns(leaving); await door.remove(key); },
+  };
   const accountSlot = slot(guarded, KEY.account);
-  const runSlot = slot(guarded, KEY.run);
+  const runSlot = slot(guardedRide, KEY.run);
 
   let status = 'saved' as SaveStatus;
   let local: LocalAccount = 'new';
@@ -370,11 +419,10 @@ export function createSaves(options: SavesOptions): Saves {
         status = 'elsewhere';
         return;
       }
-      const text = await door.read(KEY.claim);
-      const before = text === null ? NaN : Number(text);
-      const mine = String(Number.isSafeInteger(before) && before >= 0 ? before + 1 : 0);
-      await door.write(KEY.claim, mine);
-      token = mine;
+      if (!(await mark())) {
+        tabs.claim.release();
+        status = 'elsewhere';
+      }
     } catch {
       tabs.claim.release();
       token = null;
@@ -582,6 +630,19 @@ export function createSaves(options: SavesOptions): Saves {
       return queued(commitAll);
     },
 
+    leave(state, why) {
+      if (activeRun === null || readsOnly()) return Promise.resolve({ saved: false });
+      runPending = runBody(activeRun, why, state, rules);
+      return queued(async () => {
+        leaving = true;
+        try {
+          return await commitAll();
+        } finally {
+          leaving = false;
+        }
+      });
+    },
+
     discardRun() {
       if (readsOnly()) return Promise.resolve({ saved: false });
       activeRun = null;
@@ -689,11 +750,10 @@ export function createSaves(options: SavesOptions): Saves {
             // export of temporary progress"): without the claim the banner stays.
             if (!(await tabs.claim.take())) return { saved: false };
             try {
-              const text = await door.read(KEY.claim);
-              const before = text === null ? NaN : Number(text);
-              const mine = String(Number.isSafeInteger(before) && before >= 0 ? before + 1 : 0);
-              await door.write(KEY.claim, mine);
-              token = mine;
+              if (!(await mark())) {
+                tabs.claim.release();
+                return { saved: false };
+              }
             } catch {
               tabs.claim.release();
               return { saved: false };

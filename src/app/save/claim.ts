@@ -21,6 +21,16 @@
 // PICK (rule 5 names the setting; the data's set that holds it is not on main yet, the lead's mail of Dec 3,
 // 2026, 9:30 AM MT): where no time is handed in, a Take over waits for the claim itself and takes nothing,
 // as it did before the addendum. To undo: ./numbers' one line that reads the name when the data holds it.
+//
+// The guard at the write (`holds`; rule 5: the old tab "writes nothing"; H6: "a suspended old tab cannot
+// write after loss of its claim"). The token in the store is read through the page's own view of the store,
+// and a page that ran no task while its claim was taken may still read its old token there (MEASURED, see
+// `heard`). So before every write ./saves asks the browser itself who holds the claim: one answer of its
+// locks (`query`) names, for every lock held, the page that holds it. This page knows itself in that answer
+// by a lock of its own (`<name>.page.<k>`, the first free k, held for as long as the page lives and never
+// taken by another): the claim is this page's when the answer names one holder for both. Nothing of this is
+// read from the store, and no order of the browser's words to the page is relied on.
+// What it cannot stop is written at `holds`.
 
 /** The claim, as ./saves asks for it. A store build with one page hands in none (game-plan/STORES.md l.934). */
 export interface WriterClaim {
@@ -49,6 +59,16 @@ export interface WriterClaim {
    * of the browser promises that order.
    */
   heard(): Promise<void>;
+  /**
+   * The guard at the write: whether the browser, asked now, says this page holds the claim. One answer of
+   * the browser's locks; no word of the store and no order of the browser's words is relied on. True where
+   * the browser's locks cannot be asked (`query` not there): the token in the store is then the only check.
+   * Rejects when the browser does not answer the question: the caller then writes nothing.
+   * NOT STOPPED, and no check made by a page can stop it: a page that falls silent between the browser's
+   * answer and its own write (the answer waits for it, and says what was true when it was given), while
+   * another page takes the claim in that silence. The store has no write that is refused by the store itself.
+   */
+  holds(): Promise<boolean>;
 }
 
 /** The line between the pages of one profile: what one says, every other hears. */
@@ -66,6 +86,17 @@ export interface WebLocks {
   ): Promise<unknown>;
   /** What the browser's locks hold, asked of the browser itself. */
   query?(): Promise<unknown>;
+}
+
+/** The part of the browser's answer `holds` reads: of every lock held, its name and the page that holds it. */
+function holdersIn(answer: unknown): Map<string, string> | null {
+  const rows = (answer as { held?: unknown } | null)?.held;
+  if (!Array.isArray(rows)) return null;
+  const holders = new Map<string, string>();
+  for (const row of rows as Array<{ name?: unknown; clientId?: unknown } | null>) {
+    if (typeof row?.name === 'string' && typeof row.clientId === 'string' && !holders.has(row.name)) holders.set(row.name, row.clientId);
+  }
+  return holders;
 }
 
 /** The part of the browser's broadcast channel the line uses. */
@@ -100,6 +131,34 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
   /** True while this page takes the claim from its holder: what ends then is this page's own doing. */
   let seizing = false;
   const takenListeners: Array<() => void> = [];
+  /** The name of this page's own lock, by which it knows itself in the browser's answer; asked for once. */
+  let self: Promise<string> | null = null;
+
+  /** Take this page's own lock: the first name of the row no page holds. It is held until the page is gone. */
+  function own(): Promise<string> {
+    const tryAt = (k: number): Promise<string> => {
+      const mine = `${name}.page.${k}`;
+      return new Promise<boolean>((answer, refuse) => {
+        locks
+          .request(mine, { ifAvailable: true }, (lock) => {
+            if (lock === null) {
+              answer(false);
+              return Promise.resolve();
+            }
+            answer(true);
+            return new Promise<void>(() => undefined);
+          })
+          .then(() => undefined, refuse);
+      }).then((got) => (got ? mine : tryAt(k + 1)));
+    };
+    if (self === null) {
+      const asked = tryAt(0);
+      self = asked;
+      // A browser that refused is asked again at the next write.
+      asked.catch(() => { if (self === asked) self = null; });
+    }
+    return self;
+  }
 
   /** Ask the browser for the lock. `answer` hears once whether this page now holds it. */
   function ask(options: { ifAvailable?: boolean; signal?: AbortSignal; steal?: boolean }, answer: (got: boolean) => void): void {
@@ -178,6 +237,15 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
       // What the browser holds is not read: its answer, in its turn, is the whole of it.
       if (locks.query === undefined) return Promise.resolve();
       return locks.query().then(() => undefined, () => undefined);
+    },
+    async holds() {
+      if (held === null) return false;
+      if (locks.query === undefined) return true;
+      const mine = await own();
+      const holders = holdersIn(await locks.query());
+      const me = holders?.get(mine);
+      if (holders === null || me === undefined) throw new Error('The browser did not say which page holds the claim.');
+      return held !== null && holders.get(name) === me;
     },
   };
 }

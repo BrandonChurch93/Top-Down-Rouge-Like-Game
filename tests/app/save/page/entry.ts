@@ -135,7 +135,7 @@ const check = {
         const made = report.checkpoints[report.checkpoints.length - 1];
         return { state: sim.saved(), why: made === undefined ? 'background' : made.why };
       },
-      save: (state, why) => saves.checkpoint(state, why),
+      save: (state, why) => saves.leave(state, why),
     });
   },
   state(): { steps: number; hash: string | null; paused: boolean | null; status: string; gold: number; rides: number } {
