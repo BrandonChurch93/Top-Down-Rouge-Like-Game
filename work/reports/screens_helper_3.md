@@ -2,7 +2,52 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:57 AM MT)
+## PAINT: THE ONE-COLOUR TREATMENTS' SHADOW; THE LINE OF 1.2 SEEN (Dec 3, 2026, 12:11 PM MT)
+
+Head b5a968ddc holds origin/agent/screens fe418fb6 (G's `LINE_HEIGHT` 1.2 and `unit` on a word's item) and
+origin/main (0 commits ahead at 12:07 PM MT).
+
+MEASURED on b5a968ddc (12:08 to 12:10 PM MT), the quick list: 129 files; 1,466 tests: 1,464 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,954 bytes); hostcheck PASS. No whole npm test.
+
+What it holds:
+
+- `src/ui/treatment.ts`: `layoutShadowOf(css)` reads a shadow whose lengths are px (`shadowOf` stays em);
+  `treatmentShadow(name)` gives the shadow of a row with no `fill` that writes `shadow`, else null. Of the
+  styles' twelve one-colour rows eight write one (badge_gold, cyan, danger, dim, disabled, gold_plain, good,
+  light); the four inks write none.
+- `src/ui/paint.ts`: `softOf(shadow, unit)` (one sum for the em shadow of a dressed word's base and this one);
+  `word` casts the row's shadow at the item's `unit` (compose.py l.1513, `text-shadow`: px of the layout, not
+  of the window), with padding so its soft edge is not cut. The canvas counts a shadow's reach to its width
+  (CanvasTextMetrics `_adjustWidthForStyle`), so the word is measured before the shadow is told, the reach is
+  kept on its `LineBox` (`spare`) and taken off in the fit, in `wordPlace` and in `beside`'s group. A word
+  with no `unit` (a test's item) wears none.
+- `tests/ui/paint-treatment.test.ts`: 20 tests (3 new: the px shadow read; every one-colour row of the styles
+  that writes a shadow reads whole and no dressed row gives one; the cast at a unit and at twice the unit).
+- The look page takes `?unit=<px>` and shows the one-colour rows (`plain_<window>.png`).
+
+SEEN:
+
+- The look page at a made-up 3 px a unit against the compose tool's own CSS of the same rows, wide: the
+  letters' boxes agree to the pixel on the three rows measured (cyan, disabled, ink_good: left, top, right,
+  foot; cyan and disabled on both grounds, ink_good on the pale one alone, a dark ink not being told from
+  the dark ground), but for disabled on the pale ground, one px narrower at the right; the shadows of
+  badge_gold, cyan and danger lie alike by eye.
+- resume_panel panel, wide, against gallery/resume_panel/panel_computer.webp, after G's 1.2: the weapons'
+  names (valign top, light) stand at rows 530 to 558 and 530 to 551, the proof's at 529 to 557 and 529 to
+  550; with the line of 1 they stood three rows higher. They wear the shadow as the proof by eye.
+
+FOUND in my own look page, cured: its word ended in a space where a row has no stroke, and the canvas counts
+that space to the line, so a centred word stood half a space left. No screen's word ends so by the binders I
+know; UNKNOWN for a live value that ends in a space.
+
+NOT DONE: the line breaks by the record's rules (rules.json `sentence_first`, `sentence_even`,
+`pair_last_word`; research/round7/compose/dk/measure.py `broken`, l.214 to 790, with the catalogue's names
+and the little words): the page breaks where the canvas does. G's pick is that I take it; mine too, as a new
+file of mine beside own-words.ts, compose telling the lines in the word's text. Not begun: the lead rules who.
+UNKNOWN still: the hud proof's three 42 px words three px above the page.
+
+## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:55 AM MT)
 
 G's field landed (agent/screens c596ab75, `treatment?: string` on a word's item); the cast is dropped
 (36fb62e1a). Head holds origin/agent/screens 23a0ef6a and origin/main d6a3d888d.

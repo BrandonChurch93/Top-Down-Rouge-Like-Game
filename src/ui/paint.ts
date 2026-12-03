@@ -29,7 +29,7 @@ import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type P
 import { iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
-import { rampDown, treatmentDress, type Dress, type Shadow } from './treatment';
+import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -104,7 +104,7 @@ const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.
  * lower than the proof's; by this box they stand where the page's own CSS lays them. With no face to measure
  * (`face` null: no canvas) the lines are the canvas's own box, as before.
  */
-export interface LineBox { top: number; height: number }
+export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number }
 export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: { rise: number; fall: number } | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
@@ -117,6 +117,13 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   const top = valign === 'top' ? rect.y : valign === 'bottom' ? rect.y + rect.height - h : rect.y + (rect.height - h) / 2;
   const x = align === 'left' ? rect.x : align === 'right' ? rect.x + rect.width - width : rect.x + (rect.width - width) / 2;
   return { x: Math.round(x), y: Math.round(top - box.top * fit) };
+}
+
+/** A shadow of the styles as the canvas casts one: its lengths times `unit` (the word's size for em, the layout's unit for its px), its reach and the way it falls. */
+export interface Soft { color: number; alpha: number; blur: number; distance: number; angle: number }
+export function softOf(shadow: Shadow | null, unit: number): Soft | null {
+  if (shadow === null) return null;
+  return { color: shadow.color.color, alpha: shadow.color.alpha, blur: shadow.blur * unit, distance: Math.hypot(shadow.dx, shadow.dy) * unit, angle: Math.atan2(shadow.dy, shadow.dx) };
 }
 
 /** A face's own rise and fall at a size and weight (the canvas's font line), as the browser lays its lines; null with no canvas to ask. */
@@ -474,7 +481,7 @@ export class ScreenPainter {
     // The words' lines, not their canvas, stand beside the icon (the page lays the two on one line).
     const lines = this.boxOf(text);
     const fit = text.scale.y;
-    const at = groupOf(item.rect, room, { width: text.width, height: lines.height * fit }, item.align, item.valign);
+    const at = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     text.position.set(Math.round(at.words.x), Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
@@ -519,7 +526,7 @@ export class ScreenPainter {
     const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
-      const soft = shadow === null ? null : { color: shadow.color.color, alpha: shadow.color.alpha, blur: shadow.blur * item.sizePx, distance: Math.hypot(shadow.dx, shadow.dy) * item.sizePx, angle: Math.atan2(shadow.dy, shadow.dx) };
+      const soft = softOf(shadow, item.sizePx);
       text = new Text({
         text: item.text,
         style: {
@@ -547,15 +554,19 @@ export class ScreenPainter {
     // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
     const name = treatmentOf(item);
     const dress: Dress | null = treatmentDress(name);
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
+    const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
         align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
       });
+      // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
       const laid = CanvasTextMetrics.measureText(item.text, style);
-      const box = lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString));
+      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString)), ...(cast !== null ? { spare: cast.distance } : {}) };
+      if (cast !== null) { style.dropShadow = cast; style.padding = Math.ceil(cast.blur + cast.distance); }
       // The ramp runs down the word's lines as the page lays them.
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
       text = new Text({ text: item.text, style });
@@ -564,9 +575,10 @@ export class ScreenPainter {
     }
     text.scale.set(1);
     const box = this.boxOf(text);
-    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, text.width) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
+    const letters = text.width - (box.spare ?? 0);
+    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    const at = wordPlace(item.rect, item.align, item.valign, text.width, box, fit);
+    const at = wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
     text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
