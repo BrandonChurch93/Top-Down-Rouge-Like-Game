@@ -3,7 +3,7 @@
 // card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
 // the far removal and the clean-up. It imports the contract, the data and nothing of another module.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, noteDeparture, sharedStatus } from '../contract/index';
+import { addEnemy, addHazard, enemyById, hitGuarded, noteDeparture, sharedStatus } from '../contract/index';
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
 import { clipShare } from './clip';
@@ -628,19 +628,26 @@ export const enemies: EnemiesModule = {
     let amount = hit.amount;
     const def = bodyDef(ctx.data, e.body, e.form);
     const ai = aiOf(e);
-    // The Captain's guard (ENEMIES-elites.md l.35): a hit from inside his frontal arc is cut by the guard's
-    // share, but in the recovery of his damaging card. PICK: the hit comes from where the rider stands
-    // (EnemyHit holds no bearing).
-    if (def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally')) {
-      const dx = state.rider.pos.x - e.pos.x;
-      const dy = state.rider.pos.y - e.pos.y;
-      const d = hypot(dx, dy);
-      const facing = d > 0 ? (dx * ai.fx + dy * ai.fy) / d : 1;
-      if (facing >= cos(def.guardHalf)) amount *= def.guardMult;
-    }
+    // The Captain's guard (ENEMIES-elites.md l.35; ENEMIES-behaviours.md l.163): up while he moves, rallies
+    // and winds up, down in the recovery of his damaging card. The pose and the share are this module's; what
+    // a guard takes is the contract's one reading (hits.ts, hitGuarded): a direct hit of a weapon that does
+    // not pierce, from a place inside the frontal arc, is cut to the guard's share; an area hit, a tick of a
+    // status, a hit that pierces and a hit from behind pass in full.
+    // PICK (the lead's, Dec 2, 2026, 10:47 PM MT, on the manager's ruling of 10:43 PM MT, Part 1 point 1, which
+    // leaves it to the build): a hit that says its kind and names no place it comes from passes in full. A hit
+    // that fills nothing (a sender not yet on contract 2) is read as before: direct, from where the rider
+    // stands.
+    const up = def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally');
+    const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, def.guardHalf);
+    if (guarded) amount *= def.guardMult;
     const dealt = Math.min(amount, e.hp);
     e.hp -= dealt;
-    ctx.emit({ type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y } });
+    // Contract 2: `guarded` on a hit the guard cut (the amount is what landed after it), `smite` as the
+    // weapons gave it; each key is absent when it is not true.
+    ctx.emit({
+      type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
+      ...(hit.smite === true ? { smite: true } : {}), ...(guarded ? { guarded: true } : {}),
+    });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
     return { dealt, killed };
@@ -664,8 +671,13 @@ export const enemies: EnemiesModule = {
     }
     // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
     // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
-    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper', pos: { x: e.pos.x, y: e.pos.y } });
-    noteDeparture(state, e, true, weapon);
+    // Contract 2: `burning` is the departure's own (noteDeparture reads the body's shared status); the key is
+    // absent when the body did not die burning.
+    const left = noteDeparture(state, e, true, weapon);
+    ctx.emit({
+      type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper',
+      ...(left.burning === true ? { burning: true } : {}), pos: { x: e.pos.x, y: e.pos.y },
+    });
   },
 
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
@@ -686,6 +698,8 @@ export const enemies: EnemiesModule = {
   // push a body takes for its class and its pose on this tick (BALANCE-build.md l.100 to l.112). A number
   // from 0 to 1; the asker multiplies its distance by it once, then caps the product at control_push_cap_L.
   // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
+  // Contract 2 hands the place the push comes from as a fourth argument, for the cards that split the share
+  // by side; no card this module reads by name splits it, so it is not taken.
   pushShare(_state: State, ctx: Ctx, enemy: Enemy): number {
     return shareOf(ctx, enemy);
   },

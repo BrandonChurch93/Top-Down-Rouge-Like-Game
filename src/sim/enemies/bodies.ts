@@ -34,7 +34,6 @@ export const CARD_READS = {
   coneDeg: ['Strike', 'degree', 0],
   rallyS: ['Strike', 's', 1],
   recoveryS: ['Recovery', 's', 0],
-  recoveryPush: ['Recovery', 'x', 0],
 } as const;
 
 /** The nth measure of a unit in a field of a card; null when the card holds none. */
@@ -75,7 +74,8 @@ export interface CardDef {
   rallyS: number;
   /**
    * The share of a push the card's own Recovery names ("0.25x guarded push", "elite recovery push (0.50x"):
-   * BALANCE-build.md l.112, "an enemy card may only lower it for a pose". Null when the card names none.
+   * BALANCE-build.md l.112, "an enemy card may only lower it for a pose". The data's measure
+   * recoveryPushShare of the view enemyAttacks; null when the data names none for the card.
    */
   recoveryPush: number | null;
 }
@@ -91,7 +91,7 @@ function classOf(word: string | null): DamageClass | undefined {
 }
 
 /** A card of the view enemyAttacks, read by the names of its measures. */
-function namedCardDef(heading: EnemyAttackCard): Omit<CardDef, 'recoveryPush'> {
+function namedCardDef(heading: EnemyAttackCard): CardDef {
   const n = (name: Parameters<typeof enemyAttackNumber>[1]): number => enemyAttackNumber(heading, name);
   const has = (name: Parameters<typeof enemyAttackHas>[1]): boolean => enemyAttackHas(heading, name);
   // A card with a cone's angle is a cone; one with the Rally's duration is the Rally; any other is a lane.
@@ -109,22 +109,17 @@ function namedCardDef(heading: EnemyAttackCard): Omit<CardDef, 'recoveryPush'> {
     pair,
     turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
     rallyS: kind === 'rally' ? n('CaptainRallyDuration_s') : 0,
+    recoveryPush: has('recoveryPushShare') ? n('recoveryPushShare') : null,
   };
 }
 
 export function cardDef(card: EnemyCard, role: string): CardDef {
   const heading = namedCard(card);
-  // A stand-in (the view enemyAttacks names no measure for the Recovery's push share yet; the data's agent is
-  // asked for it, the lead's word of Dec 2, 2026, 10:47 PM MT): the share is read from the card itself, the
-  // first measure of the unit x in its Recovery field (CARD_READS.recoveryPush), under the PICK at this
-  // file's head. When the view names it, it is read by that name here.
-  const [field, unit, n] = CARD_READS.recoveryPush;
-  const recoveryPush = measure(card, field, unit, n);
-  return { ...(heading ? namedCardDef(heading) : placedCardDef(card, role)), recoveryPush };
+  return heading ? namedCardDef(heading) : placedCardDef(card, role);
 }
 
 /** A card the data does not name measure by measure: read by field, unit and place (CARD_READS). */
-function placedCardDef(card: EnemyCard, role: string): Omit<CardDef, 'recoveryPush'> {
+function placedCardDef(card: EnemyCard, role: string): CardDef {
   const name = card.heading.split(',')[0]!.trim();
   const strike = card.fields['Strike'];
   const tell = card.fields['Tell'];
@@ -150,6 +145,11 @@ function placedCardDef(card: EnemyCard, role: string): Omit<CardDef, 'recoveryPu
     pair,
     turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
     rallyS: kind === 'rally' ? need(card, 'rallyS') : 0,
+    // The data names a Recovery's push share for the cards of the view enemyAttacks alone (recoveryPushShare).
+    // PICK (BALANCE-build.md l.112, "an enemy card may only lower it for a pose"; ENEMIES-elites.md l.244 and
+    // l.511 split a later card's share by side, which the data gives as prose and no card reads yet): a card
+    // read by place takes the class table's share, whatever its Recovery says.
+    recoveryPush: null,
   };
 }
 
