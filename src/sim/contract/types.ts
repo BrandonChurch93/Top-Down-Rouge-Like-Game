@@ -1,6 +1,9 @@
 // The contract of the rules: the state of a run and its parts (work/PHASE-1-MAP.md, 3.2 and 3.3).
 // FROZEN once the lead has merged it: a change goes through the lead (see README.md beside this file).
 // Revision 1 (Dec 2, 2026) is in: what it added is marked "Revision 1" where it stands, and README.md lists it.
+// Contract 3 (Dec 3, 2026) is in: each line it cut is marked "Contract 3" with the id of its ask (H1, E2, B5 ...)
+// in work/CONTRACT-3-ASKS.md, and README.md lists them. Every field it added is optional, or stands in makeState
+// at a value the hash leaves out (hash.ts, rule 9), so that no run moves until an owner writes one.
 //
 // The state is plain data: numbers, text, yes or no, null, lists and plain objects. No class, no Map, no
 // Set, no function, no undefined left in a list. So it can be hashed, compared and, from Phase 2, saved.
@@ -104,6 +107,15 @@ export interface RunStart {
    * never on in a run started from a screen; a run that uses it says so here and so in its replay file.
    */
   modelWay: boolean;
+  /**
+   * Contract 3 (R11; the lead's order of Dec 3, 2026, 1:28 AM MT, the manager's BUILD-19): a test's switch, off
+   * by default and absent in every run started from a screen; a run that uses it says so here and so in its
+   * replay file. The rule is the rider's: while it is on a hit lands, is counted and is sent as it is
+   * (riderHit, the safety, the knockback, the cue), but the knight's health never falls under 1, so there is
+   * no death and no revive prompt, and the run ends only by its level's own end. Nothing else of the rules
+   * reads it.
+   */
+  keptAlive?: boolean;
   /**
    * The player's options as they stand when the run starts. Absent, or a key absent: the data's default. A
    * later change arrives as the input `options`.
@@ -242,7 +254,19 @@ export interface Run {
   settleUntil: Tick;
   /** Set when the run is over. */
   end: RunEnd | null;
+  /**
+   * Contract 3 (R1; STORES.md l.184, l.620, l.655; exact-rules H1): true once the run's one extra try (a rise
+   * by an ad) was used. False in makeState; rider.rise sets it before a rise of the source 'extraTry'. It
+   * stays false in the showcase. Saved with the state; hashed when true (hash.ts, rule 9).
+   */
+  extraTryUsed: boolean;
 }
+
+/**
+ * Contract 3 (R2; STORES.md l.184, l.621, l.630): what a rise is paid by. The rise itself is the same for both:
+ * 'revive' takes one of rider.reviveLeft; 'extraTry' sets run.extraTryUsed and leaves reviveLeft.
+ */
+export type RiseSource = 'revive' | 'extraTry';
 
 /** The end of a run, as the replay file holds it (map 3.7). */
 export interface RunEnd {
@@ -273,6 +297,19 @@ export interface Rider {
   contactUntil: Tick;
   /** Revive charges left. */
   reviveLeft: number;
+  /**
+   * Contract 3 (R5; SCREENS-run.md l.1128, l.1147): the tick the revive's own safety ends (the golden
+   * aura of post_revive lasts exactly revive_safety_s); 0 when none. The rider writes it at a rise and moves
+   * it with rewardsClosed as it moves safetyUntil (exact-rules G2). The event auraEnded is sent on the first
+   * tick at or past it. Hashed when not 0 (hash.ts, rule 9).
+   */
+  reviveSafetyUntil: Tick;
+  /**
+   * Contract 3 (W5; BALANCE-build.md l.149): the rear hoof point, where the Fire trail is laid. The rider
+   * writes it in step 5, after his place is final; the weapons read it. Absent until the rider writes it: a
+   * reader then takes rider.pos. The offset behind his place is a named setting of the data, never typed.
+   */
+  rearHoof?: Vec;
   /** The tick of the next food drop and the like are the field's; this bag is the rider module's own. */
   own: JsonObject;
 }
@@ -300,6 +337,44 @@ export interface Build {
   mutation: Record<string, number>;
   /** The stats made from the build by the stat order. The weapons module writes them in `rebuild`; all read them. */
   derived: Derived;
+  /**
+   * Contract 3 (W2; BALANCE-weapons.md l.1104; BALANCE-build.md l.138 to l.196): the weapons' own bag that
+   * is no slot's: a mutation line's timers, a thing on the ground that outlives the slot that laid it (a
+   * fused weapon's). Empty in makeState; hashed when it holds a key (hash.ts, rule 9).
+   */
+  own: JsonObject;
+}
+
+/**
+ * Contract 3 (W1; BALANCE-weapons.md l.83 to l.86, l.122 to l.141; work/SAMPLE-MAP.md l.183, R3): one shape of
+ * a weapon as it stands on this tick, for the scene: a swing, a field on the ground, a shot in flight. The
+ * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended.
+ * No rule reads the list.
+ *  - `id`: a whole number that is the shape's own for its whole life, so the scene follows a shot from tick
+ *    to tick and keys a fade on it. The weapons give it; it is not one of NextIds.
+ *  - `slot`: the index in build.weapons of the weapon that laid it (its rank and form are read there); -1 for
+ *    a mutation line's shape, whose `weapon` is then `mutation_<line>`.
+ *  - `from`, `until`: the tick it began and the last tick it is live.
+ *  - `phase`: 'tell' before it can hit, 'armed' while it waits, 'live' while it hits.
+ *  - `flight`: true on a shot in flight; absent on anything else.
+ *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
+ *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
+ * PICK (work/CONTRACT-3-ASKS.md, section 4, "One habit for a box and a capsule in Shape, SolidShape and
+ * WeaponShape"; BALANCE-weapons.md l.83): a weapon's shape is the contract's own AnyShape and no second
+ * union, so the scene draws a hazard and a weapon's shape by one routine. C's five kinds are all in it (its
+ * capsule { x, y, x2, y2, r } is the capsule's two ends; its box { x, y, w, h, angle } is the box of two
+ * half lengths). To undo: a union of the weapons' own in place of `shape`.
+ */
+export interface WeaponShape {
+  id: number;
+  slot: number;
+  weapon: DataId;
+  form: Slot['form'];
+  from: Tick;
+  until: Tick;
+  phase: 'tell' | 'armed' | 'live';
+  flight?: true;
+  shape: AnyShape;
 }
 
 /**
@@ -364,7 +439,53 @@ export interface Xp {
 /** The damage classes of the plan (BALANCE.md, class words). */
 export type DamageClass = 'Graze' | 'Hit' | 'Heavy' | 'Crushing';
 
-export type EnemyForm = 'regular' | 'elite' | 'namedElite' | 'giant' | 'boss' | 'helper' | 'event';
+/**
+ * Contract 3 adds two words.
+ *  - 'child' (E2; ENEMIES-behaviours.md l.343, l.366, l.369; ENEMIES-elites.md l.24, l.74): a body another
+ *    body summoned. It pays no experience, no gold and no chest and is counted against its caster's own cap
+ *    (LiveAdds), not as a boss's helper. PICK (work/CONTRACT-3-ASKS.md, E2, D's question; exact-rules l.99,
+ *    G4): a child the rider kills is a true kill in the tallies (KillKind 'kill') and pays nothing; that it
+ *    pays nothing is read from the form by whoever pays. To undo: one line of killKind (state.ts).
+ *  - 'part' (B15; boss-cards/LA1-borderland-keep.md l.148, l.149; ENEMIES-bosses.md l.107): a boss's part
+ *    that is a target and is neither the boss nor a helper (the Warchief's planted standard). It is owner
+ *    'boss', targetable while its role says so, contact false; it pays no reward and has no place in any cap;
+ *    boss.damage hands the damage dealt to the role and never removes the body by its health. A reader that
+ *    sorts by form treats a part as the boss's: aimed at and hit like the boss, drawn by its `body`.
+ * Words, no field (E11; BALANCE-weapons.md l.69, l.90 to l.94): a lord is form 'boss' with hpClass 'Lord';
+ * there is no form of its own for a lord, and "elites, giants, bosses and lords first" and Smite read it as big.
+ */
+export type EnemyForm = 'regular' | 'elite' | 'namedElite' | 'giant' | 'boss' | 'helper' | 'event' | 'child' | 'part';
+
+/**
+ * Contract 3 (E3; ENEMIES-behaviours.md l.436, l.460 to l.475; ENEMIES-bosses.md l.417, l.421, l.433, l.444):
+ * where a body is, for the scene and for whoever moves it. 'ground' as every body is today; 'air' above its
+ * shadow (a Flier, a boss aloft): a body in the air passes over solids and over the ring wall; 'under' the
+ * ground (a Burrower); 'out' of the view (a boss that climbs out). Whether a weapon may hit it and whether
+ * its touch hurts stay Enemy.targetable and Enemy.contact.
+ */
+export type EnemyPose = 'ground' | 'air' | 'under' | 'out';
+
+/**
+ * Contract 3 (E14; work/SAMPLE-MAP.md l.77 to l.80, l.184): the statuses a body shows, in this fixed order,
+ * which is the order the scene draws them in.
+ */
+export const SHOWN_STATUSES = ['bleed', 'burn', 'chill', 'frozen', 'rot', 'shock', 'smite', 'slow', 'root'] as const;
+export type ShownStatus = (typeof SHOWN_STATUSES)[number];
+
+/**
+ * Contract 3 (E15; kit/REQUESTS.md, R7): what a body's attack card does now, for the scene's enemy item.
+ * `state`: 'move' (no attack), then 'tell', 'strike', 'recover'; a card with several strikes reads tell,
+ * strike, recover again with the same card. `since` is the first tick of that state and `until` the tick it
+ * ends (the shifted one for a held body). `card` is the code Hazard.card holds. `dir` is the locked bearing
+ * of the attack, a unit vector. A Burrower under the ground and a Flier aloft are poses (EnemyPose), not states.
+ */
+export interface EnemyAct {
+  state: 'move' | 'tell' | 'strike' | 'recover';
+  since: Tick;
+  until: Tick;
+  card: string;
+  dir: Vec;
+}
 
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
@@ -412,6 +533,39 @@ export interface Enemy {
   status: JsonObject;
   /** The state machine of its attack card and its motion: its owner's own. */
   ai: JsonObject;
+  // Contract 3: every field below is optional, and absent reads as the body read before it.
+  /** E2: the id of the body that summoned it (SpawnRequest.parent); absent when none did. */
+  parent?: number;
+  /** E3: where the body is; absent = 'ground'. Its owner writes it. */
+  pose?: EnemyPose;
+  /**
+   * E4 (ENEMIES-behaviours.md l.163): the way the body faces, a unit vector on the state's ground; its owner
+   * writes it. Absent = not told: a reader takes the way it moves.
+   */
+  facing?: Vec;
+  /** E5 (ENEMIES-behaviours.md l.417): the War Banner's rally stands on this body until this tick, for the scene's pennant. The rule itself stays in the enemies' own bag. Absent = none. */
+  rallyUntil?: Tick;
+  /**
+   * E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): damage this body takes from a weapon's hit is
+   * multiplied by this; absent = 1. A boss or a lord writes it on its helpers; enemies.damage reads it.
+   */
+  takenMult?: number;
+  /**
+   * E7 (c) (ENEMIES-bosses.md l.502; ENEMIES-lords.md l.56): the body starts no tell before this tick (a
+   * helper paces while its boss tells, a lord lets one helper strike at a time); absent = no hold. Written
+   * by the boss or the lord, read by the body's owner where a body may start a tell.
+   * E7 (a), words: a boss's speed step on its helpers for a time goes by the rally's link, speed only, with
+   * no stack; it has no field here.
+   */
+  holdAttackUntil?: Tick;
+  /**
+   * E14: the statuses the body shows now, in the order of SHOWN_STATUSES (the draw order), each at most
+   * once; absent = none. The weapons write it once a tick in step 7 from their own bag; the scene reads it,
+   * and its `slow` stands for what the scene read from slowMult before. SharedStatus.burning stays as it is.
+   */
+  shown?: ShownStatus[];
+  /** E15: what its attack card does now; absent = 'move'. Its owner copies it once a tick, after every body has thought. */
+  act?: EnemyAct;
 }
 
 /** A push asked of a body (revision 1): the whole displacement in L, and the world tick it was asked on. */
@@ -424,6 +578,9 @@ export interface PushAsk {
 /**
  * Revision 1: the keys of Enemy.status that more than one module reads. All else in the bag is the weapons'.
  * A slow stays in Enemy.slowMult and a freeze or a stun in Enemy.stunUntil, as before.
+ * Contract 3, words (E12; ENEMIES-behaviours.md l.462): while a body is untargetable the timers of a status
+ * that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root
+ * asked of it is dropped.
  */
 export interface SharedStatus {
   /**
@@ -448,12 +605,63 @@ export interface SharedStatus {
  * The shape of a thing that hurts, in L. A shot is a capsule from where it was to where it is (the swept test).
  * Revision 1: every angle is in radians. `dir` is the direction of the sector's middle, Math.atan2(y, x) of
  * that direction (0 along +x, a quarter turn along +y); `halfAngle` is half of the sector's whole arc.
+ * Contract 3, words (H14; ENEMIES-bosses.md l.156, l.320, l.387): a shot that travels has no shape of its
+ * own. Its owner writes the live hazard's `shape` again on each tick, the swept capsule from where it was to
+ * where it is, so the rider's test keeps no memory of the last shape; it stops at the first solid by its
+ * owner's rule.
  */
 export type Shape =
   | { kind: 'circle'; x: number; y: number; r: number }
   | { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number }
   | { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number }
   | { kind: 'ring'; x: number; y: number; rInner: number; rOuter: number };
+
+/**
+ * Contract 3 (H1; ENEMIES-behaviours.md l.117, l.208, l.321; ENEMIES-lords.md l.28, l.77): a `box`, an
+ * oriented rectangle with square ends (a lane as the plan draws it; a capsule's ends are round). (x, y) is
+ * its middle; (hx, hy) is the HALF length along its long side, as a vector, so no reader works an angle; `w`
+ * is the HALF width across. Its four corners are the middle plus and minus (hx, hy), plus and minus the unit
+ * normal of (hx, hy) times `w`. Make one with shapeBox of state.ts.
+ * PICK (work/CONTRACT-3-ASKS.md, H1 and section 4; ENEMIES-behaviours.md l.117): both halves, D's form, as
+ * SolidShape's capsule carries a half vector. To undo: one line of shapeBox and of the swept test.
+ * PICK (the same section 4, "One habit"; this file's line on a shot above): one habit and no field renamed.
+ * What travels is two ends (Shape's capsule: where it was, where it is); what stands is a middle and a
+ * half vector (the box here, SolidShape's capsule). A weapon's shape is an AnyShape (WeaponShape).
+ */
+export interface BoxShape {
+  kind: 'box';
+  x: number;
+  y: number;
+  hx: number;
+  hy: number;
+  w: number;
+}
+
+/**
+ * Contract 3 (H1): every shape, the box among them. A weapon's shape is one (WeaponShape.shape).
+ * PICK (work/CONTRACT-3-ASKS.md, H1, "B's rider tests it; F draws it"; the kit's rule 4, "never mend inside
+ * a module's folder"): Hazard.shape stays a Shape in this cut and takes the box in the next. A box in
+ * Shape today breaks four readers that are not the contract's: src/sim/rider/geometry.ts l.58
+ * (shapeTouchesRider), bots/policy.ts l.247 (shapeDistance), the scene's dev ride, ride.ts l.17 (shapeCentre)
+ * and tests/sim/boss/helpers.ts l.320 (inside). Each can take an AnyShape now, with no break, since every
+ * Shape is one; when the four do, Hazard.shape becomes an AnyShape by one line here. To undo: nothing.
+ */
+export type AnyShape = Shape | BoxShape;
+
+/**
+ * Contract 3 (H7; ENEMIES-behaviours.md l.81, l.82, l.493; ENEMIES-bosses.md l.465): the printed footprint
+ * of a hazard, apart from the shape that hurts. `kind` 'none' says no mark at all (a regular's card, LR467
+ * (1)); the other words name the footprint's family. `shape` is what is drawn. `from` is the tick it shows
+ * from. `preview` true: it is shown as an outline only and cannot hurt yet (a lane locked and shown from the
+ * first moment that fills later); its owner clears the key when the fill starts, so the key may change while
+ * the hazard stands. The colour family and whether a card has a mark are read from the data by Hazard.card.
+ */
+export interface HazardMark {
+  kind: 'none' | 'cone' | 'lane' | 'ring' | 'boltLine' | 'fissure' | 'clamp' | 'stampede';
+  shape: AnyShape;
+  from: Tick;
+  preview?: boolean;
+}
 
 /**
  * Revision 1 (the manager's ruling of Dec 2, 2026, 7:08 PM MT; GAME-PLAN-exact-rules.md l.99, G4;
@@ -531,6 +739,62 @@ export interface Hazard {
   raw?: number;
   /** Its owner's own: speed, aim, what it does next. */
   own: JsonObject;
+  // Contract 3: every field below is optional, and absent reads as the hazard read before it.
+  /**
+   * H2 (ENEMIES-behaviours.md l.257, l.294, l.575; ENEMIES-lords.md l.33, l.34; ENEMIES-bosses.md l.158): the
+   * hazards of one cast share one hit. A landed hit spends every live `once` hazard of its group; a staying
+   * one of the group shares the clock of `again`. Absent: the hazard is its own group. The number is its
+   * maker's, taken once for the whole cast (a hazard id of the cast serves). The rider keeps a group spent
+   * until `groupUntil`, so a mark laid under the same number after the hit landed is spent from its first
+   * tick; with no `groupUntil` a group is spent until no live hazard carries its number.
+   */
+  group?: number;
+  groupUntil?: Tick;
+  /**
+   * H3 (ENEMIES-elites.md l.177; ENEMIES-bosses.md l.158, l.336): how a hazard that stays lands again; read
+   * only where `once` is false. Absent: as before, again as soon as the rider's safety is over. 'overlap':
+   * once an overlap, armed again when the rider has left it. { every }: at most once in `every` ticks, by
+   * the group's clock, or the hazard's own with no group. The rider keeps both memories in his own part.
+   */
+  again?: 'overlap' | { every: Tick };
+  /**
+   * H4, H5 (ENEMIES-behaviours.md l.302, l.541, l.542; BALANCE.md l.324 to l.327): a hazard with `effect`
+   * never hurts: step 10 skips it, and it is no danger mark.
+   *  - 'none': a mark on the ground only (a spawn circle, an entry circle, a gust, an event's warning). The
+   *    scene draws it in the neutral family.
+   *  - 'slow': a patch that slows the rider while his ground pivot (his centre) is inside the shape and the
+   *    phase is 'live': his speed is multiplied by `share`. No stacking: the least share of the patches over
+   *    him. Nothing stays on him when he leaves.
+   * `class` is still written (the type asks one) and says nothing on such a hazard.
+   */
+  effect?: 'none' | 'slow';
+  /** H5: the speed share of an `effect: 'slow'` patch, above 0 and at most 1. */
+  share?: number;
+  /**
+   * H6 (ENEMIES-behaviours.md l.37; ENEMIES-animation.md l.76): the tick its tell began. Its maker writes it.
+   * Absent until every maker does: the scene then takes the first tick it saw the hazard, as before.
+   */
+  tellAt?: Tick;
+  /** H7: the printed footprint; absent = as before, the shape itself, from the tell. */
+  mark?: HazardMark;
+  /**
+   * H8 (kit/07-QUALITY-BAR.md l.41): the code of the card it plays, the key the data's tables of the cards
+   * are read by (a kit card's code such as `G1`, `B1`, `M1`; an enemy card's own code). `attack` stays the
+   * name for the mark and the results. The form of the code is the data's to name.
+   */
+  card?: string;
+  /**
+   * H9: a travelling shot's place one tick before, for the picture between two ticks. Its owner writes it
+   * each tick it lays the shot again: the capsule's first end (the shot's centre now is the second end).
+   */
+  prev?: Vec;
+  /**
+   * H10 (BALANCE.md l.325): the gap of the ring event's ring: the direction of the gap's middle from the
+   * ring's centre, in radians as a sector's `dir`, and the gap's length along the ring in L. The director
+   * writes both on the hazard.
+   */
+  gapDir?: number;
+  gapL?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -552,11 +816,22 @@ export interface Coin {
   line: string;
 }
 
+/**
+ * Contract 3 (S4; GAME-PLAN-systems.md l.118 to l.129; BALANCE-build.md l.116 to l.134): the pickup kinds of
+ * the plan.
+ * PICK (work/CONTRACT-3-ASKS.md, S4; the kit's rule 4): the list and its type are here and Pickup.kind stays
+ * a string in this cut: typed, it breaks the field's placePickup (src/sim/field/index.ts l.233, `kind:
+ * string`) and a test of the scene that writes an unknown kind on purpose (tests/scenes/level/model.test.ts
+ * l.302). When the two take PickupKind, Pickup.kind becomes one by one line here. To undo: nothing.
+ */
+export const PICKUP_KINDS = ['food', 'horn', 'keg', 'phial'] as const;
+export type PickupKind = (typeof PICKUP_KINDS)[number];
+
 /** Food and the other pickups (GAME-PLAN-systems.md, pickups). */
 export interface Pickup {
   id: number;
   pos: Vec;
-  /** The pickup's kind word of the plan. */
+  /** The pickup's kind word of the plan: one of PICKUP_KINDS. */
   kind: string;
   amount: number;
 }
@@ -591,8 +866,18 @@ export interface Prop {
 /**
  * Contract 2: the three footprint classes of a solid prop (game-plan/BALANCE-feel.md l.316 to l.318). A
  * ground decal is no solid and is never in the list.
+ * Contract 3 (S2; GAME-PLAN-systems.md l.437 to l.449; BALANCE-feel.md l.303 to l.307): the walled maps add
+ * 'wall', 'pillar' and 'gate'. An enemy's shot ends at the first 'wall' (ENEMIES-behaviours.md l.246); a
+ * 'gate' is solid to the knight and to ordinary enemies and is passed only by whom `Solid.passableBy` names.
+ * Contract 3 (S1): 'barrier' is a solid another module laid for a time (field.raise).
  */
-export type SolidClass = 'small' | 'medium' | 'long';
+export type SolidClass = 'small' | 'medium' | 'long' | 'wall' | 'pillar' | 'gate' | 'barrier';
+
+/**
+ * Contract 3 (kit/addenda/009-a-lords-ring.md, rule 2: "The solid props are the three classes of
+ * BALANCE-feel.md, lines 316 to 318"): the classes a lord's ring clears (field.clearSolids).
+ */
+export const PROP_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
 
 /**
  * Contract 2: the shape of a solid, in L, on the state's ground (y grows down the screen: README.md, "Which
@@ -608,7 +893,8 @@ export type SolidShape =
 /**
  * Contract 2: one solid prop of the level (BALANCE-feel.md l.316 to l.332). It stops ground bodies only: the
  * knight, ground enemies and bosses. It never stops a shot, a danger mark, a weapon of the player or a
- * flier (l.326), and it stays where it is when a ring forms. It has no health and never leaves.
+ * flier (l.326), and it stays where it is when a ring forms. It has no health and never leaves, but for a
+ * prop a lord's ring cleared (`clearedAt`, contract 3).
  * `id` is a whole number that is the solid's own for the whole level: the same solid has the same id every
  * time it comes into the window, and no two solids of a level share one. It is the field's (a function of
  * the level's seed and the place) and is never taken with takeId.
@@ -617,6 +903,52 @@ export interface Solid {
   id: number;
   class: SolidClass;
   shape: SolidShape;
+  /** Contract 3 (S2): who alone passes this solid; absent = none. An escape gate names the escaping Plunderer. */
+  passableBy?: 'plunderer';
+  /**
+   * Contract 3 (kit/addenda/009-a-lords-ring.md, rules 2 and 3; the lead's mails of Dec 3, 2026, 3:06 and
+   * 3:08 AM MT): the tick a lord's ring cleared this prop at its lock (field.clearSolids). From that tick it
+   * blocks no body for the rest of the level: solidsOf(state) and field.solidsNear leave it out. It stays in
+   * state.field.solids with this tick on it, stamped by the field each time it writes the window, so that
+   * the scene's item carries it and the show of its leaving is drawn from it. Absent: never cleared. A
+   * reader that wants a cleared prop for its picture reads state.field.solids, never solidsOf or solidsNear.
+   */
+  clearedAt?: Tick;
+}
+
+/**
+ * Contract 3 (S1; ENEMIES-behaviours.md l.510, l.562, l.564; ENEMIES-lords.md l.87; ENEMIES-bosses.md l.444;
+ * BALANCE-feel.md l.251): a solid another module laid for a time, which blocks and never hurts. Made by
+ * field.raise alone and kept in state.field.barriers; solidsOf(state) and field.solidsNear give the level's
+ * solids and the live barriers alike, so no reader reads twice. Its class is 'barrier'. Its `id` is the
+ * field's: no solid of the level and no other barrier of the run has it.
+ *  - `until`: the field takes it off in step 15 of the first tick at or past this one; field.lower ends it early.
+ *  - `owner`, `ownerId`: the module that laid it, and the body it belongs to when it has one.
+ *  - `passUntilClear`: a body or the knight that overlaps it at the raise passes it until he is once clear
+ *    of it. `passing` holds who still passes: enemy ids, and RIDER_PASSING for the knight. The field writes it.
+ *  - `stopsShots`: true ends the weapons' straight floor-level shots and the enemies' shots at its near edge
+ *    (l.564, the ridge); absent = it stops no shot. Area spells and airborne travel never read it.
+ * At the raise the field moves the gems, coins, pickups and props under it to the nearest free place.
+ */
+export interface Barrier extends Solid {
+  class: 'barrier';
+  until: Tick;
+  owner: 'enemies' | 'boss' | 'director' | 'field';
+  ownerId?: number;
+  passUntilClear?: boolean;
+  passing?: number[];
+  stopsShots?: boolean;
+}
+
+/** Contract 3 (S1): the knight in Barrier.passing. No enemy has this id (ids rise from 1). */
+export const RIDER_PASSING = 0;
+
+/** Contract 3 (S3; ENEMIES-bosses.md l.78): the legal ground's edges in L; null = open that way. x0 and y0 are the lesser edges. */
+export interface Bounds {
+  x0: number | null;
+  y0: number | null;
+  x1: number | null;
+  y1: number | null;
 }
 
 export interface Field {
@@ -630,6 +962,16 @@ export interface Field {
    * alone writes it. Absent until the field fills it: read it with solidsOf(state) of state.ts, never bare.
    */
   solids?: Solid[];
+  /**
+   * Contract 3 (S1): the live barriers, in id order. The field alone writes it (field.raise, field.lower,
+   * step 15). Absent or empty when none stands; never read bare: solidsOf(state) gives them with the solids.
+   */
+  barriers?: Barrier[];
+  /**
+   * Contract 3 (S3): the legal ground, written by the field at init on a walled map; absent on an open
+   * field. The camera's clamp, the director's spawn points, the ring's slide and freePlace read it.
+   */
+  bounds?: Bounds;
   /** Ids of touched chests waiting to open, oldest first. */
   touchedChests: number[];
   /** The field module's own: the food clock, the prop clock. */
@@ -655,6 +997,63 @@ export interface Director {
   own: JsonObject;
 }
 
+/**
+ * Contract 3 (B2; ENEMIES-lords.md l.38, l.42, l.43): the stages of a fight. 'break' is a lord's phase break:
+ * he is unhittable and harmless for lord_phase_break_s. 'dying' runs for lord_death_s after victory locks,
+ * with damage stopped. clock.held stays 'fight' through both and is 'cleared' at the end of lord_death_s.
+ */
+export type BossStage = 'warning' | 'fight' | 'break' | 'dying' | 'dead';
+
+/**
+ * Contract 3 (B6, B13): the arena ring: its centre and radius in L, and whether it is locked. The wall is
+ * here: the rules read x, y and r, and through the warning x, y is where the ring would lock on this tick
+ * (kit/addenda/007-a-ring-and-the-solids.md, rule 6). What is drawn is BossFight.ringShown.
+ */
+export interface BossRing {
+  x: number;
+  y: number;
+  r: number;
+  locked: boolean;
+  /**
+   * B6 (a), (c) (ENEMIES-lords.md l.87, l.119; ENEMIES-bosses.md l.79): the entry side, an angle in radians
+   * from the ring's centre as a sector's `dir`, from the warning's first tick: a lord's gate stands there
+   * and a boss's edge marker shows on it. Absent = not told.
+   */
+  gate?: number;
+  /**
+   * B6 (b) (ENEMIES-bosses.md l.540): the ring's gates, each at the angle `dir` from the ring's centre and
+   * open or barred (the Runner's two, up and down the screen, one of which unbars). A gate's width is a named
+   * number of the data, not a field. Absent = a wall with no gate.
+   */
+  gates?: { dir: number; open: boolean }[];
+  /**
+   * B13 (ENEMIES-lords.md l.377, l.409, l.411): a rim that will change after the lock. `r` is the warned
+   * radius; from the tick `from` the rules move ring.r toward it tick by tick, inward never past the rider,
+   * so that no body is ever put back; `at` is the tick ring.r reaches it, absent while a rider still outside
+   * delays it. The scene draws ring.r as it stands and next.r as the warned rim. The event ringChanged is
+   * sent on the tick ring.r stands on next.r. The rule that goes with it: a body outside a ring that shrank
+   * is not moved; only the outward part of its step is taken out.
+   */
+  next?: { r: number; from: Tick; at?: Tick };
+}
+
+/**
+ * Contract 3 (B14; ENEMIES-lords.md l.578, l.608, l.626, l.630, l.641): a false figure of a lord. It has no
+ * collision and deals no damage, no weapon aims at it and it eats no shot: it is no Enemy, and only the
+ * scene reads it. `body` is the data id whose picture it wears, `kind` its owner's word for which figure it
+ * is, `facing` 1 right and -1 left, `since` and `until` its first tick and the tick it ends.
+ */
+export interface BossFigure {
+  id: number;
+  kind: string;
+  body: DataId;
+  x: number;
+  y: number;
+  facing: 1 | -1;
+  since: Tick;
+  until: Tick;
+}
+
 /** A boss fight. Null outside one. The boss's body is an Enemy of state.enemies (owner 'boss'). */
 export interface BossFight {
   /** The index of the fight in the level's list, and whether it is the level's last. */
@@ -662,18 +1061,70 @@ export interface BossFight {
   last: boolean;
   /** The data name of the boss's card. */
   card: string;
-  /** The id of its Enemy; -1 during the warning, before it stands. */
+  /**
+   * The id of its Enemy; -1 during the warning, before it stands. Contract 3 (B8; ENEMIES-lords.md l.26): a
+   * lord's body stands harmless at the gate from the warning's first tick, so in a lord's warning it is not -1.
+   */
   enemyId: number;
-  stage: 'warning' | 'fight' | 'dead';
+  stage: BossStage;
   /** The tick the warning ends. */
   warningUntil: Tick;
-  /** The arena ring: its centre and radius in L, and whether it is locked. */
-  ring: { x: number; y: number; r: number; locked: boolean } | null;
+  /** The arena ring; null while the fight has none. */
+  ring: BossRing | null;
   /** True while the boss is open (open_bonus_boss, open_bonus_giant), and the tick the opening ends. */
   open: boolean;
   openUntil: Tick;
   /** The boss module's own: the loop of the kit. */
   own: JsonObject;
+  // Contract 3: every field below is optional, and absent reads as the fight read before it.
+  /**
+   * B1 (ENEMIES-lords.md l.38, l.42; exact-rules G7): the phase the fight is in, from 1, and how many it has
+   * (the setting lord_phases for a lord). Absent = 1 and 1, a boss or a giant. The bar's notches read `phases`.
+   */
+  phase?: number;
+  phases?: number;
+  /**
+   * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
+   * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
+   * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
+   */
+  role?: string;
+  /**
+   * B10 (ENEMIES-bosses.md l.98): every body that shares the fight's one bar, in id order, `enemyId` among
+   * them (the Twin Forge-Wardens). Absent = the one body of `enemyId`. A helper is never in it.
+   */
+  enemyIds?: number[];
+  /**
+   * B11: the role's pose, a named word for the scene, so that it need not read `own`. Absent or '' = none.
+   * Phase 1's words, as the Ogre and the giant write them: 'entry', 'approach', 'tell', 'strike',
+   * 'recovery', 'rest', 'opening', 'wallStun', 'wrongFoot'; a lord's are his steps (approach, tell, strike,
+   * recovery, rest, break, dying). Each owner lists the words of its roles.
+   */
+  pose?: string;
+  /**
+   * B12 (kit/addenda/007-a-ring-and-the-solids.md, rule 6): the one spot the ring is drawn on, from the
+   * warning's first tick through 'dead'. Through the warning it glides, by the rules' ticks, to where the
+   * ring would lock now; after the lock it closes on the locked centre. ring.x, y stay the wall's.
+   * Absent = the scene reads ring.x, y.
+   * `ringShownOff` is what the camera reads, because the camera runs in step 5 and the boss writes after
+   * it: the shown spot's offset for the camera's own tick, from the knight's place while the ring is not
+   * locked and from the locked centre once it is; { 0, 0 } where the shown ring rests. The camera's aim is
+   * (ring.locked ? ring : rider.pos) + ringShownOff. Absent = no offset.
+   */
+  ringShown?: Vec;
+  ringShownOff?: Vec;
+  /**
+   * B5 (ENEMIES-bosses.md l.540 to l.543): a boss that leaves. The ticks left before it escapes
+   * (runner.escape_s), which the HUD reads. Its owner counts it down by one on each world tick the clock
+   * runs and leaves it standing while the boss is unreachable; no world tick runs under an overlay. At 0 the
+   * fight ends without a kill: the event bossEscaped; helpers fade with no reward, half pay by
+   * runner.escape_payout_levels, no chest, no pile, and the waves and the clock go on. Absent = no escape clock.
+   * PICK (work/CONTRACT-3-ASKS.md, B5 and section 4; ENEMIES-bosses.md l.540): a count and no tick: a Tick
+   * its owner moved on while it pauses would be no "until". To undo: `escapeUntil: Tick` in its place.
+   */
+  escapeLeft?: number;
+  /** B14: the false figures standing now, in id order (the ids are the fight's own, from 1). Absent or empty = none. Hashed with the fight. */
+  figures?: BossFigure[];
 }
 
 export interface Gold {
@@ -707,6 +1158,23 @@ export interface Stats {
   bossKillTicks: Tick[];
   cards: number;
   chests: number;
+  /**
+   * Contract 3 (R4; STORES.md l.630, l.631; SCREENS-menus.md l.289): the rises of the run by any source (the
+   * Unbroken Oath counts a rise by an ad as a use; Pause's "Revives left" counts bought charges only). 0 in
+   * makeState; the rider adds one at each rise. Hashed when not 0 (hash.ts, rule 9).
+   */
+  rises: number;
+  /**
+   * Contract 3 (G3; SCREENS-run.md l.907): the tick of the first steering that moved the knight; -1 until it
+   * happens. The rider writes it. Hashed when not -1 (hash.ts, rule 9).
+   */
+  firstSteerTick: Tick;
+  /**
+   * Contract 3 (B4; ENEMIES-lords.md l.43; exact-rules F6, H5): the lord whose victory locked in this run, as
+   * the event lordKilled said it, so that Results, the mount won and the save's receipt read the state and
+   * not a past event. Absent until a lord's victory locks. Whether it is the first win is the account's.
+   */
+  lordKilled?: { card: string; mount: DataId | null; opensLand: number | null };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -814,6 +1282,11 @@ export interface State {
    */
   departed: Departure[];
   hazards: Hazard[];
+  /**
+   * Contract 3 (W1): the weapons' shapes as they stand on this tick, for the scene (WeaponShape). Empty in
+   * makeState; the weapons write it whole at the end of step 7. Hashed when not empty (hash.ts, rule 9).
+   */
+  shapes: WeaponShape[];
   field: Field;
   director: Director;
   boss: BossFight | null;

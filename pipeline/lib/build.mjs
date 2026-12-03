@@ -16,12 +16,17 @@ import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { readViews, readBossHelperCaps } from './views.mjs';
 import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
+import { readKitNumbers, KitNumberError } from './kitnumbers.mjs';
+import { readCourtyardPillars, CourtyardError } from './courtyard.mjs';
+import { readLordFights, LordFightError } from './lordfights.mjs';
+import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
+import { readSoundEnds } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
@@ -176,6 +181,13 @@ export function buildData(root, opt = {}) {
     views.values.bossHelperCaps = helperCaps.value;
     views.provenance.bossHelperCaps = helperCaps.provenance;
     views.counts.views++;
+    // The two rings of the Walled Courtyard's pinned pillars: the plan's one line, a view of its own.
+    try {
+      const pillars = readCourtyardPillars(firstRun.byPath, settings, settingsProv);
+      views.values.courtyardPillars = pillars.value;
+      views.provenance.courtyardPillars = pillars.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof CourtyardError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 
@@ -256,6 +268,27 @@ export function buildData(root, opt = {}) {
   const tablesWhere = 'pipeline/tables.where.tsv';
   const ownTables = readOwnTables(firstRun.byPath, planDir, settings, { ...words.strings, ...otherWords.strings }, { path: tablesWhere, text: fs.readFileSync(path.join(root, tablesWhere), 'utf8') });
 
+  // The fight of each land's lord: the order of its cards by phase, its fallback and signature, its helpers and
+  // what its first clear opens, read from the lord's own lines into a view of its own (views.lordFights).
+  const lordFights = (() => {
+    const lordsFile = levels.provenance.lands[0].lord?.file;
+    if (!lordsFile || !firstRun.byPath.has(lordsFile)) throw new BuildError(`the lords' fights: the levels name no file of the lords (${lordsFile})`);
+    const shown = new Map();
+    for (const [group, g] of Object.entries(catalogue.values.groups)) {
+      const m = /^Bestiary \/ LA(\d+): /.exec(group);
+      if (!m) continue;
+      for (const id of g.order) { const key = `${m[1]}|${g.items[id]['Shown name'].raw}`; shown.set(key, shown.has(key) ? null : id); }
+    }
+    const bodyId = (name, land) => shown.get(`${land}|${name}`) ?? undefined;
+    let r;
+    try { r = readLordFights({ file: lordsFile, lines: firstRun.byPath.get(lordsFile).lines }, levels.values.lands, levels.provenance.lands, bodyId, ownTables.values.tables.mounts); }
+    catch (e) { if (e instanceof LordFightError) throw new BuildError(e.message); throw e; }
+    views.values.lordFights = r.value;
+    views.provenance.lordFights = { file: lordsFile, line: r.provenance[r.value.order[0]].line, how: 'each lord by three lines of its own section: "Fight order" (the cards of each phase, a card used once at a phase\'s entry apart, the plain fallback, the signature), "Helpers" ("None." or the count, the bodies by their shown name in the land\'s Bestiary, the cap, the post-call rest, the helper\'s own attack where the line gives it) and "Death and reward" (the mount of the first clear by its picture in the Stable, the land it opens by its name)', counts: r.counts, lords: r.provenance };
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -276,12 +309,58 @@ export function buildData(root, opt = {}) {
     views.provenance.eliteAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts, cards: r.provenance };
     return r;
   })();
+  // The numbers a named elite holds between its cards (its band, its retreat distance): the lines of the elite's
+  // own section, a view of their own by the elite's name (views.eliteBodies).
+  const eliteBodiesWhere = 'pipeline/elite-bodies.where.tsv';
+  const eliteBodies = (() => {
+    let r;
+    try { r = readEliteBodies(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, { path: eliteBodiesWhere, text: fs.readFileSync(path.join(root, eliteBodiesWhere), 'utf8') }); }
+    catch (e) { if (e instanceof EliteBodyError) throw new BuildError(e.message); throw e; }
+    views.values.eliteBodies = r.value;
+    views.counts.views++;
+    views.provenance.eliteBodies = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: eliteBodiesWhere, how: 'the named elites of the where file, by the name in the heading of the elite\'s own section: each key by its read (the plan\'s words before the number, or the plan\'s words as a pattern with one group)', counts: r.counts, elites: r.provenance };
+    return r;
+  })();
+  // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
+  // The view of the enemy attacks stands as it was: the enemies' machine of main takes every card of it as one
+  // of its six (the behaviours owner's word of Dec 3, 2026, 1:59 AM MT).
+  const behaviourNumbersWhere = 'pipeline/behaviour-numbers.where.tsv';
+  const behaviourNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'behaviours').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-behaviours.md`,
+      (heading) => { if (!classes.has(heading)) throw new BuildError(`${behaviourNumbersWhere}: the attack cards hold no behaviour card "${heading}"`); return classes.get(heading); },
+      { path: behaviourNumbersWhere, text: fs.readFileSync(path.join(root, behaviourNumbersWhere), 'utf8') });
+    views.values.behaviourAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.behaviourAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: behaviourNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
+
+  // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
+  // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
+  const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
+  const kitNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'kit').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    let r;
+    try {
+      r = readKitNumbers(kitCards.values, kitCards.provenance, (code) => { if (!classes.has(code)) throw new BuildError(`${kitNumbersWhere}: the attack cards hold no kit card "${code}"`); return classes.get(code); },
+        { path: kitNumbersWhere, text: fs.readFileSync(path.join(root, kitNumbersWhere), 'utf8') });
+    } catch (e) { if (e instanceof KitNumberError) throw new BuildError(e.message); throw e; }
+    views.values.kitNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.kitNumbers = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: kitNumbersWhere, how: 'the kit cards of the where file: each key (the field\'s label, a point, the name) by its read (a place among the field\'s measures, the plan\'s words before the number, or the plan\'s words as a pattern: figures or a count in a word)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
 
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
   const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values },
     { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
+  // What ends each loop: the sound owner's rules over the starts, with pipeline/sound-ends.where.tsv.
+  const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
+  const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
+    { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') });
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -352,6 +431,8 @@ export function buildData(root, opt = {}) {
   put('provenance/attack-cards.json', attackCards.provenance);
   put('sound-triggers.json', soundTriggers.value);
   put('provenance/sound-triggers.json', soundTriggers.provenance);
+  put('sound-ends.json', soundEnds.value);
+  put('provenance/sound-ends.json', soundEnds.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -378,6 +459,7 @@ export function buildData(root, opt = {}) {
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
+    soundEnds: soundEnds.counts,
     settingsByFile: bySource,
     settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
     settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
@@ -443,5 +525,9 @@ export function buildData(root, opt = {}) {
   const groundMarks = makeGroundMarks(attackCards.value, attackCards.provenance, ['kit']);
   counts.groundMarks = groundMarks.counts;
   counts.eliteNumbers = eliteNumbers.counts;
+  counts.behaviourNumbers = behaviourNumbers.counts;
+  counts.kitNumbers = kitNumbers.counts;
+  counts.lordFights = lordFights.counts;
+  counts.eliteBodies = eliteBodies.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

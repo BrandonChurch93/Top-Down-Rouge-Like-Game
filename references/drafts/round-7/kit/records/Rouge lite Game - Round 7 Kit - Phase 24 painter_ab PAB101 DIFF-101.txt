@@ -1,0 +1,225 @@
+--- ../pab100/page19_patch2.py	2026-12-03 08:33:21.807989818 +0000
++++ page19_patch3.py	2026-12-03 08:44:12.515989818 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3 -B
+-"""page19_patch2.py | PAB98 with PAB99 and PAB100 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
++"""page19_patch3.py | PAB98 with PAB99, PAB100 and PAB101 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
+ 
+ Standard library only. Run with python3 -B.
+ Every check runs before anything is written. A failed check stops the run,
+@@ -30,6 +30,8 @@
+ # PAB99 point 1: the kind of a gained line.
+ KIND = {'passed': 'label', 'fault': 'fault', 'not judged': 'label'}
+ CLOSING_KIND = 'label'
++PICK_KIND = 'pick'
++PICK_PREFIX = 'Rests on a working pick: '
+ 
+ 
+ class Stop(Exception):
+@@ -96,6 +98,8 @@
+     ap.add_argument('--table', required=True, help='PAGE-PLAN-24.tsv')
+     ap.add_argument('--root-lines', default=None,
+                     help="root's lines file: path_row, a tab, the text (optional)")
++    ap.add_argument('--pick-lines', default=None,
++                    help='pick lines file: path_row, a tab, the words (optional)')
+     ap.add_argument('--items', default=None,
+                     help="root's own items file, 9 columns (optional)")
+     ap.add_argument('--updated', required=True, help='the text for updated')
+@@ -211,6 +215,33 @@
+                        f"path_row {', '.join(stray)}")
+         ok('root_line yes rows have their line', f'{len(yes)} rows')
+ 
++        # ---- pick lines (PAB101 point 3)
++        by_pr = {r['path_row']: r for r in rows}
++        picks = {}
++        for i, ln in enumerate(read_tsv_rows(a.pick_lines, 'pick lines')
++                               if a.pick_lines else [], 1):
++            c = ln.split('\t')
++            w = f'pick lines line {i}'
++            if len(c) != 2:
++                raise Stop(f'{w}: not path_row, a tab, the words')
++            pr, words = c
++            if pr in picks:
++                raise Stop(f'{w}: check pick line: path_row {pr!r} given twice')
++            if pr not in by_pr:
++                raise Stop(f'{w}: check pick line: path_row {pr!r} is not in '
++                           f'the table')
++            if by_pr[pr]['action'] not in ('show', 'beside'):
++                raise Stop(f'{w}: check pick line: path_row {pr} is a '
++                           f'{by_pr[pr]["action"]!r} row, not show or beside')
++            if not words.strip():
++                raise Stop(f'{w}: check pick line: path_row {pr} has empty words')
++            picks[pr] = words
++        for r in rows:
++            if r['action'] == 'show' and r['path_row'] not in picks:
++                raise Stop(f'{rid(r)}: check pick line: a show row without '
++                           f'a pick line')
++        ok('every show row has exactly one pick line', f'{len(picks)} pick lines')
++
+         def resolve(slot, where_txt):
+             parts = slot.split('/')
+             if len(parts) == 2:
+@@ -232,7 +263,9 @@
+             if len(hits) != 1:
+                 raise Stop(f'{where_txt}: check slot: {slot!r} names {len(hits)} '
+                            f'moments or items, not exactly one')
+-            return tid, k, code, hits[0]
++            pool = t['moments'] if k is not None else t['extra']
++            pos = next(i for i, x in enumerate(pool) if x is hits[0])
++            return tid, k, code, hits[0], pos
+ 
+         def new_file(r, where_txt, owner):
+             src = r['new_src']
+@@ -268,9 +301,23 @@
+         dests = {}          # new_dest -> (sha, bytes, src, row)
+         adds = []
+         plan = []           # (row, tile_id, target)
++        empty_slot_rows = 0
+         for r in rows:
+             slot = r['slot']
+-            tid, k, code, target = resolve(slot, rid(r))
++            if slot == '':
++                # PAB101 point 1: a still build 18 does not show at all.
++                if r['action'] != 'none':
++                    raise Stop(f'{rid(r)}: check empty slot: action '
++                               f'{r["action"]!r}, not none')
++                if r['root_line'] == 'yes':
++                    raise Stop(f'{rid(r)}: check empty slot: root_line yes')
++                for cn in COLS[5:15]:
++                    if r[cn]:
++                        raise Stop(f'{rid(r)}: check empty slot: {cn} filled')
++                empty_slot_rows += 1
++                plan.append((r, None, None, None, None, []))
++                continue
++            tid, k, code, target, pos = resolve(slot, rid(r))
+             if code is not None and r['action'] in ('show', 'beside'):
+                 raise Stop(f'{rid(r)}: {r["action"]} on an extra slot: the '
+                            f'format lands show and beside on a moment only')
+@@ -301,10 +348,10 @@
+                                          f"{rid(r)} root's line") +
+                               ("root's lines file",))
+             if r['action'] == 'beside':
+-                bad = [g for g in gained if g[0] != 'not judged']
+-                if bad:
+-                    raise Stop(f'{rid(r)}: beside rows keep their lines in '
+-                               f'not judged; found {bad[0][0]!r}')
++                # PAB101 point 2: at least one not judged line, any source.
++                if not any(g[0] == 'not judged' for g in gained):
++                    raise Stop(f'{rid(r)}: check beside: the row gains no line '
++                               f'in the bin not judged (table or root\'s lines)')
+             if r['action'] in ('none',) and gained:
+                 raise Stop(f'{rid(r)}: action none, yet the row gains lines')
+             if r['action'] == 'lines' and not gained and not r['stamp']:
+@@ -325,8 +372,11 @@
+                                    f'{cn} filled')
+                 if r['action'] == 'none' and r['stamp']:
+                     raise Stop(f'{rid(r)}: action none with a stamp')
+-            plan.append((r, tid, k, code, gained))
+-        ok('slot names exactly one moment or item', f'{len(rows)} rows')
++            plan.append((r, tid, k, code, pos, gained))
++        ok('slot names exactly one moment or item',
++           f'{len(rows) - empty_slot_rows} rows with a slot')
++        ok('empty-slot rows are none with columns 6 to 15 empty and root_line no',
++           f'{empty_slot_rows} rows')
+         ok('now_image and now_sha256 equal data file and TREE', f'{len(rows)} rows')
+         # ---- root's own items (PAB99 point 5)
+         items = []
+@@ -391,14 +441,19 @@
+                    "Root's working picks; not Brandon's rule, not an approval.",
+                    '']
+         gained_tiles = []
++        bin_gained = False
+         tile_lines = {}
+-        for r, tid, k, code, gained in plan:
++        for r, tid, k, code, pos, gained in plan:
++            if tid is None:
++                changes.append(f'- path_row {r["path_row"]} | no slot (not on '
++                               f'the page) | none | counts: {r["counts"]}')
++                continue
+             t = tile_of(after, tid)
+-            if k is not None:
+-                tgt = [m for m in t['moments'] if m['k'] == k][0]
+-            else:
+-                tgt = [e for e in t['extra'] if e.get('code') == code][0]
+-            b_img, b_stamp = tgt.get('image'), tgt.get('stamp')
++            tgt = (t['moments'] if k is not None else t['extra'])[pos]
++            # PAB101 point 4: the before is build 18's, not the build's.
++            tb = tile_of(before, tid)
++            b18 = (tb['moments'] if k is not None else tb['extra'])[pos]
++            b_img, b_stamp = b18.get('image'), b18.get('stamp')
+             act = r['action']
+             note = ''
+             if act == 'show':
+@@ -422,6 +477,13 @@
+                     {'kind': KIND[g[0]], 'text': line_text(g[0], g[1], g[2])})
+                 if tid not in gained_tiles:
+                     gained_tiles.append(tid)
++            if r['path_row'] in picks:
++                tile_lines.setdefault(tid, []).append(
++                    {'kind': PICK_KIND, 'text': PICK_PREFIX + picks[r['path_row']]})
++                if tid not in gained_tiles:
++                    gained_tiles.append(tid)
++            if gained:
++                bin_gained = True
+             src_txt = '; '.join(f'{g[0]} from {g[4]} ({g[3]})' for g in gained)
+             changes.append(
+                 f'- path_row {r["path_row"]} | {r["slot"]} | {act} | before: '
+@@ -429,6 +491,8 @@
+                 f'{tgt.get("stamp")}' + (f' | {note}' if note else '') +
+                 f' | lines gained: {len(gained)}' +
+                 (f' ({src_txt})' if gained else '') +
++                (' | pick line gained (from the pick lines file)'
++                 if r['path_row'] in picks else '') +
+                 f' | counts: {r["counts"]}')
+         for it, tid, w in items:
+             t = tile_of(after, tid)
+@@ -455,7 +519,7 @@
+             after['groundMarks']['stills']['6'] = {'done': cnt['done'],
+                                                    'left': cnt['left']}
+         legend_added = False
+-        if gained_tiles and not any(isinstance(e, list) and e and
++        if bin_gained and not any(isinstance(e, list) and e and
+                                     e[0] == LEGEND_NAME for e in after['legend']):
+             after['legend'].append([LEGEND_NAME, LEGEND_TEXT])
+             legend_added = True
+@@ -463,14 +527,15 @@
+         changes.append(f'groundMarks.stills["6"]: {before["groundMarks"]["stills"].get("6")}'
+                        f' -> {after["groundMarks"]["stills"]["6"]}')
+         changes.append('legend: ' + ('entry "Not judged" added last' if legend_added
+-                                     else 'unchanged (no line gained, or it '
+-                                     'has "Not judged" already)'))
++                                     else 'unchanged (no line of the three bins '
++                                     'gained, or it has "Not judged" already)'))
+         changes.append(f'files key: {before["files"]} -> {after["files"]} '
+                        f'(TREE {tree_total} plus {len(adds)} new names in '
+                        f'ADD-19.tsv)')
+ 
+         # ---- after-checks
+-        named = {tid for _, tid, _, _, _ in plan} | {tid for _, tid, _ in items}
++        named = ({tid for _, tid, _, _, _, _ in plan if tid is not None}
++                 | {tid for _, tid, _ in items})
+         for tid in tiles:
+             if tid not in named and tile_of(before, tid) != tile_of(after, tid):
+                 raise Stop(f'check untouched tiles: tile {tid} changed')
+@@ -503,6 +568,8 @@
+             'done': cnt['done'], 'left': cnt['left'],
+             'not_counted': cnt['not counted'], 'legend_entry_added': legend_added,
+             'root_items': len(items),
++            'empty_slot_rows': empty_slot_rows,
++            'pick_lines': len(picks),
+             'files_key_before': before['files'],
+             'files_key_after': after['files'],
+             'counts_written': bool(rows),
+@@ -532,10 +599,10 @@
+     with open(os.path.join(a.out, 'CHANGES-19.md'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         f.write('\n'.join(changes) + '\n')
+-    rec = {'tool': 'page19_patch2.py (PAB98 with PAB99 and PAB100)',
++    rec = {'tool': 'page19_patch3.py (PAB98 with PAB99, PAB100 and PAB101)',
+            'inputs': {'data': a.data, 'data_sha256': data_sha, 'tree': a.tree,
+                       'table': a.table, 'root_lines': a.root_lines,
+-                      'items': a.items,
++                      'items': a.items, 'pick_lines': a.pick_lines,
+                       'updated': a.updated},
+            'checks': checks, 'counts': counts,
+            'page_files_after_build': total_after,
