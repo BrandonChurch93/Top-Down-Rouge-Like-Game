@@ -94,6 +94,96 @@
       "name": "stones_d",
       "file": "stones_d.png",
       "from": "original/floor_decals_t2.png"
+    },
+    {
+      "name": "solid_small_pillar",
+      "file": "solid_small_pillar.png",
+      "anchor": [
+        80.62,
+        96.77
+      ],
+      "from": "original/solid_small_sheet_t1.png"
+    },
+    {
+      "name": "solid_small_stone",
+      "file": "solid_small_stone.png",
+      "anchor": [
+        79.03,
+        128.27
+      ],
+      "from": "original/solid_small_sheet_t1.png"
+    },
+    {
+      "name": "solid_small_stump",
+      "file": "solid_small_stump.png",
+      "anchor": [
+        69.38,
+        74.98
+      ],
+      "from": "original/solid_small_sheet_t1.png"
+    },
+    {
+      "name": "solid_medium_tower",
+      "file": "solid_medium_tower.png",
+      "anchor": [
+        113.79,
+        79.41
+      ],
+      "from": "original/solid_medium_sheet_t1.png"
+    },
+    {
+      "name": "solid_medium_rubble",
+      "file": "solid_medium_rubble.png",
+      "anchor": [
+        109.6,
+        59.54
+      ],
+      "from": "original/solid_medium_sheet_t1.png"
+    },
+    {
+      "name": "solid_long_a",
+      "file": "solid_long_a.png",
+      "anchor": [
+        148.89,
+        68.44
+      ],
+      "from": "original/solid_long_sheet_t1.png"
+    },
+    {
+      "name": "solid_long_b",
+      "file": "solid_long_b.png",
+      "anchor": [
+        140.1,
+        116.21
+      ],
+      "from": "original/solid_long_sheet_t1.png"
+    },
+    {
+      "name": "solid_long_c",
+      "file": "solid_long_c.png",
+      "anchor": [
+        111.67,
+        138.81
+      ],
+      "from": "original/solid_long_sheet_t1.png"
+    },
+    {
+      "name": "solid_long_d",
+      "file": "solid_long_d.png",
+      "anchor": [
+        112.54,
+        142.75
+      ],
+      "from": "original/solid_long_sheet_t1.png"
+    },
+    {
+      "name": "solid_long_e",
+      "file": "solid_long_e.png",
+      "anchor": [
+        61.49,
+        160.56
+      ],
+      "from": "original/solid_long_sheet_t1.png"
     }
   ]
 }

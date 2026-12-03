@@ -9,7 +9,7 @@ import { atan2, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, blocks, followedBy, hold, laid, lay, spend } from './frame';
+import { answerable, blocks, followedBy, hold, laid, lay, moment, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
@@ -199,11 +199,18 @@ function beneathTheCrown(code: string, heading: string): LordCard {
       lay(c, this, { kind: 'circle', x: to.x, y: to.y, r }, strikeAt, of);
       return of;
     },
+    // "Wind-up: ... crown descends into a waist-high funnel" and "Strike: ... At 0.22 s the sand column erupts
+    // ... crown breaks through": the card's two moments (contract 3, V3), the first when the tell stands, the
+    // second at the eruption's instant.
+    told(c) {
+      moment(c.ctx, c.body, 'bodySinks');
+    },
     strike(c, t) {
       // "At 0.22 s the sand column erupts inside the final ring only ... The travel seam never hurts."
       // PICK (the card gives the eruption its first instant, "At 0.22 s: first column", and no last): live
       // from that instant to the strike's end, as D1's beams of the same two times "stay live to cutoff".
       if (t < c.ctx.ticks(eruptS)) return;
+      if (t === c.ctx.ticks(eruptS)) moment(c.ctx, c.body, 'bodyRises');
       for (const h of laid(c)) h.phase = 'live';
     },
     tend(c) {
@@ -473,6 +480,8 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
         if (t < c.ctx.ticks(firstEndS)) h.phase = 'live';
         else spend(c, h);
       }
+      // "S2 at 0.45 s: ... first beams extinguish" and the stones turn: the card's moment (contract 3, V3).
+      if (t === c.ctx.ticks(firstEndS)) moment(c.ctx, c.body, 'pivot');
       if (t >= c.ctx.ticks(secondAtS)) for (const h of part(c, 'second')) h.phase = 'live';
     },
   };

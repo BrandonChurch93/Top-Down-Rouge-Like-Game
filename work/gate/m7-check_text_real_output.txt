@@ -1,0 +1,10 @@
+Placeholders declared: 58
+Keys with text: 792; rank card keys: 72; total keys: 864
+Tightest five strings (lines used / lines allowed, then widest line / room width): card.mutation.mutation_fire_scorched_earth.line 2/2, 249.9/250 pt; menu.packs.restore 1/1, 187.2/187.3 pt; run.chest.choice_keeps_fusion 2/2, 299.8/300 pt; run.hud.level 1/1, 75.9/76 pt; run.hud.kills 1/1, 103.3/103.5 pt
+Weapon settings in the weapons file closing table: 312
+Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
+Existing Bestiary entries checked: 104 (104 expected), longest 7 lines of 8
+Lore keys: 72; catalogue lore IDs: 72
+Screens covered: 26 run screens, 18 menu pictures, 15 menu copy rows
+
+ERRORS: none
