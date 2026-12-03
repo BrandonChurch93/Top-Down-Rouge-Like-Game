@@ -25,14 +25,13 @@ const RUN_BEGINS = pair('runBegins');
 const TAKEN_BY: Readonly<Record<string, string>> = { B038: 'B045', B384: 'B391' };
 
 // The boss's moments that last, and end before the body does (SOUND.md l.897, B314, and l.951, B368: "ground effect
-// that stays"). The other two loops of a moment (B045, B391) are the Dread form's body: they end with it.
-const LASTING: readonly string[] = ['B314', 'B368'];
-
-// The word a lasting thing's hazard carries, where its owner has said it: `hazardEnded` tells the hazard's attack and
-// never a cue id (the first boss agent's mail of Dec 3, 2026, 1:36 PM MT). B368 is "ground effect that stays (M3)"
-// (SOUND.md l.951): its patches are the Landing rings of the kit's card M3, under the card's own name (the second
-// boss agent's mail of Dec 3, 2026, 1:50 PM MT, read from src/sim/boss/marksman.ts and not yet measured in a fight);
-// the name is the data's, read here. B314 keeps its cue id until its owner (the second signs agent) says its word.
+// that stays"; l.941, B358). The other two loops of a moment (B045, B391) are the Dread form's body: they end with it.
+//
+// A lasting thing that is a hazard ends at its hazard's end, under the word the hazard carries: `hazardEnded` tells
+// the hazard's attack and never a cue id (the first boss agent's mail of Dec 3, 2026, 1:36 PM MT). B368 is "ground
+// effect that stays (M3)" (SOUND.md l.951): its patches are the Landing rings of the kit's card M3, under the card's
+// own name (the second boss agent's mail of Dec 3, 2026, 1:50 PM MT, read from src/sim/boss/marksman.ts and not yet
+// measured in a fight); the name is the data's, read here.
 // PICK (SOUND.md l.951 names one patch and no count): all the patches of one Fall Back end on one tick and the first
 // of them ends the loop; whether two Fall Backs' patches ever lie at once is UNKNOWN (the second boss agent measures
 // it when he builds the sends), and if they do the first set's end stops a loop the second still asks for.
@@ -46,7 +45,17 @@ const LASTS_AS: Readonly<Record<string, KitCardCode>> = { B368: 'M3' };
 // B359 or B666 on the tick it breaks.
 // PICK (SOUND.md l.941, l.942, l.1239: the plan names one roll and its two ends, and no count of drums): of two drums
 // that roll at once, the first to break ends the loop.
-const ENDED_BY: Readonly<Record<string, readonly string[]>> = { B358: ['B359', 'B666'] };
+//
+// The Moth's dust (SOUND.md l.897, B314: "A cloud of wing dust hangs in air") is no hazard and no mark: "The cloud
+// never hurts and is never the danger colour" (game-plan/boss-cards/LA7-gloaming-glade.md l.137), so no hazard's end
+// ever tells it (the second signs agent's mail of Dec 3, 2026, on B314, read from src/sim/boss/skylord-la7.ts). A
+// cloud goes after `deathshead.cloud_life_s` (l.137) or when the Moth "fans the cloud away" (l.138, B317), and one
+// hangs for each Dust Ball that burst.
+// PICK (SOUND.md l.897 names the loop and no end; LA7-gloaming-glade.md l.137, l.138): the loop sounds from the first
+// cloud that hangs to the last that goes, and its end is a moment of the boss's own, `cloudGone`, sent on the tick
+// no cloud is left, by a life run out or by the fan. The name is the sound's, a short name as the contract's bossBeat
+// has them (src/sim/contract/events.ts, V3), and no cue's id: no cue of the plan plays at a life run out.
+const ENDED_BY: Readonly<Record<string, readonly string[]>> = { B358: ['B359', 'B666'], B314: ['cloudGone'] };
 
 // SOUND.md l.1345, D061: "the vortex turns for as long as the Pharaoh lives". The maker does not know the lord's card
 // name, so the line is any lord's death; one lord stands in a fight.
@@ -105,7 +114,7 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     // body? }`), or at the moment that ends it (ENDED_BY); the lord's vortex turns "for as long as the Pharaoh lives"
     // (l.1345).
     case 'bossBeat': return [
-      ...(LASTING.includes(cue) ? [cue in LASTS_AS ? pair('hazardEnded.owner', first, kitCard(LASTS_AS[cue]!).name) : pair('hazardEnded.owner', start.key)] : []),
+      ...(cue in LASTS_AS ? [pair('hazardEnded.owner', first, kitCard(LASTS_AS[cue]!).name)] : []),
       ...(ENDED_BY[cue] ?? []).map((moment) => pair('bossBeat', first, moment)),
       ...(WHILE_THE_LORD_LIVES.includes(cue) ? [pair('lordKilled', ANY)] : []),
       pair('lastGone.body', first), RUN_ENDS,
