@@ -498,7 +498,9 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    const sink: WorldSink & { pixelL: number; widthPx: number; heightPx?: number; capRow?: string } = {
+    // Cast, not annotated: the page hands the cap row as the word it was given, and the scene's sink types it
+    // by its three names once it hands it itself (R77); the cast type-checks before and after that rev.
+    const sink = {
       now,
       ...(heightPx === undefined ? {} : { heightPx }),
       ...(capRow === undefined ? {} : { capRow }),
@@ -535,7 +537,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         row.addChild(s);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
-    };
+    } as WorldSink & { pixelL: number; widthPx: number };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
     (veteran ? b.veteran! : b.real)(item, sink);
