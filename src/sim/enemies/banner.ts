@@ -9,8 +9,8 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, tierOf } from './hand';
-import { at, NEUTRAL_CLASS, num, standIns, tierNum, words } from './reads';
+import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
+import { NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'War Banner';
 const RALLY = 'Rally, War Banner';
@@ -22,21 +22,6 @@ const MARCH = 'Marching Rally, elite War Banner';
  * bodies of the behaviours Flier and Burrower, whatever they do at the snapshot.
  */
 const NEVER = [ROLE, 'Sapper', 'Plunderer', 'Flier', 'Burrower'] as const;
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.412 to l.419.
-  [RALLY]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), targets: words('When', '`rally_targets` (\\w+)'), tougher_targets: words('Changes', 'target count (\\w+)'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), linkDuration_s: at('Strike', 's', 1), recovery_s: at('Recovery', 's', 0),
-    cap: words('When', '(\\w+) active cast'), capLater: words('When', 'cast, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'cast, \\w+ from LA(\\d)'),
-  },
-  // EB l.423 to l.430.
-  [MARCH]: {
-    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), targets: words('When', 'up to (\\w+) targets'),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), linkDuration_s: at('Strike', 's', 1), refreshAfter_s: at('Strike', 's', 2), recovery_s: at('Recovery', 's', 0),
-  },
-});
 
 /** The word a rally's outline carries in Hazard.own.hand. */
 const OUTLINE = 'banner.outline';
@@ -116,6 +101,9 @@ function snap(state: State, e: Enemy): void {
 }
 
 export const banner: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -154,6 +142,8 @@ export const banner: Hand = {
     }
     // "An eligible unbuffed ally is inside radius" (l.412, l.423).
     if (tick < (k.cds[0] ?? 0) || rallyTargets(state, ctx, e).length === 0 || !underCap(state, e) || !host.mayStart(e)) return 'free';
+    // The land's place, asked last: "Non-damaging buffs count while announced" (l.38).
+    if (!takePlace(host, e)) return 'free';
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
     // "No danger mark" (l.413): the broken outline of the aura at the bearer's feet, which hurts nothing.

@@ -12,18 +12,22 @@ import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDe
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
+import { burrower, underground } from './burrower';
 import { clipShare } from './clip';
 import type { BodyDef, CardDef } from './bodies';
 import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
+import { flier, landed } from './flier';
 import type { Gait, Hand, Host, SmallChild } from './frame';
+import { strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { hookCap, planNumber, warningBudget } from './plan';
+import { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
+import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
-export { hookCap, planNumber, warningBudget } from './plan';
+export { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
 
 /** The machine of one body, kept in enemy.ai. Every field is a number or a word: plain data. */
 interface Ai {
@@ -72,11 +76,19 @@ interface Ai {
   parent?: number;
   /** 1 for a Small Child (ENEMIES-behaviours.md l.343): it walks, whatever its body's gait, and pays nothing. */
   small?: number;
+  /** The tick the body took its place of the land's WarningBudget; absent while it holds none. */
+  place?: number;
+  /** 1 while that place stands outside the count (an unmarked strike with the switch off). */
+  off?: number;
+  /** Its claim on the next free place: the tick it was last refused one, and the first tick of that run. */
+  ask?: number;
+  since?: number;
+  /** The tick it last took a place: StartGap is measured from it. */
+  began?: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
 
-const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 /** The setting that holds each class's damage in land 1, level 1. */
 const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
 
@@ -109,6 +121,215 @@ function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
   return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
 }
 
+/**
+ * Contract 3, E7 (c) (ENEMIES-bosses.md l.502; ENEMIES-lords.md l.56): true while a boss or a lord holds the
+ * body back from a new tell (`Enemy.holdAttackUntil`); a card under way goes on.
+ */
+function heldBack(state: State, e: Enemy): boolean {
+  return e.holdAttackUntil !== undefined && state.clock.tick < e.holdAttackUntil;
+}
+
+/**
+ * Contract 3, E3 (ENEMIES-behaviours.md l.436, l.443, l.444, l.462): where the body is, for the scene and
+ * for whoever moves it, written once a tick after every body has thought. 'under' while a Burrower is under
+ * the soil; 'air' for a body that flies, but for a Flier from the tick its feet touch to its recovery's
+ * end; nothing, which reads as the ground, for every other.
+ */
+function setPose(state: State, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  if (hand === burrower && underground(e)) e.pose = 'under';
+  else if (def.flies && !(hand === flier && landed(state, e))) e.pose = 'air';
+  else delete e.pose;
+}
+
+/**
+ * Contract 3, E15 (kit/REQUESTS.md, R7; ENEMIES-behaviours.md l.81, "The wind-up is the warning"): what the
+ * body's attack card does now, copied once a tick after every body has thought, from the tell's first tick:
+ * the stage, the tick it began, the tick it ends (the shifted one for a held body), the card and the locked
+ * bearing. Absent while the body moves. A card that lays no mark in its tell is drawn by this alone.
+ * The second hand writes its own bodies' (a hand with no `card`).
+ * PICK (src/sim/contract/types.ts l.781 to l.785, H8: "an enemy card's own code. The form of the code is the
+ * data's to name"; the data keys an enemy's card by its heading and names no shorter code): `card` is the
+ * card's heading, as views.enemyAttacks and views.behaviourAttacks are keyed, and the hazard of the attack
+ * under way carries the same word in Hazard.card. To undo: one line here.
+ */
+function setAct(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  if (hand && !hand.card) return;
+  const ai = aiOf(e);
+  if (ai.st === 'move') {
+    delete e.act;
+    return;
+  }
+  const card = hand?.card ? hand.card(ctx, e) : def.cards[ai.card]!.heading;
+  const was = e.act;
+  const since = was && was.state === ai.st && was.card === card ? was.since : state.clock.tick;
+  // A hand that locks no bearing (a Rally) leaves the keys at nought: the way the body faces then. The sum
+  // with nought makes a plain zero of either zero.
+  const locked = ai.dx !== 0 || ai.dy !== 0;
+  e.act = { state: ai.st, since, until: ai.until, card, dir: { x: (locked ? ai.dx : ai.fx) + 0, y: (locked ? ai.dy : ai.fy) + 0 } };
+  const h = hazardOf(state, ai);
+  if (h && h.card === undefined) h.card = card;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331; ENEMIES-elites.md l.17): one count
+// of places across every card of the module and of every hand, regulars and elites together. A place is a
+// body's from the first tick of its tell to the last possible damage of its card, linked attacks included;
+// it is kept in the body's own bag, so that it leaves the field with the body.
+
+/** True for a body whose hand is the second hand as it stood before it asked `Host.place` (no `places`). */
+function byStage(e: Enemy): boolean {
+  return handOf(e) === elites && elites.places !== true;
+}
+
+/**
+ * The count as it stands in a tick's thought, kept beside the bodies' own bags so that a crowd of ready
+ * bodies costs no pass over the field for each: the counted places in use, the bodies of the second hand
+ * that are counted by their stage, the bodies whose claims live, and the last start of each behaviour. It is
+ * made from the state when the tick's thought begins and kept in step by every place taken or given back; it
+ * holds nothing the state does not, and it is dropped when the thought ends.
+ */
+interface Book {
+  /** The land's places and StartGap in ticks, as the data gives them. */
+  budget: number;
+  gap: number;
+  used: number;
+  stage: Enemy[];
+  claims: Enemy[];
+  starts: Map<string, { tick: number; id: number }>;
+}
+
+let book: Book | null = null;
+
+function openBook(state: State, ctx: Ctx): Book {
+  const tick = state.clock.tick;
+  const b: Book = { budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map() };
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone) continue;
+    const ai = aiOf(o);
+    if (ai.place !== undefined) {
+      if (ai.off !== 1) b.used += 1;
+    } else if (ai.ask !== undefined && ai.ask >= tick - 1) b.claims.push(o);
+    if (isElite(o) && byStage(o)) b.stage.push(o);
+    if (ai.began !== undefined) {
+      const last = b.starts.get(o.role);
+      if (!last || ai.began > last.tick) b.starts.set(o.role, { tick: ai.began, id: o.id });
+    }
+  }
+  return b;
+}
+
+/** The book of the tick's thought; outside it (no caller of the module asks there) one made for the call. */
+const bookOf = (state: State, ctx: Ctx): Book => book ?? openBook(state, ctx);
+
+/**
+ * The places of the land in use, but for the body's own: the counted places and, of the second hand before
+ * it asks for places, each body with a card under way and no place of its own.
+ */
+function placesUsed(b: Book, but: Enemy): number {
+  let n = b.used;
+  for (const o of b.stage) if (o.id !== but.id && !o.gone && aiOf(o).place === undefined && aiOf(o).st !== 'move') n += 1;
+  return n;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place). `unmarked`: the card lays no
+ * ground mark in its tell (a regular's close strike or shot, ENEMIES-behaviours.md l.36): THE SWITCH says
+ * whether it takes a counted place.
+ *  - StartGap first: no start within the gap of another body's start in the same behaviour, "even when two
+ *    places exist"; such a refusal notes no claim, for the body is not ready before the gap is over.
+ *  - Then the count: the places in use and the better claims that wait must leave one. "prioritize an
+ *    announced elite, then earliest ready ordinary enemy, ties by arrival order. An elite within range claims
+ *    the next free place, never steals an active one": a claim is a refusal of the tick before or of this
+ *    one; an elite's is better than an ordinary body's, then the one whose run of refusals began first, then
+ *    the lower id, which is the earlier arrival.
+ */
+function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
+  const ai = aiOf(e);
+  if (ai.place !== undefined) return true;
+  const tick = state.clock.tick;
+  const b = bookOf(state, ctx);
+  const gap = b.gap;
+  const last = b.starts.get(e.role);
+  if (last && tick < last.tick + gap) {
+    if (last.id !== e.id) return false;
+    // The behaviour's last start is the body's own: only another's start holds it.
+    for (const o of state.enemies) {
+      if (o.owner !== 'enemies' || o.gone || o.id === e.id || o.role !== e.role) continue;
+      const began = aiOf(o).began;
+      if (began !== undefined && tick < began + gap) return false;
+    }
+  }
+  const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
+  const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
+  const since = waiting ? ai.since! : tick;
+  if (counted) {
+    const free = b.budget - placesUsed(b, e);
+    let better = 0;
+    if (free > 0) {
+      const elite = isElite(e);
+      for (const o of b.claims) {
+        const other = aiOf(o);
+        if (o.id === e.id || o.gone || other.place !== undefined) continue;
+        const first = isElite(o);
+        if (first !== elite ? first : other.since! < since || (other.since === since && o.id < e.id)) better += 1;
+      }
+    }
+    if (better >= free) {
+      if (!waiting) b.claims.push(e);
+      ai.ask = tick;
+      ai.since = since;
+      return false;
+    }
+    b.used += 1;
+  }
+  delete ai.ask;
+  delete ai.since;
+  ai.place = tick;
+  ai.began = tick;
+  if (!counted) ai.off = 1;
+  b.starts.set(e.role, { tick, id: e.id });
+  return true;
+}
+
+function freePlace(e: Enemy): void {
+  const ai = aiOf(e);
+  if (book && ai.place !== undefined && ai.off !== 1) book.used -= 1;
+  delete ai.place;
+  delete ai.off;
+}
+
+/**
+ * The module's own rule for giving a place back (every body but one of a hand with `places`), asked once a
+ * tick after every body has thought. The place is kept "from first tell through last possible damage or
+ * active spawn cue, including linked attacks" (l.38): through the tell of any card ("Non-damaging buffs
+ * count while announced, not while their links sit on screen"); through the strike of a card that hurts;
+ * while a hand says the card keeps it (Hand.keeps) or a second cut of the module's own pair may follow the
+ * recovery; and while a hazard of the body that can hurt is in its tell or live (a shot in flight; a pool,
+ * l.268: "Reserve the original Skirmisher and warning place through the last live damage if there is a
+ * pool"; a mark that hurts nothing holds none). The strike is named beside the hazards so that a tick of a
+ * strike on which no mark of it lies keeps the place as well.
+ * PICK (ENEMIES-behaviours.md l.38 says nothing of a place whose body is gone while its shot still flies or
+ * its pool still stands): the place is the body's and leaves with it. To undo: count the owners of such
+ * hazards that are no longer on the field.
+ */
+function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  const ai = aiOf(e);
+  if (ai.place === undefined || hand?.places === true) return;
+  if (ai.st === 'tell') return;
+  if (hand) {
+    if (ai.st === 'strike' && (!hand.card || classOrNone(hand.card(ctx, e)) !== 'none')) return;
+    if (hand.keeps?.(state, ctx, e) === true) return;
+  } else {
+    if (ai.st === 'strike') return;
+    if (ai.st === 'recover' && def.cards[ai.card]!.pair && ai.cut === 0) return;
+  }
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    if (h.effect === undefined && h.own['effect'] !== 'none') return;
+  }
+  freePlace(e);
+}
+
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
   return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
 }
@@ -130,6 +351,8 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyUntil = 0;
       ai.rallyBy = -1;
       ai.rallyHit = 0;
+      // Contract 3, E5: the scene's pennant falls with the link.
+      delete e.rallyUntil;
     }
   }
 }
@@ -148,7 +371,12 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
   return gaitSpeed(ctx.data, gaitOf(state, ctx, e, def.gait)) * e.slowMult;
 }
 
-/** The most attacks of a card in progress at once (ENEMIES-behaviours.md l.80, l.129; BALANCE.md l.331). */
+/**
+ * The most attacks of a card in progress at once, the behaviour's own cap (ENEMIES-behaviours.md l.80, l.129),
+ * which stands beside the land's count of places (takePlace). The plan gives an elite's card no cap of its
+ * own: the land's WarningBudget, which no count of one card can pass, is written here so that the land's
+ * count alone binds it.
+ */
 function capOf(state: State, e: Enemy, card: CardDef): number {
   if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
   if (card.kind === 'lane') {
@@ -361,15 +589,8 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
  */
 function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 'tell' | 'live'): void {
   const ai = aiOf(e);
-  let cls = card.class;
-  if (cls === 'Graze' && rallied(state, ai) && ai.rallyHit === 1) {
-    // A rally: the next Graze strike of a linked regular takes rally_strike_class.
-    const word = ctx.data.word('rally_strike_class');
-    const raised = DAMAGE_CLASSES.find((c) => c === word);
-    if (!raised) throw new Error(`rally_strike_class is no damage class: "${word}"`);
-    cls = raised;
-    ai.rallyHit = 0;
-  }
+  // A rally: the next Graze strike of a linked regular takes rally_strike_class (./hand.ts, strikeClass).
+  const cls = strikeClass(state, ctx, e, card.class);
   const { x, y } = e.pos;
   const { dx, dy } = ai;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.
@@ -414,14 +635,7 @@ function begin(state: State, e: Enemy): void {
   const tick = state.clock.tick;
   e.prev = { x: e.pos.x, y: e.pos.y };
   if (e.onScreenTick < 0 && onScreen(state, e)) e.onScreenTick = tick;
-  // A stand-in (SpawnRequest holds no heading): an event body the director gave a velocity on the tick it
-  // spawned is a stampede body; it keeps that heading.
-  if (e.form === 'event' && tick === e.spawnTick && (e.vel.x !== 0 || e.vel.y !== 0)) {
-    const len = hypot(e.vel.x, e.vel.y);
-    ai.lane = 1;
-    ai.fx = e.vel.x / len;
-    ai.fy = e.vel.y / len;
-  } else if (e.form === 'event' && tick === e.spawnTick) {
+  if (e.form === 'event' && tick === e.spawnTick && ai.lane !== 1) {
     // A stand-in of the same kind: the director notes the tick a ring landed and the bearing of its open gap
     // in its own bag; a body of that landing keeps out of the gap (BALANCE.md l.326, "a 2 L gap always open").
     const gap = state.director.own['gap'] as { tick: number; x: number; y: number } | undefined;
@@ -589,13 +803,16 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   }
 
   // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
-  if (grace && onScreen(state, e)) {
+  if (grace && onScreen(state, e) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
       const dir = aim(state, e, next, false);
       if (!dir) continue;
+      // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
+      // to reposition", l.38).
+      if (!takePlace(state, ctx, e, !next.mark)) continue;
       active.set(next.name, (active.get(next.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
@@ -653,14 +870,18 @@ function hostOf(state: State, ctx: Ctx): Host {
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
     mayStart(e: Enemy): boolean {
-      if (!graceOver(state, ctx, e) || !onScreen(state, e)) return false;
-      if (!isElite(e)) return true;
-      // PICK (BALANCE.md l.331, the WarningBudget of a land: "elite attacks in progress at once"): an elite
-      // may start a card while fewer elites than the budget have one under way, whatever the cards.
-      let under = 0;
-      for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && o.id !== e.id && isElite(o) && aiOf(o).st !== 'move') under += 1;
-      return under < warningBudget(state.meta.level.land);
+      if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
+      // The second hand before it asks `place`: its card begins only while a place of the land is free, and
+      // its body holds one by its stage (holdsPlace). Every other hand asks `place` itself.
+      if (!byStage(e)) return true;
+      const b = bookOf(state, ctx);
+      return placesUsed(b, e) < b.budget;
     },
+    place(e: Enemy): boolean {
+      const card = handOf(e)?.card;
+      return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true));
+    },
+    free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
     },
@@ -678,6 +899,8 @@ function hostOf(state: State, ctx: Ctx): Host {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
         ai.rallyUntil = until;
+        // Contract 3, E5: the same tick on the body itself, for the scene's pennant; the rule reads the bag.
+        o.rallyUntil = until;
         ai.rallyBy = by.id;
         ai.rallyHit = speedOnly ? 0 : 1;
       }
@@ -703,9 +926,10 @@ function hostOf(state: State, ctx: Ctx): Host {
       // PICK (ENEMIES-behaviours.md l.343, l.367 name a child's class and no health step of the minute): a
       // child takes the share of its class's health its living parent came with, the whole when none lives.
       const hpMult = parent !== null && parent.maxHp > 0 ? parent.maxHp / defOf(parent).hp : 1;
-      const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1 });
+      const of = parent !== null ? parent.id : small ? small.of : -1;
+      const child = enemies.spawn(state, ctx, { body, form, pos, hpMult: small ? 1 : hpMult, hp: null, slot: -1, ...(of >= 0 ? { parent: of } : {}) });
       const ai = aiOf(child);
-      ai.parent = parent !== null ? parent.id : small ? small.of : -1;
+      ai.parent = of;
       if (small) {
         // A Small Child (l.343): the class it is given, Walk, Graze on touch only, no experience, no coin.
         const size = small.hpClass.toLowerCase();
@@ -863,6 +1087,8 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   const hand = handOf(e);
   if (hand) hand.leave(state, ctx, e);
   else spendHazards(state, e.id);
+  // Its place of the land's count leaves with it.
+  freePlace(e);
   e.gone = true;
   e.targetable = false;
   e.contact = false;
@@ -897,44 +1123,55 @@ export const enemies: EnemiesModule = {
   },
 
   move(state: State, ctx: Ctx): void {
-    const tick = state.clock.tick;
-    for (const h of state.hazards) {
-      if (h.owner !== 'enemies') continue;
-      if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
-      if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
-    }
-    // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
-    const host = hostOf(state, ctx);
-    for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
-    // The bodies of this tick, the children of that step among them; a child born while the bodies think
-    // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
-    const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
-    const hands = all.map((e) => handOf(e));
-    const active = new Map<string, number>();
-    all.forEach((e, i) => {
-      const ai = aiOf(e);
-      if (hands[i] === undefined && ai.st !== 'move') {
-        const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
-        active.set(name, (active.get(name) ?? 0) + 1);
+    // The count of the land's places stands open for the tick's thought, and for no longer.
+    book = openBook(state, ctx);
+    try {
+      const tick = state.clock.tick;
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies') continue;
+        if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
+        if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
       }
-    });
-    all.forEach((e, i) => {
-      // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
-      if (e.gone) return;
-      const def = bodyDef(ctx.data, e.body, e.form);
-      const hand = hands[i];
-      if (hand) thinkHand(state, ctx, e, def, hand, host);
-      else think(state, ctx, e, def, active);
-    });
-    const mine = all.filter((e) => !e.gone);
-    separate(ctx, mine);
-    holdGap(state, ctx, mine);
-    // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
-    // is put straight out of any it stands in.
-    for (const e of mine) {
-      const solids = solidsFor(state, bodyDef(ctx.data, e.body, e.form));
-      if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
-      plainZeros(e);
+      // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
+      const host = hostOf(state, ctx);
+      for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
+      // The bodies of this tick, the children of that step among them; a child born while the bodies think
+      // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
+      const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+      const hands = all.map((e) => handOf(e));
+      const active = new Map<string, number>();
+      all.forEach((e, i) => {
+        const ai = aiOf(e);
+        if (hands[i] === undefined && ai.st !== 'move') {
+          const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
+          active.set(name, (active.get(name) ?? 0) + 1);
+        }
+      });
+      all.forEach((e, i) => {
+        // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
+        if (e.gone) return;
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const hand = hands[i];
+        if (hand) thinkHand(state, ctx, e, def, hand, host);
+        else think(state, ctx, e, def, active);
+      });
+      const mine = all.filter((e) => !e.gone);
+      separate(ctx, mine);
+      holdGap(state, ctx, mine);
+      // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
+      // is put straight out of any it stands in.
+      for (const e of mine) {
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const solids = solidsFor(state, def);
+        if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+        plainZeros(e);
+        const hand = handOf(e);
+        setPose(state, e, def, hand);
+        setAct(state, ctx, e, def, hand);
+        settlePlace(state, ctx, e, def, hand);
+      }
+    } finally {
+      book = null;
     }
   },
 
@@ -997,6 +1234,16 @@ export const enemies: EnemiesModule = {
     });
     // A hand's body: its hand keeps each card's cooldown by the card's place in its own list, from one on.
     if (handOf(e)) ai.cds = [0];
+    // Contract 3 (E1, SpawnRequest.heading; ENEMIES-behaviours.md l.117): the way the body rides in from its
+    // edge. A body given one is a stampede body: it faces that way and keeps it (runLane; the Crow Sweep's
+    // flock locks its lane along it, ./crow.ts).
+    if (request.heading) {
+      ai.lane = 1;
+      ai.fx = request.heading.x;
+      ai.fy = request.heading.y;
+    }
+    // Contract 3 (E2, SpawnRequest.parent): the body that summoned it, for whoever reads the field.
+    if (request.parent !== undefined) e.parent = request.parent;
     ctx.emit({ type: 'enemySpawned', id: e.id, body: e.body, form: e.form, pos: { x: e.pos.x, y: e.pos.y } });
     return e;
   },
@@ -1005,7 +1252,9 @@ export const enemies: EnemiesModule = {
     const e = enemyById(state, hit.enemyId);
     if (!e || e.gone || !e.targetable) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
-    let amount = hit.amount;
+    // Contract 3, E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): the share a boss or a lord wrote
+    // on its helper stands before the guard's.
+    let amount = e.takenMult === undefined ? hit.amount : hit.amount * e.takenMult;
     const def = bodyDef(ctx.data, e.body, e.form);
     const ai = aiOf(e);
     // The Captain's guard (ENEMIES-elites.md l.35; ENEMIES-behaviours.md l.163): up while he moves, rallies

@@ -1,89 +1,24 @@
-// The measures of an enemy card by their names (Phase 2, wave 0). A hand of cards asks `num(heading, name)`;
-// the answer is the data's named measure of the view enemyAttacks where the data names it, and a STAND-IN
-// where it does not yet: the card's own words in the data, found by field, unit and place, or by a pattern
-// in the field's text. A stand-in is no guess of a form: each is one line for one measure of one card, with
-// the plan's line beside it. Every stand-in falls when DATA2 names the measure (the list was mailed to the
-// data agent on Dec 3, 2026, 12:39 AM MT; work/reports/enemies_builder.md holds it): the name is asked of
-// the view first, so a name that lands is read with no change here. A measure with no name and no stand-in
-// throws. No number of the game stands in this file: a place is a count of measures in a sentence, a
-// pattern is the plan's own words.
-import { enemyCards, views } from '../../data/index';
-import type { EnemyCard } from '../../data/index';
+// The measures of an enemy card by their names. A hand of cards asks `num(heading, name)`; the answer is the
+// data's named measure: of the view enemyAttacks (the module's own cards and the Captain's) or of the view
+// behaviourAttacks (the hands' cards, DV16). A measure neither view names throws. A card's damage class and
+// its ground marks are the data's too (the views' strikeClass; src/data/attack-cards). No number of the game
+// and no place in a sentence stands in this file.
+import { attackCard, attackCardHas, attackCardLaysMark, enemyCards, views } from '../../data/index';
+import type { AttackMarkTerm, EnemyCard } from '../../data/index';
 import type { DamageClass, State, Ctx } from '../contract/index';
 
-/** A measure found by its place: the nth measure of a unit in a field of the card. */
-interface ByPlace { f: string; u: string; n: number }
-/** A measure found by the plan's words: the first group of a pattern in a field's text (digits or a count word). */
-interface ByWords { f: string; re: string }
-/** A measure another card holds (\"Single Bolt's ... FireBand\"). */
-interface ByCard { of: string; name: string }
-type StandIn = ByPlace | ByWords | ByCard;
-
-const at = (f: string, u: string, n: number): ByPlace => ({ f, u, n });
-const words = (f: string, re: string): ByWords => ({ f, re });
-const like = (of: string, name: string): ByCard => ({ of, name });
-
 /** The count words of the plan's sentences, each at the place of its count. */
-const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
-
-/** The low end of \"A to B L\". */
-const LOW = '([\\d.]+) to [\\d.]+ L';
-
-const SINGLE_BOLT = 'Single Bolt, Skirmisher';
-const FAN_SHOT = 'Fan Shot, elite Skirmisher';
-
-/**
- * The stand-ins, card by card. EB = game-plan/ENEMIES-behaviours.md; the line is the card's field.
- */
-const STAND: Record<string, Record<string, StandIn>> = {
-  // EB l.242 to l.250.
-  [SINGLE_BOLT]: {
-    rangeFrom_L: like(FAN_SHOT, 'rangeFrom_L'), range_L: like(FAN_SHOT, 'range_L'),
-    cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    shotReach_L: at('Strike', 'L', 0), shotTravel_s: at('Strike', 's', 1), shotDiameter_L: at('Strike', 'L', 1),
-    recovery_s: at('Recovery', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
-    capInLessons: words('When', 'At most (\\w+) Skirmisher in early lessons'),
-    cap: words('When', 'lessons, (\\w+) normally'), capLater: words('When', 'and (\\w+) from LA\\d'),
-    capLaterFromLand: words('When', 'and \\w+ from LA(\\d)'),
-  },
-  // EB l.254 to l.261.
-  [FAN_SHOT]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0),
-    cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), raySpread_deg: at('Tell', 'degree', 0),
-    rays: words('Tell', 'for (\\w+) separate Bolt lines'),
-    strike_s: at('Strike', 's', 1), shotReach_L: at('Strike', 'L', 1), shotTravel_s: at('Strike', 's', 0),
-    shotDiameter_L: at('Strike', 'L', 0), recovery_s: at('Recovery', 's', 0),
-  },
-};
-
-/** Add the stand-ins of a behaviour's cards: each behaviour's file names its own beside its rules. */
-export function standIns(table: Record<string, Record<string, StandIn>>): void {
-  for (const [heading, rows] of Object.entries(table)) STAND[heading] = { ...(STAND[heading] ?? {}), ...rows };
-}
-
-/**
- * Every stand-in of the folder, card by card: the name a hand reads, where the plan's card holds it today
- * (the field with its unit and place, the field with the words sought, or the card it is copied from) and
- * the value read; undefined where the card holds none. The list the data is asked to name (DATA2).
- */
-export function standInTable(): { heading: string; name: string; from: string; value: number | undefined }[] {
-  const out: { heading: string; name: string; from: string; value: number | undefined }[] = [];
-  for (const [heading, rows] of Object.entries(STAND)) {
-    for (const [name, via] of Object.entries(rows)) {
-      const from = 'of' in via ? `as ${via.name} of "${via.of}"` : 'u' in via ? `${via.f}, ${via.u} measure ${via.n}` : `${via.f}, the words /${via.re}/`;
-      out.push({ heading, name, from, value: find(heading, name) });
-    }
-  }
-  return out;
-}
-
-export { at, like, words, LOW, COUNT_WORDS };
-export type { StandIn };
+export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
 
 interface Named { numbers: Record<string, number | undefined>; strikeClass?: string | null }
 
+/** The views of cards by their headings, in the order they are asked. */
+const VIEWS: readonly Record<string, Named | undefined>[] = [views.enemyAttacks.cards, views.behaviourAttacks.cards];
+
+/** The card as a view of the data names it; undefined for a card no view holds. */
 function namedOf(heading: string): Named | undefined {
-  return (views.enemyAttacks.cards as unknown as Record<string, Named | undefined>)[heading];
+  for (const cards of VIEWS) if (cards[heading]) return cards[heading];
+  return undefined;
 }
 
 /** The card of a heading, as the data holds it. */
@@ -99,30 +34,19 @@ function fieldOf(heading: string, field: string): EnemyCard['fields'][string] {
   return f;
 }
 
-function standIn(heading: string, name: string, via: StandIn): number | undefined {
-  if ('of' in via) return find(via.of, via.name);
-  if ('u' in via) return fieldOf(heading, via.f).measures.filter((m) => m.unit === via.u)[via.n]?.value;
-  const found = new RegExp(via.re).exec(fieldOf(heading, via.f).raw)?.[1];
-  if (found === undefined) return undefined;
-  const count = COUNT_WORDS.findIndex((w) => w === found.toLowerCase());
-  const value = count >= 0 ? count : Number(found);
-  if (!Number.isFinite(value)) throw new Error(`The words of ${name} on "${heading}" hold no number: "${found}"`);
-  return value;
-}
+/** The set of the data's attack cards that holds the hands' cards. */
+const SET = 'behaviours';
 
 function find(heading: string, name: string): number | undefined {
-  const named = namedOf(heading)?.numbers[name];
-  if (named !== undefined) return named;
-  const via = STAND[heading]?.[name];
-  return via ? standIn(heading, name, via) : undefined;
+  return namedOf(heading)?.numbers[name];
 }
 
-/** True when the card holds the measure, by the data's name or by a stand-in. */
+/** True when the data names the measure for the card. */
 export function has(heading: string, name: string): boolean {
   return find(heading, name) !== undefined;
 }
 
-/** One measure of a card by its name. Throws when neither the data nor a stand-in holds it. */
+/** One measure of a card by its name. Throws when the data names none. */
 export function num(heading: string, name: string): number {
   const v = find(heading, name);
   if (v === undefined) throw new Error(`The card "${heading}" names no ${name}`);
@@ -149,35 +73,48 @@ const CLASS_WORDS: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'
 export const NEUTRAL_CLASS: DamageClass = CLASS_WORDS[0]!;
 
 /**
- * The damage classes a card's Strike names, in the order of its words (a stand-in until the data names each:
- * the Deep Fuse's "Heavy in core or Hit in outer area", ENEMIES-behaviours.md l.292).
+ * The damage classes a card's Strike names, in the order of its words: the data's strikeClasses where its
+ * attack card names several (the Deep Fuse's "Heavy in core or Hit in outer area", ENEMIES-behaviours.md
+ * l.292). STAND-IN, the one left of this file: where the attack card names one class or none, the class
+ * words of the card's Strike in their order (the Toad's pool, l.268: "a falling-shadow Hit glob ... the
+ * fixed 1.00 L diameter pool deals Graze once"; the data names the glob's class alone; asked of the data).
  */
 export function classesOf(heading: string): DamageClass[] {
+  const named = attackCardHas(SET, heading) ? attackCard(SET, heading).strikeClasses : undefined;
+  if (named) return named.flatMap((w) => CLASS_WORDS.filter((c) => c === w));
   const raw = fieldOf(heading, 'Strike').raw;
   return CLASS_WORDS.map((c) => ({ c, at: raw.search(new RegExp(`\\b${c}\\b`)) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.c);
 }
 
 /**
- * The damage class of a card's strike: the data's strikeClass where the view names the card; else (a
- * stand-in, as the measures) the first class word of the card's Strike.
+ * The damage class of a card's strike: the data's strikeClass, of a view or of the attack cards. Throws for
+ * a card the data gives no class (a card of no strike of its own).
  */
 export function classOf(heading: string): DamageClass {
-  const named = namedOf(heading)?.strikeClass;
-  const word = CLASS_WORDS.find((c) => c === named) ?? classesOf(heading)[0];
-  if (!word) throw new Error(`The card "${heading}" names no damage class`);
+  const word = classOrNone(heading);
+  if (word === 'none') throw new Error(`The data names no damage class for the card "${heading}"`);
   return word;
 }
 
+/** The damage class of a card's strike, or 'none' for a card the data gives no class (a rally, a summons). */
+export function classOrNone(heading: string): DamageClass | 'none' {
+  const named = namedOf(heading)?.strikeClass ?? (attackCardHas(SET, heading) ? attackCard(SET, heading).strikeClass : null);
+  return CLASS_WORDS.find((c) => c === named) ?? 'none';
+}
+
 /**
- * True when the card lays a ground mark in its tell. A stand-in until the data names `mark` and `eliteMark`
- * (ENEMIES-behaviours.md l.81, l.243, l.318, l.493: "No ground mark for a regular (LR467 (1))", with the mark
- * of the line after it "when an elite, a giant, a boss or a lord uses this move"): a card whose Tell opens
- * with "No ground mark" or "No danger mark" lays none for a regular; any other body's and any other card's
- * tell is marked.
+ * The danger marks a card lays on the ground, by the plan's terms: the data's attack cards (DV15). For a
+ * regular on a card whose plan line says "No ground mark for a regular" (ENEMIES-behaviours.md l.81, l.243,
+ * l.318, l.493) they are what a regular still lays (the Toad's Landing ring); for an elite, a giant, a boss or
+ * a lord on such a card, the mark of the stronger forms beside them.
  */
-export function marked(heading: string, regular: boolean): boolean {
-  const tell = cardOf(heading).fields['Tell']?.raw ?? '';
-  const none = /^No (ground|danger) mark/.test(tell);
-  if (!none) return true;
-  return !regular && Object.keys(cardOf(heading).fields).some((f) => f.startsWith('Mark when an elite'));
+export function marksOf(heading: string, regular: boolean): AttackMarkTerm[] {
+  const g = attackCard(SET, heading).groundMark;
+  const marks = g.regularNone && !regular ? [...(g.eliteMarks ?? []), ...g.marks] : g.marks;
+  return marks.map((m) => m.term);
+}
+
+/** True when the card lays a danger mark on the ground in its tell; with a term, a mark of that term. */
+export function marked(heading: string, regular: boolean, term?: AttackMarkTerm): boolean {
+  return term === undefined ? attackCardLaysMark(SET, heading, regular) : marksOf(heading, regular).includes(term);
 }

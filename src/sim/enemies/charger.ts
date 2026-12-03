@@ -5,30 +5,12 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { LOW, at, classOf, num, standIns, tierNum, words } from './reads';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
 const RAM = 'Ram, Telegraphed Charger';
 const TURNBACK = 'Turnback Ram, elite Telegraphed Charger';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.205 to l.212.
-  [RAM]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0),
-    strike_s: at('Strike', 's', 0), laneLength_L: at('Strike', 'L', 0), laneWidth_L: at('Strike', 'L', 1), frontDepth_L: at('Strike', 'L', 2),
-    recovery_s: at('Recovery', 's', 0), tougher_laneLength_L: at('Changes', 'L', 0), tougher_strike_s: at('Changes', 's', 0),
-    cap: words('When', '(\\w+) active through'), capLater: words('When', ', (\\w+) thereafter'), capThroughLand: words('When', 'active through LA(\\d)'),
-  },
-  // EB l.216 to l.223.
-  [TURNBACK]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0),
-    tell_s: at('Tell', 's', 0), returnTell_s: at('Tell', 's', 1),
-    laneLength_L: at('Strike', 'L', 0), strike_s: at('Strike', 's', 0), returnLength_L: at('Strike', 'L', 1), returnStrike_s: at('Strike', 's', 1),
-    laneWidth_L: at('Strike', 'L', 2), frontDepth_L: at('Strike', 'L', 3), recovery_s: at('Recovery', 's', 0),
-  },
-});
 
 /** The word the hazard of a charge carries in Hazard.own.hand. */
 const LANE = 'charger.lane';
@@ -142,6 +124,9 @@ function endStrike(state: State, ctx: Ctx, e: Enemy, heading: string): void {
 }
 
 export const charger: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -199,9 +184,14 @@ export const charger: Hand = {
     const lane = legOf(state, ctx, e, 0);
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return 'free';
     startTell(state, ctx, e, host, heading, 0, dir);
     return 'busy';
   },
+
+  // "One reserved place for both" legs of the Twin Line (l.216): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).leg === 0,
 
   hold(): void {
     // One hazard, the module's to shift (ai.hz); the hand keeps no clock of its own.

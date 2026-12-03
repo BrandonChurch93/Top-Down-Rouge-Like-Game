@@ -1,44 +1,19 @@
 // The Burrower (game-plan/ENEMIES-behaviours.md l.460 to l.484): a body that digs, travels under the soil
 // to where the rider stood and breaks out along a warned strip. Its cards: Erupt (the regular) and Double
 // Break (the elite, a second strip turned crosswise).
-// NOT BUILT: `burrower_soil_travel_s` (l.462, "at most 1.20 s": the data holds no such setting and no card
-// names it; the travel ends at the sampled point, at a solid, or at the measure once the data names it);
-// "If terrain blocks the strip, clip it before the tell" (l.467); the dirt ripple of the trace (a picture);
+// NOT BUILT: "If terrain blocks the strip, clip it before the tell" (l.467); the dirt ripple of the trace (a picture);
 // "recheck visibility and route" of the second site (l.477: the way out rule, l.39, is not built).
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
 import { cos, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, keysOf, lock, over, shapeTouches, spendOwn, tierOf } from './hand';
-import { at, classOf, has, like, LOW, num, standIns, tierNum, words } from './reads';
+import { bagOf, bearing, dist, enter, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
+import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
 const ERUPT = 'Erupt, Burrower';
 const DOUBLE = 'Double Break, elite Burrower';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md). The role's own measures (l.462: the dig's
-// trigger band, its time and its cooldown) stand on no line of Erupt; they are read off Double Break's When
-// (l.477), which repeats them.
-standIns({
-  // EB l.466 to l.473.
-  [ERUPT]: {
-    digFrom_L: like(DOUBLE, 'digFrom_L'), digTo_L: like(DOUBLE, 'digTo_L'), dig_s: like(DOUBLE, 'dig_s'), digCooldown_s: like(DOUBLE, 'digCooldown_s'),
-    range_L: at('When', 'L', 0), seamBack_L: at('When', 'L', 1), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
-    stripLength_L: at('Strike', 'L', 0), stripWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
-    tougher_stripLength_L: at('Changes', 'L', 0), tougher_stripWidth_L: at('Changes', 'L', 1), tougher_digCooldown_s: at('Changes', 's', 0),
-    cap: words('When', '(\\w+) active Erupt'), capLater: words('When', ', (\\w+) later'), capThroughLand: words('When', 'through LA(\\d)'),
-    windupKeys: words('Frames to draw', '^(\\d)'),
-  },
-  // EB l.477 to l.484.
-  [DOUBLE]: {
-    digFrom_L: words('When', LOW), digTo_L: at('When', 'L', 0), range_L: at('When', 'L', 1), dig_s: at('When', 's', 0), seamBack_L: like(ERUPT, 'seamBack_L'),
-    secondSite_L: at('When', 'L', 2), secondTravel_s: at('When', 's', 1), digCooldown_s: at('When', 's', 2),
-    tell_s: at('Tell', 's', 0), secondTell_s: at('Tell', 's', 1), turn_deg: at('Tell', 'degree', 0), strike_s: at('Strike', 's', 0),
-    stripLength_L: at('Strike', 'L', 0), stripWidth_L: at('Strike', 'L', 1), secondStripLength_L: at('Strike', 'L', 2), secondStripWidth_L: at('Strike', 'L', 3),
-    recovery_s: at('Recovery', 's', 0), windupKeys: words('Frames to draw', '^(\\d)'),
-  },
-});
 
 /** The word a Fissure strip of this hand carries in Hazard.own.hand. */
 const STRIP = 'burrower.strip';
@@ -144,7 +119,7 @@ function rest(state: State, ctx: Ctx, e: Enemy): void {
 }
 
 /** Start a dig toward a point (l.462: "Sample the rider's position when dig starts"); the body stays targetable in it. */
-function startDig(state: State, ctx: Ctx, e: Enemy, to: Vec, travelS: number | null): void {
+function startDig(state: State, ctx: Ctx, e: Enemy, to: Vec, travelS: number): void {
   const k = keysOf(e);
   const play = playOf(e);
   const dir = bearing(e.pos, to, { x: k.fx, y: k.fy });
@@ -154,8 +129,8 @@ function startDig(state: State, ctx: Ctx, e: Enemy, to: Vec, travelS: number | n
   play.ty = to.y;
   play.bx = dir.x;
   play.by = dir.y;
-  // The travel's end is counted from the dig's: -1 for a travel the data gives no time.
-  play.seenAt = travelS === null ? -1 : play.until + ctx.ticks(travelS);
+  // The travel's end is counted from the dig's.
+  play.seenAt = play.until + ctx.ticks(travelS);
   k.fx = dir.x;
   k.fy = dir.y;
 }
@@ -239,6 +214,9 @@ export function secondSite(state: State, ctx: Ctx, e: Enemy): Vec | null {
 }
 
 export const burrower: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -312,9 +290,19 @@ export const burrower: Hand = {
       return 'free';
     }
     if (tick < (k.cds[0] ?? 0) || !inDigBand(state, e) || !host.mayStart(e)) return 'free';
-    startDig(state, ctx, e, state.rider.pos, has(ERUPT, 'soilTravel_s') ? num(ERUPT, 'soilTravel_s') : null);
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    // PICK (ENEMIES-behaviours.md l.38, "from first tell", and l.477, "Reserve one place across both", do not
+    // say whether the dig before the emergence ring is of the place): the place is taken as the dig begins,
+    // so that a body under the soil never waits there for one. To undo: ask it where the ring is laid.
+    if (!takePlace(host, e)) return 'free';
+    // "`burrower_soil_travel_s` is at most 1.20 s at Run underground toward that point" (l.462).
+    startDig(state, ctx, e, state.rider.pos, ctx.data.number('burrower_soil_travel_s'));
     return 'busy';
   },
+
+  // The dig and the way under the soil are of the card, and "Reserve one place across both" breaks of the
+  // Double Break (l.477): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => playOf(e).ph !== UP || (tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).nth === 0),
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {
     // The stage's end and the strip are the module's to shift (ai.until, ai.hz); the dig's end, the travel's

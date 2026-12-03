@@ -2,8 +2,8 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import type { Ctx, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
-import type { CardKeys, CardStage } from './frame';
+import type { Ctx, DamageClass, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
+import type { CardKeys, CardStage, Host } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
 
@@ -12,6 +12,25 @@ export type Keys = CardKeys & { cds: number[]; side: number };
 
 export function keysOf(e: Enemy): Keys {
   return e.ai as unknown as Keys;
+}
+
+/** The damage classes by their words (the contract's DamageClass). */
+const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+
+/**
+ * The class a body's strike takes (BALANCE.md l.194, a rally: "their next Graze strike becomes Hit 10;
+ * contact and other strikes never change"): the card's own, or `rally_strike_class` for the one next Graze
+ * strike of a body a live rally links, which spends the rally's raise. The module's own cards and the
+ * hands' ask it where the strike's hazard is laid, so the rule stands here once.
+ */
+export function strikeClass(state: State, ctx: Ctx, e: Enemy, cls: DamageClass): DamageClass {
+  const ai = e.ai as unknown as { rallyUntil: number; rallyHit: number };
+  if (cls !== 'Graze' || !(state.clock.tick < ai.rallyUntil) || ai.rallyHit !== 1) return cls;
+  const word = ctx.data.word('rally_strike_class');
+  const raised = DAMAGE_CLASSES.find((c) => c === word);
+  if (!raised) throw new Error(`rally_strike_class is no damage class: "${word}"`);
+  ai.rallyHit = 0;
+  return raised;
 }
 
 /** A hand's own bag under a key of the body's bag, made on the first ask. */
@@ -68,6 +87,14 @@ export function faceRider(state: State, e: Enemy): void {
   const to = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
   k.fx = to.x;
   k.fy = to.y;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place; ENEMIES-behaviours.md l.38): the
+ * last question a hand asks. A host that holds no count (a bed of one hand) gives every body a place.
+ */
+export function takePlace(host: Host, e: Enemy): boolean {
+  return host.place ? host.place(e) : true;
 }
 
 /** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */

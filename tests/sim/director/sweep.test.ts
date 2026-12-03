@@ -7,6 +7,7 @@ import { SWEEP_CARD, SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, pl
 import type { SweepBook } from '../../../src/sim/director/sweep';
 import { bodyRadius } from '../../../src/sim/director/plan-of-level';
 import { crowSweep } from '../../../src/sim/enemies/crow';
+import { keysOf } from '../../../src/sim/enemies/hand';
 import { num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from '../enemies/handbed';
 import { makeBed, mine } from './driver';
@@ -156,8 +157,9 @@ describe('a flock the director formed, flown by the enemies', () => {
       const plan = pickSweep(state.view, state.rider.pos, edge, size, r, data.number('spawn_ring_margin_L'), width, [])!;
       const flock: Enemy[] = plan.places.map((pos) => {
         const e = bed.put(level.landCode, body.name, 'event', pos);
-        // The director's stand-in for a heading: the body's velocity on the tick it spawns.
-        e.vel = { x: plan.dir.x, y: plan.dir.y };
+        // The heading of its spawn request (contract 3, E1), which the module writes into the body's facing.
+        keysOf(e).fx = plan.dir.x;
+        keysOf(e).fy = plan.dir.y;
         return e;
       });
       expect(flock.every((e) => e.role === SWEEP_ROLE && e.radius === r)).toBe(true);
