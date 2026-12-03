@@ -91,9 +91,12 @@
     "stringsInOtherFiles": 7,
     "stringsInTextFile": 792,
     "textsWithAnOutsideAddressDropped": 741,
-    "uiFiles": 6
+    "uiFiles": 6,
+    "views": {
+      "views": 7
+    }
   },
-  "dataSetHash": "95e1d91ac59acb481e8759cd357184999335d63f32e0de4b4ca470e139a8f576",
+  "dataSetHash": "75e77606f179e69562d4fd7e53a9eaa80f22120e3579d92f23f1dabbad32249d",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
@@ -142,6 +145,7 @@
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
     "provenance/ui.json": "c7d05e91e28e985007bc928faab8ddce28bfcec2cf9e8db27f729fb97c35cc02",
+    "provenance/views.json": "823a67161184be780dcdcc96bdb6d8611bf9394c753a1382aec4e4bfd38621a0",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
     "settings.json": "2e5ee89ff45d07cb5dd8e9ef2a769e79319ebb048aeb318b80b5ef3c0e21c0a7",
@@ -153,16 +157,17 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
+    "views.json": "05e5187f280d555d068ec6ce7bfd3bc8a3aebd1158ad7f7113ddc873ca3d5ba6",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
-  "indexTsSha256": "b25cac705bc0d8682e490f7fdda3f64a2c837649c88da3c88cc60fc901dcbcc3",
+  "indexTsSha256": "5dd1f94fb4a6ead300547782ada7029629f89f8635d61be5a15740dbfd4a969c",
   "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
   "notRead": [],
   "planCommit": "540d55cd",
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "9bc37c44ccee3389564584b1734d73eb74f4c679a6440eea387bcc529d45c87c",
+  "provenanceHash": "4cd523323b9689c0881c105f357b42ff24a1afba70779e052419102a228e61fe",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

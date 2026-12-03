@@ -11,6 +11,7 @@ import catalogueJson from './catalogue.json';
 import weaponsJson from './weapons.json';
 import bossCardsJson from './boss-cards.json';
 import enemyCardsJson from './enemy-cards.json';
+import viewsJson from './views.json';
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =
@@ -1162,11 +1163,18 @@ export function settingNumbers(name: SettingName): number[] {
   return s.value as number[];
 }
 
-/** A setting that is yes or no. */
+/** The two words of a switch of the plan (a setting of the unit "flag"), as the plan writes them. */
+const FLAG_WORDS: Record<string, boolean> = {"on":true,"off":false};
+
+/** A setting that is yes or no, or a switch of the unit "flag" that the plan writes as a word. Throws on a third word. */
 export function settingFlag(name: SettingName): boolean {
   const s = settings[name];
-  if (!s || s.kind !== 'boolean' || typeof s.value !== 'boolean') fail(name, 'yes or no');
-  return s.value as boolean;
+  if (s && s.kind === 'boolean' && typeof s.value === 'boolean') return s.value;
+  if (s && s.kind === 'word' && s.unit === 'flag' && typeof s.value === 'string') {
+    const flag = FLAG_WORDS[s.value];
+    if (typeof flag === 'boolean') return flag;
+  }
+  return fail(name, 'yes or no');
 }
 
 /** A setting that is one word (an enum value). */
@@ -3488,6 +3496,53 @@ export interface FusionData { armoury: Record<string, string>; parents: string[]
 /** The 18 weapons and the fusions, each with its own section of the weapons file. */
 export const weapons = (weaponsJson as unknown as { weapons: Record<string, WeaponData> }).weapons;
 export const fusions = (weaponsJson as unknown as { fusions: Record<string, FusionData> }).fusions;
+
+// The views: values the settings hold only as text, or that stand in the plan's prose, each in a typed shape.
+// The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
+export interface TimesByLevels { label: string; levels: number[]; times_s: number[]; marked: Record<string, number> }
+export interface TimesByLength { label: string; levelLength_s: number; times_s: number[] }
+export type CardWeightWord =
+  | "new weapon"
+  | "other relic"
+  | "owned weapon rank"
+  | "recipe relic";
+export interface Views {
+  bossTimes: { setting: SettingName; rows: TimesByLevels[] };
+  eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
+  quarterBonusMarks: { setting: SettingName; rows: TimesByLength[] };
+  goldRunnerTimes: { setting: SettingName; rows: TimesByLength[] };
+  cardWeights: { setting: SettingName; order: CardWeightWord[]; weights: Record<CardWeightWord, number>; inBrackets: Partial<Record<CardWeightWord, { words: string; weight: number }>> };
+  gamblersBonesChestShift: { setting: SettingName; perRank: { points: number; fromItems: number; toItems: number }[]; example: { rank: number; odds: number[] } };
+  frameStallPause: { value_s: number; raw: string; readFromProse: boolean };
+}
+export const views = viewsJson as unknown as Views;
+
+function rowOfLevel(view: 'bossTimes' | 'eliteTimes', level: number): TimesByLevels {
+  const row = views[view].rows.find((r) => r.levels.includes(level));
+  if (!row) throw new Error('the setting ' + views[view].setting + ' holds no times for level ' + level);
+  return row;
+}
+function rowOfLength(view: 'quarterBonusMarks' | 'goldRunnerTimes', levelLengthS: number): TimesByLength {
+  const row = views[view].rows.find((r) => r.levelLength_s === levelLengthS);
+  if (!row) throw new Error('the setting ' + views[view].setting + ' holds no times for a level of ' + levelLengthS + ' s');
+  return row;
+}
+/** boss_times_s: when the bosses of a level come, in whole seconds, by the level's number (1 to 10). */
+export function bossTimesS(level: number): number[] { return [...rowOfLevel('bossTimes', level).times_s]; }
+/** boss_times_s: the times of that level the plan marks with a word (the lord's), by that word. */
+export function bossTimeMarks(level: number): Record<string, number> { return { ...rowOfLevel('bossTimes', level).marked }; }
+/** elite_times_s: when the elites of a level come, in whole seconds, by the level's number (1 to 10). */
+export function eliteTimesS(level: number): number[] { return [...rowOfLevel('eliteTimes', level).times_s]; }
+/** quarter_bonus_marks: the three marks on the wave clock of a level of that length, in whole seconds. */
+export function quarterBonusMarksS(levelLengthS: number): number[] { return [...rowOfLength('quarterBonusMarks', levelLengthS).times_s]; }
+/** ev_gold_runner_times_s: when the gold runners of a level of that length come, in whole seconds. */
+export function goldRunnerTimesS(levelLengthS: number): number[] { return [...rowOfLength('goldRunnerTimes', levelLengthS).times_s]; }
+/** card_weights: the weight of each kind of card by the plan's own words; a weight in brackets stands with its words. */
+export const cardWeights = views.cardWeights;
+/** gamblers_bones_chest_shift: the points moved per rank, and the odds the plan names for one rank. */
+export const gamblersBonesChestShift = views.gamblersBonesChestShift;
+/** The frame stall after which the page pauses, in seconds. Read from the plan's prose: no setting holds it. */
+export function frameStallPauseS(): number { return views.frameStallPause.value_s; }
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

@@ -13,6 +13,7 @@ import { readFirstRun } from './firstrun.mjs';
 import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
+import { readViews } from './views.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -136,6 +137,10 @@ export function buildData(root, opt = {}) {
     firstRun.counts.enemyCards = joined;
   }
 
+  // The views: values the settings hold only as text, or that stand in the prose, each read into a typed shape.
+  const viewsWhere = 'pipeline/views.where.tsv';
+  const views = readViews(firstRun.byPath, planDir, settings, settingsProv, { path: viewsWhere, text: fs.readFileSync(path.join(root, viewsWhere), 'utf8') });
+
   // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
   const ui = {};
   const uiFiles = [
@@ -203,6 +208,8 @@ export function buildData(root, opt = {}) {
   put('provenance/weapons.json', catalogue.weapons.provenance);
   put('enemy-cards.json', enemyCards.values);
   put('provenance/enemy-cards.json', enemyCards.provenance);
+  put('views.json', views.values);
+  put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
   put('provenance/levels.json', levels.provenance);
   put('boss-cards.json', levels.cards.values);
@@ -245,6 +252,7 @@ export function buildData(root, opt = {}) {
     catalogue: catalogue.counts,
     enemyCards: enemyCards.counts,
     uiFiles: Object.keys(ui).length,
+    views: views.counts,
     textsWithAnOutsideAddressDropped: Object.values(addresses).reduce((n, l) => n + l.length, 0),
   };
 
@@ -266,7 +274,7 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  files['index.ts'] = makeIndexTs({ settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  files['index.ts'] = makeIndexTs({ views: views.values, settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
   manifest.indexTsSha256 = sha256(files['index.ts']);
   files['MANIFEST.json'] = stableJson(manifest);
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };
