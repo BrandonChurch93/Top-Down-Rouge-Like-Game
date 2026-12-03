@@ -6,10 +6,10 @@
 // by its name where the data names it and by its place in the card's field where it does not (numbers.ts,
 // THE SEAM OF THE DATA).
 import { atan2, hypot, sin } from '../../../core/math';
-import { firstHit, solidsOf } from '../../contract/index';
+import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, endHazards, followedBy, hold, laid, lay, spend } from './frame';
+import { answerable, blocks, followedBy, hold, laid, lay, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
@@ -19,6 +19,8 @@ export const PHARAOH_LAND = 4;
 
 /** The width of the arithmetic: a line that only touches the wall crosses nothing. No measure of the game. */
 const EDGE = 1e-9;
+/** The tries of D7's search for its point, and the steps of each to a corner. A fineness of the search, no measure of the game. */
+const POINT_TRIES = 8;
 
 function base(code: string, heading: string): Pick<LordCard, 'code' | 'name' | 'cls' | 'tellS' | 'recoveryS' | 'openS' | 'call'> {
   return { code, name: nameOf(heading), cls: classOf(heading), ...timesOf(heading), call: false };
@@ -386,34 +388,86 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
       }
     }
   };
+  /**
+   * "Through a legal interior point".
+   * PICK (the card names no point, and l.30 names what is legal: "A place counts when a clear disk 1.16 L across
+   * fits there"): the place nearest the locked rider where that disk fits, way_out_clear_L / 2 from the ring's
+   * wall, from every solid prop and from his own body (the solids of the way-out check). In the open it is the
+   * rider's own place, so that he stands in the shared intersection; by the wall or a solid it is drawn off it
+   * by the part of the disk's half his own circle does not cover. Null where no such place is found near him:
+   * the card has no legal layout there.
+   * By the wall the line of a pair that would lie beyond it is not laid ("Clip lines at the rim"), and the
+   * wall stands where it would: the corridor's half and the disk's half make way_out_solid_L between the
+   * other line and the wall, the least l.30 allows "between a damage shape and a solid".
+   */
+  const pointOf = (c: CardCtx): Vec | null => {
+    const ring = c.fight.ring!;
+    const half = c.kit.wayOutClearL / 2;
+    const solids = blocks(c);
+    // What bounds the disk: the wall, then each solid. Of each, how much room a place has over the disk's
+    // half (under zero: too near by so much) and the unit vector that leads off it.
+    const bounds: ((p: Vec) => { room: number; x: number; y: number })[] = [
+      (p) => {
+        const out = dist(p, ring);
+        return out > 0 ? { room: ring.r - half - out, x: (ring.x - p.x) / out, y: (ring.y - p.y) / out } : { room: ring.r - half, x: 0, y: 0 };
+      },
+      ...solids.map((s) => (p: Vec) => ({ room: solidGap(s.shape, p.x, p.y) - half, ...solidNormal(s.shape, p.x, p.y) })),
+    ];
+    const tight = (p: Vec, but = -1): number => bounds.findIndex((b, i) => i !== but && b(p).room < 0 - EDGE);
+    const off = (p: Vec, i: number): Vec => {
+      const b = bounds[i]!(p);
+      return { x: p.x - b.x * b.room, y: p.y - b.y * b.room };
+    };
+    const rider = c.state.rider.pos;
+    // A place further from him than the disk is wide is no place near him (a corner far round a solid).
+    const near = (q: Vec): Vec | null => (dist(q, rider) <= c.kit.wayOutClearL ? q : null);
+    let p: Vec = { x: rider.x, y: rider.y };
+    for (let n = 0; n < POINT_TRIES; n++) {
+      const first = tight(p);
+      if (first < 0) return near(p);
+      // Straight off the one thing it is too near, the shortest way.
+      p = off(p, first);
+      const second = tight(p, first);
+      if (second < 0) continue;
+      // Too near two things at once: the corner where the disk touches both, found by steps that close both
+      // rooms together (each room is flat to the first order along its own vector).
+      for (let k = 0; k < POINT_TRIES; k++) {
+        const a = bounds[first]!(p);
+        const b = bounds[second]!(p);
+        const cross = a.x * b.y - a.y * b.x;
+        // The two lead the same way or opposite ways: no corner between them.
+        if (Math.abs(cross) < EDGE) return null;
+        p = { x: p.x - (a.room * b.y - b.room * a.y) / cross, y: p.y - (b.room * a.x - a.room * b.x) / cross };
+      }
+    }
+    return tight(p) < 0 ? near(p) : null;
+  };
   return {
     ...base(code, heading),
     ready: () => true,
+    // "choose only a layout with a reachable shared intersection": where no legal point is, the plain fallback.
+    fits: (c) => pointOf(c) !== null,
     tell(c, strikeAt) {
       const of = c.ctx.ticks(strikeS);
-      const ring = c.fight.ring!;
-      // PICK ("Through a legal interior point" names no point): the locked rider's own place, so that he
-      // stands in the shared intersection ("choose only a layout with a reachable shared intersection"),
-      // drawn in from the wall until the clear disk of l.30 fits at it.
-      const rider = c.state.rider.pos;
-      const room = ring.r - c.kit.wayOutClearL / 2;
-      const out = dist(rider, ring);
-      const at = out > room ? { x: ring.x + ((rider.x - ring.x) / out) * room, y: ring.y + ((rider.y - ring.y) / out) * room } : { x: rider.x, y: rider.y };
+      const at = pointOf(c)!;
       c.own.mem['x'] = at.x;
       c.own.mem['y'] = at.y;
-      // "Rotate the entire set together; choose only a layout with a reachable shared intersection or a
-      // validated route during the harmless pivot."
-      // PICK (the card names no first heading of the set and no step of its rotation): the first corridor
-      // along his locked aim, as D1's two lines; then the set turned by half the angle between its corridors,
-      // the farthest a set of two square corridors can differ from itself (l.30 "nearest legal rotation").
-      for (const dir of [c.own.aim, c.own.aim + turn / 2, c.own.aim]) {
-        endHazards(c);
-        c.own.mem['dir'] = dir;
-        set(c, this, at, dir, strikeAt, of);
-        if (answerable(c, this)) break;
-      }
+      // "Rotate the entire set together": both corridors turn as one about the point.
+      // PICK (the card names no heading of the set): the first corridor along his locked aim, as D1's two
+      // lines. No second heading is tried: the set turns about the point, so no turn of it moves the shared
+      // intersection, and whether that is reachable is all the card asks of a layout (see `places`).
+      set(c, this, at, c.own.aim, strikeAt, of);
       return of;
     },
+    // "choose only a layout with a reachable shared intersection or a validated route during the harmless
+    // pivot": the way out of this card is its intersection and nothing else, so the check is told where it is
+    // and counts no other place. The corridor is exactly boss_safe_gap_L wide "with no margin": the clear disk
+    // of l.30 fits at the point alone.
+    // NOT BUILT (the same line's "or a validated route during the harmless pivot"): a rider who waits in the
+    // first corridor and crosses in the pause. With the point at the rider's nearest legal place the
+    // intersection is the nearer of the two wherever it can be reached at all.
+    places: (c) => (c.own.mem['x'] === undefined ? [] : [{ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }]),
+    refuge: (c, p) => c.own.mem['x'] !== undefined && dist(p, { x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }) <= EDGE,
     strike(c, t) {
       // "S1, 0.00 to 0.45 s: ... both first lines ignite together. S2 at 0.45 s: ... first beams extinguish.
       // S3, 0.45 to 1.10 s: ... no damage. S4 at 1.10 s: ... ignite the second pair; ... beams cut out at
