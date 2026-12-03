@@ -2,6 +2,69 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 2:46 PM MT: the menus' release, proved on a scratch of trial t33d (the lead's order of 1:58 PM MT)
+
+The scratch (a worktree in /tmp, never pushed, removed after): origin trial/t33d 50d5c2e4 (main 3717e06c and
+the trial's merges; it holds WORLD 10 rev 2 d867e296, which packs KIT 7) + PACKS + origin agent/screens
+bbef0f35 (it holds the third screens agent's 5c4fa4ad on agent/screens-3, `Kit.hold`, and the screens agent's
+two calls, `world.holds(kit, 'run' | 'menus')` in src/app/game.ts). One conflict, pipeline/PICTURE-MEMORY.tsv,
+made again by its script.
+
+FIRST RUN, with PACKS 2c96f700, 2:01 to 2:05 PM MT: 38 PASS, 4 FAIL. Released: PASS in the four windows (0
+textures of the menus' own sizes held in the run). Red: "loaded again when the menus stand again", 0 held in
+the four windows. READ in src/ui/paint.ts: `Kit.hold('menus')` loads the pictures again in its own time (a
+promise; "a part asked meanwhile is its stand-in") and the page gives no word of the loading's end; my check
+showed the screens at once after the run. The fault was my check's.
+MENDED (c372a968, on my merge c0a08d51 of main 3717e06c): the showing after the run is each screen's first
+moment, made again after a rest (250 ms, at most 40 times: the check's own patience, no number of the game)
+until it holds as many textures of the menus' own sizes as the same showing held before the run; the line
+asks that count, not "more than none".
+
+MEASURED on the scratch 6dbac87c (t33d 50d5c2e4 + PACKS c372a968 + screens bbef0f35), headless Chromium,
+software WebGL 2, runs niced:
+- the ledger: 174 pictures; base 101.5 MB, menus 54 pictures 27.1 MB, LA1 71.2 MB; peak 172.7 MB of the
+  danger line; `--check` PASS.
+- `node tests/doorways/picture-memory-check.mjs`, 2:07 to 2:11 PM MT: exit 0, 42 PASS, 0 FAIL, no NOTE.
+  window         held while the menus stand     released in the run   page's peak   loaded again
+  wide           45 textures (265 moments)      PASS, 0 held          203.6 MB      PASS, 42 of 42, 2nd showing
+  iPad           40 textures (45 moments)       PASS, 0 held          209.1 MB      PASS, 40 of 40, 2nd showing
+  upright phone  30 textures (44 moments)       PASS, 0 held          184.3 MB      PASS, 30 of 30, 2nd showing
+  sideways phone 35 textures (44 moments)       PASS, 0 held          205.6 MB      PASS, 35 of 35, 2nd showing
+  The land's lines as before (LA1's 2 sheets, 71.2 MB, loaded, released to the byte, loaded again). The page's
+  peak is the count of every texture (the words' and the run's own too), so it stands above the ledger's
+  172.7 MB, which counts picture files only; it is under the danger line in the four windows.
+- `npm run seams`, 2:13 to 2:19 PM MT: PASS, 6 of 6 commands, 0 failed, 0 not built, 354.8 s. My check alone
+  took 310.1 s of it (18 s before: the second page shows 265 moments in the wide window and each screen's
+  first moment three times in every window).
+- tsc exit 0; `npm run build` exit 0, 3,338 files, 93,646,181 bytes.
+- whole `npm test` (niced, 2:19 to 2:38 PM MT, 1,169 s): 666 files, 665 passed, 1 failed; 10,202 tests passed,
+  1 failed, 1 expected fail, 46 skipped, 14 todo (10,264). THE ONE RED, by file and name:
+  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest
+  opening, Victory, Defeat and Pause > holds what lies in public/assets/ui/, where it lies there, to the
+  sources as they are now.
+  WHOSE, MEASURED 2:42 to 2:43 PM MT (that one file on each sha of the scratch chain, a second worktree in
+  /tmp, removed after): t33d 50d5c2e4 alone 20 of 20 green; + PACKS (eedb013c) 20 of 20 green; + agent/screens
+  bbef0f35 (952b4e00) 1 red, the same; + PACKS c372a968 (6dbac87c) 1 red, the same. It is not of PACKS: the
+  screens' newer layouts ask the part icon.skip from one screen more (`evolution`), and the packed register
+  in public/assets/ui/ was made before them.
+  CURE, MEASURED 2:43 PM MT on the scratch, not committed anywhere (the kit's painter's files): `npm run kit`
+  ("182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22520586 bytes") moves 2 files:
+  public/assets/ui/kit/register.json +1 line (`"evolution"` in one `asked_by`) and public/assets/ui/pack.json
+  2 lines (the register's bytes and sha256); every row of `sheets[]` keeps its file and its hold word (compared
+  row by row); after it tests/world/kit and tests/doorways/picture-memory.test.ts: 8 files, 66 passed, 0 failed
+  (the ledger is still current). NOT rerun after that repack: the browser check and the whole run (no picture
+  and no hold word moved).
+- on my own head c372a968 (main 3717e06c merged; no pack names a hold there), 2:39 to 2:41 PM MT: quick list
+  16 files, 97 passed, 0 failed (tests/engine-math.test.ts and tests/no-clock.test.ts in it); `npm run packs`
+  PASS, 56 tests in 9 files; `npm run seams` PASS, 6 of 6, 61.1 s (the check: 25 PASS and the NOTE line).
+  After the words of seam 8 were made current (src/app/doorways/seams.json, this rev; no code): tests/doorways
+  with the two named files 6 files, 35 passed; tsc exit 0; `npm run seams` PASS, 6 of 6, 72.4 s.
+NOT MEASURED: agent/screens moved on to 87234d42 after bbef0f35; nothing of it was run here.
+SEEN, not mine to settle: after a ride the menus' pictures are stand-ins until the kit has loaded them again
+(here the second showing, one rest of 250 ms after the first, held them all; UNKNOWN on a device). The screens
+agent's word (1:24 PM MT): no land is loaded under Mount won nor under any menu (game.ts ends the world at
+every drawn frame with no ride in hand); under Pause and its Settings the ride stands and the land stays.
+
 ## Dec 3, 2026, 1:18 PM MT: tests of the wired door (the real pack pages behind the real core)
 
 G's wiring is on main (src/app/game.ts hands `createDoorways().packPages` to `createCore`; the core tells the
