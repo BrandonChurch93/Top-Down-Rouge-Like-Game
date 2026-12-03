@@ -108,7 +108,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1191,
+    "settings": 1224,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 128,
@@ -116,11 +116,11 @@
       "game-plan/BALANCE.md": 240,
       "game-plan/ENEMIES-animation.md": 5,
       "game-plan/ENEMIES-behaviours.md": 10,
-      "game-plan/ENEMIES-bosses.md": 81,
+      "game-plan/ENEMIES-bosses.md": 82,
       "game-plan/ENEMIES-elites.md": 1,
-      "game-plan/ENEMIES-lords.md": 12,
+      "game-plan/ENEMIES-lords.md": 13,
       "game-plan/GAME-PLAN-exact-rules.md": 1,
-      "game-plan/GAME-PLAN-settings.md": 20,
+      "game-plan/GAME-PLAN-settings.md": 22,
       "game-plan/LEAD-RULINGS.md": 15,
       "game-plan/SCREENS-run.md": 6,
       "game-plan/SOUND.md": 2,
@@ -128,17 +128,17 @@
       "game-plan/boss-cards/LA1-borderland-keep.md": 15,
       "game-plan/boss-cards/LA2-blackwood-weald.md": 26,
       "game-plan/boss-cards/LA3-blighted-mire.md": 33,
-      "game-plan/boss-cards/LA4-scorched-wastes.md": 35,
-      "game-plan/boss-cards/LA5-frostpeak-pass.md": 16,
+      "game-plan/boss-cards/LA4-scorched-wastes.md": 42,
+      "game-plan/boss-cards/LA5-frostpeak-pass.md": 33,
       "game-plan/boss-cards/LA6-ashen-citadel.md": 28,
-      "game-plan/boss-cards/LA7-gloaming-glade.md": 20,
-      "game-plan/boss-cards/LA8-dawnreach-terrace.md": 26
+      "game-plan/boss-cards/LA7-gloaming-glade.md": 22,
+      "game-plan/boss-cards/LA8-dawnreach-terrace.md": 29
     },
-    "settingsFromProse": 77,
+    "settingsFromProse": 110,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1167,
+    "settingsParsed": 1200,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 13,
@@ -285,11 +285,11 @@
     "textsWithAnOutsideAddressDropped": 744,
     "uiFiles": 6,
     "views": {
-      "proseValues": 128,
-      "views": 34
+      "proseValues": 144,
+      "views": 35
     }
   },
-  "dataSetHash": "63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97",
+  "dataSetHash": "b9add71486137c99f20fc58b1ed066855380b563908bef66dbec7e2407b32be3",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -342,18 +342,18 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "18261619ef69fee77e38572d8fc40e261d32fcfcfca5a09ef876795bad2f76bb",
+    "provenance/settings.json": "bbfa16b9859781630eaf71da7033df12e77f72d4b3cfd8f90fa35713d446df75",
     "provenance/sound-ends.json": "9da9485db63b6335f981627b50801387602cac265d3fffbabbcc1ecbcb084b59",
     "provenance/sound-triggers.json": "cf57d483d008d09267042cc74517d818bfc9f3b07213b497642bba7f2d7dfd7d",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
     "provenance/ui.json": "5eaf33cb37307df09810ce460936d237b04f3451279be8d9a3cfee48b83147ed",
-    "provenance/views.json": "664047b95b4f1091c96eb49793c4e3893d2664589fcdc32649d6c4e2972df89e",
+    "provenance/views.json": "076a1d4204ca72668da748306eb8496265e3c4f37437c601bf4aacddd640eb32",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "5d37339bb829ce691ba63b2b0bdac22b4904abd5a9091d0ed4567c8dae3df515",
+    "settings.json": "bbe3318033ba76daecd82444f574db153af62c7c3bf4ee87fa1362f559cc58ec",
     "sound-ends.json": "9c496af70aa1f60740ce898a1ed8069d3f84ae275009f16faaba7cedfcf69a06",
     "sound-triggers.json": "a8049c9f4a5bb985731d7d4b62ad90b53597a923064d3d213f02231903f5f98d",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -365,7 +365,7 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
-    "views.json": "38bae733bb9b5ac0f694ae413756427def7c8001dc56bc061ead596e34c19aa9",
+    "views.json": "c1dd0ed80926d08b5a302ce7a8d4d90cf664a91689cf1166c95821ccbebc6a34",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
   "indexTsSha256": "91c13c10b38521179a9da2bb2b9dee64ad9d2d48ce8816dbc81d670a431532bd",
@@ -383,7 +383,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "1d34676ff00fd518740eb1605d51bc590843aee6061b22c1ddf4fb716eb97dbe",
+  "provenanceHash": "4bb8d966875487b41449add4a3efe0ac7b32283409dd2f05fc6a84a641faad3e",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -690,14 +690,14 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "9536a2956f2250e2233d7a44a6117092252de38f6ec3352de2ad8ce63eb67b85",
+    "settings.ts": "4c6ae053d09329c74146b94399d08ebc16e31c09d53c668a6a56a1153ba3591c",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "1dc8d0db1b80f164164af1bb0a3a21bee2408c8b610518680173116198a8d553",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
     "text.ts": "05aa46ee807ce4f72409ad36687297dcdeafc3a6e3bfa61a25049f0e84d9a3ab",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
-    "views.ts": "5418e6a1d9848d834e1b0303a5a4cb710d87d82f1f4adb377d521aeca7c81e9c",
+    "views.ts": "c2af4aa09abc628c534198e788b6a547a751b86900ac499936b0d2cd5f7b2640",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"
   }
 }

@@ -3173,6 +3173,3009 @@
     "line": 240,
     "where": "pipeline/behaviour-numbers.where.tsv"
   },
+  "bestiaryClasses": {
+    "classWords": {
+      "file": "game-plan/BALANCE.md",
+      "line": 81
+    },
+    "entries": {
+      "enemy_la1_battering_rammer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 91
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 91
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 91
+        }
+      },
+      "enemy_la1_battlement_gargoyle": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la1_boar_raider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 43
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 43
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 43
+        }
+      },
+      "enemy_la1_brigand_crossbowman": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 67
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 67
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 67
+        }
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la1_camp_looter": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 115
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 115
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 115
+        }
+      },
+      "enemy_la1_carrion_crow_swarm": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 107
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 107
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 107
+        }
+      },
+      "enemy_la1_castellan_vane": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la1_gargoyle_hound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 51
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 51
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 51
+        }
+      },
+      "enemy_la1_giant_battering_rammer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 609
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 91
+        }
+      },
+      "enemy_la1_giant_boar_raider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 43
+        }
+      },
+      "enemy_la1_giant_gargoyle_hound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 51
+        }
+      },
+      "enemy_la1_houndmaster": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 135
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 135
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 135
+        }
+      },
+      "enemy_la1_ironclad_captain": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 127
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 127
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 127
+        }
+      },
+      "enemy_la1_ogre_knight": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 59
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 59
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 59
+        }
+      },
+      "enemy_la1_powder_badger": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la1_rookery_gargoyle": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 99
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 99
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 99
+        }
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la1_siege_sapper": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 75
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 75
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 75
+        }
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la1_warhorn_herald": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 83
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 83
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 83
+        }
+      },
+      "enemy_la2_alpha_dire_wolf": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 239
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 239
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 239
+        }
+      },
+      "enemy_la2_barkskin_treant": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 171
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 171
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 171
+        }
+      },
+      "enemy_la2_bramble_pod": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 195
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 195
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 195
+        }
+      },
+      "enemy_la2_briar_huntmistress": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la2_briar_thrall": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 155
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 155
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 155
+        }
+      },
+      "enemy_la2_coven_hexer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 203
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 203
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 203
+        }
+      },
+      "enemy_la2_dire_wolf": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 163
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 163
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 163
+        }
+      },
+      "enemy_la2_elder_briar_witch": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 247
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 247
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 247
+        }
+      },
+      "enemy_la2_giant_barkskin_treant": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 661
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 171
+        }
+      },
+      "enemy_la2_giant_briar_thrall": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 155
+        }
+      },
+      "enemy_la2_giant_dire_wolf": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 163
+        }
+      },
+      "enemy_la2_hollow_sentinel": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la2_night_owlkin": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 211
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 211
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 211
+        }
+      },
+      "enemy_la2_relic_stag": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 227
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 227
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 227
+        }
+      },
+      "enemy_la2_reliquary_hart": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la2_root_creeper": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 219
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 219
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 219
+        }
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la2_spore_puff": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 187
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 187
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 187
+        }
+      },
+      "enemy_la2_the_horned_warden": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la2_thorn_archer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 179
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 179
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 179
+        }
+      },
+      "enemy_la2_wolfmother_thane": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la3_bile_belly_troll": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 351
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 351
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 351
+        }
+      },
+      "enemy_la3_bloat_corpse": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 299
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 299
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 299
+        }
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la3_bog_drowned": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 267
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 267
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 267
+        }
+      },
+      "enemy_la3_coven_mire_witch": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 359
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 359
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 359
+        }
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la3_drowned_colossus": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la3_giant_bog_drowned": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 267
+        }
+      },
+      "enemy_la3_giant_marsh_leech": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 275
+        }
+      },
+      "enemy_la3_giant_mire_troll": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 661
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 283
+        }
+      },
+      "enemy_la3_leech_broodmother": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 307
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 307
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 307
+        }
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la3_marsh_leech": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 275
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 275
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 275
+        }
+      },
+      "enemy_la3_mire_troll": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 283
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 283
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 283
+        }
+      },
+      "enemy_la3_mud_lurker": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 331
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 331
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 331
+        }
+      },
+      "enemy_la3_plague_mosquito": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 323
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 323
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 323
+        }
+      },
+      "enemy_la3_sunken_peddler": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 339
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 339
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 339
+        }
+      },
+      "enemy_la3_swamp_hag": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 315
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 315
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 315
+        }
+      },
+      "enemy_la3_the_drowned_baron": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la3_toadback_smuggler": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la3_venom_toad": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 291
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 291
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 291
+        }
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la4_cinder_scarab": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 411
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 411
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 411
+        }
+      },
+      "enemy_la4_desert_roc_chick": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 443
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 443
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 443
+        }
+      },
+      "enemy_la4_dune_scorpion": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 419
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 419
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 419
+        }
+      },
+      "enemy_la4_dune_wyrmling": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 451
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 451
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 451
+        }
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la4_giant_jackal_raider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 387
+        }
+      },
+      "enemy_la4_giant_sand_skitterer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 379
+        }
+      },
+      "enemy_la4_giant_sandstone_golem": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 661
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 395
+        }
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la4_great_roc": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la4_jackal_raider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 387
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 387
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 387
+        }
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la4_mirage_priest": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 435
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 435
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 435
+        }
+      },
+      "enemy_la4_obsidian_scarab_guard": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 463
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 463
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 463
+        }
+      },
+      "enemy_la4_pharaoh_of_dust": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la4_sand_skitterer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 379
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 379
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 379
+        }
+      },
+      "enemy_la4_sand_wraith": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 427
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 427
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 427
+        }
+      },
+      "enemy_la4_sandstone_golem": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 395
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 395
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 395
+        }
+      },
+      "enemy_la4_sun_cult_archer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 403
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 403
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 403
+        }
+      },
+      "enemy_la4_sun_priestess": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 471
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 471
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 471
+        }
+      },
+      "enemy_la5_avalanche_ettin": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la5_blizzard_caller": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 583
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 583
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 583
+        }
+      },
+      "enemy_la5_crag_wyvern": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 555
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 555
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 555
+        }
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la5_frost_draugr": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 491
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 491
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 491
+        }
+      },
+      "enemy_la5_frost_giant_jarl": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 575
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 575
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 575
+        }
+      },
+      "enemy_la5_frost_revenant": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 539
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 539
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 539
+        }
+      },
+      "enemy_la5_frostbow_draugr": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la5_giant_frost_draugr": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 491
+        }
+      },
+      "enemy_la5_giant_glacial_ram": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 609
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 531
+        }
+      },
+      "enemy_la5_giant_snow_stalker": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 499
+        }
+      },
+      "enemy_la5_glacial_ram": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 531
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 531
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 531
+        }
+      },
+      "enemy_la5_ice_burrower": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 563
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 563
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 563
+        }
+      },
+      "enemy_la5_icebound_huskarl": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 507
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 507
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 507
+        }
+      },
+      "enemy_la5_icebound_mortarman": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la5_mammoth_bull": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la5_rime_javelineer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 515
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 515
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 515
+        }
+      },
+      "enemy_la5_runecarver": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 547
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 547
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 547
+        }
+      },
+      "enemy_la5_shatter_wisp": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 523
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 523
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 523
+        }
+      },
+      "enemy_la5_snow_stalker": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 499
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 499
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 499
+        }
+      },
+      "enemy_la5_the_winter_sovereign": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la6_ash_drake": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 675
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 675
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 675
+        }
+      },
+      "enemy_la6_ash_thrall": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 603
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 603
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 603
+        }
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la6_banner_of_ruin": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 667
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 667
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 667
+        }
+      },
+      "enemy_la6_basalt_behemoth": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la6_brimstone_warlock": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 695
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 695
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 695
+        }
+      },
+      "enemy_la6_cinder_acolyte": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 627
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 627
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 627
+        }
+      },
+      "enemy_la6_dread_champion": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 687
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 687
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 687
+        }
+      },
+      "enemy_la6_dread_herald": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 659
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 659
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 659
+        }
+      },
+      "enemy_la6_ember_husk": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 651
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 651
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 651
+        }
+      },
+      "enemy_la6_ember_wyrm": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la6_giant_ash_thrall": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 603
+        }
+      },
+      "enemy_la6_giant_hellhound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 611
+        }
+      },
+      "enemy_la6_giant_iron_juggernaut": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 609
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 643
+        }
+      },
+      "enemy_la6_hellhound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 611
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 611
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 611
+        }
+      },
+      "enemy_la6_iron_juggernaut": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 643
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 643
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 643
+        }
+      },
+      "enemy_la6_magma_imp": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 635
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 635
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 635
+        }
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la6_obsidian_knight": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 619
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 619
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 619
+        }
+      },
+      "enemy_la6_ruin_arbalester": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la6_the_ashen_monarch": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la7_armillary_countess": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 809
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 809
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 809
+        }
+      },
+      "enemy_la7_blackthorn_knight": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 733
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 733
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 733
+        }
+      },
+      "enemy_la7_briar_boggart": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la7_cap_blight_toadstool": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 749
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 749
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 749
+        }
+      },
+      "enemy_la7_deaths_head_moth": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la7_giant_blackthorn_knight": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 661
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 733
+        }
+      },
+      "enemy_la7_giant_gloam_hound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 725
+        }
+      },
+      "enemy_la7_giant_redcap_cutthroat": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 717
+        }
+      },
+      "enemy_la7_gilded_hob": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 789
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 789
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 789
+        }
+      },
+      "enemy_la7_glamour_changeling": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 757
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 757
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 757
+        }
+      },
+      "enemy_la7_gloam_hound": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 725
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 725
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 725
+        }
+      },
+      "enemy_la7_gloom_piper": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 773
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 773
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 773
+        }
+      },
+      "enemy_la7_gorget_moth": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 781
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 781
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 781
+        }
+      },
+      "enemy_la7_hob_horse_thief": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la7_hollow_herald": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la7_huntsman_of_the_glade": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 801
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 801
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 801
+        }
+      },
+      "enemy_la7_lantern_courtier": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la7_redcap_cutthroat": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 717
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 717
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 717
+        }
+      },
+      "enemy_la7_ring_weaver": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 765
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 765
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 765
+        }
+      },
+      "enemy_la7_spore_duchess": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la7_the_gloaming_queen": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la7_will_o_wisp": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 741
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 741
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 741
+        }
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 317
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 304
+        }
+      },
+      "enemy_la8_brazen_eye_wheel": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 839
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 839
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 839
+        }
+      },
+      "enemy_la8_chime_caller": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 923
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 923
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 923
+        }
+      },
+      "enemy_la8_choir_cantor": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 855
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 855
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 855
+        }
+      },
+      "enemy_la8_dawn_lancer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 871
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 871
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 871
+        }
+      },
+      "enemy_la8_gate_prelate": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 887
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 887
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 887
+        }
+      },
+      "enemy_la8_giant_brazen_eye_wheel": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 608
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 839
+        }
+      },
+      "enemy_la8_giant_dawn_lancer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 609
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 871
+        }
+      },
+      "enemy_la8_giant_marble_acolyte": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the stronger class word of its row in the giants' table (the inherited move) and of the Strike field of the kit card the row names; this is the first place that holds it",
+          "line": 607
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the class the variants' row \"Giant\" stands on (\"<class> class x<n>\"), in capitals: the manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT), a giant's health word is its class there",
+          "line": 232
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the gait of the regular it is made of (the line \"Stats\" of that body in the rosters); a pick, the plan writes a giant no gait class",
+          "line": 831
+        }
+      },
+      "enemy_la8_gold_seam_titan": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 262
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 249
+        }
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 512
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 477
+        }
+      },
+      "enemy_la8_judicator_of_the_gate": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 915
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 915
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 915
+        }
+      },
+      "enemy_la8_marble_acolyte": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 831
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 831
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 831
+        }
+      },
+      "enemy_la8_marble_praetor": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 847
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 847
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 847
+        }
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 434
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 421
+        }
+      },
+      "enemy_la8_shattered_idol": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 879
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 879
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 879
+        }
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 377
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 362
+        }
+      },
+      "enemy_la8_standard_of_dawn": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 895
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 895
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 895
+        }
+      },
+      "enemy_la8_the_dawn_archon": {
+        "damage": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "health": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        },
+        "speed": {
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the row `{class_caps}`: its three capitals lines in the order it names them, and the three words it gives for the lords in the same order",
+          "line": 85
+        }
+      },
+      "enemy_la8_treasury_chariot": {
+        "damage": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the strongest class word of the Strike field of the kit cards its table names, of the Overrides of those rows and of the lines \"Sees\" and \"Happens\" of its section; this is the first place that holds it",
+          "line": 580
+        },
+        "health": {
+          "file": "game-plan/BALANCE.md",
+          "how": "the name of the row of the class table that bears the kind, in capitals",
+          "line": 177
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-bosses.md",
+          "how": "the fastest gait word of its role's line \"How it moves\" (the Runner's: \"How it flees\"), up to \"Helpers:\"",
+          "line": 541
+        }
+      },
+      "enemy_la8_votive_censer": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 863
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 863
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 863
+        }
+      },
+      "enemy_la8_winged_sentinel": {
+        "damage": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 903
+        },
+        "health": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 903
+        },
+        "speed": {
+          "file": "game-plan/ENEMIES-rosters.md",
+          "how": "the line \"Stats\" of its body in the rosters",
+          "line": 903
+        }
+      }
+    },
+    "file": "game-plan/GAME-PLAN-text.md",
+    "how": "the rule of the row `{class_caps}` (\"HEALTH is its health class; DAMAGE is the class of its strongest strike; SPEED is its fastest gait between attacks\"), each word in capitals from the place its kind keeps it: the rosters' line \"Stats\", the row's own three words for the lords, a boss's kit cards with its land card and its role's line \"How it moves\", a giant's row of the giants' table with its added card and its regular's gait; strongest and fastest by the numbers of the class words' table",
+    "line": 85
+  },
   "bestiaryWords": {
     "entries": {
       "enemy_la1_battering_rammer": {
@@ -9866,6 +12869,36 @@
         "line": 511,
         "words": "0.25x guarded push front / 0.50x elite recovery push rear per"
       },
+      "cone_arc_side_deg": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"spanning the card's angle less <n> degrees at each side\" (pipeline/views.where.tsv line 110)",
+        "line": 135,
+        "words": "spanning the card's angle less 1.5 degrees at each side"
+      },
+      "cone_front_from": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "line": 135,
+        "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
+      },
+      "cone_front_of": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "line": 135,
+        "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
+      },
+      "cone_front_run": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the distance from the apex\" (pipeline/views.where.tsv line 111)",
+        "line": 135,
+        "words": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex"
+      },
+      "core_stroke_strength": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"are `Core stroke` at <n> strength\" (pipeline/views.where.tsv line 105)",
+        "line": 137,
+        "words": "are `Core stroke` at 0.82 strength"
+      },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
@@ -9877,6 +12910,30 @@
         "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 10)",
         "line": 129,
         "words": "two active Cut-ins, one if this is the first lesson beat"
+      },
+      "danger_border_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"| Danger mark dark outer border | <n> L (min\" (pipeline/views.where.tsv line 106)",
+        "line": 160,
+        "words": "| Danger mark dark outer border | 0.06 L (min"
+      },
+      "disk_front_from": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 1 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "line": 135,
+        "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
+      },
+      "disk_front_of": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 3 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "line": 135,
+        "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
+      },
+      "disk_front_run": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 2 of 3 of the plan's words \"its radius is (<n> + <n> x progress) / <n> of the painted radius\" (pipeline/views.where.tsv line 112)",
+        "line": 135,
+        "words": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius"
       },
       "edge_marker_inset_below_top_hud_L": {
         "file": "game-plan/BALANCE-feel.md",
@@ -9963,6 +13020,12 @@
         "line": 96,
         "words": "boss warning edge vignette pulse (up to 1/s)"
       },
+      "front_surround_min_px": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"never under <n> px, written as a width in L\" (pipeline/views.where.tsv line 109)",
+        "line": 144,
+        "words": "never under 2 px, written as a width in L"
+      },
       "giant_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
@@ -10006,11 +13069,35 @@
         "line": 175,
         "words": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`"
       },
+      "highlight_dark_rim_add_pt": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"dark outer rim by +<n> pt above\" (pipeline/views.where.tsv line 103)",
+        "line": 44,
+        "words": "dark outer rim by +1.0 pt above"
+      },
+      "highlight_mark_fill_add_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"raises `MarkFill` opacity by +<n> percentage points\" (pipeline/views.where.tsv line 104)",
+        "line": 44,
+        "words": "raises `MarkFill` opacity by +10 percentage points"
+      },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
         "line": 646,
         "words": "The 18 s `lesson_beat_s` reserves"
+      },
+      "mark_fill_from_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 1 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 102)",
+        "line": 118,
+        "words": "a translucent `MarkFill` (25% climbing to 35% at release)"
+      },
+      "mark_fill_release_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 2 of 2 of the plan's words \"a translucent `MarkFill` (<n>% climbing to <n>% at release)\" (pipeline/views.where.tsv line 102)",
+        "line": 118,
+        "words": "a translucent `MarkFill` (25% climbing to 35% at release)"
       },
       "mutation_carried_stage": {
         "file": "game-plan/BALANCE-build.md",
@@ -10079,6 +13166,18 @@
         "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 37)",
         "line": 103,
         "words": ", 0 x during a planted tell or strike |"
+      },
+      "pale_edge_dark_share": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"the pale edge and the front are <w> the dark edge's width\" (pipeline/views.where.tsv line 107)",
+        "line": 144,
+        "words": "the pale edge and the front are half the dark edge's width"
+      },
+      "pale_edge_min_pt": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"the dark edge's width and never under <n> pt\" (pipeline/views.where.tsv line 108)",
+        "line": 144,
+        "words": "the dark edge's width and never under 1.0 pt"
       },
       "pickup_pull_ramp_after_s": {
         "file": "game-plan/BALANCE-feel.md",

@@ -710,6 +710,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "boggart.stone_across_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 53,
+    "nameIsAPick": "PICK: the plan gives the width of the standing stone no name (game-plan/boss-cards/LA7-gloaming-glade.md l.53); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 106
+    },
+    "words": "solid, 1.5 L across, with its double spiral"
+  },
+  "boggart.stone_min_from_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 56,
+    "nameIsAPick": "PICK: the plan gives the distance to the Boggart inside which the stone gives no strip no name (game-plan/boss-cards/LA7-gloaming-glade.md l.56); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 107
+    },
+    "words": "If the stone stands within 1.2 L of the Boggart"
+  },
   "boggart.tantrum_open_s": {
     "also": [
       {
@@ -3651,6 +3675,30 @@
     "source": "table",
     "tableLine": 441
   },
+  "ettin.blind_arc_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the angle of the Ettin's blind side no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 98
+    },
+    "words": "The blind side (120 deg, 1.5 to 3.5 L off"
+  },
+  "ettin.blind_from_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the near end of the Ettin's blind side no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 99
+    },
+    "words": "The blind side (120 deg, 1.5 to 3.5 L off"
+  },
   "ettin.blind_hold_s": {
     "also": [
       {
@@ -3664,6 +3712,54 @@
     "line": 28,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "ettin.blind_to_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the far end of the Ettin's blind side no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 100
+    },
+    "words": "The blind side (120 deg, 1.5 to 3.5 L off"
+  },
+  "ettin.chunk.bearing_first_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the first of the three bearings of the ice-chunks no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 103
+    },
+    "words": "at 90, 180 and 270 degrees round the Ettin"
+  },
+  "ettin.chunk.bearing_second_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the second of the three bearings of the ice-chunks no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 104
+    },
+    "words": "at 90, 180 and 270 degrees round the Ettin"
+  },
+  "ettin.chunk.bearing_third_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the third of the three bearings of the ice-chunks no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 105
+    },
+    "words": "at 90, 180 and 270 degrees round the Ettin"
   },
   "ettin.chunk.dist_L": {
     "also": [
@@ -3684,6 +3780,30 @@
     "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "ettin.chunk.ring_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the radius of an ice-chunk's Landing ring no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 101
+    },
+    "words": "Landing rings of radius 1.2 L (1.0 s tell"
+  },
+  "ettin.chunk.tell_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the tell of an ice-chunk's Landing ring no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 102
+    },
+    "words": "Landing rings of radius 1.2 L (1.0 s tell"
   },
   "ettin.quarrel_open_s": {
     "also": [
@@ -7434,6 +7554,19 @@
     "source": "table",
     "tableLine": 922
   },
+  "lingering_ground_every_s": {
+    "file": "game-plan/ENEMIES-bosses.md",
+    "line": 158,
+    "nameIsAPick": "PICK: the plan gives the clock of lingering ground (\"once a second\": a second is one second) no name (game-plan/ENEMIES-bosses.md l.158); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 111
+    },
+    "words": "is one Graze at most once a second, on one shared clock"
+  },
   "loot_catch_share": {
     "columns": {
       "What it changes": "Model only: share of gold runners caught."
@@ -7785,6 +7918,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "lord_march_step_L": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "line": 840,
+    "nameIsAPick": "PICK: the plan gives the drawn step of a lord's march no name (game-plan/ENEMIES-lords.md l.840, LR108, PROPOSAL); the name is this file's, asked by the lords' owner (mail of Dec 3, 2026, 4:14 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 88
+    },
+    "words": "for a step of about 1.2 L on a"
+  },
   "lord_moving_head_depth_L": {
     "also": [
       {
@@ -7914,6 +8059,54 @@
     ],
     "source": "table",
     "tableLine": 55
+  },
+  "mammoth.crew_arc_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the arc the crew throws across no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.132); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 85
+    },
+    "words": "across a 240 deg forward-and-side arc"
+  },
+  "mammoth.crew_bolt_len_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the range of the crew's Bolt line no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.132); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 83
+    },
+    "words": "Bolt line (5.0 L range"
+  },
+  "mammoth.crew_bolt_tell_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the tell of the crew's Bolt line no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.132); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 82
+    },
+    "words": "projects a 0.90 s Bolt line"
+  },
+  "mammoth.crew_bolt_wide_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the width of the crew's Bolt line no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.132); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 84
+    },
+    "words": "L range, 0.25 L wide, Hit)"
   },
   "mammoth.crew_window_s": {
     "also": [
@@ -8279,11 +8472,47 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "matriarch.breath_cone_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the angle of the Matriarch's breath no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.106); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 79
+    },
+    "words": "projects a 90 deg, 3.0 L Cone forward"
+  },
   "matriarch.breath_interrupt_open_s": {
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
     "line": 107,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "matriarch.breath_len_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the length of the Matriarch's breath no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.106); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 80
+    },
+    "words": "projects a 90 deg, 3.0 L Cone forward"
+  },
+  "matriarch.breath_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 107,
+    "nameIsAPick": "PICK: the plan gives the time of the Matriarch's breath no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.107); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 81
+    },
+    "words": "Cone (Hit, 0.4 s)"
   },
   "matriarch.s3_tell_s": {
     "also": [
@@ -8673,6 +8902,30 @@
     "line": 153,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "neutral_cue_inner_rgb": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 120,
+    "nameIsAPick": "PICK: the inner colour of a cue that hurts nobody (game-plan/GAME-PLAN-settings.md l.120); the plan gives the value no name (asked by the painter of the danger marks, request 5 of its report, the lead's mail of Dec 3, 2026, 4:29 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 90
+    },
+    "words": "and off-white `#DEDFDD` inner"
+  },
+  "neutral_cue_outer_rgb": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 120,
+    "nameIsAPick": "PICK: the outer colour of a cue that hurts nobody (game-plan/GAME-PLAN-settings.md l.120); the plan gives the value no name (asked by the painter of the danger marks, request 5 of its report, the lead's mail of Dec 3, 2026, 4:29 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 89
+    },
+    "words": "a neutral graphite `#30343C` outer"
   },
   "offscreen_arrows": {
     "also": [
@@ -10656,6 +10909,79 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "scorpion.spray_clear_from_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 42,
+    "nameIsAPick": "PICK: the plan gives the distance from the stinger tip from which a wedge counts as the way out no name (game-plan/boss-cards/LA4-scorched-wastes.md l.42); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 96
+    },
+    "words": "From 3.1 L out from the stinger tip"
+  },
+  "scorpion.spray_flank_within_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 43,
+    "nameIsAPick": "PICK: the plan gives the distance to the Scorpion's flank that threatens it no name (game-plan/boss-cards/LA4-scorched-wastes.md l.43); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 97
+    },
+    "words": "and within 2.5 L of the Scorpion's flank"
+  },
+  "scorpion.spray_line_apart_deg": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 41,
+    "nameIsAPick": "PICK: the plan gives the angle between two Bolt lines of the Venom Spray no name (game-plan/boss-cards/LA4-scorched-wastes.md l.41); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 93
+    },
+    "words": ", 0.25 L wide, 45 degrees apart, 5 L long) radiate"
+  },
+  "scorpion.spray_line_len_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 41,
+    "nameIsAPick": "PICK: the plan gives the length of a Bolt line of the Venom Spray no name (game-plan/boss-cards/LA4-scorched-wastes.md l.41); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 94
+    },
+    "words": ", 0.25 L wide, 45 degrees apart, 5 L long) radiate"
+  },
+  "scorpion.spray_line_wide_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 41,
+    "nameIsAPick": "PICK: the plan gives the width of a Bolt line of the Venom Spray no name (game-plan/boss-cards/LA4-scorched-wastes.md l.41); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 92
+    },
+    "words": ", 0.25 L wide, 45 degrees apart, 5 L long) radiate"
+  },
+  "scorpion.spray_lines": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 41,
+    "nameIsAPick": "PICK: the plan gives the count of the Venom Spray's Bolt lines no name (game-plan/boss-cards/LA4-scorched-wastes.md l.41); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 91
+    },
+    "words": "while eight evenly spaced Bolt lines"
+  },
   "scorpion.spray_open_s": {
     "also": [
       {
@@ -10675,6 +11001,18 @@
     "line": 36,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "scorpion.spray_strike_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 42,
+    "nameIsAPick": "PICK: the plan gives the strike of the Venom Spray no name (game-plan/boss-cards/LA4-scorched-wastes.md l.42); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 95
+    },
+    "words": "Bolt lines fire together for 0.25 s"
   },
   "scorpion.spray_tell_s": {
     "also": [
@@ -11260,6 +11598,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "sled.cut_loose_arrival_grace_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 160,
+    "nameIsAPick": "PICK: the plan gives the arrival grace of the two cut-loose helpers no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.160); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 87
+    },
+    "words": "helpers (with 0.60 s arrival grace"
+  },
   "sled.cut_loose_open_s": {
     "also": [
       {
@@ -11279,6 +11629,18 @@
     "line": 159,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "sled.cut_loose_tell_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 159,
+    "nameIsAPick": "PICK: the plan gives the flash of the release ring no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.159); the name is the one the signatures of land five read (their owner's mail of Dec 3, 2026, 4:10 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 86
+    },
+    "words": "flashes around the leather traces for 0.9 s"
   },
   "sled.fishtail.coins": {
     "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
@@ -12043,6 +12405,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "titan.drum_across_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 56,
+    "nameIsAPick": "PICK: the plan gives the width of the loose drum no name (game-plan/boss-cards/LA8-dawnreach-terrace.md l.56); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 109
+    },
+    "words": "solid to bodies, 1.0 L long and 0.7 L across"
+  },
   "titan.drum_life_s": {
     "also": [
       {
@@ -12056,6 +12430,30 @@
     "line": 56,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "titan.drum_line_within_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 56,
+    "nameIsAPick": "PICK: the plan gives the distance to the drum's side at which its roll line shows no name (game-plan/boss-cards/LA8-dawnreach-terrace.md l.56); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 110
+    },
+    "words": "When the knight comes within 1 L of its side"
+  },
+  "titan.drum_long_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 56,
+    "nameIsAPick": "PICK: the plan gives the length of the loose drum no name (game-plan/boss-cards/LA8-dawnreach-terrace.md l.56); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 108
+    },
+    "words": "solid to bodies, 1.0 L long and 0.7 L across"
   },
   "titan.drum_roll_speed_L_s": {
     "also": [

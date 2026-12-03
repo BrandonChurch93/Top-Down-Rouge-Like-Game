@@ -38,8 +38,17 @@ export type ProseValueName =
   | "camera_shake_trauma_max"
   | "cardinal_bastion_march_recovery_push_share_front"
   | "cardinal_bastion_march_recovery_push_share_rear"
+  | "cone_arc_side_deg"
+  | "cone_front_from"
+  | "cone_front_of"
+  | "cone_front_run"
+  | "core_stroke_strength"
   | "cut_in_range_L"
   | "cut_ins_active_max"
+  | "danger_border_L"
+  | "disk_front_from"
+  | "disk_front_of"
+  | "disk_front_run"
   | "edge_marker_inset_below_top_hud_L"
   | "edge_marker_inset_sides_bottom_L"
   | "elite_due_in_fight_arrives_after_s"
@@ -54,6 +63,7 @@ export type ProseValueName =
   | "flanker_side_offset_L"
   | "flash_hit_pulse_s"
   | "flash_vignette_pulse_max_per_s"
+  | "front_surround_min_px"
   | "giant_entry_keys"
   | "giant_entry_s"
   | "ground_enemy_feeler_ahead_L"
@@ -61,7 +71,11 @@ export type ProseValueName =
   | "heavy_regular_push_share"
   | "heavy_shieldbearer_GuardArc_deg"
   | "heavy_shieldbearer_tougher_tier_GuardArc_deg"
+  | "highlight_dark_rim_add_pt"
+  | "highlight_mark_fill_add_pct"
   | "lesson_beat_s"
+  | "mark_fill_from_pct"
+  | "mark_fill_release_pct"
   | "mutation_carried_stage"
   | "mutation_final_stage"
   | "mutation_ranked_stage"
@@ -73,6 +87,8 @@ export type ProseValueName =
   | "obsidian_lance_charge_recovery_push_share_front"
   | "other_elite_push_share_most"
   | "other_elite_push_share_planted"
+  | "pale_edge_dark_share"
+  | "pale_edge_min_pt"
   | "pickup_pull_ramp_after_s"
   | "pickup_pull_ramp_speed_L_s"
   | "pickup_pull_ramps_to_L_s"
@@ -478,6 +494,8 @@ export type EliteBodyMeasure =
 export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
+/** The three class words of a Bestiary entry in capitals, as the capitals lines menu.codex.health, menu.codex.damage and menu.codex.speed show them. */
+export interface BestiaryEntryClasses { health: string; damage: string; speed: string }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
 /** A gate of a lord's three phases, by the plan's own name. */
@@ -604,6 +622,7 @@ export interface Views {
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null> };
+  bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
   lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
@@ -699,6 +718,12 @@ export function bestiaryHealthCaps(id: string): string {
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
   if (e.healthCaps === undefined) throw new Error('the view gives the health word of bosses, giants and lords; ' + id + ' is a ' + e.kind);
   return e.healthCaps;
+}
+/** The three class words of a body of the Bestiary in capitals (HEALTH, DAMAGE, SPEED), by the catalogue's Bestiary id: all 176. Throws for an id the Bestiary does not hold. */
+export function bestiaryClasses(id: string): BestiaryEntryClasses {
+  const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
+  if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e;
 }
 /** The class word of the lords in capitals for one of the three capitals lines (the key of the text file, as menu.codex.health). Throws for another key. */
 export function lordClassCaps(line: string): string {
