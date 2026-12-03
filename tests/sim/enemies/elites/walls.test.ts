@@ -1,0 +1,173 @@
+// The walls and the elites' marks (game-plan/ENEMIES-elites.md l.20): "danger marks and projectiles clip
+// strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars".
+// Asked of every card of the sixteen that lays a shot or a strip: a wall on the line of its first such mark
+// ends that mark there and no other; a pillar there ends nothing; a solid laid for a time that stops shots
+// (the Sand Ridge, CONTRACT 3 S1) ends a shot and no strip. Every place is made of what the card itself laid
+// on a ride with no wall; no size is typed.
+import { describe, expect, it } from 'vitest';
+import type { Barrier, Solid, Vec } from '../../../../src/sim/contract/index';
+import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import type { Card } from '../../../../src/sim/enemies/elites/index';
+import { half, makeEliteBed, NEVER, runOut } from './bed';
+import type { EliteBed } from './bed';
+
+const probe = makeEliteBed('Ironclad Captain');
+const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
+const formOf = (c: Card): 'shot' | 'strip' | null => {
+  const forms = c.acts.flatMap((a) => a.marks.map((m) => m.form));
+  return forms.includes('shot') ? 'shot' : forms.includes('strip') ? 'strip' : null;
+};
+const cards = all.filter((c) => formOf(c) !== null);
+
+/**
+ * One mark of the form on one ride: its line (a shot's own, a strip's lane), the length it was drawn with in
+ * its tell, how far along the line it ever reached while it was live, and the last tick it was seen on.
+ */
+interface Line { o: Vec; u: Vec; len: number; r: number; laidLen: number; flew: number; last: number }
+interface Ride { lines: Line[]; bed: EliteBed }
+
+/** The places a rider may stand for a card to begin, of the card's own numbers. */
+function riderSpots(heading: string): Vec[] {
+  const n = (k: string): number => (eliteHas(heading, k) ? eliteNumber(heading, k) : 0);
+  const mid = half(n('rangeFrom_L') + n('range_L'));
+  return [{ x: mid, y: 0 }, { x: n('range_L'), y: 0 }, { x: half(n('range_L')), y: 0 }, { x: half(n('range_L')), y: half(n('range_L')) }];
+}
+
+/** Play the card once from the first of its places that begins it; `lay` sets the field before it begins. */
+function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void): Ride {
+  for (const at of riderSpots(card.heading)) {
+    const bed = makeEliteBed(card.elite);
+    bed.state.field.solids = [];
+    delete bed.state.field.barriers;
+    lay?.(bed);
+    bed.rider(at.x, at.y);
+    const index = bed.cards.findIndex((c) => c.heading === card.heading);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === index ? 0 : NEVER));
+    bed.step();
+    if (bag.card !== index) continue;
+    bag.cds = bag.cds.map(() => NEVER);
+    const seen = new Map<number, Line>();
+    const out: Ride = { lines: [], bed };
+    const note = (): void => {
+      for (const h of bed.hazards()) {
+        if (h.own['form'] !== form || h.shape.kind !== 'capsule') continue;
+        const c = h.shape;
+        let line = seen.get(h.id);
+        if (!line) {
+          const laidLen = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+          const m = h.own['m'] as { k: string; ux?: number; uy?: number; len?: number };
+          // A shot says its own line; a strip's is its lane as laid (on the control ride: the whole lane).
+          const u = m.k === 'sweep' ? { x: m.ux!, y: m.uy! } : { x: (c.x1 - c.x0) / laidLen, y: (c.y1 - c.y0) / laidLen };
+          line = { o: { x: c.x0, y: c.y0 }, u, len: m.k === 'sweep' ? m.len! : laidLen, r: c.r, laidLen, flew: 0, last: 0 };
+          seen.set(h.id, line);
+          out.lines.push(line);
+        }
+        if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y);
+        line.last = bed.state.clock.tick;
+      }
+    };
+    note();
+    runOut(bed, index, note);
+    return out;
+  }
+  throw new Error(`no place of the card's own numbers begins ${card.heading}`);
+}
+
+const along = (l: Line, d: number): Vec => ({ x: l.o.x + l.u.x * d, y: l.o.y + l.u.y * d });
+/** A solid of a class on a line's middle, as wide as the mark. */
+const solidOn = (l: Line, cls: Solid['class']): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r } });
+/** True when a line's centre meets the solid set on another line's middle. */
+const meets = (l: Line, on: Line): boolean => {
+  const c = along(on, half(on.len));
+  const t = Math.min(l.len, Math.max(0, (c.x - l.o.x) * l.u.x + (c.y - l.o.y) * l.u.y));
+  const p = along(l, t);
+  return Math.hypot(c.x - p.x, c.y - p.y) < on.r;
+};
+const barrierOn = (l: Line, stopsShots: boolean): Barrier => ({ id: 0, class: 'barrier', shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r }, until: NEVER, owner: 'field', ...(stopsShots ? { stopsShots } : {}) });
+
+describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () => {
+  it('the cards that lay a shot or a strip are found, of both kinds', () => {
+    expect(cards.filter((c) => formOf(c) === 'shot').length).toBeGreaterThan(0);
+    expect(cards.filter((c) => formOf(c) === 'strip').length).toBeGreaterThan(0);
+  });
+
+  for (const card of cards) {
+    const form = formOf(card)!;
+    const name = card.heading.slice(0, card.heading.indexOf(','));
+
+    it(`${name} (${form}): a wall on its first ${form}'s line ends that one there and no other`, () => {
+      const open = ride(card, form);
+      const first = open.lines[0]!;
+      expect(first.laidLen).toBeCloseTo(first.len);
+      expect(first.flew).toBeCloseTo(first.len);
+      const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; });
+      const cut = walled.lines[0]!;
+      // Its centre line ends where it meets the wall, in its tell as in its flight; a shot is over there.
+      expect(cut.laidLen).toBeCloseTo(half(first.len) - first.r);
+      expect(cut.flew).toBeCloseTo(half(first.len) - first.r);
+      if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
+      // The others of the cast go as they went ("clipped individually", l.143, l.341), but for one whose own
+      // line meets that wall, and for what waits on the first's clean travel (the Split-Orb's pair, l.286).
+      expect(walled.lines.length).toBeLessThanOrEqual(open.lines.length);
+      if (walled.lines.length === open.lines.length) {
+        walled.lines.forEach((l, i) => {
+          if (i === 0) return;
+          if (meets(open.lines[i]!, first)) return void expect(l.flew, `mark ${i}`).toBeLessThan(open.lines[i]!.flew);
+          expect(l.flew, `mark ${i}`).toBeCloseTo(open.lines[i]!.flew);
+          expect(l.last, `mark ${i}`).toBe(open.lines[i]!.last);
+        });
+      }
+    });
+
+    it(`${name} (${form}): a pillar there ends nothing; a solid laid for a time ends a shot when it says so, and never a strip`, () => {
+      const open = ride(card, form);
+      const first = open.lines[0]!;
+      const same = (r: Ride): void => {
+        expect(r.lines.length).toBe(open.lines.length);
+        r.lines.forEach((l, i) => {
+          expect(l.laidLen, `mark ${i}`).toBeCloseTo(open.lines[i]!.laidLen);
+          expect(l.flew, `mark ${i}`).toBeCloseTo(open.lines[i]!.flew);
+          expect(l.last, `mark ${i}`).toBe(open.lines[i]!.last);
+        });
+      };
+      for (const cls of ['small', 'medium', 'long', 'pillar', 'gate'] as const) same(ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, cls)]; }));
+      same(ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, false)]; }));
+      const ridge = ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, true)]; });
+      if (form === 'strip') same(ridge);
+      else expect(ridge.lines[0]!.flew).toBeCloseTo(half(first.len) - first.r);
+    });
+  }
+
+  it('Sunburst Split-Orb: an orb that a wall or a Sand Ridge stopped splits into nothing (l.286)', () => {
+    const card = cards.find((c) => c.heading.startsWith('Sunburst Split-Orb'))!;
+    const open = ride(card, 'shot');
+    expect(open.lines.length).toBeGreaterThan(1);
+    const orb = open.lines[0]!;
+    expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'wall')]; }).lines.length).toBe(1);
+    expect(ride(card, 'shot', (bed) => { bed.state.field.barriers = [barrierOn(orb, true)]; }).lines.length).toBe(1);
+    expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'pillar')]; }).lines.length).toBe(open.lines.length);
+  });
+
+  it('a ridge that rises while a shot flies shortens it (ENEMIES-behaviours.md l.564)', () => {
+    const card = cards.find((c) => c.heading.startsWith('Crystal Hail Fan'))!;
+    const open = ride(card, 'shot');
+    const first = open.lines[0]!;
+    // Raised on the first tick the shot is live: the line was warned whole and the flight ends at the ridge.
+    let raised = false;
+    const risen = ride(card, 'shot', (bed) => {
+      const step = bed.step;
+      bed.step = (n, each) => step(n, () => {
+        if (!raised && bed.hazards().some((h) => h.own['form'] === 'shot' && h.phase === 'live')) {
+          bed.state.field.barriers = [barrierOn(first, true)];
+          raised = true;
+        }
+        each?.();
+      });
+    });
+    expect(raised).toBe(true);
+    expect(risen.lines[0]!.laidLen).toBeCloseTo(first.len);
+    expect(risen.lines[0]!.flew).toBeCloseTo(half(first.len) - first.r);
+    expect(risen.lines[0]!.last).toBeLessThan(first.last);
+  });
+});

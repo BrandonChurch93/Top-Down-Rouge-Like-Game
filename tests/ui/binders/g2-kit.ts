@@ -1,0 +1,99 @@
+// What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
+import { readFileSync, readdirSync } from 'node:fs';
+import { each, find, kids, named } from '../../../src/ui/bind';
+import type { BindContext, Binder } from '../../../src/ui/bind';
+import { freshRunUi } from '../../../src/ui/flow';
+import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
+import type { StoreView } from '../../../src/ui/binders/store';
+import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
+import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
+import type { ForgeView } from '../../../src/ui/binders/upgrades';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { compose } from '../../../src/ui/compose';
+import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
+import { nameOf, words } from '../../../src/ui/words';
+
+export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
+export const TEXT_SIZES = ['', '_t125', '_t150'] as const;
+const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);
+export interface Carried { name: string; moment: string; family: string; size: string; file: LayoutFile }
+/** Every file of a screen's folder, with the moment, family and text size its name tells. */
+export function carried(screen: string): Carried[] {
+  const folder = new URL(`../../../src/ui/layouts/${screen}/`, import.meta.url);
+  return readdirSync(folder).filter((f) => NAME.test(f)).map((name) => {
+    const m = NAME.exec(name)!;
+    return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
+  });
+}
+export const said = (el: LayoutElement | null): string => (el === null ? '' : el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
+export const plain = (text: string): number => Number(text.replace(/,/g, ''));
+/** The elements without the controls a binder names (no composed file names one). */
+export const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); for (const el of each(copy)) delete el.control; return copy; };
+const MEASURES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
+/** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
+export const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (MEASURES.has(k) ? undefined : v)));
+const filled = (row: LayoutElement): number => [...each(kids(row))].filter((p) => p.part === 'pips' && p.state?.includes('filled') === true).length;
+/** The account a composed forge shows, read off the file itself. */
+export function forgeOn(elements: LayoutElement[]): ForgeView {
+  const rows = rowsOf(elements);
+  const ranks: Record<string, number> = {};
+  for (const { row, id } of rows) if (isKind(id)) ranks[id] = filled(row);
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    ranks,
+    singles: rows.filter(({ row, id }) => isSingle(id) && endCell(row)?.text_key === 'menu.upgrades.owned').map((r) => r.id),
+    selected: rows.find((r) => r.row.state === 'selected')!.id,
+  };
+}
+/** The account a composed Store shows, read off the file itself. */
+export function storeOn(elements: LayoutElement[]): StoreView {
+  const tiles = tilesOf(elements);
+  const ids = tiles.map((t) => idOn(t)!);
+  const cleared: Record<number, number> = {};
+  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'lord' && stateOn(t) !== 'lord') cleared[lock.land.number] = lock.land.levels.length; }
+  const deeds: Record<string, number> = {};
+  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'deed' && stateOn(t) === 'owned') deeds[lock.deed] = deedTarget(lock.deed)!; }
+  const task = find(elements, (el) => el.text_key === 'menu.store.achievement_task');
+  const picked = named(elements, 'selected thing')!.name_id!;
+  const lock = itemOf(picked)!.lock;
+  if (task !== null && lock.kind === 'deed') deeds[lock.deed] = plain(String(task.vars!['done']));
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    tab: tabOn(elements)!,
+    picked,
+    owned: tiles.filter((t) => stateOn(t) === 'owned' && itemOf(idOn(t)!)!.lock.kind === 'none').map((t) => idOn(t)!),
+    cleared,
+    revealed: ids.filter((id) => itemOf(id)!.lock.kind === 'reveal'),
+    deeds,
+    fresh: tiles.filter((t) => kids(t).some((k) => k.text_key === 'menu.main.new')).map((t) => idOn(t)!),
+    // A file that shows the stand-in of a turned figure is one step turned: the composed moment says no more of it.
+    ...(turnedOn(elements) ? { turn: turnStepDeg() } : {}),
+  };
+}
+
+/** The ids of the controls that take a press when a file's elements are composed in the window of its family. */
+export function pressable(file: LayoutFile, elements: LayoutElement[] = file.elements): string[] {
+  const ref = referenceSize(file.shape);
+  const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: file.shape !== FAMILIES[0], insets: referenceInsets(file.shape) };
+  const made = compose({ ...file, elements }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
+  return [...new Set(made.controls.filter((c) => c.enabled).map((c) => c.id))];
+}
+/** The live controls of a shown file that a reducer does not take and a DEAD list does not name. */
+export function unanswered(controls: readonly string[], press: (control: string) => unknown, dead: Readonly<Record<string, string>>): string[] {
+  return controls.filter((id) => press(id) === null && dead[id] === undefined);
+}
+
+/** What a file shows, element by element: its name, its part, its state, its words, and whether it is hidden. Vars are read as the words they make, so a number and its digits are one. */
+export const look = (elements: LayoutElement[]): unknown[] => [...each(elements)].map((el) => [el.name, el.part ?? null, el.state ?? null, said(el), el.hidden === true]);
+/** The context a binder is handed for a carried file, with the road's view where one is given. */
+export function contextOf(screen: string, of: Carried, elements: LayoutElement[], view?: unknown): BindContext {
+  return { screen, state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(view === undefined ? {} : { view }) } as BindContext;
+}
+/** A carried file bound, with the road's view where one is given: a copy; the file stays. */
+export function boundOf(bind: Binder, screen: string, of: Carried, view?: unknown): LayoutElement[] {
+  const elements = structuredClone(of.file.elements);
+  bind(elements, contextOf(screen, of, elements, view));
+  return elements;
+}
+/** The value imports a source file names, as written. */
+export const importsOf = (path: string): string[] => [...readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8').matchAll(/^import (?!type )[^;]*? from '([^']+)';/gm)].map((m) => m[1]!);

@@ -9,13 +9,13 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { hypot } from '../../../core/math';
 import { catalogue } from '../../../data/index';
-import { addHazard, enemyById, sharedStatus } from '../../contract/index';
-import type { Ctx, DataId, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidsOf } from '../../contract/index';
+import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked } from '../hand';
 import { births, cardsOfElite } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
-import { eliteBand, eliteGait, eliteHas, eliteNumber } from './reads';
+import type { Act, Card, Lock, Look, Mark, Motion, Whom } from './cards';
+import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -63,7 +63,7 @@ export interface EliteBag {
 }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null }
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -136,10 +136,25 @@ function lockOn(state: State, e: Enemy): Lock {
 /** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers, Burrowers"): the plan's role words. */
 const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower'];
 
-/** The bodies a rally may link inside `r` L of a place: the nearest first, ties by arrival (the rules are at `regulars` below). */
-function eligibleNear(state: State, at: Vec, r: number): Enemy[] {
+/** The word of a body's gait: the roster's (./reads.ts, rosterGait), kept once read. */
+const gaits = new Map<DataId, string | null>();
+function gaitOf(id: DataId): string | null {
+  let found = gaits.get(id);
+  if (found !== undefined) return found;
+  const body = bodyOf(id);
+  found = body ? rosterGait(body.land, body.name) : null;
+  gaits.set(id, found);
+  return found;
+}
+
+/**
+ * The bodies a rally of `who` may link inside `r` L of a place: the nearest first, ties by arrival (the rules
+ * are at `regulars` below). `land` is the caster's own.
+ */
+function eligibleNear(state: State, at: Vec, r: number, who: Whom, land: string | null): Enemy[] {
   return state.enemies
     .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
+      && (who.gaits === null || who.gaits.includes(gaitOf(o.body) ?? '')) && (!who.ownLand || (land !== null && bodyOf(o.body)?.land === land))
       && hypot(o.pos.x - at.x, o.pos.y - at.y) <= r)
     .sort((a, b) => hypot(a.pos.x - at.x, a.pos.y - at.y) - hypot(b.pos.x - at.x, b.pos.y - at.y) || a.spawnTick - b.spawnTick || a.id - b.id);
 }
@@ -157,10 +172,12 @@ function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
     // children)". "Unlinked" is the module's read (`linked` of ../hand, D's ruling of Dec 3, 2026).
     // PICK (ENEMIES-behaviours.md l.414 "One link per ally, no stacking or re-roll during its life"; l.119 and
     // l.122 of Pack Snarl do not say "unlinked"): a linked body is not a target of any of the five rallies.
-    // PICK (the state holds no gait, no land and no word for "underground"): a body's gait and land are not
-    // read, and a Flier or a Burrower is left out wherever it is, as the War Banner's hand leaves it out.
+    // The gait and the land each line names are the card's `who` (./cards.ts, Whom), read of the roster: the
+    // body's gait word by its land and name, and its land of the catalogue (the manager's BUILD-24, point 2).
+    // PICK (the state holds no word for "underground"): a Flier or a Burrower is left out wherever it is, as
+    // the War Banner's hand leaves it out.
     // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
-    regulars: (r) => eligibleNear(state, e.pos, r),
+    regulars: (r, who) => eligibleNear(state, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,
     lock: () => lockOn(state, e),
   };
@@ -193,9 +210,36 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
   return state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.own['elite'] === true && h.attack === card.name && h.phase !== 'spent');
 }
 
+/**
+ * What ends a danger mark and a shot of the elites (l.20): "danger marks and projectiles clip strictly at
+ * solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars". The walls are
+ * the solids of the class 'wall' (CONTRACT 3, S2); a Sand Ridge is a barrier that says it stops shots (S1).
+ */
+function wallsOf(state: State, shots: boolean): Solid[] {
+  return solidsOf(state).filter((s) => s.class === 'wall' || (shots && s.class === 'barrier' && (s as Barrier).stopsShots === true));
+}
+
+/**
+ * How far a line of `len` L from (x, y) along (ux, uy) is open before the first of `solids`.
+ * PICK (l.20 names the clip and no test of it): a lane or a shot ends where its centre line first meets the
+ * wall, so a lane that runs beside a wall is not cut by its own width. To undo: hand the half width to firstHit.
+ */
+function openTo(solids: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number): number {
+  if (solids.length === 0 || !(len > 0)) return len;
+  const hit = firstHit(solids, x, y, x + ux * len, y + uy * len);
+  return hit ? len * hit.t : len;
+}
+
+/** The key under which a shot that a wall stopped is kept beside the groups that landed (`EliteBag.landed`). */
+function stoppedKey(cast: number, group: number): string {
+  return `${cast}:${group}:wall`;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
-  if (m.unless > 0 && bag.landed.includes(`${cast}:${m.unless}`)) return;
+  // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
+  // termination with NO Stage 2 split" (l.286).
+  if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
   // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
@@ -207,6 +251,21 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
     sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
     laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
   }
+  // A shot's line is drawn as far as its first wall, and a strip's lane likewise (l.20; l.143, l.341, l.519).
+  if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
+    sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
+    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+  }
+  if (m.form === 'strip' && sweep.k === 'stand' && laid.shape.kind === 'capsule') {
+    const c = laid.shape;
+    const len = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+    if (len > 0) {
+      const ux = (c.x1 - c.x0) / len;
+      const uy = (c.y1 - c.y0) / len;
+      const open = openTo(wallsOf(state, false), c.x0, c.y0, ux, uy, len);
+      laid.shape = { ...c, x1: c.x0 + ux * open, y1: c.y0 + uy * open };
+    }
+  }
   const liveAt = tick + m.tell;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
@@ -214,7 +273,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   // own hurts for the whole strike; a `once` hazard lands one hit in it.
   const endAt = m.cls ? liveAt + Math.max(1, m.live) : liveAt;
   const h = addHazard(state, {
-    ownerId: e.id, owner: 'enemies', attack: card.name, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
     own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
     // CONTRACT 3, H6: the tick its tell began.
@@ -236,7 +295,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
 }
 
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
-function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
+function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
   if (m.k === 'body') {
     if (e === null || host === null) return null;
     // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
@@ -252,6 +311,9 @@ function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | n
     // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
     let open = m.open ?? m.len;
     if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
+    // A shot ends at a wall, and at a ridge that rose since it was warned ("an already warned Bolt ... can only
+    // become shorter, never change direction", ENEMIES-behaviours.md l.564).
+    if (m.walls === true) open = Math.min(open, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
     const s1 = Math.min((m.len * (at + 1)) / n, open);
     const s0 = Math.min(Math.max(0, (m.len * at) / n - m.back), s1);
     return { kind: 'capsule', x0: m.x + m.ux * s0, y0: m.y + m.uy * s0, x1: m.x + m.ux * s1, y1: m.y + m.uy * s1, r: m.r };
@@ -303,7 +365,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
         h.phase = 'spent';
         continue;
       }
-      const shape = moved(m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
+      const shape = moved(state, m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
       if (shape) h.shape = shape;
     }
     bag.hz.push(rec);
@@ -370,7 +432,7 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     bag.spots = [];
   }
   if (card.rally) {
-    const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach).slice(0, card.rally.targets);
+    const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach, card.rally.who).slice(0, card.rally.targets);
     const until = tick + card.rally.ticks;
     if (targets.length > 0) host.link(e, targets, until, card.rally.speedOnly);
     bag.rallied = targets.map((o) => o.id);
@@ -380,7 +442,7 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     // on the strike's first tick, for the card's duration.
     // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
     const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether } : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether, gaits: card.rally.who.gaits ? [...card.rally.who.gaits] : null, ownLand: card.rally.who.ownLand } : null;
   }
 }
 
@@ -407,7 +469,7 @@ function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
   bag.rallied = held.filter((o) => !out.includes(o)).map((o) => o.id);
   const room = z.targets - bag.rallied.length;
   if (room <= 0) return;
-  const come = eligibleNear(state, z, z.r).slice(0, room);
+  const come = eligibleNear(state, z, z.r, z, bodyOf(e.body)?.land ?? null).slice(0, room);
   if (come.length === 0) return;
   host.link(e, come, z.until, z.speedOnly);
   for (const o of come) bag.rallied.push(o.id);
@@ -634,6 +696,138 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
   return null;
 }
 
+function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
+  const cards = cardsFor(ctx, e);
+  if (cards.length === 0) return 'free';
+  const bag = bagOf(e, cards.length);
+  const k = keys(e);
+  const tick = state.clock.tick;
+  const dt = 1 / ctx.data.stepHz;
+  // A body that returns takes up what was left of each cooldown when it left ("Health and attack cooldown
+  // remainder are preserved ... resuming cooldown after grace", ENEMIES-elites.md l.19; ENEMIES-bosses.md
+  // l.71): the remainders count from the first tick the host lets the body start a card again.
+  if (bag.left.length > 0) {
+    if (!host.mayStart(e)) return 'free';
+    bag.cds = bag.left.map((left) => tick + left);
+    bag.left = [];
+  }
+  refresh(state, e, host, bag);
+  let fresh = -1;
+  if (bag.card >= 0) {
+    const card = cards[bag.card]!;
+    const act = card.acts[bag.act]!;
+    if (bag.st === 'tell' && tick >= bag.until) {
+      bag.st = 'strike';
+      bag.start = tick;
+      bag.until = tick + act.strike;
+      k.st = 'strike';
+      k.until = bag.until;
+      strikeBegins(state, e, host, bag, card);
+    }
+    if (bag.st === 'strike' && tick >= bag.until) {
+      const from = card.from === 'start' ? bag.start : tick;
+      const look = lookAt(state, e, bag, -1);
+      e.vel = { x: 0, y: 0 };
+      if (bag.act + 1 < card.acts.length && card.again(look)) {
+        // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
+        bag.st = 'pivot';
+        bag.until = from + card.rest;
+        k.st = 'recover';
+        k.until = bag.until;
+      } else if (card.chain && look.d <= card.chain.within) {
+        bag.st = 'chain';
+        bag.until = from + card.chain.rest;
+        k.st = 'recover';
+        k.until = bag.until;
+      } else recover(e, host, bag, card, from);
+    }
+    if (bag.st === 'pivot' && tick >= bag.until) {
+      // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
+      const lock = card.again(lookAt(state, e, bag, -1));
+      if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
+      else recover(e, host, bag, card, tick);
+    } else if (bag.st === 'chain' && tick >= bag.until) {
+      bag.first = bag.card;
+      beginCard(state, e, host, bag, cards, card.chain!.to, lockOn(state, e));
+    } else if (bag.st === 'recover' && tick >= bag.until) {
+      // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
+      // later of its recovery's end and the effect's end.
+      const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
+      bag.cds[bag.card] = free;
+      if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
+      fresh = bag.card;
+      bag.card = -1;
+      bag.first = -1;
+      bag.st = 'idle';
+      bag.lock = null;
+      bag.guard = 'up';
+      k.st = 'move';
+      k.hz = -1;
+    }
+    if (bag.st === 'strike') {
+      const now = cards[bag.card]!.acts[bag.act]!;
+      if (now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)) {
+        // "Rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends
+        // into Recovery" (l.20): the card's whole recovery from this tick, and no linked act after it.
+        for (const rec of bag.hz) {
+          const h = hazardOf(state, rec.id);
+          if (h && h.own['form'] === 'rush') h.phase = 'spent';
+        }
+        k.hz = -1;
+        recover(e, host, bag, cards[bag.card]!, tick);
+      } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
+        // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
+        const step = now.rush / now.strike;
+        const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
+        e.vel = { x: (bag.lock.ux * step * went) / dt, y: (bag.lock.uy * step * went) / dt };
+        // "Solid tree trunks or walls halt that lunge without extra wall damage" (l.111): the sweep of the cut tick is the last.
+        // PICK (l.111 names the halt, not what the strike's time does after it): the body stands out the rest
+        // of the strike and then recovers, so a cut rush is no shorter card.
+        if (went < 1) bag.halt = 2;
+      }
+      e.contact = false;
+    }
+  }
+  if (bag.card < 0 && host.mayStart(e)) {
+    const look = lookAt(state, e, bag, fresh);
+    for (let at = 0; at < cards.length; at++) {
+      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
+      const lock = cards[at]!.when(look);
+      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
+      beginCard(state, e, host, bag, cards, at, lock);
+      break;
+    }
+  }
+  tend(state, e, host, bag, cards);
+  if (bag.halt === 2) bag.halt = 1;
+  return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
+}
+
+/**
+ * CONTRACT 3, E15 (../../contract/types.ts, EnemyAct): what the body's card does now, written by the hand that
+ * plays the body, from the tell's first tick: 'tell', then 'strike', then 'recover' (a pivot between two acts
+ * of a card and the rest before a chained card are 'recover'; the next act reads 'tell' again with the same
+ * card). `since`: the first tick of that state; `until`: the tick it ends, shifted with the body's clocks while
+ * it is held; `dir`: the act's locked bearing. Between cards the body holds no `act` ("absent = 'move'").
+ * PICK (types.ts: "`card` is the code Hazard.card holds", "The form of the code is the data's to name"; the
+ * data names no code for an elite's card, src/data/attack-cards.ts `code?`, held by the kit's cards alone):
+ * the code is the card's heading, the key the data's tables of the elites' cards are read by, and the hazards
+ * of the card hold it as `card`. To undo: one name here and in `lay`.
+ */
+function show(state: State, ctx: Ctx, e: Enemy): void {
+  const cards = cardsFor(ctx, e);
+  const bag = cards.length > 0 ? bagOf(e, cards.length) : null;
+  const card = bag && bag.card >= 0 ? cards[bag.card] : undefined;
+  if (!bag || !card || !bag.lock || bag.st === 'idle') {
+    delete e.act;
+    return;
+  }
+  const now = bag.st === 'tell' ? 'tell' : bag.st === 'strike' ? 'strike' : 'recover';
+  const was = e.act;
+  const since = was && was.state === now && was.card === card.heading ? was.since : state.clock.tick;
+  e.act = { state: now, since, until: bag.until, card: card.heading, dir: { x: bag.lock.ux, y: bag.lock.uy } };
+}
+
 export const elites: Hand = {
   plays(e: Enemy): boolean {
     if (e.owner !== 'enemies' || e.form !== 'namedElite') return false;
@@ -648,110 +842,9 @@ export const elites: Hand = {
   },
 
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
-    const cards = cardsFor(ctx, e);
-    if (cards.length === 0) return 'free';
-    const bag = bagOf(e, cards.length);
-    const k = keys(e);
-    const tick = state.clock.tick;
-    const dt = 1 / ctx.data.stepHz;
-    // A body that returns takes up what was left of each cooldown when it left ("Health and attack cooldown
-    // remainder are preserved ... resuming cooldown after grace", ENEMIES-elites.md l.19; ENEMIES-bosses.md
-    // l.71): the remainders count from the first tick the host lets the body start a card again.
-    if (bag.left.length > 0) {
-      if (!host.mayStart(e)) return 'free';
-      bag.cds = bag.left.map((left) => tick + left);
-      bag.left = [];
-    }
-    refresh(state, e, host, bag);
-    let fresh = -1;
-    if (bag.card >= 0) {
-      const card = cards[bag.card]!;
-      const act = card.acts[bag.act]!;
-      if (bag.st === 'tell' && tick >= bag.until) {
-        bag.st = 'strike';
-        bag.start = tick;
-        bag.until = tick + act.strike;
-        k.st = 'strike';
-        k.until = bag.until;
-        strikeBegins(state, e, host, bag, card);
-      }
-      if (bag.st === 'strike' && tick >= bag.until) {
-        const from = card.from === 'start' ? bag.start : tick;
-        const look = lookAt(state, e, bag, -1);
-        e.vel = { x: 0, y: 0 };
-        if (bag.act + 1 < card.acts.length && card.again(look)) {
-          // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
-          bag.st = 'pivot';
-          bag.until = from + card.rest;
-          k.st = 'recover';
-          k.until = bag.until;
-        } else if (card.chain && look.d <= card.chain.within) {
-          bag.st = 'chain';
-          bag.until = from + card.chain.rest;
-          k.st = 'recover';
-          k.until = bag.until;
-        } else recover(e, host, bag, card, from);
-      }
-      if (bag.st === 'pivot' && tick >= bag.until) {
-        // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
-        const lock = card.again(lookAt(state, e, bag, -1));
-        if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
-        else recover(e, host, bag, card, tick);
-      } else if (bag.st === 'chain' && tick >= bag.until) {
-        bag.first = bag.card;
-        beginCard(state, e, host, bag, cards, card.chain!.to, lockOn(state, e));
-      } else if (bag.st === 'recover' && tick >= bag.until) {
-        // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
-        // later of its recovery's end and the effect's end.
-        const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
-        bag.cds[bag.card] = free;
-        if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
-        fresh = bag.card;
-        bag.card = -1;
-        bag.first = -1;
-        bag.st = 'idle';
-        bag.lock = null;
-        bag.guard = 'up';
-        k.st = 'move';
-        k.hz = -1;
-      }
-      if (bag.st === 'strike') {
-        const now = cards[bag.card]!.acts[bag.act]!;
-        if (now.rush > 0 && tick < (sharedStatus(e).rootUntil ?? 0)) {
-          // "Rooting a travelling strike halts the body in place, clears the unreached mark immediately, and ends
-          // into Recovery" (l.20): the card's whole recovery from this tick, and no linked act after it.
-          for (const rec of bag.hz) {
-            const h = hazardOf(state, rec.id);
-            if (h && h.own['form'] === 'rush') h.phase = 'spent';
-          }
-          k.hz = -1;
-          recover(e, host, bag, cards[bag.card]!, tick);
-        } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
-          // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
-          const step = now.rush / now.strike;
-          const went = host.step(e, bag.lock.ux * step, bag.lock.uy * step);
-          e.vel = { x: (bag.lock.ux * step * went) / dt, y: (bag.lock.uy * step * went) / dt };
-          // "Solid tree trunks or walls halt that lunge without extra wall damage" (l.111): the sweep of the cut tick is the last.
-          // PICK (l.111 names the halt, not what the strike's time does after it): the body stands out the rest
-          // of the strike and then recovers, so a cut rush is no shorter card.
-          if (went < 1) bag.halt = 2;
-        }
-        e.contact = false;
-      }
-    }
-    if (bag.card < 0 && host.mayStart(e)) {
-      const look = lookAt(state, e, bag, fresh);
-      for (let at = 0; at < cards.length; at++) {
-        if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
-        const lock = cards[at]!.when(look);
-        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
-        beginCard(state, e, host, bag, cards, at, lock);
-        break;
-      }
-    }
-    tend(state, e, host, bag, cards);
-    if (bag.halt === 2) bag.halt = 1;
-    return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
+    const says = playOn(state, ctx, e, host);
+    show(state, ctx, e);
+    return says;
   },
 
   hold(state: State, ctx: Ctx, e: Enemy): void {
@@ -780,6 +873,7 @@ export const elites: Hand = {
         h.endAt += 1;
       }
     }
+    show(state, ctx, e);
   },
 
   /**
@@ -808,7 +902,25 @@ export const elites: Hand = {
       const by = enemyById(state, h.ownerId);
       if (by && keys(by).hz === h.id) keys(by).hz = -1;
       if (tick >= h.endAt) continue;
-      const shape = moved(h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
+      // A shot whose head stood at its wall when this tick began is over. "Clipped individually" (l.143,
+      // l.341): it lands nothing for its group and its flock flies on, one fewer; a mark that waits on its
+      // clean travel is not laid (l.286).
+      const m = h.own['m'] as unknown as Motion;
+      if (m.k === 'sweep' && m.walls === true) {
+        const open = Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
+        if (open < m.len && (m.len * (tick - h.liveAt)) / (h.endAt - h.liveAt) >= open) {
+          h.phase = 'spent';
+          for (const o of state.hazards) if (o !== h && o.phase !== 'spent' && o.own['elite'] === true && o.own['form'] === 'shot' && key(o) === key(h) && (o.own['flock'] as number) > 0) o.own['flock'] = (o.own['flock'] as number) - 1;
+          const bag = by?.ai['elite'] as unknown as EliteBag | undefined;
+          const g = h.own['g'] as number;
+          if (bag) {
+            bag.hz = bag.hz.filter((r) => r.id !== h.id);
+            if (g > 0 && !bag.landed.includes(stoppedKey(h.own['cast'] as number, g))) bag.landed.push(stoppedKey(h.own['cast'] as number, g));
+          }
+          continue;
+        }
+      }
+      const shape = moved(state, h.own['m'] as unknown as Motion, tick - h.liveAt, h.endAt - h.liveAt, by ?? null, null);
       if (shape) h.shape = shape;
     }
   },
@@ -839,5 +951,6 @@ export const elites: Hand = {
     const k = keys(e);
     k.st = 'move';
     k.hz = -1;
+    delete e.act;
   },
 };

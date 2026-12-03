@@ -9,6 +9,10 @@ import { nameOf } from '../words';
 
 export const screens = ['victory', 'defeat'] as const;
 
+/** Victory's main button, by its two words (GAME-PLAN-exact-rules.md l.89, F6): on levels 1 to 9, and on a lord's level. */
+export const NEXT = 'run.victory.next';
+export const CONTINUE = 'run.victory.continue';
+
 /**
  * The amount of each gold line of the results, by the line's text key: every line apart, as the settlement's
  * receipt holds it (src/sim/field/index.ts, receiptOf: exact-rules G3, F5). Null before the run has ended.
@@ -82,7 +86,12 @@ function bindResults(elements: LayoutElement[], state: State): void {
   // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
   for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
   // Phase 1 holds one level and no Upgrades screen (work/PHASE-1-MAP.md 6.1): the two buttons show, dim.
-  for (const key of ['run.victory.next', 'run.result.upgrades']) for (const el of byKey(elements, key)) el.off = true;
+  for (const key of [NEXT, 'run.result.upgrades']) for (const el of byKey(elements, key)) el.off = true;
+  // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main
+  // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
+  // STAND-IN: it stays dim. What it opens (the mount's reveal on a first win, else the World Map) asks whether
+  // the win is the first, which is the account's and which no save keeps yet.
+  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
 }
 export const bind: Binder = (elements, { state }) => {
   if (state !== null) bindResults(elements, state);

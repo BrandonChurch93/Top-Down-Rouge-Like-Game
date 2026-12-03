@@ -398,3 +398,15 @@ Style and finish: the hand-painted game art of picture 2 (the finished game view
 
 No letters, no numbers, no symbols, no emblems, no red, no crimson, no magenta, no pink, no flame, no spark, no sparkle stars, no glow, no light rays, no beams, no dust, no flying coins, no shadow, no people, no frame, no border, no background colour, no text.
 ```
+
+## Loot, the second pass (Dec 3, 2026, 4:25 AM MT): no take; the gems' size mended; one fault of mine withdrawn
+
+Ordered by the lead (mails of 3:10 AM and 4:06 AM MT): my own faults of the kind "does not match the approved picture". Read against the approved SC1 at its own size (its knight by ruler gives about 148 pixels a L). No picture was generated in this pass; the takes stand as they stood (gems 2 made, 1 kept; loot sheet 1 made, 1 kept for its gold).
+
+- WITHDRAWN, my fault "the coin is a stack of four where SC1 shows single coins". MEASURED on SC1: it shows its gold as small piles of about four coins at five places (about (1478,710), (1592,694), (1444,756), (991,793) and (442,680) of its 1672x941 pixels) and no single coin. `coin.png` (a pile of four, 0.30 L wide) is SC1's pile in count, in size and in finish; it stays.
+- MOOT, "the red gem orange-red": the gems were retaken to PA3 by the manager's ruling (the section above); no gem is red.
+- MENDED by script, the gems' size. The plan's dark edge was laid on top of the longest side, so the first tier stood 0.39 L tall in its file: over its stand-in and 1.6 times SC1's gem (about 35 of SC1's pixels tall, 0.24 L). `make.py` now counts the edge into the longest side (`GEMS` stay 0.30, 0.38, 0.46 L): the first tier is 0.30 L tall with its edge and its paint 0.24 L, SC1's gem by ruler. The files `gem_tier0.png`, `gem_tier1.png`, `gem_tier2.png` are made anew from `original/gem_sheet_t2.png` (sha256 0cb1df04a4bc640c6739b4ce52a1dc9de1123cec1456dfe2acc5511d7667e009), bytes of the original untouched. PICK: the approved picture gives the size (the lead's word of 3:26 AM MT, "the picture wins"); the edge's width and colour are the plan's (`gem_edge_px`, `gem_edge_rgb`, game-plan/BALANCE.md l.352) and are not touched.
+- The proof `proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x2608.jpg` gains a row: SC1 as it is beside the same place with the made files laid on it at SC1's pixels a L, at 300%.
+
+What a fresh eye would still fault (kinds of kit/FAULTS.md, no number): the gems wear a far heavier dark edge than SC1's own gems, whose outline is thin and of their own dark colour (does not match the approved picture; it is the plan's edge, asked by the pale floor of land 8, so it stays until the plan says otherwise); the gems' faces are cleaner and more even than SC1's brushed ones; the pouch and the purse have no like in SC1 and are judged against their reference alone; the first tier is a small mark at the wide window (about 17 by 24 pixels).
+

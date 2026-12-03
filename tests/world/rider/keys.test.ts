@@ -25,13 +25,11 @@ describe('the keys of the knight on the Destrier', () => {
     }
   });
 
-  it('hold every frame the painter lays: each key, its outline pair (the cape has none) and its white shape', () => {
+  it('hold every frame the painter lays: each key, its outline pair and its white shape', () => {
     const names = (m: Part) => new Set(m.frames.map((f) => f.name));
     const horse = [...rig.gallop, ...rig.halt].map((s) => `horse-${s}`);
     for (const key of [...horse, ...rig.mane, ...rig.tail]) for (const pre of ['', 'edge-', 'flash-']) expect(names(mount), `${pre}${key}`).toContain(`${pre}${key}`);
-    for (const key of ['knight', ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
-    expect(names(knight)).toContain('edge-knight');
-    for (const cape of [...rig.cape, ...rig.capeHang]) expect(names(knight)).not.toContain(`edge-${cape}`);
+    for (const key of ['knight', ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'edge-', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
     expect(Object.keys(rig.states).sort()).toEqual([...rig.gallop, ...rig.halt].sort());
   });
 

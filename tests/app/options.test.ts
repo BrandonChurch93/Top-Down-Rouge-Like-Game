@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { OPTION_NAMES, optionOn } from '../../src/sim/contract/index';
 import { createCore } from '../../src/app/core';
-import { makeCore, windowOf, WINDOW_NAMES } from './helpers';
+import type { Core } from '../../src/app/core';
+import { makeCore, SEED, windowOf, WINDOW_NAMES } from './helpers';
 
 const optionInputs = (core: ReturnType<typeof makeCore>) => core.replay()!.inputs.flatMap((e) => (e.type === 'options' ? [e] : []));
 const ON = 'on';
@@ -90,5 +91,28 @@ describe('the player\'s options go to the rules', () => {
     for (let i = 0; i < file.inputs.length + OPTION_NAMES.length; i++) again.step();
     expect(optionInputs(again)).toEqual(optionInputs(first));
     expect(again.state()!.options).toEqual(first.state()!.options);
+  });
+
+  it('a run started with a commit carries it, and so meets the hash of the run it was recorded from (contract 3, P2)', () => {
+    const recorded = createCore({ window: windowOf('wide'), seed: SEED, buildCommit: 'the recorder' });
+    recorded.act('menu.title.ride');
+    recorded.step();
+    const file = recorded.replay()!;
+    expect(file.buildCommit).toBe(recorded.state()!.meta.buildCommit);
+    const play = (commit?: string): Core => {
+      const page = createCore({ window: windowOf('wide'), seed: SEED, buildCommit: 'the page' });
+      page.setPlayback(true);
+      page.startRun(file.start, file.seed, recorded.capRow(), commit);
+      page.queueInputs(file.inputs);
+      page.step();
+      return page;
+    };
+    // Given the file's commit, the page's state is the recorder's; given none, it carries the page's own and its hash is another.
+    const given = play(file.buildCommit);
+    expect(given.state()!.meta.buildCommit).toBe(file.buildCommit);
+    expect(given.stateHash()).toBe(recorded.stateHash());
+    const own = play();
+    expect(own.state()!.meta.buildCommit).not.toBe(file.buildCommit);
+    expect(own.stateHash()).not.toBe(recorded.stateHash());
   });
 });

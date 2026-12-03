@@ -6,32 +6,12 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
 import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, tierOf } from './hand';
-import { at, classesOf, num, standIns, tierNum, words } from './reads';
+import { classesOf, num, tierNum } from './reads';
 
 const ROLE = 'Sapper';
 const LIT = 'Lit Fuse, Sapper';
 const DEEP = 'Deep Fuse, elite Sapper';
 const DEAD = 'Dead Fuse, Sapper killed by the player or by another Sapper before a live blast';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.280 to l.287.
-  [LIT]: {
-    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
-    tougher_radius_L: at('Changes', 'L', 0),
-    cap: words('When', '(\\w+) live fuse through'), capLater: words('When', ', (\\w+) from LA\\d only'), capLaterFromLand: words('When', 'from LA(\\d) only'),
-  },
-  // EB l.291 to l.298.
-  [DEEP]: {
-    range_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), radius_L: at('Tell', 'L', 0), coreRadius_L: at('Tell', 'L', 1),
-    strike_s: at('Strike', 's', 0),
-  },
-  // EB l.302 to l.309.
-  [DEAD]: {
-    chainDelay_s: at('When', 's', 0), strike_s: at('Strike', 's', 0), radius_L: at('Strike', 'L', 0),
-    tougher_radius_L: at('Changes', 'L', 0), eliteRadius_L: at('Changes', 'L', 1),
-  },
-});
 
 /** The words a hazard of this hand carries in Hazard.own.hand. */
 const BLAST = 'sapper.blast';
@@ -117,6 +97,9 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
 }
 
 export const sapper: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

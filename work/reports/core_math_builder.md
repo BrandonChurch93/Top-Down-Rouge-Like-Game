@@ -1,5 +1,78 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 7 (two tracks at one trigger: the named one alone; and SOUND 6b, the game's chunk made light again), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 4d7e88cd (T26). Two changes since SOUND 6 (cdd9dcfc), both in `src/sound/` and
+`tests/sound/` alone. src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### SOUND 7: THE ORDER of 5:17 AM MT (the manager's mail BUILD-24, 5:10 AM MT, point 3)
+
+- The finding was right: as paired, `ringLocked.lord` at the key `The Dawn Archon` fits S020 (key `*`) and S021 (his
+  name), and `cuesOf` gave both. SOUND 6 kept the two apart only one step later (`oneTrack`, in the count and the
+  session), with the two cue ids typed in `src/sound/tracks.ts`.
+- Built in `cuesOf` (`src/sound/pairing.ts`): where a track is paired with a trigger at a named key and another track
+  with the same trigger at `*`, the named key's track alone fires at that key. S021 alone at the Dawn Archon's ring;
+  S020 at every other lord's. `cuesFitting` is the pairing as written (what `cuesOf` was).
+- `OWN_TRACKS` is read from the pairing now (the named track to the track that gives way to it): no cue id is typed
+  in `src/sound/`. Two tracks named at one key, or two at `*` of one trigger, throw at load.
+- The manager's ruling BUILD-22 C.7 stands on top of it, unchanged (`oneTrack`): where S021 has no file (today), S020
+  sounds in its place at his ring; where it has one, S021 alone; never both.
+- PICK (`src/sound/pairing.ts`; SOUND.md l.215, "Only the playing music track is held decoded"): the rule holds
+  between two tracks of the music list (the data's `kind` is `track`), and between no other two cues. To undo:
+  widen `isTrack`.
+- Why not every cue: MEASURED by the test (printed), 351 pairs of cues meet at one trigger this way, one at `*` and
+  one at a named key. 1 is of two tracks (S020, S021). The other 350 stand at 10 triggers and are one-shots the plan
+  sounds together; the rule on them would silence, for one, the boss music S018 at 71 named rings:
+  - `bossKilled`: B005, P003, S019 at `*`, with 72 cues at named keys (a boss's own death).
+  - `bossOpen`: D002, with 61. `lordKilled`: D007, S022, with 9. `eliteArrived`: L003, with 3 (L072 to L074).
+  - `runBegins.land`: M010, with 16 (A001 to A008, S001 to S008). `riderHit`: M011, with 1 (M012, "With row 12").
+  - `chestDropped`: P012, with 1 (B009). `ringLocked`: S018, with 13. `app.mountWon`: S030, U033, with 9 (M014 on).
+  - `bossEscaped`: U005, with 3 (B060, B336, B407).
+  That each of those reads as "together" in the plan: STATED for M011/M012, S018/B001, P012/B009, U005/B060, D007/D024,
+  S030/U033/M014, D002/B015, L003/L072 (their rows read in src/data/sound.json); the rest not read row by row.
+- The test (`tests/sound/contract3.test.ts`, "THE ORDER"): the two lines as they stand; the control `cuesFitting`
+  fits both at his ring; `cuesOf` gives S021 alone there and S020 at Castellan Vane's; at each of the 10 other
+  triggers a named key still fires its own cue and every cue at `*`; of all 351 pairs exactly one is of two tracks.
+  The lines are read through `pairing` (the file `pairing-ahead.json` over the data's view), so the test stands on
+  the day the view holds them and the file drops them (they are l.50 and l.51 of the file on this head).
+
+### SOUND 6b: the line owed (which chunk held the 84,242 bytes)
+
+- `dist/assets/game-*.js`, the whole of it: 1,465,343 bytes on t26's main, 1,549,585 on SOUND 6. MEASURED 5:07 AM MT:
+  a build of origin/main 4d7e88cd in a second tree (703 files, 18,557,122 bytes, the lead's number) against SOUND 6's
+  dist/, file by file with the hash taken off the name: one file differs.
+- The cause: `src/sound/signals.ts` called `dataTable('mutations')` for the ids of the mutations' stages, and was the
+  first reader of `src/data/tables.json` in the game's chunk: all 11 tables rode in (79,223 bytes as one line),
+  beside a copy already in `contract-*.js`. The rest was `pairing-ahead.json` (+1,907) and the sound's code.
+- The cure (295b49f1): `src/sound/stages.json` (813 bytes: line, stage number, stage id), made from the table by
+  `tests/sound/gen/stages-gen.ts` and held to it by a test (`SOUND_STAGES_WRITE=1 npx vitest run
+  tests/sound/contract3.test.ts` writes it; never by hand). signals.ts reads the file; no key changed, so the rows
+  mailed to the data stand. A stand-in on my side: a narrow view of the data would take its place.
+- MEASURED after: game-*.js 1,471,599 bytes (+6,256 over t26's); `tables.json` is in no game chunk (`rg -c
+  upgradeSingles dist/assets/game-*.js`: no line).
+
+### MEASURED
+
+- SOUND 6b, 295b49f1, 5:10 to 5:19 AM MT, the whole: `npm test` exit 0; vitest 347 files passed, 0 failed, 0
+  skipped; 4,652 tests passed, 0 failed, 92 skipped, 11 todo (SOUND 6 + 1 test, the file of the stages).
+  `npm run build` exit 0: 703 files, 18,562,555 bytes; 0 not relative; 0 outside addresses.
+- SOUND 7, ef635502 (295b49f1 + pairing.ts, tracks.ts, contract3.test.ts), 5:21 to 5:23 AM MT, focused as ordered:
+  `npx tsc --noEmit` exit 0, no line; `npx vitest run tests/sound`: 6 files, 64 tests passed (on the same files
+  before the commit); `npm run build` exit 0: 703 files, 18,563,378 bytes; 0 not relative; 0 outside addresses.
+  The whole `npm test` on ef635502: NOT run (the order: focused proofs only).
+- The control, by hand and put back (5:22 AM MT): with the rule out of `cuesOf` (the filter taken off),
+  `npx vitest run tests/sound/contract3.test.ts`: 1 failed, 10 passed (`expected [ 'S020', 'S021' ] to deeply equal
+  [ 'S021' ]`); with it back, 11 passed.
+
+### PICKS: 1 new (the rule holds between tracks alone); 25 marked `PICK` in src/sound and tests/sound
+
+### NOT DONE
+
+- As SOUND 6 below. Not run against DV17 again: the two lines of S020 and S021 are the same there (STATED: the data's
+  mail of 4:28 AM MT says its view equals the file of 547a39f3).
+- H's `reachOf` and G's session were not re-read for this change; `cuesOf` gives one cue less at one key, nothing
+  else moved.
+
 ## SOUND 6 (the sound on CONTRACT 3's events; two rulings built), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main 4d7e88cd (T26). Everything is in `src/sound/` and `tests/sound/`.
