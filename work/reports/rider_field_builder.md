@@ -2,6 +2,115 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 11:15 AM MT: B SOLID 2 2f70686f, for t33, on CONTRACT 3B 3619d19e (the casts gone; FieldModule.freePlaceAlong wired; the cost with solids to be)
+
+What it stands on: main 34a176cf (T31 LANDED 2b954df4 and the kit landing's merge) by the merge f8bbb218 (11:05 AM MT; no file of my folders in it); CONTRACT 3B 3619d19e (A's mail of 11:12 AM MT, agent/integration) by the merge 9722f2b3. Both merges end with the trailer; no rebase, no force. The rev holds all of the held B SOLID TO BE (4db8f15c, 77e90d65), 3c345854, 4ed1e80f and this.
+
+- `src/sim/rider/way-out.ts`: `solidToBe` reads `h.effect === 'solid'` by the contract's HazardEffect; the stand-in string and its comment are gone. The two PICKs at solidToBe stand as they were.
+- `tests/sim/rider/way-out.test.ts`, `tests/sim/rider/words.test.ts`: the three casts are gone. words.test.ts asks every word of the contract's HAZARD_EFFECTS (and that 'none', 'slow', 'solid' are among them) where it asked the three typed words: it asks what it asked and any word to come.
+- `src/sim/field/index.ts`: the module's `freePlaceAlong` is the field's own function of ./solids.ts (the lead's mail of 10:12 AM MT, for J, addendum 012 rule 10). No change of its behaviour but 4ed1e80f's (a way of no length). `tests/sim/field/solids.test.ts`: `field.freePlaceAlong` is the function, and through the contract's FieldModule it gives the function's place, a new point.
+- Hazard.shape is AnyShape (3B): my readers took AnyShape already (shapeTouchesRider, shapeGap, circleAbout: the box among them); tsc has no error in src/sim/rider, src/sim/field or their tests.
+
+MEASURED on 2f70686f:
+- `npx tsc --noEmit`: 1 error, not mine: src/scenes/level/model.ts(1232,129), AnyShape handed to a Shape (the scene's; A's mail: "cured by its rev in the pair"). `npm run build`: exit 1, "build: FAIL at tsc", the same one error. So no whole `npm test` was run here: it stops at tsc.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract/hazard-effect.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`: 41 files, 784 passed, 0 failed. `npx vitest run tests/sim/contract tests/sim/integration/way.test.ts`: 11 files, 160 passed, 0 failed.
+- Bites (/tmp/bites4.py, 18 changes of the lines of the solids to be, one at a time, way-out.test.ts): 17 red; 1 green, the cost's own cut (asking the standing points in every step a ridge stands), which changes no answer. One more on the field: the module made to call freePlace instead: solids.test.ts red (3 failed).
+- The cost of an asking with solids to be (the bench of /tmp/bench, second pass, ms a call, 0 / 12 solids of the level; `LandRule.SandRidgesCap` ridges in their tell near him): the named worst (no way out, a corridor 2 L wide for 1.5 s): no ridge 0.34 / 0.35; ridges near 0.53 / 0.49; ridges far off 0.39 / 0.38. The 13 thin stripes: no ridge 0.87 / 1.06; ridges near 1.18 / 1.13. At 4db8f15c the named worst with the ridges near was 0.72 / 0.60. The answers are the same in every case.
+
+PICKS: none new. way-out.ts 8 (two at solidToBe), field/solids.ts 4, rider/stand.ts 1, tests/sim/rider/death-moment.test.ts 1; rider/index.ts and field/index.ts as before.
+
+NOT DONE: a whole npm test and a green build on this tree (the scene's one error of 3B). The keg on the standard as a test in the repo (owed on T32's main: J2's 824e409d is not in main 34a176cf). No ride with L1's ridge laid as 'solid' and raised.
+
+## Dec 3, 2026, 10:37 AM MT: on the way to the rev for t33 (3c345854 the cost with solids to be; 4ed1e80f freePlaceAlong's way of no length; BUILD-30's readers' line)
+
+Held by the lead at 10:02 AM MT: B SOLID TO BE waits for A's CONTRACT 3B sha (the casts go, the word is read by the contract's type), for t33. Not yet in hand at this hour; main is 261d92f5.
+
+### 3c345854: the cost of an asking with solids to be
+
+- `src/sim/rider/way-out.ts`: a solid to be is asked of the standing points only in the step it comes to stand in (no travel ends within his body and its pad of one that stands, so no later step can fell a point by it); a circle about its whole shape (`circleAbout`) keeps it out of the travels (`rides`) and the disks (`diskAt`) it cannot meet. No answer changes.
+- `tests/sim/rider/way-out.test.ts`: one test more, the pad where a travel ends: a gate in a band of a solid to be that his body stands in with half its pad is no way; one it stands in with its pad and half again is.
+- MEASURED, the cost (the bench of /tmp/bench, second pass, ms a call, 0 / 12 solids of the level; the ridges are `LandRule.SandRidgesCap` of them near him, in their tell, to stand within the probe's reach): the named worst (no way out, a corridor 2 L wide for 1.5 s): no ridge 0.32 / 0.33; with the ridges near at 4db8f15c 0.72 / 0.60, at 3c345854 0.52 / 0.47; with the ridges far off 0.36 / 0.36. The 13 thin stripes: no ridge 0.86 / 1.03; with the ridges near 1.51 / 1.35 at 4db8f15c, 1.15 / 1.14 at 3c345854. The answers are the same in every case.
+- MEASURED, bites (/tmp/bites4.py, 17 changes of the lines of the solids to be, one at a time, `npx vitest run tests/sim/rider/way-out.test.ts`): 16 red. The 17th (asking the standing points in every step a ridge stands, not only the step it comes to stand in) stays green: it is the cost's cut itself and changes no answer.
+- MEASURED on 3c345854: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 771 passed, 0 failed; `npm run build` passed.
+
+### 4ed1e80f: freePlaceAlong with a way of no length (the lead's mail of 10:12 AM MT: FieldModule.freePlaceAlong for J, addendum 012 rule 10)
+
+- My line to the lead and A (10:16): the signature stands, `freePlaceAlong?(state, ctx, pos, radius, wx, wy): Vec`; (wx, wy) a unit way, never back; the clear is freePlace's own; it reads the laid solids and the live barriers within one cell's side of pos; it reads no wall.
+- CORRECTION (mailed 10:15 by the clock; the first line's "10:16" was a guessed clock): that line said a way of zero gives the place back unmoved. STATED then, and wrong: MEASURED, about a long solid it gave a place of NaN. Mended in `src/sim/field/solids.ts` (a way of (0, 0) gives the place back as it is, a new point), asked in `tests/sim/field/solids.test.ts` about a small and a long solid; the test is red without the line. No other behaviour moves.
+- MEASURED on 4ed1e80f: `npx tsc --noEmit` clean; the same focused run: 40 files, 774 passed, 0 failed; `npm run build` exit 0.
+- NOT DONE: the wiring on the field module and its test ("the module's call is the function") wait for the contract's line (3B). MEASURED on a scratch tree only (/tmp/rf-trial: 3c345854 + A's 3636bc1c + a scratch line in modules.ts): `field.freePlaceAlong` is the function, tsc clean.
+
+### BUILD-30 (the manager's, by the lead's mail of 10:35 AM MT), point 2 (b), (c), (e): my readers' line to A (sent at 10:36 AM MT by the clock; the mail's own head says 10:38, a guessed clock)
+
+STATED from the code at 4ed1e80f, each with the test that holds it (all green in the focused run above):
+1. `src/sim/rider/words.ts` l.36 `hurts(h)` (effect === undefined), read by the hit step (`src/sim/rider/index.ts` l.1519, l.1562): a 'solid' is passed over whole: no hit, no health, no status, in the tell or live, in his safety or out of it. tests/sim/rider/words.test.ts.
+2. `words.ts` l.51 `slowShare` ('slow' and live alone), read by his speed (index.ts l.1438): a 'solid' never slows. words.test.ts.
+3. `src/sim/rider/way-out.ts` gather (the previews' reader): in its tell it is a solid from liveAt to endAt; live or spent the hazard is not read and the field's barrier is. way-out.test.ts, "a solid to be".
+4. His movement reads no hazard and no safety timer (index.ts l.1186 solidsAbout, l.1206, l.1281): a standing ridge stops him as a wall, also during hit-safety, by the barrier its maker raises (field.raise at liveAt); a 'solid' hazard with no barrier raised stops nothing. tests/sim/rider/barriers.test.ts ("a ridge across his way stops him as a solid does"; "the hit grace does not carry him through it").
+5. `src/sim/field/`: no reader of Hazard.effect.
+NOT DONE: no ride with L1's ridge laid as 'solid' and raised.
+
+## Dec 3, 2026, 10:01 AM MT: B SOLID TO BE 4db8f15c (the way out reads a hazard of effect 'solid' in its tell; a stand-in for the contract's word)
+
+Main held: 261d92f5, by the merge b141fdcf (9:42 AM MT; no src file in it).
+
+Not ordered by the lead: L1's ask to A of 9:52 AM MT (the Sand Ridges, ENEMIES-behaviours.md l.559 to l.568, by the lead's ruling of 9:51), with a line to me: "B: say if the read in way-out.ts wants another shape of key." My answer (9:53 AM MT, to L1 and A): no other shape; three asks of the key. A's answer (9:54 AM MT): the three are taken word for word into the contract's words of effect 'solid'; the cut is CONTRACT 3B, the lead's to order; no line of it is cut yet. This rev is my read, built ahead on a stand-in.
+
+- `src/sim/rider/way-out.ts`: a hazard of effect 'solid' in phase 'tell' with endAt past liveAt is a solid to be, from liveAt to endAt. (1) For the widths it counts as a solid (way_out_clear_L / 2 from a disk's middle), from the asking until it ends. (2) On the ticks it stands his body with its pad meets it on no travel: read at points of the way so near to each other that his bare body meets no shape between two of them. (3) A place he stands on within his body and its pad of it as it comes to stand is followed no more. (4) Its end opens ground: the points that stand are ridden again, and a probe with nothing left to follow goes on at its end. Once live or spent it is not read: the field's barrier is (solidsNear).
+- STAND-IN: `solidToBe` reads the word as a string, and the tests cast it, until the contract's Hazard.effect holds 'solid' (CONTRACT 3B). Then the casts go: one rev.
+- PICKS (two new, both at solidToBe in way-out.ts): the widths count it before it stands (l.561 and l.39 give no rule); a place it comes to stand on falls (l.562 has the ridge crumble instead, which the probe cannot know).
+- Not changed: with nothing laid and nothing that hurts there is nothing to get out of, a solid to be or not (the first line of wayOut). The rider's hit step and his slow read effect === undefined and 'slow' alone: a 'solid' neither hurts nor slows (asked in words.test.ts).
+- `tests/sim/rider/way-out.test.ts`: three pairs more of the widths (a ridge beside a shape, a solid, a ridge); eight tests: the plan's lines; it stops the swept travel from the tick it stands; before it stands it stops nothing and the disk keeps from it; ended, it stops nothing; live or spent it is not read; a ring of it about him is waited out; a place it comes to stand on falls (held by a ring that hurts, and by a ring of it); nothing laid, nothing to get out of.
+
+MEASURED on 4db8f15c: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 770 passed, 0 failed; `npm run build` passed. Bites (/tmp/bites4.py, 12 changes of the new lines one at a time, way-out.test.ts run for each): 12 of 12 end red. Cost with no solid to be (node on a vite ssr build, second pass): the named worst 0.33 ms (0 solids) and 0.35 ms (12 solids); the stripes' case 0.92 and 1.05 ms; the answers as before. No whole npm test on this rev. UNKNOWN: the cost of an asking with solids to be in it (not measured).
+NOT DONE: the casts stand until CONTRACT 3B is on main. No ride with L1's Sand Ridges (L1 lays the tell with effect 'none' today).
+
+## Dec 3, 2026, 9:37 AM MT: B WAY OUT 3 3645f790, B DEATH MOMENT 2a0e3dd5 (main d2f4fe5b merged; DV20; 3A5; the keg on the standard; addendum 012)
+
+Main held: d2f4fe5b (T30 LANDED), by the merge df35e222 (no rebase, no force; the merge commit ends with the trailer). Main has since moved to f9595466 (addendum 012, kit/addenda alone): read whole, not merged (the lead has not said that main moved).
+
+### B WAY OUT 3 (3645f790): the two lines owed after t30
+
+- DV20: `src/sim/rider/way-out.ts` reads the probe's two numbers by name: `settingNumber('route_probe_step_s')` and `settingNumber('route_probe_directions')`. The read of the card's raw words (namedInLine, enemyCards) and its PICK are gone: one PICK fewer in the file (6 now).
+- 3A5: the four words are the contract's, read from '../contract/index' and re-exported: `WAY_OUT_OUTCOMES`, and the types `Laid` (the contract's LaidShape), `WayOut`, `WayOutOutcome`. `RiderWayOut` is gone from `src/sim/rider/index.ts`; the rider's object is `RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut'>>`. No name a caller uses changes; no rule of the probe changes.
+- `tests/sim/rider/way-out.test.ts`: the probe's two numbers are asked by the data's names (and still by the line's words); the rider carries the two as a RiderModule; WAY_OUT_OUTCOMES is the contract's own list.
+
+### B DEATH MOMENT (2a0e3dd5): addendum 012, rule 4 (the lead's word of 9:30 AM MT)
+
+- Where it is counted today: nowhere; it has no length. The rider's step 12 (`death`, src/sim/rider/index.ts) on the tick of the lethal hit with no revive left, and the rider's `overlayInput` on the press of Fall, call `field.endRun('death')` at once: the run is settled in that step (receipt, run.phase 'defeat', run.end, runEnded route 'death', checkpoint 'end').
+- PICK (one new, in the head of tests/sim/rider/death-moment.test.ts; addendum 012 rule 4 names the length and the first tick and no clock): the rider and the field settle at that tick as before; the moment is counted in gate ticks from the step of runEnded by whoever opens Defeat (G). No rule, no hash and no replay moves. To undo: a phase of the run in which the world ticks on through the moment, a word of the contract (the lead rules).
+- `tests/sim/rider/death-moment.test.ts` (new; real loop, buildModules, both bed seeds). MEASURED: the lethal step and the step of the press of Fall each give one runEnded of route 'death', phase 'defeat', run.end.tick the tick of the lethal hit, and one checkpoint 'end' whose gateTick is that step's gate tick and one; in the steps after it no world tick runs, the world's clock stands, run.end stands, and state.run.gateTick rises by one a step. death_moment_s is not read: the data's sha with the nine settings has not come.
+- Rule 8 (the rear hoof point): nothing changed; the pick of src/sim/rider/index.ts stands as built.
+- Mailed to G (screens_app_builder) at 9:33 AM MT: the same, in one mail.
+
+### The keg on the standard (owed by the lead's mail of 9:02 AM MT)
+
+MEASURED on a scratch tree in /tmp/rf-trial, never pushed: my 3645f790 merged with J2's origin/agent/boss-2 416773f0 (which holds J2's part, 824e409d, and main d2f4fe5b); `npx vitest run` of one scratch file, 4 rides, 4 passed. The real loop, buildModules, the Warchief's own levels, the wave's clock put one tick before its fight (J2's tests/sim/boss/warlord-ride.ts: fightOf, AtTheStandard over the bed's EveryTickRider), both bed seeds. The measure's hand lays one keg under the rider on the first step at which the standard is a target.
+
+| Ride | Keg laid before tick | Hit at tick | The standard's body (id 2) | Event amount | The role's standardHp | Killed | Its id at the ride's end |
+|---|---|---|---|---|---|---|---|
+| plain, LA1.6, seed 20261202 | 242 | 242 | 352.044 to 334.4418, not gone | 17.6022 = maxHp x the boss's share | 352.044 to 334.4418 | 0 | 2 |
+| plain, LA1.6, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+| strong, LA1.9, seed 20261202 | 242 | 242 | 496.188 to 471.3786, not gone | 24.8094 | 496.188 to 471.3786 | 0 | 2 |
+| strong, LA1.9, seed 20261203 | 242 | 242 | the same | the same | the same | 0 | 2 |
+
+The Warchief took the keg's hit on the same tick (293.37 plain, the share; 300 strong, the cap). The standard did not topple by it. The rides ended with the knight's fall (ticks 805, 886, 1355, 1290); no enemyKilled of the standard's body in any. The scratch test is not in the repo: it reads J2's files, which main does not hold yet.
+
+### MEASURED
+
+- On 3645f790 (9:15 to 9:35 AM MT): `nice -n 15 npm test`: plan-values check and tsc passed; vitest 572 files: 571 passed, 1 failed; tests 8809 passed, 1 failed, 47 skipped, 14 todo; 1164 s. The one red: tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/ ...", a timeout at 120 s (G's file, the same file as the red of the lead's trial of t30; the machine was shared with the scratch rides). Not mine; STATED to be the clone's, not looked into.
+- On 2a0e3dd5 (one new test file over 3645f790, no line of src): `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 759 passed, 0 failed; `npm run build` passed. No whole run on 2a0e3dd5.
+
+### PICKS
+
+way-out.ts 6 (one fewer: the read of the raw words), death-moment.test.ts 1 (new). The others as they stood.
+
+### NOT DONE
+
+- Nothing of rule 4 beyond the test: who counts the moment is G's by my pick, or the contract's if the lead rules the other reading.
+- A test of the keg on the standard in the repo: when J2's part is on main.
+- Main f9595466 is not merged.
+
 ## Dec 3, 2026, 9:01 AM MT: B KEG PART d24adc35 (a keg never kills a boss's part)
 
 Not ordered by the lead: a finding of J2 (boss_roles_builder) in my file, mailed to me at 8:49 AM MT, MEASURED by J2 in the real loop (LA1.6 and LA1.9, the Warchief's fight): a Powder Keg killed the Warchief's planted standard (form 'part' from J2's rev 824e409d; 'event' on main 7fcf9876), one enemyKilled with credit, stats.kills +1.
