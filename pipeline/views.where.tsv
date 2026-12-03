@@ -99,3 +99,17 @@ w_snares_pull_s_evolved	BALANCE-weapons.md	| `w_snares_pull_L_evolved` |<cells>p
 w_mire_place_gap_radii	BALANCE-weapons.md	| `w_mire_place_rule` | next densest spot at least <n> x radius from the others	
 tell_key_curve_x1, tell_key_curve_y1, tell_key_curve_x2, tell_key_curve_y2	ENEMIES-animation.md	Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)	
 tell_last_key_curve_x1, tell_last_key_curve_y1, tell_last_key_curve_x2, tell_last_key_curve_y2	ENEMIES-animation.md	the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)	
+mark_fill_from_pct, mark_fill_release_pct	GAME-PLAN-settings.md	a translucent `MarkFill` (<n>% climbing to <n>% at release)	
+highlight_dark_rim_add_pt	GAME-PLAN-settings.md	dark outer rim by +<n> pt above	
+highlight_mark_fill_add_pct	GAME-PLAN-settings.md	raises `MarkFill` opacity by +<n> percentage points	
+core_stroke_strength	GAME-PLAN-settings.md	are `Core stroke` at <n> strength	
+danger_border_L	BALANCE-feel.md	| Danger mark dark outer border | <n> L (min	
+pale_edge_dark_share	GAME-PLAN-settings.md	the pale edge and the front are <w> the dark edge's width	
+pale_edge_min_pt	GAME-PLAN-settings.md	the dark edge's width and never under <n> pt	
+front_surround_min_px	GAME-PLAN-settings.md	never under <n> px, written as a width in L	
+cone_arc_side_deg	GAME-PLAN-settings.md	spanning the card's angle less <n> degrees at each side	
+cone_front_from, cone_front_run, cone_front_of	GAME-PLAN-settings.md	its radius is (<n> + <n> x progress) / <n> of the distance from the apex	
+disk_front_from, disk_front_run, disk_front_of	GAME-PLAN-settings.md	its radius is (<n> + <n> x progress) / <n> of the painted radius	
+StartGap	ENEMIES-behaviours.md	`StartGap` is <n> s between starts of different enemies in the same behaviour	
+status_icon_L	BALANCE-feel.md	| Overhead enemy status icon | <n> L (min	
+CaptainBraceKnockback	ENEMIES-elites.md	`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked	

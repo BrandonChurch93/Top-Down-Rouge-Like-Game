@@ -9,6 +9,8 @@ import path from 'node:path';
 // The numbers of the language from one to twelve, as words (a setting the plan writes as a word). Its own list:
 // this file uses none of the builder's.
 const WORD_NUMBERS = Object.fromEntries(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map((w, i) => [w, i]));
+// "a" counts one of a unit where the plan writes "once a second" (one second).
+WORD_NUMBERS.a = WORD_NUMBERS.one;
 
 export function verifyData(dataDir, root, overridesFile) {
   const load = (n) => JSON.parse(fs.readFileSync(path.join(dataDir, n), 'utf8'));
@@ -39,6 +41,12 @@ export function verifyData(dataDir, root, overridesFile) {
       else if (s.kind === 'colour') {
         // a colour of the plan's words: the words hold it as the plan writes it
         if (typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the colour ${JSON.stringify(s.raw)}` });
+      } else if (p.namedValue !== undefined) {
+        // a named value of the plan in a word (a damage class): the words hold the word, and the word in small letters is a setting
+        if (s.kind !== 'word' || typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw) || s.raw.toLowerCase() !== p.namedValue || !Object.hasOwn(settings, p.namedValue)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a named value of the plan` });
+      } else if (p.wordInCodeMarks) {
+        // a word the plan writes in the code marks of its own setting: the words are that code mark, name and value
+        if (s.kind !== 'word' || typeof s.raw !== 'string' || s.value !== s.raw || p.words !== '`' + name + ' = ' + s.raw + '`') differ.push({ name, why: `the words of ${p.file}:${p.line} are not the code mark of ${name} with the value ${JSON.stringify(s.raw)}` });
       } else if (p.numberInAWord) {
         // the plan writes this number as a word: the words hold the word, and the word is the value's number
         if (number === null || !p.words.includes(number) || WORD_NUMBERS[number.toLowerCase()] !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a number in a word` });
