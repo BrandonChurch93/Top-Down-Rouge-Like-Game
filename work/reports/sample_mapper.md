@@ -3,6 +3,78 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORD 6 rev 1, Dec 3, 2026: the Ashen Monarch (land 6, Ashen Citadel)
+
+### MANAGER
+
+- Addendum 008, rule 7 (one line): the Monarch's body is read as l.28 writes it and, where l.28 is silent, as addendum 008 rules 1 to 4: A1 alone moves his body (down its lane, behind his lance's front, held inside the wall as the frame's run is), so it can come over a knight who stays in the lane, where the lance's front has already hurt him; I build no shove and no wayOut of my own, both are read when t22 lands.
+- Addendum 007, rule 8 (one line): his ring is built as l.27 writes it (locked on the rider at the entrance by the frame); nothing of his moves it.
+
+### What the rev holds
+
+- `src/sim/boss/lords/monarch.ts` (new): his seven cards; `index.ts`: one import and
+  `registerLord(MONARCH_LAND, monarch)`; `late.ts`: two line numbers in the comment of
+  `crossing` mended (the wedge that crosses a fan, which A2 and A6 use; it was in LORD 5 rev 1). He calls no helpers and has no entry card; his section names no reset, so
+  he stands through a break where the gate caught him.
+  - A1 Furnace Lance: a lane from his front foot to its end or the wall's stop, and a fan behind the stop;
+    he runs the lane behind the lance's front, which alone hurts; at the stop the lane is spent and the
+    sparks' fan hurts for its time. Heavy once.
+  - A2 Iron Thurible: in its range only; a fan from his front foot on the rider; a wedge as wide at the rim
+    as the ball crosses it from his left edge to his right. Heavy. Out of range: the swing in reach after
+    the approach, or the fallback.
+  - A3 Bellows Close: two rings about the ring's middle round a clear belt; the outer front closes, a
+    harmless gap, the inner front closes. Heavy once for both. Open in the last slot of Phase I.
+  - A4 Rake the Furnace: a gash centred on the rider, along the line he steers (square to the line from the
+    lord when he is still); a head is dragged down it; the wall clips it. Hit. The plain fallback; open in
+    the last slot of Phase II.
+  - A5 Ember Litany: four rings in two groups (on the rider and along his line; then to either side); the
+    first pair hurts, a gap, the second pair; a point outside the wall is dropped. Crushing once. When A4
+    follows, the dotted ring is kept live for its hold by the frame's `hold`, under the same one hit.
+  - A6 Hung Chain: a disk on the rider and a fan behind the lord; the disk hurts and clears, a gap, then a
+    wedge crosses the fan to its far edge. Heavy once for both.
+  - A7 Last Draught: two tapered funnels from the rim to the hub, the first on the rider's bearing; a front
+    runs down the first, a gap, a front runs down the second; the hub and the bend never fill. Crushing
+    once. The signature: open.
+- Tests (mine): `monarch-cards.test.ts` (25), `monarch-fight.test.ts` (6: the suite every lord is put to),
+  `ride-la6-10.test.ts` (8: LA6.10's last ride from the lord's warning to victory, the mount and the next
+  land behind the seam). `ride-la5-10.test.ts` and `ride-la6-10.test.ts` set the test's limit on the
+  machine's clock to 120 s (a ride took 4.5 s of vitest's 5 s under the whole run; no number of the game).
+
+### MEASURED
+
+- The whole `npm test` on the tree of this rev (734b5d08 with the Monarch's files), ended 2:34 AM MT: 211 files passed, 2,891 tests passed, 0 failed, 35 skipped, exit 0 (`tsc --noEmit` is its second step); `npm run build` exit 0. It holds main d3960359 and the first agent's 8bffc41.
+- CONTRACT 3 asks: B13 (the ring that shrinks) and V3 (a lord's own moments) are both in rev 18 (`work/CONTRACT-3-ASKS.md` on agent/phase2-map at 62a8224, l.80 and l.142, both CONFIRMED). Rev 19 (the mapper's mail of 2:41 AM MT by its clock): the lords' march rides the moment `step`; I keep that word.
+
+### PICKS (13, all in `src/sim/boss/lords/monarch.ts`, each with its plan line in the code)
+
+1. A1 (l.475): the rear cone is drawn from the middle of his body at the stop.
+2. A2 (l.486): the range is measured from the middle of his body.
+3. A2: the fan is drawn from his front foot.
+4. A2 (l.489): what hurts is a wedge as wide at the fan's rim as the ball, crossing edge to edge.
+5. A2 (l.491): it crosses from his left to his right.
+6. A3 (l.497): two whole rings; the gate axis is the picture's.
+7. A4 (l.508): for a still rider the gash lies square to the line from the lord to him.
+8. A5 (l.519): for a still rider the line is the gate line, toward the gate.
+9. A5 (l.519): an illegal point is a point outside the wall.
+10. A5 (l.520): the dotted ring is the side against the state's growing angle first.
+11. A6 (l.530, l.29): the cone is drawn from the middle of his body, straight behind the locked aim.
+12. A6 (l.533): the lance crosses with the state's growing angle.
+13. A7 (l.541): the first funnel lies on the rider's bearing, the second 125 degrees on; then the other side; then the pair turned by 32nds of a turn.
+
+### NOT DONE
+
+- A7's turned fit has no test of its own (the first pair fitted in every test).
+- A lane, a gash and a funnel's edge are capsules or sectors: the contract has no rectangle (H1), so their ends are round.
+- His own moments (V3) and the hazards' group that outlives its card (H2) wait for the cut of CONTRACT 3.
+- The soft shove of his body (l.28; addendum 008): built by others with t22.
+- Lands 7 and 8.
+
+### QUESTIONS (each with my pick, built)
+
+1. A1, the point the rear cone is drawn from: pick 1.
+2. A2, how the ball crosses the fan and what of it hurts: picks 4 and 5.
+3. A7, where the two funnels' axes point: pick 13.
+
 ## LORD 5 rev 1, Dec 3, 2026: the Winter Sovereign (land 5, Frostpeak Pass)
 
 ### MANAGER

@@ -42,8 +42,8 @@ export function steerOf(c: CardCtx): number | null {
 }
 
 /**
- * A wedge of a fan that crosses it from one edge to the other at a steady pace, inside its borders (A6 l.526
- * "its leading head, a 13 degree wedge ... enters the marked fan"; A2 l.490 "clipped to its borders").
+ * A wedge of a fan that crosses it from one edge to the other at a steady pace, inside its borders (A6 l.533
+ * "its leading head, a 13 degree wedge ... enters the marked fan"; A2 l.489 "clipped to its borders").
  * `share` is the part of the crossing done, from 0 to 1; `turn` is the way it crosses: +1 with the state's
  * growing angle, -1 against it.
  */
