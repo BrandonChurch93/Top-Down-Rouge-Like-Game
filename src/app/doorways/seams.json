@@ -97,7 +97,7 @@
    "n": 10,
    "plan_line": 177,
    "opens": "Layout",
-   "owner": "the screens (G1)",
+   "owner": "G, /root/screens_app_builder (the lead, Dec 3, 1:46 AM MT)",
    "state": "UNKNOWN: no proof named",
    "proof": null
   },
@@ -105,7 +105,7 @@
    "n": 11,
    "plan_line": 178,
    "opens": "Input",
-   "owner": "the screens (G1), with the rider (B)",
+   "owner": "G, /root/screens_app_builder (the lead, Dec 3, 1:46 AM MT)",
    "state": "UNKNOWN: no proof named",
    "proof": null
   },
@@ -121,9 +121,11 @@
    "n": 13,
    "plan_line": 180,
    "opens": "Rights",
-   "owner": "the lead (Phase 4, with the art)",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "owner": "the lead's ASSETS.md; the test is K1's; the one reader of the ledger is the tools agent's (tools/marks.mjs)",
+   "state": "MEASURED green today because nothing ships: no picture, sound or font file lies under public/ or src/. The join of a shipped sheet to its originals' rows is the reader's call `rightsOf`, not on main yet; the account and the plan stand in no file of the repo (the lead, Dec 3, 1:46 AM MT)",
+   "proof": [
+    "tests/doorways/rights.test.ts (M12.13)"
+   ]
   },
   {
    "n": 14,
