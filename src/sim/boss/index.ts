@@ -1,0 +1,770 @@
+// S6, the boss fights of Phase 1 (work/PHASE-1-MAP.md, 3.1 and 3.8): the warning, the field clearing, the
+// ring, the two loops (the Giant Boar Raider and the Siege-Breaker Ogre), the openings, the helpers, damage
+// to the boss, and what its death pays.
+//
+// The plan: game-plan/ENEMIES-bosses.md section 1 (l.51 to l.210), 2.1 the Breaker (l.243 to l.290), 3 the
+// giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
+// game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
+// Every number is read in kit.ts; this file holds none.
+import { addEnemy, addHazard, enemyById } from '../contract/index';
+import type { BossFight, BossModule, Ctx, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
+import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
+import type { AttackTimes, BossKind, Kit } from './kit';
+
+/** The attacks of the two loops, by a code name. */
+export type AttackName = 'hook' | 'warcry' | 'charge' | 'smash' | 'quake';
+
+/** Where the boss stands in its loop. */
+export type BossPhase =
+  /** Walking in from the ring wall (LR108): no attack yet. */
+  | 'entry'
+  /** A giant walking up until its inherited move is in range. */
+  | 'approach'
+  | 'tell'
+  | 'strike'
+  | 'recovery'
+  /** The rest between two attacks. */
+  | 'rest'
+  /** The opening at the end of the loop (boss_opening_s). */
+  | 'opening'
+  /** The Ogre's Wall Stun (breaker.wall_stun_s): open. */
+  | 'wallStun'
+  /** The Ogre's Wrong Foot (ogre.wrongfoot_open_s): open. */
+  | 'wrongFoot';
+
+/** The boss module's own bag of state.boss (plain data). */
+export type BossOwn = {
+  kind: BossKind;
+  /** The tick of the warning at which the field clears, and whether it has. */
+  clearAt: Tick;
+  cleared: boolean;
+  /** The side of the ring the boss enters by: 1 the right, -1 the left. */
+  side: number;
+  phase: BossPhase;
+  /** The tick the phase ends (not read while approaching). */
+  until: Tick;
+  /** The tick the strike began. */
+  from: Tick;
+  /** The place of the attack in the loop, from 0, and the loops played through, from 0. */
+  step: number;
+  loop: number;
+  attack: AttackName | '';
+  /** The locked aim of the attack, in radians (Math.atan2(y, x)). */
+  aim: number;
+  /** The id of the attack's hazard; -1 when none. */
+  hazard: number;
+  /** A Charge: the length of its lane and whether the lane ends in the ring wall. */
+  lane: number;
+  toWall: boolean;
+  /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
+  marks: { x: number; y: number }[];
+  /** Wrong Foot: the facing, whether it is set, the turns of the last ticks, and whether this loop had its trip. */
+  face: number;
+  faceSet: boolean;
+  turns: number[];
+  tripped: boolean;
+  /** How many shares of boss_kill_proc_every_share the boss has lost (BALANCE-weapons.md l.112). */
+  killProcs: number;
+};
+
+/** The bag of a fight, as this module shapes it. */
+export function bossOwn(fight: BossFight): BossOwn {
+  return fight.own as unknown as BossOwn;
+}
+
+/** The order of the attacks of a loop: three places; the last is followed by the opening. */
+const LAST_STEP = 2;
+
+const TURN = Math.PI * 2;
+
+/** An angle brought into (-pi, pi]. */
+function wrap(a: number): number {
+  let r = a % TURN;
+  if (r > Math.PI) r -= TURN;
+  if (r <= -Math.PI) r += TURN;
+  return r;
+}
+
+function dist(a: Vec, b: Vec): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function kitFor(state: State, ctx: Ctx): Kit {
+  return kitOf(ctx.data, state.meta.level.land);
+}
+
+/** The attack's card numbers. */
+function attackOf(kit: Kit, attack: AttackName): AttackTimes {
+  switch (attack) {
+    case 'hook': return kit.giant.hook;
+    case 'warcry': return kit.giant.warcry;
+    case 'charge': return kit.breaker.charge;
+    case 'smash': return kit.breaker.smash;
+    case 'quake': return kit.breaker.quake;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The warning and the field clearing
+
+/**
+ * True when a body is on screen: its bounding box is not wholly outside the camera rectangle
+ * (BALANCE-feel.md l.404, "Logical off screen", the definition the LR33 clearing uses).
+ */
+export function onScreen(state: State, e: Enemy): boolean {
+  const v = state.view;
+  return Math.abs(e.pos.x - v.x) < v.w / 2 + e.radius && Math.abs(e.pos.y - v.y) < v.h / 2 + e.radius;
+}
+
+/**
+ * The field clearing (ENEMIES-bosses.md l.63 to l.72; ruling O14): every ordinary body leaves without a kill.
+ * One on screen leaves its gems and its coin where it stood ('clearedOnScreen'); one off screen leaves nothing
+ * ('silent'). The elites withdraw with their health through the director (LR4).
+ */
+function clearField(state: State, ctx: Ctx): void {
+  let left = 0;
+  let removed = 0;
+  // The list is read in id order and copied first: a removal may change it.
+  for (const e of [...state.enemies]) {
+    if (e.gone || e.owner !== 'enemies') continue;
+    // Only ordinary enemies die (l.72): the elites are the director's to withdraw.
+    if (e.form === 'elite' || e.form === 'namedElite') continue;
+    const seen = onScreen(state, e);
+    ctx.modules.enemies.remove(state, ctx, e.id, seen ? 'clearedOnScreen' : 'silent');
+    if (seen) left += 1;
+    removed += 1;
+  }
+  ctx.modules.director.withdrawElites(state, ctx);
+  // PICK (src/sim/contract/events.ts l.36 names the two counts and does not say what they hold): `left` is the
+  // count of bodies that left their gems and coins (on screen), `removed` every body taken off the field.
+  ctx.emit({ type: 'fieldCleared', left, removed });
+}
+
+/** The warning ends: the ring locks where the rider is and the boss stands at its wall (l.60, l.78 to l.79). */
+function startFight(state: State, ctx: Ctx, fight: BossFight): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const ring = fight.ring!;
+  // The Open Field of Phase 1 has no wall and no solid edge, so the ring never slides (l.79).
+  ring.x = state.rider.pos.x;
+  ring.y = state.rider.pos.y;
+  ring.locked = true;
+  ctx.emit({ type: 'ringLocked', fight: fight.fight });
+
+  const levelId = state.meta.start.level;
+  const row = ctx.data.level(levelId).fights[fight.fight]!;
+  const size = own.kind === 'giant' ? kit.giant : kit.breaker;
+  const hp = bossHealth(ctx.data, levelId, fight.fight);
+  // It stands just inside the wall, on the side its marker showed. The ring is centred on the rider at this
+  // moment, so it is the ring's radius less its body from him: farther than boss_entry_min_L.
+  const pos = { x: ring.x + own.side * (ring.r - size.bodyR), y: ring.y };
+  const body = addEnemy(state, {
+    // The body's id in the data (the catalogue's), found by the name the level's row shows for it.
+    body: bodyIdOf(ctx.data, ctx.data.level(levelId).land, fight.card),
+    role: own.kind === 'giant' ? row.row.giantOf![0]! : row.row.role!,
+    hpClass: 'Boss',
+    form: own.kind === 'giant' ? 'giant' : 'boss',
+    owner: 'boss',
+    pos,
+    prev: { ...pos },
+    vel: { x: 0, y: 0 },
+    radius: size.bodyR,
+    hurtRadius: size.hurtR,
+    hp,
+    maxHp: hp,
+    spawnTick: state.clock.tick,
+    onScreenTick: state.clock.tick,
+    targetable: true,
+    // PICK (ENEMIES-bosses.md l.128): its body hurts only in a strike, and every strike is a hazard: the body
+    // itself never does, so `contact` stays false for the whole fight.
+    contact: false,
+    contactClass: 'Hit',
+    slowMult: 1,
+    stunUntil: 0,
+    carriesGold: false,
+    gone: false,
+    status: {},
+    ai: {},
+  });
+  ctx.emit({ type: 'enemySpawned', id: body.id, body: body.body, form: body.form, pos: { ...pos } });
+  fight.enemyId = body.id;
+  fight.stage = 'fight';
+  state.clock.held = 'fight';
+  state.stats.bossStartTicks.push(state.clock.tick);
+  own.face = Math.atan2(0, -own.side);
+  own.phase = 'entry';
+  own.until = state.clock.tick + ctx.ticks(size.entryS);
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The loop
+
+function setOpen(state: State, ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
+  if (fight.open !== open) ctx.emit({ type: 'bossOpen', fight: fight.fight, open });
+  fight.open = open;
+  fight.openUntil = open ? until : state.clock.tick;
+}
+
+function hazardOf(state: State, own: BossOwn): Hazard | undefined {
+  return own.hazard < 0 ? undefined : state.hazards.find((h) => h.id === own.hazard);
+}
+
+/**
+ * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152).
+ * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
+ */
+function front(boss: Enemy, aim: number): Vec {
+  return { x: boss.pos.x + Math.cos(aim) * boss.hurtRadius, y: boss.pos.y + Math.sin(aim) * boss.hurtRadius };
+}
+
+/** How far a point may go along an aim before it meets the ring wall. */
+function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: number): number {
+  const ox = from.x - ring.x;
+  const oy = from.y - ring.y;
+  const b = ox * Math.cos(aim) + oy * Math.sin(aim);
+  const c = ox * ox + oy * oy - ring.r * ring.r;
+  const disc = b * b - c;
+  return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+}
+
+/**
+ * The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155).
+ * PICK (the same line gives the depth and no shape): a capsule across the lane, its radius half the depth.
+ */
+function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
+  const r = kit.leadingEdgeL / 2;
+  const f = front(boss, aim);
+  // The band's middle line lies half its depth behind the front; its ends stop short of the lane's sides by
+  // the cap's radius, so the shape is as wide as the lane.
+  const cx = f.x - Math.cos(aim) * r;
+  const cy = f.y - Math.sin(aim) * r;
+  const half = Math.max(0, boss.hurtRadius - r);
+  const sx = -Math.sin(aim) * half;
+  const sy = Math.cos(aim) * half;
+  return { kind: 'capsule', x0: cx - sx, y0: cy - sy, x1: cx + sx, y1: cy + sy, r };
+}
+
+/** The Quake's band at a share of its strike, with its gap (card B3). */
+function quakeShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
+  const q = kit.breaker.quake;
+  // The gap's middle sits gap_offset round from the line to the rider: on the left in odd loops (the first,
+  // the third), on the right in even ones.
+  // PICK (ENEMIES-bosses.md l.280): "left" is read as seen from the Ogre looking at the rider, on a ground
+  // whose y grows down the screen: the aim less the offset. The right is the aim plus the offset.
+  const oddLoop = own.loop % 2 === 0;
+  const gapMid = own.aim + (oddLoop ? -q.gapOffset : q.gapOffset);
+  // PICK (l.282): the band's outer edge runs from inner_L to outer_L over the strike and the band is band_L
+  // thick behind it, never nearer than inner_L. As a tell (share null) it is the whole path.
+  const outer = q.innerL + (q.outerL - q.innerL) * share;
+  return {
+    kind: 'sector',
+    x: boss.pos.x,
+    y: boss.pos.y,
+    rInner: Math.max(q.innerL, outer - q.bandL),
+    rOuter: outer,
+    // Every direction but the gap: the sector points away from the gap's middle.
+    dir: wrap(gapMid + Math.PI),
+    halfAngle: Math.PI - q.gap / 2,
+  };
+}
+
+function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shape {
+  const w = kit.giant.warcry;
+  const outer = w.radiusL * share;
+  return { kind: 'ring', x: boss.pos.x, y: boss.pos.y, rInner: whole ? 0 : Math.max(0, outer - w.bandL), rOuter: outer };
+}
+
+/** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
+function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  const rider = state.rider.pos;
+  const card = attackOf(kit, attack);
+  if (dist(rider, boss.pos) > 0) own.aim = Math.atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
+  else own.aim = own.face;
+  own.face = own.aim;
+  own.faceSet = false;
+  own.turns = [];
+  own.attack = attack;
+  // The first loop of a boss's first fight plays every tell longer (l.146). Each boss of LA1.1 is met once.
+  const tellS = card.tellS + (own.loop === 0 ? kit.firstLoopExtraTellS : 0);
+  let strikeS = card.strikeS ?? 0;
+  let shape: Shape;
+  switch (attack) {
+    case 'hook': {
+      const f = front(boss, own.aim);
+      shape = { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: own.aim, halfAngle: kit.giant.hook.halfAngle };
+      break;
+    }
+    case 'warcry': {
+      shape = warcryShape(boss, kit, 1, true);
+      // The entry marks: as many as the cap, evenly round the ring wall (card G1).
+      // PICK (ENEMIES-bosses.md l.628 gives "six points of the ring wall" and no angles): the first mark stands
+      // half a step round from the line to the rider, the others at even steps from it.
+      const ring = fight.ring!;
+      const n = kit.giant.helperCap;
+      own.marks = [];
+      for (let k = 0; k < n; k++) {
+        const a = own.aim + ((k + 1 / 2) * TURN) / n;
+        own.marks.push({ x: ring.x + Math.cos(a) * ring.r, y: ring.y + Math.sin(a) * ring.r });
+      }
+      break;
+    }
+    case 'charge': {
+      const c = kit.breaker.charge;
+      const f = front(boss, own.aim);
+      const wall = toRingWall(fight.ring!, f, own.aim);
+      own.toWall = wall <= c.lengthL;
+      own.lane = Math.min(c.lengthL, wall);
+      strikeS = own.lane / c.paceLs;
+      shape = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + Math.cos(own.aim) * own.lane, y1: f.y + Math.sin(own.aim) * own.lane, r: boss.hurtRadius };
+      break;
+    }
+    case 'smash': {
+      const s = kit.breaker.smash;
+      const f = front(boss, own.aim);
+      shape = { kind: 'circle', x: f.x + Math.cos(own.aim) * s.offsetL, y: f.y + Math.sin(own.aim) * s.offsetL, r: s.radiusL };
+      break;
+    }
+    case 'quake': {
+      shape = quakeShape(boss, own, kit, 1);
+      (shape as Shape & { kind: 'sector' }).rInner = kit.breaker.quake.innerL;
+      break;
+    }
+  }
+  const liveAt = tick + ctx.ticks(tellS);
+  // A strike is at least one tick long.
+  const endAt = liveAt + Math.max(1, ctx.ticks(strikeS));
+  const hazard = addHazard(state, {
+    ownerId: boss.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false, own: {},
+  });
+  own.hazard = hazard.id;
+  own.phase = 'tell';
+  own.until = liveAt;
+}
+
+/** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.614 a giant). */
+function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: number): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  own.step = step;
+  const away = dist(state.rider.pos, boss.pos);
+  if (own.kind === 'giant') {
+    if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'warcry');
+    // The inherited move is tried when the rider is in its range; otherwise the giant goes on walking up.
+    // PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
+    if (away <= kit.giant.hook.rangeL) return startTell(state, ctx, fight, boss, 'hook');
+    own.phase = 'approach';
+    own.attack = 'hook';
+    return;
+  }
+  if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
+  // The second place: the Smash if the rider is within its range, otherwise a second Charge (l.253).
+  if (step > 0 && away <= kit.breaker.smash.rangeL) return startTell(state, ctx, fight, boss, 'smash');
+  // PICK (ENEMIES-bosses.md l.259 "When: the rider is 3 L or more away; first in the loop", l.145 "the plain
+  // attack of each role ... Breaker, Charge"): the Charge is the first attack of the loop at any range; the
+  // loop has no other attack to play there, so breaker.charge.range_min_L is read by nothing.
+  return startTell(state, ctx, fight, boss, 'charge');
+}
+
+/** What follows an attack: the rest, or after the loop's last attack the opening. */
+function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skipRest: boolean): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  if (own.step >= LAST_STEP) {
+    own.phase = 'opening';
+    own.until = tick + ctx.ticks(kit.openingS);
+    setOpen(state, ctx, fight, true, own.until);
+    return;
+  }
+  if (skipRest) return beginStep(state, ctx, fight, boss, own.step + 1);
+  own.phase = 'rest';
+  own.until = tick + ctx.ticks(kit.restS);
+}
+
+/** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
+function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const level = ctx.data.level(state.meta.start.level);
+  const row = level.fights[fight.fight]!.row;
+  const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
+  // The giant calls its own regular kind: the land's body of the behaviour it is the giant of.
+  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === row.giantOf?.[0]);
+  if (!body) return;
+  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
+  const helper = bodyIdOf(ctx.data, level.land, body.name);
+  let live = 0;
+  for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+  let room = kit.giant.helperCap - live;
+  // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
+  // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
+  const n = ctx.data.number;
+  const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
+  const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
+  for (const mark of own.marks) {
+    if (room <= 0) break;
+    // PICK (l.108 "Helpers enter at least 2 L from the rider"): a mark nearer than that when the strike comes
+    // is not used; its helper is not called.
+    if (dist(mark, state.rider.pos) < kit.helperClearanceL) continue;
+    ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos: { ...mark }, hpMult, hp: null, slot: -1 });
+    room -= 1;
+  }
+}
+
+/**
+ * Walk straight at the rider (Walk), held inside the ring; no step while a weapon's stun holds the body.
+ * PICK (game-plan/LEAD-RULINGS.md l.93, LR67 "the attack's timing does not change"): `stunUntil` holds the walk
+ * and nothing else; a tell, a strike, a rest and a recovery run on. The hold of a rest or a recovery is not built.
+ */
+function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  if (state.clock.tick < boss.stunUntil) return;
+  const kit = kitFor(state, ctx);
+  const rider = state.rider.pos;
+  const away = dist(rider, boss.pos);
+  // It stops when its body meets the rider's.
+  const reach = boss.radius + ctx.data.number('rider_body_radius_L');
+  const room = away - reach;
+  if (room <= 0) return;
+  const stride = Math.min(room, (kit.walkLs * boss.slowMult) / ctx.data.stepHz);
+  boss.pos.x += ((rider.x - boss.pos.x) / away) * stride;
+  boss.pos.y += ((rider.y - boss.pos.y) / away) * stride;
+  holdInRing(fight, boss);
+}
+
+function holdInRing(fight: BossFight, boss: Enemy): void {
+  const ring = fight.ring!;
+  const out = Math.hypot(boss.pos.x - ring.x, boss.pos.y - ring.y);
+  const most = ring.r - boss.radius;
+  if (out > most && out > 0) {
+    boss.pos.x = ring.x + ((boss.pos.x - ring.x) / out) * most;
+    boss.pos.y = ring.y + ((boss.pos.y - ring.y) / out) * most;
+  }
+}
+
+/**
+ * Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre's signature): the Ogre turns to face the rider; if
+ * it has to turn more than ogre.wrongfoot_turn_deg within ogre.wrongfoot_window_s while it rests or is in a
+ * recovery that is not open, it trips and is open for ogre.wrongfoot_open_s. At most once a loop.
+ * Gives true when it tripped on this tick.
+ */
+function wrongFoot(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const wf = kit.breaker.wrongFoot;
+  const rider = state.rider.pos;
+  if (dist(rider, boss.pos) === 0) return false;
+  const bearing = Math.atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
+  if (!own.faceSet) {
+    // PICK (the card's "Happens" line): the turn is counted from where the rider is when the rest or the
+    // recovery begins. The swing from the locked aim of the attack just played is not counted, or every
+    // Charge that ran past the rider would trip the Ogre by itself.
+    own.face = bearing;
+    own.faceSet = true;
+    own.turns = [];
+    return false;
+  }
+  own.turns.push(wrap(bearing - own.face));
+  own.face = bearing;
+  const window = ctx.ticks(wf.windowS);
+  while (own.turns.length > window) own.turns.shift();
+  if (own.tripped) return false;
+  // PICK (the same line, "has to turn more than 90 degrees within 1.0 s"): the turn is the net turn of the
+  // window, one way less the other, not the sum of both ways.
+  let turned = 0;
+  for (const t of own.turns) turned += t;
+  if (Math.abs(turned) <= wf.turn) return false;
+  own.tripped = true;
+  own.phase = 'wrongFoot';
+  own.until = state.clock.tick + ctx.ticks(wf.openS);
+  own.faceSet = false;
+  own.turns = [];
+  setOpen(state, ctx, fight, true, own.until);
+  return true;
+}
+
+/** The phase that is over hands on to the next. */
+function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  switch (own.phase) {
+    case 'entry':
+      return beginStep(state, ctx, fight, boss, 0);
+    case 'tell': {
+      const hazard = hazardOf(state, own);
+      if (hazard) hazard.phase = 'live';
+      own.phase = 'strike';
+      own.from = tick;
+      own.until = hazard ? hazard.endAt : tick;
+      if (own.attack === 'warcry') callHelpers(state, ctx, fight);
+      return;
+    }
+    case 'strike': {
+      const hazard = hazardOf(state, own);
+      if (hazard) hazard.phase = 'spent';
+      own.hazard = -1;
+      if (own.attack === 'charge' && own.toWall) {
+        // A Charge that ends in the ring wall: Wall Stun instead of the recovery, and in place of the next rest (l.253, l.263).
+        own.phase = 'wallStun';
+        own.until = tick + ctx.ticks(kit.breaker.wallStunS);
+        setOpen(state, ctx, fight, true, own.until);
+        return;
+      }
+      const card = attackOf(kit, own.attack as AttackName);
+      own.phase = 'recovery';
+      own.until = tick + ctx.ticks(card.recoveryS);
+      if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
+      return;
+    }
+    case 'recovery':
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      return afterAttack(state, ctx, fight, boss, false);
+    case 'wallStun':
+      setOpen(state, ctx, fight, false, tick);
+      return afterAttack(state, ctx, fight, boss, true);
+    case 'wrongFoot':
+      setOpen(state, ctx, fight, false, tick);
+      // "The rest is used up, so the next attack's tell starts as the opening ends."
+      // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
+      // opening, as the loop has no rest there to use up.
+      return afterAttack(state, ctx, fight, boss, true);
+    case 'rest':
+      return beginStep(state, ctx, fight, boss, own.step + 1);
+    case 'opening':
+      setOpen(state, ctx, fight, false, tick);
+      own.loop += 1;
+      own.tripped = false;
+      return beginStep(state, ctx, fight, boss, 0);
+    case 'approach':
+      return;
+  }
+}
+
+/** One tick of the boss's loop. */
+function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  boss.prev.x = boss.pos.x;
+  boss.prev.y = boss.pos.y;
+
+  if (own.phase !== 'approach' && tick >= own.until) nextPhase(state, ctx, fight, boss);
+
+  switch (own.phase) {
+    case 'approach':
+      if (dist(state.rider.pos, boss.pos) <= kit.giant.hook.rangeL) startTell(state, ctx, fight, boss, 'hook');
+      else walk(state, ctx, fight, boss);
+      break;
+    case 'rest':
+      if (own.kind === 'breaker' && wrongFoot(state, ctx, fight, boss)) break;
+      walk(state, ctx, fight, boss);
+      break;
+    case 'recovery':
+      if (own.kind === 'breaker' && !fight.open) wrongFoot(state, ctx, fight, boss);
+      break;
+    case 'strike': {
+      const hazard = hazardOf(state, own);
+      const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
+      if (own.attack === 'charge') {
+        // The run: the body travels its lane at the fixed pace; only the leading edge hurts.
+        const stride = own.lane / Math.max(1, own.until - own.from);
+        boss.pos.x += Math.cos(own.aim) * stride;
+        boss.pos.y += Math.sin(own.aim) * stride;
+        if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit);
+      } else if (own.attack === 'quake') {
+        if (hazard) hazard.shape = quakeShape(boss, own, kit, share);
+      } else if (own.attack === 'warcry') {
+        if (hazard) hazard.shape = warcryShape(boss, kit, share, false);
+      }
+      break;
+    }
+    default:
+      break;
+  }
+  boss.vel.x = (boss.pos.x - boss.prev.x) * ctx.data.stepHz;
+  boss.vel.y = (boss.pos.y - boss.prev.y) * ctx.data.stepHz;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The hit
+
+/**
+ * The event of a hit that lowered the health of a body of the boss's. The one who changes the body's health
+ * sends it (the lead's ruling of 6:44 PM): the enemies module sends none for these bodies. The amount is
+ * what the body lost, an opening's bonus in it.
+ */
+function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
+  if (dealt <= 0) return;
+  ctx.emit({ type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y } });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The death
+
+function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit): void {
+  const tick = state.clock.tick;
+  const n = ctx.data.number;
+  if (fight.open) setOpen(state, ctx, fight, false, tick);
+  fight.stage = 'dead';
+  state.stats.bossKillTicks.push(tick);
+  state.fightsDone.push(fight.fight);
+  // The last kill wins before any enemy damage still pending (exact-rules F1, J7): the clock is marked first
+  // and every mark and strike of the boss is spent on this tick.
+  if (fight.last) state.clock.held = 'cleared';
+  for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+  bossOwn(fight).hazard = -1;
+  // Its helpers fade with it: no kill, no on-kill effect (ENEMIES-bosses.md l.111).
+  for (const e of [...state.enemies]) if (e.form === 'helper' && !e.gone) ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+
+  // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
+  const levels = fight.last ? n('last_boss_payout_levels') : n('boss_payout_levels');
+  ctx.modules.cards.gainXp(state, ctx, levels * ctx.modules.cards.xpForNextLevel(state, ctx), 'boss');
+  // The pile (BALANCE.md l.399): raw gold on the ground where it fell; the field credits it when it is taken.
+  ctx.modules.field.place(state, ctx, { kind: 'coin', pos: { ...boss.pos }, gold: n('boss_gold_pile'), line: 'boss_gold_pile' });
+
+  if (fight.last) {
+    // The boss that ends a level drops no chest (ENEMIES-bosses.md l.185).
+    // PICK (src/sim/contract/modules.ts, EnemiesModule.kill "its drop, its chest"): the last boss is not handed
+    // to enemies.kill, whose words allow it to drop a chest; this module takes the body off and counts the kill
+    // itself, in the run's count and in the count of its minute.
+    boss.gone = true;
+    boss.targetable = false;
+    state.stats.kills += 1;
+    const minute = state.clock.minute;
+    while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
+    state.stats.killsByMinute[minute]! += 1;
+    ctx.emit({ type: 'enemyKilled', id: boss.id, body: boss.body, form: boss.form, weapon: hit.weapon, credit: true, pos: { ...boss.pos } });
+    ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: true });
+    ctx.checkpoint('bossDeath');
+    return;
+  }
+  // A middle boss: its chest drops where it fell, the waves go on, the elites return, the clock is released.
+  // PICK (work/PHASE-1-MAP.md l.172 gives this module "the middle boss's chest"; src/sim/contract/modules.ts,
+  // ChestsModule.drop "for the enemies and the boss", against EnemiesModule.kill "its drop, its chest"): this
+  // module drops the chest itself through chests.drop, and enemies.kill counts the kill and tells it. Should
+  // enemies.kill come to drop a chest for a body of the boss's, this one line goes.
+  ctx.modules.chests.drop(state, ctx, { x: boss.pos.x, y: boss.pos.y }, 'boss');
+  ctx.modules.enemies.kill(state, ctx, boss.id, hit.weapon);
+  ctx.modules.director.resume(state, ctx);
+  state.clock.held = 'none';
+  state.boss = null;
+  ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: false });
+  ctx.checkpoint('bossDeath');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The module
+
+export const boss: BossModule = {
+  init(state) {
+    state.boss = null;
+  },
+
+  warning(state, ctx) {
+    const index = state.due.bossWarning;
+    if (index === null) return;
+    state.due.bossWarning = null;
+    const level = ctx.data.level(state.meta.start.level);
+    const row = level.fights[index];
+    if (!row) return;
+    const kind = kindOf(row.row);
+    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker`);
+    const kit = kitFor(state, ctx);
+    const tick = state.clock.tick;
+    // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
+    state.clock.held = 'warning';
+    const own: BossOwn = {
+      kind,
+      // PICK (src/sim/contract/modules.ts, DirectorModule.withdrawElites "a warning starts"; ENEMIES-bosses.md
+      // l.60 "At 1.0 s: the field clears", l.71): the clearing and the withdrawal are both done at the plan's
+      // moment, 1.0 s into the warning, not on the warning's first tick.
+      clearAt: tick + ctx.ticks(kit.clearAtS),
+      cleared: false,
+      // PICK (ENEMIES-bosses.md l.58, l.79 "on the side its edge marker showed"; the plan does not say which
+      // side the marker takes): the side the rider faces when the warning starts.
+      side: state.rider.facing,
+      phase: 'entry',
+      until: 0,
+      from: 0,
+      step: 0,
+      loop: 0,
+      attack: '',
+      aim: 0,
+      hazard: -1,
+      lane: 0,
+      toWall: false,
+      marks: [],
+      face: 0,
+      faceSet: false,
+      turns: [],
+      tripped: false,
+      killProcs: 0,
+    };
+    state.boss = {
+      fight: index,
+      last: row.last,
+      card: row.card,
+      enemyId: -1,
+      stage: 'warning',
+      warningUntil: tick + ctx.ticks(kit.warningS),
+      // Drawn faint and moving with the rider until it locks (l.78).
+      ring: { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false },
+      open: false,
+      openUntil: 0,
+      own,
+    };
+    ctx.emit({ type: 'bossWarning', fight: index, card: row.card });
+    ctx.checkpoint('bossWarning');
+  },
+
+  move(state, ctx) {
+    const fight = state.boss;
+    if (!fight || fight.stage === 'dead') return;
+    const own = bossOwn(fight);
+    const tick = state.clock.tick;
+    if (fight.stage === 'warning') {
+      const ring = fight.ring!;
+      ring.x = state.rider.pos.x;
+      ring.y = state.rider.pos.y;
+      if (!own.cleared && tick >= own.clearAt) {
+        own.cleared = true;
+        clearField(state, ctx);
+      }
+      if (tick >= fight.warningUntil) startFight(state, ctx, fight);
+      return;
+    }
+    const body = enemyById(state, fight.enemyId);
+    if (!body || body.gone) return;
+    runLoop(state, ctx, fight, body);
+  },
+
+  damage(state, ctx, enemy, hit): EnemyHitResult {
+    const fight = state.boss;
+    if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
+    if (!fight || fight.stage !== 'fight' || enemy.id !== fight.enemyId) {
+      // A body of the boss's that is not the boss of a fight under way: Phase 1 has none. It takes the hit plain.
+      const dealt = Math.min(enemy.hp, hit.amount);
+      enemy.hp -= dealt;
+      emitHit(ctx, enemy, hit, dealt);
+      if (enemy.hp > 0) return { dealt, killed: false };
+      ctx.modules.enemies.kill(state, ctx, enemy.id, hit.weapon);
+      return { dealt, killed: true };
+    }
+    const kit = kitFor(state, ctx);
+    const own = bossOwn(fight);
+    // An open boss takes the opening bonus (BALANCE.md l.1029; ENEMIES-bosses.md l.142).
+    const bonus = fight.open ? (own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus) : 0;
+    const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
+    enemy.hp -= dealt;
+    emitHit(ctx, enemy, hit, dealt);
+    // A kill effect on a boss goes off once for every share of its health taken (BALANCE-weapons.md l.112).
+    own.killProcs = Math.floor((enemy.maxHp - enemy.hp) / (enemy.maxHp * kit.killProcShare));
+    if (enemy.hp > 0) return { dealt, killed: false };
+    enemy.hp = 0;
+    die(state, ctx, fight, enemy, hit);
+    return { dealt, killed: true };
+  },
+};

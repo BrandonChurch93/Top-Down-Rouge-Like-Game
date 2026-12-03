@@ -1,0 +1,570 @@
+// S4, the enemies (work/PHASE-1-MAP.md, 3.1): the regular bodies of a level, their elite forms and the named
+// elite; the motion classes; each attack card as a state machine whose tell, strike and recovery last the
+// card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
+// the far removal and the clean-up. It imports the contract, the data and nothing of another module.
+import { addEnemy, addHazard, enemyById } from '../contract/index';
+import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
+import { GAITS, bodyDef, gaitSpeed } from './bodies';
+import type { BodyDef, CardDef } from './bodies';
+import { hookCap, planNumber, warningBudget } from './plan';
+
+export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
+export { hookCap, planNumber, warningBudget } from './plan';
+
+/** The machine of one body, kept in enemy.ai. Every field is a number or a word: plain data. */
+interface Ai {
+  /** Where the attack machine stands. */
+  st: 'move' | 'tell' | 'strike' | 'recover';
+  /** The tick the present tell, strike or recovery ends. */
+  until: number;
+  /** The tick each card's cooldown ends, by the card's place in the body's list. */
+  cds: number[];
+  /** The card in progress and which cut of a pair (0 or 1). */
+  card: number;
+  cut: number;
+  /** The locked bearing of the attack in progress. */
+  dx: number;
+  dy: number;
+  /** The way the body faces (the guard reads it). */
+  fx: number;
+  fy: number;
+  /** The Pack Flanker's side, 1 or -1. */
+  side: number;
+  /** The slot of the request. */
+  slot: number;
+  /** The tick it was first found far behind; -1 when it is not. */
+  far: number;
+  /** The hazard of the attack in progress; -1 when none. */
+  hz: number;
+  /** The Rally: the tick its link ends, the Captain that linked it, and whether its next Graze strike is raised. */
+  rallyUntil: number;
+  rallyBy: number;
+  rallyHit: number;
+  /** 1 for an event body that keeps the heading it was given (a stampede). */
+  lane: number;
+  /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
+  wait: number;
+}
+
+const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
+
+const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+
+/** The span of the separation grid's key: a count of cells no field reaches, no number of the game. */
+const GRID_SPAN = 2 ** 20;
+
+function dist(a: Vec, b: Vec): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** How far a body's box lies past the edge of the view (0 or less: some of it is inside the view). */
+export function pastEdge(state: State, pos: Vec, radius: number): number {
+  const dx = Math.abs(pos.x - state.view.x) - state.view.w / 2 - radius;
+  const dy = Math.abs(pos.y - state.view.y) - state.view.h / 2 - radius;
+  return Math.max(dx, dy);
+}
+
+/** Logically on screen (BALANCE-feel.md l.404): not the whole of its box lies outside the camera rectangle. */
+export function onScreen(state: State, e: Enemy): boolean {
+  return pastEdge(state, e.pos, e.radius) < 0;
+}
+
+/** True while the body is attacking: a tell, a strike or a recovery is in progress. */
+export function attacking(e: Enemy): boolean {
+  return aiOf(e).st !== 'move';
+}
+
+/** True from the end of the arrival grace (BALANCE-feel.md l.399): it counts from the first tick on screen. */
+function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
+  return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
+}
+
+function hazardOf(state: State, ai: Ai): Hazard | undefined {
+  return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
+}
+
+/** Spend every hazard a body made that is not spent yet (its marks go with it). */
+function spendHazards(state: State, id: number): void {
+  for (const h of state.hazards) if (h.owner === 'enemies' && h.ownerId === id && h.phase !== 'spent') h.phase = 'spent';
+}
+
+/** Snap every link of a Captain's Rally (ENEMIES-elites.md l.44: he dies or enters Heavy Cleave Recovery). */
+function unlink(state: State, captain: number): void {
+  for (const e of state.enemies) {
+    const ai = aiOf(e);
+    if (e.owner === 'enemies' && ai.rallyBy === captain) {
+      ai.rallyUntil = 0;
+      ai.rallyBy = -1;
+      ai.rallyHit = 0;
+    }
+  }
+}
+
+function rallied(state: State, ai: Ai): boolean {
+  return state.clock.tick < ai.rallyUntil;
+}
+
+function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
+  const up = rallied(state, aiOf(e)) ? ctx.data.number('rally_speed_classes_up') : 0;
+  return gaitSpeed(ctx.data, def.gait + up) * e.slowMult;
+}
+
+/** The most attacks of a card in progress at once (ENEMIES-behaviours.md l.80, l.129; BALANCE.md l.331). */
+function capOf(state: State, e: Enemy, card: CardDef): number {
+  if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
+  if (card.kind === 'lane') {
+    // The first lesson beat of the role: the director keeps its end in its own bag (a stand-in: the contract
+    // holds no field for it).
+    const lesson = state.director.own['lessonUntil'];
+    const inLesson = typeof lesson === 'number' && state.clock.tick < lesson;
+    return inLesson ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
+  }
+  return hookCap(state.meta.level.land);
+}
+
+/** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
+function leadPoint(state: State): Vec {
+  const v = state.rider.vel;
+  const t = planNumber('flanker_lead_time_s');
+  let lx = v.x * t;
+  let ly = v.y * t;
+  const len = Math.hypot(lx, ly);
+  const cap = planNumber('flanker_lead_cap_L');
+  if (len > cap) {
+    lx *= cap / len;
+    ly *= cap / len;
+  }
+  return { x: state.rider.pos.x + lx, y: state.rider.pos.y + ly };
+}
+
+/** Where a body in pursuit heads. */
+function goal(state: State, e: Enemy, def: BodyDef): Vec {
+  const rider = state.rider;
+  if (def.role !== 'Pack Flanker') return rider.pos;
+  // The Pack Flanker: toward the lead point, from its side of the rider's line (the heading, or the facing
+  // when the rider stands still).
+  const v = rider.vel;
+  const speed = Math.hypot(v.x, v.y);
+  const hx = speed > 0 ? v.x / speed : rider.facing;
+  const hy = speed > 0 ? v.y / speed : 0;
+  const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
+  const lead = leadPoint(state);
+  return { x: lead.x - hy * off, y: lead.y + hx * off };
+}
+
+function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, dx: number, dy: number): void {
+  const ai = aiOf(e);
+  const card = def.cards[at]!;
+  const tick = state.clock.tick;
+  ai.st = 'tell';
+  ai.card = at;
+  ai.until = tick + ctx.ticks(card.tellS);
+  ai.dx = dx;
+  ai.dy = dy;
+  ai.fx = dx;
+  ai.fy = dy;
+  ai.hz = -1;
+  e.vel = { x: 0, y: 0 };
+  if (card.kind === 'rally') return;
+  let cls = card.class;
+  if (cls === 'Graze' && rallied(state, ai) && ai.rallyHit === 1) {
+    // The Rally: the next Graze strike of a linked regular takes rally_strike_class.
+    const word = ctx.data.word('rally_strike_class');
+    const raised = DAMAGE_CLASSES.find((c) => c === word);
+    if (!raised) throw new Error(`rally_strike_class is no damage class: "${word}"`);
+    cls = raised;
+    ai.rallyHit = 0;
+  }
+  const { x, y } = e.pos;
+  const hazard = addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase: 'tell',
+    shape: card.kind === 'cone'
+      ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: Math.atan2(dy, dx), halfAngle: card.halfAngle }
+      : { kind: 'capsule', x0: x, y0: y, x1: x + dx * card.reachL, y1: y + dy * card.reachL, r: card.widthL / 2 },
+    liveAt: ai.until, endAt: ai.until + ctx.ticks(card.strikeS), once: true, own: {},
+  });
+  ai.hz = hazard.id;
+}
+
+/** The bearing of a new attack; null when the card's "When" does not hold. */
+function aim(state: State, ctx: Ctx, e: Enemy, card: CardDef, second: boolean): Vec | null {
+  const ai = aiOf(e);
+  const rider = state.rider.pos;
+  const d = dist(e.pos, rider);
+  if (card.kind === 'rally') {
+    const walk = GAITS.indexOf('Walk');
+    const any = state.enemies.some((o) => o.owner === 'enemies' && !o.gone && o.form === 'regular' && !rallied(state, aiOf(o))
+      && bodyDef(ctx.data, o.body, o.form).gait === walk && dist(o.pos, e.pos) <= card.rangeL);
+    return any ? { x: ai.fx, y: ai.fy } : null;
+  }
+  if (d > card.rangeL || d < card.minL) return null;
+  if (card.kind === 'cone') {
+    if (second) {
+      // PICK (ENEMIES-behaviours.md l.93): the second fan turns from the first bearing toward "the side on
+      // which the first swing finished"; the card names no side, so it turns toward the side the rider is on.
+      const cross = ai.dx * (rider.y - e.pos.y) - ai.dy * (rider.x - e.pos.x);
+      const a = Math.atan2(ai.dy, ai.dx) + (cross >= 0 ? card.turn : -card.turn);
+      return { x: Math.cos(a), y: Math.sin(a) };
+    }
+    return d > 0 ? { x: (rider.x - e.pos.x) / d, y: (rider.y - e.pos.y) / d } : { x: ai.fx, y: ai.fy };
+  }
+  // A lane: the first cut locks toward the predicted intercept, the second toward the rider where he is
+  // (ENEMIES-behaviours.md l.129, l.142).
+  const to = second ? rider : leadPoint(state);
+  const len = dist(e.pos, to);
+  return len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
+}
+
+
+/** The Rally's strike: link the nearest walking regulars inside the radius, ties by arrival. */
+function rally(state: State, ctx: Ctx, e: Enemy, card: CardDef): void {
+  const walk = GAITS.indexOf('Walk');
+  const near = state.enemies
+    .filter((o) => o.owner === 'enemies' && !o.gone && o.form === 'regular' && !rallied(state, aiOf(o)) && bodyDef(ctx.data, o.body, o.form).gait === walk && dist(o.pos, e.pos) <= card.rangeL)
+    .sort((a, b) => dist(a.pos, e.pos) - dist(b.pos, e.pos) || a.id - b.id)
+    .slice(0, planNumber('captain_rally_targets'));
+  for (const o of near) {
+    const ai = aiOf(o);
+    ai.rallyUntil = state.clock.tick + ctx.ticks(card.rallyS);
+    ai.rallyBy = e.id;
+    ai.rallyHit = 1;
+  }
+}
+
+/** One tick of one body's machine and motion. `active` counts the attacks in progress by card name. */
+function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<string, number>): void {
+  const ai = aiOf(e);
+  const tick = state.clock.tick;
+  const dt = 1 / ctx.data.stepHz;
+  e.prev = { x: e.pos.x, y: e.pos.y };
+  if (e.onScreenTick < 0 && onScreen(state, e)) e.onScreenTick = tick;
+  // A stand-in (SpawnRequest holds no heading): an event body the director gave a velocity on the tick it
+  // spawned is a stampede body; it keeps that heading.
+  if (e.form === 'event' && tick === e.spawnTick && (e.vel.x !== 0 || e.vel.y !== 0)) {
+    const len = Math.hypot(e.vel.x, e.vel.y);
+    ai.lane = 1;
+    ai.fx = e.vel.x / len;
+    ai.fy = e.vel.y / len;
+  }
+
+  // A stand-in the weapons and the enemies agreed on (the contract holds no push): a weapon leaves the asked
+  // displacement in enemy.status.push {x, y, tick}; the body's owner applies it in its move and clears it.
+  // PICK (GAME-PLAN-build.md l.67 to l.77 give the distance, no time): the whole of it is applied in one tick.
+  const push = e.status['push'] as { x: number; y: number } | undefined;
+  if (push) {
+    e.pos = { x: e.pos.x + push.x, y: e.pos.y + push.y };
+    delete e.status['push'];
+  }
+
+  if (tick < e.stunUntil) {
+    // A freeze or a stun: it neither moves nor attacks, and its clocks stand (ENEMIES-elites.md l.20).
+    ai.until += 1;
+    ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
+    const h = hazardOf(state, ai);
+    if (h && h.phase !== 'spent') {
+      h.liveAt += 1;
+      h.endAt += 1;
+    }
+    e.vel = { x: 0, y: 0 };
+    return;
+  }
+
+  const card = def.cards[ai.card]!;
+  if (ai.st === 'tell' && tick >= ai.until) {
+    ai.st = 'strike';
+    ai.until = tick + ctx.ticks(card.strikeS);
+    if (card.kind === 'rally') rally(state, ctx, e, card);
+  } else if (ai.st === 'strike' && tick >= ai.until) {
+    ai.st = 'recover';
+    ai.until = tick + ctx.ticks(card.recoveryS);
+    ai.hz = -1;
+    // The Captain's shield drops in the recovery of his damaging card: every link snaps.
+    if (def.guardHalf > 0 && card.kind !== 'rally') unlink(state, e.id);
+  } else if (ai.st === 'recover' && tick >= ai.until) {
+    const again = card.pair && ai.cut === 0 ? aim(state, ctx, e, card, true) : null;
+    if (again) {
+      ai.cut = 1;
+      startTell(state, ctx, e, def, ai.card, again.x, again.y);
+    } else {
+      ai.st = 'move';
+      ai.cut = 0;
+      ai.cds[ai.card] = tick + ctx.ticks(card.cooldownS);
+      active.set(card.name, (active.get(card.name) ?? 1) - 1);
+    }
+  }
+
+  const grace = graceOver(state, ctx, e);
+  if (ai.st === 'strike') {
+    // A lane's strike carries the body the lane's length in the strike's ticks; its hit shape is the body's
+    // sweep of this tick (the swept test). A cone stands.
+    if (card.kind === 'lane') {
+      const step = card.reachL / ctx.ticks(card.strikeS);
+      e.pos = { x: e.pos.x + ai.dx * step, y: e.pos.y + ai.dy * step };
+      e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
+      const h = hazardOf(state, ai);
+      if (h && h.phase !== 'spent') h.shape = { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: card.widthL / 2 };
+    }
+    e.contact = false;
+    return;
+  }
+  e.contact = grace;
+  if (ai.st !== 'move') return;
+
+  if (ai.lane === 1) {
+    // A stampede body keeps its heading and never tells.
+    const speed = speedOf(state, ctx, e, def);
+    e.vel = { x: ai.fx * speed, y: ai.fy * speed };
+    e.pos = { x: e.pos.x + e.vel.x * dt, y: e.pos.y + e.vel.y * dt };
+    return;
+  }
+
+  // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
+  if (grace && onScreen(state, e)) {
+    for (let at = 0; at < def.cards.length; at++) {
+      const next = def.cards[at]!;
+      if (tick < (ai.cds[at] ?? 0)) continue;
+      if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
+      const dir = aim(state, ctx, e, next, false);
+      if (!dir) continue;
+      active.set(next.name, (active.get(next.name) ?? 0) + 1);
+      startTell(state, ctx, e, def, at, dir.x, dir.y);
+      return;
+    }
+  }
+
+  // Pursuit at the body's gait.
+  const to = goal(state, e, def);
+  const d = dist(e.pos, to);
+  const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
+  if (d > 0) {
+    const stepLen = Math.min(reach, d);
+    const ux = (to.x - e.pos.x) / d;
+    const uy = (to.y - e.pos.y) / d;
+    e.pos = { x: e.pos.x + ux * stepLen, y: e.pos.y + uy * stepLen };
+    e.vel = { x: ux * stepLen / dt, y: uy * stepLen / dt };
+    const r = dist(e.pos, state.rider.pos);
+    if (r > 0) {
+      ai.fx = (state.rider.pos.x - e.pos.x) / r;
+      ai.fy = (state.rider.pos.y - e.pos.y) / r;
+    }
+  } else e.vel = { x: 0, y: 0 };
+}
+
+/**
+ * Soft separation (BALANCE-feel.md l.248): the centres of two bodies in pursuit are kept enemy_sep_factor
+ * times the sum of their radii apart, each pushed no faster than enemy_sep_push_L_s. A body in a tell, a
+ * strike or a recovery is anchored and is not moved.
+ */
+function separate(ctx: Ctx, bodies: Enemy[]): void {
+  const factor = ctx.data.number('enemy_sep_factor');
+  const most = ctx.data.number('enemy_sep_push_L_s') / ctx.data.stepHz;
+  let cell = 0;
+  for (const e of bodies) cell = Math.max(cell, e.radius * 2 * factor);
+  if (cell <= 0) return;
+  // A grid of cells as wide as the widest pair: a body meets only the bodies of its cell and the eight round it.
+  const n = bodies.length;
+  const xs = bodies.map((e) => e.pos.x);
+  const ys = bodies.map((e) => e.pos.y);
+  const rs = bodies.map((e) => e.radius);
+  const cxs = xs.map((x) => Math.floor(x / cell));
+  const cys = ys.map((y) => Math.floor(y / cell));
+  const grid = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const key = cxs[i]! * GRID_SPAN + cys[i]!;
+    const list = grid.get(key);
+    if (list) list.push(i);
+    else grid.set(key, [i]);
+  }
+  const px = new Array<number>(n).fill(0);
+  const py = new Array<number>(n).fill(0);
+  for (let i = 0; i < n; i++) {
+    const ax = xs[i]!;
+    const ay = ys[i]!;
+    for (let gx = cxs[i]! - 1; gx <= cxs[i]! + 1; gx++) {
+      for (let gy = cys[i]! - 1; gy <= cys[i]! + 1; gy++) {
+        const list = grid.get(gx * GRID_SPAN + gy);
+        if (!list) continue;
+        for (const j of list) {
+          if (j <= i) continue;
+          const want = (rs[i]! + rs[j]!) * factor;
+          let dx = xs[j]! - ax;
+          let dy = ys[j]! - ay;
+          if (dx >= want || dx <= -want || dy >= want || dy <= -want) continue;
+          let d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= want) continue;
+          const half = (want - d) / 2;
+          if (d === 0) {
+            // Two bodies on one spot part along the line of their ids: no draw, the same every run.
+            dx = 1;
+            dy = 0;
+            d = 1;
+          }
+          px[i]! -= (dx / d) * half;
+          py[i]! -= (dy / d) * half;
+          px[j]! += (dx / d) * half;
+          py[j]! += (dy / d) * half;
+        }
+      }
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const e = bodies[i]!;
+    const ai = aiOf(e);
+    const len = Math.hypot(px[i]!, py[i]!);
+    // PICK (BALANCE-feel.md l.248, "soft repulsion ... capped"): a body in pursuit that the crowd pushes at the
+    // cap's full rate is held by the crowd and does not close in on the next tick, so a crowd packs at the
+    // separation's distance and is not pressed into one spot.
+    ai.wait = len > most ? 1 : 0;
+    // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
+    if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
+    const k = Math.min(len, most) / len;
+    e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
+  }
+}
+
+function leave(state: State, e: Enemy): void {
+  e.gone = true;
+  e.targetable = false;
+  e.contact = false;
+  spendHazards(state, e.id);
+  unlink(state, e.id);
+}
+
+export const enemies: EnemiesModule = {
+  init(): void {
+    // Nothing to set: the lists start empty and every body carries its own machine.
+  },
+
+  move(state: State, ctx: Ctx): void {
+    const tick = state.clock.tick;
+    for (const h of state.hazards) {
+      if (h.owner !== 'enemies') continue;
+      if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
+      if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
+    }
+    const mine = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+    const active = new Map<string, number>();
+    const defs = mine.map((e) => bodyDef(ctx.data, e.body, e.form));
+    mine.forEach((e, i) => {
+      const ai = aiOf(e);
+      if (ai.st !== 'move') {
+        const name = defs[i]!.cards[ai.card]!.name;
+        active.set(name, (active.get(name) ?? 0) + 1);
+      }
+    });
+    mine.forEach((e, i) => think(state, ctx, e, defs[i]!, active));
+    separate(ctx, mine);
+  },
+
+  cleanUp(state: State, ctx: Ctx): void {
+    // The far removal (BALANCE-feel.md l.400): an ordinary body that is not attacking and lies
+    // despawn_far_margin_L past the edge for despawn_far_delay_s leaves with no reward; an elite is never
+    // removed, it comes back to the spawn edge with its health and its cooldowns.
+    const tick = state.clock.tick;
+    const margin = ctx.data.number('despawn_far_margin_L');
+    const delay = ctx.ticks(ctx.data.number('despawn_far_delay_s'));
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies' || e.gone) continue;
+      const ai = aiOf(e);
+      if (ai.st !== 'move' || pastEdge(state, e.pos, e.radius) <= margin) {
+        ai.far = -1;
+        continue;
+      }
+      if (ai.far < 0) ai.far = tick;
+      if (tick - ai.far < delay) continue;
+      if (e.form === 'elite' || e.form === 'namedElite') {
+        const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
+        const hx = state.view.w / 2 + out;
+        const hy = state.view.h / 2 + out;
+        e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
+        e.prev = { x: e.pos.x, y: e.pos.y };
+        ai.far = -1;
+      } else enemies.remove(state, ctx, e.id, 'silent');
+    }
+    if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
+    if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
+  },
+
+  spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
+    const def = bodyDef(ctx.data, request.body, request.form);
+    const maxHp = def.hp * request.hpMult;
+    // A coin carrier (gold_carrier_share) is drawn for a body of the waves and of the events only: an elite
+    // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
+    const carries = (request.form === 'regular' || request.form === 'event') && ctx.stream('gold.carrier').next() < ctx.data.number('gold_carrier_share');
+    const toRider = { x: state.rider.pos.x - request.pos.x, y: state.rider.pos.y - request.pos.y };
+    const len = Math.hypot(toRider.x, toRider.y);
+    const id = state.nextId.enemy;
+    const ai: Ai = {
+      st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
+      fx: len > 0 ? toRider.x / len : 1, fy: len > 0 ? toRider.y / len : 0,
+      // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
+      // body's id, which rises in arrival order.
+      side: id % 2 === 0 ? 1 : -1,
+      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0,
+    };
+    const e = addEnemy(state, {
+      body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
+      pos: { x: request.pos.x, y: request.pos.y }, prev: { x: request.pos.x, y: request.pos.y }, vel: { x: 0, y: 0 },
+      radius: def.radius, hurtRadius: def.hurtRadius, hp: request.hp ?? maxHp, maxHp,
+      spawnTick: state.clock.tick, onScreenTick: -1, targetable: true, contact: false, contactClass: def.contactClass,
+      slowMult: 1, stunUntil: 0, carriesGold: carries, gone: false, status: {}, ai: ai as unknown as Enemy['ai'],
+    });
+    ctx.emit({ type: 'enemySpawned', id: e.id, body: e.body, form: e.form, pos: { x: e.pos.x, y: e.pos.y } });
+    return e;
+  },
+
+  damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult {
+    const e = enemyById(state, hit.enemyId);
+    if (!e || e.gone || !e.targetable) return { dealt: 0, killed: false };
+    if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
+    let amount = hit.amount;
+    const def = bodyDef(ctx.data, e.body, e.form);
+    const ai = aiOf(e);
+    // The Captain's guard (ENEMIES-elites.md l.35): a hit from inside his frontal arc is cut by the guard's
+    // share, but in the recovery of his damaging card. PICK: the hit comes from where the rider stands
+    // (EnemyHit holds no bearing).
+    if (def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally')) {
+      const dx = state.rider.pos.x - e.pos.x;
+      const dy = state.rider.pos.y - e.pos.y;
+      const d = Math.hypot(dx, dy);
+      const cos = d > 0 ? (dx * ai.fx + dy * ai.fy) / d : 1;
+      if (cos >= Math.cos(def.guardHalf)) amount *= def.guardMult;
+    }
+    const dealt = Math.min(amount, e.hp);
+    e.hp -= dealt;
+    ctx.emit({ type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y } });
+    const killed = e.hp <= 0;
+    if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
+    return { dealt, killed };
+  },
+
+  kill(state: State, ctx: Ctx, enemyId: number, weapon: DataId | null): void {
+    const e = enemyById(state, enemyId);
+    if (!e || e.gone) return;
+    leave(state, e);
+    e.hp = 0;
+    state.stats.kills += 1;
+    const minute = state.clock.minute;
+    while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);
+    state.stats.killsByMinute[minute]! += 1;
+    // A helper of a fight and a body of the boss pay nothing here (ENEMIES-behaviours.md, Fight helpers): the
+    // fight pays once, by the boss module.
+    const pays = e.owner === 'enemies' && e.form !== 'helper';
+    if (pays) {
+      ctx.modules.field.drop(state, ctx, e, true);
+      if (e.form === 'elite' || e.form === 'namedElite') ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
+    }
+    // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
+    // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
+    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { x: e.pos.x, y: e.pos.y } });
+  },
+
+  remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
+    const e = enemyById(state, enemyId);
+    if (!e || e.gone) return;
+    leave(state, e);
+    // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
+    // of a kill. Every other way leaves nothing.
+    if (how === 'clearedOnScreen') ctx.modules.field.drop(state, ctx, e, false);
+  },
+};

@@ -1,0 +1,84 @@
+// The stand-in for a value that src/data/ does not hold: the two entry times of LR108 (a boss's and a
+// giant's), granted as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is
+// matched on its own line of game-plan/, the way tools/plan-values.mjs does, and written to
+// src/sim/boss/kit-from-plan.json with its file and line. The kit cards' own numbers, which this file read
+// at first, come from the data's views now (kitCardNumber, kitCardDurationS, proseNumber).
+//
+// tests/sim/boss/kit-from-plan.test.ts fails when the committed file differs from the plan.
+// To make the file again:  BOSS_KIT_WRITE=1 npx vitest run tests/sim/boss/kit-from-plan.test.ts
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const ROOT = join(import.meta.dirname, '..', '..', '..');
+export const KIT_FILE = join(ROOT, 'src', 'sim', 'boss', 'kit-from-plan.json');
+
+export interface PlanValue {
+  value: number;
+  unit: string;
+  file: string;
+  line: number;
+}
+
+export interface KitFromPlan {
+  note: string;
+  values: Record<string, PlanValue>;
+}
+
+/** A number as the plan writes it. */
+const NUM = '(\\d+(?:\\.\\d+)?)';
+
+interface Block {
+  rel: string;
+  lines: string[];
+  from: number;
+  to: number;
+}
+
+function fileLines(rel: string): string[] {
+  return readFileSync(join(ROOT, rel), 'utf8').split('\n');
+}
+
+/** The whole of a file as one block. */
+function whole(rel: string, lines: string[]): Block {
+  return { rel, lines, from: 0, to: lines.length };
+}
+
+/** Read the kit's numbers off the plan. Each pattern must match one line of its block and no more. */
+export function readKitFromPlan(): KitFromPlan {
+  const values: Record<string, PlanValue> = {};
+  const take = (block: Block, pattern: string, names: [string, string][]): void => {
+    const re = new RegExp(pattern);
+    const hits: { m: RegExpMatchArray; line: number }[] = [];
+    for (let i = block.from; i < block.to; i++) {
+      const m = block.lines[i]!.match(re);
+      if (m) hits.push({ m, line: i + 1 });
+    }
+    if (hits.length !== 1) throw new Error(`${block.rel}: expected one line matching /${pattern}/ for ${names.map((n) => n[0]).join(', ')}, found ${hits.length}`);
+    names.forEach(([name, unit], k) => {
+      const value = Number(hits[0]!.m[k + 1]);
+      if (!Number.isFinite(value)) throw new Error(`${block.rel} l.${hits[0]!.line}: "${hits[0]!.m[k + 1]}" is no number (${name})`);
+      if (values[name]) throw new Error(`${name} is read twice`);
+      values[name] = { value, unit, file: block.rel, line: hits[0]!.line };
+    });
+  };
+
+  // LR108: the length of the entry of a boss and of a giant.
+  const rulings = 'game-plan/LEAD-RULINGS.md';
+  const r = fileLines(rulings);
+  take(whole(rulings, r), `^\\| LR108 \\|.* so a boss's four keys take ${NUM} s and a giant's three take ${NUM} s`, [
+    ['boss.entry_s', 's'],
+    ['giant.entry_s', 's'],
+  ]);
+
+  return {
+    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.',
+    values,
+  };
+}
+
+/** The file as it is written: keys in sorted order, so that the same plan gives the same bytes. */
+export function kitFileText(kit: KitFromPlan): string {
+  const sorted: Record<string, PlanValue> = {};
+  for (const name of Object.keys(kit.values).sort()) sorted[name] = kit.values[name]!;
+  return `${JSON.stringify({ note: kit.note, values: sorted }, null, 2)}\n`;
+}

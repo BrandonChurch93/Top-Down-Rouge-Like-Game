@@ -1,0 +1,268 @@
+import { describe, expect, it } from 'vitest';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import type { SimEvent } from '../../../src/sim/contract/index';
+import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
+import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, pickupSize, riderRadius } from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun } from './run';
+
+const ALPHAS = [0, 0.25, 0.5, 1];
+
+/** The order of the kinds in a picture: the scene's own marks may lie among each other, the numbers are last. */
+const LAYER: Record<ItemKind, number> = {
+  ground: 0, prop: 1, arena: 2, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
+  trace: 11, spark: 11, burst: 11, ring: 11, number: 12,
+};
+
+/** The demo state shown to a model with all its events, the late ones too. */
+function shown(model: SceneModel, dev: { state: Parameters<SceneModel['tick']>[0]; events: SimEvent[]; late: SimEvent[] }): void {
+  model.tick(dev.state, [...dev.events, ...dev.late]);
+}
+
+describe('the model of a level\'s scene', () => {
+  it('gives the same list for the same state and the same events', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const a = demoScene(aspectOf(name));
+      const b = demoScene(aspectOf(name));
+      const ma = new SceneModel();
+      const mb = new SceneModel();
+      shown(ma, a);
+      shown(mb, b);
+      for (const alpha of ALPHAS) expect(copy(ma.list(a.state, alpha))).toEqual(copy(mb.list(b.state, alpha)));
+    }
+  });
+
+  it('lays the kinds in the one fixed order, bodies by their y, in every window of Phase 1', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const model = new SceneModel();
+      shown(model, dev);
+      const list = copy(model.list(dev.state, 0.5));
+      expect(list[0]!.kind).toBe('ground');
+      for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
+      const bodies = list.filter((it) => it.kind === 'enemy');
+      for (let i = 1; i < bodies.length; i++) {
+        const p = bodies[i - 1]!;
+        const q = bodies[i]!;
+        expect(q.y > p.y || (q.y === p.y && q.id > p.id)).toBe(true);
+      }
+      // Every kind the scene knows is in the demo state: none is left undrawn by the stills.
+      expect(new Set(list.map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));
+      expect(list.filter((it) => it.kind === 'rider').length).toBe(1);
+      expect(bodies.length).toBe(dev.state.enemies.length);
+    }
+  });
+
+  it('places every body at prev for alpha 0 and at pos for alpha 1, and the camera with the rider', () => {
+    const run = madeRun();
+    const model = new SceneModel();
+    for (let i = 0; i < 3; i++) model.tick(run.dev.state, run.step());
+    const state = run.dev.state;
+    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [`${it.kind}:${it.id}`, it]));
+    const zero = at(0);
+    const zeroCam = { ...model.camera };
+    const one = at(1);
+    const oneCam = { ...model.camera };
+    const half = at(0.5);
+    for (const e of state.enemies) {
+      expect(zero.get(`enemy:${e.id}`)).toMatchObject({ x: e.prev.x, y: e.prev.y });
+      expect(one.get(`enemy:${e.id}`)).toMatchObject({ x: e.pos.x, y: e.pos.y });
+      expect(half.get(`enemy:${e.id}`)!.x).toBeCloseTo((e.prev.x + e.pos.x) / 2, 12);
+    }
+    const r = state.rider;
+    expect(r.prev).not.toEqual(r.pos);
+    expect(zero.get('rider:0')).toMatchObject({ x: r.prev.x, y: r.prev.y, size: riderRadius() });
+    expect(one.get('rider:0')).toMatchObject({ x: r.pos.x, y: r.pos.y });
+    // The camera is the rules' centre at alpha 1 and lies behind it by the rider's step at alpha 0.
+    expect(oneCam).toEqual({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
+    expect(zeroCam.x).toBeCloseTo(state.view.x - (r.pos.x - r.prev.x), 12);
+    expect(zeroCam.y).toBeCloseTo(state.view.y - (r.pos.y - r.prev.y), 12);
+    // An alpha outside 0 to 1 is held to it.
+    expect(copy(model.list(state, -3))).toEqual([...zero.values()]);
+    expect(copy(model.list(state, 7))).toEqual([...one.values()]);
+  });
+
+  it('gives the same lists for a replayed sequence of ticks, whatever list() calls came between', () => {
+    const ticks = ticksOf(LIFE_S.number) * 2;
+    const quiet = madeRun();
+    const busy = madeRun();
+    const mq = new SceneModel();
+    const mb = new SceneModel();
+    for (let i = 0; i < ticks; i++) {
+      mq.tick(quiet.dev.state, quiet.step());
+      mb.tick(busy.dev.state, busy.step());
+      // The busy one is asked for pictures between its ticks: any number of them, at any alpha, some twice.
+      for (let k = 0; k < i % 4; k++) mb.list(busy.dev.state, (k * 0.37 + i * 0.11) % 1);
+      if (i % 5 === 0) mb.list(busy.dev.state, 1);
+      for (const alpha of [0, 0.5, 1]) expect(copy(mb.list(busy.dev.state, alpha))).toEqual(copy(mq.list(quiet.dev.state, alpha)));
+    }
+    // A picture changes nothing a later picture depends on: the same picture asked twice is the same.
+    const first = copy(mq.list(quiet.dev.state, 0.3));
+    expect(copy(mq.list(quiet.dev.state, 0.3))).toEqual(first);
+  });
+
+  it('forgets everything of a run at reset()', () => {
+    const run = madeRun();
+    const model = new SceneModel();
+    for (let i = 0; i < 6; i++) model.tick(run.dev.state, run.step());
+    const own: ItemKind[] = ['trace', 'spark', 'burst', 'ring', 'number'];
+    expect(model.list(run.dev.state, 0).some((it) => own.includes(it.kind))).toBe(true);
+    model.reset();
+    const after = copy(model.list(run.dev.state, 0));
+    expect(after.some((it) => own.includes(it.kind))).toBe(false);
+    expect(after.some((it) => (it.flags & FLAG.flash) !== 0)).toBe(false);
+    // After a reset the model is as a new one.
+    const fresh = new SceneModel();
+    expect(after).toEqual(copy(fresh.list(run.dev.state, 0)));
+  });
+
+  it('ages its marks by the ticks of the rules and drops each when its life is spent', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const e = dev.state.enemies[0]!;
+    const tick = dev.state.clock.tick;
+    model.tick(dev.state, [{ type: 'enemyKilled', tick, id: e.id, body: e.body, form: e.form, weapon: null, credit: true, pos: { ...e.pos } }]);
+    const life = ticksOf(LIFE_S.burst);
+    const burst = (alpha: number) => model.list(dev.state, alpha).find((it) => it.kind === 'burst');
+    expect(burst(0)).toMatchObject({ x: e.pos.x, y: e.pos.y, size: e.radius, t: 0 });
+    expect(burst(0.5)!.t).toBeCloseTo(0.5 / life, 12);
+    for (let i = 1; i < life; i++) {
+      dev.state.clock.tick++;
+      model.tick(dev.state, []);
+      expect(burst(0)!.t).toBeCloseTo(i / life, 12);
+    }
+    dev.state.clock.tick++;
+    model.tick(dev.state, []);
+    expect(burst(0)).toBeUndefined();
+  });
+
+  it('gives a hit a number as the setting damage_numbers says', () => {
+    const word = damageNumbersWord();
+    const dev = demoScene(aspectOf('wide'));
+    const tick = dev.state.clock.tick;
+    const weapon = dev.state.meta.start.loadout.starter;
+    const plain = dev.state.enemies.find((e) => e.form === 'regular')!;
+    const boss = dev.state.enemies.find((e) => e.form === 'boss')!;
+    const amount = settingNumber('hp_fodder');
+    const numbersFor = (id: number, crit: boolean): DrawItem[] => {
+      const model = new SceneModel();
+      const target = dev.state.enemies.find((e) => e.id === id)!;
+      model.tick(dev.state, [{ type: 'enemyHit', tick, id, weapon, amount, crit, pos: { ...target.pos } }]);
+      return copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    };
+    // The reading of game-plan/GAME-PLAN-settings.md for each word of the setting.
+    const expected = { off: [0, 0, 0], big_hits: [0, 1, 1], all: [1, 1, 1] }[word];
+    expect(expected, `damage_numbers "${word}"`).toBeDefined();
+    expect([numbersFor(plain.id, false).length, numbersFor(plain.id, true).length, numbersFor(boss.id, false).length]).toEqual(expected);
+    if (expected![1] === 1) {
+      const n = numbersFor(plain.id, true)[0]!;
+      expect(n).toMatchObject({ value: Math.round(amount), x: plain.pos.x, y: plain.pos.y });
+      expect(n.flags & FLAG.crit).toBe(FLAG.crit);
+    }
+    // Every hit flashes its body and leaves a trace and a spark, whatever the setting.
+    const model = new SceneModel();
+    model.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } }]);
+    const list = copy(model.list(dev.state, 0));
+    expect(list.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(FLAG.flash);
+    expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
+  });
+
+  it('runs a tell from the tick the hazard was first seen to the tick it strikes', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const state = dev.state;
+    const from = state.clock.tick;
+    const span = ticksOf(LIFE_S.number);
+    const r = settingNumber('boss_arena_radius_L');
+    const h = addHazard(state, { ownerId: -1, owner: 'boss', attack: 'a test tell', class: 'Crushing', phase: 'tell', shape: { kind: 'ring', x: 0, y: 0, rInner: r / 2, rOuter: r }, liveAt: from + span, endAt: from + span * 2, once: false, own: {} });
+    model.tick(state, []);
+    const item = (alpha: number) => model.list(state, alpha).find((it) => it.kind === 'hazard' && it.id === h.id)!;
+    expect(item(0)).toMatchObject({ t: 0, form: 'tell', look: 'ring.Crushing', size: r, size2: r / 2 });
+    for (let i = 1; i < span; i++) {
+      state.clock.tick++;
+      model.tick(state, []);
+      expect(item(0).t).toBeCloseTo(i / span, 12);
+      expect(item(0.5).t).toBeCloseTo((i + 0.5) / span, 12);
+    }
+    state.clock.tick++;
+    h.phase = 'live';
+    model.tick(state, []);
+    expect(item(0)).toMatchObject({ t: 1, form: 'live' });
+    h.phase = 'spent';
+    expect(model.list(state, 0).some((it) => it.kind === 'hazard' && it.id === h.id)).toBe(false);
+  });
+
+  it('draws a live shot (a capsule spent by its first hit) over the rider, its head between where it was and where it is', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    model.tick(dev.state, []);
+    const shot = dev.state.hazards.find((h) => h.once)!;
+    if (shot.shape.kind !== 'capsule') throw new Error('the demo shot is a capsule');
+    const s = shot.shape;
+    const list = (alpha: number) => copy(model.list(dev.state, alpha));
+    const kinds = list(0).map((it) => it.kind);
+    expect(kinds.indexOf('shot')).toBeGreaterThan(kinds.indexOf('rider'));
+    expect(list(0).find((it) => it.kind === 'shot')).toMatchObject({ x: s.x0, y: s.y0, size: s.r });
+    expect(list(1).find((it) => it.kind === 'shot')).toMatchObject({ x: s.x1, y: s.y1, x2: s.x0, y2: s.y0 });
+  });
+
+  it('leaves out what lies far outside the view and keeps what lies in it', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const far = placeBody(dev.state, PHASE_1_BODIES[0], dev.state.view.w * 4, 0);
+    const near = placeBody(dev.state, PHASE_1_BODIES[0], dev.state.view.w / 2, 0);
+    const ids = model.list(dev.state, 1).filter((it) => it.kind === 'enemy').map((it) => it.id);
+    expect(ids).not.toContain(far.id);
+    expect(ids).toContain(near.id);
+  });
+
+  it('holds the whole crowd of the event cap of each row, with no body left out', () => {
+    for (const row of ['phone', 'ipad', 'computer'] as const) {
+      const dev = capScene(aspectOf('wide'), row);
+      const cap = settingNumber(`cap_event_${row}`);
+      expect(dev.state.enemies.length).toBe(cap);
+      const model = new SceneModel();
+      model.tick(dev.state, dev.events);
+      expect(model.list(dev.state, 0.5).filter((it) => it.kind === 'enemy').length).toBe(cap);
+    }
+  });
+
+  it('throws by name on a kind of thing it has no row for, and never draws nothing', () => {
+    const fresh = () => demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    let dev = fresh();
+    placeBody(dev.state, { ...PHASE_1_BODIES[0], body: 'enemy_la1_no_such_body' }, 0, 0);
+    expect(() => model.list(dev.state, 0)).toThrow(/enemy_la1_no_such_body/);
+    dev = fresh();
+    dev.state.field.pickups[0]!.kind = 'no_such_pickup';
+    expect(() => model.list(dev.state, 0)).toThrow(/no_such_pickup/);
+    dev = fresh();
+    dev.state.field.props[0]!.kind = 'no_such_prop';
+    expect(() => model.list(dev.state, 0)).toThrow(/no_such_prop/);
+    dev = fresh();
+    dev.state.field.gems[0]!.tier = gemTiers();
+    expect(() => model.list(dev.state, 0)).toThrow(new RegExp(`tier ${gemTiers()}`));
+    dev = fresh();
+    (dev.state.hazards[0]! as { class: string }).class = 'NoSuchClass';
+    expect(() => model.list(dev.state, 0)).toThrow(/NoSuchClass/);
+    dev = fresh();
+    (dev.state.hazards[0]! as { shape: unknown }).shape = { kind: 'no_such_shape' };
+    expect(() => model.list(dev.state, 0)).toThrow(/no_such_shape/);
+  });
+
+  it('reads its sizes from the data and the state', () => {
+    expect(pickupSize()).toBe(settingNumber('pickup_collect_radius_L'));
+    expect(riderRadius()).toBe(settingNumber('rider_body_radius_L'));
+    expect(gemTiers()).toBe(settingNumbers('gem_tier_breaks').length + 1);
+    const dev = demoScene(aspectOf('ipad'));
+    expect({ w: dev.state.view.w, h: dev.state.view.h }).toEqual(viewOf(aspectOf('ipad')));
+    const model = new SceneModel();
+    const list = copy(model.list(dev.state, 1));
+    for (const e of dev.state.enemies) expect(list.find((it) => it.kind === 'enemy' && it.id === e.id)!.size).toBe(e.radius);
+    const fight = dev.state.boss!;
+    expect(list.find((it) => it.kind === 'arena')).toMatchObject({ x: fight.ring!.x, y: fight.ring!.y, size: settingNumber('boss_arena_radius_L') });
+  });
+});
