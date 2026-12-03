@@ -29,6 +29,12 @@ Ordered by the lead at 4:06 AM MT, points 2 and 3.
 - Proof: `assets-src/props-la1/proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x2608.jpg` (a new row: SC1 as it is beside the made files laid on it at SC1's pixels a L, 300%; the game-size rows made anew). It takes the place of the GEMS block's `... - 4024x1858.jpg` (the same sheet, one row less), which leaves the folder.
 - Fresh eye: the gems' edge is far heavier than SC1's own gems' thin outline (the plan's edge, BALANCE.md l.352; kept); faces cleaner than SC1's; the first tier small at the wide window.
 
+MEASURED on this tree (pictures' commit 9cd3bcaa): `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (4:22 to 4:29 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/props-la1/make.py --check` ok (24 files); own tests 3 files, 32 passed; `python3 tests/world/floors/floor_pixels.py` pass. Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 9cd3bcaa48bba510d9c3d9f1b5e5287613b16173`): PASS, 48 pictures read, 41 named by a row, 7 with no row (Q3's takes not kept), 0 with no block, 0 faults.
+
+Takes: none made in this rev. Standing (made, kept): floor reference 2, 1; base 10, 1 in use; decals 4, 3; earth 6, 1; drifts 2, 0; props reference 1, 1; crate 1, 1; barrel 1, 1; loot reference 1, 1; loot sheet 1, 1 (its gold); gems 2, 1; chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; keg 2, 1; open chests' sheet 1, 1; solids' reference 1, 1; the three solids' sheets 1, 1 each; break sheet 1, 1.
+
+NOT DONE: a phone's own frame time (UNKNOWN); the floor's pass 3 (in work: the base in one layer that repeats by itself, the wear as broad paths, the slabs); the outline measure on painted bodies; the shows of a cleared solid and of a broken prop in the demo still (wait for SCENE 16 on main).
+
 ## 4:14 AM MT, Dec 3: FLOOR LAND (the ground's painter answers for land 1 alone); holds main 1f6cef3
 
 F's fault (mail of 4:02 AM MT, SCENE 17 of agent/scene 5a7c428f, not on main) and the lead's order of 4:06 AM MT: from SCENE 17 on the ground's item carries the code of the land its level lies in as its look ('LA1' to 'LA8'; '' where no level stands behind it), and the scene drops a land's stand-in ground when a painter answers for that code. The floor was named for every ground (`ANY`), so LA1's painted ground would have lain under LA2 to LA8.
