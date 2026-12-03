@@ -8,7 +8,7 @@
 //   --strip [--tells]      the strip of one whole tell and strike in the first window named, tick by tick: the ride stops
 //                          on a tell's first tick and every tick from there to four past the strike's end is a cell, cut
 //                          about the body's place (the rules' place: the cell does not follow the drawn-back body) at
-//                          200 percent, with the tick's state and count under it. One file, wind-strip-<window>. The
+//                          200 percent, with a bar under it (yellow through the tell, red through the strike, as long as the share run). One file, wind-strip-<window>. The
 //                          tell kept is the ride's first that lasts through its strike with its body not hurt in it
 //                          (a hit's white flash hides the wind-up); --tells prints every tell tried.
 // Who wrote the tell is in FACTS.json (`actBy`): `rules` where the rules write Enemy.act, `dev` where the page
@@ -37,7 +37,7 @@ const body = typeof a.body === 'string' ? (a.body === 'any' ? '' : a.body) : 'en
 const TIMES = 4;
 const ROOM = 5;
 const OUT = 'out/work/scene/wind';
-// The strip: how many times larger a cell is, the room it keeps about the body in its radii, cells a row, ticks kept past the strike, the most cells, the label's band in px, the most tells tried.
+// The strip: how many times larger a cell is, the room it keeps about the body in its radii, cells a row, ticks kept past the strike, the most cells, the bar's band in px, the most tells tried.
 const STRIP = { times: 2, room: 4.5, columns: 10, after: 4, most: 90, band: 30, tries: 60 };
 const PAGE = '/src/scenes/level/dev/index.html';
 
@@ -110,14 +110,15 @@ try {
         const c = sheet.getContext('2d');
         c.fillStyle = '#101010';
         c.fillRect(0, 0, sheet.width, sheet.height);
-        c.font = `${o.band - 8}px monospace`;
-        c.textBaseline = 'middle';
         cells.forEach((k, i) => {
           const x = (i % o.columns) * side, y = Math.floor(i / o.columns) * (side + o.band);
           c.drawImage(k.cell, x, y);
-          c.fillStyle = k.state === 'tell' ? '#f0d060' : k.state === 'strike' ? '#ff7060' : '#b0b0b0';
+          // No type is laid (the scene's folder holds no typeface): under each cell a bar, yellow through a tell and red
+          // through a strike, as long as the share of it that has run; a grey stub on a tick of neither.
           const of = k.until - k.since;
-          c.fillText(k.state === 'tell' || k.state === 'strike' ? `${k.state} ${k.tick - k.since + 1}/${of}` : `${k.state}`, x + 4, y + side + o.band / 2);
+          const attack = k.state === 'tell' || k.state === 'strike';
+          c.fillStyle = k.state === 'tell' ? '#f0d060' : k.state === 'strike' ? '#ff5040' : '#909090';
+          c.fillRect(x + 2, y + side + 4, attack ? Math.round((side - 4) * (k.tick - k.since + 1) / of) : o.band - 8, o.band - 8);
         });
         return { url: sheet.toDataURL('image/png'), cells: cells.map(({ cell, ...rest }) => rest), side, half, whole: !now.gone && past >= o.after && cells.some((k) => k.state === 'strike') };
         }, [got, STRIP]);
