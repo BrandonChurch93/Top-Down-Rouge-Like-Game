@@ -11,7 +11,7 @@ only, trailer on the merge). No data rev is in it and src/data/MANIFEST.json is 
 
 ### The guard, named
 
-`WriterClaim.holds()`, src/app/save/claim.ts l.241 (its word on the interface, l.56 to l.71). Before a write,
+`WriterClaim.holds()`, src/app/save/claim.ts l.241 (its word on the interface, l.62 to l.71). Before a write,
 one answer of the browser's locks (`locks.query()`) must name one and the same page as the holder of the
 profile's claim and of this page's own lock (`<claim>.page.<k>`, the first free k, taken once and held for the
 page's life, `own()` l.138). The browser alone says who holds the claim; no word of the storage and no order
