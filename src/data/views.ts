@@ -16,6 +16,7 @@ export type ProseValueName =
   | "boss_entry_keys"
   | "boss_entry_s"
   | "boss_warning_field_clears_at_s"
+  | "breaker.quake.gap_turn_step_deg"
   | "cut_in_range_L"
   | "cut_ins_active_max"
   | "flank_near_L"
@@ -24,7 +25,13 @@ export type ProseValueName =
   | "flanker_side_offset_L"
   | "giant_entry_keys"
   | "giant_entry_s"
+  | "heavy_regular_push_share"
   | "lesson_beat_s"
+  | "named_elite_push_share_moving"
+  | "named_elite_push_share_named_recovery"
+  | "named_elite_push_share_planted"
+  | "other_elite_push_share_most"
+  | "other_elite_push_share_planted"
   | "pickup_pull_ramp_after_s"
   | "pickup_pull_ramp_speed_L_s"
   | "pickup_pull_ramps_to_L_s"
@@ -68,6 +75,38 @@ export type CardWeightWord =
   | "other relic"
   | "owned weapon rank"
   | "recipe relic";
+/** A card of the enemies' attacks that the view reads under one set of names (pipeline/attacks.where.tsv). */
+/** A role of a boss, as the plan's list of boss_helper_cap names it. */
+export type BossHelperRole =
+  | "Bombardier"
+  | "Breaker"
+  | "Marksman"
+  | "Runner"
+  | "Skylord"
+  | "Warlord";
+export type EnemyAttackCard =
+  | "Crossing Pair, elite Pack Flanker"
+  | "Cut-in, Pack Flanker"
+  | "Heavy Cleave, Ironclad Captain"
+  | "Hook, Swarmer"
+  | "Raking Pair, elite Swarmer"
+  | "Shield-Wall Rally, Ironclad Captain";
+/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
+export type EnemyAttackMeasure =
+  | "CaptainRallyDuration_s"
+  | "GuardArc_deg"
+  | "cone_deg"
+  | "cooldown_s"
+  | "cuts"
+  | "laneWidth_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "reach_L"
+  | "recovery_s"
+  | "secondFanTurn_deg"
+  | "strike_s"
+  | "tell_s";
+export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -87,6 +126,9 @@ export interface Views {
   touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
   bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
   attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
+  armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
+  bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
+  enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -149,8 +191,34 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
 }
-/** The level from which boss_chest_odds_from_level<n> holds: the number its name ends with. */
+/** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
+export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
+export function bossHelperCap(role: string): number {
+  const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];
+  if (cap === undefined) throw new Error('the plan names no boss_helper_cap for the role ' + role);
+  return cap;
+}
+/** price_armour_sets: the price of every gold set, in order of size (the ladder's rungs, with the named count of sets on its last). */
+export function armourSetPrices(): number[] { return [...views.armourSetPrices.prices]; }
+/** price_armour_sets: the price of one gold set by its id of the catalogue. Throws for a set that has no price in gold. */
+export function armourSetPrice(id: string): number {
+  const price = views.armourSetPrices.sets[id];
+  if (price === undefined) throw new Error('the catalogue gives ' + id + ' no price in gold');
+  return price;
+}
+/** An enemy attack under the one set of names: its numbers and the damage class of its strike (null: no direct damage). */
+export function enemyAttack(card: EnemyAttackCard): EnemyAttack { return views.enemyAttacks.cards[card]; }
+/** True when the card names this measure. */
+export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure): boolean { return views.enemyAttacks.cards[card].numbers[name] !== undefined; }
+/** One measure of an enemy attack by its name. Throws when the card's words name none. */
+export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
+  const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
 export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
 /** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */

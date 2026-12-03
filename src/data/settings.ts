@@ -1153,11 +1153,11 @@ export function settingNumbers(name: SettingName): number[] {
 /** The two words of a switch of the plan (a setting of the unit "flag"), as the plan writes them. */
 const FLAG_WORDS: Record<string, boolean> = {"on":true,"off":false};
 
-/** A setting that is yes or no, or a switch of the unit "flag" that the plan writes as a word. Throws on a third word. */
+/** A setting that is yes or no, or a switch the plan writes on or off: a word of the unit "flag", or of a table that has no column of units. A word of a choice of several (the unit "enum") is no switch. Throws on any other. */
 export function settingFlag(name: SettingName): boolean {
   const s = settings[name];
   if (s && s.kind === 'boolean' && typeof s.value === 'boolean') return s.value;
-  if (s && s.kind === 'word' && s.unit === 'flag' && typeof s.value === 'string') {
+  if (s && s.kind === 'word' && (s.unit === 'flag' || s.unit === undefined) && typeof s.value === 'string') {
     const flag = FLAG_WORDS[s.value];
     if (typeof flag === 'boolean') return flag;
   }

@@ -1,4 +1,27 @@
 {
+  "armourSetPrices": {
+    "catalogue": {
+      "file": "game-plan/GAME-PLAN-catalogue.md",
+      "line": 34,
+      "rows": {
+        "armour_ashen_citadel": 42,
+        "armour_blackwood_weald": 38,
+        "armour_blighted_mire": 39,
+        "armour_borderland_keep": 37,
+        "armour_fae_court": 43,
+        "armour_frostpeak_pass": 41,
+        "armour_lion_knight": 46,
+        "armour_old_legion": 48,
+        "armour_raven_knight": 47,
+        "armour_scorched_wastes": 40,
+        "armour_tourney_champion": 45,
+        "armour_winged_lancer": 44
+      }
+    },
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the rungs of the ladder, with the named count of sets on its last; the same prices, in order of size, as the priced sets of the catalogue's table, which binds each set to its rung",
+    "line": 1026
+  },
   "attackSpeeds": {
     "file": "game-plan/BALANCE-feel.md",
     "how": "the table whose header opens with the words pipeline/views.where.tsv names; a row's name stands before its colon or its brackets",
@@ -18,9 +41,23 @@
     }
   },
   "bossChestOddsFromLevel": {
-    "file": "game-plan/BALANCE.md",
-    "how": "the number the setting's name ends with, the same as the level its row names in words",
-    "line": 1002
+    "agreesWith": {
+      "file": "game-plan/BALANCE.md",
+      "line": 1002
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the words \"From level <n> of a land\" of the one line of the plan that names the setting in code marks; the cell of the setting's own row says the same level",
+    "line": 184
+  },
+  "bossHelperCaps": {
+    "agreesWith": {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 1254,
+      "record": "D8"
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the list \"<Role> <n>; ...\" of the one line of the plan that names the setting in brackets and code marks; the row of the decision record its section names says the same numbers in the same order; the roles are those of the boss cards",
+    "line": 107
   },
   "bossTimes": {
     "file": "game-plan/BALANCE.md",
@@ -80,6 +117,399 @@
         "line": 317
       }
     ]
+  },
+  "enemyAttacks": {
+    "cards": {
+      "Crossing Pair, elite Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 139,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"<n> s cooldown after the last recovery\"",
+            "line": 141
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<w> <n> s Charge lanes\"",
+            "line": 142
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"advances <n> L over <n> s with a <n> L wide and deep leading body\"",
+            "line": 144
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^Cut-in's <n> to <n> L range\"",
+            "line": 141
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^Cut-in's <n> to <n> L range\"",
+            "line": 141
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"advances <n> L over <n> s with a <n> L wide and deep leading body\"",
+            "line": 144
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 145
+          },
+          "strikeClass": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the one damage class (Crushing, Graze, Heavy, Hit: the settings of game-plan/BALANCE.md:936) the first sentence names",
+            "line": 144
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"advances <n> L over <n> s with a <n> L wide and deep leading body\"",
+            "line": 144
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<w> <n> s Charge lanes\"",
+            "line": 142
+          }
+        }
+      },
+      "Cut-in, Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 127,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"`cooldown_s` <n> s\"",
+            "line": 129
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the Tell names no count: the card holds this many Tells",
+            "line": 130
+          },
+          "laneWidth_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L long by <n> L wide\"",
+            "line": 133
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^From <n> to <n> L, after approaching\"",
+            "line": 129
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^From <n> to <n> L, after approaching\"",
+            "line": 129
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L long by <n> L wide\"",
+            "line": 133
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 134
+          },
+          "strikeClass": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the one damage class (Crushing, Graze, Heavy, Hit: the settings of game-plan/BALANCE.md:936) the first sentence names",
+            "line": 133
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L long by <n> L wide\"",
+            "line": 133
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"The wind-up is the warning, <n> s.\"",
+            "line": 130
+          }
+        }
+      },
+      "Heavy Cleave, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 51,
+        "names": {
+          "GuardArc_deg": {
+            "card": "1. Ironclad Captain (LA1 Named Elite 1)",
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"Active <n>-degree frontal `GuardArc`\"",
+            "line": 35
+          },
+          "cone_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s, fixed <n> L, <n>-degree Cone\"",
+            "line": 56
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"`Cooldown` <n> s after Recovery\"",
+            "line": 53
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the Tell names no count: the card holds this many Tells",
+            "line": 54
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^Rider in front within <n> L\"",
+            "line": 53
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s, fixed <n> L, <n>-degree Cone\"",
+            "line": 56
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 57
+          },
+          "strikeClass": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the one damage class (Crushing, Graze, Heavy, Hit: the settings of game-plan/BALANCE.md:936) the first sentence names",
+            "line": 56
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s, fixed <n> L, <n>-degree Cone\"",
+            "line": 56
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^Cone, <n> s (\"",
+            "line": 54
+          }
+        }
+      },
+      "Hook, Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 78,
+        "names": {
+          "cone_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L reach, <n>-degree full Cone\"",
+            "line": 84
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"`cooldown_s` <n> s\"",
+            "line": 80
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the Tell names no count: the card holds this many Tells",
+            "line": 81
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^At most <n> L and facing the rider\"",
+            "line": 80
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L reach, <n>-degree full Cone\"",
+            "line": 84
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 85
+          },
+          "strikeClass": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the one damage class (Crushing, Graze, Heavy, Hit: the settings of game-plan/BALANCE.md:936) the first sentence names",
+            "line": 84
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s, <n> L reach, <n>-degree full Cone\"",
+            "line": 84
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"The wind-up is the warning, <n> s.\"",
+            "line": 81
+          }
+        }
+      },
+      "Raking Pair, elite Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 90,
+        "names": {
+          "cone_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"stationary <n> L, <n>-degree Cone for <n> s\"",
+            "line": 95
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"<n> s cooldown after the last recovery\"",
+            "line": 92
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<w> fresh <n> s Cones\"",
+            "line": 93
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"front-facing range at most <n> L\"",
+            "line": 92
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"stationary <n> L, <n>-degree Cone for <n> s\"",
+            "line": 95
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 96
+          },
+          "secondFanTurn_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"Turn the second fan <n> degrees\"",
+            "line": 93
+          },
+          "strikeClass": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the one damage class (Crushing, Graze, Heavy, Hit: the settings of game-plan/BALANCE.md:936) the first sentence names",
+            "line": 95
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"stationary <n> L, <n>-degree Cone for <n> s\"",
+            "line": 95
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words \"^<w> fresh <n> s Cones\"",
+            "line": 93
+          }
+        }
+      },
+      "Shield-Wall Rally, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 40,
+        "names": {
+          "CaptainRallyDuration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"`CaptainRallyDuration` <n> s\"",
+            "line": 45
+          },
+          "GuardArc_deg": {
+            "card": "1. Ironclad Captain (LA1 Named Elite 1)",
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"Active <n>-degree frontal `GuardArc`\"",
+            "line": 35
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"`Cooldown` <n> s after Recovery\"",
+            "line": 42
+          },
+          "cuts": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the Tell names no count: the card holds this many Tells",
+            "line": 43
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"walking regular is inside <n> L\"",
+            "line": 42
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"targets inside <n> L;\"",
+            "line": 45
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s\"",
+            "line": 46
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"^<n> s, zero direct damage.\"",
+            "line": 45
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words \"under all danger marks for <n> s.\"",
+            "line": 43
+          }
+        }
+      }
+    },
+    "file": "pipeline/attacks.where.tsv",
+    "how": "each card by the plan's heading; each name by the plan's own words in the card's field; the plan file and line of each stand under cards",
+    "line": 1
   },
   "frameStallPause": {
     "file": "game-plan/BALANCE-feel.md",
@@ -146,6 +576,11 @@
         "how": "the plan's words \"At <n> s: the field clears\" (pipeline/views.where.tsv line 3)",
         "line": 60
       },
+      "breaker.quake.gap_turn_step_deg": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"the gap turns toward the rider in <n> degree steps until it is in reach\" (pipeline/views.where.tsv line 38)",
+        "line": 280
+      },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
@@ -186,10 +621,43 @@
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
         "line": 165
       },
+      "heavy_regular_push_share": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Heavy regular |<cells>| <n> x requested distance |\" (pipeline/views.where.tsv line 32)",
+        "line": 101
+      },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
         "line": 646
+      },
+      "named_elite_push_share_moving": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>| <n> x while moving;\" (pipeline/views.where.tsv line 33)",
+        "line": 102
+      },
+      "named_elite_push_share_named_recovery": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a named recovery;\" (pipeline/views.where.tsv line 34)",
+        "line": 102
+      },
+      "named_elite_push_share_planted": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Named elite |<cells>; <n> x in a planted tell or strike |\" (pipeline/views.where.tsv line 35)",
+        "line": 102
+      },
+      "other_elite_push_share_most": {
+        "agreesWith": "setting:elite_push_root_share",
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Other elite |<cells>| At most <n> x,\" (pipeline/views.where.tsv line 36)",
+        "line": 103
+      },
+      "other_elite_push_share_planted": {
+        "file": "game-plan/BALANCE-build.md",
+        "how": "the plan's words \"| Other elite |<cells>, <n> x during a planted tell or strike |\" (pipeline/views.where.tsv line 37)",
+        "line": 103
       },
       "pickup_pull_ramp_after_s": {
         "file": "game-plan/BALANCE-feel.md",

@@ -1,0 +1,210 @@
+// Machine check M4 headless (kit/07-QUALITY-BAR.md): tools/lib/replay-run.mjs on a hand-made replay of the
+// stub modules, through the adapter the tools use.
+// Every expected number is read from the data, from the plan or from the run itself.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import {
+  checkFile, comparePlay, differenceWords, isRefusal, openRules, pictureRates, playFile, replayFaults, sameEnd,
+} from '../../tools/lib/replay-run.mjs';
+import { proveFile } from '../../tools/replay.mjs';
+import { REPLAY_FORMAT, buildData, firstRideStart, stubModules } from '../../src/sim/contract/index';
+import type { InputBody, ReplayFile } from '../../src/sim/contract/index';
+
+const ROOT = join(import.meta.dirname, '..', '..');
+type Rules = Awaited<ReturnType<typeof openRules>>;
+let rules: Rules;
+let whole: ReplayFile;
+let short: ReplayFile;
+/** The registry the hand-made replays were made on: the stubs, whatever the game's registry holds by now. */
+const stubs = { modules: () => stubModules() };
+
+/** A run of the stubs with steering, a Pause and a Resume, to its end or to `stop` steps. */
+function handMade(seed: number, stop: number | null): ReplayFile {
+  const run = rules.sim.createSim(firstRideStart(), seed, 'computer', stubModules(), { data: rules.data });
+  const hz = rules.data.stepHz;
+  let n = 0;
+  // A bound, so a fault of the loop ends the test: twice the level's length and a minute, in steps.
+  const level = rules.data.level(firstRideStart().level);
+  const bound = (level.fights[level.fights.length - 1]!.atS * 2 + 60) * hz;
+  while ((stop === null ? run.state.run.end === null : n < stop) && n < bound) {
+    const inputs: InputBody[] = [];
+    if (n % hz === 0) inputs.push({ type: 'steer', x: ((n * 37) % 2001) - 1000, y: ((n * 91) % 2001) - 1000 });
+    if (n === 2 * hz) inputs.push({ type: 'pause' });
+    if (n === 3 * hz) inputs.push({ type: 'resume' });
+    run.step(inputs);
+    n += 1;
+  }
+  return run.replay() as ReplayFile;
+}
+
+beforeAll(async () => {
+  rules = await openRules();
+  whole = handMade(7, null);
+  short = handMade(7, 10 * rules.data.stepHz);
+}, 60_000);
+afterAll(async () => {
+  await rules.close();
+});
+
+describe('a replay played again headless', () => {
+  it('the hand-made run of the stubs reaches its end and holds checkpoints', () => {
+    expect(whole.end).not.toBeNull();
+    expect(whole.end!.route).toBe('clear');
+    expect(whole.format).toBe(REPLAY_FORMAT);
+    expect(whole.dataHash).toBe(buildData().hash);
+    expect(whole.checkpoints[0]!.why).toBe('rideStart');
+    expect(whole.checkpoints[whole.checkpoints.length - 1]!.why).toBe('end');
+    expect(whole.checkpoints.some((c) => c.why === 'pause')).toBe(true);
+    // The level's length is the data's: the last fight's time, on the wave clock, in whole ticks.
+    const level = rules.data.level(whole.start.level);
+    expect(whole.end!.tick).toBeGreaterThanOrEqual(level.fights[level.fights.length - 1]!.atS * rules.data.stepHz);
+  });
+
+  it('is equal at every checkpoint and at the end', () => {
+    const check = checkFile(rules, whole, stubs);
+    expect(check.equal).toBe(true);
+    expect(check.matched).toBe(whole.checkpoints.length);
+    expect(check.play.steps).toBe(whole.steps);
+    expect(sameEnd(check.play.end, whole.end)).toBe(true);
+    expect(check.play.hash).toBe(whole.checkpoints[whole.checkpoints.length - 1]!.hash);
+  });
+
+  it('two plays give the same hashes; another seed gives others', () => {
+    const one = playFile(rules, whole, stubs);
+    const two = playFile(rules, whole, stubs);
+    expect(comparePlay(two, one).equal).toBe(true);
+    expect(two.hash).toBe(one.hash);
+    const other = playFile(rules, handMade(8, null), stubs);
+    expect(other.hash).not.toBe(one.hash);
+  });
+
+  it('a run recorded before its end is played to its last step and no further', () => {
+    expect(short.end).toBeNull();
+    const check = checkFile(rules, short, stubs);
+    expect(check.equal).toBe(true);
+    expect(check.play.steps).toBe(short.steps);
+    expect(check.play.end).toBeNull();
+  });
+
+  it('names the first checkpoint that differs', () => {
+    const at = Math.floor(short.checkpoints.length / 2);
+    const bent: ReplayFile = structuredClone(short);
+    bent.checkpoints[at]!.hash = bent.checkpoints[at]!.hash.split('').reverse().join('') + '0';
+    const check = checkFile(rules, bent, stubs);
+    expect(check.equal).toBe(false);
+    expect(check.matched).toBe(at);
+    expect(check.difference!.index).toBe(at);
+    expect(check.difference!.played!.hash).toBe(short.checkpoints[at]!.hash);
+    expect(differenceWords(check)).toContain(`checkpoint ${at + 1} of ${short.checkpoints.length}`);
+  });
+
+  it('a changed input changes a later hash, and the check fails', () => {
+    const bent: ReplayFile = structuredClone(short);
+    // The steering of the step that also pauses: the checkpoint of that Pause holds it.
+    const paused = bent.inputs.find((i) => i.type === 'pause')!.tick;
+    const steer = bent.inputs.find((i) => i.type === 'steer' && i.tick === paused)!;
+    if (steer.type === 'steer') steer.x = -steer.x - 1;
+    const check = checkFile(rules, bent, stubs);
+    expect(check.equal).toBe(false);
+    expect(check.difference!.recorded!.why).toBe('pause');
+  });
+
+  it('a missing checkpoint, an extra one and another end all fail', () => {
+    const fewer: ReplayFile = structuredClone(whole);
+    fewer.checkpoints.pop();
+    expect(checkFile(rules, fewer, stubs).equal).toBe(false);
+    const more: ReplayFile = structuredClone(short);
+    more.checkpoints.push({ ...more.checkpoints[0]! });
+    expect(checkFile(rules, more, stubs).equal).toBe(false);
+    const end: ReplayFile = structuredClone(whole);
+    end.end = { ...end.end!, kills: end.end!.kills + 1 };
+    const check = checkFile(rules, end, stubs);
+    expect(check.matched).toBe(whole.checkpoints.length);
+    expect(check.endEqual).toBe(false);
+    expect(check.equal).toBe(false);
+  });
+});
+
+describe('the refusals, by name, before a step is played', () => {
+  it('a replay of another data set', () => {
+    const other: ReplayFile = { ...structuredClone(short), dataHash: 'another-data-set' };
+    let caught: unknown;
+    try {
+      playFile(rules, other, stubs);
+    } catch (e) {
+      caught = e;
+    }
+    expect(isRefusal(caught)).toBe(true);
+    expect((caught as Error).name).toBe('ReplayDataSetError');
+    expect((caught as Error).message).toContain('another-data-set');
+    expect((caught as Error).message).toContain(buildData().hash);
+  });
+
+  it('a replay of another format', () => {
+    const other: ReplayFile = { ...structuredClone(short), format: REPLAY_FORMAT + 1 };
+    let caught: unknown;
+    try {
+      playFile(rules, other, stubs);
+    } catch (e) {
+      caught = e;
+    }
+    expect(isRefusal(caught)).toBe(true);
+    expect((caught as Error).name).toBe('ReplayFormatError');
+  });
+
+  it('a file whose inputs are out of order or beyond its steps is not played', () => {
+    const late: ReplayFile = structuredClone(short);
+    late.inputs.push({ type: 'pause', tick: late.steps });
+    expect(replayFaults(late).length).toBe(1);
+    expect(() => playFile(rules, late, stubs)).toThrow(/not played/);
+    const back: ReplayFile = structuredClone(short);
+    back.inputs.push({ type: 'pause', tick: 0 });
+    expect(() => playFile(rules, back, stubs)).toThrow(/out of order/);
+    expect(isRefusal(new Error('x'))).toBe(false);
+  });
+});
+
+describe('the picture rates', () => {
+  it('are read from game-plan/STORES.md, section 4, with the line they stand on', () => {
+    const found = pictureRates();
+    const line = readFileSync(join(ROOT, found.file), 'utf8').split('\n')[found.line - 1]!;
+    expect(line).toContain(found.words);
+    expect(found.rates.length).toBeGreaterThan(1);
+    for (const rate of found.rates) {
+      expect(Number.isInteger(rate)).toBe(true);
+      expect(line).toContain(String(rate));
+    }
+    // The cap on pictures a second of the plan is one of them.
+    expect(found.rates).toContain(rules.data.number('frame_cap'));
+  });
+
+  it('a file with no such line is refused, not guessed', () => {
+    expect(() => pictureRates('game-plan/README.md')).toThrow();
+  });
+
+  it('the same run through the accumulator at every rate ends the same', () => {
+    const plain = playFile(rules, whole, stubs);
+    const hz = rules.data.stepHz;
+    for (const fps of pictureRates().rates) {
+      const check = checkFile(rules, whole, { fps, ...stubs });
+      expect(check.equal).toBe(true);
+      expect(check.play.hash).toBe(plain.hash);
+      expect(check.play.steps).toBe(whole.steps);
+      // As many pictures as the steps need at that rate, and never more steps in one than the rate asks.
+      expect(check.play.frames).toBe(Math.ceil((whole.steps * fps) / hz));
+      expect(check.play.mostStepsInAFrame).toBe(Math.ceil(hz / fps));
+    }
+  });
+
+  it('proveFile gathers the proofs of one file and fails on any', () => {
+    const rates = pictureRates().rates;
+    const good = proveFile(rules, short, { rates, twice: true, ...stubs });
+    expect(good.pass).toBe(true);
+    expect(good.lines.length).toBe(2 + rates.length);
+    expect(good.byRate.every((r: { equal: boolean }) => r.equal)).toBe(true);
+    const bent: ReplayFile = structuredClone(short);
+    bent.checkpoints[1]!.tick += 1;
+    expect(proveFile(rules, bent, { rates, ...stubs }).pass).toBe(false);
+  });
+});

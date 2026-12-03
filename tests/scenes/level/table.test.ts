@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
+import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { DRAW_TABLE, DYNAMIC_SHAPES, LOOKS, STATIC_SHAPES, rowOf } from '../../../src/scenes/level/table';
 import type { ShapeName } from '../../../src/scenes/level/table';
@@ -184,6 +184,54 @@ describe('the draw table of a level\'s scene', () => {
     expect(() => hazardLook('no_such_shape', 'Hit')).toThrow(/no_such_shape/);
     expect(() => hazardLook('circle', 'NoSuchClass')).toThrow(/NoSuchClass/);
     expect(() => partsOf(item('hazard', { look: 'blob.Hit', form: 'live' }))).toThrow(/blob\.Hit/);
+  });
+
+  it('draws the warning of an event in each shape as a notice: its own colour, never a hurt\'s, a ring with its gap open', () => {
+    const hurts = new Set<number>([...Object.values(COLOUR.tell), ...Object.values(COLOUR.strike)]);
+    const pictures = new Set<string>();
+    for (const shape of LOOKS.warnings) {
+      const it = item('warning', { look: shape, form: 'tell', t: 0.5, x2: 6, y2: 2, size2: 0.8, arc: 0.3, angle: 1 });
+      const parts = partsOf(it);
+      sound(parts, `the warning ${shape}`);
+      for (const p of parts) expect(hurts.has(p.colour), `the warning ${shape} is in no colour of a hurt`).toBe(false);
+      pictures.add(picture(parts, it));
+    }
+    expect(pictures.size).toBe(LOOKS.warnings.length);
+    // The ring less its gap: one arc that faces away from the gap and stops at the gap's two sides.
+    const gapDir = 1;
+    const gapHalf = 0.3;
+    const open = partsOf(item('warning', { look: 'ring', form: 'tell', t: 0.5, size: 5, size2: 4, angle: gapDir, arc: gapHalf }));
+    expect(open.map((p) => p.shape)).toEqual(['sector']);
+    expect(open[0]!.rot).toBeCloseTo(gapDir + Math.PI);
+    expect(open[0]!.p0).toBeCloseTo(Math.PI - gapHalf);
+    expect(open[0]!.p1).toBeCloseTo(4 / 5);
+    expect(partsOf(item('warning', { look: 'ring', form: 'tell', t: 0.5, size: 5, size2: 4 })).map((p) => p.shape)).toEqual(['annulus']);
+    // A lane's chevrons point the way it runs.
+    const lane = partsOf(item('warning', { look: 'capsule', form: 'tell', t: 0.5, x: 0, y: 0, x2: 0, y2: 8, size: 1 }));
+    const chevrons = lane.filter((p) => p.shape === 'tri');
+    expect(chevrons.length).toBeGreaterThan(0);
+    for (const p of chevrons) expect(p.rot).toBeCloseTo(Math.PI / 2);
+    expect(() => partsOf(item('warning', { look: 'no_such_look' }))).toThrow(/no_such_look/);
+  });
+
+  it('draws the mount one L from rump to muzzle, and every body\'s mass on a dark rim laid before it', () => {
+    for (const facing of [1, -1] as const) {
+      const it = item('rider', { size: 0.3, size2: MOUNT_HALF_LENGTH_L, facing, x: 2, y: 1 });
+      const horse = partsOf(it).filter((p) => p.colour === COLOUR.horse && p.shape === 'disc');
+      const rump = Math.min(...horse.map((p) => p.x - Math.abs(p.sx)));
+      const muzzle = Math.max(...horse.map((p) => p.x + Math.abs(p.sx)));
+      expect(muzzle - rump).toBeCloseTo(2 * MOUNT_HALF_LENGTH_L);
+      expect((muzzle + rump) / 2).toBeCloseTo(it.x);
+      expect(partsOf(it).some((p) => p.colour === COLOUR.riderMark)).toBe(true);
+    }
+    for (const { body } of PHASE_1_BODIES) {
+      const look = bodyLook(body);
+      const parts = partsOf(item('enemy', { look: look.id, form: 'regular', size: 0.5 }));
+      const rimAt = parts.findIndex((p) => p.colour === COLOUR.rim);
+      const massAt = parts.findIndex((p) => p.colour === look.colour && p.shape === 'disc');
+      expect(rimAt, `${body} has a rim`).toBeGreaterThanOrEqual(0);
+      expect(rimAt, `${body}: the rim lies under the mass`).toBeLessThan(massAt);
+    }
   });
 
   it('draws every gem tier, every gold look, every pickup, chest, prop and ring, each its own picture', () => {

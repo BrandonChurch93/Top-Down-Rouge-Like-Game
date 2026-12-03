@@ -5,9 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
-import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor } from '../../../src/sim/field/index';
+import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor, pullSpeed } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
@@ -85,12 +85,89 @@ describe('the gem merge (BALANCE-build.md l.134)', () => {
 describe('collection (BALANCE-build.md l.118)', () => {
   const reach = settingNumber('pickup_reach_L');
   const step = settingNumber('pickup_pull_speed_L_s') * stepSeconds();
+  /** The step of a pulled thing that has flown `age` ticks: the pull's first speed, rising to the ramp's (FEEL l.194). */
+  const AFTER = ticksOf(proseNumber('pickup_pull_ramp_after_s'));
+  const stepAt = (age: number): number =>
+    (settingNumber('pickup_pull_speed_L_s') + (proseNumber('pickup_pull_ramp_speed_L_s') - settingNumber('pickup_pull_speed_L_s')) * Math.min(1, age / AFTER)) * stepSeconds();
   /** The ticks a thing at a distance flies before it is taken. */
   function flight(d: number): number {
     let n = 1;
-    for (let left = d; left > TOUCH + step; left -= step) n += 1;
+    let left = d;
+    for (let age = 0; left > TOUCH + stepAt(age); age++) {
+      left -= stepAt(age);
+      n += 1;
+    }
     return n;
   }
+
+  it('the pull starts at pickup_pull_speed_L_s and rises evenly to the ramp\'s speed at the ramp\'s time, then holds it (FEEL l.194, l.486)', () => {
+    const f = fieldFixture();
+    const first = settingNumber('pickup_pull_speed_L_s');
+    const top = proseNumber('pickup_pull_ramp_speed_L_s');
+    expect(top).toBe(proseNumber('pickup_pull_ramps_to_L_s'));
+    expect(top).toBeGreaterThan(first);
+    expect(AFTER).toBeGreaterThan(1);
+    expect(pullSpeed(f.ctx, 0)).toBe(first);
+    expect(pullSpeed(f.ctx, AFTER)).toBe(top);
+    expect(pullSpeed(f.ctx, AFTER + AFTER)).toBe(top);
+    for (let age = 1; age <= AFTER; age++) {
+      expect(pullSpeed(f.ctx, age)).toBeGreaterThan(pullSpeed(f.ctx, age - 1));
+      expect(pullSpeed(f.ctx, age)).toBe(first + (top - first) * (age / AFTER));
+    }
+    // It always overtakes the knight at the cap of his speed (FEEL l.194).
+    expect(first).toBeGreaterThan(settingNumber('mount_speed_cap_L_s'));
+  });
+
+  it('a pulled gem flies each tick by the speed of its own flight: a long flight is taken sooner than at the first speed', () => {
+    const f = fieldFixture();
+    const far = f.state.view.w / 2;
+    f.state.build.derived.pickupRadius = far;
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: far, y: 0 }, xp: settingNumber('xp_fodder') });
+    // A second gem comes into reach later: its flight starts at the first speed again.
+    const late = { x: 0, y: far + stepAt(0) };
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...late }, xp: settingNumber('xp_fodder') });
+    let at = far;
+    for (let age = 0; age < AFTER + AFTER; age++) {
+      tick(f);
+      at -= stepAt(age);
+      expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(at, 12);
+      expect(f.state.field.gems[1]!.pos).toEqual(late);
+    }
+    f.state.build.derived.pickupRadius = far + stepAt(0);
+    tick(f);
+    expect(f.state.field.gems[1]!.pos.y).toBeCloseTo(late.y - stepAt(0), 12);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(at - stepAt(AFTER), 12);
+    // The whole flight in ticks, against a flight at the first speed throughout.
+    const g = fieldFixture();
+    g.state.build.derived.pickupRadius = far;
+    field.place(g.state, g.ctx, { kind: 'gem', pos: { x: far, y: 0 }, xp: settingNumber('xp_fodder') });
+    const n = flight(far);
+    tick(g, n - 1);
+    expect(g.xp).toEqual([]);
+    tick(g);
+    expect(g.xp.length).toBe(1);
+    expect(n).toBeLessThan(Math.ceil((far - TOUCH) / step));
+  });
+
+  it('a coin is pulled by the same ramp, and a save in mid-flight keeps each thing\'s speed', () => {
+    const f = fieldFixture();
+    const far = f.state.view.w / 2;
+    f.state.build.derived.pickupRadius = far;
+    field.place(f.state, f.ctx, { kind: 'coin', pos: { x: -far, y: 0 }, gold: settingNumber('coin'), line: LINE.coin });
+    tick(f, AFTER);
+    // The field's own part is plain data: the same state through JSON flies on the same.
+    const again = fieldFixture();
+    again.state.build.derived.pickupRadius = far;
+    again.state.field = JSON.parse(JSON.stringify(f.state.field)) as typeof f.state.field;
+    again.state.nextId = { ...f.state.nextId };
+    tick(f);
+    tick(again);
+    let at = far;
+    for (let age = 0; age <= AFTER; age++) at -= stepAt(age);
+    expect(f.state.field.coins[0]!.pos.x).toBeCloseTo(-at, 12);
+    expect(again.state.field.coins).toEqual(f.state.field.coins);
+    expect(again.state.field.own).toEqual(f.state.field.own);
+  });
 
   it('a gem in reach flies to the rider at pickup_pull_speed_L_s and gives its experience to cards.gainXp on arrival', () => {
     const f = fieldFixture();
@@ -130,7 +207,7 @@ describe('collection (BALANCE-build.md l.118)', () => {
     f.state.rider.pos.x = -reach; // out of reach again
     const before = f.state.field.gems[0]!.pos.x;
     tick(f);
-    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(before - step, 12);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(before - stepAt(1), 12);
   });
 
   it('a coin in reach is credited to its gold line on arrival', () => {

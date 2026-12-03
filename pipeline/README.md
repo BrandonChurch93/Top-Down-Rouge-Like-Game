@@ -49,3 +49,23 @@ A page carries the data file of each name it uses and no other, whether it impor
 The split is made in `pipeline/lib/indexts.mjs` (`PARTS`: the line a part opens with, and its module). The pipeline stops when a part's line is gone, when two modules import one data file, or when a data file is imported by none.
 
 `planTable(name)` carries every file of `plan-tables/`: it answers at once, and a file loaded on demand would make it answer later (a promise), which would break its callers. A page should not use it; the tests do.
+
+## The enemy attacks under one set of names
+
+`views.json` holds `enemyAttacks`: the measures of the cards `pipeline/attacks.where.tsv` names, under the same names on every card (`range_L`, `rangeFrom_L`, `cooldown_s`, `tell_s`, `cuts`, `secondFanTurn_deg`, `strike_s`, `reach_L`, `laneWidth_L`, `cone_deg`, `recovery_s`; a name the plan writes in code marks keeps its spelling, with its unit after it: `CaptainRallyDuration_s`, `GuardArc_deg`), and `strikeClass`, the one damage class the first sentence of Strike names. The where file types no number: a row `card` names a card by the plan's heading, its plan file and the names it gives; a row `words` gives the names of the numbers in the plan's own words of one field (`<n>` a number, `<w>` a number written as a word, `^` the field's first words, `body:<label>` a field of the card above the attack). The pipeline stops, naming the card, when a card no longer gives a name its row lists, gives one it does not list, or gives one twice. The plan file and line of every name are in `provenance/views.json` under `enemyAttacks.cards`. Read with `enemyAttackNumber(card, name)`, `enemyAttackHas`, `enemyAttack(card).strikeClass`.
+
+## Two places that must agree
+
+Where the plan writes one value in two places the view reads one and checks the other, and the pipeline stops when they differ: `bossChestOddsFromLevel` (the prose line that names the setting and says "From level <n> of a land", against the cell of the setting's row), `armourSetPrices` (the setting's ladder, against the note's count of sets and the prices of the catalogue's sets in order of size), `bossHelperCaps` (the list by role of the line that names `boss_helper_cap`, against the row of the decision record its section names; the roles must be the roles of the boss cards), and every row of `views.where.tsv` with `agrees_with` (the name of another row, or `setting:<name>` for a setting that holds one number).
+
+## Switches
+
+`settingFlag(name)` reads yes and no, and the words on and off of a setting of the unit `flag` or of a table that has no column of units (`cap_toughness_convert`). A setting of the unit `enum` is a choice of several words and is no switch, even when its word today is on or off (`flashing`, `mouse_control_mode`): `settingFlag` throws for it. The entry of `settings.json` is not changed.
+
+## A value of a table's row
+
+A row of `views.where.tsv` may write `<cells>` in its words: any words of the same line between. With the row's first cell before it (`| Named elite |<cells>| <n> x while moving;`) the value is bound to its row of the table: the same words on another row are not read.
+
+## The helpers of a boss and of a giant
+
+`boss_helper_cap` in `settings.json` is one number, read off a boss card's sentence, and stays as it is. The six caps by role are the view `bossHelperCaps` (`bossHelperCaps()`, `bossHelperCap(role)`). The giant's cap is not in that view: it is the named measure `cap` of the field When of the giant's kit card (`kitCardNumber('G1', 'When', 'cap')`, beside `callsUpTo`), so a change to one never moves the other.

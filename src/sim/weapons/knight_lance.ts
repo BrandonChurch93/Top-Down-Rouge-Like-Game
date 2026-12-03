@@ -3,6 +3,7 @@
 // has ridden straight for the row's couch time, a Couched Thrust (every foe in the lane; Smite from rank 3).
 // Evolved (Sunderlance): the couched line is 12 L, w_lance_far_share_evolved past the old reach, and ends
 // in a burst. Area scales the lanes' length and width, not Sunderlance's line.
+import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json } from '../contract/index';
 import { animScale, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps, wrap } from './frame';
@@ -17,7 +18,7 @@ import { sized } from './shapes';
 export function couchClock(f: Fire): { from: number; heading: number } {
   const r = f.state.rider;
   const speed = dist(r.pos, r.prev) / stepSeconds();
-  const heading = Math.atan2(r.pos.y - r.prev.y, r.pos.x - r.prev.x);
+  const heading = atan2(r.pos.y - r.prev.y, r.pos.x - r.prev.x);
   let from = ownNumber(f.own, 'couchFrom', -1);
   if (speed < num('w_lance_couch_min_speed_share') * f.d.mountSpeed) from = -1;
   else if (from < 0 || Math.abs(wrap(heading - ownNumber(f.own, 'couchHeading', 0))) > num('w_lance_couch_turn_deg') * DEG) {

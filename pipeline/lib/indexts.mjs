@@ -68,11 +68,11 @@ export function settingNumbers(name: SettingName): number[] {
 /** The two words of a switch of the plan (a setting of the unit "flag"), as the plan writes them. */
 const FLAG_WORDS: Record<string, boolean> = ${JSON.stringify(flagWords)};
 
-/** A setting that is yes or no, or a switch of the unit "flag" that the plan writes as a word. Throws on a third word. */
+/** A setting that is yes or no, or a switch the plan writes on or off: a word of the unit "flag", or of a table that has no column of units. A word of a choice of several (the unit "enum") is no switch. Throws on any other. */
 export function settingFlag(name: SettingName): boolean {
   const s = settings[name];
   if (s && s.kind === 'boolean' && typeof s.value === 'boolean') return s.value;
-  if (s && s.kind === 'word' && s.unit === 'flag' && typeof s.value === 'string') {
+  if (s && s.kind === 'word' && (s.unit === 'flag' || s.unit === undefined) && typeof s.value === 'string') {
     const flag = FLAG_WORDS[s.value];
     if (typeof flag === 'boolean') return flag;
   }
@@ -162,6 +162,13 @@ export interface AttackSpeed { name: AttackSpeedClass; row: string; speeds_L_s: 
 export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
 export type WeaponKindName =${union([...views.weaponKindBudgets.order])};
 export type CardWeightWord =${union([...views.cardWeights.order])};
+/** A card of the enemies' attacks that the view reads under one set of names (pipeline/attacks.where.tsv). */
+/** A role of a boss, as the plan's list of boss_helper_cap names it. */
+export type BossHelperRole =${union([...views.bossHelperCaps.order])};
+export type EnemyAttackCard =${union([...views.enemyAttacks.order])};
+/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
+export type EnemyAttackMeasure =${union([...views.enemyAttacks.names])};
+export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -181,6 +188,9 @@ export interface Views {
   touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
   bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
   attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
+  armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
+  bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
+  enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -243,8 +253,34 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
 }
-/** The level from which boss_chest_odds_from_level<n> holds: the number its name ends with. */
+/** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
+export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
+export function bossHelperCap(role: string): number {
+  const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];
+  if (cap === undefined) throw new Error('the plan names no boss_helper_cap for the role ' + role);
+  return cap;
+}
+/** price_armour_sets: the price of every gold set, in order of size (the ladder's rungs, with the named count of sets on its last). */
+export function armourSetPrices(): number[] { return [...views.armourSetPrices.prices]; }
+/** price_armour_sets: the price of one gold set by its id of the catalogue. Throws for a set that has no price in gold. */
+export function armourSetPrice(id: string): number {
+  const price = views.armourSetPrices.sets[id];
+  if (price === undefined) throw new Error('the catalogue gives ' + id + ' no price in gold');
+  return price;
+}
+/** An enemy attack under the one set of names: its numbers and the damage class of its strike (null: no direct damage). */
+export function enemyAttack(card: EnemyAttackCard): EnemyAttack { return views.enemyAttacks.cards[card]; }
+/** True when the card names this measure. */
+export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure): boolean { return views.enemyAttacks.cards[card].numbers[name] !== undefined; }
+/** One measure of an enemy attack by its name. Throws when the card's words name none. */
+export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
+  const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
 export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
 /** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */
