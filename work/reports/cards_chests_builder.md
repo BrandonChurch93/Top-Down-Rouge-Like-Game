@@ -2,6 +2,79 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A LA4 3 rev 2: the Roc's cone and a wall of the map; the counts of BUILD-31 item 4 (e). Dec 3, 2026, 2:31 PM MT
+Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev c2e9dee2 on top of LA4 3
+9e5969e1 (code 4d8ad3cc): holds main 470a8a74, merged, never rebased. It takes LA4 3's place on t34's list
+(the lead's ruling of 2:09 PM MT: 9e5969e1 held until this rev is handed in with its whole run).
+
+THE GAP, mine, found reading the code for the courtyard's counts: 4d8ad3cc's clear approach of LA4 l.131
+("never aims the Sand Downdraft straight into a wall or pillar with less than 2.0 L of clear approach") asked
+the ring's wall and the solids, and not a wall of the map. The ring locks at the knight's place
+(src/sim/boss/index.ts, `lockSpot`), so on a Walled Courtyard it can lie across the map's wall
+(state.field.bounds, contract 3, S3), and there the cone could be aimed into that wall from nearer than
+`greatroc.gust_clear_L`.
+
+What changed (two files, mine):
+- src/sim/boss/skylord-la4.ts `chestAt`: the role's own `toFirstWall(state.field.bounds ?? null, fight.ring,
+  chest, face)` (role.ts l.395, J2's, unchanged) in place of `toRingWall`. With no wall of a map it is the
+  length to the ring's wall, bit for bit (role.ts's own word), so an Open Field plays as before.
+- tests/sim/boss/skylord-la4.test.ts 18 tests to 19: "nor into a wall of the map (LA4 l.131 'a wall'; a Walled
+  Courtyard's wall where the ring lies across it): ...": the map's wall set a hair nearer the chest than
+  `greatroc.gust_clear_L`, the ring's wall clear on every bearing: the cone turns; a hair farther: it blows
+  straight at him. The test's own geometry (`clearAt`) reads the map's walls too.
+
+The red control is what was built before (MEASURED 2:07 PM MT: the new test on 4d8ad3cc's code): 1 failed |
+18 passed (19), "expected -0.18 to be close to +0": the cone blew at the rider, into the map's wall.
+
+MEASURED:
+- On c2e9dee2 (this rev is c2e9dee2 and this report): `npx tsc --noEmit -p .` exit 0; the two files 42 of 42
+  (2:07 PM MT); the twelve tests/sim/boss/skylord* files 220 passed, 2 todo (2:08 PM MT).
+- One whole run on c2e9dee2, niced, nothing beside it, 2:11 to 2:30 PM MT: npm test exit 0: 620 files, 620
+  passed, 0 failed; 9,512 tests passed, 0 failed, 1 expected fail (not mine), 47 skipped, 13 todo. npm run
+  build exit 0 (2,911 files, 77,475,610 bytes); npm run mathcheck exit 0.
+- Mutation: by hand, the one line back to the ring's wall alone is the red control above (1 red). The
+  script and the other hand mutants were run on 4d8ad3cc (the section below) and not again: the line they
+  did not reach is this one.
+
+PICKS: none new, none gone; 18 in the two files as before. The PICK of `chestAt` ("straight into" has no
+measure: the middle line) now says "the first wall": l.131 says "a wall" and names neither the ring's nor
+the map's.
+
+4 (e), THE COUNTS (MEASURED; the riders' own ride, bots/levels-ride.ts, the kept-alive rider, window wide,
+seeds 0 to 19 of each level; a scratch tree, never committed: main 470a8a74 + my Clapper + the riders'
+9967ae66 + src/sim/boss/roles.ts wired by hand to `skylord(frame, [stoneOnStone(), buckTheDowndraft()])`
+with the two seams told to a counting command of mine in out/work/). A downdraft is one answer of the seam
+`beat`; "turned" is the bag's `turn` not 0; a Stall is one answer of `beatTick`.
+- Open Field, LA4.7, on 4d8ad3cc's files (1:16 to 2:11 PM MT; with no map wall rev 2 plays the same): 20
+  rides, 20 cleared; 63 downdrafts: 62 at the rider's bearing, 1 turned (30.94 degrees: three steps of the
+  search; seed 10, tick 17,654), 0 not shown; 6 Stalls, in 6 of the 20 rides.
+- Walled Courtyard, LA4.3 and LA4.9, on rev 2's files: the 40 rides started at 2:30 PM MT; their counts go
+  to the lead by mail and into this report's next section. NOT MEASURED yet.
+- Before the mend, on 4d8ad3cc's files (1:16 to 2:11 PM MT), the courtyard counted: LA4.3 20 rides, 20
+  cleared, 23 downdrafts, 23 at his bearing, 0 turned, 0 not shown, 1 Stall; LA4.9 20 rides, 19 cleared, 1
+  threw, 57 downdrafts, 57 at his bearing, 0 turned, 0 not shown, 7 Stalls in 7 rides.
+- The riders agent's UNKNOWN of 12:50 PM MT, answered by reading (STATED): the rules do hold the courtyard's
+  walls: src/sim/field/maps.ts `wallsOf` and `boundsOf` (`courtyard_size_L`), written to state.field.bounds.
+
+THE THROW of LA4.9 seed 8 (MEASURED 2:02 and 2:05 PM MT): with the stock table the same seed clears, 3 of 3
+fights killed. With the downdraft wired the Roc is killed (fights 0 and 1 killed; 2 downdrafts) and the
+level's LAST fight never ends: a Warlord by the plain kit (cards W1, W2, W4; no signature of mine wired
+there), its body at (-4.24, 9.04) on all 36 samples from tick 42,000 to 147,000, the rider about 9 L from
+it and never below 61 health, the Warlord's health 9,099 to 6,245 in those 105,000 ticks: the ride's guard
+of 288,000 steps (bots/play.ts l.155) comes first. The downdraft only changed the ride's course before it.
+Whose it is: UNKNOWN to me; the lead asked the riders agent and J2 (2:09 PM MT); the riders agent has my
+lines and command (2:12 PM MT).
+
+STANDING, from others' mails:
+- J2, 2:14 PM MT: the Thief's one tick goes with a word 'skip' the seam `beat` may answer at a joint
+  (beat.ts, his next rev); `restart` answers it then. Not built: the beat of no seconds stands until his sha.
+- J (the first boss agent), 1:42 PM MT: beats.ts (2cbabb62) is built and not on main; mine after it lands:
+  the signature tells with no hazard (B098, B100, B139, B151, B197, B230) and the bossBeat moments of the
+  Skylord's, Warlord's and Runner's signatures of lands 2 to 5.
+- The lead, 2:00 PM MT: the roles' table is J's to wire; my twelve export names were mailed to him at 2:02 PM MT.
+
+FAULT, mine: the gap above rode in a rev I had handed in (9e5969e1) for 12 minutes before I said so.
+
 ## SIGNS A LA4 3: BUILD-31 items 4 and 5 (the Roc's turned cone and whole takeoff; the Thief's one opening). Dec 3, 2026, 1:56 PM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 4d8ad3cc, on top of the
 Clapper's rev 0e81266a: holds main 470a8a74 (T32's landing), merged, never rebased.
