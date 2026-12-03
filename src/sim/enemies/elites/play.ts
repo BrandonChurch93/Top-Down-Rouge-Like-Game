@@ -197,6 +197,15 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   if (m.unless > 0 && bag.landed.includes(`${cast}:${m.unless}`)) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
+  // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
+  // on the ground ends where the strike will. PICK (the frame gives the way of the body, `host.way`, and no
+  // way of a thing as wide as the lane; l.88 names no width for the test): the lane is clear as far as the
+  // caster's own body could go along it. To undo: `clip` on the card's motion in ./cards.ts.
+  const sweep = laid.motion;
+  if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
+    sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
+    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+  }
   const liveAt = tick + m.tell;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
@@ -226,8 +235,12 @@ function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | n
     return { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x + m.ux * lead, y1: e.pos.y + m.uy * lead, r: m.r };
   }
   if (m.k === 'sweep') {
-    const s0 = Math.max(0, (m.len * at) / n - m.back);
-    const s1 = (m.len * (at + 1)) / n;
+    // The head goes out at the card's own speed (its whole length over the strike's time) and stops where the
+    // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
+    let open = m.open ?? m.len;
+    if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
+    const s1 = Math.min((m.len * (at + 1)) / n, open);
+    const s0 = Math.min(Math.max(0, (m.len * at) / n - m.back), s1);
     return { kind: 'capsule', x0: m.x + m.ux * s0, y0: m.y + m.uy * s0, x1: m.x + m.ux * s1, y1: m.y + m.uy * s1, r: m.r };
   }
   if (m.k === 'grow') {
@@ -411,6 +424,17 @@ function forget(bag: EliteBag): void {
  * locked bearing, and no solid may stand in it.
  * A solid that comes after the lock still halts the rush (l.111).
  */
+/**
+ * "With clear line of sight" (the When of Chain-Collar Lash, l.85, and of Sunburst Split-Orb, l.283).
+ * PICK (the two lines name the sight and no test of it; the frame's one question of the solids is the way of
+ * a body, `host.way`): the rider is in sight while the body's own way straight to him is clear. To undo:
+ * `sight` on the two cards in ./cards.ts.
+ */
+function inSight(state: State, e: Enemy, host: Host, card: Card): boolean {
+  if (!card.sight) return true;
+  return host.way(e, state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y) >= 1;
+}
+
 function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   if (act.rush <= 0) return true;
   // The host's share of a way: 1 when nothing stands in it (../frame.ts).
@@ -681,7 +705,7 @@ export const elites: Hand = {
       for (let at = 0; at < cards.length; at++) {
         if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
         const lock = cards[at]!.when(look);
-        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock)) continue;
+        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
         beginCard(state, e, host, bag, cards, at, lock);
         break;
       }
