@@ -9,7 +9,7 @@ import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../s
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -401,6 +401,10 @@ const BAND = { fromL: kitCardNumber('B3', 'Strike', 'from_L'), toL: kitCardNumbe
 /** The grain of the grids the tests below look at the floor by: limits of the test, no numbers of the game. */
 const GRAIN_L = BAND.thickL / 8;
 const GRAIN_TURNS = 360;
+/** The grain of the lines the clear floor seen is measured on: finer, so a ring's narrowest place is met. */
+const FINE_L = GRAIN_L / 2;
+/** The time a test that measures the floor place by place may take: a test's own clock, no number of the game. */
+const FLOOR_MS = 60_000;
 
 function halfL(f: BossFixture): number {
   return f.data.number('boggart.lee_width_L') / 2;
@@ -454,6 +458,28 @@ function byStrip(lee: { x: number; y: number; dir: number }, p: Vec): { along: n
   const dx = p.x - lee.x;
   const dy = p.y - lee.y;
   return { along: dx * Math.cos(lee.dir) + dy * Math.sin(lee.dir), across: dy * Math.cos(lee.dir) - dx * Math.sin(lee.dir) };
+}
+
+/**
+ * How far a place lies from a shape of a tell, nothing inside it: a circle, a ring, or a piece of a ring
+ * between two straight sides (the sector of the contract), each by its own lines and arcs, with no sampling.
+ */
+function fromShape(shape: AnyShape, p: Vec): number {
+  if (shape.kind === 'circle') return Math.max(0, Math.hypot(p.x - shape.x, p.y - shape.y) - shape.r);
+  if (shape.kind !== 'sector' && shape.kind !== 'ring') throw new Error(`a tell piece of the Quake is no ${shape.kind}`);
+  const d = Math.hypot(p.x - shape.x, p.y - shape.y);
+  const radial = Math.max(shape.rInner - d, d - shape.rOuter, 0);
+  if (shape.kind === 'ring') return radial;
+  const off = Math.atan2(Math.sin(Math.atan2(p.y - shape.y, p.x - shape.x) - shape.dir), Math.cos(Math.atan2(p.y - shape.y, p.x - shape.x) - shape.dir));
+  if (Math.abs(off) <= shape.halfAngle) return radial;
+  // Outside its two sides: the nearer of the two straight sides, each from the inner arc to the outer.
+  let least = Infinity;
+  for (const side of [-1, 1]) {
+    const a = shape.dir + side * shape.halfAngle;
+    const t = Math.max(shape.rInner, Math.min(shape.rOuter, (p.x - shape.x) * Math.cos(a) + (p.y - shape.y) * Math.sin(a)));
+    least = Math.min(least, Math.hypot(p.x - (shape.x + Math.cos(a) * t), p.y - (shape.y + Math.sin(a) * t)));
+  }
+  return least;
 }
 
 /** True where a place lies in the kit's gap, by an angle's slack inside its edges or outside them. */
@@ -575,6 +601,40 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       }
       narrowest = Math.min(narrowest, width);
     }
+    // THE CLEAR FLOOR SEEN (the manager's BUILD-33, point 11 (a); BALANCE-feel.md l.189: a mark that can hurt
+    // is painted as its shape grown outward by mark_paint_outset_L on every side, a true offset, and a safe
+    // wedge shrinks by the same). The rules hold no outset: the paint is the picture's. Measured here on the
+    // tell's own shapes: a place is seen clear where it lies farther than the outset from every piece of the
+    // tell. Across the strip, on straight lines a fine grain apart from the stone's far side to the band's end,
+    // the width seen clear and the width the rule leaves unhurt, the least of each by ring of the mark.
+    const outset = f.data.number('mark_paint_outset_L');
+    const painted = (p: Vec): boolean => tells.some((t) => fromShape(t.shape, p) <= outset);
+    const seenByRing: { rule: number; seen: number }[] = [];
+    let firstSeen = -1;
+    for (let along = lee.fromL + NEAR; along < BAND.toL; along += FINE_L) {
+      let rule = 0;
+      let seen = 0;
+      for (const side of [-1, 1]) {
+        let across = 0;
+        while (across < lee.halfL * 2 && !held(tells, inStrip(f, along, side * across))) across += NEAR;
+        rule += across;
+        across = 0;
+        while (across < lee.halfL * 2 && !painted(inStrip(f, along, side * across))) across += NEAR;
+        seen += across;
+      }
+      // The paint takes its outset or more from each side of what the rule leaves.
+      expect(seen).toBeLessThanOrEqual(Math.max(0, rule - 2 * outset) + 2 * NEAR);
+      // The strip's near end: the band in front of the stone's far side is painted an outset into the strip,
+      // right across it. The first line that is seen clear at all is kept, and the rings are read past it.
+      if (seen > 0 && firstSeen < 0) firstSeen = along - lee.fromL;
+      if (along < lee.fromL + outset) continue;
+      const ring = Math.floor((along - lee.fromL) / BAND.thickL);
+      const was = seenByRing[ring] ?? { rule, seen };
+      seenByRing[ring] = { rule: Math.min(was.rule, rule), seen: Math.min(was.seen, seen) };
+    }
+    expect(firstSeen).toBeGreaterThan(0);
+    expect(firstSeen).toBeLessThanOrEqual(outset + GRAIN_L);
+    console.log(`READING LA7 strip, the clear floor seen (${what}): the paint's outset ${outset.toFixed(2)} L a side; the strip's near end is painted across by the band in front of the stone, the first line seen clear ${firstSeen.toFixed(3)} L behind the stone's far side; past one outset behind it, by ring of the mark from the stone's far side, the least width the rule leaves unhurt and the least seen clear: ${seenByRing.map((w, k) => `ring ${k + 1} ${w.rule.toFixed(3)} L, seen ${w.seen.toFixed(3)} L`).filter((_, k) => seenByRing[k] !== undefined).join('; ')}; the least seen ${Math.min(...seenByRing.filter((w) => w !== undefined).map((w) => w.seen)).toFixed(3)} L; the strip's rule width ${(lee.halfL * 2).toFixed(3)} L, less two outsets ${(lee.halfL * 2 - 2 * outset).toFixed(3)} L`);
     // Under the strip's width, and no narrower than the strip's width times the radius of the stone's far
     // side over the radius of the first ring's outer edge.
     expect(narrowest).toBeLessThan(lee.halfL * 2);
@@ -661,7 +721,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     // And the strip is shown no longer.
     expect(s(f).lee).toBeNull();
     expect(own(f).lee).toBeNull();
-  });
+  }, FLOOR_MS);
 
   it('a strip that lies on the edge of the kit\'s gap: the band\'s piece beside the gap is new on every tick of the strike, and no floor the tell shows clear at the gap\'s edge is hurt, to the last bit', () => {
     // The gap's middle sits breaker.quake.gap_offset_deg round from the line to the rider, on one side or the
