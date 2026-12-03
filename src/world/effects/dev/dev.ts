@@ -13,8 +13,8 @@
 import { Application, Container, Sprite } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
-import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
-import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
+import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
@@ -59,6 +59,10 @@ function inputs(state: State, hz: number): InputBody[] {
   return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
 }
 
+/** The inputs of a replay on hand, by the tick of the gate each was taken at; null while the page's own rider rides. */
+let replayInputs: Map<number, InputBody[]> | null = null;
+let played = 0;
+
 function need(): Sim {
   if (!run) throw new Error('No run is started: call effectsDev.startRun first');
   return run;
@@ -97,9 +101,31 @@ const effectsDev = {
   startRun(rowName: string, seed: number): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, rowName as CapRowName, buildModules());
+    replayInputs = null;
     scene.reset();
     seen = [];
     return { w: run.state.view.w, h: run.state.view.h };
+  },
+  /**
+   * A committed replay's run from its start: its seed, its cap row, its inputs at their gate ticks. The rules
+   * refuse by name a file of another data set or format (refuseReplay) before a step is made. The field of
+   * view is this window's own, as the capture's `npm run view` has it for a window the replay was not made in.
+   */
+  startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+    const data = buildData();
+    refuseReplay(file, data);
+    const byTick = new Map<number, InputBody[]>();
+    for (const input of file.inputs) {
+      const list = byTick.get(input.tick);
+      if (list) list.push(input);
+      else byTick.set(input.tick, [input]);
+    }
+    run = createSim({ ...file.start, view: viewOf(width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    replayInputs = byTick;
+    played = 0;
+    scene.reset();
+    seen = [];
+    return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed };
   },
   /** Ride the run to a tick of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
   rideToTick(tick: number): { end: string; tick: number; hz: number; enemies: number; pxPerL: number } {
@@ -109,7 +135,8 @@ const effectsDev = {
     for (let steps = 0; steps < 2 * tick + hz; steps++) {
       if (sim.state.clock.tick >= tick) { end = 'reached'; break; }
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
-      const report = sim.step(inputs(sim.state, hz));
+      const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
+      played += 1;
       for (const e of report.events) {
         if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'enemyHit') seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });

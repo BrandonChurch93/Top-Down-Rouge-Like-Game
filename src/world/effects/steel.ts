@@ -47,7 +47,9 @@ export const LOOK = {
   /** From this share on, what is left fades out (FX4-3_m3: a few specks, no pool). */
   fadeFrom: 0.55,
   /** How far a piece grows over its life: from, to. */
-  flashGrow: [0.75, 1.15],
+  /** A death's flash is held inside the drawn body (agreed with the bodies' painter, Dec 3: the body falls under it and is seen). */
+  flashGrow: [0.5, 0.7],
+  hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   sprayGrow: [0.8, 1.55],
   shardGrow: [0.4, 1.15],
@@ -109,7 +111,7 @@ export function hitSpark(book: FrameBook, settings: () => EffectSettings, unitL:
     const y = item.y - unitL * LOOK.hitLift;
     const rot = shareOf(item.id, 1) * TURN;
     const piece = shareOf(item.id, 2) < 0.5 ? 'spark-1' : 'spark-2';
-    put(sink, book, piece, item.x, y, k * mix(LOOK.flashGrow, thrown(t)), false, rot, (1 - t * t) * bright, true);
+    put(sink, book, piece, item.x, y, k * mix(LOOK.hitGrow, thrown(t)), false, rot, (1 - t * t) * bright, true);
     put(sink, book, 'embers', item.x, y, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
   };
 }

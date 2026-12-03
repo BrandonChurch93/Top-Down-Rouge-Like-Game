@@ -7,6 +7,8 @@
 //                                                          effects' painters and with the scene's stand-ins
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
 //   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
+//   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
+//                        the rules refuse a file of another data set by name, and so does this
 //   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
 //   --out out/work/x     another folder under out/
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
@@ -14,7 +16,7 @@
 // machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -24,7 +26,8 @@ const cfg = config();
 const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
 const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`effects still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
-const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
+const replay = typeof a.replay === 'string' ? JSON.parse(readFileSync(at(a.replay), 'utf8')) : null;
+const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
@@ -68,7 +71,10 @@ async function open(name) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(base + PAGE);
   await page.waitForFunction(() => Boolean(window.effectsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the effects page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-  await page.evaluate(([s]) => window.effectsDev.startRun('computer', s), [seed]);
+  if (replay) {
+    const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
+    if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
+  } else await page.evaluate(([s]) => window.effectsDev.startRun('computer', s), [seed]);
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
   return { context, page, outside, errors, width, height, loaded };
@@ -150,7 +156,7 @@ try {
       await w.context.close();
     }
   }
-  writeFileSync(at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`), JSON.stringify({ browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`), JSON.stringify({ browser: version, drawing, seed, replay: typeof a.replay === 'string' ? a.replay : null, stills: facts }, null, 2) + '\n');
   console.log(`effects still: ${version}, ${drawing}`);
 } finally {
   await browser.close();
