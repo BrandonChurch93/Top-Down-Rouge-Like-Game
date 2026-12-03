@@ -417,3 +417,11 @@ Added, `tests/sim/integration/run-wide-block.test.ts` (4 own tests): the kiter, 
 Heads in: B `agent/rider-field` fc82daf (B CAMERA 4: the sideways phone at its composed block rides l.176's branch, in the rider's own tests), main 3fc88a5, and the heads of the section before.
 
 MEASURED, 9:26 to 9:29 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 144 files, 1932 passed, 32 skipped (185 s); `npm run build` exit 0, dist/ 683 files, 12,860,301 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the eight bed runs, and every one ends on its hash of bd8650e: CAMERA 4 moves no run of the bed (the bed rides no sideways phone).
+
+## Main 616a045 (trial t13) through the bed (9:30 to 9:33 PM MT)
+
+Heads in: main 616a045 (DV8 the shake's amounts as data views, SCENE 5 and `setReduceMotion`, the riders' ea20477, the lead's fourth status), B 4212148 (fc82daf with main merged), and the heads of the section before.
+
+MEASURED, 9:30 to 9:33 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 144 files, 1938 passed, 32 skipped (187 s); `npm run build` exit 0, dist/ 683 files, 12,863,150 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the eight bed runs.
+
+Every run's printed facts are as at 0a58a34 (the death ticks 21435, 19984, 49054, 16902, 17442, 31938, 26775, 22958; the same openings and helpers) and every end hash differs. STATED why: the state holds the hash of the data set the run started on (`state.run.dataHash`, src/sim/contract/types.ts l.713), and DV8 changed the data set. The hashes now: `far` b89947d7a52d83c7 (37), `straight` 7926e00c28db4458 (35), the kiter d9c1d441de43fd0a (93), scripted ebcfa41bbe6ea05e (38), scripted + purchases fed0c788f105b3a2 (40), the wide window at the plan's 12% 04f8d14823f2189f (57), the wide window at the composed block 2ee07d0980b85c63 (47), `far` with the revive d917875e6c89a9b7 (41).
