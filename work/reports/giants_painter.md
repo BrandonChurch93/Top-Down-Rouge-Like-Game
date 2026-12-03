@@ -1,5 +1,46 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS PROOF (the level proof of the committed replay; a hit by the word of `flashing`; holds main 470a8a74, T32 landed; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS PROOF COMMAND 2 d411ec82
+
+- 9b577223: the three parts' `proof/` made by the one command on the committed replay, as the lead ordered at 9:51 and 11:02 AM MT; `dev/hit.mjs` and `dev/hit-proof.py` (new) and the sheet of a hit they make; `dev/dev.ts`: a figure of a strip may carry the word of `flashing`; the three RECIPEs say the run.
+- 63454e88: the hit by the word of `sink.flashing` (/root/scene_builder's mail of 12:30 PM MT, by the lead's order of 12:10). `src/world/bodies/big/hit.ts` (new), `painter.ts`, `elite.ts`: on, or no word: the white shape as before; reduced: no bright shape, the same shape in the body's dark edge colour at the contact shadow's opacity, laid over the body, times the body's own opacity; off: nothing, whatever the flag says. Nothing is timed here: the flag's length is the scene's.
+- 5eb4a7de: the merge of main d6a3d888 (T31 landed). The last commit: the merge of main 470a8a74 (T32 landed). Both end with the trailer.
+
+### PICK
+
+- The tint of a hit under reduced: colour `edge_dark_rgb` (game-plan/BALANCE-feel.md l.214), opacity `contact_shadow_alpha_pct` (l.216), read by name through `edgeAndShadow()`; no number typed. game-plan/GAME-PLAN-settings.md l.97 gives the tint's time and no strength. /root/bodies_builder's pick and mine alike (his mail of 12:40 PM MT; he mails it to the lead with both names). `hit.ts` holds the bodies of his two functions as he worded them and gives way to an import from `src/world/bodies/plan.ts` once his rev is on main; on main 470a8a74 plan.ts does not hold them yet (MEASURED, searched).
+
+### MEASURED
+
+- The proof: `nice -n 15 node src/world/bodies/big/dev/proof.mjs`, no `--pack made`, on the tree 5eb4a7de (d411ec82 merged with main d6a3d888, which is T31's main 2b954df4 and progress notes). It played `replays/la1-1-none-seed-0.json` of that main (data set 9572e632, build 8aea6fc64, 41,522 steps) with the committed packs of `public/assets/`. Exit 0 in 22.5 minutes; 34 pictures written; lines TO SEE: 1.
+- The moments: the giant, the fourth Giant Hook's tell, step 19715; the Ogre, the fifth tell, a Breaker Charge's, step 40865; the Captain, the second Heavy Cleave's tell, step 7425, his arrival step 5544. Each whole inside all four windows under the top strip; at every window the still as the item says it and the still as the rules say it the same bytes, the stand-in's other bytes. These are the steps the dry run on my own ride of eedeaf51 gave.
+- The one line TO SEE: the Captain's clip holds 20 steps in which the rules stood still, a panel of the game open (the item panel `Hold`); seven tiles of his strip show the panel, not him.
+- The hit: `node src/world/bodies/big/dev/hit.mjs` (24 seconds, exit 0), then `python3 src/world/bodies/big/dev/hit-proof.py`: one sheet, in the giant's proof/.
+- On 9b577223 and again on the merge of main 470a8a74: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 98 tests passed. NOT run: the whole `npm test`, the build.
+
+### What I saw (I looked at every picture the run changed, reduced to fit, and at six frames of each clip)
+
+- The giant: at his approved size in the four windows; the tell's raised cleaver, the cone before him, the ring whole. The health mark stands over the cleaver's tip (R12).
+- The Ogre: the Breaker Charge's tell is his crouch behind the club, the lane laid before him; in the upright phone he is whole and the knight and the flail are in the same picture. The hit number stands over the bar above him (R12). The strip holds two white hits.
+- The Captain: at his approved size, the gold rim whole, among the pack's regulars inside his cone; the lane of another card crosses the picture. In the wide and sideways windows he stands low in the picture, whole. A dark square with a pale edge lies on the ground under him in all four windows: not a frame of this part; UNKNOWN whose (the scene's stand-in of something else, I did not trace it).
+- The hit sheet: on, the white shape; reduced, the body plainly darker and no bright shape; off, the body unchanged. At 100 percent the reduced hit reads as a dimmed body.
+
+### Not done
+
+- The proof on main 470a8a74: T32 landed a new committed replay (data set 4e0298f7, build b7bdb518f, as many steps). The pictures of proof/ are of T31's replay, as each RECIPE says. The command was not run on the merged tree.
+- The Ogre's Overhead Smash set and his entry set stay from my earlier rides (their RECIPE bullets say which); the run above made his Breaker Charge tell set, which took the names of the earlier Breaker Charge set (the run itself).
+- The fallback (kit/03: whole painted keys with squash and tilt by code after 3 tries): open; the lead's word of 10:02 AM MT: nothing is built on it until Brandon names the account's plan.
+- Open as before: the rim baked at LR175 widths; R12 (the health mark over club and blade); Q7's `bigDeathSpray` is not called; the Captain's veteran ring; the Charge's two long steps alike; the Ogre off the upright phone in many of his tells; the knight over the Ogre through the first Smash; the boss's name and bar over his head in the second loop.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Takes
+
+- None made in this rev. Kept as before: the giant 24, the Ogre 23, the Captain 15.
+
 ## Dec 3, 2026, GIANTS PROOF COMMAND (the three bodies' level proof by one command; holds main d2f4fe5b, T30 landed; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 9:48 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.
