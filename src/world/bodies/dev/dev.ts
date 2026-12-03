@@ -192,28 +192,41 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
 
 /**
  * Ride on, a tick at a time, from where the run stands, until a painted body lies dying well inside the view,
- * `share` of its death clip gone (the middle key at 0.5); at most `seconds` more of the rules' clock. The
- * painter must be on. Every death found on the way is counted. What was found, or null.
+ * `share` of its death clip gone (the middle key at 0.5); at most `seconds` more of the rules' clock. "Well
+ * inside": within the middle seven tenths of the view and clear of the knight, who stands at the view's middle,
+ * by an eighth of the view's shorter side (the page's framing, no number of the game); no picture is drawn
+ * on the way until the rules' own event says a body died there. The painter must be on. Every death found on the way is counted. What was found, or null.
  */
 function rideToDeath(seconds: number, share: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; into: number; of: number; x: number; y: number; pxPerL: number; dyingInView: number; livingNear: number } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
+  // The body whose death is waited for: no picture is drawn until the rules say a body died in the frame.
+  let waited: { id: number; until: number } | null = null;
   while (sim.state.clock.tick < until && sim.state.run.end === null) {
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
-    if (sim.state.run.overlay !== null) continue;
-    show(0);
     const st = sim.state, v = st.view, now = st.clock.tick;
-    const dying = handed.filter((h) => h.deadAt !== undefined && Math.abs(h.x - v.x) < v.w * 0.35 && Math.abs(h.y - v.y) < v.h * 0.35);
-    for (const h of dying) {
-      const b = BODIES.find((x) => x.id === h.look && x.forms.includes(h.form));
-      if (!b || (part !== undefined && b.part !== part)) continue;
-      const of = b.body.clips.death.ticks, into = now - h.deadAt!;
-      if (into < of * share || into > of * share + 1) continue;
-      const livingNear = handed.filter((o) => !o.dead && Math.hypot(o.x - h.x, o.y - h.y) < 1).length;
-      return { tick: now, clockS: now / hz, id: h.id, look: h.look, form: h.form, part: b.part, into, of, x: h.x - v.x, y: h.y - v.y, pxPerL: Math.max(width / v.w, height / v.h), dyingInView: dying.length, livingNear };
+    const clear = Math.min(v.w, v.h) / 8;
+    const framed = (x: number, y: number): boolean => Math.abs(x - v.x) < v.w * 0.35 && Math.abs(y - v.y) < v.h * 0.35 && Math.hypot(x - v.x, y - v.y) > clear;
+    if (!waited) {
+      for (const e of report.events) {
+        if (e.type === 'enemyKilled' && framed(e.pos.x, e.pos.y)) { waited = { id: e.id, until: now + hz }; break; }
+      }
     }
+    if (!waited || st.run.overlay !== null) continue;
+    if (now > waited.until) { waited = null; continue; }
+    show(0);
+    const h = handed.find((it) => it.id === waited!.id);
+    if (!h || h.deadAt === undefined) { if (now > waited.until - hz + 1) waited = null; continue; }
+    const b = BODIES.find((x) => x.id === h.look && x.forms.includes(h.form));
+    if (!b || (part !== undefined && b.part !== part) || !framed(h.x, h.y)) { waited = null; continue; }
+    const of = b.body.clips.death.ticks, into = now - h.deadAt;
+    if (into < of * share) continue;
+    if (into > of * share + 1) { waited = null; continue; }
+    const livingNear = handed.filter((o) => !o.dead && Math.hypot(o.x - h.x, o.y - h.y) < 1).length;
+    const dyingInView = handed.filter((o) => o.dead && Math.abs(o.x - v.x) < v.w / 2 && Math.abs(o.y - v.y) < v.h / 2).length;
+    return { tick: now, clockS: now / hz, id: h.id, look: h.look, form: h.form, part: b.part, into, of, x: h.x - v.x, y: h.y - v.y, pxPerL: Math.max(width / v.w, height / v.h), dyingInView, livingNear };
   }
   return null;
 }
