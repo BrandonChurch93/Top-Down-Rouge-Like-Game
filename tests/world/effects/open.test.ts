@@ -78,10 +78,11 @@ describe('the parts name the settings the code reads', () => {
     expect(hornPieces.angles).toEqual(hornAnglesOfTheData());
     expect(hornPart.frames.map((f) => f.name).sort()).toEqual(hornAnglesOfTheData().flatMap((d) => [`after-${d}`, `gust-${d}`]).sort());
   });
-  it('none of them is named for a row of the seam yet', () => {
+  it('five of the six are named for the shapes the rules lay; the Blight Curse lays none and has no line', () => {
     const named: string[] = [];
-    installEffects({ paint: (_pack, kind) => { named.push(kind); }, frameInfo: book, ANY: '*' });
-    expect(named.filter((k) => k !== 'ring').sort()).toEqual(['burst', 'spark', 'spark']);
+    installEffects({ paint: (_pack, kind, look) => { if (kind === 'shape') named.push(look); }, frameInfo: book, ANY: '*' });
+    for (const w of ['fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer']) expect(named).toContain(w);
+    expect(named).not.toContain('blight_curse');
   });
 });
 
@@ -224,7 +225,8 @@ describe("the Thunder Bell's bolt", () => {
 
 describe("the Censer's circle of smoke", () => {
   const turn = censerTurnTicks();
-  const paint = censerSmoke(book, bright, R_SMOKE, turn);
+  const MOST = settingNumber('weapon_ground_alpha_max');
+  const paint = censerSmoke(book, bright, R_SMOKE, turn, MOST);
   const smoke = (t: number, now: number): Laid[] => run(paint, item({ x: 3, y: 3, size: settingNumbers('w_censer_radius_L')[0]!, t }), now);
   it('lies round the knight, the rim on the circle of the item, as paint and as light mirrored', () => {
     const l = smoke(0, 0);
@@ -234,9 +236,20 @@ describe("the Censer's circle of smoke", () => {
     for (const p of l) expect([p.x, p.y]).toEqual([3, 3]);
   });
   it('breathes with the ticks of its damage: strongest on the tick, at rest before the next', () => {
-    expect(smoke(0, 0)[0]!.alpha).toBeCloseTo(CENSER.pulse * CENSER.body, 12);
-    expect(smoke(1, 0)[0]!.alpha).toBeCloseTo(CENSER.rest * CENSER.body, 12);
+    const sum = (l: Laid[]): number => l.reduce((a, p) => a + p.alpha, 0);
+    expect(sum(smoke(0, 0))).toBeCloseTo(MOST, 12);
+    expect(sum(smoke(1, 0))).toBeCloseTo(MOST * CENSER.rest, 12);
     expect(smoke(0.5, 0)[0]!.alpha).toBeLessThan(smoke(0, 0)[0]!.alpha);
+  });
+  it('never passes the plan\'s most opacity of a ground effect, paint and light together (BALANCE-weapons.md l.1211)', () => {
+    for (const t of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
+      const l = smoke(t, 7);
+      expect(l.reduce((a, p) => a + p.alpha, 0), String(t)).toBeLessThanOrEqual(MOST + 1e-12);
+    }
+    // a brighter slider than whole does not lift it, a cap of nothing lays nothing
+    const loud = censerSmoke(book, () => ({ blood: true, brightness: 4 }), R_SMOKE, turn, MOST);
+    expect(run(loud, item({ x: 3, y: 3, size: R_SMOKE, t: 0 }), 0).reduce((a, p) => a + p.alpha, 0)).toBeLessThanOrEqual(MOST + 1e-12);
+    expect(run(censerSmoke(book, bright, R_SMOKE, turn, 0), item({ x: 3, y: 3, size: R_SMOKE, t: 0 }), 0)).toEqual([]);
   });
   it('turns by the tick of the rules and by nothing else: once in the ticks it is given, its light the other way', () => {
     expect(smoke(0, 0)[0]!.rot).toBe(0);

@@ -31,7 +31,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { RING_LOOKS } from '../rings';
 import type { RingLook } from '../rings';
@@ -49,6 +49,11 @@ let door: WorldDoor | null = null;
 /** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
 const ROUND_S = 9;
 
+/** The weapons the page's rider takes at a hand where one is offered, the first named first (`want`): his way of riding. */
+let wants: string[] = [];
+/** The weapons' shapes of the rules (state.shapes) as they began, since the run's start: for the search of a tick to show. */
+let begun: { tick: number; weapon: string; form: string; kind: string; phase: string; until: number }[] = [];
+const begunIds = new Set<number>();
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
   const overlay = state.run.overlay;
@@ -62,6 +67,11 @@ function inputs(state: State, hz: number): InputBody[] {
     }
     if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    // The weapons the page was asked to carry (`want`), the first named first; else the first card.
+    for (const w of wants) {
+      const at = overlay.cards.findIndex((c) => c.kind === 'weapon' && c.item === w);
+      if (at >= 0) return [{ type: 'pick', position: at }];
+    }
     return [{ type: 'pick', position: 0 }];
   }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
@@ -100,7 +110,7 @@ type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: num
  * form. `shape`: the sector that hurts drawn as a thin line. `bodies`: painted Boar Raiders standing in it.
  */
 type OpenMoment = { what: 'ball' | 'blast' | 'horn' | 'bulwark' | 'bell' | 'censer' | 'curse'; rank: number; t?: number; front?: number; now?: number; gap?: number; shape?: boolean; bodies?: boolean; alone?: boolean };
-type StarterMoment = { what: 'lance' | 'flail' | 'arrow'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
+type StarterMoment = { what: 'lance' | 'flail' | 'arrow' | 'sunder'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
 const effectsDev = {
@@ -119,6 +129,8 @@ const effectsDev = {
   /** The effects' lines out of the register (the stand-ins show) or in again. */
   paint(on: boolean): void {
     if (on) { installEffects(); return; }
+    for (const l of weaponLines(() => null)) unregister('shape', l.look, ANY);
+    unregister('trace', ANY, ANY);
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
@@ -136,6 +148,8 @@ const effectsDev = {
     replayInputs = null;
     scene.reset();
     seen = [];
+    begun = [];
+    begunIds.clear();
     return { w: run.state.view.w, h: run.state.view.h };
   },
   /**
@@ -177,10 +191,21 @@ const effectsDev = {
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'riderHealed' || e.type === 'levelEarned' || e.type === 'revived') seen.push({ type: e.type === 'riderHealed' ? 'heal' : e.type === 'levelEarned' ? 'level' : 'revive', tick: e.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y, guarded: false });
       }
+      for (const sh of sim.state.shapes ?? []) {
+        if (begunIds.has(sh.id)) continue;
+        begunIds.add(sh.id);
+        begun.push({ tick: sim.state.clock.tick, weapon: sh.weapon, form: sh.form, kind: sh.shape.kind, phase: sh.phase, until: sh.until });
+      }
       scene.tick(sim.state, report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+  },
+  /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
+  want(list: string[]): string[] { wants = [...list]; return wants; },
+  /** The weapons' shapes that began since the run's start, and what the knight carries now: weapon, form, rank. */
+  shapes(): { begun: typeof begun; build: { weapon: string; form: string; rank: number }[] } {
+    return { begun, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
   deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
@@ -191,6 +216,21 @@ const effectsDev = {
       return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height };
     });
     seen = [];
+    return out;
+  },
+  /**
+   * The bodies in this window now, each with its place as a point of the window, its radius in pixels and the
+   * statuses the rules say it shows (Enemy.shown of Contract 3): for the status marks' reference and proof.
+   */
+  bodies(): { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] {
+    const st = need().state, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] = [];
+    for (const e of st.enemies) {
+      const px = width / 2 + (e.pos.x - v.x) * k, py = height / 2 + (e.pos.y - v.y) * k;
+      if (px < 0 || px >= width || py < 0 || py >= height) continue;
+      out.push({ id: e.id, body: String(e.body), form: e.form, px: Math.round(px), py: Math.round(py), rPx: Math.round(e.radius * k * 10) / 10, shown: [...(e.shown ?? [])] });
+    }
     return out;
   },
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
@@ -402,7 +442,9 @@ const effectsDev = {
    *   lance: the lane from the rider along his facing (`facing` 1 right, -1 left), `reach` the jab's, the
    *          couched thrust's or the evolved couched thrust's length of the rank, the lane's width;
    *   flail: the ball at `turn` (a share of a turn, clockwise from the right) on the chain of the rank;
-   *   arrow: the arrow flying at `turn`, a few rider's widths ahead of him.
+   *   arrow: the arrow flying at `turn`, a few rider's widths ahead of him;
+   *   sunder: the burst the evolved Lance's line ends in, alone at the figure's middle (the rider is a whole
+   *          line away and is not drawn), its radius the data's, `t` the share of its life.
    * `shape`: the outline of what hurts. `bodies`: boars in the way, for the size.
    */
   async starters(moments: StarterMoment[], px: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][]; shapes: Record<string, number>[] }> {
@@ -419,6 +461,10 @@ const effectsDev = {
         const d = 2 * (lengthL + settingNumber('w_flail_ball_radius_L'));
         return { w: d, h: d, lengthL };
       }
+      if (m.what === 'sunder') {
+        const d = 2 * settingNumber('w_lance_burst_radius_L_evolved');
+        return { w: d, h: d, lengthL: 0 };
+      }
       return { w: riderR * 14, h: riderR * 14, lengthL: riderR * 5 };
     };
     const spans = moments.map(span);
@@ -429,7 +475,7 @@ const effectsDev = {
     app.renderer.resize(w, h);
     app.renderer.background.color = ground;
     row.removeChildren().forEach((c) => c.destroy());
-    const painters = { lance: lancePainter(frameInfo), flail: flailPainter(frameInfo), arrow: arrowPainter(frameInfo) };
+    const painters = { lance: lancePainter(frameInfo), flail: flailPainter(frameInfo), arrow: arrowPainter(frameInfo), sunder: sunderPainter(frameInfo) };
     const boar = regularBody(BOAR.id, BOAR.part);
     const boarPainter = regularPainter(boar, frameInfo);
     const laid: string[][] = [];
@@ -479,6 +525,13 @@ const effectsDev = {
         line.circle(bx, by, r).circle(x, y, s.lengthL);
         Object.assign(item, { x: bx, y: by, x2: x, y2: y, size: r });
         shapes.push({ chainL: s.lengthL, ballRadiusL: r });
+      } else if (m.what === 'sunder') {
+        const r = settingNumber('w_lance_burst_radius_L_evolved');
+        // boars in the burst, on its rim and out of it
+        if (m.bodies) { body(x - r * 0.45, y + r * 0.2, 60 + i); body(x + r * 0.95, y - r * 0.3, 80 + i); body(x + r * 0.2, y - r * 1.25, 90 + i); }
+        line.circle(x, y, r);
+        Object.assign(item, { size: r, angle: 0 });
+        shapes.push({ burstRadiusL: r, lifeTicks: sunderLifeTicks() });
       } else {
         const r = settingNumber('w_longbow_arrow_radius_L');
         const ax = x + Math.cos(turn) * s.lengthL, ay = y + Math.sin(turn) * s.lengthL;
@@ -487,7 +540,7 @@ const effectsDev = {
         Object.assign(item, { x: ax, y: ay, x2: ax - Math.cos(turn) * r, y2: ay - Math.sin(turn) * r, size: r });
         shapes.push({ arrowRadiusL: r });
       }
-      if (!m.alone) {
+      if (!m.alone && m.what !== 'sunder') {
         const mark = new Graphics();
         mark.circle(x * px, y * px, riderR * px).fill({ color: 0x2a2a30, alpha: 0.9 });
         row.addChild(mark);

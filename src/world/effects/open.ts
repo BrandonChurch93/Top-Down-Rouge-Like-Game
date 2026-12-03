@@ -225,12 +225,17 @@ export function bellBolt(book: FrameBook, settings: SettingsOf, radiusL: number)
 
 // PICKS of the Censer's look: shares and a count.
 export const CENSER = {
-  /** The smoke between two ticks of its damage, and just after one: it breathes with the rules. */
-  rest: 0.4,
-  pulse: 0.75,
+  /**
+   * The smoke between two ticks of its damage, as a share of what it is just after one: it breathes with the
+   * rules. On the tick its paint and its light together are the plan's most for a ground effect
+   * (`weapon_ground_alpha_max`, game-plan/BALANCE-weapons.md l.1211: "ground effects (Censer smoke, ...)
+   * never draw above this opacity anywhere, so a ground danger mark under them reads"), given by index.ts.
+   */
+  rest: 0.55,
   /** The smoke turns once in this many of the Censer's ticks of damage (index.ts gives the painter the ticks of the rules that is); its light turns the other way, mirrored, in `lightTurns` of that. */
   ticksATurn: 16,
   lightTurns: 1.6,
+  /** The shares of the paint and of the light laid over it: together one. */
   body: 0.65,
   glow: 0.35,
 } as const;
@@ -239,10 +244,11 @@ export const CENSER = {
  * The Censer's circle of smoke. It reads: x, y = the circle's middle (the knight); size = its radius; t = the
  * share of the gap between two ticks of its damage that is spent (0 on the tick). `radiusL`: the radius the
  * circle was laid for (the setting part.json names); `turnTicks`: the ticks of the rules in which the smoke
- * turns once. It turns by `sink.now`, the tick of the rules. The thin golden rim lies on the circle of the
+ * turns once; `mostAlpha`: the plan's most opacity of a ground effect, which the paint and the light together
+ * never pass. It turns by `sink.now`, the tick of the rules. The thin golden rim lies on the circle of the
  * rules; the middle is empty: the knight and what is at his side stay clear.
  */
-export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number): WorldPainter {
+export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number, mostAlpha: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const smoke = book(`${CENSER_PART}/smoke`);
@@ -250,7 +256,8 @@ export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: numb
     const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const fresh = 1 - clamp01(item.t);
-    const alpha = (CENSER.rest + (CENSER.pulse - CENSER.rest) * fresh * fresh) * brightness;
+    const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
+    const alpha = most * (CENSER.rest + (1 - CENSER.rest) * fresh * fresh) * (brightness > 1 ? 1 : brightness) / (CENSER.body + CENSER.glow);
     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
     if (alpha <= 0) return;
     sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha * CENSER.body, smoke.ax, smoke.ay, false);
