@@ -13,6 +13,20 @@ the plan or of a mail; UNKNOWN means neither.
   who circles at his full speed is never where a lock was. No rule of the lords changed. The ride's rider
   now holds still through the tells and strikes of every second loop (the test's own choice, written in its
   name); MEASURED hits on the merged tree: LA1.10 57, LA2.10 34, LA3.10 38, LA4.10 52.
+- MEASURED whole at 8bffc41 in a fresh worktree (npm ci, then): npm test 205 files, 2,815 passed, 0 failed,
+  35 skipped, exit 0; tsc --noEmit exit 0; npm run build exit 0 (dist 698 files).
+
+### MANAGER (addendum 007, rule 8: a lord's ring, its locks measured; one line)
+
+A lord's ring is built as ENEMIES-lords.md l.27 writes it (faint round the moving rider, locked at his point, 8 L); MEASURED on 8bffc41 (main d3960359), 200 locks (LA1.10 to LA4.10, 50 seeds each, the rider put by the seed up to 40 L from the start and ridden through the warning by the bed's away rider, the field's own solids read by `solidsNear`): the ring's wall crosses a solid prop in 89 (44.5%); a prop makes a pocket as addendum 007 rule 2 counts it in 111 (55.5%); a prop stands whole inside in 137 (68.5%); any prop in the ring in 177 (88.5%); none in 23 (11.5%). So l.27's "terrain and props stay outside" does not hold on today's fields in 88.5% of locks, and l.27's slide ("to the nearest legal flat center if walls would intersect it") is NOT built in the lords' frame (the slide is J's, behind its switch, off on main). By land: LA1 47 of 50 with a prop, LA2 44, LA3 44, LA4 42.
+
+How it was measured: a script of the measure's own (not kept in tests/: it asserts nothing), the ride of
+`ride-suite.ts` to the event `ringLocked`, then each solid within the ring's reach by `solidGap` and its far
+end: crossing = nearer than the wall and reaching beyond it; pocket = nearer than the wall and reaching
+beyond the wall less `way_out_clear_L`; inside = whole within the wall. The rider's place is the measure's
+hand (the minutes before the lord are not ridden: ride-suite.ts, its head), so the spread of places is the
+script's, not a player's.
+
 - Not yet read against the lords: J's `wayOut` and B's shove, which landed with t21 (addendum 008 rule 3).
 
 ## Rev 4, Dec 3, 2026: the Pharaoh of Dust (land 4), and a mark kept past its card
