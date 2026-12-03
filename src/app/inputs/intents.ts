@@ -55,11 +55,11 @@ export class Focus {
    */
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
-    // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
-    // map stays; no line says where the focus stands after a press that changes the moment of a screen and
-    // leaves the screen): the focus stays on its control while the screen stands and the control is on it,
-    // through its moments, so a press on a locked land does not throw the focus back to the first land.
-    const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // NOT DONE (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and
+    // the map stays): a press that changes the moment of a screen throws the focus to the screen's first control
+    // (a locked land picked: back to the first land). The focus kept through a screen's moments cures it; the
+    // capture's follower (src/capture, tests/capture/playproof.test.ts) mirrors this rule and must move with it.
+    const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
@@ -68,7 +68,7 @@ export class Focus {
   /** The control in focus: kept while the screen stands; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     this.id = this.peek(screen, controls);
-    this.screen = screen.id;
+    this.screen = `${screen.id}/${screen.moment}`;
     return this.id;
   }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
