@@ -8,16 +8,19 @@
 // (CONTRACT 3's `state.shapes`, asked of the lead for kit/REQUESTS.md): until it does the painters are proved
 // on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { EffectSettings, FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 /** The parts of assets-src/ and of the pack (each part.json). */
 export const LANCE_PART = 'fx-lance';
 export const FLAIL_PART = 'fx-flail';
 export const LONGBOW_PART = 'fx-longbow';
+/** The burst the evolved Lance's line ends in (assets-src/fx-sunder/). */
+export const SUNDER_PART = 'fx-sunder';
 /** The setting each part.json sizes its pieces by: the painter is given that setting's number (index.ts reads it by name). */
 export const LANCE_PART_SETTING = 'w_lance_lane_width_L';
 export const FLAIL_PART_SETTING = 'w_flail_ball_radius_L';
 export const ARROW_PART_SETTING = 'w_longbow_arrow_radius_L';
+export const SUNDER_PART_SETTING = 'w_lance_burst_radius_L_evolved';
 
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
@@ -54,9 +57,10 @@ export const LANCE = {
  * far end (the middle of the capsule's round end); size = the lane's HALF width; t = the share of the thrust's
  * life. `laneWidthL`: the lane's whole width the pieces were painted for (the setting part.json names). The
  * point's foremost paint lies on the capsule's foremost point when the thrust is out: the picture is as long
- * as the hit and no longer. The light is narrower than the lane (part.json's PICK): a lance is thin.
+ * as the hit and no longer. The burst at the point is as wide as the lane (part.json's PICK, take 2); the
+ * streak behind it is thinner: a lance is thin.
  */
-export function lanceThrust(book: FrameBook, settings: () => EffectSettings, laneWidthL: number): WorldPainter {
+export function lanceThrust(book: FrameBook, settings: SettingsOf, laneWidthL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const lane = Math.hypot(dx, dy);
@@ -65,7 +69,7 @@ export function lanceThrust(book: FrameBook, settings: () => EffectSettings, lan
     const tip = book(`${LANCE_PART}/thrust-tip`), body = book(`${LANCE_PART}/thrust-body`), after = book(`${LANCE_PART}/after`);
     if (!tip || !body || !after) return;
     const t = clamp01(item.t);
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = (item.size * 2) / laneWidthL;
     const rot = Math.atan2(dy, dx);
     const ux = dx / lane, uy = dy / lane;
@@ -89,6 +93,42 @@ export function lanceThrust(book: FrameBook, settings: () => EffectSettings, lan
   };
 }
 
+// PICKS of the Sunder's burst (the evolved Lance), every one a share of its life or of its radius.
+export const SUNDER = {
+  /** The burst's rim is at this share of the circle that hurts on its first tick and on the circle at `outBy` of its life: thrown open, then standing. */
+  from: 0.5,
+  outBy: 0.45,
+  /** From this share of the life on its light goes out, by the square of what is left: gone on the last tick. */
+  fadeFrom: 0.3,
+  /** Laid twice, as the Lance's thrust is: as paint at `body` of its alpha, then as light, added, at `glow`. */
+  body: 0.7,
+  glow: 0.45,
+} as const;
+
+/**
+ * The burst the evolved Lance's line ends in (game-plan/BALANCE-weapons.md l.219: "ends in a light burst";
+ * src/sim/weapons/knight_lance.ts l.90 to l.99). It reads: x, y = the circle's middle; size = its radius;
+ * angle = the line's direction; t = the share of the burst's life. The rules lay its circle for one tick: the
+ * life is the fit's to give (weapons.ts; index.ts, `sunderLifeTicks`), counted from the tick it was laid.
+ * `radiusL`: the radius the piece's rim was laid for (the setting part.json names). The rim lies on the
+ * circle that hurts once the burst is open, and never past it.
+ */
+export function sunderBurst(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (!(item.size > 0) || !(radiusL > 0)) return;
+    const f = book(`${SUNDER_PART}/burst`);
+    if (!f) return;
+    const u = clamp01(item.t);
+    const left = 1 - clamp01((u - SUNDER.fadeFrom) / (1 - SUNDER.fadeFrom));
+    const alpha = Math.min(1, left * left * settings(sink).brightness);
+    if (alpha <= 0) return;
+    const k = (item.size / radiusL) * (SUNDER.from + (1 - SUNDER.from) * thrown(u / SUNDER.outBy));
+    const name = `${SUNDER_PART}/burst`;
+    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.body, f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, item.angle, WHITE, alpha * SUNDER.glow, f.ax, f.ay, true);
+  };
+}
+
 // PICKS of the Flail's look: shares and counts.
 export const FLAIL = {
   /** The chain begins this share of the way from the knight to the ball (at his hand, not under his horse) and ends at the ball's iron. */
@@ -107,12 +147,12 @@ export const FLAIL = {
  * afterimages lie anticlockwise of it on its circle; the ball itself turns with its chain, as a thing hung on
  * one. It is iron, not light: `vfx_brightness_pct` dims the afterimages only.
  */
-export function flailBall(book: FrameBook, settings: () => EffectSettings, ballRadiusL: number): WorldPainter {
+export function flailBall(book: FrameBook, settings: SettingsOf, ballRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(ballRadiusL > 0)) return;
     const ball = book(`${FLAIL_PART}/ball`), chain = book(`${FLAIL_PART}/chain`);
     if (!ball || !chain) return;
-    const { brightness } = settings();
+    const { brightness } = settings(sink);
     const k = item.size / ballRadiusL;
     const dx = item.x - item.x2, dy = item.y - item.y2;
     const reach = Math.hypot(dx, dy);

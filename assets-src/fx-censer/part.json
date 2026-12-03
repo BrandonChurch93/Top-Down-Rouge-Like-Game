@@ -1,0 +1,20 @@
+{
+  "part": "fx-censer",
+  "pack": "common",
+  "size": {
+    "px": 400,
+    "setting": "w_censer_radius_L_evolved"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "smoke",
+      "file": "pieces/smoke.png",
+      "from": "original/t1_censer.png"
+    }
+  ]
+}

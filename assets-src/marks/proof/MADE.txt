@@ -1,0 +1,21 @@
+The marks' proof of LA1.1 own ride on main 7fcf987: replay out/work/marks-paint/la1-1-none-seed-0-on-7fcf987.json, made by src/world/marks/dev/proof.mjs. The files below are taken away when it is made again.
+Dusk Knight - Marks pair Breaker Charge lane beside FX6-3 moments 1 to 3 on the painted floor LA1.1 own ride on main 7fcf987 steps 40747 40779 40805 - 1278x3672.png
+Dusk Knight - Marks pair Overhead Smash circle beside FX6-7 moments 1 to 3 on the painted floor LA1.1 own ride on main 7fcf987 steps 40202 40237 40266 - 1278x2628.png
+Dusk Knight - Marks pair Quake Stomp sector beside FX6-9 moments 1 to 3 on the painted floor LA1.1 own ride on main 7fcf987 steps 40425 40460 40489 - 1860x5760.png
+Dusk Knight - Marks pair Stampede lane beside FX6-5 moment 2 on the painted floor LA1.1 own ride on main 7fcf987 step 21345 - 2364x2316.png
+Dusk Knight - Marks pair Ring beside FX6-9 moment 2 and Landing ring beside FX6-7 moment 2 on the painted floor LA1.1 own ride on main 7fcf987 steps 14689 22633 - 1854x3948.png
+Dusk Knight - Marks pair lane circle and sector beside their approved moment 2 on the stand-in ground LA1.1 own ride on main 7fcf987 steps 40779 40237 40460 - 1860x5760.png
+Dusk Knight - Marks four windows at half size LA1.1 own ride on main 7fcf987 step 40779 Breaker Charge tell - 1613x1897.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40779 Breaker Charge tell wide window - 1920x1080.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40779 Breaker Charge tell iPad window - 2048x1536.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40779 Breaker Charge tell upright phone window - 1179x2556.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40779 Breaker Charge tell sideways phone window - 2556x1179.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40831 Breaker Charge lane live wide window - 1920x1080.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 40526 Quake Stomp sector live wide window - 1920x1080.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 14689 Ring wide window - 1920x1080.png
+Dusk Knight - Marks still LA1.1 own ride on main 7fcf987 step 22633 Landing rings wide window - 1920x1080.png
+Dusk Knight - Marks boss ring faint in the warning left and locked right LA1.1 own ride on main 7fcf987 steps 18349 and 18529 - 1864x933.png
+Dusk Knight - Marks rim accent Breaker Charge first live step 40813 left and the step after right at 300 per cent LA1.1 own ride on main 7fcf987 - 1950x942.png
+Dusk Knight - Marks pair field number and health mark stand-in left and the game's own painted right LA1.1 own ride on main 7fcf987 step 40047 same size above and 300 per cent under - 1800x1280.png
+Dusk Knight - Marks pair Breaker Charge lane square as main paints it left and the same lane as the footprint boltLine round at both ends right LA1.1 own ride on main 7fcf987 step 40779 same size above and 300 per cent under - 2880x2400.png
+Dusk Knight - Marks clip LA1.1 own ride on main 7fcf987 Breaker Charge tell from its start at step 40746 to its strike 5 seconds - 1920x1080.mp4

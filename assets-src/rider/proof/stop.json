@@ -1,0 +1,31 @@
+{
+  "made": "node src/world/rider/dev/proof.mjs --stop 260,330 --from 221 --to 400",
+  "replay": "replays/la1-1-none-seed-0.json",
+  "ownRide": "the replay's inputs with its steering left out from the step `at` on: the stick let go at `at`, the last steering before it given anew at `again`",
+  "at": 260,
+  "again": 330,
+  "steer": {
+    "x": -383,
+    "y": -924
+  },
+  "from": 221,
+  "to": 400,
+  "fps": 60,
+  "halts": [
+    264
+  ],
+  "starts": [
+    331
+  ],
+  "hits": [
+    350
+  ],
+  "turns": [
+    241
+  ],
+  "file": "assets-src/rider/proof/Dusk Knight - Rider stop and start, own ride on the inputs of la1-1-none-seed-0 with the stick let go at step 260 and given again at step 330, steps 221 to 400 - 1920x1080.mp4",
+  "bytes": 5472170,
+  "sha256": "4a7737fb495a59566d65a24d5628027d8544899ea3016e38833954f2a02486a0",
+  "sameData": false,
+  "treeData": "23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759"
+}

@@ -7,7 +7,7 @@ The plan (game-plan/ENEMIES-animation.md l.32, LR168): an elite is painted `As i
 on a layer of its own; l.49: between keys each moving layer travels. PICK, the lead's word of Dec 3, 2026,
 4:32 AM MT (`the head cut from each key by code as its own layer, eased between keys by the tick, no take`):
 the head is not painted apart; it is cut out of each whole key inside the oval that crest.json marks for that
-key, and the body under it is closed by code. From each key keys/<key>.png:
+key ([centre x, centre y, half width, half height] and, where the head leans, its lean in degrees), and the body under it is closed by code. From each key keys/<key>.png:
 
   crest/head/<key>.png         the key inside its oval, the oval's rim feathered, with the outline pair
                                (edge/<key>.png) of that place laid over it
@@ -31,6 +31,7 @@ It ends by adding its frames to part.json (each with the key's own `from`) and i
 import hashlib, json, os, shutil
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from scipy.sparse import lil_matrix, csr_matrix
 from scipy.sparse.linalg import spsolve
 
@@ -43,13 +44,40 @@ KINDS = ('nohead', 'head', 'flash-nohead', 'flash-head')
 CLOSE_FROM, CLOSE_TO = 0.4, 0.6
 
 
-def oval(shape, cx, cy, rx, ry, feather):
-    """The share of each pixel inside the oval: 1 in its core, falling to 0 over `feather` pixels at its rim."""
+def oval(shape, cx, cy, rx, ry, feather, lean=0.0):
+    """The share of each pixel inside the oval: 1 in its core, falling to 0 over `feather` pixels at its rim.
+    `lean`, in degrees: how far the oval's upright axis (the one `ry` lies on) leans, its top to the left and
+    its foot to the right (a head with horns swept back stands so); 0 is an upright oval."""
     y, x = np.mgrid[0:shape[0], 0:shape[1]]
+    s, c = np.sin(np.radians(lean)), np.cos(np.radians(lean))
+    across, along = (x - cx) * c - (y - cy) * s, (x - cx) * s + (y - cy) * c
     # the distance inward from the rim, in pixels (exact along the axes, close between them)
-    r = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
+    r = np.sqrt((across / rx) ** 2 + (along / ry) ** 2)
     inward = (1 - r) * min(rx, ry)
     return np.clip(inward / feather, 0, 1)
+
+
+def whole_pieces(m, solid, feather):
+    """The oval's share `m` mended so that it cuts no crumb loose. Where the oval's rim runs along the key's
+    edge it can cut a crumb off what stays (the tip of a nose, a jaw or a fang in the rim's feather or beyond
+    it: it would stay behind as a dot while the head travels) or off what goes (a sliver of a wing inside the
+    rim: it would travel with the head). What stays is the key outside the oval's core, what goes is the key
+    inside the oval; of each the largest piece is the body or the head, and every other piece no larger than
+    a crumb goes over to the other side, whole, with room round it for its share of the outline pair.
+    PICK (numbers of this script's picture work, none of the game; first run without them Dec 3, 2026, 6:10 AM
+    MT): a crumb is no larger than a square of three feathers a side (a fang's tip is, a paw the oval cuts from
+    its leg is not: a paw must never travel with the head); the room is half a feather, the outline's width."""
+    m = m.copy()
+    room = ndimage.generate_binary_structure(2, 2)
+    grow, crumb = int(np.ceil(feather / 2)), (3 * feather) ** 2
+    for stays, share in ((True, 1.0), (False, 0.0)):
+        pieces, n = ndimage.label(solid & ((m < 1) if stays else (m > 0)))
+        if n < 2:
+            continue
+        sizes = ndimage.sum(np.ones_like(pieces), pieces, range(1, n + 1))
+        small = [i + 1 for i in range(n) if i != int(np.argmax(sizes)) and sizes[i] <= crumb]
+        m[ndimage.binary_dilation(np.isin(pieces, small), room, iterations=grow)] = share
+    return m
 
 
 def fill(pre, core):
@@ -105,10 +133,10 @@ def main():
     shutil.rmtree(os.path.join(HERE, 'crest'), ignore_errors=True)
     for kind in KINDS:
         os.makedirs(os.path.join(HERE, 'crest', kind))
-    for key, (cx, cy, rx, ry) in sorted(spec['heads'].items()):
+    for key, (cx, cy, rx, ry, *lean) in sorted(spec['heads'].items()):
         im = np.array(Image.open(os.path.join(HERE, 'keys', key + '.png')).convert('RGBA')).astype(float)
         edge = np.array(Image.open(os.path.join(HERE, 'edge', key + '.png')).convert('RGBA')).astype(float)
-        m = oval(im.shape, cx, cy, rx, ry, feather)
+        m = whole_pieces(oval(im.shape, cx, cy, rx, ry, feather, *lean), im[..., 3] > 127, feather)
         core = m >= 1
         if core[0].any() or core[-1].any() or core[:, 0].any() or core[:, -1].any():
             raise SystemExit(f'{key}: the oval of crest.json leaves the canvas')
