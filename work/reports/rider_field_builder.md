@@ -2,6 +2,48 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 8:45 AM MT: B PILLAR 2579b5e0 (a Courtyard's pillars carry the class 'pillar')
+
+Main held: 7fcf9876 (no new merge; T30 has not landed by the lead's word).
+
+### The order
+
+The lead's mail of 8:26 AM MT: undo the word of src/sim/field/solids.ts l.166-171; a Courtyard's pillars carry the class 'pillar' (src/sim/contract/types.ts l.869).
+
+### What it holds
+
+- `src/sim/field/solids.ts`, `courtyardSolids`: the class is 'pillar'; the size is as before (prop_small_radius_L). The PICK is gone (the order settles it): one PICK fewer in that file.
+- `src/sim/field/solids.ts`, `clearSolids`: props only (PROP_CLASSES). Before, it cleared every solid in the circle; the pillars were 'small' and so props by their word. With the new word they must stay: src/sim/contract/modules.ts l.352, "a barrier, a wall, a pillar and a gate are no props of this rule"; BALANCE-feel.md l.326; LR71. No PICK: the contract says it. On an Open Field and a Bridge nothing changes (all their solids are props).
+- `tests/sim/field/pillars.test.ts`: every Courtyard level, both bed seeds: exactly courtyard_pillar_count solids, class 'pillar', radius prop_small_radius_L, the plan's places and order (the test that asked 'small' asks 'pillar': the order's change, nothing weakened); new: a clearing over the whole yard clears none and the eight block as before, with the Open Field twin.
+- `tests/sim/field/court-ride.test.ts` (new): the first Courtyard level, LA1.3 (MEASURED: the first row of the plan's level table whose map shape is the Walled Courtyard is level 3), both bed seeds, 60 s (3600 steps), src/sim/index.ts buildModules with the bed's every-tick rider. MEASURED: no throw; 3600 of 3600 steps both seeds, no end; all eight modules real (rider, field, weapons, enemies, director, boss, cards, chests); at every tick every solid of the state that is no barrier is a pillar at the plan's place.
+
+### Every reader of a solid's class under src/ (MEASURED: `rg -n "\.class\b|SolidClass|SOLID_ROW|PROP_CLASSES|SOLID_CLASSES" src`, the damage classes and the plan's class words left out)
+
+- src/sim/rider/stand.ts l.67 (mine): asks 'barrier' only; a pillar is as a small was.
+- src/sim/field/solids.ts clearSolids (mine): props only, see above.
+- src/sim/enemies/elites/play.ts l.219 (D2): asks 'wall' and 'barrier' only (shots end at walls, "never at field pillars"): a pillar is as a small was.
+- src/sim/contract/stubs.ts l.106 (A): the stub's clearSolids clears PROP_CLASSES only: takes it.
+- src/scenes/level/model.ts l.845 -> table.ts l.740-761 SOLID_ROW (F): has the row `pillar` (drawn as a small); kinds.ts l.294 SOLID_CLASSES holds it; dev/demo-state.ts l.172 lays one.
+- src/world/floors/solids.ts l.18, l.27, l.102: the class as a string, painters named by the classes that have frames; a class with none shows the scene's stand-in (STATED by the lead; no throw read).
+- No switch that throws or falls through on 'pillar' was found. tests/sim/integration/fills.ts l.128 (the bed) faults a cleared solid that is no prop: with clearSolids as it now is, none can be.
+
+### MEASURED
+
+- `npm test`, whole, 8:29 to 8:44 AM MT, on the tree before the mend below: plan-values passed, tsc clean, vitest 523 files: 522 passed, 1 failed; 8133 tests: 8065 passed, 1 failed, 46 skipped, 21 todo; 916 s. The one failure: tests/sim/field/solids.test.ts, "a Walled Courtyard holds its pinned pillars and no solid of a cell", a test of mine that asked the old word 'small' of a pillar. Mended in that test alone (it asks 'pillar' now, the order's change; `src` untouched after the whole run).
+- After the mend: `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 39 files, 753 passed, 0 failed, 0 skipped. `npx tsc --noEmit` clean. `npm run build` passed.
+- A second whole `npm test` on 2579b5e0 was started at 8:45 AM MT; its count is written below when it ends.
+- Bites (`python3 /tmp/bites3.py`, tests/sim/field): the word put back to 'small': 5 tests fail in 3 files; the clearing without its props-only line: 1 test fails.
+- The ride: see above (LA1.3, both bed seeds, 3600 of 3600 steps, no throw, no end; kills 151 and 130 at the end of the minute, 18 bodies alive: read once by a console line, not kept in the test).
+
+### PICKS
+
+One fewer: the PICK of courtyardSolids (src/sim/field/solids.ts) is undone by the order. None new.
+
+### NOT DONE
+
+- A second whole npm test on the final tree had not ended when the mail went (see MEASURED).
+- DV20's two names and 3A5's four types: after T30 lands.
+
 ## Dec 3, 2026, 7:55 AM MT: B WAY OUT 2 fee5eb1a (the cost, and one fault of rev 1 mended)
 
 The order: the lead's mail of 7:41 AM MT, "bring it under 1 ms if it costs no rule". It cost no rule. Main is 7fcf9876 as before (no new merge; origin/main reads 717d0290 by `git fetch`, not merged: no word of the lead yet).
