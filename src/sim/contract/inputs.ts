@@ -53,8 +53,11 @@ export type InputBody =
   | { type: 'thaw' }
   /** The page went to the background or stalled (pause_on_focus_loss): Pause, with its own checkpoint. */
   | { type: 'background' }
-  /** The window's logical camera rectangle changed, in thousandths of L (whole numbers). See RunStart.view. */
-  | { type: 'view'; w: number; h: number };
+  /**
+   * The window's logical camera rectangle changed, in thousandths of L (whole numbers), at 1.00x. See
+   * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.
+   */
+  | { type: 'view'; w: number; h: number; hudTop?: number };
 
 /** An input as the rules take it and the replay file holds it. */
 export type InputEvent = InputBody & { tick: Tick };

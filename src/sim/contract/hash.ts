@@ -8,8 +8,13 @@
 //   4. A number is hashed by its 64 bits (so 0.1 + 0.2 and 0.3 differ, as they do in the rules). A number
 //      that is no number or is endless is a fault of the state and throws. Minus zero is hashed as zero.
 //   5. A key whose value is undefined is hashed as if it were not there.
+//   6. The camera at rest is not hashed (work/CAMERA.md): `view.zoom` when it is ZOOM_NONE, and `view.base`
+//      when it is the view's own w and h with no top HUD strip, are hashed as if they were not there. Each
+//      is hashed whole when it is anything else, so two states that differ still differ in the hash; and a
+//      run in which no camera moves hashes as it did before the camera's lines.
 // The hash is 16 hexadecimal digits. It is no secret hash: it tells two states apart, nothing more.
 import { mix32 } from '../../core/rng';
+import { ZOOM_NONE } from './state';
 import type { State } from './types';
 
 export type HashState = (state: State) => string;
@@ -80,6 +85,13 @@ function walk(h: Hasher, value: unknown, path: string): void {
   }
 }
 
+/** Rule 6: the view as it is hashed. A zoom and a base that say nothing are left out (rule 5 does the rest). */
+function viewHashed(view: State['view']): Record<string, unknown> {
+  const base = view.base;
+  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0);
+  return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
+}
+
 /** The hash of a state, by the rule above. */
 export const hashState: HashState = (state) => {
   const h = new Hasher();
@@ -87,7 +99,7 @@ export const hashState: HashState = (state) => {
   h.feed(keys.length);
   for (const k of keys) {
     h.text(k);
-    walk(h, state[k], k);
+    walk(h, k === 'view' ? viewHashed(state.view) : state[k], k);
   }
   return h.hex();
 };

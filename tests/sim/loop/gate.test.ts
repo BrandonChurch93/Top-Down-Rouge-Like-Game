@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEPS, stubBoss, stubCards, stubModules, stubRider, ticksOf } from '../../../src/sim/contract/index';
 import type { BossModule, InputBody, Modules, RiderModule } from '../../../src/sim/contract/index';
-import { VIEW_UNITS_PER_L } from '../../../src/sim/contract/index';
+import { VIEW_UNITS_PER_L, ZOOM_NONE } from '../../../src/sim/contract/index';
 import { createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
@@ -162,6 +162,28 @@ describe('the gate (step 0)', () => {
     expect(sim.state.view.w).toBe(wide.w / VIEW_UNITS_PER_L);
     expect(sim.state.view.h).toBe(wide.h / VIEW_UNITS_PER_L);
     expect(sim.state.view.w).toBeCloseTo(w * 2, 2);
+  });
+
+  it('the camera at a ring: a changed window goes to the base with its top HUD strip, and w and h are the base\'s times the zoom that stands', () => {
+    const sim = testSim(stubModules());
+    const { w, h } = sim.state.view;
+    expect(sim.state.view.zoom).toBe(ZOOM_NONE);
+    expect(sim.state.view.base).toEqual({ w, h, hudTop: 0 });
+    // A window twice as wide and half as high, with a top strip of a share of its height.
+    const zoom = settingNumber('boss_camera_max_zoom_out');
+    const wide = { w: Math.round(w * 2 * VIEW_UNITS_PER_L), h: Math.round((h / 2) * VIEW_UNITS_PER_L) };
+    const strip = Math.round(wide.h * (zoom - ZOOM_NONE));
+    expect(strip).toBeGreaterThan(0);
+    sim.step([{ type: 'view', ...wide, hudTop: strip }]);
+    expect(sim.state.view.base).toEqual({ w: wide.w / VIEW_UNITS_PER_L, h: wide.h / VIEW_UNITS_PER_L, hudTop: strip / VIEW_UNITS_PER_L });
+    expect([sim.state.view.w, sim.state.view.h]).toEqual([wide.w / VIEW_UNITS_PER_L, wide.h / VIEW_UNITS_PER_L]);
+    // A zoom that stands (the rider's step writes it in a ring fight) is kept, and the sides follow it. An
+    // input without a strip sets the strip to 0.
+    sim.state.view.zoom = zoom;
+    sim.step([{ type: 'view', w: wide.h, h: wide.w }]);
+    expect(sim.state.view.zoom).toBe(zoom);
+    expect(sim.state.view.base).toEqual({ w: wide.h / VIEW_UNITS_PER_L, h: wide.w / VIEW_UNITS_PER_L, hudTop: 0 });
+    expect([sim.state.view.w, sim.state.view.h]).toEqual([(wide.h / VIEW_UNITS_PER_L) * zoom, (wide.w / VIEW_UNITS_PER_L) * zoom]);
   });
 
   it('every input is stamped with the tick of the gate at which it was taken', () => {

@@ -52,6 +52,11 @@ export interface CapRow {
 export interface ViewSize {
   w: number;
   h: number;
+  /**
+   * The camera at a ring (work/CAMERA.md): the height of the top HUD strip as it stands in a ring fight, in L
+   * at 1.00x, measured from the window's top. Absent is 0.
+   */
+  hudTop?: number;
 }
 
 /**
@@ -714,7 +719,15 @@ export interface State {
   due: Due;
   run: Run;
   /** The logical camera rectangle: its centre (written by the rider module) and its size in L. */
-  view: { x: number; y: number; w: number; h: number };
+  /**
+   * The logical camera rectangle, in L (work/CAMERA.md): the centre x, y and the sides w, h of the rectangle
+   * really shown, which every reader of the view reads. `base` is the window at 1.00x with its top HUD strip,
+   * written by the loop from the start and from the input `view`. `zoom` is 1 outside a ring fight (ZOOM_NONE);
+   * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
+   * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
+   * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
+   */
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number } };
   rider: Rider;
   build: Build;
   charges: Charges;

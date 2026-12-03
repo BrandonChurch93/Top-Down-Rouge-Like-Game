@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, RunStart, SharedStatus, State } from './types';
+import type { CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, RunStart, SharedStatus, State, ViewSize } from './types';
 
 /** What makeState may be told beside the start, the seed and the cap row. */
 export interface MakeStateOptions {
@@ -15,6 +15,24 @@ export interface MakeStateOptions {
 /** The cap row of a name, read from the data. */
 export function capRowOf(name: CapRowName, data: SimData = buildData()): CapRow {
   return data.capRow(name);
+}
+
+/** The zoom of the view outside a ring fight: 1.00x, the window itself (work/CAMERA.md). A unit, no number of the game. */
+export const ZOOM_NONE = 1;
+
+/** The view of a run's first tick: the window at 1.00x round the origin, its top HUD strip in `base` (absent is 0). */
+export function viewAtStart(view: ViewSize): State['view'] {
+  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: { w: view.w, h: view.h, hudTop: view.hudTop ?? 0 } };
+}
+
+/**
+ * The loop's write of a window (the start, the input `view`): the base, and w and h as the base's times the
+ * zoom that stands, so that nothing is stale before the rider's step writes them.
+ */
+export function setViewBase(state: State, w: number, h: number, hudTop: number): void {
+  state.view.base = { w, h, hudTop };
+  state.view.w = w * state.view.zoom;
+  state.view.h = h * state.view.zoom;
 }
 
 /**
@@ -34,7 +52,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     clock: { tick: 0, wave: 0, held: 'none', minute: 0, sinceCheckpoint: 0 },
     due: { bossWarning: null, elites: [], quarters: [], minuteChanged: false },
     run: { phase: 'live', overlay: null, pause: null, frozen: false, gateTick: 0, settleUntil: 0, end: null },
-    view: { x: 0, y: 0, w: start.view.w, h: start.view.h },
+    view: viewAtStart(start.view),
     rider: {
       pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 }, facing: 1, steer: { x: 0, y: 0 },
       hp: health, maxHp: health, safetyUntil: 0, contactUntil: 0,

@@ -32,6 +32,7 @@ export function bedSuite(suite: BedSuite): void {
   beforeAll(() => {
     run = bedRun(suite.name, suite.seed, suite.rider(), { keepSaves: suite.more === true, start: suite.start });
     const lines = [`BED modules in: ${real.join(', ') || 'none (every module is a stub)'}`, ...factLines(run.name, real, run.facts)];
+    lines.push(`  the end's hash: ${run.hash}; checkpoints ${run.file.checkpoints.length}, the last one's hash ${run.file.checkpoints.at(-1)?.hash ?? 'none'}`);
     lines.push(`  faults: ${run.faultCount}${run.minusZero === null ? '' : `; a minus zero stood at ${run.minusZero}`}`);
     console.log(lines.join('\n'));
   }, LONG);
