@@ -1,70 +1,167 @@
 {
  "made_by": "tests/world/floors/outline_measure.py",
  "line": 3.0,
- "bodies": "all the scene drew on the ground with the pack standing: painted bodies, stand-ins, things and solids",
+ "found": "all the scene drew on the ground with the pack standing: painted bodies, stand-ins, things and solids",
+ "regular_bodies": "the found things under 0.75 L on both sides: by the plate, the painted Boar Raiders",
  "windows": {
   "phoneUpright": {
-   "bodies_measured": 11,
-   "worst_p10": 1.5,
-   "the_largest_body_p10 (the rider, by its size)": 1.866,
-   "the_largest_body_p10_on_the_standin_ground": 2.302,
-   "worst_p10_of_the_others": 1.5,
-   "others_under_the_line": 10,
-   "median_p10": 1.78,
-   "under_the_line": 11,
-   "worst_at": [
-    682,
-    2065,
-    39,
-    50
+   "found": 11,
+   "regular_bodies": 8,
+   "regular_worst_p10": 2.843,
+   "regular_median_p10": 2.986,
+   "regular_best_p10": 3.175,
+   "regular_under_the_line": 5,
+   "regular_worst_p10_on_the_standin_ground": 3.376,
+   "regular_median_of_the_contour_medians": 4.364,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     327,
+     131,
+     219,
+     130,
+     1.99,
+     2.523
+    ],
+    [
+     303,
+     1131,
+     364,
+     159,
+     1.976,
+     2.299
+    ],
+    [
+     531,
+     2105,
+     115,
+     420,
+     2.933,
+     3.516
+    ]
    ]
   },
   "wide": {
-   "bodies_measured": 11,
-   "worst_p10": 1.757,
-   "the_largest_body_p10 (the rider, by its size)": 2.102,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 1.757,
-   "others_under_the_line": 10,
-   "median_p10": 1.916,
-   "under_the_line": 11,
-   "worst_at": [
-    382,
-    727,
-    33,
-    40
+   "found": 11,
+   "regular_bodies": 7,
+   "regular_worst_p10": 2.54,
+   "regular_median_p10": 2.839,
+   "regular_best_p10": 3.062,
+   "regular_under_the_line": 6,
+   "regular_worst_p10_on_the_standin_ground": 2.914,
+   "regular_median_of_the_contour_medians": 4.054,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     901,
+     520,
+     133,
+     124,
+     2.251,
+     2.029
+    ],
+    [
+     0,
+     534,
+     39,
+     91,
+     1.899,
+     2.586
+    ],
+    [
+     1329,
+     644,
+     108,
+     84,
+     1.807,
+     2.181
+    ],
+    [
+     976,
+     977,
+     151,
+     103,
+     2.84,
+     3.174
+    ]
    ]
   },
   "ipad": {
-   "bodies_measured": 8,
-   "worst_p10": 1.465,
-   "the_largest_body_p10 (the rider, by its size)": 2.256,
-   "the_largest_body_p10_on_the_standin_ground": 2.029,
-   "worst_p10_of_the_others": 1.465,
-   "others_under_the_line": 7,
-   "median_p10": 1.562,
-   "under_the_line": 8,
-   "worst_at": [
-    738,
-    495,
-    42,
-    50
+   "found": 8,
+   "regular_bodies": 5,
+   "regular_worst_p10": 2.721,
+   "regular_median_p10": 2.913,
+   "regular_best_p10": 3.151,
+   "regular_under_the_line": 4,
+   "regular_worst_p10_on_the_standin_ground": 3.486,
+   "regular_median_of_the_contour_medians": 4.276,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     421,
+     685,
+     141,
+     128,
+     1.919,
+     2.627
+    ],
+    [
+     946,
+     706,
+     164,
+     153,
+     2.539,
+     2.029
+    ],
+    [
+     1889,
+     852,
+     150,
+     158,
+     2.411,
+     3.043
+    ]
    ]
   },
   "phoneSideways": {
-   "bodies_measured": 12,
-   "worst_p10": 1.582,
-   "the_largest_body_p10 (the rider, by its size)": 2.489,
-   "the_largest_body_p10_on_the_standin_ground": 3.179,
-   "worst_p10_of_the_others": 1.582,
-   "others_under_the_line": 11,
-   "median_p10": 1.806,
-   "under_the_line": 12,
-   "worst_at": [
-    514,
-    983,
-    41,
-    50
+   "found": 12,
+   "regular_bodies": 8,
+   "regular_worst_p10": 2.797,
+   "regular_median_p10": 3.021,
+   "regular_best_p10": 3.176,
+   "regular_under_the_line": 2,
+   "regular_worst_p10_on_the_standin_ground": 3.153,
+   "regular_median_of_the_contour_medians": 4.45,
+   "the_rest (x, y, w, h, p10, p10 on the stand-in ground)": [
+    [
+     2250,
+     380,
+     283,
+     99,
+     2.528,
+     3.178
+    ],
+    [
+     0,
+     389,
+     82,
+     107,
+     2.137,
+     3.072
+    ],
+    [
+     1081,
+     472,
+     131,
+     102,
+     1.908,
+     2.347
+    ],
+    [
+     1194,
+     559,
+     161,
+     149,
+     2.251,
+     2.029
+    ]
    ]
   }
  },

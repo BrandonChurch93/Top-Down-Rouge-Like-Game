@@ -82,7 +82,7 @@ def _noise(rs, h, w, sigma):
     return (n - n.mean()) / n.std()
 
 def wear_alpha(k, w, h, bend, waves, px_per_l, look):
-    """The alpha of worn path number k, w by h pixels: 0 to 1."""
+    """The alpha of worn path number k, w by h pixels: 0 to `most` (under 1 the grass shows through the wear)."""
     rs = np.random.RandomState(SEED + k)
     x = np.arange(w, dtype=np.float32)[None, :]; y = np.arange(h, dtype=np.float32)[:, None]
     u = (x - w / 2) / (w / 2)
@@ -94,7 +94,7 @@ def wear_alpha(k, w, h, bend, waves, px_per_l, look):
     t = np.clip((g + look.get('lift', 0.0)) / look['soft'], 0, 1)
     a = t * t * (3 - 2 * t)
     rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / (look['rim_l'] * px_per_l)
-    return a * np.clip(rim, 0, 1)
+    return a * np.clip(rim, 0, 1) * look.get('most', 1.0)
 
 def wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, look):
     """Worn path number k as RGBA uint8: the box of the worn ground `tex` at the shares `at` of the free room, with its alpha."""

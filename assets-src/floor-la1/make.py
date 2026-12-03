@@ -63,8 +63,13 @@ WEAR = [('wear_a', 10.0, 3.4, 0.25, 1.0, (0.0, 0.0)), ('wear_b', 7.0, 3.0, 0.30,
         ('wear_d', 4.0, 3.0, 0.15, 0.5, (1.0, 1.0)), ('wear_e', 2.6, 2.0, 0.10, 0.5, (0.6, 0.68))]
 # PICK, by eye on the paths laid on the base at the wide window beside LA1: how the alpha breaks. `noises`:
 # how strong and how large (in L) each noise is that bends the path's side; `soft`: the share of the half
-# width over which the wear comes in; `rim_l`: the clear rim of the file, so that no straight edge shows.
-WEAR_LOOK = {'noises': [(0.45, 0.30), (0.22, 0.09), (0.22, 0.03)], 'soft': 1.3, 'lift': 0.3, 'rim_l': 0.12}
+# width over which the wear comes in; `rim_l`: the clear rim of the file, so that no straight edge shows;
+# `lift`: how much fuller the path is than its plain shape; `most`: the wear's highest alpha. Pass 4 (the
+# lead's order of 5:07 AM MT; MEASURED on LA1 scaled to the wide window, pixels with r-g>22 and g-b>35: a
+# third of LA1's ground is worn by the pixel, but only 0.10 of it lies where more than 0.7 of the pixels
+# around (a blur of 6 px) are worn: LA1's wear is thin, grass shows through it): the wear is laid thin,
+# under full alpha, with a finer break, in place of pass 3's solid earth.
+WEAR_LOOK = {'noises': [(0.45, 0.30), (0.25, 0.09), (0.35, 0.03), (0.25, 0.012)], 'soft': 1.0, 'lift': 0.25, 'rim_l': 0.12, 'most': 0.72}
 
 def sharpest():
     """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)

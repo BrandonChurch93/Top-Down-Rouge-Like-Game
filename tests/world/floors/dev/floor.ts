@@ -6,6 +6,7 @@
 import '../../../../src/scenes/level/dev/dev';
 import type { WorldPainter } from '../../../../src/contracts/world';
 import { ANY, SHARED, enter, entered, leave, register, unregister } from '../../../../src/world/index';
+import { installBodies } from '../../../../src/world/bodies/index';
 import { LANDS, paintFloors, paintGround } from '../../../../src/world/floors/index';
 import { PACK, PART } from '../../../../src/world/floors/layout';
 
@@ -21,10 +22,13 @@ const floorDev = {
   /**
    * The floor on: its pack loaded from `base` (a folder that `npm run art -- --out` wrote), and before it the
    * pack every land shares, as the game's `install` loads it (it holds the soft shadow frame the things and
-   * the solids stand on). True once the floor's pack stands.
+   * the solids stand on). The bodies' painters are named as `install` names them (read, never changed here):
+   * without them the pack lays a painted body's bare key, with no outline pair and no contact shadow, and the
+   * outline measure would read a body the game never shows. True once the floor's pack stands.
    */
   async on(base: string): Promise<boolean> {
     paintFloors();
+    installBodies();
     await enter(SHARED, base);
     return enter(PACK, base);
   },
