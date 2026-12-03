@@ -30,6 +30,9 @@ try {
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
+    // What the page loads: every answer of the server, its status and its bytes (the server here sends plain bytes, not packed).
+    const loads = [];
+    page.on('response', (res) => { loads.push(res.body().then((b) => ({ url: res.url().replace(site.url, ''), status: res.status(), bytes: b.length }), () => ({ url: res.url().replace(site.url, ''), status: res.status(), bytes: 0 }))); });
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     const opened = await page.evaluate(async () => {
       try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
@@ -37,6 +40,10 @@ try {
     });
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
+    const loaded = await Promise.all(loads.splice(0));
+    const missing = loaded.filter((l) => l.status >= 400);
+    say(missing.length === 0, `${name}: the Title loads ${loaded.length} files, ${loaded.reduce((sum, l) => sum + l.bytes, 0)} bytes, none refused${missing.length ? ': ' + missing.map((l) => `${l.status} ${l.url}`).join(', ') : ''}`);
+    if (stills) console.log(`page-check: NOTE  ${name}: the Title's files: ${loaded.map((l) => `${l.url.split('/').pop()} ${l.bytes}`).join(', ').slice(0, 900)}`);
     if (opened.fault) { await context.close(); continue; }
 
     // Every screen moment that has a layout, at this window, with the fixed state of its moment.

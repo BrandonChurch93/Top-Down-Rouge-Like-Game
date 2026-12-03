@@ -9,6 +9,20 @@ import type { AppGame } from './game';
 import { parseAddress, parseGameAsk } from './mode';
 import type { Address, GameAsk } from './mode';
 
+/**
+ * STAND-IN (app.page-icon): the page names no icon, so a browser asks the server for one of its own accord
+ * and is refused (the 404 of the console). Until index.html names the game's icon, the page names an empty
+ * one: nothing is asked for, and nothing outside the page is named.
+ */
+function noIconAsked(): void {
+  if (document.querySelector('link[rel~="icon"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'icon';
+  link.href = 'data:,';
+  document.head.appendChild(link);
+}
+noIconAsked();
+
 function fault(error: unknown): void {
   const text = error instanceof Error ? error.message : String(error);
   const box = document.createElement('pre');
