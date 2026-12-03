@@ -1,0 +1,9 @@
+Paint a hand-painted ground texture for a top-down fantasy game, seen from straight above, flat to the screen, with no perspective at all.
+
+Image 1 is the approved land painting and it is the authority for colour and brushwork: paint this texture with the grass of image 1's open meadow, in image 1's own colours and painted finish. That means a deep olive and moss green as the main colour, with darker green shaded tufts, warmer yellow-green tips only here and there, and a little brown worn earth showing through the grass in a few soft places. The grass is painted as small soft tufts and short strokes, as in image 1, not as photographic noise or grain. Take only the colours and the brushwork of the grass and earth from image 1: not its tilt, its raised camera, its ruins, walls, tower, bridge, stream, paving, stones or flowers.
+
+Image 2 shows the layout and the scale wanted: the view from directly overhead, the fine scale of the grass (keep the tufts as small as in image 2), and an even, calm spread with no large shapes. Image 2 is too bright, too yellow and too even: make the result darker, less saturated and more varied in green than image 2, with broad, soft, low-contrast drifts of darker and lighter green, as the meadow of image 1 has.
+
+Square picture, filled edge to edge with grass. Keep the outer margin plain mid-green grass with no earth and no strong tufts, so the picture can be mirrored and repeated. The brown earth areas are few, small, soft-edged and faint, and sit away from the edges.
+
+The result is calm, quiet ground and nothing else: grass and a little faint worn earth. Even, shadowless, neutral light with no sun direction. No paving, no stones, no pebbles, no flowers, no seeds, no large shapes, no strong darks, no bright highlights, no cast shadows, no glow, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.

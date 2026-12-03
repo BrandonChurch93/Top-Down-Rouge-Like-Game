@@ -12,6 +12,7 @@ import type { GraphicsContext, Texture } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
+import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
@@ -86,10 +87,11 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string } = {
+  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
     pointL: 0,
+    pixelL: 0,
     now: 0,
   };
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
@@ -142,6 +144,11 @@ export class LevelView implements LevelScene {
     return this.sink.pointL;
   }
 
+  /** One device pixel in L at the last picture (0 before the first). */
+  pixelL(): number {
+    return this.sink.pixelL;
+  }
+
   /** The two sizes of a number in the field as the app handed them, in points of the screen; null where it handed none. */
   fieldNumbersPt(): { big: number; plain: number } | null {
     return this.sink.numbersPt ? { ...this.sink.numbersPt } : null;
@@ -157,8 +164,29 @@ export class LevelView implements LevelScene {
     else this.sink.quality = word;
   }
 
+  /**
+   * The player's `blood_effects` (true: on) and `vfx_brightness_pct` (in hundredths, as the setting is
+   * written), for the painters of src/world/ (`sink.blood`, `sink.brightnessPct`); null takes one back. Handed
+   * by the one who shows the scene, as the quality's word is. Not in the contract of the scene yet.
+   */
+  setBlood(on: boolean | null): void {
+    if (on === null) delete this.sink.blood;
+    else this.sink.blood = on;
+  }
+
+  setBrightness(pct: number | null): void {
+    if (pct === null) delete this.sink.brightnessPct;
+    else if (!(pct >= 0)) throw new Error(`The brightness of the effects is 0 or more hundredths, got ${pct}`);
+    else this.sink.brightnessPct = pct;
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     this.model.tick(state, events);
+  }
+
+  /** The signals for the sound since the last taking (prop-sounds.ts; src/contracts/level-scene.ts, takeSignals). */
+  takeSignals(): PropSignal[] {
+    return this.model.takeSignals();
   }
 
   draw(state: State, alpha: number): void {
@@ -225,6 +253,8 @@ export class LevelView implements LevelScene {
     box.scale.set(k);
     // One point of the screen in L at this picture: the floors of a mark's line and of a digit hold in it.
     this.sink.pointL = this.pxPerPt / k;
+    // One device pixel in L: the canvas is in device pixels (src/core/renderer.ts, resolution 1).
+    this.sink.pixelL = 1 / k;
     // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
     const shake = this.model.shake;
     if (shake.amplitudeL === 0) {

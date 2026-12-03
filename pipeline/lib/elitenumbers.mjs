@@ -5,7 +5,11 @@
 //   Field.name     the named measure of that field (src/data/enemy-card-measures.json)
 //   Field#unit<i>  by place: the measure number i (from nought) of that unit among the field's measures
 //   Field~words    by the plan's own words: the first number after `words` in the field's text
-// A read may open with "Other heading|" to take another card's field (a value the plan states once).
+//   Field/pattern/ by the plan's own words as a pattern with one group: what the group holds, figures or a
+//                  count in a word (the behaviours owner's reads; pipeline/behaviour-numbers.where.tsv)
+// A read may open with "Other heading|" to take another card's field (a value the plan states once), and
+// "Other heading|=key" takes the number another card of the same where file holds under that key.
+// The same reader lays the behaviours' cards (views.behaviourAttacks) from their own where file.
 // Every key must read one number, or the build stops and names the card, the key and the read; no number is
 // typed and none is fallen back to. The provenance names the plan file, the line of the field and the read.
 //
@@ -17,9 +21,12 @@
 import { parseTsv, cmp } from './util.mjs';
 
 export class EliteNumberError extends Error {}
+export { EliteNumberError as CardNumberError };
 
 const HEADER = ['card', 'key', 'read'];
 const NUMBER = /-?\d+(?:\.\d+)?/;
+// A count the plan writes as a word, at the place of its count (none of them a value of the game).
+const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
 /**
  * @param {{cards: any[]}} enemyCards the enemy cards (heading, file, fields{raw, measures})
@@ -41,7 +48,8 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
     return i;
   };
   const cards = {}, provenance = {}, order = [], names = new Set();
-  let byName = 0, byPlace = 0, byWords = 0;
+  let byName = 0, byPlace = 0, byWords = 0, byPattern = 0, byCard = 0;
+  const later = [];
   for (const r of tsv.rows) {
     const [heading, key, read] = r.cells, rowAt = `${where.path} line ${r.line}`;
     if (!heading || !key || !read) throw new EliteNumberError(`${rowAt}: three columns are needed`);
@@ -51,8 +59,16 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
     const bar = read.indexOf('|');
     const from = bar < 0 ? heading : read.slice(0, bar), rest = bar < 0 ? read : read.slice(bar + 1);
     const i = cardAt(from, rowAt), card = enemyCards.cards[i];
-    const mark = rest.search(/[.#~]/);
-    if (mark <= 0) throw new EliteNumberError(`${rowAt}: the read "${read}" is of no kind (Field.name, Field#unit<i> or Field~words)`);
+    if (rest.startsWith('=')) {
+      // another card's number under a key: read when every other row is read (the other card may stand lower)
+      if (bar < 0 || rest.length < 2) throw new EliteNumberError(`${rowAt}: the read "${read}" names no other card and key ("Other heading|=key")`);
+      cards[heading].numbers[key] = undefined;
+      later.push({ heading, key, from, name: rest.slice(1), read, rowAt, line: r.line });
+      names.add(key);
+      continue;
+    }
+    const mark = rest.search(/[.#~/]/);
+    if (mark <= 0) throw new EliteNumberError(`${rowAt}: the read "${read}" is of no kind (Field.name, Field#unit<i>, Field~words, Field/pattern/ or Other heading|=key)`);
     const fieldName = rest.slice(0, mark), tail = rest.slice(mark + 1), field = card.fields[fieldName];
     if (!field) throw new EliteNumberError(`${rowAt}: the card "${from}" has no field ${fieldName}`);
     const line = enemyProv.cards[i].fields[fieldName];
@@ -61,6 +77,18 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
       const p = field.raw.indexOf(tail), found = p < 0 ? null : NUMBER.exec(field.raw.slice(p + tail.length));
       if (!found) throw new EliteNumberError(`${rowAt}: the ${fieldName} of "${from}" holds no number after the words "${tail}" any more (the key ${key} of ${heading})`);
       value = Number(found[0]); how = `the first number after the plan's words "${tail}"`; byWords++;
+    } else if (rest[mark] === '/') {
+      if (!tail.endsWith('/') || tail.length < 2) throw new EliteNumberError(`${rowAt}: the read "${read}" is no read by a pattern (Field/pattern/)`);
+      const source = tail.slice(0, -1);
+      let re;
+      try { re = new RegExp(source); } catch (e) { throw new EliteNumberError(`${rowAt}: the pattern of the read "${read}" does not compile: ${e.message}`); }
+      if (/\d/.test(source.replace(/\\d/g, '').replace(/\[\\d\.\]/g, ''))) throw new EliteNumberError(`${rowAt}: the pattern of the read "${read}" holds a figure; a number of the plan is never typed here`);
+      const found = re.exec(field.raw)?.[1];
+      if (found === undefined) throw new EliteNumberError(`${rowAt}: the ${fieldName} of "${from}" no longer holds the words of the pattern /${source}/ (the key ${key} of ${heading})`);
+      const count = COUNT_WORDS.indexOf(found.toLowerCase());
+      value = count >= 0 ? count : /^\d+(?:\.\d+)?$/.test(found) ? Number(found) : NaN;
+      if (!Number.isFinite(value)) throw new EliteNumberError(`${rowAt}: the words of the pattern /${source}/ in the ${fieldName} of "${from}" hold no number: "${found}" (the key ${key} of ${heading})`);
+      how = `the plan's words at the group of the pattern /${source}/${count >= 0 ? ` (the count word "${found}")` : ''}`; byPattern++;
     } else if (rest[mark] === '#') {
       const m = /^([A-Za-z]+)(\d+)$/.exec(tail);
       if (!m) throw new EliteNumberError(`${rowAt}: the read "${read}" is no read by place`);
@@ -77,5 +105,26 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
     provenance[heading].names[key] = { field: fieldName, file, line, how, read, ...(from === heading ? {} : { card: from }), where: { file: where.path, line: r.line } };
     names.add(key);
   }
-  return { cards, order, names: [...names].sort(cmp), provenance, counts: { cards: order.length, numbers: byName + byPlace + byWords, byName, byPlace, byWords } };
+  // The numbers another card holds: read until none is left; one that names a card or a key of no row, or
+  // that turns in a ring, stops the build.
+  let left = later;
+  while (left.length) {
+    const next = [];
+    for (const l of left) {
+      if (!cards[l.from] || !Object.hasOwn(cards[l.from].numbers, l.name)) throw new EliteNumberError(`${l.rowAt}: the card "${l.from}" holds no key ${l.name} in ${where.path} (the key ${l.key} of ${l.heading})`);
+      const value = cards[l.from].numbers[l.name];
+      if (value === undefined) { next.push(l); continue; }
+      const of = provenance[l.from].names[l.name];
+      cards[l.heading].numbers[l.key] = value;
+      provenance[l.heading].names[l.key] = { field: of.field, file: of.file, line: of.line, how: `as ${l.name} of the card "${of.card ?? l.from}": ${of.how}`, read: l.read, card: of.card ?? l.from, where: { file: where.path, line: l.line } };
+      byCard++;
+    }
+    if (next.length === left.length) throw new EliteNumberError(`${next[0].rowAt}: the key ${next[0].key} of ${next[0].heading} is read from a key that is read from it in turn`);
+    left = next;
+  }
+  const kinds = byPattern + byCard > 0 ? { byPattern, byCard } : {};
+  return { cards, order, names: [...names].sort(cmp), provenance, counts: { cards: order.length, numbers: byName + byPlace + byWords + byPattern + byCard, byName, byPlace, byWords, ...kinds } };
 }
+
+/** The same reader under the name of what it reads: the numbers of the cards a where file names. */
+export { readEliteNumbers as readCardNumbers };

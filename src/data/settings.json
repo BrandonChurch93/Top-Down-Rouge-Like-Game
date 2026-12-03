@@ -284,6 +284,13 @@
     "raw": "2.0",
     "value": 2
   },
+  "bellcaptain.bank.inset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
   "bellcaptain.bank.tell_s": {
     "kind": "number",
     "parsed": true,
@@ -763,6 +770,13 @@
     "unitInValue": "MB",
     "value": 200
   },
+  "burrower_soil_travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.20 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
   "camera_catchup_rate": {
     "kind": "number",
     "parsed": true,
@@ -922,11 +936,31 @@
     "unitInValue": "s",
     "value": 2
   },
+  "chariot.glint_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "One",
+    "value": 1
+  },
   "chariot.lid_slam.coins": {
     "kind": "number",
     "parsed": true,
     "raw": "5",
     "value": 5
+  },
+  "chariot.rail_inner_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "chariot.rail_outer_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.5 L",
+    "unitInValue": "L",
+    "value": 6.5
   },
   "chariot.spill.coins": {
     "kind": "number",
@@ -1049,6 +1083,39 @@
     "parsed": true,
     "raw": "0.0016",
     "value": 0.0016
+  },
+  "contact_shadow_alpha_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "35",
+    "value": 35
+  },
+  "contact_shadow_feather_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.052 L",
+    "unitInValue": "L",
+    "value": 0.052
+  },
+  "contact_shadow_h_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.24 L",
+    "unitInValue": "L",
+    "value": 0.24
+  },
+  "contact_shadow_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#101112",
+    "value": "#101112"
+  },
+  "contact_shadow_w_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75 L",
+    "unitInValue": "L",
+    "value": 0.75
   },
   "control_push_cap_L": {
     "kind": "number",
@@ -1316,6 +1383,52 @@
     "raw": "2",
     "value": 2
   },
+  "edge_contour_alpha_pct": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "50",
+    "value": 50
+  },
+  "edge_dark_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0207 L",
+    "unitInValue": "L",
+    "value": 0.0207
+  },
+  "edge_dark_inside_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0104 L",
+    "unitInValue": "L",
+    "value": 0.0104
+  },
+  "edge_dark_outside_max_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0104 L",
+    "unitInValue": "L",
+    "value": 0.0104
+  },
+  "edge_dark_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#141516",
+    "value": "#141516"
+  },
+  "edge_ivory_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.0104 L",
+    "unitInValue": "L",
+    "value": 0.0104
+  },
+  "edge_ivory_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#E7E6E1",
+    "value": "#E7E6E1"
+  },
   "effect_in_mark_alpha": {
     "kind": "number",
     "parsed": true,
@@ -1399,11 +1512,45 @@
       1.3
     ]
   },
+  "ember_wyrm.shard_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L",
+    "unitInValue": "L",
+    "value": 4
+  },
+  "ember_wyrm.shard_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "ember_wyrm.shard_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.22 L",
+    "unitInValue": "L",
+    "value": 0.22
+  },
+  "ember_wyrm.slab_break_hits": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
   "ember_wyrm.slab_vent_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "2.0",
     "value": 2
+  },
+  "ember_wyrm.slab_vent_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L",
+    "unitInValue": "L",
+    "value": 4
   },
   "enemy_boss_body_radius_L": {
     "kind": "number",
@@ -1418,6 +1565,13 @@
     "raw": "0.80",
     "unit": "L",
     "value": 0.8
+  },
+  "enemy_contact_shadow_w_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.75 L",
+    "unitInValue": "L",
+    "value": 0.75
   },
   "enemy_elite_body_radius_L": {
     "kind": "number",
@@ -2160,6 +2314,13 @@
     "unit": "enum",
     "value": "on"
   },
+  "flier_orbit_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.00 L",
+    "unitInValue": "L",
+    "value": 3
+  },
   "flow_end_per_min": {
     "kind": "number",
     "parsed": true,
@@ -2557,12 +2718,26 @@
     "raw": "0.20",
     "value": 0.2
   },
+  "hart.bramble.clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.58 L",
+    "unitInValue": "L",
+    "value": 0.58
+  },
   "hart.bramble.life_s": {
     "kind": "number",
     "parsed": true,
     "raw": "6.0 s",
     "unitInValue": "s",
     "value": 6
+  },
+  "hart.bramble.reach_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.4 L",
+    "unitInValue": "L",
+    "value": 2.4
   },
   "hart.cutoff.open_s": {
     "kind": "number",
@@ -2588,6 +2763,12 @@
     "kind": "number",
     "parsed": true,
     "raw": "0",
+    "value": 0
+  },
+  "hart.unreachable_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "zero",
     "value": 0
   },
   "heavy": {
@@ -2618,6 +2799,13 @@
     "unitInValue": "s",
     "value": 5
   },
+  "hierarch.align_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
   "hierarch.broken_open_s": {
     "kind": "number",
     "parsed": true,
@@ -2632,12 +2820,26 @@
     "unitInValue": "L",
     "value": 1.5
   },
+  "hierarch.post_clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 L",
+    "unitInValue": "L",
+    "value": 2
+  },
   "hierarch.post_offset_L": {
     "kind": "number",
     "parsed": true,
     "raw": "0.75 L",
     "unitInValue": "L",
     "value": 0.75
+  },
+  "hierarch.reform_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6 s",
+    "unitInValue": "s",
+    "value": 0.6
   },
   "hierarch.square_L": {
     "kind": "number",
@@ -2660,6 +2862,19 @@
     "raw": "10",
     "value": 10
   },
+  "hold_shift_min_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1",
+    "value": 1
+  },
+  "hold_still_max_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.25 s",
+    "unitInValue": "s",
+    "value": 0.25
+  },
   "horn_field_cap": {
     "kind": "number",
     "parsed": true,
@@ -2678,6 +2893,13 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "horsethief.shadow_head_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
   },
   "horsethief.shadow_length_L": {
     "kind": "number",
@@ -3383,6 +3605,12 @@
     "raw": "3.0",
     "value": 3
   },
+  "marshal.isolate_min_guards": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "two",
+    "value": 2
+  },
   "marshal.isolate_open_s": {
     "kind": "number",
     "parsed": true,
@@ -3401,6 +3629,13 @@
     "parsed": true,
     "raw": "3.0",
     "value": 3
+  },
+  "marshal.rift_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 L",
+    "unitInValue": "L",
+    "value": 0.9
   },
   "marshal.rift_tell_s": {
     "kind": "number",
@@ -4775,6 +5010,12 @@
     "unitInValue": "s",
     "value": 30
   },
+  "runner.gates": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "two",
+    "value": 2
+  },
   "runner.gore.tell_s": {
     "kind": "number",
     "parsed": true,
@@ -5472,6 +5713,13 @@
     "raw": "6",
     "value": 6
   },
+  "summoner_retreat_inside_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.40 L",
+    "unitInValue": "L",
+    "value": 2.4
+  },
   "sunarcher.flank_range_L": {
     "kind": "number",
     "parsed": true,
@@ -5500,6 +5748,24 @@
     "raw": "5.0 s",
     "unitInValue": "s",
     "value": 5
+  },
+  "tell_key_every_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.35",
+    "value": 0.35
+  },
+  "tell_keys_min": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
+  "tell_last_key_share": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.8",
+    "value": 0.8
   },
   "test_upgrade_set": {
     "kind": "text",
@@ -5570,11 +5836,24 @@
     "unitInValue": "s",
     "value": 1.8
   },
+  "tithe_rider.greed_coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "three",
+    "value": 3
+  },
   "tithe_rider.greed_stagger_s": {
     "kind": "number",
     "parsed": true,
     "raw": "1.5",
     "value": 1.5
+  },
+  "tithe_rider.greed_window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
   },
   "tithe_rider.r1_patch_life_s": {
     "kind": "number",
@@ -8768,6 +9047,33 @@
     "parsed": true,
     "raw": "0.35",
     "value": 0.35
+  },
+  "warlord.banner_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "warlord.guard_keep_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "warlord.guards_per_kind": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "two",
+    "value": 2
+  },
+  "warlord.keep_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "5 L",
+    "unitInValue": "L",
+    "value": 5
   },
   "warlord.muster.gap_offset_L": {
     "kind": "number",

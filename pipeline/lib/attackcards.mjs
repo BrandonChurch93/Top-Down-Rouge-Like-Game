@@ -36,6 +36,9 @@
 // PICK (game-plan/ENEMIES-behaviours.md l.80 on, the field Strike): a Strike that names two damage classes gives
 // `strikeClasses` (both, in the plan's order) and no `strikeClass`; a Strike that opens with the plan's words of
 // no damage gives `noDamage` and no class.
+// PICK (game-plan/ENEMIES-elites.md l.286, the Strike of Sunburst Split-Orb; asked by the elites' owner, Dec 3,
+// 2026): a Strike whose first sentence names one class and whose field writes a later hit as "<Class> once"
+// with another class keeps its `strikeClass` and gains `strikeClasses` (all of them, in the plan's order).
 import { parseTsv, cmp } from './util.mjs';
 
 export class AttackCardError extends Error {}
@@ -186,6 +189,12 @@ function commonOfEnemy(card, p, classWords) {
     if (all.length === 1) put('strikeClass', all[0], 'Strike', 'the one damage class the field names, after its first sentence');
     else if (all.length > 1) several(all, 'the field');
     else out.strikeClass = null;
+  }
+  // A strike of one class whose field goes on to a second hit of another class, each written "<Class> once":
+  // the class stands as it was and `strikeClasses` holds them all, in the plan's order.
+  if (typeof out.strikeClass === 'string') {
+    const once = [...new Set([...strike.matchAll(new RegExp(`\\b(${classWords.join('|')}) once\\b`, 'g'))].map((m) => m[1]))];
+    if (once.length > 1 && once[0] === out.strikeClass) put('strikeClasses', once, 'Strike', 'the classes the field writes as "<Class> once", in its order; the first is the class of the strike');
   }
   return { common: out, from, unclear };
 }
