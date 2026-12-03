@@ -2,6 +2,84 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A (J3), LA5 2, with CARDS O195 and the chests' clear call gone. Dec 3, 2026, 7:58 AM MT
+Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 4f5caaaf: holds main
+7fcf9876 (T29: DV18, B C3, CONTRACT 3 owners' rows), merged as d8db6f24, never rebased. Main's 717d0290
+(addendum 010, kit/ only, 7:41 AM MT) is not merged: it changes no file a test reads (STATED, from
+`git diff --stat 7fcf9876 origin/main`: kit/addenda/010-a-giant-against-its-body.md and kit/addenda/README.md).
+
+MEASURED on 4f5caaaf (one whole run, 7:43 to 7:58 AM MT):
+- npm test exit 0: 521 files, 521 passed, 0 failed; 7,972 tests passed, 0 failed, 46 skipped, 16 todo.
+- npm run build exit 0 (2,536 files, 67,975,087 bytes); npm run mathcheck exit 0.
+- My twelve signature files: 268 tests, 267 passed, 1 todo (the Clapper's size, warlord-la3).
+
+### CARDS O195: loanAt (commit ef955ec2)
+- What: `loanAt(level: LevelId, poolUnlocks: readonly DataId[]): DataId | null` and `REVEAL_SCHEDULE`
+  (`{ level, weapon }[]`), in src/sim/cards/pool.ts, exported from src/sim/cards/index.ts.
+- What it reads: the weapons table of GAME-PLAN-systems.md (section 4), column "Starter or found", the cell
+  `Found, LA<n> level <m>`: the reveal schedule's owner by exact-rules E1 (GAME-PLAN-exact-rules.md l.67).
+  No level and no weapon is typed. A row that is no starter, not open from run 1 and found in no level
+  throws at load; so do two weapons found in one level.
+- What it answers: the found weapon of that level while it is not in `poolUnlocks` (E5 l.75: "Before
+  purchase, every later Ride on this reveal level lends it again"); null on every other level (E1: "no
+  other level lends it") and once it is bought.
+- Who calls it: the app agent's startRun, once at Ride, to write `RunStart.loan` (OWED O195, ruled by the
+  lead 6:34 AM MT; G's read of it is O341). The cards still read the loan from the start only (hand.ts).
+- Tests: tests/sim/cards/loan.test.ts, 9 tests. Expected values come from the Store's "Opened by" cell
+  (`Reveal in LA4 level 3`) of `weapons[id].store`, the worked example J15 (l.221), the data's levels and
+  `firstRideStart()`: a second source than the one the code reads.
+- MEASURED: `npx vitest run tests/sim/cards`: 10 files, 333 passed, 3 todo. Hand mutants 5 of 5 caught.
+- Not the cards': E3's reveal flag (the save's) and the writing of RunStart.loan (the app's).
+
+### The chests' clear call goes (CONTRACT 3 row for E; commit 4f5caaaf)
+- src/sim/chests/index.ts: `cards.gainXp(state, ctx, 0, 'clear')` and its constant are gone; `payUnopened`
+  takes the state only. Why now: B C3 a153a52c is on main, and the field's beginClear calls `cards.atClear`
+  (src/sim/field/index.ts l.725): the chests' call was the stand-in for it and would be a second caller.
+- tests/sim/cards/real.test.ts l.112: the title now says who calls it; the test drives it through the field.
+- MEASURED: `npx vitest run tests/sim/chests tests/sim/cards tests/sim/field`: 31 files, 611 passed, 3 todo.
+  The mutant "atClear does nothing" is caught by 2 tests (real.test.ts through the field, xp.test.ts).
+
+### Land 5 by DV18's names (commit 4f5caaaf)
+No signature of land 5 takes a hand-in now; each number is read by its name from src/data.
+- src/sim/boss/skylord-la5.ts, `interruptibleFrostBreath()`: `matriarch.breath_cone_deg`,
+  `matriarch.breath_len_L`, `matriarch.breath_s`. Tests 19 (1 todo) to 17 (0 todo): gone are "with any
+  hand-in missing it is off whole" and the names todo.
+- src/sim/boss/warlord-la5.ts, `platformCrew()`: `mammoth.crew_bolt_tell_s`, `mammoth.crew_bolt_len_L`,
+  `mammoth.crew_bolt_wide_L`, `mammoth.crew_arc_deg`. Tests 23 (1 todo) to 20 (0 todo): gone are the two
+  "hand-in missing" tests and the todo. Changed: the bare loop is the Warlord built with no signature; the
+  arc test counts the riders both rails had to turn to the arc's edge for (the old count held only for the
+  stand-in arc).
+- src/sim/boss/runner-la5.ts, `cutLoose()`: `sled.cut_loose_tell_s`, `sled.cut_loose_arrival_grace_s`.
+  Tests 23 (1 todo) to 20 (0 todo): gone are the two "nothing handed in" tests and the todo.
+- src/sim/boss/skylord-la4.ts: header only, "WAITS: nothing" (S2's drum is the role's and J2 builds it).
+- MEASURED: the three la5 test files 57 passed, 0 todo. Mutation, script: 33 mutants, 32 caught; the one
+  that lives swaps `mammoth.crew_window_s` for `mammoth.platform_stagger_s`, which hold the same value
+  (1.5 each in settings.json), and the same line swapped by hand for a name of another value is caught.
+  Hand mutants: skylord-la5 8 of 8, warlord-la5 9 of 9 and 1 of 1, runner-la5 5 of 5.
+- MEASURED before the commit: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/boss tests/sim/cards
+  tests/sim/chests tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 132 files, 2,354
+  passed, 10 skipped, 16 todo, 0 failed (7:41 AM MT).
+
+### PICKS
+None new in this rev. Standing, each a PICK comment with its card's line: skylord-la5.ts (aim of the cone,
+its recovery, the count of Wyverns, no ring shown, the place of a hit, the flank's angle); warlord-la5.ts
+(the riders' places, the bolt's aim, the throw's time, the place of a hit, the flank's angle);
+runner-la5.ts (the release ring's size, the helpers, where they land, a sled already riding for the gate,
+where the loop is taken up); skylord-la4.ts and warlord-la4.ts as mailed in LA4 2.
+
+### NOT DONE
+- The Clapper's size as a target (LA3 l.140 to l.142): warlord-la3 keeps it handed in, one todo (OWED O336,
+  with the lead for the manager).
+- Nothing else of mine waits. OWED O334 (four todos that waited on names): none is left; skylord-la4's went
+  in LA4 2 0610edb4, the three of land 5 in this rev. OWED O335 ("nor into a pillar"): built in LA4 2 from
+  solidsOf, a PICK that stands. MEASURED: `rg -n "it\.todo"` over my twelve test files finds the Clapper's alone.
+- What waits for a seam is named under WAITS in each file's header.
+
+### Noted for the next rev (J2's mail, 7:53 AM MT)
+Contract 3B (after T30) turns Hazard.shape into AnyShape: src/sim/boss/runner-la2.ts l.121 hands it to
+`reachOf` (l.80), which takes a Shape. The cure rides with my next rev, after 3B is on main. STATED by J2
+(its tsc on agent/boss-2 bda85a14 with types.ts widened); not run by me.
+
 ## SIGNS A (J3), LA4 2: land 4's eight numbers by DV17's names, no hand-ins; the downdraft and the pillar. Dec 3, 2026, 6:34 AM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 7ae209af: holds main
 b636686e (T28: DV17 d30a6ea3, CONTRACT 3A and 3A2, BOSSES P3, SIGNS A LA3 1 71f9f1f8), merged as 77985e29,
