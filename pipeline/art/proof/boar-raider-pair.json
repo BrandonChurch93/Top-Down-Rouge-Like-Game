@@ -1,0 +1,58 @@
+{
+  "made": "node src/world/sheets/dev/painted.mjs --what \"Boar Raider\"",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 1800,
+  "clockS": 30,
+  "end": "reached",
+  "packs": {
+    "common": true,
+    "la1": true
+  },
+  "base": "/assets/",
+  "named": 1,
+  "before": {
+    "parts": 294,
+    "pool": 294,
+    "dynamicShapes": 1,
+    "pictures": 0,
+    "standIns": 25,
+    "looks": {
+      "enemy_la1_boar_raider": {
+        "count": 27,
+        "painted": false
+      }
+    }
+  },
+  "after": {
+    "parts": 169,
+    "pool": 294,
+    "dynamicShapes": 1,
+    "pictures": 75,
+    "standIns": 25,
+    "looks": {
+      "enemy_la1_boar_raider": {
+        "count": 27,
+        "painted": true
+      }
+    }
+  },
+  "files": {
+    "stand-in": {
+      "file": "pipeline/art/proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
+      "bytes": 99516,
+      "sha256": "a9646edca82029bd34c3417fdd6ec8e47cb8a360892dd53dfee0ea0770ed99e5"
+    },
+    "painted": {
+      "file": "pipeline/art/proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
+      "bytes": 186741,
+      "sha256": "ad90fa14efea8d345a85f5052badd5c78c78f6f56f2880ea54a26fae3ca9cbba"
+    }
+  },
+  "outside": 0,
+  "errors": []
+}

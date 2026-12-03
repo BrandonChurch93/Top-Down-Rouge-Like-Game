@@ -89,3 +89,11 @@ obsidian_lance_charge_recovery_push_share_front, obsidian_lance_charge_recovery_
 cardinal_bastion_march_recovery_push_share_front, cardinal_bastion_march_recovery_push_share_rear	ENEMIES-elites.md	<n>x guarded push front / <n>x elite recovery push rear per	
 heavy_shieldbearer_GuardArc_deg	ENEMIES-behaviours.md	`GuardArc` <n> degrees full centred on its facing	
 heavy_shieldbearer_tougher_tier_GuardArc_deg	ENEMIES-behaviours.md	Tougher tier stays Heavy and uses a <n>-degree `GuardArc`	
+w_pyre_ring_from_L	BALANCE-weapons.md	| pyre |<cells>The ring grows from <n> L to its last radius	
+w_pyre_second_ring_after_s	BALANCE-weapons.md	| pyre |<cells>Evolved: the second ring starts <n> s after the first	
+w_snares_armed_after_s	BALANCE-weapons.md	| snares |<cells>armed <n> s after landing	
+w_snares_line_first_L, w_snares_line_gap_L	BALANCE-weapons.md	| snares |<cells>first snare <n> L behind, then every <n> L	
+w_snares_ring_L_evolved	BALANCE-weapons.md	| snares |<cells>Evolved: four snares at <n> L round the knight	
+w_snares_ring_deg_evolved	BALANCE-weapons.md	| snares |<cells>round the knight at <list> and <n> deg from the facing	
+w_snares_pull_s_evolved	BALANCE-weapons.md	| `w_snares_pull_L_evolved` |<cells>pull distance over <n> s toward the jaw	
+w_mire_place_gap_radii	BALANCE-weapons.md	| `w_mire_place_rule` | next densest spot at least <n> x radius from the others	

@@ -1,0 +1,174 @@
+// The clips of the painted Boar Raider against the plan: the card's times in src/data against the ticks of
+// the clip's keys (ENEMIES-animation.md, section 4), the hold rule (section 5), and that a pose is arithmetic
+// on the tick and nothing else.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { visibleArea } from '../../../src/core/window';
+import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
+import { ticksOf } from '../../../src/sim/contract/ticks';
+import { attackAt, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../src/world/bodies/clip';
+import type { Moment, Pose } from '../../../src/world/bodies/clip';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
+
+const BOAR = 'enemy_la1_boar_raider';
+const body = bodyOfPlan(BOAR);
+const clips = clipsOf(body);
+const m = codeMotionOfRegular();
+const table = regularClipTable();
+const hook = clips.attacks.get('Hook, Swarmer')!;
+
+/** The pixels a L of the upright phone, by the window rule and the judged window of config/showcase.json. */
+function uprightPhonePxPerL(): number {
+  const win = (JSON.parse(readFileSync('config/showcase.json', 'utf8')) as { windows: Record<string, { width: number; height: number }> }).windows.phoneUpright!;
+  return visibleArea(win.width, win.height, { areaL2: settingNumber('view_area_L2'), minAspect: settingNumber('view_min_aspect'), maxAspect: settingNumber('view_max_aspect') }).pxPerL;
+}
+
+/** Where the top of the body stands, in device pixels of the upright phone: what a frame difference would see move. */
+function topPx(p: Pose, pxPerL: number): { up: number; side: number } {
+  const h = drawnLengthL(body.className) * (1 + p.squash);
+  return { up: h * Math.cos(p.tilt) * pxPerL, side: h * Math.sin(p.tilt) * pxPerL };
+}
+
+/** The attack as the rules would say it at tick `t` from the tell's start. */
+function attackMoment(t: number): { at: Moment; now: number } {
+  const a = attackAt(hook, t);
+  const start = 1000;
+  return a.state === 'move' ? { at: { id: 0 }, now: start + t } : { at: { id: 0, state: a.state, until: start + t + a.left, card: hook.card }, now: start + t };
+}
+
+describe('the Boar Raider\'s clips', () => {
+  it('is the Swarmer of the data, walks, and plays the Hook', () => {
+    expect(body).toMatchObject({ role: 'Swarmer', className: 'Fodder', gait: 'Walk' });
+    expect([...clips.attacks.keys()]).toEqual(['Hook, Swarmer']);
+  });
+
+  it('times the Hook by the card of src/data, in ticks as the rules count them', () => {
+    expect(hook.times.tell).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'tell_s')));
+    expect(hook.times.strike).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'strike_s')));
+    expect(hook.times.recovery).toBe(ticksOf(enemyAttackNumber('Hook, Swarmer', 'recovery_s')));
+    expect(hook.windup.ticks).toBe(hook.times.tell);
+    expect(hook.strike.ticks).toBe(hook.times.strike);
+    expect(hook.recovery.ticks).toBe(hook.times.recovery);
+  });
+
+  it('places the tell keys by section 4: n keys, key k at the last key\'s share x T x (k - 1) / (n - 1), the last held to T', () => {
+    const T = hook.times.tell, n = hook.windup.starts.length;
+    expect(n).toBe(Math.max(m.tellKeysMin, Math.ceil(hook.times.tellS / m.tellKeyEveryS), table.tellKeys));
+    hook.windup.starts.forEach((s, k) => expect(s).toBeCloseTo((m.tellLastKeyShare * T * k) / (n - 1), 9));
+    // no two keys further apart than the plan's longest, and the last key stands from its time to the tell's end
+    for (let k = 1; k < n; k++) expect((hook.windup.starts[k]! - hook.windup.starts[k - 1]!) / stepHz()).toBeLessThanOrEqual(m.tellKeyEveryS);
+    for (let t = Math.ceil(hook.windup.starts[n - 1]!); t < T; t++) expect(keyAt(hook.windup, t)).toBe(n - 1);
+    expect(tellLoad(hook.windup, hook.windup.starts[n - 1]!)).toBe(1);
+  });
+
+  it('snaps: the last tell key on the tell\'s last tick, the first strike key on the tick the tell ends', () => {
+    const T = hook.times.tell;
+    const before = attackMoment(T - 1), on = attackMoment(T);
+    expect(frameOf(poseAt(clips, before.at, before.now))).toBe(`windup-${hook.windup.starts.length}`);
+    expect(frameOf(poseAt(clips, on.at, on.now))).toBe('strike-1');
+    // the lean turns over on that tick: full back to full forward
+    expect(poseAt(clips, before.at, before.now).tilt).toBeCloseTo(-m.tiltRad, 9);
+    expect(poseAt(clips, on.at, on.now).tilt).toBeCloseTo(m.tiltRad, 9);
+  });
+
+  it('splits the strike and the recovery evenly over the card\'s ticks', () => {
+    hook.strike.starts.forEach((s, k) => expect(s).toBeCloseTo((hook.times.strike * k) / table.strikeKeys, 9));
+    hook.recovery.starts.forEach((s, k) => expect(s).toBeCloseTo((hook.times.recovery * k) / table.recoveryKeys, 9));
+    expect(hook.recovery.starts.length).toBeGreaterThanOrEqual(m.tellKeysMin);
+  });
+
+  it('shows every key of the attack in order, each for at least one tick', () => {
+    const total = hook.times.tell + hook.times.strike + hook.times.recovery;
+    const seen: string[] = [];
+    for (let t = 0; t < total; t++) {
+      const { at, now } = attackMoment(t);
+      const f = frameOf(poseAt(clips, at, now));
+      if (seen[seen.length - 1] !== f) seen.push(f);
+    }
+    expect(seen).toEqual(['windup-1', 'windup-2', 'windup-3', 'strike-1', 'strike-2', 'strike-3', 'recovery-1', 'recovery-2', 'recovery-3']);
+  });
+
+  it('never leans a recovery back toward the tell, and ends it upright', () => {
+    const from = hook.times.tell + hook.times.strike;
+    let last = Number.POSITIVE_INFINITY;
+    for (let t = 0; t <= hook.times.recovery * 4; t++) {
+      const { at, now } = attackMoment(from + t / 4);
+      const p = poseAt(clips, at, now);
+      if (p.clip !== 'recovery') break;
+      expect(p.tilt).toBeGreaterThanOrEqual(0);
+      expect(p.tilt).toBeLessThanOrEqual(last + 1e-12);
+      last = p.tilt;
+    }
+    expect(last).toBeLessThan(m.tiltRad / hook.times.recovery);
+  });
+
+  it('keeps every motion of the code within the plan\'s two limits', () => {
+    const moments: Moment[] = [{ id: 3 }, { id: 3, speed: 0 }, { id: 3, since: 0 }, { id: 3, hitAt: 0 }, { id: 3, deadAt: 0 }];
+    const poses: Pose[] = [];
+    for (let t = 0; t < 200; t += 0.25) {
+      for (const at of moments) poses.push(poseAt(clips, at, t));
+      const a = attackMoment(t);
+      poses.push(poseAt(clips, a.at, a.now));
+    }
+    for (const p of poses) {
+      expect(Math.abs(p.squash)).toBeLessThanOrEqual(m.squashShare + 1e-12);
+      expect(Math.abs(p.tilt)).toBeLessThanOrEqual(m.tiltRad + 1e-12);
+      expect(p.alpha).toBeGreaterThanOrEqual(0);
+      expect(p.alpha).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('holds nothing still: in any window of the longest hold the body shifts by the least shift or more, at the upright phone', () => {
+    const px = uprightPhonePxPerL();
+    const lines: [string, (t: number) => Pose][] = [
+      ['walk', (t) => poseAt(clips, { id: 0 }, t)],
+      ['idle', (t) => poseAt(clips, { id: 0, speed: 0 }, t)],
+      ['attack', (t) => { const a = attackMoment(t); return poseAt(clips, a.at, a.now); }],
+    ];
+    const total = hook.times.tell + hook.times.strike + hook.times.recovery;
+    for (const [name, at] of lines) {
+      const end = name === 'attack' ? total - m.holdTicks : 4 * stepHz();
+      for (let from = 0; from <= end; from++) {
+        let lo = Number.POSITIVE_INFINITY, hi = Number.NEGATIVE_INFINITY, slo = lo, shi = hi;
+        const keys = new Set<string>();
+        for (let t = from; t <= from + m.holdTicks; t++) {
+          const p = at(t), top = topPx(p, px);
+          lo = Math.min(lo, top.up); hi = Math.max(hi, top.up); slo = Math.min(slo, top.side); shi = Math.max(shi, top.side);
+          keys.add(frameOf(p));
+        }
+        // the code's motion alone must do it: a change of key is not counted
+        expect(Math.max(hi - lo, shi - slo), `${name} from tick ${from} (${[...keys].join(' ')})`).toBeGreaterThanOrEqual(m.holdShiftPx);
+      }
+    }
+  });
+
+  it('builds in the last tell hold and never settles: the tremble is larger at the release than where the hold begins', () => {
+    const n = hook.windup.starts.length, from = hook.windup.starts[n - 1]!, T = hook.times.tell;
+    const swing = (a: number, b: number): number => {
+      let lo = Number.POSITIVE_INFINITY, hi = Number.NEGATIVE_INFINITY;
+      for (let t = a; t <= b; t += 0.05) { const { at, now } = attackMoment(t); const s = poseAt(clips, at, now).squash; lo = Math.min(lo, s); hi = Math.max(hi, s); }
+      return hi - lo;
+    };
+    const mid = (from + T) / 2;
+    expect(swing(mid, T - 0.05)).toBeGreaterThan(swing(from, mid));
+  });
+
+  it('is arithmetic on the tick: the same moment gives the same pose, whatever was asked before', () => {
+    const a = poseAt(clips, { id: 7 }, 123.4);
+    for (let t = 0; t < 50; t++) poseAt(clips, { id: t, speed: t % 2 }, t * 3.3);
+    expect(poseAt(clips, { id: 7 }, 123.4)).toEqual(a);
+    // two bodies walk a step apart by their ids
+    expect(poseAt(clips, { id: 1 }, 0).t).not.toBe(poseAt(clips, { id: 2 }, 0).t);
+  });
+
+  it('walks at the pose rate of its gait and stands at the idle rate', () => {
+    expect(clips.move.ticks / clips.move.starts.length).toBeCloseTo(stepHz() / table.movePoseRate[body.gait], 9);
+    expect(clips.idle.ticks / clips.idle.starts.length).toBeCloseTo(stepHz() / table.idlePoseRate, 9);
+    expect(clips.arrival.ticks).toBe(ticksOf(settingNumber('arrival_grace_s')));
+  });
+
+  it('a stunned body stands on its pose: the state\'s end moves on with the tick', () => {
+    const p = poseAt(clips, { id: 0, state: 'tell', until: 130 }, 100);
+    expect(poseAt(clips, { id: 0, state: 'tell', until: 135 }, 105)).toEqual(p);
+  });
+});
