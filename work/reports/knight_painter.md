@@ -1,5 +1,15 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RULE 8 of addendum 012 (the rear hoof point: the measure; the lead's mail of 9:30 AM MT; branch agent/world-rider on main f9595466)
+
+Written at 9:38 AM MT. No take; no picture of the game changed. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+- MEASURED by `python3 assets-src/mount-destrier/hoof-measure.py` on the mount's play pictures, the pack's frames `mount-destrier/horse-gallop-1` to `-6` and `horse-halt-1`, `-2` (`assets-src/mount-destrier/keys/horse-*.png`, cut by script from `original/t2_horse.png` and `original/t3_halt.png`; 337 px of a key = 1 L; the ground pivot = the key's anchor, which the painter lays on the rider's place). Written to `assets-src/mount-destrier/proof/rear-hoof.json`; the marks on `assets-src/mount-destrier/proof/Dusk Knight - Rear hoof points measured on the mount's keys - 2288x842.png` (white: a rear hoof that touches; grey: one that does not).
+- How: a key's lower contour is the lowest opaque row of each column; a hoof is a run of columns whose contour lies at or below the pivot's line; its touch point is the middle of the columns within 4 px of the hoof's own lowest row; the ground band is the span of the lowest rows of the eight hooves of the two halt keys (0.024 to 0.071 L below the pivot's line), and a gallop hoof touches when its lowest row lies in it. Which hooves are the rear pair I told by eye at 400 percent: every hoof behind the pivot but the far fore hoof of `horse-gallop-5` (0.144 L behind).
+- At a gallop the rear hooves touch in two of the six keys: `horse-gallop-2`, both planted, 0.138 and 0.289 L behind the pivot; `horse-gallop-3`, the push-off, 0.636 L behind. Mean of the three 0.354 L; nearest 0.138, farthest 0.636. In `horse-gallop-1` a rear hoof hangs 0.206 L behind, 0.019 L above the band: not counted. In keys 4 to 6 no rear hoof touches.
+- At a halt: 0.213 and 0.433 L (`horse-halt-1`), 0.214 and 0.347 L (`horse-halt-2`, the near hind leg rested); mean of the four 0.302 L.
+- Against the pick as built (`rider_body_radius_L`, 0.36 L, src/sim/rider/index.ts l.1062): the gallop's mean lies 0.006 L from it. The measure is along the picture, which shows him from the side only; the rules' point lies behind him along his heading at any angle. No number is made here; the setting is the manager's.
+
 ## Dec 3, 2026, RIDER 8 (the cure of the third turn inside the second: the painter's half; the lead's word of 8:01 AM MT; branch agent/world-rider on main 7fcf9876)
 
 Start: 2:32 AM MT (the lead's mail). Written at 8:20 AM MT, 348 minutes since the start, of which about 118 I stood still (5:23 to 6:12; 6:22 to 7:30). Labels as below. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
