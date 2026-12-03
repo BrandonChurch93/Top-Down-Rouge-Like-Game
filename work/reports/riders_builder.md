@@ -3,6 +3,60 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## ON T26 (Dec 3, 2026, 5:00 AM MT), branch agent/riders, bf6aa2932
+
+The lead's mail of 4:49 AM: T26 landed, main 4d7e88cd (what its mails called T24 and T25); t24 itself ended red
+and never landed. The merge is b0f664e03 (no conflict mended, the trailer on it). The lead's mail of 4:56 AM
+then orders the ride on trial/t27 and no rev before T27 LANDED, so this rev is pushed and not mailed as a rev.
+
+MEASURED on b0f664e03 with the edits of bf6aa2932 in the tree (the replays are those of the scratch ride of
+trial/t24, data 23fe4078, which is main's data set):
+
+- `npm run replay`: exit 0, `PASS 3 of 3 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second`. So the rules of T26 play LA1.1's three runs as trial/t24's did.
+- `node tools/determinism.mjs --replays-only`: exit 0, `PASS 3 of 3 committed replays equal over two plays`.
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/bots`: 12 files, 164 passed, 0 failed.
+- NOT run: the whole npm test and the build on this rev (the lead's word: one whole run on the rev that is
+  mailed, RIDE T27); `--check` of the table on T26's tree (the lead's word: do not ride yet).
+
+CONTRACT 3, my row of src/sim/contract/README.md, "What each owner fills":
+
+- AnyShape: done. bots/policy.ts, `shapeDistance` takes the contract's `AnyShape` and measures the box
+  (`boxDistance`: the middle, the half length as a vector, the half width); `threatShape` and the list of the
+  shapes he steers by are `AnyShape` too, so that `Hazard.shape` can take the box with no break here. One PICK:
+  a box of no length is read as its middle. tests/bots/policy.test.ts measures a slanted box at its middle,
+  its four sides, off an end, off a side and off a corner.
+- `keptAlive` in a ride: the test rider's start says `keptAlive: true` and no other rider's does
+  (bots/levels-ride.ts, levelRide; tests/bots/levels.test.ts). No file of src/sim/rider/ reads the field on
+  main 4d7e88cd (STATED: `rg keptAlive src tests` names the contract's files alone), so the stand-in
+  `keepAlive` rides on beside it; its PICK names the day it goes.
+- `buildCommit` handed to the run: it already is (bots/command.ts l.279, bots/record.ts l.72,
+  bots/levels-ride.ts, each through `createSim`'s options). The riders do not go through `Game.startRun`.
+
+LEVELS on trial/t24 (the scratch tree 7d06e98e7; its src/ is not T26's: T26 left SIGNS B of lands 6 and 7 out
+and mended the lords' frame). MEASURED, the gate's ride chained it: 29 of 80 levels reach their own end in
+every ride (T22: 1 of 80); of 320 rides 116 reach the level's own end, 0 end another way, 204 throw, every one
+at src/sim/boss/index.ts l.2032 (a fight the boss module does not hold yet; 51 levels, J's). No ride throws in
+the enemies' module any more. M6, all six caps hold: phone 150 of 150 and 191 of 220 (LA2.10), ipad 182 of 220
+(LA7.9) and 223 of 300 (LA7.10), computer 191 of 300 (LA8.7) and 216 of 450 (LA6.10). M10: 250 cues fired, of
+353 the rules of today can fire, of 1,356 in the list; 103 not reached; 0 outside the list. The command's last
+line: `bots: PASS 60 of 60 rides reached an end without error; ... M10: 250 cues fired in 320 rides of the
+levels, 103 not reached, 0 outside the list`, exit 0. The ride of the levels took about 43 minutes with four
+commands side by side (it began at 4:10 AM and its last share ended near 4:53 AM; T22's took 655 s, when 316
+rides threw early). That table is committed as bots/out/levels.md until the ride on trial/t27 replaces it.
+
+The six rides of the no-upgrades rider that ended in death on T22 (seeds 1, 3, 5, 16, 17, 18 of LA1.1; the
+other 14 cleared), beside the same seeds on trial/t24 (MEASURED, the end of each run's own file):
+
+| Seed | T22 (main fa0ae7a1, data eaac330b) | trial/t24 (data 23fe4078) |
+| --- | --- | --- |
+| 1 | death at tick 11744 | death at tick 11172 |
+| 3 | death at tick 9731 | clear at tick 38654 |
+| 5 | death at tick 19692 | clear at tick 40094 |
+| 16 | death at tick 8227 | clear at tick 39253 |
+| 17 | death at tick 40510 | clear at tick 41748 |
+| 18 | death at tick 14125 | clear at tick 39218 |
+
 ## RIDE T24, the scratch ride of trial/t24 (Dec 3, 2026, 4:12 AM MT), branch agent/riders
 
 The lead's order of 3:45 AM: in a scratch clone check out origin/trial/t24 (2a4755c10: main 1f6cef35 and the 16
