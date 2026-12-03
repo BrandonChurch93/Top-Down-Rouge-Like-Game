@@ -92,14 +92,13 @@ export interface RiderMoment {
   /** The tick the facing last changed. */
   since: number | undefined;
   /**
-   * The tick of the facing change before `since`. Asked of the scene (the item's `sinceBefore`); absent until it
-   * is given, and then a turn begun inside an unfinished one starts from the old facing's full width again.
+   * The tick of the facing change before `since`: the item's `sinceBefore` (kit/REQUESTS.md R22; the scene gives
+   * it from his second turn on). Absent, a turn starts from the old facing's full width.
    */
   before: number | undefined;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  const before = (item as { sinceBefore?: unknown }).sinceBefore;
-  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: typeof before === 'number' ? before : undefined };
+  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore };
 }
 
 /** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */

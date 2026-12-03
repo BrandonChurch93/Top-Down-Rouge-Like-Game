@@ -179,7 +179,7 @@ describe('the painter of the knight on the Destrier', () => {
     const flip = Math.round(settingNumber('facing_flip_s') * hz);
     const least = 1 / flip;
     const turns: Partial<WorldItem>[] = [{ facing: -1, since: 149 }, { facing: 1, since: 149 }];
-    for (let k = 1; k < flip; k++) turns.push({ facing: -1, since: 149, sinceBefore: 149 - k } as Partial<WorldItem>);
+    for (let k = 1; k < flip; k++) turns.push({ facing: -1, since: 149, sinceBefore: 149 - k });
     for (const over of turns) {
       for (let n = 0; n < flip + 2; n++) {
         const whole = paint(over, 149 + n).slice(1).map((l) => l.sx);
@@ -201,7 +201,7 @@ describe('the painter of the knight on the Destrier', () => {
     const back = Math.floor(ticks / 2);
     // he turns to the left at 200 and back to the right before that turn is done
     const first = (tick: number) => poseAt(item({ facing: -1, since: 200 }), tick).width;
-    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 } as Partial<WorldItem>), tick).width;
+    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 }), tick).width;
     const widths = [1];
     for (let t = 200; t < 200 + back; t += 1) widths.push(first(t));
     for (let t = 200 + back; t <= 200 + back + ticks; t += 1) widths.push(second(t));
@@ -211,11 +211,11 @@ describe('the painter of the knight on the Destrier', () => {
     expect(Math.min(...widths)).toBeGreaterThan(0);
     expect(second(200 + 2 * back - 1)).toBeLessThan(1);
     expect(second(200 + 2 * back)).toBe(1);
-    // without the name of the turn before, the second turn starts from the old facing whole (today's scene)
+    // without the name of the turn before, the second turn starts from the old facing whole
     expect(poseAt(item({ facing: 1, since: 200 + back }), 200 + back).width).toBeCloseTo(-1 + 1 / ticks, 9);
     // a turn before that was long done changes nothing
     for (let t = 300; t <= 300 + ticks; t += 1)
-      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks } as Partial<WorldItem>), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
+      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks }), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
   });
 
   it('flips at once where the scene gives no tick of the turn (Reduce motion, R18): the full width of the new facing on the first tick, the same layers, no squash', () => {
