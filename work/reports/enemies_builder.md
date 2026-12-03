@@ -1,6 +1,6 @@
 # Report of /root/enemies_builder (D), newest on top
 
-## Dec 3, 2026, 8:27 AM MT. ENEMIES 8: Keep a way out (ENEMIES-behaviours.md l.39), on B WAY OUT 2
+## Dec 3, 2026, 8:26 AM MT. ENEMIES 8: Keep a way out (ENEMIES-behaviours.md l.39), on B WAY OUT 2
 
 The lead's order of 7:59 AM MT. The tree holds main 7fcf9876 and B WAY OUT 2 50288e8e (merge ec20811f).
 The enemies ask the rider's way out through `ctx.modules.rider.wayOut` / `tellWayOut` (a guarded read; the
@@ -45,8 +45,8 @@ enemies' folder imports nothing of src/sim/rider).
   - seed 20261202: asked 291 times; begun 291, delayed 0, cancelled 0. The ride is the same by every line
     of the bed's facts (46,991 world ticks, 19 hits, 1,507 kills, 320 hazards) but the count of
     field.solidsNear calls; the hash differs, the counts being in the state.
-  - seed 20261203: asked 88 times; begun 82, delayed 3, cancelled 0. All three were a sector of a giant's
-    helper in the ring. Two began 22 and 21 ticks after their first refusal; the third was refused 3 ticks
+  - seed 20261203: asked 88 times; begun 82, delayed 3, cancelled 0. All three asked for a sector (a fan
+    of the module's own cards), while the giant's fight ran. Two began 22 and 21 ticks after their first refusal; the third was refused 3 ticks
     before the rider died and the run ended with it held. This ride is not the same: the rider dies at
     tick 57,912 for 68,471, with 16 hits both times.
 
