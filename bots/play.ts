@@ -71,17 +71,6 @@ export interface PlayOptions {
   aliveAtS: readonly number[];
 }
 
-/**
- * Kills counted up by each whole minute, whether the rules keep them a minute or already summed. A list kept
- * a minute adds up to no more than the run's kills; a summed list of a run of some minutes adds up to more.
- */
-function summedKills(byMinute: readonly number[], total: number): number[] {
-  const sum = byMinute.reduce((a, b) => a + b, 0);
-  if (sum > total) return [...byMinute];
-  let run = 0;
-  return byMinute.map((k) => (run += k));
-}
-
 /** Play one run to its end and measure it. Throws when the run does not reach an end. */
 export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunRecord {
   const { data } = options;
@@ -98,6 +87,14 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   let maxAlive = 0;
   let maxOnScreen = 0;
   let steps = 0;
+  // The model's lines read the level and the kills when the wave clock shows each whole minute (balance_model.py
+  // l.609 to 611); they are read here from the state at the same clocks, whoever writes the lists of stats.
+  const minuteTicks = S_PER_MIN * hz;
+  const wholeMinutes = Math.floor(level.lengthS / S_PER_MIN);
+  const levelAt: number[] = [state.xp.level];
+  const killsAt: number[] = [state.stats.kills];
+  // The first hand, chest and evolution on the wave clock, which holds in a boss fight as the model's clock does.
+  const firstWave = { card: -1, chest: -1, evolution: -1 };
 
   while (state.run.end === null) {
     if (steps >= guard) throw new Error(`Seed ${state.meta.seed}: the run reached no end in ${guard} calls of step() (wave clock ${state.clock.wave / hz} s, phase ${state.run.phase})`);
@@ -110,7 +107,16 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
         landed[kind]++;
       }
     }
+    const st = state.stats;
+    // The rules keep these on the world's tick; the ticks gone by since are taken off the wave clock just read.
+    if (firstWave.card < 0 && st.firstCardTick >= 0) firstWave.card = state.clock.wave - (state.clock.tick - st.firstCardTick);
+    if (firstWave.chest < 0 && st.firstChestTick >= 0) firstWave.chest = state.clock.wave - (state.clock.tick - st.firstChestTick);
+    if (firstWave.evolution < 0 && st.firstEvolutionTick >= 0) firstWave.evolution = state.clock.wave - (state.clock.tick - st.firstEvolutionTick);
     if (!report.worldTick) continue;
+    while (levelAt.length <= wholeMinutes && state.clock.wave >= levelAt.length * minuteTicks) {
+      levelAt.push(state.xp.level);
+      killsAt.push(st.kills);
+    }
     let alive = 0;
     let onScreen = 0;
     const halfW = state.view.w / 2;
@@ -136,18 +142,16 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const lost = stats.lostByMinute.reduce((a, b) => a + b, 0);
   const minutes = Math.max(waveS, 1 / hz) / S_PER_MIN;
   const seconds = (tick: number) => (tick < 0 ? null : tick / hz);
-  const wholeMinutes = Math.floor(level.lengthS / S_PER_MIN);
   const cleared = end.route === 'clear';
-  const endedMinute = cleared ? wholeMinutes : Math.floor(waveS / S_PER_MIN);
   // The model's line: the level at each whole minute; a run that has ended counts as 0 from then on; a clear holds its last level at the level's end.
-  const levelByMinute = Array.from({ length: wholeMinutes + 1 }, (_, m) => (m > endedMinute ? 0 : m === wholeMinutes && cleared ? state.xp.level : (stats.levelByMinute[m] ?? (m === 0 ? 1 : state.xp.level))));
-  const summed = summedKills(stats.killsByMinute, stats.kills);
-  const killsByMinute = Array.from({ length: wholeMinutes }, (_, m) => (m === wholeMinutes - 1 && cleared ? stats.kills : (summed[m] ?? stats.kills)));
+  const levelByMinute = Array.from({ length: wholeMinutes + 1 }, (_, m) => (m === wholeMinutes && cleared ? state.xp.level : (levelAt[m] ?? 0)));
+  // Kills by the end of each minute; the model prints this line for clearing runs only.
+  const killsByMinute = Array.from({ length: wholeMinutes }, (_, m) => (m === wholeMinutes - 1 && cleared ? stats.kills : (killsAt[m + 1] ?? stats.kills)));
   const slots = data.numbers('slot_counts');
   const cap = data.number('rank_cap');
   const build = state.build;
   const attacks = Object.fromEntries(ATTACK_KINDS.map((k) => [k, { ...mind.tally[k], landed: landed[k] }])) as Record<AttackKind, AttackCount>;
-  const firstEvolution = seconds(stats.firstEvolutionTick);
+  const firstEvolution = seconds(firstWave.evolution);
   return {
     seed: state.meta.seed,
     route: end.route,
@@ -157,8 +161,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     lostPerMinPct: (lost / minutes / maxHp) * 100,
     worstMinutePct: (Math.max(0, ...stats.lostByMinute) / maxHp) * 100,
     firstEvolutionMin: firstEvolution === null ? null : firstEvolution / S_PER_MIN,
-    firstCardS: seconds(stats.firstCardTick),
-    firstChestS: seconds(stats.firstChestTick),
+    firstCardS: seconds(firstWave.card),
+    firstChestS: seconds(firstWave.chest),
     cards: stats.cards,
     chests: stats.chests,
     bossKillS: level.fights.map((_, i) => (stats.bossKillTicks[i] === undefined || stats.bossStartTicks[i] === undefined ? null : (stats.bossKillTicks[i]! - stats.bossStartTicks[i]!) / hz)),

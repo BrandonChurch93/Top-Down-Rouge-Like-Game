@@ -37,12 +37,12 @@ const script = (route: 'clear' | 'death', more: Partial<DoubleScript> = {}): Dou
     if (t === 0) {
       state.stats.bossStartTicks.push(hz);
       state.stats.bossKillTicks.push(3 * hz);
-      state.stats.firstCardTick = 2 * hz;
-      state.stats.firstChestTick = 4 * hz;
       state.stats.cards = 3;
       state.stats.chests = 1;
       state.gold.banked = 5 + state.meta.seed;
     }
+    if (t === 2 * hz) state.stats.firstCardTick = t;
+    if (t === 4 * hz) state.stats.firstChestTick = t;
     if (t % hz === 0) {
       state.stats.kills++;
       send({ type: 'enemyKilled', tick: t, id: 1, body: 'b', form: 'regular', weapon: null, credit: true, pos: { x: 0, y: 0 } });
@@ -52,8 +52,9 @@ const script = (route: 'clear' | 'death', more: Partial<DoubleScript> = {}): Dou
       const m = t / (60 * hz) - 1;
       state.stats.lostByMinute[m] = state.rider.maxHp / (4 * (m + 1));
       state.stats.killsByMinute[m] = 60;
-      state.stats.levelByMinute[m + 1] = m + 2;
     }
+    // One level gained as each minute ends.
+    if ((t + 1) % (60 * hz) === 0) state.xp.level++;
   },
   ...more,
 });
@@ -95,19 +96,11 @@ describe('one run measured', () => {
     expect(record.worstMinutePct).toBeCloseTo((Math.max(...lost) / sim.state.rider.maxHp) * 100);
   });
 
-  it('counts kills up by the minute whether the rules keep them a minute or summed', () => {
-    const a = play('clear').record;
-    expect(a.killsByMinute.slice(0, MINUTES)).toEqual([60, 120]);
-    // The same run with the list already summed: the total differs from the list's sum, so it is taken as it stands.
-    const sim = new DoubleSim(riderStart('none', { level: LEVEL_ID, view, modelWay: false, data }), 1, CAP_ROW, {
-      ...script('death'),
-      each(state, send) {
-        script('death').each!(state, send);
-        if (state.clock.tick > 0 && state.clock.tick % (60 * hz) === 0) state.stats.killsByMinute = state.stats.killsByMinute.map((_, i) => 60 * (i + 1));
-      },
-    }, data);
-    const b = playRun(sim, mind(1), { data, aliveAtS });
-    expect(b.killsByMinute.slice(0, MINUTES)).toEqual([60, 120]);
+  it('counts kills up by the end of each minute, read from the state at the wave clock\'s whole minutes', () => {
+    const { sim, record } = play('clear');
+    // The double kills one body each second of the wave clock.
+    expect(record.killsByMinute.slice(0, MINUTES)).toEqual(Array.from({ length: MINUTES }, (_, m) => (m + 1) * 60));
+    expect(record.killsByMinute[record.killsByMinute.length - 1]).toBe(sim.state.stats.kills);
   });
 
   it('counts an ended run as level 0 from the minute after its end, as the model does', () => {
