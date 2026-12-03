@@ -13,6 +13,8 @@ pixels (proof.py's own cut of it):
      window's strip again at 300 percent (nearest pixel);
   2. the veteran ring: the elite walking (two moments of the strip `walk`) and the same two as a veteran (the
      strip `veteran`) at 100 percent, then the first of each at 300 percent, where the lines can be counted.
+     The veteran's two lines are sized in each row by that window's width in device px (LR202; `sink.widthPx`,
+     R47), so the rows differ in the ring's px and not in the rim's.
 No size is typed: the pixels a L are read from out/work/bodies/FACTS.json, the length from this part's
 part.json, and which side stands for it from keys.json. The pictures hold no word.
 """
@@ -67,8 +69,13 @@ def main():
         death.append(row_of([cell, d], g))
         walk, vet = strip(window, 'walk', 1), strip(window, 'veteran', 1)
         walk3, vet3 = strip(window, 'walk', ZOOM), strip(window, 'veteran', ZOOM)
-        ring.append(row_of([cell, walk.crop((0, 0, walk.width // 2, walk.height)), vet,
-                            walk3.crop((0, 0, walk3.width // 4, walk3.height)), vet3.crop((0, 0, vet3.width // 2, vet3.height))], g))
+        # the veteran's strip shows the walk's first moments again: the same count of the walk's own stands beside it
+        of = lambda label: next(s for s in facts['stills'] if s.get('window') == window and s.get('part') == PART['part'] and s.get('strip') == label and s.get('zoom') == 1)
+        n_walk, n_vet = len(of('walk')['moments']), len(of('veteran')['moments'])
+        if of('walk')['moments'][:n_vet] != of('veteran')['moments']:
+            raise SystemExit(f'{window}: the veteran strip does not show the first moments of the walk strip')
+        ring.append(row_of([cell, walk.crop((0, 0, walk.width * n_vet // n_walk, walk.height)), vet,
+                            walk3.crop((0, 0, walk3.width // n_walk, walk3.height)), vet3.crop((0, 0, vet3.width // n_vet, vet3.height))], g))
     death.append(row_of([strip('wide', 'death', ZOOM)], g))
     P.save(sheet_of(death, g), f'{NAMES[SHORT]} death of its own four keys and the rim gone dark in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed {seed}')
     P.save(sheet_of(ring, g), f'{NAMES[SHORT]} veteran ring by code in the four windows beside EN27 at the game size, the elite then the veteran at 100 and 300 percent')

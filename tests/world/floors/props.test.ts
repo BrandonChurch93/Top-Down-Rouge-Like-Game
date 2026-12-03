@@ -15,7 +15,7 @@ import { CHEST_SOURCES, COIN_LOOKS, PICKUP_LOOKS, PROP_LOOKS, blankItem, gemLook
 import { ticksOf } from '../../../src/sim/contract/index';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from '../../../src/world/floors/look';
-import { THINGS, THINGS_PACK, breakAt, hoverOf, registerThings, unregisterThings } from '../../../src/world/floors/things';
+import { SHADOW_FRAME, THINGS, THINGS_PACK, breakAt, hoverOf, registerThings, shadowOf, unregisterThings } from '../../../src/world/floors/things';
 import things from '../../../src/world/floors/things.json';
 import { hold, drop } from '../../../src/world/sheets/pack';
 import { PACK } from '../../../src/world/floors/layout';
@@ -187,6 +187,29 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
       drop(json as never);
     }
     expect(lookFor('gem', gemLook(0), '')).toBeNull();
+  });
+
+  it('lays the shadow as the one soft frame of the shared pack where that stands, the plan\'s ellipse and opacity; as steps where it does not', () => {
+    // the frame's own part says what it is: made by code, of the pack every land shares
+    const common = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'body-common', 'part.json'), 'utf8')) as { part: string; frames: { name: string }[] };
+    expect(SHADOW_FRAME).toBe(`${common.part}/${common.frames[0]!.name}`);
+    const wL = 0.8, wide = SHADOW_WIDE.prop!, left = 0.5, turn = 0.3;
+    laid.length = 0;
+    shadowOf(sink(0), 3, -2, wL, wide, turn, left, true);
+    expect(laid).toHaveLength(1);
+    const s = laid[0]!;
+    expect(s.what).toBe(SHADOW_FRAME);
+    expect([s.x, s.y]).toEqual([3, -2]);
+    // the whole frame at the plan's shape: as wide as the kind's share of the thing, flat as the plan's ellipse
+    expect(s.sx).toBeCloseTo(wL * wide, 9);
+    expect(s.sy / s.sx).toBeCloseTo(things.shadow.hL / things.shadow.wL, 9);
+    expect(s.colour).toBe(parseInt(things.shadow.rgb.slice(1), 16));
+    expect(s.alpha).toBeCloseTo(things.shadow.alphaPct / 100 * left, 9);
+    // no pack stands under Node: the steps
+    laid.length = 0;
+    shadowOf(sink(0), 3, -2, wL, wide);
+    expect(laid).toHaveLength(SHADOW_STEPS);
+    expect(laid.every((d) => d.what === 'disc')).toBe(true);
   });
 
   it('moves a gem by the moment of the rules alone: the same moment, the same place; a period on, the same again', () => {
