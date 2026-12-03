@@ -10,7 +10,7 @@ import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/i
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, veteranFromLevel } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
@@ -78,7 +78,9 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
   });
 
   it('R28: the marks lie soonest on top, a live one over a tell, and two of one tick keep the state\'s order', () => {
-    expect(MARK_DRAW_ORDER).toBe('soonest_on_top');
+    // The word is the data's (DV18); the rule the scene has for it is the order asserted below.
+    expect(MARK_DRAW_ORDER).toBe(settingWord('mark_draw_order'));
+    expect(MARK_OVERLAP_PAINT).toBe(settingWord('mark_overlap_paint'));
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const state = dev.state;
     const model = new SceneModel();

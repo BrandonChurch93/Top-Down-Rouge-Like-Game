@@ -387,23 +387,19 @@ export const WARNING_ENTRY = 'entry';
 export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY];
 
 /**
- * The order the danger marks are painted in: `mark_draw_order = soonest_on_top`
+ * The order the danger marks are painted in: the word of `mark_draw_order`
  * (game-plan/GAME-PLAN-settings.md l.166: "the one that lands last is painted first, the one that lands
- * soonest is painted last, on top. Ties keep the order the attacks began in").
- * PICK (GAME-PLAN-settings.md l.113 names `mark_draw_order` a paint setting whose value stands once, at
- * l.166, and src/data/ holds no row of that name): the word is written here, by its name, until the data
- * carries it; the model throws by name on a word it has no rule for.
+ * soonest is painted last, on top. Ties keep the order the attacks began in"), read from the data. The
+ * model throws by name on a word it has no rule for.
  */
-export const MARK_DRAW_ORDER: string = 'soonest_on_top';
+export const MARK_DRAW_ORDER: string = settingWord('mark_draw_order');
 
 /**
- * How the washes of danger marks that lie over each other are painted: `mark_overlap_paint = stacked`
- * (game-plan/GAME-PLAN-settings.md l.167: "The wash stacks once").
- * PICK (GAME-PLAN-settings.md l.167 gives the word its one value, and src/data/ of this tree holds no row
- * of that name): the word is written here, by its name, until the data carries it; the view throws by name
- * on a word it has no rule for.
+ * How the washes of danger marks that lie over each other are painted: the word of `mark_overlap_paint`
+ * (game-plan/GAME-PLAN-settings.md l.167: "The wash stacks once"), read from the data. The view throws by
+ * name on a word it has no rule for.
  */
-export const MARK_OVERLAP_PAINT: string = 'stacked';
+export const MARK_OVERLAP_PAINT: string = settingWord('mark_overlap_paint');
 
 let washCap = -1;
 
