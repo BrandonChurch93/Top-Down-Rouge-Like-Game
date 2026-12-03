@@ -1,7 +1,7 @@
 // The map's 3.8, S4, second row (the far removal: BALANCE-feel.md l.400), and what the enemies module does
 // for the other modules: the spawn, a hit, a kill, a removal, the push, the clean-up.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import type { Enemy, SimEvent } from '../../../src/sim/contract/index';
 import { baseHp } from '../../../src/sim/director/index';
@@ -286,5 +286,57 @@ describe('the push and the stun', () => {
     const held = { x: e.pos.x, y: e.pos.y };
     bed.step(stun);
     expect(e.pos).toEqual(held);
+  });
+});
+
+describe('the Pack Flanker in pursuit', () => {
+  const flanker = bodies.find((b) => b.name.endsWith('(Pack Flanker)') && b.form === 'regular')!;
+  /** The unit vector of a. */
+  const unit = (a: { x: number; y: number }): { x: number; y: number } => {
+    const len = Math.sqrt(a.x * a.x + a.y * a.y);
+    return { x: a.x / len, y: a.y / len };
+  };
+
+  /** The heading of a flanker one tick after it is put at `at` (rider at rest at the middle, riding to +x). */
+  const heading = (at: { x: number; y: number }): { bed: Bed; e: Enemy; dir: { x: number; y: number } } => {
+    const bed = makeBed();
+    bed.state.rider.vel = { x: settingNumber('knight_ride_speed_L_s'), y: 0 };
+    const e = bed.put(flanker.body, 'regular', at);
+    const from = { ...e.pos };
+    bed.step();
+    return { bed, e, dir: unit({ x: e.pos.x - from.x, y: e.pos.y - from.y }) };
+  };
+  /** The two side points of a centre: flanker_side_offset_L to either side of the rider's line (+x here). */
+  const sides = (centre: { x: number; y: number }): { x: number; y: number }[] =>
+    [1, -1].map((s) => ({ x: centre.x, y: centre.y + s * proseNumber('flanker_side_offset_L') }));
+  const leadOf = (bed: Bed): { x: number; y: number } => {
+    const r = bed.state.rider;
+    const lead = Math.min(Math.sqrt(r.vel.x * r.vel.x + r.vel.y * r.vel.y) * proseNumber('flanker_lead_time_s'), proseNumber('flanker_lead_cap_L'));
+    return { x: r.pos.x + lead, y: r.pos.y };
+  };
+  const toward = (from: { x: number; y: number }, dir: { x: number; y: number }, points: { x: number; y: number }[]): boolean =>
+    points.some((p) => {
+      const u = unit({ x: p.x - from.x, y: p.y - from.y });
+      return Math.abs(u.x * dir.y - u.y * dir.x) < Number.EPSILON * bed0.state.view.w && u.x * dir.x + u.y * dir.y > 0;
+    });
+  const bed0 = makeBed();
+
+  it('outside flank_near_L it heads for its side of the lead point, flanker_side_offset_L off the riding line', () => {
+    const near = proseNumber('flank_near_L');
+    // Behind the rider, twice flank_near_L away.
+    const at = { x: -near - near, y: 0 };
+    const { bed, dir } = heading(at);
+    const lead = leadOf(bed);
+    expect(lead.x).toBeGreaterThan(bed.state.rider.pos.x);
+    expect(toward(at, dir, sides(lead))).toBe(true);
+    expect(toward(at, dir, sides(bed.state.rider.pos))).toBe(false);
+  });
+
+  it('inside flank_near_L it heads for its side of the rider himself', () => {
+    const near = proseNumber('flank_near_L');
+    const at = { x: -near / 2, y: 0 };
+    const { bed, dir } = heading(at);
+    expect(toward(at, dir, sides(bed.state.rider.pos))).toBe(true);
+    expect(toward(at, dir, sides(leadOf(bed)))).toBe(false);
   });
 });

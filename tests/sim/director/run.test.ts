@@ -5,43 +5,14 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { eliteTimesS, settingNumber, settings } from '../../../src/data/index';
-import { enemyById, stubBoss } from '../../../src/sim/contract/index';
-import type { BossModule, DataId, EnemyForm, SimEvent } from '../../../src/sim/contract/index';
+import { enemyById } from '../../../src/sim/contract/index';
+import type { DataId, EnemyForm, SimEvent } from '../../../src/sim/contract/index';
 import { budgetAt, eliteSlots, goldRunner, inClearWindow, minutePlan, taughtBodies } from '../../../src/sim/director/index';
 import { bodyId } from '../../../src/sim/enemies/index';
-import { ROOT, makeBed, mine, pastEdge, text } from './driver';
+import { ROOT, bossDouble, makeBed, mine, pastEdge, text } from './driver';
 import type { Bed, Each } from './driver';
 
 const S_PER_MIN = 60;
-
-/** A boss double: at a warning the elites withdraw and the clock is held for a fight of ev_min_gap_s; then the boss dies. */
-function bossDouble(): BossModule {
-  let until = -1;
-  let fight = -1;
-  return {
-    ...stubBoss,
-    warning(state, ctx) {
-      if (state.due.bossWarning === null) return;
-      fight = state.due.bossWarning;
-      state.due.bossWarning = null;
-      ctx.emit({ type: 'bossWarning', fight, card: ctx.data.level(state.meta.start.level).fights[fight]!.card });
-      ctx.modules.director.withdrawElites(state, ctx);
-      state.clock.held = 'fight';
-      until = state.clock.tick + ctx.ticks(ctx.data.number('ev_min_gap_s'));
-    },
-    move(state, ctx) {
-      if (state.clock.held !== 'fight' || state.clock.tick < until) return;
-      const row = ctx.data.level(state.meta.start.level).fights[fight]!;
-      state.fightsDone.push(fight);
-      ctx.emit({ type: 'bossKilled', fight, card: row.card, last: row.last });
-      if (row.last) state.clock.held = 'cleared';
-      else {
-        state.clock.held = 'none';
-        ctx.modules.director.resume(state, ctx);
-      }
-    },
-  };
-}
 
 interface Stamped {
   event: SimEvent;
