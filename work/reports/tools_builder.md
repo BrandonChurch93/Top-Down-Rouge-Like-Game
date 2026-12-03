@@ -1,5 +1,81 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## MARKS FLOOR (Dec 3, 2026, 4:46 AM MT), R37, on MARKS KIT c80eb0c4, holds origin/main 2fe41bb9
+
+The order (the lead, 4:31 AM MT; R37 of kit/REQUESTS.md, the marks' painter's request 11): "npm run marks
+measures no mark against its floor; Q6's dev/screen.py does, on two stills ... Asked: the same measure in Node
+as a check of npm run marks or of the gate (no Python in package.json), on a still of each land's floor as the
+lands come." Rev c0fb98ac.
+
+What it holds:
+
+- `tools/lib/mark-floor.mjs` (new, pure): the plan's contrast screen (game-plan/GAME-PLAN-settings.md l.148,
+  under `Paint dimensions and checks`) by Q6's method, step for step as Q6 mailed it at 4:32 AM MT: a dark-edge
+  pixel is a pixel the two stills differ in whose colour is the outer edge's; its floor is the bare still's
+  pixel at the same place; its ratio is the WCAG ratio of floor against dark, or, where a pale pixel lies
+  within the plan's distance, the better of that and floor against the nearest pale pixel; the plan's
+  percentile of those ratios, once in colour and once in grey, must reach the plan's ratio, and the plan's
+  share of the dark edge must have its pale pixel.
+- No number typed: `lawOf` reads the distance, the percentile, the ratio, the share and the three lands from
+  the plan's own sentence (12 px, 10th, 3:1, 95%; LA1, LA8, LA2), and fails by name where the sentence does not
+  say one. `paletteOf` reads `Dark outer rim` and `Bright interior motion` from the plan's table of palettes as
+  the data holds it (src/data/plan-tables/GAME-PLAN-settings.json); the palette in use is the data's setting
+  `danger_mark_palette`.
+- `tools/mark-floor.mjs` (new), `npm run mark-floor` (one script line of package.json, lent):
+  `node tools/mark-floor.mjs <marked.png> <bare.png> [--palette <name>] [--edge RRGGBB]` for one pair, and
+  `--check [--list <file>]` for every pair of a list; it writes out/work/mark-floor/check.json.
+- The gate's line FLOOR (`readMarkFloor`, tools/lib/gate2.mjs; row FLOOR of tools/GATE-2.md): NOT BUILT with no
+  list; NOT GREEN where a still is not there, with the words that make it; FAIL on a pair under the plan's
+  numbers, a land twice, a pair that cannot be read; PASS when every pair of the list is measured and passes.
+  The plan's lands not in the list yet are named and fail nothing. On main today it reads NOT BUILT: the
+  marks' painter's branch is not on main.
+- tests/tools/mark-floor.test.ts, 16 tests: the numbers against the plan's sentence, another plan's numbers,
+  the stronger of the two ratios, a pale pixel at the plan's distance and one pixel farther, only what the
+  marks changed, the list, the line's four states.
+
+PICKS (3, each in a comment):
+
+- tools/lib/mark-floor.mjs `COLOUR_NEAR`: a pixel is read as a palette colour within 2 of 255 a channel, as
+  Q6's script does (R37 and the plan's sentence name no tolerance).
+- tools/mark-floor.mjs, the list: Q6's file `src/world/marks/dev/screens.json`, `{ "screens": [ { "land",
+  "marked", "bare", "palette"?, "edge"?, "made"? } ] }`; the command makes no still (they are made in a browser
+  by Q6's still.mjs and git ignores them). Easy to undo: one line, or `--list`.
+- tools/lib/gate2.mjs `readMarkFloor`: a line of the gate of its own, FLOOR, and not a part of `npm run marks`
+  (that one reads where a picture comes from); the plan's lands not yet in the list fail nothing ("as the
+  lands come").
+
+MEASURED, the Node measure beside Q6's own script (origin/agent/world-marks 55a287a8,
+src/world/marks/dev/screen.py, run here with python3, OpenCV 5.1.0, numpy 2.5.5), on five pairs of pictures
+made here (640x400, a blurred noise floor, a ring and a lane painted with the palette's colours; throwaway,
+under /tmp):
+
+| pair | screen.py | tools/mark-floor.mjs |
+|---|---|---|
+| grass, the plan's rim | PASS 5.27 colour, 5.28 grey, 100.0% paired, 13,280 dark px | the same, every figure |
+| dark floor, the plan's rim | PASS 8.02, 8.00, 100.0%, 13,280 px | the same |
+| grass, `--edge CE1441` | FAIL 1.70, 1.70, 100.0% | the same |
+| a dark line with no pale edge | FAIL 6.15, 6.10, 57.2% paired, 11,267 px | the same |
+| the pale edge laid at the 12 px limit | FAIL 5.29, 5.28, 70.3% paired | FAIL 5.29, 5.28, 66.2% paired |
+
+The one difference is the one the tool's head names: the nearest pale pixel is found by its true distance in
+Node, where OpenCV's distance transform (mask 5) estimates it, so a pixel at the very limit is paired by one and
+not by the other. A painted mark's pale edge lies directly inside its dark edge, far from the limit.
+
+NOT DONE:
+
+- NOT MEASURED: Q6's two stills (LA1 step 38916: 4.25 colour, 4.24 grey; land 8: 6.27, 6.25). They are git-
+  ignored on Q6's machine and are not made here (Q6's branch, its browser stills and the world's packs are not
+  on main; no second tree on this disk). Q6 is asked to run the command on them and mail its two lines.
+- No list is written: it is Q6's file. No still is made by the command.
+- Paint outside the painted footprint (the same sentence of the plan) is not measured: two stills cannot show
+  it; Q6's test holds it. Whether a still is of this build is not read. A JPEG or WebP still is not read.
+- The plate of the plan's sentence (1179 x 2556 at 96.4 px/L) is not enforced: the still's window is the
+  list's maker's.
+
+MEASURED on c0fb98ac (holds 2fe41bb9): 4:38 to 4:44 AM MT, under `nice -n 15`: npm test exit 0, 238 files
+(237 passed, 1 skipped), 3,248 passed, 0 failed, 42 skipped (3,290).
+`npx tsc --noEmit` exit 0. `npm run build` exit 0: dist/ 703 files, 18,233,357 bytes. tests/tools: 14 files, 296 passed.
+
 ## GATE M2, a correction (Dec 3, 2026, 4:32 AM MT), holds origin/main 2fe41bb9
 
 The whole gate on d8ad8b5b (the section below) said FAIL for M2 and named the parts' keeper. That was wrong: the
