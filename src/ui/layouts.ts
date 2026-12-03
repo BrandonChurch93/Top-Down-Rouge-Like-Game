@@ -31,6 +31,8 @@ export interface LayoutElement {
   style?: string;
   size?: number;
   align?: string;
+  /** The room kept free left and right of the words, in the layout's units: one number for both, or [left, right] (SCHEMA.md l.135). */
+  pad?: number | number[];
   valign?: string;
   lines?: number;
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */

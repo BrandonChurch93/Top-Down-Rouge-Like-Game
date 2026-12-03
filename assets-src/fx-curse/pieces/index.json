@@ -1,0 +1,47 @@
+{
+  "sheet": "original/t1_curse.png",
+  "sha256": "8146d592af391a7972c99e2b351e61cee9755b0b020f31baf81eb66c27a43bcd",
+  "canvas": 1024,
+  "vineBox": [
+    40,
+    119,
+    1631,
+    318
+  ],
+  "share": 0.8,
+  "vinePxScaled": 1273,
+  "vinePx": [
+    800,
+    159
+  ],
+  "vineEndRows": [
+    84.08715167378536,
+    77.529096751177
+  ],
+  "stemRow": 80.80812421248118,
+  "strikeBox": [
+    574,
+    392,
+    1107,
+    849
+  ],
+  "strikeRadiusPx": 148,
+  "pieces": {
+    "vine": {
+      "paintBox": [
+        112,
+        431,
+        912,
+        588
+      ]
+    },
+    "strike": {
+      "paintBox": [
+        299,
+        329,
+        725,
+        695
+      ]
+    }
+  }
+}

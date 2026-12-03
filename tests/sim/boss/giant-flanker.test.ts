@@ -8,7 +8,7 @@ import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, levels, pros
 import { boss } from '../../../src/sim/boss/index';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithWall, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const CUT_IN = 'Giant Cut-in, inherited giant Pack Flanker move';
@@ -91,6 +91,19 @@ function loopLog(f: BossFixture, away: number, stop: () => boolean): [string, st
   return log;
 }
 
+/** The place of the added attack in a giant's loop, counted from nothing (ENEMIES-bosses.md l.614: the third attack). */
+const ADDED_PLACE = 2;
+
+/**
+ * The ticks the Pounce Chain lasts at its plain values, "from the start of its tell to the end of its
+ * recovery" (addendum 011, rule 3): the first lane's tell, every lunge, the crouch between two, the recovery.
+ */
+function chainSlot(f: BossFixture): number {
+  const T = (s: number) => f.ctx.ticks(s);
+  const lanes = lanesOfCard();
+  return T(g2('Tell', 'for_s')) + lanes * T(f.data.number('giant.pounce.travel_s')) + (lanes - 1) * T(g2('Timeline', 'for_s')) + T(kitCardDurationS('G2', 'Recovery'));
+}
+
 function laneHazard(f: BossFixture, l: LungeTold): Hazard {
   const h = f.state.hazards.find((x) => x.id === l.hazard);
   if (!h) throw new Error('the lane has no hazard');
@@ -159,10 +172,17 @@ describe('the loop of the Giant Gargoyle Hound', () => {
 });
 
 describe('the Giant Cut-in', () => {
-  it('is tried from its near range to its far range, and at no distance outside them', () => {
+  // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: "At giant size the
+  // inherited rush has no near end. The When of the Giant Cut-in ... hold[s] from the row's far end down to the
+  // touch and nearer."
+  it('is tried from its far range down to the touch and nearer, and at no distance beyond its far range', () => {
+    const n = bossFixture().data.number;
+    const touch = n('enemy_giant_body_radius_L') + n('rider_body_radius_L');
+    expect(touch).toBeLessThan(cut('When', 'from_L'));
     for (const [away, tells] of [
       [cut('When', 'to_L') + NEAR, false], [cut('When', 'to_L') - NEAR, true],
-      [cut('When', 'from_L') + NEAR, true], [cut('When', 'from_L') - NEAR, false],
+      [cut('When', 'from_L') + NEAR, true], [cut('When', 'from_L') - NEAR, true],
+      [touch, true], [touch / 2, true],
     ] as const) {
       const f = hound();
       until(f, () => {
@@ -486,7 +506,7 @@ describe('the Pounce Chain (card G2)', () => {
     ring.r = whole;
     expect(own(f).phase).toBe('rest');
     expect(own(f).attack).toBe('');
-    expect(f.state.hazards).toEqual([]);
+    expect(f.state.hazards.filter((h) => h.phase !== 'spent')).toEqual([]);
     until(f, () => own(f).phase !== 'rest', 'the end of the rest');
     expect(own(f).phase).toBe('opening');
   });
@@ -531,11 +551,16 @@ describe('the Pounce Chain (card G2)', () => {
   });
 });
 
+// The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4: "On the first tick of that
+// place the added attack starts if its card's When holds. If it does not, the giant's inherited move is told in
+// that place, with its own full tell, and the opening follows as written ... The place is not passed. Where the
+// inherited move cannot start on that tick either ... the land's rest stands in the place, and then the opening."
 describe('the Pounce Chain\'s place in the loop', () => {
-  it('is tried from its near range to its far range; outside them the giant walks on and tries on every tick', () => {
-    for (const [away, tells] of [
-      [g2('When', 'from_L') - NEAR, false], [g2('When', 'from_L') + NEAR, true],
-      [g2('When', 'to_L') - NEAR, true], [g2('When', 'to_L') + NEAR, false],
+  it('starts the chain on its first tick where the chain\'s When holds; nearer, the Cut-in is told in it; beyond its far end the place is a slot and the giant walks', () => {
+    expect(g2('When', 'from_L')).toBeLessThan(cut('When', 'to_L'));
+    for (const [away, phase, attack] of [
+      [g2('When', 'from_L') - NEAR, 'tell', 'cutin'], [g2('When', 'from_L') + NEAR, 'tell', 'pounce'],
+      [g2('When', 'to_L') - NEAR, 'tell', 'pounce'], [g2('When', 'to_L') + NEAR, 'approach', 'pounce'],
     ] as const) {
       const f = hound();
       const ring = f.state.boss!.ring!;
@@ -544,35 +569,122 @@ describe('the Pounce Chain\'s place in the loop', () => {
       place(f, { x: ring.x - away / 2, y: ring.y });
       rideTo(f, { x: ring.x + away / 2, y: ring.y });
       tick(f);
-      expect(own(f).attack, `at ${away} L`).toBe('pounce');
-      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'approach');
-      if (tells) continue;
-      // The slot is open and the giant walks at the rider: from too far it walks into its range, and from too
-      // near it starts on the first tick the rider has ridden into it.
-      // It walked in the tick its slot opened.
-      expect(bossBody(f).pos.x).toBeGreaterThan(ring.x - away / 2);
-      tick(f);
-      if (away < g2('When', 'from_L')) {
-        expect(own(f).phase).toBe('approach');
-        rideTo(f, at(bossBody(f).pos, 0, (g2('When', 'from_L') + g2('When', 'to_L')) / 2));
-        tick(f);
-      }
-      expect(own(f).phase).toBe('tell');
-      expect(own(f).attack).toBe('pounce');
+      expect(own(f).phase, `at ${away} L`).toBe(phase);
+      expect(own(f).attack, `at ${away} L`).toBe(attack);
+      expect(own(f).step).toBe(2);
+      // A tell locks where the test put the giant: no tick of the place was a walk before it.
+      if (phase === 'tell') expect(bossBody(f).pos).toEqual({ x: ring.x - away / 2, y: ring.y });
+      // Beyond the far end no tick of the place tells anything: the giant walks at him (addendum 011, rule 3).
+      if (phase === 'approach') expect(bossBody(f).pos.x).toBeGreaterThan(ring.x - away / 2);
+      // Whatever stood in the place, the opening follows it and no other attack is told before it. The stub's
+      // rider stands, so the giant that walks at him from beyond the far end comes within it and the chain is
+      // told (the slot's own tests are below).
+      const told = new Set<string>();
+      until(f, () => {
+        if (own(f).phase === 'tell') told.add(own(f).attack);
+        return own(f).phase === 'opening';
+      }, 'the opening');
+      expect([...told], `at ${away} L`).toEqual([attack]);
+      expect(own(f).loop).toBe(0);
     }
   });
 
-  it('a place that closes with no chain started is passed: it stays open for as long as the whole chain lasts, and the opening follows', () => {
+  // Addendum 011 (kit/addenda/011-a-mend-to-010.md), rule 3: "Too far ... the place is a slot ... It stays open
+  // for as long as the added attack itself lasts, from the start of its tell to the end of its recovery at
+  // their plain values ... While it is open the giant walks at the rider and tries on every tick. On the first
+  // tick the When holds, the added attack starts and plays whole".
+  it('beyond the chain\'s far end the slot is open: the giant walks at him and tries on every tick, and the chain starts on the first tick he is within it and plays whole', () => {
     const f = hound();
     const T = (s: number) => f.ctx.ticks(s);
     const n = f.data.number;
-    const lanes = lanesOfCard();
-    const slot = T(g2('Tell', 'for_s')) + lanes * T(n('giant.pounce.travel_s')) + (lanes - 1) * T(g2('Timeline', 'for_s')) + T(kitCardDurationS('G2', 'Recovery'));
-    // The card's own timeline ends its last lunge at the latest time it names.
-    const last = Math.max(...kitCard('G2').fields['Timeline']!.measures.map((m) => m.value));
-    expect(slot).toBe(T(last) + T(kitCardDurationS('G2', 'Recovery')));
+    const ring = f.state.boss!.ring!;
+    const far = g2('When', 'to_L');
+    beforePlace(f, ADDED_PLACE);
+    // The giant against the wall, he a hair beyond the far end on the line through the ring's middle.
+    place(f, { x: ring.x - ring.r + n('enemy_giant_body_radius_L'), y: ring.y });
+    rideTo(f, at(bossBody(f).pos, 0, far + NEAR));
+    tick(f);
+    expect(own(f).phase).toBe('approach');
+    expect(own(f).attack).toBe('pounce');
+    expect(own(f).step).toBe(ADDED_PLACE);
+    const laid = f.state.hazards.length;
+    const walked = T(cut('Tell', 'duration_s'));
+    expect(walked).toBeLessThan(chainSlot(f) - 1);
+    for (let i = 0; i < walked; i++) {
+      const x = bossBody(f).pos.x;
+      rideTo(f, at(bossBody(f).pos, 0, far + NEAR));
+      tick(f);
+      expect(own(f).phase, `tick ${i} of the slot`).toBe('approach');
+      expect(bossBody(f).pos.x, `tick ${i} of the slot`).toBeGreaterThan(x);
+      expect(f.state.hazards.length).toBe(laid);
+    }
+    // The first tick the When holds: the chain is told on it. It plays whole, every lane of the card, and
+    // the opening follows its recovery.
+    rideTo(f, at(bossBody(f).pos, 0, far - NEAR));
+    const log: [string, string, number][] = [];
+    let was = '';
+    until(f, () => {
+      const o = own(f);
+      const key = `${o.phase}/${o.attack}/${o.run}`;
+      if (key === was) log[log.length - 1]![2] += 1;
+      else log.push([o.phase, o.attack, 1]);
+      was = key;
+      return o.loop === 1;
+    }, 'the next loop');
+    const lunges: [string, string, number][] = [];
+    for (let k = 0; k < lanesOfCard(); k++) {
+      if (k > 0) lunges.push(['crouch', 'pounce', T(g2('Timeline', 'for_s'))]);
+      lunges.push(['strike', 'pounce', T(n('giant.pounce.travel_s'))]);
+    }
+    // The slot's one tick is the tick he rode in on, read before the giant tried.
+    expect(log.slice(0, lunges.length + 4)).toEqual([
+      ['approach', 'pounce', 1],
+      ['tell', 'pounce', T(g2('Tell', 'for_s') + n('boss_first_loop_extra_tell_s'))],
+      ...lunges,
+      ['recovery', 'pounce', T(kitCardDurationS('G2', 'Recovery'))],
+      ['opening', 'pounce', T(n('boss_opening_s'))],
+    ]);
+  });
+
+  // Addendum 011, rule 4: "A slot of rule 3 that closes with nothing started is passed, and the opening
+  // follows ... No rest is laid in its place and no inherited move is told there".
+  it('a rider who stays beyond the chain\'s far end for the whole slot: the place is passed when the slot closes, as long as the chain lasts at its plain values; no rest is laid in it, no Cut-in is told there, and the opening follows', () => {
+    const f = hound();
+    const T = (s: number) => f.ctx.ticks(s);
+    const n = f.data.number;
+    const ring = f.state.boss!.ring!;
+    const far = g2('When', 'to_L');
+    beforePlace(f, ADDED_PLACE);
+    place(f, { x: ring.x - ring.r + n('enemy_giant_body_radius_L'), y: ring.y });
+    const laid = f.state.hazards.length;
+    const log: [string, string, number][] = [];
+    let was = '';
+    let nearest = Infinity;
+    until(f, () => {
+      // The stub's rider stands where the test puts him: a hair beyond the far end on every tick, which no
+      // ring holds for long (the measures of 300 s are of the real rider, below).
+      rideTo(f, at(bossBody(f).pos, 0, far + NEAR));
+      const o = own(f);
+      const key = `${o.phase}/${o.attack}`;
+      if (key === was) log[log.length - 1]![2] += 1;
+      else log.push([o.phase, o.attack, 1]);
+      was = key;
+      if (o.phase === 'approach' && o.step === ADDED_PLACE) nearest = Math.min(nearest, Math.hypot(f.state.rider.pos.x - bossBody(f).pos.x, f.state.rider.pos.y - bossBody(f).pos.y));
+      return o.loop === 1;
+    }, 'the next loop');
+    expect(n('boss_first_loop_extra_tell_s')).toBeGreaterThan(0);
+    expect(log.slice(1, 3)).toEqual([['approach', 'pounce', chainSlot(f)], ['opening', 'pounce', T(n('boss_opening_s'))]]);
+    expect(nearest).toBeGreaterThan(far);
+    expect(f.state.hazards.length).toBe(laid);
+    console.log(`READING G2 slot: tell ${g2('Tell', 'for_s')} s, ${lanesOfCard()} lunges of ${n('giant.pounce.travel_s')} s, ${lanesOfCard() - 1} crouches of ${g2('Timeline', 'for_s')} s, recovery ${kitCardDurationS('G2', 'Recovery')} s, ${chainSlot(f)} ticks`);
+  });
+
+  it('is not passed by a rider who stands on the giant: the Cut-in is told with its own full tell, strikes and recovers, and the opening follows', () => {
+    const f = hound();
+    const T = (s: number) => f.ctx.ticks(s);
+    const n = f.data.number;
     beforePlace(f, 2);
-    // The rider stands on the giant: nearer than every range.
+    // The rider stands on the giant: nearer than the chain's near end.
     const log: [string, string, number][] = [];
     let was = '';
     until(f, () => {
@@ -584,8 +696,15 @@ describe('the Pounce Chain\'s place in the loop', () => {
       was = key;
       return o.loop === 1;
     }, 'the next loop');
-    expect(log.slice(1, 3)).toEqual([['approach', 'pounce', slot], ['opening', 'pounce', T(n('boss_opening_s'))]]);
-    expect(f.state.hazards).toEqual([]);
+    expect(log.slice(1)).toEqual([
+      ['tell', 'cutin', T(cut('Tell', 'duration_s') + n('boss_first_loop_extra_tell_s'))],
+      ['strike', 'cutin', T(cut('Strike', 'for_s'))],
+      ['recovery', 'cutin', T(cut('Recovery', 'duration_s'))],
+      ['opening', 'cutin', T(n('boss_opening_s'))],
+      // The last tick of the log is the first of the next loop.
+      log[log.length - 1]!,
+    ]);
+    expect(f.state.hazards.some((h) => h.card === 'G2')).toBe(false);
   });
 });
 
@@ -640,47 +759,100 @@ const hugs: Steer = (f) => {
   return Math.hypot(b.x - r.x, b.y - r.y) > touch + stride ? unit(b.x - r.x, b.y - r.y) : { x: 0, y: 0 };
 };
 
+/**
+ * He stays against its body as `hugs`, and leaves each told mark by the way the way-out check counted for it
+ * (BossOwn.way, the latest check's place): at full speed to that place, and on it until the strike is over.
+ */
+const sidesteps: Steer = (f) => {
+  const o = own(f);
+  if ((o.phase !== 'tell' && o.phase !== 'strike') || !o.way) return hugs(f);
+  const r = f.state.rider.pos;
+  const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+  const to = o.way.place;
+  return Math.hypot(to.x - r.x, to.y - r.y) > stride ? unit(to.x - r.x, to.y - r.y) : { x: 0, y: 0 };
+};
+
+
 /** Ride the span; what the giant did in it. */
-function reading(steer: Steer): { loops: number; openings: number; open: number; cuts: number; chains: number; lanes: number; passed: number } {
+function reading(steer: Steer): { loops: number; openings: number; open: number; cuts: number; chains: number; lanes: number; passed: number; rests: number; hits: number; byAdded: number; byInherited: number; byRest: number; byPassed: number; idle: number; twice: number } {
   const where = flankerFights().find((x) => x.land === 1)!;
   const f = bossFixture({ level: where.level, rider: true });
   enter(f, where.fight);
   const n = f.data.number;
   const stride = n('knight_ride_speed_L_s') / f.data.stepHz;
-  const got = { loops: 0, openings: 0, open: 0, cuts: 0, chains: 0, lanes: 0, passed: 0 };
+  const got = { loops: 0, openings: 0, open: 0, cuts: 0, chains: 0, lanes: 0, passed: 0, rests: 0, hits: 0, byAdded: 0, byInherited: 0, byRest: 0, byPassed: 0, idle: 0, twice: 0 };
+  // What stood in the place of the added attack, loop by loop (addendum 010, rule 4, as addendum 011 mends
+  // it): the added attack, the inherited move told there, the land's rest, or a far slot that closed with
+  // nothing started and was passed. A loop with none of the four did nothing in that place.
+  const ends = new Map<number, 'added' | 'inherited' | 'rest' | 'passed'>();
+  const end = (loop: number, by: 'added' | 'inherited' | 'rest' | 'passed'): void => {
+    if (ends.has(loop)) got.twice += 1;
+    ends.set(loop, by);
+  };
   let before = '';
   for (let i = 0, span = f.ctx.ticks(ADDENDUM_SPAN_S); i < span; i++) {
     const way = steer(f);
     const r = f.state.rider.pos;
     rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
-    tickWithWall(f);
+    // A tick of the far slot on which the added attack's When holds: the giant tries on it, so the slot must
+    // be over after it (addendum 011, rule 3). One on which it is still open is a tick the giant did nothing.
+    const slot = own(f).phase === 'approach' && own(f).step === ADDED_PLACE;
+    const away = Math.hypot(f.state.rider.pos.x - bossBody(f).pos.x, f.state.rider.pos.y - bossBody(f).pos.y);
+    const holds = away >= g2('When', 'from_L') && away <= g2('When', 'to_L');
+    tickWithHits(f);
     const o = own(f);
+    if (slot && holds && o.phase === 'approach') got.idle += 1;
     const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}/${o.run}`;
     if (now !== before) {
+      if (o.phase === 'tell' && o.attack === 'pounce') end(o.loop, 'added');
+      if (o.phase === 'tell' && o.attack === 'cutin' && o.step === ADDED_PLACE) end(o.loop, 'inherited');
+      if (o.phase === 'rest' && o.attack === '' && o.step === ADDED_PLACE) end(o.loop, 'rest');
       if (o.phase === 'tell' && o.attack === 'cutin') got.cuts += 1;
       if (o.phase === 'tell' && o.attack === 'pounce') got.chains += 1;
       if (o.phase === 'strike' && o.attack === 'pounce') got.lanes += 1;
+      if (o.phase === 'opening' && before.startsWith('approach/')) end(o.loop, 'passed');
       if (o.phase === 'opening' && before.startsWith('approach/')) got.passed += 1;
+      if (o.phase === 'opening' && before.startsWith('rest/')) got.rests += 1;
       if (o.phase === 'opening') got.openings += 1;
     }
     before = now;
   }
   got.loops = own(f).loop;
+  // Only the loops that are over are counted: the one under way has not reached its last place yet, or has.
+  for (const [loop, by] of ends) {
+    if (loop >= got.loops) continue;
+    if (by === 'added') got.byAdded += 1;
+    else if (by === 'inherited') got.byInherited += 1;
+    else if (by === 'rest') got.byRest += 1;
+    else got.byPassed += 1;
+  }
   got.open = events(f, 'bossOpen').filter((e) => e.type === 'bossOpen' && e.open).length;
+  got.hits = events(f, 'riderHit').length;
   return got;
 }
 
-describe('addendum 005, rule 6: the rider who stays out of the range of the Pounce Chain for 300 s', () => {
+// The measures of addendum 010, rule 8 (kit/addenda/010-a-giant-against-its-body.md): "on the Giant Pack Flanker
+// ... with this addendum built, the rider who stays against the body for 300 s: loops, openings, inherited moves
+// told, added attacks told, and hits landed on him. Second ... the rider who only rides away, who should read as
+// he does in the measures above". The hits are the real rider's (step 10, rider.takeHits), kept alive by the test.
+describe('addendum 010, rule 8: 300 s against the Giant Gargoyle Hound', () => {
   it('he who only rides away is met by the chain: it starts in its place and the opening comes in every loop', () => {
     const got = reading(kites);
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.chains + got.passed).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G2 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    // Every loop of the ride is answered for: its last place held the chain, a Cut-in, the land's rest, or a
+    // far slot that closed with nothing started (addendum 011, rule 4), one of the four and once. A loop that
+    // did nothing there is red, and so is a tick of the slot on which the chain's When held and nothing
+    // started.
+    expect(got.byAdded + got.byInherited + got.byRest + got.byPassed).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    expect(got.idle).toBe(0);
+    expect(got.chains).toBeGreaterThan(0);
+    console.log(`READING G2 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 
-  it('he who stays against its body is nearer than both ranges: no lane is told, every place is passed, and the opening comes in every loop', () => {
+  it('he who stays against its body is struck at: Cut-ins are told at him in every loop, no place of the chain is passed, and the opening comes in every loop', () => {
     const n = bossFixture().data.number;
     expect(n('enemy_giant_body_radius_L') + n('rider_body_radius_L')).toBeLessThan(cut('When', 'from_L'));
     expect(cut('When', 'from_L')).toBeLessThan(g2('When', 'from_L'));
@@ -688,7 +860,29 @@ describe('addendum 005, rule 6: the rider who stays out of the range of the Poun
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.passed).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G2 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    expect(got.cuts).toBeGreaterThan(got.loops);
+    // He who does not leave the lane is struck: the rush lands.
+    expect(got.hits).toBeGreaterThan(got.loops);
+    console.log(`READING G2 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+  });
+
+  it('he who stays against its body and leaves each told mark by the check\'s way: the marks are told at him all the same, and the opening comes in every loop', () => {
+    const got = reading(sidesteps);
+    expect(got.loops).toBeGreaterThan(0);
+    expect(got.openings).toBeGreaterThanOrEqual(got.loops);
+    expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
+    expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    // No mark lands on him: the way the check counted is ridden in the tell's time.
+    expect(got.hits).toBe(0);
+    console.log(`READING G2 sidestepper ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 });

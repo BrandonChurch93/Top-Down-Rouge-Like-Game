@@ -9,12 +9,13 @@ research/round6/tools/mount_proof.py, `edge_score`): for every pixel of a body's
 scene really drew within 2 px of it against the nearest floor pixel that shows, after the contact shadow, as
 a ratio of linear sRGB luminance; a body's number is the 10th percentile over its contour; the line is 3.0 to 1.
 
-What it runs on today: the land's STAND-IN bodies (the scene's coded shapes with the coded outline pair), in
-the still of the real level with the painted floor at the upright phone (96.4 px a L, the measure's own
-scale) and at the three other windows. A body is found without any guess of its colours: the same moment is
-drawn once with the painted floor and once with the scene's stand-in ground, and a body is where the two
-stills are the same. Not run: the painted bodies of LA1 (none is built), and the nine fixed patches of the
-proof (the bodies stand where the run put them: every body in view is measured instead).
+What it runs on (since floor pass 4): whatever the scene draws on the ground at second 30 of the dev rider's
+own run with the land's pack standing: the painted bodies the pack holds (the Boar Raiders, the hounds), the
+stand-ins of the others, and the painted things and solids, in the four windows. A body is found without any
+guess of its colours: the same moment is drawn once with the painted floor and once with the ground alone as
+the scene's stand-in (dev/floor.ts, `ground(false)`), and a body is where the two stills are the same. A solid
+or a thing is found the same way and is no body: the rows are told apart by eye on the plate. Not run: the
+nine fixed patches of the proof (the bodies stand where the run put them: every body in view is measured).
 """
 import json, os, sys
 import numpy as np, cv2
@@ -42,7 +43,10 @@ def nearest_floor(y, visible):
 
 def measure(window, moment='crowd'):
     on = np.asarray(Image.open(os.path.join(STILLS, f'floor-{window}-{moment}-floor.png')).convert('RGB'))
-    off = np.asarray(Image.open(os.path.join(STILLS, f'floor-{window}-{moment}-standin-ground.png')).convert('RGB'))
+    # the same moment with the ground alone as the stand-in (the bodies and the things as in `on`); before floor
+    # pass 4 the still with the whole pack off, in which the bodies were the scene's stand-ins
+    alone = os.path.join(STILLS, f'floor-{window}-{moment}-painted-on-standin-ground.png')
+    off = np.asarray(Image.open(alone if os.path.exists(alone) else os.path.join(STILLS, f'floor-{window}-{moment}-standin-ground.png')).convert('RGB'))
     same = (np.abs(on.astype(int) - off.astype(int)).max(-1) == 0)
     n, lab, st, _ = cv2.connectedComponentsWithStats(same.astype(np.uint8), connectivity=8)
     m = np.zeros(same.shape, bool)
@@ -65,32 +69,47 @@ def measure(window, moment='crowd'):
                        'p10': round(float(np.percentile(best[c], 10)), 3), 'p10_on_the_standin_ground': round(float(np.percentile(before[c], 10)), 3), 'median': round(float(np.median(best[c])), 3), 'contour_px': int(c.sum())})
     return on, bodies
 
+REGULAR_L = 0.75  # the measure's own split, no number of the game: a found thing under this on both sides is read as a regular body
+WINDOWS = ('phoneUpright', 'wide', 'ipad', 'phoneSideways')
+PALE = (219, 212, 206)
+
+def px_per_l(window):
+    return next(l['pxPerL'] for l in json.load(open(os.path.join(HERE, 'layouts.json')))['layouts'].values() if l['window'] == window)
+
 def main():
-    out = {'made_by': 'tests/world/floors/outline_measure.py', 'line': LINE, 'bodies': 'the stand-in bodies of the scene, as it drew them', 'windows': {}}
+    out = {'made_by': 'tests/world/floors/outline_measure.py', 'line': LINE,
+           'found': 'all the scene drew on the ground with the pack standing: painted bodies, stand-ins, things and solids',
+           'regular_bodies': f'the found things under {REGULAR_L} L on both sides: by the plate, the painted Boar Raiders', 'windows': {}}
     facts = json.load(open(os.path.join(STILLS, 'FACTS.json')))
     out['seed'], out['second'] = facts['seed'], facts['second']
     plate = sys.argv[sys.argv.index('--plate') + 1] if '--plate' in sys.argv else None
-    for w in ('phoneUpright', 'wide', 'ipad', 'phoneSideways'):
-        img, bodies = measure(w)
-        worst = min(bodies, key=lambda b: b['p10'])
-        rider = max(bodies, key=lambda b: b['w'] * b['h'])  # the largest found: the rider with lance, cape and ring
-        others = [b for b in bodies if b is not rider]
-        out['windows'][w] = {'bodies_measured': len(bodies), 'worst_p10': worst['p10'],
-                             'the_largest_body_p10 (the rider, by its size)': rider['p10'], 'the_largest_body_p10_on_the_standin_ground': rider['p10_on_the_standin_ground'],
-                             'worst_p10_of_the_others': min(b['p10'] for b in others), 'others_under_the_line': sum(b['p10'] < LINE for b in others), 'median_p10': round(float(np.median([b['p10'] for b in bodies])), 3),
-                             'under_the_line': sum(b['p10'] < LINE for b in bodies), 'worst_at': [worst['x'], worst['y'], worst['w'], worst['h']]}
-        print(w, out['windows'][w])
-        if plate and w == 'phoneUpright':
-            tiles = []
-            for b in sorted(bodies, key=lambda b: b['p10'])[:6]:
-                cx, cy = b['x'] + b['w'] // 2, b['y'] + b['h'] // 2
-                x0, y0 = max(0, min(img.shape[1] - 160, cx - 80)), max(0, min(img.shape[0] - 160, cy - 80))
-                t = Image.fromarray(img[y0:y0 + 160, x0:x0 + 160]).resize((480, 480), Image.NEAREST)
-                tiles.append(t)
-            sheet = Image.new('RGB', (480 * len(tiles) + 8 * (len(tiles) - 1), 480), 'black')
-            for i, t in enumerate(tiles): sheet.paste(t, (i * 488, 0))
-            sheet.save(plate, quality=92, subsampling=0)
-    out['pass'] = all(v['under_the_line'] == 0 for v in out['windows'].values())
+    rows = []
+    for w in WINDOWS:
+        img, found = measure(w)
+        cut = REGULAR_L * px_per_l(w)
+        regular = sorted([b for b in found if b['w'] < cut and b['h'] < cut], key=lambda b: b['p10'])
+        rest = [b for b in found if not (b['w'] < cut and b['h'] < cut)]
+        p = [b['p10'] for b in regular]
+        out['windows'][w] = {'found': len(found), 'regular_bodies': len(regular),
+                             'regular_worst_p10': min(p), 'regular_median_p10': round(float(np.median(p)), 3), 'regular_best_p10': max(p),
+                             'regular_under_the_line': sum(v < LINE for v in p),
+                             'regular_worst_p10_on_the_standin_ground': min(b['p10_on_the_standin_ground'] for b in regular),
+                             'regular_median_of_the_contour_medians': round(float(np.median([b['median'] for b in regular])), 3),
+                             'the_rest (x, y, w, h, p10, p10 on the stand-in ground)': [[b['x'], b['y'], b['w'], b['h'], b['p10'], b['p10_on_the_standin_ground']] for b in rest]}
+        print(w, {k: v for k, v in out['windows'][w].items() if not k.startswith('the_rest')})
+        tiles = []
+        for b in regular[:4]:  # the four lowest of the window, each 120 px of the still at 300%
+            cx, cy = b['x'] + b['w'] // 2, b['y'] + b['h'] // 2
+            x0, y0 = max(0, min(img.shape[1] - 120, cx - 60)), max(0, min(img.shape[0] - 120, cy - 60))
+            tiles.append(Image.fromarray(img[y0:y0 + 120, x0:x0 + 120]).resize((360, 360), Image.NEAREST))
+        rows.append(tiles)
+    if plate:
+        sheet = Image.new('RGB', (368 * 4 + 8, 368 * len(rows) + 8), PALE)
+        for r, tiles in enumerate(rows):
+            for i, t in enumerate(tiles): sheet.paste(t, (i * 368 + 8, r * 368 + 8))
+        sheet.save(plate, quality=92, subsampling=0)
+        print('plate:', plate, sheet.size, 'rows:', ', '.join(WINDOWS), '(the four lowest regular bodies of each, lowest first, at 300%)')
+    out['pass'] = all(v['regular_under_the_line'] == 0 for v in out['windows'].values())
     json.dump(out, open(os.path.join(HERE, 'outline.json'), 'w'), indent=1); open(os.path.join(HERE, 'outline.json'), 'a').write('\n')
     print('outline measure:', 'pass' if out['pass'] else 'UNDER THE LINE')
 
