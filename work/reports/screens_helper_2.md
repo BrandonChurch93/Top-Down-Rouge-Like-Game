@@ -4,18 +4,84 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## Revs (newest on top)
+
+### b4cc9af8 (committed 1:30 AM MT, measured by 1:36 AM MT): store, buy_confirm, outfitter, stable (all eight bound)
+
+- Holds origin/agent/screens 8f9e07fb and origin/main f878077c (both merged, no conflict). The commit after it
+  holds this file alone.
+- MEASURED in a fresh worktree of b4cc9af8 (`/tmp/trial`, node_modules linked): `npm test` exit 0 (plan-values
+  --check, tsc --noEmit, vitest): 184 files passed, 2478 tests passed, 0 failed, 32 skipped. `npm run build`
+  exit 0. `node tests/app/page-check.mjs stills only=<screen>`: "all passed", exit 0, for stable (36 stills),
+  outfitter (33), store (60), buy_confirm (28).
+- The four reds of 0c94beca (M8 on store, upgrades, world_map; the carry test on the Store's two one-size
+  moments) are gone with G's mend in 8f9e07fb; nothing of mine was changed for them.
+- SEEN in the stills (the files as composed: a still opens a screen with `live` false, so it shows no binder's
+  work): stable, outfitter, store and buy_confirm draw whole in the four windows; words, plates, tabs, pips,
+  EQUIP, BUY, the lock's two lines and the achievement's task are in place; every picture of `art/cache/` is a
+  stand-in box or ring (the files are not in the repo). On the upright phone the Store's second row of tiles
+  shows no name (it is cut by the list's window, as composed).
+- Text size 125% and 150%: bound and tested on every file of the three sizes (the same expectations); drawn
+  and looked at after this rev, see the next section.
+- The gate's seam titles (`M12.10: `, `M12.11: `, `M12.16: `, tools/GATE-2.md on agent/gate): none is proved by
+  a binder test of mine, so no test of mine is titled so (the lead's ruling of 1:37 AM MT: the pick stands).
+  The three lines of game-plan/STORES.md section 4: M12.10 = l.177 "Layout: `viewport-fit=cover`, safe areas
+  that can be set from outside, and any resize or turn during a run handled by the window rule (LR515)";
+  M12.11 = l.178 "Input: pointer events and the standard Gamepad mapping"; M12.16 = l.183 "Words: the strings
+  that name keys, a mouse, a tab or a browser have wordings for touch and for an app". Mailed at 1:40 AM MT to
+  /root/tools_builder and /root/sandbox_prober. STATED by /root/sandbox_prober (1:42 AM MT): M12.16 is its own
+  with G after T21 LANDED; M12.10 and M12.11 are not its own and it told the lead they lack an owner.
+
+### The look at 125% and 150% (owed to the lead; MEASURED 1:41 to 1:47 AM MT on the build of b4cc9af8)
+
+- How: a scratch script (not committed) on the built page in the headless browser, the four windows; for each
+  of 125 and 150, `window.game.setTextSize(pct)`, `window.game.openScreen(screen, moment)`, a still of the
+  stage. 243 stills a size (every moment of my eight in every window that holds it), 0 page faults, no moment
+  refused. The files drawn are the `_t125` and `_t150` ones as composed (a still shows no binder's work).
+- LOOKED AT by me, both sizes side by side, in the wide window, the iPad, the upright phone and the sideways
+  phone, one moment a screen (24 sheets): world_map `realm_save_a`, mount_won `longest_name`, upgrades
+  `forge_save_a`, refund_confirm `refund_with_saved_run`, store `focus_tab_stock_buy`, buy_confirm
+  `found_weapon_over_store`, outfitter `owned_equip`, stable `mutation_preview`. The other moments are drawn
+  and NOT looked at.
+- SEEN, all eight: the words are larger at 125% and larger again at 150% (G's mend holds); titles, wallets,
+  tabs, rows, prompts and buttons keep their words inside their plates; a list shows fewer rows and its last
+  row cut by the list's window (it scrolls), a long word goes to two lines (HORSE CLOTH and its value on the
+  Stable at 150%, a tile's name on the Outfitter, the prompt's lines); the Store's tiles turn from a grid of
+  pictures into rows at 150% on the computer.
+- SEEN and listed as faults or doubts, each as composed (none is a binder's):
+  1. upgrades, iPad at 150% (and under refund_confirm): ATTACK SPEED goes to two lines and its second line
+     stands on the row's lower edge.
+  2. A title's rule with its diamond is drawn through the foot of the title's letters: upgrades on the computer
+     (UPGRADES), refund_confirm in every window (REFUND UPGRADES?), outfitter and mount_won on the sideways
+     phone. The same is seen at 100% (the stills of b4cc9af8), so it is not the Text size's.
+  3. world_map, iPad at 150%: the fourth column's plaques (SCORCHED WASTES, FROSTPEAK PASS) are cut by the
+     window's right edge and a pan bar stands under the map (the map pans there); on the sideways phone the
+     second plaque is cut by the tip's panel at both sizes (the map pans there too).
+  4. stable, sideways phone, both sizes: a cream bar with no word stands over the Equipped plate (the top of
+     the mutation panel, cut by the list's window).
+  5. upgrades on the computer, both sizes: a row's five pips are seen as one small gold dot (the empty pips
+     are not seen against the row).
+  6. Pictures: every well, medallion and painting is a stand-in box or ring (art/cache is not in the repo).
+
+### 1f39813f (committed 1:03 AM MT): world_map, mount_won, upgrades, refund_confirm
+
+- MEASURED: `npm test` 168 files, 2263 passed, 0 failed, 31 skipped; tsc clean; build exit 0.
+
 ## State of the eight (updated at each rev)
 
-| Screen | Layouts carried | Binder | Test | Stills |
-|---|---|---|---|---|
-| world_map | 78 (7 moments; `scrolled` on the two phones only) | yes | 8 tests | 4 windows x 5 moments (as composed) |
-| mount_won | 48 (4 moments) | yes | 5 tests | see the rev's lines |
-| upgrades | 108 (9 moments) | yes | 8 tests | see the rev's lines |
-| refund_confirm | 24 (2 moments) | yes | 5 tests | see the rev's lines |
-| buy_confirm | not yet | | | |
-| stable | not yet | | | |
-| outfitter | not yet | | | |
-| store | not yet | | | |
+| Screen | Layouts carried | Binder | Test |
+|---|---|---|---|
+| world_map | 78 (7 moments; `scrolled` on the two phones only) | yes | `tests/ui/binders/world_map.test.ts` |
+| mount_won | 48 (4 moments) | yes | `mount_won.test.ts` |
+| upgrades | 108 (9 moments) | yes | `upgrades.test.ts` |
+| refund_confirm | 24 (2 moments) | yes | `refund_confirm.test.ts` |
+| store | 182 files (the two `text_size_*` moments at their one size) | yes | `store.test.ts` |
+| buy_confirm | 84 files | yes | `buy_confirm.test.ts` |
+| outfitter | 99 files | yes | `outfitter.test.ts` |
+| stable | 108 (11 moments; `tiles_scrolled` on the two phones, `preview_scrolled` on the iPad, `widest_mount` on the computer) | yes | `stable.test.ts` |
+
+All eight are bound. Every test is one file a screen, over every carried file (the four families, the three Text
+sizes), and reads each expectation from the data or from the file as carried.
 
 ## How a G2 binder is built (for G, who wires them)
 
@@ -86,6 +152,80 @@ opens `momentOf(view)` and calls `show`.
   other 23 files do).
 - MEASURED by the test: on every composed file the amount equals the spending of the forge drawn under it.
 
+### store (`src/ui/binders/store.ts`)
+
+- View `StoreView { gold, tab, picked, owned, cleared (levels cleared by land number), revealed (found weapons
+  seen), deeds (count done by achievement id), fresh (ids marked New) }`. The stock is the catalogue's Store and
+  Outfitter groups (`ITEMS`: id, tab, price, lock none | start | reveal | lord{land} | deed{deed}).
+- `momentOf(view)`: the composed moment of the view's tab and of the picked thing's form (`formOf`).
+- Says: wallet; the tabs and the tab on; each tile's state (price, Owned, padlock, New, the gold rim of the
+  picked one); the detail's name, price, BUY (dead with its reason when it cannot be bought) and the lock's line
+  (the lord and his land, or the deed and how far it is done).
+- Controls: `menu.store.tab_<tab>` on each tab (show that tab), `menu.store.item.<id>` on each tile (pick it),
+  `menu.store.buy` (BUY: open Buy confirm over the Store for the picked thing).
+- Stand-ins until DATA1 is on main (PICK below): the lock is read from the catalogue's "Opened by" cell; a
+  deed's target from the Achievements group.
+
+### buy_confirm (`src/ui/binders/buy_confirm.ts`)
+
+- View `BuyView` = `{ over: 'store', store }` | `{ over: 'loadout', gold, mount, starter, thing }` |
+  `{ over: 'upgrades', forge }`: the prompt lies over the screen that opened it, which is shown by that screen's
+  own `show` (the elements before the piece with `dim: true`); `showPrompt(over, view)` binds the prompt alone.
+- `momentOf(view)`: `look` (a look bought at the Store), `found_weapon_over_store`, `starter_weapon` and
+  `found_weapon_over_loadout` (over the Loadout), `upgrade_rank`, `single_purchase` (over the forge).
+- Says: the thing's name in capitals, its price, the wallet before and after, the found weapon's note.
+- Controls: `menu.store.buy.confirm` (the prompt's BUY: take the price, own the thing, close to the screen
+  under it), `menu.common.cancel` (CANCEL: close, nothing changed).
+- Gaps of the composed files (not worked around): `look` is composed over the Armour tab only; a starter bought
+  at the Store is shown on `found_weapon_over_store` without the found note; `focus_trap` tells no purchase of
+  its own (it is the app's ring).
+
+### outfitter (`src/ui/binders/outfitter.ts`)
+
+- View `OutfitView { gold, tab, picked, owned, cleared, deeds, worn (the look worn, by tab) }`.
+  A look's state: worn | owned | store (for sale at the Store) | lord | deed.
+- `momentsOf(view)` best first, `momentOf(view)` the first of them: owned and not worn `owned_equip`; under a
+  deed `grid_scrolled`; under a lord `locked_look_lord` then `locked_look`; for sale `tab_<tab>` (or
+  `locked_look` for armour and horse cloth); worn the tab's own file.
+- `show` lays the view's tab on the file's own grid when the file is of another tab, dresses each tile from the
+  file's own samples, and says the foot: EQUIP, or nothing, or "get it in the Store", or the lord and the land,
+  or the deed's name and its task.
+- Controls: `menu.outfitter.equip` (EQUIP: wear the picked look), `menu.outfitter.look.<id>` on each tile (pick
+  it), each tab by its text key (show that tab).
+- Gaps of the composed files: EQUIP is composed on the armour tab only; the achievement's task on the dyes only;
+  `locked_look_lord` on the upright phone only (9 files of the other families are not in the source: there the
+  lord's line stands on one line without the land's); `tab_horse_cloth` has no foot line. A grid laid again
+  shows pictures `<id>.webp` by the files' own pattern (`armour_default` and `dye_default` are `knight.webp` as
+  composed). On the sideways phone a tile is its picture alone (no EQUIPPED or ACHIEVEMENT words).
+
+### stable (`src/ui/binders/stable.ts`)
+
+- View `StableView { gold, cleared (levels cleared by land number), mount (ridden), picked (in the stall),
+  cloth (horse cloth worn), preview (stage previewed by line), legend (the line whose first stage the legend
+  tells: the row last pressed) }`. The nine mounts are the catalogue's Stable group; a mount is won when the
+  lord of its land falls (`isWon`), the mount of no land is owned from the start. The six lines and their three
+  stages are read from the plan's table (PICK below).
+- `momentOf(view)`: `locked_mount` (the stall's mount is not won), `earned_mount` (won, not ridden),
+  `mutation_preview` (the ridden mount, a line previewed), else `stall_save_a`. The other moments are the app's
+  (the ring: `focus_tile_row`, `focus_tile_row_b`; a scroll: `tiles_scrolled`, `preview_scrolled`; the cloth
+  chooser: `horse_cloth`, `horse_cloth_stepper`; the longest name: `widest_mount`) and `show` binds them alike.
+- Says: wallet; each tile's well (picked with the file's glow, locked with the padlock, open) from the file's
+  own samples; the tick over the mount ridden (moved by the offset between the two tiles); the stall's name in
+  capitals and picture (the mount's, or with a line previewed that stage's); each line's pips, its row picked
+  when a stage is previewed, the stage's name; the legend of the first stage by line; the horse cloth worn;
+  under the stall Equipped, EQUIP, or the lord and his land.
+- Controls: `menu.stable.mount.<id>` on each tile (put that mount in the stall), `menu.stable.line.<line>` on
+  each row (step that line's preview: none, 1, 2, 3, none; set `legend` to the line), `menu.stable.equip`
+  (EQUIP: ride the stall's mount), `menu.stable.cloth:less` and `:more` (the stepper's arrows on
+  `horse_cloth_stepper`: wear the cloth before or after among those owned).
+- Gaps of the composed files: each file holds one form under the stall (Equipped, or EQUIP, or the lock's two
+  lines); on a file of another form `show` hides the file's and cannot add the other (the app opens
+  `momentOf(view)`, which holds the right one). With lines of two elements previewed the picture is the first
+  such row's stage (as `mutation_preview` is composed: fire and storm previewed, the picture fire's). No file
+  with the ridden mount in the stall shows an open well: its part is then read as what the picked and the locked
+  wells' names share. The stall's picture and the tiles' are `art/cache/*.webp`, not in the repo (stand-in boxes
+  in the stills). Turn left and Turn right have nothing to turn: the stall's art is one still.
+
 ## PICKS (each marked PICK in the code with its plan line)
 
 1. `src/ui/binders/world_map.ts` newSaveView: the view of a new save (exact-rules l.141 I1, l.143 I2; wallet
@@ -101,17 +241,37 @@ opens `momentOf(view)` and calls `show`.
 6. `src/ui/binders/upgrades.ts` a single picked and owned: BUY dead, no reason line (the row says Owned;
    exact-rules l.199 I8).
 7. `src/ui/binders/refund_confirm.ts` newSaveView: the forge of a new save, no saved run (exact-rules l.119 H1).
+8. `src/ui/binders/store.ts` the lock of a row read from the catalogue's "Opened by" cell, a stand-in until
+   DATA1's parsed lock (DV15) is on main (exact-rules l.145 I3).
+9. `src/ui/binders/store.ts` newSaveView: nothing bought, no land cleared, no found weapon seen, no wallet
+   (exact-rules l.119 H1, l.199 I8).
+10. `src/ui/binders/buy_confirm.ts` newSaveView: over the Store the first thing for sale of the file's tab; over
+    the Loadout the first weapon for sale; over the forge the first rank of the first kind (exact-rules l.119 H1,
+    l.199 I8).
+11. `src/ui/binders/outfitter.ts` newSaveView: the looks owned from the start worn, nothing else owned
+    (exact-rules l.119 H1).
+12. `src/ui/binders/stable.ts` MOUNTS: a mount's land read from the catalogue's "Opened by" cell, a stand-in
+    until DATA1's mount land (DV15) is on main (exact-rules l.145 I3).
+13. `src/ui/binders/stable.ts` LINES: the lines and stages read from the plan's table (BALANCE-build.md l.146
+    to l.163), a stand-in until DATA1's `dataTable('mutations')` (DV14) is on main.
+14. `src/ui/binders/stable.ts` newSaveView: the start's mount ridden and in the stall, every other under its
+    lord, the start's horse cloth, no line previewed, no wallet (exact-rules l.119 H1).
 
 ## Asks to G (compose.ts, paint.ts, the app), none worked around
 
 1. `iconbox` is no control: Back is dead on world_map, upgrades (and will be on store, outfitter, stable).
+   MENDED by G in 8f9e07fb (STATED, G's mail of 1:14 AM MT: iconbox, icon, chip, small, field, slider, stepper are
+   controls; Back's id is `back`). The "Dead today" lines above were written before that mend.
 2. `shape: 'line'` pieces are not drawn: the roads of the map.
 3. A `free: true` box is not sized to its words (wallet plate, count pills); nor is a `section.pill` or a centred
    group whose box follows its word. The binders keep the file's box.
 4. The map's scroll should bring the picked land into view on the phones; the forge's list its picked row.
 5. `openScreen(screen, moment)` shows the file with `live` false, so a still never shows a binder's work. Ask: a
    way to open a menu screen live (the app's own road will do after T21).
-6. Text size 125% and 150%: judged at 100% as told (the fault of `size` not scaled is G's).
+6. Text size 125% and 150%: judged at 100% as told (the fault of `size` not scaled is G's). MENDED by G in
+   8f9e07fb (STATED, the same mail: words drawn at the Text size's own size).
+7. The Stable's and the Outfitter's Turn left and Turn right, and a stepper's two arrows, are controls now; the
+   binders give them nothing to do but the Stable's cloth stepper (`menu.stable.cloth:less`, `:more`).
 
 ## What I saw in the stills (MEASURED: files under out/work/screens/, not committed)
 

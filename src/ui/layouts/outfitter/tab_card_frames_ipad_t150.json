@@ -1,0 +1,709 @@
+{
+ "screen": "Outfitter, tab_card_frames",
+ "screen_id": "outfitter",
+ "shape": "ipad",
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    24.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    800.5,
+    68.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "screen title plate",
+   "box": [
+    351.0,
+    56.0,
+    321.5,
+    76.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "screen title word",
+   "box": [
+    372.0,
+    75.0,
+    279.5,
+    44.0
+   ],
+   "style": "title",
+   "size": 44.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.outfitter.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    24.0,
+    150.0,
+    976.0,
+    64.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      0.0,
+      0.0,
+      170.5,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 5, each tab as wide as its word asks (the same room beside each label); every label 26 pt on one line; 25.0 pt or more beside every label; rows allowed: 1"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      178.5,
+      0.0,
+      118.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      304.5,
+      0.0,
+      176.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      488.5,
+      0.0,
+      241.5,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      738.0,
+      0.0,
+      238.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    24.0,
+    222.0,
+    411.5,
+    507.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    73.0,
+    515.5,
+    313.0,
+    75.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art card_frame_riveted_iron",
+   "box": [
+    146.5,
+    314.5,
+    166.5,
+    224.5
+   ],
+   "picture": "art/cache/card_frame_riveted_iron.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    34.0,
+    655.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 32.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    361.5,
+    655.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      18.5,
+      16.0,
+      27.0,
+      32.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "foot bar",
+   "box": [
+    450.0,
+    609.0,
+    550.0,
+    120.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "foot bar line 1",
+   "box": [
+    464.0,
+    650.0,
+    522.0,
+    38.5
+   ],
+   "style": "heading",
+   "size": 22,
+   "scales": true,
+   "lines": 2,
+   "text_key": "menu.outfitter.get_in_store"
+  },
+  {
+   "name": "looks frame",
+   "box": [
+    450.0,
+    222.0,
+    550.0,
+    379.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "looks",
+   "clip": "y",
+   "box": [
+    458.0,
+    227.0,
+    534.0,
+    369.0
+   ],
+   "content_h": 615.0,
+   "children": [
+    {
+     "name": "card nameplate",
+     "box": [
+      0.0,
+      0.0,
+      518.0,
+      116.0
+     ],
+     "part": "card.frame.dark"
+    },
+    {
+     "name": "look name",
+     "box": [
+      10.0,
+      34.0,
+      498.0,
+      48.0
+     ],
+     "style": "item_name",
+     "size": 30,
+     "scales": true,
+     "lines": 2,
+     "name_id": "card_frame_riveted_iron"
+    },
+    {
+     "name": "tile look Standard Frame",
+     "box": [
+      0.0,
+      124.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "look Standard Frame name",
+       "box": [
+        117.5,
+        10.5,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_default"
+      },
+      {
+       "name": "look Standard Frame line 1",
+       "box": [
+        117.5,
+        75.5,
+        132.0,
+        29.0
+       ],
+       "style": "small_gold",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.outfitter.equipped"
+      }
+     ]
+    },
+    {
+     "name": "PLACEHOLDER ART",
+     "box": [
+      1.5,
+      125.5,
+      112.0,
+      112.0
+     ],
+     "fill": "rgba(120,40,160,.35)",
+     "stroke": "rgba(200,120,255,.9)",
+     "stroke_w": 1,
+     "bleed": true
+    },
+    {
+     "name": "tile look Riveted Iron",
+     "box": [
+      263.0,
+      124.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "look Riveted Iron picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_riveted_iron.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Riveted Iron gold rim",
+       "box": [
+        0.0,
+        0.0,
+        255.0,
+        115.0
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "look Riveted Iron padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Riveted Iron name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_gold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_riveted_iron"
+      }
+     ]
+    },
+    {
+     "name": "tile look Carved Oak",
+     "box": [
+      0.0,
+      247.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Carved Oak picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_carved_oak.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Carved Oak padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Carved Oak name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_carved_oak"
+      }
+     ]
+    },
+    {
+     "name": "tile look Gold Filigree",
+     "box": [
+      263.0,
+      247.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Gold Filigree picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_gold_filigree.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Gold Filigree padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Gold Filigree name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_gold_filigree"
+      }
+     ]
+    },
+    {
+     "name": "tile look Castle Stone",
+     "box": [
+      0.0,
+      370.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Castle Stone picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_castle_stone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Castle Stone padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Castle Stone name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_castle_stone"
+      }
+     ]
+    },
+    {
+     "name": "tile look Stitched Leather",
+     "box": [
+      263.0,
+      370.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Stitched Leather picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_stitched_leather.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Stitched Leather padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Stitched Leather name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_stitched_leather"
+      }
+     ]
+    },
+    {
+     "name": "tile look Antler Bone",
+     "box": [
+      0.0,
+      493.0,
+      255.0,
+      115.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.5,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "look Antler Bone picture",
+       "box": [
+        1.5,
+        1.5,
+        112.0,
+        112.0
+       ],
+       "picture": "art/cache/card_frame_antler_bone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Antler Bone padlock",
+       "box": [
+        47.0,
+        93.0,
+        20.5,
+        20.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 20.5
+      },
+      {
+       "name": "look Antler Bone name",
+       "box": [
+        117.5,
+        25.0,
+        132.0,
+        65.0
+       ],
+       "style": "small_bold",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_antler_bone"
+      }
+     ]
+    },
+    {
+     "name": "ring room under the last row",
+     "box": [
+      0.0,
+      608.0,
+      518.0,
+      7.0
+     ]
+    }
+   ]
+  }
+ ]
+}
