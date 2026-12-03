@@ -10,8 +10,8 @@
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2 } from '../../../core/math';
-import { addEnemy, addHazard, enemyById, noteDeparture } from '../../contract/index';
-import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, State, Tick, Vec } from '../../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
+import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { TURN, along, dist, gateAngle, inShape } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
@@ -461,29 +461,98 @@ function noteLanded(c: CardCtx): void {
 const WAY_OUT_RINGS = 8;
 const WAY_OUT_SPOKES = 32;
 
+/** The id the lord's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
+const BODY_AS_SOLID = -1;
+/** The width of the arithmetic: a path that touches an edge is not one that enters it. No measure of the game. */
+const EDGE = 1e-9;
+/** A tick that moves the knight less than this share of his stride got him nowhere. No measure of the game. */
+const HELD_SHARE = 1 / 16;
+
 /**
  * Room to answer (l.30): a place where a clear disk way_out_clear_L across fits, its centre boss_safe_gap_L / 2
- * or more from every mark of the card and way_out_clear_L / 2 or more inside the ring's wall, that the rider
- * can reach in the tell less boss_reach_margin_s at his plain riding speed.
+ * or more from every mark of the card and way_out_clear_L / 2 or more from the ring's wall and from every
+ * solid, that the rider can reach in the tell less boss_reach_margin_s at his plain riding speed.
  * PICK (l.30 gives the measure and no way to search): the rider's own place, then a fixed grid of places
  * round him out to his reach; the two built bosses solve their three shapes exactly (src/sim/boss/index.ts,
- * wayOut), and a lord's cards have too many shapes for one closed form. The path is the straight line: no
- * mark of his is live while a tell is laid, and the ring is round.
+ * wayOut), and a lord's cards have too many shapes for one closed form.
+ * The solids are the solid props of the state's list (solidsOf; BALANCE-feel.md l.326 "boss way-out checks
+ * treat pillars as solid") and the lord's own body (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
+ * boss agent's frame has it on agent/boss da40c70: no place counts within way_out_clear_L / 2 of the body's
+ * edge and no path runs through it; a knight who stands inside the body is blocked only by the part of it he
+ * is not in).
+ * The path is the straight line from his place, clear of every solid by rider_body_radius_L; where a solid
+ * stands in that line, the ride of a knight steered straight at the place for the ticks of his reach, the
+ * solid sliding him along its edge and the ring's wall holding him (ridesTo, after the boss agent's). No mark of
+ * the lord's is live while a tell is laid, but for the named Hit follow-up, whose card hands the old mark in
+ * with its own.
  */
 export function wayOut(c: CardCtx, shapes: Shape[], tellS: number): boolean {
+  const { state, ctx, body } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
-  const rider = c.state.rider.pos;
-  const reach = Math.max(0, tellS - c.kit.reachMarginS) * c.kit.rideLs + fromSolid;
-  const counts = (p: Vec): boolean => dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage));
+  const rider = state.rider.pos;
+  const riderR = ctx.data.number('rider_body_radius_L');
+  const bodyR = body.gone ? 0 : Math.min(body.radius, dist(rider, body.pos) - riderR);
+  const solids: readonly Solid[] = bodyR > 0
+    ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, bodyR) }]
+    : solidsOf(state);
+  const rideS = Math.max(0, tellS - c.kit.reachMarginS);
+  const reach = rideS * c.kit.rideLs + fromSolid;
+  const stride = c.kit.rideLs / ctx.data.stepHz;
+  const counts = (p: Vec): boolean =>
+    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE);
+  const reached = (p: Vec): boolean =>
+    firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), 1)
+    || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), -1);
   if (counts(rider)) return true;
   for (let i = 1; i <= WAY_OUT_RINGS; i++) {
     for (let j = 0; j < WAY_OUT_SPOKES; j++) {
-      if (counts(along(rider, (TURN * j) / WAY_OUT_SPOKES, (reach * i) / WAY_OUT_RINGS))) return true;
+      const p = along(rider, (TURN * j) / WAY_OUT_SPOKES, (reach * i) / WAY_OUT_RINGS);
+      if (counts(p) && reached(p)) return true;
     }
   }
   return false;
+}
+
+/**
+ * True when a knight steered straight at a place gets his pivot within `near` of it in so many ticks, a solid
+ * in his way sliding him along its edge as it does on the field (the contract's moveRound, by his body's
+ * radius) and the ring's wall holding him.
+ * PICK (the boss agent's ride ends where a solid stops the knight dead; a knight steered at the very middle of
+ * a round body is stopped so, and a player there turns aside): on a tick that gets him nowhere he steps
+ * square to his line, to the side `turn` names, and steers at the place again from there. The check rides
+ * once to each side.
+ */
+function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, bodyR: number, near: number, stride: number, ticks: number, turn: 1 | -1): boolean {
+  let x = from.x;
+  let y = from.y;
+  const most = ring.r - bodyR;
+  const stepTo = (dx: number, dy: number): Vec | null => {
+    const next = moveRound(solids, x, y, bodyR, dx, dy);
+    const out = dist(next, ring);
+    if (out > most && out > 0) {
+      next.x = ring.x + ((next.x - ring.x) / out) * most;
+      next.y = ring.y + ((next.y - ring.y) / out) * most;
+    }
+    // Held where he is, by a solid's face or in the corner of a solid and the wall: no step.
+    if (!placeFree(solids, next.x, next.y, bodyR, -EDGE)) return null;
+    if (dist(next, { x, y }) <= stride * HELD_SHARE) return null;
+    return next;
+  };
+  for (let i = 0; ; i++) {
+    const d = dist({ x, y }, to);
+    if (d <= near) return true;
+    if (i >= ticks) return false;
+    const step = Math.min(stride, d);
+    const ux = (to.x - x) / d;
+    const uy = (to.y - y) / d;
+    const next = stepTo(ux * step, uy * step) ?? stepTo(-uy * turn * stride, ux * turn * stride);
+    if (next === null) return false;
+    x = next.x;
+    y = next.y;
+  }
 }
 
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
