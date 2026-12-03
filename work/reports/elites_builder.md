@@ -2,6 +2,91 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## RIDE MEASURES owed of BUILD-31 item 7 (b), (d) and of BUILD-33 point 2 (Dec 3, 2026, 3:08 PM MT)
+
+All MEASURED by me. None of it is a trial: the trial in a fresh clone stays the judge.
+
+How they were run. Tree: the files of e3423334 (ELITES 14 code e1d79b6e merged with main 3717e06c). Rider: the
+bots' `levelRide` of `bots/levels-ride.ts` with the test rider `kept-alive`, window `wide`, one whole level a
+ride, about a minute of wall time each. Counting lines were added to a COPY of play.ts outside the repo
+(`seedPatch`, `died`, `beginCard`: each `return` says its reason to a tally; nothing else is changed) and a
+local test drove the rides; neither is pushed, neither is in any rev. Every ride ended `clear`. A ride is
+named by its level and its seed; the same level and seed gave the same ticks each time it was run.
+
+One thing seen in every ride: a timed elite is withdrawn by the director 45.0 s after it arrives and comes
+back later under a new id with no `eliteArrived` event. Most of the lethal hits fell on the returned body.
+
+### 7b, the switch `backOffToLeastRange` OFF and ON in a ride
+
+| Ride | OFF ticks | ON ticks | Elite, cards begun OFF | the same ON |
+|---|---|---|---|---|
+| LA2.2 seed 20261202 | 38804 | 38804 | Alpha Dire Wolf: Triple Briar Lunge 3, Pack Snarl 3 in 35.4 s (10.17 a minute). Elder Briar Witch: Crossed Hex-Wands 23, Briar Ring Call 13 in 136.7 s (15.80) | identical, tick for tick |
+| LA2.2 seed 20261203 | 37406 | 37406 | Wolf 2 + 2 in 16.0 s (14.97). Witch 11 + 5 in 54.0 s (17.77) | identical |
+| LA2.6 seed 20261202 | 43641 | 43641 | Wolf 4 + 4 in 45.0 s (10.67). Witch 6 + 3 in 45.0 s (12.00) | identical |
+| LA6.6 seed 20261202 | 45404 | 45033 | Dread Champion, first body: Twin-Blade Rush 4, X-Cleave Finish 2 in 45.0 s (8.00). Brimstone Warlock, first body: Tri-Orb Barrage 6, Cinder Muster 5 in 45.0 s (14.67) | Champion 4 + 2 (8.00); Warlock 6 + 5 (14.67) |
+| LA6.8 seed 20261202 | 54170 | 54669 | Dread Champion, first body: Twin-Blade Rush 1 in 45.0 s (1.33); the body that came back: Twin-Blade Rush 3, X-Cleave Finish 4 in 26.1 s (16.12). Brimstone Warlock, first body: 3 + 1 in 45.0 s (5.33); came back: 8 + 5 in 84.0 s (9.29) | Champion first: Twin-Blade Rush 2, X-Cleave Finish 1 (4.00); came back: 4 + 3 in 42.6 s (9.87). Warlock first: 3 + 1 (5.33); came back: 11 + 7 in 82.7 s (13.05) |
+| LA6.9 seed 20261202 | 52291 | 51135 | Champion first: Twin-Blade Rush 1 (1.33); came back: 3 + 3 in 20.1 s (17.88). Warlock first: 5 + 4 (12.00); came back: 4 + 4 in 52.2 s (9.20) | Champion first: Twin-Blade Rush 2 (2.67); came back: 3 + 3 in 20.5 s (17.53). Warlock first: 5 + 4 (12.00); came back: 4 + 4 in 42.4 s (11.32) |
+| LA6.7 seed 20261204 | 43309 | 42890 | Champion first: Twin-Blade Rush 2 (2.67); came back: 5 + 5 in 43.0 s (13.94). Warlock first: 3 + 0 (4.00); second (withdrawn after 210.0 s): 10 + 3 (3.71); third: 4 + 2 in 49.3 s (7.30) | Champion first: Twin-Blade Rush 1 (1.33); came back: 6 + 6 in 48.0 s (14.99). Warlock first: 3 + 0 (4.00); second: 15 + 10 in 210.0 s (7.14); third: 5 + 2 in 45.3 s (9.27) |
+
+- In no ride did a banded elite stand silent with the switch off, as nine of ten did in the standing-rider
+  bed of ELITES 14: a rider who rides is in each card's range at some tick.
+- The Dread Champion with the switch OFF, over the twelve LA6 rides below (18 bodies): from 1.33 cards a
+  minute (one Twin-Blade Rush in his 45.0 s: LA6.8 and LA6.9 seed 20261202, a body never within 1 L of the
+  rider) to 17.88 a minute. The Brimstone Warlock: from 3.71 to 16.82 a minute.
+- The three slowest OFF bodies set beside the same ride ON (the last three rows): the Champion's first body
+  began 1 card OFF and 3 ON (LA6.8), 1 and 2 (LA6.9), 2 and 1 (LA6.7 seed 20261204). Up in two rides, down in
+  one: three rides do not show that the switch mends a slow first body. In each of these the first body was
+  never within 1 L of the rider, OFF or ON.
+- The Weald's two elites (the first three rows) are the same tick for tick OFF and ON: the Wolf and the Witch
+  are banded (ELITES 14, 7b) and the switch does not reach them.
+- The Warlock's first body began the same cards OFF and ON in all four LA6 rides. After it the rides part:
+  LA6.8 before the Warlock comes back (413.8 s OFF, 418.3 s ON); LA6.9 and LA6.7 seed 20261204 not before the
+  first Champion arrives (535.5 s and 426.1 s, OFF and ON alike).
+
+### 7d, the lethal hit on a Level 6 Dread Champion (Ashen Finality, l.390)
+
+Twelve rides, switch OFF: LA6.6, LA6.7, LA6.8, LA6.9, each with the seeds 20261202, 20261203, 20261204. In each
+ride one Dread Champion was killed (a veteran: Level 6 to 9).
+
+| | count | rides |
+|---|---|---|
+| lethal hits | 12 | |
+| the ring shown | 9 | |
+| skipped for a full ceiling | 0 | |
+| skipped for a blocked exit | 3 | LA6.8 seed 20261203 (437.1 s), LA6.8 seed 20261204 (469.3 s), LA6.9 seed 20261204 (432.6 s) |
+
+- The killing weapons: mutation_holy 4, mutation_fire 2, iron_bulwark 3, thunder_bell 1, greatsword 1, keg 1.
+- In 8 of the 12 he held a warning place of his own at the hit (a card under way), in 4 none.
+- With the switch ON: four rides (LA6.6, LA6.8, LA6.9 seed 20261202, LA6.7 seed 20261204): 4 lethal hits, the ring
+  shown 4, skipped 0. In the last three he held no warning place at the hit.
+
+### BUILD-33 point 2, the slow patches laid and not laid, by reason
+
+Nine rides of LA2, switch OFF: LA2.2 seeds 20261202 and 20261203, LA2.6 seed 20261202, and LA2.3, LA2.5, LA2.6,
+LA2.7, LA2.8, LA2.9 seed 20261203. An attempt is a last lunge that ended unhalted (the Wolf) or a crossing of
+the two wands that exists (the Witch); the reasons are the `return`s of `seedPatch` in their order.
+
+| Patch | attempts | laid | cap (WarningBudget) | a solid or a wall | overlap a thing that stays | own site at rest | a rule's footprint, rest or a mark in its tell | overlap another slow patch | no way round | the frame's follow: no way out, no place |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Briar Snags (Alpha Dire Wolf, l.111) | 27 | 24 | 0 | 1 (LA2.6 seed 20261202) | 1 (LA2.3 seed 20261203) | 0 | 1: it would obscure a mark in its tell (LA2.7 seed 20261203) | 0 | 0 | 0 |
+| Hex-Cross Root Glyph (Elder Briar Witch, l.143) | 89 | 80 | 0 | 8 (LA2.2 seed 20261202: 2; LA2.2 seed 20261203: 2; LA2.6 seed 20261202: 1; LA2.7, LA2.8, LA2.9 seed 20261203: 1 each) | 0 | 0 | 0 | 0 | 1 (LA2.6 seed 20261202) | 0 |
+
+- By the manager's four words: cap 0 and 0; rest 0 and 0 (no snag fell on its own site at rest, no rule's
+  rest refused one); overlap 2 of the Wolf's (one on a thing that stays, one on another's mark in its tell)
+  and 0 of the Witch's; no way round 0 of the Wolf's and 1 of the Witch's. The other 9 (1 of the Wolf's, 8 of
+  the Witch's) are a fifth reason: the place is in a solid or a wall of the field (`freePlace`).
+- The split of the refusals by reason was measured in a second run of seven of the nine rides (the two
+  without a refusal, LA2.5 and LA2.6 seed 20261203, were not run again); each gave the same ticks and the
+  same counts as its first run.
+- Per ride the Wolf made 2 to 5 attempts and the Witch 2 to 23.
+- Nothing of the hand was changed for a ride and nothing is tuned to one.
+
+### One slip of mine, said as it was
+
+At 3:02 PM MT a `git write-tree` over a whole index of this blobless clone began to fetch the blobs it lacks
+(references/ and research/ among them). I stopped it within a minute and removed its unfinished pack; nothing
+was checked out, nothing of it is in a commit or a push.
+
 ## ELITES 15, 'linksSnap' from the hand and the child's name read of the data (Dec 3, 2026, 3:02 PM MT), branch agent/elites, code rev 3e510534
 
 A PAIR: the second commit (3e510534) needs the data's DV25 f8693a64 (`views.rosterChildren`,
