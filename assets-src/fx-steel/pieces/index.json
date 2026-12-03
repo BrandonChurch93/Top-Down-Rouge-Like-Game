@@ -147,11 +147,12 @@
     "how": "mass",
     "glow": false,
     "paintBox": [
-      336,
-      361,
-      688,
-      634
-    ]
+      330,
+      365,
+      696,
+      641
+    ],
+    "soften": 18
   },
   "dust-2": {
     "sheet": "original/t1_matter.png",
@@ -169,11 +170,12 @@
     "how": "mass",
     "glow": false,
     "paintBox": [
-      280,
-      331,
-      744,
-      632
-    ]
+      281,
+      341,
+      750,
+      643
+    ],
+    "soften": 18
   },
   "shards": {
     "sheet": "original/t1_matter.png",

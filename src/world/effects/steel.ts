@@ -51,10 +51,18 @@ export const LOOK = {
   flashGrow: [0.5, 0.7],
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
-  sprayGrow: [0.8, 1.55],
-  shardGrow: [0.4, 1.15],
-  dustGrow: [0.7, 1.35],
+  /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
+  farGrow: [0.6, 1.9],
+  /** The spray, the splinters and the dust stay about the body: a body that falls under them is seen, and five
+   *  deaths in one place do not make one mass (FX4-3_m1: each spurt is shorter than its body). */
+  sprayGrow: [0.45, 0.85],
+  shardGrow: [0.25, 0.7],
+  dustGrow: [0.45, 0.8],
   guardGrow: [0.7, 1.15],
+  /** A death's embers fade from this share on: the light is gone before the body's last key ends; the dust and
+   *  the grit may stay to the end (agreed with the bodies' painter, Dec 3). */
+  emberFade: 0.35,
+  emberGone: 0.8,
   /** The splinters fade from this share on: they are gone before the spray. */
   shardFade: 0.35,
   /** The spray's foot: above the body's place, in body radii (the chest of FX4-3_m1). */
@@ -67,7 +75,9 @@ export const LOOK = {
   sprayLean: 0.11,
   /** The share of a turn the splinters turn while they fly. */
   shardTurn: 0.08,
-  dustAlpha: 0.8,
+  dustAlpha: 0.55,
+  /** The splinters are small things beside the body, never as bright as it. */
+  shardAlpha: 0.85,
 } as const;
 
 /** A share from 0 to 1 out of an id: the same for the same id, spread for near ids. */
@@ -83,6 +93,8 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Fast at first, slow at the end: a thing thrown. */
 const thrown = (t: number): number => 1 - (1 - t) * (1 - t);
 const mix = (pair: readonly [number, number], t: number): number => pair[0] + (pair[1] - pair[0]) * t;
+/** 1 until `from`, then down to 0 at `to`. */
+const fadeBetween = (t: number, from: number, to: number): number => (t <= from ? 1 : clamp01((to - t) / (to - from)));
 /** 1 until `from`, then down to 0 at 1. */
 const fadeAfter = (t: number, from: number): number => (t <= from ? 1 : clamp01((1 - t) / (1 - from)));
 
@@ -154,7 +166,7 @@ export function steelDeath(book: FrameBook, settings: () => EffectSettings, unit
 
     // 2. the splinters, thrown outward and turning a little
     put(sink, book, 'shards', item.x, item.y - r * LOOK.sprayLift * 0.5, k * mix(LOOK.shardGrow, fly), left,
-      (left ? -1 : 1) * LOOK.shardTurn * TURN * fly + lean, fadeAfter(t, LOOK.shardFade), false);
+      (left ? -1 : 1) * LOOK.shardTurn * TURN * fly + lean, fadeAfter(t, LOOK.shardFade) * LOOK.shardAlpha, false);
 
     // 3. the spray from the chest, up and to one side: whole, then flown apart, then gone. Blood off: dark dust
     //    and embers carry the same signal in the same place (GAME-PLAN-settings.md l.33).
@@ -173,12 +185,12 @@ export function steelDeath(book: FrameBook, settings: () => EffectSettings, unit
       put(sink, book, 'blood-2', item.x, sy, grow, left, rot, (1 - whole) * fade, false);
     } else {
       put(sink, book, 'grit', item.x, sy, grow, left, rot, fade, false);
-      put(sink, book, 'embers', item.x, sy, k * mix(LOOK.ringGrow, fly), left, lean, fade * brightness, true);
+      put(sink, book, 'embers', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * brightness, true);
     }
 
     // 4. the flash of the blow, on top: the heart for the first part of the death, then its embers flying out
     const flash = 1 - clamp01(t / LOOK.flashEnds);
     put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * brightness, true);
-    put(sink, book, 'spark-3', item.x, sy, k * mix(LOOK.ringGrow, fly), left, lean, (1 - flash) * fade * brightness, true);
+    put(sink, book, 'spark-3', item.x, sy, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * brightness, true);
   };
 }

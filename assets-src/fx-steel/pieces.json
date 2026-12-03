@@ -1,28 +1,69 @@
 {
   "canvas": 1024,
-  "grid": [3, 2],
+  "grid": [
+    3,
+    2
+  ],
   "sheets": {
     "t1_glow.png": {
       "glow": true,
       "blackFloor": 6,
       "pieces": [
-        { "name": "spark-1", "origin": "core" },
-        { "name": "spark-2", "origin": "core" },
-        { "name": "spark-3", "origin": "box" },
-        { "name": "guard-1", "origin": "core" },
-        { "name": "guard-2", "origin": "core" },
-        { "name": "embers", "origin": "box" }
+        {
+          "name": "spark-1",
+          "origin": "core"
+        },
+        {
+          "name": "spark-2",
+          "origin": "core"
+        },
+        {
+          "name": "spark-3",
+          "origin": "box"
+        },
+        {
+          "name": "guard-1",
+          "origin": "core"
+        },
+        {
+          "name": "guard-2",
+          "origin": "core"
+        },
+        {
+          "name": "embers",
+          "origin": "box"
+        }
       ]
     },
     "t1_matter.png": {
       "glow": false,
       "pieces": [
-        { "name": "dust-1", "origin": "mass" },
-        { "name": "dust-2", "origin": "mass" },
-        { "name": "shards", "origin": "box" },
-        { "name": "blood-1", "origin": "root" },
-        { "name": "blood-2", "origin": "root" },
-        { "name": "grit", "origin": "root" }
+        {
+          "name": "dust-1",
+          "origin": "mass",
+          "soften": 18
+        },
+        {
+          "name": "dust-2",
+          "origin": "mass",
+          "soften": 18
+        },
+        {
+          "name": "shards",
+          "origin": "box"
+        },
+        {
+          "name": "blood-1",
+          "origin": "root"
+        },
+        {
+          "name": "blood-2",
+          "origin": "root"
+        },
+        {
+          "name": "grit",
+          "origin": "root"
+        }
       ]
     }
   }
