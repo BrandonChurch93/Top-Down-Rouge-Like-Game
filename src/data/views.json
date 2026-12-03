@@ -1,0 +1,199 @@
+{
+  "bossTimes": {
+    "rows": [
+      {
+        "label": "levels 1 and 2",
+        "levels": [
+          1,
+          2
+        ],
+        "marked": {},
+        "times_s": [
+          300,
+          600
+        ]
+      },
+      {
+        "label": "levels 3 to 9",
+        "levels": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "marked": {},
+        "times_s": [
+          210,
+          420,
+          600
+        ]
+      },
+      {
+        "label": "level 10",
+        "levels": [
+          10
+        ],
+        "marked": {
+          "lord": 900
+        },
+        "times_s": [
+          300,
+          600,
+          900
+        ]
+      }
+    ],
+    "setting": "boss_times_s"
+  },
+  "cardWeights": {
+    "inBrackets": {
+      "new weapon": {
+        "weight": 3,
+        "words": "first two hands"
+      }
+    },
+    "order": [
+      "owned weapon rank",
+      "new weapon",
+      "recipe relic",
+      "other relic"
+    ],
+    "setting": "card_weights",
+    "weights": {
+      "new weapon": 2,
+      "other relic": 1,
+      "owned weapon rank": 3,
+      "recipe relic": 2
+    }
+  },
+  "eliteTimes": {
+    "rows": [
+      {
+        "label": "two-boss",
+        "levels": [
+          1,
+          2
+        ],
+        "marked": {},
+        "times_s": [
+          90,
+          180,
+          375,
+          450,
+          525
+        ]
+      },
+      {
+        "label": "three-boss",
+        "levels": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "marked": {},
+        "times_s": [
+          90,
+          165,
+          300,
+          375,
+          510
+        ]
+      },
+      {
+        "label": "level 10",
+        "levels": [
+          10
+        ],
+        "marked": {},
+        "times_s": [
+          120,
+          240,
+          450,
+          720,
+          810
+        ]
+      }
+    ],
+    "setting": "elite_times_s"
+  },
+  "frameStallPause": {
+    "raw": "0.50 s",
+    "readFromProse": true,
+    "value_s": 0.5
+  },
+  "gamblersBonesChestShift": {
+    "example": {
+      "odds": [
+        60,
+        32,
+        8
+      ],
+      "rank": 5
+    },
+    "perRank": [
+      {
+        "fromItems": 1,
+        "points": 3,
+        "toItems": 3
+      },
+      {
+        "fromItems": 1,
+        "points": 1,
+        "toItems": 5
+      }
+    ],
+    "setting": "gamblers_bones_chest_shift"
+  },
+  "goldRunnerTimes": {
+    "rows": [
+      {
+        "label": "10 minute",
+        "levelLength_s": 600,
+        "times_s": [
+          135,
+          480
+        ]
+      },
+      {
+        "label": "15 minute",
+        "levelLength_s": 900,
+        "times_s": [
+          180,
+          510,
+          675
+        ]
+      }
+    ],
+    "setting": "ev_gold_runner_times_s"
+  },
+  "quarterBonusMarks": {
+    "rows": [
+      {
+        "label": "10 minute levels",
+        "levelLength_s": 600,
+        "times_s": [
+          150,
+          300,
+          450
+        ]
+      },
+      {
+        "label": "lord levels",
+        "levelLength_s": 900,
+        "times_s": [
+          225,
+          450,
+          675
+        ]
+      }
+    ],
+    "setting": "quarter_bonus_marks"
+  }
+}
