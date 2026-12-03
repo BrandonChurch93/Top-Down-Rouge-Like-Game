@@ -2,6 +2,91 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 15, 'linksSnap' from the hand and the child's name read of the data (Dec 3, 2026, 3:02 PM MT), branch agent/elites, code rev 3e510534
+
+A PAIR: the second commit (3e510534) needs the data's DV25 f8693a64 (`views.rosterChildren`,
+`rosterChild(body)`; origin/agent/data-views, not on main at this hour). Without it `tsc` names the missing
+export. The first commit (cc0548d2, 'linksSnap') stands on main 3717e06c alone. Holds ELITES 14 whole (code
+rev e1d79b6e). Main 3717e06c merged in e3423334. `src/data/MANIFEST.json` is not moved by me. Every number is
+read by its name from src/data; no test holds one.
+
+### 'linksSnap' (contract 3, V2, ENEMY_BEATS; the mapper's row O451), cc0548d2
+
+- Settled with the owner by mail (2:03 PM and 2:07 PM MT): the snap of a linker that is KILLED is the
+  module's (its ENEMIES 21, `dies`); the snap of a link that ends while its caster lives is this hand's.
+- play.ts `snap(state, ctx, e, bag, cut?)`: `enemyBeat 'linksSnap'`, the caster's id and body, said before the
+  host lets go, only when a body this hand linked lives and is linked still on that tick (`linked` of
+  ../hand.ts over `bag.rallied`). A link that ran out is none; a linked body that is gone is none.
+- The three lines of ENEMIES-elites.md that cut a link with the caster alive, and their sites:
+  l.57 "active Shield-Wall Rally links snap immediately" (`recover`, `card.snaps`: Heavy Cleave's Recovery);
+  l.542 "any active `Harmonic Cadence` rally links on LA8 statues snap instantly" (`shatter`: said before
+  'staffBroken', on the same tick); l.275 "links break if a regular leaves 3.20 L" (`tendZone`: said on the
+  tick the host lets the bodies go that stand out of the Sun-Priestess's zone).
+- PICK (l.275 names no count for several regulars that leave on one tick; SOUND.md l.474 hears "several taut
+  cords part at once" as one cue): said once a tick, however many links end on it. To undo: one a body.
+- One stale line removed: the zone's "WAITS: the Host ends every link of a body or none" (the frame's
+  `unlink` with targets has been used there since ELITES 9).
+- Tests, written first: tests/sim/enemies/elites/links-snap.test.ts, 10 tests. Captain: a live link at the
+  Recovery (once, his, on that tick); no link laid; a link that ran out; the linked body gone. Chime Caller: a
+  live Cadence link when the staff breaks (the snap, then 'staffBroken'); no Cadence laid. Sun-Priestess: the
+  body walks out (once, on the tick it is let go, and not again); the body stays to the zone's end; the body
+  gone where it would be out. And in the real module on LA1.1: the Boar Raider linked by the Rally is let go
+  by the Cleave before its link's end, and the snap is said once.
+  chime-caller.test.ts "a broken staff cancels the Cadence's refresh": its list of moments is now
+  ['linksSnap', 'staffBroken'] (the Cadence's link was live when the staff broke); it was ['staffBroken'].
+- RED CONTROL, MEASURED: before the code 3 red (the three sites), 6 green. Ten rule-offs, each red: said
+  with no link live (4 red); a link that ran out counted (1); a body that is gone counted (1); the zone lets
+  go a body that is gone (1); the zone says it every tick it holds a link (2); no snap at the Recovery (2,
+  the bed's and the real module's); none at the broken staff (1); none at the zone (1); said after the host
+  let go at the staff (1).
+- SEEN, not mine to mend: src/data/sound-triggers.json fires E087 on `enemyKilled.body` alone; no line
+  listens to `enemyBeat <body>|linksSnap`. SOUND.md l.1906 names the four elite cards under E087. Told to
+  the mapper.
+
+### The child's name read of the data, 3e510534 (needs DV25 f8693a64)
+
+- play.ts: the STAND-IN `rosterNamesChild` (the roster's words "<child> children" read in the hand) is gone;
+  `named` asks `rosterChild(body.name)` of src/data/index and compares its `child` with the card's names.
+  `rosters` is no longer imported by play.ts. No behaviour changes: the Weald's one body with a child is the
+  Bramble Pod, child "Briarling".
+- `named` is exported (play.ts, index.ts) for its own test: the Snarl links its own land, so no play of the
+  card can show another land's child beside the Wolf.
+- Tests (rallies.test.ts): the Pod's child in the data is the name the Snarl's bracket holds, and the
+  data's words hold "<child> children"; the bracket's other names have no child in the data; of the roster's
+  other six bodies that leave children, none's child is named by the Snarl's list, each is named by its own
+  child's name and not by its body's.
+- RED CONTROL, MEASURED on the local merge: the data's child unread: 2 red; a child of a body with no child
+  in the data named: 1 red; the child's name not compared: green before the new test, 1 red with it.
+
+### MEASURED
+
+All on a local merge that is never pushed, 2be0fbc2 = 3e510534 + the data's f8693a64, niced, nothing beside
+it, 2:37 PM to 2:57 PM MT. No whole run was made on 3e510534 alone: its `tsc` fails without f8693a64.
+
+- `npm test`: exit 1. plan-values --check: equal. `tsc --noEmit`: clean. vitest: 625 files, 624 passed,
+  1 failed; 9766 tests: 9703 passed, 2 failed, 1 expected fail, 46 skipped, 14 todo; 1169.84 s.
+- The 2 failed are both of tests/sound/pairing.test.ts ("every cue ahead of the data's view is in the file",
+  "is the data's view with the cues ahead laid over, line for line"): no file of mine. MEASURED: that file is
+  8 of 8 green on 3e510534's tree without f8693a64. STATED by the data agent (3:00 PM MT): f8693a64's W076
+  line rides after SOUND 12 339def73, which main 3717e06c does not hold; on trial/t33d 50d5c2e4 + f8693a64
+  its whole run was 658 files, 658 passed, 0 failed.
+- `npm run build`: exit 0.
+- My folder on the same tree: tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: all green in the whole run (no failure outside
+  tests/sound/pairing.test.ts).
+- cc0548d2 alone on main 3717e06c (before the swap): the quick list, 77 files, 1276 tests, 0 failed; tsc clean.
+
+### PICKS
+
+67: play.ts 41, cards.ts 25, reads.ts 1 (one more than ELITES 14: the snap said once a tick). STAND-INS: 0.
+
+### NOT DONE
+
+- `Host.rest?(e, hazard)` for the snag's site and `Host.small?(e)` for the child's read (the owner's
+  ENEMIES 21, a499c0b8, not on main): the rev after it lands. Until then `bag.sites` and PICK 1 of 7a stand.
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
 ## ELITES 14, BUILD-31 item 7 a to d, and the snag through the frame's follow (Dec 3, 2026, 1:15 PM MT), branch agent/elites, code rev e1d79b6e
 
 Holds ELITES 13 whole (code rev 512d1c4e, riding T33 as d80f173d). Built on main 470a8a74 (T32 LANDED),
