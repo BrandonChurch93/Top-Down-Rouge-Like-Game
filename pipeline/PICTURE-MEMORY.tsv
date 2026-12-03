@@ -1,5 +1,5 @@
 # The ledger of picture memory (game-plan/STORES.md l.175). Made by `node src/app/doorways/picture-memory.mjs` from the pictures under public/; never edited by hand.
-# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded; a land's pictures are loaded for that land and released after it.
+# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded (a pack's hold "run", or none); the menus (a pack's hold "menus") are released when a land is loaded and loaded again when the menus stand; a land's pictures are loaded for that land and released after it.
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded
@@ -59,6 +59,7 @@ base	assets/ui/kit/strip.parchment.png	771	93	286812
 base	assets/ui/kit/timer.flourish.png	200	99	79200
 base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	base	53 files	55.6 MB
+# sum	menus	0 files	0.0 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB

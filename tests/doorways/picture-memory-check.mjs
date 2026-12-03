@@ -12,13 +12,18 @@
 // "Loaded per land and released": the run is then left and ridden again, and the proof holds when the bytes of
 // the ledger's group of the level's land are loaded with the run, given back when the run is left (the count of
 // textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
+// The menus' hold (the lead's ruling of Dec 3, 2026, 12:03 PM MT: a picture whose pack marks it `hold: "menus"`
+// is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
+// count. The count keeps the sizes of the textures held; the pictures of the menus whose size no other picture
+// has are held on the Title, are not held in the run, and are held again on the Title after the run. While no
+// pack marks a picture so, the check says it in a NOTE line and proves nothing of the menus.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -34,8 +39,16 @@ const measures = [];
 
 try {
   // The files: every picture of the build stands in the ledger.
-  const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, , , bytes]) => ({ group, file, bytes: Number(bytes) }));
+  const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height, bytes]) => ({ group, file, size: `${width}x${height}`, bytes: Number(bytes) }));
   const ledger = rows.map((r) => r.file);
+  // The menus' hold (a pack's field `hold`, read by the ledger): its pictures, and those of them a count of
+  // textures can tell from every other picture, by a size no picture of the base or of a land has.
+  const menus = rows.filter((r) => r.group === MENUS);
+  const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
+  const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
+  const ofMenus = (held) => menusOwn.reduce((n, size) => n + (held?.[size] ?? 0), 0);
+  if (menus.length === 0) console.log(`picture-memory: NOTE  no picture of ${LEDGER} is marked ${MENUS} (no pack names the hold yet): the release of the menus has nothing to count and is not proved here`);
+  else say(menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}, ${mb(menus.reduce((n, r) => n + r.bytes, 0))} MB; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
@@ -52,23 +65,24 @@ try {
       const g = window.game;
       g.openScreen('title', 'first_ride');
       await g.draw();
-      const title = { ...window.__pictureMemory };
+      const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+      const title = snap();
       g.pressControl('menu.title.ride');
       if (g.state() === null) return { fault: 'Ride started no run.' };
       for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
       const canvas = document.getElementById('stage');
-      const run = { ...window.__pictureMemory };
+      const run = snap();
       const screen = g.screen().id;
       const level = g.replay()?.start?.level ?? null;
       // The run is left (the contract's own call; no run stands after it) and the page draws: the land is left.
       g.openScreen('title', 'first_ride');
       await g.draw(); await g.draw();
-      const left = { ...window.__pictureMemory, runStands: g.state() !== null };
+      const left = { ...snap(), runStands: g.state() !== null };
       // And ridden again: the land is entered again.
       g.pressControl('menu.title.ride');
       const rides = g.state() !== null;
       if (rides) for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
-      const again = { ...window.__pictureMemory, runStands: rides };
+      const again = { ...snap(), runStands: rides };
       return { title, run, left, again, level, canvas: { width: canvas.width, height: canvas.height }, screen };
     }, STEPS);
     if (m.fault || faults.length) { say(false, `${name}: ${m.fault ?? faults.join(' | ').slice(0, 300)}`); await context.close(); continue; }
@@ -85,6 +99,13 @@ try {
     const freed = m.run.liveBytes - m.left.liveBytes;
     say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
     say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
+    // The menus' hold, by the page's own count: held while the menus stand, given back when the land is
+    // loaded (no texture of the menus' own sizes is held in the run), and loaded again when the menus stand again.
+    if (menusOwn.length > 0) {
+      say(ofMenus(m.title.held) > 0, `${name}: the menus' pictures are held while the menus stand (${ofMenus(m.title.held)} textures of the menus' own sizes held on the Title)`);
+      say(ofMenus(m.run.held) === 0 && ofMenus(m.again.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(m.run.held)} textures of the menus' own sizes held in the run, ${ofMenus(m.again.held)} in the next ride; ${mb(m.run.liveBytes)} MB held in the run)`);
+      say(ofMenus(m.left.held) > 0, `${name}: the menus' pictures are loaded again when the menus stand again (${ofMenus(m.left.held)} textures of the menus' own sizes held on the Title after the run)`);
+    }
     await context.close();
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });
