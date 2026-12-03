@@ -10,8 +10,9 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { healthHalfWideL } from './field';
 import type { MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
@@ -704,9 +705,10 @@ export const COMING_LOOK = 'coming';
 /**
  * The row `ring`, the look `coming`: the gold edge cue of an elite that comes back after a middle boss
  * (game-plan/ENEMIES-bosses.md l.71). The going's heads, pointing the way he comes (`angle`); `size` is his
- * radius; `x2`, `y2` his drawn place held to the view. While he is outside the view the heads lie just
- * inside the edge he comes through; once he is in, ahead of his painted body and clear of it. Steady: nothing
- * changes with `t` or with the moment.
+ * radius; `x2`, `y2` his drawn place held to the view, under the top strip. While he is outside it the heads
+ * lie just inside the edge he comes through; once he is in, ahead of his painted body and clear of it, and beyond
+ * the top of his health mark where the list hands it (`size2`). Steady: nothing changes with `t` or with
+ * the moment.
  */
 export function coming(it: WorldItem, sink: WorldSink): void {
   heads(it, sink, true);
@@ -728,15 +730,28 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   const ax = Math.cos(it.angle);
   const ay = Math.sin(it.angle);
   let first = half + wide / 2 + arm * Math.cos(turn);
+  // How far a head's point lies beyond the hindmost paint of that head along his way: the far corner of
+  // an arm's square end.
+  const inset = arm * Math.cos(turn) + (wide / 2) * Math.sin(turn);
+  // His health mark (numbers.ts, COMING.clearInLines): `size2` is how far over his place its top is, 0
+  // where he has none or the list hands none. Its top edge lies `over` above the middle of his painted body
+  // and reaches `reach` to each side; the farthest of it along his way is `reach * |ax| - over * ay`, and
+  // the first head's hindmost paint lies beyond that, so no head of the cue lies on the mark whatever the
+  // way he comes. Coming down the mark is behind the line his body already holds and nothing moves; level
+  // to a side, a mark no wider than his body is long moves the cue by less than its own line.
+  const over = it.size2 - half;
+  if (over > 0) {
+    const reach = healthHalfWideL(r) || half;
+    first = Math.max(first, reach * Math.abs(ax) - over * ay + inset + wide * COMING.clearInLines);
+  }
   if (edged) {
     // The edge he comes through: his place held to the view. Where it is his own place he is inside.
+    // The first head's hindmost paint then lies on the edge.
     const ex = it.x2 - it.x;
     const ey = it.y2 - it.y;
     const far = Math.hypot(ex, ey);
-    // How far a head's point lies beyond the hindmost paint of that head along his way: the far corner of
-    // an arm's square end. The first head's hindmost paint then lies on the edge.
-    const inset = arm * Math.cos(turn) + (wide / 2) * Math.sin(turn);
-    if (far > 0 && far <= (spawnMarginL() + r) * COMING.edgeReach) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+    // A list that hands no second place leaves it at the ground's own zero (numbers.ts, COMING).
+    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
   }
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the

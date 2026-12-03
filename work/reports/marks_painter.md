@@ -1,7 +1,107 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes).
+
+## MARKS 16 (Dec 3, 2026, 1:53 to 2:29 PM MT): the coming cue clear of his health mark, and under the top strip however tall
+
+The lead's order of 1:52 PM MT ("NEXT: one line to me naming what of your part has no rev yet, in your order,
+and start the first of them"). My line of 1:55 PM MT named four; this is the first. Code sha 6797c37e
+(265f6957, ca170674 and 6797c37e over my merge f081fa3d of main 3717e06c); proofs e9ffb738; this report on
+top. Takes: 0 made, 0 kept.
+
+What the rev holds:
+
+- `src/world/marks/paint.ts`, `heads()` (the going's and the coming's heads):
+  - NO HEAD ON HIS HEALTH MARK. The item's `size2` (the scene's rev 8, 05e31912: how far over his place the
+    top of his health mark is; 0 on a form with none) is read. The mark's top edge lies `size2 - half` over
+    the middle of his painted body and reaches `reach` to each side; the farthest of it along his way is
+    `reach x |cos| - over x sin`, and the first head's hindmost paint lies beyond that by one line of the cue
+    (COMING.clearInLines). `reach` is half the painted track's width (field.ts, `healthHalfWideL`, new) and,
+    where the pack held has no such picture, half the length of his painted body. Where `size2` is 0 or no
+    higher than his body's middle, nothing changes; coming down nothing changes; level to a side the cue
+    moves by less than its own line. The going's heads read the same word (the scene hands none there: 0).
+  - UNDER THE TOP STRIP HOWEVER TALL. FOUND on the built page with the scene's rev 8 (MEASURED, own ride,
+    step 21158, the wide window, strip 2.59 L): MARKS 15 took a second place farther than twice the margin
+    and his radius (2.36 L for an elite) for "no edge of his" and laid the heads ahead of his body, so with
+    the place now held under the strip (1.18 L and 2.59 L away) the cue lay behind the app's bar again. The
+    distance rule is gone (`COMING.edgeReach` removed): only a blank second place (both numbers 0, what a
+    list that hands none leaves) is taken for none. With the scene's rev 6 (in t33) nothing changes: its
+    second place is on the view's edge, inside the old reach.
+- `src/world/marks/field.ts`: `healthHalfWideL(radius)`, exported by index.ts too.
+- `src/world/marks/numbers.ts`: `COMING = { clearInLines: 1 }` (PICK 24, with file and line and how to undo
+  it); the note of the removed reach.
+- `tests/world/marks/marks.test.ts` (133 tests, 6 new, 1 rewritten):
+  - no head on his health mark: 48 ways round, coming and going, with no picture of the mark held and with a
+    test pack whose track is wider than his body is long: all of the cue's paint beyond the mark's top edge
+    along his way by a line or more, no corner of it in the mark's band; straight up the lowest paint is one
+    line over the mark's top, to 9 places;
+  - RED CONTROL: with no top handed the heads of an elite coming up lie in that band (the fault that was);
+    a top no higher than his body's middle changes nothing in any of the 48 ways;
+  - coming down nothing moves; level to a side by less than a line; round one turn in 2,048 steps no part
+    jumps and the second head keeps its step;
+  - through the bottom edge, 192 places as he comes in: no paint outside the view, none under the mark's
+    top line, no jump;
+  - under the strip: strips of 1.5 and 4 times the old reach's base, 2.59375 L and 9 L, at every place as
+    he comes down: no paint behind the strip, the first head's hindmost paint on its lower edge while his
+    body is behind it, no jump, the going's heads once he is under it. RED CONTROL in the test's words;
+  - a blank second place is none, wherever he is.
+  - Mutation by hand (MEASURED): with the health rule off, 3 of the 5 new tests red; with MARKS 15's reach
+    back, the strip test red. Both put back.
+
+MEASURED (my machine, niced):
+- On e9ffb738 (code 6797c37e on main 3717e06c): tsc 0; `npx vitest run tests/world/marks`: 5 files, 228
+  passed, 0 failed. Whole `npm test`: 621 files, 621 passed, 0 failed, 0 skipped; 9,591 tests passed, 0 failed, 1 expected fail, 46 skipped, 14 todo; exit 0 (plan-values --check and tsc --noEmit in it). `npm run build`: exit 0.
+- On the scratch 3e3a1681 (6797c37e + scene rev 8 05e31912 + R71 d324357b; local, never pushed): tsc red by
+  the two lines of tests/sim/boss/warlord-ride.ts (182,19) and (187,146), not mine (the lead: cured by
+  b3fcda16); `npx vitest run tests/world tests/scenes tests/capture`: 88 files, 87 passed, 1 failed
+  (tests/world/sheets/door.test.ts, R46, the sheets'); 1,116 passed, 1 failed, 1 expected fail, 4 skipped,
+  1 todo.
+- NOT MEASURED: `npm run marks`, `npm run mark-floor -- --check` (no mark's paint changed); the phone and
+  iPad windows of the cue under the strip (the wide window alone).
+
+PROOF (assets-src/marks/proof/, MADE.txt has the line; all from my own ride of LA1.1 seed 0, rider none,
+made on the scratch, no committed replay; the wide window of the built page):
+- `Dusk Knight - Marks coming cue clear of his health mark MARKS 15 and 16 at 100 and 300 percent own ride
+  step 5545 - 2400x1014.png`
+- `Dusk Knight - Marks coming cue under the top strip MARKS 15 and 16 at 100 and 300 percent own ride step
+  21158 - 2400x1014.png`
+- `Dusk Knight - Marks coming cue through the top edge five steps at 100 percent own ride - 3200x500.png`
+- `Dusk Knight - Marks coming cue of an elite coming up four steps at 200 percent own ride - 2400x840.png`
+- the two whole pages, steps 5545 and 21158, 1920x1080.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number):
+- Under the strip the interface's elite edge marker (a dark square, its chevron pointing UP at him) stands
+  right over the gold cue (two chevrons pointing DOWN, the way he comes): two signs for one elite, pointing
+  opposite ways, the square's lower edge lying over the first head's point. At step 5522 (through the
+  bottom edge) the square lies over the cue and over his health mark. The interface's (the lead asked the
+  screens' agent); my pick stays: the marker hidden while that elite's cue is listed.
+- At steps 21170 and 21185 the cue is gone and the square remains: the cue's time (the scene's, from the
+  tick the rules have him on screen) ends while his body is still behind the strip. The scene's to weigh.
+- Over the Captain coming up the heads stand a line clear of the mark: three gold things one over another
+  (heads, health mark, his rim); the heads are the same gold as the health mark's rim and read as part of
+  one stack. Flat hard-edged code paint beside a painted body.
+- The heads through the top lie on the floor's flagstones and over a pickup; they hold against both.
+
+PICKS: 24 in all; new: PICK 24 (numbers.ts, COMING.clearInLines and the mark's width taken where no
+picture is held: ENEMIES-elites.md l.19 and ENEMIES-bosses.md l.71 size no gap between the cue and his
+health mark).
+
+NOT DONE (my line to the lead of 1:55 PM MT, in order)
+- The whole proof on main once the trial has landed (the round line, the Clamp box, the Fissure strip on
+  real cards; `npm run marks` and `npm run mark-floor -- --check` lines).
+- A still of bracket B on land 4's floor: the floors' builder (2:02 PM MT) says none is ordered; on the
+  stand-in ground of LA4 or the approved LA4 picture as a backdrop if the lead wants it today.
+- The four families on their own hazards: no maker of the rules writes a neutral word yet.
+- The aura under all danger marks: the scene's row order, on its list.
+
+QUESTIONS (each with my pick)
+1. The scene: `size2` on the going's item too (my heads read it there as on the coming's). My pick: yes;
+   asked of the scene agent directly.
+2. The cue's time under the strip. My pick: the scene counts the cue's time from the tick his body's top is
+   under the strip, not from the rules' on-screen tick; asked of the scene agent directly.
+3. Bracket B on land 4 today on a stand-in ground or the approved picture. My pick: wait for a floor; the
+   lands 8 and 2 pictures stand.
 
 ## MARKS 15 (Dec 3, 2026, 12:16 to 1:08 PM MT): the four neutral families of R71 (spark, aura, spot, bracket); the bracket in form B (PICK 20)
 

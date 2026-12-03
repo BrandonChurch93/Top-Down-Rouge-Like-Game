@@ -380,14 +380,30 @@ export const GOING = { heads: 2, stepR: 0.7, armR: 0.7, armDeg: 45, lineInDarks:
 // so the heads ahead of his body would lie off the window through the top and the left edge; while he is
 // outside the view the heads therefore lie just inside the edge he comes through, the first wholly inside it
 // (the item's second place: his drawn place held to the view), and once he is in they lie ahead of his body
-// as the going's do. A second place farther from him than `edgeReach` times the distance the rules set him
-// beyond an edge is no edge of his (a list that hands none): the heads then lie ahead of his body.
+// as the going's do. The scene holds that second place under the top strip of the app too (its rev of
+// 1:09 PM MT, Dec 3, 2026: never above the view's top and `hudTop` times the zoom), so it lies as far from
+// him as the edge and the strip together, and no distance of this file bounds it: a list that hands no
+// second place leaves both of its numbers at 0 (a blank item's), and only that is taken for none; the heads
+// then lie ahead of his body. (Until MARKS 16 a second place farther than twice the distance the rules set
+// him beyond an edge was taken for none: under a strip of 2.59 L that dropped the cue through the top edge
+// behind the app's bar, MEASURED on a ride of LA1.1 at step 21158.)
 // To undo: this row and `coming` of paint.ts; the scene's stand-in comes back when the row is not registered.
 /** How far beyond an edge of the view the rules set a body down, less its radius, by its name of the plan. */
 export function spawnMarginL(): number {
   return settingNumber('spawn_ring_margin_L');
 }
-export const COMING = { edgeReach: 2 } as const;
+// PICK (game-plan/ENEMIES-elites.md l.19 "with a gold edge cue" and ENEMIES-bosses.md l.71 size no gap between
+// the cue and his health mark; the scene's rev of 1:09 PM MT, Dec 3, 2026: the item's `size2` is how far
+// over his place the top of his health mark is, 0 on a form with none): no head of a cue lies on his health
+// mark. The first head's hindmost paint lies beyond the mark's top edge along his way by `clearInLines` of
+// the cue's own dark line, so the two golds never touch; the mark is taken as wide as it is painted
+// (field.ts, healthHalfWideL) and, where the pack held has no such picture, as wide as his painted body is
+// long (the stand-in's bar and the painted track are both narrower than that for an elite). Where `size2`
+// is 0, or the mark's top is no higher than the middle of his painted body, nothing changes; coming down
+// nothing changes; level to a side the cue moves by less than its own line. The going's heads are laid by
+// the same lines and read the same word (the scene hands none on the going's item today: 0).
+// To undo: `clearInLines` and the lines of `heads` of paint.ts that read `size2`.
+export const COMING = { clearInLines: 1 } as const;
 
 // PICK (mark_paint.py, fixture FX9-1: inward ticks "range(0, 360, 12 if stage > 0 else 20)" from 0.10 L to
 // 0.32 L outside the wall, 4 px wide: two thirds of the dark edge): the ticks of the ring's band.
