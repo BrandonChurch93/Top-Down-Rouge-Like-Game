@@ -18,6 +18,7 @@ import { levelId } from '../../../sim/contract/data';
 import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint, SHARED, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED, installBodies } from '../../bodies/index';
+import { deviceSide, holdSide } from '../load';
 
 const PACK = 'test';
 /** Ticks of the rules a frame of the turning body is held: the test part's own (its manifest says the same). */
@@ -100,6 +101,14 @@ const sheetsLevel = {
     const ready = await door.ready;
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null };
+  },
+  /**
+   * The device's largest picture as the loader reads it (WebGL's MAX_TEXTURE_SIZE). With a number, the loader is
+   * held to that side first, as a device that draws no more would answer; with null it asks the device anew.
+   */
+  side(px?: number | null): number | null {
+    if (px !== undefined) holdSide(px);
+    return deviceSide();
   },
   /** The door's `leave` of the run's level, as the app calls it at a level's end. */
   worldLeave(): boolean {
