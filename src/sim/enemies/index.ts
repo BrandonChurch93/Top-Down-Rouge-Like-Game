@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -43,6 +43,9 @@ interface Ai {
   /** The locked bearing of the attack in progress. */
   dx: number;
   dy: number;
+  /** The locked origin of a lane under way: the feet where its hazard was laid. */
+  ox: number;
+  oy: number;
   /** The way the body faces (the guard reads it). */
   fx: number;
   fy: number;
@@ -584,8 +587,28 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
 }
 
 /**
+ * A lane's hit shape between two distances along it from its locked origin: the capsule that lies in the
+ * rectangle of the lane's width between them, its ends rounded. Nothing of it lies behind `from`, past `to`
+ * or outside the width; a stretch shorter than the width takes the circle that fits it.
+ * PICK (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133, "clipping its feet-side edge at the
+ * locked origin"; the contract's Shape holds no rectangle): the rounded ends are the stand-in, by the
+ * manager's order of BUILD-26 point 2a, as the Charger's lane (./charger.ts). To undo: the box, when the
+ * contract holds one.
+ */
+function laneShape(ai: Ai, from: number, to: number, width: number): Shape {
+  const r = Math.min(width, to - from) / 2;
+  return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
+}
+
+/** How far along its lane from the locked origin a body stands. */
+function along(e: Enemy, ai: Ai): number {
+  return (e.pos.x - ai.ox) * ai.dx + (e.pos.y - ai.oy) * ai.dy;
+}
+
+/**
  * The hazard of a card's strike, from the body's place along the locked bearing: laid in the tell as the
  * card's mark (live when the tell ends), or live on the strike's first tick for a card that lays no mark.
+ * A lane's origin is locked where the body stands as the hazard is laid.
  */
 function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 'tell' | 'live'): void {
   const ai = aiOf(e);
@@ -593,13 +616,15 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   const cls = strikeClass(state, ctx, e, card.class);
   const { x, y } = e.pos;
   const { dx, dy } = ai;
+  ai.ox = x;
+  ai.oy = y;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.
   const liveAt = phase === 'tell' ? ai.until : state.clock.tick;
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
     shape: card.kind === 'cone'
       ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
-      : { kind: 'capsule', x0: x, y0: y, x1: x + dx * card.reachL, y1: y + dy * card.reachL, r: card.widthL / 2 },
+      : laneShape(ai, 0, card.reachL, card.widthL),
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
   });
   ai.hz = hazard.id;
@@ -780,18 +805,37 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
 
   const grace = graceOver(state, ctx, e);
   if (ai.st === 'strike') {
-    // A lane's strike carries the body the lane's length in the strike's ticks; its hit shape is the body's
-    // sweep of this tick (the swept test). A cone stands.
+    // A lane's strike carries the body the lane's length in the strike's ticks. A cone stands.
     if (card.kind === 'lane') {
       const step = card.reachL / ctx.ticks(card.strikeS);
-      // A solid stops a travelling strike body (ENEMIES-behaviours.md l.25): it slides along the solid's
-      // edge as any ground step does and loses the part of its travel that goes into it.
-      e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ai.dx * step, ai.dy * step);
-      e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
+      const was = along(e, ai);
+      // "A solid obstacle ends travel and starts Recovery, without a second impact" (ENEMIES-behaviours.md
+      // l.133; l.144, "stop at walls as in Cut-in"; l.25): the body goes as far along its line as it is free,
+      // with no slide, and what is left of its hit is spent where it stops.
+      const share = clipShare(state, e, { x: ai.dx * step, y: ai.dy * step }, solids);
+      e.pos = { x: e.pos.x + ai.dx * step * share, y: e.pos.y + ai.dy * step * share };
       const h = hazardOf(state, ai);
-      if (h && h.phase !== 'spent') h.shape = { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: card.widthL / 2 };
+      if (share < 1) {
+        if (h && h.phase !== 'spent') h.phase = 'spent';
+        ai.st = 'recover';
+        ai.until = tick + ctx.ticks(card.recoveryS);
+        ai.hz = -1;
+        e.vel = { x: 0, y: 0 };
+      } else {
+        e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
+        // "Move the front of a 0.52 L deep hurtbox along the lane, using the full width and clipping its
+        // feet-side edge at the locked origin" (l.133): the box behind the leading edge, and with it the
+        // ground the edge crossed on this tick (the swept test); never behind the origin, never past the
+        // lane's length.
+        // PICK (l.133 does not say where the body stands on its hurtbox): the leading edge is where the
+        // body's centre is, since both go the lane's length in the strike's time; as the Charger's.
+        const front = Math.min(along(e, ai), card.reachL);
+        const rear = Math.max(Math.min(front - card.depthL, was), 0);
+        if (h && h.phase !== 'spent' && front > rear) h.shape = laneShape(ai, rear, front, card.widthL);
+      }
     }
     e.contact = false;
+    if (ai.st !== 'strike') e.contact = mayTouch(state, ctx, e);
     return;
   }
   e.contact = mayTouch(state, ctx, e);
@@ -1198,6 +1242,11 @@ export const enemies: EnemiesModule = {
         e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
         e.prev = { x: e.pos.x, y: e.pos.y };
         ai.far = -1;
+        // "With a fresh edge cue and arrival grace" (ENEMIES-behaviours.md l.29; ENEMIES-elites.md l.18):
+        // the grace counts again from the first tick it is back on screen, and it harms nothing by touch
+        // until then.
+        e.onScreenTick = -1;
+        e.contact = false;
       } else enemies.remove(state, ctx, e.id, 'silent');
     }
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
@@ -1223,7 +1272,7 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
+      slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
