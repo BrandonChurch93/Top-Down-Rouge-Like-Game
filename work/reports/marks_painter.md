@@ -1,11 +1,15 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:10 AM MT (278 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
 
-## MARKS 5 (Dec 3, 2026, 5:40 to 7:10 AM MT): main b636686e merged, the proof on my own ride, the seam to come
+## MARKS 5 (Dec 3, 2026, 5:40 to 7:05 AM MT): main b636686e merged, the proof on my own ride, the seam to come
 
-Branch `agent/world-marks`. The whole run's figures are in the last item, written after the run.
+Branch `agent/world-marks`, rev d74dd61e; the commit after it holds only this report's figures.
+
+- MEASURED on d74dd61e, the one whole run: `npm test` exit 0: plan-values --check passed, tsc --noEmit
+  clean, vitest 399 files, 399 passed, 0 failed, 0 skipped; 5,963 tests, 5,845 passed, 96 skipped, 22
+  todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 23,543,125 bytes.
 
 - MAIN MERGED: b636686e (T28; 448f05d5) and 5e88c7a7 (a planning record under research/; 63040bea). Never
   rebased, never forced.
@@ -64,7 +68,7 @@ Branch `agent/world-marks`. The whole run's figures are in the last item, writte
 - NOT MINE, STATED from the live stills (steps 39453, 39481): "the lane behind it is cleared"
   (ENEMIES-animation.md l.113). The rules' live hazard of the Breaker Charge is already only the short
   capsule about the travelling body (MEASURED: 0.5 L radius from the first live step, against the tell's
-  lane of 0.8 L by 7.7 L); the part of the lane ahead of the body is on no item, so the lane is cleared
+  lane of 0.8 L radius and about 7.7 L long); the part of the lane ahead of the body is on no item, so the lane is cleared
   whole at the strike, not behind the body. To keep the part ahead the scene would hand the tell's
   printed footprint with the live item (REQUEST below).
 - MEASURED: `npx vitest run tests/world/marks`: 3 files, 116 passed, 3 skipped (the 3 read Q8's ui-kit
