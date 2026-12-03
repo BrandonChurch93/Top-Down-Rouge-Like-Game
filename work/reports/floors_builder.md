@@ -4,7 +4,7 @@ Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 ## 6:58 AM MT, Dec 3: FLOOR 5 (the pillar of a Walled Courtyard: reference, sheet, three frames; their rows wait for the scene's class); holds main 5e88c7a7 (T28 b636686e and the planning record after it)
 
-Ordered by the lead at 6:31 AM MT: "a pillar's picture for land 1, reference first, as FLOOR 5", after the cure of the lead's trial t29 (PILLAR CURE a15d2de2 on `agent/world-floors-pillar`, the test file alone; the trial branch t29b holds it, MEASURED by `git merge-base --is-ancestor`). Tested tree 2fca29f69a63a1b880d56ff485e2ae06f6f99cde; the rev mailed adds this block alone.
+Ordered by the lead at 6:31 AM MT: "a pillar's picture for land 1, reference first, as FLOOR 5", after the cure of the lead's trial t29 (PILLAR CURE a15d2de2 on `agent/world-floors-pillar`, the test file alone; the trial branch t29b holds it, MEASURED by `git merge-base --is-ancestor`). Tested tree 2fca29f69a63a1b880d56ff485e2ae06f6f99cde; the rev mailed adds this report alone (two commits).
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
@@ -40,7 +40,7 @@ Whether generated pictures may ship in the game that is sold is open until Brand
 ### NOT DONE
 
 - The painter does not lay the pillar until main holds the class (the switch above).
-- No still of the pillar from the game's painter: the proof lays the frames by script at their ground pivot, with no shadow. The sim's eight pillars are themselves owed (`src/sim/field/maps.ts` l.10), so no run stands one; the scene's demo stands its one under the food barrel (`src/scenes/level/dev/demo-state.ts` l.172, the scene's file).
+- No still of the pillar from the game's painter: the proof lays the frames by script at their ground pivot, with no shadow. The sim's eight pillars are themselves owed (`src/sim/field/maps.ts` l.10), so no run stands one; the scene's demo stands its one under the food barrel (`src/scenes/level/dev/demo-state.ts` l.172 of SCENE 21 510fd482, the scene's file, not yet on this branch).
 - A pillar against a crowd at game size is unseen for the same reason.
 - My slip: the merge commit 2fca29f6 of origin/main carries no trailer; it was pushed before I saw it and is not rewritten (never force).
 
