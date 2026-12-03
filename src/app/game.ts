@@ -43,6 +43,8 @@ export interface AppGame extends Game {
   seedNextRun(seed: number): void;
   /** A replay is playing (the autopilot): the devices give the rules nothing until it is turned off. */
   playback(on: boolean): void;
+  /** Open a screen of the menus bound by its binder, as the road shows it (Core.openLive). */
+  openLive(id: string, moment?: string): void;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -182,7 +184,17 @@ export const createGame: CreateGame = (options): AppGame => {
     // until they have come the screen is not laid, as a screen whose own layout has not come.
     const whole = screen.id === 'chest' ? chestFile(file, state, (from, textScale) => borrow(screen.id, from, pctOf(textScale))) : file;
     if (whole === null) { stale = true; return; }
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed());
+    // A binder may take from another moment of its own screen (a panel composed in one look a file): asked for when first needed.
+    // Until one asked for has come the screen is not laid, as a screen whose own layout has not come.
+    let owed = false;
+    const sibling = (from: string): LayoutFile | null => {
+      if (!hasLayout(screen.id, from, lay.family, pct)) return null;
+      const held = borrow(screen.id, from, pct);
+      if (held === null) owed = true;
+      return held;
+    };
+    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling);
+    if (owed) { stale = true; return; }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
@@ -407,6 +419,7 @@ export const createGame: CreateGame = (options): AppGame => {
     ready,
     screen: () => core.screen(),
     openScreen(id, moment) { core.openScreen(id, moment); },
+    openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
       return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));

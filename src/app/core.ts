@@ -45,6 +45,11 @@ export interface Core {
   /** True while the screen shown was opened from outside with the fixed state of its moment (Game.openScreen). */
   fixed(): boolean;
   openScreen(id: string, moment?: string): void;
+  /**
+   * Open a screen of the menus as the road shows it: bound by its binder, its controls live, its way back the
+   * Main menu. For a still of a binder's work and for a check from outside; a run on hand is left.
+   */
+  openLive(id: string, moment?: string): void;
   window(): WindowSpec;
   layout(): WindowLayout;
   capRow(): CapRowName;
@@ -440,6 +445,12 @@ export function createCore(options: CoreOptions): Core {
       // A fixed moment is shown from outside with no press and no state: a run on hand is left (the rules stop; nothing steps under the screen).
       if (sim !== null) { sim = null; ui = freshRunUi(); }
       fixed = at(id, moment ?? id);
+    },
+    openLive(id, moment) {
+      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      trail = [at('title', titleMoment()), at('main_menu', 'saved')];
+      menu = at(id, moment ?? id);
+      fixed = null;
     },
     window: () => win,
     layout: () => lay,

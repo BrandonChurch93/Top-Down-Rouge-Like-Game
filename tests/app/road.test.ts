@@ -88,3 +88,21 @@ describe('the gear', () => {
     }
   }
 });
+
+describe('a screen of the menus opened from outside as the road shows it', () => {
+  it('is bound and live, takes its presses, and goes back to Main, then to the Title', () => {
+    const core = makeCore();
+    core.openLive('loadout', 'save_a');
+    expect(core.fixed()).toBe(false);
+    expect(core.screen()).toEqual({ id: 'loadout', moment: 'save_a' });
+    expect(composed(core).controls.some((c) => c.enabled && c.id === 'menu.loadout.ride_out')).toBe(true);
+    press(core, BACK);
+    expect(core.screen().id).toBe('main_menu');
+    press(core, BACK);
+    expect(core.screen().id).toBe('title');
+    // Opened by its fixed moment the same screen takes no press.
+    core.openScreen('loadout', 'save_a');
+    expect(core.fixed()).toBe(true);
+    expect(core.act(BACK)).toBe('none');
+  });
+});
