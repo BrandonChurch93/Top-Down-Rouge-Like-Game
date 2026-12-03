@@ -2,6 +2,63 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 7:48 AM MT: the lead's order of 7:38 AM: lost-context-check line (b) mended; the tests of `unseen` and of the Store's preview places; holds 7fcf9876
+
+Main 7fcf9876 merged at 8cec5818 (7:31 AM MT, no conflict).
+
+THE CHANGED EXPECT (tests/doorways/lost-context-check.mjs, the gate's command of M12.7, the played game's last
+line but one). Asked before, word for word:
+  `faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && p2.screen === p1.screen`
+Asks now, word for word:
+  `faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && steps1 !== null && steps2 > steps1 && twinPlay.equal`
+  with `twinPlay.equal = check.equal && check.play.steps === steps2 && check.play.hash === p2.hash`,
+  `check = checkFile(rules, p2.replay)` of tools/lib/replay-run.mjs (the headless play of `npm run replay`),
+  `steps1`/`steps2` = `window.game.replay().steps` while the context is gone and after the return.
+What left: `p2.screen === p1.screen`. What came: the steps advance, and the played run's own record, played
+again headless under Node from its start, meets every checkpoint of the page (3 of 3 in the runs below) and
+ends at the page's state hash after as many steps. The screen is printed, not judged: a hand the run opens
+(`level_up`) is the run going on. No other line of the check is touched; the wide lines (a) are as they were.
+(The first played line no longer prints the record: `{ ...p0, replay: undefined }`; its expect is unchanged.)
+
+MEASURED, 7:41 to 7:44 AM MT, scratch worktrees in /tmp, never committed, each built fresh by tools/build.mjs:
+- main 7fcf9876 with SAVES 8 3b377183 merged (scratch d4420d1a) and this check: 3 of 3 runs exit 0, 17 PASS lines
+  and 0 FAIL each, last line `lost-context: PASS`. Line (b): steps 332 to 628 (run 1), on screen level_up (hud
+  before), 3 of 3 checkpoints equal, the twin's hash the page's.
+- main 7fcf9876 alone with this check: 3 of 3 runs exit 1, 16 PASS and 1 FAIL each. (a) "wide: the pictures load
+  again: the picture after the return is the twin's, byte for byte" FAIL (sha256 afdaab676cc6 and 19ce48aa93de):
+  main's true fault, cured by CORE 1. (b) PASS 3 of 3 (steps 337 to 618, 348 to 636, 359 to 656; level_up).
+- Whether a hand could turn (b) red on a slower machine (the hand open before the loss): no. MEASURED by a probe
+  (not kept) on the played page: on `level_up` the world tick stands (603) while `replay().steps` and the state's
+  hash go on every picture (756, 983, 1209 ... 3463 steps over 13 readings). So the steps advance and the hash
+  moves on a hand too.
+
+THE TWO TEST ADDITIONS (263517fa), named in my mail of 6:15 AM MT:
+- tests/packs/store-preview.test.ts (new, 2 tests): PACKS.md section 5, "The thing in focus is shown by the
+  Store's own preview, where its kind has one". Holds src/packs/bind.ts against `previewPlaces()` and
+  `previewOn()` of src/ui/binders/store.ts (G2's): the Store names a place for each of the six kinds a tile
+  names; for every thing of the three sample packs, tapped and in focus, on the four shapes at the three Text
+  sizes, the page holds the place the Store gives the thing's kind (a look on the plinth on every shape; a weapon
+  in the medallion on the computer and the iPad; on the two phones no page was composed with a medallion and a
+  weapon stands in the picture's box with no plinth, so `previewOn` is null there and never `plinth`).
+- `Control.unseen` (G's, src/ui/compose.ts): `packs_card_opens_page_only` now also holds that the pressed card
+  is not `unseen`, that a card under the list's foot at rest is live (`enabled`) and that this case is met (at
+  least one card `unseen` at rest); the Settings row's composed press holds the row not `unseen`. Old
+  assertions all kept.
+
+MEASURED on this rev's tree, 7:45 to 7:47 AM MT: tsc exit 0; tests/packs + tests/doorways + tests/engine-math
++ tests/no-clock: 14 files, 85 tests, 85 passed, 0 failed; `npm run build` exit 0, 2,536 files, 67,974,752
+bytes (main's own count and bytes); `npm run packs` PASS, 52 tests in 8 files (the new file is in it), 0 failed.
+`picture-memory.mjs --check` PASS (53 pictures, peak 113.2 MB of 300 MB); `touch-wordings.mjs --check` current.
+NOT MEASURED: a whole `npm test` on this rev. One was started at 7:33 AM MT on 263517fa and stopped by me at
+7:40 AM MT to free the machine for the ordered proof (it could not end before 8:05): 55 files had passed, 0
+had failed when it was stopped. That is no whole run and is not offered as one.
+
+V1's mail of 6:21 AM MT (CORE 1, 393ea730; now in SAVES 8): `Stage.context.lost()/losses()/onChange`, the
+`renderer.resetState()` at the return, and its own `node tests/core/context-page-check.mjs`. seams.json row 7
+is not edited yet: tests/core/context-page-check.mjs is not on main; I add it to row 7 when SAVES 8 lands.
+Looked, 7:32 AM MT: `createDoorways` is called nowhere outside src/app/doorways and src/packs/proof (G's wiring
+of the door is not on main); the tests of the wired door wait for it.
+
 ## Dec 3, 2026, 6:14 AM MT: on t28 (main b636686e, which holds PACKS 819553fd); the three browser checks
 
 Main b636686e merged at 4c2686ef: no conflict, and the merged tree equals main's (nothing of mine is outside main).
