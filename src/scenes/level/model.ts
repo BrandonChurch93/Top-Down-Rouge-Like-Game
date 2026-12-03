@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksO
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING, isGroundShape,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, isNeutralHazard, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, isGroundShape,
   STATUS_MARKS,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -27,16 +27,6 @@ import { lookFor } from '../../world/index';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
-
-/**
- * A hazard that is the warning of an event and no hurt: one that deals nothing (Hazard.raw 0, revision 1 of
- * the contract; BALANCE.md l.325 to l.327). PICK (src/sim/contract/types.ts, Hazard.raw: the contract has no
- * word for "a warning mark"): a raw of exactly 0 is read as that word. The ring's gap is read from the two
- * keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need of the contract.
- */
-function isWarning(h: Hazard): boolean {
-  return h.raw === 0;
-}
 
 /**
  * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
@@ -106,6 +96,9 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * ticks lies between the two, as every body lies between its `prev` and its `pos`. `end` is the tick he is
  * forgotten at: the warning's end as the rules hold it, so the tick before it is the last he is drawn at.
  */
+/** An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING). */
+interface Coming { dx: number; dy: number }
+
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
 /** The rules' view at a tick, as the model keeps it. */
@@ -204,6 +197,10 @@ export class SceneModel {
   private readonly goingShown: Going[] = [];
   private readonly goingBy = eliteGoing();
   private readonly goingLasts = ticksOf(this.goingBy.lastS);
+  /** The elites coming on whose cue is not done, by their ids, in the order they began (kinds.ts, RING_COMING). */
+  private readonly comings = new Map<number, Coming>();
+  private readonly comingLasts = ticksOf(eliteComingS());
+  private readonly comingFrom = eliteComingFromL();
   private readonly pool: DrawItem[] = [];
   private used = 0;
   private readonly out: DrawItem[] = [];
@@ -225,7 +222,7 @@ export class SceneModel {
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
-    riderFlash: ticksOf(LIFE_S.riderFlash),
+    riderFlash: ticksOf(riderFlashS()),
     trace: ticksOf(LIFE_S.trace),
     spark: ticksOf(LIFE_S.spark),
     burst: ticksOf(LIFE_S.burst),
@@ -275,6 +272,7 @@ export class SceneModel {
     this.ringDiedAt = -1;
     this.elitePlace.clear();
     this.goings = [];
+    this.comings.clear();
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -378,6 +376,18 @@ export class SceneModel {
     for (const g of this.goings) if (now < g.end) this.goings[going++] = g;
     this.goings.length = going;
     for (const g of this.goings) this.stepGoing(g, state, now);
+    // The elites coming on (kinds.ts, RING_COMING): one the rules have not yet on screen has his way set
+    // anew at every tick; once he is on screen it is kept, and the cue is done when his arrival's grace is
+    // spent, or when the rules hold him no more.
+    for (const e of state.enemies) {
+      if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
+      if (e.onScreenTick < 0) this.comingWay(state, e);
+      else if (now >= e.onScreenTick + this.comingLasts) this.comings.delete(e.id);
+    }
+    for (const id of this.comings.keys()) {
+      const e = enemyById(state, id);
+      if (!e || e.gone) this.comings.delete(id);
+    }
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       let place = this.elitePlace.get(e.id);
@@ -440,7 +450,7 @@ export class SceneModel {
     for (const h of hazards) {
       if (h.phase !== 'live' || this.hazardLive.has(h.id)) continue;
       this.hazardLive.add(h.id);
-      if (h.owner === 'boss' && !isWarning(h)) this.jolt(slamShakeL(this.shakeBy, h.class));
+      if (h.owner === 'boss' && !isNeutralHazard(h)) this.jolt(slamShakeL(this.shakeBy, h.class));
     }
   }
 
@@ -528,7 +538,9 @@ export class SceneModel {
         this.riderHitAngle = ax !== 0 || ay !== 0 ? Math.atan2(ay, ax) : state.rider.facing > 0 ? Math.PI : 0;
         // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
         this.jolt(riderHitShakeL(this.shakeBy, e.class));
-        this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
+        // No ring on the floor at his hit (kit/addenda/012-sizes-and-lengths.md rule 7: the hurt is "drawn
+        // on the knight's own picture and never as a ring on the floor"; the lead's order of Dec 3, 2026,
+        // 10:25 AM MT): his item carries the hit (hitAt, angle, endAt) and the flash.
         break;
       }
       case 'riderHealed':
@@ -586,6 +598,33 @@ export class SceneModel {
       id, born: tick, end, x: place.x, y: place.y, px: place.x, py: place.y, at: tick, dx, dy, radius: place.radius, body: place.body, form: place.form,
       facing: dx < 0 ? -1 : dx > 0 ? 1 : place.facing,
     });
+  }
+
+  /**
+   * The way an elite comes on while the rules have him not yet on screen (Enemy.onScreenTick under 0: the
+   * whole of him outside the view): into the view, at a right angle to the edge of the rules' view nearest
+   * his place at this tick. It is set anew at every such tick, so that the way kept is that of his last
+   * tick outside, whatever the view did while he waited.
+   * PICK (game-plan/ENEMIES-elites.md l.18, "enters from an unblocked camera edge ... with a gold edge
+   * arrow", and game-plan/ENEMIES-bosses.md l.71, "through the screen edge nearest where it left", name the
+   * edge and no heading): the mirror of the going's rule (startGoing): the least of the four distances, of
+   * two equal the first of left, right, up, down; the way is the opposite of the going's. To undo: his own
+   * motion in its place.
+   */
+  private comingWay(state: State, e: Enemy): void {
+    const v = state.view;
+    const left = e.pos.x - (v.x - v.w / 2);
+    const right = v.x + v.w / 2 - e.pos.x;
+    const up = e.pos.y - (v.y - v.h / 2);
+    const down = v.y + v.h / 2 - e.pos.y;
+    let least = left;
+    let dx = 1;
+    let dy = 0;
+    if (right < least) { least = right; dx = -1; dy = 0; }
+    if (up < least) { least = up; dx = 0; dy = 1; }
+    if (down < least) { dx = 0; dy = -1; }
+    const c = this.comings.get(e.id);
+    if (c) { c.dx = dx; c.dy = dy; } else this.comings.set(e.id, { dx, dy });
   }
 
   /**
@@ -1176,6 +1215,39 @@ export class SceneModel {
       it.t = span > 0 ? clamp01((now + a - g.born) / span) : 1;
     }
 
+    // The gold cue of each elite coming on through an edge of the view (kinds.ts, RING_COMING): an item of
+    // its own on the kind `ring`, the look `coming`, at his drawn place in this picture, with the way he
+    // comes, his radius, his form and the side he is drawn with; `t` 0 until the rules say he is on screen,
+    // then the share of his arrival's grace that is spent, between two ticks too. It lies where the going's
+    // cue lies, after it, in the order the elites began to come.
+    for (const [id, c] of this.comings) {
+      const e = enemyById(state, id);
+      if (!e || e.gone) continue;
+      const x = lerp(e.prev.x, e.pos.x, a);
+      const y = lerp(e.prev.y, e.pos.y, a);
+      // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
+      // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
+      if (Math.abs(x - cam.x) > halfW + reach + this.comingFrom + e.radius * RATIO.cull || Math.abs(y - cam.y) > halfH + reach + this.comingFrom + e.radius * RATIO.cull) continue;
+      const spent = e.onScreenTick >= 0 ? (now + a - e.onScreenTick) / this.comingLasts : 0;
+      if (spent >= 1) continue;
+      const it = this.item('ring', e.id, x, y, e.radius);
+      it.look = RING_COMING;
+      it.form = e.form;
+      // His drawn place held to the view of this picture (asked by the marks' painter, Dec 3, 2026, 10:27 AM
+      // MT): equal to `x`, `y` once he is inside; while he is outside, the place on the view's edge nearest
+      // him, where a painter lays the cue so that it is seen before he is.
+      // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", names no
+      // rectangle): the whole view of this picture, the camera's, without the shake; not the part clear of
+      // the top HUD strip, which the scene cannot see in the field (State.view.base.hudTop is the boss's
+      // block, work/CAMERA.md; the row alone is the app's). To undo: these two lines.
+      it.x2 = Math.min(Math.max(x, cam.x - halfW), cam.x + halfW);
+      it.y2 = Math.min(Math.max(y, cam.y - halfH), cam.y + halfH);
+      const side = this.moments.facingOf(e.id, now);
+      it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
+      it.angle = Math.atan2(c.dy, c.dx);
+      it.t = clamp01(spent);
+    }
+
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number' && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, now, a, rx, ry);
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
@@ -1316,8 +1388,17 @@ export class SceneModel {
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
     it.liveAt = h.liveAt;
     it.endAt = h.endAt;
-    if (!shot && isWarning(h)) {
-      // The warning of an event (the director's ground mark): it deals nothing and is drawn as a notice.
+    if (!shot && isNeutralHazard(h) && isSolidHazard(h)) {
+      // The tell of a thing that will stand solid (kinds.ts, WARNING_SOLID): neutral, a look of its own, its
+      // geometry said in `shape`.
+      it.kind = 'warning';
+      it.look = WARNING_SOLID;
+      it.shape = shape;
+    } else if (!shot && isNeutralHazard(h)) {
+      // A mark that hurts nobody (kinds.ts, isNeutralHazard: it deals nothing, or it has an effect): the
+      // warning of an event (the director's ground mark) and its like, drawn as a notice. The ring's gap is
+      // read from the two keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need
+      // of the contract.
       it.kind = 'warning';
       it.look = warningLook(shape);
       if (s.kind === 'ring') {

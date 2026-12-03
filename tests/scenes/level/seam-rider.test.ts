@@ -3,12 +3,12 @@
 // tick of his last hit with `angle` the way it threw him, `since` the tick his facing last changed.
 // Every expected number is read from the state or worked out from it here.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG } from '../../../src/scenes/level/kinds';
+import { FLAG, RING_LOOKS, riderFlashS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -314,5 +314,45 @@ describe('the rider\'s moments on his item', () => {
     model.reset();
     item = step(model, state);
     expect([item.since, item.turnFrom]).toEqual([undefined, undefined]);
+  });
+  it('lays no ring on the floor at his hit (addendum 012, rule 7): the list holds nothing new but his own item\'s word of it, at the hit and through his safety', () => {
+    expect((RING_LOOKS as readonly string[]).includes('riderHit')).toBe(false);
+    for (const from of [-1, 0]) {
+      const { model, state } = begin();
+      const foe = state.enemies[0]!;
+      step(model, state);
+      const kindsOf = (alpha: number): string[] => copy(model.list(state, alpha)).filter((it) => it.kind !== 'rider').map((it) => `${it.kind}/${it.look}/${it.id}`);
+      const before = kindsOf(0);
+      const rings = before.filter((k) => k.startsWith('ring/')).length;
+      const struck = step(model, state, [hit(state, from < 0 ? from : foe.id)]);
+      expect(struck.hitAt).toBe(state.clock.tick);
+      // The list about him is the list of the tick before: no item came with the hit.
+      expect(kindsOf(0)).toEqual(before);
+      // Between two ticks too (the bodies' order follows their places: the same items, sorted).
+      expect(kindsOf(0.5).sort()).toEqual([...before].sort());
+      for (let n = 0; n < ticksOf(settingNumber('safety_after_hit_s')); n++) {
+        step(model, state);
+        expect(kindsOf(0).filter((k) => k.startsWith('ring/')).length).toBe(rings);
+      }
+    }
+  });
+
+  it('flashes him for the plan\'s pulse of a hit, read by its name (flash_hit_pulse_s), to the tick; a hit inside the pulse begins it again', () => {
+    expect(riderFlashS()).toBe(proseNumber('flash_hit_pulse_s'));
+    const span = ticksOf(proseNumber('flash_hit_pulse_s'));
+    expect(span).toBeGreaterThan(0);
+    const { model, state } = begin();
+    const flashed = (it: DrawItem): boolean => (it.flags & FLAG.flash) !== 0;
+    expect(flashed(step(model, state))).toBe(false);
+    // The tick of the hit and every tick of the pulse after it, and no tick more.
+    const seen: boolean[] = [flashed(step(model, state, [hit(state, -1)]))];
+    for (let n = 1; n <= span + span; n++) seen.push(flashed(step(model, state)));
+    expect(seen).toEqual(seen.map((_, n) => n < span));
+    // A second hit at the pulse's last tick: the pulse runs whole from it.
+    const again: boolean[] = [flashed(step(model, state, [hit(state, -1)]))];
+    for (let n = 1; n < span; n++) again.push(flashed(step(model, state)));
+    again[again.length - 1] = flashed(step(model, state, [hit(state, -1)]));
+    for (let n = 1; n <= span; n++) again.push(flashed(step(model, state)));
+    expect(again).toEqual(again.map((_, n) => n < span + span - 1));
   });
 });

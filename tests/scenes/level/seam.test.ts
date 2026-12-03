@@ -7,7 +7,7 @@ import type { Container, Texture } from 'pixi.js';
 import type { WorldKind, WorldPainter } from '../../../src/contracts/world';
 import { dataTableIds, fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_GUARD, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_GUARD, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -264,8 +264,8 @@ describe('the picture seam of a level\'s scene', () => {
     for (const line of lines) expect(casesOf('shape').filter(([look]) => look === line).map(([, form]) => form)).toEqual(['base']);
     expect(looksOf('trace')).toEqual(Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot)));
     expect(looksOf('spark')).toEqual(['', SPARK_GUARD].sort());
-    expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_GOING].sort());
-    expect(casesOf('ring').filter(([look]) => look === RING_GOING).map(([, form]) => form)).toEqual([...ELITE_FORMS]);
+    expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_GOING, RING_COMING].sort());
+    for (const cue of [RING_GOING, RING_COMING]) expect(casesOf('ring').filter(([look]) => look === cue).map(([, form]) => form)).toEqual([...ELITE_FORMS]);
     expect(casesOf('number')).toEqual([['', '']]);
     expect(looksOf('burst')).toEqual(bodyIds().sort());
     // A shot's look is a hazard's of its shape, so a painter of the hazards' rows can name it.

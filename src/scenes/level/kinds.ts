@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, DamageClass, EnemyForm, SolidClass, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, DamageClass, EnemyForm, Hazard, SolidClass, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
@@ -473,8 +473,46 @@ export const WARNING_ENTRY = 'entry';
  */
 export const ENTRY_MARK_LOOK: string = 'circle' satisfies HazardShape;
 
-/** Every look of the row `warning`: the four shapes of an event's mark, and the entry mark. */
-export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY];
+/**
+ * The look of the mark of a hazard whose effect is solid (the manager's BUILD-30, point 2 (f); the lead's
+ * order of Dec 3, 2026, 10:41 AM MT): the tell of a thing that will stand solid and hurts nobody, "neutral
+ * broken tan bracket ... No arrows, red fill or glow" (game-plan/ENEMIES-behaviours.md l.562), with none of
+ * danger's shapes (game-plan/LEAD-RULINGS.md l.377, LR290: no flat fill, no closed loop). A word of its own,
+ * so that a painter tells it from an event's mark, which is painted as a danger mark. The item says its
+ * geometry in `shape`, with the fields of that geometry as a hazard's item has them.
+ * PICK (src/contracts/world.ts, WorldItem: the seam has no word for it yet): the look `solid` on the row
+ * `warning`. To undo: this word and its case in table.ts.
+ */
+export const WARNING_SOLID = 'solid';
+
+/** Every look of the row `warning`: the four shapes of an event's mark, the entry mark, a solid's mark. */
+export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY, WARNING_SOLID];
+
+/**
+ * The word of a hazard's effect that makes it solid for a time and hurts nobody. The contract of this
+ * branch's base has the effects `none` and `slow` (src/sim/contract/types.ts, Hazard.effect); `solid` is the
+ * contract owner's next (the manager's BUILD-30, point 2), so it is read here as a word and no type is bent.
+ */
+export const EFFECT_SOLID = 'solid';
+
+/**
+ * True for a hazard that is no danger mark and is drawn in the neutral family: one that deals nothing
+ * (Hazard.raw 0, revision 1 of the contract; BALANCE.md l.325 to l.327), or one with an effect ("a hazard
+ * with `effect` never hurts: step 10 skips it, and it is no danger mark", src/sim/contract/types.ts, H4 and
+ * H5), whatever its raw says (the lead's order of Dec 3, 2026, 10:41 AM MT: "neutral is read from the effect
+ * too").
+ * PICK (types.ts, H5 says of a `slow` patch that it is no danger mark and names no family for it): every
+ * effect reads as neutral, `slow` with them. To undo: name the effects here.
+ */
+export function isNeutralHazard(h: Hazard): boolean {
+  return h.raw === 0 || h.effect !== undefined;
+}
+
+/** True for a hazard whose effect is solid (EFFECT_SOLID). */
+export function isSolidHazard(h: Hazard): boolean {
+  const effect: string | undefined = h.effect;
+  return effect === EFFECT_SOLID;
+}
 
 /**
  * The order the danger marks are painted in: the word of `mark_draw_order`
@@ -581,7 +619,7 @@ export function propLook(kind: string): PropLook {
 export const CHEST_SOURCES = ['elite', 'boss', 'war'] as const;
 
 /** What a ring of the scene's own marks. */
-export const RING_LOOKS = ['pickup', 'gem', 'riderHit', 'heal', 'level', 'chest', 'revive'] as const;
+export const RING_LOOKS = ['pickup', 'gem', 'heal', 'level', 'chest', 'revive'] as const;
 export type RingLook = (typeof RING_LOOKS)[number];
 
 /**
@@ -589,6 +627,42 @@ export type RingLook = (typeof RING_LOOKS)[number];
  * R36): an item of its own, so that a painter can take it. Its forms are the elites' (ELITE_FORMS).
  */
 export const RING_GOING = 'going';
+
+/**
+ * The look, on the kind `ring`, of the gold cue of an elite that comes on through an edge of the view: an
+ * item of its own, as the going's is (kit/REQUESTS.md R67; asked by the marks' painter, Dec 3, 2026, 9:57 AM
+ * MT; the lead's ruling of 10:31 AM MT: at three events, not one). The plan's three:
+ * game-plan/ENEMIES-elites.md l.18, "Each elite enters from an unblocked camera edge ... with a gold edge
+ * arrow", and a chest elite that fell behind "re-enters at the nearest clear camera edge ... a fresh gold
+ * edge arrow and fresh `arrival_grace_s`"; game-plan/ENEMIES-bosses.md l.71, after a middle boss "they come
+ * back ... each through the screen edge nearest where it left with an edge cue". Its forms are the elites'
+ * (ELITE_FORMS).
+ * PICK (the three have one event between them, eliteArrived and eliteReturned, and the re-entry none; the
+ * rules write all three alike on the body, Enemy.onScreenTick -1 with the whole of him outside the view,
+ * src/sim/enemies/index.ts): the scene reads the body and no event: an elite the rules have not yet on
+ * screen has a cue, to the end of the arrival that follows. One that the model first sees on screen has
+ * none. To undo: model.ts, the loop that calls comingWay.
+ */
+export const RING_COMING = 'coming';
+
+/**
+ * How long the cue of an elite coming on lasts once he is on screen, in seconds.
+ * PICK (ENEMIES-bosses.md l.71 gives the cue no length; ENEMIES-elites.md l.18 has an elite's arrival "over
+ * `arrival_grace_s` 0.40 s", fresh at a re-entry, and l.71 has a returned one wait that long before it may
+ * attack): the cue's share `t` is 0 until the rules say he is on screen (Enemy.onScreenTick), then runs 0
+ * to 1 over `arrival_grace_s`; at 1 the item is gone. To undo: this function.
+ */
+export function eliteComingS(): number {
+  return settingNumber('arrival_grace_s');
+}
+
+/**
+ * How far outside the view a returning elite's cue is listed from, in L, over his radius: the margin the
+ * rules bring him back at (src/sim/director/index.ts: `spawn_ring_margin_L` and his radius beyond the edge).
+ */
+export function eliteComingFromL(): number {
+  return settingNumber('spawn_ring_margin_L');
+}
 
 /**
  * The looks, on the kind `shape`, of the knight's weapons' shapes that lie on the ground: a trail, a smoke.
@@ -750,6 +824,17 @@ export function numberFloorPt(): number {
 
 // ---------------------------------------------------------------------------------------------------
 // A hit's flash
+
+/**
+ * The seconds the knight's flash lasts at a hit: "0.05 s local warm-white hit pulse"
+ * (game-plan/GAME-PLAN-settings.md l.96; the data's `flash_hit_pulse_s`), read by its name (the lead's order
+ * of Dec 3, 2026, 10:25 AM MT; before it a stand-in's own length stood here).
+ * PICK (l.96 names the pulse of a hit and not whose; l.97 gives the enemies their own `HitFlash`): the
+ * knight's flash is that pulse. To undo: this function.
+ */
+export function riderFlashS(): number {
+  return proseNumber('flash_hit_pulse_s');
+}
 
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
