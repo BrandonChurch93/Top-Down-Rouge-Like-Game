@@ -1,13 +1,14 @@
 // The camera: the field camera (game-plan/BALANCE-feel.md l.172 to l.175) and the camera at a ring
 // (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), on the plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
 // (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no number of the game is typed.
-import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
 import { ringFit, rider } from '../../../src/sim/rider/index';
+import { bossBarFile, stripBottomPx } from '../../../src/ui/hud-top';
+import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { planTables } from './helpers';
 
 const RING_R = settingNumber('boss_arena_radius_L');
@@ -40,6 +41,28 @@ function windows(): Window[] {
   });
 }
 const WINDOWS = windows();
+
+/** The judged windows of config/showcase.json. */
+const JUDGED = Object.entries(showcase.windows as Record<string, unknown>)
+  .filter((e): e is [string, { width: number; height: number }] => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1]);
+/** A judged window's top strip as composed, a share of its height: the row, or the row with the boss's block (src/ui/hud-top.ts). */
+function composedShare(key: string, win: { width: number; height: number }, parts: ('row' | 'boss')[]): number {
+  const lay = layoutWindow(referenceWindow(key, win));
+  return stripBottomPx(bossBarFile(lay, textScales()[0]! * PER_CENT), lay, parts) / lay.heightPx;
+}
+/**
+ * The same windows under the strip the app sends (the manager's ruling of Dec 2, 2026, 9:16 PM MT: hudTop is
+ * the bottom of the boss's block as composed). The zoom of each is the rule's own (ringFit), since the plan's
+ * table is worked on the plan's shares; that the ring is whole in the HUD-clear rectangle is measured apart.
+ */
+const COMPOSED: Window[] = JUDGED.map(([key, win]) => {
+  const share = composedShare(key, win, ['row', 'boss']);
+  const size = viewOf(win.width / win.height, undefined, share);
+  const fit = ringFit(makeFixture({ modules: { rider } }).ctx.data, { w: size.w, h: size.h, hudTop: size.hudTop! }, RING_R);
+  return { name: `${key} ${win.width}x${win.height} under its composed strip, the row with the boss's block`, aspect: win.width / win.height, share, zoom: fit.zoom, fits: fit.fitsX && fit.fitsY };
+});
+/** Those the per-window tests ride: a ring that fits, or a window taller than wide (a wide window whose ring does not fit has its own tests). */
+const RIDDEN = [...WINDOWS, ...COMPOSED.filter((w) => w.fits || w.aspect < 1)];
 
 function fixture(w: Window): Fixture {
   return makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share) } });
@@ -139,7 +162,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
     expect(WINDOWS.some((w) => !w.fits)).toBe(true);
   });
 
-  for (const w of WINDOWS) {
+  for (const w of RIDDEN) {
     describe(w.name, () => {
       it('in the field: the rectangle is the window at ZOOM_NONE; the knight starts at his rest place, the camera leads him by camera_lead_s of his way up to camera_lead_max_L and catches up by camera_catchup_rate', () => {
         const f = fixture(w);
@@ -439,11 +462,27 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
   });
 
   // The manager's point 5 of Dec 2, 2026, 8:40 PM MT; BALANCE-feel.md l.176. A window wider than tall whose
-  // ring does not fit at the cap: here the widest window the game takes (view_max_aspect) under the top HUD
-  // share of the plan's widest window.
-  describe('a wide window whose ring does not fit at the cap', () => {
-    const widest = WINDOWS.reduce((a, b) => (b.aspect > a.aspect ? b : a));
-    const wide: Window = { name: 'the widest window', aspect: settingNumber('view_max_aspect'), share: widest.share, zoom: settingNumber('boss_camera_max_zoom_out'), fits: false };
+  // ring does not fit at the cap. Two of them:
+  //  - the widest window the game takes (view_max_aspect) under the top HUD share of the plan's widest window;
+  //  - the sideways phone of config/showcase.json under its top strip as composed, the row with the boss's
+  //    block (the manager's ruling of Dec 2, 2026, 9:16 PM MT: hudTop is the bottom of the boss's block; the
+  //    strip is measured by src/ui/hud-top.ts, no share typed).
+  const widest = WINDOWS.reduce((a, b) => (b.aspect > a.aspect ? b : a));
+  const sideways = JUDGED.reduce((a, b) => (b[1].width / b[1].height > a[1].width / a[1].height ? b : a));
+  const composed = composedShare(sideways[0], sideways[1], ['row', 'boss']);
+  const WIDE: Window[] = [
+    { name: 'the widest window the game takes, under the plan\'s share of its widest window', aspect: settingNumber('view_max_aspect'), share: widest.share, zoom: settingNumber('boss_camera_max_zoom_out'), fits: false },
+    { name: `the sideways phone (${sideways[1].width}x${sideways[1].height}) under its composed strip, the row with the boss's block`, aspect: sideways[1].width / sideways[1].height, share: composed, zoom: settingNumber('boss_camera_max_zoom_out'), fits: false },
+  ];
+  it('the sideways phone\'s composed strip is deeper than the plan\'s share of that window, and the ring that fits under the plan\'s share does not fit under it', () => {
+    expect(sideways[1].width / sideways[1].height).toBeCloseTo(widest.aspect, 2);
+    expect(composed).toBeGreaterThan(widest.share);
+    expect(widest.fits).toBe(true);
+    const size = viewOf(WIDE[1]!.aspect, undefined, composed);
+    const fit = ringFit(makeFixture({ modules: { rider } }).ctx.data, { w: size.w, h: size.h, hudTop: size.hudTop! }, RING_R);
+    expect(fit.need).toBeGreaterThan(fit.cap);
+  });
+  for (const wide of WIDE) describe(`a wide window whose ring does not fit at the cap: ${wide.name}`, () => {
     const KEEP = proseNumber('camera_ring_knight_min_edge_L');
     const RING_SHARE = 1 - settingNumber('camera_ring_follow_weight');
 
@@ -478,7 +517,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
       expect(v.y).toBeCloseTo(field + RING_SHARE * (stand - field), 9);
     });
 
-    // In the ring of boss_arena_radius_L the blend alone holds him further from the edges than the keeping
+    // In the ring of boss_arena_radius_L the blend alone may hold him further from the edges than the keeping
     // asks; in a ring three times as wide (no ring of LA1.1: it shows the keeping at work) the keeping holds him.
     const RINGS = [{ ring: 'the ring of boss_arena_radius_L', r: RING_R, held: false }, { ring: 'a ring three times as wide', r: RING_R + RING_R + RING_R, held: true }];
     for (const [name, way, { ring, r, held }] of [['up', -STEER_GRID, RINGS[0]!], ['down', STEER_GRID, RINGS[0]!], ['up', -STEER_GRID, RINGS[1]!], ['down', STEER_GRID, RINGS[1]!]] as const) {
@@ -507,8 +546,9 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
           expect(d).toBeLessThanOrEqual(speed + settingNumber('camera_lead_max_L') * (1 - LEFT) + SMALL);
           before = { x: f.state.view.x, y: f.state.view.y };
         }
-        // Whether he came to where the keeping holds him.
-        expect(nearest < KEEP + SMALL).toBe(held);
+        // Where the keeping holds him he did come to it: in the ring three times as wide, and on the
+        // sideways phone under its composed strip already in the ring of boss_arena_radius_L, at its top wall.
+        if (held || (wide === WIDE[1] && way < 0)) expect(nearest).toBeLessThan(KEEP + SMALL);
         // The way back from there: by no jump.
         f.state.boss = null;
         const far = f.state.view.h;
@@ -527,27 +567,16 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
   // judged windows of config/showcase.json, under each top strip, the zoom the ring of LA1.1 needs, the cap,
   // and whether it fits. Every ring the boss module makes has boss_arena_radius_L (src/sim/boss/kit.ts, ringR).
   // The strips: the plan's share (BALANCE-feel.md l.55 to l.60); the top row as composed and the row with the
-  // boss's bar, measured by src/ui/hud-top.ts where that file is on the branch (it is the screens').
-  it('the table of the four windows: the zoom the ring needs, the cap, fits or not, under each top strip', async () => {
+  // boss's block, measured by src/ui/hud-top.ts (the screens').
+  it('the table of the four windows: the zoom the ring needs, the cap, fits or not, under each top strip', () => {
     const data = makeFixture({ modules: { rider } }).ctx.data;
-    const judged = Object.entries(showcase.windows as Record<string, unknown>)
-      .filter((e): e is [string, { width: number; height: number }] => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1]);
+    const judged = JUDGED;
     expect(judged.length).toBe(WINDOWS.length);
     const strips: { name: string; share: (key: string, win: { width: number; height: number }) => number }[] = [
       { name: 'the plan\'s share', share: (_key, win) => WINDOWS.reduce((a, b) => (Math.abs(b.aspect - win.width / win.height) < Math.abs(a.aspect - win.width / win.height) ? b : a)).share },
+      { name: 'the top row as composed', share: (key, win) => composedShare(key, win, ['row']) },
+      { name: 'the row with the boss\'s block (hudTop, the manager\'s ruling of 9:16 PM MT)', share: (key, win) => composedShare(key, win, ['row', 'boss']) },
     ];
-    const measured = 'src/ui/hud-top.ts';
-    if (existsSync(measured)) {
-      const from = (file: string): string => `../../../${file.replace(/\.ts$/, '')}`;
-      const top = await import(/* @vite-ignore */ from(measured));
-      const rule = await import(/* @vite-ignore */ from('src/ui/window-rule.ts'));
-      const base = rule.textScales()[0] * PER_CENT;
-      const bottom = (parts: string[]) => (key: string, win: { width: number; height: number }): number => {
-        const lay = rule.layoutWindow(rule.referenceWindow(key, win));
-        return top.stripBottomPx(top.bossBarFile(lay, base), lay, parts) / lay.heightPx;
-      };
-      strips.push({ name: 'the top row as composed', share: bottom(['row']) }, { name: 'the row with the boss\'s bar', share: bottom(['row', 'boss']) });
-    }
     const lines: string[] = [];
     for (const [key, win] of judged) {
       for (const strip of strips) {
@@ -561,6 +590,6 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
         lines.push(`${key} ${win.width}x${win.height} | ${strip.name} ${(share * PER_CENT).toFixed(1)}% = ${base.hudTop.toFixed(2)} L of ${base.h.toFixed(2)} L | ring ${fit.outer.toFixed(1)} L across | needs ${fit.need.toFixed(3)} | cap ${fit.cap.toFixed(2)} | goes to ${fit.zoom.toFixed(3)} | ${whole ? 'fits' : 'does NOT fit'}`);
       }
     }
-    console.log(`THE RING OF LA1.1 IN THE FOUR WINDOWS${strips.length === 1 ? ' (src/ui/hud-top.ts is not on this branch: the plan\'s shares alone)' : ''}\n${lines.join('\n')}`);
+    console.log(`THE RING OF LA1.1 IN THE FOUR WINDOWS\n${lines.join('\n')}`);
   });
 });
