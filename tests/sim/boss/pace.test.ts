@@ -3,7 +3,7 @@
 // The rider here is the stub, moved by the test at knight_ride_speed_L_s; the module's wall holds him.
 // Every expected number is computed from the data: the settings, the kit cards, the card Giant Hook.
 import { describe, expect, it } from 'vitest';
-import { bossBody, bossFixture, enter, events, hookMeasure, own, planNumber, rideTo, tick } from './helpers';
+import { bossBody, bossFixture, enter, events, hookMeasure, own, planNumber, rideTo, tick, tickWithWall } from './helpers';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
 
@@ -39,13 +39,13 @@ const kites: Steer = (f) => {
   return unit(out.x - out.y, out.y + out.x);
 };
 
-/** One tick: the rider's stride of the steering, then the boss's step. */
+/** One tick: the rider's stride of the steering, the rider module's hold at the ring's wall, then the boss's step. */
 function ride(f: BossFixture, steer: Steer): void {
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
   const way = steer(f);
   const r = f.state.rider.pos;
   rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
-  tick(f);
+  tickWithWall(f);
 }
 
 /** Ride until the boss has played so many whole loops. Gives the ticks ridden; throws if it never does. */
@@ -109,7 +109,7 @@ function inRange(f: BossFixture): void {
 
 describe('the pace of the giant\'s openings', () => {
   it('a rider who stays within the Hook\'s range is offered one opening of boss_opening_s in every loop, a loop apart', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const LOOPS = 4;
     rideLoops(f, staysClose(hookMeasure('When', 'L')), LOOPS);
@@ -131,7 +131,7 @@ describe('the pace of the giant\'s openings', () => {
   });
 
   it('addendum 005, rules 1 to 3: a slot whose move does not start is open for the length of the move, the giant walking at the rider, and is then passed: the rest, then the next place', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const T = (s: number) => f.ctx.ticks(s);
     const slot = slotTicks(f);
@@ -167,7 +167,7 @@ describe('the pace of the giant\'s openings', () => {
   });
 
   it('addendum 005, rules 2 and 4: a move that starts later in its slot plays whole, and the loop is longer by the time the slot had been open', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const slot = slotTicks(f);
     // The second loop (plain tells): the rider keeps away for part of the first slot, then stands in range.
@@ -202,7 +202,7 @@ describe('the pace of the giant\'s openings', () => {
   });
 
   it('addendum 005, rule 7: the rider who only rides away for 300 s meets the Warcry Rally and an opening in every loop', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const span = f.ctx.ticks(ADDENDUM_SPAN_S);
     const slot = slotTicks(f);
@@ -245,7 +245,7 @@ describe('the pace of the giant\'s openings', () => {
   });
 
   it('addendum 005, rule 7: the rider in range reads as before over the same 300 s: an opening every loop, a loop apart', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const span = f.ctx.ticks(ADDENDUM_SPAN_S);
     const loop = giantLoopTicks(f);
@@ -263,7 +263,7 @@ describe('the pace of the giant\'s openings', () => {
 
 describe('the pace of the Ogre\'s openings', () => {
   it('the Ogre does not wait for the rider: against a rider who only kites every loop still ends in its opening', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 1);
     const LOOPS = 3;
     const seen = new Set<string>();
@@ -286,7 +286,7 @@ describe('the pace of the Ogre\'s openings', () => {
   });
 
   it('a rider who stays within the Smash\'s range is offered two openings a loop or more: the Smash\'s recovery and the loop\'s end', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 1);
     const LOOPS = 3;
     const ticksRidden = rideLoops(f, staysClose(f.data.number('breaker.smash.range_L')), LOOPS);

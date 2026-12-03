@@ -7,6 +7,7 @@ import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, ro
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
+import { rider } from '../../../src/sim/rider/index';
 import type { BossOwn, BossPhase } from '../../../src/sim/boss/index';
 import { readKitFromPlan } from './plan-kit';
 
@@ -42,7 +43,7 @@ const STUB_XP_NEED = 12;
 /** The weapon a test hits with: any id; the boss passes it on and reads nothing of it. */
 export const TEST_WEAPON: DataId = 'test-weapon';
 
-export function bossFixture(): BossFixture {
+export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
   const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
@@ -103,7 +104,18 @@ export function bossFixture(): BossFixture {
       },
     },
   };
+  // The ring's wall is the rider module's (its step 5): a test of the wall takes the real one.
+  if (with_.rider) modules.rider = rider;
   return { ...makeFixture({ modules }), calls, xpNeed: STUB_XP_NEED };
+}
+
+/**
+ * Steps 5 and 6 of a tick for a fixture made with the real rider: the rider's step with no steering (he was
+ * put where he rode by rideTo; the step holds him at the ring's wall), then the boss's.
+ */
+export function tickWithWall(f: BossFixture): void {
+  rider.move(f.state, f.ctx);
+  tick(f);
 }
 
 // ---------------------------------------------------------------------------------------------------
