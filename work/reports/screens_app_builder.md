@@ -2,6 +2,59 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## WORDS 1, a rev after t33's: a word names its treatment, its unit and its line's height; G3's painter lays the outline and the ramp, and stands a word where the record stands it. Dec 3, 2026, 12:21 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It is CARRY 7 fb20c4c9 with the commits below, up to fe418fb6; this commit adds the report alone. It holds main d6a3d888 (through G3's 631a69267).
+
+### What it holds (first-parent line over fb20c4c9)
+
+- c596ab75 `src/ui/compose.ts`: the text item's `treatment?: string`, the NAME of the row of styles.json `treatments` the word is drawn in: its style's own, or the dead label's (`states.<state>.label`) for a word in a dim state, for the `as_label` word of a dead control and for a control a binder turned off. `color` is unchanged. Exported for the test and the painter: `DIM_STATES`, `deadLabel(state)`. This is the build's one thing of the three faults of 11:02 (the numerals' outline), G3's pick of the field (its mail of 11:33 by its heading).
+- 23a0ef6a merge of G3's 2c5e8e5e; then 631a69267 (fast-forward: G3's head, which held 23a0ef6a and main d6a3d888): `src/ui/treatment.ts`, `src/ui/paint.ts`: the base, the edge and the fill's ramp of a treatment, laid again on each line; a word stands where the record's CSS lays its lines (G3 MEASURED the page's words 3 to 6 px low before); `tests/ui/paint-treatment.test.ts`, `tests/ui/stills/words3.mjs`.
+- fe418fb6 `src/ui/compose.ts`, G3's two asks of 11:57: (a) `lineHeight` is the file's `line_height` or `LINE_HEIGHT` where the file gives none; (b) the text item's `unit?: number`, the px of one layout unit where the word stands, for a treatment's lengths the styles give in the layout's px (a `shadow`; the painter's side is not built yet).
+
+### MEASURED by the tests' own lines
+
+- `tests/ui/compose-treatment.test.ts` (4 tests): 3,093 layout files of `src/ui/layouts/`, 56,347 words drawn, 0 with no row; by treatment: light 20,645, gold 7,435, cream 5,906, grey 5,847, ink 4,410, gold_plain 4,177, cut_in 3,792, outline 1,270, disabled 1,177, dim 700, ink_soft 534, badge_gold 347, outline_gold 95, white 12; 1,365 in a treatment with a halo (the outlined numerals). Each word's colour is its row's. Every style of styles.json on a word made from a carried one names its treatment; a word in each dim state, the label of a control in it, and a control turned off name the dead label's.
+- The same test: 45,334 words on the default line height, 11,013 on one their file gives (a file that gives 1.2 itself counts there); each word's `sizePx` is a size its file asks times its unit; twice the window's density, twice the unit.
+- Tried and put back: with the dead label's name not handed to a control's label the test fails (2 of 3); with a dead word naming its style's treatment it fails (2 of 3).
+
+### SEEN on stills of the built page against the record's proof (`page-check.mjs stills only=...`, upright phone)
+
+- `hud/hud_wave`: 79 / 100 and 07:42 wear the dark outline and the ramp, as the proof (before: flat cream, no outline).
+- `level_up/hand_standard`: the third card's rows stand where the proof's stand, line for line (with the line height at 1 they were tighter than the record's).
+- A fault SEEN there, not cured: the page breaks a text's lines where Pixi's wrap does; the proof breaks them by the record's rules (`src/data/ui/rules.json` `sentence_first`, `sentence_even`, `pair_last_word`). Proof: "Sharpens every weapon / you carry." and "Evolves Greatsword / or Spiked Flail"; page: "Sharpens every weapon you / carry." and "Evolves Greatsword or Spiked / Flail".
+
+### MEASURED on fe418fb6
+
+- `npm test` (whole, `nice -n 15`, alone), 12:01 to 12:18 PM MT: 616 files passed, 0 failed; 9,276 passed, 45 skipped, 15 todo (9,336 in all); 977.75 s; exit 0.
+- Quick list (the six folders, engine-math, no-clock): 179 files passed, 0 failed; 2,207 passed, 4 skipped, 1 todo; exit 0.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist 3,183 files, 79,232,480 bytes.
+- `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+
+### A number typed (1), PICKS (0 new)
+
+- `LINE_HEIGHT = 1.2` in `src/ui/compose.ts`: the record's rule of its compose tool (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless given. This will not change."). It stands in no file of `src/data/`; `src/ui/own-words.ts` l.41 and `tests/ui/fit/measure.ts` l.44 type the same number for the fit (dk/measure.py l.1497). Question to the lead in the mail: keep it so, or a row of `src/data/ui/rules.json` laid by the data (then compose reads it and the two others can).
+
+### NOT DONE
+
+- The fill in the kit's `well_mask` (KIT 6 rev 4 013fa433, through WORLD 9): `Item.well { piece, rect }` is all the painter needs (G3, 11:57); built when the register is on main, with a test.
+- The record's line breaks (above): 27,804 words of the layout files may take more than one line and name no line height; how many break differently is UNKNOWN (not counted).
+- A one-colour treatment's `shadow` ("0 1px 1px #000"): the field is given (`unit`), the painter's side is G3's, not built.
+- UNKNOWN (G3's, 11:57): on the hud's proof `Level 21`, `624` and `2,504` stand 3 px higher than on the page while the clock agrees within 1 px. The proof and the carried file are of one commit of the record (c34ab152), and `gold` and `kills` are plain top-level words (box [274, 82, 43, 21], size 14).
+- Addendum 012 rules 4 and 9: local over DV22 0012a75e, not pushed. MEASURED after 11:52 AM MT (the clock's last reading before it) on the local tree (23a0ef6a with DV22 merged and the rules' commit): tsc 0; `carry-layouts --check` 948 layouts, 0 differ; the rules' test files 4 passed, 32 tests passed.
+- Carried over, unchanged: 15 icon names with no picture; Resume and Abandon (ROAD 6); the lord's CONTINUE; setFlashing; take over in two real tabs; O352 to O355; remapped keys not saved; the chevron's stand-in; H4 in `resumeSim`; contrast not re-measured after ROOM 1; Item.shade; the pad's default.
+- Slips of mine, two mail headings written without reading the clock: to G3 after fe418fb6, headed 12:02 PM MT (the clock read 12:01 before and after it); to the lead on the Victory's four, headed 12:22 PM MT (the clock read 12:21 after it).
+
+### Ordered for the next rev (the lead's mails of 12:03, 12:10 and 12:14 PM MT), not in this one
+
+- G3's 1e126689e (a one-colour treatment's shadow at the item's `unit`): not merged here; it rides the next rev.
+- The guide arrow of an elite or a chest only while its centre is off the screen (RULED 12:14, a PICK between game-plan/BALANCE-feel.md l.128 and l.405), with a test and its red control.
+- The background: a page out of sight pauses and saves at the hiding, every time (exact-rules l.195 I6, l.121 H2; STORES.md l.179). Agreed by mail: with the contract agent two bodies, `background` (always) and `focusLost` (by the switch), and a key `pauseOnFocusLoss` of the player's options; with the stores' agent `saves.leave` as the watch's `save` (its SAVES 10 5594a18d, not on main), the one step's checkpoint not handed to `saves.checkpoint` before it. The proof through the real app is mine; a page driven by playwright-core is never hidden (the stores' agent MEASURED), so the driver is the bare protocol.
+- The flashing word: `scene.setFlashing?.(word)` after `setQuality`, at boot and at each change; the player's own of the setting's three, the middle one while Reduce Motion is active and the player's is not the last (agreed with the scene agent, 12:14).
+- The kit's pictures loaded and released by `hold` (run, menus), with G3, the kit's painter and the packs agent. Told to the kit's painter (12:07): Mount won stands over a run (exact-rules l.172); Upgrades and its two prompts stand over the results; Settings, Remap keys and Credits over Pause.
+- The record's line breaks: G3 takes the port (`src/ui/line-break.ts`, its proposal of 12:11) if the lead rules so; compose would call it and tell the painter the lines are told.
+- The Victory's four on the upright phone (the lead's 12:14; answered by mail): the pennant, the stat icons and their plate have no row of the kit's register; the GOLD strip is asked in state `gold` and the register holds `iron` alone, so the iron strip is drawn under a word made for gold; the pale bar under two weapons' rows is UNKNOWN, not reproduced.
+
 ## CARRY 7 for t33: main c406e7bc, G3's painter of R58 and G2's view_victory copies merged; a stroked icon lays no ring; a dim part the kit has is told whole; a bar's fill lies in its track's well and names its track; VIEW VICTORY wears the seal. Dec 3, 2026, 11:38 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It is CARRY 6 f44de1ea with the commits below, up to 85a1dc33, then two merges that add words alone and this report. 4319ae48 merges main c406e7bc: over 85a1dc33 it adds `kit/addenda/013-the-rear-hoof-point.md`, `kit/addenda/014-the-hierarchs-standard.md` and a change of `kit/addenda/README.md` (nothing of the screens in either addendum, read). 2b4d5d7f merges G2's 95925efaf (VICTORY SEAL 1): over 85a1dc33 it adds G2's report `work/reports/screens_helper_2.md` alone; all of G2's code in 95925efaf stood in 85a1dc33 already (a57b3289 and 36a74691). MEASURED: `git diff --name-status 85a1dc33 HEAD` before this commit lists those 4 files and no other; `rg` finds no test, tool or source file that reads `kit/addenda` or `work/reports` (comments and two reasons in `src/data/provenance/views.json` name an addendum). So the whole `npm test` below was run on 85a1dc33 and NOT on this sha; the quick list, tsc, the build and hostcheck were run again on this sha's tree and stand under their own heading.

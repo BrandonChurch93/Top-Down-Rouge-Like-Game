@@ -45,11 +45,14 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * row's layers (an outline, a base, an edge) are the painter's to lay (G3's pick, its mail of Dec 3, 2026, 11:33
  * AM MT by its heading). No field where the word's style names no row. `unit` on a word: the px of one unit of
  * the layout where the word stands (what its `sizePx` was multiplied by), for a treatment's lengths that the
- * styles give in the layout's px (a `shadow` of "0 1px 1px"; G3's ask of 11:57 AM MT).
+ * styles give in the layout's px (a `shadow` of "0 1px 1px"; G3's ask of 11:57 AM MT). `tracking` on a word: the
+ * room between its letters in em of its size (styles.json `tracking_em`), where one is given. `told` on a word:
+ * the line ends in `text` are its lines, by the record's rules (src/ui/line-break.ts, G3's); the painter does not
+ * wrap it (G3's seam of Dec 3, 2026, 12:24 PM MT). Set by no line of this file until that module has come.
  */
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: true };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -151,7 +154,7 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
   return bands;
 }
 const st = styles as unknown as {
-  styles: Record<string, { treatment: string; weight?: number }>;
+  styles: Record<string, { treatment: string; weight?: number; tracking_em?: number }>;
   treatments: Record<string, { color?: string; fill?: string }>;
   states: Record<string, { label?: string } | string>;
   hl_color: string;
@@ -227,11 +230,11 @@ function readFaces(items: Item[], plain: Set<Item>): void {
   }
 }
 
-function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null } {
+function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
-  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null };
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null };
 }
 
 /**
@@ -551,6 +554,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
+          // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
+          // `tracking_em`; the record writes it as letter-spacing, compose.py l.943). Named only where one is given.
+          ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
       }

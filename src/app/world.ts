@@ -25,9 +25,15 @@ export const installOfWorld = (): Install => (world as { install?: Install }).in
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
 export interface TakesQuality { setQuality?(word: string | null): void }
+/**
+ * The part of a scene that takes the word of the player's `flashing` for its painters (the level's view,
+ * src/scenes/level/view.ts `setFlashing`; the scene agent's mail of Dec 3, 2026, 12:14 PM MT: "through the
+ * optional member as you call setQuality, once at boot before the first drawing and at each change; after setQuality").
+ */
+export interface TakesFlashing { setFlashing?(word: string | null): void }
 
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -44,6 +50,7 @@ export class WorldBoot {
   private waiting: Promise<boolean> | null = null;
   private stands = false;
   private told: string | null = null;
+  private flash: string | null = null;
   /** The land asked for has answered. */
   private entered = false;
 
@@ -95,5 +102,16 @@ export class WorldBoot {
     scene.setQuality?.(word);
   }
 
-  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, faults: this.door.faults() }; }
+  /**
+   * The word of the player's flashing, told to the scene at boot and at each change of it, and not between.
+   * The report keeps the word the scene took: null while the scene has no such part, so the page's check sees
+   * that the level's scene was told and not only asked.
+   */
+  flashing(scene: TakesFlashing, word: string): void {
+    if (word === this.flash || scene.setFlashing === undefined) return;
+    scene.setFlashing(word);
+    this.flash = word;
+  }
+
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, faults: this.door.faults() }; }
 }
