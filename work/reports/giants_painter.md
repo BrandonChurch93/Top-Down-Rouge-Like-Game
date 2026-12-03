@@ -22,6 +22,13 @@ Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; S
 - The hit: `node src/world/bodies/big/dev/hit.mjs` (24 seconds, exit 0), then `python3 src/world/bodies/big/dev/hit-proof.py`: one sheet, in the giant's proof/.
 - On 9b577223 and again on the merge of main 470a8a74: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 98 tests passed. NOT run: the whole `npm test`, the build.
 
+### Added at 1:29 PM MT: the proof again, on the main that holds T32
+
+- MEASURED: the same command on the tree 53714b64 (it holds main 470a8a74): the committed replay of that main (data set 4e0298f7, build b7bdb518f, 41,522 steps), the committed packs (T32 changed 19 files of public/assets/). Exit 0 in 20.7 minutes; 34 pictures written; lines TO SEE: 1, the same one. The same steps, the same places of the bodies, each whole inside all four windows under the top strip, the bytes' test as before.
+- Every picture of proof/ the run makes changed its bytes. MEASURED against the run before, picture by picture: the sheets of every key alone and the Captain's and the Ogre's close looks differ in no pixel by more than a tenth of the range; the stills differ in small patches about the bodies; the strips of the clips differ most. I looked at the three strips, the three upright-phone sheets, the giant's close looks and four of the window sheets: what differs is others' effects about the bodies (a pale blue burst in the giant's and the Ogre's strips); the bodies and what is said below stand. proof/ now holds this run's pictures; the run before is commit 9b577223.
+- The hit sheet made again on this tree (its bytes changed, its look did not).
+- /root/bodies_builder's mail of 1:24 PM MT (agent/world-bodies d1b766cb, not on main): his `reducedHitTint()` now also gives the tint's own time (`reduce_motion_HitFlash_tint_s`), read by a reader of the plan's prose that his rev adds to plan.ts; and a stunned body is to tell its box with `noteBody` of his new ice.ts so that the scene's `frozen` item lays the ice block round it. NOT DONE, both: neither is on main 470a8a74 and I merge no branch of another. Until then a big body's tint under reduced lasts the flag's length, and a frozen big body tells no box. Both are one small rev once his lands: `hit.ts` gives way to his import, the two painters take the time and call `noteBody`.
+
 ### What I saw (I looked at every picture the run changed, reduced to fit, and at six frames of each clip)
 
 - The giant: at his approved size in the four windows; the tell's raised cleaver, the cone before him, the ring whole. The health mark stands over the cleaver's tip (R12).
@@ -31,7 +38,7 @@ Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; S
 
 ### Not done
 
-- The proof on main 470a8a74: T32 landed a new committed replay (data set 4e0298f7, build b7bdb518f, as many steps). The pictures of proof/ are of T31's replay, as each RECIPE says. The command was not run on the merged tree.
+- (Done at 1:26 PM MT, see above: the proof on main 470a8a74.)
 - The Ogre's Overhead Smash set and his entry set stay from my earlier rides (their RECIPE bullets say which); the run above made his Breaker Charge tell set, which took the names of the earlier Breaker Charge set (the run itself).
 - The fallback (kit/03: whole painted keys with squash and tilt by code after 3 tries): open; the lead's word of 10:02 AM MT: nothing is built on it until Brandon names the account's plan.
 - Open as before: the rim baked at LR175 widths; R12 (the health mark over club and blade); Q7's `bigDeathSpray` is not called; the Captain's veteran ring; the Charge's two long steps alike; the Ogre off the upright phone in many of his tells; the knight over the Ogre through the first Smash; the boss's name and bar over his head in the second loop.
