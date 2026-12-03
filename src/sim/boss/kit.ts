@@ -145,7 +145,7 @@ export function kitOf(data: SimData, land: number): Kit {
         radiusL: kitCardNumber('G1', 'Tell', 'to_L'),
         bandL: proseNumber('travelling_band_thick_L'),
       },
-      // PICK (ENEMIES-bosses.md l.105, l.627): the data holds boss_helper_cap as one number, and it is the
+      // PICK (ENEMIES-bosses.md l.107, l.627): the data holds boss_helper_cap as one number, and it is the
       // Giant Swarmer's cap ("cap 6"). The caps of the other roles are not in the data; the Breaker calls none
       // by its kit, so nothing reads one for it.
       helperCap: n('boss_helper_cap'),

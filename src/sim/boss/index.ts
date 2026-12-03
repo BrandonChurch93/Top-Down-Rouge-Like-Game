@@ -4,7 +4,7 @@
 //
 // The plan: game-plan/ENEMIES-bosses.md section 1 (l.51 to l.210), 2.1 the Breaker (l.243 to l.290), 3 the
 // giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
-// game-plan/BALANCE.md (health l.177, payment l.362 to l.373, pile l.399, opening bonus l.1029).
+// game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { addEnemy, addHazard, enemyById } from '../contract/index';
 import type { BossFight, BossModule, Ctx, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
@@ -117,7 +117,7 @@ export function onScreen(state: State, e: Enemy): boolean {
 }
 
 /**
- * The field clearing (ENEMIES-bosses.md l.64 to l.72; ruling O14): every ordinary body leaves without a kill.
+ * The field clearing (ENEMIES-bosses.md l.63 to l.72; ruling O14): every ordinary body leaves without a kill.
  * One on screen leaves its gems and its coin where it stood ('clearedOnScreen'); one off screen leaves nothing
  * ('silent'). The elites withdraw with their health through the director (LR4).
  */
@@ -140,12 +140,12 @@ function clearField(state: State, ctx: Ctx): void {
   ctx.emit({ type: 'fieldCleared', left, removed });
 }
 
-/** The warning ends: the ring locks where the rider is and the boss stands at its wall (l.60, l.76 to l.78). */
+/** The warning ends: the ring locks where the rider is and the boss stands at its wall (l.60, l.78 to l.79). */
 function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const ring = fight.ring!;
-  // The Open Field of Phase 1 has no wall and no solid edge, so the ring never slides (l.76).
+  // The Open Field of Phase 1 has no wall and no solid edge, so the ring never slides (l.79).
   ring.x = state.rider.pos.x;
   ring.y = state.rider.pos.y;
   ring.locked = true;
@@ -249,7 +249,7 @@ function quakeShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
   const q = kit.breaker.quake;
   // The gap's middle sits gap_offset round from the line to the rider: on the left in odd loops (the first,
   // the third), on the right in even ones.
-  // PICK (ENEMIES-bosses.md l.279): "left" is read as seen from the Ogre looking at the rider, on a ground
+  // PICK (ENEMIES-bosses.md l.280): "left" is read as seen from the Ogre looking at the rider, on a ground
   // whose y grows down the screen: the aim less the offset. The right is the aim plus the offset.
   const oddLoop = own.loop % 2 === 0;
   const gapMid = own.aim + (oddLoop ? -q.gapOffset : q.gapOffset);
@@ -274,7 +274,7 @@ function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shap
   return { kind: 'ring', x: boss.pos.x, y: boss.pos.y, rInner: whole ? 0 : Math.max(0, outer - w.bandL), rOuter: outer };
 }
 
-/** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.150 to l.152). */
+/** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
 function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
@@ -287,7 +287,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   own.faceSet = false;
   own.turns = [];
   own.attack = attack;
-  // The first loop of a boss's first fight plays every tell longer (l.148). Each boss of LA1.1 is met once.
+  // The first loop of a boss's first fight plays every tell longer (l.146). Each boss of LA1.1 is met once.
   const tellS = card.tellS + (own.loop === 0 ? kit.firstLoopExtraTellS : 0);
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
@@ -344,7 +344,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   own.until = liveAt;
 }
 
-/** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.609 a giant). */
+/** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.614 a giant). */
 function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: number): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
@@ -362,7 +362,7 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
   // The second place: the Smash if the rider is within its range, otherwise a second Charge (l.253).
   if (step > 0 && away <= kit.breaker.smash.rangeL) return startTell(state, ctx, fight, boss, 'smash');
-  // PICK (ENEMIES-bosses.md l.259 "When: the rider is 3 L or more away; first in the loop", l.146 "the plain
+  // PICK (ENEMIES-bosses.md l.259 "When: the rider is 3 L or more away; first in the loop", l.145 "the plain
   // attack of each role ... Breaker, Charge"): the Charge is the first attack of the loop at any range; the
   // loop has no other attack to play there, so breaker.charge.range_min_L is read by nothing.
   return startTell(state, ctx, fight, boss, 'charge');
@@ -384,7 +384,7 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
   own.until = tick + ctx.ticks(kit.restS);
 }
 
-/** Helpers enter at the marks when the Warcry strikes (card G1; l.103 to l.107). */
+/** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
 function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
@@ -399,14 +399,14 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
-  // PICK (ENEMIES-bosses.md l.103 "at their own strength tier for that level" names no setting): the growth of
+  // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
   // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
   const n = ctx.data.number;
   const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
   for (const mark of own.marks) {
     if (room <= 0) break;
-    // PICK (l.106 "Helpers enter at least 2 L from the rider"): a mark nearer than that when the strike comes
+    // PICK (l.108 "Helpers enter at least 2 L from the rider"): a mark nearer than that when the strike comes
     // is not used; its helper is not called.
     if (dist(mark, state.rider.pos) < kit.helperClearanceL) continue;
     ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos: { ...mark }, hpMult, hp: null, slot: -1 });
@@ -619,7 +619,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   // Its helpers fade with it: no kill, no on-kill effect (ENEMIES-bosses.md l.111).
   for (const e of [...state.enemies]) if (e.form === 'helper' && !e.gone) ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
 
-  // The fight pays once (BALANCE.md l.362 to l.373): so many of the rider's level-ups, as they stand now.
+  // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
   const levels = fight.last ? n('last_boss_payout_levels') : n('boss_payout_levels');
   ctx.modules.cards.gainXp(state, ctx, levels * ctx.modules.cards.xpForNextLevel(state, ctx), 'boss');
   // The pile (BALANCE.md l.399): raw gold on the ground where it fell; the field credits it when it is taken.
@@ -683,7 +683,7 @@ export const boss: BossModule = {
       // moment, 1.0 s into the warning, not on the warning's first tick.
       clearAt: tick + ctx.ticks(kit.clearAtS),
       cleared: false,
-      // PICK (ENEMIES-bosses.md l.58, l.77 "on the side its edge marker showed"; the plan does not say which
+      // PICK (ENEMIES-bosses.md l.58, l.79 "on the side its edge marker showed"; the plan does not say which
       // side the marker takes): the side the rider faces when the warning starts.
       side: state.rider.facing,
       phase: 'entry',
@@ -710,7 +710,7 @@ export const boss: BossModule = {
       enemyId: -1,
       stage: 'warning',
       warningUntil: tick + ctx.ticks(kit.warningS),
-      // Drawn faint and moving with the rider until it locks (l.76).
+      // Drawn faint and moving with the rider until it locks (l.78).
       ring: { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false },
       open: false,
       openUntil: 0,
