@@ -34,6 +34,24 @@ interface Dive extends JsonObject {
   share: number; extra: boolean; round: number;
 }
 
+/**
+ * What a flock is made of. The Storm Falcons read it from their row; The Wild Hunt (the_wild_hunt.ts), which
+ * keeps the falcons, from its own. The orbit, the wind-up, the dive's speed, the strike circle and its span,
+ * and the most falcons a foe takes a round are the Falcons' own settings for every flock.
+ */
+export interface Flock {
+  /** The falcons of the row, before Quiver's. */
+  count: number;
+  /** The dive cooldown of each falcon, and the damage of a dive, as the row writes them. */
+  diveS: number; damage: number;
+  /** True when a dive lays Shock. */
+  shock: boolean;
+  /** The lightning of a dive: its share of the dive's damage and its radius; 0 when the dive calls none. */
+  bolt: number; boltRadius: number;
+  /** Told on the tick a dive strikes, when its target still stands. */
+  struck?: (target: Enemy) => void;
+}
+
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.targetable;
 
 /**
@@ -66,7 +84,7 @@ function perch(f: Fire, d: Dive): Vec {
 }
 
 /** A dive's tick. False when the dive is over. */
-function advance(f: Fire, d: Dive, quiver: [number, number][]): boolean {
+function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flock['struck']): boolean {
   let first = false;
   if (d.until < 0) {
     // The rise (l.137): the falcon is still on its circle, which goes with the knight.
@@ -96,6 +114,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][]): boolean {
     d.y = d.ty;
     d.until = f.now + d.live;
     first = true;
+    if (struckTarget && standing(t)) struckTarget(t);
   }
   // PICK (BALANCE-weapons.md l.137, "strikes for 0.08 s, then returns", gives the return no time): the falcon
   // is free for its next dive when its strike ends; the way back is the picture's.
@@ -138,10 +157,11 @@ function advance(f: Fire, d: Dive, quiver: [number, number][]): boolean {
   return true;
 }
 
-function tick(f: Fire): void {
-  const own = row(f, 'count');
+/** A flock's tick: its clock, the dive that is due, and every dive on the wing. Its timers stand in `f.own`. */
+export function flock(f: Fire, spec: Flock): void {
+  const own = spec.count;
   const count = own + f.d.extraCount;
-  const periodSeconds = periodS(f, row(f, 'dive_s'));
+  const periodSeconds = periodS(f, spec.diveS);
   const period = f.ctx.ticks(periodSeconds);
   const dives = ownList<Dive>(f.own, 'dives');
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
@@ -172,13 +192,13 @@ function tick(f: Fire): void {
     const extra = k >= own;
     // PICK (BALANCE-build.md l.24, Quiver's extras "do not duplicate a ... child effect"): a falcon that
     // Quiver added calls no lightning, as a bolt Quiver adds to the Doom Bell does not chain.
-    const bolts = rowHas(f, 'bolt_share') && !extra;
+    const bolts = spec.bolt > 0 && !extra;
     dives.push({
       falcon: k, count, x: f.state.rider.pos.x, y: f.state.rider.pos.y, target: target.id, tx: target.pos.x, ty: target.pos.y,
       flyAt: f.now + f.ctx.ticks(num('w_falcons_windup_s') * scale), live: f.ctx.ticks(num('w_falcons_hit_s') * scale),
       until: -1, fromX: 0, fromY: 0, taken: [],
-      damage: row(f, 'damage'), step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
-      shock: rowFlag(f, 'shock'), bolt: bolts ? row(f, 'bolt_share') : 0, boltRadius: bolts ? sized(f, row(f, 'bolt_radius_L')) : 0,
+      damage: spec.damage, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
+      shock: spec.shock, bolt: bolts ? spec.bolt : 0, boltRadius: bolts ? spec.boltRadius : 0,
       share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round,
     });
     aimed.push([round, target.id]);
@@ -189,12 +209,20 @@ function tick(f: Fire): void {
   }
   // Quiver's hits on one foe in one round: pairs of round and foe, kept while a dive of that round may fly.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= round - 1);
-  f.own['dives'] = dives.filter((d) => advance(f, d, quiver)) as Json;
+  f.own['dives'] = dives.filter((d) => advance(f, d, quiver, spec.struck)) as Json;
   f.own['quiver'] = quiver;
   f.own['aimed'] = aimed;
   f.own['roundAt'] = roundAt;
   f.own['round'] = round;
   f.own['next'] = k;
+}
+
+function tick(f: Fire): void {
+  const bolts = rowHas(f, 'bolt_share');
+  flock(f, {
+    count: row(f, 'count'), diveS: row(f, 'dive_s'), damage: row(f, 'damage'), shock: rowFlag(f, 'shock'),
+    bolt: bolts ? row(f, 'bolt_share') : 0, boltRadius: bolts ? sized(f, row(f, 'bolt_radius_L')) : 0,
+  });
 }
 
 export const stormFalcons: WeaponDef = { id: 'storm_falcons', key: 'falcons', prefix: 'w', tick };

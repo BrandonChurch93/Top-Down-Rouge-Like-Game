@@ -21,6 +21,7 @@ import { runeStones } from './rune_stones';
 import { saintsRay } from './saints_ray';
 import { stormFalcons } from './storm_falcons';
 import { spikedFlail } from './spiked_flail';
+import { theWildHunt } from './the_wild_hunt';
 import { thunderBell } from './thunder_bell';
 import { unbrokenCharge } from './unbroken_charge';
 
@@ -40,6 +41,7 @@ const LIST: WeaponDef[] = [
   unbrokenCharge, cometFlail,
   // Phase 2 (work/PHASE-2-MAP.md, 3.1, C3): one line a fusion.
   frostfireMaelstrom,
+  theWildHunt,
 ];
 
 export const WEAPONS: Record<DataId, WeaponDef> = Object.fromEntries(LIST.map((w) => [w.id, w]));
