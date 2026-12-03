@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
+import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent } from '../../../src/sim/contract/index';
 import { baseHp } from '../../../src/sim/director/index';
 import { pastEdge } from '../../../src/sim/enemies/index';
@@ -252,17 +253,17 @@ function regularReach(bed: Bed): number {
 }
 
 describe('the push and the stun', () => {
-  it('a push left in status.push is applied whole in the body\'s next move and cleared', () => {
+  it('a push left in the shared status is applied whole in the body\'s next move and cleared', () => {
     const bed = makeBed();
     const e = bed.put(regular.body, 'regular', beyond(bed, 0, 0));
     e.slowMult = 0;
     const from = { x: e.pos.x, y: e.pos.y };
     const push = { x: settingNumber('spawn_ring_margin_L'), y: -settingNumber('spawn_ring_margin_L') };
-    e.status['push'] = { ...push, tick: bed.state.clock.tick };
+    sharedStatus(e).push = { ...push, tick: bed.state.clock.tick };
     bed.step();
     expect(e.pos.x).toBeCloseTo(from.x + push.x);
     expect(e.pos.y).toBeCloseTo(from.y + push.y);
-    expect(e.status['push']).toBeUndefined();
+    expect(sharedStatus(e).push).toBeUndefined();
     bed.step();
     expect(e.pos.x).toBeCloseTo(from.x + push.x);
   });
@@ -338,5 +339,111 @@ describe('the Pack Flanker in pursuit', () => {
     const { bed, dir } = heading(at);
     expect(toward(at, dir, sides(bed.state.rider.pos))).toBe(true);
     expect(toward(at, dir, sides(leadOf(bed)))).toBe(false);
+  });
+});
+
+describe('revision 1 of the contract', () => {
+  const radius = settingNumber('revive_push_radius_l');
+  const distance = settingNumber('revive_push_distance_l');
+  const cap = settingNumber('control_push_cap_L');
+  const len = (v: { x: number; y: number } | undefined): number => (v ? Math.sqrt(v.x * v.x + v.y * v.y) : 0);
+
+  it('push: every body within the radius is asked away from the point, by its class; none outside, none on a giant', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const at = (share: number, turn: number): { x: number; y: number } => ({ x: rider.x + radius * share * turn, y: rider.y + radius * share * (1 - Math.abs(turn)) });
+    const near = bed.put(regular.body, 'regular', at(1 / 2, 1));
+    const edge = bed.put(regular.body, 'regular', at(1, 0));
+    const out = bed.put(regular.body, 'regular', at(2, -1));
+    const big = bed.put(elite.body, 'elite', at(1 / 2, -1));
+    const giant = bed.put(regular.body, 'giant', at(1 / 2, 0));
+    enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+    const whole = Math.min(distance, cap);
+    expect(len(sharedStatus(near).push)).toBeCloseTo(whole);
+    expect(len(sharedStatus(edge).push)).toBeCloseTo(whole);
+    // Straight away from the point.
+    expect(sharedStatus(near).push!.x).toBeCloseTo(whole);
+    expect(sharedStatus(edge).push!.y).toBeCloseTo(whole);
+    expect(sharedStatus(near).push!.tick).toBe(bed.state.clock.tick);
+    expect(sharedStatus(out).push).toBeUndefined();
+    expect(sharedStatus(giant).push).toBeUndefined();
+    // An elite takes elite_push_root_share of it, the other way here.
+    expect(sharedStatus(big).push!.x).toBeCloseTo(-Math.min(distance * settingNumber('elite_push_root_share'), cap));
+    // Nothing moved in the call; the owner applies it whole in its next move and clears it.
+    const from = { ...near.pos };
+    near.slowMult = 0;
+    bed.step();
+    expect(near.pos.x - from.x).toBeCloseTo(whole);
+    expect(sharedStatus(near).push).toBeUndefined();
+  });
+
+  it('push: asked twice in a tick the longer stands, and never more than control_push_cap_L', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(regular.body, 'regular', { x: rider.x + radius / 2, y: rider.y });
+    enemies.push!(bed.state, bed.ctx, rider, radius, cap / 2);
+    enemies.push!(bed.state, bed.ctx, { x: rider.x + radius, y: rider.y }, radius, cap / 4);
+    expect(sharedStatus(e).push!.x).toBeCloseTo(cap / 2);
+    enemies.push!(bed.state, bed.ctx, { x: rider.x + radius, y: rider.y }, radius, cap + cap);
+    expect(sharedStatus(e).push!.x).toBeCloseTo(-cap);
+  });
+
+  it('push: an elite planted in its tell takes none of it', () => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(elite.body, 'elite', { x: rider.x + regularReach(bed) * 2, y: rider.y });
+    while (!attacking(e)) bed.step();
+    const from = { ...e.pos };
+    enemies.push!(bed.state, bed.ctx, rider, radius, distance);
+    expect(sharedStatus(e).push).toBeDefined();
+    bed.step();
+    expect(attacking(e)).toBe(true);
+    expect(e.pos).toEqual(from);
+    expect(sharedStatus(e).push).toBeUndefined();
+  });
+
+  it('a kill is noted in state.departed with credit, a removal and the far removal without', () => {
+    const bed = makeBed();
+    const weapon = bed.state.meta.start.loadout.starter;
+    const killed = bed.put(regular.body, 'regular', beyond(bed, 0, 0));
+    const removed = bed.put(regular.body, 'regular', beyond(bed, 0, 0));
+    const margin = settingNumber('despawn_far_margin_L');
+    const far = bed.put(regular.body, 'regular', beyond(bed, killed.radius, margin + margin));
+    far.slowMult = 0;
+    enemies.kill(bed.state, bed.ctx, killed.id, weapon);
+    enemies.remove(bed.state, bed.ctx, removed.id, 'silent');
+    const tick = bed.state.clock.tick;
+    expect(bed.state.departed).toMatchObject([
+      { enemyId: killed.id, body: killed.body, form: 'regular', owner: 'enemies', tick, credit: true, weapon, pos: killed.pos },
+      { enemyId: removed.id, body: removed.body, form: 'regular', owner: 'enemies', tick, credit: false, weapon: null, pos: removed.pos },
+    ]);
+    // The bed's step does not run the loop's step 2, so the records stay; the far removal adds its own.
+    bed.step(bed.ctx.ticks(settingNumber('despawn_far_delay_s')) + 1);
+    expect(far.gone).toBe(true);
+    expect(bed.state.departed.length).toBe(3);
+    expect(bed.state.departed[2]).toMatchObject({ enemyId: far.id, tick: bed.state.clock.tick, credit: false, weapon: null });
+    // A body that is gone is not noted twice.
+    enemies.kill(bed.state, bed.ctx, killed.id, weapon);
+    enemies.remove(bed.state, bed.ctx, far.id, 'silent');
+    expect(bed.state.departed.length).toBe(3);
+  });
+
+  it('every hazard of an attack holds its raw damage: the class of the level before armour', () => {
+    const { land, level } = probe.state.meta.level;
+    const scale = (1 + settingNumber('level_dmg_step') * (level - 1)) * (1 + settingNumber('land_dmg_step') * (land - 1));
+    for (const b of bodies) {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const e = bed.put(b.body, b.form, { x: rider.x + regularReach(bed) * 2, y: rider.y });
+      const seen = new Map<number, { cls: string; raw: number | undefined }>();
+      bed.step(bed.ctx.ticks(settingNumber('despawn_far_delay_s')), () => {
+        for (const h of hazardsOf(bed, e)) seen.set(h.id, { cls: h.class, raw: h.raw });
+      });
+      expect(seen.size, b.name).toBeGreaterThan(0);
+      for (const h of seen.values()) {
+        expect(h.raw, b.name).toBe(settingNumber(h.cls.toLowerCase() as SettingName) * scale);
+        expect(h.raw, b.name).toBeGreaterThan(0);
+      }
+    }
   });
 });

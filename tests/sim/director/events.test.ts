@@ -98,7 +98,7 @@ describe('the events on the ground', () => {
         expect(h.phase).toBe('tell');
         expect(h.liveAt).toBe(s.tick + warnOf(bed, s.kind));
         expect(h.endAt).toBe(h.liveAt);
-        expect(h.own['raw']).toBe(0);
+        expect(h.raw).toBe(0);
       }
       for (const b of s.bodies) expect(b.tick).toBe(s.tick + warnOf(bed, s.kind));
     }

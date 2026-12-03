@@ -168,7 +168,7 @@ function ambushPlace(p: Pending, i: number): Vec {
 
 /**
  * The ground marks of an event's warning (BALANCE.md l.325 to l.327): hazards in their tell that never go
- * live (liveAt and endAt are the landing tick) and deal nothing (own.raw 0). The stampede: its lane across the
+ * live (liveAt and endAt are the landing tick) and deal nothing (raw 0). The stampede: its lane across the
  * screen, stampede_lane_wide_L wide. The ring: where it lands round the rider, with the bearing and the width
  * of its open gap in `own`. The ambush: a landing ring at each place a body lands.
  */
@@ -179,7 +179,7 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
   const mark = (attack: string, shape: Parameters<typeof addHazard>[1]['shape'], more: JsonObject): void => {
     const h = addHazard(state, {
       ownerId: -1, owner: 'enemies', attack, class: 'Graze', phase: 'tell', shape, liveAt: p.at, endAt: p.at, once: false,
-      own: { raw: 0, event: p.kind, ...more },
+      raw: 0, own: { event: p.kind, ...more },
     });
     p.marks.push(h.id);
   };
