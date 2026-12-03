@@ -43,7 +43,7 @@ export type BossOwn = {
   /** The side of the ring the boss enters by: 1 the right, -1 the left. */
   side: number;
   phase: BossPhase;
-  /** The tick the phase ends (not read while approaching). */
+  /** The tick the phase ends (for a giant walking up: the tick its inherited slot closes). */
   until: Tick;
   /** The tick the strike began. */
   from: Tick;
@@ -570,14 +570,20 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   const away = dist(state.rider.pos, boss.pos);
   if (own.kind === 'giant') {
     if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'warcry');
-    // The inherited move is tried when the rider is in its range; otherwise the giant goes on walking up.
-    // PICK (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
-    // giant approach" gives no limit to the wait): the place of the loop waits for as long as the rider keeps
-    // out of the range, so a rider who only kites gets no Hook, no Warcry and no opening from a giant.
+    // The inherited move is tried when the rider is in its range; otherwise the giant goes on walking up
+    // (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
+    // giant approach").
     // PICK (ENEMIES-behaviours.md, the card Giant Hook, When): the range is measured from centre to centre.
     if (away <= kit.giant.hook.rangeL) return startTell(state, ctx, fight, boss, 'hook');
+    // The manager's addendum 005 (kit/addenda/005-a-giants-loop.md), rules 1 to 3: an inherited slot is a
+    // length of the loop and not a wait. It stays open for as long as its own move lasts, the tell, the strike
+    // and the recovery of the inherited card at their plain values; while it is open the giant walks at the
+    // rider and tries on every tick; a slot that closes with no move started is passed.
+    const h = kit.giant.hook;
     own.phase = 'approach';
     own.attack = 'hook';
+    own.from = state.clock.tick;
+    own.until = own.from + ctx.ticks(h.tellS) + Math.max(1, ctx.ticks(h.strikeS ?? 0)) + ctx.ticks(h.recoveryS);
     return;
   }
   if (step === LAST_STEP) return startTell(state, ctx, fight, boss, 'quake');
@@ -807,7 +813,9 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.tripped = false;
       return beginStep(state, ctx, fight, boss, FIRST_STEP);
     case 'approach':
-      return;
+      // The slot closed with no move started: it is passed, and the loop goes on as after a move (addendum
+      // 005, rule 3): the land's rest, then the next place.
+      return afterAttack(state, ctx, fight, boss, false);
   }
 }
 
@@ -826,7 +834,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     return;
   }
 
-  if (own.phase !== 'approach' && tick >= own.until) nextPhase(state, ctx, fight, boss);
+  if (tick >= own.until) nextPhase(state, ctx, fight, boss);
 
   switch (own.phase) {
     case 'approach':

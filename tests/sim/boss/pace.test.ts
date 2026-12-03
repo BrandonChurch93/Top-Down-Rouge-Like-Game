@@ -78,6 +78,35 @@ function giantLoopTicks(f: BossFixture): number {
   return hook + rest + hook + rest + cry + T(f.data.number('boss_opening_s'));
 }
 
+/** The span of the test that addendum 005 names in its rule 7 (kit/addenda/005-a-giants-loop.md): a length of a test, no number of the game. */
+const ADDENDUM_SPAN_S = 300;
+
+/** The ticks an inherited slot of the giant's loop stays open: its move's tell, strike and recovery, plain (addendum 005, rule 1). */
+function slotTicks(f: BossFixture): number {
+  const T = (s: number) => f.ctx.ticks(s);
+  return T(hookMeasure('Tell', 's')) + T(hookMeasure('Strike', 's')) + T(hookMeasure('Recovery', 's'));
+}
+
+/** Put the rider at the ring wall on the far side of the ring's centre from the boss: out of the Hook's range. */
+function farSide(f: BossFixture): void {
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f).pos;
+  const wall = ring.r - f.data.number('rider_body_radius_L');
+  const from = unit(ring.x - b.x, ring.y - b.y);
+  const side = from.x === 0 && from.y === 0 ? { x: 1, y: 0 } : from;
+  rideTo(f, { x: ring.x + side.x * wall, y: ring.y + side.y * wall });
+}
+
+/** Put the rider in the Hook's range, on the side of the boss toward the ring's centre (so the ring wall shuts no way out of the cry). */
+function inRange(f: BossFixture): void {
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f).pos;
+  const to = unit(ring.x - b.x, ring.y - b.y);
+  const side = to.x === 0 && to.y === 0 ? { x: 1, y: 0 } : to;
+  const away = hookMeasure('When', 'L') / 2;
+  rideTo(f, { x: b.x + side.x * away, y: b.y + side.y * away });
+}
+
 describe('the pace of the giant\'s openings', () => {
   it('a rider who stays within the Hook\'s range is offered one opening of boss_opening_s in every loop, a loop apart', () => {
     const f = bossFixture();
@@ -101,52 +130,134 @@ describe('the pace of the giant\'s openings', () => {
     expect(walkUp).toBeLessThan(f.ctx.ticks(f.data.number('boss_arena_radius_L') / walk));
   });
 
-  it('PICK of the module: while the rider keeps out of the Hook\'s range the loop waits, with no Hook, no Warcry and no opening; the tell starts when he is in range', () => {
+  it('addendum 005, rules 1 to 3: a slot whose move does not start is open for the length of the move, the giant walking at the rider, and is then passed: the rest, then the next place', () => {
     const f = bossFixture();
     enter(f, 0);
-    const ring = f.state.boss!.ring!;
-    const range = hookMeasure('When', 'L');
-    const wall = ring.r - f.data.number('rider_body_radius_L');
-    // As long as four loops would take against a rider in range.
-    const span = giantLoopTicks(f) * 4;
-    for (let i = 0; i < span; i++) {
-      // He is always at the wall, on the far side of the ring's centre from the giant.
-      const b = bossBody(f).pos;
-      const from = unit(ring.x - b.x, ring.y - b.y);
-      const side = from.x === 0 && from.y === 0 ? { x: 1, y: 0 } : from;
-      rideTo(f, { x: ring.x + side.x * wall, y: ring.y + side.y * wall });
+    const T = (s: number) => f.ctx.ticks(s);
+    const slot = slotTicks(f);
+    const rest = T(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+    const extra = f.data.number('boss_first_loop_extra_tell_s');
+    const log: { phase: string; attack: string; ticks: number }[] = [];
+    const b = bossBody(f);
+    while (own(f).phase === 'entry') {
+      farSide(f);
       tick(f);
-      expect(Math.hypot(b.x - f.state.rider.pos.x, b.y - f.state.rider.pos.y)).toBeGreaterThan(range);
     }
-    expect(openings(f)).toEqual([]);
-    expect(f.state.hazards).toEqual([]);
-    expect(f.calls.spawned).toEqual([]);
-    expect(own(f).phase).toBe('approach');
-    expect(own(f).loop).toBe(0);
-    // He stops, the giant walks into its range, and the Hook's tell starts.
-    const walk = f.data.number('speed_walk') * f.data.number('knight_ride_speed_L_s');
-    const walkUp = f.ctx.ticks((ring.r + ring.r) / walk);
-    let waited = 0;
-    while (own(f).phase === 'approach' && waited < walkUp) {
+    while (own(f).loop < 2) {
+      const o = own(f);
+      const last = log[log.length - 1];
+      if (last && last.phase === o.phase && own(f).step === (last as { step?: number }).step) last.ticks += 1;
+      else log.push(Object.assign({ phase: o.phase, attack: o.attack, ticks: 1 }, { step: o.step }));
+      const before = { ...b.pos };
+      farSide(f);
       tick(f);
-      waited += 1;
+      // While a slot is open the giant walks at the rider.
+      if (o.phase === 'approach' && own(f).phase === 'approach') expect(b.pos).not.toEqual(before);
     }
-    expect(own(f).phase).toBe('tell');
-    expect(own(f).attack).toBe('hook');
+    const loop = (more: number): [string, string, number][] => [
+      ['approach', 'hook', slot], ['rest', 'hook', rest], ['approach', 'hook', slot], ['rest', 'hook', rest],
+      ['tell', 'warcry', T(planNumber('giant.warcry.tell_s') + more)],
+      ['strike', 'warcry', T(planNumber('giant.warcry.strike_s'))],
+      ['recovery', 'warcry', T(planNumber('giant.warcry.recovery_s'))],
+      ['opening', 'warcry', T(f.data.number('boss_opening_s'))],
+    ];
+    expect(log.map((l) => [l.phase, l.attack, l.ticks])).toEqual([...loop(extra), ...loop(0)]);
+    // Rule 4: a loop with both slots passed is as long as a loop with both moves started on the first tick.
+    expect(loop(0).reduce((sum, l) => sum + l[2], 0)).toBe(giantLoopTicks(f));
   });
 
-  it('a rider who kites round the ring wall keeps the giant walking for most of the fight: fewer openings than a loop apart', () => {
+  it('addendum 005, rules 2 and 4: a move that starts later in its slot plays whole, and the loop is longer by the time the slot had been open', () => {
     const f = bossFixture();
     enter(f, 0);
-    const LOOPS = 8;
-    const span = giantLoopTicks(f) * LOOPS;
-    let walking = 0;
+    const slot = slotTicks(f);
+    // The second loop (plain tells): the rider keeps away for part of the first slot, then stands in range.
+    while (own(f).loop < 1) {
+      farSide(f);
+      tick(f);
+    }
+    const start = f.state.clock.tick;
+    expect(own(f).phase).toBe('approach');
+    const late = Math.floor(slot / 2);
+    for (let i = 0; i < late; i++) {
+      farSide(f);
+      tick(f);
+    }
+    expect(own(f).phase).toBe('approach');
+    inRange(f);
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('hook');
+    expect(f.state.clock.tick - start).toBe(late + 1);
+    // He stays in range: the second Hook starts on its slot's first tick, and the loop ends late + 1 ticks late.
+    let cries = 0;
+    while (own(f).loop < 2) {
+      inRange(f);
+      const was = own(f).attack;
+      tick(f);
+      if (own(f).attack === 'warcry' && was !== 'warcry') cries += 1;
+    }
+    expect(cries).toBe(1);
+    expect(f.state.clock.tick - start).toBe(giantLoopTicks(f) + late + 1);
+    expect(late + 1).toBeLessThanOrEqual(slot);
+  });
+
+  it('addendum 005, rule 7: the rider who only rides away for 300 s meets the Warcry Rally and an opening in every loop', () => {
+    const f = bossFixture();
+    enter(f, 0);
+    const span = f.ctx.ticks(ADDENDUM_SPAN_S);
+    const slot = slotTicks(f);
+    const loop = giantLoopTicks(f);
+    let cries = 0;
+    let hooks = 0;
+    let before = `${own(f).phase}/${own(f).attack}`;
+    const start = f.state.clock.tick;
     for (let i = 0; i < span; i++) {
       ride(f, kites);
-      if (own(f).phase === 'approach') walking += 1;
+      const now = `${own(f).phase}/${own(f).attack}`;
+      if (now !== before && now === 'tell/warcry') cries += 1;
+      if (now !== before && now === 'tell/hook') hooks += 1;
+      before = now;
     }
-    expect(openings(f).length).toBeLessThan(LOOPS / 2);
-    expect(walking).toBeGreaterThan(span / 2);
+    const got = openings(f).filter((o) => o.ticks > 0);
+    const loops = own(f).loop;
+    // An opening and a Warcry Rally in every loop, each opening boss_opening_s long.
+    expect(loops).toBeGreaterThan(0);
+    expect(got.length).toBe(loops);
+    expect(cries).toBeGreaterThanOrEqual(loops);
+    expect(cries).toBeLessThanOrEqual(loops + 1);
+    for (const o of got) expect(o.ticks).toBe(f.ctx.ticks(f.data.number('boss_opening_s')));
+    // The loop comes round at the plan's pace: never shorter than the loop, never longer by more than a slot twice.
+    for (let i = 1; i < got.length; i++) {
+      expect(got[i]!.from - got[i - 1]!.from).toBeGreaterThanOrEqual(loop);
+      expect(got[i]!.from - got[i - 1]!.from).toBeLessThanOrEqual(loop + slot + slot);
+    }
+    // So in the span there are at least as many loops as loops of the longest kind fit in it.
+    const firstExtra = f.ctx.ticks(f.data.number('boss_first_loop_extra_tell_s')) * 3;
+    expect(loops).toBeGreaterThanOrEqual(Math.floor((span - firstExtra) / (loop + slot + slot)));
+    expect(loops).toBeLessThanOrEqual(Math.ceil(span / loop));
+    // The helpers of the cry are called.
+    expect(f.calls.spawned.length).toBeGreaterThan(0);
+    // The reading for the review, printed when asked for: PACE_READING=1 npx vitest run tests/sim/boss/pace.test.ts
+    if (process.env['PACE_READING']) {
+      const gaps = got.slice(1).map((o, i) => o.from - got[i]!.from);
+      console.log(`READING kiter ${ADDENDUM_SPAN_S} s: openings ${got.length}, loops ${loops}, Warcry tells ${cries}, Hook tells ${hooks}, helpers called ${f.calls.spawned.length}, loop ticks least ${Math.min(...gaps)} most ${Math.max(...gaps)} (plain loop ${loop}, slot ${slot}), from tick ${start}`);
+    }
+  });
+
+  it('addendum 005, rule 7: the rider in range reads as before over the same 300 s: an opening every loop, a loop apart', () => {
+    const f = bossFixture();
+    enter(f, 0);
+    const span = f.ctx.ticks(ADDENDUM_SPAN_S);
+    const loop = giantLoopTicks(f);
+    for (let i = 0; i < span; i++) ride(f, staysClose(hookMeasure('When', 'L')));
+    const got = openings(f).filter((o) => o.ticks > 0);
+    expect(got.length).toBe(own(f).loop);
+    for (let i = 2; i < got.length; i++) expect(got[i]!.from - got[i - 1]!.from).toBe(loop);
+    expect(got.length).toBeGreaterThanOrEqual(Math.floor(span / loop) - 1);
+    if (process.env['PACE_READING']) {
+      const gaps = got.slice(1).map((o, i) => o.from - got[i]!.from);
+      console.log(`READING in range ${ADDENDUM_SPAN_S} s: openings ${got.length}, loop ticks least ${Math.min(...gaps)} most ${Math.max(...gaps)} (plain loop ${loop})`);
+    }
   });
 });
 

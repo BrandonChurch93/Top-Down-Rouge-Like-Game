@@ -8,9 +8,13 @@
 //   kitCardDurationS);
 // - two values the plan holds only in its words, by the data's view of them (proseNumber): the moment the
 //   field clears and the thickness of a travelling band;
-// - the two entry times of LR108 and the step by which the Quake's gap turns (ENEMIES-bosses.md l.280), for
-//   which src/data/ holds no view: the stand-in kit-from-plan.json beside this file (made from the lines of
-//   game-plan/ by tests/sim/boss/plan-kit.ts, kept true by a test). Every read of it goes through `plan()` below: when the data holds them, swap that one function.
+// - the two entry times of LR108, by the data's view of the plan's words (proseNumber: boss_entry_s,
+//   giant_entry_s);
+// - two numbers for which src/data/ holds no name: the step by which the Quake's gap turns
+//   (ENEMIES-bosses.md l.280) and the helper cap of card G1 (l.627). They come from the stand-in
+//   kit-from-plan.json beside this file (made from the lines of game-plan/ by tests/sim/boss/plan-kit.ts,
+//   kept true by a test). Every read of it goes through `plan()` below: when the data holds them, swap that
+//   one function.
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
@@ -136,7 +140,7 @@ export function kitOf(data: SimData, land: number): Kit {
     wayOutClearL: n('way_out_clear_L'),
     helperClearanceL: n('boss_helper_clearance_L'),
     giant: {
-      entryS: plan('giant.entry_s'),
+      entryS: proseNumber('giant_entry_s'),
       bodyR: n('enemy_giant_body_radius_L'),
       hurtR: n('enemy_giant_hurt_radius_L'),
       openBonus: n('open_bonus_giant'),
@@ -152,13 +156,13 @@ export function kitOf(data: SimData, land: number): Kit {
         radiusL: kitCardNumber('G1', 'Tell', 'to_L'),
         bandL: proseNumber('travelling_band_thick_L'),
       },
-      // PICK (ENEMIES-bosses.md l.107, l.627): the data holds boss_helper_cap as one number, and it is the
-      // Giant Swarmer's cap ("cap 6"). The caps of the other roles are not in the data; the Breaker calls none
-      // by its kit, so nothing reads one for it.
-      helperCap: n('boss_helper_cap'),
+      // The manager's ruling of Dec 2, 7:29 PM MT: the giant's cap is card G1's own number (ENEMIES-bosses.md
+      // l.627 "calls up to 6 of its own regular kind (cap 6)"), not boss_helper_cap, which is six numbers by
+      // role (l.107). The data's view of card G1 names no measure for it: it is read by the stand-in.
+      helperCap: plan('giant.warcry.helper_cap'),
     },
     breaker: {
-      entryS: plan('boss.entry_s'),
+      entryS: proseNumber('boss_entry_s'),
       bodyR: n('enemy_boss_body_radius_L'),
       hurtR: n('enemy_boss_hurt_radius_L'),
       openBonus: n('open_bonus_boss'),

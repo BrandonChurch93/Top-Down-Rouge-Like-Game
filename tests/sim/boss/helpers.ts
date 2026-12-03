@@ -129,6 +129,8 @@ const KIT_VIEW: Record<string, () => number> = {
   'breaker.quake.inner_L': () => kitCardNumber('B3', 'Strike', 'from_L'),
   'breaker.quake.outer_L': () => kitCardNumber('B3', 'Strike', 'to_L'),
   'breaker.quake.recovery_s': () => kitCardDurationS('B3', 'Recovery'),
+  'boss.entry_s': () => proseNumber('boss_entry_s'),
+  'giant.entry_s': () => proseNumber('giant_entry_s'),
   'giant.warcry.radius_L': () => kitCardNumber('G1', 'Strike', 'to_L'),
   'giant.warcry.tell_s': () => kitCardDurationS('G1', 'Wind-up'),
   'giant.warcry.strike_s': () => kitCardDurationS('G1', 'Strike'),
