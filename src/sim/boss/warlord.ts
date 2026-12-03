@@ -30,14 +30,17 @@
 //   stands in the bag (`guardsHeldUntil`); nothing is written on a guard yet.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
-import { addHazard } from '../contract/index';
+import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, cardCount, cardMeasure, cardWords, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
-import { seamsOf } from './role';
+import { addPart, fadePart, seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+
+/** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
+export const STANDARD = 'standard';
 
 /** The key of fight.own this role keeps its state under. */
 export const WARLORD_KEY = 'warlord';
@@ -93,11 +96,19 @@ export interface WarlordSeams extends BeatSeams {
    */
   called?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, marks: Vec[]): Ground | null;
   /**
-   * A hit landed on the planted, standing standard: the damage it dealt. The answer, when this hit topples
-   * the standard, is how long the Warlord stands open while it raises it; null when the standard stands.
-   * The role breaks off what it was doing, runs to the standard and raises it (the phases `toBanner`, `raise`).
+   * Asked on every tick: the standard as a target of the rider's weapons (a part of the Warlord, role.ts).
+   * With an answer the role keeps a body for it: a circle of `radiusL` about the pole's foot, the banner's
+   * place, with a bar of `full` health (the body's `hp` over its `maxHp`), a target while the standard is
+   * planted and stands and `takes` is true. Null, or no seam: the banner is no target.
    */
-  struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): { openS: number } | null;
+  standard?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { radiusL: number; full: number; takes: boolean } | null;
+  /**
+   * The planted, standing standard lost health: what it lost since the role last looked, and what its bar
+   * has `left`. The answer, when this topples the standard, is how long the Warlord stands open while it
+   * raises it; null when the standard stands. The role breaks off what it was doing, runs to the standard
+   * and raises it (the phases `toBanner`, `raise`).
+   */
+  struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, left: number): { openS: number } | null;
   /** The standard stands again: raised by the Warlord, or stood up by a Rise again. */
   raised?(state: State, ctx: Ctx, fight: BossFight): void;
 }
@@ -243,6 +254,13 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   toppled: boolean;
   /** How long it stands open raising the standard, in seconds; nothing while the standard stands. */
   raiseS: number;
+  /**
+   * The standard as a target (WarlordSeams.standard): the id of its body, -1 while there is none; the health
+   * the role last saw on it; whether it lay when the role last looked.
+   */
+  standard: number;
+  standardHp: number;
+  standardLay: boolean;
   /** True when what the topple broke off was the loop's opening: the next loop follows the raising. */
   brokeOpening: boolean;
   /** Call to Arms: the entry marks on the ring wall, locked with the tell. */
@@ -782,6 +800,67 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     own.goal = { x: own.banner.x, y: own.banner.y };
   }
 
+  /**
+   * The standard as a target (a land's signature, WarlordSeams.standard): its body is made the tick the
+   * standard is first planted, stands at the pole's foot while it is planted and with the Warlord while it
+   * is held up, and is a target while it is planted and stands. What its health lost since the last look
+   * goes to the signature (`struck`), whose answer topples it. Its bar is empty while it lies and full the
+   * tick it stands again (LA1 l.149 "Then the standard stands again with a full bar").
+   * The frame lowers a part's health by a hit and never removes it (the mapper's B15, with CONTRACT 3).
+   * Today's frame kills a body of the boss's whose health is at nothing (src/sim/boss/index.ts, `damage`):
+   * a standard so removed has toppled all the same, and a new body is made the tick it stands again.
+   */
+  function tend(state: State, ctx: Ctx, fight: BossFight, body: Enemy, place: boolean): void {
+    const own = warlordOwn(fight);
+    const seams = seamsFor(state);
+    const spec = seams?.standard?.(state, ctx, fight, body) ?? null;
+    let part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+    if (!spec) {
+      if (part) fadePart(state, ctx, part);
+      own.standard = -1;
+      return;
+    }
+    if (part && !place) {
+      // What it lost since the last look: a hit counts while it is planted and stands (l.148).
+      const hp = part.gone ? 0 : Math.max(0, part.hp);
+      const dealt = own.standardHp - hp;
+      if (dealt > 0) {
+        if (own.planted && !own.toppled && own.phase !== 'beat' && spec.takes) {
+          own.standardHp = hp;
+          const fall = seams?.struck?.(state, ctx, fight, body, dealt, hp) ?? null;
+          if (fall) topple(state, ctx, fight, fall.openS);
+        } else if (!part.gone) {
+          part.hp = own.standardHp;
+        }
+      }
+    }
+    if (!place) return;
+    const up = own.planted && !own.toppled && own.phase !== 'start';
+    if (!part || part.gone) {
+      if (!up) return;
+      part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
+      own.standard = part.id;
+      own.standardHp = part.hp;
+      own.standardLay = false;
+    }
+    if (own.toppled) {
+      own.standardLay = true;
+    } else if (own.standardLay) {
+      part.hp = part.maxHp;
+      own.standardHp = part.hp;
+      own.standardLay = false;
+    }
+    // Planted, it stands at the pole's foot; held up (the Roar, the Muster Line), it is in the Warlord's hands.
+    const at = own.planted ? own.banner : body.pos;
+    part.prev.x = part.pos.x;
+    part.prev.y = part.pos.y;
+    part.pos.x = at.x + 0;
+    part.pos.y = at.y + 0;
+    part.radius = spec.radiusL;
+    part.hurtRadius = spec.radiusL;
+    part.targetable = up && own.phase !== 'beat' && spec.takes;
+  }
+
   /** What the body does in its phase on this tick. */
   function act(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -872,6 +951,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         planted: false,
         toppled: false,
         raiseS: 0,
+        standard: -1,
+        standardHp: 0,
+        standardLay: false,
         brokeOpening: false,
         marks: [],
         guards: [],
@@ -893,6 +975,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         tidy(state, own);
+        // The hits on the standard since the last tick, before anything else of this one.
+        tend(state, ctx, fight, body, false);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
         const part = own.inter?.part;
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
@@ -911,6 +995,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         else if (own.phase !== 'back' && own.phase !== 'toBanner' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
+      // The standard's body, as the tick left the standard.
+      tend(state, ctx, fight, body, true);
     },
 
     /**
@@ -948,25 +1034,30 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      tend(state, ctx, fight, body, true);
     },
 
     /**
-     * A hit on a body of the fight that is not the Warlord's own is a hit on its standard (a land's
-     * signature). It counts while the standard is planted and stands; a standard held up or toppled is no
-     * target.
-     * WAITS for the frame and the data: the standard has no body of its own yet (no catalogue id, no named
-     * size), so no weapon reaches it. The frame is to add it and hand its hits here.
+     * A hit on the Warlord's own body goes to its signature's `hit` (beat.ts). A hit on its standard (a
+     * part of it, role.ts) is read off the standard's health, here and on every tick (`tend`): the frame
+     * that hands a part's hits here has it topple on the hit's own tick, and with a frame that does not it
+     * topples on the tick after. No hit is counted twice: the health is the one count.
      */
     hit(state, ctx, fight, body, dealt) {
       const own = warlordOwn(fight);
       if (own.phase === 'start') return;
-      // A hit on the Warlord's own body goes to its signature's `hit` (beat.ts).
+      const mine = enemyById(state, fight.enemyId);
+      if (!mine || mine.gone) return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
-      if (!own.planted || own.toppled || own.phase === 'beat') return;
-      const mine = state.enemies.find((e) => e.id === fight.enemyId);
-      if (!mine) return;
-      const fall = seamsFor(state)?.struck?.(state, ctx, fight, mine, dealt) ?? null;
-      if (fall) topple(state, ctx, fight, fall.openS);
+      if (body.id === own.standard) tend(state, ctx, fight, mine, false);
+    },
+
+    /** The Warlord dies: its standard goes with it, with no kill and no reward. */
+    died(state, ctx, fight) {
+      const own = warlordOwn(fight);
+      const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
+      if (part) fadePart(state, ctx, part);
+      own.standard = -1;
     },
   };
 }
