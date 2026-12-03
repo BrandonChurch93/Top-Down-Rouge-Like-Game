@@ -352,13 +352,18 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
 }
 
 /**
- * Until the save exists the account is Save A. A file whose chosen entry that account has not met (the later
- * save's moments) is a moment the app cannot reach with it: it stays as composed.
+ * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the detail of the
+ * entry it chooses (`armouryMoment`), with the boxes of that entry's own words at the height they need. Until
+ * the save exists the account is otherwise Save A. A file whose chosen entry that account has not met (the
+ * later save's moments) is a moment the app cannot reach with it: it stays as composed.
  */
 export const bind: Binder = (elements, ctx) => {
+  const sample = chosenIn(elements);
+  const given = ctx.view as ArmouryView | undefined;
+  const chosen = given?.chosen ?? sample;
+  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) return show(elements, given, ctx.file);
   const view = shownView();
-  const chosen = chosenIn(elements);
-  if (chosen === null || isMet(view, chosen)) show(elements, view, ctx.file);
+  if (sample === null || isMet(view, sample)) show(elements, view, ctx.file);
 };
 
 /** The id compose gives a control that has no key of its own: its element's name in small letters (src/ui/compose.ts, controlId). */

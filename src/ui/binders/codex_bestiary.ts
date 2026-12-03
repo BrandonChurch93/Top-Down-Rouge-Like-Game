@@ -268,12 +268,17 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
 }
 
 /**
- * Until the save exists the account is Save A. A file whose body that account has not met (the elite's, the
- * lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
+ * The road's view where it holds one (BindContext.view, as `press` left it) and this file is the page of the
+ * body it opens (`bestiaryMoment`), with the boxes of that body's own words at the height they need. Until
+ * the save exists the account is otherwise Save A. A file whose body that account has not met (the elite's,
+ * the lord's and the land rule's pages) is a moment the app cannot reach with it: it stays as composed.
  */
 export const bind: Binder = (elements, ctx) => {
-  const view = shownView();
   const entry = entryIn(elements);
+  const given = ctx.view as BestiaryView | undefined;
+  const opened = given?.opened ?? entry;
+  if (given !== undefined && (opened === null || (given.met.includes(opened) && entry !== null && bestiaryMoment(opened) === bestiaryMoment(entry)))) return show(elements, given, ctx.file);
+  const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file);
 };
 

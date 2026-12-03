@@ -7,8 +7,9 @@ import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, saidBy } from '../.
 import { sizeAt } from '../../src/ui/text-size';
 import * as armoury from '../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../src/ui/binders/codex_bestiary';
+import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
-import { WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
+import { FAMILIES, WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
 
 const CODEX = ['codex_armoury', 'codex_bestiary', 'codex_achievements'];
 const [Y, W, H] = [1, 2, 3] as const;
@@ -79,6 +80,14 @@ describe('a pane opens room for longer words and closes it for shorter', () => {
 });
 
 describe('every entry of the Codex on the page of its kind', () => {
+  /**
+   * PICK (G, Dec 3, 4:27 AM MT: a patience by name on the test, as CHECK_MS of tests/ui/carry-screen.test.ts): a
+   * test that lays every entry on every file of a page kind in a window. MEASURED alone, Dec 3, 4:35 AM MT, a
+   * sandbox of four cores: the longest 1,657 ms; the same walk as one test of the Bestiary's binder took 4,112 ms
+   * alone and 9,230 ms beside five other folders (G, trial t25), past vitest's own 5,000 ms with no assertion
+   * failing. vitest's own time-out is not touched.
+   */
+  const EVERY_ENTRY_MS = 30_000;
   const apart = (a: LayoutElement, b: LayoutElement): boolean => bottom(a) <= b.box![Y]! || bottom(b) <= a.box![Y]!;
   /** The pairs of boxes side by side under one parent that the file keeps apart from top to foot and the laid page does not. */
   function crowded(file: LayoutElement[], laid: LayoutElement[], at: string): string[] {
@@ -117,24 +126,24 @@ describe('every entry of the Codex on the page of its kind', () => {
       }
     }
     expect(seen).toBeGreaterThan(0);
-  });
+  }, EVERY_ENTRY_MS);
 
-  it('the Armoury: each entry\'s own words fit the boxes they took, nothing the file keeps apart meets, the pane keeps its box', () => {
+  it.each(FAMILIES)('the Armoury in %s: each entry\'s own words fit the boxes they took, nothing the file keeps apart meets, the pane keeps its box', (family) => {
     const a = armoury.shownView();
     const whole = { ...a, revealed: armoury.foundWeapons(), bought: armoury.foundWeapons(), made: armoury.entries() };
-    for (const { file } of everyFile('codex_armoury')) {
+    for (const { file } of everyFile('codex_armoury').filter((f) => f.family === family)) {
       const sample = armoury.chosenIn(file.elements);
       if (sample === null) continue;
       for (const id of armoury.entries().filter((entry) => armoury.armouryMoment(entry) === armoury.armouryMoment(sample))) {
         const els = structuredClone(file.elements);
-        try { armoury.show(els, { ...whole, chosen: id }, file); } catch { continue; }
+        armoury.show(els, { ...whole, chosen: id }, file);
         const at = `${id} ${file.shape} ${file.text_scale}`;
         for (const el of showing(els)) if (armoury.isOwn(el)) expect(judge(el, file, saidBy(el)).fits, `${at} ${el.name}`).toBe(true);
         expect(crowded(file.elements, els, at)).toEqual([]);
         expect(panesOf(els).map((p) => p.box), at).toEqual(panesOf(file.elements).map((p) => p.box));
       }
     }
-  });
+  }, EVERY_ENTRY_MS);
 
   it('a file bound for the account it was composed for stands as composed: no box of its own words moves', () => {
     for (const [screen, bind] of [['codex_armoury', armoury.bind], ['codex_bestiary', bestiary.bind]] as const) {
@@ -157,6 +166,44 @@ describe('every entry of the Codex on the page of its kind', () => {
       }
     }
   });
+
+  it('the Bestiary\'s binder lays the road\'s view on the file of its moment, grown; a view of another moment leaves the file to the account', () => {
+    const ui = freshRunUi();
+    const a = bestiary.shownView();
+    for (const { moment, file } of pages) {
+      const sample = bestiary.entryIn(file.elements)!;
+      const other = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) === moment && id !== sample && bestiary.loreOf(id) !== null)!;
+      const view = { ...a, met: bestiary.bodyIds(), opened: other };
+      const [byBinder, byShow, asAccount, elsewhere] = [0, 1, 2, 3].map(() => structuredClone(file.elements)) as [LayoutElement[], LayoutElement[], LayoutElement[], LayoutElement[]];
+      bestiary.bind(byBinder, { screen: 'codex_bestiary', state: null, ui, file, view });
+      bestiary.show(byShow, view, file);
+      expect(byBinder, `${moment} ${file.shape} ${file.text_scale}`).toEqual(byShow);
+      expect(named(byBinder, 'lore')!.box![H]).toBe(needOf(named(byBinder, 'lore')!, file)!.height);
+      const away = bestiary.bodyIds().find((id) => bestiary.bestiaryMoment(id) !== moment)!;
+      bestiary.bind(elsewhere, { screen: 'codex_bestiary', state: null, ui, file, view: { ...view, opened: away } });
+      bestiary.bind(asAccount, { screen: 'codex_bestiary', state: null, ui, file });
+      expect(elsewhere).toEqual(asAccount);
+    }
+  }, EVERY_ENTRY_MS);
+
+  it.each(FAMILIES)('the Armoury\'s binder lays the road\'s view in %s as its reducer left it, grown', (family) => {
+    const ui = freshRunUi();
+    const whole = { ...armoury.shownView(), revealed: armoury.foundWeapons(), bought: armoury.foundWeapons(), made: armoury.entries() };
+    let seen = 0;
+    for (const { file } of everyFile('codex_armoury').filter((f) => f.family === family)) {
+      const sample = armoury.chosenIn(file.elements);
+      if (sample === null) continue;
+      for (const id of armoury.entries().filter((entry) => armoury.armouryMoment(entry) === armoury.armouryMoment(sample))) {
+        const view = { ...whole, chosen: id };
+        const [byBinder, byShow] = [structuredClone(file.elements), structuredClone(file.elements)];
+        armoury.show(byShow, view, file);
+        armoury.bind(byBinder, { screen: 'codex_armoury', state: null, ui, file, view });
+        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(byShow);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, EVERY_ENTRY_MS);
 
   it('composes in the four windows: the pane of a page with longer words scrolls further', () => {
     const moment = bestiary.PAGES.body;
