@@ -7,7 +7,7 @@ import type { Ctx } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
 import { laid, lay, moment, sinkProps, spend, standProp } from './frame';
 import type { Lord, LordCard } from './frame';
-import { TURN, along, gateAngle, lane } from './geometry';
+import { TURN, along, gateAngle, lane, ownShape } from './geometry';
 import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -64,7 +64,7 @@ function pikeWall(code: string, heading: string): LordCard {
       // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
       const until = c.own.until + c.ctx.ticks(recoveryS);
       for (const h of laid(c)) {
-        standProp(c, { card: code, kind: 'pikes', shape: h.shape, from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
+        standProp(c, { card: code, kind: 'pikes', shape: ownShape(h.shape), from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
         spend(c, h);
       }
       moment(c.ctx, c.body, 'propsRise');

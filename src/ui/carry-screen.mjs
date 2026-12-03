@@ -9,6 +9,14 @@
 // A moment is held where the source holds it: the list's `files` is the truth. A moment the source composed
 // for fewer families than four (a panel of the upright phone only) is carried so, and the gaps are printed.
 // --check copies nothing and exits 1 when a copy differs from its source or is missing.
+// A second source, pipeline/compose/layouts/<screen>/, holds the build's own composed files (the lead's BUILD-27:
+// a mended or a new composed file stands there, never under research/). A file of it is carried beside the
+// planning's and named not approved, by file, in the list (`notApproved: true`), and its moment in the list's
+// `build.moments`; `moments` stays the planning's. Where both sources hold a file of one name the planning's is
+// carried and the build's is not, so a file the planning lays takes its place with no line changed. A build's
+// file whose moment's name does not hold "not_approved" stops the carry.
+// --to <folder> lays the copies and the lists under that folder (layouts/, carry/) and not under src/ui/.
+// The carry reads its two sources and writes only its own copies and lists.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -17,7 +25,12 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
-const SOURCE = 'research/round7/compose/layouts';
+/** The planning's composed layouts. */
+export const SOURCE = 'research/round7/compose/layouts';
+/** The build's own composed layouts (pipeline/compose/, G2's): each not approved. */
+export const BUILD = 'pipeline/compose/layouts';
+/** What the name of every moment of the build's source holds. */
+export const NOT_APPROVED = 'not_approved';
 const LISTS = join(here, 'carry');
 const shared = JSON.parse(readFileSync(join(here, 'layouts', 'CARRY.json'), 'utf8'));
 const sum = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -43,11 +56,13 @@ export function partsOf(file) {
 /** The moment a layout's file name tells, or null when the name is not a layout's. */
 export const momentOf = (file) => partsOf(file)?.moment ?? null;
 
-/** The lists of src/ui/carry/: a screen each, as { screen, source, moments, files }. */
+/** The lists of src/ui/carry/: a screen each, as { screen, source, moments, files } and, where the build's source gave a file, { build: { source, moments } }. */
 export function screenLists() {
   if (!existsSync(LISTS)) return [];
   return readdirSync(LISTS).filter((f) => f.endsWith('.json')).sort().map((f) => ({ screen: f.slice(0, -'.json'.length), ...JSON.parse(readFileSync(join(LISTS, f), 'utf8')) }));
 }
+/** Every moment a list names: the planning's, then the build's own. */
+export const listMoments = (list) => [...list.moments, ...(list.build?.moments ?? [])];
 /** Every layout the lists of src/ui/carry/ name, as "screen/file": the files of each list. */
 export function screenNames() {
   return screenLists().flatMap((list) => Object.keys(list.files).map((file) => `${list.screen}/${file}`));
@@ -57,9 +72,9 @@ export function screenSums() {
   return Object.fromEntries(screenLists().flatMap((list) => Object.entries(list.files).map(([file, told]) => [`${list.screen}/${file}`, told])));
 }
 
-/** The files of a screen's folder in the source, and how to read one. */
-function sourceOf(screen) {
-  const folder = `${SOURCE}/${screen}`;
+/** The files of a screen's folder in a source, and how to read one. A screen the source does not hold has no file. */
+export function sourceOf(screen, from = SOURCE) {
+  const folder = `${from}/${screen}`;
   if (existsSync(join(root, folder))) return { names: readdirSync(join(root, folder)).sort(), read: (name) => readFileSync(join(root, folder, name)) };
   const names = git(['ls-tree', '--name-only', 'HEAD', `${folder}/`]).toString().split('\n').filter((line) => line !== '').map((line) => line.slice(folder.length + 1)).sort();
   // One git for the whole folder, not one a file: a screen of some hundred layouts is read in a moment.
@@ -83,32 +98,70 @@ function sourceOf(screen) {
   return { names, read: (name) => all().get(name) };
 }
 
+/** The two a copy may come from. */
+export const PLANNING = 'planning';
+export const BUILT = 'build';
+/**
+ * The source a name is carried from, of the names each source holds: the planning's where it holds the name
+ * (also where the build's does: the planning's wins), else the build's where it holds it, else none.
+ */
+export const fromOf = (name, planned, offered) => (planned.includes(name) ? PLANNING : offered.includes(name) ? BUILT : null);
+/**
+ * What the two sources give of a screen's layouts: the names carried, in order; the build's own among them
+ * (`built`); the names both sources hold (`both`: the planning's is the one carried); how to read a name.
+ * `keep` says which names of a folder are the screen's layouts.
+ */
+export function carriedOf(screen, keep) {
+  const planning = sourceOf(screen, SOURCE);
+  const build = sourceOf(screen, BUILD);
+  const planned = planning.names.filter(keep);
+  const offered = build.names.filter(keep);
+  const both = offered.filter((name) => fromOf(name, planned, offered) === PLANNING);
+  const built = offered.filter((name) => fromOf(name, planned, offered) === BUILT);
+  return { names: [...planned, ...built].sort(), built, both, read: (name) => (built.includes(name) ? build.read(name) : planning.read(name)) };
+}
+/** The folder the copies and the lists are laid under: src/ui/, or the one named after --to. */
+export function laidUnder(argv) {
+  const at = argv.indexOf('--to');
+  return at < 0 ? here : argv[at + 1];
+}
+/** The words of the command line that are not a switch, nor the folder of --to. */
+export const plainWords = (argv) => argv.slice(2).filter((arg, i, all) => !arg.startsWith('--') && all[i - 1] !== '--to');
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
-  const screens = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
+  const under = laidUnder(process.argv);
+  const screens = plainWords(process.argv);
   if (screens.length === 0) { console.error('carry-screen: name a screen (its folder in research/round7/compose/layouts/).'); process.exit(1); }
   let bad = 0;
   for (const screen of screens) {
     if (screen in shared.screens) { console.error(`carry-screen: "${screen}" is a screen of src/ui/layouts/CARRY.json; it is carried by src/ui/carry-layouts.mjs.`); bad += 1; continue; }
-    const source = sourceOf(screen);
     // The packs' own moments are not carried here: they stand under src/packs/layouts/ (src/packs/carry.mjs).
-    const layouts = source.names.filter((name) => momentOf(name) !== null && !name.startsWith(PACKS_HEAD));
+    const source = carriedOf(screen, (name) => momentOf(name) !== null && !name.startsWith(PACKS_HEAD));
+    const layouts = source.names;
     if (layouts.length === 0) { console.error(`carry-screen: the source holds no layout of "${screen}".`); bad += 1; continue; }
-    const moments = [...new Set(layouts.map(momentOf))].sort();
-    const missing = moments.flatMap((moment) => TAILS.map((t) => `${moment}${t.tail}`)).filter((name) => !layouts.includes(name));
+    const unnamed = source.built.filter((name) => !momentOf(name).includes(NOT_APPROVED));
+    if (unnamed.length > 0) { console.error(`carry-screen: ${screen}: a file of ${BUILD} whose moment's name does not hold "${NOT_APPROVED}" is not carried: ${unnamed.join(', ')}`); bad += 1; continue; }
+    const builtMoments = [...new Set(source.built.map(momentOf))].sort();
+    const moments = [...new Set(layouts.filter((name) => !source.built.includes(name)).map(momentOf))].sort();
+    const all = [...moments, ...builtMoments];
+    const missing = all.flatMap((moment) => TAILS.map((t) => `${moment}${t.tail}`)).filter((name) => !layouts.includes(name));
     const files = {};
     const differ = [];
     let bytes = 0;
     for (const name of layouts) {
       const buf = source.read(name);
-      const to = join(here, 'layouts', screen, name);
+      const to = join(under, 'layouts', screen, name);
       if (check) { if (!existsSync(to) || sum(readFileSync(to)) !== sum(buf)) differ.push(name); }
       else { mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, buf); }
       bytes += buf.length;
-      files[name] = { sha256: sum(buf), bytes: buf.length };
+      files[name] = source.built.includes(name) ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : { sha256: sum(buf), bytes: buf.length };
     }
-    if (!check) { mkdirSync(LISTS, { recursive: true }); writeFileSync(join(LISTS, `${screen}.json`), `${JSON.stringify({ source: SOURCE, moments, files }, null, 1)}\n`); }
-    console.log(`carry-screen: ${screen}: ${moments.length} moments, ${layouts.length} layouts, ${bytes} bytes; ${missing.length} of a moment's files are not in the source${missing.length ? `: ${missing.join(', ')}` : ''}${check ? `; ${differ.length} copies differ` : ''}`);
+    // A screen the build's source gives nothing keeps its list as it was, to the byte.
+    const list = builtMoments.length === 0 ? { source: SOURCE, moments, files } : { source: SOURCE, build: { source: BUILD, moments: builtMoments }, moments, files };
+    if (!check) { mkdirSync(join(under, 'carry'), { recursive: true }); writeFileSync(join(under, 'carry', `${screen}.json`), `${JSON.stringify(list, null, 1)}\n`); }
+    if (source.both.length > 0) console.error(`carry-screen: ${screen}: both sources hold ${source.both.length} names; the planning's are carried: ${source.both.join(', ')}`);
+    console.log(`carry-screen: ${screen}: ${all.length} moments, ${layouts.length} layouts, ${bytes} bytes; ${source.built.length} of them the build's own, not approved; ${missing.length} of a moment's files are not in the source${missing.length ? `: ${missing.join(', ')}` : ''}${check ? `; ${differ.length} copies differ` : ''}`);
     if (differ.length > 0) bad += 1;
     if (differ.length > 0) console.error(differ.join('\n'));
   }
