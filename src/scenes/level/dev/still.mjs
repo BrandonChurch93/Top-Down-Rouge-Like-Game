@@ -2,6 +2,8 @@
 //   node src/scenes/level/dev/still.mjs                  the demo state at the three windows of Phase 1, plain and in the standins view
 //   node src/scenes/level/dev/still.mjs --time           also the time of draw() at the Computer cap row
 //   node src/scenes/level/dev/still.mjs --windows wide   only the windows named (comma separated)
+//   node src/scenes/level/dev/still.mjs --run [--seed 2] a run of the real rules ridden by the dev rider (ride.ts), stilled at
+//                                                        0:30, at 2:00 and in the first boss's locked ring, at the four windows
 //   --time --row computer --window wide [--small]        the row and the window timed; --small: a tenth of the window's sides
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -16,7 +18,9 @@ const a = args();
 const cfg = config();
 /** The three windows of Phase 1 (work/PHASE-1-MAP.md): read by name from config/showcase.json `windows`. */
 const PHASE_1_WINDOWS = ['wide', 'ipad', 'phoneUpright'];
-const names = typeof a.windows === 'string' ? a.windows.split(',') : PHASE_1_WINDOWS;
+/** The four windows a real run is stilled at: every window of config/showcase.json. */
+const RUN_WINDOWS = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : a.run ? RUN_WINDOWS : PHASE_1_WINDOWS;
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`scene still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const OUT = 'out/work/scene';
 const PAGE = '/src/scenes/level/dev/index.html';
@@ -57,7 +61,41 @@ const ms = (from) => Number(process.hrtime.bigint() - from) / 1e6;
 
 try {
   mkdirSync(at(OUT), { recursive: true });
-  for (const name of names) {
+  // A run of the real rules: the stops of the lead's list. The clock is the rules' world clock; the ring's
+  // still is taken RING_AFTER_S seconds after the ring locks, so that the fight is under way.
+  const RING_AFTER_S = 4;
+  // The boss's call: its tell RALLY_BEFORE_S seconds before it strikes (the entry marks on the ring wall), and
+  // HELPERS_AFTER_S seconds after its helpers entered. The script's own patience, not numbers of the game.
+  const RALLY_BEFORE_S = 0.25;
+  const HELPERS_AFTER_S = 1;
+  const STOPS = [['0m30', 'clock', 30], ['2m00', 'clock', 120], ['ring', 'ring', RING_AFTER_S], ['rally', 'rally', RALLY_BEFORE_S], ['helpers', 'helpers', HELPERS_AFTER_S]];
+  // Seed 2 by default: with it the dev rider lives to the ring in all four windows (with seed 1 he dies at 4:31 in phoneSideways).
+  const seed = typeof a.seed === 'string' ? Number(a.seed) : 2;
+  const row = typeof a.row === 'string' ? a.row : 'computer';
+  const facts = [];
+  for (const name of a.run ? names : []) {
+    const { width, height } = cfg.windows[name];
+    const p = await open(width, height);
+    const started = await p.page.evaluate(([r, s]) => window.sceneDev.startRun(r, s), [row, seed]);
+    for (const [label, stop, seconds] of STOPS) {
+      const at0 = process.hrtime.bigint();
+      const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
+      const counts = await p.page.evaluate(() => window.sceneDev.show(0.5, 'none'));
+      const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0.5, 'none')));
+      const file = `${OUT}/run-${name}-${label}.png`;
+      writeFileSync(at(file), bytes);
+      const sha256 = createHash('sha256').update(bytes).digest('hex');
+      facts.push({ file, window: name, width, height, view: started.view, row, seed, stop: label, ...got, parts: counts.parts, sha256 });
+      console.log(`scene run: ${file}  ${width}x${height}  ${got.end} at ${got.clockS.toFixed(2)} s of the clock (step ${got.steps}): bodies ${got.enemies}, hazards ${got.hazards} (warnings ${got.warnings}, the boss's ${got.bossHazards}), gems ${got.gems}, helpers ${got.helpers}, health ${Math.round(got.hp)}, boss ${got.boss}, ring locked ${got.ringLocked}, overlay ${got.overlay}, run end ${got.runEnd}; parts ${counts.parts}; ridden in ${Math.round(ms(at0))} ms  sha256 ${sha256}`);
+      if (got.end !== 'reached') { failed = true; console.error(`scene run: ${name}: the stop ${label} was not reached (${got.end})`); break; }
+    }
+    if (p.errors.length) { failed = true; console.error(`scene run: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
+    console.log(`scene run: ${name}: requests to another site: ${p.outside.length}`);
+    await p.close();
+  }
+  if (a.run) writeFileSync(at(`${OUT}/run-stills.json`), JSON.stringify(facts, null, 2) + '\n');
+
+  for (const name of a.run ? [] : names) {
     const { width, height } = cfg.windows[name];
     const p = await open(width, height);
     const loaded = await p.page.evaluate(() => window.sceneDev.load('demo', 'computer', 8));
