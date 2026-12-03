@@ -122,7 +122,7 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
       /**
        * Sees (l.132), the rifts: a ring of `marshal.rift_radius_L` at each entry mark, a tell of
        * `marshal.rift_tell_s`, then live for `marshal.rift_life_s`, Graze. "Graze once per second inside" is
-       * the shared rule of lingering ground (ENEMIES-bosses.md l.157).
+       * the shared rule of lingering ground (ENEMIES-bosses.md l.158).
        * Never (l.135): the rifts are asked for when the guards have stepped out, after the Call's own tell,
        * and each has its whole tell from that tick.
        */

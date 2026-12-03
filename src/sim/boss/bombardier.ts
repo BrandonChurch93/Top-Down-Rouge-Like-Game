@@ -15,14 +15,17 @@
 // tell ends, it is spent when its strike ends, whatever the Bombardier does meanwhile ("A mark and its
 // strike never come apart", l.161). The rolling keg of a Fuse Roll is on its own clock too (`roll`).
 //
+// HOW IT MOVES (l.362 "keeps 3 to 4 L away at Walk; when the rider comes within 2 L it waddles away at
+// Run"): by bombardier.keep_from_L, bombardier.keep_to_L and bombardier.flee_within_L (DV17), in its rests.
+// The stun of its own blast (l.362 "is stunned for 1.5 s, open"): bombardier.self_blast_stun_s (DV17), or
+// the seconds the land's signature gives (the seam `blasted`). Each is read `namedOrNull`: on a data set
+// that names none of a length the ride of that length is off, and with no seconds the stun is no time.
+// THE RUN OF THE GREAT BARREL (l.410 "then it runs away at Run"; the manager's ruling BUILD-28, 3a, of Dec 3,
+// 2026: "It runs straight from the spot where the barrel is set, at Run, by the way that stays open
+// longest"): `barrelWay` and `act`, below. Nothing is built for a rider in its way: what its body and his do
+// where they meet is the frame's and the rider's (addendum 008).
+//
 // WAITS:
-// - How it moves (l.362 "keeps 3 to 4 L away at Walk; when the rider comes within 2 L it waddles away at
-//   Run"): the data names none of the three lengths yet (bombardier.keep_from_L, bombardier.keep_to_L,
-//   bombardier.flee_within_L, the data agent's names for DV17). Until it does the Bombardier stands in its
-//   rests; the ride is written and off.
-// - The stun of its own blast (l.362 "is stunned for 1.5 s, open"): bombardier.self_blast_stun_s, DV17. Until
-//   the data names it a blast of its own takes the share and stuns for no time, but where the land's
-//   signature gives the seconds (the seam `blasted`).
 // - The frame's hand for a blast of its own that would end its health: the death is the frame's and asks a
 //   weapon (boss.damage); a blast of its own takes no health it cannot spare (the pick is below).
 // - A solid prop on the lane of a Fuse Roll (l.154; LR71, the props stop no mark): the lane ends at the
@@ -35,11 +38,17 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
+
+/**
+ * How many ways round the spot of a Great Barrel are tried where a prop or a map's wall cuts its way across
+ * the ring short (barrelWay): the fineness of a reckoning, the code's own, and no number of the game.
+ */
+const WAYS = 64;
 
 /** Its attacks, by the word a joint and a seam name them: Bo1, Bo2, Bo3, Bo4. */
 export type BombardierAttack = 'lob' | 'roll' | 'ring' | 'barrel';
@@ -220,13 +229,13 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
     },
     barrel: {
       name: kitCard('Bo4').name,
-      // Card Bo4, Strike (l.407): "the barrel bursts. Heavy."
+      // Card Bo4, Strike (l.411): "the barrel bursts. Heavy."
       class: 'Heavy',
       radiusL: kitCardNumber('Bo4', 'Tell', 'radius_L'),
       tellS: data.number('bombardier.barrel.tell_s'),
       windupS: kitCardDurationS('Bo4', 'Wind-up'),
       strikeS: kitCardDurationS('Bo4', 'Strike'),
-      // "Recovery: none for the barrel" (l.408).
+      // "Recovery: none for the barrel" (l.412).
       recoveryS: 0,
     },
   };
@@ -261,6 +270,8 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   /** A Great Barrel: where it is set, and where the rider stood when it was. */
   spot: { x: number; y: number };
   fled: { x: number; y: number };
+  /** The way it runs from its Great Barrel, chosen on the first tick of its run; null until then. */
+  way: number | null;
   /** How many blasts of its own it has taken in this fight. */
   blasted: number;
   /** Its ride when it flees: where it heads, the side it keeps along the wall, whether its last stride was along the wall. */
@@ -276,8 +287,8 @@ export function bombardierOwn(fight: BossFight): BombardierOwn {
 }
 
 /**
- * Its loop (l.366; the stronger form's l.404 "slotted after Powder Ring, before the opening").
- * PICK (l.404 against l.400 "Recovery: straight into the opening", which names the opening and not the
+ * Its loop (l.366; the stronger form's l.406 "slotted after Powder Ring, before the opening").
+ * PICK (l.406 against l.400 "Recovery: straight into the opening", which names the opening and not the
  * barrel; l.134 "each followed by a rest, and at the end of the loop an opening"): on the stronger form the
  * Powder Ring is no longer the loop's last attack, so the land's rest follows it and the Great Barrel
  * follows the rest.
@@ -452,7 +463,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * ring bursts (l.157 "hurt on the impact moment").
    * PICK (l.362 "die", against l.110 "fade ... not a kill"): a helper caught dies as a body dies
    * (enemies.kill, with no weapon): what a death with no weapon counts for is the enemies' reading.
-   * PICK (l.407 "Any of its other kegs or ground kegs inside the ring go off with it" names no measure of
+   * PICK (l.411 "Any of its other kegs or ground kegs inside the ring go off with it" names no measure of
    * inside): a keg is inside when the middle of its ring is; it bursts on the same tick, and a keg the barrel
    * set off sets off no other (`setOff`).
    */
@@ -648,7 +659,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   }
 
   /**
-   * Card Bo4, Great Barrel (the stronger form; l.404 to l.411): "one Landing ring of radius 3.5 L around the
+   * Card Bo4, Great Barrel (the stronger form; l.406 to l.415): "one Landing ring of radius 3.5 L around the
    * spot where the barrel is set", where the Bombardier stands when the tell starts. After the wind-up "it
    * runs away at Run" (the ride is in `act`).
    */
@@ -662,6 +673,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     if (!lock(state, ctx, fight, body, c, 'barrel', 0, [{ ...spot, r: c.radiusL }], tellS, 0, [])) return plainInstead(state, ctx, fight);
     own.spot = spot;
     own.fled = { x: rider.x + 0, y: rider.y + 0 };
+    own.way = null;
     own.aim = angleTo(body.pos, rider, own.aim) + 0;
     own.head = angleTo(rider, body.pos, own.aim + TAU / 2) + 0;
     own.wall = false;
@@ -807,7 +819,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     own.neutral = [];
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
-    // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.408).
+    // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
     if (ctx.ticks(seconds) <= 0) return after(state, ctx, fight, body);
     phase(state, ctx, own, 'recovery', seconds);
   }
@@ -873,6 +885,53 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   }
 
   /**
+   * How far its body goes straight along a way from a place before the ring's wall, a map's wall or a solid
+   * prop stops it (GAME-PLAN-systems.md l.449, the props stop a boss's body; role.ts, toSolid).
+   */
+  function straightRun(footing: Footing, ring: Ring, body: Enemy, from: Vec, way: number): number {
+    const u = unitOf(way);
+    const inside = { x: ring.x, y: ring.y, r: ring.r - body.radius };
+    return Math.max(0, toSolid(footing, from, u.x, u.y, body.radius, body.radius, toRingWall(inside, from, way)));
+  }
+
+  /**
+   * The way of the Great Barrel's run (the manager's ruling BUILD-28, 3a, on l.410 "then it runs away at
+   * Run", l.412 "If it is still inside the ring when it bursts, it takes its own blast" and l.414 "leave the
+   * ring, and if possible keep the Bombardier inside it": "It runs straight from the spot where the barrel
+   * is set, at Run, by the way that stays open longest").
+   * PICK (the ruling names no measure of "open"): a way is open as far as its body goes straight along it
+   * from the spot before the ring's wall, a map's wall or a solid prop stops it (straightRun). The rider is
+   * no part of the measure: what his body does to its run is the frame's and the rider's, not this role's.
+   * PICK (the ruling names no moment the way is chosen): on the first tick of its run, after the wind-up, by
+   * the props that stand then; the way is kept to the run's end.
+   * PICK (the ruling names no way among ways equally long): on bare ground the longest way from a spot is
+   * across the ring's middle, and that one is taken where nothing cuts it short; from the ring's middle
+   * itself, where every way is as long, away from where the rider stood when the barrel was set (l.410
+   * "runs away"). Where a prop or a map's wall cuts the way across short, the ways round the spot are tried
+   * from the way away from the rider outward to both sides, and a way is taken over another only when it is
+   * longer.
+   */
+  function barrelWay(footing: Footing, ring: Ring, body: Enemy, spot: Vec, away: number): number {
+    const out = dist(spot, ring);
+    const across = out > 0 ? angleTo(spot, ring, away) : away;
+    const inside = { x: ring.x, y: ring.y, r: ring.r - body.radius };
+    let best = across;
+    let most = straightRun(footing, ring, body, spot, across);
+    if (most >= toRingWall(inside, spot, across)) return best;
+    for (let k = 0; k < WAYS; k++) {
+      // 0, one to the left, one to the right, two to the left, ...
+      const side = k % 2 === 1 ? 1 : -1;
+      const way = away + (side * Math.ceil(k / 2) * TAU) / WAYS;
+      const open = straightRun(footing, ring, body, spot, way);
+      if (open > most) {
+        most = open;
+        best = way;
+      }
+    }
+    return best;
+  }
+
+  /**
    * What the body does this tick.
    * PICK (l.362 "keeps 3 to 4 L away at Walk; when the rider comes within 2 L it waddles away at Run" names
    * no time of its moving; l.152 locks a mark from where the boss stands, l.135 "The boss stands or walks at
@@ -883,8 +942,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * farther than that end; farther than its far end it walks in, no nearer than that end; inside the band it
    * stands. Within the nearer length it flees at Run by the fleeing stride every role shares (role.ts,
    * fleeStep). All of it is off while the data names no length (WAITS).
-   * PICK (l.406 "then it runs away at Run" names no way): away from where the rider stood when the barrel
-   * was set, by the same fleeing stride, so along the ring wall where the wall is in its way.
+   * The run of the Great Barrel (l.410 "then it runs away at Run"; the manager's ruling BUILD-28, 3a): straight
+   * from the spot, at Run, by `barrelWay`, as far as the ring's wall, a map's wall or a solid prop lets its
+   * body go; there it stands. It rounds nothing and turns for nothing: the way is straight.
    */
   function act(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -905,8 +965,15 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const run = ((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz;
     const walk = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'tell' && own.attack === 'barrel') {
-      // "it unshoulders the great barrel ..., sets it down and slaps the lid; then it runs away" (l.406).
-      if (tick >= own.from + ctx.ticks(kit.barrel.windupS)) flee(own.fled, run);
+      // "it unshoulders the great barrel ..., sets it down and slaps the lid; then it runs away" (l.410).
+      if (tick >= own.from + ctx.ticks(kit.barrel.windupS)) {
+        if (own.way === null) own.way = barrelWay(footing, ring, body, own.spot, angleTo(own.fled, own.spot, own.head)) + 0;
+        const u = unitOf(own.way);
+        const stride = Math.min(run, straightRun(footing, ring, body, body.pos, own.way));
+        body.pos.x += u.x * stride;
+        body.pos.y += u.y * stride;
+        own.head = own.way;
+      }
     } else if (own.phase === 'rest') {
       const rider = state.rider.pos;
       const away = dist(body.pos, rider);
@@ -947,6 +1014,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         roll: { id: -1, x0: 0, y0: 0, x1: 0, y1: 0, length: 0, liveAt: 0, endAt: 0 },
         spot: { x: body.pos.x + 0, y: body.pos.y + 0 },
         fled: { x: body.pos.x + 0, y: body.pos.y + 0 },
+        way: null,
         blasted: 0,
         head: 0,
         turn: 1,
