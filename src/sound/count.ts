@@ -25,8 +25,10 @@ export interface Moves {
 }
 
 /**
- * The moves of the signals of one moment. A loop that the moment both ends and starts is left sounding: the
- * evolved weapon keeps the loop of its base, the bed of two screens runs on from one to the other.
+ * The moves of the signals of one moment.
+ * PICK (game-plan/SOUND.md l.282, W008, "All the time the flail is carried", and l.1618, A063, one bed for the
+ * Title and Main; the plan says not what a moment does that both ends and starts a loop): the loop is left
+ * sounding. The evolved weapon keeps the loop of its base, the bed of two screens runs on from one to the other.
  */
 export function movesOf(signals: readonly Signal[]): Moves {
   const fire = cuesOfSignals(signals);

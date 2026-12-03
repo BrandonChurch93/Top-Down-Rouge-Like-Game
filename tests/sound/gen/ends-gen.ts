@@ -71,6 +71,8 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     case 'app.goldCount': return [pair('app.goldCount', 'end')];
     // "while the body moves or rests" (the boss rows), "from its first visible entry until it falls or escapes"
     // (l.420): the last body of the kind is gone, by a kill or a removal.
+    // PICK (SOUND.md l.416, E029, names six kinds of flier for one loop, each of its own land): the loop ends with the
+    // last body of one kind, not of all its kinds; the kinds of one loop are each of another land (their ids say so).
     case 'enemySpawned.body': return [pair('lastGone.body', first), ...(cue in TAKEN_BY ? [pair('bossBeat', first, TAKEN_BY[cue]!)] : []), RUN_ENDS];
     // The horde (l.414): the last regular is gone.
     case 'enemySpawned.form': return [pair('lastGone.form', first), RUN_ENDS];
