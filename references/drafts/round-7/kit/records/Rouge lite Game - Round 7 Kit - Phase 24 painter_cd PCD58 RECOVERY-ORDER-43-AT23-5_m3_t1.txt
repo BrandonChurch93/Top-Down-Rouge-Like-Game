@@ -1,0 +1,19 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 43 | AT23-5_m3_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Recover S12/PCD29-T2 on D006 old mark vs cyan halo [478,432,535,446). Record the scoped bin or hold. Keep D002/lamp, the N7 not-judged place [440,395,502,430], and the PAINT-1 hold separate. No paint or independent-mask release.
+
+Allowed hands: Root alone handles protected binding; no reissue. PCD52:43 records painter_ef exact-still exposure.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT23-5_m3_t1.webp` (594398 B; SHA-256 `34b765c83128a89460a04fb110c8695cf595defe62df4e512db9b19d0a26aa4c`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_ldb_PAINT1_b3/AT23-5_m3_t1_bare_d2_t2.webp` (2208292 B; SHA-256 `d4f3451d83f250129497f7d1938f80ae35cd1aba5d925af5bc74600cc241e0e7`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_hbb_MEND_BUILD/final/HBB-MEND-FINAL-03-masks.tar.xz!AT23-5_m3_t1/AT23-5_m3_t1_body_matte_h1.png` (3074 B; SHA-256 `65b2ead401a24fda66831fb2402ebc9afd0c48f66cd0b4693ab29a78f379b654`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_hbb_MEND_BUILD/final/HBB-MEND-FINAL-03-masks.tar.xz!AT23-5_m3_t1/AT23-5_m3_t1_paint_add_h1.png` (1860 B; SHA-256 `648ca57b4f616ea494883539ee86bc3c2a52845319c001f40184d194464e13dc`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_hbb_MEND_BUILD/final/HBB-MEND-FINAL-03-masks.tar.xz!AT23-5_m3_t1/AT23-5_m3_t1_paint_fp_h1.png` (3002 B; SHA-256 `b329b3c6392fff5f2f2be64b4d8e20785ad18d49738790fdf5e763252a8d86bc`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_hbb_MEND_BUILD/final/HBB-MEND-FINAL-03-masks.tar.xz!AT23-5_m3_t1/AT23-5_m3_t1_restore_h1.png` (1604 B; SHA-256 `5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_hbb_MEND_BUILD/final/HBB-MEND-FINAL-03-masks.tar.xz!AT23-5_m3_t1/AT23-5_m3_t1_staying_cue_h1.png` (3388 B; SHA-256 `387bf6f5fb68c16f029838abf8b1e469d2de38fd302342757b17fb3fef18ba6b`); agrees with prior inventory.
+- STATED inventory only; not accessed: `/dev/shm/pcd29t2/packet.tar` (430080 B; SHA-256 512fb73469a18b6ab57154bb481ebc2affd383cbaa7aea437706ff4d5aa7d648).
+- STATED inventory only; not accessed: `r6/marks/inbox/x_hbb_MEND_T/HBB-MEND-T2-packet.tar.xz` (201080 B; SHA-256 4f8efcb2236f72dae5977d775ea9da6330db00434458f6474f4f4d754f68a3c3).

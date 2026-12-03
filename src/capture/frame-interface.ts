@@ -207,7 +207,6 @@ export function installFrameInterface(canvas: HTMLCanvasElement, address: Addres
         versions: { ...config.versions, 'pixi.js (running)': VERSION },
         renderer: stage ? `WebGL ${stage.renderer.context.webGLVersion}` : null,
         contextLost,
-        notChecked: config.notChecked,
       };
     },
     setFormat(name) {

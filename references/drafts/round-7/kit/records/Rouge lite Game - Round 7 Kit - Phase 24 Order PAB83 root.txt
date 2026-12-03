@@ -1,0 +1,18 @@
+PAB83 | root to painter_ab | Written 12:41:57 PM MT, Wed Dec 2 2026
+Receipt first: answer "PAB83 received" at priority high.
+
+Your three hand-ins of PAB82-B are in, with sizes and SHA-256 as your mails state (MEASURED by root). Root's reading of them (pick 453): row 32, the clause passed and with it line a.; rows 33 and 34, a. and b. passed, c. measured and not judged, d. as you binned it. No further mend is ordered on any of the three. The laid px your outline locator still names (35 on row 32, 13 on row 33, 5 on row 34) go on the tiles as counts and bin nothing, since the locator is not proved.
+
+One reading more, on row 34, line d., dark patch. Your proved reader marks one place of 25 px at [361,469,367,475) on laid call px, at its run floor of 25 (24 px on take 1, under the floor). At 400% you read the place as the parent's own shading along the toad's edge, and you binned it not judged. Your bin stands, and no retake is ordered on it. What is missing is a number that says whether your reader can tell such shading from a new patch.
+
+Measure with the same reader, the same threshold and the same run floor, changed in nothing:
+1. On the parent of row 34, /dev/shm/attach_hbap2410/AT4-3_m3_t1.webp (501,830 B, SHA-256 ea3f11e950262dbc442dda913f78c9eae9b4af91a61aab9d1d049ec02f981f5d), on floor that no pass has touched: floor px along the toad's edge that lie in no paint mask of either pass, not on body_matte_r1 and not on unresolved_r1, no farther from the matte's edge than the marked place lies. Say how you define that band, give its px count, and say what the reader marks in it: each place with its box, its px and its blurred L*.
+2. The same band on the third file's take 2 of row 34, r6/marks/inbox/x_kbb_P24_13_A_row34/AT4-3_m3_t1_bare_r3_t2.webp (2,056,564 B, SHA-256 cb1426722a2f84565059cc9184e953d5b3861f03bf58df949ab3b68f32dce4e0). The take must equal the parent there, so the two counts must agree. Say so if they do; if they do not, stop and tell root.
+3. The same band, defined the same way, on the parents of rows 32 and 33 (/dev/shm/attach_hbap2410/AT4-3_m1_t1.webp, SHA-256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9; /dev/shm/attach_hbap2410/AT4-3_m2_t1.webp, SHA-256 6d1fd8ed07f52dcf27b1ae71b8d2cf73e4a1bf2b87266caaebaa142f6f5c0180), as two more samples of the same toad's edge on the same floor.
+4. As the yardstick of a new patch: the must-fail plant with which you proved the reader, laid once inside that band on the parent of row 34. Say whether the reader marks it, and with how many px.
+
+Then say, in one line each, what the numbers show: how many places of untouched parent shading the reader marks for each 1,000 px of band, against the one place it marks on laid px; and whether, by those numbers, a mark at the run floor on this edge can be told from the parent's own shading. Bin nothing new by it unless the test is proved for that question: otherwise the line stays not judged, with the numbers beside it. Keep MEASURED, STATED and UNKNOWN apart.
+
+New files, in a new folder r6/marks/out/pab83/: PAB83-ROW34-DARK.md, PAB83-ROW34-DARK.tsv, your script and a SHA256SUMS. Hand in by one mail at priority high, with sizes and SHA-256, by 1:15 PM MT, Wed Dec 2.
+Nothing is written outside r6/marks/out/pab83/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 12:41:58 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 3339 characters]

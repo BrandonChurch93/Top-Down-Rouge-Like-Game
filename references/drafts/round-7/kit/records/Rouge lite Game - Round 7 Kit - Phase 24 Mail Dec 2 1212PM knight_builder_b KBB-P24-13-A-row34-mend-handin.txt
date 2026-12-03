@@ -1,0 +1,18 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:12 PM MST" (the reminder that came with it); saved by root, clock read 12:13:40 PM MT, Wed Dec 2 2026]
+KBB-P24-13-A delivered 12:13 PM MT (due 12:40). Figures are MEASURED unless marked.
+- Reading: at 1600% plus a helper rule (not proved), 6 rest-mask px lie on the toad's outline. They are (362,467), (362,468), (358,474), (354,476), (355,476) and (355,477). All 6 are put back bit for bit from the first-pass take. No px is body or skin.
+- Far mask: 0 such px. Its nearest px is 7 px from body_matte_r1, and the parent shows floor there. So no r2 take 2 was made.
+- Against the second hand, box by box:
+- [361,467,364,471): he finds 5, I find 2; the rest read as glow-tinted floor, L* 19-27.
+- [354,476,357,478): he finds 4, I find 3; (356,477) reads as floor.
+- [358,473,360,475): he finds 2, I find 1; (359,473) reads as floor.
+- In all he finds 11 and I find 6. Which px we differ on is UNKNOWN, since he gives counts only.
+- New third file: bare_r3_t2.webp, 2,056,564 B, sha cb142672…e4e0. Keys: from_call_key_r3_t2 181 px; left_key_r3_t2 6 px. The three keys share no px and cover both masks.
+- Counts against the first pass (counters and detectors proved): 0 changed outside the new masks, 0 on body_matte_r1, 0 on unresolved_r1. Far mask: 8,021 changed, 0 equal. Rest mask: 181 changed, 6 equal.
+- Counts against r3 take 1: 6 changed, all in the rest mask; 0 elsewhere.
+- Detectors: far, rest and ring are all 0/0.
+- Join, measured and not mended: call px near the join have mean L* 23.35 (75 px). m7 px near the join have 38.58 (77 px). The no-mask floor beside them has 28.13 (call side) and 28.28 (m7 side), without the outline. In his box: call 25.42, m7 38.30, no-mask 34.85. The call px are about 5 L* darker than the floor beside them, and the m7 px about 10 lighter. Most of the step at the join is on the m7 side.
+- Take 1 of each file is kept.
+- Free disk at start: / 342,073,344 B; /dev/shm 3,847,004,160 B. At end: / 342,065,152 B; /dev/shm 3,841,687,552 B.
+No git, no generator call, no mask change. The only paint is the ordered put-back. Nothing to Brandon, another helper or any seat. I am waiting.
+[attachments (6), as they reached root under /home/user/.perplexity/attachments/dbc2a9f69c3b467b9002c69c492431c7/: AT4-3_m3_t1_bare_r3_t2.webp; AT4-3_m3_t1_from_call_key_r3_t2.png; AT4-3_m3_t1_left_key_r3_t2.png; AT4-3_m3_t1_edge_400_r3_t2.png; KBB-P24-13-A-mend AT4-3_m3_t1.txt; KBB-P24-13-A-mend-scripts.zip]

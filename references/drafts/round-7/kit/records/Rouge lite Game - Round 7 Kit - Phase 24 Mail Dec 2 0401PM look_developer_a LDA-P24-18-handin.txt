@@ -1,0 +1,33 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:01 PM MST" (the reminder that came with it); saved by root, clock read 4:03:01 PM MT, Wed Dec 2 2026]
+LDA-P24-18 hand-in, AT97-1_m1_c_t1_bare_r1_t1. Written 16:01:10 MT. This checks a recorded stand-in; it is not an approval.
+
+Freeze and lock, all before any painter record:
+- FREEZE_controls.md 15:54:57 3c89d431…4f9d
+- c18_measure_frozen.py 15:54:57 711da7be…3bec
+- measure.json 15:55:02 1a658b29…4d9c
+- addendum_guards.json 15:55:20 90f5e293…b703 (moves no bin)
+- stage1_abc_dlock.md 15:56:05 f49d7c26…7b23
+Painter records opened at 15:59:52 after sha checks; all 3 matched.
+
+Bins, unchanged since the lock (all MEASURED):
+- P0 proved.
+- a1, a3, a4, a5, a6, a7, a8: passed, each at 0. The key is exactly K (6525 [404,334,671,418)). The registered donor reproduces exactly at all 10658 laid px.
+- a5b and a2: not judged.
+- b1 (laid-only residual 0): passed.
+- b2: not judged. Recorded stop: my pigment detector failed its must-fail plants (0.12 and 0.00 against 0.95). Nothing was retuned and no retake is proposed.
+- c (L–held join ratio 5.01; code 1–2 ratio 1.19): not judged.
+- d1 (newly attributable carryover 0 in band 6244 [492,339,662,412)): passed.
+- d2: not judged. Locator lights (take 348, parent 1124, newly lit 56 [503,347,655,404)): reported, not judged.
+
+Counts (all MEASURED):
+- L = E = 10658: m7_t1 10545 (10543 changed, 2 equal at (506,334) and (626,336)), m8_t2 113 [507,378,574,418), m9_t1 0. m8_t1 has no code.
+- Fixed contact = actual contact = 2429 px, 39 pieces [494,340,661,411).
+
+Side by side: the painter's figures equal mine on C, E, K, the split, changed/equal, key, retained O (6245 = 5043 in C + 1202 out), contact (2429; 4863 pairs) and the outside-C total (663717).
+- The one difference is class split, with no conflicting figure. The painter splits the native unsupported (4886) and unresolved (3687) into their in-C parts (3417 and 3108, all in K) plus legacy U 1469 and Q 579 held outside C. MEASURED by me.
+- The painter's note that the tied and no-pair holds (1385 and 271, all in K) "appear bare" is the painter's STATED visual note. I do not judge it, and I upgrade no region on it.
+- I did not rerun the painter's registration and support-gate controls; they stay the painter's claim.
+- No frozen bin moves.
+
+df at 16:01 (size, used, available, in B): / 26412470272 24852484096 1275326464 (under the line). /dev/shm 4171915264 587423744 3584491520. stamp.py has never been run.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/c25ce6aa137a49f3b80fec598368e332/: LDA-P24-18 AT97-1_m1_c_t1 hand-in.md; LDA-P24-18_stage1_abc_dlock.md; LDA-P24-18_FREEZE_controls.md; LDA-P24-18_measure.json; LDA-P24-18_addendum_guards.json; LDA-P24-18_stage2_compare.json; LDA-P24-18_scripts.zip; LDA-P24-18_bindings.txt; SHA256SUMS]

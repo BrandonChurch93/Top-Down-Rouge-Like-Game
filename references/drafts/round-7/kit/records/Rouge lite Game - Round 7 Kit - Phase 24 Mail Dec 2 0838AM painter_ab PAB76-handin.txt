@@ -1,0 +1,67 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:38 AM MST" (the reminder that came with it); saved by root, clock read 8:39:25 AM MT, Wed Dec 2 2026]
+PAB76 hand-in, 8:38 AM MT. Read only; nothing mended or judged. Numbers MEASURED unless marked.
+
+Step 01: all 258 files match the table in bytes and SHA-256; 0 do not, and no file in the folder is missing from the table.
+
+The rule ran as you gave it, with no change: 8+ runs of ink, a mean run of 8 px or less, and the next line inward holding at least 2x the ink.
+
+Controls, written in PAB76-CONTROLS-PLACED.md at 8:35:48 AM MT, before the run. All four held.
+- C1, gold frame top d0: listed (265 px, 85 runs, next line 1,173).
+- C2, gold frame top d1: not listed (1,173 px, 3 runs).
+- C3, clean copy (gold frame with row 0 cleared): not listed (0 px).
+- C4, planted copy (C3 with 12 runs of 3 px on row 0): listed (36 px, 12 runs).
+
+Counts:
+- Pictures: 258. Four have no alpha channel and were not measured: fill.goldleaf.field.webp, floor.iron.floor.2274x1422.png, floor.iron.floor.webp and floor.parchment.floor.webp.
+- Lines measured: 4,064. Listed: 22 lines in 21 pictures.
+
+Listed pictures (side, depth):
+- badge.iron.webp top d0
+- bar.groove.track.track.webp top d0
+- bar.health.track.track.webp top d0
+- bar.xp.track.track.webp top d0
+- button.small.gold.normal.webp bottom d0
+- button.small.iron.normal.webp top d0
+- cap.bumper.cap.webp top d0 and right d0
+- card.frame.cosmetic.frame_2.webp left d0
+- card.frame.cosmetic.frame_4.webp top d0
+- chip.selected.webp top d0
+- field.text.field.webp top d0
+- key.wide.cap.webp top d0
+- redraw/banner.red.banner.png top d3
+- redraw/bar.boss.track.track.png bottom d0
+- redraw/button.disabled.plate.png top d0
+- redraw/card.frame.cosmetic.frame_5_t2.png top d2
+- redraw/card.frame.gold.frame.png top d0
+- redraw/panel.parchment.ornament.corner.png left d3
+- redraw/plinth.turning_t2.webp top d0
+- ribbon.caption.ribbon.webp top d0
+- stepper.plate.plate.webp top d0
+
+Composer's way (his words): only redraw/card.frame.gold.frame.png has one, a nine slice of 39, 38, 39, 37 with a 9 pt edge. I matched it by name; which file he draws is UNKNOWN. Every other listed piece: not stated.
+
+My words after the run (STATED):
+- 15 of the 21 listed pictures are top-level .webp files, so their cause may not be Mend 2 (UNKNOWN).
+- Three listed lines (banner.red d3, frame_5_t2 d2, ornament.corner d3) are inner lines with clear lines outside them.
+
+Delete no run: run 1 (8:36:48 AM MT) made the same list, and its tsv has the same SHA-256 as run 2's. Its sheet was 7,210 px tall, so I kept it as it was, with its rule file, in run1_SHEET-OVER-6000-PX-TALL/. Only the sheet layout changed for run 2 (8:37:37 AM MT). The 2000x6000 sheet leaves out 6 of 110 strip segments, all with 0 ink on the listed line, and says so on the sheet. The last 5 lines of PAB76-RESULT.md (my words) I added by hand after the run.
+
+Files in r6/kit/out/pab76/ (bytes, SHA-256):
+- scan76.py 14415 aaf5001a965d4c33d3a2170dd62702de4cf1306b4a01324c170da1d04e711fec
+- scan76-run-record.txt 1282 056d4bfc320ffaf4edf107ca4012c1a27783209b7473ea5e366618006efde67b
+- PAB76-EDGE-INK.tsv 359446 c7656a040934b72c9c461a03f1096deb1e43730ef8b309289d2abc044a075ed2
+- PAB76-RESULT.md 4923 03bc42e66de3d3d9e5cf57e9fd0173760699f4f6b8eabfc4728bfe885d747266
+- PAB76-CONTROLS-PLACED.md 1148 6e574aaf24cee3ff7df3eca504c3d5bd0b0b7f48455ed98e0022dd3a745f097c
+- Rouge lite Game - Round 7 Kit Edge Ink Survey After Mend 2 Listed Lines At 8 Times Dec 2 - 2000x6000.png 591052 b2c576629906b34bb680ad807317ee49dcdf00082d0be2ba6b1bb330f7ee211a
+- controls/CTRL-A-clean-copy.png 97736 7225434d2e030efc5c0d03db3304c1bf705b8a39d26886c09a8452cc8f2a189a
+- controls/CTRL-B-planted-copy.png 97891 90cda67d26bd65ba6b1a3e179eed41af26b54ff1f16fa8c2058395f46bc767b7
+
+Run 1 files in run1_SHEET-OVER-6000-PX-TALL/:
+- scan76-run1.py 14100 2f956af6e8e5e761430543e4a3b6fb178feaf2e617ff0e5b3db31b5662f66a04
+- scan76-run-record.txt 1274 52de8baa5a8db2d6ac8ab8062ca4cea9325e9d67c64b782d8c0a91d144c694d7
+- PAB76-EDGE-INK.tsv 359446 c7656a04…5ed2 (same as run 2)
+- PAB76-RESULT.md 4062 7b94d71cf69db80c2632dde81ba285f7f20aa3adf56dd5742a800c27ce8494ac
+- the 2000x7210 sheet 735376 ccc7852337df0c2c970c58adb4f6e377790adb66124c50bdac297a86439e036f
+
+The folder totals 2,282,151 B, under 5,000,000. Nothing was written to /dev/shm or the source folder, and game/ was not opened. Free disk: 1,491,451,904 B.
+[no attachments]

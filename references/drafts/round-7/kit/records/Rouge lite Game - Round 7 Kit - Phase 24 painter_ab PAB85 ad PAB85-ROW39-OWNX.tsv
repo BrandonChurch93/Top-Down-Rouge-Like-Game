@@ -1,0 +1,8 @@
+part	item	value	label
+witnessed	laid px equal to neither witness (27774): max |take - m3_t2| over channels: p50 / p90 / p99 / max; share <= 2 / <= 5	58.0 / 151.0 / 211.0 / 247; 0.004 / 0.026	MEASURED
+witnessed	mean take - m3_t2 on them, R,G,B	[23.41, 38.96, 47.85]	MEASURED
+witnessed	laid px equal to neither witness (27774): max |take - m3_t1| over channels: p50 / p90 / p99 / max; share <= 2 / <= 5	5.0 / 16.0 / 38.0 / 103; 0.213 / 0.553	MEASURED
+witnessed	mean take - m3_t1 on them, R,G,B	[0.01, 0.01, 0.01]	MEASURED
+witnessed	max |take - mean of the two witnesses| on them: p50 / p90 / max	[29.5, 76.5, 133.0]	MEASURED
+witnessed	those px by column span / row span	[861, 1438, 474, 582]	MEASURED
+clock	end	Wed Dec  2 14:07:41 MST 2026	MEASURED

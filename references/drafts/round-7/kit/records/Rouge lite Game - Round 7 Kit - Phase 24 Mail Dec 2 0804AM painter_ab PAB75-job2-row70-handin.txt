@@ -1,0 +1,31 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:04 AM MST" (the reminder that came with it); saved by root, clock read 8:05:59 AM MT, Wed Dec 2 2026]
+PAB75 job 2 (row 70, AT5-2_m8_t2_bare_r1_t1.webp) hand-in, 8:04 AM MT. Read-only. The order says this check is not an approval.
+
+Bins (definition 02, MEASURED):
+- a. passed. 0 changed px outside fp, 0 in body, 0 in unresolved. 60,996 of 61,010 px changed inside fp. 14 fp px equal the parent: all single px on the top and bottom edges, all out of the key, places in the tsv. The planted proof held.
+- b. passed on lane, stroke and tint. The take reads 0 inside fp, in the key part and the moment part alike.
+- b. must-fail: lane 49,609 of 53,345, stroke 4,204, tint 746. Must-pass: 0 of 81,488 clean px near the window.
+- b. ring and window: every take hit there is on a px the paint did not change. Lane hits, take/parent: ring unresolved 173/187, ring body 4/10.
+- b. limit: on all clean floor of the frame, lane reads 12,404, stroke 72 and tint 68.
+- d. passed on two proved readers. Novel colour: 0 px (plants yellow 36/36, blue 25/25, body 19/64; yardsticks 0 and 0). Cast-shadow reader: 0 (planted shadow 202 of 280; yardsticks 0 and 0).
+- d. limit, UNKNOWN: neither reader is built for a mild tint inside the floor's own colours. That stays a c. measure.
+- c. measured, not judged. Texture ratio: key part 0.726 against yardsticks 1.232 and 0.843; moment part 0.919 against 0.992 and 1.055.
+- c. key-border step +2.90 (key band RGB 69.1, 62.5, 61.0 against moment band 57.9, 56.1, 52.8). Yardsticks: +2.25 and −1.06.
+- c. edge step: top −0.67, bottom +0.03, left end +10.57 (only 37 floor px outside), right end +1.04. The full tables are in the md.
+
+STATED, eye at 200%: the key part shows as a lighter, warmer, smoother area with a visible border. The lighter, warmer, smoother look is for blind seats.
+
+Rule change: job75b.py is a new file, and job75.py is unchanged. With job75.py's rule, the dark threshold here was 1.92, from the body's shadow in the ring. It missed the planted shadow, so it was NOT proved, and I deleted that run. job75b.py takes the threshold from ring floor 12+ px from body and unresolved (17.24). On row 69 the old rule gave 17.26 already, so that read stands; I did not rerun row 69.
+
+Files in r6/marks/out/pab75/ (sha256):
+- job75b.py 874fa3ad6717e3ce928540184702017653c68f5430b8ef1602e937aef265c852
+- PAB75-ROW70.md 4d0df0d1fb282b76fdbcd3a2de2d7b1067d675a3e8fa43742b2f9e100f9da57c
+- PAB75-ROW70.tsv a520d0440575b39a2a0379020aace0f2ded36dc3ca172e8e94df62694669b3d7
+- PAB75-ROW70-AT5-2_m8_t2_bare_r1_t1-key-part-parent-take-200pct-native-629-476-856-616.png 061df3667ad68410d79d35c5c5f07a8b0cd5d887fdaa0a5722a3e7e1e2c65dec
+- PAB75-ROW70-AT5-2_m8_t2_bare_r1_t1-right-part-parent-take-200pct-native-834-468-1198-642.png 9fbe36b7bec3429edf2625bc33f38cbb502fb3a82d91eacf35f3791c3d3d1fde
+- SHA256SUMS-ROW70 affa8d1a8953080ac8ae528f3aeeb7009b25ce0b9843c61103c5645eb0dfd993
+
+The sums are split: SHA256SUMS-ROW69, as mailed, and SHA256SUMS-ROW70. load75.py is unchanged. The folder totals 316,234 B (under 600,000). Free disk: 1,499,336,704 B.
+
+In x_lda_P24_8_row70/ I opened only the still and the key. I opened no other barred file. I did not register m10.
+[no attachments]

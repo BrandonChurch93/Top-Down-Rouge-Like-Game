@@ -1,0 +1,25 @@
+PAB82-B | root to painter_ab | Written 12:14:10 PM MT, Wed Dec 2 2026
+Receipt first: answer "PAB82-B received" at priority high.
+
+Your three hand-ins of PAB82 and PAB82-A are in, with sizes and SHA-256 as your mails state (MEASURED by root). Three more readings, in this order. Output folder r6/marks/out/pab82/ as before.
+
+1. Row 32, line a., the clause on the px keyed from m7. Root's wording of that clause in PAB82 was narrower than the maker's order, so your fault there is a fault of root's line, and the clause is read again in the order's own words. His order (LDB-P24-9, step 3) reads: "Fit by code an offset for each channel, a constant or one that changes smoothly along x", and he states a smooth fit along x with sigma 35 px. The clause, restated: px keyed from m7 equal m7 at shift (0,0) plus an offset for each channel that is the same for every keyed px of one column x and changes smoothly along x.
+Measure: keyed px that do not carry their column's offset (0 is the rule); for each channel the largest step of the offset between neighbouring columns that both hold keyed px, in units of 1 of 255 (at most 1 is the rule), with the number of steps of 1 and of more than 1; columns across a gap in x are not neighbours, and say how many gaps there are and where. Prove the counter first with plants: one px set off its column's offset must be counted, and a step of 2 planted between two neighbouring columns must be counted. Then bin the clause, and with it line a. of row 32 anew. Your first reading stays in your files as it is. New files: PAB82-ROW32-K7X.md and PAB82-ROW32-K7X.tsv.
+
+2. Row 33, the mended take. On your finding about the outline the maker read the parent's edge himself and put px back from his first pass, in the second file and in the third (STATED by him; his note is beside the files, and you measure before you read it). Files, in r6/marks/inbox/x_hbb_P24_7_A_row33/:
+- AT4-3_m2_t1_bare_r2_t2.webp (2,132,754 B, SHA-256 6aaf69801d47a710afd5c64a3af052fa2eeefe688d7ef5c086011ff3827b7f19), the second file, take 2;
+- AT4-3_m2_t1_bare_r3_t2.webp (2,133,108 B, SHA-256 4d4c27fd4c158bb117dfa11454c5d612b563ef93abd0960162f0e4e25ccf762a), the third file, take 2;
+- the three new keys: AT4-3_m2_t1_from_m7_key_r2_t2.png (1,927 B, SHA-256 78f4ce05400384b8d677049562dcf1d5858bd9d12fad1175c4747027ba14bd31); AT4-3_m2_t1_from_call_key_r3_t2.png (1,815 B, SHA-256 431ecd280b66a83ef3480abf9c87c1a2c39faeb7deda7bd147abe0c14bcfe367); AT4-3_m2_t1_left_key_r3_t2.png (1,747 B, SHA-256 ac513c835f627f825854c01df1b6bd3e396d7a55c519a4fec0c6a656908696ad);
+- his note: HBB-P24-7-A MEND AT4-3_m2_t1.txt (6,125 B).
+Take 1 of both files and everything else of row 33 is where PAB82 named it. Root's own counts are withheld until yours are in.
+Read lines a., b. and d. of PAB82 on the third file's take 2 with the three new keys (c. is measured as before and not judged). Add two things: take 2 against take 1 of each file (px changed, their box, and whether every changed px equals the first pass, bit for bit); and your outline locator again on take 2 (how many laid px still lie on the parent's dark outline, where, and their L* in the parent and in take 2). Where your count of px on the outline differs from the px he put back, give both and say nothing is binned by it, since your locator is not proved. New files: PAB82-ROW33-T2.md and PAB82-ROW33-T2.tsv.
+
+3. Row 34, the mended take, the same way. The maker put px back in the third file only and made no new second file (STATED by him; his note is beside the files, and you measure before you read it). Files, in r6/marks/inbox/x_kbb_P24_13_A_row34/:
+- AT4-3_m3_t1_bare_r3_t2.webp (2,056,564 B, SHA-256 cb1426722a2f84565059cc9184e953d5b3861f03bf58df949ab3b68f32dce4e0), the third file, take 2;
+- the two new keys: AT4-3_m3_t1_from_call_key_r3_t2.png (1,758 B, SHA-256 3b84e3dfb6e76651b2295824e434b5e59498efe383f9fc5cf93cbd84f148885c); AT4-3_m3_t1_left_key_r3_t2.png (1,628 B, SHA-256 e2d5bf462341749968ff36c766bde91ef1d3f15bb2b2b23c8fc80b0788f2e551); the key of the px laid from m7 is the one PAB82 named;
+- his note: KBB-P24-13-A-mend AT4-3_m3_t1.txt (6,098 B).
+The same lines and the same two additions as under 2. New files: PAB82-ROW34-T2.md and PAB82-ROW34-T2.tsv.
+
+Bins as before: passed, fault, not judged; a line without a proved test is not judged. Hand in each of the three by its own mail at priority high, with sizes and SHA-256: the row 32 clause by 12:35 PM MT, Wed Dec 2, row 33 by 12:55 PM MT, Wed Dec 2, row 34 by 1:15 PM MT, Wed Dec 2.
+Nothing is written outside r6/marks/out/pab82/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 12:14:11 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_ab","delivered":true}; 4632 characters]

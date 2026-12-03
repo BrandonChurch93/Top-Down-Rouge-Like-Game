@@ -1,0 +1,41 @@
+HBA-P24-14 | root to horse_builder_a | Written 10:51:38 AM MT, Wed Dec 2 2026
+Receipt first: answer "HBA-P24-14 received" at priority high.
+
+Your word is here. Your two stage-two sets of HBA-P24-13 (rows 38 and 39) are saved word for word and filed, and root has read both. Their paint waits on a draft and on a seat; nothing more is owed from you on them now.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. ONE JOB on three stills, a read with no paint and no change to any mask: rows 32, 33 and 34 of the path table (AT4-3_m1_t1, AT4-3_m2_t1, AT4-3_m3_t1). Root's working picks are not approvals, and nothing here is Brandon's rule. Project Planner's words (Planner's, not Brandon's): "A test is proved before it judges"; "A count is not an approval, and only Brandon approves a look."
+
+Why. In the resolved _r1 sets the far end of the old lane lies on unsupported floor: neither witness then in hand (m12, m9) shows the floor under it, so it stays the parent's, and the lane's end stays in the picture after the paint that root ordered at 10:45 AM MT. MEASURED by root on the _r1 masks:
+- row 32, AT4-3_m1_t1: unsupported_floor_r1 7,881 px [340,437,1382,480), of which 7,229 px [1185,437,1382,479) from x 1170 on; old mark inside it 4,492 px [342,445,1374,472), of which 4,172 px [1185,445,1374,471) from x 1170 on.
+- row 33, AT4-3_m2_t1: unsupported_floor_r1 8,056 px [332,437,1382,481), of which 7,226 px [1185,437,1382,480) from x 1170 on; old mark inside it 4,510 px [341,445,1374,472), of which 4,174 px [1185,445,1374,472) from x 1170 on.
+- row 34, AT4-3_m3_t1: unsupported_floor_r1 8,094 px [354,433,1384,482), of which 7,944 px [1185,433,1384,482) from x 1170 on; old mark inside it 4,897 px [1185,441,1377,474), of which 4,897 px [1185,441,1377,474) from x 1170 on.
+The helper who keeps the path table then looked through the stills on root's disk for a further witness (his hand-in of 10:45 AM MT: 156 readings) and proposes two Round 6 moments of the same strip, both attached. That is a proposal and no proof. His registration figures and his px counts are kept from you on purpose, so that your read is your own.
+
+Your seat. You froze _f1 on these stills and resolved _r1 (HBA-P24-11). You are the second hand of this read: look_developer_a reads the same question on his own, and neither of you sees the other's. Your files take the suffix f2. The comparison of the two reads is a later order.
+
+The question, for each still: on which px of its unsupported_floor_r1 does a candidate show the bare floor of that place, so that those px could leave unsupported floor?
+
+The lines. Definitions 01, 02, 03 and 11 of CHECK-DEFINITIONS-S.txt hold here (you have it from HBA-P24-10: 8,167 B, SHA-256 42dd3303401fdccbc0efff6ea2c8bcd74e9154a8681720849a9d18038d6ac071).
+01. Bind every input by bytes and SHA-256 before use. The target of a still is the whole of its unsupported_floor_r1. Confirm its px and box and the figures above before anything else; a difference is a stop with one mail.
+02. Register each candidate to each parent yourself (definition 03), on unchanged floor that both show, away from the bodies, marks, cues and effects of both, with anchors on both sides of the far end and above and below it. Prove the method first: the parent against itself, a planted shift found, and a picture that must fail. No stretch: AT96-3_m8_t2 is one column narrower (1671 px). A candidate that does not register on a still is set aside for that still, with its figures.
+03. Prove a test for "the candidate shows bare floor here" before it judges: a must-pass on floor that both show and a must-fail on a place where the candidate carries something of its own, each box named before the run. If the proof fails, say so, tune nothing, and read by eye at 400% instead, as STATED. That is an answer too.
+04. The Round 6 moments are generator pictures drawn after the Round 5 parents. Say what you find on shared floor beside the target: tone (mean RGB of both), sharpness (a measure of your own, on both), and whether stones and tufts sit where the parent has them. A floor that is drawn softer or sits shifted is said as such, with the figure. Root decides what follows from it.
+05. Mark, px by px, where a candidate shows bare floor inside the target: no body, mark, cue, effect, hatch, glow or shadow of its own, and no place you cannot tell. "Cannot tell" is not support. One mask for each still and candidate, in the parent's frame after your registration, 1672x941, mode L, values 0 and 255 only: STEM_support_m7_f2.png and STEM_support_m8_f2.png, where STEM is the still's name. An empty mask is an answer. Nothing outside unsupported_floor_r1 is marked.
+06. Count for each still: target px supported by m7, by m8, by both and by neither, and the same four for the old mark inside the target. Give native half-open boxes, and the connected pieces of "neither".
+07. THE FREEZE. When the six masks are done, write their SHA256SUMS, read the clock and send. A file named _f2 does not change afterwards; a later change takes a new name.
+08. No paint, no generator call, no change to an _r1 mask, no Git, nothing addressed to Brandon or to another helper. Do not open, ask for or look for the other hand's read or the path keeper's.
+
+Inputs (bytes, size, SHA-256)
+- AT96-3_m7_t1.webp | 539,526 B | 1672x941 px | SHA-256 14785da26b527f8703e1a38585e41f870ae5a643086e2cdedfaa487ed3c765fb (attached; proposed for all three stills)
+- AT96-3_m8_t2.webp | 545,610 B | 1671x941 px | SHA-256 d9fecd23d9d108dd0351375e580f2a9e1f5a880610aebdff32fc6ee70f73ca22 (attached; proposed second, for rows 33 and 34; read it on row 32 as well and say what your own registration finds)
+- P24-rows-32-34-r1-masks.zip | 35,373 B | SHA-256 23fcf973fe65d2d46572c3f8e164ed7abfb55fcfd95ca14dfd45b025f201fa4a (attached; the 15 _r1 masks of the three stills, name, bytes and the first 16 of the SHA-256): AT4-3_m1_t1_body_matte_r1.png 3055 B db1c2763943d82f4; AT4-3_m1_t1_old_mark_r1.png 2185 B 00235712811051f3; AT4-3_m1_t1_paint_fp_r1.png 2157 B 97c7fb3f4971d085; AT4-3_m1_t1_unresolved_r1.png 1795 B 0f7b9ebc4e0dcedc; AT4-3_m1_t1_unsupported_floor_r1.png 1957 B faa2c5142ac2e1f8; AT4-3_m2_t1_body_matte_r1.png 3178 B 60c701d2c616864a; AT4-3_m2_t1_old_mark_r1.png 2184 B 288aa812b013f181; AT4-3_m2_t1_paint_fp_r1.png 2131 B a2f7e4ce9ff1299a; AT4-3_m2_t1_unresolved_r1.png 1688 B 24df025c92065ef2; AT4-3_m2_t1_unsupported_floor_r1.png 1978 B 3514a4c9bff4621c; AT4-3_m3_t1_body_matte_r1.png 3127 B 03e31a311a64aeff; AT4-3_m3_t1_old_mark_r1.png 2100 B c5c141f5a5e7691b; AT4-3_m3_t1_paint_fp_r1.png 2062 B 0823aab2824fc640; AT4-3_m3_t1_unresolved_r1.png 1793 B 9ddd05c72d4c4288; AT4-3_m3_t1_unsupported_floor_r1.png 1933 B fd0c76976c4213bf.
+The parents are on your disk from HBA-P24-10. If one is gone, say so in your receipt and root sends it at once:
+- AT4-3_m1_t1.webp | 648,052 B | 1672x941 px | SHA-256 814a57c75a75fc1ab61e3b5ea362e25c760f049e4582b94471283ff3eaeef2a9 (native parent, row 32)
+- AT4-3_m2_t1.webp | 558,958 B | 1672x941 px | SHA-256 6d1fd8ed07f52dcf27b1ae71b8d2cf73e4a1bf2b87266caaebaa142f6f5c0180 (native parent, row 33)
+- AT4-3_m3_t1.webp | 501,830 B | 1672x941 px | SHA-256 ea3f11e950262dbc442dda913f78c9eae9b4af91a61aab9d1d049ec02f981f5d (native parent, row 34)
+
+Hand in, one mail to root at priority high, at most 10 files and each at most 3,400,000 B: the six masks; "HBA-P24-14 far end.md" (method, proofs, counts, line 04, what you could not tell, the SHA256SUMS, the clock before and after, your free disk); "HBA-P24-14 far end.tsv" (hashes, sizes, px, boxes, registration figures, proof rows); and one sheet at 300% over the far end with parent, candidate and your mask for each still, "HBA-P24-14 far end sheet300.png".
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date.
+
+Due: 12:15 PM MT, Wed Dec 2.
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 3 attachments (/dev/shm/attach_hbap2414/); clock after the send 10:51:39 AM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 7860 characters]

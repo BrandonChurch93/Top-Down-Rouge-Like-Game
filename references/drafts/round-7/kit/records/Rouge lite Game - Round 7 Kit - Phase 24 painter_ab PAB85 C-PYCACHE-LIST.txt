@@ -1,0 +1,7 @@
+/home/user/.local/lib/python3.14/site-packages/lazy_loader/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/_shared/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/_vendored/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/color/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/exposure/__pycache__
+/home/user/.local/lib/python3.14/site-packages/skimage/util/__pycache__

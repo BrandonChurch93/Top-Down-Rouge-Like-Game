@@ -1,0 +1,8 @@
+part	item	value	label
+join	laid px nearer to m3_t2 / nearer to m3_t1 / tie (max |RGB diff|)	21718 [537,474,1465,583) / 28221 [861,474,1439,583) / 227	MEASURED
+join	columns 860..879: (x, px nearer m3_t2, px nearer m3_t1)	[(860, 0, 0), (861, 0, 1), (862, 0, 1), (863, 0, 1), (864, 0, 2), (865, 0, 2), (866, 0, 1), (867, 0, 1), (868, 1, 1), (869, 0, 2), (870, 0, 3), (871, 0, 4), (872, 0, 3), (873, 0, 3), (874, 0, 4), (875, 0, 3), (876, 0, 3), (877, 0, 5), (878, 1, 4), (879, 0, 6)]	MEASURED
+c join	join bands (4 px each side): m3_t2 side 1382 [868,474,1442,583) / m3_t1 side 10523 [864,474,1439,583)	MEASURED
+c join	step L* sigma-1, m3_t1 band minus m3_t2 band / mean RGB each, take	{'step': 0.37, 'px': (10523, 1382), 'rgb': ([153.3, 167.1, 192.5], [153.5, 166.9, 191.2])}	MEASURED
+c join	yardstick 1 (dx +1 dy +142, the places job85b.py found for row 39): bands moved onto parent floor, step / RGB	{'step': -0.44, 'px': (10523, 1382), 'rgb': ([153.0, 168.0, 193.1], [153.7, 169.3, 194.9])}	MEASURED
+c join	yardstick 2 (dx +17 dy -194, the places job85b.py found for row 39): bands moved onto parent floor, step / RGB	{'step': -1.09, 'px': (10523, 1382), 'rgb': ([155.2, 169.0, 193.2], [159.0, 172.0, 195.7])}	MEASURED
+clock	end	Wed Dec  2 14:08:04 MST 2026	MEASURED

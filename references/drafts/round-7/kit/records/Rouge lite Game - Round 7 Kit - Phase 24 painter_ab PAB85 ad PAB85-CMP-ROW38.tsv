@@ -1,0 +1,6 @@
+part	item	value	label
+clock	start (after my own counts were written)	Wed Dec  2 14:09:02 MST 2026	MEASURED
+seam	laid px (fp, not key) 8-adjacent to old mark outside fp / to old mark on the key / to either	152 [384,352,1330,411) / 16 / 164	MEASURED
+seam	laid px 8-adjacent to old mark outside fp under UF / under unresolved	115 / 41	MEASURED
+seam	fp px 8-adjacent to old mark outside fp (the fixed seam, laid or not)	159	MEASURED
+clock	end	Wed Dec  2 14:09:02 MST 2026	MEASURED

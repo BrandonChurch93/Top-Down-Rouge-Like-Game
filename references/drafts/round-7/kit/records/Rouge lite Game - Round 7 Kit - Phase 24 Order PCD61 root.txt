@@ -1,0 +1,36 @@
+PCD61 | root to painter_cd | Written 3:22:39 PM MT, Wed Dec 2 2026
+Receipt first: answer "PCD61 received" at priority high.
+
+PCD60 is taken as handed in, all four jobs (your mails of 2:43, 2:44, 2:45 and 2:48 PM MT). Root found all 25 files that the four mails list equal to the mails by size and SHA-256, DRAFT-24-KBA.txt by the corrected hash that your job 4 mail gives (MEASURED by root). Root has read the drafts it used and your tables only in part. Root's rulings below are working picks: none is an approval, and nothing here is Brandon's rule.
+
+One correction to a line of your job 4 mail: "three newer sent texts LDB-P24-11/HBB-P24-9/KBA-P24-6 replace otherwise sendable drafts for 23/28/25; do not reissue." The three files you saw then were root's first lay of 2:47:29 PM MT, and that lay never went out: root's sender stopped before any send. Those three texts are kept in r6/marks/briefs/dec01_p24/ under names that end in _VOID-never-sent-its-words-tripped-the-senders-footer-check.txt. The three orders went out at 2:50:06, 2:50:09 and 2:50:12 PM MT with a changed wording ("routed by root as"); the files LDB-P24-11_sent.txt (13,206 B), HBB-P24-9_sent.txt (13,263 B) and KBA-P24-6_sent.txt (9,627 B) now in that folder are the only texts that went out. Bind your records to those. Your "do not reissue" held in effect.
+
+What is new since your PATH-12 froze (the saved mails are in r6/kit/redraw/inbox/x_mail_dec2/):
+- Row 23 (AT97-1_m1_c_t1): first pass by look_developer_b, in at 2:56 PM MT (MAIL-0256PM-look_developer_b-LDB-P24-11-handin.txt); files in r6/marks/inbox/x_ldb_P24_11_row23/ (7 files).
+- Row 28 (AT97-1_m6_c_t1): first pass by horse_builder_b, in at 2:55 PM MT (MAIL-0255PM-horse_builder_b-HBB-P24-9-handin.txt); files in r6/marks/inbox/x_hbb_P24_9_row28/ (7 files).
+- Row 26 (AT97-1_m4_c_t1): root sent your PAINT-ORDER-26 to horse_builder_a as HBA-P24-17 at 2:58:44 PM MT; first pass in at 3:03 PM MT (MAIL-0303PM-horse_builder_a-HBA-P24-17-handin.txt); files in r6/marks/inbox/x_hba_P24_17_row26/ (8 files).
+- Root's own count of the three takes (MEASURED by root with r6/tools/root_firstpass_check2.py): r6/marks/out/root_masks/ROOT-ONLY-FIRSTPASS-CHECK-x_ldb_P24_11_row23.tsv, r6/marks/out/root_masks/ROOT-ONLY-FIRSTPASS-CHECK-x_hbb_P24_9_row28.tsv and r6/marks/out/root_masks/ROOT-ONLY-FIRSTPASS-CHECK-x_hba_P24_17_row26.tsv. On each: 0 px changed outside E; 0 on K, on the body matte, on the staying cue, on the unresolved and on the unsupported masks; the key equals K; the source map equals E; two decoders agree. Changed px 10,656, 5,403 and 12,329; old-mark px that stay 6,245, 1,301 and 5,130. A count proves no line of a. to d.
+- Row 25 (AT97-1_m3_c_t1): root sent your PROOF-ORDER-25 to knight_builder_a as KBA-P24-6; in at 2:58 PM MT (MAIL-0258PM-knight_builder_a-KBA-P24-6-handin.txt): "RAC-1 passed every frozen control on its only support run" and "Within the unchanged 13,659-px C, the proved union is 7,443 px and exact hold is 6,216 px (6,070 unresolved, 146 geometry-blocked)." (STATED by him; root has not recounted). Files in r6/marks/inbox/x_kba_P24_6_row25/ (10 files).
+- Row 24 (AT97-1_m2_c_t1): root sent your PROOF-ORDER-24 to look_developer_a as LDA-P24-15 at 2:58:46 PM MT; in at 3:04 PM MT (MAIL-0304PM-look_developer_a-LDA-P24-15-handin.txt): "NOT PROVED", "PR1 admits 0 px" (STATED by him). Files in r6/marks/inbox/x_lda_P24_15_row24/ (4 files).
+- Root's picks 470 to 473 in r6/kit/ROOT-PICKS-376-ON.md; read them there. In short: row 24 gets no third proof and no paint and is a recorded stand-in; row 25 gets one first pass on the proved px by a hand with no record on that still, after your read; rows 23, 28 and 26 are recorded stand-ins, and the check of lines a. to d. goes to one second hand a still.
+
+Three jobs, in this order. Each ends with one mail to root at priority high with sizes and SHA-256. Do not wait for an answer between jobs.
+
+JOB 1: row 25 after its proof.
+1. MAP-READ-25B-AT97-1_m3_c_t1.md in the form of your reads: the files of KBA-P24-6, the hand's own test with the controls that proved it, each mask measured by you, what the proof admits and what it holds apart, and whether its proved px lie inside the footprint and the masks of HBA-P24-15.
+2. The paint-order draft for row 25 in the form of your PAINT-ORDER-26 (the header, the hand, the pack and the DUE line left for root; FIXED SEAM; HELD; lines a. to d.; the MEASURED input bindings; Evidence), on the proved px only. The pack is at most 10 attachments, each at most 3,400,000 B.
+3. The hands with no record on that still by your search, and the record found for every other hand with file and line.
+Files in a new folder r6/marks/out/pcd61/, with your script and SHA256SUMS-JOB1. One mail by 3:55 PM MT, Wed Dec 2; then straight on to job 2.
+
+JOB 2: the check of lines a. to d. on the three first passes (rows 23, 28 and 26).
+1. One check-order draft a still (CHECK-ORDER-23, CHECK-ORDER-28, CHECK-ORDER-26) that root can send as it stands, with the header, the hand, the pack and the DUE line left for root: what the take is (a witness-only first pass, a recorded stand-in); the files to bind by bytes and SHA-256; lines a. to d. as your paint-order draft worded them for that still; the rule that the checker writes his controls and his counts for lines a., b. and c. before he opens the painter's own records; the hand-in list. The pack is at most 10 attachments, each at most 3,400,000 B; say which files a hand already holds from an earlier order, by name, bytes and SHA-256.
+2. For each of the three stills: the hands with no record on it, and the record of every other hand with file and line. Root's reading so far, to be checked against your records and not taken as fixed: row 23 look_developer_a or horse_builder_a; row 28 horse_builder_a or knight_builder_a; row 26 knight_builder_a.
+3. The facts on one record, with no recommendation: your PAINT-HANDS-6 lists painter_ab as "NO UNDER STRICT NO-RECORD" on these stills, for a routing-record audit (PCD47-CHECK.md). What did that audit open and measure on each of the five AT97-1 stills: the picture itself, a mask, or only records and tables? Give file and line. Root rules on it after your facts.
+One mail by 4:20 PM MT, Wed Dec 2; then on to job 3.
+
+JOB 3: PHASE24-PATH-13.tsv, PATH-13-CHANGES.md, the path to done at PATH-13 and DISPATCH-3.tsv in the forms of PATH-12's and DISPATCH-2's, with what is above, root's picks 470 to 473 and every _sent.txt and saved mail on disk at your freeze. Say the freeze clock.
+One mail by 4:45 PM MT, Wed Dec 2.
+
+Keep MEASURED, STATED and UNKNOWN apart. A count is not an approval. Tell no seat a score, a missed control or which cards were controls. Nothing in game/ is read by a helper, not even its log; main is read through the API.
+Nothing is written outside r6/marks/out/pcd61/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 3:22:40 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 6898 characters]

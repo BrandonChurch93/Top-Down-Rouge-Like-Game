@@ -1,0 +1,5 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:58 PM MST" (the reminder that came with it); saved by root, clock read 3:00:11 PM MT, Wed Dec 2 2026]
+HBA-P24-17 received. Clock 14:58:50 MT. Free disk: / 14,000,128 B, /dev/shm 16,814,080 B.
+
+Seat check (MEASURED by search of my disk and /dev/shm): I hold no image, mask, view, paint or record of AT97-1_m4_c_t1. The stem appears only as a text row in older files: r6/spec/tiles.json (4 hits), plus copies of horse_builder_b_round6_M1.tsv and audit_m1.py in r6/m5c_in/ from earlier kit jobs. My state file and p24 folders have no entry for m4. I take that as not drawn, masked, read or painted, and I go on. I will not open those files for this job.
+[no attachments]

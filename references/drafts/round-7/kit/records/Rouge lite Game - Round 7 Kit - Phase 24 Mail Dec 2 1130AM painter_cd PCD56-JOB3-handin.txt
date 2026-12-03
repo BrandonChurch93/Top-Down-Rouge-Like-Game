@@ -1,0 +1,7 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:30 AM MST" (the reminder that came with it); saved by root, clock read 11:31:42 AM MT, Wed Dec 2 2026]
+PCD56 JOB 3 hand-in, verified at 11:30:19 MT. Files under r6/marks/out/pcd56/, bytes / SHA-256:
+PHASE24-PATH-TO-DONE-AT-PATH-8.md 32015 8436543b060fc966a360d73345427b76e85abc1cabb49d15cae59b2f8caafba1
+PHASE24-PATH-TO-DONE-AT-PATH-8.tsv 30560 242bba4df703a9fcf7e594c5170b1a324b0af9e4fc7b8c68999b5a70c37b0105
+build_to_done8.py 15122 def3a4bea78d3a019b05027018972d6cca66e934861d20fa4beeae01f05149e1
+82 ledger rows reconcile to 57 unfinished owning stills, 12 already-shown owning stills with no Phase 24 action, one empty paint route (71), and 12 linked displays. Separately tabulated: 27 TIE-1 held, 35 loaded-head hold, 37 glossary material ruling, 41/83 one explicit recorded stand-in; no substitute newly admitted. 38/39 first footprints remain actionable apart from their held remainders. Job 2 route overlay in Job 3: PEF was a scoped technical candidate, but recorded pick 419 keeps him reserved absent root release; PAB/KBA alone cannot fill distinct resolver, first and later checker roles if 406’s no-record rule stands. Need another clean technical hand or a specific root ruling on release/original-reader comparison; separate blind eligibility is still UNKNOWN. No look recommendation, authorization, issue or dispatch. Total PCD56 417783 B; / free 1502494720 B; /dev/shm free 6615040 B.
+[no attachments]

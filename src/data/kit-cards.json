@@ -1,0 +1,3301 @@
+{
+  "cards": {
+    "B1": {
+      "code": "B1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.7,
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.8
+            }
+          ],
+          "named": {
+            "duration_s": 0.7
+          },
+          "note": "if it stops short of the wall",
+          "raw": "skids to a stop, digs the club in, straightens. If it reaches the ring wall: Wall Stun instead, 1.8 s: the club hits the wall with a crack, the Ogre reels, sways with its eyes unfocused, and is open (takes the opening bonus and can be staggered). `breaker.wall_stun_s` = 1.8.",
+          "settings": [
+            "breaker.wall_stun_s"
+          ],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 8
+            },
+            {
+              "unit": "L",
+              "value": 8
+            },
+            {
+              "unit": "s",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 1
+            }
+          ],
+          "named": {
+            "time_s": 1
+          },
+          "raw": "the Ogre runs the lane club first at a fixed pace of 8 L/s, so the full 8 L lane takes 1.0 s and a shorter lane less (`breaker.charge.pace_L_per_s` = 8). This is a travel attack, not the Sprint gait. Only its leading edge hurts (the front 1 L of the lane at that moment). Heavy.",
+          "settings": [
+            "breaker.charge.pace_L_per_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.6
+            },
+            {
+              "unit": "L",
+              "value": 8
+            },
+            {
+              "unit": "s",
+              "value": 1.1
+            }
+          ],
+          "named": {
+            "in_s": 1.1,
+            "long_L": 8,
+            "time_s": 1.1
+          },
+          "raw": "Charge lane (FX6-2, FX6-3), as wide as the body, 1.6 L, and 8 L long or to the ring wall if that is nearer (`breaker.charge.length_L` = 8); the lighter fill sweeps from the Ogre's feet to the far end in 1.1 s with two chevrons running along it. `breaker.charge.tell_s` = 1.1. Sound: a deep snort, a boot rasping stone twice, the rattle of chain.",
+          "settings": [
+            "breaker.charge.length_L",
+            "breaker.charge.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.3
+            }
+          ],
+          "named": {
+            "time_s": 1.3
+          },
+          "raw": "on the first loop of a boss's first fight in a run the tell is 1.3 s (section 1). Later lands change the body and add the land's twist; the tell never shortens.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 90
+            }
+          ],
+          "named": {},
+          "raw": "ride out of the lane sideways, at right angles, as Survivor.io players do against Corpsehound, moving at 90 degrees (STATED, The Clashify); stand between the Ogre and the wall to bait the stun.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {},
+          "raw": "the rider is 3 L or more away; first in the loop. `breaker.charge.range_min_L` = 3.",
+          "settings": [
+            "breaker.charge.range_min_L"
+          ],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.1,
+          "measures": [],
+          "named": {
+            "duration_s": 1.1
+          },
+          "raw": "the club swings down off the shoulder and is levelled forward like a ram; the head drops behind it; the back boot scuffs twice, kicking up dust.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Breaker Charge",
+      "who": "Breaker"
+    },
+    "B2": {
+      "code": "B2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 1.2,
+          "measures": [],
+          "named": {
+            "duration_s": 1.2
+          },
+          "raw": "the club's head is stuck in the ground; the Ogre hauls at it with both arms, one boot braced on the haft. Open (opening bonus, can be staggered).",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.15,
+          "measures": [],
+          "named": {
+            "duration_s": 0.15
+          },
+          "raw": "the club comes down; the whole ring hurts at once. Heavy. A spray of flagstone chips and dust.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2
+            },
+            {
+              "unit": "L",
+              "value": 1.8
+            },
+            {
+              "unit": "L",
+              "value": 2.6
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "centredInFront_L": 1.8,
+            "fromItsCentre_L": 2.6,
+            "in_s": 1,
+            "radius_L": 2,
+            "time_s": 1
+          },
+          "raw": "Landing ring (FX6-7, way B, `LR217`) of radius 2 L centred 1.8 L in front of the Ogre, measured from the front edge of its body, so 2.6 L from its centre (`LR218`); the fill closes from the edge toward the centre in 1.0 s. `breaker.smash.tell_s` = 1.0. Sound: the creak of strained timber and a long indrawn grunt.",
+          "settings": [
+            "breaker.smash.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as B1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride out of the ring, then ride straight back in and hit the Ogre while the club is stuck.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3.5
+            }
+          ],
+          "named": {
+            "within_L": 3.5
+          },
+          "raw": "the rider is within 3.5 L at this point of the loop. `breaker.smash.range_L` = 3.5.",
+          "settings": [
+            "breaker.smash.range_L"
+          ],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.3
+            }
+          ],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "both hands take the haft; the club swings back over the shoulder; it rises high overhead with the body arched back and the chains swinging; it holds at the top for the last 0.3 s.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Overhead Smash",
+      "who": "Breaker"
+    },
+    "B3": {
+      "code": "B3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.8,
+          "measures": [],
+          "named": {
+            "duration_s": 0.8
+          },
+          "raw": "the Ogre stands with both feet planted, then steps forward.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 1,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 0.6
+            },
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 6
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "duration_s": 1,
+            "from_L": 1,
+            "in_s": 1,
+            "thick_L": 0.6,
+            "to_L": 6
+          },
+          "raw": "the foot drops; a band 0.6 L thick grows from 1 L to 6 L in 1.0 s. Only the band hurts, and only where it is at that moment. Hit.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "degree",
+              "value": 70
+            },
+            {
+              "unit": "degree",
+              "value": 90
+            },
+            {
+              "unit": "L",
+              "value": 1.83
+            },
+            {
+              "unit": "L",
+              "value": 2.1
+            },
+            {
+              "unit": "L",
+              "value": 2.8
+            },
+            {
+              "unit": "s",
+              "value": 0.7
+            },
+            {
+              "unit": "s",
+              "value": 1
+            },
+            {
+              "unit": "degree",
+              "value": 15
+            },
+            {
+              "unit": "L",
+              "value": 1
+            }
+          ],
+          "named": {
+            "in_s": 0.7,
+            "inside_L": 1,
+            "wide_L": 2.1,
+            "wide_deg": 70
+          },
+          "raw": "Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to the ring wall, centred on the Ogre wherever it stands, with one gap 70 degrees wide. Where the gap goes (LR29): its middle sits 90 degrees round from the line between the Ogre and the rider, on the left in odd loops and the right in even ones (`breaker.quake.gap_offset_deg` = 90). The gap counts as the way out from 1.83 L from the Ogre's centre, where it is 2.1 L wide (LR471 (6) point 1). If the way-out check finds that part of the gap off the floor or out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns toward the rider in 15 degree steps until it is in reach. The ground inside 1 L of the Ogre and beyond the ring wall's band is not struck, but there is no room against the Ogre for a rider to stand clear of the band; the gap is the way out (LR471 (6) point 1). Short ticks run outward along the band. `breaker.quake.tell_s` = 1.0; `breaker.quake.gap_deg` = 70. Sound: a low rumble that rises in pitch.",
+          "settings": [
+            "breaker.quake.gap_deg",
+            "breaker.quake.gap_offset_deg",
+            "breaker.quake.tell_s"
+          ],
+          "unclear": [
+            "from_L"
+          ]
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as B1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride round the Ogre to the gap before the band reaches him. This is the Halls of Torment lesson of staying in the gaps between skulls (Gamepressure), with the gap shown before it matters.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "last attack of the loop; any range inside the ring.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "the club goes back onto the shoulder; the right foot lifts high, knee to chest; it holds; dust lifts from the ground around it.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Quake Stomp",
+      "who": "Breaker"
+    },
+    "B4": {
+      "code": "B4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Timeline",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.8
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {},
+          "raw": "if the first run reaches the wall, the Ogre takes Wall Stun (1.8 s, open) and the second run is cancelled before its lane shows; Twin Charge ends and the loop goes on to the opening. If the second run reaches the wall, Wall Stun replaces the skid. Otherwise a 0.9 s skid after the second run. The second lane also follows the way-out rule: if it would leave no way out, it is cancelled the same way, with the 0.9 s skid.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 8
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "time_s": 1
+          },
+          "raw": "two runs at B1's pace (8 L/s, at most 1.0 s each), leading edge only. Heavy.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.1
+            },
+            {
+              "unit": "s",
+              "value": 1.1
+            }
+          ],
+          "named": {
+            "for_s": 1.1
+          },
+          "raw": "Charge lane as B1, 1.1 s (never shorter than B1). When the first run ends, a second lane appears at once from where the Ogre stopped, aimed at the rider then, and fills for 1.1 s. `breaker.twin.tell_s` = 1.1 for each. Sound: as B1, then a second, harsher snort.",
+          "settings": [
+            "breaker.twin.tell_s"
+          ],
+          "unclear": []
+        },
+        "Timeline": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.1
+            },
+            {
+              "unit": "s",
+              "value": 1.1
+            },
+            {
+              "unit": "s",
+              "value": 2.1
+            },
+            {
+              "unit": "s",
+              "value": 1.1
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "for_s": 1.1
+          },
+          "raw": "first tell 0 to 1.1 s; first run 1.1 s to at most 2.1 s; second tell from the end of the first run for 1.1 s; second run at most 1.0 s.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as B1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "step out of the first lane in the direction that keeps the Ogre's second lane short, toward the wall; this is Survivor.io's Mega Devourer, which charges in a straight line several times (STATED, Simple Game Guide).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range, after Quake Stomp.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.1,
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.1
+            }
+          ],
+          "named": {
+            "duration_s": 1.1
+          },
+          "raw": "as B1. Between the runs, 1.1 s (the second tell): it plants its feet, wheels round with the maul swinging wide, and lowers it again.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Twin Charge",
+      "who": "stronger Breaker; slotted after Quake Stomp, before the opening"
+    },
+    "Bo1": {
+      "code": "Bo1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the keg in flight, tumbling, and the blast (with the effects).",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it pats the empty slot on its frame.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.15
+            }
+          ],
+          "named": {
+            "time_s": 0.15
+          },
+          "raw": "each keg lands at the end of its fill and bursts; the whole ring hurts at once, 0.15 s. Heavy. Black smoke and splinters, no fire left behind.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.4
+            },
+            {
+              "unit": "s",
+              "value": 0.4
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "over_s": 1,
+            "radius_L": 1.4
+          },
+          "raw": "three Landing rings (FX6-6, FX6-7) of radius 1.4 L, each where the rider is at the moment of its throw; throws are 0.4 s apart. Each fill closes inward as the keg's shadow grows in the ring, over 1.0 s. `bombardier.lob.tell_s` = 1.0. Sound: a fuse hiss, a grunt per throw, the whistle of each falling keg.",
+          "settings": [
+            "bombardier.lob.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "later lands change what is thrown and the land's twist; the tell never shortens.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "keep moving; each ring lands where he was. Ride past the Bombardier so that a keg lands on it.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "measures": [],
+          "named": {},
+          "note": "0.6 s before the first throw",
+          "raw": "it reaches back over its shoulder and pulls a keg from the frame; touches the match to its fuse.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Keg Lob",
+      "who": "Bombardier"
+    },
+    "Bo2": {
+      "code": "Bo2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the rolling keg.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it straightens up and watches the keg.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [],
+          "named": {},
+          "raw": "the keg rolls along the lane at Run; it hurts what it touches (Hit) and bursts at the end of the lane (Heavy in the end ring).",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 7
+            },
+            {
+              "unit": "s",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 2
+            }
+          ],
+          "named": {
+            "in_s": 1,
+            "long_L": 7,
+            "radius_L": 2,
+            "time_s": 1,
+            "wide_L": 1
+          },
+          "raw": "Charge lane 1.0 L wide and 7 L long, aimed at the rider, filling along its length in 1.0 s, ending in a Landing ring of radius 2 L. `bombardier.roll.tell_s` = 1.0. Sound: a keg tipped on its side, the rumble of it rolling, a sputtering fuse.",
+          "settings": [
+            "bombardier.roll.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as Bo1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "step out of the lane and away from its end; herd the Boar Raiders into the end ring.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "it sets a keg on its side and lights it; it crouches and bowls it underarm.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Fuse Roll",
+      "who": "Bombardier"
+    },
+    "Bo3": {
+      "code": "Bo3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "measures": [],
+          "named": {},
+          "raw": "straight into the opening.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.15,
+          "measures": [],
+          "named": {
+            "duration_s": 0.15
+          },
+          "raw": "all four burst together. Heavy.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.5
+            },
+            {
+              "unit": "L",
+              "value": 2.5
+            },
+            {
+              "unit": "s",
+              "value": 2
+            }
+          ],
+          "named": {
+            "for_s": 2,
+            "radius_L": 1.5,
+            "time_s": 2
+          },
+          "raw": "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight ahead, behind, left and right of it (a plus shape, one ring on each side), with spinning fills (a burning fuse running round each rim) for 2.0 s. The middle is the Bombardier's own: it cowers there clear of its four blasts. There is no room beside it that a rider can count on (LR471 (6) point 3). `bombardier.ring.tell_s` = 2.0. Sound: four fuses lit, one after another, and a rising hiss.",
+          "settings": [
+            "bombardier.ring.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as Bo1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.2
+            }
+          ],
+          "named": {},
+          "raw": "ride out of the square before the fuses end. A bold rider rides in first, strikes the Bombardier while it cowers, and leaves in time: from its feet the way out along a diagonal is 2.2 L, a little over half a second, and the spinning fuses show the time left (LR471 (6) point 3).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "last of the loop; any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "measures": [],
+          "named": {},
+          "note": "0.8 s inside the tell",
+          "raw": "it drops the ground keg and the three kegs from its frame around itself, one each side (`LR106`).",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Powder Ring",
+      "who": "Bombardier"
+    },
+    "Bo4": {
+      "code": "Bo4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the great barrel with its three fuse states.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "measures": [],
+          "named": {},
+          "raw": "none for the barrel; the Bombardier goes straight into the opening wherever it has run to. If it is still inside the ring when it bursts, it takes its own blast.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.2,
+          "measures": [],
+          "named": {
+            "duration_s": 0.2
+          },
+          "raw": "the barrel bursts. Heavy. Any of its other kegs or ground kegs inside the ring go off with it.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3.5
+            },
+            {
+              "unit": "s",
+              "value": 0.8
+            }
+          ],
+          "named": {
+            "radius_L": 3.5,
+            "time_s": 0.8
+          },
+          "raw": "one Landing ring of radius 3.5 L around the spot where the barrel is set; three fuse marks on its rim burn down one after another, 0.8 s each, so the rider can count (`bombardier.barrel.tell_s` = 2.4). Sound: three separate fuse hisses and a deep slosh of powder.",
+          "settings": [
+            "bombardier.barrel.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as Bo1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "leave the ring, and if possible keep the Bombardier inside it.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.8,
+          "measures": [],
+          "named": {
+            "duration_s": 0.8
+          },
+          "raw": "it unshoulders the great barrel with both arms, sets it down and slaps the lid; then it runs away at Run.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Great Barrel",
+      "who": "stronger Bombardier; slotted after Powder Ring, before the opening"
+    },
+    "G1": {
+      "code": "G1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it lowers the shield and lumbers on.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.5,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            }
+          ],
+          "named": {
+            "duration_s": 0.5,
+            "to_L": 2.5
+          },
+          "raw": "the band grows to 2.5 L. Hit; the knight is not moved (LR69). Six regulars enter at the marks.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "filling_s": 0.9,
+            "from_L": 0,
+            "time_s": 0.9,
+            "to_L": 2.5
+          },
+          "raw": "Shockwave ring (FX6-9, way B, LR217) from the giant, 0 to 2.5 L, its band shown, filling 0.9 s; entry marks (dashed grey) at six points of the ring wall. Sound: a bellowed war cry answered by distant squeals.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "each land's Giant Swarmer dresses the cry in its own body (a Briar Thrall's rattling groan, a Marble Acolyte's struck bell).",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            }
+          ],
+          "named": {},
+          "raw": "be outside 2.5 L; reap the six with area weapons.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range; once per loop. Helpers: calls up to 6 of its own regular kind (cap 6). These give the crowd weapons a crowd.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "it bangs its cleaver against its shield twice, then throws back its head.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Warcry Rally",
+      "who": "Giant Swarmer; Keep: Giant Boar Raider"
+    },
+    "G2": {
+      "code": "G2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Timeline",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "it skids, flanks heaving, tongue out. Open.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.25
+            },
+            {
+              "unit": "s",
+              "value": 0.3
+            },
+            {
+              "unit": "L",
+              "value": 7.5
+            }
+          ],
+          "named": {
+            "in_s": 0.3,
+            "time_s": 0.3
+          },
+          "raw": "three lunges along the lanes, each 2.25 L in 0.30 s (pace 7.5 L/s, a travel attack, not a gait; `giant.pounce.travel_s` = 0.30). Hit each.",
+          "settings": [
+            "giant.pounce.travel_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.3
+            },
+            {
+              "unit": "L",
+              "value": 2.25
+            },
+            {
+              "unit": "s",
+              "value": 0.45
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "for_s": 0.9,
+            "long_L": 2.25,
+            "wide_L": 1.3
+          },
+          "raw": "three Charge lanes (FX6-2, way A), each 1.3 L wide and 2.25 L long, shown one after another 0.45 s apart; the first aims at the rider, each next one from the end of the last toward the rider at the moment it appears. Each runs its chevrons for 0.9 s, reaching the lane's far end at release. Sound: a snarl, then three panting breaths.",
+          "settings": [],
+          "unclear": []
+        },
+        "Timeline": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "s",
+              "value": 0.45
+            },
+            {
+              "unit": "s",
+              "value": 1.35
+            },
+            {
+              "unit": "s",
+              "value": 1.65
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "s",
+              "value": 1.8
+            },
+            {
+              "unit": "s",
+              "value": 2.1
+            },
+            {
+              "unit": "s",
+              "value": 0.15
+            }
+          ],
+          "named": {
+            "for_s": 0.15
+          },
+          "raw": "lane 1 shows at 0 and runs to 0.9 s, lunge 1 runs 0.9 to 1.2 s; lane 2 shows at 0.45 s from lane 1's end, runs to 1.35 s, lunge 2 runs 1.35 to 1.65 s; lane 3 shows at 0.9 s, runs to 1.8 s, lunge 3 runs 1.8 to 2.1 s. Between lunges it lands and crouches for 0.15 s (the land frame, held). If a later lane fails the way-out check when it would show, that lane and the ones after it are cancelled and recovery starts after the last lunge.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "each land's flanker dresses the lunge in its own body.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "turn hard after each lunge; a straight line away loses to three lunges.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 6
+            }
+          ],
+          "named": {
+            "from_L": 2,
+            "to_L": 6
+          },
+          "raw": "the rider is 2 to 6 L away.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "it drops low, hind legs bunched, chain collar swinging.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Pounce Chain",
+      "who": "Giant Pack Flanker; Keep: Giant Gargoyle Hound"
+    },
+    "G3": {
+      "code": "G3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 1.2,
+          "measures": [],
+          "named": {
+            "duration_s": 1.2
+          },
+          "raw": "the ram is stuck upright in the ground; it heaves it out. Open.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 4.8
+            },
+            {
+              "unit": "s",
+              "value": 0.7
+            },
+            {
+              "unit": "L",
+              "value": 6.9
+            },
+            {
+              "unit": "s",
+              "value": 0.15
+            }
+          ],
+          "named": {
+            "in_s": 0.7
+          },
+          "raw": "it runs the 4.8 L lane in 0.7 s (pace about 6.9 L/s, a travel attack, the inherited Giant Ram's length and time), leading edge Heavy, and drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.9
+            },
+            {
+              "unit": "L",
+              "value": 4.8
+            },
+            {
+              "unit": "L",
+              "value": 2
+            },
+            {
+              "unit": "s",
+              "value": 1.1
+            }
+          ],
+          "named": {
+            "long_L": 4.8,
+            "over_s": 1.1,
+            "radius_L": 2,
+            "time_s": 1.1,
+            "wide_L": 1.9
+          },
+          "raw": "Charge lane 1.9 L wide and 4.8 L long, ending in a Landing ring (FX6-7, way B, LR217) of radius 2 L; both fill together over 1.1 s. Sound: a growl, a foot stamped three times, the ram's iron cap rasped on stone.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "each land's charger dresses the ram in its own body (Glacial Ram's horns, Dawn Lancer's lance driven point down).",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "leave the lane and its end ring; hit it while the ram is stuck.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {},
+          "raw": "the rider is 3 L or more away.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.1,
+          "measures": [],
+          "named": {
+            "duration_s": 1.1
+          },
+          "raw": "it swings the log ram off its back and levels it, stamps three times.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Wall Breaker",
+      "who": "Giant Charger; Keep: Giant Battering Rammer"
+    },
+    "G4": {
+      "code": "G4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "the shield is down in the ground; its back is open. Open from behind only: hits from the half behind the giant take `open_bonus_giant`; hits from the front land on the planted shield at normal damage.",
+          "settings": [
+            "open_bonus_giant"
+          ],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.8,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 4
+            }
+          ],
+          "named": {
+            "duration_s": 0.8,
+            "from_L": 1,
+            "to_L": 4
+          },
+          "raw": "it slams the edge into the ground; the band grows from 1 to 4 L. Heavy.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 4
+            },
+            {
+              "unit": "L",
+              "value": 0.6
+            },
+            {
+              "unit": "degree",
+              "value": 90
+            },
+            {
+              "unit": "s",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 4
+            },
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "L",
+              "value": 4
+            },
+            {
+              "unit": "L",
+              "value": 1.49
+            },
+            {
+              "unit": "L",
+              "value": 4
+            },
+            {
+              "unit": "L",
+              "value": 2.8
+            },
+            {
+              "unit": "s",
+              "value": 0.7
+            }
+          ],
+          "named": {
+            "filling_s": 1,
+            "fromItsCentre_L": 1.49,
+            "in_s": 0.7,
+            "inside_L": 1,
+            "thick_L": 0.6,
+            "to_L": 4,
+            "wide_deg": 90
+          },
+          "raw": "Shockwave ring (FX6-9, way B, LR217) from the giant, 1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant (the shield faces the rider, so the safe side is its back), filling 1.0 s. The ground inside 1 L and beyond 4 L is not struck. Inside 1 L there is no room against the giant for a rider to stand clear of the band; beyond 4 L counts, and the gap behind the giant counts from 1.49 L from its centre (LR471 (6) point 2); for a rider in front, riding out past 4 L is the way out the check finds (2.8 L in 0.7 s). Sound: a shield or bark plate grinding, a deep grunt.",
+          "settings": [],
+          "unclear": [
+            "from_L"
+          ]
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "each land's heavy dresses the slam in its own body.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride round behind it before the slam.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 4
+            }
+          ],
+          "named": {
+            "within_L": 4
+          },
+          "raw": "the rider is within 4 L.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "it lifts its shield (or its bark-plated arm) high in both hands.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Bulwark Slam",
+      "who": "Giant Heavy; used where a land has no Charger: Blackwood Weald, Blighted Mire, Gloaming Glade, and Scorched Wastes by exception, see section 4"
+    },
+    "M1": {
+      "code": "M1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "one bolt in flight, used for all five.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "the bow kicks up, the crossbowman steps back half a pace and lowers it.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.3,
+          "measures": [],
+          "named": {
+            "duration_s": 0.3
+          },
+          "raw": "the five bolts fly together along their lines, fast. Each bolt that touches the knight is a Hit; the hit grace stops a second bolt from the same volley counting.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 40
+            },
+            {
+              "unit": "L",
+              "value": 0.25
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "in_s": 0.9,
+            "time_s": 0.9,
+            "wide_L": 0.25
+          },
+          "raw": "five Bolt lines (FX8-5 before release, FX6-1 in flight, LR214) in a fan of 40 degrees aimed at the rider, each 0.25 L wide, reaching the ring wall; each fills from the crossbow outward in 0.9 s. `marksman.fan.tell_s` = 0.9; `marksman.fan.angle_deg` = 40. Sound: the crank's ratchet, five sharp clicks, and a long creak of the bow.",
+          "settings": [
+            "marksman.fan.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "later lands change the shots and the land's twist; the tell never shortens.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride out of the fan to the side before the bolts fly; the fan is narrowest near the bow. The gaps between the lines are too tight to count as a way out (LR471 (3) point 1).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            }
+          ],
+          "named": {},
+          "raw": "the rider is 2.5 L or more away.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the crossbow comes up to the shoulder; the left hand winds the crank one turn; the head bends to sight down the bolts; the cloak stops moving.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Fan Volley",
+      "who": "Marksman"
+    },
+    "M2": {
+      "code": "M2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "as M1.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.25
+            },
+            {
+              "unit": "L",
+              "value": 0.25
+            }
+          ],
+          "named": {
+            "time_s": 0.25,
+            "wide_L": 0.25
+          },
+          "raw": "each bolt 0.25 s, one at a time, along its own locked line from where the bow was when that line appeared (each line keeps its own origin while the bow turns to the next). Lines 0.25 L wide, to the ring wall. Hit each.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.5
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {},
+          "raw": "three single Bolt lines, shown one after another 0.5 s apart, each aimed where the rider is at the moment it appears and fired 0.9 s after it appears. `marksman.burst.gap_s` = 0.5; `marksman.burst.tell_s` = 0.9. Sound: one click of the crank before each line.",
+          "settings": [
+            "marksman.burst.gap_s",
+            "marksman.burst.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as M1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "keep riding in one direction; each line lands where he was, not where he is.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "duration_s": 0.9,
+            "time_s": 0.9
+          },
+          "raw": "0.9 s for the first, with the second and third lines showing while the first is still filling: the bow turns to each new aim with a short twist of the shoulders.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Tracking Burst",
+      "who": "Marksman"
+    },
+    "M3": {
+      "code": "M3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the caltrop patch, one ground tile.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "duration_s": 0.4,
+          "measures": [],
+          "named": {
+            "duration_s": 0.4
+          },
+          "raw": "lands in a crouch with the crossbow raised, then the loop continues.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            },
+            {
+              "unit": "s",
+              "value": 0.4
+            },
+            {
+              "unit": "L",
+              "value": 7.5
+            },
+            {
+              "unit": "s",
+              "value": 3
+            }
+          ],
+          "named": {
+            "for_s": 3,
+            "in_s": 0.4
+          },
+          "raw": "it leaps back 3 L in 0.4 s (a travel move, pace 7.5 L/s, not a gait; it does not hurt); the caltrops land in the four rings and stay as sharp ground for 3.0 s, drawn as a striped mark. Each ring touched is a Graze, at most once a second.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 0.7
+            },
+            {
+              "unit": "L",
+              "value": 1.4
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "L",
+              "value": 3
+            },
+            {
+              "unit": "L",
+              "value": 1
+            }
+          ],
+          "named": {
+            "in_s": 0.9,
+            "radius_L": 0.7,
+            "time_s": 0.9
+          },
+          "raw": "four Landing rings (FX6-7, way B, `LR217`) of radius 0.7 L in a row, the first centred on the crossbowman's feet and the next three 1.4 L apart toward the rider, filling in 0.9 s. Its landing spot is 3 L straight away from the rider, moved along the wall to stay 1 L inside it. `marksman.fallback.tell_s` = 0.9. Sound: a rattle of iron caltrops in a bag, then a hiss of breath.",
+          "settings": [
+            "marksman.fallback.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as M1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride round the caltrops, not through them, and close again.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            }
+          ],
+          "named": {
+            "within_L": 2.5
+          },
+          "raw": "the rider comes within 2.5 L; at most once per loop.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the left hand flings a bag of caltrops at its own feet; it crouches to spring.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Fall Back",
+      "who": "Marksman, trigger"
+    },
+    "M4": {
+      "code": "M4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the doubled bow drags it a step back; it lowers it, breathing hard. Open for this recovery.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.4,
+          "measures": [],
+          "named": {
+            "duration_s": 0.4
+          },
+          "raw": "ten bolts fly together. Hit.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 120
+            },
+            {
+              "unit": "L",
+              "value": 2.1
+            },
+            {
+              "unit": "L",
+              "value": 4.17
+            },
+            {
+              "unit": "L",
+              "value": 2.5
+            },
+            {
+              "unit": "L",
+              "value": 3.6
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "L",
+              "value": 0.25
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "for_s": 1.2,
+            "from_L": 4.17,
+            "in_s": 0.9,
+            "wide_L": 0.25
+          },
+          "raw": "ten Bolt lines in a fan from the bow, all leaving the one weapon point. The fan spans 120 degrees and has 12 evenly spaced slots (`marksman.wall.fan_deg` = 120, `marksman.wall.slots` = 12). Two neighbouring slots are left empty as the one gap, so ten lines show. Counting from the end of the fan away from the gap, the line in slot 6 is aimed at the rider, slots 7 and 8 are filled, slots 9 and 10 are the gap and slots 11 and 12 are filled: the gap lies two lines over from the rider (`marksman.wall.gap_lines_over` = 2), to his left as the bow sees him in odd loops and to his right in even ones. The gap is at least 2.1 L clear at the rider's distance (`marksman.wall.gap_L` = 2.1): two slots give that from 4.17 L from the bow, and when the rider is nearer the two lines beyond the gap swing outward until it is, no farther than the fit for a rider at 2.5 L (`marksman.wall.gap_fit_min_range_L` = 2.5). If the way-out check finds no counted part of the gap in reach (3.6 L in 0.9 s for this 1.2 s tell), the gap is tried on the other side, then one line over on each side, and if none passes the attack is swapped (section 1; LR471 (4)). Each line is 0.25 L wide and reaches the ring wall; all fill from the bow outward for 1.2 s. `marksman.wall.tell_s` = 1.2. (Changed from ten parallel lines, which could not all leave one bow; review finding M4.) A body with several mouths or bows may split the ten into timed volleys, as its card says, if the gap never moves. Sound: the crank wound twice, ten clicks, a deep creak.",
+          "settings": [
+            "marksman.wall.fan_deg",
+            "marksman.wall.gap_L",
+            "marksman.wall.gap_fit_min_range_L",
+            "marksman.wall.gap_lines_over",
+            "marksman.wall.slots",
+            "marksman.wall.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as M1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride to the gap (LR471 (4)).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.2,
+          "measures": [],
+          "named": {
+            "duration_s": 1.2
+          },
+          "raw": "both banks swing up; it cranks twice; it braces its back foot.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Bolt Wall",
+      "who": "stronger Marksman; slotted between Tracking Burst and the second Fan Volley"
+    },
+    "R1": {
+      "code": "R1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "nothing new; the caltrop patch is the Marksman's tile.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "measures": [],
+          "named": {},
+          "raw": "none; the run goes on.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 4
+            }
+          ],
+          "named": {
+            "for_s": 4,
+            "time_s": 4
+          },
+          "raw": "the caltrops land in the rings and stay as a striped mark for 4.0 s. Graze each touch, at most once a second.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 0.6
+            },
+            {
+              "unit": "L",
+              "value": 6
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "in_s": 0.9,
+            "long_L": 6,
+            "radius_L": 0.6,
+            "time_s": 0.9
+          },
+          "raw": "five Landing rings of radius 0.6 L in a line behind it, touching rim to rim (`runner.caltrop.spacing_L` = 1.2, centre to centre), a line 6.0 L long (LR471 (7) point 3), filling in 0.9 s. Sound: a sack torn open, iron pattering.",
+          "settings": [
+            "runner.caltrop.spacing_L"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "later lands change what is dropped and the land's twist.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "steer round the line, or cut across inside the Runner's curve.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 5
+            }
+          ],
+          "named": {
+            "within_L": 5
+          },
+          "raw": "the rider is behind it within 5 L.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "measures": [],
+          "named": {},
+          "note": "0.9 s inside the run",
+          "raw": "the fox reaches back and slits a sack on the boar's flank.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Caltrop Spill",
+      "who": "Runner"
+    },
+    "R2": {
+      "code": "R2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.4,
+          "measures": [],
+          "named": {
+            "duration_s": 0.4
+          },
+          "raw": "it turns forward again.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.25,
+          "measures": [],
+          "named": {
+            "duration_s": 0.25
+          },
+          "raw": "the knives fly. Hit each.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 30
+            },
+            {
+              "unit": "L",
+              "value": 0.25
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "time_s": 0.9,
+            "wide_L": 0.25
+          },
+          "raw": "three Bolt lines in a fan of 30 degrees backward at the rider, each 0.25 L wide (LR471 (3) point 2), 0.9 s. Sound: three knives drawn, a sharp yip.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as R1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "swing wide of the three lines while keeping up the chase; the gaps between them are too tight to count as a way out (LR471 (3) point 2).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 6
+            }
+          ],
+          "named": {
+            "within_L": 6
+          },
+          "raw": "the rider is behind it within 6 L.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the fox twists round in the saddle, three knives fanned between its fingers.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Knife Flick",
+      "who": "Runner"
+    },
+    "R3": {
+      "code": "R3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.5
+            }
+          ],
+          "named": {
+            "time_s": 1.5
+          },
+          "raw": "the opening (1.5 s), then it turns and runs.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 5
+            },
+            {
+              "unit": "s",
+              "value": 0.6
+            },
+            {
+              "unit": "L",
+              "value": 8.3
+            }
+          ],
+          "named": {
+            "in_s": 0.6,
+            "time_s": 0.6
+          },
+          "raw": "the boar charges the 5 L lane in 0.6 s (pace about 8.3 L/s, a travel attack, not the Sprint gait; `runner.gore.travel_s` = 0.6). Leading edge Heavy.",
+          "settings": [
+            "runner.gore.travel_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.4
+            },
+            {
+              "unit": "L",
+              "value": 5
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "long_L": 5,
+            "time_s": 0.9,
+            "wide_L": 1.4
+          },
+          "raw": "Charge lane 1.4 L wide and 5 L long from the boar toward the rider, 0.9 s. `runner.gore.tell_s` = 0.9. Sound: the boar's squeal, hooves skidding.",
+          "settings": [
+            "runner.gore.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as R1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "step out of the lane and strike during the opening.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 4
+            }
+          ],
+          "named": {
+            "within_L": 4
+          },
+          "raw": "the rider is within 4 L.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 180
+            }
+          ],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the boar plants its forefeet and wheels round 180 degrees; its head drops, tusks forward; the fox clings to the chest.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Wheel and Gore",
+      "who": "Runner"
+    },
+    "R4": {
+      "after": "A stronger Runner with no cart swings what it tows or carries instead; its body card names it.",
+      "code": "R4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.5,
+          "measures": [],
+          "named": {
+            "duration_s": 0.5
+          },
+          "raw": "the cart rights itself on two wheels then thumps down, spilling extra coins (counted in `runner.trail_gold_cap`).",
+          "settings": [
+            "runner.trail_gold_cap"
+          ],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.3,
+          "measures": [],
+          "named": {
+            "duration_s": 0.3
+          },
+          "raw": "the cart swings through the cone. Heavy.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 120
+            },
+            {
+              "unit": "L",
+              "value": 3
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "for_s": 0.9,
+            "reach_L": 3,
+            "time_s": 0.9
+          },
+          "raw": "Cone of 120 degrees and 3 L reach behind the cart, filling for 0.9 s. Sound: a wheel's iron rim grinding, a crate creaking.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as R1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {},
+          "raw": "hang back outside 3 L, or ride on the inside of the turn.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {
+            "within_L": 3
+          },
+          "raw": "the rider is within 3 L of the cart.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "the boar swerves hard; the cart begins to slew outward.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Cart Fishtail",
+      "who": "stronger Runner; after Knife Flick"
+    },
+    "S1": {
+      "code": "S1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.5
+            },
+            {
+              "unit": "L",
+              "value": 1
+            }
+          ],
+          "named": {
+            "time_s": 1.5
+          },
+          "raw": "the perch (1.5 s, open), standing 1 L inside the wall at the lane's far end, so it can always be reached.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 10
+            },
+            {
+              "unit": "L",
+              "value": 12
+            },
+            {
+              "unit": "L",
+              "value": 6
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "L",
+              "value": 1.8
+            }
+          ],
+          "named": {
+            "time_s": 1.2
+          },
+          "raw": "it dives along the lane at a fixed pace of 10 L/s (`skylord.swoop.pace_L_per_s` = 10), wings swept back, talons forward, so a lane of 12 L (wall to wall across a 6 L ring) takes 1.2 s and a shorter lane less. A travel attack, not the Sprint gait. The body hurts (the lane's leading 1.8 L). Heavy.",
+          "settings": [
+            "skylord.swoop.pace_L_per_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.8
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "time_s": 1.2,
+            "wide_L": 1.8
+          },
+          "raw": "Stampede lane (FX6-4, FX6-5) 1.8 L wide, from ring wall to ring wall through the rider's position when the tell starts, along the line from the Skylord's position then through the rider (it starts at the wall behind the Skylord); the fill sweeps along it in the direction of flight with large chevrons, 1.2 s. An edge marker shows where it will come from if that is off the screen. `skylord.swoop.tell_s` = 1.2. Sound: the wingbeats stop; a rising whistle of air.",
+          "settings": [
+            "skylord.swoop.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "later lands change the body and the land's twist; the tell never shortens.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "leave the lane sideways; after the dive, ride to the perch and hit it.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.2,
+          "measures": [],
+          "named": {
+            "duration_s": 1.2
+          },
+          "raw": "it climbs steeply out of the view; its shadow shrinks to a spot and slides to the start of the lane.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Swoop",
+      "who": "Skylord"
+    },
+    "S2": {
+      "code": "S2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the block on the ground and the block crumbling away.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "time_s": 1.2
+          },
+          "raw": "none of its own. The rest that follows it in the loop is the 1.2 s flight to the ring wall to tear out a new block; it is counted once, as that rest.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.15,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1
+            },
+            {
+              "unit": "s",
+              "value": 6
+            }
+          ],
+          "named": {
+            "duration_s": 0.15,
+            "for_s": 6
+          },
+          "raw": "the block lands. Heavy. The block stays where it fell as a solid obstacle 1 L across for 6.0 s (`skylord.block_life_s` = 6.0). It is solid to the knight and to helpers on the ground; Fliers pass over it. The way-out check counts it as solid.",
+          "settings": [
+            "skylord.block_life_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.6
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "radius_L": 1.6,
+            "time_s": 1
+          },
+          "raw": "Landing ring of radius 1.6 L at the rider's position; the block's shadow grows inside it as the fill closes, 1.0 s. `skylord.drop.tell_s` = 1.0. Sound: stone grinding in claws, then a falling whoosh.",
+          "settings": [
+            "skylord.drop.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as S1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "keep moving out of the ring; do not get pinned between a fallen block and the ring wall when the next Swoop lane shows.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "first of the loop; any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "it flies to above the rider, hovers with heavy wingbeats, and lifts the block in both claws.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Block Drop",
+      "who": "Skylord"
+    },
+    "S3": {
+      "code": "S3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it takes off again.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.6,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {
+            "duration_s": 0.6,
+            "to_L": 3
+          },
+          "raw": "the shriek's band grows to 3 L; inside it the knight takes a Graze and is not moved (lead ruling LR69). Up to three Fliers enter at the edges (up to the cap of 4).",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "for_s": 0.9,
+            "from_L": 0,
+            "time_s": 0.9,
+            "to_L": 3
+          },
+          "raw": "Shockwave ring from the Skylord, 0 to 3 L, its band shown before it moves, filling for 0.9 s. Edge markers show where the helpers will enter. `skylord.call.tell_s` = 0.9. Sound: a cracked shriek that echoes.",
+          "settings": [
+            "skylord.call.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as S1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 3
+            }
+          ],
+          "named": {},
+          "raw": "be outside 3 L when it shrieks; turn the weapons on the Fliers as they come in, or ignore them and hit the Skylord before it lifts.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range, after the perch.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "it rears up on its hind legs on the ground, wings flung wide, beak open.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Rookery Call",
+      "who": "Skylord"
+    },
+    "S4": {
+      "code": "S4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Timeline",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.5
+            }
+          ],
+          "named": {
+            "time_s": 1.5
+          },
+          "raw": "a perch of 1.5 s after the second, open.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 10
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "time_s": 1.2
+          },
+          "raw": "two dives at S1's pace (10 L/s, at most 1.2 s each), one after the other. Heavy each.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.8
+            },
+            {
+              "unit": "degree",
+              "value": 90
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "in_s": 1.2,
+            "wide_L": 1.8
+          },
+          "raw": "two Stampede lanes forming an X through the rider's position, each 1.8 L wide, crossing at right angles (`skylord.cross.angle_deg` = 90): the first along the line from the Skylord through the rider, the second turned 90 degrees from it. Both are outlined from the first moment and locked there. The second lane is a preview until its own fill starts (`mark_state` = `preview`): its outline alone, drawn in separate dashes, with no wash, no solid edge and no front (LR471 (6) point 4; LR471 (2) point 2). If the second lane would fail the way-out check when its fill starts, it is cancelled and the perch follows the first dive. The first fills in 1.2 s. The second fills only after the first dive ends, also in 1.2 s. `skylord.cross.tell_s` = 1.2. Sound: as S1, twice.",
+          "settings": [
+            "mark_state",
+            "skylord.cross.angle_deg",
+            "skylord.cross.tell_s"
+          ],
+          "unclear": []
+        },
+        "Timeline": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "s",
+              "value": 2.4
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "for_s": 1.2
+          },
+          "raw": "first tell 0 to 1.2 s; first dive 1.2 s to at most 2.4 s; second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s. The two dives never overlap.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as S1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.8
+            }
+          ],
+          "named": {},
+          "raw": "get out of both lanes; the safe floor is the four wedges between the arms of the X, from about 2.8 L from the crossing (LR471 (6) point 4).",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "time_s": 1.2
+          },
+          "raw": "as S1. Between the dives (the second tell, 1.2 s): it banks out of the view at the end of the first lane and its shadow slides to the start of the second.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Cross Swoop",
+      "who": "stronger Skylord; slotted after the second Swoop's perch, before the opening"
+    },
+    "W1": {
+      "code": "W1",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it lowers the scimitar and points it at the rider.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [],
+          "named": {},
+          "raw": "up to four guards step in through the ring wall at the marks. No damage.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2
+            },
+            {
+              "unit": "s",
+              "value": 1
+            }
+          ],
+          "named": {
+            "for_s": 1,
+            "time_s": 1
+          },
+          "raw": "entry marks (dashed grey circles, not the danger colour) at four points of the ring, at least 2 L from the rider, for 1.0 s. Sound: three short horn blasts.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "later lands use their own guards and the land's twist.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "hit the guards as they enter, before they reach him.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "first of the loop; any range; skipped if the guard cap is full.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1,
+          "measures": [],
+          "named": {
+            "duration_s": 1
+          },
+          "raw": "it plants the standard's foot in the ground with a heavy stamp and raises the scimitar high.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Call to Arms",
+      "who": "Warlord"
+    },
+    "W2": {
+      "code": "W2",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.6,
+          "measures": [],
+          "named": {
+            "duration_s": 0.6
+          },
+          "raw": "it slams the banner down again.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 1,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 0.4
+            },
+            {
+              "unit": "s",
+              "value": 5
+            },
+            {
+              "unit": "s",
+              "value": 5
+            }
+          ],
+          "named": {
+            "deep_L": 0.4,
+            "duration_s": 1,
+            "for_s": 5
+          },
+          "raw": "the gust grows from the banner to the ring wall; its front of separated puffs is 0.4 L deep and has no line and no edge. It does not hurt the knight. Every guard it passes takes a pale gold rim glow (an on-body buff cue, to be drawn; never the danger colour) and moves one speed step faster (Walk to Run, Run to Sprint) for 5.0 s (`warlord.roar_haste_s` = 5.0). It does not stack: a guard already hasted has its 5.0 s started again, and a guard already at Sprint stays at Sprint. Other buffs (the banner's glow) are separate and both apply.",
+          "settings": [
+            "warlord.roar_haste_s"
+          ],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "L",
+              "value": 6
+            }
+          ],
+          "named": {
+            "from_L": 0,
+            "time_s": 0.9,
+            "to_L": 6
+          },
+          "raw": "nothing is drawn on the floor but litter stirring at the banner's foot; the body's keys and the cry carry the 0.9 s wind-up. On release a neutral gust spreads from the banner, 0 to 6 L: separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow and no danger colour, because it never hurts the knight (LR328). To be drawn. Sound: a long, ragged war cry.",
+          "settings": [],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as W1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [
+            {
+              "unit": "s",
+              "value": 5
+            }
+          ],
+          "named": {
+            "for_s": 5,
+            "time_s": 5
+          },
+          "raw": "kill the nearest guards before the gust reaches them, then keep moving for 5 s.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "it throws its head back, chest swelling, banner shaken overhead.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Rallying Roar",
+      "who": "Warlord"
+    },
+    "W3": {
+      "code": "W3",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Recovery": {
+          "duration_s": 0.8,
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.5
+            }
+          ],
+          "named": {
+            "duration_s": 0.8
+          },
+          "raw": "the blade ends low and wide; it straightens. It then steps back 1.5 L toward the banner.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "duration_s": 0.2,
+          "measures": [],
+          "named": {
+            "duration_s": 0.2
+          },
+          "raw": "the blade sweeps across the cone. Heavy.",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "degree",
+              "value": 130
+            },
+            {
+              "unit": "L",
+              "value": 2.5
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            }
+          ],
+          "named": {
+            "for_s": 0.9,
+            "reach_L": 2.5,
+            "time_s": 0.9
+          },
+          "raw": "Cone (to be drawn) of 130 degrees and 2.5 L reach in front of the Warlord, filling from the Warlord outward for 0.9 s. `warlord.reave.tell_s` = 0.9. Sound: a blade rasping out of a notch, a snarl.",
+          "settings": [
+            "warlord.reave.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as W1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride round behind it, or out of the cone and back in after the sweep.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 2.5
+            }
+          ],
+          "named": {
+            "within_L": 2.5
+          },
+          "raw": "the rider is within 2.5 L.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 0.9,
+          "measures": [],
+          "named": {
+            "duration_s": 0.9
+          },
+          "raw": "it draws the scimitar back across its body to the far hip, crouching, banner held behind.",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Scimitar Reave",
+      "who": "Warlord"
+    },
+    "W4": {
+      "code": "W4",
+      "fieldOrder": [
+        "When",
+        "Tell",
+        "Wind-up",
+        "Strike",
+        "Recovery",
+        "Also to be drawn",
+        "What the rider does",
+        "What changes"
+      ],
+      "fields": {
+        "Also to be drawn": {
+          "measures": [],
+          "named": {},
+          "raw": "the spectral guards are the guards' own walk poses with a pale wash.",
+          "settings": [],
+          "unclear": []
+        },
+        "Recovery": {
+          "duration_s": 0.8,
+          "measures": [],
+          "named": {
+            "duration_s": 0.8
+          },
+          "raw": "the standard is lowered and planted; poses on the body card.",
+          "settings": [],
+          "unclear": []
+        },
+        "Strike": {
+          "measures": [],
+          "named": {},
+          "raw": "the row of six spectral guards in the land's guard looks (pale and see-through, no rim) marches broadside across the whole ring at Run and fades at the far wall. The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does not. The guards stand evenly spaced outside the gap and the pale wash joins them into one unbroken band; where the round wall cuts the row short, those beyond the wall do not show. Behind the row the mark clears as the row passes. They are a formation effect, not helpers, and they do not count toward the cap. This is HoloCure's Wall formation, with a gap shown before it moves (`enemy_spawn_researcher.md`).",
+          "settings": [],
+          "unclear": []
+        },
+        "Tell": {
+          "measures": [
+            {
+              "unit": "L",
+              "value": 1.2
+            },
+            {
+              "unit": "L",
+              "value": 2.1
+            },
+            {
+              "unit": "L",
+              "value": 2.5
+            },
+            {
+              "unit": "L",
+              "value": 3.6
+            },
+            {
+              "unit": "s",
+              "value": 0.9
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            },
+            {
+              "unit": "L",
+              "value": 0.5
+            },
+            {
+              "unit": "L",
+              "value": 2.1
+            },
+            {
+              "unit": "s",
+              "value": 1.2
+            }
+          ],
+          "named": {
+            "deep_L": 1.2,
+            "for_s": 1.2,
+            "in_s": 0.9,
+            "wide_L": 2.1
+          },
+          "raw": "Stampede band, way B (`FX6-5`), over the row's whole path (`LR105`). Six spectral guards form side by side in one straight row along the wall behind the Warlord, at right angles to the march. The row is 1.2 L deep from front to back, reaches from wall to wall of the ring wherever it stands, and has one gap 2.1 L wide. Where the gap goes (LR29): its centre lies 2.5 L along the row from the rider's ground point (`warlord.muster.gap_offset_L` = 2.5), to the left of the march in odd loops and to the right in even ones. If the way-out check finds no counted part of the aisle in reach (3.6 L in 0.9 s for this 1.2 s tell), the aisle is tried on the other side, then brought toward the rider in steps of 0.5 L, at the last through his own ground point (LR471 (5)). The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2.1 L wide, the gap's path; the fill sweeps in the direction of the march for 1.2 s; edge markers at the start wall. `warlord.muster.tell_s` = 1.2. Sound: a marching drum, six beats.",
+          "settings": [
+            "warlord.muster.gap_offset_L",
+            "warlord.muster.tell_s"
+          ],
+          "unclear": []
+        },
+        "What changes": {
+          "measures": [],
+          "named": {},
+          "raw": "as W1.",
+          "settings": [],
+          "unclear": []
+        },
+        "What the rider does": {
+          "measures": [],
+          "named": {},
+          "raw": "ride to the gap.",
+          "settings": [],
+          "unclear": []
+        },
+        "When": {
+          "measures": [],
+          "named": {},
+          "raw": "any range.",
+          "settings": [],
+          "unclear": []
+        },
+        "Wind-up": {
+          "duration_s": 1.2,
+          "measures": [],
+          "named": {
+            "duration_s": 1.2
+          },
+          "raw": "it raises the standard high and swings it down to point in the direction of the march (`along the lane` in a land card means the same).",
+          "settings": [],
+          "unclear": []
+        }
+      },
+      "name": "Muster Line",
+      "who": "stronger Warlord; slotted after Rallying Roar"
+    }
+  },
+  "file": "game-plan/ENEMIES-bosses.md",
+  "order": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "Bo1",
+    "Bo2",
+    "Bo3",
+    "Bo4",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ]
+}

@@ -50,7 +50,7 @@
   },
   "frameStallPause": {
     "file": "game-plan/BALANCE-feel.md",
-    "how": "the measure in code marks right after the words \"Any single frame stall longer than\"; no setting holds it",
+    "how": "the measure in code marks right after the words; no setting holds it (pipeline/views.where.tsv)",
     "line": 412
   },
   "gamblersBonesChestShift": {
@@ -63,9 +63,135 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "landRuleDamageShare": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
+    "line": 1040
+  },
+  "pricePerRank": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the weights of the ranks in order, after the word weights",
+    "line": 1018
+  },
+  "prose": {
+    "file": "pipeline/views.where.tsv",
+    "how": "each value by the plan's own words around it; its plan file and line stand under values",
+    "line": 1,
+    "values": {
+      "CaptainRallyTargets": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "how": "the plan's words \"Selects up to `CaptainRallyTargets` <n> nearest walking regulars\" (pipeline/views.where.tsv line 17)",
+        "line": 42
+      },
+      "GuardMultiplier": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"reduces eligible direct frontal damage to <w> (`GuardMultiplier`)\" (pipeline/views.where.tsv line 14)",
+        "line": 163
+      },
+      "WarningBudget": {
+        "file": "game-plan/BALANCE.md",
+        "how": "the plan's words \"`WarningBudget` (<list> by land)\" (pipeline/views.where.tsv line 15)",
+        "line": 331
+      },
+      "boss_warning_field_clears_at_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"At <n> s: the field clears\" (pipeline/views.where.tsv line 3)",
+        "line": 60
+      },
+      "cut_in_range_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
+        "line": 129
+      },
+      "cut_ins_active_max": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 10)",
+        "line": 129
+      },
+      "flank_near_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Run until `flank_near_L` <n> L\" (pipeline/views.where.tsv line 5)",
+        "line": 125
+      },
+      "flanker_lead_cap_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`flanker_lead_cap_L` <n> L\" (pipeline/views.where.tsv line 7)",
+        "line": 125
+      },
+      "flanker_lead_time_s": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`flanker_lead_time_s` <n> s\" (pipeline/views.where.tsv line 6)",
+        "line": 125
+      },
+      "flanker_side_offset_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"`flanker_side_offset_L` <n> L\" (pipeline/views.where.tsv line 8)",
+        "line": 125
+      },
+      "lesson_beat_s": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"The <n> s `lesson_beat_s` reserves\" (pipeline/views.where.tsv line 13)",
+        "line": 646
+      },
+      "stampede_lane_wide_L": {
+        "file": "game-plan/BALANCE.md",
+        "how": "the plan's words \"Fodder or Light, lane <n> L wide\" (pipeline/views.where.tsv line 16)",
+        "line": 325
+      },
+      "swarmer_hooks_in_progress_max": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"At most <w> Swarmer Hooks in progress\" (pipeline/views.where.tsv line 11)",
+        "line": 80
+      },
+      "swarmer_hooks_in_progress_max_from_land": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"Swarmer Hooks in progress; at most <w> from LA<n> onward\" (pipeline/views.where.tsv line 12)",
+        "line": 80
+      },
+      "travelling_band_thick_L": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"Travelling bands are <n> L thick unless the card says otherwise\" (pipeline/views.where.tsv line 4)",
+        "line": 157
+      }
+    }
+  },
   "quarterBonusMarks": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text; clocks in seconds; the length of a list is twice its middle mark, checked against the rule the text opens with and against the minutes of the label where it names them",
     "line": 1009
+  },
+  "splitterChildren": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the count, and in brackets the count where the roster names it",
+    "line": 1093
+  },
+  "summonerRaiseCount": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the count, and in brackets the count where the roster names it",
+    "line": 1092
+  },
+  "testUpgradeSet": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text, cut at the commas: the word of a choice and the ranks in its brackets",
+    "line": 1019
+  },
+  "warChestOdds": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the setting's text: the items of a chest and the odds of each, a percent as a share of the whole",
+    "line": 1071
+  },
+  "weaponKindBudgets": {
+    "file": "game-plan/BALANCE.md",
+    "how": "the one table whose header names the settings as a pattern in code marks and whose every row is such a setting kept as text; a row's first word is its kind",
+    "line": 127,
+    "rows": {
+      "wk_burst": 132,
+      "wk_chain": 135,
+      "wk_field": 134,
+      "wk_line": 130,
+      "wk_orbit": 133,
+      "wk_single": 129,
+      "wk_sweep": 131
+    }
   }
 }

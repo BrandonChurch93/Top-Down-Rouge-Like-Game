@@ -1,0 +1,5 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:25 PM MST" (the reminder that came with it); saved by root, clock read 4:25:40 PM MT, Wed Dec 2 2026]
+PCD63 JOB 2. Start 2026-12-02 16:23:58 MST / free 1363800064 B; freeze 16:25:11 MST / free 1363791872 B; end 16:25:15 MST / free 1363759104 B. All 13 exact on-disk files match the original bindings by bytes and full SHA-256; queue order preserved. No later exact take/check found in scoped order/mail records and no pick 474–484 touches these owners. The two decision lines on each row are alternatives, not dispositions; checker bins unchanged. Largest Markdown row: 691 characters. Files:
+r6/marks/out/pcd63/ADMIT-13.md | 10653 B | 7a3f9284089ae0dbac7ef31cee6d00a40eb22c39cbdf8a74aa351e5d42c0c127
+r6/marks/out/pcd63/ADMIT-13.tsv | 8294 B | f4736af0594069dd4f210289b66d80eb04ad8f5031eb90fae0403566b2fd705e
+[attachments (2), as they reached root under /home/user/.perplexity/attachments/877768b36aa84d089ecd99cd010aa9ac/: ADMIT-13.md; ADMIT-13.tsv]

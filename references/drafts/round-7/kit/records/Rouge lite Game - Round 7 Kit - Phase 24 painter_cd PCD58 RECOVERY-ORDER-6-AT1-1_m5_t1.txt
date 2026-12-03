@@ -1,0 +1,14 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 6 | AT1-1_m5_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Find the exact prior P8-D3 independent disposition of the 169 px [678,469,707,487) on _d3_t1, or prove that no usable read exists before packing only this floor selection for two new proved independent readers. Do not repeat the technical check or substitute 3b/4o. Use the reader’s half-open box; retain maker notation separately.
+
+Allowed hands: Root / recovery clerk first. Two root-cleared blind hands if not yet independently read; exact names UNKNOWN. Historical paint/mask/check hands and painter_ef are excluded (PCD48:103; PCD52:39).
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT1-1_m5_t1.webp` (509506 B; SHA-256 `5761f4e13de06c075368c1a0f593e86ec4bc62786f7a215299122cc455870c60`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_ldb_PAINT2/AT1-1_m5_t1_bare_d3_t1.webp` (2123272 B; SHA-256 `4ad8e0763caac3b198bc4ede56d9e2ed8d14c77fcf8b91ee66b630c1f43158c3`); agrees with prior inventory.
+- STATED inventory only; not accessed: `r6/marks/inbox/x_ldb_PAINT2/AT1-1_m5_t1_unwitnessed_key_d3.png` (1750 B; SHA-256 87670fbee2f14a8edd9a047a4e3e4d7bc16de21fb7bbbc35bdf83bf516a38029).
+- STATED inventory only; not accessed: `UNKNOWN (PAINT-2 unwitnessed card archive)` (UNKNOWN B; SHA-256 UNKNOWN).

@@ -1,0 +1,15 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 8 | AT1-3_m1_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Record the exact N10/PCD30-T2 scoped disposition for the small claw/rim tangent [719,593,724,597) on AT1-3 m1; tie it to the packet digest and the exact still. Return the final scoped bin with a neutral evidence pointer, or UNKNOWN/not judged if applicability cannot be verified. No new blind dispatch or mask alteration.
+
+Allowed hands: Root alone handles the protected binding; no new recipient or prior responder.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT1-3_m1_t1.webp` (655948 B; SHA-256 `a41df84d516f7dfb2256061ee9440a5424506b93abae68de890e30f3254b6477`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m1_t1_body_matte_d1.png` (5863 B; SHA-256 `a6ebd73a54cfabf8fdd3b62e6db452ed6db04b51c872acd070d1e8f7f12dc0d6`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m1_t1_paint_fp_d1.png` (3572 B; SHA-256 `e72da8b393cd7cab5e85bb6a313eb6d79dfdfcfc205896910607ad3486d66d83`); agrees with prior inventory.
+- MEASURED `r6/marks/inbox/x_kba_QC2_AT13_base/KBA QC2 AT1-3 base d1.zip!decided/AT1-3_m1_t1_staying_cue_d1.png` (1604 B; SHA-256 `5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185`); agrees with prior inventory.
+- STATED inventory only; not accessed: `/dev/shm/pcd30t2/packet.tar` (286720 B; SHA-256 133dc391e11bf6c97de409fa4e5a0458688625f34af9d6b135c288f4d1bc9503).

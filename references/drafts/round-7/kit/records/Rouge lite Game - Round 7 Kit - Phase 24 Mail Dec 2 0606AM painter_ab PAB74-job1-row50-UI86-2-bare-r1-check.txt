@@ -1,0 +1,23 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:06 AM MST" (the reminder that came with it); saved by root, clock read 6:07:30 AM MT, Wed Dec 2 2026]
+PAB74 job 1 hand-in, row 50 UI86-2_m6_t2_bare_r1_t1 (6:07 AM MT). All MEASURED, all proved on this parent, and no rule was changed.
+
+- a. passed: 0 changed px outside paint_fp_r1, 0 in body, 0 in unresolved; 13,336 of 13,336 changed inside the footprint. Plant proof: 3/1/1/1.
+- b. lane (a* ≥ 10) passed: 0 hits inside fp and 0 in the 12 px ring. Body 234 and unresolved 9 in the window, the same as the parent (unchanged px). Proof: must-fail 7,124 of 9,033 hit; must-pass 0 of 52,025.
+- b. white chevron cores (L* ≥ 70, a* ≥ 3, b* ≤ 6) passed: 0 inside and 0 in the ring. Proof: must-fail 930 hit; must-pass 0.
+- d. passed: 9 novel-colour px in 3 places, the largest 4 px, by the wolf's paw at [956,329,981,361). That is a named tie within the detector's 5 px false read on a yardstick.
+- c. measured, not judged: the texture ratio is 0.61 against yardsticks 0.80 and 1.39. The top step is −1.69 and the left-tip step +3.86 (only 5 floor px outside at that tip); the yardstick steps run from −1.11 to +1.49.
+
+My counts match yours for every mask.
+
+Files in r6/marks/out/pab74/ (sha256):
+- load74.py 2e31c5c7a2728007901b0e2a28ec4035b36cd1aa70d1f85cf91faadc04adb68b
+- job74.py 0d080e034f3ec6b702ce5bc98c055bc742194c5d5d7e1c090b55c637fd7a570b
+- PAB74-ROW50.md 1b50fd4558049a9127cf7dfbde30258b15ae73b5800ca75cb27197450995bff9
+- PAB74-ROW50.tsv 47ebaece4219224f7c762d32448dae124d1b144837b389b8df2ffe2d3c3572be
+- PAB74-ROW50-UI86-2_m6_t2_bare_r1_t1-window-parent-take-200pct-native-927-300-1258-393.png 241e898a304d58ac7e86e99b4607b03ec97f5be2103ef107d4f17bfa96a4115a
+- PAB74-ROW50-UI86-2_m6_t2_bare_r1_t1-d-place1-parent-take-200pct-native-970-351-989-369.png de04df8a848f7bf95d496ce5ff239a39395488c532db49219bc3020b24ee6c95
+- PAB74-ROW50-UI86-2_m6_t2_bare_r1_t1-d-place2-parent-take-200pct-native-952-321-971-339.png fd228f6e2e29c9d499c196539832b510119eb4b4286140dc8df84cf21a913333
+- SHA256SUMS-ROW50 3c4459cd7a8d31264579b77fb6487a1a5f15e7474769983be3a668f5299d7927
+
+63,930 B. Free disk: 1,516,634,112 B. Job 2 (row 53) is under way.
+[no attachments; the files lie in r6/marks/out/pab74/ on the shared disk]
