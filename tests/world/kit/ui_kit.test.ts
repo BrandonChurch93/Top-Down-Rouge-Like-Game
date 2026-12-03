@@ -9,6 +9,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
+import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; turned?: boolean; not_a_part?: string };
@@ -256,14 +257,19 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       if (f.from === undefined) { expect(key.split('/')[0], key).toBe(JSON.parse(readFileSync(join(ROOT, SRC, 'made/part.json'), 'utf8')).part); continue; }
       for (const o of f.from) expect(pack.originals[o], `${key}: ${o}`).toBe(sha(readFileSync(join(ROOT, o))));
     }
-    // A frame with no original is the register, or a text `texts` names with what it is a byte copy of.
+    // The one frame with no original is the register, made by code.
     const bare = Object.entries(pack.frames as Record<string, { sheet: number; from?: string[] }>).filter(([, f]) => f.from === undefined).map(([, f]) => pack.sheets[f.sheet].file as string).sort();
-    expect(bare).toEqual(['kit/register.json', ...Object.keys(pack.texts as Record<string, unknown>)].sort());
-    for (const [path, t] of Object.entries(pack.texts as Record<string, { copy_of: string; sha256: string }>)) {
-      const source = readFileSync(join(ROOT, t.copy_of));
-      expect(sha(source), path).toBe(t.sha256);
-      expect(Buffer.from(files.get(path)!).equals(source), path).toBe(true);
-    }
+    expect(bare).toEqual(['kit/register.json']);
+    // The licence's text is held as an original (R49 of kit/REQUESTS.md, tools/marks.mjs l.43 to l.47): its frame
+    // names the text kept beside the sources, `originals` holds that text's sha256, the shipped file is its copy.
+    expect(pack.texts).toBeUndefined();
+    const face = Object.values(register.fonts)[0]!;
+    const licence = Object.values(pack.frames as Record<string, { sheet: number; from?: string[] }>).filter((f) => pack.sheets[f.sheet].file === face.licence_file);
+    expect(licence.map((f) => f.from)).toEqual([[face.licence_text]]);
+    const source = readFileSync(join(ROOT, face.licence_text));
+    expect(pack.originals[face.licence_text]).toBe(sha(source));
+    expect(Buffer.from(files.get(face.licence_file)!).equals(source)).toBe(true);
+    expect(licencesBesideFonts([...files.keys()])).toEqual(new Set([face.licence_file]));
   });
 
   it('gives the same bytes from the same sources', () => {
