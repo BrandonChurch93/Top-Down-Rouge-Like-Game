@@ -2,6 +2,15 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## The experience bar is cyan: the approved pictures
+
+Written Dec 3, 2026, 10:33 AM MT. The lead's word of 10:31 AM MT (R68 is his row; which colour is right is the approved picture's). Mailed to the lead and to G3 (`/root/screens_helper_3`).
+
+- MEASURED: `references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png` (sha256 d3bcec1e..., equal to its row of `references/approved/APPROVED.tsv`; his words W3 of `references/approved/README.md` l.66) shows the experience bar as a bright cyan-blue fill with a pale gloss line in a thin iron channel that ends in the `Level 12` plate.
+- MEASURED: `references/approved/Dusk Knight - Approved - UI18-1 - HUD in a run on an iPad - 1448x1086.png` (sha256 f7ba7844..., equal to its row) shows the same full-width cyan-blue bar; the median of its blue pixels in the top 80 rows is #05a2ed, against the register's #06A5EF.
+- STATED by the plan and the kit's record: `game-plan/SCREENS-run.md` l.106, l.167, l.222 (\"cyan-blue\"); `references/kit/KIT-PARTS.md` l.225 (\"cyan (experience)\", the colours read from `UI17-1`).
+- So the register's row `bar.fill.cyan` is right. The gold on the page is the stand-in's face: `faceOf` of `src/ui/compose.ts` l.147 gives FACE.gold to a `bar.` part with `fill`. Nothing changes in the kit.
+
 ## The HUD through the door on WORLD 7 c53cf967
 
 Written Dec 3, 2026, 10:28 AM MT. The lead's order of 10:25 AM MT: look at the hud stills and say what is seen, a line each. The four first made went with the thrown-away worktree before they were looked at (my fault); they were made again the same way on the same tree (`hud/hud_wave`; build exit 0, the kit's 68 files answered in each window) and are kept under `assets-src/ui-kit/proof/` as `Dusk Knight - HUD through the door on WORLD 7 c53cf967, <window> - <W>x<H>.png`.
