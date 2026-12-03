@@ -6,10 +6,11 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import {
   ATTACK_BEATS, CONTRACT_3_EVENTS, ENEMY_BEATS, EVENT_TYPES, hashState, killKind, LAID_STATUSES, makeFixture, NO_TICK, PICKUP_KINDS, RIDER_PASSING,
-  PROP_CLASSES, shapeBox, SHOWN_STATUSES, solidCircle, solidsOf, stubModules, WEAPON_BEATS,
+  PROP_CLASSES, shapeBox, SHOWN_STATUSES, solidCircle, solidsOf, stubModules, WAY_OUT_OUTCOMES, WEAPON_BEATS,
 } from '../../../src/sim/contract/index';
 import type {
-  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, Enemy, EnemyForm, EnemyHit, SimEvent, Solid, State, WeaponShape,
+  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, Enemy, EnemyForm, EnemyHit, LaidShape, RiderModule, SimEvent, Solid, State, WayOut,
+  WayOutOutcome, WeaponShape,
 } from '../../../src/sim/contract/index';
 
 const SMALL = settingNumber('prop_small_radius_L');
@@ -362,5 +363,44 @@ describe('contract 3: the stubs\' new calls', () => {
     bare.modules.field.beginClear(bare.state, bare.ctx);
     expect(bare.state.xp.handQueue).toHaveLength(1);
     expect(bare.state.run.phase).toBe('settling');
+  });
+});
+
+describe('contract 3A5: the rider\'s way out, two optional calls', () => {
+  it('the stub rider has neither; a hand that reads them guarded gets no answer and tells nothing', () => {
+    const { state, ctx } = makeFixture();
+    expect(stubModules().rider.wayOut).toBeUndefined();
+    expect(stubModules().rider.tellWayOut).toBeUndefined();
+    expect(ctx.modules.rider.wayOut?.(state, ctx, [])).toBeUndefined();
+    expect(ctx.modules.rider.tellWayOut?.(state, WAY_OUT_OUTCOMES[0])).toBeUndefined();
+    expect(state.rider.own).toEqual(makeFixture().state.rider.own);
+  });
+
+  it('a rider that carries both is asked and told through the registry, with the contract\'s own types', () => {
+    const asked: (readonly LaidShape[])[] = [];
+    const told: WayOutOutcome[] = [];
+    const rider: RiderModule = {
+      ...stubModules().rider,
+      wayOut(state, _ctx, laid): WayOut | null {
+        asked.push(laid);
+        const last = laid[laid.length - 1];
+        return last === undefined ? null : { place: { ...state.rider.pos }, at: last.to, still: true };
+      },
+      tellWayOut(_state, outcome) {
+        told.push(outcome);
+      },
+    };
+    const { state, ctx } = makeFixture({ modules: { rider } });
+    const from = state.clock.tick + ctx.ticks(A_WHILE_S);
+    const laid: LaidShape[] = [{ shape: { kind: 'circle', x: state.rider.pos.x, y: state.rider.pos.y, r: SMALL }, from, to: from + ctx.ticks(A_WHILE_S) }];
+    expect(ctx.modules.rider.wayOut?.(state, ctx, [])).toBeNull();
+    expect(ctx.modules.rider.wayOut?.(state, ctx, laid)).toEqual({ place: state.rider.pos, at: laid[0]!.to, still: true });
+    for (const outcome of WAY_OUT_OUTCOMES) ctx.modules.rider.tellWayOut?.(state, outcome);
+    expect(asked).toEqual([[], laid]);
+    expect(told).toEqual([...WAY_OUT_OUTCOMES]);
+    // The words are a closed list with no word twice, and every word of the type is in it.
+    expect(new Set<string>(WAY_OUT_OUTCOMES).size).toBe(WAY_OUT_OUTCOMES.length);
+    const whole: [WayOutOutcome] extends [(typeof WAY_OUT_OUTCOMES)[number]] ? true : false = true;
+    expect(whole).toBe(true);
   });
 });

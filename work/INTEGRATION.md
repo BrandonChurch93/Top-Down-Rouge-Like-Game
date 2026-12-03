@@ -598,3 +598,11 @@ The lead's order of 7:25 AM MT. No field, no rule and no line of code of the con
 MEASURED on this tree before the commit: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/contract`: 8 files passed, 138 tests passed, 0 failed. NOT RUN: tests/sim/integration (no line it reads moved), the whole `npm test`, the build (a trial runs).
 
 For CONTRACT 4, beside the list above: D's ask of 7:23 AM MT, `state.director.lesson?: { until: Tick; role: string; told?: Tick }` in place of the director's three stand-in keys `lessonUntil`, `lessonRole`, `lessonTold` (ENEMIES-behaviours.md l.38, l.646, l.648).
+
+## Contract 3A5: the rider's way out (`agent/integration`, on main `7fcf9876`; Dec 3, 2026, 7:43 AM MT)
+
+The lead's order of 7:41 AM MT on B's ask (B WAY OUT, `agent/rider-field` `2806a947`). Two optional calls on `RiderModule` (`src/sim/contract/modules.ts`): `wayOut?(state, ctx, laid: readonly LaidShape[]): WayOut | null` and `tellWayOut?(state, outcome: WayOutOutcome): void`, with their four types laid in the contract (`LaidShape`, `WayOut`, `WayOutOutcome`, `WAY_OUT_OUTCOMES`). Additive: the stub rider has neither and nothing calls them yet.
+
+One PICK, marked in `modules.ts`: the types are the contract's, word for word B's of `src/sim/rider/way-out.ts`, since the contract imports nothing from a module's folder; B's `Laid` is `LaidShape` here. B reads them from the contract in his next rev; until then his own types fit by their fields.
+
+Tests: two in `tests/sim/contract/contract3.test.ts` (the stub has neither and a guarded read gives nothing; a rider that carries both is asked and told through the registry). The test that the real rider carries both is B's.

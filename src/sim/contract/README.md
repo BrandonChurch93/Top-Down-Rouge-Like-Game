@@ -520,3 +520,14 @@ Contract 3 put `shockSpent?: true` on the event `enemyHit` and not on the reques
 
 Contract 3 worded the form `part` as a boss's alone. 3A3 widens the words and adds no field (`types.ts`, `EnemyForm`): a part may be owner 'enemies', a thing an elite planted that is a target and is neither the elite nor a child (the Chime Caller's planted Chime-Staff, `ENEMIES-elites.md` l.551, l.554). It has no contact, pays no reward and has no place in any cap; `enemies.damage` hands the damage dealt to the holder's hand (its card's state), which keeps the part's own health, and never removes the part by `hp`; the holder's hp is not touched (D2's reading of 6:19 AM MT, CONTRACT 3A4's wording), as `boss.damage` hands a boss's part's damage to the role. How it is planted is the enemies' frame's own (`host.plant`, D's), no call of the contract. Two picks, each marked in `types.ts`: an enemies' part names its holder in `Enemy.parent`; it is aimed at and hit like the elite that holds it. A reader that sorts by form reads `owner` beside it. Its size is not named in the plan yet (with the lead and the manager). The bed holds an enemies' part to: no contact; a holder in `parent` that is no part; no pickup and no chest where it fell.
 
+### The rider's way out (CONTRACT 3A5; B's ask, B WAY OUT `2806a947`, the lead's order of Dec 3, 2026, 7:41 AM MT)
+
+Two optional calls on `RiderModule` (`modules.ts`), for a hand of the enemies, the elites or the boss that would start an attack (ENEMIES-behaviours.md l.39, "Keep a way out"; LR458, LR471 (1)):
+
+- `wayOut?(state, ctx, laid: readonly LaidShape[]): WayOut | null`. The hand passes the damage shapes of its card with their first and last tick; the rider lays them over the hazards that stand and the solids and answers the knight's way out, or null where he has none. It writes nothing, draws no random number and tells no event.
+- `tellWayOut?(state, outcome: WayOutOutcome): void`. The hand tells how a start that asked went: exactly one end ('begun', 'cancelled' or 'begunWithNone'), and at most once beside it 'delayed'. The rider counts it in its own bag; no event, and no rule reads the count (the capture does).
+
+Both are read guarded, `ctx.modules.rider.wayOut?.(...)`: with the stub rider, or a rider of before the cut, the hand gets `undefined` and goes on as before. Additive: nothing breaks and no run moves until a hand calls them.
+
+One pick, marked in `modules.ts`: the contract imports nothing from a module's folder, so the four types (`LaidShape`, `WayOut`, `WayOutOutcome`, the list `WAY_OUT_OUTCOMES`) are laid in the contract, word for word B's of `src/sim/rider/way-out.ts`, and the rider reads them from here. B's `Laid` is `LaidShape` here; the fields are the same, so B's own types fit until he turns his import. The test that the rider's object carries both is B's.
+
