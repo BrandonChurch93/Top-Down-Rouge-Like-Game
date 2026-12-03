@@ -2,6 +2,35 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 9:17 AM MT: on T30 (main d2f4fe5b); seams.json row 7 made current (for T32)
+
+Main d2f4fe5b merged at db252cc4, 9:13 AM MT, no conflict, the trailer on the merge. PACKS b3ed1a1c is in T31's
+closed list as mailed. The lead's mail of 8:09 AM MT: the changed expect of the lost-context check went to the
+manager word for word; row 7 after T30 LANDED.
+MEASURED on db252cc4 and on this rev, 9:14 to 9:17 AM MT (runs niced):
+- `npm run build` exit 0: 2,708 files, 69,383,286 bytes (main's own; seams.json is in no file of the build).
+- `npm run seams` (new on main, tools/seams.mjs) PASS, 4 of 4 commands, 0 failed, 0 not built, 44.5 s:
+  hostcheck (M12.1, M12.2); `node tests/doorways/lost-context-check.mjs` (M12.7) exit 0, 17 PASS lines, and
+  now the wide line "the picture after the return is the twin's, byte for byte" is green (sha256 19ce48aa93de
+  both: CORE 1 is on main), the played line: steps 337 to 639, 3 of 3 checkpoints, on level_up;
+  `node tests/doorways/picture-memory-check.mjs` (M12.8) exit 0, 25 PASS lines (with the land's three lines a
+  window); `node src/app/doorways/touch-wordings.mjs` (M12.16) exit 0.
+- V1's `node tests/core/context-page-check.mjs` exit 0, `context page-check: ALL PASS`.
+- `node tests/packs/preview-check.mjs` (on the proof build) exit 0, 20 PASS lines, `preview: PASS`.
+- tsc exit 0; tests/packs + tests/doorways + tests/engine-math + tests/no-clock + tests/core/context.test.ts:
+  15 files, 95 tests, 95 passed, 0 failed; `npm run packs` PASS, 52 of 52 in 8 files;
+  `picture-memory.mjs --check` PASS (53 pictures, peak 113.2 MB of 300 MB); `touch-wordings.mjs --check` current.
+NOT MEASURED: a whole `npm test` on this rev (the one file changed since b3ed1a1c is seams.json, which no test
+and no build reads; the trial's whole run on T30 held b3ed1a1c's parent 0a0dfd2d).
+seams.json row 7 (WebGL 2, STORES.md l.174), made current: the state says what is measured on d2f4fe5b (the
+painted sheets, the played line's new asking, V1's `Stage.context` and `renderer.resetState()`, the fault
+MEASURED red on 7fcf9876 and green from d2f4fe5b); the proof now names three paths: my command, V1's command
+`node tests/core/context-page-check.mjs`, and V1's tests/core/context.test.ts. V1 said (6:21 AM MT) that my
+check did not meet the fault of the sixteenth texture unit: it meets it since the painted pictures ship (it
+was red on 7fcf9876 for exactly that), so no line was added for it.
+Looked, 9:14 AM MT: `createDoorways` is still called nowhere outside src/app/doorways and src/packs (G's
+DOORWAYS 1 is not on main). The tests of the wired door wait for it.
+
 ## Dec 3, 2026, 8:06 AM MT: seam 8, "loaded per land and released", proved on the built page (for t31)
 
 Not mailed yet: it rides in the rev after T30 LANDED (t31). PACKS 0a0dfd2d is in trial t30 as it was mailed.

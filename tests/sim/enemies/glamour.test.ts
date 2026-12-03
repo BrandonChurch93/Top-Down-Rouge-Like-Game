@@ -1,0 +1,740 @@
+// Fae Glamour, the land rule of LA7 (game-plan/ENEMIES-behaviours.md l.592 to l.601; the table's row l.514;
+// its cap l.532; the shared rules l.517 to l.523): the copy beside a Gloam Hound, a Will-o'-Wisp and a
+// Glamour Changeling, its pops and its ends, and the step to it, played in the real module. Every number is
+// read from the data: the card's measures, the settings, the bodies' own cards. A weapon's touch on the
+// copy is not built and has no test here.
+import { describe, expect, it } from 'vitest';
+import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
+import { enemyCards } from '../../../src/data/index';
+import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import { keysOf } from '../../../src/sim/enemies/hand';
+import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
+import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
+import { bodiesOf, makeBed } from './driver';
+import type { Bed } from './driver';
+
+const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
+const LAND = 'LA7';
+const CAP = 'LandRule.FaeGlamourCap';
+const BOLT = 'Single Bolt, Skirmisher';
+const SNAP = 'Shell Snap, Splitter';
+const [HOUND, WISP, CHANGELING] = GLAMOUR_CARRIERS as [string, string, string];
+
+const raw = (field: string): string => enemyCards.find((c) => c.heading === CARD)!.fields[field]!.raw;
+const idOf = (bed: Bed, name: string, land = LAND) => bodyId(bed.data, land, name);
+const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
+const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear);
+const stepTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().step);
+const lessonOn = (bed: Bed): void => void (bed.state.director.own['lessonUntil'] = Number.MAX_SAFE_INTEGER);
+const placeOf = (e: Enemy): unknown => e.ai['place'];
+const at = (h: Hazard): Vec => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h.shape.y } : { x: Number.NaN, y: Number.NaN });
+const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+/** Every copy the rule ever laid for a body, spent or not. */
+const copies = (bed: Bed, e: Enemy): Hazard[] => bed.state.hazards.filter((h) => h.ownerId === e.id && h.own['hand'] === COPY);
+const standing = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['hand'] === COPY && h.phase !== 'spent');
+
+/** A bed on LA7 at the first level where the rule's own cap holds (l.523: levels 4 to 10), or at the first level. */
+function bedAt(later = true): Bed {
+  const bed = makeBed();
+  const land = Number(LAND.replace(/\D/g, ''));
+  bed.state.meta.level = { ...bed.state.meta.level, land, level: 1 };
+  if (!later) return bed;
+  const own = bed.data.number(CAP);
+  for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
+  return bed;
+}
+
+/** The range of a carrier's own card: from how near to how far its feet may stand from the rider. */
+function band(bed: Bed, e: Enemy): { lo: number; hi: number } {
+  const name = bodyDef(bed.data, e.body, e.form).name;
+  if (name === WISP) return { lo: num(BOLT, 'rangeFrom_L'), hi: num(BOLT, 'range_L') };
+  if (name === CHANGELING) return { lo: 0, hi: num(SNAP, 'range_L') };
+  const card = bodyDef(bed.data, e.body, e.form).cards[0]!;
+  return { lo: card.minL, hi: card.rangeL };
+}
+
+/** A carrier far enough from the rider that its copy is whole before its card is in range: `rows` apart from the others. */
+function put(bed: Bed, name: string, row = 0, form: 'regular' | 'elite' = 'regular'): Enemy {
+  const rider = bed.state.rider.pos;
+  const probe = bed.put(idOf(bed, name), form, { x: rider.x, y: rider.y });
+  const far = band(bed, probe).hi + bed.state.view.w / 6;
+  const apart = copyOffset(probe) * 4;
+  enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
+  return bed.put(idOf(bed, name), form, { x: rider.x + far, y: rider.y + row * apart });
+}
+
+/** Step until the body's copy stands whole; its hazard. */
+function shown(bed: Bed, e: Enemy): Hazard {
+  for (let i = 0; i <= graceTicks(bed) + appearTicks(bed) + 1; i++) {
+    const h = copyOf(bed.state, e);
+    if (h && formed(bed.state, h)) return h;
+    bed.step(1);
+  }
+  throw new Error('no whole copy');
+}
+
+/** Set the rider down (no ride between) where the copy's point is in the card's range, on the far side of the copy from the body. */
+function lure(bed: Bed, e: Enemy): void {
+  const c = at(copyOf(bed.state, e)!);
+  const { lo, hi } = band(bed, e);
+  const near = Math.max(lo, e.radius + bed.data.number('rider_body_radius_L'));
+  const d = (near + hi) / 2;
+  const len = gap(c, e.pos);
+  const to = { x: c.x + ((c.x - e.pos.x) / len) * d, y: c.y + ((c.y - e.pos.y) / len) * d };
+  bed.state.rider.pos = { ...to };
+  bed.state.rider.prev = { ...to };
+}
+
+/** Set the rider down far from every body: out of every card's range. */
+function away(bed: Bed): void {
+  const v = bed.state.view;
+  const to = { x: v.x - v.w / 2 + bed.data.number('rider_body_radius_L'), y: v.y - v.h / 2 + bed.data.number('rider_body_radius_L') };
+  bed.state.rider.pos = { ...to };
+  bed.state.rider.prev = { ...to };
+}
+
+/** Ride the rider in one tick through a point, from one side to the other, ending `far` from it. */
+function rideThrough(bed: Bed, p: Vec, far: number, dir: Vec = { x: 0, y: 1 }): void {
+  bed.state.rider.prev = { x: p.x - dir.x * far, y: p.y - dir.y * far };
+  bed.state.rider.pos = { x: p.x + dir.x * far, y: p.y + dir.y * far };
+}
+
+/** The unit vector across the line from one point to another. */
+function across(a: Vec, b: Vec): Vec {
+  const len = gap(a, b);
+  return { x: (a.y - b.y) / len, y: (b.x - a.x) / len };
+}
+
+/** A carrier with a whole copy, the rider lured, and the step begun on the next tick. */
+function stepping(name: string, form: 'regular' | 'elite' = 'regular'): { bed: Bed; e: Enemy; h: Hazard; point: Vec } {
+  const bed = bedAt();
+  const e = put(bed, name, 0, form);
+  const h = shown(bed, e);
+  lure(bed, e);
+  bed.step(1);
+  expect(glamourStage(e), name).toBe('step');
+  return { bed, e, h, point: at(h) };
+}
+
+describe('Fae Glamour: what the rule reads', () => {
+  it('reads its measures from the card, each by the sentence that names it (l.594, l.595, l.598)', () => {
+    const m = glamourMeasures();
+    expect(m.offset).toBe(Number(/`GlamourOffset` ([\d.]+) L/.exec(raw('When'))![1]));
+    expect(m.clearance).toBe(Number(/`GlamourClearance` ([\d.]+) L/.exec(raw('When'))![1]));
+    expect(m.appear).toBe(Number(/`GlamourAppear` ([\d.]+) s/.exec(raw('Tell'))![1]));
+    expect(m.step).toBe(Number(/`GlamourStep` ([\d.]+) s/.exec(raw('Tell'))![1]));
+    expect(m.dissolve).toBe(Number(/`GlamourDissolve` ([\d.]+) s/.exec(raw('Recovery'))![1]));
+    expect(COUNT_WORDS[lessonCap()]).toBe(/cap (\w+) in lessons/.exec(raw('When'))![1]);
+    expect(GLAMOUR_RULE).toBe(CARD.split(',')[0]);
+  });
+
+  it('names the three carriers of the plan\'s table, each a body of LA7, and no body of the first Ride (l.514, l.517)', () => {
+    const bed = bedAt();
+    for (const name of GLAMOUR_CARRIERS) expect(carriesGlamour(bed.ctx, put(bed, name)), name).toBe(true);
+    const first = makeBed();
+    for (const b of bodiesOf(first)) expect(carriesGlamour(first.ctx, first.put(b.body, b.form, { x: 0, y: 0 })), b.name).toBe(false);
+  });
+
+  it('offsets the copy by the greater of GlamourOffset and twice the body radius plus GlamourClearance (l.594)', () => {
+    const bed = bedAt();
+    const m = glamourMeasures();
+    for (const name of GLAMOUR_CARRIERS) {
+      const e = put(bed, name);
+      expect(copyOffset(e)).toBe(Math.max(m.offset, e.radius + e.radius + m.clearance));
+    }
+    const big = put(bed, HOUND);
+    big.radius = m.offset;
+    expect(copyOffset(big)).toBe(m.offset + m.offset + m.clearance);
+    expect(copyOffset(big)).toBeGreaterThan(m.offset);
+  });
+});
+
+describe('Fae Glamour: the copy', () => {
+  it('shows no copy in the arrival grace, and one on the first tick after it (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    // The module's grace (graceOver) is over on the tick after its last: no copy through it, one on that tick.
+    bed.step(graceTicks(bed));
+    expect(copies(bed, e)).toHaveLength(0);
+    expect(glamourStage(e)).toBe('none');
+    bed.step(1);
+    expect(copies(bed, e)).toHaveLength(1);
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('lays a circle of the body\'s radius that hurts nothing, with no danger mark, never live (l.595, l.597)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    expect(h.shape.kind).toBe('circle');
+    expect(h.shape.kind === 'circle' && h.shape.r).toBe(e.radius);
+    expect(h.effect).toBe('none');
+    expect(h.class).toBe(NEUTRAL_CLASS);
+    expect(h.raw).toBe(0);
+    expect(h.own['rule']).toBe(GLAMOUR_RULE);
+    bed.step(appearTicks(bed), () => {
+      if (h.phase !== 'spent') expect(h.phase).toBe('tell');
+      expect(bed.state.clock.tick).toBeLessThan(h.liveAt);
+    });
+  });
+
+  it('threads the outline in over GlamourAppear (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    bed.step(graceTicks(bed) + 1);
+    const h = copyOf(bed.state, e)!;
+    const born = bed.state.clock.tick;
+    expect(formed(bed.state, h)).toBe(false);
+    bed.step(appearTicks(bed) - 1);
+    expect(formed(bed.state, h)).toBe(false);
+    bed.step(1);
+    expect(formed(bed.state, h)).toBe(true);
+    expect(bed.state.clock.tick - born).toBe(appearTicks(bed));
+  });
+
+  it('stands beside the carrier, across its movement, at the offset, on the side the body was given (l.594)', () => {
+    const bed = bedAt();
+    const a = put(bed, HOUND, 1);
+    let b = put(bed, HOUND, -1);
+    // The module gives each body a side at its birth: a second body until the two sides differ.
+    for (let i = 0; i < bed.ctx.data.stepHz && keysOf(b).side === keysOf(a).side; i++) {
+      enemies.remove(bed.state, bed.ctx, b.id, 'silent');
+      const spare = bed.put(idOf(bed, HOUND), 'regular', { ...b.pos });
+      enemies.remove(bed.state, bed.ctx, spare.id, 'silent');
+      b = put(bed, HOUND, -1);
+    }
+    expect(keysOf(a).side).toBe(-keysOf(b).side);
+    bed.step(graceTicks(bed) + 1);
+    for (const e of [a, b]) {
+      const c = at(copyOf(bed.state, e)!);
+      const move = { x: e.pos.x - e.prev.x, y: e.pos.y - e.prev.y };
+      expect(Math.hypot(move.x, move.y)).toBeGreaterThan(0);
+      const off = { x: c.x - e.pos.x, y: c.y - e.pos.y };
+      expect(Math.hypot(off.x, off.y)).toBeCloseTo(copyOffset(e));
+      expect(off.x * move.x + off.y * move.y).toBeCloseTo(0);
+      expect(Math.sign(move.x * off.y - move.y * off.x)).toBe(CLOCKWISE * keysOf(e).side);
+    }
+  });
+
+  it('uses the last facing for a body that does not move (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    bed.step(1);
+    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    bed.step(graceTicks(bed));
+    expect(gap(e.pos, e.prev)).toBe(0);
+    const c = at(copyOf(bed.state, e)!);
+    const k = keysOf(e);
+    const off = { x: c.x - e.pos.x, y: c.y - e.pos.y };
+    expect(Math.hypot(off.x, off.y)).toBeCloseTo(copyOffset(e));
+    expect(off.x * k.fx + off.y * k.fy).toBeCloseTo(0);
+    expect(Math.sign(k.fx * off.y - k.fy * off.x)).toBe(CLOCKWISE * k.side);
+  });
+
+  it('moves with the carrier by the same fixed offset until the step (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    const off = { x: at(h).x - e.pos.x, y: at(h).y - e.pos.y };
+    let moved = 0;
+    bed.step(appearTicks(bed), () => {
+      moved += gap(e.pos, e.prev);
+      expect(at(h).x - e.pos.x).toBeCloseTo(off.x);
+      expect(at(h).y - e.pos.y).toBeCloseTo(off.y);
+    });
+    expect(moved).toBeGreaterThan(0);
+    expect(glamourStage(e)).toBe('copy');
+  });
+
+  it('is not laid on the rider, nor where a solid stands between the body and the point (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    bed.step(1);
+    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    // Where the copy of a body that stands still would be laid: across its facing, on its side, at the offset.
+    const k = keysOf(e);
+    const turn = CLOCKWISE * k.side * copyOffset(e);
+    const c = { x: e.pos.x - k.fy * turn, y: e.pos.y + k.fx * turn };
+    bed.state.rider.pos = { ...c };
+    bed.state.rider.prev = { ...c };
+    bed.step(graceTicks(bed));
+    expect(copies(bed, e)).toHaveLength(0);
+    away(bed);
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle((e.pos.x + c.x) / 2, (e.pos.y + c.y) / 2, e.radius / 4) }];
+    bed.step(1);
+    expect(copies(bed, e)).toHaveLength(0);
+    bed.state.field.solids = [];
+    bed.step(1);
+    expect(copies(bed, e)).toHaveLength(1);
+    expect(at(copies(bed, e)[0]!).x).toBeCloseTo(c.x);
+    expect(at(copies(bed, e)[0]!).y).toBeCloseTo(c.y);
+  });
+
+  it('is not laid where a danger mark lies or outside the view, and is laid once the ground is clean (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const never = Number.MAX_SAFE_INTEGER;
+    const mark = addHazard(bed.state, {
+      ownerId: -1, owner: 'enemies', attack: 'a mark', class: 'Hit', phase: 'tell',
+      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: bed.state.view.w }, liveAt: never, endAt: never, once: true, raw: 0, own: {},
+    });
+    bed.step(graceTicks(bed) + 1);
+    expect(copies(bed, e)).toHaveLength(0);
+    mark.phase = 'spent';
+    // The view's edges round the body, nearer than where its copy would stand whole on either side.
+    const view = { ...bed.state.view };
+    const half = copyOffset(e) - e.radius;
+    bed.state.view = { ...view, x: e.pos.x, y: e.pos.y, w: half + half, h: half + half };
+    bed.step(1);
+    expect(copies(bed, e)).toHaveLength(0);
+    bed.state.view = view;
+    bed.step(1);
+    expect(copies(bed, e)).toHaveLength(1);
+  });
+});
+
+describe('Fae Glamour: the cap', () => {
+  const crowd = (bed: Bed, n: number): Enemy[] => Array.from({ length: n }, (_, i) => put(bed, HOUND, i - (n - 1) / 2));
+
+  it('holds one copy at the first levels and the rule\'s own cap later, the first to arrive first (l.523, l.532, l.594)', () => {
+    for (const later of [false, true]) {
+      const bed = bedAt(later);
+      const cap = ruleCap(bed.state, bed.ctx, CAP);
+      expect(cap).toBe(later ? bed.data.number(CAP) : lessonCap());
+      const all = crowd(bed, bed.data.number(CAP) + 1);
+      bed.step(graceTicks(bed) + 1);
+      expect(standing(bed)).toHaveLength(cap);
+      expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(cap);
+      expect(all.map((e) => glamourStage(e))).toEqual(all.map((_, i) => (i < cap ? 'copy' : 'none')));
+    }
+  });
+
+  it('holds one copy while a lesson\'s beat runs (l.594)', () => {
+    const bed = bedAt();
+    lessonOn(bed);
+    expect(lessonCap()).toBeLessThan(bed.data.number(CAP));
+    const all = crowd(bed, bed.data.number(CAP));
+    bed.step(graceTicks(bed) + 1);
+    expect(standing(bed)).toHaveLength(lessonCap());
+    expect(glamourStage(all[0]!)).toBe('copy');
+  });
+
+  it('gives the place back the moment a copy pops, to the next carrier, and never again to the same body (l.594, l.598)', () => {
+    const bed = bedAt(false);
+    const [a, b] = crowd(bed, 2) as [Enemy, Enemy];
+    const h = shown(bed, a);
+    expect(glamourStage(b)).toBe('none');
+    away(bed);
+    bed.step(1);
+    // Through the copy and on, to far from both bodies, the way they came from behind the rider.
+    rideThrough(bed, at(h), bed.state.view.w / 3, { x: -1, y: 0 });
+    bed.step(1);
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(a)).toBe('over');
+    expect(glamourStage(b)).toBe('copy');
+    bed.state.rider.prev = { ...bed.state.rider.pos };
+    enemies.remove(bed.state, bed.ctx, b.id, 'silent');
+    bed.step(graceTicks(bed));
+    expect(glamourStage(a)).toBe('over');
+    expect(standing(bed)).toHaveLength(0);
+  });
+});
+
+describe('Fae Glamour: what pops the copy and what ends it', () => {
+  function whole(): { bed: Bed; e: Enemy; h: Hazard } {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    away(bed);
+    return { bed, e, h };
+  }
+
+  it('pops when the rider\'s body touches it or rides through it in one tick (l.597)', () => {
+    const touch = whole();
+    touch.bed.state.rider.pos = { ...at(touch.h) };
+    touch.bed.state.rider.prev = { ...at(touch.h) };
+    touch.bed.step(1);
+    expect(touch.h.own['out']).toBe('pop');
+    const sweep = whole();
+    const far = copyOffset(sweep.e) * 2;
+    expect(far).toBeGreaterThan(sweep.e.radius + sweep.bed.data.number('rider_body_radius_L'));
+    rideThrough(sweep.bed, at(sweep.h), far);
+    sweep.bed.step(1);
+    expect(sweep.h.phase).toBe('spent');
+    expect(sweep.h.own['out']).toBe('pop');
+    expect(glamourStage(sweep.e)).toBe('over');
+    // A rider that rides by, farther off than the two radii, pops nothing.
+    const by = whole();
+    const off = by.e.radius + by.bed.data.number('rider_body_radius_L');
+    by.bed.state.rider.prev = { x: at(by.h).x + off * 2, y: at(by.h).y - far };
+    by.bed.state.rider.pos = { x: at(by.h).x + off * 2, y: at(by.h).y + far };
+    by.bed.step(1);
+    expect(by.h.phase).toBe('tell');
+  });
+
+  it('pops when a hit lands on the real carrier (l.597)', () => {
+    const { bed, e, h } = whole();
+    const out = enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 2, weapon: bed.state.meta.start.loadout.starter, crit: false });
+    expect(out.dealt).toBeGreaterThan(0);
+    expect(out.killed).toBe(false);
+    bed.step(1);
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('ends harmlessly on a solid, on another copy, at the view\'s edge and on a warning (l.594)', () => {
+    const cases: Record<string, (bed: Bed, e: Enemy, h: Hazard) => void> = {
+      solid: (bed, e, h) => {
+        const move = { x: e.pos.x - e.prev.x, y: e.pos.y - e.prev.y };
+        const len = Math.hypot(move.x, move.y);
+        const r = e.radius;
+        bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle(at(h).x + (move.x / len) * (r + r + r), at(h).y + (move.y / len) * (r + r + r), r) }];
+      },
+      copy: (bed, _e, h) => {
+        const never = Number.MAX_SAFE_INTEGER;
+        addHazard(bed.state, { ownerId: -1, owner: 'enemies', attack: GLAMOUR_RULE, class: NEUTRAL_CLASS, phase: 'tell', shape: { ...h.shape }, liveAt: never, endAt: never, once: false, raw: 0, effect: 'none', own: { hand: COPY, effect: 'none' } });
+      },
+      view: (bed, _e, h) => {
+        bed.state.view = { ...bed.state.view, y: at(h).y - Math.sign(at(h).y - bed.state.view.y || 1) * (bed.state.view.h / 2) };
+      },
+      warning: (bed, _e, h) => {
+        const never = Number.MAX_SAFE_INTEGER;
+        addHazard(bed.state, { ownerId: -1, owner: 'enemies', attack: 'a mark', class: 'Hit', phase: 'tell', shape: { ...h.shape }, liveAt: never, endAt: never, once: true, raw: 0, own: {} });
+      },
+    };
+    for (const [name, lay] of Object.entries(cases)) {
+      const { bed, e, h } = whole();
+      const hp = bed.state.rider.hp;
+      const view = { ...bed.state.view };
+      lay(bed, e, h);
+      for (let i = 0; i < appearTicks(bed) && h.phase !== 'spent'; i++) bed.step(1);
+      expect(h.phase, name).toBe('spent');
+      expect(h.own['out'], name).toBe('end');
+      expect(glamourStage(e), name).toBe('over');
+      expect(bed.state.rider.hp, name).toBe(hp);
+      // No second copy for the same body (l.598), the ground clean again.
+      bed.state.field.solids = [];
+      bed.state.hazards = [];
+      bed.state.view = { ...view };
+      bed.step(graceTicks(bed));
+      expect(standing(bed), name).toHaveLength(0);
+      expect(glamourStage(e), name).toBe('over');
+    }
+  });
+
+  it('ends harmlessly where the floor ends (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    // The field's own answer for a place: none is free where it was asked.
+    bed.ctx.modules.field.freePlace = (_state, _ctx, p) => ({ x: p.x + e.radius, y: p.y });
+    bed.step(1);
+    expect(h.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('goes with its carrier: a death drops the copy and frees the cap\'s place (l.598)', () => {
+    const { bed, e, h } = whole();
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBeGreaterThan(0);
+    enemies.kill(bed.state, bed.ctx, e.id, null);
+    bed.step(1);
+    expect(h.phase).toBe('spent');
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+  });
+});
+
+describe('Fae Glamour: the card\'s attempt', () => {
+  it('keeps the copy while the card is in range from neither the feet nor the copy (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    shown(bed, e);
+    away(bed);
+    bed.step(appearTicks(bed), () => {
+      expect(glamourStage(e)).toBe('copy');
+      expect(keysOf(e).st).toBe('move');
+    });
+  });
+
+  it('ends the copy and tells from the feet where the copy\'s point is out of range and the feet are in it (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    // The rider stands still and the body walks at it: the feet come into range before the copy beside them.
+    let steps = 0;
+    for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(e).st !== 'tell'; i++) {
+      bed.step(1);
+      if (glamourStage(e) === 'step') steps += 1;
+    }
+    expect(keysOf(e).st).toBe('tell');
+    expect(steps).toBe(0);
+    expect(h.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+    expect(gap(e.pos, at(h))).toBeGreaterThan(e.radius);
+  });
+
+  it('ends a copy that is not whole yet and tells from the feet (l.595)', () => {
+    const bed = bedAt();
+    const rider = bed.state.rider.pos;
+    const probe = put(bed, HOUND);
+    const { lo, hi } = band(bed, probe);
+    enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
+    const e = bed.put(idOf(bed, HOUND), 'regular', { x: rider.x + (lo + hi) / 2, y: rider.y });
+    // Held where it stands through its grace: its card is in range from its feet on its first free tick.
+    e.stunUntil = bed.state.clock.tick + graceTicks(bed) + 1;
+    let seen: Hazard | undefined;
+    bed.step(graceTicks(bed) + 1, () => void (seen = seen ?? bed.state.hazards.find((h) => h.own['hand'] === COPY)));
+    // The copy is laid on the grace's first free tick, the body still held; the card asks on the next.
+    expect(seen).toBeDefined();
+    expect(keysOf(e).st).toBe('move');
+    bed.step(1);
+    expect(seen!.own['out']).toBe('end');
+    expect(seen!.own['formedAt'] as number).toBeGreaterThan(bed.state.clock.tick);
+    expect(standing(bed)).toHaveLength(0);
+    expect(keysOf(e).st).toBe('tell');
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('does not step to a copy that is not whole yet, and steps once it is (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    bed.step(graceTicks(bed) + 1);
+    const h = copyOf(bed.state, e)!;
+    expect(formed(bed.state, h)).toBe(false);
+    // The rider stands in the card's range of the copy's point and out of the feet's, tick by tick.
+    for (let i = 0; i < appearTicks(bed) && !formed(bed.state, h); i++) {
+      lure(bed, e);
+      bed.step(1);
+      if (!formed(bed.state, h)) expect(glamourStage(e)).toBe('copy');
+    }
+    expect(formed(bed.state, h)).toBe(true);
+    lure(bed, e);
+    bed.step(1);
+    expect(glamourStage(e)).toBe('step');
+  });
+
+  it('does not step where a solid stands in the body\'s way to its copy (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    lure(bed, e);
+    const c = at(h);
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle((e.pos.x + c.x) / 2, (e.pos.y + c.y) / 2, e.radius / 4) }];
+    bed.step(1);
+    expect(glamourStage(e)).not.toBe('step');
+    expect(placeOf(e)).toBeUndefined();
+    expect(keysOf(e).st).toBe('move');
+  });
+
+  it('ends the copy when the body\'s tell begins with no step, whoever began it (l.594)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    // A tell the rule was not asked of: the stage is written as a card's own start writes it.
+    const k = keysOf(e);
+    k.st = 'tell';
+    k.until = bed.state.clock.tick + bed.ctx.data.stepHz;
+    bed.step(1);
+    expect(h.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+  });
+
+  it('closes the body\'s one chance when its first tell begins with no copy shown (l.594)', () => {
+    const bed = bedAt(false);
+    const a = put(bed, HOUND, 1);
+    const b = put(bed, HOUND, -1);
+    // The first body is held where it stands, so that its copy keeps the one place of this level.
+    a.stunUntil = Number.MAX_SAFE_INTEGER;
+    const first = shown(bed, a);
+    expect(glamourStage(b)).toBe('none');
+    for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(b).st !== 'tell'; i++) bed.step(1);
+    expect(keysOf(b).st).toBe('tell');
+    expect(first.phase).toBe('tell');
+    expect(copies(bed, b)).toHaveLength(0);
+    bed.step(1);
+    expect(glamourStage(b)).toBe('over');
+    enemies.remove(bed.state, bed.ctx, a.id, 'silent');
+    let seen = 0;
+    bed.step(bed.ctx.data.stepHz * 4, () => void (seen += copies(bed, b).length));
+    expect(seen).toBe(0);
+  });
+});
+
+describe('Fae Glamour: the step', () => {
+  it.each(GLAMOUR_CARRIERS.map((n) => [n]))('%s steps to its copy and tells from there', (name) => {
+    const { bed, e, h, point } = stepping(name);
+    const from = { ...e.pos };
+    expect(placeOf(e)).toBeDefined();
+    expect(keysOf(e).st).toBe('move');
+    const n = stepTicks(bed);
+    let last = { ...e.pos };
+    for (let i = 1; i < n; i++) {
+      bed.step(1);
+      expect(glamourStage(e)).toBe('step');
+      expect(keysOf(e).st).toBe('move');
+      // The copy stands locked; the body walks the straight line to it, with no touch (l.595, l.596, l.597).
+      expect(at(h)).toEqual(point);
+      expect(h.phase).toBe('tell');
+      expect(e.contact).toBe(false);
+      expect(placeOf(e)).toBeDefined();
+      expect(gap(e.pos, point)).toBeLessThan(gap(last, point));
+      expect(gap(e.pos, from) + gap(e.pos, point)).toBeCloseTo(gap(from, point));
+      // "turns its full body toward the copy" (l.596).
+      expect(keysOf(e).fx * (point.x - e.pos.x) + keysOf(e).fy * (point.y - e.pos.y)).toBeCloseTo(gap(e.pos, point));
+      last = { ...e.pos };
+    }
+    bed.step(1);
+    // P3 (l.596): the body stands in the copy's footing, the copy is used, the parent's tell begins at once.
+    expect(e.pos.x).toBeCloseTo(point.x);
+    expect(e.pos.y).toBeCloseTo(point.y);
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBe('used');
+    expect(glamourStage(e)).toBe('over');
+    expect(keysOf(e).st).toBe('tell');
+    expect(placeOf(e)).toBeDefined();
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+  });
+
+  it('carries an elite of the three bodies by the same rule: its copy, its step, its tell from there (l.601)', () => {
+    const { bed, e, h, point } = stepping(HOUND, 'elite');
+    expect(e.form).toBe('elite');
+    bed.step(stepTicks(bed));
+    expect(e.pos.x).toBeCloseTo(point.x);
+    expect(e.pos.y).toBeCloseTo(point.y);
+    expect(h.own['out']).toBe('used');
+    expect(keysOf(e).st).toBe('tell');
+  });
+
+  it('adds its time to the parent\'s tell and shortens nothing of it (l.596)', () => {
+    const tellOf = (bed: Bed, e: Enemy): { ticks: number; at: Vec } => {
+      for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(e).st !== 'tell'; i++) bed.step(1);
+      const origin = { ...e.pos };
+      let ticks = 0;
+      for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(e).st === 'tell'; i++) {
+        bed.step(1);
+        ticks += 1;
+      }
+      expect(keysOf(e).st).toBe('strike');
+      return { ticks, at: origin };
+    };
+    const plain = bedAt();
+    const p = put(plain, HOUND);
+    shown(plain, p);
+    const own = tellOf(plain, p);
+    const { bed, e, point } = stepping(HOUND);
+    const begun = bed.state.clock.tick;
+    const stepped = tellOf(bed, e);
+    expect(stepped.ticks).toBe(own.ticks);
+    expect(stepped.at.x).toBeCloseTo(point.x);
+    expect(stepped.at.y).toBeCloseTo(point.y);
+    expect(bed.state.clock.tick - begun).toBe(stepTicks(bed) + own.ticks);
+  });
+
+  it('shows no second copy after the step, the attack and its cooldown (l.598)', () => {
+    const { bed, e } = stepping(HOUND);
+    bed.step(stepTicks(bed));
+    expect(glamourStage(e)).toBe('over');
+    let seen = 0;
+    bed.step(bed.ctx.data.stepHz * 6, () => void (seen += copies(bed, e).length));
+    expect(seen).toBe(0);
+    expect(glamourStage(e)).toBe('over');
+  });
+
+  it('keeps the copy and walks on while the land has no place, and steps when one is free (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    shown(bed, e);
+    const never = Number.MAX_SAFE_INTEGER;
+    const v = bed.state.view;
+    const held = Array.from({ length: bed.ctx.data.stepHz }, () => addHazard(bed.state, {
+      ownerId: -1, owner: 'enemies', attack: 'a place', class: NEUTRAL_CLASS, phase: 'tell',
+      shape: { kind: 'circle', x: v.x - v.w, y: v.y - v.h, r: 0 }, liveAt: never, endAt: never, once: true, raw: 0, effect: 'none', own: { place: true, effect: 'none' },
+    }));
+    lure(bed, e);
+    const was = { ...e.pos };
+    bed.step(2);
+    expect(glamourStage(e)).toBe('copy');
+    expect(placeOf(e)).toBeUndefined();
+    expect(gap(e.pos, was)).toBeGreaterThan(0);
+    for (const h of held) h.phase = 'spent';
+    lure(bed, e);
+    bed.step(1);
+    expect(glamourStage(e)).toBe('step');
+    expect(placeOf(e)).toBeDefined();
+  });
+
+  it('ends the step where the body stands when the rider pops the copy, and gives the place back with no tell (l.597)', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(1);
+    // Through the locked copy, across the body's line to it, and on to far from the body.
+    rideThrough(bed, point, bed.state.view.w / 3, across(e.pos, point));
+    const stood = { ...e.pos };
+    bed.step(1);
+    expect(h.own['out']).toBe('pop');
+    expect(glamourStage(e)).toBe('over');
+    expect(gap(stood, point)).toBeGreaterThan(e.radius);
+    bed.state.rider.prev = { ...bed.state.rider.pos };
+    bed.step(1);
+    expect(keysOf(e).st).toBe('move');
+    expect(placeOf(e)).toBeUndefined();
+  });
+
+  it('lets the pop win over an arrival on the same tick (l.597)', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(stepTicks(bed) - 1);
+    expect(glamourStage(e)).toBe('step');
+    const stood = { ...e.pos };
+    rideThrough(bed, point, bed.state.view.w / 3, across(stood, point));
+    bed.step(1);
+    expect(h.own['out']).toBe('pop');
+    expect(gap(stood, point)).toBeGreaterThan(0);
+    // The body did not land in the copy's footing on that tick.
+    expect(gap(e.pos, point)).toBeGreaterThan(gap(stood, point) / 2);
+  });
+
+  it('ends the step at the foot point when a root stops the body (l.597)', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(1);
+    const stood = { ...e.pos };
+    sharedStatus(e).rootUntil = Number.MAX_SAFE_INTEGER;
+    bed.step(1);
+    expect(h.own['out']).toBe('end');
+    expect(glamourStage(e)).toBe('over');
+    expect(gap(stood, point)).toBeGreaterThan(e.radius);
+    expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+  });
+
+  it('pauses the step through a freeze and lands the same count of steps after it (l.597)', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(1);
+    const frozen = stepTicks(bed);
+    e.stunUntil = bed.state.clock.tick + frozen + 1;
+    const stood = { ...e.pos };
+    bed.step(frozen, () => {
+      expect(e.pos).toEqual(stood);
+      expect(glamourStage(e)).toBe('step');
+      expect(h.phase).toBe('tell');
+      expect(placeOf(e)).toBeDefined();
+    });
+    bed.step(stepTicks(bed) - 2);
+    expect(glamourStage(e)).toBe('step');
+    bed.step(1);
+    expect(h.own['out']).toBe('used');
+    expect(e.pos.x).toBeCloseTo(point.x);
+    expect(e.pos.y).toBeCloseTo(point.y);
+    expect(keysOf(e).st).toBe('tell');
+  });
+
+  it('ends the step where a solid has come to stand in its way (l.597)', () => {
+    const { bed, e, h, point } = stepping(HOUND);
+    bed.step(1);
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle((e.pos.x + point.x) / 2, (e.pos.y + point.y) / 2, e.radius / 4) }];
+    for (let i = 0; i < stepTicks(bed) && glamourStage(e) === 'step'; i++) bed.step(1);
+    expect(h.own['out']).toBe('end');
+    expect(gap(e.pos, point)).toBeGreaterThan(0);
+  });
+});
