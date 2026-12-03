@@ -109,6 +109,22 @@ describe('the spray at the end of a big body\'s death', () => {
     // a small body's puff is the body's own size, not the cap's
     expect(lay({ t: 0, size: unit })[0]!.sx).toBeCloseTo(BIG.puff * LOOK.dustGrow[0], 12);
   });
+  it('keeps every spurt at a lower word of the graphics quality and thins the puffs of dust only', () => {
+    const thin = (dust: number) => (): EffectSettings => ({ blood: true, brightness: 1, dust });
+    let puffs = 0, spurtsKept = 0, all = 0;
+    for (let id = 1; id <= 60; id++) {
+      const whole = lay({ t: 0.9, id }), less = lay({ t: 0.9, id }, thin(0.25));
+      expect(spurts(less), String(id)).toEqual(spurts(whole));
+      for (const l of less) expect(whole).toContainEqual(l);
+      puffs += less.length - spurts(less).length;
+      all += whole.length - spurts(whole).length;
+      spurtsKept += spurts(less).length;
+    }
+    expect(spurtsKept).toBeGreaterThan(0);
+    expect(puffs / all).toBeGreaterThan(0.1);
+    expect(puffs / all).toBeLessThan(0.4);
+    expect(lay({ t: 0.9 }, thin(1))).toEqual(lay({ t: 0.9 }));
+  });
   it('reads nothing but its item, and lays nothing without the pack or without a size', () => {
     const p = bigDeathSpray(every, on, unit, packedUpToL());
     const a = sink(), b = sink();
@@ -124,5 +140,17 @@ describe('the spray at the end of a big body\'s death', () => {
     expect(k.laid.length).toBe(0);
     joined(every)(item({ t: 0.5 }), k.sink);
     expect(k.laid.length).toBeGreaterThan(0);
+  });
+  it('a giant of stone crumbles to grit and never to blood, with blood on (the look its painter hands over)', () => {
+    const stone = new Set(['enemy_la1_giant_gargoyle_hound']);
+    for (const t of [0, 0.3, 0.6, 0.9]) {
+      const k = sink();
+      bigDeathSpray(every, on, unit, packedUpToL(), stone)(item({ t, look: 'enemy_la1_giant_gargoyle_hound' }), k.sink);
+      expect(k.laid.some((l) => l.frame.startsWith('blood')), `at ${t}`).toBe(false);
+      expect(k.laid.some((l) => l.frame === 'grit'), `at ${t}`).toBe(true);
+      const boar = sink();
+      bigDeathSpray(every, on, unit, packedUpToL(), stone)(item({ t }), boar.sink);
+      expect(boar.laid.some((l) => l.frame.startsWith('blood')), `the boar at ${t}`).toBe(true);
+    }
   });
 });

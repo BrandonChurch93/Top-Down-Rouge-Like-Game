@@ -85,13 +85,13 @@ function bindResults(elements: LayoutElement[], state: State): void {
   }
   // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
   for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
-  // Phase 1 holds one level and no Upgrades screen (work/PHASE-1-MAP.md 6.1): the two buttons show, dim.
-  for (const key of [NEXT, 'run.result.upgrades']) for (const el of byKey(elements, key)) el.off = true;
+  // NEXT LEVEL and UPGRADES are live, as composed (game-plan/SCREENS-run.md l.823, l.1358): the app opens the
+  // next level's Loadout and the Upgrades (src/app/core.ts; game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.174).
   // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
-  // STAND-IN: it stays dim. What it opens (the mount's reveal on a first win, else the World Map) asks whether
+  // STAND-IN: it is dim. What it opens (the mount's reveal on a first win, else the World Map) asks whether
   // the win is the first, which is the account's and which no save keeps yet.
-  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
+  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) { el.text_key = CONTINUE; el.off = true; }
 }
 export const bind: Binder = (elements, { state }) => {
   if (state !== null) bindResults(elements, state);
