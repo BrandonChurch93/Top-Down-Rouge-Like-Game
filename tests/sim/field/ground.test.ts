@@ -640,6 +640,9 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
     const holder = body(f, farPlace(f, 0).x, farPlace(f, 0).y, { form: 'elite', hpClass: 'Elite' });
     const staff = body(f, cx, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: holder.id, maxHp: pairs[5]! });
     const stout = body(f, cx + edge, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: holder.id, maxHp: (pairs[1]! / pairs[0]!) * 2 });
+    // A named elite's part takes the elite's pair too (the contract owner's word of Dec 3, 2026, 2:04 PM MT).
+    const named = body(f, farPlace(f, 1).x, farPlace(f, 1).y, { form: 'namedElite', hpClass: 'Elite' });
+    const namedStaff = body(f, cx - edge, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: named.id, maxHp: pairs[5]! });
     expect(staff.maxHp).toBe(part.maxHp);
     expect(staff.maxHp * pairs[0]!).toBeLessThan(pairs[1]!);
     expect(pairs[0]).not.toBe(pairs[4]);
@@ -652,6 +655,7 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
       { enemyId: lords.id, amount: pairs[7]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
       { enemyId: staff.id, amount: pairs[5]! * pairs[0]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
       { enemyId: stout.id, amount: pairs[1]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: namedStaff.id, amount: pairs[5]! * pairs[0]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
     ]);
   });
 });
