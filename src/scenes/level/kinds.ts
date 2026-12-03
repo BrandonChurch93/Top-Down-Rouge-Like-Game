@@ -65,10 +65,23 @@ export interface DrawItem {
   /** A damage number's value; a body's share of health left. */
   value: number;
   flags: number;
+  /**
+   * The moment of a body, for a painter of src/world/ (src/contracts/world.ts, WorldItem): its speed in L a
+   * second, the tick it came on screen, the tick of its last hit, the tick it died. `undefined` where the scene
+   * does not know it and on every other kind. The stand-ins read none of them but `deadAt`: a dead body has
+   * no stand-in (the burst is the stand-in's death).
+   */
+  speed: number | undefined;
+  since: number | undefined;
+  hitAt: number | undefined;
+  deadAt: number | undefined;
 }
 
 export function blankItem(): DrawItem {
-  return { kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 };
+  return {
+    kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
+    speed: undefined, since: undefined, hitAt: undefined, deadAt: undefined,
+  };
 }
 
 /**
