@@ -26,6 +26,13 @@ THE PROPOSAL (my half; the ledger's half is the sheets' painter's):
 4. One file for the two byte-same pairs (the second name a row with `copy_of`, as icon.tick.dark is today): 1.9 MB less, in both holds' sums where they fall. Mine, in the next kit rev, if the lead says yes.
 5. What is not mine: the painter that loads and releases by the hold (src/ui/paint.ts, the screens' agent); the ledger that counts two holds and a land (src/app/doorways/picture-memory.mjs and pipeline/PICTURE-MEMORY.tsv); the moment a land is released after the lord falls (Mount won stands then: if the land is still loaded under it, the 10.5 MB it asks that a run does not hold count in a run, 169.4 MB; MEASURED by the same walk with Mount won added to the run's screens). UNKNOWN to me: the weight of the lands after LA1.
 
+THE SHEETS' PAINTER'S HALF (its mail of 11:56 AM MT, its words shortened; STATED by it, not measured by me):
+- Yes to two holds. In the ledger `menus` would be one more group never held together with a land: peak = base + the heaviest of (menus, each land), where base holds the run's kit. The same sum as mine.
+- The ledger's script (src/app/doorways/picture-memory.mjs) is not its folder; it only runs it and commits pipeline/PICTURE-MEMORY.tsv. Its owner is UNKNOWN to it by name (commit dcfe3356). With the script, tests/doorways/picture-memory.test.ts and picture-memory-check.mjs must move: the check proves in a browser that a land's textures are given back, and needs the same proof for `menus`.
+- How the register says the hold, its pick: a field `hold` on each row of kit/register.json, carried by my script into public/assets/ui/pack.json. No file moves.
+- WORLD 8 bc9c8a4d, MEASURED by it: 170 pictures; base 168 files, 128.3 MB; LA1 2 files, 71.2 MB; peak 199.5 MB of 300. A later land's weight: UNKNOWN (LA1 alone is packed).
+- MEASURED by it in a browser (M12.8's check, its scratch merge 3c45f295): 33 textures held on the HUD; peak 91.2 MB wide, 93.3 MB iPad, 92.3 MB sideways phone; 3.6 to 5.6 MB on the Title; 19.9 to 22.1 MB after the run. So the page holds far less today than the ledger says: the ledger counts every shipped picture as loaded. UNKNOWN: whether a picture decoded by the loader and not yet drawn is held outside that count. The proposal must say which of the two "held" means.
+
 The measure's table, a screen a line (MB it asks counts what stands behind a prompt too, as its layouts carry it):
 
 | screen | half | pictures it asks | MB | it alone asks | MB |
