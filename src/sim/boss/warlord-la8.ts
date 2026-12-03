@@ -54,12 +54,23 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
+// THE GUARDS' SEAM (addendum 014, rule 10 "The guards' part is built as the card writes it"; the lead's pick
+// of Dec 3, 2026, 12:03 PM MT; agreed with the enemies' builder by mail, its word received at 12:08 PM MT):
+// - Here: the posts. Each living guard that has a post in a standing square carries it on its own body
+//   (`post`: its place, the outward step of its side, whether it is clear), written on every tick of the
+//   square and taken off on the tick the square breaks, the tick its last guard is dead, and from a guard
+//   that has no post (laySeam). This file reads no guard but whether it lives, moves none, and writes no
+//   other word of one.
+// - The enemies' module (l.170, l.171): a guard with a post walks to it at its own gait, waits where it is
+//   while the post is not clear, starts no tell on the way, stands on it facing outward and strikes only
+//   outward; with no post it chases as the kit's. It reads the post in enemies.move, which the loop calls
+//   before boss.move in the same step (contract/steps.ts, step 6): what is written on one tick is read on
+//   the next.
+// - A post is a place a ground body may stand on, as far as solids go: it lies on the square's outline, and
+//   the standard's place passed rule 2 (no solid's edge, wall of the map or wall of the ring nearer the
+//   outline than `way_out_clear_L`). The other guards, the Hierarch and the knight are not counted.
+//
 // WAITS:
-// - The guards' own part (l.170, l.171: they walk to their posts, wait while a post is not clear, start no
-//   tell on the way, face outward and strike only outward on a post, leave for their chase when the square
-//   is broken): the enemies' module moves a guard and reads no state of a role yet (CONTRACT 3; warlord.ts
-//   writes nothing on a guard either). Each post here names its guard, its place, its facing and whether it
-//   is clear, for that module to read. Until it does, the guards chase as the kit's.
 // - `hierarch.align_s`, `hierarch.reform_s` (l.170 "over 1.0 s", "in 0.6 s") and `hierarch.post_clear_L`
 //   (l.170 "within 2 L of the knight"): three numbers the card writes with no name. They wait no more: the
 //   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
@@ -89,6 +100,8 @@ export type Post = {
   y: number;
   /** The way a guard on it faces: outward (l.171). */
   face: number;
+  /** The same way as a step of length one: one of the four compass steps, each part whole (outOf). */
+  out: Vec;
   /** False while the post lies within `hierarch.post_clear_L` of the knight: its guard waits where it is (l.170). */
   clear: boolean;
 };
@@ -243,7 +256,7 @@ function postsOf(ctx: Ctx, c: Vec, open: number, guards: readonly { id: number }
     for (const along of [-off, off]) {
       const x = c.x + n.x * half + t.x * along + 0;
       const y = c.y + n.y * half + t.y * along + 0;
-      posts.push({ guard: guards[posts.length]?.id ?? -1, x, y, face, clear: clearL === null || dist({ x, y }, rider) > clearL });
+      posts.push({ guard: guards[posts.length]?.id ?? -1, x, y, face, out: { x: n.x, y: n.y }, clear: clearL === null || dist({ x, y }, rider) > clearL });
     }
   }
   return posts;
@@ -255,6 +268,32 @@ function postsOf(ctx: Ctx, c: Vec, open: number, guards: readonly { id: number }
  */
 function standingGuards(state: State, fight: BossFight): { id: number }[] {
   return warlordOwn(fight).guards.filter((g) => state.enemies.some((e) => e.id === g.id && !e.gone));
+}
+
+/**
+ * The post a guard carries on its own body for the enemies' module (THE GUARDS' SEAM above): the place it
+ * walks to and stands on, the outward step of its side (one of the four compass steps, each part a whole
+ * nought or one, to or fro, and never a nought with a sign), and whether the post is clear of the knight.
+ * STAND-IN: the word is the contract's to name on Enemy (asked Dec 3, 2026, 12:09 PM MT; with the contract's builder since);
+ * until its cut is on main it is read and written through this type, with the same keys.
+ */
+export type GuardPost = { x: number; y: number; face: Vec; clear: boolean };
+type Posted = { id: number; post?: GuardPost };
+
+/**
+ * The guards' seam, written: each body whose id a post names carries that post (a post names living guards
+ * only: postsOf is handed standingGuards); every other body carries none. With no post in the list (the square broken, its last guard dead) every post is taken off.
+ * Only this file writes the word, and one boss fights at a time, so a post on a body is this square's.
+ */
+function laySeam(state: State, posts: readonly Post[]): void {
+  for (const e of state.enemies as Posted[]) {
+    const post = posts.find((p) => p.guard === e.id);
+    if (post === undefined) {
+      if (e.post !== undefined) delete e.post;
+      continue;
+    }
+    e.post = { x: post.x, y: post.y, face: { x: post.out.x, y: post.out.y }, clear: post.clear };
+  }
 }
 
 /** True when a place lies inside the square about `c`, its edge counted in. */
@@ -469,6 +508,7 @@ export function breakTheSquare(): Signature<WarlordSeams> {
         own.within = inSquare(place, half, state.rider.pos);
         own.through = false;
         own.posts = postsOf(ctx, place, own.open, guards, state.rider.pos);
+        laySeam(state, own.posts);
         return null;
       },
 
@@ -526,6 +566,7 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           own.posts = [];
           own.within = false;
           own.through = false;
+          laySeam(state, own.posts);
         }
         if (!own.formed || place === null) return;
         own.posts = postsOf(ctx, place, own.open, guards, rider);
@@ -543,6 +584,8 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           own.owed = true;
           own.broke = role.loop;
         }
+        // The guards' seam: each living guard carries its post of this tick; a broken square leaves none.
+        laySeam(state, own.posts);
       },
 
       /**

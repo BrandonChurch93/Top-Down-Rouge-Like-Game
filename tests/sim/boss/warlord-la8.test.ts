@@ -16,6 +16,7 @@ import type { BossRing, Bounds, Enemy, Hazard, Shape, Solid, SolidShape } from '
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn, standardFits, standardPlace, standardStep } from '../../../src/sim/boss/warlord-la8';
+import type { GuardPost } from '../../../src/sim/boss/warlord-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
@@ -1369,5 +1370,195 @@ describe('addendum 014, rule 8: the square is laid about the standard\'s place, 
     }
     expect(sq(f).open).toBe(SOUTH);
     expect(sq(f).turns).toBe(1);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// The guards' seam (addendum 014, rule 10; LA8 l.170, l.171): the post each guard carries on its own body
+// for the enemies' module. What a guard does with it is that module's and is proved there.
+// ---------------------------------------------------------------------------------------------------------
+
+/** The post a body carries, or none. */
+const postOf = (e: Enemy): GuardPost | undefined => (e as Enemy & { post?: GuardPost }).post;
+/** The posts every body of the field carries, by the body's id. */
+const carried = (f: F): Map<number, GuardPost> => new Map(f.state.enemies.filter((e) => postOf(e) !== undefined).map((e) => [e.id, postOf(e)!]));
+/** What the square's own list says each living guard should carry: the list is proved by the tests above. */
+function owedPosts(f: F): Map<number, GuardPost> {
+  const owed = new Map<number, GuardPost>();
+  for (const p of sq(f).posts) {
+    if (p.guard < 0) continue;
+    const out = OUT.find((o) => Math.abs((p.x - sq(f).place!.x) * o.x + (p.y - sq(f).place!.y) * o.y - half(f)) < NEAR)!;
+    owed.set(p.guard, { x: p.x, y: p.y, face: { x: out.x, y: out.y }, clear: p.clear });
+  }
+  return owed;
+}
+/** One more guard of the test's own: a living guard's like under a new id, in the role's list after the others. */
+function oneMore(f: F): Enemy {
+  const like = guards(f)[0]!;
+  const more = structuredClone(like);
+  more.id = Math.max(...f.state.enemies.map((e) => e.id)) + 1;
+  delete (more as Enemy & { post?: GuardPost }).post;
+  f.state.enemies.push(more);
+  own(f).guards.push({ id: more.id, kind: own(f).guards[0]!.kind });
+  return more;
+}
+
+describe('addendum 014, rule 10: the guards\' seam, the post each guard carries', () => {
+  it('on the tick a call forms the square each living guard carries its post: the place, the outward step of its side, and whether it is clear; no other body carries one', () => {
+    const f = hierarch();
+    stand(f, outside(f, W));
+    for (const go = turns(f); go() && !sq(f).formed; ) {
+      tick(f);
+      if (!sq(f).formed) expect(carried(f).size).toBe(0);
+    }
+    expect(sq(f).formed).toBe(true);
+    expect(guards(f).length).toBeGreaterThan(1);
+    expect([...carried(f).keys()].sort()).toEqual(guards(f).map((g) => g.id).sort());
+    expect(carried(f)).toEqual(owedPosts(f));
+    for (const g of guards(f)) {
+      const post = postOf(g)!;
+      // On the square's outline about the standard's place, facing straight out of its side.
+      expect((post.x - sq(f).place!.x) * post.face.x + (post.y - sq(f).place!.y) * post.face.y).toBeCloseTo(half(f), 9);
+      expect(far(post, sq(f).place!)).toBeCloseTo(Math.hypot(half(f), n(f, 'hierarch.post_offset_L')), 9);
+      // The post is its own: nothing of the square's list is handed out to be written through.
+      expect(sq(f).posts.some((p) => (p as unknown) === post || (p as { out?: unknown }).out === post.face)).toBe(false);
+    }
+  });
+
+  it('the outward step is one of the four compass steps, each part a whole nought or one, to or fro, and no nought carries a sign: on every side a square can open to', () => {
+    const seen = new Set<string>();
+    for (const side of [N, E, SOUTH, W]) {
+      const f = formed(hierarch(), side);
+      for (const g of guards(f)) {
+        const face = postOf(g)!.face;
+        expect(OUT.some((o) => Object.is(o.x, face.x) && Object.is(o.y, face.y))).toBe(true);
+        expect(Object.is(face.x, -0) || Object.is(face.y, -0)).toBe(false);
+        seen.add(`${face.x},${face.y}`);
+      }
+      // No post on the open side: no guard faces the way the door does.
+      const door = OUT[sq(f).open]!;
+      for (const g of guards(f)) expect(postOf(g)!.face).not.toEqual({ x: door.x, y: door.y });
+    }
+    expect(seen.size).toBe(4);
+  });
+
+  it('written on every tick of a standing square: the post follows the knight\'s nearness (clear) and is put back where another hand took it off or changed it', () => {
+    const f = formed(hierarch(), W);
+    const clearL = n(f, 'hierarch.post_clear_L');
+    const first = guards(f)[0]!;
+    const post = sq(f).posts.find((p) => p.guard === first.id)!;
+    const away = postOf(first)!.face;
+    stand(f, { x: post.x + away.x * (clearL - NEAR), y: post.y + away.y * (clearL - NEAR) });
+    tick(f);
+    expect(postOf(first)!.clear).toBe(false);
+    expect(carried(f)).toEqual(owedPosts(f));
+    stand(f, { x: post.x + away.x * (clearL + NEAR), y: post.y + away.y * (clearL + NEAR) });
+    tick(f);
+    expect(postOf(first)!.clear).toBe(true);
+    expect(carried(f)).toEqual(owedPosts(f));
+    delete (first as Enemy & { post?: GuardPost }).post;
+    postOf(guards(f)[1]!)!.x += clearL;
+    tick(f);
+    expect(carried(f)).toEqual(owedPosts(f));
+  });
+
+  it('a chime turns the square: on that tick each guard carries its post of the turned square, with its new place and its new outward step', () => {
+    const f = formed(hierarch(), W);
+    const before = structuredClone([...carried(f)]);
+    stand(f, outside(f, N));
+    chime(f);
+    expect(sq(f).open).toBe(SOUTH);
+    expect(carried(f)).toEqual(owedPosts(f));
+    expect([...carried(f)]).not.toEqual(before);
+    for (const g of guards(f)) expect(postOf(g)!.face).not.toEqual({ x: OUT[SOUTH]!.x, y: OUT[SOUTH]!.y });
+  });
+
+  it('the square is broken: on that very tick no body carries a post, and none until the next call forms a square again', () => {
+    const f = formed(hierarch(), W);
+    // In by the open side's end: farther than hierarch.inside_L yet, the square stands.
+    comeIn(f, E, half(f) - NEAR);
+    expect(carried(f).size).toBe(guards(f).length);
+    rideIn(f, n(f, 'hierarch.inside_L') + NEAR);
+    expect(sq(f).formed).toBe(true);
+    expect(carried(f).size).toBe(guards(f).length);
+    rideIn(f, n(f, 'hierarch.inside_L'));
+    expect(sq(f).formed).toBe(false);
+    expect(guards(f).length).toBeGreaterThan(0);
+    expect(carried(f).size).toBe(0);
+    stand(f, outside(f, W));
+    for (const go = turns(f); go() && !sq(f).formed; ) {
+      expect(carried(f).size).toBe(0);
+      tick(f);
+    }
+    expect(sq(f).formed).toBe(true);
+    expect(carried(f)).toEqual(owedPosts(f));
+    expect(carried(f).size).toBe(guards(f).length);
+  });
+
+  it('a guard that falls carries none from that tick and the others take the posts that are theirs then; the last guard dead, no body carries one', () => {
+    const f = formed(hierarch(), W);
+    const all = guards(f);
+    slay(f, [all[0]!]);
+    tick(f);
+    expect(postOf(all[0]!)).toBeUndefined();
+    expect(carried(f)).toEqual(owedPosts(f));
+    expect([...carried(f).keys()]).toEqual(all.slice(1).map((g) => g.id));
+    slay(f);
+    tick(f);
+    expect(sq(f).formed).toBe(false);
+    for (const g of all) expect(postOf(g)).toBeUndefined();
+    expect(carried(f).size).toBe(0);
+  });
+
+  it('a square has six posts: a seventh guard carries none and chases as the kit\'s; a body that is no guard of the square has a post of another hand taken off', () => {
+    const f = formed(hierarch(), W);
+    while (guards(f).length < sq(f).posts.length + 1) oneMore(f);
+    const stranger = structuredClone(guards(f)[0]!);
+    stranger.id = Math.max(...f.state.enemies.map((e) => e.id)) + 1;
+    (stranger as Enemy & { post?: GuardPost }).post = { x: 0, y: 0, face: { x: 1, y: 0 }, clear: true };
+    f.state.enemies.push(stranger);
+    tick(f);
+    const posted = guards(f).filter((g) => postOf(g) !== undefined);
+    expect(posted.map((g) => g.id)).toEqual(guards(f).slice(0, sq(f).posts.length).map((g) => g.id));
+    expect(sq(f).posts.every((p) => p.guard >= 0)).toBe(true);
+    expect(postOf(guards(f)[sq(f).posts.length]!)).toBeUndefined();
+    expect(postOf(stranger)).toBeUndefined();
+    expect(carried(f)).toEqual(owedPosts(f));
+  });
+
+  it('this file moves no guard and writes no other word of one: a tick and a call of the signature\'s own leave every body as it was but for its post', () => {
+    const f = formed(hierarch(), W);
+    const bare = () => f.state.enemies.map((e) => {
+      const copy = structuredClone(e) as Enemy & { post?: GuardPost };
+      delete copy.post;
+      return copy;
+    });
+    const before = bare();
+    stand(f, outside(f, N));
+    S.tick!(f.state, f.ctx, f.fight, f.body);
+    expect(bare()).toEqual(before);
+    Object.assign(sq(f), { formed: false, posts: [], within: false, through: false });
+    S.called!(f.state, f.ctx, f.fight, f.body, []);
+    expect(sq(f).formed).toBe(true);
+    expect(bare()).toEqual(before);
+    expect(carried(f)).toEqual(owedPosts(f));
+  });
+
+  it('a fight with no place (rule 4): no body ever carries a post, through two loops', () => {
+    const o = ringOf(hierarch());
+    const side = n(hierarch(), 'hierarch.square_L');
+    const most = Math.ceil(o.r / side);
+    const shapes: SolidShape[] = [];
+    for (let a = -most; a < most; a++) for (let b = -most; b < most; b++) shapes.push(solidCircle(o.x + (a + 1 / 2) * side, o.y + (b + 1 / 2) * side, NEAR));
+    const f = lockedOn(hierarch(), shapes);
+    expect(sq(f).place).toBeNull();
+    stand(f, { x: o.x - half(f) - clearL(f), y: o.y });
+    let called = 0;
+    for (const go = turns(f); go() && own(f).loop < 2; ) {
+      tick(f);
+      called = Math.max(called, guards(f).length);
+      expect(carried(f).size).toBe(0);
+    }
+    expect(called).toBeGreaterThan(0);
   });
 });
