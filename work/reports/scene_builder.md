@@ -3,6 +3,343 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 16: the way out for the scene's signals, the show of a prop a lord's ring cleared (addendum 009), R11, R12, R14 to R18, the dev test's mend, the war chest's row (written Dec 3, 3:39 AM MT)
+
+Branch `agent/seam-pictures` (and `agent/scene`, the same commit). It holds main fa0ae7a1 (T22 LANDED), by a
+merge. Outside my folders, each lent by a lead's mail: the type's line `takeSignals?()` in
+`src/contracts/level-scene.ts` (mail of 3:06 AM, Q1); in `src/contracts/world.ts` the field `clearedAt?` with
+its comment on WorldItem (mail of 3:06 AM, addendum 009: "the prop's WorldItem carries `clearedAt`, as R9 does
+for the rider"; R9 lent the comment, this adds one optional field beside it: say if that was more than was
+lent and I take it out of the type and keep it on the scene's own item), for R11, R14, R15, R16 (mails of
+3:10 and 3:16 AM): `pixelL?`, `blood?`, `brightnessPct?` on WorldSink and the comments of `angle`, `look` and
+`form` for a spark and a burst, and for R17 (mail of 3:26 AM, "with the tick it broke in `brokenAt`"):
+`brokenAt?` on WorldItem with its comment (the same caveat as `clearedAt?`). `src/world/`, `src/sound/`, `src/scenes/test/`, `src/sim/contract/`,
+`src/data/MANIFEST.json`: not touched.
+
+### What it holds
+
+- `LevelScene.takeSignals?(): { trigger: string; key: string }[]` in the contract (the lead's Q1). The
+  signals the scene has for the sound since the last taking, in the order they arose; the taking empties
+  them. The app drains it after each tick of the rules and hands them to the sound's session. Optional: a
+  scene without it has none. `LevelView.takeSignals()` is what it was in SCENE 15; only its comment moved.
+- The show of a cleared solid (kit/addenda/009-a-lords-ring.md, rules 2 and 3; the lead's two mails of 3:06
+  and 3:08 AM). `model.ts` reads `state.field.solids` itself and no longer `solidsOf(state)`, since the reader
+  of what blocks leaves a cleared solid out. A solid whose entry carries `clearedAt` is listed, where every
+  solid is listed (right after the ground: beneath every danger mark, every prop, every body), for
+  `CLEARED_SHOW_TICKS` ticks from that tick, with `clearedAt` and `t` = the share of the show spent
+  (`(now + alpha - clearedAt) / CLEARED_SHOW_TICKS`, 0 to 1), and then no more. It adds no event, no mark of
+  the scene's own, no signal for the sound.
+- `clearedAtOf(solid)` in `model.ts`: the one place the word is read, by its name and guarded
+  (`typeof === 'number'`), until the rules' contract types it (`Solid.clearedAt?: number`, A's CONTRACT 3 or
+  3B). A solid without it stands. When the type lands the cast goes out: a rev of one line.
+- The stand-in (`table.ts`, `solid()`): with `clearedAt` it lays the shadow, the rim, the stone and the pale
+  top, and not the class's mark. All of it thins by `1 - t`; the top comes down onto the foot and draws in to
+  nothing; the shadow comes up under the foot; the foot keeps its place and its size. Its own stone colours
+  to the end: no flash, no ring, no burst, no colour of danger.
+- A painted prop: a painter registered for `('solid', look, form)` gets the same item and the scene lays
+  nothing of its own (the table's standing rule), so "a painted prop leaves by the same show, drawn from
+  `clearedAt`" is the painter's from the item: `clearedAt` (tick), `t` (0 to 1), `x`, `y`, `size` (the foot's
+  radius), `x2`, `y2` (a capsule's half spine), `look` (the class), `id`.
+- A mend met on the way, in the standing picture too: `solidFoot()` laid a long solid's foot as a box with a
+  whole disc at each end, so the three lay over one another. At full strength that shows nowhere; thinned it
+  showed as two brighter rounds at the ends (I saw it in the first stills). It is now the table's own
+  `capsule()`: a box and two half discs that meet. `tests/scenes/level/solids.test.ts` asks for the halves,
+  their places, their turn outwards and no whole disc in a long foot.
+- The dev page: `sceneDev.loadCleared(row, after, clear)` and `node src/scenes/level/dev/still.mjs --cleared`
+  (six stills a window: standing, the tick of the clearing, a third, two thirds, the last tick, a tick after).
+  The page stamps `clearedAt` on the demo state's three solids itself; no rule does it yet.
+
+### The eight asks (R11, R12, R14 to R18): all eight taken, two of them on a stand-in reading
+
+- R11 (the bodies' painter): `WorldSink.pixelL?`, the length of one device pixel in L in the window drawn
+  (`pointL` stays the length of one point). `view.ts` sets it in `lay()` as 1 over the device pixels an L
+  takes, and gives it as `LevelView.pixelL()`; the scene's own parts get it too (`PartSink.pixelL?`). A line
+  by code that is a whole number of `pixelL` wide is a whole number of device pixels. Optional in the type so
+  that a sink made by a test or by the lead's measuring scene stays whole; the scene always sets it.
+- R12 (the bodies' painter, with Q8): the health mark over a painted body clears the body as drawn. Where a
+  painter answered for the body, the mark's lower side (its dark back's) lies the height of its fill above
+  the drawn length of the body's class over its feet; over a stand-in it lies where it lay. The drawn length
+  is read from the plan's table (game-plan/BALANCE-feel.md l.233 to l.242, columns `Enemy class`, `Body
+  radius (L)`, `Drawn length (L)`, through `src/data/`): the elite's is the 1.35 L of l.239 and no number of
+  it is typed. No line of the plan places a bar over a body (its health-bar lines are the HUD's, the boss
+  bar's and the one under the mount, GAME-PLAN-systems.md l.551 and l.556): laid by a PICK, below. A hit's
+  number over a painted body rises from the top of that mark and no longer from the stand-in's.
+- R14 (the effects' painter): `WorldSink.blood?: boolean` and `WorldSink.brightnessPct?: number` beside
+  `quality`; the app sets them as it sets quality, by `LevelView.setBlood(on | null)` and
+  `LevelView.setBrightness(pct | null)` (null = not handed; a negative share is refused aloud). The number
+  is the setting's as it is written (`vfx_brightness_pct`), not rescaled. Absent on the sink = the app has
+  not handed it: a painter then takes the data's default itself.
+- R15 (the effects' painter): a spark's and a burst's item carry the direction of the blow in `angle`
+  (radians). The rules' events enemyHit and enemyKilled name the place the blow landed and the weapon, and
+  neither where it came from nor its way, so the scene stands in: the way from the rider to the place of
+  the hit, his facing where the two are one place. A PICK, below, and an ask of CONTRACT 4 (told to the
+  mapper): the blow's direction, or its origin, on enemyHit and enemyKilled.
+- R16 (the effects' painter): a burst's item carries the dead body's data id in `look` and its form in
+  `form`; the scene asks the register by them (`lookFor('burst', look, form)`), so a painter registered for
+  ('burst', ANY, ANY), as Q7's is, still answers.
+- R17 (the floors' painter): a prop that broke stays on the list with the tick it broke in `brokenAt`, where
+  it stood, with its look, its size and `t` (the share of the time spent, 0 towards 1), for
+  `BROKEN_SHOW_TICKS` ticks, under the props that stand, for a painter alone: where no painter answers for
+  `('prop', look, '')` nothing is listed and the stand-in's prop is gone at the break, as it was. The state
+  DROPS the prop at the break (`src/sim/field/index.ts` l.429, `breakProp`, the one place on main a prop
+  leaves `state.field.props`) and sends no event of it. So the scene stands in (`broken-props.ts`): a prop
+  the list held at the tick before and holds no more broke in this tick; read from two ticks that follow
+  each other only, nothing over a jump of the state. A PICK, below. It reads the state's list and not the
+  field's bag. The ask: the break's own word, an event with the prop's id, class and place, or the prop kept
+  with the tick it broke. My pick: CONTRACT 4 (3B is cut; the stand-in holds till then); told to the mapper.
+  The risk of the stand-in, said plainly: a prop that leaves the list some other way one day (a cull, a
+  clearing) would be shown as broken.
+- R18 (the rider's painter): under Reduce motion the rider's item carries no `since`; his `facing` is said
+  as ever. The setting off again: the tick of his last turn, as before.
+- The lead's line 2 of 3:26 AM, the fault of `tests/scenes/level/standins.test.ts` l.70: the test now reads
+  an outside file's code with its comments taken out (the same `strip` the folder's other checks use) and
+  holds what it held: the dev folder's path in no import, dynamic import, glob, address or entry outside the
+  folder. It proves its own reading: six ways of reaching the folder are each seen, four comments that name
+  it are each not. Not loosened to `from '...'` lines alone, so a dynamic import or an entry of the page is
+  still caught.
+- The lead's line 3, the floors' painter's ask: the demo state (`dev/demo-state.ts`; the list is there, not
+  in `table.ts`) shows a war chest: its row of chests and props is six places now (elite, boss, elite
+  touched, war, the two props). A test holds that the demo shows every source of `CHEST_SOURCES`.
+- For the contract agent (A's mail of 3:26 AM, two lines owed so that CONTRACT 3's last cut can go in):
+  `dev/ride.ts` `shapeCentre` reads a shape that is neither circle, capsule nor ring by a box's words (x, y
+  the middle; hx, hy; w), and `tests/scenes/level/model.test.ts` writes its unknown pickup kind past the
+  type. Both compile on today's main and are meant to compile on the cut; MEASURED on today's only.
+
+### Rule 5 of the addendum (the ground's dressing): nothing is built
+
+STATED (read, not run). Today's fields seed no ground decal at all: the rules' field holds gems, coins,
+pickups, chests, props and solids, and `src/sim/contract/types.ts` l.593 says "ground decal is no solid and
+is never in the list"; the scene draws the ground as one flat item with no decal on it. So no decal can lie
+inside a locked ring, and nothing is built.
+What will make it a case, so that it is not forgotten: (1) my land floors, built and not yet wired
+(`src/scenes/level/lands.ts`; the wiring is the rev after T22 LANDED): LA3 lays dark still pools, LA5 thin
+blue cracks, LA6 basalt slabs with embers in them. LA6's card (ENEMIES-lords.md l.466) puts molten cracks
+beyond the rim, LA7's (l.555) and LA8's (l.655) their pools. With that rev the ground's row must leave those
+marks out inside a locked lord's ring: I take it into that rev. (2) The floors painter's painted decals
+(branch `agent/world-floors` held LA1's only when I read it): theirs to judge against LA1's line 53 ("grass
+and whole pieces of rubble stay beyond the rim").
+
+### MEASURED
+
+- `npm test`: exit 0. 236 files: 235 passed, 0 failed, 1 skipped; 3,196 tests: 3,153 passed, 0 failed, 43 skipped
+  (the lead's trial of fa0ae7a1: 230 files passed, 1 skipped; 3,124 passed, 42 skipped). Run on the tree of
+  this rev before this file was laid in; the file is the one thing added after the run.
+- `npm run build`: exit 0. dist/ holds 702 files, 14,882,022 bytes; paths in dist/index.html that are not relative:
+  0; outside addresses in dist/ that could be loaded: 0.
+- `npx vitest run tests/scenes/level/`: 18 files, 129 passed, 0 failed, 0 skipped (113 at SCENE 15; 5 new in
+  `cleared-solids.test.ts`, 4 in the new `seam-marks.test.ts`, 5 in the new `broken-props.test.ts`, 1 in
+  `seam.test.ts`, 1 in `seam-rider.test.ts`).
+- Controls of R17, R18 and the row, run on the last tree, each a break of one line, put back and `cmp`
+  ("restored" printed): `since` kept under Reduce motion (1 red); a broken prop listed with no painter (1
+  red); no `brokenAt` on it (3 red); a jump of the state read as a break (1 red); no war chest in the demo
+  (1 red).
+- Controls of the five asks, each a break of one line in `src/`, the scene's tests run, the file put back and
+  `cmp` against the kept copy ("restored" printed): the bar over a painted body not lifted (1 red, run again
+  on the last tree); the gap above the drawn height left out (1 red, run again on the last tree); `pixelL`
+  set to a point's length (3 red); blood always on (1 red); no `angle` on a spark or a burst (3 red); a burst
+  without its form (1 red); a number not lifted over a painted body (1 red). The five not run again were
+  run before one test's own fault was mended (a painter left registered from one window into the next), with
+  that test red beside them; counts are the reds beyond it.
+- Controls, each a break of one line in `src/`, the test run, the line put back and `cmp` against the kept
+  copy: the show never ends (2 red); `t` not set (2 red); the stand-in ignores `clearedAt` (1 red); the top
+  does not come down (1 red). After the mend of the foot, before the tests were moved to it: 2 red
+  (`solids.test.ts`, the ends; `cleared-solids.test.ts`, the foot), which is the tests seeing the shape.
+- Stills, `node src/scenes/level/dev/still.mjs --cleared` (exit 0, 18 stills, 0 requests to another site, no
+  error of the page), under `out/work/scene/` (git ignores it), sha256's first 16:
+  wide 0-standing 504807db72df7b05, 1-cleared 66fe3c9505746dfa, 2-third 44f16febe41f6cb7, 3-two-thirds
+  647270a4f9ba4080, 4-last-tick e1546dc06ca062e0, 5-after 812dba1f0edca1f9;
+  ipad 9767de3acf2cd3b6, 58cf733a580b70a0, 85df11825890eb8c, abfb760881a8382e, c76db036e80bb0bc,
+  a0c131ce297ae304; phoneUpright a521e1449a002032, 2772de276c424b98, 9441053f4a00dbde, bee190624ea07c71,
+  046058503752ed32, fdbc0763347dc9ca. Parts at wide: 506 standing, 503 through the show (the three class
+  marks gone), 483 after (the three solids gone).
+
+### What I see in the stills
+
+(The eighteen stills of the cleared show were made before the demo's row of chests took its sixth place and
+before the eight asks: the solids' own pictures are not touched by either, the chests and props in them stand
+a place off from today's. Not made again.)
+
+Looked at: the six of wide whole and two of its solids (the round one at the right, the long one at the left)
+cut out large; ipad and phoneUpright at four stops each, small.
+- Standing: the three grey stones as they were, each with its class's mark on a pale top.
+- The tick of the clearing: the mark on the top is gone at once and the stone is still whole. FAULT, small:
+  the mark does not fade, it is there one tick and not the next. It is a dark thin line on a pale top and no
+  flash; I left it, since from the lock the prop blocks nothing and the mark is what says "this blocks".
+- A third: the stone is darker and flatter, the pale top about half its width and lower, the shadow shorter.
+- Two thirds: a faint dark round with a small pale dot (the long one: a faint dark bar with a thin pale
+  line); the grass tufts of the ground show through it.
+- The last tick: all but gone; a ghost of the rim can be found if looked for. A tick after: bare ground.
+- It reads as a stone going down into the ground and not as a thing struck: nothing brightens, nothing grows.
+  FAULT of the look: as it thins it goes darker before it goes clear, since the dark rim lies under the
+  stone and shows through it. A painted prop will not have this.
+- The hazards, the ring, the bodies, the chests, the HUD: the same in all six. In the demo state the three
+  solids lie outside the demo's arena ring, so no still shows a stone going from inside a ring, and none
+  shows a danger mark lying over a fading stone (the test holds that order at every tick, for the four kinds
+  of danger mark; the picture does not show it).
+- In the first stills (before the mend) the long stone showed two brighter rounds at its ends through the
+  fade; in these it is one even shape.
+
+### PICKS
+
+42 in my folders by `node tools/picks.mjs` (430 in 126 files in the tree; `work/PICKS.md` put back, not
+committed). New in this rev, six:
+- `src/scenes/level/broken-props.ts` l.14: `BROKEN_SHOW_TICKS` = the cleared solid's `CLEARED_SHOW_TICKS`. No
+  plan line gives a break's length; the one length the build has for a prop leaving the picture is taken,
+  and no new number is typed. A painter whose break is shorter draws nothing once its own is spent.
+- `src/scenes/level/broken-props.ts` l.34: a prop gone from the list between two following ticks broke.
+- `src/scenes/level/bodies.ts` l.32: which row of the plan's table a body's radius reads its drawn length
+  from. The item carries a radius and no class: the rows of the least radius that is no smaller than the
+  body's, the tallest of them (two classes may share a radius); a body wider than every row takes the
+  tallest row's length grown by its radius over that row's.
+- `src/scenes/level/bodies.ts` l.52: where the health mark lies over a painted body: its lower side the
+  height of its fill above the drawn length. No plan line places it.
+- `src/scenes/level/model.ts` l.963: the blow's direction read as rider to hit place (R15).
+- `src/scenes/level/standin-style.ts` l.108, `CLEARED_SHOW_TICKS = 30` (the addendum's rule 3
+gives no length; the lead's mail of 3:06 AM: "fades over 30 ticks"). It is a number typed in my folder and
+not a setting of the plan: if the plan takes it as a named setting, the constant becomes a `settingNumber`.
+Readings that are not numbers, said here and not marked: the class's mark goes at the lock's tick; the top
+draws in to nothing as it comes down ("sinks to its foot").
+
+### NOT DONE
+
+- No still of a real clearing: no rule on main stamps `clearedAt` (the field's `clearSolids` and the lords
+  are not on main). The stills are of the demo state stamped by the dev page.
+- No still at phoneSideways (the three windows of Phase 1 only).
+- The feed of sounding props from `src/world/` (Q1, WORLD 3) and the app's draining of `takeSignals` (G): asked
+  by mail, theirs. Until the first, `setPropSource` in my folder stands and nothing in a run gives a prop.
+- The floors' wiring, rule 5's decals with it: the rev after T22 LANDED. The faint ring at
+  `fight.own.ringShown`: on the lead's word after B CAMERA. CONTRACT 3's rows (`part`, `child`, `Enemy.act`
+  to the item's `state`, `until`, `card`; `clearedAtOf` to the typed field): when it lands.
+- R12 covers the health mark and the hit's number. The stun's mark over a painted body still lies at the
+  stand-in's height. No still of a painted body with its bar: no painter is on my tree; the test holds the
+  heights at the three windows.
+- R15's true direction and R17's true break: not in the rules' events (see above); both stand-in readings.
+- No still of a broken prop or of a painted war chest: no painter of either is on my tree. One still made after the row's
+  change, `node src/scenes/level/dev/still.mjs --windows wide` (exit 0, 0 requests to another site, parts
+  554): `out/work/scene/level-wide.png` sha256 bc6f520095c53eb2..., `level-wide-standins.png`
+  f0004853fe62c0a1.... Seen in the row of chests, cut out large: four chests left to right, the elite's
+  brown with a thin gold ring, the boss's gold with a wide ring, the touched elite's brown with a thick pale
+  ring, the war chest dark red with no ring; then the crate and the barrel. FAULT, not new (the barrel
+  stands where it stood): the barrel at the right end lies half under a hit's number and close over the
+  big body's health mark.
+- `setQuality`, `setBlood`, `setBrightness` are on the view and not in the LevelScene contract: the app (G)
+  has to call them on the view, or the lead lends the contract's line for them.
+- The kind `health` (the health mark as an item of its own, so that the interface kit's painted bar can
+  come in by a painter): offered to Q8 for a rev after the floors' wiring; not built. Whose painter under
+  `src/world/` lays the kit's digits and bar is the lead's to name.
+
+### Needs (standing, none new but the last)
+
+The shake slider's setter; "this hazard is a warning"; the ring's gap; the boss's entry marks; weapon swings;
+a tell's start; sizes of ground things; `pos` on eliteWithdrawn and on riderHit; G's `setQuality` call; a feed
+of sounding props; the app draining `takeSignals`; `Solid.clearedAt` typed in the rules' contract; new: the
+blow's direction (or origin) on enemyHit and enemyKilled (CONTRACT 4); a prop's break as an event or a kept
+entry (CONTRACT 4); the app's calls of `setBlood` and `setBrightness`.
+
+## SCENE 15: the props' sounds, R9 (the rider's moments), no stand-in burst over a painted death, the going's tie (written Dec 3, 2:43 AM MT)
+
+Branch `agent/seam-pictures` on SEAM 2 1af14e7a (main d3960359). The whole `npm test` and `npm run build` are in
+the mail `SCENE 15 <rev>`: run on the tree that holds this file. Outside my folders: the comment on WorldItem in
+`src/contracts/world.ts` (lent by the lead's mail of 2:37 AM for R9; words only, no field).
+`src/world/`, `src/sound/`, `src/scenes/test/`, `src/sim/contract/`, `src/data/MANIFEST.json`: not touched.
+
+### What it holds
+
+- The lead's line 1 (going.test.ts l.200, 5,298 ms of 5,000 ms): already mended in 1af14e7a, and the two
+  reports (A, J) came from the tree before it. One test a window, and a named limit `LONG_TEST_MS` on the
+  long ones; what they assert is what it was. MEASURED in the whole `npm test` of 1af14e7a: the file 3,351 ms
+  for 11 tests, the longest test 769 ms. This rev's whole-run time is in the mail.
+- `src/scenes/level/prop-sounds.ts` (new), the lead's line 3. `soundingProps()`: the cues of
+  `src/data/sound.json` whose `plays_when` names "the drawn prop", in the data's order, a looping one marked
+  (`loop === 'loop'`); none typed. `PropSounds`: the scene's memory, moved once a tick of the rules. A prop
+  that comes into the rules' view gives `{ trigger: 'scene.propInView', key }` once; a looping one that
+  leaves gives `{ trigger: 'scene.propOutOfView', key }`; both again each time it comes back. In view: any of
+  the prop inside `state.view` (its place and its half size `r`). `setPropSource(find)`: who says where the
+  sounding props stand, asked once a tick with the view. `SceneModel.takeSignals()` and `LevelView.takeSignals()`
+  hand the signals since the last taking.
+- `tests/scenes/level/prop-sounds.test.ts` (new, 7 tests, 1 of them skipped on main's tree). Expected lines
+  are worked out from the data, apart from the scene's own reading. The seventh is the sound owner's proof,
+  `expect(unsent('scene', sent)).toEqual([])` and the count of `linesFrom('scene')`: it runs when
+  `src/sound/lines.ts` is in the tree (read by `import.meta.glob`, so that tsc holds without it) and is
+  skipped, visibly, until then. MEASURED with the sound's files laid in for one run and taken out again
+  (origin/agent/sound 309e551, `src/sound/` whole): 7 passed, 0 skipped; `git status` clean of them after.
+  Control, MEASURED: with the model's `this.props.tick(state)` taken out, 4 of the 6 fail.
+- R9, the rider's moments (`model.ts`; `tests/scenes/level/seam-rider.test.ts`, new, 5 tests). The `rider`
+  item carries `speed` (the length of `state.rider.vel`, L a second, 0 at a halt); `hitAt` (the tick of the
+  last riderHit; absent before the first) and with it `angle` (radians: from the body that struck to the
+  rider, where `riderHit.from` names a body that stands on the field at another place than his; else against
+  his facing, pi facing right, 0 facing left); `since` (the tick his facing was last another than at the tick
+  before; absent until it changes). `angle` is 0 while he was never hit. A reset forgets all. No pixel of
+  the stand-in rider reads them.
+- No stand-in burst over a painted death (`model.ts`, enemyKilled). Where `lookFor('enemy', look, form)`
+  answers, the dead body is listed and the scene's own burst is not laid (the bodies painter's pick, 2:20 AM).
+  A burst that a painter answers for (`lookFor('burst', form, '')`) is listed at every death, beside a
+  painted body too: the effects painter (2:38 AM) registers ('burst', ANY, ANY) and would otherwise never be
+  asked once the bodies are painted. With no painter at all the burst is the death, as before.
+  `seam-bodies.test.ts`: the three cases asserted (7 tests).
+- The going's tie (`model.ts`, startGoing; my pick taken by the lead at 1:04 AM): an elite straight above or
+  below the view's middle goes to the side the rider faces, the side the app's cue stands on
+  (`src/ui/edge-marker.ts`, `leavingOf`). New test in going.test.ts: four windows, the middle and four edges,
+  the rider facing each side: the scene's way is the cue's side every time, and both sides were decided by a
+  tie. The older test "goes faster than Run ..." read "the left" for four equal edges: it now reads the side
+  by the rider's facing.
+- Controls, MEASURED before the commit, each restored after (`cmp` with the kept file): the burst laid always
+  and the tie left as it was: 3 tests fail (the dead body's, the faster-than-Run one, the new border one).
+  One break at a time, 1 test red each: the painted burst not listed; the rider's speed 0; no way where no
+  body struck; the way towards the body; the first tick counted as a turn; the turn kept over a reset.
+
+### Stills, looked at (out/work/scene/seam/, made again on this tree)
+
+`node src/scenes/level/dev/seam-still.mjs --windows wide` and `--windows ipad,phoneUpright,phoneSideways`.
+MEASURED: all four runs exit 0, requests to another site 0 in each window. The 16 files were made on the tree
+before R9 and the painted burst's line were written; the wide four, made again after them, are the same
+bytes (`sha256sum` against the list kept before: no difference). The other twelve were not made again.
+What I see in the four `-dead` stills (sha256, first 16: wide e372f9f1f5584ed1, ipad d05943b705a41012,
+phoneUpright 33c817bd5c9af614, phoneSideways b8c7f6f9cf1c0aca):
+- No burst ring in any of the four (SEAM 2's had one over the slab).
+- At the kill's place: the white cross of the hit's spark, a gem dropped there, and in three of them the
+  lance's trace as a thin grey line to it. These are the scene's marks of the hit, not of the death.
+- Fault of the still, not of the scene: the test painter's dead body (the same picture half as tall, half as
+  strong) lies under the gem and the spark and is hard to make out at the whole picture's size. Enlarged
+  (wide, eight times) it is there: a flat teal box under the gem. The log says "dead bodies on the list 1"
+  in each.
+- The rest is as in SEAM 2: the knight, the grass tufts of the test ground, the stones, the gems.
+
+### PICKS: 7 in the files of SEAM 2 and of this rev
+
+- `src/scenes/level/bodies.ts` l.13, l.34 (as in SEAM 2).
+- `src/scenes/level/model.ts` l.362: no stand-in burst where a painter answers for the body; a painted burst
+  is listed always (was: a burst over both).
+- `src/scenes/level/model.ts` l.376: a rider's hit no body dealt throws him against his facing (new, R9).
+- `src/scenes/level/model.ts` l.742: the dead under the living (as in SEAM 2).
+- `src/scenes/level/prop-sounds.ts` l.39: "near the drawn prop" is read as in view (the sound owner's lines
+  carry in view and out of view, no distance).
+- `src/scenes/level/prop-sounds.ts` l.80: a prop is said once when it comes into view, never again "at gaps"
+  (the gap has no setting; the sound's engine can repeat a cue while its prop is in view).
+
+### NOT DONE, and needs
+
+- No signal leaves the scene in the app: `src/contracts/level-scene.ts` (the lead's) has no word for it.
+  Need: `takeSignals?(): { trigger: string; key: string }[]` on LevelScene, drained by the app after each
+  tick and handed to the sound. Until then `LevelView.takeSignals()` is there under that name.
+- No prop sounds in a real run: nobody lays a sounding prop, so nobody calls `setPropSource`. Need: the
+  painter that lays a banner, a stream, a brazier says where they stand, keyed by the cue id (or by a prop
+  name, when the sound's pairing names props). My pick for the place of that word: a query registered in
+  `src/world/index.ts` (the sheets builder's), which the scene asks instead of its own `setPropSource`.
+- R9's "or from the hit's place": the rules' `riderHit` holds no place (src/sim/contract/events.ts l.36).
+  Need: `pos` on riderHit, for a hit a mark or a shot dealt. Until then the PICK above.
+- The burst beside a painted death: two painters now meet there (Q3's death, Q7's burst). The scene lists
+  both and judges nothing; which is seen is theirs to settle, or the lead's.
+- Distance: a looping prop's cue "fades with the distance" (the data). The scene sends no distance; the
+  sound's Signal has two fields. If the sound wants it, the key cannot carry it: a third field is the sound's.
+- The floors' wiring of SCENE 14 (ground row calls `landFloorParts`, the ground item's look, `LAND_STAND_INS`
+  into the register): not in this rev; it needs one doc line in `src/contracts/world.ts` and moves the parts
+  register. Asked of the lead.
+- t22's faint ring at `fight.own.ringShown`: on the lead's word after B CAMERA. CONTRACT 3's rows (`part`,
+  `child`, R7's `state`, `until`, `card`): after it lands.
+- Standing needs, unchanged: shake-slider setter; "this hazard is a warning"; the ring's gap; the boss's
+  entry marks; weapon swings; a tell's start; sizes of ground things; `pos` on eliteWithdrawn.
+
 ## SEAM 2: the bodies' asks 2 to 6, the picture's words, the ground's reach (written Dec 3, 2:05 AM MT)
 
 Branch `agent/seam-pictures`, commit 862a1e2 on SEAM 9a597e20 (main f878077c), then main d396035 (t21) merged in.

@@ -1,0 +1,9 @@
+Image 1 is a hand-painted ground texture for a top-down fantasy game, seen from straight above. Recolour image 1 and change nothing else.
+
+Keep exactly as in image 1: the view from directly overhead, flat, with no perspective; the fine, soft texture of short grass; the calm, even spread with only broad, soft, low-contrast drifts; no large shapes; the plain margin all the way round; square, filled edge to edge.
+
+Change the colour only. Image 1 is far too dark and far too pure a green. Image 2 is a part of the approved land painting, and its meadow is the colour wanted: a light, sun-dried olive and khaki, a yellowish brown-green, where warm brown earth shows faintly through thin grass almost everywhere, with only some patches of fuller, deeper green. Make the whole of image 1 clearly lighter, about as light as the meadow of image 2 on average, and shift it from emerald green to that dry olive-khaki. The darker drifts of image 1 become the fuller green of image 2's grass; the lighter drifts become thin khaki grass with a little warm earth brown glowing through. Keep the contrast between the drifts as low and soft as it is in image 1.
+
+Take only the meadow's colours from image 2: not its tilt, its raised camera, its paving slabs, loose stones, ruins, flowers, seeds or shadows.
+
+Even, shadowless, neutral light. No paving, no stones, no pebbles, no flowers, no large shapes, no strong darks, no bright highlights, no cast shadows, no glow, no vignette, no frame, no people, no creatures, no props, no text, no letters, no numbers, no symbols, no marks.

@@ -73,6 +73,7 @@
       "handSkipped": 1,
       "hazardEnded": 1,
       "itemDropped": 1,
+      "levelGoesOn.land": 8,
       "lordKilled": 11,
       "lordPhase": 17,
       "lordRingLocked": 2,
@@ -105,7 +106,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2174,
+    "lines": 2183,
     "loose": 129,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -10292,48 +10293,80 @@
       {
         "key": "LA1",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA1",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S002": [
       {
         "key": "LA2",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA2",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S003": [
       {
         "key": "LA3",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA3",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S004": [
       {
         "key": "LA4",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA4",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S005": [
       {
         "key": "LA5",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA5",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S006": [
       {
         "key": "LA6",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA6",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S007": [
       {
         "key": "LA7",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA7",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S008": [
       {
         "key": "LA8",
         "trigger": "runBegins.land"
+      },
+      {
+        "key": "LA8",
+        "trigger": "levelGoesOn.land"
       }
     ],
     "S009": [
@@ -10447,6 +10480,10 @@
     "S027": [
       {
         "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
         "trigger": "app.screen"
       }
     ],
@@ -11884,6 +11921,12 @@
       "source": "rules"
     },
     {
+      "event": "bossKilled",
+      "key": "land",
+      "name": "levelGoesOn.land",
+      "source": "rules"
+    },
+    {
       "event": "revivePrompt",
       "key": "",
       "name": "revivePrompt",
@@ -11905,6 +11948,23 @@
       "event": "runEnded",
       "key": "route|mount",
       "name": "runEnded.mount",
+      "source": "rules"
+    },
+    {
+      "event": "enemyKilled",
+      "key": "body",
+      "name": "lastGone.body",
+      "source": "rules"
+    },
+    {
+      "event": "enemyKilled",
+      "key": "form",
+      "name": "lastGone.form",
+      "source": "rules"
+    },
+    {
+      "key": "weapon",
+      "name": "weaponLaidDown",
       "source": "rules"
     },
     {
@@ -12038,6 +12098,21 @@
       "source": "contract3"
     },
     {
+      "key": "body|moment",
+      "name": "bossBeatEnded",
+      "source": "contract3"
+    },
+    {
+      "key": "weapon",
+      "name": "weaponFired.last",
+      "source": "contract3"
+    },
+    {
+      "key": "",
+      "name": "ringFell",
+      "source": "contract3"
+    },
+    {
       "key": "",
       "name": "app.pause",
       "source": "app"
@@ -12165,6 +12240,11 @@
     {
       "key": "the prop: its cue id until the scene names its props",
       "name": "scene.propInView",
+      "source": "scene"
+    },
+    {
+      "key": "the prop, as scene.propInView names it",
+      "name": "scene.propOutOfView",
       "source": "scene"
     }
   ]

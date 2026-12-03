@@ -1,0 +1,265 @@
+// The Splitter (game-plan/ENEMIES-behaviours.md l.311 to l.358): a body that walks at the rider as a Swarmer
+// does, snaps a short box in front of it, and breaks into children when it is killed. Its cards: Shell Snap
+// (the regular), Elite Shell Snap (the elite), Split (either, on death) and Backlog Brood (the elite's second
+// group). NOT BUILT: "It needs the front box to read along an open route" (l.329) and the "safe gap" of the
+// rider's answers (the way out rule, l.39, is not built); the husk's Recovery (l.344, l.355) is a picture
+// with no rule of the game in it.
+import { atan2, cos, sin } from '../../core/math';
+import { splitterChildren } from '../../data/index';
+import type { SettingName } from '../../data/index';
+import { addHazard } from '../contract/index';
+import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { rosterBody } from './bodies';
+import type { Hand, Host } from './frame';
+import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { at, cardOf, classOf, marked, num, standIns, tierNum, tougher, words } from './reads';
+
+const ROLE = 'Splitter';
+const SNAP = 'Shell Snap, Splitter';
+const ELITE_SNAP = 'Elite Shell Snap, elite Splitter';
+const SPLIT = 'Split, Splitter on death';
+const BROOD = 'Backlog Brood, elite Splitter on death';
+
+// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
+standIns({
+  // EB l.317 to l.325.
+  [SNAP]: {
+    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
+    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0), tougher_cooldown_s: at('Changes', 's', 0),
+    cap: words('When', 'at most (\\w+) active'), capLater: words('When', ', (\\w+) from LA\\d onward'), capLaterFromLand: words('When', 'from LA(\\d) onward'),
+  },
+  // EB l.329 to l.336.
+  [ELITE_SNAP]: {
+    range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0),
+    boxLength_L: at('Strike', 'L', 0), boxWidth_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
+  },
+  // EB l.340 to l.347.
+  [SPLIT]: {
+    childOffset_L: at('When', 'L', 0), tell_s: at('Tell', 's', 0), rise_s: at('Strike', 's', 0), childGrace_s: at('Strike', 's', 1),
+    broodCap: words('When', 'Up to (\\w+) active broods'),
+  },
+  // EB l.351 to l.358.
+  [BROOD]: { secondGap_s: at('When', 's', 0), secondTell_s: at('Tell', 's', 1), secondChildren: words('Strike', 'and (\\w+) new child on the second') },
+});
+
+/** The words a thing of this hand carries in Hazard.own.hand: a child's birth circle, and the wait of a second group. */
+const BIRTH = 'splitter.birth';
+const SEED = 'splitter.seed';
+
+/** The hand's bag on a body: for a child, the brood it is of and the tick it appeared. */
+interface Play extends JsonObject { child: boolean; brood: number; bornAt: number }
+
+function playOf(e: Enemy): Play {
+  return bagOf<Play>(e, 'splitter', () => ({ child: false, brood: -1, bornAt: -1 }));
+}
+
+const headingOf = (e: Enemy): string => (tierOf(e) === 'elite' ? ELITE_SNAP : SNAP);
+
+/** How many attacks of the role may be in progress (l.317, "at most one active, two from LA6 onward"). */
+export function snapCap(state: State): number {
+  return state.meta.level.land >= num(SNAP, 'capLaterFromLand') ? num(SNAP, 'capLater') : num(SNAP, 'cap');
+}
+
+/**
+ * The children of a body's Split (l.340, "Two children unless the roster names three"): the data's count
+ * (`splitter_children`), and the roster's where the body's own lines name it.
+ * A stand-in until the data names the count on the body: the roster's line is read for the other count
+ * beside the word "children" (ENEMIES-rosters.md l.198, l.310: "splits into 3 ... children").
+ */
+export function childCount(ctx: Ctx, body: DataId): number {
+  const named = splitterChildren(true);
+  const lines = Object.values(rosterBody(ctx.data, body).lines).map((l) => l.raw);
+  return splitterChildren(lines.some((raw) => new RegExp(`\\b${named} [^.;]*children`).test(raw)));
+}
+
+/** The health class of a child (l.343, "Children are Fodder"; l.347, "Tougher children are Light instead of Fodder"). */
+export function childClass(state: State, ctx: Ctx): string {
+  const said = tougher(state, ctx) ? /Tougher children are (\w+)/.exec(cardOf(SPLIT).fields['Changes']?.raw ?? '') : /Children are (\w+)/.exec(cardOf(SPLIT).fields['Strike']?.raw ?? '');
+  if (!said) throw new Error(`The card "${SPLIT}" names no health class of its children`);
+  return said[1]!;
+}
+
+function childRadius(state: State, ctx: Ctx): number {
+  return ctx.data.number(`enemy_${childClass(state, ctx).toLowerCase()}_body_radius_L` as SettingName);
+}
+
+/** The broods under way: those whose birth circles or second group wait, and those with a child alive. */
+function broods(state: State): Set<number> {
+  const out = new Set<number>();
+  for (const h of state.hazards) if (h.own['hand'] === BIRTH || h.own['hand'] === SEED) out.add(h.own['brood'] as number);
+  for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && o.role === ROLE && playOf(o).child) out.add(playOf(o).brood);
+  return out;
+}
+
+/** A birth circle: a neutral mark that never hurts (l.341, "No red danger cue or harm"), with the child it bears. */
+function layBirth(state: State, ctx: Ctx, p: Vec, r: number, brood: number, body: DataId, tell_s: number): Hazard {
+  const end = state.clock.tick + ctx.ticks(tell_s);
+  return addHazard(state, {
+    ownerId: brood, owner: 'enemies', attack: SPLIT.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
+    shape: { kind: 'circle', x: p.x, y: p.y, r }, liveAt: end, endAt: end, once: true, raw: 0,
+    own: { hand: BIRTH, stays: true, effect: 'none', brood, body, born: false },
+  });
+}
+
+/**
+ * The places of a brood (l.340): on the circle of `split_child_offset_L` round the corpse, equally spaced,
+ * the first pointing away from the rider; "move an invalid position along that same circle to the nearest
+ * clear quarter turn, otherwise skip it".
+ * PICK (ENEMIES-behaviours.md l.340 names no order among the quarter turns): a quarter to the one side,
+ * then to the other, then the half turn; a place another child of the brood has is not clear.
+ */
+export function broodPlaces(state: State, ctx: Ctx, corpse: Vec, first: number, count: number, r: number, taken: readonly Vec[] = []): Vec[] {
+  const offset = num(SPLIT, 'childOffset_L');
+  const quarter = Math.PI / 2;
+  const out: Vec[] = [];
+  const clear = (p: Vec): boolean => clearAt(state, ctx, p, r) && ![...taken, ...out].some((o) => dist(o, p) < r + r);
+  for (let i = 0; i < count; i++) {
+    const a = first + (i * (Math.PI + Math.PI)) / count;
+    for (const turn of [0, quarter, 0 - quarter, quarter + quarter]) {
+      const p = { x: corpse.x + cos(a + turn) * offset, y: corpse.y + sin(a + turn) * offset };
+      if (!clear(p)) continue;
+      out.push(p);
+      break;
+    }
+  }
+  return out;
+}
+
+/** The box of a snap in front of a body (l.321, l.332): PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the capsule that lies in it, from the body's centre along its locked bearing. */
+function boxOf(e: Enemy, heading: string): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
+  const k = keysOf(e);
+  const r = num(heading, 'boxWidth_L') / 2;
+  const len = num(heading, 'boxLength_L');
+  return { kind: 'capsule', x0: e.pos.x + k.dx * r, y0: e.pos.y + k.dy * r, x1: e.pos.x + k.dx * (len - r), y1: e.pos.y + k.dy * (len - r), r };
+}
+
+export const splitter: Hand = {
+  plays(e: Enemy): boolean {
+    return e.role === ROLE && tierOf(e) !== null;
+  },
+
+  /** The births: a circle whose tell is over bears its child; a second group whose wait is over lays its circle. */
+  tick(state: State, ctx: Ctx, host: Host): void {
+    const tick = state.clock.tick;
+    for (const h of [...state.hazards]) {
+      if (h.shape.kind !== 'circle' || tick < h.endAt || h.own['born'] === true) continue;
+      const brood = h.own['brood'] as number;
+      const body = h.own['body'] as DataId;
+      if (h.own['hand'] === BIRTH) {
+        h.own['born'] = true;
+        h.phase = 'spent';
+        // "If capped, reduce the new brood instead of creating an invisible wait" (l.340): no child, no wait.
+        const child = host.spawnChild(body, { x: h.shape.x, y: h.shape.y }, null, { hpClass: childClass(state, ctx), of: brood });
+        if (!child) continue;
+        const play = playOf(child);
+        play.child = true;
+        play.brood = brood;
+        play.bornAt = tick;
+      } else if (h.own['hand'] === SEED) {
+        // Backlog Brood's second cue (l.351): "choose one unused legal point around the same corpse"; "If
+        // capped or blocked, skip the second group".
+        // PICK (ENEMIES-behaviours.md l.351 names no place among the unused points): the points midway
+        // between the first group's, in the first group's order.
+        h.own['born'] = true;
+        h.phase = 'spent';
+        const r = childRadius(state, ctx);
+        const count = h.own['count'] as number;
+        const first = (h.own['first'] as number) + Math.PI / count;
+        const places = broodPlaces(state, ctx, { x: h.shape.x, y: h.shape.y }, first, count, r).slice(0, num(BROOD, 'secondChildren'));
+        for (const p of places) layBirth(state, ctx, p, r, brood, body, num(BROOD, 'secondTell_s'));
+      }
+    }
+  },
+
+  think(state: State, ctx: Ctx, e: Enemy, host: Host) {
+    const k = keysOf(e);
+    const play = playOf(e);
+    const tick = state.clock.tick;
+    if (play.child) {
+      // A Small Child (l.343): it rises, then walks at the rider with no attack; no contact in its grace.
+      if (tick < play.bornAt + ctx.ticks(num(SPLIT, 'childGrace_s'))) e.contact = false;
+      if (tick >= play.bornAt + ctx.ticks(num(SPLIT, 'rise_s'))) return 'free';
+      e.vel = { x: 0, y: 0 };
+      return 'busy';
+    }
+    const heading = headingOf(e);
+    if (k.st === 'tell') {
+      e.vel = { x: 0, y: 0 };
+      if (!over(state, e)) return 'busy';
+      // S1 (l.321, l.332): the fixed box closes; "The feet anchor does not advance."
+      enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
+      if (!hazardBy(state, k.hz)) {
+        const cls = classOf(heading);
+        k.hz = addHazard(state, {
+          ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'live',
+          shape: boxOf(e, heading), liveAt: tick, endAt: k.until, once: true, raw: host.raw(cls), own: {},
+        }).id;
+      }
+      return 'busy';
+    }
+    if (k.st === 'strike') {
+      if (over(state, e)) enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+      return 'busy';
+    }
+    if (k.st === 'recover') {
+      if (!over(state, e)) return 'busy';
+      // PICK (ENEMIES-behaviours.md l.317 gives the regular's `cooldown_s` no start; l.329 gives the elite's
+      // "after recovery"): both run from the recovery's end.
+      k.cds[0] = tick + ctx.ticks(tierOf(e) === 'elite' ? num(heading, 'cooldown_s') : tierNum(state, ctx, heading, 'cooldown_s'));
+      k.st = 'move';
+      k.hz = -1;
+      return 'free';
+    }
+    // "Rider at most 0.75 L in front" (l.317): a body that walks faces the rider, so in front is in range.
+    if (tick < k.cds[0]! || dist(e.pos, state.rider.pos) > num(heading, 'range_L')) return 'free';
+    if (inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
+    lock(e, bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy }));
+    e.vel = { x: 0, y: 0 };
+    enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
+    k.hz = -1;
+    // No ground mark for a regular (l.318); the Clamp box for an elite (l.319, l.330).
+    if (marked(heading, tierOf(e) === 'regular')) {
+      const cls = classOf(heading);
+      k.hz = addHazard(state, {
+        ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
+        shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},
+      }).id;
+    }
+    return 'busy';
+  },
+
+  /**
+   * Split and Backlog Brood (l.340, l.351): "Once on lethal damage". The birth circles are laid where the
+   * children will rise; the elite's second group waits its gap after the first group's rise.
+   */
+  died(state: State, ctx: Ctx, e: Enemy): void {
+    // A child never splits (l.343).
+    if (playOf(e).child) return;
+    // PICK (ENEMIES-behaviours.md l.340, "Up to two active broods ... If capped, reduce the new brood"): at
+    // the cap of broods the new brood is reduced to none; under it, the host's own cap takes child by child.
+    if (broods(state).size >= num(SPLIT, 'broodCap')) return;
+    const r = childRadius(state, ctx);
+    const count = childCount(ctx, e.body);
+    const away = bearing(state.rider.pos, e.pos, { x: keysOf(e).fx, y: keysOf(e).fy });
+    const first = atan2(away.y, away.x);
+    for (const p of broodPlaces(state, ctx, e.pos, first, count, r)) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'));
+    if (tierOf(e) !== 'elite') return;
+    // "Reserve one brood place through both groups. Start the second cue 0.55 s after the first strike ends"
+    // (l.351). The wait has no body to stand in and the module no bag of its own in the state: it is a
+    // mark of no size at the corpse, which hurts nothing and shows nothing.
+    const end = state.clock.tick + ctx.ticks(num(SPLIT, 'tell_s')) + ctx.ticks(num(SPLIT, 'rise_s')) + ctx.ticks(num(BROOD, 'secondGap_s'));
+    addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: BROOD.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
+      shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: end, endAt: end, once: true, raw: 0,
+      own: { hand: SEED, stays: true, effect: 'none', brood: e.id, body: e.body, born: false, first, count },
+    });
+  },
+
+  hold(): void {
+    // One hazard, the module's to shift (ai.hz); a child's grace runs on.
+  },
+
+  leave(state: State, _ctx: Ctx, e: Enemy): void {
+    spendOwn(state, e);
+  },
+};

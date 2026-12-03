@@ -27,7 +27,8 @@ export function rad(deg: number): number {
   return deg * RAD_PER_DEG;
 }
 
-export type BossKind = 'giant' | 'breaker';
+/** `role`: a role of the kit played through the seam of role.ts (the Skylord, the Warlord, the Runner); the frame keeps the fight, the role its loop. */
+export type BossKind = 'giant' | 'breaker' | 'role';
 
 /** One attack of a loop: its times in seconds and the class of its hit. */
 export interface AttackTimes {

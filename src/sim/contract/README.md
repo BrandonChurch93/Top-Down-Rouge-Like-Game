@@ -10,6 +10,8 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 
 **Contract 2 (Dec 2, 2026)** stands on the branch `agent/contract-2` until the lead lands it (his yes of 10:47 PM MT to the draft, with the hit's origin, kind and pierce added): the solid props and their one helper, the y line, the Smite flag of a hit, the Fire death of a leaving, and what a hit tells a frontal guard. Its section is the last of this page. It is additive and moves no run: the list of solids is empty until the field fills it.
 
+**Contract 3 (Dec 3, 2026)** stands on the branch `agent/contract-3` until the lead lands it: the asks of every owner, kept by the mapper in `work/CONTRACT-3-ASKS.md` (rev 18 with rev 19's lines), cut once. Its section is the last of this page. It is additive and moves no run: every new field is optional or stands at rest in `makeState`, every new call is an optional member, and a field at rest is not hashed (the hash, rule 9).
+
 **Revision 1 (Dec 2, 2026) is in.** It is the one revision the lead gathered from every builder's asks and from the integration bed. What it added, and what each owner fills, is the last section of this page. It is additive: a module merged before it builds and runs as it did.
 
 ## The files
@@ -357,3 +359,118 @@ Which ground a level has is in the data: the plan's table with the header `Map s
 
 Owed by the data (`src/data/` is not the contract's): the feelers' `1.2 L` (`BALANCE-feel.md` l.331) is in no setting and no view; the Long solid's two sizes (l.318) are in the plan's table alone (`planTable('BALANCE-feel')`, the table whose header opens with `Prop class`) until DV11 (`prop_long_length_L`, `prop_long_depth_L`).
 
+## Contract 3 (Dec 3, 2026; the lead's order of 2:08 AM MT; `work/CONTRACT-3-ASKS.md`, rev 18 with rev 19's lines)
+
+Cut once from the asks the mapper kept. Additive, as revision 1 and contract 2 were. Three kinds of line:
+
+- **An optional field or call.** Absent reads as the state read before the cut. A caller reads a call guarded: `ctx.modules.rider.shoveWay?.(...)`.
+- **A required field that `makeState` lays at rest** (`run.extraTryUsed`, `rider.reviveSafetyUntil`, `build.own`, `stats.rises`, `stats.firstSteerTick`, `state.shapes`). No reader meets an absent one, and by the hash's rule 9 a field at rest is not hashed, so no hash and no replay moves until an owner writes one.
+- **Words.** A sentence in the comment of the type it speaks of, and no field.
+
+Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
+
+### The state
+
+| Ask | What | Where |
+|---|---|---|
+| R1, R2 | `run.extraTryUsed: boolean`; `RiseSource` (`revive`, `extraTry`); `RiderModule.rise?(state, ctx, source)` | `types.ts`, `modules.ts` |
+| R4, R5, G3 | `stats.rises`, `rider.reviveSafetyUntil`, `stats.firstSteerTick` (`NO_TICK` until it happens) | `types.ts`, `state.ts` |
+| R11 | `RunStart.keptAlive?`: a test's switch, beside `modelWay` | `types.ts` |
+| R12 | `RiderModule.shoveWay?(state, ctx, body, from?): ShoveWay \| null` | `modules.ts` |
+| W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7; no rule reads it | `types.ts` |
+| W2, W5 | `build.own: JsonObject`; `rider.rearHoof?: Vec` | `types.ts` |
+| H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box in the next cut (pick 7) | `types.ts`, `state.ts` |
+| H2 to H10 | On a hazard, all optional: `group`, `groupUntil`, `again`, `effect`, `share`, `tellAt`, `mark` (`HazardMark`), `card`, `prev`, `gapDir`, `gapL` | `types.ts` |
+| E1, E2 | `SpawnRequest.heading?`, `parent?`; `Enemy.parent?`; the form `child` | `modules.ts`, `types.ts` |
+| E3 to E7, E14, E15 | On a body, all optional: `pose` (`EnemyPose`), `facing`, `rallyUntil`, `takenMult`, `holdAttackUntil`, `shown` (`SHOWN_STATUSES`, the draw order), `act` (`EnemyAct`) | `types.ts` |
+| B15 | The form `part`: a boss's part that is a target | `types.ts` |
+| B1, B2 | `BossFight.phase?`, `phases?` (absent is 1 and 1); `BossStage` gains `break` and `dying` | `types.ts` |
+| B5 | `BossFight.escapeLeft?`, in ticks; the event `bossEscaped` | `types.ts`, `events.ts` |
+| B6, B13 | `BossRing`: `gate?` (the entry side), `gates?`, `next?: { r, from, at? }` | `types.ts` |
+| B7, B10, B11 | `BossFight.role?`, `enemyIds?`, `pose?` | `types.ts` |
+| B12 | `BossFight.ringShown?`, `ringShownOff?`: the one spot the ring is drawn on, and what the camera adds | `types.ts` |
+| B14 | `BossFight.figures?: BossFigure[]` | `types.ts` |
+| B4 | `stats.lordKilled?` beside the event `lordKilled` | `types.ts`, `events.ts` |
+| S1 | `Barrier` (a `Solid` of class `barrier`), `state.field.barriers?`, `FieldModule.raise?(state, ctx, ask: BarrierAsk): number`, `lower?(state, ctx, id): boolean`; `solidsOf(state)` gives the solids and then the barriers; `RIDER_PASSING` | `types.ts`, `modules.ts`, `state.ts` |
+| S2, S3 | `SolidClass` gains `wall`, `pillar`, `gate`, `barrier`; `Solid.passableBy?`; `state.field.bounds?` (`Bounds`) | `types.ts` |
+| S4 | `PICKUP_KINDS`, `PickupKind`. `Pickup.kind` takes the type in the next cut (pick 8) | `types.ts` |
+| C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it | `modules.ts`, `stubs.ts` |
+| P1, P2 | `Game.setDiagnostic?(name)`; `Game.startRun(start, seed, capRow, buildCommit?)` | `src/contracts/game.ts` |
+
+### A prop a lord's ring cleared (addendum 009; the asks' S5, rev 21)
+
+`kit/addenda/009-a-lords-ring.md`, rules 2 to 4, and the lead's mails of Dec 3, 2026, 3:06 and 3:08 AM MT.
+
+| What | Where |
+|---|---|
+| `Solid.clearedAt?`: the tick a lord's ring cleared the prop; absent, it blocks | `types.ts` |
+| `PROP_CLASSES`: the three classes the rule clears | `types.ts` |
+| `FieldModule.clearSolids?(state, ctx, x, y, r)`: the lords' frame calls it at the lock with the ring's centre and outer edge; the field keeps id to tick in its own bag and gives back what it cleared, in id order | `modules.ts` |
+| `solidsOf(state)` leaves a cleared prop out; with none cleared it gives the field's own list, as before | `state.ts` |
+
+The field stamps `clearedAt` on the entries of `state.field.solids` each time it writes the window, and leaves the cleared out of `field.solidsNear`. A reader that wants a cleared prop for its picture reads `state.field.solids`; every other reader reads `solidsOf(state)` or `field.solidsNear`. No event. The stub field clears in the list it holds.
+
+### The events
+
+The names of the new events stand in `CONTRACT_3_EVENTS`; `EVENT_TYPES` stays the events of before the cut until the sound's count takes them (pick 14). None is sent until its owner sends it.
+
+| Ask | Event | Sent by |
+|---|---|---|
+| V1, V6 | `attackBeat { id, hazard, body, attack, class, beat, pos, liveAt? }`; `ATTACK_BEATS` (`tell`, `preview`, `lock`, `strike`, `recovery`, `end`). It stands in place of every module's own tell and strike events | enemies, boss |
+| V2, V7 | `enemyBeat { id, body, beat }` (`ENEMY_BEATS`); `hazardEnded { attack, hit, id?, body? }` | enemies, boss |
+| V3 | `bossBeat { id, body, moment }`; the moments' names are in the comment | boss |
+| B3, B4, B5 | `lordPhase { fight, card, phase }`, `lordKilled { fight, card, land, mount, opensLand }`, `bossEscaped { fight, card, pos }` | boss |
+| B13, V9 | `ringChanged { fight, r }`, `ringFell { fight }` | boss |
+| W3, V8 | `weaponFired { slot, weapon, form, beat, pos, last? }` (`WEAPON_BEATS`, a closed list) | weapons |
+| W4 | `statusLaid { id, status, weapon }` (`LAID_STATUSES`); `enemyHit.shockSpent?` | weapons |
+| R6, R10 | `riderMoved { moving }`, `riderTurned { facing }`, `riderBumped { into, id? }`, `auraEnded` | rider |
+| R7 | `propBroken { pos }`, `itemDropped { kind, pos }`, `freezeEnded` | field |
+| G1 | `landRuleMet { land }` | director |
+| R3 | `revived.source?` | rider |
+| H13 | `enemyHit.source?: 'enemy'` on the event and `EnemyHit.source?` on the call; `weapon` takes a null in the next cut (pick 10) | enemies |
+| V5, B7, E13 | `pickupCollected.size?`, `eliteArrived.veteran?`, `bossWarning.dread?` and `role?`, `ringLocked.role?`, `eliteWithdrawn.pos?` | field, director, boss |
+
+### Words, and what was not cut
+
+Words only, each in the comment of its type: H12 (a lord's hit and `lord_hit_grace_s`, on `RiderModule.takeHits`), H14 (a shot that travels has no shape of its own, on `Shape`), E11 (a lord is the form `boss` with the class `Lord`), E12 (a status on an untargetable body, on `SharedStatus`), B8 (a lord's body stands from the warning's first tick, on `BossFight.enemyId`).
+
+Not cut, by the asks' own state: H11, E6, E10, B9, C2 and B6 (d) need no cut; E8, G2 and H9 as a form word were struck (H9 is `Hazard.prev`); V4 is folded in V3; G4 stays in the director's bag; E9, R8 and R9 wait for contract 4. B11's exported word for the Hollow Herald's stance comes with its card.
+
+### The hash, rule 9
+
+`run.extraTryUsed` when false, `rider.reviveSafetyUntil` when 0, `build.own` with no key that holds a value, `stats.rises` when 0, `stats.firstSteerTick` when `NO_TICK`, `shapes` when empty, and `field.barriers` when absent or empty are hashed as if they were not there. Each is hashed whole when it is anything else. Every optional field is hashed when it is there (rule 5).
+
+### The stubs
+
+`stubRider.rise` takes what the source takes, counts the rise and sends `revived`; it makes no rise. `stubField.raise` lays the barrier as asked with an id of its own, `lower` takes it off, `cleanUp` takes it off at its `until`; nothing under it is moved. `stubField.beginClear` calls `cards.atClear?.()` right after the phase is `settling`; `stubCards.atClear` drops the hands owed. There is no stub `shoveWay`.
+
+### What each owner fills (nothing breaks until he does)
+
+| Owner | His |
+|---|---|
+| B, rider | `rise` (R2) with `run.extraTryUsed`, `stats.rises`, `rider.reviveSafetyUntil`, `revived.source`; `stats.firstSteerTick`; `shoveWay`; `rider.rearHoof`; `RunStart.keptAlive`; the box's swept test; `lord_hit_grace_s`; the camera's aim by `BossFight.ringShownOff`; `riderMoved`, `riderTurned`, `riderBumped`, `auraEnded` |
+| B, field | `raise`, `lower`, `state.field.barriers` and the barriers in `solidsNear` and `freePlace`; `state.field.bounds`; the solids' new classes; `cards.atClear?.()` in `beginClear`; `propBroken`, `itemDropped`, `freezeEnded`; `pickupCollected.size`; `PickupKind` in `placePickup` |
+| C, weapons | `state.shapes`; `build.own`; `weaponFired`, `statusLaid`, `enemyHit.shockSpent`; `Enemy.shown`; a null `weapon` in its two tests of pick 10 (and the sound in `src/sound/signals.ts` l.100); `Barrier.stopsShots` |
+| D, enemies and director | the hazards' new fields and the box; `attackBeat`, `enemyBeat`, `hazardEnded` in place of its own events; `heading`, `parent`, the form `child`; `pose`, `facing`, `rallyUntil`, `takenMult`, `holdAttackUntil`, `act`; `eliteWithdrawn.pos`, `eliteArrived.veteran`; `landRuleMet` |
+| E, cards and chests | `atClear`; the chests' call `cards.gainXp(state, ctx, 0, 'clear')` goes |
+| J, boss, and the lords | the fight's new fields; `ringShown` and `ringShownOff` from `fight.own` to the fight; the form `part`; `attackBeat`, `bossBeat`, `lordPhase`, `lordKilled` with `stats.lordKilled`, `bossEscaped`, `ringChanged`, `ringFell`; `role` and `dread` on `bossWarning` |
+| F, scene | draws `state.shapes`, a hazard's `mark`, the box, `ringShown`, `ring.next`, `ring.gates`, the figures, `Enemy.shown`, `pose` and `act`; the rows `part` and `child` of its form table are laid empty with this cut |
+| G, app | `Game.setDiagnostic`, `startRun`'s `buildCommit`; Results and the save read `stats.lordKilled`, `stats.rises` |
+| H, riders, and I, capture | `keptAlive` in a ride; `buildCommit` handed to `startRun` |
+
+### The picks of contract 3
+
+1. The box carries two halves: (hx, hy) the half length as a vector, `w` the half width (`types.ts`, `BoxShape`; `ENEMIES-behaviours.md` l.117).
+2. One habit of shapes and no field renamed: what travels is two ends, what stands is a middle and a half vector; a weapon's shape is the contract's `AnyShape` (`types.ts`, `BoxShape`, `WeaponShape`).
+3. `attackBeat.class` is the hit's class, or `none` for a mark that hurts nothing (`events.ts`).
+4. One name, `lordPhase { fight, card, phase }` (`events.ts`).
+5. The escape clock is a count of ticks left, `BossFight.escapeLeft`, and no tick (`types.ts`).
+6. A child's credited kill is a `kill` in the tallies; it pays nothing, by its form (`state.ts`, `killKind`).
+7. `Hazard.shape` stays a `Shape` in this cut: a box in it breaks four readers outside the contract (`src/sim/rider/geometry.ts` l.58, `bots/policy.ts` l.247, `src/scenes/level/dev/ride.ts` l.17, `tests/sim/boss/helpers.ts` l.320). Each can take an `AnyShape` now; when the four do, one line here widens the hazard (`types.ts`, `AnyShape`).
+8. `Pickup.kind` stays a string in this cut: typed, it breaks `src/sim/field/index.ts` l.233 and `tests/scenes/level/model.test.ts` l.302 (`types.ts`, `PICKUP_KINDS`).
+9. The barriers stand in `state.field.barriers`, the field's own, and not in a list of the state's own; a barrier's id is the field's (`types.ts`, `Barrier`).
+10. `weapon` stays a `DataId` in this cut, in the call `EnemyHit` and in the event `enemyHit`, with `source?: 'enemy'` beside it in both: a null in the call breaks `tests/sim/weapons/burn.test.ts` l.47 and `tests/sim/weapons/mutation.test.ts` l.98, a null in the event breaks `src/sound/signals.ts` l.100. Until the three take a null, the sender of such a hit writes the dealing body's own data id (`modules.ts`, `events.ts`).
+11. `revived.source` and `eliteWithdrawn.pos` are optional until their owners send them (`events.ts`).
+12. `ringChanged` is sent on the tick `ring.r` stands on `ring.next.r` (`events.ts`).
+13. The hash, rule 9: a field of the cut at rest is not hashed (`hash.ts`).
+14. The new events' names stand in `CONTRACT_3_EVENTS` and not in `EVENT_TYPES`: the sound's count holds one made event for each name of `EVENT_TYPES` (`tests/sound/count.test.ts` l.80), and a longer list breaks it. When the sound makes one of each, the names move into `EVENT_TYPES` (`events.ts`).

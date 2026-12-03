@@ -1,0 +1,603 @@
+// The Warlord (game-plan/ENEMIES-bosses.md, section 2.5): one test a kit card and more, W1 Call to Arms, W2
+// Rallying Roar, W3 Scimitar Reave, W4 Muster Line, and the loop that holds them. Every expected number is
+// read from the data (the settings `warlord.*`, the kit cards' named measures and words), never from the
+// role's own kit.
+import { describe, expect, it } from 'vitest';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
+import type { KitCardCode } from '../../../src/data/index';
+import type { Shape, Vec } from '../../../src/sim/contract/index';
+import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import type { WarlordKit } from '../../../src/sim/boss/warlord';
+import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+import { radians } from './helpers';
+
+type F = RoleFixture<WarlordKit>;
+
+const fixture = (strong = false): F => roleFixture(warlord, 'Warlord', strong);
+const own = (f: F) => warlordOwn(f.fight);
+const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
+/** The extra of a first loop's tell (l.146). */
+const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
+/** The one measure of a unit a field of a card holds (the data names it not yet). */
+const measureOf = (code: KitCardCode, field: string, unit: string): number => {
+  const found = kitCard(code).fields[field]!.measures.filter((m) => m.unit === unit);
+  expect(found).toHaveLength(1);
+  return found[0]!.value;
+};
+/** The words the plan counts with, as this test reads them: no number of the game. */
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
+/** A count a card writes as a word, by the words round it. */
+const countOf = (code: KitCardCode, field: string, before: string, after: string): number => {
+  const raw = kitCard(code).fields[field]!.raw;
+  const from = raw.indexOf(before);
+  expect(from).toBeGreaterThanOrEqual(0);
+  const rest = raw.slice(from + before.length);
+  const word = rest.slice(0, rest.indexOf(after)).trim().toLowerCase();
+  const count = WORDS.indexOf(word);
+  expect(count).toBeGreaterThan(0);
+  return count;
+};
+const slow = (f: F) => n(f, 'speed_slow') * n(f, 'knight_ride_speed_L_s');
+const run = (f: F) => n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
+const restTicks = (f: F) => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
+/** The guards in the order of the helpers' rule (ENEMIES-bosses.md l.105), by the roster's word for the behaviour of each. */
+const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
+
+/** The rider rides to a place near the Warlord, in front of it: nearer than the Reave's range. */
+function rideNear(f: F): Vec {
+  const to = at(f.body.pos, Math.PI, kitCardNumber('W3', 'When', 'within_L') / 2);
+  rideTo(f, to);
+  return to;
+}
+
+describe('card W1, Call to Arms (l.487 to l.495)', () => {
+  it('is the first of the loop: it plants the banner and shows entry marks at the card\'s count of points of the ring wall, clear of the rider, for the card\'s time; no danger is laid', () => {
+    const f = fixture();
+    const rider = { ...f.state.rider.pos };
+    const ring = f.fight.ring!;
+    tick(f);
+    const o = own(f);
+    expect(o.phase).toBe('tell');
+    expect(o.attack).toBe('call');
+    expect(o.until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('W1', 'Tell', 'time_s') + extra(f)));
+    expect(kitCardNumber('W1', 'Tell', 'time_s')).toBe(kitCardDurationS('W1', 'Wind-up'));
+    expect(o.banner).toEqual(f.body.pos);
+    // The marks: on the wall, the card's count of them, evenly round it, each the card's length from the rider or more.
+    const count = countOf('W1', 'Tell', 'at ', ' points');
+    expect(o.marks).toHaveLength(count);
+    const angles = o.marks.map((m) => Math.atan2(m.y - ring.y, m.x - ring.x)).sort((a, b) => a - b);
+    for (const m of o.marks) {
+      expect(Math.hypot(m.x - ring.x, m.y - ring.y)).toBeCloseTo(ring.r, 9);
+      expect(Math.hypot(m.x - rider.x, m.y - rider.y)).toBeGreaterThanOrEqual(measureOf('W1', 'Tell', 'L'));
+    }
+    for (let k = 1; k < count; k++) expect(angles[k]! - angles[k - 1]!).toBeCloseTo((2 * Math.PI) / count, 9);
+    // "not the danger colour" (l.490), "No damage" (l.492): no hazard, in the tell or after it.
+    expect(standing(f)).toHaveLength(0);
+    // The marks are locked (l.152).
+    const before = structuredClone(o.marks);
+    rideTo(f, at(rider, 1, 1));
+    ticks(f, 3);
+    expect(own(f).marks).toEqual(before);
+    // The guards hold while the Warlord tells (l.485).
+    expect(own(f).guardsHeldUntil).toBe(own(f).until);
+  });
+
+  it('strikes when the tell ends: up to the card\'s count of guards step in at the marks, the fewest kind first, and nothing hurts', () => {
+    const f = fixture();
+    tick(f);
+    const marks = structuredClone(own(f).marks);
+    until(f, () => own(f).phase !== 'tell', 'the tell ends');
+    const count = countOf('W1', 'Strike', 'p to ', ' guards');
+    expect(f.calls.helpers).toHaveLength(count);
+    expect(f.calls.helpers.map((h) => h.mark)).toEqual(marks.slice(0, count));
+    expect(f.calls.helpers.map((h) => h.behaviour)).toEqual([GUARDS[0], GUARDS[1], GUARDS[2], GUARDS[0]].slice(0, count));
+    expect(own(f).guards).toHaveLength(count);
+    expect(f.state.enemies.filter((e) => e.form === 'helper')).toHaveLength(count);
+    expect(standing(f)).toHaveLength(0);
+    expect(f.state.hazards).toHaveLength(0);
+  });
+
+  it('recovers for the card\'s time, then rests the land\'s rest', () => {
+    const f = fixture();
+    untilPhase(f, 'recovery', 'call');
+    const log = phaseLog(f, () => own(f).phase === 'tell');
+    expect(log.map((l) => l.phase)).toEqual(['recovery', 'rest']);
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('W1', 'Recovery')));
+    expect(log[1]!.ticks).toBe(restTicks(f));
+    expect(own(f).attack).toBe('roar');
+  });
+
+  it('brings no more guards than the cap leaves room for, no more of a kind than its share, and is skipped when the cap is full (l.489)', () => {
+    const f = fixture();
+    const cap = bossHelperCap('Warlord');
+    // The first loop, the rider far off: two Calls to Arms.
+    const first = phaseLog(f, () => own(f).loop === 1);
+    expect(first.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar', 'call']);
+    expect(f.state.enemies.filter((e) => e.form === 'helper')).toHaveLength(cap);
+    for (const kind of GUARDS) expect(own(f).guards.filter((g) => g.kind === kind)).toHaveLength(cap / GUARDS.length);
+    // The second loop: the cap is full, so the card is skipped and the rest after it is the loop's first phase.
+    const asked = f.calls.helpers.length;
+    const second = phaseLog(f, () => own(f).loop === 2);
+    expect(second.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['roar']);
+    expect(second[0]!.phase).toBe('rest');
+    expect(second[0]!.ticks).toBe(restTicks(f));
+    // The second Call to Arms is skipped too: the opening follows the rest after the Roar.
+    expect(second.map((l) => l.phase)).toEqual(['rest', 'tell', 'strike', 'recovery', 'rest', 'opening']);
+    expect(f.calls.helpers).toHaveLength(asked);
+  });
+
+  it('calls again the kinds that fell', () => {
+    const f = fixture();
+    phaseLog(f, () => own(f).loop === 1);
+    const fallen = own(f).guards.filter((g) => g.kind === GUARDS[1]);
+    for (const g of fallen) f.state.enemies.find((e) => e.id === g.id)!.gone = true;
+    const asked = f.calls.helpers.length;
+    until(f, () => f.calls.helpers.length === asked + fallen.length, 'the fallen guards are called again');
+    expect(f.calls.helpers.slice(asked).map((h) => h.behaviour)).toEqual(fallen.map(() => GUARDS[1]));
+    expect(own(f).guards).toHaveLength(bossHelperCap('Warlord'));
+  });
+});
+
+describe('card W2, Rallying Roar (l.497 to l.505)', () => {
+  it('winds up for the card\'s time with nothing on the floor, then a gust grows from the banner to the card\'s length over the strike and hurts nobody', () => {
+    const f = fixture();
+    untilPhase(f, 'tell', 'roar');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('W2', 'Tell', 'time_s') + extra(f)));
+    expect(kitCardNumber('W2', 'Tell', 'time_s')).toBe(kitCardDurationS('W2', 'Wind-up'));
+    expect(own(f).gust).toBe(0);
+    untilPhase(f, 'strike', 'roar');
+    const strike = f.ctx.ticks(kitCardDurationS('W2', 'Strike'));
+    const to = kitCardNumber('W2', 'Tell', 'to_L');
+    const from = kitCardNumber('W2', 'Tell', 'from_L');
+    let last = from;
+    for (let k = 1; k <= strike; k++) {
+      expect(own(f).phase).toBe('strike');
+      expect(own(f).gust).toBeCloseTo(from + ((to - from) * k) / strike, 9);
+      expect(own(f).gust).toBeGreaterThan(last);
+      last = own(f).gust;
+      // "It does not hurt the knight" (l.502): no hazard stands at any moment of it.
+      expect(f.state.hazards).toHaveLength(0);
+      tick(f);
+    }
+    expect(last).toBeCloseTo(to, 9);
+    expect(to).toBe(n(f, 'boss_arena_radius_L'));
+    expect(own(f).phase).toBe('recovery');
+    expect(own(f).gust).toBe(0);
+  });
+
+  it('hastes every guard its front passes for warlord.roar_haste_s, the nearer the banner the sooner, and starts a haste again without stacking it', () => {
+    const f = fixture();
+    untilPhase(f, 'tell', 'roar');
+    const guards = f.state.enemies.filter((e) => e.form === 'helper');
+    expect(guards.length).toBeGreaterThan(1);
+    const banner = own(f).banner;
+    const away = (id: number) => {
+      const e = f.state.enemies.find((x) => x.id === id)!;
+      return Math.hypot(e.pos.x - banner.x, e.pos.y - banner.y);
+    };
+    // One guard is hasted already, by an older roar, with a little of its time left.
+    const old = guards[0]!.id;
+    own(f).hasted.push({ id: old, until: f.state.clock.tick + f.ctx.ticks(kitCardDurationS('W2', 'Wind-up')) + f.ctx.ticks(kitCardDurationS('W2', 'Strike')) });
+    expect(own(f).hasted).toHaveLength(1);
+    untilPhase(f, 'strike', 'roar');
+    const haste = f.ctx.ticks(n(f, 'warlord.roar_haste_s'));
+    const passedAt = new Map<number, number>();
+    while (own(f).phase === 'strike') {
+      for (const id of own(f).passed) {
+        if (passedAt.has(id)) continue;
+        passedAt.set(id, f.state.clock.tick);
+        // The front has reached it and not before: it was beyond the front a tick ago.
+        expect(away(id)).toBeLessThanOrEqual(own(f).gust);
+        expect(own(f).hasted.filter((h) => h.id === id)).toEqual([{ id, until: f.state.clock.tick + haste }]);
+      }
+      tick(f);
+    }
+    // Every guard inside the card's length of the banner was passed, in the order of its distance.
+    const inReach = guards.filter((g) => away(g.id) <= kitCardNumber('W2', 'Tell', 'to_L'));
+    expect(inReach.length).toBeGreaterThan(0);
+    expect([...passedAt.keys()].sort((a, b) => a - b)).toEqual(inReach.map((g) => g.id).sort((a, b) => a - b));
+    const order = [...passedAt.keys()];
+    for (let k = 1; k < order.length; k++) expect(away(order[k]!) + NEAR).toBeGreaterThanOrEqual(away(order[k - 1]!));
+    // One haste a guard: the old one was started again, not added to.
+    expect(own(f).hasted.filter((h) => h.id === old).length).toBeLessThanOrEqual(1);
+    // A haste runs out: its last tick is the one before `until`.
+    const one = own(f).hasted[0]!;
+    until(f, () => f.state.clock.tick === one.until - 1, 'the last tick of a haste');
+    expect(own(f).hasted.some((h) => h.id === one.id)).toBe(true);
+    tick(f);
+    expect(own(f).hasted.some((h) => h.id === one.id)).toBe(false);
+  });
+
+  it('recovers for the card\'s time and plants the banner again where the Warlord stands, then rests', () => {
+    const f = fixture();
+    untilPhase(f, 'strike', 'roar');
+    // The Warlord stands elsewhere than where it planted the banner.
+    const moved = at(f.body.pos, Math.PI, 1);
+    f.body.pos.x = moved.x;
+    f.body.pos.y = moved.y;
+    untilPhase(f, 'recovery', 'roar');
+    expect(own(f).banner).toEqual(f.body.pos);
+    const log = phaseLog(f, () => own(f).phase === 'tell' || own(f).phase === 'opening');
+    expect(log.map((l) => l.phase)).toEqual(['recovery', 'rest']);
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('W2', 'Recovery')));
+    expect(log[1]!.ticks).toBe(restTicks(f));
+  });
+});
+
+describe('card W3, Scimitar Reave (l.507 to l.515)', () => {
+  /** Run to the Reave's tell with the rider in its range, and give its hazard. */
+  function toReave(f: F) {
+    rideNear(f);
+    untilPhase(f, 'tell', 'reave');
+    expect(own(f).hazards).toHaveLength(1);
+    return hazardById(f, own(f).hazards[0]!);
+  }
+
+  it('is played in the loop\'s last place when the rider is within the card\'s range: a cone of the card\'s angle and reach from the front edge of its body, on the rider, for warlord.reave.tell_s', () => {
+    const f = fixture();
+    const rider = rideNear(f);
+    const h = toReave(f);
+    expect(h.attack).toBe('Scimitar Reave');
+    expect(h.owner).toBe('boss');
+    expect(h.ownerId).toBe(f.body.id);
+    expect(h.phase).toBe('tell');
+    expect(h.class).toBe('Heavy');
+    expect(h.raw).toBe(rawOfClass(f, 'Heavy'));
+    const aim = Math.atan2(rider.y - f.body.pos.y, rider.x - f.body.pos.x);
+    const origin = at(f.body.pos, aim, f.body.hurtRadius);
+    const shape = h.shape as Shape & { kind: 'sector' };
+    expect(shape.kind).toBe('sector');
+    expect(shape.x).toBeCloseTo(origin.x, 9);
+    expect(shape.y).toBeCloseTo(origin.y, 9);
+    expect(shape.rInner).toBe(0);
+    expect(shape.rOuter).toBe(kitCardNumber('W3', 'Tell', 'reach_L'));
+    expect(shape.dir).toBeCloseTo(aim, 9);
+    expect(shape.halfAngle).toBeCloseTo(radians(measureOf('W3', 'Tell', 'degree')) / 2, 9);
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'warlord.reave.tell_s') + extra(f)));
+    // Locked: it does not turn with the rider (l.152).
+    const before = structuredClone(h.shape);
+    rideTo(f, at(f.body.pos, 1, 1));
+    ticks(f, 3);
+    expect(h.shape).toEqual(before);
+  });
+
+  it('strikes for the card\'s time, Heavy, in the cone and not behind the Warlord or beyond its reach', () => {
+    const f = fixture();
+    const h = toReave(f);
+    const shape = structuredClone(h.shape) as Shape & { kind: 'sector' };
+    untilPhase(f, 'strike', 'reave');
+    expect(f.state.clock.tick).toBe(h.liveAt);
+    expect(h.phase).toBe('live');
+    expect(h.endAt - h.liveAt).toBe(Math.max(1, f.ctx.ticks(kitCardDurationS('W3', 'Strike'))));
+    const origin = { x: shape.x, y: shape.y };
+    expect(inside(h.shape, at(origin, shape.dir, shape.rOuter - NEAR))).toBe(true);
+    expect(inside(h.shape, at(origin, shape.dir, shape.rOuter + NEAR))).toBe(false);
+    expect(inside(h.shape, at(origin, shape.dir + shape.halfAngle - NEAR, shape.rOuter / 2))).toBe(true);
+    expect(inside(h.shape, at(origin, shape.dir + shape.halfAngle + NEAR, shape.rOuter / 2))).toBe(false);
+    // "ride round behind it" (l.514).
+    expect(inside(h.shape, at(f.body.pos, shape.dir + Math.PI, f.body.hurtRadius))).toBe(false);
+    until(f, () => own(f).phase !== 'strike', 'the strike ends');
+    expect(f.state.clock.tick).toBe(h.endAt);
+    expect(h.phase).toBe('spent');
+  });
+
+  it('recovers for the card\'s time, then steps back the card\'s length toward the banner at Slow, and the opening follows', () => {
+    const f = fixture();
+    toReave(f);
+    untilPhase(f, 'recovery', 'reave');
+    // The banner stands away from the Warlord, farther than the step.
+    const back = measureOf('W3', 'Recovery', 'L');
+    const banner = at(f.body.pos, 2, back + back);
+    own(f).banner = { ...banner };
+    const from = { ...f.body.pos };
+    const log = phaseLog(f, () => own(f).phase === 'opening');
+    expect(log.map((l) => l.phase)).toEqual(['recovery', 'back']);
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('W3', 'Recovery')));
+    // The step: straight at the banner, the card's length, at its walk.
+    const to = at(from, 2, back);
+    expect(f.body.pos.x).toBeCloseTo(to.x, 9);
+    expect(f.body.pos.y).toBeCloseTo(to.y, 9);
+    expect(log[1]!.ticks).toBe(Math.ceil(back / (slow(f) / f.data.stepHz) - NEAR));
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('steps back no farther than the banner', () => {
+    const f = fixture();
+    toReave(f);
+    untilPhase(f, 'recovery', 'reave');
+    const banner = at(f.body.pos, 2, measureOf('W3', 'Recovery', 'L') / 2);
+    own(f).banner = { ...banner };
+    untilPhase(f, 'opening');
+    expect(f.body.pos.x).toBeCloseTo(banner.x, 9);
+    expect(f.body.pos.y).toBeCloseTo(banner.y, 9);
+  });
+
+  it('with the rider beyond its range a second Call to Arms is played in its place (l.481)', () => {
+    const f = fixture();
+    const within = kitCardNumber('W3', 'When', 'within_L');
+    rideTo(f, at(f.body.pos, Math.PI, within + NEAR));
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar', 'call']);
+    const g = fixture();
+    rideTo(g, at(g.body.pos, Math.PI, within - NEAR));
+    const other = phaseLog(g, () => own(g).loop === 1);
+    expect(other.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar', 'reave']);
+  });
+
+  it('with no way out of its cone, the plain attack is played in its place (l.144), or the rest when the guard cap is full (l.145)', () => {
+    const f = fixture();
+    rideNear(f);
+    f.answer = () => false;
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar', 'call']);
+    expect(f.calls.wayOut).toHaveLength(1);
+    expect(f.calls.wayOut[0]!.marks[0]!.kind).toBe('sector');
+    expect(f.state.hazards).toHaveLength(0);
+    // The second loop: every guard stands, so the Reave with no way out gives the rest.
+    expect(f.state.enemies.filter((e) => e.form === 'helper')).toHaveLength(bossHelperCap('Warlord'));
+    const second = phaseLog(f, () => own(f).loop === 2);
+    expect(second.map((l) => l.phase)).toEqual(['rest', 'tell', 'strike', 'recovery', 'rest', 'rest', 'opening']);
+    expect(second[5]!.ticks).toBe(restTicks(f));
+  });
+});
+
+describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
+  /** A place of the ring by how far it is along the march and along the row, to the left of the march. */
+  function place(f: F, aim: number, along: number, across: number): Vec {
+    const ring = f.fight.ring!;
+    return at(at(ring, aim, along), aim - Math.PI / 2, across);
+  }
+  /** Where along the row the rider is. */
+  function riderAcross(f: F, aim: number): number {
+    const ring = f.fight.ring!;
+    const r = f.state.rider.pos;
+    return (r.x - ring.x) * Math.cos(aim - Math.PI / 2) + (r.y - ring.y) * Math.sin(aim - Math.PI / 2);
+  }
+  function toMuster(f: F, loop = 0) {
+    until(f, () => own(f).loop === loop && own(f).phase === 'tell' && own(f).attack === 'muster', 'the Muster Line');
+    expect(own(f).hazards).toHaveLength(2);
+    return own(f).hazards.map((id) => hazardById(f, id));
+  }
+  const hurts = (hs: { shape: Shape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
+  const gapL = () => kitCardNumber('W4', 'Tell', 'wide_L');
+  const deepL = () => kitCardNumber('W4', 'Tell', 'deep_L');
+
+  it('is not in the plain form\'s loop', () => {
+    const f = fixture();
+    const log = phaseLog(f, () => own(f).loop === 2);
+    expect(log.some((l) => l.attack === 'muster')).toBe(false);
+  });
+
+  it('is slotted after the Rallying Roar: the ring\'s floor on both sides of one aisle of the card\'s width, its middle warlord.muster.gap_offset_L to the left of the march from the rider, for warlord.muster.tell_s', () => {
+    const f = fixture(true);
+    const log = phaseLog(f, () => own(f).attack === 'muster');
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar']);
+    expect(log[log.length - 1]!.phase).toBe('rest');
+    const hs = toMuster(f);
+    const rider = f.state.rider.pos;
+    const aim = Math.atan2(rider.y - f.body.pos.y, rider.x - f.body.pos.x);
+    for (const h of hs) {
+      expect(h.attack).toBe('Muster Line');
+      expect(h.phase).toBe('tell');
+      expect(h.class).toBe('Hit');
+      expect(h.raw).toBe(rawOfClass(f, 'Hit'));
+      expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'warlord.muster.tell_s') + extra(f)));
+    }
+    // The first loop is odd: the gap to the left of the march (l.522).
+    const gap = riderAcross(f, aim) + n(f, 'warlord.muster.gap_offset_L');
+    expect(own(f).gap).toBeCloseTo(gap, 9);
+    const ring = f.fight.ring!;
+    // The aisle is clear from the start wall to the far wall; the floor beside it is marked on both sides.
+    for (const along of [-ring.r / 2, 0, ring.r / 2]) {
+      expect(hurts(hs, place(f, aim, along, gap))).toBe(false);
+      expect(hurts(hs, place(f, aim, along, gap + gapL() / 2 - NEAR))).toBe(false);
+      expect(hurts(hs, place(f, aim, along, gap - gapL() / 2 + NEAR))).toBe(false);
+      expect(inside(hs[0]!.shape, place(f, aim, along, gap + gapL() / 2 + NEAR))).toBe(true);
+      expect(inside(hs[1]!.shape, place(f, aim, along, gap - gapL() / 2 - NEAR))).toBe(true);
+    }
+    // The rider stands in the mark: he has to ride to the gap (l.527).
+    expect(hurts(hs, rider)).toBe(true);
+    // Every place of the floor outside the aisle is marked, out to the wall.
+    for (let k = 0; k < 24; k++) {
+      const p = at(ring, (k * Math.PI) / 12, ring.r - NEAR);
+      const across = (p.x - ring.x) * Math.cos(aim - Math.PI / 2) + (p.y - ring.y) * Math.sin(aim - Math.PI / 2);
+      expect(hurts(hs, p)).toBe(Math.abs(across - gap) > gapL() / 2);
+    }
+    // The way-out check took the first place tried.
+    expect(f.calls.wayOut).toHaveLength(1);
+    expect(f.calls.wayOut[0]!.marks).toEqual(hs.map((h) => h.shape));
+  });
+
+  it('puts the gap to the right of the march in the second loop', () => {
+    const f = fixture(true);
+    const hs = toMuster(f, 1);
+    const rider = f.state.rider.pos;
+    const aim = Math.atan2(rider.y - f.body.pos.y, rider.x - f.body.pos.x);
+    expect(own(f).gap).toBeCloseTo(riderAcross(f, aim) - n(f, 'warlord.muster.gap_offset_L'), 9);
+    expect(hurts(hs, place(f, aim, 0, own(f).gap))).toBe(false);
+    // The second loop tells plain (l.146).
+    expect(hs[0]!.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'warlord.muster.tell_s')));
+  });
+
+  it('marches the row from the wall behind the Warlord to the far wall at Run: the row hurts, Hit, the card\'s depth deep, and the gap does not', () => {
+    const f = fixture(true);
+    const hs = toMuster(f);
+    const rider = f.state.rider.pos;
+    const aim = Math.atan2(rider.y - f.body.pos.y, rider.x - f.body.pos.x);
+    const ring = f.fight.ring!;
+    const gap = own(f).gap;
+    untilPhase(f, 'strike', 'muster');
+    expect(f.state.clock.tick).toBe(hs[0]!.liveAt);
+    const march = Math.max(1, f.ctx.ticks((2 * ring.r) / run(f)));
+    for (const h of hs) {
+      expect(h.phase).toBe('live');
+      expect(h.endAt - h.liveAt).toBe(march);
+    }
+    // Beside the aisle, the card's depth from its edge: a place on the row on each side of the gap.
+    const left = gap + gapL() / 2 + deepL();
+    const right = gap - gapL() / 2 - deepL();
+    for (let k = 1; k <= march; k++) {
+      expect(own(f).phase).toBe('strike');
+      const front = -ring.r + (2 * ring.r * k) / march;
+      const mid = front - deepL() / 2;
+      // The gap: clear on its middle and just inside its two edges, wherever the row is.
+      expect(hurts(hs, place(f, aim, mid, gap))).toBe(false);
+      expect(hurts(hs, place(f, aim, mid, gap + gapL() / 2 - NEAR))).toBe(false);
+      expect(hurts(hs, place(f, aim, mid, gap - gapL() / 2 + NEAR))).toBe(false);
+      // The row: on both sides of the gap, from its front to its back and no farther.
+      expect(inside(hs[0]!.shape, place(f, aim, mid, left))).toBe(true);
+      expect(inside(hs[1]!.shape, place(f, aim, mid, right))).toBe(true);
+      expect(hurts(hs, place(f, aim, front - NEAR, left))).toBe(true);
+      expect(hurts(hs, place(f, aim, front + NEAR, left))).toBe(false);
+      expect(hurts(hs, place(f, aim, front - deepL() + NEAR, right))).toBe(true);
+      expect(hurts(hs, place(f, aim, front - deepL() - NEAR, right))).toBe(false);
+      tick(f);
+    }
+    // It fades at the far wall; the recovery follows, the card's time long, and the banner is planted.
+    for (const h of hs) expect(h.phase).toBe('spent');
+    expect(own(f).phase).toBe('recovery');
+    expect(own(f).banner).toEqual(f.body.pos);
+    const log = phaseLog(f, () => own(f).phase !== 'recovery');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('W4', 'Recovery')));
+    expect(own(f).phase).toBe('rest');
+  });
+
+  it('tries the aisle on the other side, then nearer the rider by the card\'s steps on each side, at the last through his own place (LR471 (5))', () => {
+    const f = fixture(true);
+    until(f, () => own(f).phase === 'rest' && own(f).step === 1, 'the rest before the Muster Line');
+    const asked = f.calls.wayOut.length;
+    const offset = n(f, 'warlord.muster.gap_offset_L');
+    const step = Number(/in steps of ([\d.]+) L/.exec(kitCard('W4').fields['Tell']!.raw)![1]);
+    const steps = Math.ceil(offset / step - NEAR);
+    // Every place is refused but the last.
+    let tried = 0;
+    f.answer = () => {
+      tried += 1;
+      return tried > 2 * steps;
+    };
+    const hs = toMuster(f);
+    const rider = f.state.rider.pos;
+    const aim = Math.atan2(rider.y - f.body.pos.y, rider.x - f.body.pos.x);
+    const mine = riderAcross(f, aim);
+    // Where each aisle tried had its middle: half way between the near edges of its two sides.
+    const middles = f.calls.wayOut.slice(asked).map((c) => {
+      const [a, b] = c.marks as (Shape & { kind: 'capsule' })[];
+      const ring = f.fight.ring!;
+      const across = (s: Shape & { kind: 'capsule' }) => (s.x0 - ring.x) * Math.cos(aim - Math.PI / 2) + (s.y0 - ring.y) * Math.sin(aim - Math.PI / 2);
+      return (across(a!) - a!.r + across(b!) + b!.r) / 2;
+    });
+    const want: number[] = [];
+    for (let k = 0; k < steps; k++) want.push(mine + (offset - k * step), mine - (offset - k * step));
+    want.push(mine);
+    expect(middles).toHaveLength(want.length);
+    middles.forEach((m, k) => expect(m).toBeCloseTo(want[k]!, 9));
+    expect(own(f).gap).toBeCloseTo(mine, 9);
+    expect(hurts(hs, rider)).toBe(false);
+  });
+
+  it('with no aisle in reach at all, the plain attack is played in its place (l.144)', () => {
+    const f = fixture(true);
+    until(f, () => own(f).phase === 'rest' && own(f).step === 1, 'the rest before the Muster Line');
+    f.answer = () => false;
+    until(f, () => own(f).phase === 'tell', 'the next tell');
+    expect(own(f).attack).toBe('call');
+    expect(standing(f)).toHaveLength(0);
+  });
+});
+
+describe('the Warlord\'s loop (l.481, l.483)', () => {
+  it('plays Call to Arms, rest, Rallying Roar, rest, Scimitar Reave, opening with the rider near', () => {
+    const f = fixture();
+    rideNear(f);
+    const log = phaseLog(f, () => own(f).loop === 1);
+    // It stands at its banner, so the step back after the Reave takes no time here (card W3's own test).
+    expect(own(f).banner).toEqual(f.body.pos);
+    expect(log.map((l) => `${l.phase} ${l.attack}`.trim()).filter((p) => p !== 'start')).toEqual([
+      'tell call', 'recovery call', 'rest',
+      'tell roar', 'strike roar', 'recovery roar', 'rest',
+      'tell reave', 'strike reave', 'recovery reave',
+      'opening',
+    ]);
+  });
+
+  it('is open for boss_opening_s at the loop\'s end and not after it; the second loop tells plain', () => {
+    const f = fixture();
+    rideNear(f);
+    untilPhase(f, 'opening');
+    expect(f.fight.open).toBe(true);
+    expect(events(f, 'bossOpen')).toMatchObject([{ type: 'bossOpen', fight: f.fight.fight, open: true }]);
+    const log = phaseLog(f, () => own(f).phase !== 'opening');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'boss_opening_s')));
+    expect(f.fight.open).toBe(false);
+    expect(own(f).loop).toBe(1);
+    expect(own(f).attack).toBe('call');
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('W1', 'Tell', 'time_s')));
+  });
+
+  it('the stronger form plays the Muster Line and a rest between the Roar\'s rest and the last place', () => {
+    const f = fixture(true);
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.filter((l) => l.phase === 'tell').map((l) => l.attack)).toEqual(['call', 'roar', 'muster', 'call']);
+    const phases = log.map((l) => `${l.phase} ${l.attack}`.trim());
+    const at4 = phases.indexOf('tell muster');
+    expect(phases.slice(at4 - 1, at4 + 5)).toEqual(['rest', 'tell muster', 'strike muster', 'recovery muster', 'rest', 'tell call']);
+  });
+
+  it('stays inside the ring wall through two loops, and writes a bag that can be saved', () => {
+    const f = fixture(true);
+    rideNear(f);
+    const ring = f.fight.ring!;
+    for (let i = 0; own(f).loop < 2; i++) {
+      tick(f);
+      expect(Math.hypot(f.body.pos.x - ring.x, f.body.pos.y - ring.y)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+      if (i % 7 === 0) expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
+  it('at a Rise again spends its marks, closes its opening, rests the seconds given and starts the loop again with plain tells', () => {
+    const f = fixture(true);
+    until(f, () => own(f).attack === 'muster' && own(f).phase === 'strike', 'the row marches');
+    expect(standing(f)).toHaveLength(2);
+    const seconds = n(f, 'revive_boss_rest_s');
+    f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
+    expect(standing(f)).toHaveLength(0);
+    const guards = own(f).guards.length;
+    const log = phaseLog(f, () => own(f).phase !== 'rest');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
+    expect(own(f).attack).toBe('call');
+    expect(own(f).loop).toBe(0);
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(kitCardNumber('W1', 'Tell', 'time_s')));
+    // Its guards stay.
+    expect(own(f).guards).toHaveLength(guards);
+    // An opening closes at a Rise again.
+    const g = fixture();
+    rideNear(g);
+    untilPhase(g, 'opening');
+    g.role.rest(g.state, g.ctx, g.fight, g.body, seconds);
+    expect(g.fight.open).toBe(false);
+  });
+
+  it('a Freeze holds its opening, which is longer by the hold, and holds no tell (LR67)', () => {
+    const f = fixture();
+    rideNear(f);
+    untilPhase(f, 'tell', 'reave');
+    const h = hazardById(f, own(f).hazards[0]!);
+    const liveAt = h.liveAt;
+    f.body.stunUntil = f.state.clock.tick + 5;
+    untilPhase(f, 'strike', 'reave');
+    expect(f.state.clock.tick).toBe(liveAt);
+    untilPhase(f, 'opening');
+    const hold = 9;
+    // The ticks after this one and before the freeze's end are held.
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const log = phaseLog(f, () => own(f).phase !== 'opening');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(n(f, 'boss_opening_s')) + hold);
+  });
+
+  // What waits (work/reports/boss_roles_builder.md): each is a line of the plan this role cannot play yet.
+  it.todo('hangs back at Slow, keeping its distance from the rider (l.477): waits for the data to name warlord.keep_L');
+  it.todo('guards inside the banner\'s radius take warlord.banner_guard_share less damage, not while it is open (l.477, l.483): waits for the data to name the radius and for CONTRACT 3 (Enemy.takenMult)');
+  it.todo('a hasted guard moves one speed step faster (l.502): waits for CONTRACT 3 (the rally\'s link)');
+  it.todo('guards keep their distance and hold their attacks in the Warlord\'s tells, one guard attack at a time (l.485): waits for CONTRACT 3 (Enemy.holdAttackUntil)');
+});
