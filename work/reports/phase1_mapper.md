@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 22: the lead's ledger of 4:32 PM MT; the fetch of 4:31 PM MT, 14 reports (Dec 3, 2026, 4:38 PM MT, read from the clock)
+
+OWED rev 22 is `d7f495d3` on `agent/phase2-map` (`work/OWED.md` alone, pushed 4:38 PM MT; MEASURED by `git ls-remote`). Main f7c9f80a and `trial/t34` 5e001e6f still at the fetch of 4:31 PM MT: no merge owed, `src/data/MANIFEST.json` not moved. The lead, 4:32 PM MT: OWED 21 0d5aa3e0 "takes OWED 20's place in the trial after t34"; "its list closes 5:30 PM MT".
+
+- Counts (MEASURED by the script): 522 open rows of 771 ids; 5 new (O767 to O771), 0 closed, 14 moves of a wait, 30 open rows changed. By wait: nothing 199, the lead 157, another owner 107, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- The lead's seven facts of 4:32 PM MT laid, each STATED by the mail: WORLD 13 86cdf3d5 (MEASURED by me: the head of `agent/world-sheets`; it holds WORLD 12 4b8d9477, FLOOR 8 2334e1ec, RIDER 14 48bb0740, the kit's a8450493, the bodies' b144fae2), rows O716, O743, O756, O728, O720; WORLD 13 rev 2 due 5:35 PM MT. O765 ruled (the scene's rev 12, F's own). O763 ruled a fault (L1's LORD 22, in work by L1's mail of 4:32 PM MT). O762 asked of the enemies' agent. New O767 (the standing ridge of land 4 has no picture; waits on Brandon's judging of land 1's floor) and O768 (the blind reading of the floor, owed by the lead). The BUILD files after t34.
+- O761: the one line the lead asked for was sent at 4:33 PM MT (B's report at 85ddd0a8, l.36, its words whole).
+- Built since rev 21, each with its owner's whole run on a scratch of `trial/t34` where the report has one (STATED by the owner): LAND RULES 7-8 rev 10 4ceeeeec (O749, O757; no whole run of rev 10 in the report; rev 9's is made: 707 files, 10,835 passed); SOUND 18 c0c9eda3 (O758; 708 files, 10,834); TEST LIMITS e93f0bd5 (O759; the four files 83 passed; whole run of 494b6e08 only); Sand Ridges 4 3b3e5d9e, a RULE MOVER (O547; 710 files, 10,867); E's Reliquary proofs 05b2b7b8 (O52; 707 files, 10,852, 10 todo); PLAYPROOF 2 e6805122 (O739; 708 files, 10,836) and JUDGED T34 ef0676da on `agent/capture-t34` (O97); the Roc's cure with its report (O730; 709 files, 10,852); MARKS 17 b6a8fa6a (O260, O612, O658, O259; 707 files, 10,837); G3's kept bytes (O732, O753; 713 files, 10,902). One red in a report: FX 18's whole run, `tests/doorways/picture-memory.test.ts` M12.8, the ledger's line of `common` (O718: "the lead's ledger").
+- New rows from others' reports: O769 (G3, nothing, M1: `tests/ui/paint-clip.test.ts` names no limit; T1's word that it is G3's); O770 (J, nothing: a middle boss's clearing spends no hazard of the enemies'; told by L1); O771 (D, nothing, M9: no call of a land rule in the frame's clean-up; L1's "One line to D").
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (104 pieces; the 2 not found are a quote inside a quote, read by eye in E's and V1's reports), the generator's asserts. No `npm test`, `tsc` or build: `work/OWED.md` alone.
+
+NOT DONE: of J2's two blocks, MARKS 17, G2's and G3's blocks, V1's prepared SIGNS B and PLAYPROOF 2 I read headings, whole runs, NOT DONE, questions and UNKNOWN, not every line; J2's BUILD-32B block and G2's finding of the tabs' widths are on no row. `agent/capture` 0ccfeaa6 and 6373e77a are read by subject alone. The sheets' report has no line of WORLD 13 yet: the rows' words of it are the lead's. The BUILD files: not on main (MEASURED at 4:31 PM MT).
+
+A thing to say of rev 21's mail: it named O765 and O763 as waiting on the lead; the lead had ruled both (4:28 and 4:12 PM MT) in mails I do not see. Set right in this rev.
+
 ## OWED rev 21: the lead's answers of 4:18 PM MT; the fetch of 4:18 PM MT, 24 reports; no row UNKNOWN (Dec 3, 2026, 4:30 PM MT, read from the clock)
 
 OWED rev 21 is `0d5aa3e0` on `agent/phase2-map` (`work/OWED.md` alone, pushed 4:30 PM MT; MEASURED by `git ls-remote`). Main is f7c9f80a still (T33d's landing) and `trial/t34` 5e001e6f still at the fetch of 4:18 PM MT: no merge was owed, `src/data/MANIFEST.json` not moved. ASKS stays rev 24. `agent/parts` holds nothing new but this report.
