@@ -4,8 +4,7 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { bestiaryLore, catalogue, lordClassCaps, planTable, rosters } from '../../data/index';
-import type { RosterBody } from '../../data/index';
+import { bestiaryClasses, bestiaryLore, catalogue, planTable, rosters } from '../../data/index';
 import { nameOf } from '../words';
 import { growHead, growOwnWords, ownNeeds } from '../own-words';
 import type { Picked } from '../own-words';
@@ -80,11 +79,6 @@ export function bestiaryMoment(opened: string | null): string | null {
   return teachesRule(opened) ? PAGES.rule : PAGES.body;
 }
 
-const STATS = 'Stats';
-const rosterOf = (id: string): RosterBody | null => {
-  const land = rosters.find((l) => l.code === landOf(id));
-  return land?.bodies.find((b) => b.name === nameOf(id)) ?? null;
-};
 /**
  * The two sentences of a body: the data's view of the Bestiary's words, by the catalogue's id, for every body
  * (DV17, the data agent, Dec 3, 2026: a regular's and a named elite's from its roster's line, a giant's and a
@@ -92,20 +86,15 @@ const rosterOf = (id: string): RosterBody | null => {
  * game-plan/GAME-PLAN-text.md l.1047). It throws for an id the Bestiary does not hold.
  */
 export const loreOf = (id: string): string => bestiaryLore(id);
-/** The three lines of the classes' plate, in the footer's order: the keys of the text. */
-const CLASS_LINES = ['menu.codex.health', 'menu.codex.damage', 'menu.codex.speed'] as const;
 /**
- * The class words of a body, in the footer's order (health, damage, speed), or null where the data holds none.
- * PICK (game-plan/ENEMIES-rosters.md l.91, "Walk gait (Ram uses card travel distance and time)"; SCREENS-menus.md
- * l.504, "health, damage and speed class words"): a body whose roster writes its pace as a gait shows that
- * class word under the footer's speed.
+ * The class words of a body in capitals, in the footer's order (health, damage, speed): the data's view, by
+ * the catalogue's id, for all the bodies of the Bestiary (DV18, the data agent, Dec 3, 2026; a body whose
+ * roster writes its pace as a gait has that word under speed there). It throws for an id the Bestiary does
+ * not hold.
  */
-export function classesOf(id: string): [string, string, string] | null {
-  // A lord's three words are the plan's own for the lords, one a line (DV17: views.bestiaryWords.lordClassCaps).
-  if (kindOf(id) === LORD) return [lordClassCaps(CLASS_LINES[0]), lordClassCaps(CLASS_LINES[1]), lordClassCaps(CLASS_LINES[2])];
-  const classes = rosterOf(id)?.fields[STATS]?.classes;
-  const [health, damage, speed] = [classes?.['health']?.class, classes?.['damage']?.class, (classes?.['speed'] ?? classes?.['gait'])?.class];
-  return health === undefined || damage === undefined || speed === undefined ? null : [health, damage, speed];
+export function classesOf(id: string): [string, string, string] {
+  const { health, damage, speed } = bestiaryClasses(id);
+  return [health, damage, speed];
 }
 const ATTACKS = 'Bestiary / Attacks';
 /** The named attacks of a body, in the catalogue's order. */
@@ -115,14 +104,12 @@ export function attacksOf(id: string): string[] {
   return group.order.filter((a) => group.items[a]!['Body ID']?.raw === id).map((a) => group.items[a]!['Shown name']!.raw);
 }
 /**
- * What a body's page cannot show because src/data does not hold it on this rev (each a line of OWED in the
- * report): a giant's and a boss's class words (DV18's `bestiaryClasses`, not on main yet), and which attack
- * each phase of a lord brings (game-plan/ENEMIES-lords.md holds them in prose; the catalogue names a lord's
- * attacks with no phase). The page leaves those boxes out rather than show another body's words.
+ * What a body's page cannot show because src/data does not hold it (each a line of OWED in the report):
+ * which attack each phase of a lord brings (game-plan/ENEMIES-lords.md holds them in prose; the catalogue
+ * names a lord's attacks with no phase). The page leaves those boxes out rather than show another body's words.
  */
 export function lacks(id: string): string[] {
   const out: string[] = [];
-  if (classesOf(id) === null) out.push('classes');
   if (kindOf(id) === LORD) out.push('phase attacks');
   return out;
 }
@@ -195,8 +182,7 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
   setText(lore, loreOf(opened));
   const classes = classesOf(opened);
   const plate = named(page, 'classes');
-  if (classes === null) leaveOut(plate);
-  else kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]!.toUpperCase() }; });
+  kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]! }; });
   // A named elite's rows, one an attack; a lord's phases keep their pictures and their count, and lose the attacks' names.
   const rows = [...each(page)].filter((k) => k.name.startsWith(ATTACK) && !k.name.endsWith(WORDS) && k.text_key === undefined);
   const attacks = attacksOf(opened);

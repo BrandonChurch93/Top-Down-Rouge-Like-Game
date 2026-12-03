@@ -212,8 +212,9 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         // The body the file was composed for keeps the words the lists wrote; another shows the data's, or leaves the box out.
         if (id !== sample) expect(by('lore') === undefined ? null : said(by('lore')!), at).toBe(lore);
         const classes = classesOf(id);
-        if (id !== sample) expect(by('classes') === undefined, at).toBe(classes === null);
-        if (classes !== null) for (const [i, kind] of (['health', 'damage', 'speed'] as const).entries()) expect(said(by(`class ${i + 1}`)!), at).toBe(words(`menu.codex.${kind}`, { class_caps: classes[i]!.toUpperCase() }));
+        // Every body has its three class words now (DV18): the plate stands on every page.
+        expect(by('classes') === undefined, at).toBe(false);
+        for (const [i, kind] of (['health', 'damage', 'speed'] as const).entries()) expect(said(by(`class ${i + 1}`)!), at).toBe(words(`menu.codex.${kind}`, { class_caps: classes[i]!.toUpperCase() }));
         // Every picture of the page is the body's own or its land's, and no name of the body the file was composed for is left.
         for (const el of page) {
           if (el.picture !== undefined) expect(el.picture.includes(id) || el.picture.includes(landOf(id)!), `${at}: ${el.picture}`).toBe(true);
