@@ -3,6 +3,78 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 27: a hazard's printed footprint, the live lane cut behind its body, the rider's turnFrom (written Dec 3, 8:10 AM MT)
+
+Branch `agent/scene-27`, on SCENE 26 (it holds 22 to 26; the stopgap `ENTRY_MARK_LOOK` is still in). The
+lead's ruling of 7:59 AM MT (BUILD-28 2d), R53's half of the scene (7:21 AM MT) and Q4's rule of 8:03 AM MT.
+main 717d0290 and T30 are NOT merged (the order: only after "T30 LANDED"). `src/data/MANIFEST.json` not moved.
+
+WHAT IT HOLDS
+- `src/contracts/world.ts` (lent for the one field): `WorldItem.mark?: string`, the kind of the printed
+  footprint (`Hazard.mark.kind`) on a ground mark; absent where the hazard carries none.
+- `src/scenes/level/footprint.ts` (new, no state): `printedOf`, `isShot`, `isGround`, `laneOf`, `keptLane`.
+  A live `once` capsule with a footprint is ground, not a missile; with none it is a shot, as before.
+  The kind `none` lays nothing on the ground; a footprint is not laid before `mark.from`.
+- `src/scenes/level/model.ts`: a hazard with a footprint is drawn from `mark.shape`, not from the shape that
+  hurts; its kind is written on the item; a box is given as the capsule that lies in it (Q6 squares a lane
+  by `len + 2r`, src/world/marks/shapes.ts l.72 to 76, so the rectangle that holds the capsule is the box);
+  a LIVE mark of the kind `lane` is kept only from the back of the shape that hurts to its far end (R53: the
+  part behind the body cleared, the part ahead kept); in the tell the whole lane stands. The tell's share is
+  counted from `Hazard.tellAt` where the maker wrote it (else from the tick the scene first saw it).
+- `turnFrom` on the rider's item wherever `since` is, by Q4's rule to the letter (the flip is
+  `facing_flip_s` in ticks, read from the data). It is on the scene's own `DrawItem` only: the loan of
+  src/contracts/world.ts for `WorldItem.turnFrom` was asked of the lead at 8:04 AM MT and is not answered.
+- `src/scenes/level/dev/dev.ts` (`sceneDev.loadLane`) and `dev/lane-still.mjs`: the still of a lane.
+
+PICKS (4 new; the list of my folders stands at 60, MEASURED `node tools/picks.mjs`, work/PICKS.md put back)
+1. footprint.ts `GROUND_AND_SHOT = ['boltLine']`: a swept shot is listed twice while live, the ground of its
+   footprint and the shot of its own shape (the disk is a thing the player sees fly). Every other kind is
+   ground only. Asked of the lead at 8:03 AM MT, not answered. Undo: empty the list, and test 3 turns.
+2. footprint.ts `laneOf`: a box shorter than it is wide has no capsule inside it along its length; it is
+   given as a capsule of no length, as wide as the box is long (a round spot). No maker writes one today.
+3. footprint.ts `keptLane`: "behind the body" is read as behind the hindmost point of the shape that hurts
+   in this tick (game-plan/ENEMIES-animation.md l.113), since the state gives the scene the hurt shape and
+   not the body's own back. For a giant's lunge (a capsule swept from last tick's place to this tick's) the
+   cut is a tick's travel behind the body, not at its back.
+4. model.ts: `Hazard.preview === true` is shown at the first moment of its tell (t 0), for the seam has no
+   word for "a preview". NEED: a word on the item, or a look, for a previewed mark (the Skylord's stampede).
+
+MEASURED 8:09 AM MT on the tree of this rev
+- `npx tsc --noEmit`: clean. `npx vitest run tests/scenes/level tests/no-clock.test.ts
+  tests/engine-math.test.ts`: 31 files, 209 passed, 0 failed, 0 skipped. `node pipeline/parts.mjs --check`:
+  PASS. `npm run build`: exit 0, 0 outside addresses, 0 paths that are not relative.
+- Controls, each put back after: (1) no cut of a live lane: 1 failed (the kept-lane test); (2)
+  `GROUND_AND_SHOT` emptied: 1 failed (the swept-shot test); (3) a marked `once` capsule still a shot: 1
+  failed (the ground test); (4) `turnFrom = now`: 1 failed (the turnFrom test). The tests for `none`,
+  `mark.from`, the box, `tellAt` and `preview` had NO control run.
+- The turnFrom test walks Q4's two rows by the data's own flip (turns at 10, 13, 16, 19, 22 and at 10, 11,
+  12 scaled to the flip in ticks) and holds each `turnFrom` against the rule computed in the test.
+
+THE STILL (`node src/scenes/level/dev/lane-still.mjs`, exit 0, no page error, nothing asked of another site)
+The dev page, wide window 1920x1080, the demo state with a lane laid on it by hand as a giant's lunge keeps
+one (`once`, `mark` of the kind `lane` with a box); NO ride of the rules, NO pack entered: the mark is my
+stand-in's, not Q6's painter. The lane runs from y 626 to 1030 px at x 960, half width 43.2 px. Copies in
+out/work/scene/attach/ (hashes from the copies), each the lane cut out at 200 percent:
+- scene27-lane-wide-tell-200.png ce3239f3a255: the whole lane as one pale orange capsule from under the
+  knight's foes to the wall band, a darker fill grown down about half of it. No fault seen in the lane; it
+  lies over one stand-in foe at its top and over the gate band at its foot, as any ground mark would.
+- scene27-lane-wide-live-quarter-200.png 0ac83bf75bc2: the body a quarter along (y 749). The lane begins at
+  y 677, a round end, and runs whole to 1030; above 677 the ground is bare. 677 is the back of the hurt
+  capsule (749 less the step less the half width), as keptLane says.
+- scene27-lane-wide-live-three-quarters-200.png 941722d5209d: the body at y 907; the lane begins at y 836
+  and ends at 1030; all above it bare.
+- FAULTS and limits, plainly: no body is drawn on the lane (the hand-laid hazard has no enemy of its own),
+  so the picture shows where the lane is cut and not the cut against a body; the cut end is round, not
+  square, since a lane travels as a capsule; the two sticks and the gate band of the dev page lie in the cut.
+
+NOT DONE
+- No ride with J's real lanes (J GIANTS 2 is not on main until T30 lands) and no still on the built page.
+- `WorldItem.turnFrom` in the contract (the loan is not answered). The whole `npm test`.
+- `ENTRY_MARK_LOOK` back to `WARNING_ENTRY`: when Q6's case is on main.
+
+TOLD TO OTHER PARTS: Q6 (the marks' painter can read `item.mark`; a hazard of the kind `none` is no longer
+listed; a box lane comes as the capsule that lies in it), Q4 (`turnFrom`, the rev, where it is carried).
+
 ## SCENE 26: STOPGAP, the entry mark's look back to a circle's (written Dec 3, 7:53 AM MT)
 
 Branch `agent/scene-26`, on SCENE 25 2d82deea (it holds 22 to 25). The lead's order of 7:50 AM MT.
