@@ -3,7 +3,7 @@
 // Glob and Puddle (l.263 to l.272: the Bolt's band, aim, cooldown and cap, and a pool where the glob stops).
 // The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
 // are not built: a body whose card they are plays the plain card of its form.
-// A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.267, l.564).
+// A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.268, l.564).
 // NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); the ring
 // "clipped against solid terrain" (l.266); "A boss boundary cancels both"
 // (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
@@ -104,7 +104,7 @@ export function skirmisherCap(state: State): number {
 
 /**
  * What ends a shot of this hand: "stopped at first wall or rider impact" (l.246); "clipped individually at
- * walls" (l.257); "At wall, rider impact or maximum range stop" (l.267); and a Sand Ridge that stands (l.564:
+ * walls" (l.257); "At wall, rider impact or maximum range stop" (l.268); and a Sand Ridge that stands (l.564:
  * "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the near
  * edge with a small sand puff, no bounce or penetration"). The walls are the solids of the class 'wall'
  * (contract 3, S2); a ridge is a barrier that says it stops shots (S1). No prop and no pillar of the field
@@ -253,7 +253,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
 }
 
 /**
- * The pools that wait for a glob (l.266, l.267): "At wall, rider impact or maximum range stop and begin the
+ * The pools that wait for a glob (l.266, l.268): "At wall, rider impact or maximum range stop and begin the
  * pool tell": a ring of the pool's size where the glob was last, filling for its tell, then live for its
  * window, "Graze once to the first eligible rider overlap". Until then the mark follows its glob's tip.
  * PICK (ENEMIES-behaviours.md l.272, "The fan as a group still deals at most one Hit", names no end for a

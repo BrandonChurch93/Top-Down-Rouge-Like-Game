@@ -1,6 +1,6 @@
 // A shot of the Skirmisher's hand ends at the first wall and at a Sand Ridge that stands
 // (game-plan/ENEMIES-behaviours.md l.246: "Moving disk diameter 0.22 L, Hit, stopped at first wall or rider
-// impact"; l.257: "clipped individually at walls"; l.267: "At wall, rider impact or maximum range stop and
+// impact"; l.257: "clipped individually at walls"; l.268: "At wall, rider impact or maximum range stop and
 // begin the pool tell"; l.564: "Straight floor-level projectiles from either side, including the rider's
 // arrows, terminate at the near edge with a small sand puff, no bounce or penetration"; "an already warned
 // Bolt or Ram can only become shorter, never change direction"; l.242: "Only in `FireBand` with a visible
