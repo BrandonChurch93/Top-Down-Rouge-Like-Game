@@ -85,7 +85,14 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
     for (let iy = y0; iy <= y1; iy++) {
       for (let ix = x0; ix <= x1; ix++) {
         const n = cellHash(ix, iy, k + 1);
-        if (share8(n, 0) >= kind.share) continue;
+        let share = kind.share;
+        if (kind.stretchL !== undefined) {
+          // The larger square the cell's middle lies in: thick there, or thin.
+          const bx = Math.floor(((ix + 0.5) * c) / kind.stretchL);
+          const by = Math.floor(((iy + 0.5) * c) / kind.stretchL);
+          if (share8(cellHash(bx, by, k + 201), 0) >= (kind.stretchShare ?? 1)) share *= kind.thin ?? 1;
+        }
+        if (share8(n, 0) >= share) continue;
         const m = cellHash(ix, iy, k + 101);
         if (share8(m, 0) >= keep) continue;
         const name = kind.frames[(n >>> 8) % kind.frames.length]!;

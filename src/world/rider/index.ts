@@ -37,7 +37,7 @@ const WHITE = 0xffffff;
 const PER_CENT = 100;
 /** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
 const TURN = Math.PI * 2;
-/** The middle of a tick, as a share of it: where the turn's width is read, so that no tick lays a width of nothing. */
+/** The middle of a tick, as a share of it: where the turn's width is read, so that no picture lays a width of nothing. */
 const MID_TICK = 0.5;
 
 /** What the rider's painter reads of the plan, each by its name. */
@@ -92,14 +92,21 @@ export interface RiderMoment {
   /** The tick the facing last changed. */
   since: number | undefined;
   /**
-   * The tick of the facing change before `since`. Asked of the scene (the item's `sinceBefore`); absent until it
-   * is given, and then a turn begun inside an unfinished one starts from the old facing's full width again.
+   * The tick of the facing change before `since`: the item's `sinceBefore` (kit/REQUESTS.md R22; the scene gives
+   * it from his second turn on). Absent, a turn starts from the old facing's full width.
    */
   before: number | undefined;
+  /**
+   * The tick a whole flip to his facing would have begun for him to stand where he stands: asked of the scene
+   * (the item's `turnFrom`; the lead's word of 8:01 AM MT, Dec 3, 2026, a line of kit/REQUESTS.md for the scene's
+   * builder) and absent until it is given. With it a third turn inside a second starts where the second stood,
+   * which `sinceBefore` alone cannot tell; without it the painter goes by `before`.
+   */
+  from: number | undefined;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  const before = (item as { sinceBefore?: unknown }).sinceBefore;
-  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: typeof before === 'number' ? before : undefined };
+  const from = (item as { turnFrom?: unknown }).turnFrom;
+  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore, from: typeof from === 'number' ? from : undefined };
 }
 
 /** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */
@@ -161,20 +168,27 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
     }
   }
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
-  // It is read at the middle of the tick, so the steps stand evenly either side of nothing and no tick lays a
-  // rider of no width (a blank tick in the middle of the turn is a flicker).
+  // It steps by the whole tick of the rules and is read at the middle of that tick, so the steps stand evenly
+  // either side of nothing and no picture lays a rider of no width: the least is one part in `flipTicks` of his
+  // width. The scene draws between ticks too (the draw's alpha: `sink.now` is then no whole number), and a
+  // width that ran on between the ticks passed through nothing there (MEASURED by Q1, seed 20261202, tick 151
+  // and a half: every layer but the shadow at width 0); so the flip does not run between ticks.
   // A turn begun while the turn before it was not done starts where that one stood, and runs back at the same
   // pace: no jump of width on the tick of the second turn.
   let width: number = item.facing;
   if (m.since !== undefined && p.flipTicks > 0) {
     let from = -item.facing;
-    if (m.before !== undefined) {
+    let begun = m.since;
+    if (m.from !== undefined) {
+      // the scene's own count of where he stands: one plain flip from that tick, however many turns lie in it
+      begun = m.from;
+    } else if (m.before !== undefined) {
       const done = (m.since - m.before) / p.flipTicks;
       if (done >= 0 && done < 1) from = item.facing * (1 - 2 * done);
     }
-    const t = (now - m.since + MID_TICK) / p.flipTicks;
+    const t = (Math.floor(now) - begun + MID_TICK) / p.flipTicks;
     const w = from + item.facing * 2 * t;
-    if (t >= 0 && w * item.facing < 1) width = w;
+    if (Math.floor(now) >= m.since && w * item.facing < 1) width = w;
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
   let dx = 0, dy = 0;
