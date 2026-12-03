@@ -163,18 +163,51 @@ describe('the elites\' hand', () => {
     const at = start(bed, heading);
     bed.wall = half(n('reach_L'));
     const far = { x: n('reach_L'), y: 0 };
+    // The leading box does not reach through the solid: a place past it by more than a body's own sweep
+    // reaches, and by less than the box's depth, is never hurt.
+    const own = half(n('boxWide_L')) + bed.data.number('rider_hurt_radius_L');
+    expect(n('boxDeep_L')).toBeGreaterThan(own);
+    const behind = { x: bed.wall + own + half(n('boxDeep_L') - own), y: 0 };
     let hurtFar = false;
     let hurtNear = false;
+    let hurtBehind = false;
     const seen = runOut(bed, at, () => {
       if (bed.touched(far)) hurtFar = true;
+      if (bed.touched(behind)) hurtBehind = true;
       if (bed.touched({ x: half(bed.wall!), y: 0 })) hurtNear = true;
     });
     expect(bed.e.pos.x).toBeCloseTo(bed.wall);
     expect(hurtNear).toBe(true);
     expect(hurtFar).toBe(false);
+    expect(hurtBehind).toBe(false);
     // The strike keeps its time and the recovery follows it: a cut rush is no shorter card.
     expect(seen.stages['strike']).toBe(bed.cards[at]!.acts[0]!.strike);
     expect(seen.stages['recover']).toBe(bed.cards[at]!.recovery);
+  });
+
+  it('a rush hurts with the box it leads with: its depth ahead of the body, and never past the lane\'s end (l.243)', () => {
+    const heading = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
+    const n = num(heading);
+    const bed = makeEliteBed('Obsidian Scarab-Guard');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    // The box is deeper than a body's own sweep reaches ahead of its centre: the two can be told apart.
+    const own = half(n('boxWide_L')) + bed.data.number('rider_hurt_radius_L');
+    expect(n('boxDeep_L')).toBeGreaterThan(own);
+    let strikes = 0;
+    let led = 0;
+    let past = false;
+    runOut(bed, at, () => {
+      if (bed.bag().st !== 'strike') return;
+      strikes += 1;
+      // The box's depth ahead of the body, or the lane's end where that is nearer.
+      if (bed.touched({ x: Math.min(bed.e.pos.x + n('boxDeep_L'), n('reach_L')), y: 0 })) led += 1;
+      if (bed.touched({ x: n('reach_L') + n('boxDeep_L'), y: 0 })) past = true;
+    });
+    expect(strikes).toBe(bed.cards[at]!.acts[0]!.strike);
+    expect(led).toBe(strikes);
+    expect(bed.e.pos.x).toBeCloseTo(n('reach_L'));
+    expect(past).toBe(false);
   });
 
   it('a root in a rush halts the body where it stands, clears the lane and ends the card into its recovery (l.20)', () => {
@@ -251,6 +284,46 @@ describe('a group of marks lands once (the rider is the rider\'s own module and 
     const seen = runOut(bed, start(bed, heading));
     return { bed, seen };
   };
+
+  it('a rally wants a regular that is not linked: none begins on linked bodies alone, and a linked body is no target (l.42)', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const bed = makeEliteBed('Ironclad Captain');
+    const near = bed.regular(half(n('reach_L')), 0);
+    // The one regular in reach is linked already (the module's own record): the rally does not begin.
+    near.ai['rallyUntil'] = bed.state.clock.tick + bed.ctx.ticks(n('CaptainRallyDuration_s'));
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : Number.MAX_SAFE_INTEGER));
+    bed.step();
+    expect(bag.card).toBe(-1);
+    // A second regular with no link: the rally begins, and links that one only.
+    const far = bed.regular(-half(n('reach_L')), 0);
+    bed.step();
+    expect(bag.card).toBe(at);
+    runOut(bed, at);
+    expect(bed.links.map((l) => l.targets)).toEqual([[far.id]]);
+  });
+
+  it('a rally links no Banner, Sapper, Plunderer, Flier or Burrower, and breaks a tie of distance by arrival (l.42)', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const bed = makeEliteBed('Ironclad Captain');
+    for (const role of ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower']) bed.regular(half(half(n('reach_L'))), 0).role = role;
+    const at = bed.cards.findIndex((c) => c.heading === heading);
+    const bag = bed.bag();
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : Number.MAX_SAFE_INTEGER));
+    bed.step();
+    expect(bag.card).toBe(-1);
+    // Two regulars as far as each other: the later body of the list arrived first, and is the first target.
+    const late = bed.regular(half(n('reach_L')), 0);
+    const early = bed.regular(-half(n('reach_L')), 0);
+    late.spawnTick = early.spawnTick + 1;
+    bed.step();
+    expect(bag.card).toBe(at);
+    runOut(bed, at);
+    expect(bed.links.map((l) => l.targets)).toEqual([[early.id, late.id]]);
+  });
 
   it('Crossed Hex-Wands: the two shots cross on the rider and deal one Hit between them', () => {
     const { bed, seen } = play('Crossed Hex-Wands, Elder Briar Witch', (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }));

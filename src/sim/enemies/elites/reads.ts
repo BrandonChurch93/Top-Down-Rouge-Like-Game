@@ -37,6 +37,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.106: the card; its fields are the lines under it.
   'Triple Briar Lunge, Alpha Dire Wolf': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', again_L: 'When~re-check range (within',
     cooldown_s: 'When.cooldown_s', reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', tell_s: 'Tell#s0',
     tell2_s: 'Tell~Lunge 2 tell', tell3_s: 'Tell~Lunge 3 tell', strike_s: 'Strike.duration_s',
@@ -63,6 +64,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.172: the card; its fields are the lines under it.
   'Acid Stampede, Bile-Belly Troll': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
@@ -87,6 +89,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.238: the card; its fields are the lines under it.
   'Obsidian Lance-Charge, Obsidian Scarab-Guard': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
@@ -137,6 +140,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.370: the card; its fields are the lines under it.
   'Twin-Blade Rush, Dread Champion': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     pivot_s: 'Recovery.duration_s', link_L: 'Recovery.within_L', recovery_s: 'Recovery#s1',
@@ -161,6 +165,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.437: the card; its fields are the lines under it.
   'Glamour Spear-Vault, Huntsman of the Glade': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', cooldown_s: 'When.cooldown_s', tell_s: 'Tell#s0',
     reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',
@@ -185,6 +190,7 @@ const READS: Record<string, Record<string, Read>> = {
   },
   // game-plan/ENEMIES-elites.md l.505: the card; its fields are the lines under it.
   'Cardinal Bastion March, Judicator of the Gate': {
+    boxWide_L: 'Strike.wide_L', boxDeep_L: 'Strike.deep_L',
     rangeFrom_L: 'When.from_L', range_L: 'When.to_L', axis_L: 'When.within_L', cooldown_s: 'When.cooldown_s',
     tell_s: 'Tell#s0', reach_L: 'Tell.long_L', laneWidth_L: 'Tell.wide_L', strike_s: 'Strike.duration_s',
     recovery_s: 'Recovery.duration_s',

@@ -2,6 +2,58 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 3 (Dec 3, 2026, 1:47 AM MT), branch agent/elites
+
+On top of rev 2 (below; its table of the 32 cards and their forms stands unchanged).
+
+### What changed (each with its test in `machine.test.ts`)
+
+- "Unlinked" (l.42, l.206, l.272, l.551), by D's ruling of 1:38 AM: a rally reads `linked(state, o)` of
+  `src/sim/enemies/hand.ts`. No rally begins on linked bodies alone, and a linked body is no target.
+- The roles l.42 leaves out of a rally (Banners, Sappers, Plunderers, Fliers, Burrowers) are left out, and
+  a tie of distance is broken by arrival (`spawnTick`), then by id.
+- A rush hurts with the box it leads with (l.111, l.177, l.243, l.375, l.442, l.510): its width and depth
+  are read BY NAME (`Strike.wide_L`, `Strike.deep_L`: the data names them on all six rushes, so no stand-in),
+  swept from where the body was a tick ago, no further than the lane's end and no further than the way is
+  clear (a solid shields what is past it). Before, the hurt was the body's own lane width with no depth ahead.
+- The test bed's `host.link` writes the module's record (`ai.rallyUntil`) so that `linked` reads it.
+
+### MEASURED
+
+At 25dbd67 (holds main c3d63e1 and agent/enemies 40c91c7), in the foreground in this clone, 1:43 to 1:47 AM MT:
+
+- `npm test`: exit 0. vitest 200 files passed, 0 failed; 2532 tests passed, 0 failed, 32 skipped; tsc clean.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 50 tests passed (32 card tests, 18 of the machine).
+- `npm run build`: exit 0.
+- src/data/MANIFEST.json: not moved by me.
+- Each new rule turned off in play.ts, the folder run, the file restored: "unlinked" off, 1 test fails; the
+  roles off, 1 fails; arrival off, 1 fails; the lead off, 1 fails; the clip at the lane's end off, 1 fails;
+  the clip at a solid off, 1 fails. On: 50 pass.
+- The stand-in reads, counted by script (`standIns()` of reads.ts, written to a file by a throwaway test
+  that is not on the branch): 107 in all; 82 by place (`#`), 25 by the card's words (`~`), 2 of those 25
+  through another card's field (the shared LiveAdds). 30 headings in the table of reads (the view names the
+  Ironclad Captain's two).
+
+### PICKS (18: cards.ts 9, play.ts 9). Against rev 2's list of 16:
+
+- 12 is replaced by two:
+  12a. A linked body is not a target of any of the five rallies (ENEMIES-behaviours.md l.414 "One link per
+       ally, no stacking or re-roll during its life"; Pack Snarl's l.119 and l.122 do not say "unlinked").
+  12b. A body's gait and land are not read (the state holds neither), and a Flier or a Burrower is left out
+       wherever it is, as the War Banner's hand leaves it out.
+- NEW 17. The leading box begins at the body's centre and reaches its depth ahead; it is a capsule, as every
+  lane of this folder (l.111 names the box "leading" and its two sizes, not where it begins).
+
+### NOT DONE (against rev 2's list)
+
+- Done: "unlinked"; the leading hurtbox of a rush.
+- D answered both questions of rev 2: `linked` is in hand.ts (no Host change); the module ends a leaver's
+  links at the wiring after T21 LANDED. No question is open.
+- The rest of rev 2's list stands: the Level 6 trims; the rally's zone and refresh; "children" out of a
+  rally and the child form; pools, slow patches, the Sand Ridge, the Chime-Staff prop, the Fae Glamour copy,
+  Ashen Finality (CONTRACT 3); clipping a lane or a shot at boundary walls (LR71); the EscapeGap;
+  `Hand.died`; Belly Belch's "No damage after S1 beat"; the wiring (D's, after T21 LANDED).
+
 ## ELITES rev 2 (Dec 3, 2026, about 1:30 AM MT), branch agent/elites
 
 A review of every card against the plan's whole text (rev 1 was written from fields cut short in my notes).
